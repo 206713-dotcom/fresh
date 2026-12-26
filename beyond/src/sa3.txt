@@ -1,0 +1,186 @@
+== sa-6-1
+S: Six people, three given the new drug, three given nothing. The three treated ones come out best. Is that worth anything? A textbook reaches for the t-test, which quietly assumes a bell curve behind six numbers nobody has ever seen. There is another way, and a child can check it: write the six results on cards, deal them into two piles of three again and again, and count how often chance alone is as kind as the drug was. There are exactly twenty ways to deal, and we shall look at all of them.
+<<<
+## A test with no formula in it
+!def Permutation test | If the treatment does nothing, the label on each result is arbitrary. So reshuffle the labels in every possible way, work out the statistic each time, and see where the real one lands. The p-value is the share of shuffles at least as extreme.
+!key The only assumption is **exchangeability**: under the null, every arrangement of the labels was equally likely. That is true by construction when you drew lots yourself.
+### Worked example 1: all twenty deals
+Treated 11, 14, 15. Untreated 5, 8, 10. Is this a real effect?
+Step 1. The gap of the means: $\frac{40}3-\frac{23}3=5.67$. Now deal the six numbers into two threes in every way: $\binom63=20$ deals.
+Step 2. Only one deal gives a gap this large: the one we saw, where the top three went together. One-sided $p=\frac1{20}=0.05$. Counting both directions, $p=0.1$.
+Step 3. So with three against three you cannot do better than 0.05, however large the effect. The smallest possible p-value of a design is worth knowing **before** you run it.
+!fig {"t":"draw","h":215,"e":["disc 60 60 14 blue","disc 130 60 14 blue","disc 200 60 14 blue","disc 270 60 14 red","disc 340 60 14 red","disc 410 60 14 red","disc 60 140 14 blue","disc 130 140 14 red","disc 200 140 14 blue","disc 270 140 14 red","disc 340 140 14 blue","disc 410 140 14 red","text 240 26 ink |the six results, smallest to largest","text 60 96 dim |5","text 130 96 dim |8","text 200 96 dim |10","text 270 96 dim |11","text 340 96 dim |14","text 410 96 dim |15","text 240 176 dim |one of the other nineteen deals","text 240 199 t |red = treated"]} | The numbers stay where they are. Only the labels move, and we count how often they fall as kindly as they really did.
+### Worked example 2: ranks instead of numbers
+Group A: 6, 9, 12, 14. Group B: 7, 8, 10, 11, 13. Test with the Wilcoxon rank sum.
+Step 1. Rank all nine from 1 to 9. A gets ranks 1, 4, 7, 9, so $W=21$.
+Step 2. Under the null $E[W]=\frac{n_1(N+1)}2=20$ and $\operatorname{Var}(W)=\frac{n_1n_2(N+1)}{12}=16.7$, so the standard deviation is $4.08$.
+Step 3. $z=\frac{21-20}{4.08}=0.245$. Nothing at all. Note what we never used: the actual sizes. Replace 14 by 14 000 and the test does not blink.
+### Proof
+Why is $E[W]=\frac{n_1(N+1)}2$? Under the null every one of the $N$ ranks is equally likely to belong to any given member of group A, so each of the $n_1$ members carries an expected rank of $\frac{1+2+\dots+N}N=\frac{N+1}2$. Expectation adds whether or not the ranks are independent, and here they certainly are not. Summing over the $n_1$ members gives $\frac{n_1(N+1)}2$. $\blacksquare$
+!note The rank-sum test and the permutation test on ranks are the same test. The tables in old books are nothing but the twenty deals, counted once and printed.
+## What it costs, and what it saves
+!def Asymptotic relative efficiency | The ratio of the sample sizes two tests need for the same power. Below 1 means the first test wastes data.
+### Worked example 3: the price of safety
+Data really are normal. How much do you lose by using ranks?
+Step 1. Hodges and Lehmann (1956): the rank-sum test against the t-test has efficiency $\frac3\pi=0.955$.
+Step 2. So 955 ranked observations do the work of 1000 t-tested ones: a loss of under 5 per cent.
+Step 3. Now make the tails heavy, say a double exponential: the efficiency turns round to 1.5, and the rank test does the work of half as many again. You pay a few per cent as insurance against a disaster you cannot see.
+### Worked example 4: one typing slip
+A set of readings: 2.0, 2.1, 2.2, 2.3, 2.4, and 21 where somebody meant 2.1.
+Step 1. Mean $5.33$, standard deviation $7.68$.
+Step 2. Median $2.25$. The median absolute deviation is 0.15, and $1.4826\times0.15=0.222$ puts it on the same footing as a standard deviation.
+Step 3. One wrong keystroke moved the mean by three units and the stated spread by a factor of more than thirty. It moved the median by nothing.
+!def Breakdown point | The share of the data that can be replaced by anything at all before the estimate can be dragged anywhere. Mean 0, median one half, 10 per cent trimmed mean 0.1.
+### Worked example 5: so why does anyone use the mean?
+If the data really are normal, what does the median cost?
+Step 1. For large $n$ the variance of the median is $\frac\pi2$ times that of the mean: $1.57$.
+Step 2. So the median needs 57 per cent more data for the same precision. That is a real price, not a rounding error.
+Step 3. The honest summary: the mean is the best estimate of a world you are sure about; the median is the best estimate of a world you are not. Most worlds are the second kind.
+!warn A rank test does not test "the means are equal". With skewed data it can reject when the means agree and accept when they do not. Say what you are testing: a shift, or any difference at all.
+!fig {"t":"chart","x":[0,40],"y":[0,9],"lx":"what the sixth reading is","ly":"the estimate","h":245,"xt":[[10,"10"],[20,"20"],[30,"30"],[40,"40"]],"yt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"f":"(11+x)/6","col":"red","lab":"mean","at":31,"dx":16,"dy":-14},{"f":"2.25","col":"blue","from":2.4,"to":40,"lab":"median","at":22,"dx":14,"dy":-16}]} | Five good readings and one bad one. Drag the bad one where you like: the mean follows it anywhere, the median does not move.
+## When twenty is not enough
+### Worked example 6: shuffle the pairs instead
+Five people, each measured twice: height and score. The correlation looks strong. Is it?
+Step 1. Under the null, any score could have gone with any height, so shuffle one column: $5!=120$ arrangements.
+Step 2. If the real pairing gives the largest correlation of all of them, $p=\frac1{120}=0.00833$.
+Step 3. The same trick covers almost anything: a difference of medians, a ratio, the slope of a line, a strange statistic you invented this morning. You need no distribution for it, because you build its distribution yourself.
+### Worked example 7: when there are too many deals to list
+Twelve against twelve gives $\binom{24}{12}=2704\,156$ deals. Take 2000 at random instead. Nine of them beat the real one. What is the p-value?
+Step 1. Never report $\frac9{2000}$. Count the real arrangement in as well: $\hat p=\frac{1+9}{1+2000}=0.00500$.
+Step 2. The uncertainty of a sampled p-value near 0.05 with $B=1000$ shuffles is $\sqrt{\frac{0.05\times0.95}{1000}}=0.00689$.
+Step 3. So 1000 shuffles are enough to say "about 5 per cent" and nowhere near enough to say "0.048". If you are near a line that matters, shuffle more.
+### Going deeper: a chemist with a pencil
+Frank Wilcoxon spent his working life on insecticides and fungicides, at the Boyce Thompson Institute in Yonkers and later at the American Cyanamid Company. He had a statistics problem that every laboratory has: small batches, the odd absurd reading, and no reason to believe in a bell curve. In 1945 he published two pages in Biometrics Bulletin, "Individual comparisons by ranking methods". Throw the numbers away, he said, keep only their order, and count. Two years later Henry Mann and his student Donald Whitney, working independently at Ohio State, published the same test in another form, with tables and a proof that it is consistent; the thing has been called Mann-Whitney ever since, and Wilcoxon signed rank for the paired version. For a while it was thought a cheap trick for people who could not do the real thing. Then in 1956 Joseph Hodges and Erich Lehmann worked out what it actually costs: against normal data, never more than about 5 per cent of your sample, and against heavy tails it wins. That single calculation moved rank methods from the back of the book to the front. Wilcoxon was past fifty when he wrote his paper, and he had trained as a chemist, not a statistician.
+!exam Say the assumption out loud before the test. "If the drug did nothing, these labels were arbitrary" is a sentence you can defend. "The data are normally distributed" is a sentence about six numbers you cannot.
+>>>
+F: p=\frac{\#\{\text{shuffles at least as extreme}\}}{\#\{\text{shuffles}\}} :: the permutation p-value
+F: E[W]=\frac{n_1(N+1)}2,\ \operatorname{Var}(W)=\frac{n_1n_2(N+1)}{12} :: the rank sum under the null
+F: \hat p=\frac{1+b}{1+B} :: a p-value from B random shuffles
+F: 1.4826\times\text{MAD} :: a spread that one bad point cannot move
+W: Reporting $\frac{b}{B}$ from random shuffles. With $b=0$ that claims $p=0$.
+W: Shuffling the labels when the design was paired. Then only the two inside a pair may swap.
+W: "Non-parametric means no assumptions." It still assumes exchangeability, and most such tests assume equal spread.
+N: [2] Two groups of 4. How many ways are there to deal the labels? = 70 ~ 0.28
+N: [2] The smallest one-sided p-value a 3 against 3 design can give? = 0.05 ~ 0.0002
+N: [2] Group of 5 out of 12 in all. The expected rank sum? = 32.5 ~ 0.13
+N: [2] And its standard deviation? Give your answer to 3 significant figures. = 6.15765 ~ 0.006
+N: [2] Efficiency of the rank-sum test against the t-test on normal data? Give your answer to 3 significant figures. = 0.95493 ~ 0.0006
+N: [2] How many times the data does the median need on normal data? Give your answer to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] The median absolute deviation is 0.8. The robust estimate of the standard deviation? Give your answer to 3 significant figures. = 1.18608 ~ 0.006
+N: [2] 2000 shuffles, 9 at least as extreme. The p-value? Give your answer to 3 significant figures. = 0.0049975 ~ 6e-06
+N: [2] Uncertainty of a sampled p-value near 0.2 with 500 shuffles? Give your answer to 3 significant figures. = 0.0178885 ~ 6e-05
+C: [1] A permutation test assumes that under the null the labels are | normal | *exchangeable | independent of the data | paired | Any arrangement was as likely.
+C: [2] The Wilcoxon rank sum uses | the sizes | *the order | the squares | the logarithms | Ranks.
+C: [2] On truly normal data a rank test wastes about | half | a third | *5 per cent | nothing at all | Three over pi.
+C: [2] The breakdown point of the mean is | one half | 0.1 | *0 | 1 | One point can drag it anywhere.
+C: [2] A shuffled p-value should be reported as | b over B | *(1+b)/(1+B) | zero if b is zero | b over B minus one | The real deal counts too.
+C: [2] With 6 observations split 3 and 3 the smallest possible two-sided p is | 0.01 | 0.05 | *0.1 | 0.001 | Two deals out of twenty.
+C: [2] The median absolute deviation is multiplied by 1.4826 so that it | has no units | *matches a standard deviation | is larger than the range of the data | is whole | A convention with a reason.
+X: [2] Expected rank sum for a group of $a$ out of $n$ in all? (in a,n) = a*(n+1)/2
+X: [2] Variance of a p-value $p$ estimated from $b$ random shuffles? (in b,p) = p*(1-p)/b
+Q: [4] A teacher gives a new method to 5 pupils and the old one to 5, chosen by lot. The new group scores higher. Explain how to test this without assuming any distribution, and what the test can and cannot say.
++ shuffle the labels over all 252 splits :: shuffle|permut|relabel|deal
++ count how often the gap is at least as large :: count|as large|extreme|share
++ the lot-drawing is what makes the labels exchangeable :: lot|random|exchangeab|assign
++ it cannot say the effect is large, only that chance is an unlikely explanation :: size|how large|only|not say
+A: Because the pupils were split by lot, under the null that the method does nothing every one of the 252 ways of calling five of them "new" was equally likely. So I shuffle the labels over all 252 splits, work out the gap of the means each time, and count the share that are at least as large as the one observed. That share is the p-value, and it needs no distribution at all: the lot-drawing itself makes the labels exchangeable. What the test cannot say is how large the effect is. With five against five even a huge effect cannot get the p-value below about 0.004, and a small p-value says only that chance is an unlikely explanation, not that the gain is worth having.
+Q: [3] Why does a single mistyped value ruin the mean and the standard deviation but not the median?
++ the mean is a sum, so every point pulls in proportion to its size :: sum|proportion|every point|pulls
++ the standard deviation squares the distance, so a far point dominates :: squar|far|dominat
++ the median depends only on the order, so a far point counts as one vote :: order|rank|one vote|position
+A: The mean adds all the values and divides, so a point that is a thousand units out moves it by a thousand divided by n: nothing limits its pull. The standard deviation squares each distance first, so one far point can contribute nearly the whole sum and make the spread meaningless. The median asks only which value sits in the middle of the order, so a wrong value counts as one vote however wrong it is: pushing it further out does not move the middle.
+
+
+== sa-6-2
+S: Ten patients join a trial, five die during it at known months, three move away, and two are alive and well when the money runs out. What is the average survival? Throw away the eight who did not die and you will publish a number that is far too small, because you kept exactly the people who died quickly. The patients who walked out are not missing data: each of them survived from the first day to the day the letters stopped, and that is evidence. There is a way to use every one of them, and it fits on the back of an envelope.
+<<<
+## What we know about the ones we lost
+!def Right censoring | For a patient we know either the time the event happened, or a time after which we know nothing, and that the event had not happened by then. The second kind is censored, and it still carries information: this person survived at least that long.
+!warn Dropping the censored people biases the answer downwards. Treating their last-seen time as the time of death biases it downwards too. There is no way round it with the ordinary mean.
+### Worked example 1: three wrong answers before the right one
+Deaths at 2, 5, 7, 11, 14 months; last seen alive at 3, 6, 9, 12, 15.
+Step 1. Mean of the deaths only: $\frac{39}5=7.8$ months. This is the average lifetime of those who died early, which answers nobody's question.
+Step 2. Call the censored times deaths: $\frac{84}{10}=8.4$. Better, still too small.
+Step 3. Pretend everybody lived to the end of the study: a number too large, and not a quantity at all. The way out is not to ask for a mean. Ask instead, month by month: of those still at risk, what share came through?
+### Worked example 2: the Kaplan-Meier curve by hand
+The same ten patients. Build the survival curve.
+Step 1. At month 2, ten are at risk and one dies: $S=\frac9{10}=0.9$. Nobody has left yet.
+Step 2. At month 5 the risk set is 8 (one died, one left at 3). One dies: $S=0.9\times\frac78=0.787$. At month 7 the risk set is 6: $S=0.7875\times\frac56=0.656$.
+Step 3. At month 11 the risk set is 4: $S=0.492$. At month 14 it is 2: $S=0.246$. Each person who left still counts in every risk set up to the day they left, and in none after it. The median survival is the first time the curve drops to one half or below: month 11.
+!thm Kaplan and Meier (1958) | $\hat S(t)=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right)$, with $d_i$ deaths out of $n_i$ at risk at the $i$-th event time.
+### Proof
+Surviving past $t$ means surviving the first event time, then the second given the first, and so on: $S(t)=P_1P_2\cdots P_k$ by the chain rule for conditional probability. At the $i$-th event time only the $n_i$ people still being watched can tell us anything about $P_i$, and the obvious estimate from them is $1-\frac{d_i}{n_i}$. Multiplying the estimates gives the formula, and a person censored between two event times simply leaves every later $n_i$. $\blacksquare$
+!fig {"t":"chart","x":[0,16],"y":[0,1.08],"lx":"months","ly":"share still alive","h":250,"xt":[[4,"4"],[8,"8"],[12,"12"],[16,"16"]],"yt":[[0.5,"0.5"],[1,"1"]],"c":[{"p":[[0,1],[2,1],[2,0.9],[5,0.9],[5,0.7875],[7,0.7875],[7,0.65625],[11,0.65625],[11,0.4921875],[14,0.4921875],[14,0.2461],[16,0.2461]],"col":"red"},{"f":"0.5","col":"dim","dash":1}],"pts":[{"x":3,"y":0.9,"col":"gold"},{"x":6,"y":0.7875,"col":"gold"},{"x":9,"y":0.65625,"col":"gold"},{"x":12,"y":0.4921875,"col":"gold"},{"x":15,"y":0.2461,"col":"gold"}]} | A step down at each death, and a gold mark where somebody was last seen alive. The curve crosses one half at eleven months.
+!fig {"t":"draw","h":215,"e":["line 60 40 110 40 ink","line 60 75 135 75 ink","line 60 110 185 110 ink","line 60 145 210 145 ink","line 60 180 235 180 ink","dash 60 25 60 195 dim","arrow 135 75 170 75 blue","arrow 210 145 245 145 blue","disc 110 40 8 red","disc 185 110 8 red","disc 235 180 8 red","text 330 45 red |died at month 2","text 340 80 blue |last seen at month 3","text 330 115 red |died at month 5","text 340 150 blue |last seen at month 6","text 330 185 red |died at month 7"]} | Five of the ten patients, drawn as lines from the day they joined. An arrow is not a death: it is a person who walked out of the study alive.
+### Worked example 3: how sure is the curve?
+Give a 95 per cent interval for survival at month 7.
+Step 1. Greenwood's formula: $\operatorname{Var}(\hat S)=\hat S^2\sum\frac{d_i}{n_i(n_i-d_i)}$. The sum is $\frac1{90}+\frac1{56}+\frac1{30}=0.0623$.
+Step 2. $\hat S=0.65625$, so the standard error is $0.65625\sqrt{0.0623}=0.164$.
+Step 3. The interval runs from $0.335$ to $0.977$: from a third to almost everybody. Ten patients buy you a shape, not a number. (The band is usually built on $\ln(-\ln S)$ so that it cannot escape past 1.)
+## Hazard: the risk of the next moment
+!def Hazard | $h(t)=\lim_{\delta\to0}\frac{P(\text{event in }[t,t+\delta)\mid\text{alive at }t)}\delta$. It is a rate, not a probability, and $S(t)=\exp\left(-\int_0^th(u)\,du\right)$.
+!key A constant hazard gives an exponential life, which has no memory: a machine with constant hazard is as good as new until the moment it fails. Most real things have a hazard that falls at first (early faults) and rises later (wear).
+### Worked example 4: a constant hazard
+A device has hazard 0.02 per month. Median life? Share surviving five years? And how is the rate estimated?
+Step 1. $S(t)=e^{-0.02t}$, so the median solves $e^{-0.02t}=\frac12$: $t=\frac{\ln2}{0.02}=34.7$ months.
+Step 2. Five years: $e^{-0.02\times60}=0.301$, about 30 per cent.
+Step 3. With censoring the estimate is simply $\hat h=\frac{\text{events}}{\text{total time watched}}$: 12 failures in 800 device-months gives $0.015$ per month. Every device contributes the time it was actually watched, whether or not it failed. That is why person-time, not person-count, is the denominator in epidemiology.
+### Worked example 5: comparing two curves
+Five patients on A (deaths at 3, 5, 10; last seen at 8 and 12) and five on B (deaths at 2, 4, 6, 9; last seen at 7). Is A better?
+Step 1. At each death work out how many deaths group A would expect if the groups were alike: $\frac{n_A}{n_A+n_B}$. Over the seven death times these add to $E_A=3.79$, while A actually had 3.
+Step 2. The variance adds up as $\sum\frac{n_An_B}{n^2}=1.71$, so the log-rank statistic is $\frac{(3-3.794)^2}{1.714}=0.367$.
+Step 3. Against a chi-squared with one degree of freedom that is nothing: $p\approx0.54$. The crude hazard ratio $\frac{O_A/E_A}{O_B/E_B}=0.634$ looks like a strong benefit, and the study is far too small to believe it. Ten patients, seven deaths, no conclusion.
+### Worked example 6: holding other things fixed
+A Cox model gives the coefficient $-0.45$ for the new drug, with age also in the model. Read it.
+Step 1. The hazard ratio is $e^{-0.45}=0.638$: at any moment, among patients of the same age, those on the drug are dying at about 64 per cent of the rate.
+Step 2. Nothing was assumed about the shape of the risk over time. Cox's trick (1972) is to ask only, at each death, which of those at risk it was, and that question never needs the baseline hazard.
+Step 3. What it does assume is that the ratio stays the same at every time. If a treatment helps only in the first year, the two curves cross, the single number is meaningless, and you must say so rather than quote it.
+!warn Never compare survival between groups by the share dead at the end of the study. Groups watched for different lengths of time will differ for that reason alone.
+## The answers nobody gave
+!def Three kinds of missing | **MCAR**: missing for reasons unrelated to anything. **MAR**: missing for reasons you measured. **MNAR**: missing because of the very value that is missing.
+### Worked example 7: the quiet rich
+In a town 60 per cent earn 3 units and 40 per cent earn 9. Half of the high earners refuse to answer.
+Step 1. The truth: $0.6\times3+0.4\times9=5.4$.
+Step 2. Who answers: 60 per cent of the town at 3 and 20 per cent at 9. Their mean is $\frac{0.6\times3+0.2\times9}{0.8}=4.5$, out by $0.9$, nearly a sixth, and no amount of extra sampling cures it.
+Step 3. Weight each answer by one over its chance of being given: the high earners count double. $\frac{0.6\times3+0.2\times2\times9}{0.6+0.4}=5.4$, right again. The catch is that you must know, or model, the chance of answering. Here censoring and missing data are the same creature: a value that exists and did not reach you.
+!note Filling every gap with the column mean is the one method that is always wrong: it invents data that are exactly average, so the spread shrinks and every test becomes too confident. Multiple imputation (Donald Rubin, 1987) fills the gaps several times with noise, analyses each copy, and adds the disagreement between copies back into the error.
+### Going deeper: a curve written in longhand
+Edward Kaplan was at Bell Labs thinking about how long vacuum tubes last; Paul Meier was at Johns Hopkins thinking about how long patients live. Around 1952 both sent papers with the same idea to the Journal of the American Statistical Association. The editor, John Tukey, told them to sort it out and publish together. It took them four years of letters to agree on one paper. "Nonparametric estimation from incomplete observations" appeared in 1958, with the estimator that now carries both names. Meier later said that part of the delay was simple reluctance, because neither thought the piece was very important. It has since become one of the most cited papers in the whole of science, with well over fifty thousand citations, and the curve is drawn in almost every cancer trial published anywhere. Meier spent much of the rest of his career arguing, often against senior doctors, that treatments must be allocated by lot, and he lived to see randomised trials become ordinary. The idea in the paper is not deep. It is that a person who walks out of your study has still told you something true, and that throwing their evidence away is both wasteful and dishonest.
+!exam Draw the curve before you test anything, with the number still at risk written under the axis. If those numbers fall to single figures, the right-hand end of the curve is decoration.
+>>>
+F: \hat S(t)=\prod_{t_i\le t}\left(1-\frac{d_i}{n_i}\right) :: the Kaplan-Meier estimate
+F: S(t)=\exp\left(-\int_0^th(u)\,du\right) :: from hazard to survival
+F: \hat h=\frac{\text{events}}{\text{time watched}} :: a rate per person-month
+F: \chi^2=\frac{(O-E)^2}{V} :: the log-rank test
+W: Leaving out the censored patients. They are the ones who did well.
+W: Reading the far right of a Kaplan-Meier curve, where two people are left.
+W: Quoting one hazard ratio when the two curves cross.
+N: [2] 20 at risk, 2 die. The survival factor at that time? = 0.9 ~ 0.0036
+N: [2] Factors 0.95, 0.90 and 0.80 so far. The survival estimate? = 0.684 ~ 0.0027
+N: [2] Hazard 0.03 per month. The median life in months? Give your answer to 3 significant figures. = 23.1049 ~ 0.06
+N: [2] The same device: the share still working after 2 years? Give your answer to 3 significant figures. = 0.486752 ~ 0.0006
+N: [2] 15 events in 1200 patient-months. The rate per month? = 0.0125 ~ 5e-05
+N: [2] A Cox coefficient of 0.8. The hazard ratio? Give your answer to 3 significant figures. = 2.22554 ~ 0.006
+N: [2] A hazard ratio of 0.5 holds for 3 years. By what factor is survival to 3 years changed if the control survival is 0.4? Give your answer to 3 significant figures. = 0.632456 ~ 0.0006
+N: [2] Log-rank: $O=9$, $E=14.5$, $V=5.6$. The chi-squared value? Give your answer to 3 significant figures. = 5.40179 ~ 0.006
+N: [2] Greenwood sum 0.04 with $\hat S=0.7$. The standard error? = 0.14 ~ 0.00056
+C: [1] A censored patient is one who | died early | *was last seen alive | refused to answer the letters | had no event ever | We know they lasted at least that long.
+C: [2] In the Kaplan-Meier product a censored patient leaves | every risk set | *the later risk sets | the first risk set only | none of them at all | They counted while watched.
+C: [2] The hazard is | a probability | *a rate | always below 1 | the same as survival | It can be larger than 1.
+C: [2] A constant hazard gives a life that is | always short | *memoryless | normal | certain | As good as new until it fails.
+C: [2] The log-rank test compares | the mean survival times | *observed against expected | the last values of each curve | the medians | Time by time.
+C: [2] Cox regression need not model | the covariates | *the baseline risk | the censoring times | the coefficients | Only who it was, among those at risk.
+C: [2] Filling missing values with the column mean | is unbiased | *shrinks the spread | adds the right amount of noise | is the only honest way | Invented average people.
+X: [2] Survival to time $t$ with constant hazard $h$? (in h,t) = exp(-h*t)
+X: [2] Median survival with constant hazard $h$? (in h) = ln(2)/h
+Q: [4] A trial reports: "Average survival on the new drug was 11 months, against 9 on the old." Both arms had many patients still alive at the end. What is wrong, and what should be reported?
++ averages over only the dead, or treat last-seen as death, so both are too small :: too small|only the dead|underest|biased
++ the bias depends on how long each arm was watched :: watched|followed|follow-up|length
++ report Kaplan-Meier curves for both arms :: Kaplan|curve|survival curve
++ compare with the log-rank test, and give a median or a fixed-time survival :: log-rank|median|at 2 years|fixed time
+A: If many patients are still alive, an average survival time cannot be worked out at all: either it uses only the ones who died, which keeps exactly the fast failures, or it counts last-seen dates as deaths, which is also too small. Worse, the size of that bias depends on how long each arm happened to be followed, so the two numbers are not even comparable. The report should show the Kaplan-Meier curve for each arm, with the numbers still at risk underneath, compare them with the log-rank test, and quote either the median survival or the survival at a fixed time such as two years.
+Q: [3] Explain why a person who leaves a study still carries information, and the one condition under which using them is fair.
++ they survived from joining to the day they left :: survived|lasted|until they left|at least
++ so they belong in every risk set up to that day :: risk set|denominator|until|count
++ fair only if leaving is unrelated to their risk, that is non-informative censoring :: unrelated|non-informative|independent|not because
+A: Somebody last seen alive at month six has told us that they survived months one to six, and that is exactly what the estimate uses: they count in the denominator of every risk set up to month six and in none after it. The condition is that leaving must be unrelated to how ill they are, which is called non-informative censoring. If patients drop out because they feel the end coming, the remaining group is healthier than the true population and the curve is too optimistic, and no formula will warn you.

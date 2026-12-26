@@ -25,8 +25,8 @@ try{
  assert.equal(await page.locator('[data-gisp-count]').count(),1);
  const markDone=page.getByRole('button',{name:'Mark as done',exact:true});
  const undo=page.getByRole('button',{name:'Done ✓ (undo)',exact:true});
- // A lesson opens one part at a time; Mark as done is at the end of the last part.
- await page.locator('[data-part]').last().evaluate(a=>{location.hash=a.hash});
+ // The whole lesson is on one page, with Mark as done at its end.
+ assert.equal(await page.locator('.lpart[hidden]').count(),0);
  await markDone.click();
  await page.waitForFunction(()=>window.FreshPoints.balance()===10);
  await undo.click();

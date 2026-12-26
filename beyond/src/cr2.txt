@@ -1,0 +1,336 @@
+# Fresh Beyond, Codes and Security, part two.
+
+== cr-4-1
+S: How can you vote so that everybody can check the count, and nobody can find out how you voted? How can strangers who do not trust each other keep one common book of accounts? How do you get a signature under a letter that the signer must not read? Each sounds impossible. Each has been done.
+<<<
+## One fingerprint for everything
+!def Hash tree | Hash each piece. Then hash the hashes in pairs, and so on, until one is left: the **root**. (Ralph Merkle, 1979.)
+### Worked example 1: prove that page 5 is in it
+A book has 8 pages with the hashes $h_1\dots h_8$. You know only the root. How many hashes must somebody show you to prove that page 5 belongs to it?
+Step 1. You calculate $h_5$ yourself. They give you $h_6$: now you have $h_{56}$.
+Step 2. They give $h_{78}$: you have $h_{5678}$. They give $h_{1234}$: you have the root. Compare.
+Step 3. 3 hashes $=\log_28$. For a thousand million pages 30. Your phone checks in this way whether an update is genuine, and *git* whether a history of code has been changed.
+!fig {"t":"tree","v":["root","1–4","5–8","1–2","3–4","5–6","7–8","1","2","3","4","5","6","7","8"],"hot":[1,6,12]} | To prove page 5 one needs only the three filled ones.
+## A book without a keeper
+!def Blockchain | A list of blocks. Each contains payments and the hash of the block before. Whoever changes an old one changes all fingerprints after it.
+!key But who may write the next page? In Bitcoin: whoever first finds a number that makes the hash of the block begin with enough zeros. That is **proof of work**: hard to find, checked in a moment.
+### Worked example 2: how often must one try?
+The hash must begin with 76 zero bits. How many tries on average? The whole net does $5\cdot10^{20}$ a second. How long?
+Step 1. Each try hits with $2^{-76}$: on average $2^{76}=7.6\cdot10^{22}$.
+Step 2. $\frac{7.6\cdot10^{22}}{5\cdot10^{20}}=151$ s: about two and a half minutes. For ten minutes one needs 78 bits.
+Step 3. Every two weeks the net measures its speed and sets the target anew. If more people try, it gets harder, not faster.
+### Worked example 3: can a thief catch up?
+A cheat with the share $q$ of the computing power wants to replace a payment that is already 6 blocks deep. The chance to ever make up $z$ blocks is $\left(\frac q{1-q}\right)^z$. Find it for $q=10\%$ and 45%.
+Step 1. $\left(\frac{0.1}{0.9}\right)^6=1.9\cdot10^{-6}$.
+Step 2. $\left(\frac{0.45}{0.55}\right)^6=0.300$: nearly a third.
+Step 3. Above a half he always wins in the end. So the book is only as honest as the majority of the **power**. (It is the "gambler's ruin": a walk with a step back more likely than one forward.)
+### Worked example 4: what does it cost?
+The net takes about 15 GW and does 5 payments a second. How many kWh for one? Compare a card payment: about 0.002 kWh.
+Step 1. $\frac{15\cdot10^9}5=3\cdot10^9$ J.
+Step 2. $\frac{3\cdot10^9}{3.6\cdot10^6}=833$ kWh: what a flat uses in three months.
+Step 3. So trust in strangers has a price. In 2022 Ethereum changed to **proof of stake**: whoever puts money down as a pledge may write, and loses it if he cheats. Its use of power fell by more than 99.9%. If you do have someone you all trust, you need none of this: a common data bank is cheaper.
+## Signing with closed eyes
+!def Blind signature | (David Chaum, 1982.) You put your letter with carbon paper into an envelope. The bank signs outside. Then you take the letter out: it carries the signature, and the bank has never read it.
+!thm With RSA | Send $m\,r^e$ with a random $r$. The bank returns $(m\,r^e)^d=m^d\,r$. Divide by $r$: $m^d$ is a proper signature under $m$.
+### Proof
+$r^{ed}=r$ modulo $n$, as in RSA. For a random $r$ the number $m\,r^e$ is a random number too, so the bank learns nothing about $m$. $\blacksquare$
+### Worked example 5: with small numbers
+$n=33$, $e=3$, $d=7$. You want 5 signed and take $r=2$. Do it.
+Step 1. $5\cdot2^3=40\equiv7$. Send 7.
+Step 2. The bank: $7^7=823\,543\equiv28$ (mod 33).
+Step 3. Divide by 2: $\frac{28}2=14$. Test: $14^3=2744\equiv5$. Right. The bank saw 7 and never 5.
+## A vote that can be checked
+### Worked example 6: add without opening
+There are codes in which one can **calculate**: multiplying two secret numbers $g^a$ and $g^b$ gives $g^{a+b}$. How does one hold a vote with them?
+Step 1. Each voter hides 0 (no) or 1 (yes) in a code of this kind, mixed with chance, and hangs it up in public with a proof that it is one of the two.
+Step 2. Everybody can multiply all of them: the code of the **sum**.
+Step 3. Only this one number is opened, by several people who each hold a part of the key. Each voter sees that his paper hangs there. Nobody sees what is in it. The remaining trouble is not mathematics: is my computer honest, and does somebody stand behind me while I vote? So paper is still hard to beat.
+### Going deeper: the one who never came back
+On 31 October 2008 someone called Satoshi Nakamoto sent a paper of nine pages to a mailing list. On 3 January 2009 the first block was made. Hidden in it is a headline from *The Times* of that day, about a second rescue of the banks. For two years Satoshi wrote programs and polite answers, always at certain hours. Then: "I've moved on to other things." To this day nobody knows who it was, one or several. About a million coins from the first year lie untouched. Hardly a part of the idea was new: hash chains with dates are from Haber and Stornetta, who since 1995 had printed a fingerprint each week among the small ads of the *New York Times*. New was how it was put together so that nobody needs to trust anybody. Whether the world needs it is another question. A tool can be brilliant and mostly used for gambling.
+!exam A hash tree with $N$ leaves needs $\log_2N$ hashes as a proof (rounded up). Say which ones: on each floor the **neighbour**.
+>>>
+F: \text{proof length}=\lceil\log_2N\rceil :: hashes needed in a tree
+F: \left(\frac q{1-q}\right)^z :: chance to catch up z blocks with the share q < ½
+F: (m\,r^e)^d\,r^{-1}\equiv m^d :: blind signature
+W: "Bitcoin is anonymous." Each payment is public for ever. Only the name is missing, and it is often found.
+W: "Blockchain makes data true." It only keeps what was written. A lie stays a lie.
+W: Dividing by $r$ as with ordinary numbers. It means multiplying by its inverse modulo $n$.
+N: [2] A tree with 1024 leaves. How many hashes does a proof need? = 10 ~ 0.04
+N: [2] How many hashes does the whole tree with 16 leaves have, with leaves and root? = 31 ~ 0.12
+N: [2] A hash must begin with 20 zero bits. How many tries on average? Give your answer to 3 significant figures. = 1048580.0 ~ 6000.0
+N: [2] $q=25\%$, $z=3$. Find the chance to catch up. Give your answer to 3 significant figures. = 0.037037 ~ 6e-05
+N: [2] One more zero bit is asked for. By which factor does the time grow? = 2 ~ 0.008
+N: [2] How many bits must be added if the computing power becomes 64 times as large? = 6 ~ 0.024
+N: [2] $n=33$, $e=3$: blind $m=4$ with $r=2$. What do you send? = 32 ~ 0.13
+N: [2] A payment takes 600 kWh at 0.10 per kWh. What does it cost? = 60 ~ 0.24
+N: [2] Votes as $g^0$ or $g^1$ with $g=2$: the product is 1024. How many said yes? = 10 ~ 0.04
+C: [1] A Merkle root changes, if | the first page changes | the last page changes | *any page changes | the title changes only | Every leaf goes into it.
+C: [2] Proof of work is | hard to find and hard to check | *hard to find and easy to check | easy to find | secret | Like a puzzle.
+C: [2] More miners join. After two weeks | blocks come faster for ever | *the target is harder, blocks come as before | fewer coins exist | nothing changes | It is set anew.
+C: [2] In a blind signature the bank | reads the letter | *signs without seeing what | gives away its key | needs no key | Carbon paper in an envelope.
+C: [2] A group whose members trust one office should use | a blockchain | *an ordinary data bank | proof of work | no computer | Cheaper and quicker.
+C: [2] An old payment can hardly be changed, since | it is encrypted | *all blocks after it would have to be made again | it is far away | it is deleted | And faster than all others go on.
+C: [2] In an electronic vote each hidden vote needs a proof that it is 0 or 1. Else | it is too long | *somebody could hide 1000 in one vote | it is late | it is seen | The sum would be false and nobody would know.
+X: [2] A cheat has the share $q<\frac12$. What is the chance to catch up $z$ blocks? (in q,z) = (q/(1-q))^z
+X: [2] $b$ zero bits, $s$ tries per second. How many seconds on average? (in b,s) = 2^b/s
+Q: [4] Explain how one can prove with a few numbers that a certain document is in a collection of a million.
++ hashes in pairs up to a root :: hash|pair|root|tree
++ root is known and trusted :: root|known|public
++ show the neighbour on each floor, about 20 :: 20|neighbour|floor|log
++ calculate up and compare; a false one would not fit :: compare|calculate|fit|same
+A: All documents are hashed, the hashes are hashed in pairs, and so on up to a single root, which is public. For your document one shows the neighbour's hash on each of the 20 floors. You hash your document and go up with these until the top, and compare with the root. If they agree the document was in it, since nobody can find another path that leads to the same root.
+Q: [3] Why does a blind signature protect my privacy although the bank signs?
++ it sees only $m\,r^e$ :: r|mixed|hidden|random
++ a random number for it :: random|nothing|any
++ later it knows its signature but not whose it is :: whose|link|connect|recognise
+A: The bank gets my number only multiplied by a random one, so it sees just a random number. I take the random part away again. Later, when the coin comes back, the bank can check that the signature is its own, but it cannot link it with the envelope it once signed, so it does not know that it was mine.
+
+
+== cr-4-2
+S: Somewhere people are storing the internet of today, although they cannot read it. They are waiting. When a large quantum computer comes, RSA and its relatives fall in an afternoon, and with them each letter that was sealed with them in the past. So the locks have to be changed **before** the burglar has his tool. Since 2024 the new ones are standard. They are built from something astonishing: small mistakes.
+<<<
+## What falls and what stays
+!key Shor's algorithm (1994) finds periods, and with them factors and discrete logarithms: **RSA, Diffie–Hellman and elliptic curves fall**. Grover's algorithm (1996) searches $N$ things in about $\sqrt N$ steps: keys of ciphers like AES lose **half** of their bits.
+### Worked example 1: is AES still safe?
+How many steps does Grover need against 128 and 256 bits?
+Step 1. $\sqrt{2^{128}}=2^{64}=1.8\cdot10^{19}$. At a million steps a second (optimistic for a quantum computer): $5.84\times10^{5}$ years.
+Step 2. $2^{128}$ for 256 bits: hopeless.
+Step 3. So double the key, and all is well. Ciphers and hashes stay. What needs something new is only the agreement in public.
+### Worked example 2: is there a hurry?
+Mosca's rule: if (years the secret must last) + (years to change over) > (years until the machine comes), you are already too late. Medical files: 30 years. Changing over: 10. The machine in perhaps 15 to 30 years.
+Step 1. $30+10=40>30$.
+Step 2. So for these it is late even on the hopeful guess.
+Step 3. For the password that you change next year it does not matter. "Store now, read later" hits what must stay secret for long.
+## Hard, because it is noisy
+!def Lattice | All whole-number combinations of some vectors: $a\mathbf b_1+b\mathbf b_2+\dots$ In two dimensions a slanted grid. Finding the point nearest to a given place is easy in 2 dimensions, and as far as we know hopeless in 500, even for quantum computers.
+### Worked example 3: good and bad glasses
+The same lattice has many pairs of vectors. $(3,0),(0,2)$ and $(3,2),(6,2)$: do both give the same points? Which one helps to find the nearest point to $(7.1,3.8)$?
+Step 1. $(6,2)-(3,2)=(3,0)$, then $(3,2)-(3,0)=(0,2)$. Yes, the same.
+Step 2. With the good pair round each part by itself: $\frac{7.1}3\approx2$, $\frac{3.8}2\approx2$: $(6,4)$.
+Step 3. With long slanted ones rounding leads astray. So: the good pair is the **private** key, the bad pair the public one.
+!fig {"t":"draw","h":230,"e":["disc 60 190 4 ink","disc 120 190 4 ink","disc 180 190 4 ink","disc 240 190 4 ink","disc 300 190 4 ink","disc 60 150 4 ink","disc 120 150 4 ink","disc 180 150 4 ink","disc 240 150 4 ink","disc 300 150 4 ink","disc 60 110 4 ink","disc 120 110 4 ink","disc 180 110 4 ink","disc 240 110 4 ink","disc 300 110 4 ink","disc 60 70 4 ink","disc 120 70 4 ink","disc 180 70 4 ink","disc 240 70 4 ink","disc 300 70 4 ink","arrow 60 190 118 190 t","arrow 60 190 60 152 t","arrow 60 190 119 151 red","arrow 60 190 178 151 red","disc 202 114 5 gold","text 222 100 gold |?","text 390 190 t |good pair","text 390 150 red |bad pair","text 390 90 gold |which is nearest?"]} | One lattice, two pairs of arrows. With short upright ones it is easy to find the nearest point.
+!def Learning with errors | (Oded Regev, 2005.) Given many equations $\mathbf a_i\cdot\mathbf s\approx b_i$ modulo $q$, each with a small mistake $e_i$. Find $\mathbf s$.
+### Worked example 4: the mistake is the lock
+Two unknowns modulo 17: $3s_1+5s_2\approx8$, $2s_1+7s_2\approx1$. Without mistakes, how would you solve it? What do mistakes of $\pm1$ change?
+Step 1. Without: multiply and subtract, as at school: $11s_2\equiv3-16=-13\equiv4$. The inverse of 11 is 14: $s_2=56\equiv5$. $s_1$: $3s_1\equiv8-25=-17\equiv0$: $s_1=0$.
+Step 2. With mistakes each right side has 3 possible values: 9 cases, 9 other solutions.
+Step 3. With 500 unknowns: $3^{500}$ cases, and each step of the elimination makes the mistakes larger, until they cover everything. Nothing but small noise turns an easy school problem into one of the hardest that we know.
+### Worked example 5: hide one bit
+Secret $s=4$, $q=31$. Public: pairs $(a,b=as+e)$: $(5,21)$, $(9,35\equiv4)$, $(12,18)$. Anna wants to send Ben the bit 1. She adds the first and third pair and puts $\lfloor\frac{31}2\rfloor=15$ on $b$. What does Ben read?
+Step 1. $a=17$, $b=21+18+15=54\equiv23$.
+Step 2. Ben: $b-as=23-68=-45\equiv17$ (mod 31).
+Step 3. Is that near 0 or near 15? Near 15: the bit is 1. For the bit 0 he would have got $2$: near 0. The small mistakes ($+1$ and $+1$) do not disturb him, as long as they stay below $\frac q4$. Who does not know $s$ sees only chance.
+!key This idea, with polynomials of degree 256 in place of numbers, is **ML-KEM**, a standard since August 2024. Its public keys have about 1.2 kB, against 32 bytes for an elliptic curve. Many browsers already use both together: if one falls, the other holds.
+## Keys made of light
+!def BB84 | (Bennett and Brassard, 1984.) Anna sends single photons, each 0 or 1 in one of two bases (upright or slanted), chosen by chance. Ben measures in a basis by chance. Then they compare the **bases** in public and keep only the bits where these were equal.
+### Worked example 6: the spy who must leave traces
+Eve measures each photon and sends one on. How often does she spoil a bit that Anna and Ben keep? They compare 40 bits. How likely is it that they see nothing?
+Step 1. Eve takes the wrong basis with $\frac12$. Then her photon is wrong for Ben with $\frac12$: in all $\frac14$.
+Step 2. $\left(\frac34\right)^{40}=1.01\cdot10^{-5}$.
+Step 3. So they see her. It does not rest on a hard problem, but on physics: one cannot copy an unknown photon. In 2017 a Chinese satellite made keys between Beijing and Vienna in this way. The weak places are the devices, and that you need another way to be sure that it is really Ben. Most experts think that new mathematics is the better way for nearly everything.
+### Going deeper: ten years of breaking
+In 2016 the American office of standards called on the world: hand in locks that hold against quantum computers. 82 came, from 25 countries. Then everybody was allowed to break everybody's. Many fell within weeks. One, *Rainbow*, survived until the last round. In February 2022 Ward Beullens, a young Belgian, broke it "in a weekend on a laptop". SIKE had been studied for eleven years and had wonderfully small keys. In July 2022 Wouter Castryck and Thomas Decru broke it in an hour on a single old processor, with a theorem from 1997 that nobody had thought of. This was not a failure of the contest. It was its purpose. A lock is not trusted because its maker is clever, but because clever people have tried for years to open it in broad daylight.
+!exam To decrypt: work out $b-as$ modulo $q$ and ask whether it is closer to 0 or to $\frac q2$. Remember that $q-1$ is close to 0 too.
+>>>
+F: 2^{k}\to2^{k/2} :: Grover halves the bits of a key
+F: b=\mathbf a\cdot\mathbf s+e\pmod q :: learning with errors
+F: \left(\frac34\right)^n :: chance that a spy on n compared photons stays unseen
+W: "A quantum computer tries all keys at once and knows the answer." It speeds up only certain problems.
+W: "Quantum computers break all encryption." AES with 256 bits and hashes stay.
+W: Making the mistake $e$ too large. Then the owner cannot read it either.
+N: [2] A cipher has 192 bits. How many bits of safety are left against Grover? = 96 ~ 0.38
+N: [2] A secret must last 12 years, changing takes 6, the machine comes in 15. By how many years is it too late? = 3 ~ 0.012
+N: [2] $q=31$, $s=4$, $a=10$, $e=1$. Find $b$. = 10 ~ 0.04
+N: [2] $q=31$, $s=4$. Ben gets $(a,b)=(8,17)$. What is $b-as$ modulo 31? = 16 ~ 0.064
+N: [2] So which bit was sent? = 1 ~ 0.004
+N: [2] $q=101$. How large may the whole mistake be at most (whole number below $\frac q4$)? = 25 ~ 0.1
+N: [2] Eve measures all, 12 bits are compared. What is the chance that nothing is seen, in %? Give your answer to 3 significant figures. = 3.16764 ~ 0.006
+N: [2] Anna sends 5000 photons, all arrive. How many bits are kept on average? = 2500 ~ 10.0
+N: [2] Three bases in place of two (chosen by chance by all three). What share of the kept bits does Eve spoil, in %? Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+C: [1] What falls to Shor's algorithm? | AES | SHA-256 | *RSA | one-time pad | It rests on factoring.
+C: [2] Why change now, if no such machine exists? | fashion | *what is recorded today can be read later | new ones are quicker | RSA has expired | Store now, read later.
+C: [2] Without the small mistakes, learning with errors is | harder | *easy by elimination | impossible | the same | School algebra.
+C: [2] Many use an old and a new method together, because | it is quicker | *it holds as long as one of them does | keys are smaller | it is law | Belt and braces.
+C: [2] A spy on BB84 is noticed, since | she is slow | *measuring changes the photons | photons are counted | she must phone | In the wrong basis she spoils half.
+C: [2] SIKE's fall showed that | contests are useless | *a lock must be attacked in public for years before one trusts it | small keys are bad | mathematics is wrong | It fell before it was in use.
+C: [2] The private key of a lattice is | a point | *a pair of short, nearly upright vectors | a prime | a long slanted pair | Good glasses.
+X: [2] Eve is on a share $f$ of the photons. What share of the kept bits is wrong? (in f) = f/4
+X: [2] $n$ bits are compared, Eve measured all. What is the chance to notice her? (in n) = 1-(3/4)^n
+Q: [4] Explain to a friend why mistakes that are put in on purpose make a cipher safe, and how the right person can still read it.
++ equations without mistakes are easy to solve :: easy|elimination|solve
++ small mistakes grow when one combines equations :: grow|larger|combine|add
++ the owner knows $s$ and takes $as$ away :: knows|secret|subtract|take
++ a small rest: near 0 or near half of $q$ tells the bit :: near|half|close|small
+A: If all equations were exact one could find the secret by school algebra. With a small mistake in each, every step of this algebra adds mistakes up until the result is pure chance, and trying all cases takes for ever. The owner knows the secret, so he can take $as$ away in one step. What is left is only the small mistake, plus either nothing or half of $q$. He sees at once which of the two it is.
+Q: [3] Why do Anna and Ben throw away about half of their photons in BB84?
++ bases chosen by chance :: basis|bases|chance|random
++ equal only half the time :: half|equal|same
++ in different bases Ben's result is chance :: chance|random|useless|meaning
+A: Both choose their basis by chance, so it is the same only half of the time. If Ben measures in the other basis his result is pure chance and says nothing about Anna's bit. So they tell each other the bases, but not the bits, and keep only those where the bases agree.
+
+== cr-5-1
+S: Two things are wanted of an election, and they fight each other. Everyone must be able to check that the count is right. And nobody, not even the person counting, may learn how you voted, for otherwise your vote can be bought or your arm twisted. With paper the two are held apart by a curtain and a glass box. With numbers it can be done better, and worse.
+<<<
+## The hard part
+!def Receipt freeness | A voter must not be **able** to prove to anybody afterwards how they voted, even if they want to.
+### Worked example 1: why that, of all things?
+Why is a receipt bad, though it would prove that the vote was counted?
+Step 1. With a receipt somebody can pay for it, or a boss can demand it.
+Step 2. So the system must let every voter lie convincingly: for every vote there must be a story with a receipt for any other vote.
+Step 3. That is why paper is good: in the booth no one can look, and what you take out proves nothing. Any plan with an app on your own telephone fails here, because somebody can stand beside you.
+### Worked example 2: adding without opening
+!thm Homomorphic adding | With ElGamal: the encryption of $m$ is $(g^r,\,h^r g^m)$. Multiply two of them, and the $m$ add up.
+$g=2$, $p=29$, secret key $x=5$, $h=2^5=32\bmod29=3$. Encrypt 1 with $r=4$, and 0 with $r=3$. Add.
+Step 1. $(2^4,3^4\cdot2^1)=(16,162\bmod29)=(16,17)$; $(2^3,3^3\cdot2^0)=(8,27)$.
+Step 2. Multiply by parts: $(16\cdot8,17\cdot27)=(128,459)\bmod29=(12,24)$.
+Step 3. Decrypt: $c_2/c_1^x$: $14\cdot11^{-5}$. $11^5\bmod29$: $11^2=5$, $11^4=25$, $11^5=275\bmod29=14$. Inverse of 14 is 27 ($14\cdot27=378=13\cdot29+1$): $14\cdot27=1$… the result is $2^1$, that is $m=1$: one yes. Nobody has seen a single vote.
+### Worked example 3: who holds the key?
+The key is split so that any 3 of 5 trustees can open it, but 2 cannot (Shamir).
+Step 1. A polynomial of degree 2, $f(0)=$ the secret; each gets $f(1),\dots,f(5)$.
+Step 2. Three points fix a parabola, two fix nothing: for any guess at the secret there is a parabola through the two.
+Step 3. So the court, the parties and the electoral office together open the box, and no one alone. If three of five are lost, it is gone for ever: in 2015 an election in Estonia nearly ended that way when a laptop broke.
+!fig {"t":"chart","x":[-0.6,5.4],"y":[0,30],"lx":"trustee","ly":"share","h":235,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"c":[{"f":"7+2*x+1.5*x^2","col":"blue","from":-0.4,"to":5.2},{"f":"7-5*x+3.1*x^2","col":"red","dash":1,"from":-0.4,"to":5.2},{"f":"22-13.5*x+4.7*x^2","col":"green","dash":1,"from":-0.4,"to":5.2}],"pts":[{"x":1,"y":10.5,"col":"ink"},{"x":2,"y":17,"col":"ink"},{"x":0,"y":7,"col":"blue","lab":"the secret","dx":22,"dy":18},{"x":0,"y":22,"col":"green","lab":"or this","dx":26,"dy":-6}]} | Two shares (the black dots) fit infinitely many parabolas, so they say nothing. A third fixes one.
+## Checking in the open
+### Worked example 4: a bulletin board
+All encrypted votes are published with the voter's number. What does that give, and what does it not?
+Step 1. Everyone sees that their own vote is there (**cast as intended** still has to be shown separately), and anyone can multiply them all and compare with the published total.
+Step 2. What it does not give: whether the one who encrypted did so faithfully. For that a **zero-knowledge proof** is needed: a proof that the ciphertext holds 0 or 1 and nothing else, which says nothing more.
+Step 3. And: a published list of who voted is itself a danger in some countries.
+### Worked example 5: a mixnet
+Five servers shuffle the votes in turn, each re-encrypting them. How many must be honest?
+Step 1. One. Whoever does not know **its** shuffle cannot follow a vote through.
+Step 2. Each must prove that the bag holds the same votes, only shuffled: a proof of a shuffle, perhaps 100 kB for 10 000 votes.
+Step 3. In 2019 an international team of researchers found in Swiss Post's online voting system a mistake exactly here: the proof could be forged, and one could have changed votes without being noticed. The system was taken out of service. It had been examined for years.
+### Worked example 6: counting a sample
+3 million votes, the winner 2% ahead. One counts paper ballots at random until sure. How many?
+Step 1. Roughly $\frac{2\ln(1/\alpha)}{m^2}$ with margin $m=0.02$ and $\alpha=5\%$: $\frac{2\cdot3}{0.0004}=15000$.
+Step 2. 15 000 of 3 million: 0.5%. With a margin of 10%: 600.
+Step 3. That is the **risk-limiting audit**: one does not count everything, one counts until the chance that the wrong winner stands is below 5%. It needs paper that was really in the voter's hand. Without paper it cannot be done at all.
+### Worked example 7: what can go wrong anyway
+An election with 1000 machines; each has a 0.3% chance of a bug that changes something.
+Step 1. $1-0.997^{1000}=95.0$%: nearly certain that at least one is wrong.
+Step 2. For that reason: every machine prints paper which the voter **reads** and puts in the box; the computer only counts quickly, the paper decides. In 2006 in Florida, 18 000 votes went missing in one district without paper, and to this day nobody knows what happened.
+Step 3. The hardest part is not the mathematics. It is that a person who has never heard of ElGamal must be able to believe the result. A proof that only twelve people in the world can check is politically worth little.
+### Going deeper: a letter to the newspaper
+David Chaum wrote in 1981, 26 years old, a paper of six pages on untraceable mail, and in it, almost in passing, the mixnet: letters in envelopes within envelopes, each station takes one off and shuffles. Everything that is there today of anonymity on the net, Tor included, goes back to those pages. He then thought about money without a bank, and about elections. In 2004 he had an idea called Punchscan: the ballot paper is in two layers with holes in it; you see the answer only when they lie one on the other; you tear them apart, keep one half, destroy the other. The half you keep looks like gibberish, so it proves nothing; but it can be checked against what is published. Students in Ottawa elected their union with it in 2007, the first binding election of its kind in the world. It was then developed into Scantegrity, and in 2009 and 2011 the city of Takoma Park in Maryland, 17 000 inhabitants, used it for real elections: the first public election anywhere that any voter could check without trusting anyone. The world did not change. It is slow, it looks odd, officials are afraid of it. The mathematics was ready twenty years before the politics.
+!exam Three questions for any voting system: cast as intended, counted as cast, and can the voter prove it to anyone else? The third must be answered no.
+>>>
+F: E(m_1)\cdot E(m_2)=E(m_1+m_2) :: adding while encrypted
+F: k\ \text{of}\ n\ \text{shares}=\text{a polynomial of degree}\ k-1 :: splitting a key
+F: n\approx\frac{2\ln(1/\alpha)}{m^2} :: how many ballots to check
+W: "Secret and checkable" is impossible. It is not, only hard.
+W: Taking voting on your own telephone to be as good as a booth. Nobody can watch the booth.
+W: Believing a system because its mathematics is correct. The mistakes are in between.
+N: [2] $3^4\bmod29$? = 23 ~ 0.092
+N: [2] $2^7\bmod29$? = 12 ~ 0.048
+N: [2] Shares for 4 of 7: degree of the polynomial? = 3 ~ 0.012
+N: [2] Margin 5%, $\alpha=5\%$: how many ballots ($2\ln20/m^2$)? Give your answer to 3 significant figures. = 2396.59 ~ 6.0
+N: [2] 500 machines, 1% each. Chance that at least one is bad, in %? Give your answer to 3 significant figures. = 99.343 ~ 0.06
+N: [2] 5 mixing servers, 4 of them bad. How many honest ones are enough? = 1 ~ 0.004
+N: [2] 10 000 votes, a proof of 12 bytes each. How many kB? = 120 ~ 0.48
+N: [2] $2^{10}\bmod 29$? = 9 ~ 0.036
+N: [2] Margin 1%: how many ballots ($2\ln20/m^2$)? Give your answer to 3 significant figures. = 59914.6 ~ 60.0
+C: [1] A receipt for one's own vote is | needed | *dangerous | useless | secret | It can be sold.
+C: [2] Homomorphic encryption lets one | read | *add without opening | shuffle | sign | Multiply the ciphertexts.
+C: [2] With 3 of 5 shares, two trustees know | half the key | *nothing at all | a third | everything | Any secret fits.
+C: [2] In a mixnet the honest servers needed are at least | all | the half | *one | none | Its shuffle stays unknown.
+C: [2] A risk-limiting audit needs | computers | *paper that the voter saw | cameras | the internet | Else nothing can be counted again.
+C: [2] A bulletin board shows | how one voted | *that the ciphertext is there and the total fits | nothing | the key | Plus proofs.
+C: [2] The greatest difficulty of such systems is | the speed | the price | *that ordinary people must be able to believe them | the memory | Politics.
+X: [2] Number of ballots with margin $m$ and $\ln(1/a)=l$? (in l,m) = 2*l/m^2
+X: [2] Chance that at least one of $n$ machines with fault $p$ is bad? (in n,p) = 1-(1-p)^n
+Q: [4] Explain why voting over the internet is harder than banking over the internet.
++ bank: you may see everything afterwards; election must be secret :: secret|see|statement|afterwards
++ a wrong transfer can be put right; an election cannot be repeated easily :: undo|revers|repeat|again
++ coercion at home, nobody can watch :: coerc|buy|watch|booth|home
++ must be believed by all, not only by the customer :: believe|trust|public|everyone
+A: With a bank you may see everything afterwards and compare it with your statement, and a wrong transfer can be put right. In an election nobody may learn how you voted, so you cannot check your own entry in the open, and a wrong election can hardly be undone. Besides, at home anybody can stand beside you and buy or force your vote, which the booth prevents. And the result must be believed by all the losers, not only by one customer.
+Q: [3] A city wants to count only 2000 of 500 000 ballots. When is that enough, and when not?
++ depends on the margin: wide margin, few ballots :: margin|lead|close|wide
++ close result: many more or all :: close|all|more|recount
++ random, from paper the voter saw, with a rule set beforehand :: random|paper|beforehand|rule
+A: It depends on how far apart the two are. With a clear lead a small random sample makes it very unlikely that the wrong one is ahead, and 2000 can be plenty. If the result is close, many more or even all must be counted. The ballots must be chosen at random, come from paper the voters themselves saw, and the rule must be fixed before the count begins.
+
+
+== cr-5-2
+S: In 2008 somebody under a false name posted nine pages on a mailing list for cryptographers. Within a year a thing was running that nobody could stop, that had no owner and no office, and whose rules were enforced by nothing but arithmetic and electricity. Whatever one thinks of it: the problem it solves is a real one and is 40 years old.
+<<<
+## Spending twice
+!def Double spending | A number can be copied. If money is a number, I can send the same coin to two people. A bank stops it because it keeps the one true list.
+### Worked example 1: who decides the order?
+Three servers see the two payments in different orders. Why is agreement hard?
+Step 1. Without a boss: messages take different times, some servers lie.
+Step 2. With a known set of servers, agreement is possible if under a third are lying (Byzantine agreement, 1982). But in the open anybody can be a thousand servers at once (a **Sybil** attack).
+Step 3. So one makes voting cost something: one vote per unit of work, or per coin staked. That is the whole idea.
+### Worked example 2: a lottery with hammers
+!thm Proof of work | Find $n$ so that $\text{SHA256}(\text{block}\|n)<T$. Only trying works; checking takes one hash.
+The target allows one hash in $4\cdot10^{23}$. The network does $6\cdot10^{20}$ a second. How long does a block take?
+Step 1. $\frac{4\cdot10^{23}}{6\cdot10^{20}}=667$ s: about 11 minutes. The difficulty is adjusted so that it comes to 10 minutes.
+Step 2. The waiting is **memoryless**: after 10 minutes without a block, the expected wait is still 10. Sometimes 40, sometimes 1.
+Step 3. Chance of two blocks within 2 s (two different lists): $1-e^{-2/600}=0.3\%$. Then the longer chain wins and one block is thrown away with everything in it.
+### Worked example 3: how sure is "paid"?
+An attacker has 25% of the power. I wait for 6 blocks. What is the chance of being cheated?
+Step 1. Roughly $\left(\frac{q}{p}\right)^z=\left(\frac{0.25}{0.75}\right)^6=0.00137$: 0.14%.
+Step 2. With 45%: $\left(\frac{45}{55}\right)^6=0.300$: 30%. With over 50%: certain, given time.
+Step 3. So nothing is ever quite final, only ever less likely. For a cup of coffee one block is plenty; for a house one waits an hour. Finality is a probability, not a fact.
+!fig {"t":"chart","x":[0,12],"y":[0,100],"lx":"blocks waited","ly":"chance of being cheated (%)","h":240,"xt":[[2,"2"],[6,"6"],[10,"10"]],"c":[{"f":"100*(0.45/0.55)^x","col":"red","from":0,"to":12,"lab":"attacker 45%","at":7,"dx":22,"dy":-12},{"f":"100*(1/3)^x","col":"blue","from":0,"to":12,"lab":"25%","at":1.6,"dx":30,"dy":-10},{"f":"100*(0.1/0.9)^x","col":"green","from":0,"to":12,"lab":"10%","at":0.55,"dx":28,"dy":-4}]} | Waiting helps, and the more the weaker the attacker. Against more than half of the power it does not help at all.
+## What it costs
+### Worked example 4: electricity
+A block pays 3.125 coins at 60 000 dollars. Electricity costs 5 cents per kWh, a machine does $2\cdot10^{14}$ hashes per second for 3.5 kW.
+Step 1. Per block: 187 500 dollars, 144 blocks a day: 27 million a day.
+Step 2. In a market in balance the cost eats nearly all of it: $\frac{27\cdot10^6}{0.05}=22.5$ million kWh a day: 22 GW. About half of Malaysia.
+Step 3. That is not a flaw, it is the mechanism: the security **is** the cost. Whoever wants to rewrite history must beat all of that. Proof of stake does the same with money locked up instead of electricity: 99.9% less power, and other dangers.
+### Worked example 5: how much fits in?
+Blocks of 1 MB every 10 minutes, a payment of 250 bytes.
+Step 1. $\frac{10^6}{250\cdot600}=6.67$ payments a second.
+Step 2. A card network does 5000. $\frac{5000}{6.7}=746$ times as many.
+Step 3. Why not larger blocks? Because every node stores and checks everything, and that is the point: a telephone can check the whole thing. If only data centres could, one would have banks again, only worse ones. That argument split the thing in two in 2017.
+### Worked example 6: a contract that keeps itself
+A program on the chain: pay out when two of three say so. What is good, what is not?
+Step 1. Good: nobody can refuse. Rules without a court.
+Step 2. Not: a mistake cannot be put right. In 2016, 3.6 million coins flowed out of such a contract through a mistake in a few lines, 50 million dollars at the time. There was a vote, the history was rewritten, and the thing split into two chains which both exist today.
+Step 3. "Code is law" holds until people decide that it does not.
+### Worked example 7: what it is good for, and what it is not
+When is a chain better than a database? Ask three questions.
+Step 1. Are there several parties who do not trust each other? If one person owns it: a database.
+Step 2. Is there no one everyone accepts (a bank, a registry)? If there is: that one keeps the list, much more cheaply.
+Step 3. Must what is written be true? A chain can prove that nothing was changed afterwards. It cannot prove that the lorry really held mangoes. For most "blockchain for X" projects the answer at step 1 or 2 is no, and that is why so few are still running.
+### Going deeper: nine pages and a newspaper
+On 31 October 2008, in the middle of the financial crisis, a message went out to a mailing list: "I've been working on a new electronic cash system that's fully peer-to-peer, with no trusted third party." The name under it was Satoshi Nakamoto. In the first block, on 3 January 2009, he put a line from that day's Times: "Chancellor on brink of second bailout for banks": a date stamp, and a remark. For two years he wrote patches and answered beginners' questions in a friendly way, in British spelling, at hours that fitted no single time zone. The idea was not new in its parts: Chaum's blind signatures from 1982, hashcash from Adam Back in 1997, b-money from Wei Dai, the timestamps of Haber and Stornetta from 1991 (which he cites). What was new was that all of it together ran, with no one in charge. In April 2011 he wrote, "I've moved on to other things," handed over the keys to the website, and was never heard from again. About a million coins which are certainly his have never moved, which would make him one of the richest people alive. Several people have been named, each denying it or already dead. There is no proof. Of all the strange things about this story, the strangest may be the simplest: somebody built something this large and then walked away from the money and the fame.
+!exam For any chain question ask: who may write, what does writing cost, and what happens if two write at once?
+>>>
+F: \Pr[\text{cheated}]\approx\left(\frac qp\right)^z :: $z$ blocks, attacker share $q$
+F: \text{time per block}=\frac{1/T}{\text{hashes per second}} :: a lottery
+F: \text{payments per s}=\frac{\text{block size}}{\text{size}\times\text{seconds}} :: what fits in
+W: "The chain is unchangeable." It is only very dear to change.
+W: "Anonymous." Every payment is public for ever; only the names are missing.
+W: Thinking that a chain makes the data put into it true.
+N: [2] One hash in $3\cdot10^{23}$, $5\cdot10^{20}$ a second. How many seconds? = 600 ~ 2.4
+N: [2] Attacker 20%, 4 blocks: chance in % ($(0.25)^4$)? Give your answer to 3 significant figures. = 0.390625 ~ 0.0006
+N: [2] Attacker 40%, 6 blocks: $(2/3)^6$ in %? Give your answer to 3 significant figures. = 8.77915 ~ 0.006
+N: [2] 2 MB per 10 min, 400 bytes each: payments a second? Give your answer to 3 significant figures. = 8.33333 ~ 0.006
+N: [2] 144 blocks a day at 3.125 coins: coins a day? = 450 ~ 1.8
+N: [2] 20 GW for a whole year: how many TWh? Give your answer to 3 significant figures. = 175.2 ~ 0.6
+N: [2] Chance of no block in 20 min if the mean is 10 ($e^{-2}$), in %? Give your answer to 3 significant figures. = 13.5335 ~ 0.06
+N: [2] $2\cdot10^{14}$ hashes/s, 3.5 kW: how many TH per kWh? Give your answer to 3 significant figures. = 205.714 ~ 0.6
+N: [2] A chain of 500 000 blocks of 1.2 MB: how many TB? = 0.6 ~ 0.0024
+C: [1] Double spending is prevented by a bank through | encryption | *keeping the one list | paper | passwords | One order.
+C: [2] Work is made expensive so that | it is slow | *one cannot be a thousand voters | of the heat | it is fair | Sybil.
+C: [2] After ten minutes without a block the expected wait is | 0 | shorter | *still ten minutes | an hour | Memoryless.
+C: [2] Finality in such a chain is | certain | *ever more probable | impossible | instant | Waiting helps.
+C: [2] The security of proof of work rests on | secrecy | *the cost of the electricity | the law | the number of users | Beating all of it.
+C: [2] Blocks are kept small so that | they are pretty | *everyone can check everything | they are quick | of the price | Else data centres only.
+C: [2] A chain can prove | that goods are real | *that nothing was changed afterwards | who you are | the price | What goes in is another matter.
+X: [2] Chance of being cheated with share $q$ (of 1) after $z$ blocks? (in q,z) = (q/(1-q))^z
+X: [2] Payments per second with $b$ bytes per block, $s$ bytes each, $t$ seconds? (in b,s,t) = b/(s*t)
+Q: [4] A government wants to put land titles on a chain so that nobody can forge them. What does that solve and what not?
++ solves: later changes visible, no secret rewriting :: change|afterwards|rewrite|tamper
++ not: whether the first entry is true :: first|entry|true|garbage in
++ who may write, and what if someone loses the key? :: key|lost|who writes|permission
++ a signed database with a registry would do the same, cheaper :: registry|database|cheap|same
+A: It solves that later changes can be seen: nobody can quietly alter the register. It does not solve whether the first entry was right, for someone has to type it in, and a false entry stays a false entry. It must be settled who may write, and what happens if an owner loses the key or dies, for which a court is needed in any case. If the state is accepted as the registry anyway, a signed database with public records does the same and costs much less.
+Q: [3] Why does the energy use of proof of work not fall when the machines become more efficient?
++ reward is fixed, miners come until cost ≈ reward :: reward|until|cost|balance
++ better machines → more join → difficulty rises :: more|join|difficulty|rises
++ spending depends on the price, not on the technology :: price|value|depends
+A: What one can earn in a block is fixed, so miners keep joining as long as there is any profit left. Better machines make mining worthwhile for more people, the difficulty is raised, and in the end as much is spent as the reward is worth. So the power used depends on the price of the coin and not on how good the machines are.

@@ -1,0 +1,473 @@
+# Fresh Beyond, Stars, Galaxies and Cosmology.
+
+== as-1-1
+S: In 1835 the philosopher Auguste Comte named one thing that people would never know: what the stars are made of. They are too far away. Twenty-five years later somebody held a prism in front of a telescope and read it off. All we ever get from a star is its light. It is astonishing how much is written in it.
+<<<
+## Distance
+!def Parsec | As the Earth goes round the Sun, a near star seems to sway by the angle $p$ (the **parallax**, half of the whole swing). A star with $p=1''$ is one **parsec** away: 1 pc $=3.09\cdot10^{16}$ m $=3.26$ light years. In general $d=\frac1p$ with $d$ in pc and $p$ in seconds of arc.
+### Worked example 1: the nearest star
+Proxima Centauri has $p=0.768''$. Find its distance, and compare: if the Sun were a grain of sand 1 mm wide, how far away would the next grain be?
+Step 1. $d=\frac1{0.768}=1.30$ pc $=4.24$ light years.
+Step 2. Scale: $\frac{1\text{ mm}}{1.39\cdot10^9\text{ m}}$. $4.02\cdot10^{16}$ m becomes 29 km.
+Step 3. One grain of sand, and the next one in another town. Galaxies are empty.
+## Brightness
+!def Luminosity and flux | A star sends out the power $L$. At the distance $d$ each square metre gets $F=\frac L{4\pi d^2}$.
+!def Magnitudes | $m_1-m_2=-2.5\log_{10}\frac{F_1}{F_2}$. **Smaller** is brighter; 5 magnitudes are a factor of 100. The **absolute** magnitude $M$ is what a star would have at 10 pc: $m-M=5\log_{10}\frac d{10\text{ pc}}$.
+### Worked example 2: Sirius and Rigel
+Sirius: $m=-1.46$ at 2.64 pc. Rigel: $m=0.13$ at 265 pc. Which one really shines more?
+Step 1. Sirius: $M=-1.46-5\log_{10}0.264=1.43$.
+Step 2. Rigel: $M=0.13-5\log_{10}26.5=-6.99$.
+Step 3. Difference 8.4 magnitudes: $10^{8.4/2.5}\approx2300$. Rigel shines two thousand times as strongly. We see Sirius brighter only because it is next door.
+## Heat
+!thm Two laws of glowing | A dense hot body shines at most at $\lambda_{max}=\frac{2.898\text{ mm K}}T$ (Wien), and in all with $L=4\pi R^2\sigma T^4$ (Stefan and Boltzmann), $\sigma=5.67\cdot10^{-8}$ W/m²K⁴.
+### Worked example 3: how large is Betelgeuse?
+Betelgeuse has $L\approx10^5L_\odot$ and $T=3600$ K. The Sun: 5772 K. Find its radius.
+Step 1. $\frac R{R_\odot}=\sqrt{\frac L{L_\odot}}\left(\frac{T_\odot}T\right)^2=316\cdot2.57=813$.
+Step 2. $813\cdot6.96\cdot10^8$ m $=5.7\cdot10^{11}$ m $=3.8$ AU. In the place of the Sun it would swallow Mars and the asteroids, and nearly reach Jupiter.
+### Worked example 4: how warm is a planet?
+A planet at the distance $a$ from the Sun reflects the share $A$ of the light. Find its temperature without air.
+Step 1. It takes in $\frac{L_\odot}{4\pi a^2}\pi R^2(1-A)$ and sends out $4\pi R^2\sigma T^4$.
+Step 2. $T=\left(\frac{L_\odot(1-A)}{16\pi\sigma a^2}\right)^{1/4}$. The size drops out.
+Step 3. Earth, $A=0.3$: $255$ K, that is $-18°$C. The real mean is $+15°$. The missing 33 degrees are the greenhouse effect of the air, without which you would not be here.
+!key **The spectrum.** Dark lines tell which atoms are in the star's skin. Their strength tells the temperature: the classes O, B, A, F, G, K, M from 40 000 K to 3000 K. Their shift tells the speed.
+!fig {"t":"chart","x":[0,10.5],"y":[-5.2,6.4],"h":340,"xt":[[0.8,"hot"],[9.6,"cool"]],"ly":"luminosity, power of ten (Sun = 0)","yt":[[-4,"−4"],[-2,"−2"],[2,"2"],[4,"4"],[6,"6"]],"c":[{"f":"5.4-0.36*x-0.055*x^2+0.0025*(x-5)^3-0.001*(x-4.5)^4*0.3","from":0.5,"to":10,"col":"t","lab":"main sequence","at":3.6,"dx":-40,"dy":26},{"f":"1.6+0.9*(x-7)","from":7.2,"to":9.4,"col":"red","lab":"giants","at":8.2,"dx":-28,"dy":-8},{"f":"-1.4-0.42*x","from":1,"to":6,"col":"blue","lab":"white dwarfs","at":3.2,"dx":-22,"dy":22},{"f":"5+0*x","from":2,"to":9.8,"col":"gold","dash":1,"lab":"supergiants","at":6.6,"dy":-14}],"pts":[{"x":7.3,"y":0,"col":"ink","lab":"Sun","dx":-34,"dy":15}]} | The diagram of Hertzsprung and Russell (schematic). Nine out of ten stars lie on one line.
+### Going deeper: the women who counted the sky
+Around 1900 the Harvard Observatory had half a million glass plates with photographs of stars, and women who evaluated them for 25 cents an hour. They were called "computers". Annie Jump Cannon classified 350 000 stars, more than anyone before or since, three a minute; the letters O B A F G K M are hers. Henrietta Leavitt found that certain stars that swell and shrink, the Cepheids, do it the more slowly the brighter they are. Suddenly one could read the true luminosity off a clock, and so the distance. In 1925 Cecilia Payne showed in her doctoral thesis that stars consist almost entirely of hydrogen and helium. The great Russell told her that this was clearly impossible, and she had to write that her result was "almost certainly not real". Four years later he found it himself. Her thesis has been called the most brilliant ever written in astronomy.
+!exam Work with ratios to the Sun: $L=R^2T^4$ in units of the Sun. It saves all constants, and you see at once whether a result makes sense.
+>>>
+F: d[\text{pc}]=\frac1{p['']} :: parallax
+F: m-M=5\log_{10}\frac d{10\text{ pc}} :: distance from brightness
+F: L=4\pi R^2\sigma T^4 :: a glowing ball
+F: \lambda_{max}=\frac{2.898\cdot10^{-3}\text{ m K}}T :: Wien
+W: Thinking a large magnitude means bright.
+W: Mixing up brightness and luminosity. A candle in the room is brighter than Rigel.
+W: Taking the whole swing for the parallax. It is half.
+N: [1] $p=0.025''$. Find $d$ in pc. = 40 ~ 0.16
+N: [2] How many times as bright is $m=1$ as $m=6$? = 100 ~ 0.4
+N: [2] A star has $m=8.0$ and $M=3.0$. Find its distance in pc. = 100 ~ 0.4
+N: [2] A star shines most at 290 nm. Find its temperature in K. Give your answer to 3 significant figures. = 9993.1 ~ 6.0
+N: [2] A white dwarf has $T=2T_\odot$ and $R=0.01R_\odot$. Find $\frac L{L_\odot}$. = 0.0016 ~ 6.4e-06
+N: [2] Mars: 1.52 AU, $A=0.25$. Find its temperature without air in K. Give your answer to 3 significant figures. = 209.812 ~ 0.6
+N: [2] Find the sunlight per square metre at the Earth, in W. Give your answer to 3 significant figures. = 1361.13 ~ 6.0
+N: [2] A supernova has $M=-19.3$ and is seen with $m=16$. Find its distance in Mpc. Give your answer to 3 significant figures. = 114.815 ~ 0.6
+N: [2] Two equal stars look like one of $m=5.00$. Find the magnitude of each. Give your answer to 3 significant figures. = 5.75257 ~ 0.006
+C: [1] Which star is hottest? | a red one | a yellow one | *a blue one | a large one | Wien.
+C: [1] In the diagram red giants lie at the upper right, so they are | hot and small | *cool and very large | hot and large | cool and small | Much light from a cool skin needs a large surface.
+C: [2] A star four times as far away looks | 4 times | *16 times as faint | 2 times | 256 times | $\frac1{d^2}$.
+C: [2] A O star shows only weak lines of hydrogen, because | it has none | *at 40 000 K nearly all of it is ionised | it is far away | it turns fast | Payne's insight.
+C: [2] The colour of a star tells you | its distance | *the temperature of its surface | its mass directly | its age | Not of its centre.
+C: [2] Dust between the stars makes them look | bluer | *redder and fainter | brighter | larger | Blue is scattered out, as at sunset.
+C: [2] Cepheids are called standard candles, since | they are all alike | *their period gives their luminosity | they never change | they are near | Leavitt 1912.
+X: [2] A star has $x$ times the radius of the Sun and $y$ times its temperature. Find $\frac L{L_\odot}$. (in x,y) = x^2*y^4
+X: [2] A planet without air at $a$ astronomical units has which temperature, if the Earth has $T$ (same $A$)? (in a,T) = T/sqrt(a)
+Q: [4] Two stars have the same colour, but one is 10 magnitudes brighter (absolute). Compare their radii.
++ same colour, same temperature :: same temperature|T
++ 10 magnitudes = factor $10^4$ in $L$ :: 10^4|10000|10 000
++ $L\propto R^2$ :: R^2|square
++ radius 100 times as large :: 100
+A: The same colour means the same surface temperature. 10 magnitudes are a factor of $100^2=10^4$ in luminosity. With $L=4\pi R^2\sigma T^4$ and equal $T$, $R$ is $\sqrt{10^4}=100$ times as large: a giant and a dwarf.
+Q: [3] How can one find out what a star is made of without going there?
++ spread its light into a spectrum :: spectrum|prism|spread
++ each element has its own dark lines, known from the laboratory :: lines|element|laborator
++ strength gives the amount, together with the temperature :: strength|temperature|amount
+A: One spreads the light with a grating. In the spectrum there are thousands of dark lines, where atoms in the star's outer layer have swallowed light. Each element has its own pattern, which one knows from the laboratory. From the strength of the lines and the temperature one works out the amounts.
+
+
+== as-1-2
+S: You cannot put a star on a scale. But something circles it, and the faster it circles, the heavier the star. With this single idea people have weighed the Sun, found five thousand planets, and discovered that most of the matter in the universe is something that nobody has ever seen.
+<<<
+## Kepler as a scale
+!thm Kepler's third law | $M_1+M_2=\frac{4\pi^2a^3}{GP^2}$. In solar masses, astronomical units and years: $M_1+M_2=\frac{a^3}{P^2}$. And both turn round their common centre: $M_1a_1=M_2a_2$, $M_1v_1=M_2v_2$.
+### Worked example 1: a double star
+Sirius A and B turn round each other in 50.1 years at 19.8 AU; A stays half as far from the centre as B. Find the masses.
+Step 1. $\frac{19.8^3}{50.1^2}=3.09$ solar masses together.
+Step 2. $\frac{M_A}{M_B}=2$: $M_A=2.06$, $M_B=1.03$.
+Step 3. But B is 10 000 times fainter, though it is hot. It must be tiny, as small as the Earth with the mass of the Sun. The first white dwarf.
+### Worked example 2: the monster in the middle
+The star S2 circles something dark in the centre of our galaxy in 16.05 years, with $a=970$ AU. How heavy is it?
+Step 1. $\frac{970^3}{16.05^2}=3.54\cdot10^6$ solar masses.
+Step 2. (Newer data: $a=1030$ AU, giving 4.2 million.) S2 comes as near as 120 AU at 7700 km/s, and hits nothing.
+Step 3. Four million suns in a space smaller than the Solar System, without light: a black hole. For this Andrea Ghez and Reinhard Genzel, who had watched it for 25 years, got the Nobel Prize in 2020.
+## Planets of other stars
+!thm Two ways to find them | **Wobble:** the star moves with $v_\star=v_p\frac{m_p}{M_\star}$; the Doppler shift is $\frac{v_\star}c\sin i$. **Transit:** the planet passes in front, and the light falls by $\left(\frac{R_p}{R_\star}\right)^2$. Together they give mass, radius, density.
+### Worked example 3: what an alien would see of us
+Someone watches the Sun from far away. Find the wobble and the transit caused by Jupiter ($10^{-3}M_\odot$, $R=0.10R_\odot$, 13.1 km/s) and by the Earth ($3.0\cdot10^{-6}M_\odot$, $0.0092R_\odot$, 29.8 km/s).
+Step 1. Jupiter: 13 m/s, the speed of a cyclist downhill; 1.0% of the light.
+Step 2. Earth: $29800\cdot3.0\cdot10^{-6}=0.089$ m/s, slower than a tortoise in a hurry; 0.0084%.
+Step 3. The first is easy today. The second is just out of reach. The transit shows only if the alien sits exactly in the plane, a chance of $\frac{R_\odot}a=0.5\%$.
+### Worked example 4: a planet with a density
+A planet passes in front of a Sun-like star every 3.52 days and takes 1.5% of the light. The star wobbles by 85 m/s. What is it?
+Step 1. $R_p=\sqrt{0.015}R_\odot=0.122R_\odot=1.2R_J$.
+Step 2. $a=\left(\frac{3.52}{365.25}\right)^{2/3}=0.0453$ AU, $v_p=\frac{2\pi a}P=140$ km/s.
+Step 3. $m_p=\frac{85}{140\,000}M_\odot=6.1\cdot10^{-4}M_\odot=0.64M_J$.
+Step 4. Density $\frac{1.21\cdot10^{27}}{\frac43\pi(8.5\cdot10^7)^3}=470$ kg/m³. Less than half as dense as water: in a large enough bathtub it would float. A hot, puffed-up Jupiter, close to its star. This is what "HD 209458 b" is like, the first planet whose transit was seen (1999).
+## The virial theorem and what is missing
+!thm Virial theorem | In a bound system that keeps its size, $2\langle E_{kin}\rangle+\langle E_{pot}\rangle=0$. So $M\approx\frac{Rv^2}G$, up to a factor near 1, for a star cluster, a galaxy, or a cluster of galaxies.
+### Worked example 5: a galaxy that turns too fast
+In a spiral galaxy gas circles with 220 km/s at 8 kpc, and still with 220 km/s at 30 kpc, where hardly any stars are left. How much mass lies inside?
+Step 1. $M(r)=\frac{v^2r}G$. At 8 kpc: $\frac{(2.2\cdot10^5)^2\cdot2.47\cdot10^{20}}{6.67\cdot10^{-11}}=1.8\cdot10^{41}$ kg $=9.00\cdot10^{10}M_\odot$.
+Step 2. At 30 kpc 3.75 times as much: $3.4\cdot10^{11}M_\odot$.
+Step 3. If the stars were all, $v$ would fall like $\frac1{\sqrt r}$, to 114 km/s. A flat curve means $M\propto r$, $\rho\propto\frac1{r^2}$: a huge dark halo.
+!fig {"t":"chart","x":[0,32],"y":[0,290],"h":290,"lx":"distance in kpc","ly":"km/s","xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[100,"100"],[200,"200"]],"c":[{"f":"220*(1-exp(-x/1.8))","col":"t","lab":"measured","at":22,"dy":-14},{"f":"250*(1-exp(-x/1.6))*sqrt(1/(1+(x/9)^1.6)^0.62)","col":"red","dash":1,"lab":"from the stars you see","at":22,"dx":6,"dy":24}]} | Vera Rubin's riddle: the outer stars are much too fast.
+### Going deeper: Vera Rubin's flat lines
+As a girl Vera Rubin watched the stars turn past her window and could not sleep. She asked Princeton for a prospectus for astronomy; Princeton answered that it did not take women. She worked while her four children slept. When she was at last allowed to observe on Mount Palomar, the only toilet was marked "Men"; she cut a skirt out of paper and stuck it on the little man. From 1970 on, with Kent Ford, she measured how fast the outer parts of galaxies turn. She expected the curves to fall. The first was flat. So was the next, and so were all of them. Fritz Zwicky had already claimed in 1933 that a cluster of galaxies held much more than one could see, and nobody had believed him. Rubin's flat lines could not be argued away. Today we know that there is five times as much dark matter as ordinary. We still do not know what it is.
+!exam In "AU, years, solar masses" the constants vanish. For everything else use $M=\frac{v^2r}G$.
+>>>
+F: M_1+M_2=\frac{a^3}{P^2} :: in $M_\odot$, AU, years
+F: M_1v_1=M_2v_2 :: both turn round the centre
+F: \text{transit depth}=\left(\frac{R_p}{R_\star}\right)^2 :: the size of a planet
+F: M(r)=\frac{v^2r}G :: mass inside an orbit
+W: Forgetting that the wobble only gives $m\sin i$, a lowest value.
+W: Taking the drop of light for $\frac{R_p}{R_\star}$. It is the square.
+W: Using the mass outside the orbit. Only what lies inside pulls (for round shells).
+N: [1] A planet circles a star like the Sun at 4 AU. Find its year in years. = 8 ~ 0.032
+N: [2] A planet circles its star at 1 AU in 0.5 years. Find the mass of the star in $M_\odot$. = 4 ~ 0.016
+N: [2] Two stars, 10 AU apart, period 20 years. Find their mass together in $M_\odot$. = 2.5 ~ 0.01
+N: [2] They move with 6 and 9 km/s. Find the mass of the heavier one in $M_\odot$. = 1.5 ~ 0.006
+N: [2] A transit takes away 0.25% of the light. Find $\frac{R_p}{R_\star}$. = 0.05 ~ 0.0002
+N: [2] A star of $1M_\odot$ wobbles by 30 m/s; its planet moves with 60 km/s. Find its mass in units of $10^{-4}M_\odot$. = 5 ~ 0.02
+N: [2] Find the mass within 1 kpc if $v=100$ km/s, in $10^9M_\odot$. Give your answer to 3 significant figures. = 2.32441 ~ 0.006
+N: [2] A cluster of galaxies: $v=1000$ km/s, $R=1$ Mpc. Find $\frac{Rv^2}G$ in $10^{14}M_\odot$. Give your answer to 3 significant figures. = 2.32441 ~ 0.006
+N: [2] $M(r)\propto r$. By which factor does the density fall from 10 to 30 kpc? = 9 ~ 0.036
+C: [1] The wobble method finds best | small planets far out | *heavy planets near their star | planets with rings | moons | Large $v_\star$.
+C: [1] In a double star the lighter one moves | more slowly | *faster, on the larger orbit | equally fast | not at all | $M_1v_1=M_2v_2$.
+C: [2] A cluster of stars loses energy. Its stars then on average move | more slowly | *faster | equally fast | outwards | $E=-E_{kin}$. Gravity has a negative heat capacity.
+C: [2] A flat rotation curve means that the mass inside $r$ | is constant | *grows like $r$ | grows like $r^3$ | falls | $M=\frac{v^2r}G$.
+C: [2] In the Bullet Cluster two clusters have run through each other. The gas is in the middle, the gravity (from bent light) outside it. This speaks for | a wrong law of gravity only | *dark matter that passes through nearly without friction | magnetic fields | hot gas | Gravity is not where the ordinary matter is.
+C: [2] Kepler's third law in this simple form fails for | planets | moons of Jupiter (with Jupiter's mass) | *stars in a galaxy with much mass outside the centre | double stars | $M$ inside is not constant.
+C: [2] From a transit alone you do **not** get | the radius | the period | *the mass | the plane | For that you need the wobble.
+X: [2] A star of mass $M$ (in $M_\odot$) has a planet at $a$ AU. Find its year. (in M,a) = sqrt(a^3/M)
+X: [2] A flat curve has the speed $v$. Find the mass inside $r$. (in v,r,G) = v^2*r/G
+Q: [4] Derive the virial theorem for a planet on a circle, and find its total energy.
++ $\frac{mv^2}r=\frac{GMm}{r^2}$ :: v^2/r|centripetal|GMm/r^2|\frac{GMm}
++ $E_{kin}=\frac{GMm}{2r}$ :: 2r|half
++ $E_{pot}=-\frac{GMm}r=-2E_{kin}$ :: -2|potential|-GMm
++ total $-\frac{GMm}{2r}=-E_{kin}$ :: total|-E|-\frac
+A: $\frac{mv^2}r=\frac{GMm}{r^2}$, so $E_{kin}=\frac12mv^2=\frac{GMm}{2r}$. $E_{pot}=-\frac{GMm}r=-2E_{kin}$, that is $2E_{kin}+E_{pot}=0$. Total $E=-\frac{GMm}{2r}=-E_{kin}$: if it loses energy it falls inwards and gets faster.
+Q: [3] Give three independent reasons to believe in dark matter.
++ flat rotation curves :: rotation|curve|spiral
++ speeds (or hot gas) in clusters of galaxies :: cluster
++ bent light, background radiation, growth of structure :: lens|bent|background|structure
+A: (1) Gas far out in spiral galaxies circles much too fast. (2) The galaxies in clusters are so fast that the cluster would fly apart with its visible mass alone. (3) The bending of light by clusters shows more mass than there is to see. Also the pattern in the cosmic background needs five times as much dark matter as ordinary.
+
+
+== as-2-1
+S: We have never seen the inside of a star. And yet we know the centre of the Sun better than the centre of the Earth. For a star is simple: a ball of gas, squeezed by its own weight. Four sentences are enough to find how hot it is inside, how long it lives, and why heavy stars die young.
+<<<
+## Held in balance
+!thm Hydrostatic equilibrium | $\frac{dP}{dr}=-\frac{Gm(r)\rho}{r^2}$, $\quad\frac{dm}{dr}=4\pi r^2\rho$.
+### Proof
+A thin shell of thickness $dr$ and area $A$ weighs $\frac{Gm}{r^2}\rho A\,dr$. The pressure below must be greater than above by just this: $-dP\,A$. $\blacksquare$
+### Worked example 1: the centre of the Sun on one line
+Estimate pressure and temperature in the Sun's centre.
+Step 1. Replace $\frac{dP}{dr}$ by $\frac{P_c}R$, $m$ by $\frac M2$, $r$ by $\frac R2$, $\rho$ by the mean $\bar\rho=1410$ kg/m³: $P_c\approx\frac{2GM\bar\rho}R=5.38\cdot10^{14}$ Pa.
+Step 2. Ideal gas of protons and electrons: $P=\frac{2\rho kT}{m_p}$. $T_c\approx\frac{GMm_p}{kR}=23.1$ million K.
+Step 3. The best models say 15.7 million, and 170 times the density of water in the middle. Not bad for one line.
+!key $T_c\propto\frac MR$. A star that **loses** energy shrinks and gets **hotter** inside. This runs until something begins to burn.
+## Fire
+!def Fusion | $4\,{}^1\mathrm H\to{}^4\mathrm{He}+2e^++2\nu$, giving 26.7 MeV, or 0.7% of the mass. In the Sun through the proton–proton chain ($\propto T^4$); in heavier stars with the help of carbon, nitrogen, oxygen ($\propto T^{17}$ or so).
+### Worked example 2: how long does the Sun live?
+$L=3.83\cdot10^{26}$ W. About 10% of its hydrogen (74% of the mass) gets burnt.
+Step 1. Each second the Sun loses $\frac L{c^2}=4.26$ million tonnes of its mass.
+Step 2. Energy: $0.007\cdot0.074\cdot1.99\cdot10^{30}\cdot c^2=9.3\cdot10^{43}$ J.
+Step 3. Time: $\frac{9.3\cdot10^{43}}{3.83\cdot10^{26}}=2.4\cdot10^{17}$ s $=7.66$ billion years. Better models, in which fresh fuel is counted exactly, say 10. It is 4.6 billion years old: nearly half-time.
+### Worked example 3: too cold to burn
+Two protons repel each other with $\frac{e^2}{4\pi\varepsilon_0r}$, 1.4 MeV at 1 fm. At $1.57\cdot10^7$ K their mean energy is 2 keV. How can the Sun burn?
+Step 1. $e^{-1400/2}=e^{-700}$: with heat alone never, not in the whole universe.
+Step 2. Tunnelling: chance $e^{-\sqrt{E_G/E}}$ with $E_G=493$ keV. The product of $e^{-E/kT}$ and this has a peak at $E_0=\left(\frac{\sqrt{E_G}\,kT}2\right)^{2/3}=6.09$ keV.
+Step 3. Even so a proton in the Sun waits about 9 billion years on average. The Sun is a terribly bad reactor. Per kilogram it gives less heat than your body. It is only very large.
+!thm Mass and light | For stars on the main sequence $L\propto M^{3.5}$, so the lifetime goes like $\frac ML\propto M^{-2.5}$.
+### Worked example 4: live fast, die young
+How long do stars with 10 and with 0.5 solar masses live?
+Step 1. $10^{-2.5}=0.0032$: 30 million years. The dinosaurs saw stars that no longer exist.
+Step 2. $0.5^{-2.5}=5.7$: 57 billion years. None of them has ever died. The universe is too young.
+Step 3. So the age of a star cluster is read from the heaviest star that is still on the main sequence.
+!fig {"t":"chart","x":[0,1.12],"y":[0,1.18],"h":290,"lx":"distance from the centre","xt":[[0.25,"¼ R"],[0.5,"½ R"],[1,"R"]],"yt":[[1,"1"]],"c":[{"f":"exp(-3.6*x)*(1-x^6)","col":"red","to":1,"lab":"temperature","at":0.3,"dx":56,"dy":-10},{"f":"exp(-10.5*x)*(1-x^6)","col":"blue","to":1,"lab":"density","at":0.36,"dx":0,"dy":-22},{"f":"1-exp(-(x/0.155)^2.4)","col":"t","to":1,"lab":"light made so far","at":0.6,"dy":-14}]} | Inside the Sun (sketch), each curve as a share of its greatest value. Nearly all the light is made in the inner quarter.
+## Getting out
+!thm A drunkard's walk | A photon in the Sun flies less than a centimetre before it is scattered. After $N$ steps of length $\ell$ it is $\sqrt N\,\ell$ away. The way out takes $t\approx\frac{R^2}{\ell c}$.
+### Worked example 5: old light
+$\ell=0.5$ cm on average. How old is sunlight?
+Step 1. $t=\frac{(6.96\cdot10^8)^2}{5\cdot10^{-3}\cdot3\cdot10^8}=3.2\cdot10^{11}$ s: ten thousand years.
+Step 2. (Exact models give some ten thousand to a hundred thousand.) What warms your face was made when people were painting caves. The neutrinos from the same reactions came straight out: 8 minutes old.
+### Going deeper: the missing neutrinos
+If the Sun burns hydrogen, 65 billion neutrinos should pass through each square centimetre of you every second. To check this, Raymond Davis put 380 000 litres of dry-cleaning fluid into a gold mine in South Dakota, 1.5 kilometres deep. Every few days one chlorine atom in it should turn into argon. One atom, in a swimming pool. He flushed them out and counted. He found a third of what John Bahcall had calculated. For thirty years each of them was told that he must have made a mistake. Neither had. In 2001 a detector in Canada, which could see all three kinds, found the rest: neutrinos change from one kind into another on the way. For this they must have mass, which no theory had expected. Davis got the Nobel Prize in 2002, at the age of 87. The Sun had taught us something about the smallest particles.
+!exam Estimates: replace derivatives by "value over size" and forget factors like 3. A result within a factor of 2 is full marks. State what you replaced.
+>>>
+F: \frac{dP}{dr}=-\frac{Gm\rho}{r^2} :: balance
+F: T_c\sim\frac{GMm_p}{kR} :: temperature in the centre
+F: t\propto M^{-2.5} :: lifetime
+F: t\approx\frac{R^2}{\ell c} :: a photon's way out
+W: "Heavy stars live longer, since they have more fuel." They waste it much faster.
+W: Forgetting electrons in the pressure: two particles for each proton.
+W: Thinking the Sun burns like coal. Coal would last 5000 years.
+N: [2] A star has $M=2M_\odot$ and $R=1.6R_\odot$. Find its $T_c$ compared with the Sun. = 1.25 ~ 0.005
+N: [2] $M=3M_\odot$: find $\frac L{L_\odot}$. Give your answer to 3 significant figures. = 46.7654 ~ 0.06
+N: [2] The same star: find its lifetime in million years (Sun: 10 billion). Give your answer to 3 significant figures. = 641.5 ~ 0.6
+N: [2] In a cluster stars above $1.6M_\odot$ are gone. Find its age in billion years. Give your answer to 3 significant figures. = 3.08816 ~ 0.006
+N: [2] Four hydrogen atoms weigh 4.0313 u, one helium atom 4.0026 u. Find the share of the mass that becomes energy, in %. Give your answer to 3 significant figures. = 0.712422 ~ 0.0006
+N: [2] Find the Sun's output per kilogram in W. Give your answer to 3 significant figures. = 0.000192459 ~ 6e-07
+N: [2] The gravitational energy $\frac{GM^2}R$ of the Sun would last how long at today's $L$, in million years? Give your answer to 3 significant figures. = 31.4155 ~ 0.06
+N: [2] A photon makes $10^{22}$ steps of 0.5 cm. How far has it got, in units of $10^8$ m? = 5 ~ 0.02
+N: [2] A star shines with $L\propto M^{3.5}$ and all convert 10% of their mass. How many times as long does $0.25M_\odot$ live as the Sun? = 32 ~ 0.13
+C: [1] The Sun does not collapse, because | it is solid | *the pressure inside carries its weight | it turns | it burns outside | Hydrostatic balance.
+C: [1] Most stars are light ones, since | heavy ones are invisible | *few heavy ones are born, and they die soon | light ones shine more | gravity is weak | Both reasons.
+C: [2] If fusion in the Sun ran a little faster, the core would | explode | *expand and cool, so fusion slows down | get hotter and hotter | freeze | A thermostat.
+C: [2] A star begins as a cold cloud. It gets hot by | friction | *shrinking: half of the energy set free stays as heat | fusion from the start | the light of other stars | Virial theorem.
+C: [2] Below $0.08M_\odot$ | stars burn faster | *no lasting hydrogen fusion begins | black holes form | stars are blue | Brown dwarfs.
+C: [2] Neutrinos from the Sun tell us | what its surface is like | *what happens in its centre right now | its age | its mass | They come straight out.
+C: [2] Elements heavier than hydrogen and helium in the Sun come from | the Sun itself | *earlier stars | the Big Bang | comets | It is a star of a later generation.
+X: [2] A star of mass $M$ (in $M_\odot$) lives how many billion years? (Sun: 10) (in M) = 10*M^(-2.5)
+X: [2] Find the central pressure of a ball of constant density: integrate the balance. (in G,d,R with density $d$) (in G,d,R) = 2*pi*G*d^2*R^2/3
+Q: [4] Integrate hydrostatic balance for constant density to find the central pressure of the Earth ($\rho=5500$, $R=6.37\cdot10^6$ m) and comment.
++ $m=\frac43\pi r^3\rho$ :: 4/3|\frac43
++ $\frac{dP}{dr}=-\frac43\pi G\rho^2r$ :: rho^2|\rho^2
++ $P_c=\frac23\pi G\rho^2R^2$ :: 2/3|\frac23
++ $1.7\cdot10^{11}$ Pa; true value about twice, as the core is denser :: 1.7|dens
+A: $m(r)=\frac43\pi\rho r^3$, so $\frac{dP}{dr}=-\frac43\pi G\rho^2r$ and $P_c=\frac23\pi G\rho^2R^2=1.7\cdot10^{11}$ Pa. The true value is $3.6\cdot10^{11}$ Pa: the iron core is denser than the mean.
+Q: [3] Why do heavy stars burn so much faster, though they are not denser inside?
++ hotter centre, $T\propto\frac MR$ :: hotter|temperature|T
++ fusion rises with a high power of $T$ :: power|T^|steep|strong
++ light gets out more easily, large and thin :: thin|escape|get out|transparent
+A: Their centres are hotter, because $T_c\propto\frac MR$. Fusion rises with a very high power of the temperature. And light leaks out of a large thin star more easily. The star must replace what it loses, so it burns as fast as its light can escape.
+
+
+== as-2-2
+S: A nineteen-year-old sat on a ship from India to England in 1930 and passed the time with a calculation. What holds up a star when its fire has gone out? He found a limit. Above it, nothing holds it. He was laughed at by the most famous astronomer of the time. Fifty years later he got the Nobel Prize for it.
+<<<
+## Held up by a rule
+!thm Degenerate matter | Electrons may not share a state. Squeezed to the density $n$, each has at least the momentum $p\approx\hbar n^{1/3}$. Slow electrons: $P\propto n^{5/3}$. Electrons near the speed of light: $P\propto n^{4/3}$. No heat is needed.
+### Worked example 1: the size of a white dwarf, by energy
+$N$ electrons in a ball of radius $R$. Find the radius for the lowest energy (rough numbers).
+Step 1. $p\approx\frac{\hbar N^{1/3}}R$. Kinetic: $\frac{Np^2}{2m_e}=\frac{\hbar^2N^{5/3}}{2m_eR^2}$. Gravity: $-\frac{GM^2}R$ with $M=2Nm_p$ (one electron for two nucleons).
+Step 2. Derivative zero: $R=\frac{\hbar^2N^{5/3}}{m_eGM^2}\propto M^{-1/3}$.
+Step 3. **More mass, smaller star.** For $1M_\odot$, with the exact factors: 5600 km. The Earth, with the mass of the Sun. A teaspoon weighs tonnes.
+!thm Chandrasekhar's limit | With electrons near the speed of light the kinetic energy is $Npc\approx\frac{\hbar cN^{4/3}}R$, also $\propto\frac1R$. Then no radius is best: for small $M$ the star expands until they are slow, for large $M$ it falls together without end. The border: $M_{Ch}\approx\left(\frac{\hbar c}G\right)^{3/2}\frac1{m_p^2}$, with exact factors $1.44M_\odot$.
+### Worked example 2: a star from three constants
+Work out $\left(\frac{\hbar c}G\right)^{3/2}\frac1{m_p^2}$.
+Step 1. $\frac{\hbar c}G=4.74\cdot10^{-16}$ kg²; to the power $\frac32$: $1.03\cdot10^{-23}$ kg³.
+Step 2. Divided by $m_p^2=2.80\cdot10^{-54}$: $3.7\cdot10^{30}$ kg $=1.85M_\odot$.
+Step 3. Quantum theory, relativity, gravity and the mass of the proton: together they say how heavy a star is. That is why all stars are roughly like the Sun.
+!fig {"t":"chart","x":[0,1.6],"y":[0,2.3],"h":290,"lx":"mass in Suns","ly":"radius in Earths","xt":[[0.5,"0.5"],[1,"1"],[1.44,"1.44"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"1.12*sqrt((x/1.44)^(-2/3)-(x/1.44)^(2/3))","from":0.2,"to":1.4399,"col":"t"}],"v":[{"x":1.44,"y0":0,"y1":2.0,"col":"red","lab":"nothing beyond"}]} | White dwarfs: the heavier, the smaller. At 1.44 it is over.
+## Beyond the limit
+!key **How stars end.** Below 8 $M_\odot$: a planetary nebula and a white dwarf. From about 8: layers of ash like an onion down to iron, from which nothing can be won; the core collapses in a quarter of a second, a **supernova**; left is a neutron star. From about 20 to 25: often a black hole.
+### Worked example 3: a pulsar
+A star core with $R=1500$ km turns once in 20 minutes and falls to $R=12$ km. How fast does it turn, and could a white dwarf do that?
+Step 1. Angular momentum: $R^2\omega$ stays. $P=1200\cdot\left(\frac{12}{1500}\right)^2=0.077$ s.
+Step 2. A star flies apart if $\omega^2R>\frac{GM}{R^2}$: shortest period $2\pi\sqrt{\frac{R^3}{GM}}$.
+Step 3. White dwarf (5600 km, 1 $M_\odot$): $7.23$ s. Neutron star (12 km, 1.4): $0.6$ ms. So pulses of 0.033 s, as in the Crab nebula, can only come from a neutron star.
+### Worked example 4: energy of a supernova
+Find the energy set free when $1.4M_\odot$ fall from 1500 km to 12 km.
+Step 1. $\frac35\frac{GM^2}R$: $\frac35\cdot\frac{6.67\cdot10^{-11}\cdot(2.8\cdot10^{30})^2}{1.2\cdot10^4}=2.59\cdot10^{46}$ J.
+Step 2. The Sun gives $1.2\cdot10^{44}$ J in its whole life: 200 suns, 10 billion years each, in ten seconds.
+Step 3. 99% of it goes away as neutrinos. The light, brighter than a whole galaxy, is only 0.01%.
+!thm Black holes | Horizon $R_S=\frac{2GM}{c^2}$: 2.95 km for each solar mass. The innermost stable orbit is at $3R_S$. Matter that spirals in sets free $\frac1{12}$ or more of its $mc^2$ (6% to 42% in Einstein's theory): much more than fusion.
+### Worked example 5: how fat is a quasar?
+A quasar shines with $10^{40}$ W and uses 10% of $mc^2$. What does it eat, and how heavy must it be?
+Step 1. $\dot m=\frac{10^{40}}{0.1c^2}=1.1\cdot10^{24}$ kg/s $=17.7$ suns a year.
+Step 2. Light pushes on the gas. It wins above **Eddington's** limit $L=1.3\cdot10^{31}\text{ W}\cdot\frac M{M_\odot}$.
+Step 3. $M\ge\frac{10^{40}}{1.3\cdot10^{31}}=8\cdot10^8M_\odot$. Its light changes within days, so it is no larger than our Solar System.
+### Going deeper: Chandra and Sir Arthur
+On 11 January 1935 Subrahmanyan Chandrasekhar, 24 years old, presented his limit at the Royal Astronomical Society in London. After him rose Sir Arthur Eddington, his mentor, with whom he had discussed the work every week without a word of warning. Eddington made fun of it. If this were right, he said, a star would have to go on radiating and contracting until gravity could hold back the light itself. "I think there should be a law of Nature to prevent a star from behaving in this absurd way!" The hall laughed. Physicists such as Pauli knew that Chandrasekhar was right, but told him only in private. He gave up the subject, wrote a book about it and went to America. Eddington had seen everything: a collapse without end, a body from which no light comes. He had described a black hole, exactly, as a joke. In 1983 Chandrasekhar received the Nobel Prize.
+!exam Which pressure holds it? Hot gas: depends on $T$. Degenerate: only on density. That is the reason why a white dwarf can cool down in peace, and why helium in it burns like an explosion.
+>>>
+F: R\propto M^{-1/3} :: white dwarfs
+F: M_{Ch}=1.44M_\odot :: Chandrasekhar's limit
+F: R_S=\frac{2GM}{c^2} :: horizon
+F: L_{Edd}=1.3\cdot10^{31}\text{ W}\cdot\frac M{M_\odot} :: Eddington's limit
+W: "A black hole sucks everything in." At a distance it pulls like any star of the same mass.
+W: Thinking the Sun will become a supernova. It is much too light.
+W: Using the ideal gas for a white dwarf.
+N: [1] Find $R_S$ for $10M_\odot$ in km. Give your answer to 3 significant figures. = 29.5413 ~ 0.06
+N: [2] A white dwarf of $0.5M_\odot$ has the radius $R$. How large is one of $1M_\odot$, as a multiple of $R$ (slow electrons)? Give your answer to 3 significant figures. = 0.793701 ~ 0.0006
+N: [2] Find the density of a neutron star with $1.4M_\odot$ and 12 km in $10^{17}$ kg/m³. Give your answer to 3 significant figures. = 3.84707 ~ 0.006
+N: [2] A star shrinks from 10 000 km to 10 km and turned once in 1000 s. Find its period in ms. = 1 ~ 0.004
+N: [2] Find $g$ on that neutron star ($1.4M_\odot$, 12 km) in $10^{12}$ m/s². Give your answer to 3 significant figures. = 1.29064 ~ 0.006
+N: [2] Find the escape speed from a white dwarf ($1M_\odot$, 5600 km) in units of $c$. Give your answer to 3 significant figures. = 0.0229679 ~ 6e-05
+N: [2] The black hole in our galaxy has 4.2 million $M_\odot$. Find $R_S$ in AU. Give your answer to 3 significant figures. = 0.0829367 ~ 6e-05
+N: [2] Find Eddington's limit for $30M_\odot$ in $L_\odot$, in units of $10^6$. Give your answer to 3 significant figures. = 1.01881 ~ 0.006
+N: [2] A black hole eats 1 kg and radiates 10% of $mc^2$. How many times as much is this as the fusion of 1 kg of hydrogen (0.7%)? Give your answer to 3 significant figures. = 14.2857 ~ 0.06
+C: [1] The Sun will end as | a black hole | a neutron star | *a white dwarf | a supernova | Below 8 solar masses.
+C: [1] A white dwarf shines, because | it burns helium | *it is still hot and cools slowly | it turns | gas falls on it | Like an ember.
+C: [2] Iron in the core is the end, because | it is heavy | *neither fusing nor splitting it gives energy | it is magnetic | it is rare | The nucleus with the strongest binding.
+C: [2] A supernova of type Ia is a good standard candle, because | it is near | *it always happens near the same mass, Chandrasekhar's limit | it lasts long | it is red | A white dwarf that gets too heavy.
+C: [2] Pulsars slow down, since | gas brakes them | *they radiate, at the expense of their rotation | they grow | their mass falls | A magnet that turns sends out waves.
+C: [2] If the Sun were suddenly a black hole of the same mass, the Earth would | fall in | *go on along its orbit, in the dark | fly away | be torn apart | The same mass at the same distance.
+C: [2] The gold in a ring comes largely from | the Big Bang | the Sun | *collisions of neutron stars and rare supernovae | volcanoes | It needs a flood of neutrons.
+X: [2] A star core of radius $R$ with period $P$ shrinks to radius $r$. Find the new period. (in P,R,r) = P*r^2/R^2
+X: [2] Find the mean density inside the horizon for a mass $M$. (in M,G,c) = 3*c^6/(32*pi*G^3*M^2)
+Q: [4] Show why gravity wins above a certain mass if the electrons are nearly as fast as light.
++ kinetic $\frac{\hbar cN^{4/3}}R$ :: N^{4/3}|hbar c|\hbar c|kinetic
++ gravity $-\frac{GM^2}R$, $M\propto N$ :: GM^2|N^2|gravity
++ both $\propto\frac1R$ :: 1/R|same|both
++ $N^2$ beats $N^{4/3}$ for large $N$ :: beats|larger|large N|grows faster
+A: The electrons have $E\approx pc$ with $p\approx\frac{\hbar N^{1/3}}R$, together $\frac{\hbar cN^{4/3}}R$. Gravity gives $-\frac{GM^2}R\propto-\frac{N^2}R$. Both go like $\frac1R$, so shrinking does not change which is larger. But $N^2$ grows faster than $N^{4/3}$. Above a certain $N$ the sum is negative, and falls the further the smaller $R$ is: collapse without end.
+Q: [3] Why do two neutron stars, or black holes, that circle each other come closer?
++ they send out gravitational waves :: gravitational wave|wave
++ which carry energy away :: energy
++ total energy gets more negative, so the orbit shrinks and they get faster :: shrink|closer|faster
+A: Accelerated masses send out waves of space, and these carry energy away. The energy of the orbit is $-\frac{GMm}{2r}$; if it falls, $r$ gets smaller and the pair faster. This was first seen in 1974 with a double pulsar, whose period shrinks by 76 microseconds a year, just as Einstein's theory says.
+
+
+== as-3-1
+S: In 1929 Edwin Hubble plotted the speeds of galaxies against their distances, and got a line. The further away, the faster they flee. Are we in the middle? No. Bake a raisin cake, and every raisin sees all the others run away. Einstein's equations had said so twelve years before. He had not believed them, and had put in a term to stop it.
+<<<
+## Hubble's law
+!def Redshift | $1+z=\frac{\lambda_{seen}}{\lambda_{sent}}$. For small $z$: $v=cz$.
+!thm Hubble and Lemaître | $v=H_0d$ with $H_0\approx70$ km/s per Mpc.
+!key Space itself grows. All distances go like the **scale factor** $a(t)$, with $a=1$ today. Light is stretched with it: $1+z=\frac1a$. So $z$ says directly how much smaller the universe was. $H=\frac{\dot a}a$.
+### Worked example 1: a first age
+A galaxy has $z=0.023$. Find speed and distance. How old is the universe if the speed was always the same?
+Step 1. $v=0.023\cdot3\cdot10^5=6900$ km/s. $d=\frac{6900}{70}=99$ Mpc.
+Step 2. $t=\frac dv=\frac1{H_0}$, the same for all galaxies!
+Step 3. $\frac{3.09\cdot10^{19}\text{ km}}{70\text{ km/s}}=4.4\cdot10^{17}$ s $=14.0$ billion years.
+## One equation
+!thm Friedmann | $\left(\frac{\dot a}a\right)^2=\frac{8\pi G}3\rho-\frac{kc^2}{a^2}$.
+### Proof
+(With Newton.) A galaxy of mass $m$ on the edge of a ball of radius $r=ax$. Energy: $\frac12m\dot r^2-\frac{GMm}r=$ const, with $M=\frac43\pi r^3\rho$. Divide by $\frac12mr^2$. $\blacksquare$ Einstein's theory gives the same, and says what $k$ means: the curvature of space.
+!def Critical density | $\rho_c=\frac{3H^2}{8\pi G}$. With this density space is flat ($k=0$). Write $\Omega=\frac\rho{\rho_c}$.
+### Worked example 2: how empty is empty?
+Find $\rho_c$ today.
+Step 1. $H_0=\frac{70}{3.09\cdot10^{19}}=2.27\cdot10^{-18}$ /s.
+Step 2. $\rho_c=\frac{3\cdot(2.27\cdot10^{-18})^2}{8\pi\cdot6.67\cdot10^{-11}}=9.20\cdot10^{-27}$ kg/m³.
+Step 3. Five and a half hydrogen atoms in each cubic metre. The best vacuum on Earth holds millions of times more.
+!thm What thins out how | Matter: $\rho\propto a^{-3}$. Radiation: $\rho\propto a^{-4}$ (each photon is also stretched). Vacuum energy $\Lambda$: $\rho=$ const.
+### Worked example 3: three universes
+Flat space with only one ingredient: find $a(t)$ and the age.
+Step 1. Matter: $\dot a\propto a^{-1/2}$, so $a\propto t^{2/3}$ and $H=\frac2{3t}$: age $\frac2{3H_0}=9.3$ billion years.
+Step 2. Radiation: $\dot a\propto a^{-1}$: $a\propto t^{1/2}$, age $\frac1{2H_0}$.
+Step 3. Vacuum: $\dot a\propto a$: $a\propto e^{Ht}$, without beginning.
+Step 4. With matter alone the universe would be **younger** than its oldest stars (13 billion years). Something was wrong.
+## The surprise of 1998
+!thm Today | $\Omega_m=0.31$ (0.05 ordinary, 0.26 dark), $\Omega_\Lambda=0.69$, flat. Then the age is $t_0=\frac2{3H_0\sqrt{\Omega_\Lambda}}\ln\frac{1+\sqrt{\Omega_\Lambda}}{\sqrt{\Omega_m}}$.
+### Worked example 4: the true age
+Put in the numbers, with $H_0=67.7$.
+Step 1. $\frac1{H_0}=14.44$ billion years. $\sqrt{0.69}=0.831$, $\sqrt{0.31}=0.557$.
+Step 2. $\ln\frac{1.831}{0.557}=1.190$.
+Step 3. $t_0=\frac{2\cdot14.44}{3\cdot0.831}\cdot1.190=13.8$ billion years.
+!fig {"t":"chart","x":[-15,13],"y":[0,2.5],"h":300,"lx":"billion years from today","ly":"size of the universe","xt":[[-13.8,"−13.8"],[-9.63,"−9.6"],[10,"10"]],"yt":[[1,"1"],[2,"2"]],"c":[{"f":"(0.31/0.69)^(1/3)*sinh((x+13.8)/14.44*1.5*0.8307)^(2/3)","from":-13.799,"col":"t","lab":"ours","at":9,"dx":-22,"dy":-8},{"f":"((x+9.63)/9.63)^(2/3)","from":-9.629,"col":"red","dash":1,"lab":"matter only","at":8,"dx":18,"dy":20}]} | The dark energy lets the universe run away, and makes it older than matter alone would.
+### Worked example 5: when did it begin to speed up?
+$\frac{\ddot a}a=-\frac{4\pi G}3(\rho_m-2\rho_\Lambda)$. When did it change its sign?
+Step 1. $\rho_m=2\rho_\Lambda$: $\frac{0.31}{a^3}=2\cdot0.69$.
+Step 2. $a=\left(\frac{0.31}{1.38}\right)^{1/3}=0.608$, $z=0.645$.
+Step 3. About 6 billion years ago. Until then the universe braked; since then it accelerates.
+### Going deeper: two teams, one shock
+In the 1990s two teams raced to measure how much the expansion is slowing down. That it slowed down was clear to all: gravity pulls. They used exploding white dwarfs, which are all nearly equally bright. In the autumn of 1997 Adam Riess, 27 years old, sat over his numbers in Berkeley, and the mass of the universe came out negative. A mistake, of course. He looked for it for weeks. The far supernovae were too **faint**, by a quarter. They were further away than they could be. In January 1998 the other team, led by Saul Perlmutter, had the same. The expansion speeds up. Two thirds of the universe are something that pushes, and nobody has an idea what it is. Einstein's term from 1917, which he had thrown away as unnecessary, was back. In recent years new maps of galaxies have even hinted that the push may be getting weaker. If that is true, the story starts again.
+!exam For $\dot a\propto a^{-n}$ separate the variables: $a^nda\propto dt$. Always check your units for $H_0$: turn Mpc into km first.
+>>>
+F: 1+z=\frac1a :: redshift and size
+F: H^2=\frac{8\pi G}3\rho-\frac{kc^2}{a^2} :: Friedmann
+F: \rho_c=\frac{3H^2}{8\pi G} :: critical density
+F: a\propto t^{2/3} :: matter only
+W: "Galaxies fly through space away from us." Space between them grows.
+W: Using $v=cz$ for large $z$.
+W: Expecting the Solar System to expand with it. What is bound stays bound.
+N: [1] A galaxy is 200 Mpc away. Find its speed in km/s ($H_0=70$). = 14000 ~ 56.0
+N: [1] $z=3$. How large was the universe then, compared with today? = 0.25 ~ 0.001
+N: [2] By which factor was matter denser at $z=3$? = 64 ~ 0.26
+N: [2] A line of 121.6 nm is seen at 851.2 nm. Find $z$. = 6 ~ 0.024
+N: [2] $H_0=50$ and matter only. Find the age in billion years. Give your answer to 3 significant figures. = 13.0363 ~ 0.06
+N: [2] $H=140$ km/s/Mpc: how many times as large is $\rho_c$ as for 70? = 4 ~ 0.016
+N: [2] When were matter and vacuum energy equally dense? Give $a$ (0.31 and 0.69). Give your answer to 3 significant figures. = 0.765898 ~ 0.0006
+N: [2] Matter only: at which age (as a share of today's) was $a=\frac14$? = 0.125 ~ 0.0005
+N: [2] With vacuum energy alone, $\frac1H=17.3$ billion years. In how many billion years does $a$ double? Give your answer to 3 significant figures. = 11.9914 ~ 0.06
+C: [1] The centre of the expansion is | the Milky Way | in the direction of Andromeda | *nowhere, or everywhere | a black hole | Each place sees the same.
+C: [1] Andromeda comes **towards** us, because | Hubble was wrong | *it is so near that gravity has won | it is young | light bends | Bound systems do not take part.
+C: [2] Radiation thins out faster than matter, since | it is faster | *its photons also lose energy by stretching | it is absorbed | it has no mass | $a^{-4}$.
+C: [2] If $\Omega>1$ and there is no $\Lambda$, the universe | expands for ever | *turns round one day and falls together | is flat | is empty | Not enough speed to escape.
+C: [2] Supernovae fainter than expected mean | they burn differently in any case | *they are further away: the expansion has sped up | dust is blue | $H_0$ is zero | They must have been carried further.
+C: [2] We can see galaxies that are now 30 billion light years away in a universe of 13.8 billion years, because | light was faster | *space has grown behind the light on its way | clocks were wrong | the galaxies are faster than light through space | No signal overtook light.
+C: [2] Different methods give $H_0=67$ and $73$. This is | unimportant | *an open puzzle, the "Hubble tension" | a rounding error | due to units | Perhaps an error, perhaps new physics.
+X: [2] Matter only, flat: write the age in terms of $H$. (in H) = 2/(3*H)
+X: [2] Find $z$ when matter was $n$ times as dense as today. (in n) = n^(1/3)-1
+Q: [4] From $\rho\propto a^{-4}$ and $k=0$ derive $a\propto t^{1/2}$.
++ $\frac{\dot a}a\propto a^{-2}$ :: a^{-2}|1/a^2|a^-2
++ $\dot a\propto\frac1a$ :: 1/a|a^{-1}
++ separate $a\,da\propto dt$ :: a da|separat|integr
++ $a^2\propto t$ :: a^2|t^{1/2}|sqrt
+A: $H^2\propto\rho\propto a^{-4}$, so $\frac{\dot a}a\propto a^{-2}$, that is $\dot a\propto\frac1a$. Then $a\,da\propto dt$, integrated $\frac{a^2}2\propto t$, so $a\propto t^{1/2}$.
+Q: [3] Why does Hubble's law **not** show that we are at the centre?
++ law $v=Hd$ holds for differences :: difference|vector|relative
++ seen from any other galaxy: the same law :: any|every|other|same
++ raisin cake (or balloon) :: raisin|cake|balloon|dough
+A: Take two galaxies A and B with $\mathbf v=H\mathbf d$ as seen by us. Seen from A, B moves with $\mathbf v_B-\mathbf v_A=H(\mathbf d_B-\mathbf d_A)$: again Hubble's law. So everyone sees all the others running away. As in a cake that rises: every raisin sees the others move off, the far ones faster.
+
+
+== as-3-2
+S: Turn an old television to an empty channel. About one speck of snow in a hundred is light that has been on its way for 13.8 billion years. It is the oldest thing you can see. In it is written how hot the beginning was, what the world is made of, and why there are galaxies, and you.
+<<<
+## A thermometer for the past
+!thm Temperature | Radiation cools as space grows: $T=2.725\text{ K}\cdot(1+z)$. In the first ages $t\approx1\text{ s}\cdot\left(\frac{10^{10}\text{ K}}T\right)^2$ (up to a factor near 1).
+### Proof
+$\rho\propto T^4$ and $\rho\propto a^{-4}$, so $T\propto\frac1a$. And for radiation $a\propto t^{1/2}$. $\blacksquare$
+!key **A short history.** $10^{-6}$ s, $10^{13}$ K: quarks stick together to protons and neutrons. 1 s, $10^{10}$ K: neutrinos fly free. 3 minutes, $10^9$ K: the first nuclei. 380 000 years, 3000 K: the first atoms; the light gets free. 100 to 200 million years: the first stars. 9.2 billion years: the Sun. 13.8: you.
+## The helium in the balloon
+### Worked example 1: neutrons and protons
+A neutron is heavier than a proton by 1.293 MeV. While they still change into each other, $\frac{n_n}{n_p}=e^{-1.293\text{ MeV}/kT}$. At $kT=0.75$ MeV this stops. Find the ratio, and the share of helium.
+Step 1. $e^{-1.293/0.75}=0.178$, about 1 to 5.6.
+Step 2. Before nuclei can form some minutes go by; free neutrons decay (mean life 879 s). About 1 to 7 is left.
+Step 3. Now nearly all neutrons go into helium-4. Of 2 neutrons and 14 protons you get one He (4) and 12 H: $\frac4{16}=25\%$ of the mass.
+Step 4. Look anywhere in the universe, in the oldest gas: never less than 24 to 25% helium. This number is the strongest proof that the beginning was hot.
+### Worked example 2: why did it stop there?
+Why did the Big Bang not make iron?
+Step 1. No nucleus with 5 or 8 particles is stable. Helium + proton: falls apart. Helium + helium: too.
+Step 2. Stars get over this gap by bringing **three** heliums together, for which they need high density and thousands of years.
+Step 3. The universe had some minutes, and got thinner all the time. So: hydrogen, helium, a trace of lithium. All the rest of you was made in stars.
+## The oldest light
+!def Recombination | As long as electrons were free, light was scattered like in fog. At about 3000 K they were bound to protons. The fog lifted. What we see is this wall of fog, all around us, at $z=1090$.
+### Worked example 3: why 3000 K and not 150 000?
+The binding energy is 13.6 eV, that is $kT$ at 158 000 K. Why did hydrogen wait?
+Step 1. For each proton there are 1.6 billion photons. Even far out in the tail there are enough of them with 13.6 eV.
+Step 2. $e^{-13.6/kT}\approx10^{-9}$ gives $kT=\frac{13.6}{20.7}=0.66$ eV: 7600 K. With all factors (Saha's equation): 3700 K for half, 3000 K for the end.
+Step 3. Redshift: $\frac{3000}{2.725}=1100$. The light was orange then. Today it has 1 mm.
+### Worked example 4: count the photons
+At temperature $T$ there are $n=2.03\cdot10^7\,T^3$ photons per m³. How many are there now, and compared with atoms (0.25 per m³)?
+Step 1. $2.03\cdot10^7\cdot2.725^3=4.11\cdot10^8$ per m³: 410 in every cubic centimetre, also in the room where you sit.
+Step 2. Per atom: $\frac{4.1\cdot10^8}{0.25}=1.6\cdot10^9$.
+Step 3. So once there were a billion and one particles for each billion antiparticles. They destroyed each other. We are the one that was left over. Nobody knows where it came from.
+## Ripples
+!key The background is the same everywhere, up to 1 part in 100 000. These tiny ripples are sound waves in the hot gas, frozen at the moment when the fog lifted. The largest have had just time for one squeeze: their size is known, about 0.45 million light years then.
+### Worked example 5: the angles of a triangle
+The largest ripples should be seen at 1° if space is flat, at a larger angle if it is curved like a ball. Measured: 1°. What follows?
+Step 1. It is a triangle with a base of known length and sides of 13.8 billion years of light.
+Step 2. The sum of its angles is 180°, to within a fraction of a per cent.
+Step 3. So $\Omega=1.00$. But matter gives only 0.31. The missing 0.69 is the same dark energy that the supernovae had found, on quite another way.
+!fig {"t":"chart","x":[0,1300],"y":[0,6600],"h":290,"lx":"finer ripples →","ly":"strength","xt":[[220,"1°"],[540,"0.3°"],[810,"0.2°"]],"c":[{"f":"900+4800*exp(-((x-220)/95)^2)+1650*exp(-((x-540)/80)^2)+1700*exp(-((x-812)/85)^2)+300*exp(-((x-1120)/80)^2)-0.35*x*(x/1300)","from":20,"col":"t"}]} | The sound of the early universe (sketch of the measured curve). The first peak gives the shape of space, the others count ordinary and dark matter.
+### Going deeper: pigeons in the antenna
+In 1964 Arno Penzias and Robert Wilson at Bell Labs wanted to use a horn antenna, six metres wide, to listen to the Milky Way. There was a hiss. It came from everywhere, by day and night, in summer and winter. They checked every joint. They found two pigeons that had nested in the horn, and what they politely called a "white dielectric material". They cleaned it out. The hiss remained. Fifty kilometres away, in Princeton, Robert Dicke was just building an instrument to look for the glow of the Big Bang. The telephone rang during lunch. Dicke listened, hung up and said to his team: "Boys, we've been scooped." Penzias and Wilson had found the beginning of the world and had not known what it was. They got the Nobel Prize in 1978. The pigeons, sent away by post, had flown back at once.
+!exam Say first which **epoch** you are in: radiation ($a\propto t^{1/2}$) before 50 000 years, matter ($t^{2/3}$) after. Then $T\propto\frac1a$.
+>>>
+F: T=2.725\text{ K}\,(1+z) :: temperature in the past
+F: t\approx1\text{ s}\left(\frac{10^{10}\text{ K}}T\right)^2 :: the hot beginning
+F: \frac{n_n}{n_p}=e^{-\Delta mc^2/kT} :: neutrons in balance
+W: "The Big Bang was an explosion at a place." It was everywhere at once.
+W: The background light is not from the Big Bang itself, but from 380 000 years later.
+W: Thinking stars have made most of the helium. They added a few per cent.
+N: [1] How hot was the universe at $z=9$, in K? Give your answer to 3 significant figures. = 27.25 ~ 0.06
+N: [2] At which $z$ was it 300 K warm? Give your answer to 3 significant figures. = 109.092 ~ 0.6
+N: [2] How many seconds after the beginning was it $10^9$ K? = 100 ~ 0.4
+N: [2] $\frac{n_n}{n_p}=\frac15$. Find the share of helium by mass. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $\frac{n_n}{n_p}=\frac17$ and all neutrons go into helium. How many hydrogen nuclei are there for each helium nucleus? = 12 ~ 0.048
+N: [2] Find the wavelength at which the background shines most, in mm. Give your answer to 3 significant figures. = 1.06349 ~ 0.006
+N: [2] How many photons were there per cm³ at $z=1$? Give your answer to 3 significant figures. = 3286.4 ~ 6.0
+N: [2] Find the share of neutrons left after 200 s of decay (mean life 879 s). Give your answer to 3 significant figures. = 0.796498 ~ 0.0006
+N: [2] Radiation and matter were equally dense at $z=3400$. Find the temperature then in K. Give your answer to 3 significant figures. = 9267.73 ~ 6.0
+C: [1] We cannot see further back than 380 000 years with light, because | telescopes are too small | *before that the universe was opaque | light did not exist | it was dark | Fog of free electrons.
+C: [1] The background radiation comes from | the centre of the galaxy | *all directions | the Sun | one point | We are inside.
+C: [2] If neutrons and protons had the same mass, there would be | no helium | *almost only helium, and no water | more iron | no stars at all | Ratio 1 to 1.
+C: [2] The tiny ripples in the background are | errors | *the seeds of galaxies | holes | dust | Denser places pulled in more.
+C: [2] Without dark matter galaxies could hardly exist today, since | they would be too bright | *ordinary matter could only begin to clump after the fog lifted, too late | it is heavy | stars need it | Dark matter had begun long before.
+C: [2] Opposite parts of the sky have the same temperature though light never had time to go between them. An answer is | chance | *inflation: a tiny region was blown up | dark matter | heat conduction by stars | They once were neighbours.
+C: [2] The background is a little warmer in one direction and cooler in the other, because | the universe is lopsided | *we move with 370 km/s | of the Sun | of dust | Doppler.
+X: [2] $\frac{n_n}{n_p}=x$. Find the share of helium by mass. (in x) = 2*x/(1+x)
+X: [2] The background has the temperature $T$ today. Find $z$ when it was $B$. (in B,T) = B/T-1
+Q: [4] Estimate when the light got free: matter only, $z=1090$, age today 13.8 billion years. Why is the true value smaller?
++ $a=t^{2/3}$ :: 2/3|t^
++ $t=13.8\cdot10^9\cdot1091^{-3/2}$ :: 1091|3/2|1.5
++ $=3.8\cdot10^5$ years :: 380|383|3.8|3.83
++ radiation at first (and $\Lambda$ later) change it :: radiation|lambda|\Lambda|dark energy
+A: With $a\propto t^{2/3}$: $t=13.8\cdot10^9\cdot1091^{-3/2}=3.8\cdot10^5$ years. It hits the true value of 380 000 years very well, but partly by luck: radiation made the early expansion faster (earlier), and dark energy, which makes today's age larger than matter alone would, pushes the other way.
+Q: [3] Give three independent signs that there was a hot Big Bang.
++ galaxies move apart (redshift) :: redshift|expan|apart|Hubble
++ background radiation, 2.7 K :: background|2.7|radiation
++ 25% helium (and deuterium) everywhere :: helium|deuterium|element
+A: (1) Galaxies move apart: run the film backwards and everything is dense. (2) From all directions comes thermal radiation of 2.7 K, the cooled glow of a hot, dense time. (3) Everywhere there is about 25% helium, as nuclear physics predicts for the first minutes. Also distant, that is young, galaxies look different from old ones.

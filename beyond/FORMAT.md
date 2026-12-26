@@ -271,3 +271,63 @@ the opening scene, the picture near x = 720.
   spoken (`say`, `qn`, `an`). About five minutes, three questions, the last scene "Take this with you".
 - After changing a lecture, a film or a kit: `node scripts/check-beyond.mjs`, `node --test tests/beyond*.test.mjs`, then look at the
   changed scenes at 960 and at 390 px.
+
+## 8a. The study courses (56 courses, December 2026)
+The 36 courses added after the Discover ones (ids `aa nt to sa gc fo`, `qm ow as pn fl se el`, `pc ge ne hp cl`, `cs tc cr`,
+`mc fi li lw po oi` and the ones before them) are one source file each, `src/<id>1.txt`, and one tree, `data/tree-<id>-a.json`:
+three topics of two lectures. They have no films of their own yet (`"films": false` in data/courses.json).
+- Topics added later are a second part, so that the first one never changes: `src/<id>2.txt` and `data/tree-<id>-b.json`, with `<id>-b` in the
+  course's `parts`. Topic numbers go on from the first part. Never renumber or rename a lecture that is live: films and saved answers use its id.
+- Each lecture: `S:` a first look, notes with six or seven worked examples in steps, one `### Going deeper` story, `F:` three or
+  four formulas, `W:` three watch-outs, then 9 `N:`, 7 `C:`, 2 `X:` and 2 `Q:` questions with a model answer. A `C:` reason ends in a
+  full stop, or it is read as a fifth answer.
+- A new course needs its line in data/courses.json, its constellation in js/atlas.js (`SHAPE`, `ORDER`) and, if it fits one, a place
+  in a path (`PATHS` in js/study.js). Then run `node scripts/beyond-counts.mjs`: the home page's numbers come from it.
+- Still diagrams: `!fig {"t": …} | caption`, drawn by js/sketch.js. `chart`: `x`, `y` ranges, `xt`/`yt` ticks, `c` curves (`f` a formula
+  in x, or `p` a list of points; `col`, `lab` with `at`, `dx`, `dy`, `dash`), `pts`, `v`, `fill`. `draw`: 480 wide, `h` high, `e` a list of
+  strings such as `"box 20 30 120 40 blue |label"` (line, dash, arrow, both, box, disc, ring, arc, coil, poly, path, curve, curl, text; colours
+  ink dim t red blue gold green). `tree` (values in heap order, `null` for none), `cells` (rows with `lab`, `v`, `hot`) and `mol`.
+  Look at each one at 390 px and 1180 px: a label must not sit on a line or on the axis words.
+- A program is a block between two lines of three backticks.
+- Numbers are worked out by a program and a second time by hand or by another program; facts, dates and quotations are checked, and
+  a quotation that cannot be checked is told in our own words.
+
+## 9. Machines to play with (Play) and the Discover courses
+**Machines** are js/play/<group>.js, drawn by js/play.js (its list of fields is at the top): `Play.def(name, {…})` with a name, one line
+that says what to do, controls, a picture and up to three goals. `at` is the list of lectures it belongs to: it opens at the top of the
+first ones and gives a lecture its picture on the course map. In a lesson, `!lab <name>` places one. Rules:
+- Something moves under the finger within a second. The line says what to do, never what will be found out.
+- A goal is something to reach ("Make a full moon"), checked by the machine itself, and it can always be reached. Give each new
+  machine with goals a solver in tests/beyond-play-solve.mjs, which plays it to all its stars.
+- It must work at 390 px and at 1440 px. Give `tall` if the phone needs a taller picture.
+- After a change: `node scripts/build-beyond-play.mjs` (writes js/play-list.js), then with the repo served
+  `node scripts/beyond-play-pictures.mjs http://localhost:8000 <name>` (writes img/play/<name>.webp).
+
+**Discover** (`track: "discover"` in data/courses.json) has short lessons for anyone, with no mathematics needed to begin: `ai` (src/ai1.txt),
+`al` (src/al1.txt), `st` (src/st1.txt), `gm` (src/gm1.txt), `br` (src/br1.txt), `ea` (src/ea1.txt), `ht` (src/ht1.txt), `pa` (src/pa1.txt). A lesson has a `!guess`, at least one machine, short sections
+in plain words, and at least eight questions; no proofs, worked examples or formula list needed. Facts that can change carry their date.
+- `!guess Question | wrong | *right | wrong | why`: a puzzle to guess before reading. Older lectures have theirs in js/guess.js.
+- They have no films yet. When films/<part>.json exist, take the Discover filter off `Films.load` in js/app.js.
+
+## 10. 3D films — `beyond/cine/<lecture id>.js`
+One long shot of two and a half to four minutes through a world built in code (three.js). Linze wants one for every lesson (25 December 2026), likes `st-2-4` (Black holes) and `fo-1-2` (the cat) best, and wants them quick. The format of a scene is at the top of `js/cine.js`, the drawing kit at the top of `js/cine-kit.js`. Read those two films before writing one.
+
+**The idea.** One lesson, one idea, one picture nobody forgets. Ask first: what is the thing in this lesson you could fly round, squeeze, fall into or take apart? Build that. Never a graph on a board, never boxes with words, never floating letters. A real object or place from the student's world (a guitar, a bridge, a city at night, a cell, a coin) is worth more than an abstract surface; where the idea is abstract, give it a machine, a landscape or a crowd. No two films of a course may look alike: a different place, a different main colour, a different way for the camera to move.
+**True.** What moves is worked out from the real rule (forces, waves, probabilities, the algorithm itself), not drawn by eye. Every number is the lesson's own (`src/`), or worked out in the film. A model or a guess is called one. No invented quotes, dates or people, and no real person's face.
+**The words.**
+- 380 to 520 words, 10 to 13 scenes, three words a second. Sentences of 3 to 14 words, contractions, no lists, no formulas read aloud. Numbers as you would say them.
+- The first sentence is the strangest true thing in the lesson, said while something is already moving. No greeting, no "in this video", no "have you ever wondered", no history first.
+- Someone clever telling a friend: "Okay, so…", "Right?", "And that's the weird part." once each at most in a film; jokes are dry and few. Never: "imagine", "let's dive in", "fascinating", "incredible", "it turns out", "not just X, but Y", three things in a row for the rhythm, or a dash in the text.
+- Every sentence either shows something new or is cut. Something on the picture changes at least every four seconds: use `f.at(k)` and `f.p(k)` so it changes on the very word.
+- One question with a wrong answer most people choose (four options, `a` the full text of the right one, `c` its place), then `over2`/`n` for why. One slider that changes the thing itself, about two thirds through. The end is one line to remember, then one short question for the comments, different in every film.
+**The picture.**
+- `draw(f)` must depend on `f` alone, never on the frame before, so any moment can be opened. No `Math.random`: `K.seed(n)` and `K.rnd()`.
+- The camera never stands still, never jerks, and stays outside solid things. The main thing fills at least a third of the picture. Colours: a dark ground, one main colour and one accent; base colours of big lit things darker than you think (glow makes them brighter), `f.post.glow` about .3 for bright scenes.
+- Few words on the picture: at most two at a time, six words each, only what the eye cannot get alone (a name, a number). They stay clear of what they name. `at` counts sentences from 0. `f.phone` is true when the picture is taller than wide.
+- Light enough for an iPad: under 60,000 triangles, 20,000 dots, 300 things in one set; heavy sums once in `make`, not in `draw`.
+**For YouTube** each film has `beyond/cine/post/<id>.json`: `{ "title": under 70 characters, plain and curious, no capitals or emoji, "desc": two to four sentences, "tags": [5 to 10], "short": { "title": …, "cut": [[scene, first sentence, last sentence], …] } }`. `short` is the 25 to 50 seconds that work alone as an upright video, starting on the strongest sentence; scenes are numbered as `say` prints them, and the question and slider scenes are left out. `node scripts/cine-export.mjs <id> <folder> --audio <id>.mp3` makes the files: wide (1920 by 1080, with subtitles and a thumbnail) and upright (1080 by 1920, with captions); how it is used is at its top.
+**Making one.**
+1. Read the lesson in `src/`. Write the words, then the sets, then `draw` for each scene.
+2. `node scripts/cine.mjs say <id>`, `stills <id> <folder> both` and look at every sheet, wide and phone: is it beautiful, is it right, can a stranger tell what it is? Change it until it is. Then `try <id> <folder>` (every line must say ok) and `poster <id> <scene> <0..1>` for `beyond/img/cine-<id>.jpg`, the most striking moment.
+3. `FILM=<id> node --test tests/beyond-cine.test.mjs`.
+4. `node scripts/cine.mjs list` puts it in `js/cine.js`; raise `V` there and `cine.js?v=` in `index.html`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it.

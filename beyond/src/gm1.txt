@@ -1,0 +1,455 @@
+# Fresh Beyond, Discover: Games, Money and Choices.
+
+== gm-1-1
+S: Two people, one choice each: share or grab. Grabbing is always better for you. And if both think so, both lose. This tiny game explains arms races, group projects and dirty kitchens.
+<<<
+!guess Both share: 3 points each. Both grab: 1 each. One grabs from a sharer: 5 and 0. You play once, with a stranger. Which choice always gives you more, whatever the other does? | Sharing | *Grabbing | It depends on the other | Both are equal | If the other shares, grabbing gives 5 instead of 3. If the other grabs, it gives 1 instead of 0. Always more.
+## The trap
+| | The other shares | The other grabs |
+| You share | 3 and 3 | 0 and 5 |
+| You grab | 5 and 0 | 1 and 1 |
+The other one thinks just like you. So both grab, and both get 1. Yet both could have had 3. Nobody was stupid. Each did the sensible thing, and together they made a mess.
+!def Prisoner's dilemma | A game in which each player does better by being selfish, but all do worse if all are selfish.
+You have been in it. In a group project everyone hopes that the others will do the work. In a shared kitchen nobody washes up. Two countries both spend a fortune on weapons, and in the end neither is safer.
+## Once is not the same as again and again
+Now play ten rounds with the same person. Everything changes. What you do now has an answer tomorrow.
+!lab dilemma
+Against Copycat, who simply does what you did last, grabbing pays once and then costs you. The best against it is to share. (In the very last round you can grab and get away with it. But if both know which round is the last...)
+!key If you will meet again, being nice can be the clever thing.
+## So how do you get out?
+- Meet again, and remember.
+- Talk, promise, and make promises count.
+- Change the points: a fine, a mark for each member of the group, a rule.
+!note The game was invented in 1950 by Merrill Flood and Melvin Dresher. When their two test players had played it 100 times, both had shared in most rounds, although the theory said that they should not.
+!warn "Always better for you" is about these points. If you care about the other person, your own points are different, and so is the game.
+>>>
+F: \text{grab}>\text{share for each},\quad \text{both share}>\text{both grab} :: what makes it a dilemma
+W: Thinking that the players are stupid or bad. Each choice is sensible, and that is the trap.
+W: Comparing only who has more. The question is how much each of you gets.
+C: [1] Both players grab. How many points does each get? | 0 | *1 | 3 | 5 | Sharing would have given both 3.
+N: [1] Two players share for ten rounds. How many points do they have together? = 60 ~ 0
+A: $10\times(3+3)=60$. That is the most two players can get together.
+N: [2] You share in all ten rounds, the other always grabs. How many points more than you does the other have? = 50 ~ 0
+A: You get 0 and the other $10\times5=50$.
+C: [1] What makes ten rounds different from one? | You get tired | *The other can answer what you did | The points change | You cannot see the other | So what you do now has a price later.
+C: [2] Which of these is most like the dilemma? | Two people both want the last cake | *Everyone in a group hopes that someone else does the work | A race for the bus | A chess game | Each saves effort by doing nothing, and if all do, the project fails.
+N: [2] Against Copycat you share nine times and grab in the last round. How many points do you get? = 32 ~ 0
+A: $9\times3+5=32$.
+C: [2] A teacher gives each person in a group an own mark for their own part. What does that do? | It makes the work harder | *It changes the points, so that doing nothing no longer pays | Nothing | It ends the group | Change the game, and sensible people do something else.
+Q: [2] Explain why two sensible players may both end up worse than they had to.
++ for each one grabbing is better whatever the other does :: whatever|always|better for|each|either
++ but if both do it they get 1 instead of 3 :: both & 1|less|worse|3
+A: Whatever the other does, each player gets more by grabbing. So both grab and get 1 point each. If both had shared, they would have had 3 each.
+
+== gm-1-2
+S: If grabbing always pays, why is anyone ever kind? In 1980 Robert Axelrod asked for the best strategy, and let computers fight it out. The winner was the shortest program of all.
+<<<
+!guess A tournament of clever strategies, 200 rounds against each one. Which won? | The one that always grabs | The one with the most complicated plan | *One that begins by sharing, and then does what the other did last | One that plays at random | It is called Tit for Tat, it was sent in by Anatol Rapoport, and it needs only four lines.
+## Never beats anyone, wins it all
+Copycat, or Tit for Tat, cannot do better than the one it plays against. At best it draws. But it gets on well with everyone who is willing. The grabbers win every single match and end up poor, because they drag everyone down with them, each other most of all.
+## A village
+Now let it run for generations. Whoever scores well has more children, who play the same way.
+!lab village
+Meet only once, and the grabbers take over the village. Then everybody is poor. Meet often enough, and it turns round: they live off the ones who always share, and when those become few, they have nobody left to grab from. Copycats do well with each other, and take over.
+!key It is not enough to be nice. It takes meeting again, and an answer to those who grab.
+What did the good strategies have in common? Axelrod found four things.
+1. Nice: never grab first.
+2. Not a pushover: answer at once.
+3. Forgiving: after that, all is well again.
+4. Clear: the other quickly understands how you work.
+## When mistakes happen
+In real life there are misunderstandings. Turn up the mistakes. Two Copycats then get into a feud: you hit me, I hit you, for ever, and it all began with an accident. A bit more forgiveness helps: let one in ten pass.
+!note In the trenches of the First World War, soldiers on both sides sometimes stopped shooting to kill, without a word being spoken. They faced the same people for weeks. The generals ended it by moving the troops about all the time, so that nobody met the same enemy twice.
+!warn This is a model. It shows that kindness can win by itself, without anyone ordering it. It does not show that people are kind only for that reason.
+>>>
+W: Thinking that you must beat the others to come first. Tit for Tat never beats anyone.
+W: Thinking that always being nice is enough. Without an answer, it feeds the grabbers.
+C: [1] What does Tit for Tat do in the first round? | It grabs | *It shares | It waits | It chooses at random | It begins friendly, and then copies.
+C: [1] In the village everybody meets everybody only once. Who takes over? | The sharers | *The grabbers | The copycats | Nobody | Nobody can pay them back.
+C: [1] Why do grabbers end up poor when they are among themselves? | They fight | *They get only 1 point a round from each other | They have no children | They share too much | There is nobody left who shares.
+N: [2] Copycat meets Always grab for 10 rounds. How many points does Copycat get? = 9 ~ 0
+A: 0 in the first round, then both grab: 1 in each of the other nine.
+N: [2] In the same match, how many does the grabber get? = 14 ~ 0
+A: 5 in the first round and then 9 times 1. It wins the match, with little.
+C: [2] Two Copycats, and one grabs once by mistake. What follows? | Nothing | They both share again at once | *They take turns grabbing, on and on | Both stop | Each copies the last move of the other, so the mistake goes to and fro.
+C: [2] Which change makes it easier for kindness to win? | More strangers | *Meeting the same people again more often | Larger rewards for grabbing | Keeping results secret | What you do then comes back to you.
+Q: [2] An online shop shows how buyers have rated each seller. Why does this make sellers more honest?
++ cheating now has a cost later, because others can see it :: later|others|see|future|know|next|reputation|bad rating
++ it is as if they met again and again, although each buyer comes only once :: again|repeat|once|remember
+A: Without ratings a seller can cheat a buyer who never comes back. With ratings all later buyers see it. So it is as if they were meeting the same person again, and cheating costs money in the future.
+
+== gm-1-3
+S: Some games are over before they begin. If you know the trick and may choose who starts, you can never lose. Here is how you find such tricks yourself: begin at the end.
+<<<
+!guess Take 1, 2 or 3 stones in turn. Whoever takes the last one wins. There are 4 left and it is your turn. What now? | You win | *You lose, whatever you do | It depends on luck | A draw | Take 1, 2 or 3, and the other takes the 3, 2 or 1 that are left.
+## Backwards
+With 1, 2 or 3 stones left, you win at once. With 4 you lose, as we have just seen. With 5, 6 or 7 you can take 1, 2 or 3 and leave the other one with 4. So you win. And 8? Whatever you take leaves 5, 6 or 7, and those are good for the other. You lose.
+| Stones | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| Your turn | win | win | win | lose | win | win | win | lose | win |
+!lab nim
+!key Always leave a multiple of 4. Then, however many the other takes, you take what is missing to 4.
+In general, if up to $m$ stones may be taken, leave a multiple of $m+1$.
+!def Winning position | One from which you can force a win, however well the other plays. From a losing position every move leads to a winning one for the other.
+## Every such game is decided
+Take any game for two in which both see everything, there is no luck, and it must end. Then one of these is true: the first can always win, or the second can, or both can force a draw. Ernst Zermelo showed this for chess in 1913.
+So chess is decided too. We just do not know how. There are far too many positions to work backwards through them all. For noughts and crosses you can do it yourself: with good play it is a draw. For draughts, a team led by Jonathan Schaeffer did it in 2007, after 18 years of computing: a draw as well.
+!note This way of thinking is called backward induction. It works for plans too. When must I be at the airport? So when must I leave? So when must I pack?
+!warn It works only if you know the end. In a game with an unknown number of rounds there is nothing to begin from.
+>>>
+F: \text{leave a multiple of }(m+1) :: the trick, if up to $m$ may be taken
+W: Starting to think at the beginning. The end is much easier.
+W: Thinking the first player always has the advantage. With 20 stones and up to 3 at a time, the first one loses.
+N: [1] You may take 1 to 3 stones. There are 21 and it is your turn. How many should you take? = 1 ~ 0
+A: That leaves 20, a multiple of 4.
+N: [1] You may take 1 to 4 stones. There are 23 and it is your turn. How many should you take? = 3 ~ 0
+A: Leave a multiple of 5: 20.
+C: [1] With 1 to 5 stones at a time, which of these numbers would you like to leave to the other? | 10 | 15 | *18 | 20 | Multiples of 6.
+C: [2] You left 12 and the other took 2 (1 to 3 allowed). What now? | Take 1 | *Take 2 | Take 3 | It does not matter | Together it must be 4, which leaves 8.
+C: [2] Now whoever takes the last stone loses (1 to 3 allowed). With how many stones left has the player to move lost? | 3 | 4 | *5 | 6 | With 1 left you must take it. With 5, whatever you take, the other can leave you 1.
+C: [1] What do we know about chess? | White always wins | It is a matter of luck | *In theory it is decided, but nobody knows how | It never ends | The number of positions is far beyond any computer.
+C: [2] For which game does working backwards not give a sure win? | Noughts and crosses | Taking stones | Draughts | *Poker | There you do not see everything, and luck comes in.
+Q: [2] Two players name in turn a number from 1 to 10 and add them all up. Whoever reaches 100 wins. How should the first player play?
++ aim for the totals 89, 78 ... 1, that is steps of 11 :: 11|89|78
++ so begin with 1 and then always fill up to 11 :: 1
+A: Whoever reaches 89 wins, because the other cannot get to 100, but can then always be topped up to it. Before that, 78, 67 and so on, in steps of 11, down to 1. So begin with 1, and then always add as much as makes 11 together with the other's number.
+
+== gm-1-4
+S: A penalty takes less than half a second to reach the goal. The keeper has to guess. So do you. What is the best plan in a game where every plan can be guessed?
+<<<
+!guess You are much better at shooting left. Should you always shoot left? | Yes, always | No, always right | *No, because then the keeper is there | It makes no difference | A strength that everybody can count on is not much of a strength any more.
+## If there is a best move, it isn't
+Suppose there were a best corner. The keeper would know it too, and wait there. So it would no longer be the best. In such games no single move is best. The best plan is a mixture, and it has to be random.
+!lab penalty
+Try to beat the machine by hand. It is simple: it looks at your last kicks, finds the last time you did the same, and bets that you go on in the same way. People are easy to read. When we try to be random, we change sides too often, and avoid long rows. A coin has no such habit.
+!def Mixed strategy | Choosing by chance, with fixed shares, so that the other cannot use any pattern.
+## How often left?
+Say you score with 90% if you shoot left and the keeper goes right, but only 60% if the keeper goes left too. Right: 80% if the keeper goes the wrong way, 30% if not. Choose your share $p$ for left so that the keeper gains nothing by either choice.
+$$0.6p+0.8(1-p)=0.9p+0.3(1-p)$$
+This gives $0.5=0.8p$, so $p=0.625$. You should go left five times out of eight, and in no order that anyone can guess. Then you score 67.5%, whatever the keeper does.
+!key Do not make your own chances equal. Make it all the same to the other.
+## Do players do that?
+Ignacio Palacios-Huerta studied more than 1,400 penalties from top leagues. The players mixed their sides almost exactly as the theory says, and there was no pattern in the order. They had never done the sum. Those who could be read had not got that far.
+!note John Nash proved in 1950 that every game with a limited number of players and moves has such a balance, in which nobody can do better by changing only their own plan. He was 21.
+>>>
+F: \text{same result for the other, whatever they do} :: how you find the right mixture
+W: Thinking that random means "in turn". Left, right, left, right is very easy to read.
+W: Using your strongest side always.
+C: [1] Why is there no single best corner? | Goals are too big | *If there were one, the keeper would wait there | All corners are the same | The wind changes | Whatever is known to be best stops being best.
+C: [1] What mistake do people make when they try to be random? | They repeat too often | *They change sides too often | They always go left | They think too little | A real coin gives rows of four or five far more often than we expect.
+N: [1] In rock, paper, scissors, how often should you play rock, in percent? One decimal place. = 33.3 ~ 0.1
+A: A third each. Any other mixture can be used against you.
+N: [2] A fair coin is tossed five times. What is the chance, in percent, that all five are the same? = 6.25 ~ 0.01
+A: $2\times\left(\tfrac12\right)^5=\tfrac1{16}$.
+C: [2] In the example you should go left with 62.5%. You go left with 80%. What does a good keeper do? | Always right | *Always left | Toss a coin | Nothing new | Your habit has become worth using.
+N: [2] In the example, you go left with 80% and the keeper always goes left. How often do you score, in percent? = 64 ~ 0.01
+A: $0.8\times60+0.2\times80=64$. That is less than 67.5.
+C: [2] Inspectors check buses for tickets. Why at random? | It is cheaper to toss a coin | *A fixed pattern would soon be known | It is fairer to the drivers | They forget the plan | The same game: hide and seek.
+Q: [2] Why is a coin a better penalty taker than a clever player who is trying to surprise the keeper?
++ the coin has no pattern :: pattern|habit|random|predict
++ people have habits, such as changing sides too often, that can be read :: change|habit|people|human|often|read|guess
+A: A person who tries to surprise falls into habits, for example changing sides too often, and a good keeper can read them. A coin has no pattern at all, so there is nothing to read.
+
+== gm-2-1
+S: Two children, one cake, no fight. "You cut, I choose" is thousands of years old and still one of the best ideas about fairness that anybody has had.
+<<<
+!guess You cut, I choose. Who can be sure of at least half? | Only the one who cuts | Only the one who chooses | *Both | Neither | You can cut two pieces that are equal in your eyes. I can take the one that I like better.
+## Fair in whose eyes?
+Half of a cake sounds clear. But if one half has all the cherries? People like different things. So we ask each person: is my piece worth at least half to me?
+!def Fair share | A piece that is worth at least $1/n$ of the whole to you, when $n$ people share. It is your own judgement that counts.
+The one who cuts makes two pieces that are worth the same to them. Whatever is left, they have half. The one who chooses takes the better one, in their own eyes at least half. No judge is needed, and nobody has to trust anybody.
+!lab cake
+## Better than half for both
+Because you like chocolate and Bela likes cherries, a clever cut gives both of you more than half. That sounds like magic, but it is only this: what matters little to you matters a lot to her. Differences are not the problem. They are the reason why sharing can make everybody happier.
+!key If tastes differ, there is more to share out than 100%.
+But notice: to use this you have to know what Bela likes. If you guess wrongly, you lose. The safe cut needs no knowledge at all.
+## Three people
+"One cuts, the others choose" no longer works so simply. Here is a way for any number. Move a knife slowly from left to right over the cake. Whoever first thinks "now it is a fair share" calls stop and gets this piece. The others go on with the rest.
+Everybody is sure of a fair share. But is nobody jealous? The first one may later think that somebody else got more. A way without any jealousy for three people was found around 1960 by John Selfridge and John Conway. For any number of people, one that always ends after a limited number of cuts was found only in 2016, and that limit is ridiculously large.
+!note This is not only about cakes. It is used to share out an inheritance, rooms and rent in a flat, or chores.
+>>>
+F: \text{fair share}\ge\dfrac1n :: for $n$ people, each in their own eyes
+W: Thinking that fair means that all pieces are the same size.
+W: Thinking that "fair share" and "nobody is jealous" are the same. With three or more people they are not.
+C: [1] In "you cut, I choose", how should the one who cuts cut, without knowing the other's taste? | One large and one small piece | *So that both pieces are worth the same to them | Straight down the middle | As the other likes | Then it does not matter which one is taken.
+C: [1] Who decides if a piece is a fair share? | The oldest | A judge with a scale | *Each person for their own piece | The one who cuts | It is about what it is worth to you.
+N: [1] Five people share a cake. What must a fair share be worth to you at least, in percent? = 20 ~ 0
+A: $100\div5=20$.
+N: [2] To you a cake is worth 6 for its chocolate half and 2 for its cherry half. To Bela it is 1 and 7. You get the chocolate half, she the cherry half. What percentage of the whole is your piece worth to you? = 75 ~ 0.01
+A: $6\div8=75\%$, and Bela even has 87.5%.
+C: [2] When can both get more than half? | Never | *When they like different parts | When the cake is large | When they cut twice | Each gets what matters more to them.
+C: [2] The knife moves over the cake and three people watch. You would call at one third, but nobody has called and the knife is already past that. What do you do? | Wait on, it gets larger | *Call at once | Leave | Call at the very end | Since you think it is fair now, and someone else may call next. (If you wait and another calls, the rest is worth less than two thirds to you.)
+C: [2] Two flatmates share two rooms and a rent of 1,000. One names two prices that add up to 1,000, the other chooses a room at its price. Which idea is this? | An auction | *You cut, I choose | The dilemma | Tit for Tat | The price is the knife.
+Q: [2] Why does the one who cuts get at least half, even if the other is greedy?
++ they cut two pieces that are equal in their own eyes :: equal|same|half|two pieces
++ so whichever is taken, the one that is left is worth half to them :: left|whichever|other|remaining|any
+A: They cut so that both pieces are worth the same to them. The greedy one can take only one of them, and the piece that is left is worth exactly half.
+
+== gm-2-2
+S: The votes are in, nobody cheated, and everyone counted correctly. And still pizza wins, or noodles, or salad. It depends on how you count.
+<<<
+!guess 40% want pizza, 35% noodles and 25% curry. Everyone who likes curry hates pizza. Who should win? | Pizza, clearly | Noodles | Curry | *It depends on what you mean by "the most wanted" | Pizza has the most first places. But 60% would rather have noodles than pizza. Both are true.
+## One set of ballots, five winners
+Here are 55 people who have put five dishes in order. Nothing about the ballots ever changes. You only choose how to count them.
+!lab ballot
+| Way of counting | The idea |
+| Most first places | one cross each, as in many countries |
+| Final between two | the two best go into a second round |
+| Last one drops out | again and again, and those votes move on |
+| Points | 4 for the first place, 3 for the second... |
+| Every pair | who beats every other one in a straight fight? |
+Each of these is used somewhere in the world, and there is a good reason for each.
+!key The people's will is not a number that lies there waiting to be counted. The rule for counting is part of the result.
+## The spoiler
+Take away a dish that had no chance, and somebody else wins. In elections this happens all the time: two similar parties take votes from each other, and a third one wins that most people did not want.
+## Is there a perfect way?
+Let us ask for very little. If everyone prefers A to B, then B should not come before A. A dish that is not going to win should not change the order of two others. And no single person should decide it all. In 1951 Kenneth Arrow proved that with three or more choices, no way of ranking them from such ballots can keep all these rules every time. He was a young man, and later got a Nobel prize.
+!def Arrow's theorem | With three or more choices, every fair-looking way of turning rankings into one common ranking must sometimes break one of a few simple rules.
+!warn This does not mean that voting is useless. It means that we should agree on the rule before we vote, and not after.
+!note Sometimes there is not even a winner in pairs. If A beats B, B beats C and C beats A, we go round in a circle, like rock, paper, scissors. The Marquis de Condorcet noticed this in 1785.
+>>>
+W: Mixing up "most first places" with "more than half".
+W: Choosing the way of counting after seeing the ballots.
+N: [1] 18, 12, 10, 9, 4 and 2 people voted. How many votes are more than half? Give the smallest number. = 28 ~ 0
+A: Together 55, and half of that is 27.5.
+C: [1] What is a spoiler? | A dish that nobody likes | *One that cannot win but changes who does | A wrong ballot | The winner | It takes votes from somebody who is similar.
+C: [1] Pizza has the most first places, and 37 of 55 put it last. In a final between pizza and any other dish... | pizza wins | *pizza loses | it is a draw | nobody can tell | 37 people like the other one better.
+N: [2] Points 2-1-0. Three people put A, B, C, and two put B, C, A. How many points does B get? = 7 ~ 0
+A: $3\times1+2\times2=7$. A gets only 6, although more people put A first.
+C: [2] In that vote, who wins by first places? | *A | B | C | A draw | Three to two. By points it is B.
+C: [2] Three friends: one ranks A, B, C, one B, C, A, one C, A, B. Who beats all others in pairs? | A | B | C | *Nobody, it goes round in a circle | A beats B, B beats C, C beats A, each by two to one.
+C: [2] What did Arrow prove? | Voting is always unfair | One must use points | *No way of ranking three or more can keep a few simple rules every time | The largest party must win | Every method has some case in which it does something strange.
+Q: [2] Your class votes on a trip: beach, zoo or museum. Suggest a way of voting and give one reason for it and one weakness.
++ names a way, such as two rounds, points or dropping the last :: round|points|rank|last|drop|pair|first
++ gives a reason :: because|so that|more than half|everyone|fair|quick|easy|simple
++ gives a weakness :: but|weak|however|longer|spoiler|split|trick|problem|slow
+A: Two rounds: first everyone votes, then there is a final between the best two. The reason: the winner has more than half of the votes in the end. The weakness: a trip that is everybody's second choice can drop out in the first round.
+
+== gm-2-3
+S: A lake full of fish belongs to everyone. So everyone fishes. And one day it is empty. Nobody wanted that. How do you share something that grows back?
+<<<
+!guess A lake can hold 1,000 fish. With how many fish in it are the most young ones born in a year? | 1,000, as many as possible | 100, so that there is room | *About 500 | The number does not matter | With few fish there are few parents. In a full lake there is not enough food for the young. In the middle it is best.
+## What a lake gives you
+$$\text{young}=r\times F\times\left(1-\dfrac{F}{1\,000}\right)$$
+With $r=0.5$ and 500 fish that makes 125 a year. You can take those, every year, for ever. Take 130 every year, and the number falls a little. Then fewer are born. Then it falls faster.
+!lab fishpond
+!key You can live on the growth for ever. If you live on the stock, it looks fine for a while and then goes very fast.
+That is the nasty thing: for years you hardly notice. When the catch gets smaller, it is already late.
+## Why does nobody stop?
+Suppose ten families fish. If I take one fish more, I have the whole fish. The damage is shared by ten. So one more is always worth it for me. And the other nine think the same.
+!def Tragedy of the commons | What belongs to all is overused, because each gets the full gain and only a small part of the harm.
+It is the dilemma from the first topic, with many players. The cod off Newfoundland was fished for almost 500 years. In 1992 there was so little left that fishing was stopped. Around 30,000 people lost their work, and decades later the cod had only partly come back.
+## It does not have to be a tragedy
+Elinor Ostrom travelled and looked at how people really do it: Swiss mountain meadows, Spanish canals, fishing villages in Turkey. In many places it had gone well for hundreds of years, without the state and without an owner. She found what they had in common: clear borders, rules made by the users themselves, people who watch, small punishments that grow, and a cheap way to settle quarrels. In 2009 she was the first woman to win the Nobel prize in economics.
+!note The air is a lake like this too. Everyone who burns coal, oil or gas has the full use of it, and the warming is shared by eight billion.
+>>>
+F: \text{young}=r F\left(1-\dfrac FK\right) :: growth when a place can hold $K$
+W: Thinking that a full lake gives most fish. It gives hardly any young.
+W: Judging the state of the lake by today's catch.
+N: [1] $r=0.5$, the lake can hold 1,000 fish and has 200. How many young are born in a year? = 80 ~ 0.01
+A: $0.5\times200\times0.8=80$.
+N: [1] And with 800 fish? = 80 ~ 0.01
+A: $0.5\times800\times0.2=80$. The same as with 200.
+C: [1] There are 200 fish, 80 are born each year, and you catch 100. What happens? | It stays the same | It grows slowly | *It shrinks, faster and faster | It shrinks and then stops by itself | With fewer fish, fewer are born.
+C: [1] Why is one more fish always worth it for a single family? | Fish are cheap | *They get the whole fish and only a small part of the harm | They are bad people | It does not harm anyone | That is the heart of the tragedy.
+C: [2] The lake has 200 fish and you want a good catch for many years. What is best at first? | Catch 125 at once | Catch 80 every year | *Catch nothing or very little for a few years | Add another boat | Let it grow to about 500, then take 125 a year.
+C: [2] What did Elinor Ostrom find? | Only the state can help | Everything must have an owner | *Groups often manage it themselves, with good rules | It always ends badly | She went and looked, instead of only thinking about it.
+N: [2] Ten families. One more fish brings a family 10 and harms the lake by 30, shared equally. What does the family gain in the end? = 7 ~ 0
+A: $10-30\div10=7$. And all together lose 20.
+Q: [2] A class shares one box of coloured pens, and they keep disappearing. Suggest two rules that could help, and say why one of them works.
++ names two rules, such as counting them, a person who looks after them, or signing for them :: count|sign|look after|person|check|list|name|own|return|watch|rule
++ says that taking one now costs something, or is noticed :: notice|see|cost|know|who|pay|responsible|replace
+A: Everyone signs when they take a pen, and one student counts them at the end of the day. It works because people now notice if somebody keeps one, so it is no longer free to take it.
+
+== gm-2-4
+S: A city opens a new road, and everyone needs longer to get to work. Then it closes a road, and the traffic gets better. It sounds like a joke. It is mathematics, and it has really happened.
+<<<
+!guess Everyone always takes the way that is quickest for them. Is this then the best for everybody together? | Yes, of course | *Not always | Only in the rain | Only with few cars | Each looks at their own time. Nobody looks at how much they slow down the others.
+## Two ways to work
+4,000 cars go from A to B every morning. There are two ways. Each has a wide road that always takes 45 minutes, and a narrow one that takes longer the more cars are on it: the number of cars divided by 100.
+Half take the upper way and half the lower: $2\,000\div100+45=65$ minutes for everyone. Calm.
+!lab shortcut
+Now a new road opens between the two in the middle, so quick that it takes no time at all. Great! Everyone uses the narrow road, the new one and the other narrow road. But now all 4,000 are on both narrow roads: $40+40=80$ minutes. 15 more than before.
+!def Braess's paradox | Adding a road can make the way longer for everyone, if everyone chooses for themselves.
+## Why does nobody go back?
+Try it. Suppose you alone take the old way: 40 minutes on the narrow road, then 45 on the wide one: 85. That is even worse. So everyone stays where they are, and everyone is annoyed.
+!key A balance is a state in which nobody can do better alone. It need not be a good state.
+Dietrich Braess, a German mathematician, found this in 1968. In Seoul, a motorway through the middle of the city was torn down in the early 2000s and a stream was brought back to light. Many expected chaos. It did not come.
+## More than roads
+The same can happen in electricity grids and in computer networks. You can even see it with springs and strings: cut a string, and the weight hangs higher than before.
+!warn It is not true that new roads always make things worse. Set the number of cars to 1,500, and it helps. The paradox needs the right amount of traffic.
+!note What helps? Sometimes a price. If people pay for the narrow road when it is full, some take the other way, and then all are quicker. London, Stockholm and Singapore do something like it.
+>>>
+F: \text{time}=\dfrac{\text{cars}}{100} :: the narrow roads in this lesson, in minutes
+W: Thinking that a balance is always the best for all.
+W: Thinking that new roads always make it worse. It depends on the traffic.
+N: [1] 3,000 cars, old roads only, half on each way. How many minutes does everyone need? = 60 ~ 0
+A: $1\,500\div100+45=60$.
+N: [2] 3,000 cars, and all use the new road and both narrow ones. How many minutes? = 60 ~ 0
+A: $30+30=60$. With 3,000 cars the new road brings nothing.
+N: [2] 2,000 cars, all over the new road. How many minutes do they save compared with the old roads? = 15 ~ 0
+A: Old: $10+45=55$. New: $20+20=40$.
+C: [1] All 4,000 cars use the new road. You alone take the old way. How do you do? | Better | *Worse, 85 instead of 80 minutes | The same | Much better | That is why nobody leaves.
+C: [1] What is a balance in this sense? | The best for all | *Nobody can do better by changing alone | Equal numbers everywhere | No traffic | It can be bad for all, and still nobody moves.
+C: [2] Which earlier lesson is most like this one? | Halve it | *Share or grab | You cut, I choose | Nim | What is best for each is not best for all.
+C: [2] What could bring everyone back to 65 minutes? | Faster cars | *Closing the new road, or making it cost something | A second new road | More cars | Then the old balance comes back.
+Q: [2] Explain to the mayor why closing a road could make traffic quicker.
++ everyone chooses the way that is best for themselves, and all crowd onto the same roads :: everyone|each|own|crowd|same road|all
++ without the shortcut they spread out again :: spread|half|other|both ways|divide|share
+A: Everyone takes the way that is quickest for them. The shortcut draws them all onto the same two narrow roads, and those get slow. If it is closed, people spread out over both ways again, and everyone gets there sooner.
+
+== gm-3-1
+S: Would you rather have a million now, or one cent today, two tomorrow, four the day after, and so on for a month? Take the cents.
+<<<
+!guess One cent on day 1, doubled every day. How much is it on day 30? | About 3 dollars | About 1,000 dollars | About 100,000 dollars | *More than 5 million dollars | $2^{29}$ cents are 536,870,912 cents. On day 20 it was still only about 5,000 dollars. That is what makes it so hard to believe.
+## Interest on interest
+Put 1,000 into an account that adds 5% a year. After one year you have 1,050. In the second year you get 5% of 1,050, not of 1,000. So 52.50 instead of 50. That is only 2.50 more. How boring!
+Wait. After 14 years it has doubled, after 28 years it is four times as much, after 42 years eight times.
+$$\text{money}=\text{start}\times\left(1+\dfrac{p}{100}\right)^{\text{years}}$$
+!lab interest
+!def Compound interest | Interest is added to the money, and from then on it earns interest itself.
+## The rule of 72
+How long until it doubles? Divide 72 by the percentage.
+| Interest | Doubles in about |
+| 2% | 36 years |
+| 6% | 12 years |
+| 9% | 8 years |
+| 24% | 3 years |
+Look at the last line. That is about what many credit cards charge. There the same magic works against you. Someone who owes 1,000 and pays nothing owes 2,000 three years later.
+!key Time does the work. Somebody who starts at 20 with a little often ends with more than somebody who starts at 40 with a lot.
+## The other side
+Prices rise as well. If they rise by 3% a year, then a million in 40 years buys only about as much as 300,000 today. What counts is how much your money grows faster than prices.
+!warn Nobody can promise you 10% a year without risk. If someone does, be careful. Charles Ponzi promised 50% in 45 days, in 1920. He paid the first people with the money of the next ones. It works until no new ones come.
+!note An old story tells of the man who invented chess. As a reward he asked for one grain of rice on the first square, two on the second, four on the third, and so on. The king laughed. For the last square alone he would have needed several hundred times all the rice the world grows today.
+>>>
+F: M=S\left(1+\dfrac{p}{100}\right)^{n} :: start $S$, $p$ percent, $n$ years
+F: \text{doubling time}\approx\dfrac{72}{p} :: the rule of 72
+W: Working with the same interest every year, as if nothing had been added.
+W: Forgetting that prices rise too.
+N: [1] 1,000 at 10% a year. How much is it after two years? = 1210 ~ 0.01
+A: $1\,000\times1.1\times1.1=1\,210$.
+N: [1] By the rule of 72, in how many years does money double at 8%? = 9 ~ 0.01
+A: $72\div8=9$.
+N: [2] Money doubles every 9 years. You put in 500. How much is it after 36 years? = 8000 ~ 0
+A: Four doublings: $500\times16=8\,000$.
+C: [1] What does compound interest mean? | Interest is paid in coins | *You also get interest on the interest | Interest only once | The bank keeps the interest | That is why the curve bends upwards.
+C: [2] Your savings earn 2% and prices rise by 3%. What happens? | You can buy more each year | *You can buy a little less each year | Nothing | You lose all the money | The number grows, but what it buys shrinks.
+C: [2] A debt grows by 24% a year and nothing is paid back. After 9 years it is about... | twice as large | three times | *eight times | 24 times | It doubles every 3 years: $2^3=8$.
+C: [2] A pond has a lily that covers twice as much each day. On day 30 the pond is full. When was it half full? | Day 15 | Day 20 | *Day 29 | Day 28 | One day before. Doubling surprises you at the end.
+Q: [2] Aisha saves 100 a month from 20 to 30 and then leaves it alone. Ben saves 100 a month from 30 to 60. At 7% Aisha has more at 60. How can that be?
++ her money had more time to grow :: time|longer|years|earlier|early
++ it earns interest on interest and doubles about every ten years :: interest|doubl|grow|compound
+A: Aisha's money starts earlier and so has more years to grow. At 7% it doubles about every ten years, so what she had at 30 becomes about eight times as much by 60. Ben puts in three times as much, but most of it has little time.
+
+== gm-3-2
+S: Nobody tells the farmers how many mangoes to bring. No office works out the price. And yet there are mangoes in the shop, and nearly always about the right number. Who does that?
+<<<
+!guess After a storm there are few mangoes left. A law forbids raising the price. What happens? | Everyone gets a mango | *There are queues, and many go home without one | The farmers bring more | Nothing | There are still too few. If the price does not decide who gets them, something else will: who comes first, or who knows the seller.
+## Two crowds
+Twelve people want a mango. One would give 13 for it, the next 12, another only 2. Twelve people have one to sell. One would give it away for 1, another only for 12.
+Set a price for all. Everyone who thinks "that is good for me" stays, the others go home.
+!lab market
+Too dear: many sellers, few buyers. The sellers who are left over will soon ask for less. Too cheap: a queue. Some of those who wait will offer more. So the price moves by itself towards the point where both crowds are equally large.
+!def Equilibrium price | The price at which just as many want to sell as want to buy.
+!key A price is a message. If it rises, it tells buyers: use less. It tells sellers: bring more.
+The remarkable thing is that nobody has to know why. A frost in Brazil makes coffee dearer, and a student in Kuala Lumpur drinks tea instead, and has never heard of the frost.
+## Who gains?
+The buyer who would have paid 13 and pays 7 has gained 6. The seller who would have taken 1 has gained 6 as well. Add up all these gains. At the balance, the sum is as large as it can be.
+## What the market does not see
+- It asks who can pay, not who needs it most. Somebody without money does not count, however hungry.
+- The smoke from the factory is in no price, though it harms people.
+- If there is only one seller, that seller can ask for almost anything.
+!warn "The market has found the price" does not mean "the price is fair". Those are two questions.
+!note In 1962 Vernon Smith tested it with his students. He gave each a secret number, let them shout, and after a few rounds they had found nearly the exact price, though none of them knew more than their own number. In 2002 he got a Nobel prize for such experiments.
+>>>
+W: Thinking that the seller alone makes the price. Without buyers it is only a wish.
+W: Mixing up "balanced" and "fair".
+C: [1] The price is above the balance. What do you see? | A queue of buyers | *Sellers who are left with their goods | Neither | An empty shop | Many want to sell and few want to buy.
+C: [1] A heat wave comes and everyone wants ice cream. What happens to the price, if it is free to move? | It falls | *It rises | It stays | It vanishes | More buyers at every price.
+N: [1] You would pay 13 for a mango and get it for 7. How much have you gained? = 6 ~ 0
+A: $13-7=6$.
+N: [2] Buyers would pay 10, 8, 6 and 4. Sellers want at least 3, 5, 7 and 9. At a price of 6.50, how many mangoes change hands? = 2 ~ 0
+A: Buyers with 10 and 8, sellers with 3 and 5.
+N: [2] In the same market, how large are all the gains together? = 10 ~ 0
+A: $(10-3)+(8-5)=7+3=10$. The price does not matter for the sum: it only shares it out.
+C: [2] A city forbids rents above a low limit. What is the likely result? | More flats are built | *More people look for a flat than there are flats | Rents rise | Nothing | It helps those who have one already. Those who are looking wait longer.
+C: [2] What does the price of a flight usually not contain? | The fuel | The pilot's pay | *The harm that its exhaust does to others | The profit | A cost that falls on people who neither buy nor sell. A tax can bring it into the price.
+Q: [2] There is a frost in Brazil and coffee gets dearer. How does that help to share out the little coffee there is?
++ some people drink less or something else :: less|tea|other|stop|fewer|instead
++ farmers elsewhere bring more, or it goes to those who want it most :: more|elsewhere|farmers|sell|most|bring
+A: The higher price makes some people drink less coffee, or tea instead. At the same time, farmers in other countries try to sell more. So the little that is left goes further, and nobody has to give orders.
+
+== gm-3-3
+S: A bicycle is up for auction. It is worth 80 to you. Should you bid 80? In one kind of auction this is exactly right. In another it is a sure way to gain nothing at all.
+<<<
+!guess All bids are in sealed envelopes. The highest wins and pays its own bid. The thing is worth 80 to you. What happens if you always bid 80? | You gain a lot | *You sometimes win, but never gain anything | You never win | You lose money | You pay 80 for something worth 80 to you. You might as well have stayed at home.
+## Pay what you bid
+So you have to bid less than 80. But how much less? Low: if you win, you gain a lot, but you rarely win. High: you win often and gain little.
+With three rivals whose bids lie anywhere between 0 and 100, the chance of beating them all with a bid $b$ is $(b/100)^3$. Your average gain is
+$$(80-b)\times\left(\dfrac{b}{100}\right)^3$$
+and that is largest at $b=60$: three quarters of what it is worth. With one rival it would be half, with nine rivals nine tenths.
+!lab auction
+## Pay the second price
+Now change one little thing. The highest bid still wins, but pays only as much as the second highest. It sounds like a present to the buyer. Watch what happens to your thoughts.
+Your bid no longer decides what you pay. It only decides whether you win. Bid 90, and you also win when the next one bids 85. Then you pay 85 for something worth 80 to you. Bid 70, and you miss it when the next one bids 75, though you would have liked to pay that.
+!key If you pay the second price, the best bid is simply the truth.
+!def Second-price auction | The highest bid wins and pays the second highest. Also called a Vickrey auction, after William Vickrey, who described it in 1961.
+Nobody has to spy on anyone or be clever. The rule makes honesty the best plan. To design rules like that is a job of its own. eBay's system, in which the computer bids for you up to your limit, works almost the same way.
+## The winner's curse
+A jar full of coins is auctioned. Nobody knows how much is in it, and everyone guesses. Some guess too low, some too high. Who wins? The one with the highest guess, which is probably too high! The winner often pays more than there is in the jar.
+!warn If you win against many who knew as much as you did, ask yourself what they saw that you did not.
+!note Search engines sell their adverts by auction, in the split second in which your page loads. Billions of times a day.
+>>>
+F: \text{gain}=(\text{worth}-\text{price})\times P(\text{win}) :: on average
+W: Bidding your full worth when you pay your own bid.
+W: Bidding more than it is worth to you "because I only pay the second price".
+C: [1] Second-price auction. Bids: 90, 72, 55. What does the winner pay? | 90 | *72 | 55 | 81 | The highest wins and pays the second highest.
+C: [1] It is worth 50 to you and you pay the second price. What is the best bid? | 25 | 45 | *50 | 60 | Say what it is worth. The bid decides only whether you win.
+N: [2] Worth 80, own bid is paid, one rival between 0 and 100. Your average gain is $(80-b)\times b/100$. For which $b$ is it largest? = 40 ~ 0.01
+A: The parabola $b(80-b)$ is highest halfway between 0 and 80.
+N: [2] What is that largest average gain? = 16 ~ 0.01
+A: $40\times40\div100=16$.
+C: [1] More and more rivals, and you pay your own bid. What should you do? | Bid less | *Bid closer to what it is worth | Bid more than it is worth | Always bid 60 | With many rivals a low bid almost never wins.
+C: [2] A jar of coins is auctioned to 50 people. Why should you bid much less than your guess? | The jar may break | *If you win, your guess was the highest, and so probably too high | Coins are heavy | You must pay twice | The winner's curse.
+C: [2] In the first kind of auction, why is it useful to know the others' plans, and not in the second? | It is useful in both | *In the second, your best bid does not depend on them | In the second you see the bids | It is not allowed | That is what makes it so simple for the bidders.
+Q: [2] Your little brother bids 100 for a toy worth 60 to him: "I only pay the second price anyway." What do you tell him?
++ if the second bid is between 60 and 100, he has to pay more than it is worth to him :: more than|second|between|pay|70|80|90
++ bidding 60 wins in all the cases in which he wants to win :: 60|worth|truth|exactly|real
+A: If somebody else bids 80, you win and pay 80 for something worth 60 to you. If you bid 60, you win whenever the others bid less, and those are just the cases in which you want it.
+
+== gm-3-4
+S: A casino has no idea who will win tonight. It does not need to. It knows, to within a few percent, how much it will have earned at the end of the year.
+<<<
+!guess Roulette has 18 red, 18 black and one green field. You bet on red. Who has the advantage? | You | Nobody | *The casino, by a hair | It depends on how lucky you are | 18 out of 37 is 48.6%. The one green field pays for the building, the lights and the free drinks.
+## The value of a bet
+Bet 1 on red. With 18 chances out of 37 you win 1, with 19 you lose 1. On average:
+$$\dfrac{18}{37}\times1-\dfrac{19}{37}\times1=-\dfrac{1}{37}\approx-0.027$$
+!def Expected value | What a bet brings on average if you make it very often: each result times its chance, all added up.
+Less than 3 cents from each dollar. Nobody notices that in one evening. In one evening, luck is much larger than the 3 cents.
+!lab casino
+After 100 spins quite a few are ahead. They tell their friends about it. After 10,000 spins almost nobody is. Luck grows only like the square root of the number of spins, and the loss grows with the number itself. So in the long run the loss always wins.
+!key A small disadvantage and a lot of time beat any amount of luck.
+## The sure trick
+"Double after every loss. Some time you must win, and then you are 1 ahead." It sounds watertight. But after seven losses in a row, you have already lost 127 and must put down 128, only to win 1 in the end. Seven losses in a row come about once in 100 tries. Then you are broke, or you reach the table's limit.
+You win small amounts often and a huge one is lost rarely. Multiplied out, it is −1/37 of all you have bet, just as before. No system of bets can turn many bad bets into a good one.
+!warn The wheel has no memory. After ten times black, red is not "due". The chance is 18 in 37, as always. In Monte Carlo in 1913 black came 26 times in a row, and people lost millions because they kept betting on red.
+## When it is worth it
+Insurance is also a bet with a negative value. The company wants to earn something, after all. Still it can make sense: a small sure loss instead of a rare one that would ruin you. Insure your house, not your phone case.
+!note If gambling ever stops being a game, for you or for someone you know, talk to someone. Nobody can win it back: you have just seen why. There are helplines that cost nothing.
+>>>
+F: E=\sum(\text{gain}\times\text{chance}) :: the expected value of a bet
+W: Thinking that red is due after many blacks.
+W: Judging a game by the people who tell you that they won. The others say nothing.
+N: [1] A game: 1 chance in 10 to win 5, otherwise you lose 1. What is the expected value? = -0.4 ~ 0.001
+A: $0.1\times5-0.9\times1=-0.4$.
+N: [1] You bet 1 on red 1,000 times. How much do you lose on average? A whole number. = 27 ~ 0.5
+A: $1\,000\div37\approx27$.
+N: [2] You double after every loss, starting with 1, and lose five times in a row. How much have you lost by then? = 31 ~ 0
+A: $1+2+4+8+16=31$.
+C: [1] Black has come eight times. What is the chance of red now? | Almost certain | Exactly half | *18 out of 37 | Less than before | The wheel does not know what has been.
+C: [1] Why does the casino want you to stay long? | It likes company | *The longer you play, the surer its advantage | It pays less then | So that you eat there | Luck evens out, the 1/37 does not.
+C: [2] A lottery ticket costs 2. The chance of winning 1,000,000 is one in 2 million. What is it worth on average, before you pay? | 2 | 1 | *0.50 | 0.05 | $1\,000\,000\div2\,000\,000=0.5$. You pay 2 for it.
+C: [2] When does insurance make sense, although you lose on average? | Never | Always | *When the damage would ruin you | When it is cheap | You pay a little to be sure that you will never have to pay very much.
+Q: [2] A friend has "a system" for roulette: double after every loss. Explain what is wrong with it.
++ a long row of losses comes sooner or later, and then you cannot pay the next bet :: row|broke|run out|limit|enough money|cannot|can't
++ you win only 1 each time but can lose a great deal, or each bet is still bad :: 1|small|little|average|negative|1/37|each bet
+A: Each time it works, you win only 1. But sooner or later there is a long row of losses, and the next bet is larger than all you have. Then you lose everything at once. Every single bet has a small disadvantage, and adding up bad bets does not make a good one.

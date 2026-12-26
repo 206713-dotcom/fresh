@@ -1,0 +1,49 @@
+{
+ "course": "cs",
+ "part": "cs-b",
+ "files": [
+  "src/cs2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "From your code to a data centre",
+   "lectures": [
+    {
+     "id": "cs-4-1",
+     "code": "4.1",
+     "title": "What happens to your code",
+     "blurb": "Compilers, types and a tidy memory",
+     "mins": 50
+    },
+    {
+     "id": "cs-4-2",
+     "code": "4.2",
+     "title": "A thousand computers as one",
+     "blurb": "Data centres, agreement and pictures",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Machines for pictures, and machines you can trust",
+   "lectures": [
+    {
+     "id": "cs-5-1",
+     "code": "5.1",
+     "title": "Ten thousand small hands",
+     "blurb": "GPUs, drawing and learning",
+     "mins": 60
+    },
+    {
+     "id": "cs-5-2",
+     "code": "5.2",
+     "title": "Isolation",
+     "blurb": "Memory of one's own, virtual machines, trust",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

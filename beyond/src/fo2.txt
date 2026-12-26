@@ -1,0 +1,352 @@
+# Fresh Beyond, Fourier Analysis, part two.
+
+== fo-4-1
+S: You hit a bell, switch on a lamp, let go of a pendulum. All these things have a beginning, and they fade or grow. Eternal sine waves are bad at beginnings. Pierre-Simon Laplace's machine multiplies by a fading $e^{-st}$ first, and then something wonderful happens: derivatives turn into multiplication, and what happened at the start is packed into the equation by itself.
+<<<
+## The machine
+!def Laplace transform | For a function $f(t)$, $t\ge0$: $\displaystyle F(s)=\int_0^\infty f(t)\,e^{-st}\,dt$, for $s$ large enough. We write $f\to F$.
+### Worked example 1: three by hand
+Find the transforms of $1$, $e^{at}$ and $t$.
+Step 1. $\int_0^\infty e^{-st}dt=\frac1s$ for $s>0$.
+Step 2. $\int_0^\infty e^{at}e^{-st}dt=\frac1{s-a}$ for $s>a$: the same with $s-a$ in place of $s$.
+Step 3. By parts: $\int_0^\infty te^{-st}dt=\left[-\frac{t}{s}e^{-st}\right]_0^\infty+\frac1s\int_0^\infty e^{-st}dt=\frac1{s^2}$.
+!key A small table: $1\to\frac1s$, $t^n\to\frac{n!}{s^{n+1}}$, $e^{at}\to\frac1{s-a}$, $\cos\omega t\to\frac s{s^2+\omega^2}$, $\sin\omega t\to\frac\omega{s^2+\omega^2}$.
+### Proof
+For the last two put $a=i\omega$: $e^{i\omega t}\to\frac1{s-i\omega}=\frac{s+i\omega}{s^2+\omega^2}$. The real part is the cosine, the imaginary part the sine. $\blacksquare$
+!thm The rule that makes it worth it | $f'\to sF(s)-f(0)$ and $f''\to s^2F(s)-sf(0)-f'(0)$.
+### Proof
+By parts: $\int_0^\infty f'e^{-st}dt=\left[fe^{-st}\right]_0^\infty+s\int_0^\infty fe^{-st}dt=-f(0)+sF(s)$. Use it twice for $f''$. $\blacksquare$
+!fig {"t":"draw","h":210,"e":["box 20 24 180 46 blue","text 110 53 blue |equation for f(t)","box 280 24 180 46 gold","text 370 53 gold |algebra for F(s)","box 280 140 180 46 gold","text 370 169 gold |F(s) solved","box 20 140 180 46 red","text 110 169 red |solution f(t)","arrow 204 47 276 47 ink","text 240 36 t |transform","arrow 370 74 370 136 ink","text 416 110 t |easy","arrow 276 163 204 163 ink","text 240 152 t |table","dash 110 74 110 136 dim","text 62 110 dim |hard"]} | The way round is longer and much easier.
+## Solving equations
+### Worked example 2: a first equation
+$f'+2f=6$, $f(0)=1$.
+Step 1. Transform: $sF-1+2F=\frac6s$.
+Step 2. $F=\frac{1+6/s}{s+2}=\frac{s+6}{s(s+2)}=\frac3s-\frac2{s+2}$ (partial fractions: cover up $s$ and put $s=0$: $\frac62=3$; cover up $s+2$, $s=-2$: $\frac4{-2}=-2$).
+Step 3. Read the table backwards: $f(t)=3-2e^{-2t}$. Check: $f(0)=1$.
+### Worked example 3: a swing that is pushed in its own time
+$f''+f=\sin t$, $f(0)=f'(0)=0$.
+Step 1. $(s^2+1)F=\frac1{s^2+1}$, so $F=\frac1{(s^2+1)^2}$.
+Step 2. From $t\cos t\to\frac{s^2-1}{(s^2+1)^2}$ and $\sin t\to\frac{s^2+1}{(s^2+1)^2}$ we get $\sin t-t\cos t\to\frac2{(s^2+1)^2}$.
+Step 3. $f(t)=\frac12(\sin t-t\cos t)$. The factor $t$ grows without end: resonance. In the picture of $s$ it is a **double** pole at $\pm i$.
+!def Poles | The values of $s$ where $F$ becomes infinite. A pole at $s=-a+i\omega$ means a part $e^{-at}$ that swings with $\omega$.
+!key All poles in the left half: everything dies out, the system is **stable**. One pole in the right half: something grows without end.
+### Worked example 4: is it safe?
+A robot arm obeys $f''+(3-k)f'+4f=0$, where $k$ is how strongly its motor reacts. For which $k$ is it stable?
+Step 1. Poles: $s^2+(3-k)s+4=0$. The product of the two is 4, the sum is $k-3$.
+Step 2. Both real parts are negative exactly if the sum is negative: $k<3$.
+Step 3. At $k=3$ the poles are $\pm2i$: it swings for ever. Above, the arm shakes itself to pieces. An engineer sees that without solving anything.
+## Jumps, blows and memory
+!def Late start | Let $u(t-a)$ be 0 before $a$ and 1 after. Then $f(t-a)u(t-a)\to e^{-as}F(s)$. A very short blow with total push 1 at time 0, $\delta(t)$, has the transform 1.
+### Worked example 5: a lamp that is switched on and off
+A capacitor obeys $f'+f=1$ from $t=0$ to 2, then $f'+f=0$, with $f(0)=0$. Find $f(3)$.
+Step 1. The right side is $u(t)-u(t-2)\to\frac{1-e^{-2s}}s$. So $F=(1-e^{-2s})\left(\frac1s-\frac1{s+1}\right)$.
+Step 2. $f(t)=(1-e^{-t})-(1-e^{-(t-2)})u(t-2)$.
+Step 3. $f(3)=(1-e^{-3})-(1-e^{-1})=0.318$.
+!thm Convolution | $\displaystyle\int_0^tg(\tau)h(t-\tau)\,d\tau\to G(s)H(s)$. If $h$ is the answer to one blow, then $f=g*h$ is the answer to **any** push $g$.
+### Worked example 6: one blow tells all
+A shock absorber answers a blow at time 0 with $h(t)=e^{-t}$. How does it answer a push that is 1 from time 0 on?
+Step 1. $f(t)=\int_0^te^{-(t-\tau)}d\tau=1-e^{-t}$.
+Step 2. By the table: $\frac1s\cdot\frac1{s+1}=\frac1s-\frac1{s+1}$. The same.
+Step 3. That is why engineers hit a car body with a hammer and listen, and why a clap in a church is enough to make any song sound as if sung there.
+### Going deeper: the engineer who did not care
+In the 1880s Oliver Heaviside, a telegraph man who had left school at sixteen, solved the equations of cables by treating $\frac d{dt}$ as if it were a number $p$. He divided by it, took its square root, and got the right answers. Mathematicians were horrified. Asked to defend himself, he replied with a question in return: should he refuse his dinner because he does not fully understand digestion? With his methods he found how to build telephone lines that do not blur speech over long distances. Later others showed that his $p$ is Laplace's $s$, and that his tricks were theorems. He also put Maxwell's equations into the four lines that everybody now learns. He died poor, in a house in Devon that he had furnished with blocks of granite.
+!exam Do not forget the starting values. With $f(0)\ne0$ the terms $-f(0)$, $-sf(0)-f'(0)$ carry half of the marks.
+>>>
+F: F(s)=\int_0^\infty f(t)e^{-st}\,dt :: definition
+F: f'\to sF-f(0),\quad f''\to s^2F-sf(0)-f'(0) :: derivatives
+F: e^{at}\to\frac1{s-a},\ \cos\omega t\to\frac s{s^2+\omega^2},\ \sin\omega t\to\frac\omega{s^2+\omega^2} :: table
+F: f(t-a)u(t-a)\to e^{-as}F(s) :: late start
+W: Transforming a product as the product of transforms. That belongs to the convolution.
+W: Reading a pole at $+2$ as a fading $e^{-2t}$. $\frac1{s-2}$ is $e^{2t}$, which grows.
+W: Losing the sign of $f(0)$: it is $sF-f(0)$.
+N: [1] $f(t)=e^{-3t}$. Find $F(2)$. = 0.2 ~ 0.0008
+N: [2] $f(t)=t^3$. Find $F(2)$. = 0.375 ~ 0.0015
+N: [2] $f'+4f=8$, $f(0)=0$. Find $f(0.5)$. Give your answer to 3 significant figures. = 1.72933 ~ 0.006
+N: [2] $F(s)=\frac{5}{(s+1)(s+6)}$. Find $f(1)$. Give your answer to 3 significant figures. = 0.365401 ~ 0.0006
+N: [2] $f''+9f=0$, $f(0)=2$, $f'(0)=0$. Find $f(1)$ (radians). Give your answer to 3 significant figures. = -1.97998 ~ 0.006
+N: [2] $f'+f=\delta(t-1)$, $f(0)=0$. Find $f(3)$. Give your answer to 3 significant figures. = 0.135335 ~ 0.0006
+N: [2] The poles of a system are $-0.5\pm6i$. After what time has the swing fallen to $\frac1e$? = 2 ~ 0.008
+N: [2] $F(s)=\frac{s+4}{s^2+4s+13}$. What is the angular frequency of $f$? = 3 ~ 0.012
+N: [3] $f''+f=\sin t$ with rest at the start. Find $f(2\pi)$. Give your answer to 3 significant figures. = -3.14159 ~ 0.006
+C: [1] $\frac1{s+5}$ belongs to | $e^{5t}$ | *$e^{-5t}$ | $5t$ | $\cos5t$ | $a=-5$.
+C: [2] A system has the poles $-1$, $-3$ and $0.1$. It is | stable | *not stable | at rest | swinging | One pole in the right half is enough.
+C: [2] $f(0)=3$. Then $f'$ has the transform | $sF+3$ | *$sF-3$ | $sF$ | $3sF$ | The rule for the derivative.
+C: [2] $\frac{e^{-2s}}{s}$ is | a fading function | *a step that starts at $t=2$ | a blow at 2 | a line | Late start of the function 1.
+C: [2] $\frac{1}{(s^2+4)^2}$ in a solution tells you | it dies out | *the swing grows with $t$ | nothing swings | it is a blow | A double pole on the imaginary axis.
+C: [2] For large $t$, $F(s)=\frac{6}{s(s+2)}$ gives $f$ close to | 0 | 6 | *3 | 2 | The pole at 0 has the part $\frac62$.
+C: [2] A blow is answered by $h$. The answer to two blows at 0 and at 1 is | $2h(t)$ | *$h(t)+h(t-1)u(t-1)$ | $h(t)^2$ | $h(2t)$ | Add the answers, the second starts late.
+X: [2] Find the transform of $e^{-t}+t$. (in s) = 1/(s+1)+1/s^2
+X: [2] $f'+af=1$, $f(0)=0$. Find $f(t)$. (in a,t) = (1-exp(-a*t))/a
+Q: [5] Solve $f''+3f'+2f=0$ with $f(0)=1$, $f'(0)=0$ by the Laplace transform, and say what happens for large $t$.
++ $s^2F-s+3(sF-1)+2F=0$ :: s^2F|3s
++ $F=\frac{s+3}{(s+1)(s+2)}$ :: s+3
++ $=\frac2{s+1}-\frac1{s+2}$ :: 2/(s+1)|\frac2{s+1}|frac{2}{s+1}|partial
++ $f=2e^{-t}-e^{-2t}$ :: 2e^{-t}|2e^-t
++ it goes to 0 :: 0|dies|zero
+A: $s^2F-s+3(sF-1)+2F=0$, so $F=\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2}$ and $f(t)=2e^{-t}-e^{-2t}$. Check: $f(0)=1$, $f'(0)=-2+2=0$. Both poles are negative, so it dies out to 0.
+Q: [3] Why does an engineer look at the poles of a system and not at a full solution?
++ each pole gives a part $e^{st}$ :: e^|part|term
++ real part negative: dies out, positive: grows :: negative|left|grows|dies
++ so stability can be read without solving :: stab|without
+A: Each pole $s$ of the transform gives a part $e^{st}$ in the solution. Its real part says if this part fades (negative) or grows (positive), and its imaginary part how fast it swings. So one sees at once if the system is stable, whatever the start and the push are.
+
+
+== fo-4-2
+S: Play a tune and take its Fourier transform. You learn exactly which notes were played, and nothing about when. The same notes backwards give the same picture. But music is a score: which note, and at what time. For that we need waves that begin and end. They now store the fingerprints of the FBI and the films in your cinema, and they heard two black holes collide.
+<<<
+## A window on the sound
+!def Short-time transform | Cut out a short piece of the signal with a window, transform it, move the window on. The picture of time (across), frequency (up) and strength (colour) is a **spectrogram**.
+### Worked example 1: the price of a window
+A window lasts 50 ms. How fine can we tell two tones apart? Is that enough for a bass and for a violin?
+Step 1. Two tones can be told apart if their waves differ by about one full swing inside the window: $\Delta f\approx\frac1{0.05}=20$ Hz.
+Step 2. Bass notes near 41 Hz are 2.4 Hz apart: hopeless. We need about 0.4 s.
+Step 3. High notes near 2000 Hz are 119 Hz apart: far more than enough. There a window of 10 ms would do and would show the beat much better.
+Step 4. One window does not suit all. Low tones need long windows, high tones short ones.
+!fig {"t":"draw","h":240,"e":["path 30 30 210 30 210 190 30 190 30 30 ink","line 75 30 75 190 dim","line 120 30 120 190 dim","line 165 30 165 190 dim","line 30 70 210 70 dim","line 30 110 210 110 dim","line 30 150 210 150 dim","text 120 222 t |one window for all","path 270 30 450 30 450 190 270 190 270 30 ink","line 270 110 450 110 blue","line 270 150 450 150 blue","line 270 170 450 170 blue","line 292 30 292 110 blue","line 315 30 315 110 blue","line 337 30 337 110 blue","line 360 30 360 150 blue","line 382 30 382 110 blue","line 405 30 405 110 blue","line 427 30 427 110 blue","line 315 110 315 150 blue","line 405 110 405 150 blue","line 360 150 360 170 blue","text 360 222 t |wavelets","text 14 114 dim |f"]} | Each box has the same area: you cannot beat the uncertainty. But you can choose its shape. Wavelets are narrow in time for high tones and narrow in frequency for low ones.
+## Averages and differences
+!def Haar's wavelet | Let $\psi=1$ on $[0,\frac12)$, $-1$ on $[\frac12,1)$ and 0 elsewhere. All its copies, squeezed by powers of 2 and shifted, $2^{j/2}\psi(2^jt-k)$, are perpendicular to each other and have length 1.
+### Worked example 2: perpendicular, by looking
+Show that $\psi(t)$ and $\psi(2t)$ are perpendicular.
+Step 1. $\psi(2t)$ lives on $[0,\frac12)$, where $\psi(t)=1$ is constant.
+Step 2. $\int\psi(t)\psi(2t)\,dt=1\cdot\int\psi(2t)\,dt=0$, since up and down cancel.
+Step 3. That is the whole secret: a small wavelet always sits where a larger one is constant.
+!key In practice: replace each pair $a,b$ by the average $\frac{a+b}2$ and the half difference $\frac{a-b}2$. Then do the same with the averages.
+### Worked example 3: eight numbers
+Transform $9,7,3,5,6,6,2,2$.
+Step 1. Averages $8,4,6,2$; differences $1,-1,0,0$.
+Step 2. Averages of these: $6,4$; differences $2,2$.
+Step 3. Average $5$; difference $1$. Result: $5\mid1\mid2,2\mid1,-1,0,0$.
+Step 4. Way back: $5\pm1=6,4$. Then $6\pm2=8,4$ and $4\pm2=6,2$. Then $8\pm1$, $4\mp1$, $6,6$, $2,2$. Nothing is lost.
+### Worked example 4: throw away and keep
+Set all differences with size 1 or less at the finest level to 0. What comes back, and what is the largest error?
+Step 1. Keep $5\mid1\mid2,2\mid0,0,0,0$.
+Step 2. Back: $8,8,4,4,6,6,2,2$ against $9,7,3,5,6,6,2,2$.
+Step 3. Largest error 1. Four numbers instead of eight. In a photo, where most neighbours are almost equal, 95% of the differences can go and you hardly see it.
+### Worked example 5: why it is fast
+How many steps does a list of $N$ numbers need? Compare with the fast Fourier transform for $N=10^6$.
+Step 1. First round: $N$ sums and differences. Second: $\frac N2$. Then $\frac N4$, and so on.
+Step 2. Total: $N(1+\frac12+\frac14+\dots)<2N$: two million.
+Step 3. The fast Fourier transform needs about $N\log_2N=20$ million. Wavelets are faster still.
+## Edges
+!warn Fourier hates corners. For a jump the Fourier numbers fall only like $\frac1n$, everywhere. One edge disturbs the whole picture.
+### Worked example 6: one jump, two languages
+A signal of 1024 values is 0 up to some place and 1 after it. How many of its Haar numbers are not 0? How many Fourier numbers?
+Step 1. On each level only the wavelet that sits on the jump sees something. All others see a constant: 0.
+Step 2. $1024=2^{10}$: ten levels, so at most 10, and the average: 11 numbers.
+Step 3. Fourier: in general all 1024. Edges are what pictures are made of. That is why JPEG 2000 and digital cinema use wavelets, and why old JPEGs show dirt around letters.
+### Going deeper: smooth, short and with no formula
+Haar's boxes (1910) have edges themselves, and smooth sounds do not like them. Can a wavelet be smooth, have an end, and still be perpendicular to all its copies? For decades nobody knew one. In 1987 Ingrid Daubechies found them. The simplest is built from four numbers, $\frac{1\pm\sqrt3}8,\frac{3\pm\sqrt3}8$, and its graph is a jagged mountain that no formula describes; you can only compute it, by letting it repeat itself at smaller and smaller size. In September 2015 a tremor of a few thousandths of the width of a proton shook two detectors four kilometres long. One of the programs that saw it first used wavelets, since it had to find something short, with rising pitch, whose form nobody knew before. It was the sound of two black holes becoming one.
+!exam When you explain the difference between Fourier and wavelets, use both words: **frequency** and **time**. Fourier gives the first exactly and loses the second.
+>>>
+F: \Delta f\cdot\Delta t\approx1 :: tones that a window can separate
+F: \frac{a+b}2,\ \frac{a-b}2 :: one Haar step
+F: a=\text{average}+\text{difference},\ b=\text{average}-\text{difference} :: and back
+F: \text{steps}<2N :: fast wavelet transform
+W: Thinking that a better computer could show time and frequency both exactly. It is a law, not a fault.
+W: Mixing up the order: difference is first minus second.
+W: "Differences are zero, so there is no signal." Zero differences mean that it is constant there.
+N: [1] A window lasts 0.2 s. How far apart must two tones be, about, in Hz? = 5 ~ 0.02
+N: [2] Two bass notes, 55 Hz and 58.3 Hz. How long must the window be, in s? Give your answer to 3 significant figures. = 0.30303 ~ 0.0006
+N: [2] One Haar step on the pair $13,5$. What is the half difference? = 4 ~ 0.016
+N: [2] Transform $10,6,4,0$ fully. What is the average that is left at the end? = 5 ~ 0.02
+N: [2] For the same four numbers: what is the difference on the coarse level? = 3 ~ 0.012
+N: [2] The transform is $7\mid2\mid1,-3$. What is the last of the four numbers? = 8 ~ 0.032
+N: [2] How many levels has a list of 4096 numbers? = 12 ~ 0.048
+N: [2] A step function with 65 536 values: at most how many Haar numbers (with the average) are not 0? = 17 ~ 0.068
+N: [2] About how many times more steps than the fast wavelet transform ($2N$) does the fast Fourier transform ($N\log_2N$) need for $N=2^{20}$? = 10 ~ 0.04
+C: [1] The Fourier transform of a tune played backwards has | other frequencies | *the same strengths | no low tones | half the strengths | It does not know when.
+C: [2] A longer window | shows time better | *shows frequency better | shows both better | changes nothing | More swings to compare.
+C: [2] $\int\psi(t)\,dt$ for a wavelet is | 1 | *0 | $\frac12$ | infinite | As much up as down.
+C: [2] For a photo of a clear blue sky most differences are | large | *almost 0 | negative | 1 | Neighbours are nearly equal.
+C: [2] Low tones need | short windows | *long windows | no window | many windows at once | A slow wave needs time to show itself.
+C: [2] An edge in a signal is described with few numbers by | Fourier | *wavelets | both | neither | Only the wavelets at the edge see it.
+C: [2] Haar's transform of four equal numbers $c$ is | $c,c,c,c$ | *$c,0,0,0$ | $4c,0,0,0$ | $0,0,0,c$ | With averages, not sums.
+X: [2] One Haar step on $a,b$. What is $\text{average}^2-\text{difference}^2$? (in a,b) = a*b
+X: [2] The full Haar transform of $a,b,a,b$ has one coarse average. What is it? (in a,b) = (a+b)/2
+Q: [4] Explain why one fixed window is a bad choice for music with a deep bass and fast high notes, and how wavelets solve it.
++ uncertainty: fine frequency needs a long window :: long|frequency
++ short window for exact time :: short|time
++ bass needs long, high notes need short :: bass|low|high
++ wavelets squeeze with the frequency :: squeez|scale|wavelet|shorter
+A: A window can separate tones only if their distance is about $\frac1{\text{length}}$. Bass notes are only a few Hz apart, so they need a long window. But a long window blurs the time of fast high notes, which are far apart in frequency and would be fine with a short one. Wavelets are one shape, stretched for low tones and squeezed for high ones, so each range gets the window it needs.
+Q: [3] Compress $4,4,4,4,4,4,12,12$ with Haar and say how many numbers have to be stored.
++ first level: averages 4,4,4,12 and differences 0 :: 4|0
++ second: averages 4, 8, difference -4 :: 8|-4
++ third: average 6, difference -2 :: 6|-2
+A: Level one: averages $4,4,4,12$, all differences 0. Level two: averages $4,8$, differences $0,-4$. Level three: average 6, difference $-2$. Not zero are only $6$, $-2$ and $-4$: three numbers (with their places) instead of eight.
+
+== fo-5-1
+S: Turn an amplifier right up without a guitar: it hisses. This hiss is not a fault of the maker. It is heat, and it says how warm the wire is. From another hiss, which would not go away however they swept the pigeon droppings out of their aerial, two engineers learned that the world had a beginning. A random signal has no Fourier transform worth looking at. But its **power** has one, and in it lies everything.
+<<<
+## What is regular in chance
+!def Autocorrelation | $R(\tau)=\langle x(t)\,x(t+\tau)\rangle$. $R(0)$ is the mean power. How quickly it falls says how long the signal remembers.
+!thm Wiener and Khinchin | The power spectrum is the Fourier transform of the autocorrelation: $S(f)=\int R(\tau)\,e^{-2\pi if\tau}\,d\tau$, and $\langle x^2\rangle=\int S(f)\,df$.
+### Worked example 1: a forgetful signal
+$R(\tau)=4e^{-|\tau|/\tau_0}$, $\tau_0=1$ ms. Spectrum? Where does it bend?
+Step 1. $S(f)=\frac{2\cdot4\,\tau_0}{1+(2\pi f\tau_0)^2}$.
+Step 2. Flat below $f_0=\frac1{2\pi\tau_0}=159$ Hz, above it falling like $\frac1{f^2}$.
+Step 3. Short memory: wide spectrum. No memory at all: all frequencies alike, **white**. So one reads from the bend how long something lasts, be it the flicker of a quasar (days, so it is no larger than light days) or a protein in a membrane.
+!fig {"t":"chart","x":[0,5.4],"y":[0,1.15],"lx":"f in units of the bend","ly":"S(f)","h":235,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"]],"c":[{"f":"1/(1+x*x)","col":"red","lab":"long memory","at":1.7,"dx":8,"dy":14},{"f":"0.45","col":"blue","dash":1,"lab":"no memory: white","at":3.6,"dx":-20,"dy":-12}],"pts":[{"x":1,"y":0.5,"col":"gold","lab":"half","dx":8,"dy":-10}]} | From the bend one reads off the memory. White noise is a flat line.
+### Worked example 2: white through a filter
+Noise of density $S_0$ (two-sided) goes through an RC low pass. What power comes out?
+!thm Filters | $S_{\text{out}}(f)=|H(f)|^2\,S_{\text{in}}(f)$. Phases do not matter: noise has none that one could spoil.
+Step 1. $|H|^2=\frac1{1+(2\pi fRC)^2}$.
+Step 2. $\int_{-\infty}^{\infty}\frac{S_0\,df}{1+(2\pi fRC)^2}=\frac{S_0}{2RC}$.
+Step 3. That is as though all went through up to $B=\frac1{4RC}=\frac\pi2f_c$ and nothing above. Less bandwidth, less noise: that is why a radio for far stations is narrow, and why it then sounds dull.
+## The warmth in a wire
+### Worked example 3: Johnson's hiss
+!thm Nyquist (1928) | A resistor $R$ at temperature $T$ makes in a bandwidth $B$ the voltage $V_{\text{rms}}=\sqrt{4kTRB}$.
+100 kΩ, 300 K, 20 kHz?
+Step 1. $4\cdot1.38\cdot10^{-23}\cdot300\cdot10^5\cdot2\cdot10^4=3.31\cdot10^{-11}\ \text{V}^2$.
+Step 2. $V=5.76$ µV. A guitar pickup gives some 100 mV: far enough above. A microphone gives 1 mV and less.
+Step 3. Check with Example 2: the noise on the capacitor is $\frac{4kTR}2\cdot\frac1{2RC}=\frac{kT}C$, so $\frac12C\langle V^2\rangle=\frac12kT$: exactly the share that thermodynamics gives each freedom. $R$ has gone. A lovely proof that the formula is right, and a thermometer that needs no calibration.
+### Worked example 4: grains of rain
+A current of 1 µA consists of electrons arriving at random. Noise in 10 kHz?
+Step 1. Schottky, 1918: $I_{\text{rms}}=\sqrt{2eIB}$.
+Step 2. $\sqrt{2\cdot1.6\cdot10^{-19}\cdot10^{-6}\cdot10^4}=56.6$ pA.
+Step 3. From the hiss one hears how large the drops are. In 1997 it was used to measure the charge of the carriers in a strongly cooled layer in a magnetic field: $\frac e3$. Such things exist.
+## Finding something in it
+### Worked example 5: average it away
+A signal of 1 µV in noise of 20 µV, repeated on demand. How often to reach 5 : 1?
+Step 1. The signal adds like $N$, the noise like $\sqrt N$: the ratio grows as $\sqrt N$.
+Step 2. $\frac1{20}\sqrt N=5$: $N=10000$.
+Step 3. So one records what the brain does at a click in the ear: 2000 clicks, one hears one tiny wave. Newborn babies are tested for deafness in this way while they sleep.
+### Worked example 6: a known shape
+!thm Matched filter | If one knows the shape $s(t)$ sought: multiply the data by $s$, shifted, and add up. The best possible ratio is $\sqrt{\frac{2E}{N_0}}$ with the energy $E$ of the signal. The shape does not matter, only the energy.
+A radar pulse: 1 kW for 1 µs, or 1 W for 1 ms. Which is seen better?
+Step 1. Both 1 mJ: equally well.
+Step 2. But the long one says badly **when** it came. Solution: let its frequency rise. After the matched filter it shrinks to $\frac1B$: with $B=100$ MHz, 10 ns, 1.5 m. Compression: $BT=100$ thousand.
+Step 3. Bats do the same, with a chirp from 80 to 40 kHz. And on 14 September 2015 a chirp from two black holes was found in the noise of LIGO, 0.2 s long, with a ratio of 24.
+### Worked example 7: how sure is a spectrum?
+One takes the $|\text{FFT}|^2$ of 1 s of noise. And of 100 s. Does it get smoother?
+Step 1. No! Each value spreads by 100% of itself, no matter how long one measures. There are only **more** values.
+Step 2. Welch: cut into 100 pieces of 1 s, average the 100 spectra: spread $\frac{1}{\sqrt{100}}=10\%$, resolution 1 Hz.
+Step 3. Smooth **or** fine. One must choose. Many "secret periods" in the weather and the stock market were peaks in an unaveraged spectrum.
+### Going deeper: pigeons
+In 1964 Arno Penzias and Robert Wilson had a horn at Holmdel, New Jersey, as big as a lorry, built for the first telephone satellites. They wanted to measure the sky quite exactly and therefore had to know all noise: of the horn, the amplifier, the ground. They reckoned it up: some 3 kelvin were left over, day and night, summer and winter, wherever they pointed. New York? No. Pigeons lived in the horn. They were posted off to a far place, and came back. "A white dielectric material" was scraped out. The 3 kelvin stayed. Some forty kilometres away at Princeton Robert Dicke had just worked out that a hot beginning of the world must have left a glow, and was building an aerial for it. The telephone rang while his group sat at lunch. He put down the receiver and said: "Well, boys, we've been scooped." The spectrum of this hiss, measured by a satellite in 1990 within its first nine minutes, lies on Planck's curve so exactly that the error bars are thinner than the line; the hall stood up and clapped. If you still have an old television with an aerial: about one in a hundred of the flakes between the stations is 13.8 thousand million years old.
+!exam Noise adds in **squares**: $\sqrt{a^2+b^2}$. First bandwidth, then density times bandwidth, then root.
+>>>
+F: S(f)=\int R(\tau)e^{-2\pi if\tau}d\tau :: the spectrum is the transform of the memory
+F: V_{\text{rms}}=\sqrt{4kTRB} :: thermal noise of a resistor
+F: S_{\text{out}}=|H|^2S_{\text{in}} :: what a filter does to noise
+F: \text{SNR}\propto\sqrt N :: averaging N repeats
+W: Adding noise voltages. The powers add.
+W: "Measure longer and the spectrum gets smoother." Only if one averages pieces.
+W: "White noise has infinite power." White it is only as far as one looks: at high frequencies quantum physics ends it.
+N: [2] Two independent noises of 3 mV and 4 mV. Together, in mV? = 5 ~ 0.02
+N: [2] $R=1$ MΩ, 300 K, 10 kHz. Thermal noise in µV? Give your answer to 3 significant figures. = 12.8716 ~ 0.06
+N: [2] $R(\tau)=e^{-|\tau|/\tau_0}$ with $\tau_0=0.1$ s. Bend of the spectrum in Hz? Give your answer to 3 significant figures. = 1.59155 ~ 0.006
+N: [2] White noise with $10^{-12}$ V²/Hz (one-sided) through a filter of 40 kHz. rms in µV? = 200 ~ 0.8
+N: [2] Ratio 0.1 per shot. How many shots for 3? = 900 ~ 3.6
+N: [2] Shot noise of 1 mA in 1 MHz, in nA? Give your answer to 3 significant figures. = 17.8997 ~ 0.06
+N: [2] $\sqrt{kT/C}$ for 1 pF at 300 K, in µV? Give your answer to 3 significant figures. = 64.358 ~ 0.06
+N: [2] RC low pass with $f_c=1$ kHz. Noise bandwidth in Hz? Give your answer to 3 significant figures. = 1570.8 ~ 6.0
+N: [2] A spectrum averaged from 400 pieces. Spread in per cent? = 5 ~ 0.02
+C: [1] White noise has a spectrum that is | falling | *flat | a peak | zero | Like white light, all alike.
+C: [2] A signal that forgets quickly has a spectrum that is | narrow | *wide | empty | a line | Short in time, wide in frequency.
+C: [2] Half the temperature makes the noise voltage of a resistor | half | *about 0.71 times | a quarter | the same | Root.
+C: [2] Averaging over 100 repeats improves the ratio | 100 times | *10 times | 2 times | not at all | Root of N.
+C: [2] After a filter noise is multiplied by | H | *the square of the size of H | the phase | 1/H | Powers.
+C: [2] A chirp lets radar have both | speed and cheapness | *much energy and sharp timing | no noise | two frequencies | Long pulse, short after the filter.
+C: [2] The 3 K of Penzias and Wilson came from | pigeons | New York | *everywhere in the sky | the Sun | The glow of the beginning.
+X: [2] Mean square noise voltage on a capacitor $c$ at temperature $t$, Boltzmann constant $k$? (in c,k,t) = k*t/c
+X: [2] $R(\tau)=a\,e^{-|\tau|/b}$. Spectrum at $f=0$? (in a,b) = 2*a*b
+Q: [4] Why can one hear a signal 20 times weaker than the noise if it is repeated often? What must be true for that?
++ signal adds in step, like N :: adds|same|N times|in step
++ noise random, adds like root N :: root|sqrt|cancel|random
++ ratio grows with root N :: ratio|root N|sqrt
++ needs exact same signal, timing known, noise independent :: same|timing|trigger|independent
+A: I add the recordings with the same starting moment. The signal is the same each time and grows like $N$. The noise is sometimes positive, sometimes negative and grows only like $\sqrt N$. So the ratio improves as $\sqrt N$, and with 10 000 repeats 1:20 becomes 5:1. For this the signal must always be the same and its start be known exactly, and the noise must be independent from one time to the next. A hum in step with the stimulus would be averaged up as well.
+Q: [3] In a spectrum of 10 minutes of data somebody finds a sharp peak three times the mean. Is it a discovery?
++ each value of a raw spectrum spreads by 100% :: 100%|spread|random|fluctuat
++ with thousands of values some reach 3 times and more :: thousands|many|chance
++ average pieces or repeat :: average|repeat|second|again
+A: Hardly. In a raw spectrum each value spreads by its own size; being three times the mean has a chance of about $e^{-3}=5\%$ for each frequency, and there are thousands of them. So hundreds of such peaks are to be expected from pure noise. One should cut the data into pieces, average the spectra, and see if the peak is there in new data as well.
+
+
+== fo-5-2
+S: A shadow shows the outline. A thousand shadows from all sides show the inside. In 1971 a woman was laid with her head in a machine at a hospital in Wimbledon. It turned, a narrow beam of X-rays went through her head again and again, a tape was driven across London to a computer, and two days later there was a picture in which one saw the tumour. The surgeon said it looks exactly like the picture. How does one get a slice from shadows? With one theorem of Fourier's that fits into a line.
+<<<
+## Shadows
+!def Projection | A ray at the angle $\theta$ and distance $s$ from the middle collects $p_\theta(s)=\int f\,dl$. All of them together are the **Radon transform** (Johann Radon, 1917), drawn as a picture: the *sinogram*, for each point leaves a sine wave in it.
+### Worked example 1: what an X-ray measures
+A beam goes through 3 cm with $\mu=0.2$/cm and 1 cm of bone with 0.5/cm. What comes through?
+Step 1. $I=I_0e^{-\int\mu\,dl}$: exponent $0.6+0.5=1.1$.
+Step 2. $\frac I{I_0}=0.333$.
+Step 3. So one takes the **logarithm**: $p=-\ln\frac I{I_0}=1.1$. Only then is it a sum along the ray, and the mathematics can begin.
+### Worked example 2: four boxes
+A picture of 2 by 2: $a,b$ above, $c,d$ below. Rows: 7 and 5. Columns: 4 and 8. One diagonal $a+d=5$. What is inside?
+Step 1. $a+b=7$, $c+d=5$, $a+c=4$, $b+d=8$. That is four equations, but only three count: both pairs give 12.
+Step 2. With the diagonal: $a+d=5$. $b=7-a$, $d=5-a$; $b+d=12-2a=8$: $a=2$.
+Step 3. $b=5,\ c=2,\ d=3$. Two directions were not enough, three were. The first machine did just this, with 6400 unknowns and 28 800 equations.
+## The theorem
+!thm Slice theorem | The Fourier transform of the projection at the angle $\theta$ is a line through the middle of the two-dimensional transform of the picture, at the same angle: $\hat p_\theta(k)=\hat f(k\cos\theta,\,k\sin\theta)$.
+### Proof
+Take $\theta=0$. $\hat f(k,0)=\iint f(x,y)\,e^{-2\pi ikx}dx\,dy=\int\left(\int f\,dy\right)e^{-2\pi ikx}dx=\int p_0(x)\,e^{-2\pi ikx}dx$. For another angle turn the picture: its transform turns with it. $\blacksquare$
+!fig {"t":"draw","h":230,"e":["ring 110 105 46 blue","disc 128 90 9 gold","arrow 30 40 30 190 dim","arrow 190 40 190 190 dim","path 190 60 200 62 214 76 232 92 214 104 212 120 206 140 192 150 red","text 106 176 blue |picture","text 226 180 red |shadow","arrow 262 105 304 105 ink","text 283 92 dim |FT","line 320 105 460 105 red","dash 390 35 390 175 dim","dash 340 55 440 155 dim","dash 340 155 440 55 dim","ring 390 105 3 ink","text 392 200 t |each shadow fills one line"]} | One shadow gives one line of the transform. From many angles they fill the whole plane, and then one only has to transform back.
+### Worked example 3: a disc
+A disc of radius 5 cm, $\mu=0.2$/cm. Projection? The same from all sides?
+Step 1. Ray at the distance $s$: length $2\sqrt{25-s^2}$; $p(s)=0.4\sqrt{25-s^2}$.
+Step 2. In the middle 2.0, at $s=3$: $1.6$, at $s=5$: 0.
+Step 3. Yes, from all sides. The sinogram is a vertical stripe. A small lump off the centre adds a sine wave to it.
+### Worked example 4: smear back
+Simple idea: smear each shadow back over the picture along its rays, and add. A single point. What comes out?
+Step 1. Each direction gives a line through the point. At the distance $r$ from it the lines thin out like $\frac1r$.
+Step 2. So the picture is blurred: $f*\frac1r$. In the transform: divided by $|k|$. (Near the middle the lines lie dense, further out thin.)
+Step 3. The cure: multiply each $\hat p_\theta(k)$ by $|k|$ **before** smearing back. This is **filtered back projection**. In place it means: pull down a little to the left and right of each shadow, so that the smears cancel. All scanners did this for forty years.
+!key $f(x,y)=\int_0^\pi\left[\int|k|\,\hat p_\theta(k)\,e^{2\pi iks}dk\right]d\theta$, $s=x\cos\theta+y\sin\theta$.
+### Worked example 5: how many shadows?
+A picture of 30 cm with details of 1 mm. How many angles?
+Step 1. The finest detail needs $k_{\max}=\frac1{2\cdot1\ \text{mm}}=0.5$/mm. At the edge of the transform's disc neighbouring lines are $k_{\max}\Delta\theta$ apart.
+Step 2. This may be at most $\frac1D=\frac1{300}$/mm: $\Delta\theta=\frac1{150}$.
+Step 3. $\frac\pi{\Delta\theta}=471$: about 470. With fewer one sees streaks. That is the sampling theorem, in a circle.
+## The price
+### Worked example 6: noise and dose
+The factor $|k|$ lifts high frequencies. What does half the size of detail cost?
+Step 1. Noise in a pixel: $\sigma^2\propto\frac1{\text{dose}\cdot w^3\,h}$ for the width $w$ and the slice height $h$.
+Step 2. $w$ and $h$ both halved, same noise: dose $\times2^4=16$.
+Step 3. A chest scan: some 6 mSv, two to three years of natural background. A single X-ray: 0.02. So one asks each time what one wants to see. Not: as sharp as possible, but: as sharp as needed.
+### Worked example 7: too few shadows
+One may take only 50 instead of 500. Hopeless?
+Step 1. Then most of the transform is unknown, and infinitely many pictures fit.
+Step 2. Candès, Romberg and Tao (2004): of all that fit take the one with the **fewest edges** (the smallest sum of $|\nabla f|$). For pictures made of few smooth areas this gives precisely the right one.
+Step 3. $n$ unknowns, only $s$ of them truly different: some $s\log\frac ns$ measurements suffice. So a scan of a child's heart, which used to take minutes with held breath, is done in seconds. MRI, too, is Fourier space line by line.
+### Going deeper: two who did not know of each other
+Allan Cormack was a physicist in Cape Town, and in 1956 the law demanded that somebody should watch over the radiation at Groote Schuur hospital. He was the only one far and wide. He saw how the doctors planned radiation as though a human being were a bag of water, and asked himself how one could find out from outside what is within. He solved the problem, tested it on a disc of aluminium in wood, printed it in 1963 and 1964, and got three requests for a copy; one was from a Swiss centre for avalanches, who wanted to look into snow. Only later did he learn that Johann Radon had solved it in 1917, for no purpose at all. Godfrey Hounsfield, a farmer's son without a university degree, worked at EMI, the record company. He thought about it on a long walk in the country. The firm was rich from the Beatles, so people say, though most of the money came from the health ministry. His first test piece took nine days to scan and two and a half hours to compute. He took a cow's head from a kosher butcher, and in the end his own head. The unit of the grey values bears his name: air −1000, water 0. In 1979 both got the Nobel Prize for medicine. They had never met before. Neither of them was a doctor of medicine, and neither had a doctorate.
+!exam First the logarithm. Then: shadow = line in Fourier space. Then: fill the plane, multiply by $|k|$, back.
+>>>
+F: p=-\ln\frac I{I_0}=\int\mu\,dl :: from brightness to a sum along the ray
+F: \hat p_\theta(k)=\hat f(k\cos\theta,k\sin\theta) :: the slice theorem
+F: N_\theta\approx\frac\pi2\,\frac Dw :: how many angles for a width D and details w
+W: Adding intensities along a ray. The $\mu$ add up, the intensities multiply.
+W: Smearing back without the filter: that gives a blurred picture.
+W: "Two shadows at right angles are enough." For a box with an unknown content they never are.
+N: [2] $\frac I{I_0}=0.05$. The projection $p$? Give your answer to 3 significant figures. = 2.99573 ~ 0.006
+N: [2] A disc of radius 10 cm, $\mu=0.2$. The projection at $s=6$ cm? = 3.2 ~ 0.013
+N: [2] What share of the beam goes through 20 cm of water with $\mu=0.2$/cm? In per cent. Give your answer to 3 significant figures. = 1.83156 ~ 0.006
+N: [2] 2 by 2: rows 9, 6; columns 8, 7; diagonal $a+d=10$. Find $a$. = 6 ~ 0.024
+N: [2] How many angles for 20 cm with details of 0.5 mm? Give your answer to 3 significant figures. = 628.319 ~ 0.6
+N: [2] Tissue with $\mu=0.21$, water 0.20. Hounsfield units, $1000\,\frac{\mu-\mu_w}{\mu_w}$? = 50 ~ 0.2
+N: [2] Details half as wide, slice height unchanged, same noise. By what factor does the dose grow? = 8 ~ 0.032
+N: [2] A point at the distance 4 cm from the middle. By how many cm does its shadow wander between its two extremes? = 8 ~ 0.032
+N: [2] $\int_{-5}^5 0.4\sqrt{25-s^2}\,ds$: the whole of the shadow of the disc? Give your answer to 3 significant figures. = 15.708 ~ 0.06
+C: [1] A sinogram shows | the slice | *all shadows, one beside the other | the heart | the Fourier transform | Each point is a sine wave there.
+C: [2] A shadow gives, after Fourier, | a circle | *a line through the middle of the 2D transform | a point | everything | Slice theorem.
+C: [2] Before one starts one takes of the brightness | the root | *the logarithm | the square | nothing | So that things add up.
+C: [2] Simple smearing back gives | the right picture | *a blurred picture | the negative | nothing | Folded with 1/r.
+C: [2] The filter multiplies by | 1/k | *the size of k | k squared | sine k | Far out the lines are thin.
+C: [2] With too few angles one sees | nothing | *streaks | colours | only bone | Gaps in Fourier space.
+C: [2] A picture can be found from few data if | it is large | *it has few edges, and one looks for that | it is black | it is round | Compressed sensing.
+X: [2] Projection of a disc of radius $r$ and coefficient $m$ at the distance $s$? (in m,r,s) = 2*m*(r^2-s^2)^(1/2)
+X: [2] A square of side $a$ and coefficient $m$, looked at along the diagonal: projection through the middle? (in a,m) = m*a*2^(1/2)
+Q: [4] Explain to a friend how one gets a slice of the head from X-ray shadows, with the Fourier transform.
++ each shadow = sum along rays (after logarithm) :: sum|along|logarithm|ray
++ its transform is a line in the 2D transform :: line|slice|transform
++ many angles fill the plane :: many angles|fill|all directions
++ transform back, weight |k| for uneven density :: back|inverse|weight|filter
+A: Each ray tells how much matter lies on its way, once the logarithm is taken. All rays of one direction are a shadow. If one takes its Fourier transform this is exactly a line through the middle of the two-dimensional transform of the slice, in the same direction. From many directions I collect many lines until the plane is filled. As they lie closer near the middle than outside, I weight them with $|k|$. Then I transform back and have the picture.
+Q: [3] Why does a scanner not simply use a hundred times as many X-rays to get rid of the noise?
++ noise falls only like root of dose :: root|sqrt|ten times
++ dose harms, risk of cancer :: harm|cancer|risk|damage
++ enough detail for the question :: enough|needed|question|as low
+A: A hundred times the dose makes the noise only ten times smaller, as it goes with the root of the number of photons. The rays however damage cells, and the risk of cancer grows with the dose. So one takes only as much as is needed for the question the doctor asks, and gets the rest by better calculation.

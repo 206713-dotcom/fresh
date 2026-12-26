@@ -1,0 +1,202 @@
+== c2-8-1
+S: What is one half factorial? The question sounds like a joke until you notice that the factorials, plotted as dots, beg to be joined up by a curve. Euler found the curve in 1729, when he was twenty two, and it is an integral you can already evaluate: $\int_0^\infty t^{s-1}\mathrm{e}^{-t}\,dt$. Feed it a whole number and out comes a factorial. Feed it one half and out comes $1.77$, the square root of pi, with no factorial anywhere in sight. The same integral measures the volume of a ball in ten dimensions, which is only $2.55$, and tells you how many digits are in 1000 factorial without multiplying anything.
+<<<
+## An integral with a dial on it
+!def The Gamma function | For $s>0$, $\displaystyle\Gamma(s)=\int_0^\infty t^{s-1}\mathrm{e}^{-t}\,dt$.
+Two things could go wrong, one at each end, so split the integral at 1.
+Near infinity, $t^{s-1}$ grows at worst like a power while $\mathrm{e}^{-t}$ decays faster than any power, so $t^{s-1}\mathrm{e}^{-t}\le C_s\,\mathrm{e}^{-t/2}$ for large $t$ and the tail converges by comparison.
+Near zero, $\mathrm{e}^{-t}\le1$, so the integrand is at most $t^{s-1}$, and $\int_0^1 t^{s-1}\,dt=\tfrac1s$ converges exactly when $s>0$. At $s=0$ it diverges, which is the first sign of trouble to come at the non-positive integers.
+!key The whole subject is one integration by parts, done once and then used for ever.
+!thm Functional equation | $\Gamma(s+1)=s\,\Gamma(s)$ for $s>0$, and $\Gamma(n+1)=n!$ for whole $n\ge0$.
+!warn $\Gamma(n)=(n-1)!$, not $n!$. The shift of one is Legendre's convention and it has annoyed people for two centuries.
+### Proof: the Gamma function shifts like a factorial
+Take $s>0$ and integrate $\Gamma(s+1)=\int_0^\infty t^{s}\mathrm{e}^{-t}\,dt$ by parts with $u=t^{s}$ and $dv=\mathrm{e}^{-t}dt$.
+Then $\Gamma(s+1)=\left[-t^{s}\mathrm{e}^{-t}\right]_0^\infty+s\int_0^\infty t^{s-1}\mathrm{e}^{-t}\,dt$.
+The bracket vanishes at both ends: at infinity because the exponential beats the power, at zero because $s>0$ makes $t^s\to0$. Hence $\Gamma(s+1)=s\,\Gamma(s)$.
+Now $\Gamma(1)=\int_0^\infty \mathrm{e}^{-t}\,dt=1$, and induction gives $\Gamma(n+1)=n\,\Gamma(n)=n(n-1)\cdots1\cdot\Gamma(1)=n!$ for every whole $n\ge0$. $\blacksquare$
+### Worked example 1: a factorial by integration
+Evaluate $\int_0^\infty x^3\mathrm{e}^{-x}\,dx$.
+Step 1. Match the pattern: $x^{s-1}=x^3$ gives $s=4$.
+Step 2. So the integral is $\Gamma(4)=3!=6$.
+Step 3. Check by parts three times if you doubt it. This is why reduction formulas for $\int x^n\mathrm{e}^{-x}dx$ always end in a factorial.
+### Worked example 2: a half power
+Evaluate $\int_0^\infty\sqrt x\,\mathrm{e}^{-x}\,dx$.
+Step 1. Here $s-1=\tfrac12$, so $s=\tfrac32$ and the answer is $\Gamma\!\left(\tfrac32\right)$.
+Step 2. By the functional equation $\Gamma\!\left(\tfrac32\right)=\tfrac12\Gamma\!\left(\tfrac12\right)$.
+Step 3. Worked example 4 shows $\Gamma(\tfrac12)=\sqrt\pi$, so the answer is $\tfrac{\sqrt\pi}2=0.886$. One half factorial, in Legendre's notation $\Gamma(\tfrac32)$, is this number.
+### Worked example 3: a stretched exponential
+Evaluate $\int_0^\infty\mathrm{e}^{-x^3}\,dx$.
+Step 1. Put $u=x^3$, so $x=u^{1/3}$ and $dx=\tfrac13u^{-2/3}du$.
+Step 2. The integral becomes $\tfrac13\int_0^\infty u^{-2/3}\mathrm{e}^{-u}\,du=\tfrac13\Gamma\!\left(\tfrac13\right)$.
+Step 3. That is $\Gamma\!\left(\tfrac43\right)=0.893$, since $\tfrac13\Gamma(\tfrac13)=\Gamma(\tfrac43)$ by the functional equation. Any integral of the shape $\int_0^\infty x^{m}\mathrm{e}^{-x^{k}}dx$ collapses to a single Gamma value this way.
+### Worked example 4: where the square root of pi comes from
+Show $\Gamma\!\left(\tfrac12\right)=\sqrt\pi$.
+Step 1. $\Gamma(\tfrac12)=\int_0^\infty t^{-1/2}\mathrm{e}^{-t}\,dt$. Substitute $t=u^2$, $dt=2u\,du$, so $t^{-1/2}dt=2\,du$.
+Step 2. The integral becomes $2\int_0^\infty \mathrm{e}^{-u^2}\,du$, which is the Gaussian integral and equals $2\cdot\tfrac{\sqrt\pi}2=\sqrt\pi=1.77$.
+Step 3. So the factorial curve passes through $\sqrt\pi$ at $s=\tfrac12$. Every half-integer value follows: $\Gamma(\tfrac52)=\tfrac32\cdot\tfrac12\sqrt\pi=1.33$.
+!fig {"t":"chart","x":[0,4.3],"y":[0,6.5],"lx":"s","ly":"Gamma of s","h":245,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"]],"yt":[[1,"1"],[2,"2"],[6,"6"]],"c":[{"p":[[0.3,2.99],[0.4,2.22],[0.5,1.77],[0.7,1.3],[0.9,1.07],[1,1],[1.2,0.92],[1.46,0.886],[1.7,0.91],[2,1],[2.4,1.24],[2.8,1.68],[3.2,2.42],[3.6,3.72],[4,6]],"col":"red","lab":"the curve","at":1.8,"dx":0,"dy":-46}],"pts":[{"x":1,"y":1,"col":"gold"},{"x":2,"y":1,"col":"gold"},{"x":3,"y":2,"col":"gold"},{"x":4,"y":6,"col":"gold"}]} | The gold dots are 0, 1, 2 and 6, the factorials of 0, 1, 2 and 3. The curve joins them, dips to its lowest value 0.8856 near s equal to 1.4616, and climbs without limit at both ends.
+## Past the positive axis
+The functional equation can be read backwards as $\Gamma(s)=\dfrac{\Gamma(s+1)}{s}$, and the right side makes sense for $-1<s<0$. That defines $\Gamma$ on that strip, then on $(-2,-1)$, and so on for ever.
+### Worked example 5: a negative argument
+Find $\Gamma\!\left(-\tfrac12\right)$ and explain what happens at $s=0$.
+Step 1. Backwards: $\Gamma(-\tfrac12)=\dfrac{\Gamma(\tfrac12)}{-\tfrac12}=-2\sqrt\pi=-3.54$.
+Step 2. At $s=0$ the same formula gives $\Gamma(0)=\Gamma(1)/0$, which is undefined. The function has a pole there, and by repeating the step a pole at every negative whole number.
+Step 3. So the factorial curve exists everywhere except at $0,-1,-2,\dots$, where it shoots off to infinity, alternating in sign between the poles.
+!note Many functions interpolate the factorials. What picks this one out is the Bohr and Mollerup theorem of 1922: $\Gamma$ is the only function with $f(1)=1$, $f(s+1)=sf(s)$ and $\log f$ convex on the positive axis.
+### Worked example 6: a scaled exponential
+Show $\displaystyle\int_0^\infty t^{s-1}\mathrm{e}^{-at}\,dt=\frac{\Gamma(s)}{a^{s}}$ for $a>0$, and evaluate it for $a=3$, $s=\tfrac52$.
+Step 1. Put $u=at$, so $t=u/a$ and $dt=du/a$, giving $\int_0^\infty\left(\tfrac ua\right)^{s-1}\mathrm{e}^{-u}\tfrac{du}a$.
+Step 2. Pull out the constants: $a^{-s}\int_0^\infty u^{s-1}\mathrm{e}^{-u}du=a^{-s}\Gamma(s)$.
+Step 3. With $a=3$ and $s=\tfrac52$: $\Gamma(\tfrac52)=1.33$ and $3^{2.5}=15.6$, so the value is $0.0853$. This one formula gives every moment of the exponential distribution at once.
+### Worked example 7 (harder): the volume of a ball in n dimensions
+The unit ball in $n$ dimensions has volume $V_n=\dfrac{\pi^{n/2}}{\Gamma\!\left(\tfrac n2+1\right)}$. Compute $V_5$ and $V_{10}$ and say what happens for large $n$.
+Step 1. $V_5=\dfrac{\pi^{5/2}}{\Gamma(3.5)}$, and $\Gamma(3.5)=2.5\cdot1.5\cdot0.5\sqrt\pi=3.32$, so $V_5=5.26$.
+Step 2. $V_{10}=\dfrac{\pi^5}{\Gamma(6)}=\dfrac{\pi^5}{120}=2.55$.
+Step 3. The volume peaks at $n=5$ and then falls away, because the Gamma function in the denominator eventually beats any power. By $n=20$ it is $0.0258$, and it tends to zero. A high-dimensional ball has almost no volume, which is one of the strangest facts in mathematics and the reason sampling in high dimensions is hard.
+!exam Always name $s$ explicitly. Most lost marks come from reading $x^3$ as $s=3$ rather than $s=4$.
+!note The slope of the curve at $s=1$ is $\Gamma'(1)=-\gamma$, where $\gamma=0.577$ is the Euler and Mascheroni constant. Nobody knows whether $\gamma$ is rational. It has been computed to hundreds of billions of digits and no one can prove it is not a fraction.
+### Going deeper: a letter to Goldbach
+In the autumn of 1729 Christian Goldbach, in Moscow, asked Daniel Bernoulli and the young Leonhard Euler the same question: is there a formula that gives the factorials and also makes sense in between? Both answered. Bernoulli sent an infinite product. Euler, writing from St Petersburg on 13 October 1729, sent another one, and within a few months he had turned it into an integral, publishing $\int_0^1(-\ln x)^{n}\,dx=n!$ in 1730. Substituting $x=\mathrm{e}^{-t}$ in that integral gives exactly the Gamma integral used today.
+Euler then noticed the result that still surprises students: putting $n=\tfrac12$ gives half the square root of pi, so a problem about whole numbers answers with a circle constant. He was twenty two and had been in Russia for two years.
+The name and the letter came much later. Adrien-Marie Legendre introduced the symbol $\Gamma$ and the shift that makes $\Gamma(n)=(n-1)!$ in his work on integral calculus in the early nineteenth century, and the convention stuck despite complaints from Gauss, who preferred a function he wrote as $\Pi(n)=n!$. The last word belongs to Harald Bohr and Johannes Mollerup, who proved in 1922 that log convexity pins the function down completely, so the curve through the factorial dots is not a matter of taste after all.
+>>>
+F: \Gamma(s)=\int_0^\infty t^{s-1}\mathrm{e}^{-t}\,dt :: the definition, for s greater than zero
+F: \Gamma(s+1)=s\,\Gamma(s) :: the functional equation, from one integration by parts
+F: \Gamma\!\left(\tfrac12\right)=\sqrt\pi :: the half-integer value, from the Gaussian integral
+F: \int_0^\infty t^{s-1}\mathrm{e}^{-at}dt=\Gamma(s)a^{-s} :: a scaled exponential
+W: Reading $\int_0^\infty x^{3}\mathrm{e}^{-x}dx$ as $\Gamma(3)$. The exponent is $s-1$, so $s=4$.
+W: Writing $\Gamma(n)=n!$. It is $(n-1)!$.
+W: Using the integral at $s\le0$. There it is defined only by the backward recursion, and not at all at the poles.
+N: [2] $\int_0^\infty x^5\mathrm{e}^{-x}\,dx$. = 120 ~ 0.48
+N: [2] $\Gamma(7/2)$, to 3 significant figures. Give your answer to 3 significant figures. = 3.32335 ~ 0.006
+N: [2] $\int_0^\infty\sqrt x\,\mathrm{e}^{-x}\,dx$. Give your answer to 3 significant figures. = 0.886227 ~ 0.0006
+N: [2] $\int_0^\infty x^3\mathrm{e}^{-2x}\,dx$. = 0.375 ~ 0.0015
+N: [2] $\Gamma(6)/\Gamma(3)$. = 60 ~ 0.24
+N: [2] $\int_0^\infty\mathrm{e}^{-x^4}\,dx$, to 3 significant figures. Give your answer to 3 significant figures. = 0.906402 ~ 0.0006
+N: [2] Volume of the unit ball in 10 dimensions. Give your answer to 3 significant figures. = 2.55016 ~ 0.006
+N: [2] Volume of the unit ball in 5 dimensions. Give your answer to 3 significant figures. = 5.26379 ~ 0.006
+N: [2] $\Gamma(-1/2)$. Give your answer to 3 significant figures. = -3.54491 ~ 0.006
+C: [1] $\Gamma(n+1)$ for a whole number $n$ equals | $(n+1)!$ | *$n!$ | $(n-1)!$ | $n$ | Legendre's shift.
+C: [2] The integral defining $\Gamma(s)$ converges at the lower end exactly when | $s<1$ | *$s>0$ | $s>1$ | always, for every real $s$ | Compare with a power of t.
+C: [2] $\Gamma(1/2)$ equals | $1/2$ | *$\sqrt\pi$ | $\pi$ | half of the square root of pi | The Gaussian integral.
+C: [2] At $s=0,-1,-2,\dots$ the Gamma function has | zeros | *poles | finite values | removable gaps | The backward recursion divides by zero.
+C: [2] $\int_0^\infty x^{4}\mathrm{e}^{-x}dx$ equals | $\Gamma(4)$, which is six | *$\Gamma(5)$ | $\Gamma(6)$ | four factorial times two | The exponent is s minus one.
+C: [2] The volume of the unit ball in $n$ dimensions, as $n$ grows, | grows without limit | *tends to zero | stays near four | approaches two pi | Gamma beats any power.
+C: [2] What singles the Gamma function out among all interpolations is | its integral form | *log convexity | its smoothness | that it is continuous at every point | Bohr and Mollerup, 1922.
+X: [2] Give $\Gamma(s+3)/\Gamma(s)$ as a product. (in s) = s*(s+1)*(s+2)
+X: [2] Give $V_n/V_{n-2}$ for unit balls, using the Gamma recursion. (in n) = 2*pi/n
+Q: [4] Show that $\Gamma(s+1)=s\Gamma(s)$ and deduce that $\Gamma(n+1)=n!$.
++ integrate by parts with the power as u :: by parts|parts
++ the boundary term vanishes at both ends :: boundary|bracket|vanish|zero at both
++ what is left is s times the Gamma integral :: s times|left|remaining
++ base case Gamma of one is one, then induction :: induction|base|one is one|Gamma(1)
+A: Write the integral for $\Gamma(s+1)$ and integrate by parts, taking the power as $u$ and the exponential as $dv$. The boundary term is the power times the negative exponential, and it vanishes at infinity because the exponential beats any power, and at zero because $s$ is positive. What is left is $s$ times the Gamma integral for $s$, so $\Gamma(s+1)=s\Gamma(s)$. For the second part, Gamma of one is one, since the integral of the plain exponential is one. Induction then gives Gamma of $n$ plus one equal to $n$ factorial.
+Q: [3] Why does the defining integral fail for $s\le0$, and what is done instead?
++ near zero the integrand behaves like a power that is not integrable :: near zero|lower limit|power|diverg
++ the tail at infinity is fine for every s :: tail|infinity|fine|converge
++ the functional equation run backwards extends the definition :: backwards|functional equation|recursion|extend
+A: Near zero the integrand is close to $t$ to the power $s-1$, and that has a divergent integral once $s$ is zero or negative, so the lower limit is the problem. The tail at infinity converges for every $s$, because the exponential decays faster than any power. Instead of the integral we use the functional equation run backwards, writing Gamma of $s$ as Gamma of $s+1$ divided by $s$. That defines the function strip by strip to the left, and leaves poles at zero and the negative whole numbers.
+
+
+== c2-8-2
+S: Shuffle a pack of cards properly and you produce one of 52 factorial orders, a number with 68 digits that has almost certainly never occurred before. Nobody multiplies 52 numbers to see how big that is. Instead you use a formula that Abraham de Moivre found while studying coin tossing and James Stirling finished in 1730: $n!\approx\sqrt{2\pi n}\,(n/\mathrm{e})^n$. For a pack of cards it is wrong by only $0.160$ per cent. The square root of two pi in it comes from Wallis's product for pi, which in turn comes from a family of integrals on the interval from 0 to 1. This lecture connects all three.
+<<<
+## A second integral
+!def The Beta integral | For $x>0$ and $y>0$, $\displaystyle B(x,y)=\int_0^1 t^{x-1}(1-t)^{y-1}\,dt$.
+It converges at both ends for the same reason as before: near 0 the integrand is like $t^{x-1}$, near 1 like $(1-t)^{y-1}$.
+!thm Beta from Gamma | $\displaystyle B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. In particular $B(x,y)=B(y,x)$.
+The clean proof needs a double integral, which belongs to the next course. For whole numbers we can prove it here with nothing but integration by parts.
+### Proof: the Beta integral for whole numbers
+Let $x>0$ and $y>1$. Integrate $B(x,y)$ by parts with $u=(1-t)^{y-1}$ and $dv=t^{x-1}dt$, so $v=t^{x}/x$.
+The boundary term $\left[\tfrac{t^{x}}{x}(1-t)^{y-1}\right]_0^1$ is zero at $t=0$ because $x>0$, and zero at $t=1$ because $y>1$.
+What is left is $B(x,y)=\dfrac{y-1}{x}\int_0^1t^{x}(1-t)^{y-2}dt=\dfrac{y-1}{x}\,B(x+1,y-1)$.
+Apply this $n-1$ times to $B(m,n)$ with whole $m,n\ge1$. The factors multiply to $\dfrac{(n-1)(n-2)\cdots1}{m(m+1)\cdots(m+n-2)}$ and the remaining integral is $B(m+n-1,1)=\int_0^1t^{m+n-2}dt=\dfrac1{m+n-1}$.
+Multiplying up gives $B(m,n)=\dfrac{(m-1)!\,(n-1)!}{(m+n-1)!}$, which is the Gamma formula at whole numbers. $\blacksquare$
+### Worked example 1: a Beta integral by the formula
+Evaluate $\int_0^1t^2(1-t)^3\,dt$.
+Step 1. Match: $x-1=2$ and $y-1=3$, so $x=3$ and $y=4$.
+Step 2. $B(3,4)=\dfrac{2!\,3!}{6!}=\dfrac{12}{720}$.
+Step 3. That is $0.0167$. Expanding the bracket and integrating four powers gives the same answer in about ten times the work.
+## Angles, and where pi enters
+Substituting $t=\sin^2\theta$ in the Beta integral gives $dt=2\sin\theta\cos\theta\,d\theta$ and turns it into a trigonometric integral.
+!thm The trigonometric form | $\displaystyle\int_0^{\pi/2}\sin^{2x-1}\theta\,\cos^{2y-1}\theta\,d\theta=\tfrac12B(x,y)$.
+### Worked example 2: a power of sine
+Evaluate $\int_0^{\pi/2}\sin^4\theta\,d\theta$.
+Step 1. Here $2x-1=4$ and $2y-1=0$, so $x=\tfrac52$ and $y=\tfrac12$.
+Step 2. The integral is $\tfrac12B(\tfrac52,\tfrac12)$, and $B(\tfrac52,\tfrac12)=\dfrac{\Gamma(2.5)\Gamma(0.5)}{\Gamma(3)}=1.18$.
+Step 3. That is $0.589$, which is exactly $\tfrac{3\pi}{16}$. The reduction formula from the techniques chapter gives the same, and now you can see where the pi was hiding.
+### Worked example 3: Wallis's product
+Show how $\int_0^{\pi/2}\sin^n\theta\,d\theta$ produces a product for pi, and compute how good eight factors are.
+Step 1. Reduction gives $I_n=\tfrac{n-1}nI_{n-2}$, with $I_0=\tfrac\pi2$ and $I_1=1$. Comparing $I_{2k}$ with $I_{2k+1}$, and using $I_n$ decreasing, forces their ratio to 1.
+Step 2. That is Wallis's product: $\dfrac\pi2=\prod_{k\ge1}\dfrac{2k}{2k-1}\cdot\dfrac{2k}{2k+1}$.
+Step 3. Eight factors give $1.53$ against $\pi/2=1.57$, so the product converges slowly. John Wallis published it in 1656, before calculus existed, by a method of interpolation he could not fully justify.
+!key Wallis's product is where $\sqrt{2\pi}$ in Stirling's formula actually comes from. Everything else in that formula can be found by elementary means.
+## How big is n factorial
+!thm Stirling's formula | $\displaystyle n!\sim\sqrt{2\pi n}\left(\frac n{\mathrm{e}}\right)^{n}$, meaning the ratio tends to 1. The relative error is close to $\dfrac1{12n}$.
+A sketch of why: $\ln n!=\sum_{k=1}^n\ln k$, and comparing that sum with $\int_1^n\ln x\,dx=n\ln n-n+1$ gives the two leading terms at once, with a half-correction $\tfrac12\ln n$ from the trapezium rule. Only the constant is hard, and that is Wallis's job.
+### Worked example 4: Stirling against the truth
+Estimate $10!$ by Stirling and compare.
+Step 1. $\sqrt{2\pi\cdot10}=7.93$ and $(10/\mathrm{e})^{10}=4.54\times10^{5}$.
+Step 2. The product is $3.60\times10^{6}$ against the true $10!=3.63\times10^{6}$.
+Step 3. The ratio is $0.992$, so the estimate is low by about $0.833$ per cent, matching the predicted $1/(12n)=1/120$.
+!fig {"t":"chart","x":[0,11],"y":[0.9,1.02],"lx":"n","ly":"ratio","h":245,"xt":[[2,"2"],[5,"5"],[10,"10"]],"yt":[[0.95,"0.95"],[1,"1.00"]],"c":[{"p":[[0,1],[11,1]],"col":"dim","dash":1,"lab":"the true factorial","at":3,"dx":30,"dy":-11},{"p":[[1,0.9221],[2,0.9595],[3,0.9727],[4,0.9794],[5,0.9835],[6,0.9862],[7,0.9882],[8,0.9896],[9,0.9908],[10,0.9917]],"col":"red","lab":"Stirling divided by the factorial","at":6.5,"dx":-10,"dy":34}]} | The estimate is always a little low, and the gap closes like one over twelve n. At n equal to 10 it is still eight parts in a thousand.
+### Worked example 5: one more term
+The next term gives $n!\approx\sqrt{2\pi n}(n/\mathrm{e})^n\left(1+\tfrac1{12n}\right)$. Test it on $10!$.
+Step 1. Multiply the previous estimate by $1+\tfrac1{120}=1.01$.
+Step 2. The result over the true value is $1.000$.
+Step 3. The relative error falls from about 8 parts in a thousand to about 3 parts in a hundred thousand. One extra term bought more than two extra digits.
+### Worked example 6: a pack of cards
+How many orders has a pack of 52 cards, and how well does Stirling do?
+Step 1. Stirling gives $\sqrt{2\pi\cdot52}\,(52/\mathrm{e})^{52}$, which is $8.0529\times10^{67}$.
+Step 2. The true value is $8.0658\times10^{67}$, so the ratio is $0.998$.
+Step 3. The predicted relative error $1/(12\cdot52)=0.00160$ matches. At this size nothing else is practical: the exact value has 68 digits and no calculator will show them.
+### Worked example 7 (harder): counting digits without multiplying
+How many decimal digits has $1000!$?
+Step 1. Digits $=\lfloor\log_{10}N\rfloor+1$. By Stirling, $\log_{10}n!\approx\tfrac{n\ln n-n+\tfrac12\ln(2\pi n)}{\ln10}$.
+Step 2. With $n=1000$: $n\ln n=6910$, minus 1000, plus $\tfrac12\ln(2000\pi)=4.37$, giving $5910$. Divide by $\ln10$: $2567.6$.
+Step 3. So $1000!$ has $2568$ digits. Summing a thousand logarithms exactly gives 2567.6046, the same answer, and Stirling got there with one line.
+!warn Stirling's formula is an asymptotic statement about the ratio, not about the difference. The difference between $n!$ and the estimate grows without limit.
+!note The correction terms continue, $1+\tfrac1{12n}+\tfrac1{288n^2}-\cdots$, and that series diverges for every fixed $n$. Taking more terms helps for a while and then makes things worse, with the best stopping point near $2\pi n$ terms. Series like this are called asymptotic, and they were used for a century before anyone could say why they work.
+!exam For an estimate, quote the formula, substitute, and state the relative error as $1/(12n)$. Examiners want the error quantified, not the words "roughly equal".
+!note It is known that $\Gamma(1/3)$ and $\Gamma(1/4)$ are transcendental, proved by work of the Chudnovsky brothers in the 1970s. Whether $\Gamma(1/5)$ is transcendental is not known. The small-fraction values of this very old function remain out of reach.
+### Going deeper: de Moivre, Stirling and a constant nobody could find
+In 1730 Abraham de Moivre, a French Protestant who had fled to London and made his living solving problems for gamblers in Slaughter's Coffee House, was trying to approximate the middle term of a binomial expansion with large exponent. He needed the size of a factorial. He found that $n!$ behaves like a constant times $n^{n+1/2}\mathrm{e}^{-n}$, and he could compute that constant numerically to several places, but he could not identify it.
+James Stirling, a Scottish mathematician who had been expelled from Oxford over his Jacobite sympathies, supplied the missing piece in his *Methodus Differentialis* of 1730: the constant is the square root of two pi, and it comes from Wallis's product of 1656. De Moivre acknowledged it at once and used it in his supplement of 1733, where he derived what we now recognise as the normal approximation to the binomial distribution, the first appearance of the bell curve in print.
+So a formula about factorials, a product about circles, and the shape of the curve that governs opinion polls all arrived together. Both men knew they were describing the same thing, and neither had the central limit theorem, which Laplace would supply seventy years later. It is worth remembering that the bell curve entered mathematics not from nature but from a question about how big a number is.
+>>>
+F: B(x,y)=\int_0^1t^{x-1}(1-t)^{y-1}dt :: the Beta integral
+F: B(x,y)=\frac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)} :: Beta in terms of Gamma
+F: \int_0^{\pi/2}\sin^{2x-1}\theta\cos^{2y-1}\theta\,d\theta=\tfrac12B(x,y) :: the trigonometric form
+F: n!\sim\sqrt{2\pi n}\,(n/\mathrm{e})^{n} :: Stirling's formula, relative error about one over twelve n
+W: Using Stirling on the difference $n!-\sqrt{2\pi n}(n/\mathrm{e})^n$. Only the ratio tends to 1.
+W: Taking many correction terms. The series diverges and extra terms eventually make the estimate worse.
+W: Writing $B(m,n)=\frac{m!\,n!}{(m+n)!}$. The whole-number formula uses $(m-1)!$ and $(n-1)!$ over $(m+n-1)!$.
+N: [2] $\int_0^1t^2(1-t)^3\,dt$. Give your answer to 3 significant figures. = 0.0166667 ~ 6e-05
+N: [2] $\int_0^1t^4(1-t)^2\,dt$. Give your answer to 3 significant figures. = 0.00952381 ~ 6e-06
+N: [2] $\int_0^{\pi/2}\sin^4\theta\,d\theta$, to 3 significant figures. Give your answer to 3 significant figures. = 0.589049 ~ 0.0006
+N: [2] $\int_0^{\pi/2}\sin^6\theta\,d\theta$, to 3 significant figures. Give your answer to 3 significant figures. = 0.490874 ~ 0.0006
+N: [2] $B(1/2,1/2)$. Give your answer to 3 significant figures. = 3.14159 ~ 0.006
+N: [2] Stirling's estimate of $8!$, to 3 significant figures. Give your answer to 3 significant figures. = 39902.4 ~ 60.0
+N: [2] Stirling's estimate of $6!$ divided by the true $6!$. Give your answer to 3 significant figures. = 0.98622 ~ 0.0006
+N: [2] The relative error $1/(12n)$ at $n=20$. Give your answer to 3 significant figures. = 0.00416667 ~ 6e-06
+N: [2] How many decimal digits has $1000!$? Give your answer to 3 significant figures. = 2568.0 ~ 6.0
+C: [1] $B(x,y)$ in terms of Gamma is | $\Gamma(x)\Gamma(y)$ | *$\Gamma(x)\Gamma(y)/\Gamma(x+y)$ | $\Gamma(x+y)$ | the product of the two divided by their sum | A single ratio.
+C: [2] $B(3,4)$ equals | $3!4!/7!$ | *$2!3!/6!$ | $1/12$ | the same as $B(4,3)$ divided by two | Shift each index down by one.
+C: [2] Substituting $t=\sin^2\theta$ turns the Beta integral into one over | the whole line | *a quarter turn | a half turn | the interval from zero to one again | From zero to pi over two.
+C: [2] The constant $\sqrt{2\pi}$ in Stirling's formula comes from | integration by parts | *Wallis's product | the chain rule | a comparison with a geometric series | Published in 1656.
+C: [2] Stirling's estimate of $n!$ is always | too large | *too low | exact | too low only for even n | The first correction is positive.
+C: [2] The relative error of Stirling at $n=100$ is about | one part in a hundred | *one in twelve hundred | one part in a million | one part in ten thousand | Twelve n.
+C: [2] The full Stirling series, for a fixed $n$, | converges quickly | *diverges | converges slowly | converges only for even n | Asymptotic, not convergent.
+X: [2] Give $B(a,b+1)/B(a,b)$. (in a,b) = b/(a+b)
+X: [2] Give Stirling's estimate of $\ln(n!)$. (in n) = n*ln(n)-n+ln(2*pi*n)/2
+Q: [4] Explain what Stirling's formula says, how accurate it is, and why the constant is the square root of two pi.
++ the ratio of n factorial to the estimate tends to one :: ratio|tends to one|asymptotic
++ the relative error is about one over twelve n :: twelve|relative error|1/(12n)
++ the two main terms come from comparing a sum of logs with an integral :: logarithm|sum|integral|compare
++ the constant comes from Wallis's product :: Wallis|product|pi over two
+A: Stirling's formula says that the ratio of $n$ factorial to the square root of two pi $n$ times $n$ over $\mathrm{e}$ to the $n$ tends to one as $n$ grows. It is an asymptotic statement about the ratio, not the difference. The relative error is about one over twelve $n$, so at $n$ equal to ten it is under one per cent. The main terms come from writing the log of $n$ factorial as a sum of logarithms and comparing that sum with the integral of the logarithm, which gives $n\ln n-n$ and a half log correction. The remaining constant cannot be found that way, and it is fixed by Wallis's product for pi over two, which is where the square root of two pi comes from.
+Q: [3] Why is it fair to call the Beta integral a continuous version of the binomial coefficient?
++ for whole numbers it equals a ratio of factorials :: factorial|whole numbers|ratio
++ that ratio is the reciprocal of a binomial coefficient times a linear factor :: binomial|reciprocal|coefficient
++ the integral makes sense for any positive real arguments :: any positive|real|between|non-integer
+A: For whole numbers $m$ and $n$ the Beta integral equals $(m-1)!$ times $(n-1)!$ over $(m+n-1)!$, a pure ratio of factorials. That ratio is the reciprocal of a binomial coefficient divided by a linear factor, so the Beta integral carries exactly the same information as the binomial coefficients do. The difference is that the integral makes sense for any positive real arguments, not only whole ones, so it interpolates between the binomial coefficients in the same way that the Gamma function interpolates between the factorials.

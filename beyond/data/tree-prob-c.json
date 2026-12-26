@@ -1,0 +1,29 @@
+{
+ "course": "prob",
+ "part": "prob-c",
+ "files": [
+  "src/prob3.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Chains with no memory",
+   "lectures": [
+    {
+     "id": "pr-5-1",
+     "code": "5.1",
+     "title": "States, steps and the matrix",
+     "blurb": "A knight, the weather and a jar of gas: where you go next depends only on where you stand.",
+     "mins": 60
+    },
+    {
+     "id": "pr-5-2",
+     "code": "5.2",
+     "title": "How long until?",
+     "blurb": "Hitting times, odd coin patterns, shuffles and the ranking of the web.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

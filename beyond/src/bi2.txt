@@ -1,0 +1,339 @@
+# Fresh Beyond, Molecular Biology, part two.
+
+== bi-4-1
+S: You are frightened. A few millionths of a gram of adrenaline flow through your blood, less than a grain of salt, and within two seconds your heart races and your liver pours out sugar. None of these molecules ever enters a cell. They only ring the bell. What happens behind the door?
+<<<
+## Ringing the bell
+!def Receptor | A protein in the cell's skin which fits just one signal outside and changes its shape inside. The share of receptors that are taken is $\theta=\dfrac c{c+K_d}$.
+### Proof
+Binding: $k_1c(1-\theta)$. Leaving: $k_2\theta$. Equal: $\theta=\frac{k_1c}{k_1c+k_2}=\frac c{c+K_d}$ with $K_d=\frac{k_2}{k_1}$. $\blacksquare$
+### Worked example 1: how much signal?
+A receptor for adrenaline has $K_d=30$ nM. In rest $c=0.3$ nM, in fear 5 nM. How much is taken?
+Step 1. Rest: $\frac{0.3}{30.3}=1\%$. Fear: $\frac5{35}=14.3$%.
+Step 2. With 1500 receptors on a cell: 15 become 214.
+Step 3. Only 14%, but it is enough for full effect, for inside comes an amplifier. The rest are "spare": they make the cell quick and sensitive.
+## The chain letter
+!def Cascade | A receptor wakes some proteins, each of these an enzyme that makes a **second messenger** (such as cAMP), which wakes enzymes that wake enzymes.
+### Worked example 2: a million from one
+One adrenaline: 10 G proteins. Each switches on one enzyme that makes 100 cAMP. 4 cAMP wake one kinase, each kinase 10 others, each of these 10 enzymes, each of which cuts off 100 sugars. How many sugars?
+Step 1. $10\cdot100=1000$ cAMP; $\frac{1000}4=250$ kinases.
+Step 2. $250\cdot10\cdot10=25\,000$ enzymes.
+Step 3. $25\,000\cdot100=2.50\times10^{6}$ sugars from one molecule, within some seconds. And just as important: each step has its own off switch. Coffee in large amounts slows one of these. Cholera jams the first switch on ON, and the gut pours out ten litres of water a day.
+!thm Hill | If $n$ messengers must bind together, the answer is $\dfrac{c^n}{c^n+K^n}$: a **switch** in place of a dimmer.
+### Worked example 3: how steep?
+How many times must $c$ grow to get from 10% to 90%, for $n=1$ and for $n=4$?
+Step 1. 10%: $\left(\frac cK\right)^n=\frac19$. 90%: 9.
+Step 2. Ratio: $81^{1/n}$. $n=1$: 81 times. $n=4$: $3$ times.
+Step 3. So a cell can decide: yes or no. Together with a loop that feeds itself, it gets a memory. That is how a frog's egg knows for ever that it has been fertilised.
+!fig {"t":"chart","x":[0,4],"y":[0,1.12],"lx":"signal","ly":"answer","yt":[[0.5,"½"],[1,"1"]],"xt":[[1,"K"]],"c":[{"f":"x/(x+1)","col":"blue","lab":"n = 1: a dimmer","at":2.6,"dx":28,"dy":20},{"f":"x^4/(x^4+1)","col":"red","lab":"n = 4: a switch","at":1.7,"dx":-22,"dy":-18}],"pts":[{"x":1,"y":0.5,"col":"gold"}]} | Both reach one half at K. But the red one hardly answers before, and nearly fully after.
+## The cycle
+!def Cell cycle | **G1** (grow), **S** (copy the DNA), **G2** (check), **M** (divide). A human cell in a dish: 11 + 8 + 4 + 1 = 24 h.
+!key The clock is a protein named **cyclin**: it is made all the time and destroyed all at once at the end of each round. Tim Hunt saw it in 1982 in the eggs of sea urchins: a band on a film that came and went.
+### Worked example 4: look and count
+In a dish of 1000 cells you see 40 dividing (M) and 330 copying DNA. The cycle takes 24 h. How long are M and S?
+Step 1. The share of cells in a phase is about the share of time it takes.
+Step 2. M: $0.04\cdot24=0.96$ h. S: 7.9 h.
+Step 3. Not quite: in a growing dish there are more young cells than old. The exact number for M is a bit larger, $\frac{\ln1.04}{\ln2}\cdot24=1.36$ h, for it stands at the end of the cycle.
+### Worked example 5: the check before the jump
+In M each of 46 chromosomes must be held by threads from both sides. A cell waits until the last one is. Why must **one** loose chromosome be able to stop everything?
+Step 1. Each loose one sends out a stop signal, a catalyst that makes many copies of a blocker.
+Step 2. If the signal were just added up, one of 92 places would be 1%: easily missed.
+Step 3. With the catalyst even one gives nearly the full stop. If it fails, daughters get 45 and 47. In the egg, which waits up to 45 years for this moment, it fails more often with age: Down's syndrome in 1 of 1500 births at 20, 1 of 100 at 40.
+### Worked example 6: cells that kill themselves
+In a hand of an embryo the skin between the fingers must go. How does a cell die without a mess?
+Step 1. A signal opens the mitochondria. A protein flows out and wakes scissors (**caspases**), each of which wakes more.
+Step 2. In about an hour the cell is cut up and packed in small bags. Neighbours eat them. Nothing leaks, there is no inflammation.
+Step 3. Some 50 to 70 thousand million of your cells do this each day. Too little of it: cancer. Too much: illnesses of the brain. It was found in a worm of 1090 cells, of which always the same 131 die.
+### Going deeper: the immortal cells of Henrietta Lacks
+In 1951 Henrietta Lacks, a mother of five from Virginia, came to a hospital in Baltimore with cancer. Without asking her, a doctor took a piece. Human cells had always died in a dish after some days. Hers doubled every night. She died in October. Her cells never did: they are alive today, some fifty million tonnes have been grown, it is said, and they were used for the vaccine against polio, for chemotherapy, for flights into space. The usual cell stops after about 50 rounds, because the ends of its chromosomes, the **telomeres**, get shorter each time. Cancer cells switch on an enzyme that repairs them. Her family learned of it only in the 1970s, by chance. They could not afford a doctor themselves. It took until 2013 before they got a say about the use of her genes, and until 2023 before a firm settled with them. Rules on asking patients first exist today, also because of her.
+!exam In $\theta=\frac c{c+K_d}$ both must have the same unit. $c=K_d$ is always half.
+>>>
+F: \theta=\frac c{c+K_d} :: share of receptors taken
+F: \frac{c^n}{c^n+K^n} :: Hill: with n > 1 a switch
+F: \frac{c_{90}}{c_{10}}=81^{1/n} :: how much more signal from 10% to 90%
+W: "A hormone does the same in each cell." It depends on what is behind the door.
+W: "Cells divide when they are large enough, and that is all." They ask at every gate.
+W: "Cell death is always bad." Without it you would have webbed hands.
+N: [2] $K_d=4$ nM, $c=12$ nM. What share is taken? = 0.75 ~ 0.003
+N: [2] At which $c$ in nM are 20% taken ($K_d=4$)? = 1 ~ 0.004
+N: [2] $n=2$, $c=3K$. How strong is the answer? = 0.9 ~ 0.0036
+N: [2] $n=2$. How many times more signal from 10% to 90%? = 9 ~ 0.036
+N: [2] A cascade of 5 steps, each 10-fold. How many molecules at the end from one? = 100000 ~ 400.0
+N: [2] 6% of the cells are in M, the cycle takes 20 h. How long is M (simple rule), in h? = 1.2 ~ 0.0048
+N: [2] One cell divides every 24 h. How many cells are there after 10 days? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+N: [2] Telomeres lose 100 letters per round and may lose 5000. How many rounds? = 50 ~ 0.2
+N: [2] A human cell copies $6.4\cdot10^9$ letters in 8 h with forks of 50 letters a second. How many forks at least must work at the same time? Give your answer to 3 significant figures. = 4444.44 ~ 6.0
+C: [1] Adrenaline acts | inside the nucleus | *on a receptor in the cell's skin | on the DNA | only on nerves | It only rings.
+C: [2] The same adrenaline speeds the heart and slows the gut, because | it changes on the way | *the cells have different machines behind the receptor | the gut is far | of time | Same bell, other house.
+C: [2] A drug that sits in the receptor without effect is | an amplifier | *a blocker | an enzyme | a hormone | Like beta blockers.
+C: [2] Taxol holds the threads of dividing cells fast. It | makes cells grow | *keeps them waiting at the checkpoint until they die | cuts DNA | feeds them | So it works against cancer, and hair falls out.
+C: [2] Cyclin is important because it | gives energy | *rises and is then destroyed at once | is DNA | never changes | The beat of the clock.
+C: [2] A cell that has too much damage in its DNA should | divide quickly | *stop and mend it, or kill itself | fuse with another | leave | The guard is p53.
+C: [2] A step with $n=4$ is good for | measuring exactly | *a clear yes or no | saving energy | slow answers | Steep.
+X: [2] Answer for $c=xK$ with $n$. (in x,n) = x^n/(x^n+1)
+X: [2] A share $s$ of receptors is taken. What is $\frac c{K_d}$? (in s) = s/(1-s)
+Q: [4] Explain how so few molecules of adrenaline can free so much sugar, and how the cell gets calm again.
++ one receptor wakes several proteins; enzymes make many messengers :: many|several|amplif
++ each step multiplies :: multipl|each step|times
++ adrenaline leaves the receptor :: leaves|gone|falls off
++ messengers are destroyed, switches turn off by themselves :: destroy|off|broken down
+A: One molecule on its receptor wakes several proteins, each of these an enzyme which makes a hundred messengers, and these wake enzymes that wake more. Each step multiplies, so in the end one molecule frees millions of sugars. When adrenaline becomes less it falls off the receptor. The proteins switch themselves off after some seconds, an enzyme destroys the messenger, and others take back the changes. So a fright passes in minutes.
+Q: [3] Why does chemotherapy make hair fall out?
++ it hits cells that divide :: divide|cycle
++ hair roots divide very quickly :: hair|quick|fast
++ also gut and blood; it grows again afterwards :: gut|blood|again|grow
+A: Most of these drugs hit cells that are just dividing, not cancer as such. The cells at the root of a hair are among the fastest in the body, so they are hit as well, like those of the gut and the blood. After the treatment the sleeping stem cells begin again, and the hair comes back.
+
+
+== bi-4-2
+S: It does not eat, does not breathe and does not grow. In a jar it can be kept for years like salt. Is it alive? Then it touches the right cell, and in ten hours there are thousands of it. If you laid all the viruses of the oceans in a row, they would reach far beyond our galaxy. And 8% of your own genes were once theirs.
+<<<
+## A minimal parasite
+!def Virus | Genes (DNA or RNA) in a shell of protein, some with a skin stolen from the last cell. It has no machines of its own to make proteins. It is a letter that says: copy me.
+### Worked example 1: why are shells round?
+A small virus has 7500 letters. How many proteins can that make at most, in amino acids? Can one protein be the shell?
+Step 1. $\frac{7500}3=2500$ amino acids: about $2500\cdot110=275$ kDa.
+Step 2. A shell of 30 nm, 4 nm thick, weighs about 6000 kDa. One protein is far too little.
+Step 3. So it must use **many copies of the same** piece. Which body can one build with the most equal pieces? The icosahedron: 60. Watson and Crick saw this in 1956. Larger ones take $60\,T$ pieces, with $T=1,3,4,7,\dots$
+!fig {"t":"draw","h":220,"e":["poly 120 24 196 68 196 156 120 200 44 156 44 68 t","line 120 24 76 90 ink","line 120 24 164 90 ink","line 76 90 164 90 ink","line 44 68 76 90 ink","line 196 68 164 90 ink","line 76 90 120 162 ink","line 164 90 120 162 ink","line 44 156 76 90 ink","line 196 156 164 90 ink","line 44 156 120 162 ink","line 196 156 120 162 ink","line 120 200 120 162 ink","disc 120 24 6 red","disc 76 90 6 red","disc 164 90 6 red","disc 120 162 6 red","disc 44 68 6 red","disc 196 68 6 red","disc 44 156 6 red","disc 196 156 6 red","disc 120 200 6 red","text 340 60 ink |20 triangles","text 340 84 red |12 corners","text 340 108 ink |30 edges","text 340 146 t |3 × 20 = 60 equal places","text 340 170 dim |nature's football"]} | The shape of polio, cold and herpes viruses. Each triangle holds three equal pieces.
+### Worked example 2: how many are they?
+In 1 mL of sea water are 10 million viruses. The oceans have $1.3\cdot10^{21}$ L. How many are there, and how long is the row at 50 nm each?
+Step 1. $1.3\cdot10^{24}$ mL $\cdot10^7\approx10^{31}$, less in the deep: say $4\cdot10^{30}$.
+Step 2. $4\cdot10^{30}\cdot5\cdot10^{-8}=2\cdot10^{23}$ m.
+Step 3. $\frac{2\cdot10^{23}}{9.46\cdot10^{15}}=21.1$ million light years. Nearly all of them eat bacteria (**phages**), and each day they kill about a fifth of those in the sea. That feeds the rest.
+## Numbers of an illness
+!def Growth inside | One infected cell makes $B$ new viruses. Of these some find a new cell. If each cell infects $R_0^{\,w}$ others within the time $\tau$, the number grows like $e^{rt}$ with $r=\frac{\ln R_0^{\,w}}\tau$.
+### Worked example 3: why do you fall ill so suddenly?
+A cold virus: each cell infects 10 others within 12 h. It starts in 10 cells. When are $10^7$ ill?
+Step 1. $10^6$ times more: 6 rounds.
+Step 2. $6\cdot12=72$ h: three days.
+Step 3. After two and a half days it is only a tenth of that, and you feel nothing. At the same time your defence starts. Most of what you **feel**, fever and aching limbs, is not the virus but you.
+### Worked example 4: mistakes as a plan
+HIV copies its 9700 letters with one mistake in 30 000. Each day about $10^{10}$ new ones are made. How often is a certain single change made per day? And three certain ones in the same virus?
+Step 1. One certain change to one certain letter: $\frac1{3\cdot30\,000}\approx10^{-5}$: $10^5$ times each day.
+Step 2. Two at once: $10^{10}\cdot10^{-10}=1$ a day.
+Step 3. Three: $10^{10}\cdot10^{-15}=10^{-5}$ a day: once in 270 years. So a single drug fails in weeks, and three together since 1996 hold for a lifetime. Whoever takes them early lives about as long as others and cannot infect anyone.
+## Teaching the defence
+!def Vaccine | Show the body a harmless piece or a weak form. It makes memory cells. At the next meeting it is ready in days, not in weeks.
+!thm Herd | If one ill person infects $R_0$ others, it dies out when the share $1-\dfrac1{R_0}$ is immune.
+### Proof
+Of the $R_0$ contacts only $R_0(1-p)$ can be infected. Less than one for $p>1-\frac1{R_0}$. $\blacksquare$
+### Worked example 5: a letter that dissolves
+A vaccine of **mRNA** has 30 μg of a message with 4300 letters (330 g/mol each). How many messages are in one dose?
+Step 1. $M=4300\cdot330=1.42\cdot10^6$ g/mol.
+Step 2. $\frac{3\cdot10^{-5}}{1.42\cdot10^6}\cdot6.02\cdot10^{23}=1.27\cdot10^{13}$.
+Step 3. Each is read some thousand times and is gone within days. It never gets into the nucleus, where the DNA is. Two tricks made it work: a swapped letter, so that the cell does not take it for a virus (Karikó and Weissman, Nobel Prize 2023), and a drop of fat as an envelope. It was on paper two days after the genes of the new virus were known.
+### Worked example 6: does it protect?
+In a trial 18 000 got the vaccine and 18 000 salt water. Ill: 8 and 162. Find the protection. How sure is it?
+Step 1. $1-\frac8{162}=95.1$%.
+Step 2. If it did nothing, the 170 would be shared like coin tosses: $85\pm\frac{\sqrt{170}}2=85\pm6.5$.
+Step 3. 8 lies 12 standard errors away. There is no doubt that it works. **How long**, the trial could not say after two months. This is no trick of anybody: one has to wait to know.
+### Going deeper: a cowherd, a boy and the end of an illness
+Smallpox killed about 300 million people in the 20th century alone. In 1796 the country doctor Edward Jenner took matter from a blister of cowpox on the hand of Sarah Nelmes, a milkmaid, and scratched it into the arm of James Phipps, eight years old, the son of his gardener. Later he gave him real smallpox. The boy stayed well. Today no board of ethics would allow it. The word *vaccine* comes from *vacca*, the cow. In 1967 the world health organisation began the last fight. There was not enough vaccine for all, so they went round each new case and vaccinated only a ring of people round it. In October 1977 Ali Maow Maalin, a cook at a hospital in Somalia, was the last to catch it in nature. He lived, and later went from door to door for the vaccine against polio. In 1980 smallpox was declared dead. It is the only illness of mankind that we have wiped out so far. A second, of cattle, followed in 2011.
+!exam $1-\frac1{R_0}$ is the share that must be **immune**. If a vaccine protects only the share $E$, divide by $E$.
+>>>
+F: p>1-\frac1{R_0} :: share immune at which an illness dies out
+F: \text{protection}=1-\frac{\text{ill with}}{\text{ill without}} :: from a trial with equal groups
+F: 60\,T :: number of pieces in the shell
+W: "Antibiotics help against a cold." They hit bacteria. A virus has nothing that they could hit.
+W: "A vaccine with 95% makes 5 of 100 ill." It cuts your own risk to a twentieth.
+W: "mRNA changes the genes." It does not enter the nucleus and falls apart in days.
+N: [2] $R_0=5$. What share must be immune, in %? = 80 ~ 0.32
+N: [2] The vaccine protects 90%. What share must then be vaccinated, in %? Give your answer to 3 significant figures. = 88.8889 ~ 0.06
+N: [2] How many pieces has a shell with $T=7$? = 420 ~ 1.7
+N: [2] Each cell infects 20 others in 8 h. From 1 cell to 8000: how many hours? = 24 ~ 0.096
+N: [2] Trial: 20 ill of 10 000 with the vaccine, 80 of 10 000 without. Find the protection in %. = 75 ~ 0.3
+N: [2] How many people must be vaccinated there to spare one from illness in this time? (not rounded) Give your answer to 3 significant figures. = 166.667 ~ 0.6
+N: [2] A genome has 30 000 letters and gets a mistake in 1 of $10^6$. How many mistakes in 100 copies? = 3 ~ 0.012
+N: [2] $10^9$ viruses per day, a change with the chance $10^{-5}$, two needed at once. How many per day? = 0.1 ~ 0.0004
+N: [2] A virus falls apart outside with a half-life of 6 h. What percent is left after a day? = 6.25 ~ 0.025
+C: [1] A virus needs a cell, because | it is cold | *it cannot make proteins by itself | it needs light | it eats sugar | Only a letter.
+C: [2] Fever during the flu is made by | the virus | *your own defence | the medicine | the weather | It slows many germs down.
+C: [2] A new flu vaccine is needed each year, since | it goes bad | *the virus changes its coat | we forget | people want it | Copying mistakes and mixing.
+C: [2] Three drugs against HIV at once are good, because | it is quicker | *three fitting changes at once hardly ever happen | they add up | one of them is sugar | Multiply.
+C: [2] Smallpox could be wiped out also because | it was mild | *it lives only in people and every case can be seen | it was rare | it is a bacterium | No hiding place.
+C: [2] A shell of equal pieces saves | energy | *genes | time | water | One short gene, used 60 times.
+C: [2] Soap works against the corona virus because | it is hot | *it dissolves the fatty skin | it is a poison | it smells | Without skin it falls apart.
+X: [2] A vaccine protects the share $E$. Which share must be vaccinated at $R$? (in R,E) = (1-1/R)/E
+X: [2] $a$ ill with and $b$ ill without the vaccine, groups of equal size. Protection? (in a,b) = 1-a/b
+Q: [4] Explain how a vaccine also protects a baby that is too young to get it.
++ vaccinated people hardly catch or pass on the virus :: pass on|catch|spread
++ each ill person infects fewer than one other :: fewer|less than one|below
++ the chain breaks off before it reaches the baby :: chain|break|reach
++ this needs a high share, above $1-\frac1{R_0}$ :: share|\frac1|percent|enough
+A: People who are immune hardly pass the virus on. If enough of those around the baby are, a sick person infects fewer than one other on average, and the chain ends before it gets to the baby. For this more than $1-\frac1{R_0}$ of all must be immune, for measles about 95%. So one gets vaccinated for others too.
+Q: [3] Are viruses alive? Give reasons for both sides.
++ against: no metabolism, cannot copy itself alone :: metabol|alone|energy|cannot
++ for: genes, copies, evolution :: gene|evolution|copies|change
++ depends on the definition :: definition|depends|call
+A: Against it: a virus has no metabolism, does not grow, and outside a cell it is as dead as a grain of salt. For it: it has genes, makes copies of itself with small mistakes and evolves by selection like all living things. It depends on what one calls life. Nature does not owe us a sharp border.
+
+== bi-5-1
+S: On your hand there are more living things than people in Kuala Lumpur. They have been here for more than three and a half thousand million years, we for a third of one million. They make the air, the soil, cheese and plague. And since 1928 we have had a weapon against the bad ones that is getting blunter every year. In this lesson you see why, with a pencil.
+<<<
+## Growing
+!thm Doubling | $N=N_0\,2^{t/T}$. With enough food the bacterium *E. coli* divides every $T=20$ minutes.
+### Worked example 1: a day without limits
+One cell of $10^{-12}$ g. How heavy are they after a day?
+Step 1. 72 doublings: $2^{72}=4.7\cdot10^{21}$.
+Step 2. Times $10^{-12}$ g: $4.7\cdot10^{9}$ g $=4720$ tonnes. After two days more than the Earth.
+Step 3. So it never lasts long. First they get ready (lag), then they double (log), then food runs out or their own dirt stops them (stationary), then they die. Nearly all bacteria on Earth are hungry nearly all the time.
+!fig {"t":"chart","x":[0,24],"y":[0,10.8],"lx":"hours","ly":"cells per ml (powers of ten)","h":245,"xt":[[2,"2"],[8,"8"],[16,"16"]],"yt":[[3,"10³"],[6,"10⁶"],[9,"10⁹"]],"c":[{"p":[[0,3],[1,3.02],[1.7,3.15],[2.4,3.6],[4,5.05],[6,6.85],[7.6,8.3],[8.4,8.8],[9.3,9],[11,9.05],[16,9.05],[18,8.9],[20,8.5],[23,7.7]],"col":"green"}],"pts":[{"x":0.9,"y":3,"col":"dim","lab":"getting ready","dx":2,"dy":18},{"x":5,"y":5.95,"col":"red","lab":"doubling","dx":12,"dy":6},{"x":13,"y":9.05,"col":"blue","lab":"full","dx":10,"dy":20},{"x":21.5,"y":8.1,"col":"gold","lab":"dying","dx":-52,"dy":14}]} | Bacteria in a flask. On this ladder doubling is a straight line, and one can read the doubling time off it.
+### Worked example 2: how many are in the milk?
+Thin it tenfold five times, spread 0.1 ml on a plate: next day 84 spots. How many per ml?
+Step 1. Each spot has grown from one cell. $\frac{84}{0.1\cdot10^{-5}}=8.4\cdot10^7$.
+Step 2. Chance: $\pm\sqrt{84}$: $10.9$%. Below 30 spots the number is too shaky, above 300 they run together.
+Step 3. Under the microscope one counts a hundred times more. In soil only 1% grow on plates at all: of most kinds of bacteria we know nothing but their DNA.
+### Worked example 3: how do you keep food?
+Salmonella at 60 °C: a tenth survives 5 minutes ($D$ value); 7 degrees more: ten times as quick. Soup, a million cells; I want fewer than one in a hundred soups with one alive. How long at 60 °C, at 74 °C?
+Step 1. From $10^6$ to $10^{-2}$: 8 tenfold steps: 40 min.
+Step 2. 14 degrees more: a hundred times as quick: $\frac{40}{100}\cdot60=24$ s.
+Step 3. That is the rule in every kitchen: 74 °C at the core. The fridge at 4 °C does not kill, it only slows: 20 minutes become a day or so.
+## War
+### Worked example 4: resistance is only a matter of numbers
+In $10^8$ divisions one cell by chance becomes proof against a drug. In an infected lung there are $10^{10}$. How many are proof before the first tablet? And with two drugs?
+Step 1. $\frac{10^{10}}{10^8}=100$. The tablet kills all others and gives the hundred the whole lung.
+Step 2. Two at once: $\frac{10^{10}}{10^{16}}=10^{-6}$. Three: never.
+Step 3. For this reason tuberculosis is treated with **four** at once, for months. The drug makes nobody resistant. It chooses.
+### Worked example 5: borrowing instead of finding
+Bacteria hand on rings of DNA (**plasmids**), also between kinds. A plasmid slows its owner by 5%. How long until it is rare again without drug: from 99% to 1%?
+Step 1. The ratio with to without falls by $e^{-0.05}$ per generation (roughly): from 99 to $\frac1{99}$: $\frac{\ln 9801}{0.05}=184$ generations.
+Step 2. In the gut a couple of generations a day: three months. If the price is 0.5%: over two years.
+Step 3. So stopping helps, slowly. About 70% of all antibiotics in the world go to farm animals. In 2019 some 1.27 million people died directly of resistant bacteria.
+## Peace
+### Worked example 6: talking by dripping
+Each cell gives out a signal; at a certain concentration all switch on (**quorum sensing**). In the sea one glowing cell per ml, in the light organ of a small squid $10^{10}$. By what factor does the signal differ?
+Step 1. With the same dripping and loss it goes with the number: $10^{10}$.
+Step 2. So the same bacterium is dark in the sea and shines in the squid. Alone nobody would see it.
+Step 3. The squid (*Euprymna scolopes*) lights its belly with them, so that seen from below it casts no shadow against the moon. Every morning it throws 95% out, and by the evening they have grown again. Germs of disease wait in just this way until there are enough of them before they attack.
+### Worked example 7: are you more bacteria than human?
+70 kg man: $3.0\cdot10^{13}$ cells of his own, of which 84% red blood cells. Bacteria: 0.2 kg, $5\cdot10^{-12}$ g each.
+Step 1. $\frac{200}{5\cdot10^{-12}}=4\cdot10^{13}$.
+Step 2. $\frac{4}{3}=1.33$ to one. The "ten to one" in many books was a guess of 1972, and nobody checked it until 2016.
+Step 3. They break down fibre, make vitamin K, train the defence. Against *Clostridioides difficile*, which spreads after antibiotics, a transplant of someone else's stool cured 81% in a study of 2013 and the best drug 31%. They stopped the study early, since going on would not have been fair.
+### Going deeper: a holiday, a mould, and a bath tub
+On 3 September 1928 Alexander Fleming, in London, came back from holiday to a pile of plates he had not washed. On one there was mould, and round the mould the bacteria had dissolved. "That's funny," he said. He called the juice penicillin, could not get it clean, and wrote a paper which hardly anyone read. Ten years later, in Oxford, Howard Florey and Ernst Chain, a refugee from Berlin, took it up; Norman Heatley, who could build anything out of nothing, grew mould in bedpans, milk churns and bath tubs, and "penicillin girls" harvested it. On 25 May 1940 eight mice got deadly germs, four of them penicillin. Heatley sat with them until half past three in the morning; the four lived. In February 1941 the first patient was Albert Alexander, a policeman, dying, his face full of abscesses. After a day he could eat. After five days there was none left; they had won it back from his urine and given it to him again. He died in March. With that Florey and Heatley flew to America with mould rubbed into their coats, in case the vessel was seized. In Peoria a better mould was found on a rotten melon from the market. On D-Day there was enough for all the wounded. In 1945 Fleming, receiving the Nobel Prize, said that somebody would take too little of it, and teach the germs to stand it, and then a friend would die of them. He had seen it on his plates.
+!exam In a growth question: which phase? Resistance: always say that the change was there **before** the drug, and the drug selects.
+>>>
+F: N=N_0\,2^{t/T} :: as long as there is food
+F: \text{per ml}=\frac{\text{spots}}{\text{volume}\times\text{dilution}} :: counting on plates
+F: N=N_0\,10^{-t/D} :: dying by heat: each $D$ a tenth
+W: "The patient has become resistant." The bacteria, not the person.
+W: Antibiotics against colds and flu: those are viruses.
+W: Thinking that cold kills germs. It lets them wait.
+N: [2] 500 cells, 25 min per doubling. How many after 200 min? = 128000 ~ 510.0
+N: [2] From $10^3$ to $6.4\cdot10^4$ in 3 h. Doubling time in min? = 30 ~ 0.12
+N: [2] 62 spots from 0.1 ml of a $10^{-4}$ dilution. How many million per ml? = 6.2 ~ 0.025
+N: [2] $D=2$ min. How many minutes from $10^5$ to $10^{-3}$? = 16 ~ 0.064
+N: [2] Change once in $10^7$ divisions, $3\cdot10^9$ cells. How many expected? = 300 ~ 1.2
+N: [2] 7 degrees more: ten times as quick. $D=8$ min at 60 °C. In minutes at 67 °C? = 0.8 ~ 0.0032
+N: [2] $\sqrt N$ rule: 225 spots. The error in %? Give your answer to 3 significant figures. = 6.66667 ~ 0.006
+N: [2] A ratio falls by 2% per generation (as $e^{-0.02n}$). Generations until a tenth? Give your answer to 3 significant figures. = 115.129 ~ 0.6
+N: [2] How many doublings from 1 to $10^9$? Give your answer to 3 significant figures. = 29.8974 ~ 0.06
+C: [1] In the log phase on a log scale the curve is | flat | *a straight line | a circle | falling | Its slope is the rate.
+C: [2] Several drugs at once are used since | they taste better | *hardly any cell is proof against all by chance | it is cheaper | they heal each other | Chances multiply.
+C: [2] Resistance often comes from another bacterium through | spores | *plasmids | viruses only | heat | Rings of DNA.
+C: [2] A fridge | kills germs | *slows them | sharpens them | dries them | Heat kills.
+C: [2] Quorum sensing lets bacteria | see | *act together when there are enough | swim | divide | The signal piles up.
+C: [2] Bacteria against own cells in the body: about | 10 to 1 | *1 to 1 | 1 to 100 | 100 to 1 | The old number was a guess.
+C: [2] Why did Albert Alexander die? | It did not work | *there was not enough penicillin | of allergy | of flu | Five days.
+X: [2] Cells after $n$ doublings from $c$? (in c,n) = c*2^n
+X: [2] Minutes needed for $k$ tenfold steps at $d$ minutes each if it is ten times as quick? (in d,k) = k*d/10
+Q: [4] A patient stops taking antibiotics when they feel better. Explain what can happen, in the language of selection.
++ variation exists beforehand by mutation/plasmid :: before|mutation|already|variation
++ drug kills the sensitive first, tougher ones left :: sensitive|kill|left|survive
++ they multiply, without competition :: multiply|grow|compet|room
++ passed on; next time the drug fails :: passed|spread|next|fail
+A: In a large crowd of bacteria some are already a bit harder to kill, by chance changes in the DNA or a plasmid. The drug kills the most sensitive ones first, so the patient feels better while the tougher ones still live. If the drug stops now, they have room and food for themselves and multiply. The infection returns, this time mostly of the tough kind, and they can pass on to other people. How long one must really take it is for the doctor to say; for some illnesses short is enough.
+Q: [3] Why does one plate with 84 spots tell more than one with 8 or with 2000?
++ 8: chance error large, 35% :: chance|error|few|sqrt
++ 2000: run together, cannot be counted, compete :: run together|overlap|count|merge
++ 84: ~11% and separate :: separate|between|enough
+A: With 8 spots chance plays a great part, the error is about a third. With 2000 the spots run into each other and take food from each other, so they cannot be counted. With 84 they lie separately and the chance error is only about a tenth.
+
+
+== bi-5-2
+S: Bring back fourteen wolves, and after some years aspens grow. Take away one starfish, and fifteen kinds disappear. In nature everything hangs together, people say. True, but how? With equations of two lines you can see why there are few tigers, why hare and lynx take turns, and how many fish one may take from the sea without its becoming empty.
+<<<
+## One kind
+!thm Logistic growth | $\frac{dN}{dt}=rN\left(1-\frac NK\right)$. At first as with bacteria, then more slowly; at $N=K$ (capacity) it stands still.
+### Worked example 1: how much may one catch?
+Cod: $K=400\,000$ t, $r=0.3$ a year. What is the largest catch that lasts for ever?
+Step 1. Growth is a parabola in $N$, largest at $N=\frac K2$.
+Step 2. $\frac{rK}4=\frac{0.3\cdot400\,000}{4}=30000$ t a year.
+Step 3. And 31 000 t each year? Then the catch lies above the growth **everywhere**: the stock falls, at first slowly, at last headlong. Whoever takes exactly the maximum balances on a knife's edge. Off Newfoundland the cod was fished like this for years after wrong estimates; in July 1992 it was over, 30 000 people were out of work in a day. The fish have still not fully come back.
+!fig {"t":"chart","x":[0,440],"y":[0,40],"lx":"stock (thousand t)","ly":"thousand t per year","h":245,"xt":[[200,"K/2"],[400,"K"]],"yt":[[20,"20"],[30,"30"]],"c":[{"f":"0.3*x*(1-x/400)","col":"green","from":0,"to":400,"lab":"growth","at":200,"dx":-24,"dy":22},{"p":[[0,20],[430,20]],"col":"blue","dash":1,"lab":"careful catch","at":330,"dx":26,"dy":-10},{"p":[[0,34],[430,34]],"col":"red","dash":1,"lab":"too much","at":330,"dx":24,"dy":-8}],"pts":[{"x":315.5,"y":20,"col":"blue","lab":"stays","dx":-48,"dy":18},{"x":84.5,"y":20,"col":"red","lab":"tips over","dx":10,"dy":18}]} | Where the catch lies under the curve the stock grows, elsewhere it shrinks. At the right point it comes back by itself after a bad year. At the left one it runs away.
+### Worked example 2: how many fish are in the lake?
+Catch 200, mark them, let them go. A week later 150, of these 12 marked.
+Step 1. Share marked: $\frac{12}{150}=\frac{200}{N}$: $N=2500$.
+Step 2. Chance: $\pm\frac{1}{\sqrt{12}}=29\%$.
+Step 3. Marked ones that hide make the number too large, marked ones that like the bait (trap-happy) too small. In the war one estimated German tanks from their serial numbers in a similar way: about 250 a month, the secret service said 1400; after the war the books said 255.
+## Two kinds
+### Worked example 3: hunter and hunted
+!thm Lotka–Volterra | Prey $\dot x=x(a-by)$, hunter $\dot y=y(-c+dx)$. Rest at $x^*=\frac cd$, $y^*=\frac ab$.
+Hares: $a=0.5$, $b=0.02$; lynx: $c=0.4$, $d=0.001$ (per year). Where is the rest, how long is the cycle?
+Step 1. $x^*=400$ hares, $y^*=25$ lynx.
+Step 2. Near it: a circle with $\omega=\sqrt{ac}$: $T=\frac{2\pi}{\sqrt{0.2}}=14.0$ years.
+Step 3. Odd: how many hares there are is decided by the **lynx** (c, d), and the other way round. If one shoots both kinds a little, the hares increase! That is what happened with insect poison: it killed ladybirds too, and there were more pests than before. Vito Volterra found it for the fish of the Adriatic: in the war there was less fishing, and there were more sharks.
+### Worked example 4: who wins?
+Two kinds of barnacle on one rock. $\alpha=1.3$ (how much a B hurts an A in units of A), $\beta=0.6$, both with $K=1000$. Who stays?
+Step 1. Can A grow in a rock full of B? $1000-1.3\cdot1000<0$: no. B in one full of A? $1000-600>0$: yes.
+Step 2. So B wins everywhere. Both stay only if both $\alpha<1$ and $\beta<1$: if each gets in its own way more than in the other's.
+Step 3. Hence: kinds that live side by side do something differently: other food, other hour, other branch (**niche**). Joseph Connell removed the stronger barnacle by hand in Scotland in the 1950s: the weaker one then grew further down as well. It could. It was not let.
+## All together
+### Worked example 5: why there are few tigers
+Of what a step eats about a tenth is passed on. Forest: 20 000 kJ per m² a year. A tiger needs 40 000 kJ a day. How much forest, if it eats deer, and deer 2% of the leaves' yield?
+Step 1. To deer: $20\,000\cdot0.02\cdot0.1=40$ kJ/m² as flesh; the tiger can catch say a tenth of these: 4.
+Step 2. $\frac{40\,000\cdot365}{4}=3.65\cdot10^6$ m² $=3.65$ km². In truth it needs 20 to 100, since the deer are thinly spread.
+Step 3. For this reason there are no hunters of tigers. And a forest of 1000 km² feeds perhaps 30, too few to last for long: cousins mate with cousins. That is why **corridors** between forests matter so much.
+### Worked example 6: the larger, the more
+!thm Species and area | $S=cA^{z}$, with $z\approx0.25$.
+How many kinds are lost if 90% of a forest goes?
+Step 1. $0.1^{0.25}=0.562$: 56% stay.
+Step 2. So 44% die out, though not at once: it takes decades (**extinction debt**).
+Step 3. The other way round one can see it on islands: ten times the area, twice the kinds. In 1969 Daniel Simberloff and Edward Wilson had small mangrove islands off Florida wrapped in tents and all insects killed: within a year each had about as many kinds as before, but others.
+### Worked example 7: the starfish
+On a rock in Washington State Robert Paine, from 1963, threw every starfish into the sea by hand. Before that 15 kinds. How can fewer hunters lead to fewer kinds?
+Step 1. The starfish eats most of all mussels, and these are the strongest in the fight for room.
+Step 2. Without it they covered the rock: after some years 8 kinds, at last nearly one.
+Step 3. He called it the **keystone**: small in weight, great in effect. Sea otters are another: they eat urchins, urchins eat kelp. Where otters were killed for their fur the kelp forests were bare. How much the wolves really changed in Yellowstone (elk had also been shot, bears came back, there was drought) is still being argued about. A nice story is not yet a proof.
+### Going deeper: a hundred years of furs
+In the books of the Hudson's Bay Company in Canada it was written down each year how many furs the trappers had brought. Charles Elton, a young zoologist from Oxford, came upon them in the 1920s, and spent years on the figures. The lynx: 1857 few, 1866 many, 1876 many, 1885, 1895… every ten years, for a whole century, over a whole continent. It is in every textbook as proof of Lotka and Volterra. Only, if one looks closely, now and then the lynx peaks come *before* the hares: as if the hares ate the lynx! Trappers had other things to do, there were wars and illnesses, prices went up and down; furs are not animals. So Charles Krebs and others went to the Yukon in 1986, fenced off squares of forest a kilometre wide, kept out lynx with electricity, gave food in others, in still others both, at down to minus 45 degrees, for a whole cycle. Without hunters: twice as many hares. With food: three times. With both: **eleven** times. So it is neither hunger alone nor hunters alone. Besides, hares that are hunted a lot are so frightened that they have fewer and weaker young, even years later. No equation of two lines had known that. But it had asked the right question.
+!exam Always say what limits growth. In food chains: energy goes along, matter goes round.
+>>>
+F: \frac{dN}{dt}=rN\left(1-\frac NK\right) :: growth with a limit
+F: \text{largest catch}=\frac{rK}{4}\ \text{at}\ \frac K2 :: more is too much at every stock
+F: N=\frac{\text{marked}\cdot\text{caught}}{\text{found again}} :: counting without counting
+F: S=cA^{0.25} :: kinds and area
+W: "The strongest eats all and is then the most." It has least to eat.
+W: Taking the largest possible catch as a safe one.
+W: "Two curves go up and down together, so one drives the other."
+N: [2] $r=0.4$, $K=5000$. Largest lasting catch per year? = 500 ~ 2.0
+N: [2] $r=0.2$, $K=1000$, $N=250$. Growth per year? = 37.5 ~ 0.15
+N: [2] 80 marked, 60 caught, 5 marked among them. How many? = 960 ~ 3.8
+N: [2] $a=0.6$, $b=0.03$. How many hunters at rest? = 20 ~ 0.08
+N: [2] $c=0.3$, $d=0.002$. How much prey at rest? = 150 ~ 0.6
+N: [2] $a=1$, $c=0.25$: length of the cycle in years? Give your answer to 3 significant figures. = 12.5664 ~ 0.06
+N: [2] 50 000 kJ grow in plants, a tenth per step. How many kJ in the third step after them? = 50 ~ 0.2
+N: [2] Half the forest remains, $z=0.25$. Which share of kinds? Give your answer to 3 significant figures. = 0.840896 ~ 0.0006
+N: [2] How many times the area for twice the kinds, $z=0.25$? = 16 ~ 0.064
+C: [1] At $N=K$ the stock | grows fastest | *stays the same | dies | doubles | The bracket is 0.
+C: [2] It grows fastest at | $K$ | *$K/2$ | 0 | $2K$ | The top of the parabola.
+C: [2] Killing hunters and prey alike a little | helps the hunters | *lets the prey increase | changes nothing | kills both | Volterra.
+C: [2] Two kinds can stay side by side if | they are equal | *each limits itself more than the other | one is larger | there is much food | Niches.
+C: [2] There are few large hunters as | they are cruel | *on each step most of the energy is lost | they are slow | of the cold | A tenth is left.
+C: [2] A keystone kind is one that | is largest | *does more than its weight lets one expect | is oldest | is eaten by all | The starfish.
+C: [2] In the Yukon test the hares became most where | only food was given | there were only fences | *both | neither | Eleven times.
+X: [2] Largest lasting catch with rate $r$ and capacity $k$? (in k,r) = r*k/4
+X: [2] Number in the lake: $m$ marked, $c$ caught, $f$ found again? (in c,f,m) = m*c/f
+Q: [4] Fishermen say: "We've taken 30 000 t for ten years and there have always been fish." The scientists want 20 000. Explain using growth and stock.
++ at rK/4 catch=growth only at one stock :: maximum|only|exactly|half
++ one bad year → below K/2, growth smaller, falls quickly :: bad year|below|falls|collapse
++ with 20 000 there are two crossing points; upper is stable :: stable|comes back|return|buffer
++ stock can fall unnoticed as boats find the shoals; estimates uncertain :: uncertain|estimate|unnoticed|find
+A: If 30 000 t is just as much as can grow back at the very best, it balances only at one single stock. After one bad year the stock is smaller, less grows, and with the same catch it goes down faster and faster. With 20 000 t the stock settles higher up and comes back by itself after bad years. Besides, one does not see the fish: boats still find the last shoals and catch well when the sea is nearly empty. And estimates can be wrong. So one needs a margin.
+Q: [3] In one valley wolves were brought back and the trees recovered. Why is this not yet a proof, and what would be better?
++ other things changed too: drought, bears, hunting :: other|drought|bear|weather|same time
++ comparison: valleys without wolves, before/after :: compar|without|control
++ fence, several places :: fence|several|repeat|many
+A: At the same time other things may have changed, for example the rain, the number of bears or the hunting. One valley without a comparison does not show which of them it was. It would be better to look at several valleys with and without wolves, before and after, and to fence off some trees so that no deer can reach them.

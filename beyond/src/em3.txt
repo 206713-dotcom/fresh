@@ -1,0 +1,196 @@
+== em-5-1
+S: Look through the door of a microwave oven while it is running. You can see your dinner, so light is getting out through the holes in the mesh. The wave that is doing the cooking is 12 cm long, and five millimetres into that mesh it has been cut down by a factor of thirty thousand, with nothing there to absorb it. No clever material is involved: the holes do it, and the reason is a theorem about an equation that has no charges in it at all. Between the conductors, where nothing is, the field has less freedom than you would guess.
+<<<
+## The equation with nothing in it
+Wherever there is no charge, Gauss's law in its local form becomes
+$$\nabla^2V=\frac{\partial^2V}{\partial x^2}+\frac{\partial^2V}{\partial y^2}+\frac{\partial^2V}{\partial z^2}=0.$$
+!def Harmonic function | A function obeying Laplace's equation in a region. The electrostatic potential is harmonic in every charge-free part of space.
+!thm The mean value property | The value of a harmonic function at a point equals its average over the surface of any sphere centred there that lies in the region.
+!key So a harmonic function can have no peak and no pit inside. Every largest and smallest value sits on the boundary. The potential in the room is squeezed between what the walls are held at.
+!thm Uniqueness | If $V$ is harmonic in a region and its values on the whole boundary are given, then $V$ is fixed everywhere inside. Two solutions with the same boundary values are the same solution.
+### Proof
+Let $W=V_1-V_2$. It is harmonic and zero on the boundary. Now
+$$\int_{\text{vol}}|\nabla W|^2\,d\tau=\oint W\,\nabla W\cdot d\mathbf a-\int_{\text{vol}}W\,\nabla^2W\,d\tau.$$
+The surface term dies because $W=0$ there, the volume term because $\nabla^2W=0$. So $\int|\nabla W|^2=0$, and since the integrand is never negative, $\nabla W=0$ everywhere. $W$ is constant, and the constant is zero. $\blacksquare$
+!note This is why guessing is a legitimate method. Any function that is harmonic and fits the boundary is **the** answer, however you found it.
+### Worked example 1: a value you can get without any working
+A square tube has three sides earthed and the fourth held at 100 V. What is the potential at the centre?
+Step 1. Imagine four copies of the problem, each with a different side hot. By symmetry the centre has the same value in each.
+Step 2. Add the four copies: all four sides are now at 100 V, so by uniqueness the sum is 100 V everywhere, and the centre of the sum is 100 V.
+Step 3. So each copy gives $25$ V at the centre. No series, no integral, just linearity and uniqueness.
+### Worked example 2: why you cannot hold an ion still
+Can a set of fixed charges hold another charge in stable equilibrium?
+Step 1. Stability needs the potential energy of the trapped charge to rise in every direction, so all three second derivatives must be positive.
+Step 2. But the energy is $qV$ with $V$ harmonic where the trapped charge sits, so the three second derivatives add to zero. They cannot all be positive.
+Step 3. That is Earnshaw's theorem of 1842: every static electric trap leaks in at least one direction. Wolfgang Paul got round it by making the saddle spin, swapping the hard and easy directions millions of times a second, which gave him a share of the 1989 Nobel prize. Diamagnets are the other way out, since they make their own opposing field rather than sitting in a given one.
+## How quickly detail dies
+Take a long channel of width $a$ with earthed walls at $x=0$ and $x=a$ and a lid at $y=0$ held at $V_0$. Separate: $V=X(x)Y(y)$ turns Laplace's equation into $\frac{X''}{X}=-\frac{Y''}{Y}=-k^2$, so $X=\sin kx$ with $k=\frac{n\pi}{a}$ to earth both walls, and $Y=e^{-n\pi y/a}$ to stay finite far away.
+$$V(x,y)=\sum_{n\ \text{odd}}\frac{4V_0}{n\pi}\sin\frac{n\pi x}{a}\,e^{-n\pi y/a}$$
+!key Every detail of the boundary comes with its own decay length. Fine detail means large $n$ means a short decay length. Space is a low-pass filter.
+### Worked example 3: the memory of a channel
+How much of the lid's voltage is left halfway down, and one width down?
+Step 1. On the middle line, $x=a/2$: at $y=a/2$ the sum gives $0.261V_0$.
+Step 2. At $y=a$ only the first term matters: $\frac{4}{\pi}e^{-\pi}=0.0550$, so about 5.5% of $V_0$.
+Step 3. The decay per width is $e^{-\pi}=0.0432$, that is a factor of $23.1$. The $n=3$ wrinkle is down by $e^{-3\pi}$, one part in twelve thousand. Shapes are forgotten in order of their fineness.
+### Worked example 4: the oven door
+A metal sheet is pierced with holes on a square grid of spacing $s=3$ mm. The wave outside is 12 cm long. By how much is it cut down 5 mm beyond the sheet?
+Step 1. The holes are far smaller than the wavelength, so near them the field obeys Laplace's equation to a very good approximation: nothing has time to propagate.
+Step 2. Anything that repeats with period $s$ across the sheet must die as $e^{-2\pi z/s}$ going away from it, for the same reason as in the channel. Only a part with no variation across the sheet could travel, and the metal does not allow one.
+Step 3. $e^{-2\pi\cdot5/3}$ is one part in $35300$: the wave is cut down thirty-five thousandfold.
+Step 4. Light has a wavelength of half a micrometre, far smaller than the holes, so for light the holes are wide-open windows. One sheet, two completely different fates, decided by the ratio of hole to wavelength.
+!fig {"t":"chart","x":[0,2.1],"y":[0,1.05],"lx":"depth, in channel widths","ly":"fraction of the lid's voltage","h":245,"xt":[[0.5,"0.5"],[1,"1"],[1.5,"1.5"],[2,"2"]],"yt":[[0.25,"0.25"],[0.5,"0.5"],[1,"1"]],"c":[{"f":"1.2732*exp(-3.1416*x)","col":"red","from":0.1,"to":2.1,"lab":"first harmonic","at":0.75,"dx":18,"dy":-16},{"f":"0.4244*exp(-9.4248*x)","col":"blue","from":0.1,"to":2.1,"lab":"the n = 3 wrinkle","at":0.3,"dx":40,"dy":10}]} | Detail in the boundary is forgotten first. By one width down, only the broadest shape survives.
+## Round things, and sharp ones
+### Worked example 5: a metal ball in a uniform field
+An uncharged conducting sphere of radius $R$ sits in a field $E_0$. Find the potential and the field at its poles.
+Step 1. Guess $V=-E_0r\cos\theta+\frac{B\cos\theta}{r^2}$. Both pieces are harmonic, and far away the first is the uniform field.
+Step 2. The surface must be an equipotential, $V(R)=0$, which needs $B=E_0R^3$. By uniqueness this is the answer: $V=-E_0\cos\theta\left(r-\frac{R^3}{r^2}\right)$.
+Step 3. $E_r=-\frac{\partial V}{\partial r}$ at $r=R$ gives $3E_0\cos\theta$, and the induced charge is $\sigma=3\varepsilon_0E_0\cos\theta$. The field at the poles is trebled.
+Step 4. In a thunderstorm field of 10 kV/m that is 30 kV/m, with $\sigma=266$ nC/m² at the top. Air breaks down at about 3 MV/m, so a ball is a hundred times short of it. Shape, not size: a sphere is simply not a good enough concentrator.
+### Worked example 6: the trouble with corners
+Near a conducting edge whose metal fills an angle, the potential goes as $r^{\pi/\beta}$, where $\beta$ is the angle of the empty wedge outside the metal.
+Step 1. A flat surface has $\beta=\pi$, so $V\propto r$ and the field is finite: the ordinary case.
+Step 2. The outside of a right-angled edge has $\beta=\frac{3\pi}{2}$, so $V\propto r^{2/3}$ and $E\propto r^{-1/3}$. The field has no finite value at the edge itself.
+Step 3. A knife edge has $\beta\to2\pi$: $E\propto r^{-1/2}$. This is why charge sprays off points, why high-voltage fittings are fat and rounded, and why corona rings are hung on transmission insulators.
+Step 4. Here is the honest part. At the edge our answer is infinite, and no real field is. What happens in the last few nanometres, where electrons leave the metal and the air starts to ionise, is not in Laplace's equation at all, and predicting the voltage at which a given rough surface will flash over is still partly an experimental trade.
+!fig {"t":"draw","h":250,"e":["disc 240 128 48 dim","arrow 30 215 30 42 blue","arrow 76 215 76 42 blue","arrow 404 215 404 42 blue","arrow 450 215 450 42 blue","arrow 240 72 240 24 gold","text 240 100 red |+ + +","text 240 162 blue |- - -","text 272 44 gold |3E","text 53 28 t |field far away","text 240 238 t |a ball trebles the field at its poles, and no more"]} | Charge is pushed to the poles until the surface is an equipotential. The outside field is uniform plus one dipole.
+### Worked example 7: when there is no clever guess
+A computer solves Laplace's equation by writing $V$ at each grid point as the average of its four neighbours, over and over. How long does that take on a 100 by 100 grid?
+Step 1. The five-point average is the mean value property on a grid, so the right answer is the one that does not change under a sweep.
+Step 2. The slowest error to die shrinks by $\cos\frac{\pi}{N}$ each sweep. For $N=100$ that is 0.999507, and reaching one part in a million needs $\frac{\ln10^{-6}}{\ln0.999507}=28000$ sweeps.
+Step 3. Over-relaxation, which overshoots each correction, cuts that to about $\frac{N\ln10^{6}}{2\pi}=220$ sweeps, more than a hundred times fewer. Information has to crawl across the grid one cell per sweep, and over-relaxation is the trick that lets it run.
+### Going deeper: the miller of Nottingham
+George Green was born in 1793, the son of a baker who built a windmill on the edge of Nottingham. He went to school for one year. He worked the mill, and somewhere in those years, with no teacher anyone has been able to name, he taught himself the mathematics of Laplace and Poisson, which was then read almost nowhere in England. In 1828 he published, by subscription, *An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism*. Fifty-one people put their names down for a copy, and most of them could not have read it. In it is the word **potential** in its modern sense, the identity we used above to prove uniqueness, and the function that bears his name and that still carries half of theoretical physics. Almost nobody noticed. Green entered Caius College, Cambridge, in 1833, at the age of forty, took his degree, and died in 1841, back in Nottingham. Four years later a young graduate named William Thomson, later Lord Kelvin, heard of the essay, hunted down a copy, took it to Paris and had it reprinted. Liouville and Sturm read it with astonishment. Everything that followed in electrostatics, and a good deal of quantum field theory, runs through those pages that fifty-one subscribers bought. The mill is still there, restored, grinding flour, with a small museum at the bottom of it.
+!exam Say which region is charge-free, write down the boundary values, then quote uniqueness before you guess. A guess that fits is a proof here, and examiners give the marks for saying so.
+>>>
+F: \nabla^2V=0 :: Laplace's equation, wherever there is no charge
+F: V(x,y)=\sum_n c_n\sin\frac{n\pi x}{a}e^{-n\pi y/a} :: separation in a channel: detail dies fastest
+F: V=-E_0\cos\theta\left(r-\frac{R^3}{r^2}\right) :: a conducting sphere in a uniform field
+F: \sigma=3\varepsilon_0E_0\cos\theta :: the charge it induces, and a field trebled at the poles
+W: Looking for a maximum of the potential in empty space. There is none.
+W: Using Laplace's equation where there is charge. Then it is Poisson's.
+W: Thinking a second solution with the same boundary values might be hiding somewhere.
+N: [2] A square tube, three sides earthed, one at 240 V. Potential at the centre, in V? = 60 ~ 0.24
+N: [2] In a channel of width $a$, by what factor does the first harmonic fall over a depth $a$? Give your answer to 3 significant figures. = 0.0432139 ~ 6e-05
+N: [2] As a fraction of the lid's voltage, what is left on the middle line one width down ($\frac{4}{\pi}e^{-\pi}$)? Give your answer to 3 significant figures. = 0.0550217 ~ 6e-05
+N: [2] A mesh of spacing 3.0 mm. By what factor is the field cut 2.0 mm beyond it, from $e^{-2\pi z/s}$? Give your answer to 3 significant figures. = 0.0151646 ~ 6e-05
+N: [2] At 5.0 mm beyond the same mesh, what factor is the field divided by? Give your answer to 3 significant figures. = 35311.9 ~ 60.0
+N: [2] A conducting sphere sits in a field of 12 kV/m. Field at its pole, in kV/m? = 36 ~ 0.14
+N: [2] Surface charge at that pole, in nC/m² ($\varepsilon_0=8.854\times10^{-12}$)? Give your answer to 3 significant figures. = 318.744 ~ 0.6
+N: [2] Relaxation on a 100 by 100 grid: sweeps for one part in a million, from $\ln10^{-6}/\ln\cos(\pi/100)$? Give your answer to 3 significant figures. = 27991.5 ~ 60.0
+N: [2] With over-relaxation, about $N\ln(10^6)/2\pi$ sweeps. How many? Give your answer to 3 significant figures. = 219.881 ~ 0.6
+C: [1] In a charge-free region the potential obeys | Poisson's equation | *Laplace's equation | the equation of a travelling wave | Ohm's law | No sources, no right-hand side.
+C: [2] A harmonic function takes its largest value | at the centre | *on the boundary | at a charge inside the region | nowhere | The mean value property forbids a peak inside.
+C: [2] Two solutions with the same boundary values | may differ inside | *must be equal | differ by a constant | cannot both be harmonic | That is the uniqueness theorem.
+C: [2] Earnshaw's theorem says that a static field | always has a trap in it somewhere | *cannot trap a charge stably | needs a conductor to work at all | only fails for electrons | The three curvatures add to zero.
+C: [2] Finer detail in a boundary shape dies away | more slowly as you move off | at the same rate as the rest | *more quickly | only if there is a conductor | Large $n$, short decay length.
+C: [2] The oven mesh stops the microwaves because | the metal absorbs them | *the holes are too small | the glass is thick enough to stop them | the door is earthed | Small against 12 cm, so it dies as $e^{-2\pi z/s}$.
+C: [2] At the poles of an uncharged metal ball in a uniform field the field is | unchanged | doubled | *trebled | zero | $E_r=3E_0\cos\theta$.
+X: [2] A boundary detail of period a dies as $e^{-2\pi z/a}$. By what factor is it cut at depth d? (in a,d) = exp(-2*pi*d/a)
+X: [2] An uncharged conducting sphere sits in a uniform field f. What is the field at its pole? (in f) = 3*f
+Q: [4] A sensitive circuit is put inside a box of metal mesh. Explain what decides how well it is screened from a nearby radio transmitter.
++ the field obeys Laplace's equation near holes small against the wavelength :: Laplace|small|wavelength|quasi-static
++ anything periodic across the mesh dies as $e^{-2\pi z/s}$ :: periodic|exponential|$e^{-2\pi z/s}$|dies
++ so what matters is the hole spacing compared with the depth, not the metal's thickness :: spacing|depth|not the thickness|compared
++ and the screening fails when the holes approach the wavelength :: fails|wavelength|comparable|bigger
+A: As long as the holes are much smaller than the wavelength, the field in and around them is quasi-static, so Laplace's equation holds there. Every part of the field that is periodic across the mesh with the hole spacing must then die away as $e^{-2\pi z/s}$ going inwards. So the screening is decided by the spacing of the holes compared with the depth of the box, not by how thick the metal is, and a thin foil with fine holes beats a thick plate with coarse ones. Screening fails when the wavelength becomes comparable with the hole size, which is why light passes straight through an oven door.
+Q: [3] You are asked to find the potential around an odd-shaped earthed conductor and you guess a function. How can a guess ever be an acceptable answer?
++ check it satisfies Laplace's equation in the charge-free region :: Laplace|harmonic|satisfies
++ check it takes the right values on every boundary, including infinity :: boundary|values|infinity
++ uniqueness then says there is no other solution :: unique|no other|only
+A: Two things have to be checked: that the guessed function is harmonic, that is that it satisfies Laplace's equation everywhere in the charge-free region, and that it takes the right values on every part of the boundary, including the condition far away at infinity. If both hold, the uniqueness theorem says that no other solution exists, so the guess is not merely a solution but the only one. This is why the image charge method and the sum of a uniform field and a dipole are honest methods and not tricks.
+
+
+== em-5-2
+S: People have measured the Earth's magnetic field at thousands of places for two centuries, with ships, with aircraft, now with satellites. Nine tenths of all that data is captured by one number and one direction: a single dipole of about $7.7\times10^{22}$ A m², tilted some ten degrees from the axis of spin. The churning iron that makes it is a mess, thousands of kilometres across, changing every year. From far enough away almost all of that mess simply cannot be seen. Everything that is far away looks simple, and which simple thing it looks like tells you something real.
+<<<
+## Far away, detail is forgotten
+For a lump of charge sitting near the origin, and a point of view at $\mathbf r$ well outside it,
+$$\frac{1}{|\mathbf r-\mathbf r'|}=\frac{1}{r}\sum_{n=0}^{\infty}\left(\frac{r'}{r}\right)^nP_n(\cos\gamma),$$
+with $\gamma$ the angle between $\mathbf r$ and $\mathbf r'$, and $P_0=1$, $P_1=\cos\gamma$, $P_2=\frac{3\cos^2\gamma-1}{2}$.
+!def Multipole moments | $Q=\int\rho\,d\tau$, $\mathbf p=\int\mathbf r'\rho\,d\tau$, and the quadrupole $Q_{ij}=\int(3x_i'x_j'-r'^2\delta_{ij})\rho\,d\tau$.
+!key Each term falls off one power of $r$ faster than the one before. From far away you see the first one that is not zero, and nothing else.
+!warn Only the lowest moment that is not zero is independent of where you put the origin. Shift the origin by $\mathbf d$ and the dipole moment changes by $-Q\mathbf d$.
+### Worked example 1: how far is far?
+Two charges $\pm q$ a distance $d$ apart. How good is the dipole formula on the axis at $r=10d$?
+Step 1. Exact: $\frac{q}{4\pi\varepsilon_0}\left(\frac{1}{r-d/2}-\frac{1}{r+d/2}\right)$, which at $r=10d$ is $\frac{q}{4\pi\varepsilon_0 d}\left(\frac{1}{9.5}-\frac{1}{10.5}\right)$.
+Step 2. Dipole: $\frac{qd}{4\pi\varepsilon_0r^2}=\frac{q}{4\pi\varepsilon_0d}\cdot0.0100$.
+Step 3. The ratio is $1.00$: the dipole term is low by a quarter of a per cent, and the first correction is the octupole, of relative size $(d/2r)^2$. Ten diameters away is already "far".
+### Worked example 2: a thing with no charge and no dipole
+Charges $+q$ at $z=\pm a$ and $-2q$ at the origin.
+Step 1. Total charge zero. Dipole moment $qa-2q\cdot0-qa=0$ as well, and it is zero whatever origin you choose, since $Q=0$.
+Step 2. The first survivor is the quadrupole: $V=\frac{qa^2}{4\pi\varepsilon_0}\frac{3\cos^2\theta-1}{r^3}$, falling as $1/r^3$.
+Step 3. Check on the axis at $r=10a$: the exact sum gives $\frac{q}{4\pi\varepsilon_0a}\left(\frac19+\frac1{11}-\frac2{10}\right)$, and the quadrupole formula gives $\frac{q}{4\pi\varepsilon_0a}\cdot0.002$. Ratio $1.01$, one per cent out.
+!fig {"t":"draw","h":235,"e":["disc 70 90 10 red","text 70 128 t |monopole","text 70 150 dim |1/r","disc 200 70 10 red","disc 200 110 10 blue","text 200 150 dim |1/r squared","text 200 128 t |dipole","disc 330 60 10 red","disc 320 110 10 blue","disc 340 110 10 blue","disc 330 160 10 red","text 330 190 t |quadrupole","text 330 212 dim |1/r cubed","text 430 90 ink |and so on"]} | Each arrangement is invisible to the one above it. What survives farthest is what is least balanced.
+### Worked example 3: the shape of the deuteron
+The deuteron, one proton and one neutron, has a measured quadrupole moment of $Q=0.286$ fm². What does that tell us?
+Step 1. It is not zero, so the deuteron is not spherical. A spherical charge has every quadrupole moment zero.
+Step 2. For a uniformly charged spheroid with one proton, $Q\approx\frac25(c^2-a^2)$, so $c^2-a^2=0.715$ fm².
+Step 3. With a mean radius near 2.1 fm, $c-a=\frac{0.715}{2\times2.1}=0.170$ fm, about 8% longer along one axis than across it.
+Step 4. That small number killed a simple idea. A force between two nucleons that depended only on their separation could not produce it; the nuclear force must depend on the direction of the spins. The whole tensor part of the nuclear force was forced on physics by one quadrupole moment, measured in 1939.
+## Currents: a potential that is a vector
+Since $\nabla\cdot\mathbf B=0$ always, $\mathbf B$ can be written as the curl of something.
+!def Vector potential | $\mathbf B=\nabla\times\mathbf A$, with $\mathbf A=\frac{\mu_0}{4\pi}\int\frac{\mathbf J}{|\mathbf r-\mathbf r'|}d\tau$ in the Coulomb gauge $\nabla\cdot\mathbf A=0$.
+!note $\mathbf A$ is not unique: adding the gradient of any function changes nothing in $\mathbf B$. That freedom is a gauge, and choosing one is like choosing where to measure potential energy from.
+!thm No magnetic monopole term | For steady currents the $n=0$ term of the expansion of $\mathbf A$ vanishes, so a current loop looks like a dipole from far away and never like a magnetic charge.
+### Proof
+The $n=0$ term is proportional to $\int\mathbf J\,d\tau$. For any component, $\nabla\cdot(x\mathbf J)=\mathbf J\cdot\nabla x+x\,\nabla\cdot\mathbf J=J_x$, because a steady current has $\nabla\cdot\mathbf J=0$. Integrating over a volume that holds all the current and using the divergence theorem turns the left side into a surface integral of $x\mathbf J$ over a surface where no current crosses, which is zero. So $\int J_x\,d\tau=0$, and the same for $y$ and $z$. $\blacksquare$
+### Worked example 4: the long wire
+Find $\mathbf A$ for a straight wire carrying $I$ along $z$, and check it.
+Step 1. The integral diverges, so take differences: $A_z(r)-A_z(r_0)=-\frac{\mu_0I}{2\pi}\ln\frac{r}{r_0}$, pointing along the current.
+Step 2. Curl in cylindrical coordinates: $B_\phi=-\frac{\partial A_z}{\partial r}=\frac{\mu_0I}{2\pi r}$. The old answer, with the right direction.
+Step 3. For $I=100$ A, between 1 cm and 10 cm the difference in $A$ is $\frac{\mu_0I}{2\pi}\ln10=4.61\times10^{-5}$ T m. The divergence does not matter: only differences and curls are ever used.
+### Worked example 5: the Earth as one number
+The Earth's dipole moment is $m=7.7\times10^{22}$ A m². What field does that predict?
+Step 1. On the magnetic equator, $B=\frac{\mu_0m}{4\pi R^3}$ with $R=6.371\times10^6$ m: $29.8$ µT.
+Step 2. At the poles it is twice that, $59.6$ µT, and the measured values are near 31 and 62 µT.
+Step 3. The remaining tenth is the quadrupole and higher terms, and they fall off faster, so from a satellite the Earth looks more like a pure dipole than it does from the ground. There is no monopole term, and there never will be: field lines all return.
+### Worked example 6: your fridge magnet
+A neodymium disc 10 mm across and 3 mm thick has a magnetisation of about $10^6$ A/m. What field does it give at 5 cm on its axis?
+Step 1. $m=MV=10^6\times\pi(0.005)^2\times0.003=0.236$ A m².
+Step 2. On the axis, $B=\frac{\mu_0m}{2\pi z^3}=0.377$ mT.
+Step 3. That is about ten times the Earth's field, from a thing you can lose in a carpet. At 15 cm, $3^3=27$ times weaker, it is already lost in the Earth's own field. The cube law is brutal, and it is why magnetic sensing is always a short-range business.
+### Worked example 7: the potential that can be measured
+Step 1. In quantum mechanics an electron's phase changes by $\frac{q}{\hbar}\int\mathbf A\cdot d\mathbf l$ along its path. Round a closed loop that is $\frac{q\Phi}{\hbar}$, with $\Phi$ the enclosed flux.
+Step 2. Aharonov and Bohm pointed out in 1959 that two electron paths going either side of a tightly wound coil interfere differently when a current flows, although neither path ever passes through a magnetic field. Chambers saw it in Bristol in 1960.
+Step 3. In a superconducting ring the wave must join up on itself, so the flux comes in steps of $\frac{h}{2e}=2.07\times10^{-15}$ Wb (the 2 because electrons pair up).
+Step 4. A ring of 10 µm² therefore counts one step for every $20.7$ µT, about the Earth's field. That is how a SQUID measures fields a billion times weaker than the Earth's, and it is why nobody today calls $\mathbf A$ a mere bookkeeping device.
+### Going deeper: the particle that would explain everything
+In 1931 Paul Dirac asked what would happen if a single magnetic charge existed anywhere in the universe. The vector potential round it cannot be defined everywhere at once, and the wavefunction of any electron must still be single-valued, which forces the product of the electric and magnetic charges to be a whole number times a fixed constant. In other words, one monopole anywhere would explain why every charge ever measured is an exact multiple of the same unit, a fact that otherwise has no explanation at all. Grand unified theories of the 1970s went further and predicted monopoles as heavy knots left over from the early universe, so heavy that no accelerator could ever make one. Searches began in earnest. On 14 February 1982 a detector of Blas Cabrera's at Stanford, a superconducting loop watching for a sudden jump of exactly two flux quanta, recorded one such event, and precisely one. Nothing like it has been seen since, by him or by anyone, in decades of running with far larger detectors, and it is generally regarded as unexplained rather than as a discovery. So the term that our proof says is missing may be missing from every magnet in the world and still not be missing from nature. We do not know. Meanwhile charge stays quantised, and nobody can say why.
+!exam Give the moment and the power of $r$ together, and say where your origin is. A quadrupole quoted without its origin is worth no marks.
+>>>
+F: \frac{1}{|\mathbf r-\mathbf r'|}=\frac1r\sum_n\left(\frac{r'}{r}\right)^nP_n(\cos\gamma) :: the multipole expansion
+F: \mathbf p\to\mathbf p-Q\mathbf d :: how the dipole moment changes when the origin moves by $\mathbf d$
+F: \mathbf B=\nabla\times\mathbf A :: the vector potential, which exists because $\nabla\cdot\mathbf B=0$
+F: B=\frac{\mu_0m}{2\pi z^3} :: on the axis of a magnetic dipole
+W: Quoting a dipole moment for a charged object without saying where the origin is.
+W: Expecting a monopole term in a magnetic field. Steady currents cannot give one.
+W: Treating $\mathbf A$ as unique. Any gradient may be added to it.
+N: [2] Two charges $\pm q$, $d$ apart, on the axis at $r=10d$. Exact result divided by the dipole formula? Give your answer to 3 significant figures. = 1.00251 ~ 0.006
+N: [2] The linear quadrupole at $r=10a$ on its axis: exact divided by the quadrupole formula? Give your answer to 3 significant figures. = 1.0101 ~ 0.006
+N: [2] A deuteron with $Q=0.286$ fm² and $Q=\frac25(c^2-a^2)$. Find $c^2-a^2$ in fm². = 0.715 ~ 0.0029
+N: [2] With a mean radius of 2.1 fm, how much longer is $c$ than $a$, in fm? Give your answer to 3 significant figures. = 0.170238 ~ 0.0006
+N: [2] A wire carries 100 A. Difference in $A_z$ between 1 cm and 10 cm, in units of $10^{-5}$ T m? Give your answer to 3 significant figures. = 4.60517 ~ 0.006
+N: [2] The Earth's dipole is $7.7\times10^{22}$ A m², $R=6371$ km. Field at the magnetic equator, in µT? Give your answer to 3 significant figures. = 29.7761 ~ 0.06
+N: [2] And at the magnetic poles, in µT? Give your answer to 3 significant figures. = 59.5522 ~ 0.06
+N: [2] A magnet of moment 0.236 A m² on its axis at 5.0 cm. Field in mT? Give your answer to 3 significant figures. = 0.37696 ~ 0.0006
+N: [2] The superconducting flux quantum $h/2e$, in units of $10^{-15}$ Wb? Give your answer to 3 significant figures. = 2.06783 ~ 0.006
+C: [1] Each successive multipole term falls off | more slowly | *one power of $r$ faster | at the same rate | as the logarithm of the distance | $1/r$, then $1/r^2$, then $1/r^3$.
+C: [2] A dipole moment is independent of the choice of origin | always | *only if it is neutral | never | only for a single point charge | It shifts by $-Q\mathbf d$.
+C: [2] A steady current loop seen from far away looks like | a magnetic charge | *a magnetic dipole | a monopole and a dipole together | nothing at all | $\int\mathbf J\,d\tau=0$.
+C: [2] The vector potential exists because | currents are steady | *$\nabla\cdot\mathbf B=0$ | electric charge is always conserved | $\mathbf B$ is small | A divergence-free field is a curl.
+C: [2] Adding the gradient of a function to $\mathbf A$ | changes $\mathbf B$ a little | *changes nothing physical | is not allowed | changes the current | The curl of a gradient is zero.
+C: [2] The deuteron's quadrupole moment shows that | the neutron is charged | *it is not spherical | it has no spin | the proton is heavy | A sphere has no quadrupole moment.
+C: [2] A magnetic dipole's field on its axis falls off as | $1/z$, like a wire | $1/z^2$ | *$1/z^3$ | $1/z^4$ | Dipoles go as the inverse cube.
+X: [2] On the axis of an electric dipole of moment p at distance r, find $4\pi\varepsilon_0V$. (in p,r) = p/r^2
+X: [2] On the axis of a magnetic dipole m at distance z, find $B$ in units of $\mu_0/2\pi$. (in m,z) = m/z^3
+Q: [4] A sealed box is known to contain charges, and you may only measure outside it. Explain what you can and cannot learn.
++ the potential outside is a sum of multipole terms :: multipole|terms|expansion
++ the total charge comes from the $1/r$ part, the dipole from the $1/r^2$ part :: total charge|monopole|dipole
++ far away the higher moments are too small to measure :: far|small|cannot|higher
++ so many different arrangements inside give the same outside field :: many|different|same|cannot tell apart
+A: Outside the box the potential is a sum of multipole terms, so measurements far away give you the moments one at a time: the total charge from the part that goes as $1/r$, the dipole moment from the $1/r^2$ part, the quadrupole from the $1/r^3$ part and so on. Each higher moment is smaller by another factor of the box size over the distance, so beyond a few box widths the higher ones are lost in the noise. Many different arrangements inside share the same first few moments, so you cannot tell them apart from outside. Getting closer is the only cure.
+Q: [3] Why is there no magnetic equivalent of the total charge, and what would change if one were found?
++ steady currents give $\int\mathbf J\,d\tau=0$, so the expansion starts at the dipole :: steady|starts|dipole|zero
++ equivalently $\nabla\cdot\mathbf B=0$ and field lines close on themselves :: divergence|closed|return|lines
++ Dirac showed one monopole would force charge to be quantised :: Dirac|quantised|whole number
+A: For steady currents the integral of the current density over all space is zero, so the expansion of the vector potential starts at the dipole term and there is no monopole term. The same fact in local form is that the divergence of $\mathbf B$ is zero, which is to say that field lines always close on themselves and return. If a true magnetic charge were ever found, Dirac showed that the consistency of quantum mechanics would force every electric charge to be a whole number of a fixed unit, which would at last explain why charge comes in exact multiples.

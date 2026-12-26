@@ -1,0 +1,49 @@
+{
+ "course": "nt",
+ "part": "nt-b",
+ "files": [
+  "src/nt2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Primes, near and far",
+   "lectures": [
+    {
+     "id": "nt-4-1",
+     "code": "4.1",
+     "title": "How many primes?",
+     "blurb": "Chaos up close, order from far away",
+     "mins": 50
+    },
+    {
+     "id": "nt-4-2",
+     "code": "4.2",
+     "title": "Is it prime? What are its factors?",
+     "blurb": "Two questions that look the same, and are not",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Functions of the divisors, and other whole numbers",
+   "lectures": [
+    {
+     "id": "nt-5-1",
+     "code": "5.1",
+     "title": "The secret life of divisors",
+     "blurb": "Perfect numbers, Möbius and multiplying sums",
+     "mins": 60
+    },
+    {
+     "id": "nt-5-2",
+     "code": "5.2",
+     "title": "Whole numbers in the plane",
+     "blurb": "Gauss's integers and where unique factors fail",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

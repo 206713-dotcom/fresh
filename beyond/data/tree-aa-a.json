@@ -1,0 +1,69 @@
+{
+ "course": "aa",
+ "part": "aa-a",
+ "files": [
+  "src/aa1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Groups",
+   "lectures": [
+    {
+     "id": "aa-1-1",
+     "code": "1.1",
+     "title": "Symmetry has an arithmetic",
+     "blurb": "What a group is",
+     "mins": 50
+    },
+    {
+     "id": "aa-1-2",
+     "code": "1.2",
+     "title": "Lagrange and the shuffle",
+     "blurb": "Cosets, permutations and the first great theorem",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Maps between groups",
+   "lectures": [
+    {
+     "id": "aa-2-1",
+     "code": "2.1",
+     "title": "The same in disguise",
+     "blurb": "Homomorphisms, normal subgroups and quotients",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Rings and fields",
+   "lectures": [
+    {
+     "id": "aa-3-1",
+     "code": "3.1",
+     "title": "Two operations at once",
+     "blurb": "Rings, ideals and polynomials that behave like numbers",
+     "mins": 50
+    },
+    {
+     "id": "aa-3-2",
+     "code": "3.2",
+     "title": "Finite fields",
+     "blurb": "Arithmetic that protects your messages",
+     "mins": 50
+    },
+    {
+     "id": "aa-3-3",
+     "code": "3.3",
+     "title": "No formula for the fifth degree",
+     "blurb": "Galois's idea",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

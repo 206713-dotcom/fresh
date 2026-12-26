@@ -22,7 +22,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-21'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-22'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -368,12 +368,18 @@
      the 639 MB download - if the model is not fully saved, it does nothing. */
   const GGUF_CACHE = 'ecbiz-business-qwen3-gguf-v5';   /* mirrors GGUF_CACHE in ../js/views/ai-marker.js */
   const GGUF_PARTS = 13;                               /* 12 x 48 MiB + the last part */
+  const PRELOAD_RETRY_MS = 4000;
+  const PRELOAD_MAX_ATTEMPTS = 3;
+  let preloadAttempts = 0;
   function savedModelParts() {
     if (typeof caches === 'undefined' || !caches || typeof caches.open !== 'function') return Promise.resolve(0);
-    return caches.has(GGUF_CACHE)
+    const read = () => Promise.resolve().then(() => caches.has(GGUF_CACHE))
       .then(has => has ? caches.open(GGUF_CACHE) : null)
-      .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length))
-      .catch(() => 0);
+      .then(c => !c ? 0 : c.keys().then(reqs => reqs.filter(r => /model\.part-\d{2}$/.test(String(r.url))).length));
+    /* One failed cache read (a busy browser right after the download) must not
+       look like a missing model: try the same has/open/keys pass once more. */
+    return read().catch(() => 0)
+      .then(n => n ? n : new Promise(resolve => setTimeout(resolve, 500)).then(read).catch(() => 0));
   }
   const PRELOAD_FLAG = 'biz.ai_preloaded';   /* sessionStorage: a successful preload happens at most once per browser session */
   const preloadFlag = {
@@ -398,7 +404,7 @@
   }
   let preloading = false;
   function preloadSavedAI() {
-    if (preloading || preloadFlag.get()) return;
+    if (preloading || preloadFlag.get() || preloadAttempts >= PRELOAD_MAX_ATTEMPTS) return;
     if (!onPracticePage() || mockOrTimedOpen()) return;
     if (location.protocol === 'file:') return;
     const conn = navigator.connection || {};
@@ -406,28 +412,33 @@
     if (instantPreferred()) return;       /* the student chose the Instant Examiner on purpose */
     const warm = ai();
     if (warm && typeof warm.isReady === 'function' && warm.isReady()) { preloadFlag.set(); return; }   /* already warm: never touch the model */
-    preloading = true;                    /* at most one attempt per page load: never retry in a loop */
+    preloadAttempts++;
+    preloading = true;                    /* one attempt in flight; cleared on every early exit */
     savedModelParts().then(n => {
-      if (n < GGUF_PARTS) return;         /* not fully saved: never start the 639 MB download here */
-      if (!onPracticePage() || mockOrTimedOpen()) return;
+      if (n < GGUF_PARTS) {               /* not fully saved: never start the 639 MB download here */
+        preloading = false;
+        if (preloadAttempts < PRELOAD_MAX_ATTEMPTS) setTimeout(preloadSavedAI, PRELOAD_RETRY_MS);
+        return;
+      }
+      if (!onPracticePage() || mockOrTimedOpen()) { preloading = false; return; }
       return load().then(() => {
         const A = ai();
-        if (!A || typeof A.load !== 'function' || A.isLoading()) return;
-        if (A.isReady()) { preloadFlag.set(); return; }
+        if (!A || typeof A.load !== 'function' || A.isLoading()) { preloading = false; return; }
+        if (A.isReady()) { preloadFlag.set(); preloading = false; return; }
         const check = typeof A.checkDevice === 'function' ? A.checkDevice() : Promise.resolve(null);
         return check.then(() => {
           const dev = typeof A.device === 'function' ? A.device() : null;
-          if (!onPracticePage() || mockOrTimedOpen()) return;   /* navigated away, or a mock/timed test opened meanwhile */
-          if (A.isLoading()) return;
-          if (A.isReady()) { preloadFlag.set(); return; }
-          if (dev && dev.verdict !== 'ok') return;   /* the engine's own device check declines */
-          if (!savedOnDevice()) return;              /* belt and braces */
+          if (!onPracticePage() || mockOrTimedOpen()) { preloading = false; return; }   /* navigated away, or a mock/timed test opened meanwhile */
+          if (A.isLoading()) { preloading = false; return; }
+          if (A.isReady()) { preloadFlag.set(); preloading = false; return; }
+          if (dev && dev.verdict !== 'ok') { preloading = false; return; }   /* the engine's own device check declines */
+          if (!savedOnDevice()) { preloading = false; return; }              /* belt and braces */
           A.load({ auto: true });
           flagWhenWarm(A);
           try { console.log('[Local AI] preloading the saved model'); } catch (e) { }
         });
       });
-    }).catch(() => { });                  /* a missing marker must never break practice */
+    }).catch(() => { preloading = false; });   /* a missing marker must never break practice */
   }
 
   /* Wait until the page has really finished: the load event, then an idle slot, and never while the tab
@@ -586,9 +597,10 @@
     const id = qid(sc, q), prev = saved()[id], draft = drafts()[id], label = paper === 1 ? `(${q.part})` : q.number;
     const text = draft ? draft.text : prev ? prev.answer : '';
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
+    const ladder = mv('bandLadderHtml', q, null);
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
       <p class="wq-q"><b>${esc(label)}</b> ${esc(shown(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
-      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
+      ${ladder ? `<div class="bm-ladder-slot" data-bm-band-slot style="margin:8px 0">${ladder}</div>` : ''}<textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
       <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(schemeName(k))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${modelHtml(q.model_answer, q.mark_value)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
@@ -719,6 +731,7 @@
     const model = modelAnswerText(r, q);
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${selfAssess ? selfAssessHtml(r, max) : ''}${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
+      ${mv('bandFeedbackHtml', q, r)}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
       ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -860,6 +873,8 @@
         await load(); const pl = payload(sc, q, paper, answer);
         const r = await Promise.resolve(EC.autoMark(pl)); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
+        const bandSlot = card.querySelector('[data-bm-band-slot]');
+        if (bandSlot) bandSlot.innerHTML = mv('bandLadderHtml', q, r);
         paintResultMarks(card);
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
           window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
@@ -1176,12 +1191,26 @@
       return nativeFetch(input, init);
     };
     /* Search / unit selection / navigation: load more chunks on demand, then
-       let app.js redraw. No full-screen loader is used. */
+       let app.js redraw. No full-screen loader is used. Wait until the query
+       has at least two characters and the typing has paused, so the first
+       keystroke never starts fetching the whole bank; the results already
+       loaded still show while the rest arrives. */
+    let findTimer = 0;
     document.addEventListener('input', e => {
       if (!e.target || e.target.id !== 'prFind' || e.__p2redo) return;
+      const value = String(e.target.value || '').trim();
+      if (value.length < 2) return;
       const bank = activeBank();
-      if (!bank || bank.full || bank.loading || !String(e.target.value || '').trim()) return;
-      bank.loadAll().then(() => { status(bank.cfg.paper, ''); redraw(); });
+      if (!bank || bank.full || bank.loading) return;
+      clearTimeout(findTimer);
+      findTimer = setTimeout(() => {
+        findTimer = 0;
+        const b = activeBank();
+        if (!b || b.full || b.loading) return;
+        if (String(e.target.value || '').trim().length < 2) return;
+        b.loadAll().then(() => { status(b.cfg.paper, ''); redraw(); });
+        redraw();
+      }, 250);
     }, true);
     document.addEventListener('click', e => {
       if (!e.target || !e.target.closest) return;

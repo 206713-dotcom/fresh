@@ -1,0 +1,29 @@
+{
+ "course": "to",
+ "part": "to-c",
+ "files": [
+  "src/to3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Unwrapping a space",
+   "lectures": [
+    {
+     "id": "to-6-1",
+     "code": "6.1",
+     "title": "The staircase over the circle",
+     "blurb": "Covering spaces, lifting, and why a belt untwists after two turns",
+     "mins": 60
+    },
+    {
+     "id": "to-6-2",
+     "code": "6.2",
+     "title": "Spheres wrapped round spheres",
+     "blurb": "Higher homotopy, the Hopf map and the groups nobody can compute",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+# Fresh Beyond, Classical Mechanics, part two.
+
+== cm-3-1
+S: Hang two equal pendulums from the same string and push only one. It swings, and slowly gets tired. The other, which nobody touched, starts to move. After a while the first one stands still and the second has everything. Then it comes back. Where did the motion go, and how does it know the way? The answer is a trick with coordinates, and it works for molecules, bridges and planets.
+<<<
+## One oscillator with friction and a push
+!def Damped and driven | $\ddot x+\gamma\dot x+\omega_0^2x=\dfrac{F_0}m\cos\omega t$, with $\omega_0=\sqrt{\frac km}$. The number $Q=\dfrac{\omega_0}\gamma$ is the **quality**.
+!thm What it does | Without a push and for $\gamma<2\omega_0$: $x=Ae^{-\gamma t/2}\cos(\omega_1t+\varphi)$ with $\omega_1=\sqrt{\omega_0^2-\frac{\gamma^2}4}$. With a push, after some time: a swing with the frequency $\omega$ **of the push** and the amplitude $\displaystyle A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}}$.
+### Proof
+Try $x=\operatorname{Re}Ce^{i\omega t}$. Then $C(-\omega^2+i\gamma\omega+\omega_0^2)=\frac{F_0}m$, and $A=|C|$. For the free swing try $e^{\lambda t}$: $\lambda^2+\gamma\lambda+\omega_0^2=0$, so $\lambda=-\frac\gamma2\pm i\omega_1$. $\blacksquare$
+### Worked example 1: a wine glass
+A glass rings at 500 Hz and fades to $\frac1e$ in 0.5 s. Find $\gamma$ and $Q$. How much larger is the swing at resonance than under a steady force of the same size?
+Step 1. $\frac\gamma2=\frac1{0.5}$, so $\gamma=4\text{ s}^{-1}$.
+Step 2. $Q=\frac{2\pi\cdot500}4=785$.
+Step 3. Steady: $\frac{F_0}{m\omega_0^2}$. At $\omega=\omega_0$: $\frac{F_0}{m\gamma\omega_0}$. The quotient is $\frac{\omega_0}\gamma=Q$: about 800 times. That is how a loud singer breaks a glass, if the note is right to within about one hertz.
+!fig {"t":"chart","x":[0,2],"y":[0,5.6],"lx":"ω / ω₀","ly":"amplitude","c":[{"f":"1/sqrt((1-x*x)^2+0.04*x*x)","col":"red","lab":"Q = 5","at":0.9,"dx":-48,"dy":-2},{"f":"1/sqrt((1-x*x)^2+0.25*x*x)","col":"blue","lab":"Q = 2","at":1.3,"dx":42,"dy":-6}]} | Little friction: a high, narrow peak. Push slowly and it follows you, push fast and it hardly moves.
+## Two that are joined
+Two equal masses $m$ stand between walls, each on its own spring $k$, with a spring $k'$ between them:
+$$m\ddot x_1=-kx_1-k'(x_1-x_2),\qquad m\ddot x_2=-kx_2-k'(x_2-x_1).$$
+### Worked example 2: the right coordinates
+Solve it with $s=x_1+x_2$ and $d=x_1-x_2$.
+Step 1. Add: $m\ddot s=-ks$. Subtract: $m\ddot d=-(k+2k')d$.
+Step 2. Two **separate** oscillators! $\omega_s=\sqrt{\frac km}$: both swing together, and the middle spring sleeps. $\omega_d=\sqrt{\frac{k+2k'}m}$: they swing against each other.
+Step 3. Each motion is a mixture of these two. They never exchange energy.
+!def Normal mode | A motion in which all parts swing with the same frequency. A system with $n$ coordinates has $n$ of them. Write $M\ddot{\mathbf x}=-K\mathbf x$, try $\mathbf x=\mathbf ve^{i\omega t}$, and get $\det(K-\omega^2M)=0$.
+### Worked example 3: where the motion goes
+Two pendulums have the mode frequencies 1.00 Hz and 1.10 Hz. Only the first is pulled aside. When does it stand still for the first time?
+Step 1. Start: both modes with equal strength. $x_1=\frac a2(\cos\omega_st+\cos\omega_dt)=a\cos\left(\frac{\omega_d-\omega_s}2t\right)\cos\left(\frac{\omega_s+\omega_d}2t\right)$.
+Step 2. The slow factor is 0 when $\pi\cdot0.10\cdot t=\frac\pi2$: $t=5$ s.
+Step 3. At 5 s all is in the second one, at 10 s it is back. Nothing travels, really: two pure swings get out of step and into step again. It is a **beat**.
+### Worked example 4: carbon dioxide
+CO₂ is a line O=C=O. Model it by masses $m,M,m$ and two springs $k$. Find the ratio of the two frequencies along the line. ($m=16$, $M=12$)
+Step 1. Symmetric: C at rest, both O's move outwards: $\omega_1^2=\frac km$.
+Step 2. Antisymmetric: both O's move by $u$, C by $-\frac{2m}Mu$, so that the centre of mass rests. A spring changes by $u+\frac{2m}Mu$: $\omega_2^2=\frac km\left(1+\frac{2m}M\right)$.
+Step 3. $\frac{\omega_2}{\omega_1}=\sqrt{1+\frac{32}{12}}=1.91$. Measured: $\frac{2349}{1333}=1.76$, close for such a simple model.
+Step 4. In the second one the charges move apart, so it can catch infrared light. That swing warms the Earth.
+### Worked example 5: a bridge that dances
+On the day it opened in 2000, the Millennium Bridge in London swayed sideways at about 1 Hz. People walk with about 2 steps a second. Why sideways at 1 Hz, and what helped?
+Step 1. Left foot, right foot: the sideways push repeats after two steps, so 1 Hz. The bridge had a mode just there.
+Step 2. When it swayed a little, people fell into step to keep their balance, and pushed at the right moment. The push grew with the swing: like **negative** friction.
+Step 3. Cure: dampers. More $\gamma$, lower $Q$. The bridge was closed for almost two years and stands still today.
+### Going deeper: a mode for every sound
+Join a hundred masses with springs and you get a hundred modes. With a million, the modes become waves: a crystal, a string, the air in a room. Each mode is an oscillator of its own and knows nothing about the others. That is why physicists love modes: a hopeless crowd of particles becomes a list of simple, separate springs. Quantum mechanics then lets each spring take energy only in steps. The steps of the modes in a crystal are called phonons, and those of the modes of the electric field are photons. So a particle of light is one step up on the ladder of one normal mode of empty space. All of field theory grows out of example 2.
+!exam For two equal oscillators try sum and difference first. It saves the determinant.
+>>>
+F: A(\omega)=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}} :: driven oscillator
+F: Q=\frac{\omega_0}\gamma :: quality: how many times larger at resonance
+F: \det(K-\omega^2M)=0 :: frequencies of the normal modes
+F: T_{\text{beat}}=\frac1{|f_1-f_2|} :: from full to full
+W: Saying that a driven oscillator swings with its own frequency. After a while it follows the push.
+W: Taking $\gamma$ instead of $\frac\gamma2$ in the exponent of the amplitude. The **energy** falls like $e^{-\gamma t}$.
+W: Forgetting the middle spring counts double in the opposite mode: $k+2k'$.
+N: [2] $m=0.5$ kg, $k=200$ N/m. Find $\omega_0$ in rad/s. = 20 ~ 0.08
+N: [2] The same with $\gamma=2\text{ s}^{-1}$. Find $Q$. = 10 ~ 0.04
+N: [2] After what time has its amplitude fallen to a half, in s? Give your answer to 3 significant figures. = 0.693147 ~ 0.0006
+N: [2] It is pushed at resonance with $F_0=1$ N. Find the amplitude in cm. = 5 ~ 0.02
+N: [2] Two masses of 1 kg, $k=16$ N/m, $k'=10$ N/m. Find the higher mode frequency $\omega_d$ in rad/s. = 6 ~ 0.024
+N: [2] Modes at 2.0 Hz and 2.2 Hz. After how many seconds has the first pendulum all the energy again? = 5 ~ 0.02
+N: [2] $m_1=m_2=m$, only one spring $k$ between them and no walls. By which factor is $\omega$ larger than $\sqrt{k/m}$? Give your answer to 3 significant figures. = 1.41421 ~ 0.006
+N: [2] A system has $\gamma=0.1\text{ s}^{-1}$. What share of its energy is left after 10 s? Give your answer to 3 significant figures. = 0.367879 ~ 0.0006
+N: [3] $\omega_0=10$, $\gamma=12$ (in s⁻¹). Find the frequency $\omega_1$ of the free swing in rad/s. = 8 ~ 0.032
+C: [1] A push with a frequency far above $\omega_0$ gives | a huge swing | *a tiny swing | no swing at all | a swing with $\omega_0$ | The mass cannot follow.
+C: [2] How many normal modes have three masses on a line, counting only motion along it? | 1 | 2 | *3 | 6 | One for each coordinate (one may be a plain shift).
+C: [2] In the mode where both masses move together, the middle spring | does most of the work | *does nothing | breaks | counts double | Its length does not change.
+C: [2] Two modes have exactly the same frequency. Then the motion | wanders from one to the other | *never shows beats | stops | is chaotic | The beat time is infinite.
+C: [2] A car's shock absorber should have | a very high $Q$ | *a low $Q$ | no friction | $\gamma=0$ | It should not go on bouncing.
+C: [2] Which statement about modes is true? | they exchange energy | *each keeps its energy (without friction) | only one can exist at a time | they need equal masses | That is why they are useful.
+C: [2] Doubling the force $F_0$ makes the amplitude at resonance | 4 times | *2 times | equal | $\sqrt2$ times as large | The equation is linear.
+X: [2] Two equal masses $m$, outer springs $k$, middle spring $c$. Write $\omega^2$ of the opposite mode. (in k,c,m) = (k+2*c)/m
+X: [2] A diatomic molecule: masses $a$ and $b$, spring $k$. Write $\omega^2$. (in a,b,k) = k*(a+b)/(a*b)
+Q: [4] Explain with normal modes why the energy of one pendulum goes over to a second one that hangs from the same string, and comes back.
++ pulling one aside is a mixture of two modes :: mix|both modes|sum
++ together and opposite, with slightly different frequencies :: different|frequenc
++ they get out of step: in one pendulum they cancel :: cancel|out of step|phase
++ later they are in step again :: again|back|beat
+A: Pulling only the first one aside is the sum of two modes with equal strength: both together and both against each other. The two have slightly different frequencies. At first they add up in the first pendulum and cancel in the second. After half a beat they are out of step: now they cancel in the first and add in the second. After a full beat everything is as at the start.
+Q: [3] Soldiers break step when they cross a bridge. Explain why, using the words driven, resonance and friction.
++ equal steps are a driving force with one frequency :: driv|periodic|same
++ if it matches a mode: resonance, large swing :: resonance|match
++ only friction limits it :: friction|damp|\gamma
+A: Many feet in step are a driving force with one frequency. If this is close to a mode of the bridge, there is resonance: each push comes at the right moment and the swing grows until friction takes away as much energy as comes in. With little friction this may be more than the bridge can bear. Out of step, the pushes cancel each other.
+
+
+== cm-3-2
+S: Throw a tennis racket up with a flip, handle towards you. You catch it, and the other side of the racket is up. You did not twist it. It does this every time. A Soviet cosmonaut saw a wing nut do the same in his space station, over and over, and people who heard of it later worried about the Earth. And while we worry, the floor under us is turning too.
+<<<
+## In a turning frame
+!thm Rates seen from a turning frame | If a frame turns with $\boldsymbol\omega$, then for every vector $\left(\frac{d\mathbf A}{dt}\right)_{\text{rest}}=\left(\frac{d\mathbf A}{dt}\right)_{\text{turning}}+\boldsymbol\omega\times\mathbf A$.
+### Proof
+A vector that is fixed in the turning frame moves, seen from outside, with $\boldsymbol\omega\times\mathbf A$ (its tip runs round the axis). If it also changes inside the frame, that change is added. $\blacksquare$
+Use it twice for the position and move the extra terms to the side of the forces:
+$$m\mathbf a_{\text{turning}}=\mathbf F-\underbrace{2m\,\boldsymbol\omega\times\mathbf v}_{\text{Coriolis}}-\underbrace{m\,\boldsymbol\omega\times(\boldsymbol\omega\times\mathbf r)}_{\text{centrifugal}}$$
+Both extra terms are not pushes by anything. They are the price for using a turning frame. But in that frame they act like real forces.
+### Worked example 1: lighter at the equator
+By how much does the turning of the Earth lower $g$ at the equator?
+Step 1. $\omega=\frac{2\pi}{86\,164\text{ s}}=7.29\cdot10^{-5}\text{ s}^{-1}$ (one turn against the stars).
+Step 2. $\omega^2R=(7.29\cdot10^{-5})^2\cdot6.378\cdot10^6=0.0339$ m/s².
+Step 3. That is 0.35% of $g$. (The measured difference between pole and equator is larger, 0.5%, because the Earth has become a little flat by turning.)
+### Worked example 2: which way does the wind turn?
+On the northern half, a wind blows north at 20 m/s at latitude 50°. Find size and direction of the Coriolis acceleration along the ground.
+Step 1. The part of $\boldsymbol\omega$ that points up is $\omega\sin50°=5.59\cdot10^{-5}$.
+Step 2. $a=2v\omega\sin50°=0.00223$ m/s².
+Step 3. Direction $-\boldsymbol\omega\times\mathbf v$: up × north = west, with the minus: **east**, to the right. On the southern half to the left.
+Step 4. Tiny. But in 6 hours it turns the wind by a large angle. For the water in your sink it is far too small. The sink turns as it likes.
+### Worked example 3: dropped from a tower
+A stone falls $h=100$ m at the equator. Where does it land?
+Step 1. $v=gt$ downwards. Coriolis pushes east with $2\omega gt$.
+Step 2. Twice the integral: $x=\frac13\omega gt^3$, with $t=\sqrt{\frac{2h}g}=4.52$ s.
+Step 3. $x=\frac13\cdot7.29\cdot10^{-5}\cdot9.81\cdot92.1=2.20$ cm to the east. From outside: the top of the tower moves faster than its foot, and the stone keeps this speed.
+### Worked example 4: Foucault's pendulum
+In 1851 Léon Foucault hung a 67 m pendulum in the Panthéon in Paris (latitude 48.85°). How long does its plane need for a full turn?
+Step 1. Only the part of $\boldsymbol\omega$ that points up turns the floor: $\omega\sin\beta$.
+Step 2. $T=\frac{23.93\text{ h}}{\sin48.85°}=31.8$ h.
+Step 3. That is 11° in each hour. People could **see** the Earth turn, without looking at the sky.
+!fig {"t":"draw","h":240,"e":["ring 120 120 80 blue","arrow 120 200 120 20 ink","text 138 28 ink |ω","dash 40 120 200 120 dim","disc 172 60 5 red","arrow 172 60 200 27 red","text 226 30 red |up","arrow 172 60 172 14 gold","text 172 226 t |only ω sin β points up","line 300 120 460 120 dim","line 380 40 380 200 dim","arrow 380 180 380 70 blue","curve 380 180 384 110 430 66 red","text 350 70 blue |aim","text 446 60 red |path","text 380 226 t |north: always to the right"]} | The higher the latitude, the more the floor turns under you.
+## Free bodies that turn
+!def Principal axes | Each body has three perpendicular axes with moments $I_1,I_2,I_3$ for which $\mathbf L$ is simply $(I_1\omega_1,I_2\omega_2,I_3\omega_3)$.
+!thm Euler's equations | Without a torque: $I_1\dot\omega_1=(I_2-I_3)\,\omega_2\omega_3$, and round in a circle $1\to2\to3\to1$.
+### Proof
+Outside, $\frac{d\mathbf L}{dt}=0$. In the frame of the body: $\dot{\mathbf L}+\boldsymbol\omega\times\mathbf L=0$. The first line reads $I_1\dot\omega_1+\omega_2I_3\omega_3-\omega_3I_2\omega_2=0$. $\blacksquare$
+### Worked example 5: the racket
+$I_1<I_2<I_3$. Turn the body about axis 2 with a very small disturbance. What happens?
+Step 1. $\omega_2\approx$ const, $\omega_1,\omega_3$ tiny. $\dot\omega_1=\frac{I_2-I_3}{I_1}\omega_2\omega_3$, $\dot\omega_3=\frac{I_1-I_2}{I_3}\omega_1\omega_2$.
+Step 2. Differentiate the first and put in the second: $\ddot\omega_1=\frac{(I_2-I_3)(I_1-I_2)}{I_1I_3}\omega_2^2\,\omega_1$.
+Step 3. Both brackets are negative, so the factor is **positive**: $\omega_1$ grows like $e^{\lambda t}$. The turn about the middle axis is unstable and the racket flips.
+Step 4. About axis 1 or 3 one bracket changes sign: the factor is negative, a small harmless wobble. Try it with a book held shut by a rubber band.
+### Worked example 6: a coin of a planet
+The Earth is a little flat: $\frac{I_3-I_1}{I_1}=\frac1{305}$, $I_1=I_2$. Show that its axis wobbles and find the time Euler predicted.
+Step 1. $\dot\omega_3=0$. $\dot\omega_1=-\Omega\omega_2$, $\dot\omega_2=\Omega\omega_1$ with $\Omega=\frac{I_3-I_1}{I_1}\omega_3$.
+Step 2. So $(\omega_1,\omega_2)$ runs round in a circle once in $\frac{2\pi}\Omega=305$ days.
+Step 3. In 1891 Seth Chandler found the wobble, a few metres at the pole, but with about 430 days. The Earth is not stiff. It gives way a little, like very hard rubber, and this makes the wobble slower.
+### Going deeper: will the Earth flip?
+The wing nut of Vladimir Dzhanibekov turned over every few seconds in 1985. Will the Earth do it? No. The Earth turns about its axis with the **largest** moment, which is stable. And there is one more reason. A body that is not quite stiff loses energy by being bent, but it cannot lose its angular momentum. For a fixed $L$ the energy $\frac{L^2}{2I}$ is least when $I$ is largest. So each body in space ends up turning about the axis with the largest moment. The first American satellite, Explorer 1, was a thin pencil, set to spin along its length. Within hours it was tumbling end over end. Its designers had thought of a stiff body, but its soft antennas had bent and eaten the energy.
+!exam First say which frame you use. In a frame at rest there is no Coriolis and no centrifugal force. Never mix the two pictures in one line.
+>>>
+F: \mathbf a_{\text{Cor}}=-2\,\boldsymbol\omega\times\mathbf v :: only for things that move in the turning frame
+F: \omega_{\text{floor}}=\omega\sin\beta :: at latitude beta
+F: I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3 :: Euler, no torque; then in a circle
+W: Blaming Coriolis for the whirl in the sink. The way the water came in is a thousand times stronger.
+W: Adding a centrifugal force in a frame at rest.
+W: Thinking that $\boldsymbol\omega$ and $\mathbf L$ always point the same way. Only along a principal axis.
+N: [2] A roundabout makes a full turn in 6 s. Find the centrifugal acceleration 2 m from the axis, in m/s². Give your answer to 3 significant figures. = 2.19325 ~ 0.006
+N: [2] On the same roundabout you walk with 1 m/s straight outwards. How large is the Coriolis acceleration, in m/s²? Give your answer to 3 significant figures. = 2.0944 ~ 0.006
+N: [2] A train of 400 t drives with 50 m/s at latitude 60° north. With which sideways force does it press on the rails, in kN? ($\omega=7.29\cdot10^{-5}$) Give your answer to 3 significant figures. = 2.52533 ~ 0.006
+N: [2] How many hours does a Foucault pendulum need for a full turn at latitude 30°? (Use 23.93 h.) Give your answer to 3 significant figures. = 47.86 ~ 0.06
+N: [2] How long would the day be, in hours, if things at the equator weighed nothing? ($R=6378$ km, $g=9.81$) Give your answer to 3 significant figures. = 1.40729 ~ 0.006
+N: [2] A stone falls 20 m at the equator. How far east does it land, in mm? ($g=9.81$, $\omega=7.29\cdot10^{-5}$) Give your answer to 3 significant figures. = 1.96274 ~ 0.006
+N: [2] $I_1=1,I_2=2,I_3=3$ and $\omega_2=10\text{ s}^{-1}$. By $\lambda^2=\frac{(I_3-I_2)(I_2-I_1)}{I_1I_3}\omega_2^2$, find $\lambda$ in s⁻¹. Give your answer to 3 significant figures. = 5.7735 ~ 0.006
+N: [2] $I=(2,3,4)$ kg m², $\boldsymbol\omega=(1,0,2)$ s⁻¹. Find $|\mathbf L|$ in kg m²/s. Give your answer to 3 significant figures. = 8.24621 ~ 0.006
+N: [2] A space station with radius 100 m should give $g$ at the rim. How many turns a minute? Give your answer to 3 significant figures. = 2.99093 ~ 0.006
+C: [1] On the southern half of the Earth moving air is turned | to the right | *to the left | upwards | not at all | $\sin\beta$ is negative there.
+C: [2] The Coriolis force does | positive work | negative work | *no work | work only at the poles | It is always perpendicular to $\mathbf v$.
+C: [2] A Foucault pendulum at the equator | turns fastest | *does not turn its plane | turns once a day | stops | $\sin0=0$.
+C: [2] A book turns stably about | all three axes | the middle axis only | *the axes with the smallest and the largest moment | no axis | The middle one is unstable.
+C: [2] A soft satellite in space ends up turning about the axis with | the smallest moment | *the largest moment | the middle moment | any moment | Least energy for a fixed $L$.
+C: [2] Storms (low pressure) in the north turn anticlockwise, because | the Earth turns from east to west | *air flowing in is turned to the right | warm air rises | of the Moon | It misses the centre on the right side.
+C: [2] For $I_1=I_2=I_3$ (a ball) Euler's equations say | it flips | *$\boldsymbol\omega$ stays constant | it wobbles | it stops | All differences are 0.
+X: [2] A disc turns with $w$. A beetle walks outwards with speed $v$. How large is its Coriolis acceleration? (in w,v) = 2*w*v
+X: [2] A floor turns with $w$. At which distance from the axis is the centrifugal acceleration equal to $g$? (in w,g) = g/w^2
+Q: [4] A child on a roundabout throws a ball straight at a friend on the opposite side and misses. Explain it once from the ground and once from the roundabout.
++ from the ground the ball flies straight :: straight|ground
++ and the friend moves on meanwhile :: friend|move|turn
++ on the roundabout the ball bends :: bend|curve|sideways
++ because of the Coriolis (and centrifugal) force, which belongs to the turning frame :: Coriolis
+A: From the ground: after it is thrown the ball flies in a straight line. While it is in the air the friend is carried on by the roundabout, so the ball arrives where the friend no longer is. (It also keeps the sideways speed of the thrower.) On the roundabout both children are at rest, and the ball bends to one side. There one explains it with the Coriolis force, which exists only in the turning frame.
+Q: [3] A figure skater, a bicycle wheel and a tennis racket all turn. Which of them may suddenly flip over in free flight, and why?
++ the racket about its middle axis :: racket|middle
++ small disturbances grow :: grow|unstable
++ the wheel turns about its largest moment: stable :: wheel|largest|stable
+A: The racket, when it turns about the axis with the middle moment. There a small disturbance grows exponentially. The wheel turns about its axis with the largest moment and the upright skater about the smallest one. In both cases a small disturbance only makes a small wobble.
+
+== cm-4-1
+S: Two bodies pull each other: solved, since Newton, for ever. Add a third and nobody can write down the answer. Newton said the Moon made his head ache. And yet in this unsolvable problem lie five places where a telescope can hang for years on almost no fuel, the reason why Saturn has rings, and the trick by which Voyager left the solar system on a tank that was far too small.
+<<<
+## Not everything is pulled equally
+!thm Tidal acceleration | A body of mass $M$ at distance $d$ pulls the near side of another, at $r$ from its centre, more than the centre by $\;\Delta g\approx\frac{2GMr}{d^3}$. The far side is pulled less by the same amount. So it is **stretched** along the line, and squeezed by half as much across it.
+### Worked example 1: Moon against Sun
+The Sun pulls the Earth 180 times as hard as the Moon does. Why is the tide mostly made by the Moon?
+Step 1. Moon: $\Delta g=\frac{2\cdot6.67\cdot10^{-11}\cdot7.35\cdot10^{22}\cdot6.37\cdot10^6}{(3.84\cdot10^8)^3}=1.10\times10^{-6}$ m/s².
+Step 2. Sun: $\frac{2\cdot6.67\cdot10^{-11}\cdot1.99\cdot10^{30}\cdot6.37\cdot10^6}{(1.496\cdot10^{11})^3}=5.05\times10^{-7}$ m/s².
+Step 3. The Sun makes less than half as much, since $d$ enters with the **third** power. In line (new and full Moon) they add: spring tides, 1.46. At right angles: 0.54. Between them lies a factor of nearly three.
+!note Because there is a stretch on **both** sides, there are two high tides a day, not one. The far bulge is not thrown out by anything: it is left behind.
+### Worked example 2: when a moon comes too near
+A heap of ice, held together only by its own gravity, circles Saturn. When is it torn apart?
+Step 1. Holds: $\frac{Gm}{r^2}$. Pulls: tide $\frac{2GMr}{d^3}$ and, as it turns with its orbit, a further $\frac{GMr}{d^3}$.
+Step 2. Equal: $d^3=3\frac Mm r^3$. With densities: $d=R\,\left(3\frac{\rho_M}{\rho_m}\right)^{1/3}$. For equal densities $1.44\,R$.
+Step 3. A soft body is drawn out long first and tears even earlier, at $2.44\,R$ (Roche, 1848). Saturn's rings end about there. They are a moon that never could form, or one that came too close.
+## Five places to stand still
+Two bodies circle each other. Turn with them. In this frame both stand still, and a third small one feels both pulls and the centrifugal force. Where is it in balance?
+### Worked example 3: L2, where the telescope hangs
+Beyond the Earth, away from the Sun: at which distance $x$ from the Earth does something circle the Sun in exactly one year?
+Step 1. Further out one is slower: by itself it would fall behind. But the Earth pulls it inward too, and so it can go round faster.
+Step 2. For $x\ll a$: what is missing is $3\omega^2x=\frac{3GM}{a^3}x$, what the Earth adds $\frac{Gm}{x^2}$. So $x=a\left(\frac m{3M}\right)^{1/3}$.
+Step 3. $x=1.496\cdot10^8\cdot\left(\frac{3.0\cdot10^{-6}}3\right)^{1/3}=1.50\times10^{6}$ km. There the James Webb telescope has hung since 2022, with Sun, Earth and Moon behind one parasol. L1 lies as far on the other side.
+!fig {"t":"draw","h":270,"e":["ring 190 135 105 dim","disc 190 135 15 gold","disc 295 135 8 blue","disc 258 135 4 red","disc 332 135 4 red","disc 85 135 4 red","disc 242.5 44 4 t","disc 242.5 226 4 t","dash 190 135 242.5 44 dim","dash 295 135 242.5 44 dim","dash 190 135 242.5 226 dim","dash 295 135 242.5 226 dim","text 190 164 gold |Sun","text 297 158 blue |Earth","text 252 118 red |L1","text 350 118 red |L2","text 62 135 red |L3","text 268 34 t |L4","text 268 240 t |L5"]} | The five points of Lagrange (distances of L1 and L2 stretched). At L4 and L5 Sun, Earth and point make a triangle with equal sides.
+### Worked example 4: the corners that hold
+At L1, L2 and L3 the smallest push grows (for L2 of the Earth: by $e$ in 23 days). At L4 and L5 things can stay for ever. When?
+Step 1. The potential has a **hilltop** there. One would think: roll down. But as soon as something moves, the Coriolis force bends it round.
+Step 2. The calculation (two coupled equations as in topic 3) gives: stable if $\frac{m}{M+m}<\frac12\left(1-\sqrt{\frac{23}{27}}\right)=0.0385$.
+Step 3. Jupiter: 0.00095, far below. Over ten thousand asteroids, the **Trojans**, are parked there. In 2010 one was found for the Earth too, only 300 m across.
+## Stealing from planets
+### Worked example 5: the slingshot
+A probe flies at 10 km/s towards Jupiter, which comes the other way at 13 km/s. It swings round behind it and flies off the way Jupiter goes. How fast?
+Step 1. Seen from Jupiter: it comes with $10+13=23$ km/s, and leaves with 23, for far away nothing was gained or lost.
+Step 2. Seen from the Sun: $23+13=36$ km/s.
+Step 3. As with a ball against an oncoming train: $v+2V$. Who pays? Jupiter gets slower, by some $10^{-23}$ km/s. In practice it turns by less than 180° and gets less. Voyager 2 did this at four planets which stand so only once in 176 years.
+### Worked example 6: the Moon moves away
+The tidal bulge is dragged on ahead by the turning Earth, pulls the Moon forward and slows the Earth. Mirrors on the Moon say: 3.8 cm a year. What of the day?
+Step 1. The Moon's angular momentum: $L=m\sqrt{GMd}$, so $\frac{dL}L=\frac12\frac{dd}d$. $L=2.9\cdot10^{34}$: $dL=1.43\times10^{24}$ a year.
+Step 2. The Earth has $L=5.9\cdot10^{33}$. It loses this. So the day grows by the share $\frac{1.43\cdot10^{24}}{5.9\cdot10^{33}}=2.4\cdot10^{-10}$ a year: $86\,400\cdot2.4\cdot10^{-10}\cdot100=2.10$ ms a century.
+Step 3. Corals grow a ring a day. Those of 400 million years ago have some 400 rings in a year: the day had 22 hours. The Moon was nearer, and it can be read in stone.
+### Going deeper: the prize for a mistake
+In 1889 King Oscar II of Sweden offered a prize for whoever could show that the solar system holds together for ever. Henri Poincaré, thirty-five, won. The paper was already printed when a young editor, Edvard Phragmén, asked about a passage that he did not understand. Poincaré looked at it, and found a hole: he had taken for granted that two curves join up smoothly. If they do not, they cross, and then they cross infinitely often, in a tangle that he did not even dare to draw. He had all the copies called back and destroyed, and paid for the new printing: more than the prize had brought him. In the new version stood something that nobody had looked for: three bodies under Newton's law can move so that the smallest difference at the start grows until all prediction is useless. It was **chaos**, seventy years before computers showed it to everybody. And the solar system? Laskar calculated in 1989 that errors grow about tenfold every ten million years. In a few billion years there is a chance of about one per cent that Mercury runs off its track. Newton thought that God had to put things right now and then. So far he has not had to.
+!exam Tides go with $1/d^3$. In a turning frame balance is: pull of both + centrifugal force = 0. In a slingshot change to the planet's frame and back.
+>>>
+F: \Delta g=\frac{2GMr}{d^3} :: how much more the near side is pulled
+F: x=a\left(\frac m{3M}\right)^{1/3} :: distance of L1 and L2, and how far a planet's rule reaches
+F: v'=v+2V :: head-on slingshot at a planet with speed V
+F: d=2.44\,R\left(\frac{\rho_M}{\rho_m}\right)^{1/3} :: Roche: nearer than this a soft moon tears
+W: "The Moon pulls the water up." The pull is a ten-millionth of $g$. It is the push of the water along the surface from all over the ocean that heaps it up.
+W: "At a Lagrange point there is no gravity." There is plenty: just enough to go round in step.
+W: Forgetting the orbit: L1 is **not** where Sun and Earth pull equally. That place lies much nearer to the Earth.
+N: [2] If the Moon were at half the distance, how many times stronger would the tides be? = 8 ~ 0.032
+N: [2] Sun's tide divided by the Moon's? Give your answer to 3 significant figures. = 0.459095 ~ 0.0006
+N: [2] L2 of Jupiter ($\frac mM=9.55\cdot10^{-4}$, $a=7.78\cdot10^8$ km): distance from Jupiter, in million km? Give your answer to 3 significant figures. = 53.1219 ~ 0.06
+N: [2] Same formula for the Moon within the Earth's pull ($\frac mM=0.0123$, $a=384\,400$ km): how far does the Moon's rule reach, in 1000 km? Give your answer to 3 significant figures. = 61.524 ~ 0.06
+N: [2] Roche limit in planet radii (soft), if the moon is half as dense as the planet? Give your answer to 3 significant figures. = 3.07421 ~ 0.006
+N: [2] A probe at 8 km/s meets a planet head-on at 10 km/s and is turned round. New speed in km/s? = 28 ~ 0.11
+N: [2] A probe overtakes from behind with 16 km/s a planet at 10 km/s and is turned round by it. Speed afterwards, in km/s? = 4 ~ 0.016
+N: [2] The Moon goes away by 3.8 cm a year. How many km in 100 million years at this rate? = 3800 ~ 15.0
+N: [2] A person of 2 m stands 1000 km from a black hole of 10 solar masses. How many m/s² is the difference between feet and head? Give your answer to 3 significant figures. = 5309.83 ~ 6.0
+C: [1] Tides fall with the distance as | $1/d$ | $1/d^2$ | *$1/d^3$ | $1/d^4$ | The difference of an inverse square.
+C: [2] There are two high tides a day because | the Moon rises twice | *the near side is pulled more and the far side less than the centre | the Sun helps | of the wind | Stretched along the line.
+C: [2] The James Webb telescope at L2 | stands still in space | *goes round the Sun in one year, like the Earth | circles the Moon | has no gravity | Further out, but helped by the Earth's pull.
+C: [2] L4 is stable although it is a hilltop because of | friction | *the Coriolis force | the Moon | luck | It bends the motion into loops.
+C: [2] In a slingshot the energy comes from | the fuel | *the motion of the planet | the planet's heat | nothing | It gets slower, unmeasurably.
+C: [2] Inside the Roche limit | nothing can fly | *gravity alone cannot hold a moon together | orbits are impossible | it is hotter | A spacecraft is held by its screws.
+C: [2] Because of the tides the day gets | shorter | *longer | no different | hotter | About 2 milliseconds a century.
+X: [2] Distance of L2, orbit radius $a$, mass ratio $q=m/M$? (in a,q) = a*(q/3)^(1/3)
+X: [2] A probe meets a planet (speed $V$) head-on with $v$ and is fully turned round. Its new speed? (in v,V) = v+2*V
+Q: [4] Explain why a probe gains speed at a planet although gravity gives back all energy.
++ in the planet's frame speed in = speed out :: planet's frame|seen from the planet|same speed|relative
++ direction changes :: direction|turn
++ in the Sun's frame add the planet's velocity :: add|Sun|planet's velocity|frame
++ planet loses the energy :: planet loses|slower|loses
+A: Seen from the planet the probe comes in and leaves at the same speed; only its direction is changed. But the planet itself moves round the Sun. To go back to the Sun's frame one adds the planet's velocity, and after the turn it points in the direction of flight instead of against it. So the probe is faster. The energy is taken from the planet's motion, which gets slower by an amount that nobody can measure.
+Q: [3] Why does a moon form outside but not inside the Roche limit?
++ tide pulls near and far sides apart :: tide|stretch|difference|apart
++ own gravity holds together :: own gravity|self|holds
++ tide grows with 1/d^3 so wins near the planet :: near|close|d^3|cube|stronger
+A: Loose lumps stick together only by their own gravity. The planet pulls the near side harder than the far one and so stretches the heap. This difference grows with the inverse cube of the distance. Far out it is weaker than the lump's own pull, and a moon can grow. Inside the limit it is stronger, and everything stays a ring.
+
+
+== cm-4-2
+S: Take a page. To the right you write where something is, upwards how much momentum it has. Then a whole pendulum, with past and future, is a single dot, and its motion a curve. All pendulums at once are a liquid that flows over the page. This liquid can be stretched, folded and kneaded, but never pressed together. That one sentence decides why one cannot focus every beam, why a slowly shortened pendulum keeps count, and why quantum theory looks as it does.
+<<<
+## Two halves instead of one square
+!thm Hamilton's equations | From $L(q,\dot q)$: $p=\frac{\partial L}{\partial\dot q}$, $H=p\dot q-L$ (usually the energy $T+V$, written with $p$). Then $\;\dot q=\frac{\partial H}{\partial p},\;\dot p=-\frac{\partial H}{\partial q}$.
+### Worked example 1: the spring
+$H=\frac{p^2}{2m}+\frac12kq^2$. What does it do?
+Step 1. $\dot q=\frac pm$, $\dot p=-kq$. Newton, in two halves.
+Step 2. Curves of equal energy are **ellipses** with half-axes $\sqrt{2E/k}$ and $\sqrt{2mE}$.
+Step 3. Area: $\pi\sqrt{\frac{2E}k}\sqrt{2mE}=2\pi E\sqrt{\frac mk}=\frac{E}{f}$. For $m=0.2$ kg, $k=20$ N/m, $E=0.1$ J: $0.0628$ J s. Keep this number in mind.
+!thm Energy | $\frac{dH}{dt}=\frac{\partial H}{\partial q}\dot q+\frac{\partial H}{\partial p}\dot p=\frac{\partial H}{\partial q}\frac{\partial H}{\partial p}-\frac{\partial H}{\partial p}\frac{\partial H}{\partial q}=0$, unless $t$ itself stands in $H$.
+### Worked example 2: the map of the pendulum
+$H=\frac{p^2}{2ml^2}-mgl\cos\theta$. Which kinds of motion are there?
+Step 1. Small $E$: closed ovals: it swings.
+Step 2. $E>mgl$: waves that run on: it goes over the top, always the same way.
+Step 3. Between: the **separatrix**, $E=mgl$: it gets to the top and needs infinitely long for it. On it $\dot\theta=2\sqrt{\frac gl}\cos\frac\theta2$. For $l=1$ m at the bottom: $6.26$ rad/s.
+!fig {"t":"chart","x":[-4.7,4.7],"y":[-3.3,3.3],"lx":"","ly":"momentum","h":270,"xt":[[-3.1416,"−180°"],[3.1416,"180°"]],"yt":[],"c":[{"p":[[-3.1416,0],[-2.6,0.535],[-2,1.081],[-1.4,1.53],[-0.7,1.879],[0,2],[0.7,1.879],[1.4,1.53],[2,1.081],[2.6,0.535],[3.1416,0]],"col":"gold"},{"p":[[-3.1416,0],[-2.6,-0.535],[-2,-1.081],[-1.4,-1.53],[-0.7,-1.879],[0,-2],[0.7,-1.879],[1.4,-1.53],[2,-1.081],[2.6,-0.535],[3.1416,0]],"col":"gold"},{"f":"sqrt(2*(1.6+cos(x)))","col":"red","from":-4.2,"to":4.2},{"f":"-sqrt(2*(1.6+cos(x)))","col":"red","from":-4.2,"to":4.2},{"p":[[-1.047,0],[-1,0.284],[-0.8,0.627],[-0.5,0.869],[0,1],[0.5,0.869],[0.8,0.627],[1,0.284],[1.047,0],[1,-0.284],[0.8,-0.627],[0.5,-0.869],[0,-1],[-0.5,-0.869],[-0.8,-0.627],[-1,-0.284],[-1.047,0]],"col":"blue"}]} | All motions of a pendulum on one page. Blue: swinging. Red: going over and over. Gold: the border between them, for ever on its way to the top.
+## The liquid that cannot be squeezed
+!thm Liouville | Follow a cloud of points through phase space. Its area (for more coordinates its volume) **never changes**.
+### Proof
+The flow has the velocity $(\dot q,\dot p)$. Its divergence is $\frac{\partial\dot q}{\partial q}+\frac{\partial\dot p}{\partial p}=\frac{\partial^2H}{\partial q\,\partial p}-\frac{\partial^2H}{\partial p\,\partial q}=0$. A flow without divergence keeps volumes. $\blacksquare$
+### Worked example 3: free particles
+A cloud: $q$ from 0 to 1 mm, $v$ from 0 to 1 m/s, no forces. After 10 ms?
+Step 1. The fast ones have run 10 mm ahead. The square became a slanted parallelogram.
+Step 2. Width now 11 mm, but at each **place** the speeds differ only by $\frac{1\text{ mm}}{10\text{ ms}}=0.1$ m/s.
+Step 3. Area as before: base 1 mm times height 1 m/s. What you win in order of speed you lose in place.
+### Worked example 4: why no lens can do it
+A lamp of 2 mm sends light into a cone of ±30°. Can one bring it all into a fibre of 0.1 mm that takes ±12°?
+Step 1. For light, place and (sine of the) angle are the two axes. Area: $2\cdot2\sin30°=2.0$. The fibre: $0.1\cdot2\sin12°=0.0416$.
+Step 2. At best the share $\frac{0.0416}{2.0}=2.08$% in this direction, and its square, 0.043%, in both together.
+Step 3. No lens, no mirror, no cleverness helps. It is a theorem about area. A laser is good not because it is bright but because it takes up so little room in phase space.
+## What stays when things change slowly
+!thm Adiabatic invariant | If one changes a system **slowly** compared with its swinging, the area $J=\oint p\,dq$ stays. For an oscillator $J=E/f$.
+### Worked example 5: pull the string up
+A pendulum swings with 5° while you slowly shorten it from 1 m to 0.5 m. What happens?
+Step 1. $E/f$ stays; $f\propto l^{-1/2}$, so $E$ grows by $\sqrt2=1.41$. You pulled, against weight and centrifugal force, and that work is in it.
+Step 2. $E=\frac12mgl\theta^2$: $\theta^2\propto\frac{E}{l}\propto l^{-3/2}$. $\theta=5°\cdot2^{3/4}=8.41$°.
+Step 3. Einstein was asked this by Lorentz in 1911 and answered at once: then energy over frequency stays. This was no game. If something can come only in **steps**, then only such a quantity: else slow changes would carry it off the step. And in fact $E/f=nh$.
+### Worked example 6: how large is one state?
+Quantum theory: each state takes up the area $h=6.63\cdot10^{-34}$ J s. How many states has the spring of example 1? And an electron in a box of 1 nm with up to 1 eV?
+Step 1. $\frac{0.0628}{6.63\cdot10^{-34}}=9.48\times10^{31}$. No wonder that one sees no steps.
+Step 2. Electron: $p=\sqrt{2mE}=5.40\cdot10^{-25}$. Area: $2p\cdot1\text{ nm}=1.08\cdot10^{-33}$.
+Step 3. $\frac{1.08\cdot10^{-33}}{6.63\cdot10^{-34}}=1.63$: one or two. There one sees nothing **but** steps. Heisenberg's $\Delta x\,\Delta p\ge\hbar/2$ says the same: the liquid consists of drops.
+### Going deeper: walking along the canal
+On 16 October 1843 William Rowan Hamilton walked with his wife along the Royal Canal in Dublin. For years his little son had asked at breakfast: "Papa, can you multiply triplets?" and he had to say no, only add and subtract. Now it came to him that one needs not three but four numbers, and he scratched $i^2=j^2=k^2=ijk=-1$ into the stone of Brougham Bridge. He thought that these **quaternions** would be his great work, and gave them the last twenty-two years of his life. When he died, dishes with the remains of chops were found among the heaps of paper. What the world took from him was something else: a paper of 1834 on motion, which he himself had made in the image of optics. For ninety years it was held to be elegant and quite useless, since one can solve no problem with it that one could not solve otherwise. Then, in the winter of 1925 to 1926, Schrödinger sat in the mountains at Arosa and asked: if mechanics is to waves as rays are to light, what is the wave? Hamilton had left the door open. The $H$ in the equation of quantum theory is his. And the quaternions turn every figure in your computer games today. He was right about those too. He was only a hundred and fifty years early.
+!exam Find $p$ from $L$, write $H$ with $p$ (no $\dot q$ left!), then the two equations. For slow changes: $J$ stays, **not** the energy.
+>>>
+F: \dot q=\frac{\partial H}{\partial p},\quad\dot p=-\frac{\partial H}{\partial q} :: Hamilton's two equations
+F: \oint p\,dq=\frac Ef :: area of an oscillator's ellipse
+F: \theta\propto l^{-3/4} :: swing of a pendulum that is slowly shortened
+F: N\approx\frac{\text{area}}h :: number of quantum states
+W: "$H$ is a function of $q$ and $\dot q$." No: of $q$ and $p$. Whoever leaves $\dot q$ in it gets wrong equations.
+W: Taking Liouville for "the cloud keeps its shape". It can become a thread wound up a thousand times, only its area stays.
+W: "Slowly" means: small change **during one swing**. If one jerks the string it does not hold.
+N: [2] $H=\frac{p^2}{4}+3q^2$. $\dot q$ at $p=6$? = 3 ~ 0.012
+N: [2] And $\dot p$ at $q=2$? = -12 ~ 0.048
+N: [2] An oscillator with $E=2$ J and $f=5$ Hz. What is the area of its ellipse, in J s? = 0.4 ~ 0.0016
+N: [2] The frequency of an oscillator is slowly raised from 10 to 25 Hz. By what factor does its energy grow? = 2.5 ~ 0.01
+N: [2] A pendulum with 4° is slowly lengthened from 1 m to 16 m. How many degrees is the swing now? = 0.5 ~ 0.002
+N: [2] A beam of 3 mm width and ±0.02 rad is to be focused to 0.5 mm. How many rad is the angle at least? = 0.12 ~ 0.00048
+N: [2] How many states has a light swing of $f=5\cdot10^{14}$ Hz with $E=3.3\cdot10^{-18}$ J? Give your answer to 3 significant figures. = 9.96076 ~ 0.006
+N: [2] A pendulum of 2 m: how many rad/s does it need at the bottom to just reach the top? Give your answer to 3 significant figures. = 4.42945 ~ 0.006
+N: [2] 10 particles in space: how many dimensions has their phase space? = 60 ~ 0.24
+C: [1] Phase space has as axes | place and time | *place and momentum | energy and time | force and way | One dot is a whole state.
+C: [2] Two curves in phase space (with $H$ not depending on time) | cross often | *never cross | cross at the start | are straight | One dot has one future.
+C: [2] Liouville says that a cloud of states keeps its | shape | *volume | centre | energy spread | It is like water, not like jelly.
+C: [2] A pendulum that is slowly shortened swings with | less energy | the same energy | *more energy | no energy | E over f stays, and f grows.
+C: [2] The separatrix separates | friction and no friction | *swinging and going round | past and future | left and right | Exactly on it one never arrives.
+C: [2] The light of a lamp cannot all be brought into a thin fibre because | glass absorbs | *width times angle cannot shrink | light is too fast | lenses are too small | Liouville in optics.
+C: [2] That $E/f$ stays under slow changes mattered to quantum theory because | it is small | *only such quantities can be counted in whole steps | light is slow | energy is lost | Else slow changes would take it off the step.
+X: [2] $H=\frac{p^2}{2m}+mgq$. What is $\dot q$? (in p,m) = p/m
+X: [2] A pendulum with the swing $a$ is slowly brought from length $l$ to $s$. New swing? (in a,l,s) = a*(l/s)^(3/4)
+Q: [4] Explain why curves in the phase space of a pendulum never cross, although a pendulum passes the lowest point again and again.
++ point gives place and momentum :: place and|momentum|position and
++ this fixes the future by the equations :: future|determin|unique|one way|fix
++ passing with different momentum = other point :: other direction|different|opposite|sign
++ closed curve when it returns to the same state :: closed|repeat|same state|again
+A: A point of phase space contains place and momentum, and from these Hamilton's equations give exactly one future. If two curves crossed, the same state would have two futures. The pendulum does pass the lowest place again and again, but once to the right and once to the left, that is with opposite momentum, and those are two different points. Only when it comes back to the same place with the same momentum is it the same point, and then the curve closes.
+Q: [3] What does Liouville's theorem say, and what does it forbid?
++ volume in phase space constant :: volume|area
++ cannot make place and momentum both narrower :: both|narrow|squeeze|same time|focus
++ example: focusing, cooling needs taking away energy :: focus|beam|cool|lens|fibre|telescope
+A: A cloud of states that moves by Hamilton's equations keeps its volume in phase space, however much it is bent and drawn out. So one cannot make the spread in place and the spread in momentum smaller at the same time. A beam that is focused to a small spot runs apart afterwards all the more. To really make the volume smaller, one must take something out, as in cooling, where another system takes it over.

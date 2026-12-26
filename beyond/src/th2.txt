@@ -1,0 +1,329 @@
+# Fresh Beyond, Thermal Physics, part two.
+
+== th-4-1
+S: Spray a can for ten seconds and it gets so cold that ice grows on it. Open a bottle of hydrogen at room temperature in the same way and it gets warmer. The ideal gas would do neither. Real molecules have a size, and they like each other a little. With these two facts, one more formula and a lot of patience, people came down to $-273$ °C, where metals stop resisting and a liquid climbs out of its cup.
+<<<
+## Molecules that take room and stick
+!def Van der Waals equation | For one mole: $\left(p+\dfrac a{V^2}\right)(V-b)=RT$. $b$ is the room the molecules take for themselves. $\frac a{V^2}$ is the pull that they have on each other: it makes the push on the wall smaller.
+### Worked example 1: carbon dioxide in a bottle
+One mole of CO₂ sits in 0.25 litres at 300 K. $a=0.364$ Pa m⁶, $b=4.27\cdot10^{-5}$ m³. Compare with the ideal gas.
+Step 1. Ideal: $p=\frac{RT}V=\frac{8.314\cdot300}{2.5\cdot10^{-4}}=99.8$ bar.
+Step 2. Size alone: $\frac{RT}{V-b}=120$ bar. More.
+Step 3. Pull: $\frac a{V^2}=58.2$ bar less. Result: $62.1$ bar. The pull wins, and the gas is only 60% as hard to hold as the simple law says.
+!fig {"t":"chart","x":[0.3,4],"y":[0,2.3],"lx":"V / Vc","ly":"  p / pc","c":[{"f":"8*1.12/(3*x-1)-3/(x*x)","from":0.62,"col":"red","lab":"hot: only gas","at":2.4,"dx":40,"dy":-22},{"f":"8/(3*x-1)-3/(x*x)","from":0.56,"col":"gold","lab":"critical","at":1,"dx":6,"dy":26},{"f":"8*0.88/(3*x-1)-3/(x*x)","from":0.52,"col":"blue","lab":"cold: a wave","at":1.5,"dx":0,"dy":26}],"pts":[{"x":1,"y":1,"col":"gold"}]} | Three temperatures. On the cold curve there is a stretch where more room means more pressure. No real thing can do that: there it splits into liquid and gas.
+!thm The critical point | Above the temperature $T_c=\dfrac{8a}{27Rb}$ no pressure can make a liquid. There $V_c=3b$ and $p_c=\dfrac a{27b^2}$.
+### Proof
+At the critical point the curve $p(V)$ has a flat turning point: $p'=0$ and $p''=0$. $p'=-\frac{RT}{(V-b)^2}+\frac{2a}{V^3}=0$ and $p''=\frac{2RT}{(V-b)^3}-\frac{6a}{V^4}=0$. Divide the first by the second: $\frac{V-b}2=\frac V3$, so $V=3b$. Put this in the first: $RT=\frac{2a\cdot4b^2}{27b^3}=\frac{8a}{27b}$. $\blacksquare$
+### Worked example 2: what is in the bottle?
+Find $T_c$ for CO₂. What about nitrogen ($a=0.137$, $b=3.87\cdot10^{-5}$)?
+Step 1. CO₂: $\frac{8\cdot0.364}{27\cdot8.314\cdot4.27\cdot10^{-5}}=304$ K $=31$ °C.
+Step 2. So in a fire extinguisher there is liquid at 20 °C, and you hear it slosh. On a hot day of 35 °C there is no liquid and no gas, only something in between.
+Step 3. Nitrogen: $126$ K, that is $-145$ °C. You can press air at room temperature as hard as you like, it never becomes liquid. Michael Faraday tried it for years and could not know why it failed.
+## Getting cold
+!thm Joule and Thomson | Gas that is pushed slowly through a narrow place, without heat from outside, keeps its enthalpy $H=U+pV$. For a thin real gas its temperature changes by $\Delta T\approx\dfrac1{C_p}\left(\dfrac{2a}{RT}-b\right)\Delta p$.
+### Proof
+The gas behind is pushed with $p_1V_1$ and pushes on with $p_2V_2$: $U_2-U_1=p_1V_1-p_2V_2$, so $H$ stays the same. (The formula follows by working out $H$ for a van der Waals gas to first order in $a$ and $b$.) $\blacksquare$
+!key If the pull wins ($\frac{2a}{RT}>b$), the molecules must use energy to get away from each other: it gets **colder**. If their size wins, it gets warmer. The border is $T_{\text{inv}}=\frac{2a}{Rb}$.
+### Worked example 3: liquid air
+Air at 293 K is let out from 200 bar to 1 bar. $a=0.136$, $b=3.65\cdot10^{-5}$, $C_p=29.1$ J/(mol K). How much colder does it get?
+Step 1. $\frac{2a}{RT}=\frac{0.272}{2436}=1.12\cdot10^{-4}$. Minus $b$: $7.5\cdot10^{-5}$ m³.
+Step 2. Divide by $C_p$: $2.6\cdot10^{-6}$ K/Pa, so 0.26 K per bar.
+Step 3. For 199 bar: about 51 K. Carl von Linde let this cold air cool the air that came next, which then got colder still, and round and round. In 1895 liquid air dripped out.
+### Worked example 4: why hydrogen is stubborn
+$a=0.0247$, $b=2.66\cdot10^{-5}$. Find $T_{\text{inv}}$.
+Step 1. $\frac{2\cdot0.0247}{8.314\cdot2.66\cdot10^{-5}}=223$ K.
+Step 2. So at 293 K hydrogen gets **warmer** when it is let out. (The simple formula gives a bit too much: measured are 202 K.)
+Step 3. First cool it with liquid air, then it works. Helium must be cooled with liquid hydrogen first. In 1908 Heike Kamerlingh Onnes in Leiden made the first cupful, at 4.2 K. Three years later he found that mercury loses all its resistance there.
+!thm Third law | Near $T=0$ the entropy goes to a constant that does not depend on pressure or field. So each step of cooling takes away less, and zero itself cannot be reached in a finite number of steps.
+### Worked example 5: cool with a magnet
+A salt has one electron spin for each molecule. In a strong field at 1 K nearly all spins are in line. Then the salt is cut off from heat and the field is lowered from 5 T to 0.05 T. What is the new temperature?
+Step 1. The entropy of the spins depends only on $\frac BT$ (two levels with the distance $\propto B$).
+Step 2. No heat: $\frac BT$ stays. $T=1\cdot\frac{0.05}5=0.01$ K.
+Step 3. Below about 0.001 K the spins feel each other and the trick ends. With nuclei in place of electrons one gets to a millionth of a kelvin.
+### Worked example 6: cooled by light
+A laser slows atoms by hitting them head-on. A sodium atom ($m=3.8\cdot10^{-26}$ kg) flies at 600 m/s. How many photons of 589 nm does it need to stop?
+Step 1. One photon has the momentum $\frac h\lambda=\frac{6.63\cdot10^{-34}}{5.89\cdot10^{-7}}=1.12\cdot10^{-27}$ kg m/s: 0.030 m/s for the atom.
+Step 2. $\frac{600}{0.030}=20\,000$ photons. An atom can take $3\cdot10^7$ a second, so it stops in about a millisecond.
+Step 3. How does the laser hit only those that come towards it? Its light is a bit too red. An atom that flies against it sees it shifted to the right colour by the Doppler effect.
+### Going deeper: a new state of matter
+Cool a thin gas of atoms so far that their waves become longer than the distance between them, and they all fall into one single state. Einstein predicted it in 1925, after a letter from Satyendra Nath Bose. It took seventy years. On 5 June 1995 Eric Cornell and Carl Wieman in Boulder had two thousand rubidium atoms at $1.7\cdot10^{-7}$ K, and in the picture a sharp peak stood up. At last they let the hottest atoms fly away, just as you cool your tea by blowing at it. Helium does something similar at 2.17 K: it flows through the finest cracks without friction, and creeps up the wall of a cup and drips down outside. There may be no colder place in the whole universe than some rooms on Earth, unless somebody else is also doing physics.
+!exam With the van der Waals equation use SI units all through: $V$ in m³ for one mole, $a$ in Pa m⁶/mol², $b$ in m³/mol. Litres are the most common mistake.
+>>>
+F: \left(p+\frac a{V^2}\right)(V-b)=RT :: van der Waals, one mole
+F: T_c=\frac{8a}{27Rb},\ V_c=3b,\ p_c=\frac a{27b^2} :: critical point
+F: T_{\text{inv}}=\frac{2a}{Rb} :: below it a gas cools when it is let out
+W: Thinking that each gas cools when it expands. An ideal gas that is throttled keeps its temperature.
+W: "With enough pressure everything becomes liquid." Not above $T_c$.
+W: Mixing up throttling ($H$ stays) with expansion against a piston ($S$ stays, always cooler).
+N: [2] $V_c$ of a gas is $9.6\cdot10^{-5}$ m³/mol. Find $b$ in cm³/mol. = 32 ~ 0.13
+N: [2] $a=0.55$ Pa m⁶, $b=3.0\cdot10^{-5}$ m³. Find $T_c$ in K. Give your answer to 3 significant figures. = 653.368 ~ 0.6
+N: [2] For the same gas find $p_c$ in bar. Give your answer to 3 significant figures. = 226.337 ~ 0.6
+N: [2] What is $\frac{T_{\text{inv}}}{T_c}$ for each van der Waals gas? = 6.75 ~ 0.027
+N: [2] What is $\frac{p_cV_c}{RT_c}$ for each van der Waals gas? = 0.375 ~ 0.0015
+N: [2] A spin salt goes from 2 K and 6 T to 0.03 T without heat. New temperature in K? = 0.01 ~ 4e-05
+N: [2] A gas cools by 0.25 K per bar. How much does it cool from 80 bar to 1 bar, in K? Give your answer to 3 significant figures. = 19.75 ~ 0.06
+N: [2] Rubidium ($m=1.44\cdot10^{-25}$ kg) takes a photon of 780 nm. By how much does its speed change, in mm/s? Give your answer to 3 significant figures. = 5.89922 ~ 0.006
+N: [2] $T_c=126$ K for nitrogen. How many °C is that? = -147 ~ 0.59
+C: [1] The number $b$ stands for | the pull | *the room of the molecules | the mass | the heat | $V-b$ is the free room.
+C: [2] A gas above its critical temperature | is always ideal | *cannot be made liquid by pressure | is a solid | has no pressure | Then only the density grows smoothly.
+C: [2] A gas gets colder when it is throttled, because | it loses heat | *its molecules pull at each other and must be separated | they get smaller | it pushes a piston | Energy goes from motion to separation.
+C: [2] On the cold van der Waals curve pressure rises with volume in one part. In nature there | is a very stable gas | *it splits into liquid and gas | $T$ is negative | it explodes | Such a state cannot last.
+C: [2] Absolute zero | was reached in 1995 | *can be approached but not reached | is $-273$ °F | is the temperature of space | Third law.
+C: [2] The light of a cooling laser is a little too red so that | it is safer | *only atoms that come towards it absorb it | atoms heat up | it is cheaper | Doppler makes it just right for them.
+C: [2] Space is at 2.7 K. A Bose–Einstein condensate is | warmer | *millions of times colder | equal | not comparable | $10^{-7}$ K.
+X: [2] Write the pressure of one mole of a van der Waals gas. (in R,T,V,a,b) = R*T/(V-b)-a/V^2
+X: [2] $T$ and $B$ at the start, field lowered to $c$ without heat. New temperature? (in T,B,c) = T*c/B
+Q: [4] Why does a spray can get cold, although nobody takes heat away from it?
++ inside is a liquid under pressure :: liquid
++ spraying lets it boil :: boil|evaporat|vapour
++ molecules need energy to get away from each other :: energy|pull|separate|bonds
++ they take it from the liquid and the can :: from|takes|can|liquid
+A: In the can there is a liquid under pressure. When you spray, the pressure falls and some of the liquid boils to fill the space. To leave the liquid the molecules must get away from their neighbours that pull at them, and this costs energy. They take it from the liquid that stays and from the metal, so both get cold.
+Q: [3] Why can you see the surface of the liquid vanish when a sealed glass tube with CO₂ is warmed past 31 °C?
++ the liquid expands, gets less dense :: expand|less dense|thinner
++ the gas above gets denser :: denser|gas
++ at $T_c$ both densities are equal, no border :: equal|same|border|surface
+A: When the closed tube gets warmer, the liquid expands and becomes less dense, while more of it evaporates and the gas above gets denser. At the critical temperature both densities are the same. Then there is no difference between liquid and gas, and so no surface between them.
+
+
+== th-4-2
+S: A metal chair and a wooden chair stand in the same room, at the same temperature. Sit down. One is cold. Your skin is no thermometer: it does not feel temperature, it feels how fast heat leaves you. That is also why a baker can put a hand into an oven at 200 °C for a moment, and nobody should put it into water at 80.
+<<<
+## Through walls
+!def Fourier's law | Heat flows from hot to cold with $\dfrac Pt=P=\lambda A\,\dfrac{\Delta T}d$: $\lambda$ is the conductivity, $A$ the area, $d$ the thickness. (Watt per metre and kelvin: copper 400, glass 1, brick 0.7, wood 0.15, still air 0.026.)
+!key Think of it as a current. $P=\dfrac{\Delta T}{R}$ with the resistance $R=\dfrac d{\lambda A}$. Layers behind each other: add the $R$. Side by side: add the $\frac1R$.
+### Worked example 1: one pane, two panes
+A window of 1 m²: glass 4 mm, inside 20 °C, outside 0 °C. How much heat goes through one pane? Through two panes with 12 mm of air between?
+Step 1. One: $R=0.004$ K/W would give 5000 W. Nobody could pay for that! In truth a thin layer of still air sticks to both sides: about 0.13 K/W inside and 0.04 outside. So $R=0.174$ and $P=115$ W.
+Step 2. Two: the air adds $\frac{0.012}{0.026}=0.46$ and the glass 0.008. $R=0.64$, $P=31.3$ W.
+Step 3. The glass does almost nothing. All the work is done by **air that stands still**. That is true for wool, feathers and polar bears as well.
+!fig {"t":"draw","h":220,"e":["box 120 30 22 150 blue","box 250 30 22 150 blue","text 131 204 blue |glass","text 261 204 blue |glass","text 196 204 gold |still air","path 20 50 90 50 118 66 144 68 248 144 274 146 304 160 420 160 red","text 56 40 red |20 °C","text 380 150 red |0 °C","text 366 60 t |steep = good insulator"]} | The temperature on its way out. It falls most where heat has the hardest time.
+### Worked example 2: a cold chair
+Skin (33 °C) touches a large body at 20 °C. The temperature of the contact is $T=\frac{e_1T_1+e_2T_2}{e_1+e_2}$ with $e=\sqrt{\lambda\varrho c}$: skin 1.2, wood 0.4, steel 14 (in the same units). Find it for both.
+Step 1. Wood: $\frac{1.2\cdot33+0.4\cdot20}{1.6}=29.8$ °C.
+Step 2. Steel: $\frac{39.6+280}{15.2}=21.0$ °C.
+Step 3. That is what you feel: $30$ against $21$. In a sauna at 90 °C you can sit on wood, and never on a nail.
+## Flowing and shining
+!def Newton's law of cooling | Moving air carries heat away with $P\approx hA(T-T_0)$, $h\approx5$–$10$ in still air, $50$ and more in wind (W/(m² K)). For a body with heat capacity $C$: $T-T_0=(T_1-T_0)e^{-t/\tau}$ with $\tau=\dfrac C{hA}$.
+### Proof
+$C\dot T=-hA(T-T_0)$. For $u=T-T_0$: $\dot u=-\frac u\tau$, so $u=u_0e^{-t/\tau}$. $\blacksquare$
+### Worked example 3: milk now or later?
+Coffee at 90 °C, room 20 °C, $\tau=40$ min. You want to drink in 10 min and add cold milk (5 °C, one fifth of the final cup). Is it hotter if the milk goes in now or at the end?
+Step 1. At the end: $20+70e^{-0.25}=74.5$. Then mix: $0.8\cdot74.5+0.2\cdot5=60.6$ °C.
+Step 2. Now: $0.8\cdot90+1=73$. Then cool, with more liquid, so $\tau=50$ min: $20+53e^{-0.2}=63.4$ °C.
+Step 3. **Now** is better. A less hot cup loses heat more slowly, and a fuller cup too.
+### Worked example 4: how strong is the pull of a radiator?
+A body at 34 °C sits in a room with walls at 20 °C, and another day at 10 °C, air 22 °C both times. How much does it lose by radiation? (1.7 m², $\sigma=5.67\cdot10^{-8}$, black in infrared)
+Step 1. $P=\sigma A(T^4-T_w^4)$. Walls 293 K: $5.67\cdot10^{-8}\cdot1.7\,(307^4-293^4)=146$ W.
+Step 2. Walls 283 K: $238$ W.
+Step 3. The thermometer shows 22 °C on both days, and on the second you freeze. Cold walls "pull" heat out of you. So a warm floor feels better than hot air.
+### Worked example 5: how long does a pipe stay open?
+A pond has 1 cm of ice, and the air is at $-10$ °C. How long until the ice is 10 cm thick? ($\lambda=2.2$, $\varrho L=3.06\cdot10^8$ J/m³)
+Step 1. New ice at the bottom gives off heat, which must go through the ice above: $\varrho L\,\frac{dx}{dt}=\lambda\frac{\Delta T}x$.
+Step 2. $x\,dx=\frac{\lambda\Delta T}{\varrho L}dt$, so $\frac{x_2^2-x_1^2}2=7.19\cdot10^{-8}\,t$.
+Step 3. $t=\frac{0.0099}{2\cdot7.19\cdot10^{-8}}=19.1$ hours. The first centimetre takes less than a quarter of an hour, the tenth takes nearly four hours. Ice protects the water from the cold, and fish are glad.
+### Worked example 6: the best thickness is not always more
+A thin wire of radius $r_1$ gets a plastic cover. The cover insulates, but it also makes the surface larger. For which outer radius does the wire lose most heat?
+Step 1. Per metre: $R(r)=\frac{\ln(r/r_1)}{2\pi\lambda}+\frac1{2\pi rh}$.
+Step 2. $R'=\frac1{2\pi}\left(\frac1{\lambda r}-\frac1{hr^2}\right)=0$ at $r=\frac\lambda h$.
+Step 3. Plastic $\lambda=0.16$, $h=10$: $r=1.6$ cm. A thin wire with a cover is **cooler** than a bare one. For a thick hot water pipe any cover helps.
+### Going deeper: the flask of Dewar
+James Dewar wanted to keep liquid hydrogen in 1892, and it boiled away. So he took away each road, one by one. A vacuum between two glass walls stops conduction and flowing. A silver mirror on both walls stops nearly all radiation. What is left is the thin neck. His flask keeps tea hot for a day. He did not take out a patent for use at home, two German glass blowers did, and called it Thermos. The same thought protects satellites: many layers of foil with vacuum between them, each a mirror for the next. With $n$ layers the radiation falls to $\frac1{n+1}$. The James Webb telescope hides behind five of them, as large as a tennis court. In front it is 85 °C, behind it $-233$ °C. You could boil an egg on one side and freeze air on the other.
+!exam For layers draw the chain of resistances first. The heat flow is the same through each layer, the temperature steps are in the ratio of the $R$.
+>>>
+F: P=\lambda A\frac{\Delta T}d=\frac{\Delta T}R :: conduction
+F: T-T_0=(T_1-T_0)e^{-t/\tau},\ \tau=\frac C{hA} :: Newton's cooling
+F: P=\varepsilon\sigma A(T^4-T_w^4) :: radiation, in kelvin
+F: P_n=\frac{P_0}{n+1} :: n mirror layers in a vacuum
+W: Putting °C into $T^4$.
+W: "Metal is colder than wood" in the same room. It only takes your heat faster.
+W: Forgetting the thin air layers on both sides of a window. For one pane they are nearly the whole resistance.
+N: [2] A brick wall: 12 m², 30 cm, $\lambda=0.7$, 20 K difference. Find the heat flow in W (bricks only). = 560 ~ 2.2
+N: [2] 10 cm of foam ($\lambda=0.035$) and 24 cm of brick ($\lambda=0.7$), 1 m². Find $R$ in K/W. = 3.2 ~ 0.013
+N: [2] What share of the temperature drop lies across the foam then? Give your answer to 3 significant figures. = 0.892857 ~ 0.0006
+N: [2] Soup cools from 80 °C to 50 °C in 15 min in a room at 20 °C. How long from 80 °C to 35 °C, in min? = 30 ~ 0.12
+N: [2] $C=840$ J/K, $h=10$, $A=0.03$ m². Find $\tau$ in minutes. Give your answer to 3 significant figures. = 46.6667 ~ 0.06
+N: [2] A plate at 400 K, black, 0.5 m², walls at 300 K. How much does it radiate net, in W? Give your answer to 3 significant figures. = 496.125 ~ 0.6
+N: [2] How many foil layers reduce the radiation to 5%? = 19 ~ 0.076
+N: [2] A lake has 5 cm of ice after a night. How thick is it, about, after four such nights, starting without ice, in cm? = 10 ~ 0.04
+N: [2] Skin ($e=1.2$, 33 °C) touches marble ($e=2.6$, 18 °C). Contact temperature in °C? Give your answer to 3 significant figures. = 22.7368 ~ 0.06
+C: [1] Wool keeps you warm because | it makes heat | *it holds air still | it is thick metal | it reflects light | Still air is a very bad conductor.
+C: [2] A layer with twice the $\lambda$ and twice the thickness has | 4 times | 2 times | *the same resistance | a quarter | $\frac d\lambda$.
+C: [2] Wind makes you colder although the air has the same temperature, because | wind is wet | *it takes away the warm layer of air at your skin | it is faster than sound | it shines less | $h$ grows.
+C: [2] Two layers behind each other. Through the better insulator flows | less heat | more heat | *the same heat | no heat | What goes in must come out.
+C: [2] Your hand survives 200 °C air for a moment, but not water at 80 °C, because | air is cleaner | *air carries heat very badly and holds little | water is acid | 80 is more than 200 | Heat flow counts.
+C: [2] A clear night is colder than a cloudy one, because | clouds make heat | *without clouds the ground shines into cold space | wind is stronger | the Sun is further away | Clouds shine back.
+C: [2] In which part of the way out is the temperature drop largest? | where $\lambda$ is large | *where the resistance is largest | in the middle | outside | The flow is the same everywhere.
+X: [2] Two layers with resistances $a$ and $b$, total drop $D$. What is the drop across $a$? (in a,b,D) = D*a/(a+b)
+X: [2] Outer radius with the largest heat loss for a covered wire. (in l,h) = l/h
+Q: [4] Explain how a thermos flask stops each of the three ways of heat transport.
++ vacuum: no conduction :: vacuum|conduct
++ vacuum: no flowing air :: convect|flow|air
++ mirror: radiation is sent back :: mirror|silver|radiat
++ stopper or thin neck limit the rest :: stopper|neck|lid|cork
+A: Between the two walls there is a vacuum. Without matter nothing can conduct and nothing can flow. The walls are silvered: a mirror neither sends out nor takes in much radiation. What is left goes through the thin neck and the stopper, which is made of a bad conductor.
+Q: [3] In winter a thermometer on a car and one in the garage next to it show $-5$ °C both. Your wet fingers stick to the metal door handle but not to the wooden broom. Why?
++ both have the same temperature :: same
++ metal takes heat away much faster :: faster|conduct|quick
++ so the water freezes at once :: freez|ice
+A: Handle and broom have the same temperature. But metal conducts heat away from the contact very fast, so the thin film of water on the finger cools below 0 °C at once and freezes. Wood takes the heat so slowly that your finger warms the surface, and the water stays liquid.
+
+== th-5-1
+S: Heat an iron nail. At 1043 kelvin, from one degree to the next, it stops sticking to the magnet. No atom has changed. Not one of them knows how warm it is. Each only looks at its neighbours. How can a hundred million million million small habits turn into one sudden decision? The answer is among the most beautiful of the last century: near the edge magnets, boiling water and burning forests all do the **same**, down to the last decimal.
+<<<
+## Energy against number
+!def Ising's model | On a grid stands in each place an arrow, up (+1) or down (−1). Neighbours that agree save energy: $E=-J\sum s_is_j$. That is all.
+### Worked example 1: who wins, order or disorder?
+A line of $N$ arrows, all up. Turn over all beyond one place. What does it cost, what does it bring?
+Step 1. Energy: one pair disagrees now: $+2J$.
+Step 2. Entropy: the break can be in $N$ places: $k\ln N$. Free energy: $\Delta F=2J-kT\ln N$.
+Step 3. For large $N$ always negative. So a **line** never stays in order above $T=0$. Ernst Ising showed this in 1924 and believed that it was the same in all dimensions. That was wrong.
+### Worked example 2: the same in the plane
+Now an island of turned arrows with an edge of length $L$. Cost $2JL$. How many such islands are there?
+Step 1. Going along the edge there are at each step at most 3 ways on: about $3^L$ shapes. Entropy $kL\ln3$.
+Step 2. $\Delta F=L\,(2J-kT\ln3)$. Now both grow with $L$.
+Step 3. So there is a border: below $kT_c\approx\frac{2J}{\ln3}=1.82\,J$ large islands do not pay: order. (Peierls, 1936.) The true value, found by Lars Onsager in 1944 on many pages: $\frac{2}{\ln(1+\sqrt2)}=2.27\,J$. What a good guess!
+## Everybody asks the average
+!thm Mean field | Replace the neighbours by their average $m$: each arrow feels $zJm$ ($z$ neighbours). So $\;m=\tanh\frac{zJm}{kT}$.
+### Worked example 3: solve it with a picture
+When is there an answer other than $m=0$?
+Step 1. The curve $\tanh(x)$ starts with slope 1. The curve in $m$ starts with slope $\frac{zJ}{kT}$. It cuts the line $m$ a second time only if this is **greater than 1**: $kT_c=zJ$.
+Step 2. Just below: $\tanh x\approx x-\frac{x^3}3$ gives $m\approx\sqrt{3\left(1-\frac T{T_c}\right)}$. At 1% below: $0.173$ (more exactly, a hair more).
+Step 3. The order does not jump, but it starts **steeply**: with infinite slope. This is a phase transition of the second kind.
+!fig {"t":"chart","x":[0,1.35],"y":[0,1.12],"lx":"T / Tc","ly":"order m","h":240,"xt":[[0.5,"0.5"],[1,"1"]],"yt":[[1,"1"]],"c":[{"p":[[0.02,1],[0.2,1],[0.3,0.997],[0.4,0.985],[0.5,0.957],[0.6,0.907],[0.7,0.829],[0.8,0.71],[0.85,0.63],[0.9,0.525],[0.95,0.38],[0.98,0.243],[1,0]],"col":"red"},{"p":[[1,0],[1.3,0]],"col":"red"}],"pts":[{"x":1,"y":0,"col":"gold","lab":"here it lets go","dx":-108,"dy":-14}]} | How strongly the nail is a magnet. Near the edge two hundredths of the temperature decide about a quarter of the whole order.
+## At the edge
+### Worked example 4: a hundredth in the exponent
+Write $m\propto(T_c-T)^\beta$. Mean field: $\beta=\frac12$. A measurement on a magnet: 1% below $T_c$: 0.36; 0.1% below: 0.17. What is $\beta$?
+Step 1. $\beta=\frac{\ln(0.36/0.17)}{\ln10}=0.326$.
+Step 2. Not one half, but about one third. In three dimensions one finds $0.326$ again and again, in the plane $\frac18$.
+Step 3. And now the wonder: the difference in density between water and steam near its critical point goes with **the same** 0.326. And so do mixtures of two oils, and certain alloys. **Universality**: only the dimension counts and what kind of thing is being ordered.
+### Worked example 5: why the small things do not matter
+Kenneth Wilson, 1971: look from further away. Put 3 by 3 arrows together in a block and let the majority decide. What becomes of $T$?
+Step 1. Below $T_c$: single mistakes vanish: the picture looks **colder**. Above: order in small patches vanishes: it looks **hotter**.
+Step 2. Exactly at $T_c$: from further away it looks the same. Islands of all sizes, in islands of all sizes.
+Step 3. So one computes how fast one runs away from this point at each step, and gets the exponents. All details that vanish on the way (which atom? which grid?) can play no part. That is why it is the same number for water and for iron.
+### Worked example 6: will the forest burn?
+A tree stands in each square with the chance $p$. Fire jumps to the four neighbours. How dense may the forest be?
+Step 1. As a tree: from each burning square lead 3 new ways; it goes on if $3p>1$, so $p>\frac13$. In truth ways meet again, so it needs more.
+Step 2. Computed: $p_c=0.5927$. At 0.55 a fire burns out nearly always; at 0.63 it nearly always gets through.
+Step 3. So a small part of all trees (firebreaks) saves the whole. The same sum decides whether water gets through coffee, a plastic becomes solid, and a rumour gets round. Whoever only takes averages does not see the edge coming.
+### Going deeper: the milk in the tube
+In 1869 Thomas Andrews in Belfast heated carbonic acid in a closed glass tube, half liquid, half gas. The border between them got fainter, and at 31 °C it was gone: no boiling, no jump, just gone. Just at this point clear matter becomes white like milk. This **critical opalescence** puzzled everyone for forty years. Smoluchowski and Einstein found the reason: at the edge it costs hardly anything to be a little denser here and thinner there. So there are clouds and holes in all sizes, also in the size of light waves, and at these the light is scattered. Einstein's paper of 1910 about it explains in passing why the sky is blue. You can see the milk with your own eyes for a moment: that is what "islands of all sizes" looks like. And Onsager? He wrote the exact formula for the order in the plane on a blackboard at a conference in 1948, without a word on how he had got it. It took until 1952 before C. N. Yang could prove it, in what he called the longest calculation of his career. Onsager had found it, and had not thought it worth mentioning that he could not prove one step.
+!exam Compare energy and entropy: how does each grow with the size of the disturbance? The same way → there is an edge. For exponents: ratios and logarithms.
+>>>
+F: \Delta F=\Delta E-T\,\Delta S :: order saves energy, disorder has more ways
+F: m=\tanh\frac{zJm}{kT},\quad kT_c=zJ :: mean field for a magnet
+F: m\propto(T_c-T)^\beta :: how the order dies at the edge
+W: "At the critical point it boils violently." On the contrary: there the difference between liquid and gas vanishes, and no bubbles arise.
+W: "Mean field is wrong, so useless." It gives the right picture, and nearly the right $T_c$ if there are many neighbours. Only the exponents are wrong.
+W: "Large systems average everything out." Not at the edge: there one flip can be felt all the way across.
+N: [2] In a line of Ising arrows $J=kT$. How long must it be for a break to pay ($\Delta F=0$)? Give your answer to 3 significant figures. = 7.38906 ~ 0.006
+N: [2] Mean field with 6 neighbours: how large is $kT_c/J$? = 6 ~ 0.024
+N: [2] Mean field: $m$ at 3% below $T_c$, by the root formula? = 0.3 ~ 0.0012
+N: [2] $\beta=\frac18$: by what factor does $m$ fall if one gets 256 times nearer to $T_c$? = 2 ~ 0.008
+N: [2] $m$ falls from 0.50 to 0.25 while $T_c-T$ falls from 8 K to 1 K. $\beta$? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] A forest of 100 by 100 squares with $p=0.5927$: how many trees are that, about? Give your answer to 3 significant figures. = 5927.0 ~ 6.0
+N: [2] In blocks of 3 by 3 arrows each is wrong with 10%. How likely is it that the majority of a block is wrong, in %? Give your answer to 3 significant figures. = 0.089092 ~ 6e-05
+N: [2] Iron: $T_c=1043$ K. How large is $kT_c$, in meV? Give your answer to 3 significant figures. = 89.8887 ~ 0.06
+N: [2] How many arrangements have 20 arrows, in millions? Give your answer to 3 significant figures. = 1.04858 ~ 0.006
+C: [1] In Ising's model neighbours save energy when they | differ | *agree | are up | are down | For J greater than zero.
+C: [2] A line of arrows has no order above zero because | it is too short | *a break costs a fixed amount but can be in very many places | arrows are weak | heat is lost | Entropy wins.
+C: [2] In the plane order is possible because | there is more room | *the cost of an island grows with its edge | arrows are larger | it is colder | Cost and entropy both go with L.
+C: [2] Universality means that | all matter is the same | *very different systems have the same exponents at the critical point | $T_c$ is always the same | all magnets are iron | Not the temperatures, the exponents.
+C: [2] Seen from further away a system just below $T_c$ looks | hotter | *more ordered | the same | empty | Single mistakes vanish.
+C: [2] Critical matter is milky since | it boils | *its density fluctuates at the size of light waves | it is dirty | it freezes | Islands of all sizes.
+C: [2] At $p$ a little below $p_c$ a forest fire | always goes through | *nearly always dies out | never starts | burns half | An edge, not a slope.
+X: [2] Mean field, $z$ neighbours, coupling $J$: at which $kT$ does the order vanish? (in z,J) = z*J
+X: [2] The free energy of an island with the edge $L$ in the plane, with $t=kT$? (in L,J,t) = L*(2*J-t*ln(3))
+Q: [4] Explain why a one-dimensional chain is never ordered but a plane can be.
++ energy of a break in a line fixed 2J :: fixed|2J|constant|same cost
++ number of places grows, entropy k ln N :: places|ln|entropy|many
++ in the plane the cost grows with the edge :: edge|grows|boundary|perimeter
++ so there is a temperature below which order wins :: temperature|below|critical|T_c
+A: In a chain one break costs the fixed energy 2J, however long the chain is, but it can sit in N places, so that the entropy k ln N gets as large as one likes. Breaks therefore always pay. In the plane one has to draw a border around an island, and its cost grows with its length. The entropy of the possible shapes grows with the length as well. Which is larger depends only on the temperature, and so there is a critical temperature below which order remains.
+Q: [3] What is meant by saying that at the critical point the picture looks the same from further away?
++ clusters of all sizes :: all sizes|every size|islands
++ no typical length :: no typical|no scale|no length|scale
++ below more ordered, above more disordered when zooming out :: below|above|zoom|further
+A: At this point there are islands of up arrows in every size, with islands of down arrows in them, and so on. There is no typical size by which one could tell how much one has enlarged the picture. Below the critical temperature a view from further away would look tidier, above it more random; only exactly there it stays the same.
+
+
+== th-5-2
+S: Stretch a rubber band quickly and hold it to your lip: it is warm. Let it go: cool. Hang a weight on it and heat it with a hairdryer. Everything gets longer when it is heated, so the weight sinks? It **rises**. No atom in the rubber is pulled out of its place. The band pulls only because there are more ways to be crumpled than to be straight. This is a force made out of nothing but counting. And the same force keeps you upright, for it fills your cells.
+<<<
+## A rope of random steps
+### Worked example 1: how large is a crumpled chain?
+A rubber molecule: 1000 links of 0.8 nm, each pointing anywhere. How long is it, stretched and at rest?
+Step 1. Stretched: 800 nm.
+Step 2. At rest: a walk with random steps: $\sqrt N\,b=\sqrt{1000}\cdot0.8=25.3$ nm.
+Step 3. So it can get some 30 times longer without any bond being stretched. No metal can do this: steel breaks at one per cent.
+!thm Entropic spring | For ends at the distance $x$ there are fewer ways: $S=S_0-\frac{3kx^2}{2Nb^2}$. The energy does not change, so the force is $\;f=-T\frac{dS}{dx}=\frac{3kT}{Nb^2}\,x$.
+### Worked example 2: the spring that gets stiffer with heat
+What is the spring constant at 300 K? What does the hairdryer do?
+Step 1. $\frac{3kT}{Nb^2}=\frac{3\cdot4.14\cdot10^{-21}}{6.4\cdot10^{-16}}=19.4\cdot10^{-6}$ N/m.
+Step 2. It is proportional to $T$! At 350 K one sixth stiffer. Under the same weight the band gets **shorter**.
+Step 3. Stretch it quickly: fewer ways for the chain, so entropy has to go somewhere: into the shaking. It gets warm. A steel spring does the opposite of all this, since it stores **energy**.
+### Worked example 3: from one chain to the band
+A cubic metre with $n$ chain pieces between the knots has the stiffness $G=nkT$. A soft rubber: $G=0.4$ MPa. How many links lie between two knots?
+Step 1. $n=\frac{4\cdot10^5}{4.14\cdot10^{-21}}=9.66\times10^{25}$ per m³.
+Step 2. Density 920 kg/m³: each piece weighs $\frac{920}{9.66\cdot10^{25}}=9.5\cdot10^{-24}$ kg, or $5740$ g/mol.
+Step 3. One unit of rubber has 68 g/mol: about 84 units between two knots of sulphur. Charles Goodyear found these knots in 1839, when a piece of his mixture fell on a hot stove. The formula $p=nkT$ is that of a gas. In a way rubber **is** a gas, with strings on.
+## Water that wants in
+!thm Osmosis (van 't Hoff) | A wall lets water through but not what is dissolved. There the pressure is higher by $\Pi=cRT$, with $c$ particles in mol/m³. The formula of a gas once more.
+### Worked example 4: your blood and the sea
+Blood: 290 mol/m³ of particles. Sea: 1100. What pressures? What does it take to make drinking water?
+Step 1. Blood at 310 K: $290\cdot8.314\cdot310=7.47\cdot10^5$ Pa: over seven atmospheres! In pure water a red blood cell bursts.
+Step 2. Sea at 290 K: $26.5\cdot10^5$ Pa. Press harder than this and the water runs backwards, out of the salt: **reverse osmosis**.
+Step 3. At least $\Pi V=0.737$ kWh for a cubic metre. Good plants use about 3. Below 0.74 no engineer will ever get, however clever.
+!fig {"t":"draw","h":240,"e":["path 60 60 60 200 230 200 230 100","path 250 100 250 200 420 200 420 60","box 62 120 166 78 blue","box 252 82 166 116 t","dash 240 70 240 210 gold","disc 280 110 4 red","disc 310 150 4 red","disc 345 120 4 red","disc 380 165 4 red","disc 400 105 4 red","disc 300 180 4 red","disc 360 185 4 red","arrow 205 160 275 160 blue","text 145 145 blue |water","text 340 50 red |salt water stands higher","text 150 54 gold |wall for salt","text 240 226 dim |water goes to where it is mixed more"]} | Water goes through the wall to the salt, until the taller column presses it back. Nobody pulls it: there are only more ways for it to be over there.
+### Worked example 5: how does oil keep away from water?
+Shake oil in water: it separates. One thinks: they repel each other. In truth oil and water attract each other a little. What drives them apart?
+Step 1. Around an oily molecule the water molecules cannot point where they like, or they lose a bond. They form an ordered cage: **less entropy**.
+Step 2. If two oily molecules lie side by side they need less cage. The freed water gains entropy: some 0.1 kJ/mol for each Å² of hidden surface.
+Step 3. A protein hides some 5000 Å² when it folds: 500 kJ/mol. Against it stand the lost freedom of the chain and more. What remains is only about 20 to 60. So a fever of a few degrees counts. Every cell wall in you holds by the disorder of water.
+## What does forgetting cost?
+!thm Landauer (1961) | Whoever **erases** one bit has to give off at least the heat $kT\ln2$.
+### Worked example 6: how far off is your computer?
+At 300 K? A chip does $10^{20}$ such steps a second (all gates together) with 100 W.
+Step 1. $kT\ln2=4.14\cdot10^{-21}\cdot0.693=2.87\cdot10^{-21}$ J.
+Step 2. The least: $10^{20}\cdot2.87\cdot10^{-21}=0.287$ W. So today's chips lie by a factor of some 350 above the limit.
+Step 3. Why erasing and not calculating? A bit that is 0 **or** 1 is made to be 0: two states become one. This entropy must go out. Whoever forgets nothing could, in principle, calculate for free. In 2012 a group in Lyon and elsewhere measured it with a single glass bead in two traps of light: slowly done, just this heat and no less.
+### Going deeper: the demon's bill
+In 1867 Maxwell invented a small being at a small door that lets fast molecules to one side and slow ones to the other. So it would get warm here and cold there, without work. For over a hundred years people tried to say exactly why this does not work. Leo Szilard put a single molecule into a box in 1929: if the demon knows in which half it is, he can put a wall in and let it push: work $kT\ln2$, from heat alone. So knowledge is worth something, in joules! Then he thought that **measuring** must cost it. Everybody believed this for fifty years. In 1982 Charles Bennett of IBM showed that one can measure for free. But the demon has to write down what he saw, and one day his notebook is full. To go on he must erase it, and there comes the bill: $kT\ln2$ for each bit, exactly what he won. In 2010 Japanese physicists let a small bead climb a winding staircase of light by looking at it and closing the door behind it each time. They turned information into work, as had been said. The second law had kept its word. It had only kept its accounts in bits all the time.
+!exam Ask: does the **energy** pull here or the **number of ways**? Test: warm it. If the force grows in proportion to $T$, it is entropy.
+>>>
+F: f=\frac{3kT}{Nb^2}\,x :: force of a crumpled chain
+F: \Pi=cRT :: osmotic pressure, c counts all particles
+F: Q\ge kT\ln2 :: heat for each erased bit
+W: Counting salt once. NaCl gives **two** particles, and so twice the pressure.
+W: "Warm rubber gets longer." Under load it gets shorter. Without load it does swell a little, like everything.
+W: "The salt sucks the water." Nobody sucks. There are more ways, and so on average more water goes over than comes back.
+N: [2] A chain of 400 links of 0.5 nm: size at rest in nm? = 10 ~ 0.04
+N: [2] How many times longer can it be when stretched? = 20 ~ 0.08
+N: [2] A band under constant weight is 20 cm longer than unloaded at 300 K. How many cm at 330 K? Give your answer to 3 significant figures. = 18.1818 ~ 0.06
+N: [2] $G=1.0$ MPa at 300 K. How many mol of chain pieces are in a m³? Give your answer to 3 significant figures. = 400.93 ~ 0.6
+N: [2] Osmotic pressure of 100 mol/m³ NaCl at 298 K, in $10^5$ Pa? Give your answer to 3 significant figures. = 4.95514 ~ 0.006
+N: [2] How high could this pressure hold a column of water, in m? Give your answer to 3 significant figures. = 50.5112 ~ 0.06
+N: [2] Sugar water with 5.0·10⁵ Pa at 300 K. How many mol/m³? Give your answer to 3 significant figures. = 200.465 ~ 0.6
+N: [2] Erasing a gigabyte ($8\cdot10^9$ bits) at 300 K: least heat, in $10^{-11}$ J? Give your answer to 3 significant figures. = 2.29678 ~ 0.006
+N: [2] A chip uses 1.0·10⁻¹⁷ J a step. How many times the limit at 300 K is that? Give your answer to 3 significant figures. = 3483.13 ~ 6.0
+C: [1] A rubber band pulls back because | bonds are stretched | *there are more crumpled than straight states | of glue | atoms attract | Force from entropy.
+C: [2] A loaded rubber band is heated. It gets | longer | *shorter | no different | brittle | Stiffness goes with T.
+C: [2] Quickly stretched rubber gets | cooler | *warmer | lighter | no different | The entropy of the chains goes into shaking.
+C: [2] A red blood cell in pure water | shrinks | *takes in water and bursts | stays | dissolves | Seven atmospheres inside.
+C: [2] Oil and water separate mainly because | they repel each other | *water gains freedom when it has less oily surface around it | oil is lighter | of gravity | The hydrophobic effect.
+C: [2] By Landauer it costs heat to | read a bit | *erase a bit | keep a bit | copy it to an empty place | Two states become one.
+C: [2] Maxwell's demon fails in the end because of | friction at the door | *his notebook, which has to be erased | fast molecules | light | The bill is kT ln 2 for each bit.
+X: [2] Spring constant of a chain, with $t=kT$, $N$ links of length $b$? (in t,N,b) = 3*t/(N*b^2)
+X: [2] The least heat for erasing $n$ bits, with $t=kT$? (in n,t) = n*t*ln(2)
+Q: [4] Why does a weight on a rubber band rise when it is heated, but sink on a steel spring?
++ rubber: entropy, crumpled more ways :: entropy|ways|crumpled|disorder
++ force proportional to T :: proportional|T|temperature|stiffer|stronger
++ steel: bonds, energy :: bond|energy|atoms
++ steel gets a little softer and longer with heat :: softer|expand|longer
+A: Rubber consists of long chains that are crumpled up because there are far more crumpled than straight states. The force comes from this entropy and is proportional to the absolute temperature. Heated, the band pulls harder and lifts the weight. In steel the bonds between atoms are stretched, so the force comes from energy. With heat the atoms move a little apart and the bonds get somewhat softer, so the spring becomes longer.
+Q: [3] Why must one not drink sea water when thirsty?
++ sea is saltier than blood, higher osmotic pressure :: salt|osmotic|concentrat|higher
++ water leaves the cells :: out of|leave|cells|draw
++ kidneys need more water to get rid of the salt than was drunk :: kidney|urine|more water|get rid
+A: Sea water contains almost four times as many dissolved particles as blood. If its salt gets into the blood, the osmotic pressure outside the cells rises and water leaves them. The kidneys can make urine only less salty than the sea, so to get rid of the salt they need more water than one has drunk. One is thirstier afterwards than before.

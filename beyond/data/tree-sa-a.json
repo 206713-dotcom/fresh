@@ -1,0 +1,69 @@
+{
+ "course": "sa",
+ "part": "sa-a",
+ "files": [
+  "src/sa1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "From a sample to the world",
+   "lectures": [
+    {
+     "id": "sa-1-1",
+     "code": "1.1",
+     "title": "How sure can you be?",
+     "blurb": "Sampling and the standard error",
+     "mins": 50
+    },
+    {
+     "id": "sa-1-2",
+     "code": "1.2",
+     "title": "Intervals",
+     "blurb": "What 95% really means",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Testing",
+   "lectures": [
+    {
+     "id": "sa-2-1",
+     "code": "2.1",
+     "title": "Could it be chance?",
+     "blurb": "Hypothesis tests and p-values",
+     "mins": 50
+    },
+    {
+     "id": "sa-2-2",
+     "code": "2.2",
+     "title": "The two mistakes",
+     "blurb": "Power, chi-squared and comparing groups",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Models",
+   "lectures": [
+    {
+     "id": "sa-3-1",
+     "code": "3.1",
+     "title": "Lines with doubt",
+     "blurb": "Regression, correlation and Simpson's trap",
+     "mins": 50
+    },
+    {
+     "id": "sa-3-2",
+     "code": "3.2",
+     "title": "Learning from evidence",
+     "blurb": "Bayesian statistics",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

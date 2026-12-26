@@ -1,0 +1,29 @@
+{
+ "course": "linalg",
+ "part": "linalg-c",
+ "files": [
+  "src/linalg3.txt"
+ ],
+ "topics": [
+  {
+   "n": "8",
+   "title": "When a matrix will not diagonalise",
+   "lectures": [
+    {
+     "id": "la-8-1",
+     "code": "8.1",
+     "title": "Chains behind a repeated eigenvalue",
+     "blurb": "Generalised eigenvectors and the Jordan form",
+     "mins": 60
+    },
+    {
+     "id": "la-8-2",
+     "code": "8.2",
+     "title": "Powers, exponentials and resonance",
+     "blurb": "What the Jordan form is for",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

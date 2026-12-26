@@ -1,0 +1,185 @@
+== oc-6-1
+S: Stand in the sun for an hour and the ultraviolet light will weld together two neighbouring thymine bases in some of your skin cells. It is an ordinary organic reaction, two alkenes joining to make a four-membered ring, and your cells spend the rest of the day cutting them out again. Warm the same two molecules in the dark to two hundred degrees and nothing whatever happens. No reagent has changed, no catalyst, no solvent: only the light. A whole class of reactions behaves like this, and in 1965 two chemists showed that what decides it is not energy at all but the shape of a wave.
+<<<
+## Reactions with no intermediate
+!def Pericyclic reaction | Bonds are made and broken together, round a single ring of atoms, in one step. There is no ion, no radical and no intermediate of any kind, so there is nothing to trap and nothing to see.
+Four families cover almost all of them. In a **cycloaddition** two pieces join at both ends, as in the Diels-Alder reaction. In an **electrocyclisation** the two ends of one chain join, or a ring opens. In a **sigmatropic shift** a sigma bond walks along a chain, as in the Cope and Claisen rearrangements. In a **group transfer** a fragment moves from one molecule to another, as when an alkene takes hydrogen from diimide.
+!thm Woodward-Hoffmann | Count the components of the cyclic transition state. A thermal pericyclic reaction is allowed when the number of components with $4q+2$ electrons reacting suprafacially, plus the number with $4r$ electrons reacting antarafacially, is odd. Light reverses the verdict.
+!key In the simple case where every component reacts on one face, the rule reads: $4n+2$ electrons go on heating, $4n$ electrons go on irradiation.
+### Worked example 1: count, and predict
+Butadiene with ethene; and ethene with ethene. Which one goes on warming?
+Step 1. Diels-Alder: four electrons from the diene and two from the dienophile, $4+2=6$ in the ring. That is $4n+2$ with $n=1$.
+Step 2. Suprafacial on both components, so the count of $(4q+2)$-suprafacial components is one. Odd: allowed on heating.
+Step 3. Two ethenes give four electrons, $4n$ with $n=1$, and the count is zero. Even: forbidden on heating, allowed with light. Butadiene and ethene are sluggish but they do react at 200 degrees. Two ethenes, at any temperature you like, do not.
+!warn "Forbidden" means forbidden as a concerted reaction. Molecules can always take a slower, stepwise route through a diradical, and sometimes they do. The rule says which path is barred, not which products are impossible.
+## Which orbitals, and how fast
+Think of the two components as a pair: the filled orbital of one donating into the empty orbital of the other. The smaller the gap between them, the stronger the interaction and the lower the barrier.
+### Worked example 2: the gap, and what closes it
+In Huckel theory the orbitals of a linear polyene lie at $E_j=\alpha+2\beta\cos\frac{j\pi}{N+1}$. How far is butadiene's HOMO from ethene's LUMO?
+Step 1. For $N=4$ the coefficients of $\beta$ are $\pm1.618$ and $\pm0.618$, so the HOMO is $\alpha+0.618\beta$. Ethene's LUMO is $\alpha-\beta$.
+Step 2. The gap is $1.618\,|\beta|$, that is $1.62$ in units of $|\beta|$. The same sums give butadiene a delocalisation energy of $0.472\,|\beta|$ over two separate double bonds.
+Step 3. Hang a carbonyl or a nitrile on the dienophile and its LUMO drops, the gap shrinks and the reaction speeds up. If a particular dienophile goes $10^5$ times faster at 25 degrees, its barrier is lower by $RT\ln10^5=28.5$ kJ per mole. That is less than half a hydrogen bond, for a hundred thousandfold change in rate.
+!fig {"t":"draw","h":235,"e":["disc 120 55 13 red","disc 120 85 13 blue","disc 185 55 13 red","disc 185 85 13 blue","disc 250 55 13 blue","disc 250 85 13 red","disc 315 55 13 blue","disc 315 85 13 red","disc 140 135 13 blue","disc 140 165 13 red","disc 295 135 13 red","disc 295 165 13 blue","line 120 70 315 70 dim","line 140 150 295 150 dim","dash 120 98 140 122 green","dash 315 98 295 122 green","text 217 30 ink |diene HOMO: ends of opposite sign","text 217 196 ink |dienophile LUMO","text 240 218 green |both ends bonding at once: six electrons, allowed on heating"]} | The two new bonds form on the same face of each piece. The ends match because the signs happen to be right, and that is the whole rule.
+### Worked example 3: what the geometry forces
+A cis dienophile reacts with a diene. How many stereoisomers could the product have, and how many do you get?
+Step 1. The ring closes with both new bonds on one face of each component, so the dienophile's own geometry survives: cis stays cis. Four new stereocentres would allow $2^4=16$ stereoisomers.
+Step 2. You get one pair of enantiomers, and from the two faces of approach the endo one is usually the faster, because the carbonyl on the dienophile tucks underneath the diene rather than pointing away from it.
+Step 3. So one step builds a six-membered ring, two bonds and up to four stereocentres, with the relative stereochemistry decided by the geometry of the starting materials rather than by a reagent. No other single reaction in this course does that.
+## Rings that open and close
+!thm End lobes | In a linear polyene with $N$ carbons and $N$ pi electrons, the HOMO is $\psi_j$ with $j=N/2$ and coefficients $c_{jr}=\sqrt{\tfrac2{N+1}}\sin\tfrac{jr\pi}{N+1}$. The two end lobes have the same sign when $j$ is odd and opposite signs when $j$ is even.
+### Proof
+Compare $r=1$ with $r=N$. Since $\tfrac{N\pi}{N+1}=\pi-\tfrac{\pi}{N+1}$, we have $\sin\tfrac{jN\pi}{N+1}=\sin\left(j\pi-\tfrac{j\pi}{N+1}\right)=(-1)^{j+1}\sin\tfrac{j\pi}{N+1}$. Hence $c_{j,N}=(-1)^{j+1}c_{j,1}$: the ends agree in sign when $j$ is odd, and disagree when $j$ is even. $\blacksquare$
+### Worked example 4: which way do the ends turn?
+Hexatriene closes to cyclohexadiene on heating; butadiene closes to cyclobutene on heating. Which rotation in each case?
+Step 1. Hexatriene: $N=6$, $j=3$, odd, so the end lobes agree in sign on the top face. To bring two lobes of the same sign together the ends must turn towards each other: disrotatory.
+Step 2. Butadiene: $N=4$, $j=2$, even, the ends disagree. They must both turn the same way: conrotatory.
+Step 3. That is testable. Take (2E,4Z,6E)-octatriene, heat it, and the two methyl groups come out cis on the new ring; shine light on it instead and they come out trans. One lamp, and the product changes its stereochemistry. Nothing in classical mechanism theory predicts that.
+!fig {"t":"draw","h":235,"e":["disc 100 70 14 red","disc 100 100 14 blue","disc 200 70 14 red","disc 200 100 14 blue","disc 300 70 14 red","disc 300 100 14 blue","disc 400 70 14 blue","disc 400 100 14 red","text 150 38 ink |triene HOMO, 6 electrons","text 150 134 ink |ends alike: disrotatory","text 350 38 ink |diene HOMO, 4 electrons","text 350 134 ink |ends unlike: conrotatory","text 240 175 dim |like phases must meet as the ring closes","text 240 215 ink |light promotes one electron, and both verdicts swap over"]} | Only the two end lobes matter. Their relative sign comes straight out of the sine formula, and it decides the stereochemistry of the product.
+### Worked example 5: what light actually does
+Why does a photon change the verdict, and how much energy is in one?
+Step 1. A 300 nm photon carries $\frac{1239.84}{300}$ eV, that is $399$ kJ per mole.
+Step 2. Absorbing it promotes one electron from the HOMO to the LUMO. The highest occupied orbital is now the old LUMO, which has one more sign change along the chain, so every end-lobe argument comes out the other way round.
+Step 3. This is why two thymine bases in your DNA, stacked one above the other and held in place by the backbone, do a forbidden thermal [2+2] as soon as ultraviolet light arrives. Four hundred kilojoules per mole is more than a carbon-carbon bond is worth, which is why sunburn is chemistry and not warmth.
+## Bonds that walk
+### Worked example 6: a sigma bond changes address
+The Cope rearrangement of a 1,5-diene is a [3,3] shift. How fast is it?
+Step 1. Six atoms in the ring, six electrons, suprafacial throughout: allowed on heating, through a chair-shaped transition state.
+Step 2. Take $E_a=140$ kJ per mole and $A=10^{10.5}$ s$^{-1}$. At 200 degrees, $k=A e^{-E_a/RT}$ with $RT=8.314\times473=3934$ J per mole, so $k\approx1.1\times10^{-5}$ s$^{-1}$ and the half-life is $17.4$ hours.
+Step 3. The low $A$ factor is the giveaway. A molecule has to fold itself into a ring before anything can happen, so the entropy of activation is strongly negative. Every pericyclic reaction pays that price, and it is why they need heat rather than a catalyst.
+### Worked example 7: a bottle that will not sit still
+Cyclopentadiene dimerises by a Diels-Alder reaction, one molecule acting as diene and the other as dienophile. How long can you keep it?
+Step 1. Neat, the concentration is about 12 mol per litre. With a second-order rate constant of $6\times10^{-6}$ litre per mole per second, the half-life is $\frac1{kc_0}=3.86$ hours.
+Step 2. So a bottle left on the bench is half dimer by the afternoon, which is why it is sold as the dimer and kept cold.
+Step 3. To get the monomer back, heat the dimer to about 180 degrees and distil: the retro-Diels-Alder is the same reaction run backwards, allowed in both directions because the orbital count does not care which way you read the arrow. Entropy, not symmetry, decides the direction.
+!note Here is what is still argued about. Some reactions that look cleanly concerted have transition states that fork, so that one saddle point leads to two different products and the ratio is set by how the molecule is moving rather than by the energies of the two paths. Transition state theory, which assumes the molecule forgets its momentum, then gives the wrong answer. Nobody yet has a simple rule for predicting those ratios.
+### Going deeper: five short papers in one year
+In 1964 Robert Burns Woodward was building vitamin B12 with Albert Eschenmoser, and a ring closure came out with the wrong stereochemistry, reliably and in both the thermal and the photochemical version. Woodward took the problem to Roald Hoffmann, then a Junior Fellow at Harvard, who had just finished developing the extended Huckel method with William Lipscomb and could calculate the orbitals. In 1965 they published five short communications in the Journal of the American Chemical Society, and the rules landed on organic chemistry like a dropped anvil: a whole class of reactions, previously described one by one, was suddenly a single counting argument. Kenichi Fukui had published the frontier orbital idea in Japan in 1952, and had been largely ignored outside it for a decade. The 1981 Nobel Prize in Chemistry went to Fukui and Hoffmann. Woodward had died in 1979, and the prize is not given after death; he had already won it in 1965, for synthesis. In 2004 Elias Corey published a claim that he had suggested the essential idea to Woodward in 1964 and had not been credited, which Hoffmann disputed in print. The chemistry is settled and the history is not, which is a more honest state of affairs than most textbooks admit.
+!exam For any pericyclic question: count the electrons in the ring, decide which face each component uses, then say heat or light. Write the count down before you draw anything.
+>>>
+F: E_j=\alpha+2\beta\cos\frac{j\pi}{N+1} :: Huckel levels of a linear polyene
+F: c_{j,N}=(-1)^{j+1}c_{j,1} :: whether the end lobes agree
+F: 4n+2\ \text{thermal},\ 4n\ \text{photochemical} :: the all-suprafacial rule
+F: \Delta\Delta G^\ddagger=RT\ln\frac{k_1}{k_2} :: a rate ratio turned into kJ per mole
+W: Calling a forbidden reaction impossible. It only means not concerted.
+W: Counting sigma electrons that are not in the ring of the transition state.
+W: Forgetting that light reverses the verdict, so the same molecule gives two stereochemistries.
+N: [2] Electrons in the ring of a Diels-Alder transition state? = 6 ~ 0.024
+N: [2] Butadiene HOMO to ethene LUMO gap, in units of $|\beta|$? Give your answer to 3 significant figures. = 1.61803 ~ 0.006
+N: [2] Butadiene's delocalisation energy over two ethenes, in units of $|\beta|$? Give your answer to 3 significant figures. = 0.472136 ~ 0.0006
+N: [2] Barrier difference in kJ per mole for a rate ratio of $10^5$ at 298 K? Give your answer to 3 significant figures. = 28.5385 ~ 0.06
+N: [2] Rate ratio at 298 K from a barrier 20 kJ per mole lower? Give your answer to 3 significant figures. = 3191.86 ~ 6.0
+N: [2] Energy of a 300 nm photon in kJ per mole? Give your answer to 3 significant figures. = 398.753 ~ 0.6
+N: [2] Half-life in hours of a Cope shift at 200 degrees, $E_a=140$ kJ per mole, $A=10^{10.5}$ s$^{-1}$? Give your answer to 3 significant figures. = 17.408 ~ 0.06
+N: [2] Half-life in hours of neat cyclopentadiene, $k=6\times10^{-6}$, $c_0=12$? Give your answer to 3 significant figures. = 3.85802 ~ 0.006
+N: [2] Stereoisomers allowed by four stereocentres? = 16 ~ 0.064
+C: [1] A pericyclic reaction has | one intermediate | *no intermediate | two short-lived intermediates | a radical pair | Everything moves together.
+C: [2] Two ethenes joining to a cyclobutane on heating is | allowed and fast | *forbidden as concerted | allowed only in water | impossible by any route at all | Four electrons, no light.
+C: [2] An electron-poor dienophile reacts faster because | its HOMO rises a long way | *its LUMO falls | it is smaller than the others | it is more polar than usual | A smaller gap means a lower barrier.
+C: [2] Butadiene closing to cyclobutene on heating is | disrotatory | *conrotatory | neither of those | both at once | The end lobes disagree in sign.
+C: [2] A photon changes the verdict because | it heats the sample up | *the HOMO becomes the old LUMO | it breaks the sigma bond first | it makes a radical pair | One more sign change along the chain.
+C: [2] A Cope rearrangement has a small $A$ factor since | the bond being broken is strong | *it must fold into a ring | the barrier is low | it needs a catalyst | Entropy of activation is negative.
+C: [2] A retro-Diels-Alder is allowed because | heat changes the rules in reverse | *the count is unchanged | it is not pericyclic | rings always open | The orbitals do not know the direction.
+X: [2] Rate ratio from a barrier difference $d$ in J per mole at $t$ K, gas constant $r$? (in d,r,t) = exp(d/(r*t))
+X: [2] Coefficient of $\beta$ in the level $j$ of a linear polyene of $n$ carbons? (in j,n) = 2*cos(j*pi/(n+1))
+Q: [4] A student heats (2E,4Z,6E)-octatriene and gets one diastereomer of the dimethylcyclohexadiene; a second sample is irradiated and gives the other. Explain.
++ six pi electrons, so the thermal closure is disrotatory :: six|6|4n+2|disrotatory|thermal
++ the end lobes of the HOMO agree in sign, so the ends turn towards each other :: end lobes|agree|same sign|towards
++ light promotes one electron so the new HOMO has an extra node, and the ends disagree :: light|promote|node|excited|disagree
++ that closure is conrotatory and gives the other relative stereochemistry :: conrotatory|other|trans|opposite
+A: The triene has six pi electrons in the ring of the transition state, so on heating the closure is disrotatory. The end lobes of the highest occupied orbital agree in sign, and the two ends must therefore turn towards each other to bring like phases together, which sets the two methyl groups cis. Light promotes one electron into the next orbital up, which has one extra node, so in the excited molecule the end lobes disagree in sign. The ends must then both turn the same way, the closure is conrotatory, and the methyl groups come out trans. Same molecule, same temperature, opposite stereochemistry.
+Q: [3] Why is "forbidden" the right word for a thermal [2+2], when cyclobutanes certainly do get made by heating alkenes in some cases?
++ forbidden refers to the concerted path only :: concerted|one step|together|only
++ a stepwise diradical or ionic route is still open, with a higher barrier :: diradical|stepwise|radical|ionic|two steps
++ so the evidence is loss of stereochemistry, not failure to react :: stereochemistry|scrambl|lost|mixture|evidence
+A: The rules speak only about the concerted path, in which both bonds form together round a single ring, and for four electrons on two suprafacial components that path is barred by symmetry. Nothing stops the molecules taking a stepwise route instead, through a diradical or, with the right substituents, through a zwitterion, and that route is simply slower because it must pay for an intermediate. The test is not whether a cyclobutane appears but how: a concerted reaction keeps the geometry of its starting alkenes, while the stepwise one lets the intermediate rotate, so the stereochemistry is scrambled and a mixture comes out.
+
+
+== oc-6-2
+S: Two benzene rings will not join to each other. Heat them with copper powder at two hundred degrees, as Fritz Ullmann did in 1901, and you get a little biphenyl and a great deal of tar. Today the same bond is made at room temperature, in water, in an hour, with one palladium atom for every fifty thousand molecules of product. The palladium is not in the equation and it is not in the product: it does three ordinary things in a circle and comes out exactly as it went in. A large share of the molecules the pharmaceutical industry made this week went round that circle at least once.
+<<<
+## Three steps in a ring
+!def Oxidative addition | The metal inserts into a bond, here carbon-halogen. Its oxidation state rises by two and it gains two ligands.
+!def Transmetalation | An organic group moves from a main-group metal or metalloid onto the transition metal, and the halide leaves with the other metal.
+!def Reductive elimination | Two groups already on the metal join to each other and leave together. The oxidation state falls by two, and the catalyst is back where it began.
+!key Nothing in that list is unusual. What is unusual is that the three fit together into a ring, so one metal atom does the job over and over.
+### Worked example 1: count the electrons at the metal
+Follow the electron count for palladium through the first step.
+Step 1. Palladium(0) is $d^{10}$. With two phosphines, each giving two electrons, the count is $10+2\times2=14$: a 14-electron, coordinatively hungry species.
+Step 2. Oxidative addition of an aryl halide gives palladium(II), which is $d^8$, now carrying two phosphines, an aryl group and a halide: $8+2\times2+2+2=16$. Sixteen electrons, square planar.
+Step 3. Transmetalation swaps the halide for the second organic group, and reductive elimination throws the two of them off together, dropping back to $d^{10}$ and 14. The count tells you which step is crowded. Sixteen is comfortable for square-planar palladium; a bulky ligand that makes 14 easier to reach is what lets a sluggish aryl chloride react at all.
+!fig {"t":"draw","h":235,"e":["box 185 30 110 30 dim","box 330 135 120 30 dim","box 30 135 120 30 dim","arrow 300 55 345 125 ink","arrow 325 178 160 178 ink","arrow 130 120 180 62 ink","text 240 50 ink |Pd(0)L2","text 390 155 ink |Pd(II)(Ar)(X)","text 90 155 ink |Pd(II)(Ar)(R)","text 368 95 red |plus ArX","text 240 196 red |plus RM","text 108 95 red |minus Ar-R","text 240 218 dim |the metal is handed back exactly as it started"]} | One turn of a Suzuki coupling. The organic pieces come in on the right and leave joined on the left, and the palladium is unchanged.
+### Worked example 2: how little metal is enough
+A coupling is run with palladium at 20 parts per million of the substrate, and goes to completion in four hours.
+Step 1. Turnover number, the molecules of product per atom of metal, is $\frac1{20\times10^{-6}}=50000$.
+Step 2. Turnover frequency is that divided by four hours: $12500$ turns per hour, roughly four per second per atom.
+Step 3. Scale it up. A thousand tonnes of a biaryl of molar mass 154 needs $\frac{10^9}{154}$ moles of product, so at 20 ppm the palladium required is $13.8$ kilograms. Fourteen kilograms of metal for a thousand tonnes of drug. That arithmetic, and not the elegance, is why the method took over.
+## Getting the metal back out
+### Worked example 3: the specification nobody mentions
+A process uses 2000 ppm of palladium, and the finished drug may contain at most 10 ppm.
+Step 1. The fraction that must be removed is $1-\frac{10}{2000}$, that is $99.5$ per cent.
+Step 2. Scavenger resins with thiol or thiourea groups bind palladium and are filtered off; recrystallisation helps; activated charcoal helps less than people hope.
+Step 3. Each ppm of palladium left in a tonne of product is a gram of metal, so the removal step is often more expensive than the coupling. In one mole of product at 20 ppm loading there is only $2.13$ milligrams of palladium to begin with, which is exactly why low loadings are worth the trouble twice over.
+### Worked example 4: is it a green reaction?
+Work out the atom economy of a Suzuki coupling of phenylboronic acid with bromobenzene, using potassium carbonate as the base.
+Step 1. Masses: boronic acid 121.93, bromobenzene 157.01, carbonate 138.20, biphenyl 154.21.
+Step 2. Atom economy is $\frac{154.21}{121.93+157.01+138.20}=37.0$ per cent.
+Step 3. Thirty-seven per cent, and that is before the solvent. The boron and the bromine both end up as waste, and the solvent usually outweighs everything else by a factor of thirty. Catalysis makes a reaction possible and selective; it does not by itself make it clean.
+!warn Atom economy counts only the balanced equation. A process that scores well and uses fifty litres of dimethylformamide per kilogram is not a green process.
+## The other two cycles worth knowing
+### Worked example 5: the Heck reaction, and why it stops
+Palladium, an aryl halide and an alkene give a substituted alkene, with no second metal anywhere. How?
+Step 1. Oxidative addition as before. Then the alkene coordinates and the aryl group migrates onto it: migratory insertion, which puts the palladium and the aryl group on neighbouring carbons, both delivered from the same face.
+Step 2. Now the metal needs a hydrogen on the next carbon, lying in the same plane, to do a syn beta-hydride elimination. Out comes the alkene, and a base strips HX from the metal to regenerate palladium(0).
+Step 3. Two consequences follow at once. The elimination must be syn, so the bulky groups end up apart and the product is the E alkene nearly always. And if the carbon bearing the metal has no beta hydrogen, because it is quaternary, the cycle jams there. Knowing where a mechanism can jam is more useful than knowing where it goes.
+### Worked example 6: metathesis, where the bonds swap partners
+Two alkenes exchange halves. What is the intermediate, and why must the ethene be removed?
+Step 1. The metal carries a carbene. It adds across an alkene to give a four-membered metallacyclobutane, which then splits the other way, so the metal keeps a new carbene and releases a new alkene.
+Step 2. Every step is an equilibrium, so a ring-closing metathesis of a long diene makes the ring and one molecule of ethene. Boil the ethene off or sparge it out and the equilibrium is pulled across; leave it in and the yield sits still.
+Step 3. Dilution matters too, since the intramolecular closure is first order in substrate and the unwanted dimerisation is second order. Halve the concentration and the ratio of ring to dimer doubles. That is why these reactions are run at a hundredth molar when ordinary chemistry would use one molar.
+!thm Why a ligand changes everything | Bulky, electron-rich phosphines push electron density onto the metal, which speeds oxidative addition into the strong carbon-chlorine bond, and their size crowds the metal, which speeds reductive elimination. A wide bite angle in a bidentate ligand does the same by bending the two organic groups towards each other.
+### Worked example 7: reading a temperature
+A coupling that crawls at 25 degrees runs cleanly at 80. If the barrier is 80 kJ per mole, by how much?
+Step 1. $\frac{k_2}{k_1}=\exp\left[\frac{E_a}{R}\left(\frac1{T_1}-\frac1{T_2}\right)\right]$ with $T_1=298$ K and $T_2=353$ K.
+Step 2. $\frac{80000}{8.314}=9622$, and $\frac1{298.15}-\frac1{353.15}=5.22\times10^{-4}$, so the exponent is 5.03 and the ratio is $152$.
+Step 3. A hundred and fifty times. But heating also speeds up the side reactions and the decomposition of the catalyst into palladium black, which is why the practical answer is usually a better ligand rather than a hotter bath.
+!note Here is what is not settled. For many of these couplings, nobody is sure what the active species really is. Palladium nanoparticles form readily, and there is good evidence in some systems that the particles are only a reservoir, slowly leaking the few soluble atoms that do the work, and in others that the surface itself is the catalyst. Tests that distinguish the two are difficult and often inconclusive, and the mechanism in the textbook is a reasonable summary rather than a settled fact.
+!exam Draw the cycle, label each step with the change in oxidation state, and say what each reagent is for. Marks are given for the base and for the second metal, which students leave out most often.
+### Going deeper: a prize that took forty years
+Richard Heck worked at the University of Delaware and in 1968 published a run of seven papers in one journal, each with his own name alone on it, setting out how palladium joins an organic halide to an alkene. Tsutomu Mizoroki, in Japan, found the same reaction independently and published it in 1971. In 1972 Heck added the phosphine ligand that made it practical, and then the field went quiet for years because the aryl halides that worked best were the expensive ones. Ei-ichi Negishi, who had come to the United States from Japan, found in 1977 that zinc made an excellent partner for the transmetalation step. Akira Suzuki and Norio Miyaura published in 1979 the version using boronic acids, which are stable to air and water and harmless enough to ship by post, and no patent was taken out on it. The 2005 prize went to Yves Chauvin, who had proposed the metallacyclobutane mechanism of metathesis in 1971, with Robert Grubbs and Richard Schrock, who built the catalysts that made it work. The 2010 prize went to Heck, Negishi and Suzuki. Heck had retired to the Philippines by then and had long since stopped doing chemistry.
+>>>
+F: \text{TON}=\frac1{\text{loading}} :: molecules of product per atom of metal
+F: \text{Pd(0)}\ d^{10}\to\text{Pd(II)}\ d^{8} :: oxidative addition, two electrons out
+F: \text{atom economy}=\frac{M_{\text{product}}}{\sum M_{\text{reactants}}} :: what fraction of the mass is wanted
+F: \frac{k_2}{k_1}=\exp\left[\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right)\right] :: what heating buys you
+W: Leaving the base out of a Suzuki mechanism. Without it there is no boronate and no transmetalation.
+W: Drawing an anti beta-hydride elimination. It is syn, and that is what sets the geometry.
+W: Treating a high atom economy as a green process. The solvent is usually the real waste.
+N: [2] Electron count of a two-coordinate palladium(0) phosphine complex? = 14 ~ 0.056
+N: [2] Electron count after oxidative addition of an aryl halide to it? = 16 ~ 0.064
+N: [2] Turnover number at a loading of 20 ppm, at full conversion? = 50000 ~ 200.0
+N: [2] Turnover frequency per hour if that takes four hours? = 12500 ~ 50.0
+N: [2] Kilograms of palladium for 1000 tonnes of a biaryl of molar mass 154 at 20 ppm? Give your answer to 3 significant figures. = 13.802 ~ 0.06
+N: [2] Milligrams of palladium per mole of product at 20 ppm loading? Give your answer to 3 significant figures. = 2.1284 ~ 0.006
+N: [2] Percentage of the palladium that must be removed, from 2000 ppm to 10 ppm? = 99.5 ~ 0.4
+N: [2] Atom economy, per cent, of the Suzuki coupling in worked example 4? Give your answer to 3 significant figures. = 36.9684 ~ 0.06
+N: [2] Rate ratio from 25 to 80 degrees with $E_a=80$ kJ per mole? Give your answer to 3 significant figures. = 152.369 ~ 0.6
+C: [1] In a catalytic cycle the metal ends each turn | one step further oxidised | *as it started | as the halide salt | bound to the product | That is what catalytic means.
+C: [2] Oxidative addition changes the oxidation state of palladium by | nothing at all | *plus two | plus one | minus two | Two new bonds to the metal.
+C: [2] The base in a Suzuki coupling is there to | neutralise the acid produced | *make the boronate | dry the solvent | reduce the palladium | Four-coordinate boron transfers its group.
+C: [2] Beta-hydride elimination needs a hydrogen that is | anti to the metal | *syn and coplanar | on the same carbon | on the phosphine | The metal and the hydrogen leave together.
+C: [2] Ring-closing metathesis is driven forward mainly by | heating the mixture | *losing ethene | adding more catalyst | the choice of halide | A gas leaves the flask.
+C: [2] The intermediate in alkene metathesis is a | carbocation of some kind | *metallacyclobutane | free carbene | radical pair | Four atoms in the ring, one of them the metal.
+C: [2] A bulky electron-rich phosphine helps because | it dissolves the metal better | *both ends speed up | it stops any oxidation | it removes the halide | More electrons in, more crowding out.
+X: [2] Turnover number from a catalyst loading $c$ as a fraction, at full conversion? (in c) = 1/c
+X: [2] Mass of metal for $n$ moles of product at loading $c$ with atomic mass $m$? (in c,m,n) = c*m*n
+Q: [4] Set out the catalytic cycle of a Suzuki coupling of an aryl bromide with an alkylboronic acid, naming each step and saying what the base does.
++ oxidative addition of ArBr to palladium(0), giving palladium(II) :: oxidative addition|Pd(0)|inserts
++ the base makes the boronate, which is what transfers the alkyl group :: base|boronate|hydroxide|four-coordinate
++ transmetalation puts the alkyl group on the metal and takes the bromide off :: transmetalation|transfer|bromide leaves
++ reductive elimination joins the two groups and returns palladium(0) :: reductive elimination|joins|returns|regenerat
+A: The palladium(0) complex first does an oxidative addition into the carbon-bromine bond, which inserts the metal between the aryl group and the bromide and raises it to palladium(II). The base then attacks the boronic acid to give a four-coordinate boronate, and this is the species that transfers its organic group, which is why the reaction does not run without base. In the transmetalation the alkyl group moves from boron to palladium while the bromide leaves with the boron. Finally reductive elimination joins the aryl and alkyl groups to each other, releases the product and returns palladium(0), which starts the cycle again.
+Q: [3] A chemist couples an aryl iodide with 2-methylbut-2-ene under Heck conditions and gets almost nothing. Suggest what has gone wrong.
++ after insertion the palladium may sit on a carbon with no suitable beta hydrogen :: no beta hydrogen|quaternary|none available
++ beta-hydride elimination must be syn and coplanar, so the hydrogen must be reachable :: syn|coplanar|same side|geometry
++ a trisubstituted alkene also inserts slowly because it is crowded :: crowded|hindered|substituted|slow insertion|steric
+A: After the aryl group migrates onto the alkene, the palladium can end up on a carbon that has no beta hydrogen available to it, or none that can reach the right geometry, and the cycle then has no way to release the product. The elimination has to be syn and coplanar, with the metal and the hydrogen on the same side of the carbon-carbon bond, so a hydrogen that exists but cannot line up is no use. On top of that, a trisubstituted alkene is crowded, so the insertion step itself is slow, and the catalyst has time to decompose to palladium black before much product forms.

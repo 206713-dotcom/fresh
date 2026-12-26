@@ -1,0 +1,336 @@
+# Fresh Beyond, Structures and Materials, part two.
+
+== se-4-1
+S: In June 2000 a new footbridge opened in London. On the first day tens of thousands of people crossed it, and it began to swing sideways. The people swayed with it to keep their balance, and so pushed it harder. It was closed two days later. Every structure has notes of its own, like a guitar string. An engineer must know them before the wind, the crowd or the ground plays them.
+<<<
+## One mass, one spring
+!def Natural frequency | A mass $m$ on a structure of the stiffness $k$ (newton per metre) swings with $f=\dfrac1{2\pi}\sqrt{\dfrac km}$.
+!thm From the sag alone | If the structure sags by $\delta$ under its own weight, then $f=\dfrac1{2\pi}\sqrt{\dfrac g\delta}\approx\dfrac{0.5}{\sqrt\delta}$ (δ in metres).
+### Proof
+At rest $k\delta=mg$, so $\frac km=\frac g\delta$. The mass has dropped out. $\blacksquare$
+### Worked example 1: will this footbridge dance?
+A footbridge sags by 12 mm under its own weight. People step about twice a second. Is it safe?
+Step 1. $f=\frac1{2\pi}\sqrt{\frac{9.81}{0.012}}=4.55$ Hz.
+Step 2. Walking gives 1.6 to 2.4 Hz, its double (each step has a second beat) up to 4.8 Hz.
+Step 3. 4.55 Hz is out of reach of the first, but not of the second. For many bridges the rule is: stay above 5 Hz or add dampers. Joggers (2.5 to 3 Hz) need a check as well.
+!def Damping | $\zeta$ is the share of the **critical** damping, at which nothing swings any more. Welded steel: 0.5%. Concrete: 1 to 2%. A building in a strong earthquake: 5%.
+!thm Resonance | If the force has just the natural frequency, the swing grows to $\dfrac1{2\zeta}$ times the sag that the same force would cause at rest. If the force is off by the ratio $r=\frac f{f_0}$: $D=\dfrac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$.
+!fig {"t":"chart","x":[0,2.5],"y":[0,8],"lx":"r = frequency of the force / own frequency","ly":"","c":[{"f":"1/sqrt((1-x^2)^2+(0.14*x)^2)","col":"red","lab":"7% damping","at":1.03,"dx":58,"dy":2},{"f":"1/sqrt((1-x^2)^2+(0.4*x)^2)","col":"gold","lab":"20%","at":1.2,"dx":36,"dy":-14},{"f":"1/sqrt((1-x^2)^2+(1.4*x)^2)","col":"blue","lab":"70%","at":0.3,"dx":-6,"dy":-16}]} | Slow forces (left) only bend. Fast ones (right) hardly move the mass at all. In between, damping is all that saves you.
+### Worked example 2: ten people hop
+Ten people hop in time on a gym floor with $k=2\cdot10^7$ N/m, $\zeta=1.5\%$, at just its natural frequency. The part of their force that swings is 8 kN. How far does it move, and how strong is the shaking at 5 Hz?
+Step 1. At rest: $\frac{8000}{2\cdot10^7}=0.4$ mm.
+Step 2. Resonance: $\frac1{2\cdot0.015}=33$ times: 13 mm.
+Step 3. Acceleration: $(2\pi f)^2x=(31.4)^2\cdot0.0133=13.1$ m/s²: more than $g$. Loose things jump. In 2011 a tower of 39 floors in Seoul was shaken for ten minutes. Tests later showed the likely cause: some twenty people in a fitness room on the 12th floor.
+### Worked example 3: the cure for London
+A **tuned mass damper** is a small mass on its own spring, tuned to the same note. It swings against the bridge and takes the energy into an oil pot. The London bridge got about 90 dampers of both kinds. How many people start the trouble?
+Step 1. Each person pushes sideways with a force in step with the bridge's speed: $F=c_pv$, with $c_p\approx300$ N·s/m. That is a **negative** damping.
+Step 2. The bridge has $c=2\zeta m\omega=2\cdot0.007\cdot160\,000\cdot6.3=14100$ N·s/m (for one swing form, with 160 t moving at 1 Hz).
+Step 3. If all stood where the bridge moves most, 47 people would cancel it. In truth they are spread out, and the test showed about 160. Below nothing happens, above it grows suddenly. This is no resonance of steps, but a crowd that is led by the bridge.
+## The ground moves
+In an earthquake nobody pushes the building. The ground runs away under it, and the building's own mass is the load.
+!thm Base shear | The force at the foot is $V=m\,S_a(T)$. $S_a$, the greatest acceleration of a swing with the period $T$ (5% damping), is read from the **response spectrum**.
+!key Rule of thumb: $T\approx0.1$ s per floor.
+### Worked example 4: which house falls?
+Mexico City stands on an old lake bed. In 1985 the soft mud swung with a period of 2 s. Which buildings were hit hardest?
+Step 1. $T=0.1n$: a house of 2 floors: 0.2 s. One of 12: 1.2 s. One of 20: 2 s. One of 40: 4 s.
+Step 2. A building near 2 s swings in step with the mud.
+Step 3. A cracked building gets softer and its period longer, so those of 7 to 15 floors moved **into** the resonance. They fell most often. Small old houses and the tallest tower stood nearly unharmed next to them. A building and its ground must be looked at together.
+### Worked example 5: a house on rubber
+A hospital with 5 floors ($T=0.5$ s, $S_a=0.9g$) is put on rubber bearings that make $T=2.5$ s, where $S_a=0.15g$ for this ground. What is won, and what is the price?
+Step 1. The force falls to a sixth.
+Step 2. The bearings move by $x=\frac{S_a}{\omega^2}=\frac{1.47}{(2.51)^2}=0.233$ m.
+Step 3. So the house needs a gap of 30 cm all round, and pipes that bend. On soft mud with 2 s it would be a mistake. On rock it is splendid.
+### Worked example 6: bend, don't break
+It would cost too much to build each house so strong that nothing happens in the greatest earthquake in 500 years. How do we save lives?
+Step 1. Let steel **yield** at chosen places, at the ends of the beams. A steel bar can stretch by 20% before it breaks, and eats energy all the time, like a paper clip bent to and fro.
+Step 2. Then a quarter of the force, or even less, is enough for the design.
+Step 3. "Strong columns, weak beams": if a beam gives way, one floor sags. If the columns of one floor give way, the house falls on it. The house is ruined afterwards, but everybody walks out.
+### Going deeper: the ball in the tower
+Between the 87th and the 92nd floor of the tower Taipei 101 hangs a golden ball of steel with a mass of 660 tonnes, on steel ropes. Visitors may look at it. It is a tuned mass damper. The tower swings with a period of about 7 seconds. In a typhoon the ball swings behind it by a quarter of a period, always pulling back, and presses on eight great oil dampers. In August 2015, in the wind of typhoon Soudelor, it moved a whole metre. For the earthquake it is not much help, being too slow. It was built so that people on the upper floors do not get seasick. Often what limits a high tower is not whether it stands, but whether people like to work in it.
+!exam First get $f$ or $T$. Then compare with what shakes: steps 2 Hz, wind some seconds, earthquakes 0.1 to 1 s on rock. Only then calculate forces.
+>>>
+F: f=\frac1{2\pi}\sqrt{\frac km}=\frac1{2\pi}\sqrt{\frac g\delta} :: own frequency, also from the sag
+F: D=\frac1{\sqrt{(1-r^2)^2+(2\zeta r)^2}} :: how much a force is enlarged
+F: V=mS_a(T) :: force at the foot in an earthquake
+W: "Stiffer is always safer in an earthquake." On rock a stiff house gets the greatest force.
+W: Forgetting that $\delta$ is in metres.
+W: "The London bridge failed because people walked in step." They fell into step because it moved.
+N: [2] A floor sags by 5 mm under its own weight. Find its frequency in Hz. Give your answer to 3 significant figures. = 7.04968 ~ 0.006
+N: [2] A mass of 2000 kg stands on a frame with $k=8\cdot10^5$ N/m. Find $f$ in Hz. Give your answer to 3 significant figures. = 3.1831 ~ 0.006
+N: [2] $\zeta=2\%$. How many times is a force enlarged at resonance? = 25 ~ 0.1
+N: [2] $r=2$, hardly any damping. Find $D$. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $r=0.8$, $\zeta=0.1$. Find $D$. Give your answer to 3 significant figures. = 2.53837 ~ 0.006
+N: [2] A building with 3000 t, $S_a=0.3g$. Find the base shear in MN. Give your answer to 3 significant figures. = 8.829 ~ 0.006
+N: [2] About how many floors has a building with $T=1.5$ s? = 15 ~ 0.06
+N: [2] $S_a=2$ m/s² at $T=2$ s. How far does it move, in cm? Give your answer to 3 significant figures. = 20.2642 ~ 0.06
+N: [2] After each full swing 6% of the height is lost. How many swings until it is halved? (not rounded) Give your answer to 3 significant figures. = 11.2023 ~ 0.06
+C: [1] A heavier roof makes the frequency | higher | *lower | the same | zero | $\sqrt{\frac km}$.
+C: [2] You want a machine not to shake the floor. Its support should be | very stiff | *soft, so that the machine runs far above its own frequency | exactly tuned | heavy only | $r\gg1$ gives small $D$.
+C: [2] A tuned mass damper works, because it | adds weight | *swings behind and pulls against the motion | makes it stiffer | stops the wind | A quarter of a period late.
+C: [2] In the 1985 earthquake in Mexico City, the most damage was in houses with | 1 to 2 floors | *7 to 15 floors | 40 floors | all alike | In step with the mud.
+C: [2] Rubber bearings are bad if | the ground is rock | *the ground itself swings slowly | the house is low | it is cold | They move the house into the resonance.
+C: [2] "Strong columns, weak beams" | saves steel | *makes sure that damage happens where it does not bring the house down | looks good | is for the wind only | Choose where it breaks.
+C: [2] Doubling the damping at resonance makes the swing | twice as large | *half as large | a quarter | the same | $\frac1{2\zeta}$.
+X: [2] Frequency of a structure that sags by $d$. (in g,d) = sqrt(g/d)/(2*pi)
+X: [2] $D$ without damping for $r>1$. (in r) = 1/(r^2-1)
+Q: [4] Explain why the bridge in London began to swing only when more than a certain number of people were on it.
++ people push sideways with each step; when it moves they adapt :: sideways|adapt|sway|step
++ their force is in time with the bridge's speed and adds energy :: energy|speed|push
++ the bridge's damping takes energy away :: damp
++ beyond a number the gain is larger than the loss, so it grows :: more than|number|larger|exceed|grow
+A: Everyone who walks pushes a bit sideways. As soon as the bridge moves, people change their steps to keep their balance, and so push in time with its motion. Each person adds some energy, and the damping of the bridge takes some away. With few people the damping wins and all is calm. Above a certain number the people add more than is lost, and the swing grows by itself.
+Q: [3] Why is a tall building not in greater danger than one with 3 floors in an earthquake on rock?
++ tall: long period :: period|slow
++ earthquake on rock: short periods, strong around 0.1 to 0.5 s :: short|fast|quick
++ the ground moves to and fro before the tall one can follow :: follow|before|small force
+A: A tall building swings slowly, with a period of several seconds. An earthquake on rock shakes mostly with short periods, below half a second. The top stays nearly at rest while the ground moves to and fro, and the force is small for its mass. A house of three floors has a period of about 0.3 s, just where the shaking is strongest.
+
+
+== se-4-2
+S: No formula exists for the stress in a car body, a hip joint or a dam. Still engineers know it before the first one is built. The trick is as old as Archimedes: cut it into pieces so small that each one is easy. Each piece is a spring. A car is two million springs. In this lesson you do by hand what the computer does, with two.
+<<<
+## Everything is a spring
+!def Bar element | A bar with the length $L$, area $A$, modulus $E$ between the nodes 1 and 2 is a spring with $k=\dfrac{EA}L$. With the displacements $u_1,u_2$ the forces on its ends are $\begin{pmatrix}f_1\\f_2\end{pmatrix}=k\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\begin{pmatrix}u_1\\u_2\end{pmatrix}$.
+### Proof
+The bar gets longer by $u_2-u_1$ and pulls with $k(u_2-u_1)$. To hold this, the right end needs $f_2=k(u_2-u_1)$ and the left $f_1=-f_2$. $\blacksquare$
+!key Assembly: add the small tables into a large one, each at the rows and columns of its nodes. Then set the fixed displacements to 0, and solve $\mathbf K\mathbf u=\mathbf f$.
+### Worked example 1: two springs by hand
+A steel rod is fixed at node 1. From 1 to 2: $k_a=300$ N/mm. From 2 to 3 it is thinner: $k_b=100$ N/mm. At node 3 pull 600 N. Find all displacements.
+Step 1. Large table: $\begin{pmatrix}300&-300&0\\-300&400&-100\\0&-100&100\end{pmatrix}$. In the middle $300+100$ meet.
+Step 2. $u_1=0$: cross out its row and column. $400u_2-100u_3=0$ and $-100u_2+100u_3=600$.
+Step 3. Add: $300u_2=600$, so $u_2=2$ mm, $u_3=8$ mm. The support: $f_1=-300\cdot2=-600$ N. Right.
+!fig {"t":"draw","h":170,"e":["line 40 40 40 130 ink","line 28 52 40 40 dim","line 28 78 40 66 dim","line 28 104 40 92 dim","line 28 130 40 118 dim","box 40 68 170 34 t","box 210 76 170 18 blue","disc 40 85 5 ink","disc 210 85 5 ink","disc 380 85 5 ink","text 58 56 ink |1","text 210 56 ink |2","text 380 56 ink |3","text 124 126 t |300 N/mm","text 292 126 blue |100 N/mm","arrow 386 85 446 85 red","text 420 72 red |600 N"]} | Two elements, three nodes. The computer does the same with some million rows.
+### Worked example 2: a problem that statics cannot solve
+A rod ($k_a=300$, $k_b=100$ N/mm) is fixed at **both** ends. In the middle node pull with 600 N. Which support carries what?
+Step 1. Only $u_2$ is free: $(300+100)u_2=600$, so $u_2=1.5$ mm.
+Step 2. Left: $300\cdot1.5=450$ N. Right: $100\cdot1.5=150$ N.
+Step 3. "The stiffer path takes more load." With the balance of forces alone you could never find it. For the computer it makes no difference at all.
+### Worked example 3: heat in the same table
+The rod of example 2 (both ends fixed, no pull) gets 40 K warmer. Left part: $L=1$ m. Free it would grow by $\alpha\Delta TL=12\cdot10^{-6}\cdot40\cdot1000=0.48$ mm, and the right part too. How far does the middle move?
+Step 1. Each part pushes on the middle with $k\cdot0.48$: left $+144$ N, right $-48$ N.
+Step 2. $400u_2=96$: $u_2=0.24$ mm to the right.
+Step 3. Force in the left: $300(0.24-0.48)=-72$ N. In the right: $100(-0.24-0.48)=-72$ N. The same in both, as it must be. The minus sign means pressure.
+## Beams, plates, everything
+In a truss the bars stand at an angle. In a plate the pieces are triangles, in a dam they are bricks. What is inside each is guessed: usually a straight line between the nodes, or a parabola.
+!thm Least energy | Of all shapes that the elements allow, the computer finds the one with the least energy $\Pi=\frac12\mathbf u^T\mathbf K\mathbf u-\mathbf f^T\mathbf u$. The true shape has less energy still. So a model of this kind is always **too stiff**: under given forces it bends less than reality.
+### Proof
+Setting all derivatives of $\Pi$ to 0 gives $\mathbf K\mathbf u=\mathbf f$. At the solution $\Pi=-\frac12\mathbf f^T\mathbf u$. The true shape is the best of **all** shapes, the model's the best of fewer. So $-\frac12\mathbf f^T\mathbf u_{\text{true}}\le-\frac12\mathbf f^T\mathbf u$, that is $\mathbf f^T\mathbf u\le\mathbf f^T\mathbf u_{\text{true}}$. $\blacksquare$
+### Worked example 4: is my mesh fine enough?
+A bracket is calculated with three meshes, each with half the size of the last. Deflection: 1.80, 1.95, 1.9875 mm. What is the true value of the model?
+Step 1. Steps: 0.15 and 0.0375: each a quarter of the last. So the error falls with $h^2$.
+Step 2. The rest: $0.0375\left(\frac14+\frac1{16}+\dots\right)=\frac{0.0375}3=0.0125$.
+Step 3. $2$ mm (Richardson's trick). All from below, as the theorem says. The last mesh is 0.6% off.
+### Worked example 5: the stress that never settles
+At a sharp inner corner the same three meshes give 210, 297 and 420 MPa. What is the true value?
+Step 1. Each time it grows by $\sqrt2$. It will go on for ever.
+Step 2. In a sharp corner the stress of an elastic body **is** infinite. There is no true value.
+Step 3. So round the corner in the model as it is in reality, or use the methods for cracks. The deflections are still fine. A beginner believes the red spot. An expert asks whether it stays when the mesh changes.
+### Worked example 6: how long does it take?
+A model has $N=3\cdot10^6$ unknowns. Solving a full table takes $\frac{N^3}3$ operations. Our computer does $10^{12}$ a second. How long? And why does it take only minutes in truth?
+Step 1. $\frac{2.7\cdot10^{19}}3=9\cdot10^{18}$: $9\cdot10^6$ s, $104$ days.
+Step 2. But each node touches only its neighbours. In a row of three million there are about 80 numbers which are not 0. (**Sparse** table.)
+Step 3. Methods that walk downhill to the least energy need some thousand rounds of $80N=2.4\cdot10^8$: some $10^{12}$ operations. Seconds to minutes.
+### Going deeper: the platform that sank
+On 23 August 1991 the concrete base of the oil platform Sleipner A was let down into a Norwegian fjord for a test. There was a deep rumble. Within minutes it was gone, and when it hit the bottom, instruments felt a small earthquake of magnitude 3. The loss was about 700 million dollars. Nobody was hurt. The walls had been calculated with finite elements, but the mesh at one kind of joint was too coarse and badly shaped. The computer gave a shear force that was 47% too low, and the wall got too little steel. A calculation with a better mesh, made afterwards, said that it should fail at a depth of 62 m. It had failed at 65. The second base was worked out while the computers were still under suspicion, by hand methods too. It stands to this day. The lesson is short: always check a computer by a sum on the back of an envelope.
+!exam Write the large table row by row. Test: each row of $\mathbf K$ (before you fix anything) adds up to 0, since moving all nodes together costs nothing.
+>>>
+F: \mathbf K\mathbf u=\mathbf f :: stiffness table times displacements gives forces
+F: k=\frac{EA}L :: stiffness of a bar
+F: \Pi=\frac12\mathbf u^T\mathbf K\mathbf u-\mathbf f^T\mathbf u :: least at the solution
+W: Solving before you fix the supports. The table then has no inverse: the whole thing could fly away.
+W: "The finer mesh always gives a truer stress." Not at a sharp corner.
+W: Believing colours. A picture from a wrong model looks as beautiful as a right one.
+N: [2] Steel rod: $E=210\,000$ N/mm², $A=100$ mm², $L=2000$ mm. Find $k$ in N/mm. = 10500 ~ 42.0
+N: [2] Two springs in a row, 200 and 300 N/mm, one end fixed. Pull 600 N at the other. How far does it move, in mm? = 5 ~ 0.02
+N: [2] The same two springs, fixed at both ends, 600 N at the middle node. How far does it move, in mm? = 1.2 ~ 0.0048
+N: [2] Which force takes the stiffer one, in N? = 360 ~ 1.4
+N: [2] Three springs of 100 N/mm in a row. What stands in the middle of the diagonal of the large table at node 2, in N/mm? = 200 ~ 0.8
+N: [2] Meshes give 4.0, 4.6, 4.75. What do they tend to? = 4.8 ~ 0.019
+N: [2] The number of unknowns is multiplied by 10. By which factor does the time for a full table grow? = 1000 ~ 4.0
+N: [2] Three springs of 100 N/mm in a row, fixed at both ends (nodes 1 and 4). At node 2 pull 300 N. Find $u_2$ in mm. = 2 ~ 0.008
+N: [2] And $u_3$ in mm? = 1 ~ 0.004
+C: [1] The large table is mostly full of | ones | *zeros | negative numbers | stresses | Each node knows only its neighbours.
+C: [2] A model of finite elements under given forces bends | too much | *too little | exactly right | at random | Fewer shapes are allowed.
+C: [2] The load of a structure with several paths goes mostly | through the shortest | *through the stiffest | equally | through the lightest | As in the second example.
+C: [2] A stress that grows with each finer mesh means | a mistake in the program | *a sharp corner, where theory has no finite value | a strong part | too few loads | Round it.
+C: [2] $\mathbf K$ is symmetric, because | bars are straight | *what node 2 feels when 1 moves equals what 1 feels when 2 moves | steel is even | we choose so | Maxwell found it in 1864.
+C: [2] Before fixing the supports, $\mathbf K$ has no inverse, since | it is too large | *the whole body may move freely without any force | it has zeros | springs are weak | Rigid motion costs nothing.
+C: [2] The error falls to a quarter when the mesh is halved. Two more halvings bring it from 1.6% to | 0.4% | 0.8% | *0.1% | 0% | Sixteen times.
+X: [2] Two springs $a$ and $b$ in a row, one end fixed, pull $F$ at the other. How far does it move? (in F,a,b) = F/a+F/b
+X: [2] Both ends fixed, pull $F$ at the middle node. How far does it move? (in F,a,b) = F/(a+b)
+Q: [4] A student shows you a colourful picture of the stresses in a hook. Name four things you would ask before you believe it.
++ do the forces at the supports add up to the load? :: support|balance|add up|equilibrium
++ what happens with a finer mesh? :: finer|mesh
++ are the supports and loads as in reality? :: support|load|real
++ does a rough sum by hand give a similar number; are the units right? :: hand|rough|envelope|unit|estimate
+A: Do the forces at the supports add up to the load? Does the result stay the same with a mesh of half the size, above all at the red spot? Are the hook's supports and loads modelled as they are in reality? Does a rough calculation by hand, say as a bent beam, give a number of the same size, in the same units?
+Q: [3] Why does a rod held at both ends feel stress when it gets warm, although nobody pushes it?
++ it wants to get longer :: longer|expand|grow
++ supports do not let it :: support|fixed|hold
++ so it is pressed together compared with its free length :: press|compress|shorter|force
+A: The warm rod wants to be longer. The supports do not move, so they hold it at its old length. Compared with the length it would like to have, it is pressed together, and that needs a force. If only one end were fixed, it would grow and feel no stress.
+
+== se-5-1
+S: An eggshell is 0.35 mm thick, and you cannot crush the egg in your hand. A sheet of paper cannot carry a pencil; fold it into a fan and it carries a book. A roof over a stadium weighs less than the air below it. Nothing here is stronger stuff. It is only **shape**. With shape one can save ninety-nine parts of the material in a hundred, and sometimes that is what makes it fall down as well.
+<<<
+## Pull, push, never bend
+!key A bar in bending uses only its skin, and lets the middle idle. Under pure pull or push **all** of it works. So: find the shape in which nothing bends.
+### Worked example 1: the hanging bridge
+Main span $L=1280$ m, sag $f=140$ m, load 330 kN per metre for both cables (Golden Gate, about). Pull in the middle and at the tower?
+!thm Cable with an even load | It hangs as a **parabola**. $H=\frac{wL^2}{8f}$, at the tower $T=\sqrt{H^2+\left(\frac{wL}2\right)^2}$.
+Step 1. $H=\frac{330\cdot1280^2}{8\cdot140}=483$ MN.
+Step 2. $V=\frac{330\cdot1280}{2}=211$ MN; $T=527$ MN for both, 263 for each.
+Step 3. Each cable has 27 572 wires of 5 mm: 0.54 m² of steel: 490 MPa. Fine. Flatter would look even lighter, but $H\propto\frac1f$: half the sag, twice the pull.
+### Worked example 2: turn it over
+What shape has an arch in which only pressure acts?
+Step 1. Hooke, 1675: "As hangs the flexible line, so but inverted will stand the rigid arch."
+Step 2. Under its own weight a chain hangs as $y=a\cosh\frac xa$. The Gateway Arch in St Louis is such a line, a little thickened below.
+Step 3. Gaudí hung strings with little bags of shot for years, took a photo, and turned it round: a church. A stone arch does not have to follow the line exactly. It stands as long as the line fits **somewhere inside** the stone. That is why cathedrals are still standing that nobody ever calculated.
+### Worked example 3: soap and stadiums
+!thm Membrane (Laplace, 1806) | Pressure difference $p$, tension $N$ (per metre): $p=\frac{N_1}{R_1}+\frac{N_2}{R_2}$. Ball: $N=\frac{pR}2$. Tube: round $pR$, along $\frac{pR}2$.
+An air-filled dome, $R=100$ m, 300 Pa over the air. Tension in the cloth?
+Step 1. $N=\frac{300\cdot100}2=15$ kN/m. A strip a metre wide carries a car and a half.
+Step 2. 300 Pa: the pressure of 3 cm of water, you hardly notice it going in. Cloth 1 mm thick has 15 MPa: easy.
+Step 3. Tents have no air: they need $p=0$, so $\frac{N_1}{R_1}=-\frac{N_2}{R_2}$: curved up one way, down the other, a saddle. Frei Otto dipped wires in soap to find such shapes, and in 1972 they stood over the Olympic park in Munich.
+### Worked example 4: an egg, and a dome of concrete
+Sphere of concrete with $R=30$ m, $t=8$ cm, own weight 2500 kg/m³. Stress at the top?
+Step 1. $N=\frac{\rho gtR}2$, $\sigma=\frac Nt=\frac{\rho gR}2=\frac{2500\cdot9.81\cdot30}2=0.368$ MPa.
+Step 2. Concrete stands 30. **The thickness has cancelled.** An egg would have $\frac Rt=60$; this dome: 375.
+Step 3. Below about 52° from the top the rings are pulled: there the dome wants to burst, and stone cannot hold that. The Pantheon has cracks there; Brunelleschi laid chains round his dome in Florence. An orange skin pressed flat tears in the same places.
+!fig {"t":"draw","h":230,"e":["arc 240 190 150 0 180 blue","line 90 190 390 190 dim","dash 240 190 358 98 dim","dash 240 190 122 98 dim","arrow 200 40 226 40 blue","arrow 280 40 254 40 blue","arrow 112 146 86 138 red","arrow 368 146 394 138 red","text 240 66 blue |rings pressed","text 52 128 red |pulled","text 430 128 red |pulled","text 262 146 ink |52°","text 240 214 dim |a half ball under its own weight"]} | Above 52° the rings press together, below they are torn apart. That is where old domes have their cracks.
+### Worked example 5: thin things buckle
+A shell under pressure could take $\sigma=0.6\,E\frac tR$ before it buckles. Can it?
+Step 1. Can: steel, 0.1 mm thick, $R=33$ mm: $0.6\cdot2.1\cdot10^{11}\cdot0.003=382$ MPa: more than steel stands at all.
+Step 2. In a test it gives way at 20% to 60% of the reckoned load, each one differently. A dent of one wall thickness is enough: the shell flips over there.
+Step 3. Rockets are designed with a "knock-down factor" of 0.2 to 0.65. Stand on an empty can: it holds. Let a friend touch it on the side with two fingers: flat. Carry the lesson with you: what is perfectly light is also touchy.
+### Worked example 6: fold it
+Paper 0.1 mm thick, folded to a zigzag 10 mm high. How much stiffer?
+Step 1. Flat: $I=\frac{bt^3}{12}$. Folded: about $\frac{b\,t\,h^2}{12}\cdot$ (a little more, for the slanted length).
+Step 2. Ratio $\left(\frac ht\right)^2=10000$.
+Step 3. Corrugated iron, egg boxes, leaves of palms, the wing of a fly. And the solar panel of a satellite which unfolds with one pull was thought out by an astrophysicist who loves paper folding, Koryo Miura.
+### Going deeper: a roof in Nîmes, and one in Hartford
+In the night of 18 January 1978 it snowed in Hartford, Connecticut. At 4:15 in the morning, six hours after five thousand people had gone home from a basketball game, the roof of the arena fell in, 1400 tonnes, within seconds. It had been one of the first roofs designed by computer: a clever space frame, half a million dollars cheaper. The computer had been right about the bars. But it had been told that the top bars were held in the middle by braces, and on the building the braces were fastened a little to one side. So the bars could bend out, at a load nine-tenths smaller than reckoned. During building one had seen that the roof sagged twice as much as calculated. A worker who asked was told that reality often differs from theory. People of the town sent in photos. The next day somebody put the true joints into the program: it said the roof would fall down. Since then students have learned: a computer answers the question that one has asked. Félix Candela, who built shells of concrete as thin as 4 cm in Mexico, thin as an egg, which still stand after sixty years and several earthquakes, reckoned everything by hand on two pages. He said he chose the shapes such that he could.
+!exam First ask: does it bend? If yes: could another shape carry the same with pull or push? If all is thin: check buckling, with a generous knock-down.
+>>>
+F: H=\frac{wL^2}{8f} :: the pull in a hanging cable
+F: p=\frac{N_1}{R_1}+\frac{N_2}{R_2} :: skin under pressure
+F: \sigma=\frac{\rho gR}2 :: top of a dome, whatever its thickness
+F: \sigma\approx0.6\,E\,\frac tR :: when a perfect shell buckles
+W: "Thicker domes have less stress." Under their own weight not: load and section grow together.
+W: Trusting the buckling load of a perfect shell.
+W: "Cables hang as a parabola." With an even load along the road. Under its own weight: cosh.
+N: [2] $w=20$ kN/m, $L=200$ m, $f=20$ m. $H$ in MN? = 5 ~ 0.02
+N: [2] And the greatest pull there, in MN? Give your answer to 3 significant figures. = 5.38516 ~ 0.006
+N: [2] A balloon, $R=5$ m, $p=200$ Pa. Tension in N/m? = 500 ~ 2.0
+N: [2] A pipe, $R=0.5$ m, 2 MPa, wall 10 mm. Stress round it in MPa? = 100 ~ 0.4
+N: [2] And along it? = 50 ~ 0.2
+N: [2] A dome with $R=20$ m, 2400 kg/m³. Stress at the top in MPa? Give your answer to 3 significant figures. = 0.23544 ~ 0.0006
+N: [2] $E=70$ GPa, $\frac tR=\frac1{500}$, knock-down 0.3. Buckling stress in MPa? = 25.2 ~ 0.1
+N: [2] Sheet of 1 mm folded 30 mm high. How many times stiffer, roughly? = 900 ~ 3.6
+N: [2] Half the sag. By what factor does $H$ grow? = 2 ~ 0.008
+C: [1] A bar that is only pulled uses | its skin | *all of its section | its middle | nothing | So one saves material.
+C: [2] A chain turned over gives an arch with only | pull | *pressure | bending | twist | Hooke.
+C: [2] In a boiler (tube) the seam along its length is loaded | half as much as | *twice as much as the seam round it | equally | not at all | pR against pR/2.
+C: [2] A tent without air must be curved | like a ball | *like a saddle | not at all | like a tube | Up one way, down the other.
+C: [2] In a dome the lower rings are | pressed | *pulled | without load | bent | There it cracks.
+C: [2] A thin can fails far below theory since | steel is bad | *tiny dents set off buckling | it is full | theory is false | The knock-down factor.
+C: [2] In Hartford the computer was wrong as | it miscalculated | *it was given joints that were not built so | there was no snow | it was old | It answers what is asked.
+X: [2] Sag needed for load $w$, span $l$ and pull $h$? (in h,l,w) = w*l^2/(8*h)
+X: [2] Wall thickness of a ball with pressure $p$, radius $r$ and allowed stress $s$? (in p,r,s) = p*r/(2*s)
+Q: [4] Why can a dome of concrete be a hundred times thinner than a flat roof of the same span?
++ flat roof bends: only the skins work :: bend|skin|middle
++ dome carries by pressure along the surface, whole thickness :: pressure|compress|whole|membrane
++ stress in the dome independent of thickness and small :: independent|small|cancel
++ limits: buckling, rings pulled, need of support ring :: buckl|ring|support|dent
+A: A flat roof bends. In bending only the upper and lower skins work, the middle idles, and the moment grows with the square of the span. In the dome the load runs as pressure along the surface and every part of the thickness helps. The stress is only about half of density times g times radius, a fraction of what concrete stands. The limit is buckling, and at the foot one needs a ring to hold the thrust.
+Q: [3] An empty can carries you, but folds as soon as someone taps it. Explain.
++ thin shell carries by pure pressure :: pressure|compress|shell
++ dent: wall bends/locally flips, shape lost :: dent|flip|local|shape
++ thin wall nearly no bending stiffness, collapse spreads :: bend|stiff|spread
+A: As long as the wall is perfectly round it is only pressed, and steel can take that easily. A tap makes a dent. There the wall is no longer straight in line with the load, so it has to bend, and for bending so thin a sheet has hardly any stiffness. It gives way at once, the neighbour has to take the load, and the fold runs round the can.
+
+
+== se-5-2
+S: Every house stands on something that is not made by anyone. Sand, clay, peat: a heap of grains with water in between. It can be as hard as rock and in the next moment behave like soup. The tower of Pisa was lucky: it stands since the builders kept running out of money. If they had gone on building it would have fallen down in 1178. What did they not know? One sentence, which was written only in 1925.
+<<<
+## Who carries: grain or water?
+!thm Terzaghi (1925) | Total stress = grain stress + water pressure: $\sigma=\sigma'+u$. Strength and settlement depend only on the **effective** stress $\sigma'$.
+### Worked example 1: ten metres down
+Soil 20 kN/m³, water table 2 m below the ground. $\sigma,u,\sigma'$ at 10 m?
+Step 1. $\sigma=20\cdot10=200$ kPa. $u=9.81\cdot8=78.5$ kPa.
+Step 2. $\sigma'=122$ kPa.
+Step 3. If one pumps the water down by 5 m: $u=29.4$, $\sigma'=171$: the grains carry 40% more, and the ground sinks, though nobody has put anything on it. Mexico City has gone down by more than ten metres so; Jakarta sinks by up to 10 cm a year.
+### Worked example 2: a sandcastle
+!thm Coulomb | Soil slides when $\tau=c+\sigma'\tan\varphi$. $\varphi$: friction angle (sand 30° to 40°), $c$: cohesion (clay).
+Dry sand has $c=0$. How steep can a heap be? And why can one build castles with damp sand?
+Step 1. On a slope $\frac\tau{\sigma'}=\tan\theta$: it slides at $\theta=\varphi$. 34°, no matter how large, on Earth as on the Moon.
+Step 2. Damp: little bridges of water between grains pull them together: $u$ is **negative**, $-5$ kPa: $\sigma'=+5$, $\tau=5\tan34°=3.37$ kPa of extra strength.
+Step 3. A wall of height $\approx\frac{4\cdot3.4}{16}\cdot1.9=1.6$ m can stand. Flood it: the bridges are gone, $u>0$: porridge. The best mixture: one bucket of water to some twenty of sand (or anything from 1 to 10%).
+### Worked example 3: when the ground becomes liquid
+An earthquake shakes loose wet sand. What happens?
+Step 1. The grains want to pack closer. But the water cannot get away in a second: it takes the load. $u$ rises.
+Step 2. If $u=\sigma$ then $\sigma'=0$, $\tau=0$: the grains swim. The ground is a liquid of density 2.
+Step 3. Houses tip over in one piece, empty tanks and coffins come up. Niigata 1964: blocks of flats lay on their backs, and people climbed down the outside walls. Upward flow does the same without any earthquake: at the slope $i=\frac{\gamma'}{\gamma_w}\approx1$ sand boils: quicksand.
+!fig {"t":"draw","h":220,"e":["disc 60 60 15 gold","disc 90 60 15 gold","disc 120 60 15 gold","disc 60 90 15 gold","disc 90 90 15 gold","disc 120 90 15 gold","disc 60 120 15 gold","disc 90 120 15 gold","disc 120 120 15 gold","disc 220 52 13 gold","disc 256 60 13 gold","disc 292 50 13 gold","disc 224 92 13 gold","disc 262 98 13 gold","disc 298 88 13 gold","disc 220 130 13 gold","disc 258 134 13 gold","disc 296 126 13 gold","disc 376 82 15 gold","disc 406 82 15 gold","disc 436 82 15 gold","disc 391 108 15 gold","disc 421 108 15 gold","disc 451 108 15 gold","disc 376 134 15 gold","disc 406 134 15 gold","disc 436 134 15 gold","arrow 142 90 192 90 red","arrow 318 90 350 90 t","text 90 166 ink |loose, touching","text 258 166 red |shaken: they swim","text 410 166 t |packed closer","text 410 190 t |the ground has sunk"]} | Shaken, the grains let go of each other, and for a minute the water carries all.
+## How much may one put on it?
+### Worked example 4: a wall on sand
+A strip 1.5 m wide, 1 m deep, soil 18 kN/m³, $\varphi=30°$, $c=0$. How much holds the ground?
+!thm Bearing capacity (Terzaghi) | $q_u=c\,N_c+\gamma d\,N_q+\frac12\gamma B\,N_\gamma$. For 30°: $N_c=30$, $N_q=18$, $N_\gamma=15$ (about). For soft clay ($\varphi=0$): $N_c=5.14$, $N_q=1$, $N_\gamma=0$.
+Step 1. $18\cdot1\cdot18=324$, $\frac12\cdot18\cdot1.5\cdot15=203$.
+Step 2. $q_u=526$ kPa. With a safety of 3: 176 kPa. A house of three floors presses with some 100.
+Step 3. The **depth** gives most: the soil beside must be pushed up before it gives way. If you dig a trench beside a foundation you take just this away: so a finished block of flats in Shanghai fell over in 2009, in one piece, hardly a pane broken.
+### Worked example 5: how much does it sink, and when?
+Clay, 6 m thick, drained above and below. Load +50 kPa. $m_v=0.4\cdot10^{-3}$ per kPa, $c_v=1.5$ m² a year. Settlement? Time for 90%?
+Step 1. $s=m_v\,\Delta\sigma'\,H=0.4\cdot10^{-3}\cdot50\cdot6=12$ cm.
+Step 2. But first the water must get out, and clay lets it through a million times more slowly than sand. $t_{90}=0.848\,\frac{d^2}{c_v}$ with the way $d=3$ m: $5.09$ years.
+Step 3. Time $\propto d^2$: it is diffusion. So one sticks drains of cardboard into the ground every metre and a half: way 0.8 m instead of 3: 14 times quicker; and heaps up sand beforehand as a load. Kansai airport near Osaka stands on an island in the sea: over 13 m sunk so far, foretold 8. Below the first clay lay a second one.
+### Worked example 6: Pisa
+14 500 tonnes on a round foot of 19.6 m. Pressure? Why does it stand?
+Step 1. $\frac{14\,500\cdot9.81}{\frac\pi4\cdot19.6^2}=471$ kPa.
+Step 2. Soft clay with $c_u=50$ kPa takes $5.14\cdot50\cdot1.2=310$ and even that is generous; the edge has nearly 900. It should have fallen at once.
+Step 3. They began in 1173 and stopped at the third floor, for war. For a hundred years. Meanwhile the water went out of the clay, $\sigma'$ rose, it became firmer. In 1272 they went on, stopped again 1278, finished about 1370. Two wars saved it. In 1990 it leaned by 5.5°, and in the computer model it fell at 5.44°.
+### Worked example 7: hold back a slope
+A wall 5 m high holds back dry sand, $\gamma=18$, $\varphi=30°$. What force pushes on each metre?
+Step 1. $K_a=\frac{1-\sin\varphi}{1+\sin\varphi}=\frac13$. $\sigma_h=K_a\gamma z$: a triangle.
+Step 2. $F=\frac12K_a\gamma h^2=\frac12\cdot\frac13\cdot18\cdot25=75$ kN, at a third of the height.
+Step 3. If the drain is blocked and water stands behind it: water $\frac12\cdot9.81\cdot25=123$, sand (lighter in water) 34: together 157. Twice as much. Most garden walls fall down after rain, and it was not the earth. So: holes in the wall.
+### Going deeper: the man who dug under a tower
+In 1989 a church tower in Pavia fell without warning and killed four people. After that Italy closed Pisa's tower, and called a commission, the seventeenth. Its members were professors of soil, of stone and of art, and they argued for ten years. 900 tonnes of lead were laid on the high side: it helped by a hair, and was ugly. So it was to be replaced by anchors; for these one had to freeze the ground at the foot. In September 1995, in one night, the tower moved as much as otherwise in a year. In haste more lead was brought. After that John Burland of Imperial College in London said what one Italian engineer had already proposed in 1962: not to press on the low side, but to take away a little earth under the **high** one. With thin drills laid at a slant they fetched out soil, some tens of litres a day, 38 cubic metres in all, always one eye on a pendulum in the tower. He slept badly; every evening he got the numbers by fax. By 2001 the top had come back by 44 cm. It leans now as it did in about 1838. One could have put it quite straight. Nobody wanted that. In the following years it moved a little further back by itself, and it is said to be good for two hundred years at least. The most famous foundation in the world is still wrong, and stands.
+!exam Always start with $\sigma$, $u$, $\sigma'$. Then: quickly loaded (water carries, clay weak) or slowly (grains carry)?
+>>>
+F: \sigma'=\sigma-u :: what the grains carry, and all that counts
+F: \tau=c+\sigma'\tan\varphi :: when soil slides
+F: q_u=cN_c+\gamma dN_q+\tfrac12\gamma BN_\gamma :: what the ground bears
+F: t_{90}=0.848\,\frac{d^2}{c_v} :: how long the settling lasts
+W: Using the total stress for sand below the water table.
+W: "It has stood for a year, now it stands." Clay takes decades.
+W: Building retaining walls without drains.
+N: [2] 19 kN/m³, water at the surface, 5 m deep. $\sigma'$ in kPa? Give your answer to 3 significant figures. = 45.95 ~ 0.06
+N: [2] $\sigma'=80$ kPa, $c=0$, $\varphi=35°$. Strength in kPa? Give your answer to 3 significant figures. = 56.0166 ~ 0.06
+N: [2] $K_a$ for $\varphi=36.87°$ ($\sin=0.6$)? = 0.25 ~ 0.001
+N: [2] $K_a=0.3$, $\gamma=20$, $h=4$ m. Force per metre in kN? = 48 ~ 0.19
+N: [2] Soft clay $c_u=40$ kPa, strip at the surface. $q_u$ in kPa? Give your answer to 3 significant figures. = 205.6 ~ 0.6
+N: [2] $m_v=0.3\cdot10^{-3}$ per kPa, +40 kPa, 5 m thick. Settlement in cm? = 6 ~ 0.024
+N: [2] $c_v=2$ m²/year, way 4 m. $t_{90}$ in years? Give your answer to 3 significant figures. = 6.784 ~ 0.006
+N: [2] Drained on one side instead of both: how many times longer does it take? = 4 ~ 0.016
+N: [2] $\gamma_{\text{sat}}=20$. At what hydraulic slope does the sand boil? Give your answer to 3 significant figures. = 1.03874 ~ 0.006
+C: [1] The strength of sand comes from | glue | *friction between grains | the water | its colour | Hence the angle.
+C: [2] If the water pressure rises, sand becomes | stronger | *weaker | heavier | the same | Less effective stress.
+C: [2] Liquefaction needs | dry sand | *loose, wet sand and shaking | rock | clay | The water cannot escape in time.
+C: [2] Clay settles slowly because | it is heavy | *water only gets out slowly | it is warm | it is hard | Diffusion with d².
+C: [2] Deeper foundations carry more since | it is warmer there | *the soil beside weighs down on them | there is no water | concrete likes it | It has to be lifted first.
+C: [2] Pisa's tower was saved by | its marble | *pauses in building, in which the clay became firmer | its lean | luck with earthquakes | Water needs time.
+C: [2] Most retaining walls fail through | frost | *water behind them | thin paint | wind | So drains.
+X: [2] Force on a wall with $k=K_a$, unit weight $g$, height $h$? (in g,h,k) = k*g*h^2/2
+X: [2] $K_a$ with $s=\sin\varphi$? (in s) = (1-s)/(1+s)
+Q: [4] A city pumps up drinking water from the ground, and houses crack. Explain with the effective stress.
++ total stress unchanged :: total|same|unchanged
++ water pressure falls :: water pressure|falls|u |less
++ grain stress rises, soil compressed, sinks :: effective|grain|rises|compress|sink
++ unevenly, so cracks; clay slowly, not reversible :: uneven|crack|clay|slow
+A: The weight of the soil, the total stress, stays the same. When the water table sinks the water pressure falls, and so the grains have to carry more: the effective stress rises. The soil is pressed together and the ground sinks. As the layers of clay are not equally thick everywhere it sinks unevenly, and that tears the houses. In clay this goes on for decades, and even if the water comes back most of it stays.
+Q: [3] Why can one walk on wet sand at the edge of the sea with dry feet, and why does the sand look dry around the foot?
++ dense sand must loosen to shear :: loosen|expand|dilat|spread
++ pores larger, sucks in water :: pore|suck|water|drawn
++ suction raises effective stress, firm :: suction|firm|strong|effective
+A: The sand is packed tightly by the waves. If it is to give way under the foot the grains have to climb over each other, so the packing becomes looser. The pores get larger and suck in the water from the surface: it looks dry for a moment. The suction presses the grains together, the effective stress rises, and the sand is hard. If one stands still the water flows in, and one sinks a little.

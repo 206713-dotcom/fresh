@@ -1,0 +1,346 @@
+# Fresh Beyond, Electromagnetism, part two.
+
+== em-3-1
+S: Rub a balloon and hold it to a wall. It sticks. The wall has no charge. Hold a magnet to a paper clip, and the clip is a magnet too, until you take it away. Matter answers a field. It never stays indifferent. How it answers decides if a phone's touch screen feels your finger, if a motor is strong, and why glass bends light.
+<<<
+## Matter gets stretched
+In an insulator no charge can run away. But in each atom the electrons are pulled a tiny bit to one side and the nucleus to the other. Each atom becomes a small dipole.
+!def Polarisation | $\mathbf P$ is the dipole moment per volume. In most materials $\mathbf P=\varepsilon_0\chi\,\mathbf E$. The number $\varepsilon_r=1+\chi$ is the **relative permittivity**.
+### Worked example 1: how far do the electrons move?
+In a field of $10^6$ V/m, how far does the electron cloud of a glass ($\chi=4$, $10^{30}$ electrons per m³ take part) shift?
+Step 1. $P=\varepsilon_0\chi E=8.85\cdot10^{-12}\cdot4\cdot10^6=3.54\cdot10^{-5}$ C/m².
+Step 2. $P=Nqx$ with $N$ electrons per volume: $x=\frac{3.54\cdot10^{-5}}{10^{30}\cdot1.6\cdot10^{-19}}=2.21\times10^{-16}$ m.
+Step 3. That is far less than the size of a nucleus. And still it is this shift that makes a condenser work and a lens bend light.
+!thm The field inside becomes weaker | Fill the space between charged plates (the charges stay) with a material: $E$ falls to $\dfrac{E_0}{\varepsilon_r}$, and the capacitance grows to $\varepsilon_rC_0$.
+### Proof
+The shift leaves bound charge on the surfaces: $\sigma_b=P$, with opposite sign next to each plate. By Gauss $E=\frac{\sigma-\sigma_b}{\varepsilon_0}=E_0-\chi E$. So $E(1+\chi)=E_0$. Voltage $Ed$ falls by the same factor, so $C=\frac QU$ grows by it. $\blacksquare$
+!fig {"t":"draw","h":220,"e":["box 60 30 16 150 red","box 404 30 16 150 blue","text 40 110 red |+","text 440 110 blue |-","box 130 40 220 130 gold","text 146 70 blue |-","text 146 110 blue |-","text 146 150 blue |-","text 334 70 red |+","text 334 110 red |+","text 334 150 red |+","arrow 84 60 124 60 ink","arrow 84 110 124 110 ink","arrow 84 160 124 160 ink","arrow 180 85 210 85 ink","arrow 180 135 210 135 ink","arrow 358 60 398 60 ink","arrow 358 110 398 110 ink","arrow 358 160 398 160 ink","text 250 206 t |bound charges stop some of the field lines"]} | The slab does not conduct. It only leans over a little, and that is enough to weaken the field.
+### Worked example 2: pull the slab in, or push it out?
+A capacitor with 100 pF is charged to 200 V and taken off the battery. Then a plastic slab with $\varepsilon_r=3$ is put in. Find the new voltage and the energy. Is the slab pulled in?
+Step 1. $Q$ stays $2\cdot10^{-8}$ C. $C=300$ pF, $U=66.7$ V.
+Step 2. Energy before: $\frac12CU^2=2.0\cdot10^{-6}$ J. After: $\frac{Q^2}{2C}=0.67\cdot10^{-6}$ J.
+Step 3. The energy has fallen, so the field did work: the slab is **pulled in**. That is also why the balloon pulls at the wall and a comb at paper.
+### Worked example 3: your finger on glass
+A touch screen has a small capacitor of 1 pF at each crossing. A finger near it changes it by 10%. The chip charges it to 3 V. How many electrons does it have to notice?
+Step 1. $\Delta Q=0.1\cdot10^{-12}\cdot3=3\cdot10^{-13}$ C.
+Step 2. Divide by $q$: $1.87\times10^{6}$ electrons.
+Step 3. Two million, a hundred times a second, at some hundred crossings. Easy for a chip, and you feel nothing.
+## Matter gets magnetic
+Electrons go round and spin: small current loops with a magnetic moment. A field can turn them.
+!def Magnetisation | $\mathbf M$ is the magnetic moment per volume. For weak materials $B=\mu_rB_0$ with $\mu_r=1+\chi_m$. **Diamagnets** ($\chi_m\approx-10^{-5}$, water, copper, you) are pushed out weakly, **paramagnets** ($\chi_m\approx+10^{-4}$ and less, aluminium, oxygen) are pulled in weakly. **Ferromagnets** (iron, nickel, cobalt) are a world of their own.
+### Worked example 4: how strong can iron be?
+Each iron atom has a moment of 2.2 Bohr magnetons ($\mu_B=9.27\cdot10^{-24}$ A m²), and there are $8.5\cdot10^{28}$ atoms per m³. What is the largest field that iron itself can add?
+Step 1. All in one direction: $M=2.2\cdot9.27\cdot10^{-24}\cdot8.5\cdot10^{28}=1.73\cdot10^6$ A/m.
+Step 2. $B=\mu_0M=2.18$ T.
+Step 3. That is the ceiling (**saturation**), and the reason why motors stay near 2 T. For the 3 T of a hospital scanner one needs superconducting coils.
+!def Domains and memory | In iron neighbours line up in **domains**. A field moves the walls between them. When the field goes back to 0, some order stays: a permanent magnet. The curve is a loop (**hysteresis**), and its area is the energy lost in each round as heat.
+### Worked example 5: an iron core with a gap
+A ring of iron ($\mu_r=5000$, length 0.5 m) has a gap of 1 mm. The coil has 1000 turns with 1 A. Find $B$ in the gap, and without the gap.
+Step 1. Ampère for $H=\frac B{\mu_0\mu_r}$: $\frac B{\mu_0}\left(\frac{0.5}{5000}+0.001\right)=NI=1000$.
+Step 2. The bracket is $0.0001+0.001=0.0011$. $B=\frac{4\pi\cdot10^{-7}\cdot1000}{0.0011}=1.14$ T.
+Step 3. Without the gap the same formula gives over 12 T: impossible, the iron is saturated long before. One millimetre of air counts as much as 5 m of iron.
+## Borders and mirrors
+!thm At a border | The part of $\mathbf E$ along the border is the same on both sides. The perpendicular part of $\mathbf B$ is the same on both sides.
+### Worked example 6: the charge in the mirror
+A charge $Q=1$ nC hangs 5 cm above a large metal plate. With which force is it pulled?
+Step 1. On the metal the field must be perpendicular to the surface. The field of $Q$ and a second charge $-Q$ at the same distance **behind** the plate does exactly that.
+Step 2. So above the plate the field is the same as if the mirror charge were there.
+Step 3. $F=\frac{Q^2}{4\pi\varepsilon_0(2h)^2}=\frac{8.99\cdot10^9\cdot10^{-18}}{0.01}=8.99\times10^{-7}$ N. It is small. But for an electron near a metal it is this pull that holds it back when it wants to leave.
+### Going deeper: a frog in the air
+Water is weakly diamagnetic, and a frog is mostly water. In 1997 Andre Geim and his team in Nijmegen put a living frog into a field of 16 T, and it floated. Each atom in it had become a very weak magnet against the field. The force on a piece of matter is $\frac{\chi}{\mu_0}B\frac{dB}{dz}$ per volume. For water it carries the weight when $B\frac{dB}{dz}\approx1400\text{ T}^2/$m. The frog was fine and went back to its friends. For this Geim got an Ig Nobel prize, which is given for research that first makes you laugh and then think. In 2010 he got the real one, for graphene. He is the first person to have both.
+!exam Ask first: is the capacitor still joined to the battery ($U$ stays) or not ($Q$ stays)? The energy goes up in one case and down in the other.
+>>>
+F: C=\varepsilon_r\varepsilon_0\frac Ad :: plates with a filling
+F: E=\frac{E_0}{\varepsilon_r} :: field in the filling when the charge stays
+F: B=\frac{\mu_0NI}{l/\mu_r+d} :: ring of length l with a gap d
+F: F=\frac{Q^2}{4\pi\varepsilon_0(2h)^2} :: charge above a metal plate
+W: Thinking that an insulator does nothing in a field. It cannot conduct, but it polarises.
+W: Using $\mu_r=5000$ for iron at any strength. Above about 2 T iron gives nothing more.
+W: Taking $h$ instead of $2h$ for the distance to the mirror charge.
+N: [2] Plates of 1 m² at 0.1 mm distance, filled with plastic $\varepsilon_r=2.5$. Find $C$ in nF. Give your answer to 3 significant figures. = 221.35 ~ 0.6
+N: [2] $E_0=900$ V/m. A slab with $\varepsilon_r=6$ is put in, the charge stays. Find $E$ in the slab in V/m. = 150 ~ 0.6
+N: [2] A capacitor with 50 pF is joined to 10 V all the time. A filling with $\varepsilon_r=4$ is put in. How much charge flows in, in nC? = 1.5 ~ 0.006
+N: [2] How much larger is the energy stored then, as a factor? = 4 ~ 0.016
+N: [2] $\varepsilon_r=81$ for water. By which factor is the force between two ions in water weaker than in empty space? = 81 ~ 0.32
+N: [2] A core of 0.4 m ($\mu_r=4000$) has a gap of 0.9 mm and carries 500 turns with 2 A. Find $B$ in T. Give your answer to 3 significant figures. = 1.25664 ~ 0.006
+N: [2] $M=1.4\cdot10^6$ A/m in cobalt. Which $\mu_0M$ is this, in T? Give your answer to 3 significant figures. = 1.75929 ~ 0.006
+N: [2] A charge of 2 nC hangs 3 cm above a metal plate. Find the pull in μN. Give your answer to 3 significant figures. = 9.98667 ~ 0.006
+N: [2] For a frog $B\frac{dB}{dz}=1400$ T²/m is needed. The field is 16 T there. What gradient, in T/m? = 87.5 ~ 0.35
+C: [1] A comb pulls paper that has no charge, because | paper conducts | *the paper is polarised, and its near side is closer | gravity helps | the comb is magnetic | Pull at the near side beats push at the far side.
+C: [2] The battery stays joined and you put a slab in. Then | $Q$ stays | *$U$ stays and $Q$ grows | both stay | $U$ falls | The battery holds the voltage.
+C: [2] Salt dissolves in water because | water is light | *water weakens the pull between the ions about 80 times | salt melts | water is magnetic | $\varepsilon_r\approx80$.
+C: [2] Copper in a strong field | sticks to the magnet | *is pushed out very weakly | becomes a permanent magnet | melts | It is a diamagnet.
+C: [2] The core of a transformer should have a hysteresis loop that is | wide | *narrow | square | open | Its area is lost as heat in each cycle.
+C: [2] An iron ring has a small air gap. The field is limited mainly by | the iron | *the gap | the wire | the temperature | 1 mm of air counts like metres of iron.
+C: [2] The mirror charge | is really behind the plate | *is a trick that gives the right field in front | has the same sign | lies on the surface | The real charges sit on the surface.
+X: [2] $Q$ stays and a filling $r$ is put in. By which factor does the energy change? (in r) = 1/r
+X: [2] Half of the gap (thickness $\frac d2$) is filled with a slab of permittivity $r$. By which factor does $C$ grow? (in r) = 2*r/(r+1)
+Q: [4] Explain why a charged balloon sticks to a wall that has no charge.
++ the balloon's field shifts charges in the atoms of the wall :: shift|polaris|dipole
++ opposite charge comes closer to the balloon :: opposite|closer|near
++ the pull on the near charge is stronger than the push on the far one :: stronger|near|closer|weaker
++ so there is a net pull, and friction holds it :: net|pull|attract|friction
+A: The field of the balloon shifts the charges in each atom of the wall a little: the opposite charge comes closer to the balloon, the equal one goes further away. The field is stronger nearby, so the pull on the near charge is larger than the push on the far one. What is left is a pull towards the wall, which presses the balloon to it, and friction stops it from sliding down.
+Q: [3] Why does a permanent magnet lose its force when it is heated or hit hard?
++ its order comes from domains :: domain|order|lined up
++ heat or blows shake the moments :: shake|heat|jiggle|disorder
++ they point in all directions and cancel :: cancel|all directions|random
+A: The force comes from many atomic magnets that point in the same direction in large domains. Heat makes them shake, and above a certain temperature (770 °C for iron) the order is gone. A blow can let the walls of the domains jump. Then the domains point in all directions and their fields cancel.
+
+
+== em-3-2
+S: A charge at rest has a field. A charge that moves evenly has a field that moves with it. Now stop it suddenly. Close by, the field knows. Far away it does not know yet and still points to where the charge would have been. Between the two there is a kink, and the kink runs outwards at the speed of light. That kink is light. Every photo you ever took was made by shaken electrons.
+<<<
+## Where light comes from
+!def Radiation field | Of a charge with the acceleration $a$, at the distance $r$ and the angle $\theta$ to $\mathbf a$: $E_{\text{rad}}=\dfrac{q\,a\sin\theta}{4\pi\varepsilon_0c^2r}$. It is perpendicular to the line of sight.
+!key The resting field falls like $\frac1{r^2}$, the radiation field only like $\frac1r$. So far away only the radiation is left. The power through a sphere is $E^2\cdot r^2$, the same at each distance: the energy has left for ever.
+!thm Larmor | A charge with acceleration $a$ (slow against light) radiates the power $P=\dfrac{q^2a^2}{6\pi\varepsilon_0c^3}$.
+### Proof
+Flow of energy: $S=\varepsilon_0cE^2=\frac{q^2a^2\sin^2\theta}{16\pi^2\varepsilon_0c^3r^2}$. Over the sphere: $\int\sin^2\theta\,dA=r^2\cdot2\pi\int_0^\pi\sin^3\theta\,d\theta=\frac{8\pi}3r^2$. The product is $\frac{q^2a^2}{6\pi\varepsilon_0c^3}$. $\blacksquare$
+!fig {"t":"draw","h":240,"e":["disc 150 120 5 red","dash 60 120 420 120 dim","ring 150 120 62 gold","line 150 120 206 94 blue","line 150 120 206 146 blue","line 150 120 150 58 blue","line 150 120 150 182 blue","line 206 94 236 60 red","line 206 146 236 180 red","line 236 60 278 18 blue","line 236 180 278 222 blue","line 150 58 176 34 red","line 150 182 176 206 red","line 176 34 176 14 blue","line 176 206 176 226 blue","disc 176 120 3 dim","text 60 56 gold |news so far","text 360 100 t |outside: still points to","text 360 148 t |where it would have been","text 240 92 red |kink"]} | The charge stopped a moment ago. Inside the circle the field knows it, outside not yet. In between the lines must run sideways.
+### Worked example 1: the end of the atom
+In the simple picture an electron circles a proton at $r=5.3\cdot10^{-11}$ m. Find its acceleration, its power, and roughly how long the atom would live.
+Step 1. $a=\frac{q^2}{4\pi\varepsilon_0mr^2}=9.05\times10^{22}$ m/s².
+Step 2. $P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}=4.67\times10^{-8}$ W.
+Step 3. Its energy, 13.6 eV $=2.2\cdot10^{-18}$ J, would be gone in about $5\cdot10^{-11}$ s (exactly followed on its spiral: $1.6\cdot10^{-11}$ s). All atoms would fall together before you could blink. They do not. This was one of the cracks through which quantum mechanics came in.
+## Antennas
+!def Short dipole antenna | A wire of length $l\ll\lambda$ with the current $I_0\cos\omega t$ radiates on average $P=\dfrac{\pi}{3}\,Z_0\left(\dfrac l\lambda\right)^2I_0^2$ (even current), with $Z_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}=377\ \Omega$. Nothing goes out along the wire, most goes out sideways.
+### Worked example 2: why your charger is not a radio
+A 1 m cable carries 1 A at 50 Hz. How much does it radiate? And at 100 MHz with $l=0.3$ m?
+Step 1. 50 Hz: $\lambda=6\cdot10^6$ m. $P=\frac\pi3\cdot377\cdot\left(1.67\cdot10^{-7}\right)^2=1.10\times10^{-11}$ W. Nothing.
+Step 2. 100 MHz: $\lambda=3$ m, $\frac l\lambda=0.1$: $P=\frac\pi3\cdot377\cdot0.01=3.95$ W.
+Step 3. High frequency is what lets go of the wire. A good antenna has a length of about $\frac\lambda2$: 15 cm for 1 GHz. It fits in a phone.
+### Worked example 3: how strong is the signal at your phone?
+A mast radiates 20 W, bundled 10 times towards you. You are 1 km away. Find the intensity and the electric field.
+Step 1. $S=\frac{10\cdot20}{4\pi\cdot10^6}=1.59\times10^{-5}$ W/m².
+Step 2. $S=\frac{E_0^2}{2Z_0}$, so $E_0=\sqrt{2\cdot377\cdot S}=0.110$ V/m.
+Step 3. Sunlight brings 1000 W/m², sixty million times more. But a phone needs only about $10^{-13}$ W. It listens very well.
+## Scattering
+A light wave shakes the electrons in a molecule. They shine again, in all directions. For slow shaking (below their own frequency) the displacement does not depend on $\omega$, so $a\propto\omega^2$ and $P\propto a^2$:
+!thm Rayleigh | Small particles scatter light with a power $\propto\omega^4\propto\dfrac1{\lambda^4}$.
+### Worked example 4: blue sky, red evening
+How much more strongly is blue light (450 nm) scattered than red (650 nm)? Then why is the evening sun red?
+Step 1. $\left(\frac{650}{450}\right)^4=4.35$.
+Step 2. Look away from the Sun: you see only scattered light, so mostly blue. (Violet is scattered even more, but the Sun sends less of it and our eyes see it badly.)
+Step 3. In the evening light comes through about 40 times more air. The blue has been scattered away, over the heads of other people. What is left is red. Your sunset is made from someone else's blue sky.
+### Worked example 5: polarised sky
+Look at the sky at 90° from the Sun through sunglasses that polarise. Why does it get dark when you turn your head?
+Step 1. Sunlight comes along $x$. It shakes electrons only in the $y$ and $z$ directions.
+Step 2. You look along $y$. The shaking along $y$ sends nothing to you ($\sin\theta=0$). You see only the shaking along $z$.
+Step 3. So the light is polarised along $z$, and a filter can stop it. Bees see this pattern and find their way with it, even if the Sun is behind a cloud.
+### Worked example 6: from braking to X-rays
+Electrons are shot with 60 kV at tungsten. What is the shortest wavelength?
+Step 1. In the best case one electron gives all of its energy to one photon: $qU=\frac{hc}\lambda$.
+Step 2. $\lambda=\frac{6.63\cdot10^{-34}\cdot3\cdot10^8}{1.6\cdot10^{-19}\cdot6\cdot10^4}=20.7$ pm.
+Step 3. Less than the size of an atom, so it can show bones and crystals. Only about 1% of the energy becomes X-rays. The rest heats the metal, which is why the target in the tube spins.
+### Going deeper: a ring that shines
+Near the speed of light Larmor's power gets a factor $\gamma^4$ in a ring, and the light is thrown forward like the beam of a car lamp. For the people who built rings for electrons this was a curse. In the large ring at CERN each electron lost 3% of its energy in every round. Then others noticed that this is the best lamp in the world. Today about 50 rings are run only for their light. It is thousands of millions of times brighter than an X-ray tube. With it people have read scrolls that Vesuvius burned in the year 79, without unrolling them, and seen how the machine works that builds proteins in your cells. The waste of one science became the light of another.
+!exam To find where a dipole does not radiate, look along its axis. If you see the charge moving to and fro sideways, you get light. If it only comes towards you, you get none.
+>>>
+F: E_{\text{rad}}=\frac{q\,a\sin\theta}{4\pi\varepsilon_0c^2r} :: radiation field
+F: P=\frac{q^2a^2}{6\pi\varepsilon_0c^3} :: Larmor
+F: P\propto\frac1{\lambda^4} :: Rayleigh scattering
+F: \lambda_{\min}=\frac{hc}{qU} :: X-ray tube
+W: "A moving charge radiates." Only an **accelerated** one does.
+W: Letting the radiation field fall like $\frac1{r^2}$. The field falls like $\frac1r$, the intensity like $\frac1{r^2}$.
+W: Explaining the blue sky with the reflection of the sea.
+N: [2] An electron has $a=10^{18}$ m/s². Find its power in units of $10^{-18}$ W. Give your answer to 3 significant figures. = 5.70676 ~ 0.006
+N: [1] The acceleration is made three times larger. By which factor does the power grow? = 9 ~ 0.036
+N: [2] At 2 km a radio wave has the field 0.6 V/m. What field has it at 6 km, in V/m? = 0.2 ~ 0.0008
+N: [2] How long is half a wavelength at 2.4 GHz, in cm? Give your answer to 3 significant figures. = 6.24583 ~ 0.006
+N: [2] How many times more strongly is 400 nm scattered than 700 nm? Give your answer to 3 significant figures. = 9.37891 ~ 0.006
+N: [2] $\frac l\lambda=0.05$ and $I_0=2$ A. Find the power of the short antenna in W. Give your answer to 3 significant figures. = 3.94793 ~ 0.006
+N: [2] Find the shortest wavelength of a 100 kV tube in pm. Give your answer to 3 significant figures. = 12.4 ~ 0.06
+N: [2] A lamp sends 100 W equally in all directions. Find $E_0$ at 3 m in V/m. Give your answer to 3 significant figures. = 25.8202 ~ 0.06
+N: [2] A dipole gives the intensity 8 (in some unit) at 90° to its axis. How much at 30°, same distance? = 2 ~ 0.008
+C: [1] A charge that moves on a straight line with constant speed radiates | strongly | weakly | *not at all | only backwards | $a=0$.
+C: [2] Along its own axis a dipole antenna sends | most | half | *nothing | only red light | $\sin0=0$.
+C: [2] An electron on a circle with constant speed | does not radiate | *radiates, because its direction changes | radiates only at the start | gains energy | It is accelerated towards the centre.
+C: [2] Clouds are white because | water is white | *drops are larger than the wavelength and scatter all colours alike | they are cold | they reflect snow | Rayleigh's rule holds only for small particles.
+C: [2] The frequency of an antenna is doubled, length and current stay (still short). The power becomes | 2 | *4 | 8 | 16 times as large | $\left(\frac l\lambda\right)^2$.
+C: [2] Which colour would the sky of a planet have with ten times more air, low above the horizon? | deeper blue | *whitish to reddish | black | green | Blue is scattered away again on the long way.
+C: [2] The heaviest particles are best for a ring with little loss, because at the same energy | they are slower | *$\gamma$ is smaller, and the loss goes like $\gamma^4$ | they have no charge | they turn less | That is why the ring at CERN now uses protons.
+X: [2] $\lambda$ is replaced by $k\lambda$. By which factor does Rayleigh scattering change? (in k) = 1/k^4
+X: [2] A charge $q$ swings with $x=A\cos wt$. What is the average of $a^2$? (in A,w) = A^2*w^4/2
+Q: [4] Explain to a friend why the sky is blue and the Sun looks red in the evening.
++ light shakes electrons in the air and they send it on in all directions :: shake|scatter
++ blue much more than red, $\frac1{\lambda^4}$ :: blue|\lambda^4|shorter
++ from the side we see scattered light: blue :: side|scattered|sky
++ in the evening the way through the air is long and blue is lost :: long|evening|way|path
+A: Sunlight shakes the electrons in the molecules of the air, and these send light out in all directions. It works about four times better for blue than for red. When we look at the sky away from the Sun we see only this scattered light, so it is blue. In the evening sunlight has a very long way through the air. Nearly all of the blue has been scattered out of the beam, and the red arrives.
+Q: [3] Why was the picture of electrons circling like planets impossible for the physics of 1900?
++ circling means acceleration :: accelerat
++ accelerated charges radiate and lose energy :: radiat|energy
++ the electron would fall in after about $10^{-11}$ s :: fall|spiral|collapse
+A: An electron on a circle is always accelerated towards the nucleus. By Larmor's formula an accelerated charge radiates, so it would lose energy, come closer and fall into the nucleus after about $10^{-11}$ s. But atoms are stable, so either the picture or the physics had to go. In the end both changed.
+
+== em-4-1
+S: Wrap your phone in kitchen foil and ring it up. Silence. The foil is a hundredth of a millimetre thick. A glass wall ten metres thick would let the call through. Why does a metal stop a wave at once, why does glass send back just four per cent of the light, why did sailors hear Australia at night and not by day, and how does one lead a wave round a corner? All four are Maxwell's equations, with matter in them.
+<<<
+## Metal: the wave that dies
+In a conductor the field drives a current $j=\sigma E$, and that heats the metal. The wave pays.
+!thm Skin depth | In a good conductor a wave falls to $\frac1e$ within $\;\delta=\sqrt{\frac{2}{\mu_0\sigma\omega}}=\sqrt{\frac{\rho}{\pi f\mu_0}}$.
+### Proof
+Maxwell without the displacement current: $\frac{\partial^2E}{\partial x^2}=\mu_0\sigma\frac{\partial E}{\partial t}$, the **heat equation**. With $E=e^{i\omega t-\kappa x}$: $\kappa^2=i\omega\mu_0\sigma$, $\kappa=\frac{1+i}{\sqrt2}\sqrt{\omega\mu_0\sigma}=\frac{1+i}\delta$. $\blacksquare$
+### Worked example 1: the foil and the cable
+Aluminium, $\rho=2.8\cdot10^{-8}$ Ω m. $\delta$ at 1 GHz? Copper ($1.7\cdot10^{-8}$) at 50 Hz?
+Step 1. Foil: $\sqrt{\frac{2.8\cdot10^{-8}}{\pi\cdot10^9\cdot4\pi\cdot10^{-7}}}=2.66$ µm. The foil of 11 µm is four depths: the field falls to $e^{-4.1}$, and most of it was thrown back at the surface already.
+Step 2. Copper at 50 Hz: $9.28$ mm. So in a thick cable the inside carries hardly anything. Overhead lines have steel inside, for strength, and aluminium outside, for the current.
+Step 3. At 1 GHz only the outermost 2 µm conduct. That is why one plates contacts with a breath of silver: the current never gets deeper.
+### Worked example 2: the submarine
+Sea water: $\rho=0.2$ Ω m. How deep does one hear?
+Step 1. FM radio, 100 MHz: $2.25$ cm. Nothing.
+Step 2. 20 kHz: $1.59$ m. With a good receiver some ten metres down.
+Step 3. At 76 Hz: $25.8$ m. The American navy really did this from 1989 to 2004, with wires of 90 km through the forest, for the wave is 4000 km long. A few letters a minute, enough for one sentence: "Come up and ring."
+## Glass: a part comes back
+!thm Straight on | At a border from $n_1$ to $n_2$ the field comes back with $r=\frac{n_1-n_2}{n_1+n_2}$, the power with $R=r^2$. (From the four equations: $E$ and $B$ along the surface must fit together.)
+### Worked example 3: a shop window, and a camera lens
+Glass 1.5. How much gets through a pane? Through a lens with 15 glasses?
+Step 1. $R=\left(\frac{0.5}{2.5}\right)^2=0.04$ at each surface. Pane, two: $0.96^2=0.922$.
+Step 2. 15 glasses, 30 surfaces: $0.96^{30}=0.294$. The rest wanders about inside and makes fog.
+Step 3. Cure: a layer with $n=\sqrt{1.5}=1.22$, a quarter wave thick. The two reflections are equally strong and half a wave apart: they cancel. With several layers 0.2% is left: $0.998^{30}=0.942$. The purple shimmer on lenses is what is left over at the ends of the spectrum.
+## Plasma: a mirror in the sky
+!thm Plasma frequency | Free electrons ($n$ per m³) can follow a wave only below $\omega_p=\sqrt{\frac{ne^2}{\varepsilon_0m}}$, that is $f_p\approx9\sqrt n$ Hz. Below: mirror. Above: window.
+### Worked example 4: Australia at night
+At 300 km height the Sun has knocked electrons from the air: $n=10^{12}$. Which waves come back?
+Step 1. $f_p=9\sqrt{10^{12}}=9$ MHz. Short wave (3 to 9 MHz) comes back, even straight up; at a slant up to about 30 MHz.
+Step 2. FM and television, 100 MHz: straight through, into space. So one sees them only to the horizon. Satellites use this.
+Step 3. By day a lower layer (80 km) swallows medium wave, since there the electrons keep bumping into air. At night it is gone, and one hears cities a thousand kilometres away. For metals $n\approx10^{29}$: $f_p=2.85\cdot10^{15}$ Hz, ultraviolet. This is why metals shine, and why they get transparent for hard ultraviolet.
+## Pipes: leading a wave
+### Worked example 5: through a tunnel
+A pipe of metal, width $a$. The field must be zero at the walls. Which waves get through?
+Step 1. Across, half a wave at least must fit: $k_x=\frac\pi a$. What is left for going forward: $k=\sqrt{\frac{\omega^2}{c^2}-\frac{\pi^2}{a^2}}$.
+Step 2. So only above $f_c=\frac{c}{2a}$. A road tunnel 10 m wide: $\frac{3\cdot10^8}{20}=15$ MHz. FM gets in, medium wave (1 MHz) does not: the old car radio went silent.
+Step 3. The door of the microwave oven: holes of 1.5 mm. $f_c$ about 100 GHz, the oven has 2.45. In the hole the wave dies like $e^{-\pi z/a}$: over 1 mm of thickness $e^{-2.1}$ in the field, and the holes are tiny besides. Light, at 500 000 GHz, does not even notice.
+!fig {"t":"chart","x":[0,3.2],"y":[0,3.2],"lx":"k","ly":"frequency","h":250,"xt":[],"yt":[[1,"cut-off"]],"c":[{"f":"sqrt(1+x*x)","col":"red","from":0,"to":2.9},{"f":"x","col":"dim","from":0,"to":3,"dash":1}],"pts":[{"x":0,"y":1,"col":"gold"},{"x":1.5,"y":1.803,"col":"red","lab":"in the pipe","dx":-92,"dy":-6},{"x":2,"y":2,"col":"dim","lab":"in free space","dx":12,"dy":14}]} | Below the cut-off nothing travels. Far above it the wave hardly notices the walls.
+### Worked example 6: the cable that does not reflect
+A coaxial cable: inner radius $a$, outer $b$, plastic with $\varepsilon_r=2.25$ between. It has $L'$ and $C'$ per metre. Speed? And what must be at its end?
+Step 1. $v=\frac1{\sqrt{L'C'}}=\frac c{\sqrt{\varepsilon_r}}=2.0\cdot10^8$ m/s.
+Step 2. Impedance $Z=\sqrt{\frac{L'}{C'}}=\frac{60}{\sqrt{\varepsilon_r}}\ln\frac ba$ ohms. For $b=3.5a$: $50.1$ Ω: the usual 50.
+Step 3. At the end with resistance $R$ comes back $r=\frac{R-Z}{R+Z}$. $R=Z$: nothing. Open: all. So on old networks one screwed a little cap of 50 Ω on the last socket. And it is the same formula as for glass: glass is a line with another impedance.
+### Going deeper: the man in the attic
+Oliver Heaviside left school at sixteen. He was half deaf from scarlet fever, poor, and the nephew of Wheatstone, who got him a post at a telegraph office. At twenty-four he gave up that post, the only one that he ever had, and went back to his parents' house. He had found Maxwell's book, and did not understand it. "I was determined to master the book", he wrote. It took him years. Then he put it aside and did it in his own way: of Maxwell's twenty equations he made **four**. The ones we learn today are Heaviside's. He invented words: impedance, inductance, conductance. He said how a cable across the ocean should be built so as not to blur the words: with **more** inductance, that is coils every mile. The chief engineer of the post office thought this nonsense and saw to it that the paper was not printed. In America Bell's company did it, a man named Pupin got the patent and a fortune, and Heaviside, offered some money, refused it unless he was given the full credit. In 1902 he wrote in an encyclopaedia that there might be a conducting layer up in the air that leads waves round the Earth. It was found in 1924. He died the next year, in Torquay, alone, in a house in which granite blocks served as furniture.
+!exam First ask: is the matter a **conductor** (skin depth), a **glass** ($n$) or a **plasma** ($f_p$)? Then compare the frequency with the one that matters there.
+>>>
+F: \delta=\sqrt{\frac{\rho}{\pi f\mu_0}} :: how deep a wave gets into metal
+F: R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2 :: share of power thrown back, straight on
+F: f_p\approx9\sqrt{n}\ \text{Hz} :: below it free electrons are a mirror
+F: f_c=\frac c{2a} :: lowest frequency in a pipe of width a
+W: "The better the conductor, the deeper the wave gets." The other way round: strong currents throw it back sooner.
+W: "The foil swallows the call." It mostly **reflects** it. Little gets warm.
+W: Mixing up $r$ and $R$. 20% of the field is 4% of the power.
+N: [2] A field falls through 3 skin depths. What is left, in %? Give your answer to 3 significant figures. = 4.97871 ~ 0.006
+N: [2] Copper has 9.3 mm at 50 Hz. How many mm at 5000 Hz? = 0.93 ~ 0.0037
+N: [2] Diamond: $n=2.42$. How many % does one surface reflect? Give your answer to 3 significant figures. = 17.2395 ~ 0.06
+N: [2] Water 1.33 to glass 1.5: how many % come back? Give your answer to 3 significant figures. = 0.360849 ~ 0.0006
+N: [2] $n=4\cdot10^{11}$ electrons per m³. Plasma frequency in MHz? Give your answer to 3 significant figures. = 5.6921 ~ 0.006
+N: [2] A pipe 2.3 cm wide. Cut-off in GHz? Give your answer to 3 significant figures. = 6.51739 ~ 0.006
+N: [2] How many nm thick is a quarter-wave layer ($n=1.38$) for 550 nm? Give your answer to 3 significant figures. = 99.6377 ~ 0.06
+N: [2] A cable of 50 Ω ends in 150 Ω. What part of the voltage comes back? = 0.5 ~ 0.002
+N: [2] A pulse in a cable ($2.0\cdot10^8$ m/s) comes back from a break after 3.0 µs. How far away is the break, in m? = 300 ~ 1.2
+C: [1] If the frequency is multiplied by 4 the skin depth | doubles | *halves | stays | is a quarter | It goes with one over the root.
+C: [2] FM radio does not come back from the ionosphere since it | is too weak | *lies above the plasma frequency | is absorbed | is too slow | The electrons cannot follow.
+C: [2] The coating of a lens works because | it absorbs light | *two reflections cancel | it is harder | it bends the light | Half a wave apart, equally strong.
+C: [2] In a pipe narrower than half a wavelength the wave | gets faster | *dies away | turns | gets shorter | Below the cut-off.
+C: [2] A cable that ends in its own impedance | reflects everything | *reflects nothing | gets hot | stops conducting | To the wave it looks endless.
+C: [2] Thick cables for high frequency are made of many thin insulated wires because | they bend better | *the current runs only near the surfaces | copper is dear | they are lighter | More skin.
+C: [2] Metals become transparent for hard ultraviolet because | they melt | *the frequency lies above the plasma frequency | light is small | they are thin | The electrons are too slow for it.
+X: [2] From a light wave coming straight from air into glass $n$: which share gets through one surface? (in n) = 4*n/(n+1)^2
+X: [2] The field in a metal with skin depth $d$ at the depth $x$, as a share of that at the surface? (in x,d) = exp(-x/d)
+Q: [4] In a lift the telephone goes dead, in a glass room it does not. Explain.
++ lift metal, currents in the wall :: metal|current|electrons|conduct
++ reflect wave, die within skin depth of micrometres :: reflect|skin|depth|micro
++ glass: no free electrons, wave passes :: no free|insulator|passes|through
++ gaps smaller than wavelength do not help :: gap|slit|small|wavelength
+A: The walls of the lift are metal. The field of the wave drives currents in it that throw the wave back; what gets in dies within a few micrometres. The gaps at the door are mostly much smaller than half a wavelength, so little comes through. Glass has no free electrons: the field only shifts its charges a little, a few per cent are reflected, the rest goes through.
+Q: [3] Why does one hear far-off stations on medium wave at night but not by day?
++ ionosphere reflects :: ionosphere|layer|reflect|mirror
++ by day a lower layer absorbs :: absorb|swallow|lower|day
++ at night this layer vanishes (no sunlight) :: vanish|gone|night|recombin|disappear
+A: High up free electrons reflect medium waves, and so they get round the curve of the Earth. By day the sunlight also makes free electrons lower down, at about 80 km. There the air is denser, the electrons keep bumping into molecules, and the energy of the wave turns into heat before it gets to the mirror. After sunset this lower layer vanishes in a short time, the upper one stays, and the way is open.
+
+
+== em-4-2
+S: Nearly half of all the electricity in the world ends up in motors. Most of these have no contact at all with the part that turns: no brushes, no wires, no magnets in it, only a cage of aluminium. Nikola Tesla saw it, he said, while walking in a park in Budapest and reciting Goethe. After this lesson you will see it too. And why your kettle needs a wire from the street that is 400 000 volts high somewhere.
+<<<
+## Changing voltage
+!thm Transformer | Two coils on one iron core have the same flux in each turn: $\frac{U_2}{U_1}=\frac{N_2}{N_1}$. Without losses $U_1I_1=U_2I_2$.
+### Worked example 1: why so many volts?
+100 MW over a line of 10 Ω. How much is lost at 20 kV, at 400 kV?
+Step 1. 20 kV: $I=5000$ A. $I^2R=5000^2\cdot10=250$ MW. More than there is. It does not work at all.
+Step 2. 400 kV: $I=250$ A. $0.625$ MW, less than 1%.
+Step 3. 20 times the voltage, 400 times less loss. This is why alternating current won in the 1890s: it can be transformed with two coils and nothing that moves.
+### Worked example 2: how large must the iron be?
+A transformer for 230 V, 50 Hz. Iron takes 1.5 T at the peak. The core has 10 cm². How many turns?
+Step 1. $U=N\frac{d\Phi}{dt}$: $U_{\text{peak}}=N\cdot2\pi f\cdot BA$.
+Step 2. $N=\frac{230\sqrt2}{2\pi\cdot50\cdot1.5\cdot10^{-3}}=690$.
+Step 3. $f$ is in the denominator. At 100 000 Hz one needs a few turns on a piece of ferrite the size of a sugar cube. That is why the charger of your phone weighs 40 g and that of the 1980s weighed a pound.
+## Currents that nobody ordered
+!def Eddy currents | A changing field drives rings of current in every piece of metal. They heat it, and by Lenz's rule they brake what made them.
+### Worked example 3: a magnet in a copper pipe
+A magnet of 20 g falls in a copper pipe at a steady 10 cm/s. What power, and where does it go? How fast in a pipe with walls twice as thick?
+Step 1. $P=mgv=0.02\cdot9.81\cdot0.10=0.0196$ W, all into heat in the copper.
+Step 2. Voltage goes with $v$, current with $v$ over resistance: so the force is proportional to $\frac vR$.
+Step 3. Twice the wall, half the resistance: about half the speed. Trains brake like this without wear. And no brake of this kind can hold: at $v=0$ the force is 0.
+### Worked example 4: sheets against heat
+In a transformer core of solid iron eddy currents would boil it. One cuts it into sheets of thickness $d$, varnished. What does it bring?
+Step 1. In a sheet: voltage around a ring $\propto d$, path resistance for a given width $\propto\frac1d$, so power in it $\propto\frac{U^2}R\propto d^3$. Per volume: $d^2$.
+Step 2. Exactly: $P/V=\frac{\pi^2B^2d^2f^2}{6\rho}$. $B=1.5$ T, $f=50$ Hz, $\rho=5\cdot10^{-7}$: with 0.35 mm $2.27$ kW/m³.
+Step 3. With 10 cm: $185$ MW/m³ by the same formula (in truth less, since the skin effect keeps the field out). A coat of varnish saves the power station.
+## The field that goes round
+### Worked example 5: three coils, one turning field
+Three coils at 120° to each other carry currents that are 120° apart in time. What do they add up to?
+Step 1. Along $x$: $\cos\omega t+\cos\left(\omega t-120°\right)\cos120°+\cos\left(\omega t+120°\right)\cos120°=\cos\omega t+\frac12\cos\omega t=\frac32\cos\omega t$.
+Step 2. Along $y$: $\sin120°\left[\cos(\omega t-120°)-\cos(\omega t+120°)\right]=\frac{\sqrt3}2\cdot\sqrt3\sin\omega t=\frac32\sin\omega t$.
+Step 3. A field of **constant** size $\frac32B_0$ that turns, with 50 rounds a second. And the three currents add up to zero at every moment, so one needs no wire back. That is why pylons carry their wires in threes.
+!fig {"t":"draw","h":220,"e":["ring 110 105 78 dim","line 110 105 188 105 red","line 110 105 71 37.4 blue","line 110 105 71 172.6 t","text 206 105 red |1","text 60 26 blue |2","text 60 186 t |3","arrow 110 105 158 62 gold","text 150 46 gold |B","box 290 60 130 90 ink","ring 355 105 38 dim","line 355 67 355 143 gold","line 322 86 388 124 gold","line 322 124 388 86 gold","text 355 168 ink |cage of bars","text 355 40 gold |dragged along"]} | Left: three coils make a field that turns. Right: the cage in the middle has no connection to anything, and runs after the field.
+### Worked example 6: the motor without contacts
+Put a cage of aluminium bars into the turning field. Why does it turn, and how fast?
+Step 1. At rest the field sweeps over the bars: voltage, current, force. By Lenz the force drags the cage **along with** the field, for that makes the change smaller.
+Step 2. Could it run as fast as the field? Then nothing would change, no current, no force. So it always lags: the **slip**. With 2-pole coils the field makes 3000 turns a minute, the motor under load perhaps 2910: $s=\frac{90}{3000}=3\%$.
+Step 3. The current in the cage has the frequency $sf=1.5$ Hz, and the share $s$ of the power heats the cage. With 4 poles the field makes 1500 turns, with 6 poles 1000. An electric car changes $f$ itself.
+### Worked example 7: a star in a bottle
+A plasma at 150 million °C, held by magnets. $n=10^{20}$ per m³. How strong must the field be?
+Step 1. Pressure: $2nkT=2\cdot10^{20}\cdot1.38\cdot10^{-23}\cdot1.5\cdot10^8=4.14\cdot10^5$ Pa: four atmospheres.
+Step 2. A field presses with $\frac{B^2}{2\mu_0}$. At 5.3 T: $112\cdot10^5$ Pa. So 4% would seem to be enough; this ratio is called $\beta$.
+Step 3. Protons go round in circles of $r=\frac{mv}{eB}$, about 3 mm. Along the lines they run freely: so one bends the lines into a ring (*tokamak*). There the field is weaker outside, and they drift out. A current in the plasma twists the lines and brings them back. Holding it for a long time is what people have been working on since the 1950s.
+### Going deeper: the sunset in Budapest
+In February 1882 Nikola Tesla, twenty-five years old, walked with a friend through the city park of Budapest and recited from Goethe's Faust the lines about the setting sun. In the middle of a verse he stopped. He took a stick and drew in the sand: coils in a ring, currents one after the other, a field that turns. "Watch me reverse it!" His professor in Graz had proved to the class that a motor without brushes was impossible, like a perpetual motion machine. He built it in 1883 in Strasbourg, in his free time, and nobody wanted it. In America he worked for Edison, who believed in direct current, fell out with him, and for a time dug ditches for two dollars a day. In 1888 George Westinghouse bought the patents, for cash, shares and a royalty on each horsepower. When the firm was near ruin and asked him to give up the royalty, Tesla, so his biographer tells it, tore up the contract. In 1896 the power from Niagara Falls reached Buffalo, in his system. The world has run on it ever since. He himself died in 1943 in room 3327 of a hotel in New York, in debt, with his pigeons for company. The unit of the magnetic field has his name.
+!exam Transformer: ratio of turns. Eddy currents: which way must they flow to work **against** the change? Induction motor: slip first, then everything else.
+>>>
+F: \frac{U_2}{U_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2} :: ideal transformer
+F: P_{\text{loss}}=\left(\frac PU\right)^2R :: loss in a line falls with the square of the voltage
+F: s=\frac{n_{\text{field}}-n}{n_{\text{field}}} :: slip of an induction motor
+F: p=\frac{B^2}{2\mu_0} :: pressure of a magnetic field
+W: "A transformer makes energy." More volts, fewer amperes.
+W: "It works with direct current too." Without change there is no voltage; the coil just gets hot.
+W: "The motor's cage turns as fast as the field." Then it would have no force.
+N: [2] 230 V on 1000 turns, 52 turns on the other side. How many volts? Give your answer to 3 significant figures. = 11.96 ~ 0.06
+N: [2] It gives 2.0 A there. How many A flow on the first side? = 0.104 ~ 0.00042
+N: [2] 50 MW at 100 kV through 5 Ω. Loss in MW? = 1.25 ~ 0.005
+N: [2] The same with 400 kV, in MW? Give your answer to 3 significant figures. = 0.078125 ~ 6e-05
+N: [2] Sheets of 0.5 mm instead of 0.25 mm: how many times the eddy loss? = 4 ~ 0.016
+N: [2] A 4-pole motor at 50 Hz makes 1440 turns a minute. Slip in %? = 4 ~ 0.016
+N: [2] What frequency has the current in its cage, in Hz? = 2 ~ 0.008
+N: [2] Magnetic pressure of 1 T, in atmospheres ($10^5$ Pa)? Give your answer to 3 significant figures. = 3.97887 ~ 0.006
+N: [2] A magnet of 50 g sinks through a pipe at a steady 0.12 m/s. How many mW of heat? Give your answer to 3 significant figures. = 58.86 ~ 0.06
+C: [1] One sends power with a high voltage because | it is faster | *the current and so the loss is smaller | it is safer | wires like it | Loss goes with the current squared.
+C: [2] The core of a transformer is made of sheets | to save iron | *to cut up eddy currents | for beauty | against rust | Varnish between them.
+C: [2] An induction motor always lags since | it has friction | *without lag no voltage would arise in the cage | it is heavy | the net is weak | No change, no current, no force.
+C: [2] An eddy-current brake cannot | brake quickly | *hold a train at rest | work without contact | get warm | Its force vanishes with the speed.
+C: [2] Three-phase current needs only three wires because the three currents | are small | *add up to zero at each moment | are equal | flow in a ring | Each is the way back of the others.
+C: [2] Small chargers are light today because they | use plastic | *work at a high frequency | have less power | use direct current | Fewer turns and less iron.
+C: [2] In a tokamak the magnetic field | heats the plasma | *keeps the charged particles on circles around the lines | cools it | makes neutrons | So they do not touch the wall.
+X: [2] Power $P$ at the voltage $U$ through a line of resistance $R$. Which share of the power is lost? (in P,U,R) = P*R/U^2
+X: [2] A field turns with $n$, a motor has the slip $s$. How fast does it turn? (in n,s) = n*(1-s)
+Q: [4] Explain how an induction motor turns although its rotor has no connection to the net.
++ turning field from coils with shifted currents :: turning field|rotating|three|shifted
++ field moves over the bars, induces voltage and current :: induc|voltage|current
++ force on the current in the field, along with the field (Lenz) :: force|Lenz|drag|along
++ must be slower, slip :: slower|slip|lag
+A: Three coils with currents one after the other make a magnetic field that goes round. It sweeps over the bars of the cage and induces voltages in them, and since the bars are joined at the ends, large currents flow. On these the field exerts a force. By Lenz's rule it acts so as to make the change smaller, that is, it drags the cage along. It always turns a little slower than the field, for at the same speed nothing would be induced any more.
+Q: [3] Why does a strong magnet fall slowly through a copper pipe although copper is not magnetic?
++ changing flux in the wall :: chang|flux
++ eddy currents, their field opposes :: eddy|current|oppos|Lenz
++ steady speed when force = weight, energy to heat :: weight|heat|steady|balance
+A: While the magnet falls the magnetic flux through each ring of the pipe changes. That drives ring-shaped currents in the copper. Their magnetic field pushes from below and pulls from above, against the motion. The force grows with the speed, so soon it is as large as the weight, and the magnet sinks steadily. Its potential energy becomes heat in the copper. In a slit pipe the rings are cut, and it falls much faster.

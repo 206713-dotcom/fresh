@@ -245,9 +245,11 @@
     {
      "id": "Fig. 2.1",
      "kind": "art",
+     "keep": ["mouthpiece", "room air", "drawn in", "air out", "limewater", "A: inspired air", "B: expired air"],
+     "crop": [10, 10, 390, 378],
      "key": "t11-limewater",
      "letters": {},
-     "caption": "Fig. 2.1 shows the apparatus and the composition of inspired and expired air."
+     "caption": "Fig. 2.1 shows the apparatus."
     },
     {
      "id": "Table 2.1",
@@ -450,6 +452,8 @@
     {
      "id": "Fig. 4.1",
      "kind": "art",
+     "keep": ["Breathing in (inspiration)", "Breathing out (expiration)"],
+     "crop": [0, 0, 720, 250],
      "key": "t11-ventilation",
      "letters": {},
      "caption": "Fig. 4.1 shows the thorax during breathing in and breathing out."

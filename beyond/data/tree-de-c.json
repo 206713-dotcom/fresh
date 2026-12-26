@@ -1,0 +1,29 @@
+{
+ "course": "de",
+ "part": "de-c",
+ "files": [
+  "src/de3.txt"
+ ],
+ "topics": [
+  {
+   "n": "5",
+   "title": "Working in the transform",
+   "lectures": [
+    {
+     "id": "de-5-1",
+     "code": "5.1",
+     "title": "The Laplace transform",
+     "blurb": "Turn an equation about rates into a fraction, do algebra, and come back.",
+     "mins": 60
+    },
+    {
+     "id": "de-5-2",
+     "code": "5.2",
+     "title": "Impulses, delays and transfer functions",
+     "blurb": "Kicks, switches, dead time, and the one fraction that describes a whole machine.",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

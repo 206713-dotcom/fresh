@@ -1,0 +1,335 @@
+# Fresh Beyond, Finance, part two.
+
+== fi-4-1
+S: A firm made a profit of a million last year. In March it cannot pay the wages. Another one has lost money for nine years, and people pay 100 thousand million for it. A third one's books are perfect, too perfect, and in the next year it is gone. Three pages tell the story of each company. You can learn to read them in an hour.
+<<<
+## Three pages
+!def Balance sheet | A photo on one day: what it has (**assets**) = what it owes (**debts**) + what belongs to the owners (**equity**). It always balances.
+!def Profit and loss | A film of one year: sales − costs = profit.
+!def Cash flow | What really came in and went out. Profit is an opinion, cash is a fact.
+### Worked example 1: rich and broke
+A joiner sells tables for 120 000, to be paid in 90 days. Wood 50 000 and wages 40 000 must be paid at once. She had 30 000 in the bank. What do the pages say?
+Step 1. Profit: $120-50-40=30$ thousand. A good quarter.
+Step 2. Cash: $30-90=-60$ thousand. She cannot pay.
+Step 3. She needs a loan of 60 000 for 90 days, or customers who pay sooner. The faster she grows, the worse it gets. More small firms die of this than of losses.
+### Worked example 2: a machine that shrinks
+A machine for 100 000 lasts 5 years. How does it get into the profit? What is seen in the cash?
+Step 1. Each year 20 000 of cost: **depreciation**.
+Step 2. Cash: $-100\,000$ in the first year, then nothing.
+Step 3. So in year 1 profit looks better than cash by 80 000, and after that worse by 20 000 each year. Who wants to look good says "it lasts 10 years". In 2002 it came out that WorldCom had written down 3.8 thousand million of plain running costs as "machines". It was the largest bankruptcy up to then.
+## Three questions
+!thm DuPont | $\dfrac{\text{profit}}{\text{equity}}=\dfrac{\text{profit}}{\text{sales}}\cdot\dfrac{\text{sales}}{\text{assets}}\cdot\dfrac{\text{assets}}{\text{equity}}$: margin × speed × leverage.
+### Worked example 3: supermarket and jeweller
+Supermarket: margin 2%, sales 5 times the assets a year, leverage 2.5. Jeweller: 20%, 0.6, 2. What does each earn on the owners' money?
+Step 1. Supermarket: $0.02\cdot5\cdot2.5=25\%$.
+Step 2. Jeweller: $0.2\cdot0.6\cdot2=24$%.
+Step 3. Two ways to live: thin and quick, or thick and slow. A 2% margin is not a sign of a bad firm. But if the third factor makes all of it, look out: that is debt.
+!fig {"t":"draw","h":200,"e":["box 20 40 120 54 blue","text 80 60 ink |margin","text 80 80 blue |2%","text 158 68 ink |×","box 176 40 120 54 t","text 236 60 ink |speed","text 236 80 t |5 a year","text 314 68 ink |×","box 332 40 120 54 gold","text 392 60 ink |leverage","text 392 80 gold |2.5","arrow 236 100 236 134 ink","text 236 156 red |25% on the owners' money"]} | One number taken apart into three. Each tells of something else.
+### Worked example 4: how many must it sell?
+A café has fixed costs of 9000 a month. A coffee is sold at 3.20 and costs 0.70. How many per month until it earns? What if the price goes up by 10%?
+Step 1. Each brings 2.50: $\frac{9000}{2.5}=3600$, 120 a day.
+Step 2. At 3.52: $\frac{9000}{2.82}=3190$.
+Step 3. If it sold 4000 before, the profit was 1000. With the higher price and the same guests 2280: more than twice. A small change of price moves the profit most of all, if the guests stay.
+## What is it worth?
+!thm Discounted cash | A firm is worth what it will bring to its owners, each year discounted: $V=\sum\dfrac{C_t}{(1+r)^t}$. If $C$ grows by $g$ for ever: $V=\dfrac{C_1}{r-g}$.
+### Proof
+A geometric series with the ratio $\frac{1+g}{1+r}<1$: $\frac{C_1}{1+r}\cdot\frac1{1-\frac{1+g}{1+r}}=\frac{C_1}{r-g}$. $\blacksquare$
+### Worked example 5: a loss-maker for 100
+A young firm loses 1 (thousand million) a year for 5 years. Then it earns 10 and grows by 4% for ever. $r=10\%$. What is it worth today?
+Step 1. Losses: $1\cdot\frac{1-1.1^{-5}}{0.1}=3.79$.
+Step 2. In year 5 the rest is worth $\frac{10}{0.06}=166.7$. Today: $\frac{166.7}{1.1^5}=103.5$. Together $99.7$.
+Step 3. So a price of 100 is not mad, **if** the 10 come. With 5 in place of 10 it is 48. With $g=5\%$ in place of 4%: 120. All of the value lies far away and hangs on two guessed numbers. That is why such shares jump.
+### Worked example 6: does it matter whether one borrows?
+**Modigliani and Miller, 1958:** a firm earns 10 a year. With own money only it is worth 100. Now it borrows 50 at 6% and gives them to the owners. Does it get more valuable?
+Step 1. The owners now get $10-3=7$ on 50: 14% in place of 10%.
+Step 2. But a bad year with 5 gives $5-3=2$, 4% in place of 5%: more risk.
+Step 3. The pizza does not get larger by cutting it in another way. In real life one thing does change: interest can be taken off the taxes, so the state pays for part of the debt. Many crises have a root here.
+### Going deeper: the smartest people in the room
+In 2000 Enron was the seventh largest firm in America. A magazine had called it the most innovative one six times in a row. When it closed a contract for 20 years, it wrote down all the profit of 20 years on the first day, by its own guess. Debts were hidden in 3000 small firms with names from Star Wars. The profits rose each year. Cash did not. In March 2001 the reporter Bethany McLean asked a plain question in *Fortune*: how does Enron actually make its money? Nobody could tell her. The boss hung up. In December it was bankrupt. 20 000 people lost their jobs and many their pensions, which were in Enron shares. Students at Cornell had written in 1998, in a term paper, with a test that you can do in an hour: these numbers do not fit together. Sell.
+!exam Check first: assets = debts + equity. And if profit rises for years while cash does not, ask why.
+>>>
+F: \text{assets}=\text{debts}+\text{equity} :: the balance sheet
+F: \frac PE=\frac PS\cdot\frac SA\cdot\frac AE :: margin, speed, leverage
+F: V=\frac{C_1}{r-g} :: value of a payment that grows for ever
+F: n=\frac{\text{fixed costs}}{\text{price}-\text{cost per piece}} :: break-even
+W: "Profit is the money in the bank." It contains what was not paid yet.
+W: "A cheap share is one with a low price." Compare the price with the profit per share.
+W: Using $\frac{C_1}{r-g}$ with $g\ge r$. Nobody grows faster than the world for ever.
+N: [2] Assets 800, debts 500. How large is the equity? = 300 ~ 1.2
+N: [2] Margin 5%, sales twice the assets, leverage 3. What does one earn on the equity, in %? = 30 ~ 0.12
+N: [2] Fixed costs 12 000, price 25, cost per piece 10. How many pieces until it earns? = 800 ~ 3.2
+N: [2] $C_1=6$, $r=9\%$, $g=3\%$. Find the value. = 100 ~ 0.4
+N: [2] A machine for 60 000 is written down over 8 years. How much per year? = 7500 ~ 30.0
+N: [2] Profit 50, depreciation 20, customers owe 35 more than a year ago. How much cash came in? = 35 ~ 0.14
+N: [2] Shares cost 45, the profit per share is 3. Find the price per profit. = 15 ~ 0.06
+N: [2] 20 a year for 3 years, $r=5\%$. What is it worth today? Give your answer to 3 significant figures. = 54.465 ~ 0.06
+N: [2] A firm earns 12 on 100. It borrows 60 at 5% to replace own money. What does it now earn on the own money, in %? = 22.5 ~ 0.09
+C: [1] The balance sheet shows | a year | *one day | the future | only cash | A photo.
+C: [2] A firm that grows quickly often needs loans, because | it makes losses | *it pays for goods before customers pay | banks want it | taxes fall | Cash comes late.
+C: [2] Profits rise, cash falls, year after year. This is | normal | *a warning | good | impossible | Ask where the money is.
+C: [2] A higher $r$ hits most | old firms with steady income | *young ones whose profits lie far away | shops | farms | Discounted more often.
+C: [2] A firm buys another one cheaper than its books say. This may mean | it is a gift | *that the buyer thinks the books are too rosy | a mistake in arithmetic | nothing | Assets are guesses.
+C: [2] More debt gives owners in good years more, and | nothing else | *in bad years less | always more | fewer taxes only | Leverage.
+C: [2] A supermarket with a margin of 2% can earn much on its equity, because | food is dear | *it turns its goods over many times a year | it has no costs | it cheats | Speed.
+X: [2] Fixed costs $F$, price $p$, cost per piece $c$. How many until it earns? (in F,p,c) = F/(p-c)
+X: [2] A firm earns $x$ on assets of 1 and has debts $d$ at the rate $i$. What does it earn on the own money? (in x,d,i) = (x-d*i)/(1-d)
+Q: [4] Explain to a friend how a firm can make a profit and still go bankrupt.
++ profit is counted when it is sold, not when it is paid :: sold|paid|counted|when
++ wages, goods and loans must be paid now :: wages|now|bills|loan
++ if the bank account is empty it cannot pay :: empty|cash|bank
++ bankrupt means that one cannot pay :: cannot pay|unable|bankrupt
+A: A sale counts as profit on the day of delivery, even if the customer pays only after three months. But the wages, the wood and the rent have to be paid today. If the account is empty and no bank lends, the firm cannot pay its bills, and that is what bankrupt means, however good the profit on paper is. So one must plan not only the profit but the days on which money comes and goes.
+Q: [3] Two firms have the same profit. Why can one be worth three times as much?
++ expected growth :: grow
++ risk, other $r$ :: risk|safe|sure
++ how much of the profit comes as cash, debts :: cash|debt
+A: One pays for the future, not for last year. If one is expected to grow, its later profits are larger. If its profits are surer, they are discounted less. And at one the profit may be real cash, while the other has to put it all into new machines or owes a lot to banks.
+
+
+== fi-4-2
+S: Once in a thousand years your house burns down. You could save for it: a thousand years. Or you could join with 999 others. Each pays a thousandth, and nobody has to be afraid any more. This idea is so simple that people forget how clever it is. Ship-owners in a London coffee-house lived on it, and widows of Scottish ministers owe their pension to two clergymen who could calculate and liked claret.
+<<<
+## Together it gets calm
+!thm Pooling | With $n$ independent people, each with the mean loss $\mu$ and spread $\sigma$, the loss per head has the mean $\mu$ and the spread $\dfrac\sigma{\sqrt n}$.
+### Proof
+Variances of independent things add: the sum has $n\sigma^2$, so a spread of $\sqrt n\,\sigma$. Divided by $n$: $\frac\sigma{\sqrt n}$. $\blacksquare$
+### Worked example 1: a thousand houses, a million houses
+A house for 300 000 burns down with 0.1% a year. What is the fair premium? How large is the spread per head for 1000 and for $10^6$ houses?
+Step 1. $0.001\cdot300\,000=300$.
+Step 2. One house: $\sigma=300\,000\sqrt{0.001\cdot0.999}=9480$.
+Step 3. 1000 houses: $300$, as large as the premium: much too shaky. A million: 9.5: 3%. So a small insurer has to insure itself with a larger one.
+!fig {"t":"chart","x":[2,6],"y":[0,1000],"lx":"number of houses","ly":"spread per head","xt":[[2,"100"],[3,"1000"],[4,"10 000"],[5,"100 000"],[6,"10⁶"]],"yt":[[300,"300"],[600,"600"],[900,"900"]],"c":[{"f":"9482/sqrt(10^x)","col":"red","lab":"spread","at":2.4,"dx":36,"dy":-8},{"f":"300","col":"blue","dash":1,"lab":"the premium","at":5,"dx":0,"dy":-12}]} | What is a catastrophe for one is almost a fixed number for a million.
+### Worked example 2: why pay more than is fair?
+The insurance costs 400, though the average loss is 300. Your wealth is 310 000, of which 300 000 is the house. You value money by $\ln$. Is it worth it?
+Step 1. Without: $0.999\ln310\,000+0.001\ln10\,000=\ln310\,000-0.001\ln31=\ln310\,000-0.00343$.
+Step 2. With: $\ln(310\,000-400)=\ln310\,000-0.00129$.
+Step 3. Better with. You would pay up to $310\,000\cdot0.00343=1060$. For a telephone of 300 the same sum gives hardly more than the average loss. Rule: insure what would **ruin** you, and nothing else.
+## When it does not work
+!warn Pooling needs **independent** risks. A flood hits all houses at the river at once. War, plague and earthquakes do not get calmer with numbers.
+### Worked example 3: one storm
+10 000 houses at a coast. Each year, with a chance of 1%, a storm destroys 10% of all. Compare with houses that are lost one by one with 0.1%.
+Step 1. The mean is the same: $0.01\cdot1000=10$ houses a year.
+Step 2. One by one: spread $\sqrt{10}\approx3$. Storm: $1000\sqrt{0.01\cdot0.99}=99.5$.
+Step 3. Thirty times as much. The insurer would have to keep money for 1000 houses for a century. It passes the risk on: to firms in Zürich and Munich that insure storms, quakes and floods all over the world, for these are independent again. Since 1997 also to investors, by bonds that are not paid back if a hurricane comes.
+### Worked example 4: who comes?
+Half of the people are careful (loss 100 a year on average), half are careless (300). The insurer cannot tell and asks 200. What happens?
+Step 1. The careful find it dear. Say they leave.
+Step 2. Left are the careless: it needs 300.
+Step 3. Three ways out: everybody **must** (cars, health in many countries), ask and measure (age, a box in the car), or offer two contracts: a cheap one with a large share to pay yourself, and a dear full one. The careful choose the first, and so everybody tells who he is.
+## How long do you live?
+!def Life table | $q_x$: chance to die at the age $x$ before $x+1$. A **life annuity** pays each year as long as you live.
+### Worked example 5: a pension for life
+A woman of 65 wants 12 000 a year for life. To keep it simple she has 20 more years on average, with a chance of $q=5\%$ of dying in each year. $r=2\%$. What does it cost?
+Step 1. The payment after $t$ years comes with $0.95^t$ and is worth $1.02^{-t}$.
+Step 2. Sum: $\sum_{t\ge1}\left(\frac{0.95}{1.02}\right)^t=\frac{0.95}{1.02-0.95}=13.6$.
+Step 3. $13.57\cdot12\,000=163\,000$. To be sure to have enough **alone**, up to 100, she would need $\frac{1-1.02^{-35}}{0.02}=25.0$ times: 300 000. Those who die early pay for those who grow old. Sharing a long life halves the price.
+### Worked example 6: two ways to pay the old
+**Pay as you go:** the young pay the old at once. **Funded:** each saves for himself. Number of workers grows by $n=0.5\%$, wages by $g=1.5\%$. Markets give $r=4\%$. What does each way yield?
+Step 1. Pay as you go: the next generation pays with more people and higher wages: about $n+g=2\%$.
+Step 2. Funded: 4%. Over 35 years: $\left(\frac{1.04}{1.02}\right)^{35}=1.97$ times as much.
+Step 3. So change at once? Then one generation pays twice: for its parents and for itself. And 4% are not sure: who retired in 2009 knows it. If the number of children falls ($n=-1\%$) the first way yields only 0.5%. Most countries mix both.
+### Going deeper: two ministers and a comet hunter
+In 1693 Edmond Halley, the one with the comet, took lists of births and deaths from the town of Breslau and made the first good life table. He showed that England sold its pensions far too cheaply: at the same price to a child and an old man. The state did not listen for a hundred years. In 1744 two ministers in Edinburgh, Robert Wallace and Alexander Webster, wanted to help the widows of their colleagues. They counted: 930 ministers, 27 die each year, 18 leave a widow. Colin Maclaurin, the mathematician of the series, checked it. They foretold that the fund would have 58 348 pounds in 1765. It had 58 347. It was the first insurance in the world that rested on mathematics. As Scottish Widows its younger sister still exists. Webster, they say, could drink more claret than anyone in Edinburgh, and was never seen to miscalculate.
+!exam Ask three questions: is the loss **independent** of the others'? Would it **ruin** the one insured? Does he know more than the insurer?
+>>>
+F: \sigma_n=\frac\sigma{\sqrt n} :: spread per head with n independent people
+F: \sigma=L\sqrt{p(1-p)} :: spread of a loss L with the chance p
+F: a=\frac{1-q}{r+q} :: price of 1 a year for life, constant q
+W: "Insurance is a bad bet, one loses on average." One pays for calm. That is the thing on sale.
+W: Dividing by $\sqrt n$ when all can be hit at once.
+W: "I have paid for ten years and got nothing back." You had ten years without fear.
+N: [2] A bicycle for 800 is stolen with 4% a year. Find the fair premium. = 32 ~ 0.13
+N: [2] $\sigma=5000$. What is the spread per head with 2500 people? = 100 ~ 0.4
+N: [2] How many times more people are needed for a tenth of the spread? = 100 ~ 0.4
+N: [2] A loss of 1000 with $p=0.2$. Find its spread. = 400 ~ 1.6
+N: [2] 40% cost 50 and 60% cost 200 a year. What must a premium for all be? = 140 ~ 0.56
+N: [2] $q=4\%$, $r=3\%$. What does a pension of 1 per year for life cost? Give your answer to 3 significant figures. = 13.7143 ~ 0.06
+N: [2] $q=2.5\%$ for ever. How many years on average (use $\frac1q$)? = 40 ~ 0.16
+N: [2] $n=0.2\%$, $g=1\%$. What does pay as you go yield, in %? = 1.2 ~ 0.0048
+N: [2] $q=2\%$ per year. What percent of a group are still alive after 20 years? Give your answer to 3 significant figures. = 66.7608 ~ 0.06
+C: [1] Insurance works best against losses that are | large and hit all at once | *large, rare and independent | small and frequent | certain | Pool what is random.
+C: [2] An extra insurance for a toaster is | wise | *mostly a waste, one can bear the loss | a must | free | It does not ruin you.
+C: [2] After the contract somebody drives less carefully. This is | adverse selection | *moral hazard | a flood | pooling | He no longer bears the whole loss.
+C: [2] A share that you pay yourself is there | to annoy | *so that you stay careful and small claims stay away | by law | for the tax | Both know why.
+C: [2] A pension for life insures you against | early death | *a long life | illness | the state | That the money ends before you do.
+C: [2] When people have fewer children, pay as you go | gets better | *yields less | is not touched | is forbidden | $n+g$ falls.
+C: [2] A reinsurer in Zürich insures storms in Florida and quakes in Japan, because | it is far away | *they do not happen together by cause | they are small | it likes travel | Independent again.
+X: [2] $n$ independent houses each worth $L$, lost with the chance $p$. Find the spread per head. (in L,p,n) = L*sqrt(p*(1-p)/n)
+X: [2] A pension of 1 a year for life with $q$ and $r$. What does it cost? (in q,r) = (1-q)/(r+q)
+Q: [4] Explain to a friend why it is sensible to insure a house but not a phone.
++ on average one pays more than one gets :: average|more than|profit
++ losing the house would ruin you :: ruin|house|cannot replace
++ a phone you can pay yourself :: phone|yourself|bear|afford
++ so pay for calm only where it matters :: calm|only|large|risk
+A: On average every insurance costs more than it gives, since the insurer has costs and wants a profit. So it is only worth it where a loss would throw you off your feet. If the house burns down without insurance you are ruined for life. If the phone breaks you are annoyed for a week and buy another. Keep the premiums for small things in a jar, and in the end there is more in it.
+Q: [3] Why can an insurer calm the risk of fire but not that of war?
++ fires are independent :: independent|separate|not together
++ many small ones average out: $\frac\sigma{\sqrt n}$ :: average|sqrt|even out|law of large
++ war hits all at once :: all|once|together
+A: Houses burn independently of each other. Among a million houses the number of fires is nearly the same every year, so one can calculate it. A war hits all houses of a country at the same time. Then more people do not help: the loss per head is as uncertain with a million as with one. So nearly every contract leaves war out.
+
+== fi-5-1
+S: A bank promises everyone their money back today, and lends it out for twenty years. Said like that it sounds like a swindle, and in a sense it is one: it works only as long as not everybody asks at once. Every banking crisis in four hundred years is that one sentence playing out, and the cures we have invented all have a price somebody pays.
+<<<
+## The trick
+!def Maturity transformation | Deposits can be taken out today; loans come back over years. The bank earns the gap, and carries the risk that both happen at once.
+### Worked example 1: where the profit is
+Deposits 1000 at 1%, loans 900 at 5%, 100 in cash. Costs 25. Capital 50.
+Step 1. Income $45$, paid out $10$, costs 25: profit 10.
+Step 2. On capital of 50: $20$% return.
+Step 3. That return comes from being thin. With capital of 200 the same profit is 5%. Hence every banker's wish for less capital, and every regulator's for more, and the whole argument between them in one line.
+### Worked example 2: how little it takes
+Loans 900. Of them 6% go bad and are worth nothing.
+Step 1. Loss 54. Capital was 50.
+Step 2. The bank is insolvent: what it owns is worth less than it owes. Depositors are short 4.
+Step 3. With capital of 150 it would have survived easily. Before 2008 the big banks ran at about 2 to 3% capital against assets. The rules now ask for about three times that, which is still thin compared with any other business.
+!fig {"t":"draw","h":240,"e":["box 60 45 170 130 green","text 145 62 green |loans 900","text 145 100 green |cash 100","box 260 45 170 100 blue","text 345 62 blue |deposits 1000","box 260 150 170 25 red","text 345 164 red |capital 50","text 145 196 dim |what it owns","text 345 196 dim |what it owes","text 240 224 ink |a 6% loss on the loans wipes out the red strip"]} | The whole of the bank's own money is the thin strip at the bottom right. Everything above it belongs to somebody else.
+### Worked example 3: the run
+1000 of deposits, 100 in cash. 15% of depositors ask for their money.
+Step 1. 150 wanted, 100 there. The bank must sell loans, quickly, at perhaps 80 cents.
+Step 2. Selling 62 of loans to raise 50: it loses 12. Now it looks weaker, so more people come.
+Step 3. A run is self-fulfilling: it is rational to join one if you think others will. Which means a healthy bank can fail. In 2007 a British bank, Northern Rock, had queues round the block; it was not insolvent that morning.
+## The cures, and their prices
+### Worked example 4: insurance
+Deposits are guaranteed up to 100 000 by the state.
+Step 1. Nobody small has any reason to run. Runs by ordinary depositors have nearly vanished since 1933.
+Step 2. The price: if your money is safe whatever the bank does, you will not look at what it does. So the state must look instead: rules, inspectors, limits. **Moral hazard** paid for with paperwork.
+Step 3. In 2023 a Californian bank failed in 36 hours, because its depositors were firms with far more than the limit, and they could all move money with a telephone at the same time. The old cure had a hole in it the shape of modern technology.
+### Worked example 5: the lender of last resort
+!thm Bagehot's rule (1873) | In a panic lend freely, to solvent firms, against good collateral, at a penalty rate.
+A bank has good loans worth 900 but nobody will buy them today for more than 600. It needs 150 cash.
+Step 1. The central bank lends 150 against collateral valued at, say, 750 with a haircut.
+Step 2. The bank survives, the central bank is repaid, the panic passes.
+Step 3. The hard part is the word **solvent**. In a crisis nobody knows which banks are merely short of cash and which are actually broke, and the people deciding have hours, not months.
+### Worked example 6: what capital is not
+"The bank must hold 10% capital." Where does that money sit?
+Step 1. Nowhere. Capital is not a pile of cash set aside; it is the share of the assets paid for by the owners rather than by creditors.
+Step 2. A bank with more capital lends **more** safely, not less. The claim that capital rules choke lending is mostly an argument about returns to shareholders.
+Step 3. Admati and Hellwig made this argument in 2013 in a book that annoyed nearly everybody in the industry, which is usually a sign.
+### Worked example 7: shadow banking
+A fund promises investors their money on demand and holds loans to firms. It is not called a bank, and no rules apply.
+Step 1. Same promise, same risk, no insurance, no central bank behind it.
+Step 2. In March 2020 money market funds had exactly this problem within a fortnight, and the central bank ended up behind them too.
+Step 3. So the rule is: whatever does maturity transformation is a bank, whatever it calls itself, and sooner or later it ends up at the same door asking for help.
+### Going deeper: the editor who wrote the rule
+Walter Bagehot ran *The Economist* in the 1860s and 70s; he had married the daughter of the founder and had been a banker in his father's firm in Somerset. In 1866 the great discount house Overend, Gurney and Company failed, owing nineteen million pounds, and a panic followed in which the Bank of England lent out five million in a single day. Bagehot watched, and in 1873 wrote *Lombard Street*, which is still the clearest book on central banking ever written and contains almost no arithmetic. His rule, lend freely at a high rate on good security, was not new; he was describing what the Bank had learned by doing it, badly, several times. What he added was the reason: the Bank held the country's only real reserve and therefore had a duty it had never asked for and kept denying it had. He wrote that the Bank's directors were "a board of merchants" who "do not know the principles on which they act", which did not make him popular. The strange thing is how long it took to be followed. In 1929 to 1933 the American Federal Reserve did the opposite, and a third of the banks in the country failed. Ben Bernanke, who spent his academic life studying that failure, happened to be the man in the chair in 2008, and lent against almost anything that moved. Whether that was Bagehot's rule or a long way past it is still argued; so is whether the alternative would have been worse.
+!exam For any financial institution ask: what does it promise, how quickly, and what does it hold against that promise?
+>>>
+F: \text{return on capital}=\frac{\text{profit}}{\text{capital}} :: thin capital, large returns
+F: \text{insolvent when losses}>\text{capital} :: the strip at the bottom
+F: \text{Bagehot: freely, solvent, good collateral, penalty rate} :: in a panic
+W: Mixing up illiquid (cannot sell today) and insolvent (worth less than owed).
+W: Thinking capital is cash in a vault.
+W: Believing a thing is not a bank because it is not called one.
+N: [2] Profit 12 on capital 80: return in %? = 15 ~ 0.06
+N: [2] Loans 800, 5% go bad, capital 50. How much is missing? = -10 ~ 0.04
+N: [2] Assets 1000, capital 30: capital as a % of assets? = 3 ~ 0.012
+N: [2] The same, but capital 90: the ratio in %? = 9 ~ 0.036
+N: [2] Loans sold at 75 cents to raise 60: how many of loans sold? = 80 ~ 0.32
+N: [2] Deposits 2000, cash 150: what share in %? = 7.5 ~ 0.03
+N: [2] Income 50, paid 12, costs 28: profit? = 10 ~ 0.04
+N: [2] Capital 50 against assets 1000: how many % of assets may go bad? = 5 ~ 0.02
+N: [2] Return 20% on capital 50; capital raised to 200 at the same profit: return in %? = 5 ~ 0.02
+C: [1] A bank earns mainly from | fees only | *the gap between short and long | the state | cash | Maturity transformation.
+C: [2] Thin capital makes returns | smaller | *larger, and failure nearer | the same | safer | Both at once.
+C: [2] Illiquid means | worth nothing | *cannot be sold quickly at a fair price | insured | insolvent | Not the same as broke.
+C: [2] Deposit insurance stops runs but | costs nothing | *means depositors stop watching | makes banks safe | raises rates | Moral hazard.
+C: [2] Bagehot said lend to | everyone | *solvent firms against good collateral | nobody | shareholders | At a penalty rate.
+C: [2] Capital is | cash in a vault | *the share of assets funded by owners | a loan | a tax | Not a pile.
+C: [2] A fund promising money on demand against long loans is | safe | *a bank in all but name | insured | illegal | Same promise.
+X: [2] Return on capital with profit $p$ and capital $c$? (in c,p) = p/c
+X: [2] Share of loans $l$ that may go bad before capital $c$ is gone? (in c,l) = c/l
+Q: [4] A bank is sound but a rumour starts and depositors queue. Explain why they queue even if each believes the bank is fine.
++ first in line get paid in full, cash is limited :: first|queue|order|limited|cash
++ so it is rational to run if you think others will :: others|rational|believe|everyone
++ selling assets quickly loses money, making it true :: sell|fire sale|loss|self-fulfilling
++ cures: insurance, central bank lending, closing the doors :: insur|central bank|lend|suspend
+A: Whoever comes first is paid in full and the cash runs out, so the order in the queue matters. That means even someone who thinks the bank is sound should join if they expect others to join. And they are partly right, because selling loans in a hurry means selling them cheaply, which can turn a sound bank into a broken one. The cures are insuring small deposits, lending against the bank's good assets, and, in the worst case, shutting the doors for a few days.
+Q: [3] Why do bankers argue against higher capital requirements, and what is the economists' answer?
++ higher capital lowers return on equity :: return|equity|shareholder|profit
++ claim: less lending, dearer credit :: lend|credit|dear|choke
++ answer: safer bank is cheaper to fund; cost falls on the taxpayer otherwise :: safer|cheaper|fund|taxpayer|subsidy
+A: More capital means the same profit is spread over more of the owners' money, so the return on equity falls, and bankers are paid on that. They argue that it means less lending and dearer loans. Economists answer that a bank with more capital is safer and so can borrow more cheaply, which offsets much of it, and that the alternative is a hidden guarantee from the taxpayer, who pays when it goes wrong.
+
+
+== fi-5-2
+S: Tulip bulbs, railway shares, houses. Each time people said this one was different, and each time it was, in its details, and not at all in its shape. There is no formula that tells you a bubble is a bubble while you are in it. But there is a list of things that are true nearly every time, and you can learn it in an hour and then spend a lifetime watching people ignore it.
+<<<
+## The shape
+### Worked example 1: the ladder
+!thm Minsky's stages | Displacement, boom, euphoria, profit taking, panic. Something real starts it; credit feeds it; the story outruns the thing.
+Railway shares in Britain, 1840s. Which stage is which?
+Step 1. Displacement: the railway really worked, and early lines paid 10%.
+Step 2. Boom: 272 Acts of Parliament in 1846; a third of the country's investment went into track. Shares could be bought with 10% down.
+Step 3. Panic: the Bank raised rates, the calls on those shares came due, people could not pay. Prices fell by 85% from the peak. And yet the railways got built: by 1855 the network was essentially what Britain has now. Bubbles can leave something behind, which does not make them cheap.
+### Worked example 2: paying with borrowed money
+Shares bought with 10% down. The price falls 15%.
+Step 1. Your 10 is gone and you owe 5 more. A **call** arrives.
+Step 2. To pay it you sell other shares, which pushes those down, which produces more calls elsewhere.
+Step 3. That is why credit turns a fall into a crash. A bubble without borrowing deflates; one built on borrowing explodes. The question to ask is never "is the price high" but "who borrowed to pay it".
+### Worked example 3: the story that cannot be checked
+A share of a firm earning 1 a year costs 20. Then 60. What has to be believed?
+Step 1. At 60 one needs profits to grow at, say, 15% a year for a decade.
+Step 2. Work out how many firms in history have done that: a handful. The market is pricing most of its candidates as if they were all that handful.
+Step 3. This is the only honest test there is: not "is it too high" but "what would have to be true". Then one looks up how often that has happened.
+!fig {"t":"chart","x":[0,12],"y":[0,110],"lx":"months","ly":"price","h":245,"xt":[[3,"3"],[6,"6"],[9,"9"]],"c":[{"p":[[0,20],[2,26],[3.5,34],[5,52],[6,78],[6.6,100],[7,92],[7.4,99],[8,70],[8.6,46],[9.5,32],[10.5,26],[12,24]],"col":"red"}],"pts":[{"x":3.5,"y":34,"col":"blue","lab":"something real","dx":-10,"dy":22},{"x":6.6,"y":100,"col":"gold","lab":"this time is different","dx":-56,"dy":-16},{"x":7.4,"y":99,"col":"dim","lab":"one last try","dx":42,"dy":4},{"x":9.5,"y":32,"col":"green","lab":"back to about where it began","dx":16,"dy":22}]} | The shape, drawn from no particular bubble and recognisable in all of them. The second little peak catches those who bought the dip.
+## Why clever people cannot stop it
+### Worked example 4: betting against it
+A share is clearly worth 20 and trades at 60. You short it. It goes to 90.
+Step 1. You owe the difference now, in cash. Your fund's investors see a loss and ask for their money.
+Step 2. "The market can stay irrational longer than you can stay solvent," said Keynes, who nearly went bankrupt proving it in 1920.
+Step 3. So the people who see it most clearly are precisely the ones who get carried out first. This is why prices can stay wrong: being right is not the same as being able to wait.
+### Worked example 5: whose money
+A manager who matches the market keeps their job. One who stays out and is wrong for two years does not.
+Step 1. Being wrong in company is safe; being wrong alone is fatal.
+Step 2. So fund managers buy what is going up even when they do not believe in it, and say so privately.
+Step 3. In 1999 several famous investors publicly refused to buy technology shares and lost most of their clients. Some were vindicated in 2001, with fewer clients to be vindicated to.
+### Worked example 6: the thing itself is fine
+Houses in Spain, 2007. Were they worth nothing?
+Step 1. No. A house is worth living in. The error was in the price and in who owed what against it.
+Step 2. Price to rent had gone from 15 to 30 years. Either rents must double or prices fall.
+Step 3. Rents did not double. Prices fell 40%, and the banks that had lent against them needed 60 billion euros of public money. The houses are still standing, and some of them are still empty.
+### Worked example 7: a test you can apply
+Four questions for anything that is going up quickly.
+Step 1. Is new money borrowed to buy it? Is the supply fixed? Is there an income it can be checked against? Are new buyers mostly recent arrivals?
+Step 2. Four yeses is a bubble; the timing is still unknown.
+Step 3. And the hardest part: this does not tell you to sell, because it can double again first. It tells you how much you can afford to lose, which is the only question you actually control.
+### Going deeper: the man who had it both ways
+Isaac Newton held shares in the South Sea Company in the spring of 1720. He sold in April and made about 7000 pounds, roughly a hundred times a craftsman's yearly wage. The price kept going up. His friends grew rich. In June and July he bought back, much larger, near the top, and when the thing collapsed in September he lost something like 20 000 pounds, most of his fortune. The story that he said he could calculate the motions of the heavenly bodies but not the madness of people appears first about a century later and is probably invented, which is a pity. What is documented is that his niece's husband wrote that the subject could not be mentioned in his presence for the rest of his life. He was 77, Master of the Mint, the most careful empirical reasoner who had ever lived, and he had the whole of the arithmetic available to him: the company's actual trade with South America was almost nothing, and everyone knew it. The thing one learns from this is not that Newton was foolish. It is that knowing the numbers and watching your friends become rich are two different inputs to the brain, and the second one is older.
+!exam Never argue that a price is too high. Work out what would have to be true, and then ask how often that has been true before.
+>>>
+F: \text{price}=\text{earnings}\times\text{what is believed about growth} :: the second part is the story
+F: \text{a fall of }1/m\text{ wipes out }m\text{ times leverage} :: borrowing turns falls into crashes
+F: \text{price to rent}=\frac{\text{price}}{\text{yearly rent}} :: the check for houses
+W: "It has gone up for five years, so it is safe."
+W: Shorting a bubble without asking how long you can hold.
+W: Thinking that because the technology is real, the price must be.
+N: [2] Bought with 20% down, the price falls 25%. Loss as a % of your money? = 125 ~ 0.5
+N: [2] Price 60, earnings 1.5: the ratio? = 40 ~ 0.16
+N: [2] Price to rent 28, rent 12 000: the price? = 336000 ~ 1300.0
+N: [2] A fall of 85% from 100: what is left? = 15 ~ 0.06
+N: [2] It must rise by what % to get back to 100 from 15? Give your answer to 3 significant figures. = 566.667 ~ 0.6
+N: [2] Profits growing 15% a year for 10 years: by what factor? Give your answer to 3 significant figures. = 4.04556 ~ 0.006
+N: [2] 10% down, price falls 6%: how much of your money is left, in %? = 40 ~ 0.16
+N: [2] Prices fell 40% and rents stayed. Price to rent from 30 to? = 18 ~ 0.072
+N: [2] 272 Acts for 2800 miles: miles per Act? Give your answer to 3 significant figures. = 10.2941 ~ 0.06
+C: [1] What starts a bubble is usually | a lie | *something real | the state | a shortage | Displacement.
+C: [2] What turns a fall into a crash is | news | *borrowed money | fear alone | the weather | Calls and forced selling.
+C: [2] Shorting a bubble is dangerous because | it is illegal | *it can rise further while you must pay now | of taxes | it never falls | Staying solvent.
+C: [2] Fund managers follow the crowd because | they believe it | *being wrong alone costs the job | of rules | of fees | Wrong in company.
+C: [2] Price to rent rising from 15 to 30 means | rents doubled | *prices rose far faster than rents | nothing | a shortage | One of them must move.
+C: [2] A bubble can still leave | nothing | *useful things built | only debt | profits | Railways.
+C: [2] The useful question about a high price is | is it too high | *what would have to be true | who says so | when to sell | Then check history.
+X: [2] Loss as a share of your own money with down payment $d$ and a fall $f$? (in d,f) = f/d
+X: [2] Rise needed to recover from a fall of $f$ (as a fraction)? (in f) = f/(1-f)
+Q: [4] Your friend says a certain share is obviously a bubble and wants to bet everything against it. Advise them.
++ being right about value says nothing about timing :: timing|when|right|value
++ shorting: losses unlimited, margin calls, cost to borrow :: unlimited|margin|call|borrow|cost
++ can stay wrong longer than you can pay :: longer|solvent|wait|hold
++ smaller position, options with known loss, or simply stay out :: small|option|limited|stay out|avoid
+A: Being right about the value tells you nothing about when it will happen, and it can double first. Shorting means the loss has no ceiling, and if it rises you must find cash at once, perhaps at the worst moment, besides paying to borrow the shares. The market can stay wrong longer than they can keep paying. If they want to act on the view, a small position, or options where the most they can lose is known, is sensible, and simply owning none of it is a perfectly good way to be right.
+Q: [3] Two things rise 300% in a year: a currency people buy on credit, and the shares of a firm whose profits also rose 300%. Why treat them differently?
++ the second has an income to check against :: income|profit|earnings|check
++ the first has no anchor, only the next buyer :: anchor|next buyer|nothing|greater fool
++ credit makes falls forced; ask who borrowed :: credit|borrow|forced|leverage
+A: The second can be checked against something: if profits really rose as much, the price per unit of profit has not changed, and one can ask whether the profits will last. The first has nothing to anchor it, so its price depends only on the next buyer paying more. And money borrowed to buy means that a fall forces selling, which makes the fall worse, so one asks first who borrowed to pay for it.

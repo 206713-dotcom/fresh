@@ -1,0 +1,49 @@
+{
+ "course": "se",
+ "part": "se-b",
+ "files": [
+  "src/se2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Shaking, and letting a computer do it",
+   "lectures": [
+    {
+     "id": "se-4-1",
+     "code": "4.1",
+     "title": "When buildings dance",
+     "blurb": "Vibration, footbridges and earthquakes",
+     "mins": 50
+    },
+    {
+     "id": "se-4-2",
+     "code": "4.2",
+     "title": "A bridge in little pieces",
+     "blurb": "Finite elements: how computers calculate everything",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Shapes that carry, and ground that gives way",
+   "lectures": [
+    {
+     "id": "se-5-1",
+     "code": "5.1",
+     "title": "Doing much with little",
+     "blurb": "Plates, shells, cables and cloth",
+     "mins": 60
+    },
+    {
+     "id": "se-5-2",
+     "code": "5.2",
+     "title": "On what does it stand?",
+     "blurb": "Soil and foundations",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

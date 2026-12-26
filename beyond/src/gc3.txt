@@ -1,0 +1,189 @@
+== gc-6-1
+S: Six beads on a string, two colours: sixty-four ways. Tie the string into a loop and most of those sixty-four are the same necklace turned round, and only fourteen are left. Nobody wants to list sixty-four and cross out duplicates, and with twelve beads and five colours nobody could. There is a formula that does it without ever looking at a single necklace, and it works by counting the wrong thing on purpose: not the necklaces, but how many necklaces each turn leaves exactly as it was.
+<<<
+## When two things are the same thing
+!def Group action | A group $G$ acts on a set $X$ if each $g\in G$ permutes $X$, with $e$ doing nothing and $(gh)x=g(hx)$. Two elements are **the same** for our purposes if some $g$ carries one to the other.
+!def Orbit and stabiliser | The orbit $Gx=\{gx:g\in G\}$ is everything $x$ can turn into. The stabiliser $G_x=\{g:gx=x\}$ is everything that leaves it alone.
+!thm Orbit-stabiliser | $|Gx|\cdot|G_x|=|G|$.
+!thm The orbit-counting lemma | The number of orbits is $\dfrac1{|G|}\sum_{g\in G}|\mathrm{Fix}(g)|$, where $\mathrm{Fix}(g)$ is the set of things $g$ leaves exactly as they were.
+### Proof
+Count the pairs $(g,x)$ with $gx=x$ in two ways. Going by $g$ gives $\sum_g|\mathrm{Fix}(g)|$. Going by $x$ gives $\sum_x|G_x|$, which by orbit-stabiliser is $\sum_x\frac{|G|}{|Gx|}$. Now split that sum by orbits: every orbit $O$ contributes $|O|\cdot\frac{|G|}{|O|}=|G|$, once for each of its members. So the total is $|G|$ times the number of orbits, and dividing by $|G|$ finishes it. $\blacksquare$
+!key The lemma trades a hard question (how many different things are there?) for an easy one (how many does each symmetry fix?). Almost always the second question has a one-line answer.
+### Worked example 1: the fourteen necklaces
+Six beads in a ring, two colours, turning allowed.
+Step 1. The group is the six turns. The turn by $k$ breaks the six places into $\gcd(k,6)$ cycles, and a colouring is fixed only if each cycle is all one colour: $2^{\gcd(k,6)}$ fixed.
+Step 2. For $k=0,1,2,3,4,5$ that is $64,2,4,8,4,2$, adding to $84$.
+Step 3. Divide by 6: $14$ necklaces. The identity contributed 64 of the 84, which is the usual picture: the answer is a little more than $\frac{2^6}6=10.7$, because the few symmetric necklaces have smaller orbits.
+!fig {"t":"draw","h":215,"e":["ring 130 105 60 dim","ring 350 105 60 dim","disc 130 45 13 blue","disc 182 75 13 blue","disc 182 135 13 gold","disc 130 165 13 blue","disc 78 135 13 gold","disc 78 75 13 gold","disc 350 45 13 gold","disc 402 75 13 blue","disc 402 135 13 blue","disc 350 165 13 gold","disc 298 135 13 blue","disc 298 75 13 gold","arrow 212 105 268 105 ink","text 240 92 ink |turn by one","text 130 196 dim |one necklace","text 350 196 dim |the same necklace"]} | The beads moved, the necklace did not. Counting strings of beads counts this picture twice; counting orbits counts it once.
+### Worked example 2: let it be turned over as well
+Now allow reflections too, so the group is the twelve symmetries of the hexagon.
+Step 1. The six turns still give 84.
+Step 2. Three reflections go through opposite beads: two fixed places and two swaps, so 4 cycles and $2^4=16$ each. Three go through opposite gaps: 3 swaps, so $2^3=8$ each.
+Step 3. Total $84+3\cdot16+3\cdot8=156$, divided by 12: $13$. Thirteen, not fourteen, because exactly one pair of the fourteen necklaces are mirror images of each other and flipping glues them into one.
+### Worked example 3: painting a cube
+Three colours, the six faces, rotations of the cube only.
+Step 1. The rotation group has 24 members, in five kinds: the identity; 6 quarter turns about face axes; 3 half turns about face axes; 8 third turns about long diagonals; 6 half turns about edge axes.
+Step 2. Count the cycles each kind makes on the six **faces**: 6, 3, 4, 2, 3. So the fixed colourings are $3^6,3^3,3^4,3^2,3^3$.
+Step 3. $\frac{729+6\cdot27+3\cdot81+8\cdot9+6\cdot27}{24}=\frac{1370}{24}=57$. Try listing all 57 by hand and you will see what the lemma is worth.
+!fig {"t":"draw","h":235,"e":["box 170 40 140 140 dim","dash 240 20 240 200 red","dash 150 110 330 110 red","dash 155 25 325 195 red","dash 325 25 155 195 red","arc 240 110 92 35 125 blue","disc 170 40 9 ink","disc 310 40 9 ink","disc 170 180 9 ink","disc 310 180 9 ink","text 240 215 t |four mirror lines and four turns: a group of eight"]} | The eight symmetries of the square. On the four corners the two kinds of mirror behave quite differently, and that is what the table in a counting problem has to record.
+!warn The cycles must be counted on the **things being coloured**, not on the group or on the vertices. A quarter turn of a cube moves four faces in a cycle and fixes two, which is 3 cycles; on the vertices the same turn makes 2 cycles of 4.
+## Counting with the colours kept track of
+!def Cycle index | $Z_G(a_1,\dots,a_n)=\frac1{|G|}\sum_{g}a_1^{c_1(g)}a_2^{c_2(g)}\cdots$, where $g$ has $c_k$ cycles of length $k$. For the six turns, $Z=\frac16\left(a_1^6+a_2^3+2a_3^2+2a_6\right)$.
+!thm Polya (1937) | Substituting $a_k\mapsto x^k+y^k+\dots$ into the cycle index gives a polynomial whose coefficient of $x^iy^j\cdots$ is the number of different objects with $i$ of the first colour, $j$ of the second, and so on.
+### Worked example 4: three black and three white
+How many six-bead necklaces have exactly three of each colour, turning allowed?
+Step 1. Substitute $a_k\mapsto x^k+y^k$ and hunt for $x^3y^3$. From $a_1^6=(x+y)^6$ the coefficient is $\binom63=20$.
+Step 2. $a_2^3=(x^2+y^2)^3$ has only even powers, so it gives 0. $2a_3^2=2(x^3+y^3)^2$ gives $2\cdot2=4$. $2a_6$ gives 0.
+Step 3. $\frac{20+0+4+0}6=4$. Four necklaces: BBBWWW, BBWBWW, BBWWBW and BWBWBW. Here you can check by hand, and for twenty beads you cannot.
+### Worked example 5: how many graphs are there on four dots?
+Not labelled ones: genuinely different ones.
+Step 1. The group is the 24 permutations of the four dots, acting on the 6 possible edges. A graph is a colouring of those 6 edges with "there" and "not there".
+Step 2. Count the cycles each permutation makes **on the edges**: identity 6; a swap 4; a double swap 4; a three-cycle 2; a four-cycle 2. So the fixed graphs are $2^6,2^4,2^4,2^2,2^2$ for $1,6,3,8,6$ permutations.
+Step 3. $\frac{64+6\cdot16+3\cdot16+8\cdot4+6\cdot4}{24}=\frac{264}{24}=11$. Eleven, and this is how the tables of graphs on ten or twelve dots were made, long before computers could list them.
+!note Burnside's lemma says nothing about **which** objects are different. It counts. If you want the list you still have to go and get it, and for 12 dots there are 165 091 172 592 graphs, which is why the count came first.
+### Worked example 6: how many dice are there?
+Label the faces of a cube 1 to 6, all different. How many dice, up to rotation?
+Step 1. There are $6!=720$ labellings.
+Step 2. No rotation other than the identity can fix a labelling, because all six labels differ and every non-identity rotation moves some face. So every orbit has the full 24 members.
+Step 3. $\frac{720}{24}=30$. Thirty dice, of which the ones used in games are the two mirror images with opposite faces adding to 7.
+### Worked example 7: a lemma about necklaces proves a theorem about primes
+Take $p$ prime and $a$ colours, and count necklaces of $p$ beads.
+Step 1. The identity fixes $a^p$ strings. Every other turn is by $k$ with $\gcd(k,p)=1$, so it makes one single cycle of length $p$ and fixes only the $a$ one-coloured strings.
+Step 2. The number of necklaces is $\frac{a^p+(p-1)a}p$, and it is a whole number because it counts something. So $p$ divides $a^p-a$: that is Fermat's little theorem, with no algebra at all.
+Step 3. Check with $a=2$, $p=7$: $\frac{128+12}7=20$ necklaces, and $2^7-2=126=7\cdot18$. A counting argument has proved a fact about divisibility, which is the whole trick of this course in one line.
+### Going deeper: the lemma that is not Burnside's
+Open almost any textbook and the orbit-counting formula is called Burnside's lemma. William Burnside did print it, in his *Theory of Groups of Finite Order* of 1897, and in the first edition he attributed it properly to Ferdinand Georg Frobenius, who had published it in 1887. In the second edition of 1911 the attribution quietly vanished, and the name stuck to the wrong man for most of a century. Cauchy had the essential case as early as 1845. In 1979 the Oxford algebraist Peter Neumann wrote a short article with the title "A lemma that is not Burnside's", and since then careful writers say Cauchy-Frobenius, or simply the orbit-counting lemma. The same sort of thing happened to the next step. George Polya's long paper of 1937 on counting graphs, trees and chemical compounds made the cycle index famous, and it deserved to: he used it to count the isomers of molecules, which was then a real problem for chemists. But a decade earlier, in 1927, an American named John Howard Redfield had published the whole theory in the American Journal of Mathematics, in a paper so compressed that nobody read it. It was rediscovered only in 1960, sixteen years after Redfield had died. The counting is exact; the credit, it seems, is not.
+!exam Write down the group, say exactly what it acts on, then make a small table: kind of element, how many of them, cycles, fixed colourings. The arithmetic afterwards is one line, and the table is where the marks are.
+>>>
+F: |Gx|\cdot|G_x|=|G| :: orbit times stabiliser
+F: \#\text{orbits}=\frac1{|G|}\sum_{g}|\mathrm{Fix}(g)| :: the orbit-counting lemma
+F: \#\text{fixed by }g=c^{\,\text{cycles}(g)} :: with c colours free on each cycle
+F: Z_G=\frac1{|G|}\sum_g a_1^{c_1}a_2^{c_2}\cdots :: the cycle index
+W: Counting cycles on the wrong set. A cube rotation acts differently on faces, vertices and edges.
+W: Forgetting the identity, which is usually most of the sum.
+W: Dividing the number of arrangements by $|G|$. That is right only when nothing is fixed by a non-identity element.
+N: [2] A turn by 4 places on 10 beads leaves how many cycles? = 2 ~ 0.008
+N: [2] Necklaces of 5 beads in 2 colours, turning only? = 8 ~ 0.032
+N: [2] Necklaces of 4 beads in 3 colours, turning only? = 24 ~ 0.096
+N: [2] Bracelets of 4 beads in 2 colours (turns and flips, group of 8)? = 6 ~ 0.024
+N: [2] Colourings of the 6 faces of a cube with 2 colours, up to rotation? = 10 ~ 0.04
+N: [2] Different graphs on 4 labelled dots? = 64 ~ 0.26
+N: [2] An orbit has 9 members and the group has 72. How large is a stabiliser? = 8 ~ 0.032
+N: [2] Necklaces of 6 beads with 4 black and 2 white, turning only? = 3 ~ 0.012
+N: [2] Different dice with faces labelled 1 to 6 and mirror images counted as one? = 15 ~ 0.06
+C: [1] The orbit-counting lemma counts | fixed points | *orbits | group elements | cycles | How many genuinely different things there are.
+C: [2] A turn of a 12-bead ring by 8 places breaks it into | 8 cycles | *4 cycles | 12 cycles | 2 cycles | The greatest common divisor.
+C: [2] The identity element fixes | nothing | one thing | *everything | half of them at most | It is doing nothing at all.
+C: [2] Orbit-stabiliser says the orbit size always | equals the size of the whole group | *divides the group size | is a prime | is even | Size times stabiliser is the group.
+C: [2] In the cycle index the letter $a_3$ records | three colours | three groups of the same size | *cycles of three | the third element | One letter per cycle length.
+C: [2] Dividing the arrangements by the group size is right only when | the group is large | every element of the group fixes something | *no non-identity element fixes anything | there are two colours | Then all orbits are full.
+C: [2] Polya's method is needed, beyond plain counting of orbits, when you want | fewer steps | *a given number of each colour | bigger groups | answers that are exactly right | The coefficients keep track.
+X: [2] Fixed colourings of a turn with $c$ cycles and $k$ colours? (in c,k) = k^c
+X: [2] Necklaces of $p$ beads in $a$ colours, $p$ prime, turning only? (in a,p) = (a^p+(p-1)*a)/p
+Q: [4] Count the different ways to colour the four corners of a square with two colours, where two colourings are the same if one can be turned or flipped onto the other. Set the work out properly.
++ the group is the 8 symmetries of the square :: eight|8|symmetr|dihedral
++ cycles on the corners for each kind: identity 4, quarter turns 1, half turn 2, diagonal mirrors 3, side mirrors 2 :: cycles|quarter|half turn|mirror
++ fixed colourings 16, 2, 2, 4, 8, 8, 4, 4 adding to 48 :: 16|48|fixed
++ divide by 8 to get 6 :: divide|6|six
+A: The group is the eight symmetries of the square: the identity, three turns and four mirrors. Acting on the four corners, the identity makes 4 cycles, the two quarter turns make 1 cycle each, the half turn makes 2, the two diagonal mirrors make 3 each (two fixed corners and one swap) and the two side mirrors make 2 each. With two colours the fixed colourings are 16, 2, 2, 4, 8, 8, 4 and 4, which add to 48. Dividing by 8 gives 6 different colourings, and indeed they are: all white, one black, two black adjacent, two black opposite, three black, all black.
+Q: [3] Explain why the orbit-counting lemma gives a whole number, and what that fact can be used for.
++ it counts orbits, which is a count of real objects :: counts|orbits|objects|number of
++ so the sum of fixed points is always a multiple of the group size :: multiple|divisible|divides
++ this proves divisibility facts, such as Fermat's little theorem :: Fermat|divisib|prime|theorem
+A: The left-hand side counts orbits, that is how many genuinely different objects there are, so it cannot be a fraction. It follows that the sum of the fixed points over all group elements is always a multiple of the group size, even though no term in it need be. That is a divisibility fact got for nothing, and it has real uses: counting necklaces of prime length with a colours gives at once that p divides a to the power p minus a, which is Fermat's little theorem.
+
+
+== gc-6-2
+S: Six boxes lie on the floor, each with a length, a width and a height, and one fits inside another only when it is smaller in all three. How many stacks will you need? Here the boxes are not in a line: some pairs simply cannot be compared, and that is not a defect of the boxes but the ordinary state of the world. Jobs that depend on other jobs, numbers that divide other numbers, sets inside sets: none of these is a queue. There is a theorem that says exactly how many stacks you need, and it has an answer you can see at a glance once you know where to look.
+<<<
+## Orders that are not lines
+!def Partial order | A relation $\le$ on a set that is reflexive, antisymmetric and transitive. Two elements with neither $x\le y$ nor $y\le x$ are **incomparable**. The pair (set, order) is a **poset**.
+!def Chain and antichain | A chain is a set in which every two elements are comparable, an antichain one in which no two are. The **height** is the longest chain, the **width** the largest antichain.
+!note The Hasse diagram draws only the covers: $x$ below $y$ with a line when $x<y$ and nothing sits strictly between them. Everything else follows by going upwards.
+### Worked example 1: the divisors of 36
+Order them by "divides". Find the height and the width.
+Step 1. The nine divisors are 1, 2, 3, 4, 6, 9, 12, 18, 36. Write each as $2^a3^b$ and the poset is a 3 by 3 grid, with $(a,b)\le(c,d)$ meaning $a\le c$ and $b\le d$.
+Step 2. Longest chain: 1, 2, 4, 12, 36, so the height is $5$. Largest antichain: 4, 6, 9, all with $a+b=2$, so the width is at least $3$.
+Step 3. Can three chains cover all nine? Yes: $1|2|4|12|36$, then $3|6|18$, then 9. Three chains, width three. That was not luck.
+!fig {"t":"draw","h":255,"e":["line 240 225 310 177 dim","line 240 225 170 177 dim","line 310 177 380 129 dim","line 310 177 240 129 dim","line 170 177 240 129 dim","line 170 177 100 129 dim","line 380 129 310 81 dim","line 240 129 310 81 dim","line 240 129 170 81 dim","line 100 129 170 81 dim","line 310 81 240 33 dim","line 170 81 240 33 dim","ring 240 225 15 ink","ring 310 177 15 ink","ring 170 177 15 ink","ring 380 129 15 red","ring 240 129 15 red","ring 100 129 15 red","ring 310 81 15 ink","ring 170 81 15 ink","ring 240 33 15 ink","text 240 231 ink |1","text 310 183 ink |2","text 170 183 ink |3","text 380 135 red |4","text 240 135 red |6","text 100 135 red |9","text 310 87 ink |12","text 170 87 ink |18","text 240 39 ink |36"]} | The divisors of 36, each joined to the ones it divides directly. The three red ones are an antichain: none of them divides another.
+!thm Dilworth (1950) | In a finite poset the smallest number of chains that cover everything equals the width.
+!thm Mirsky (1971) | The smallest number of antichains that cover everything equals the height.
+### Proof
+Mirsky's half is the easy one. Give each element the length of the longest chain ending at it, so minimal elements get 1. Two elements with the same label are incomparable, because if $x<y$ then any longest chain ending at $x$ can be extended by $y$ and the label of $y$ is strictly larger. So each label class is an antichain, and the labels run from 1 to the height $h$: that is a cover by $h$ antichains. No fewer will do, since a chain of $h$ elements needs $h$ different antichains, one for each of its members. $\blacksquare$
+!key One direction of each theorem is free: a chain meets an antichain at most once, so you can never cover a width-$w$ poset with fewer than $w$ chains. The content is that $w$ chains always suffice, and that half needs real work.
+### Worked example 2: the boxes on the floor
+Boxes A (1,2,3), B (2,3,4), C (3,4,5), D (2,2,6), E (4,1,2), F (3,5,6), nesting only if strictly smaller in all three.
+Step 1. Who fits in whom: A in B, A in C, A in F, B in C, B in F. Nothing else, since C and F agree in their first number and D and E are each tall or wide in a way nobody matches.
+Step 2. The four boxes C, D, E, F are pairwise incomparable, so the width is at least 4 and you cannot do better than 4 stacks.
+Step 3. Four stacks do it: A inside B inside C, then F, then D, then E. So $4$ is the answer, and Dilworth promised it would be.
+!note Dilworth is Hall's theorem and Konig's theorem in a different coat. Make two copies of the poset, left and right, join $x$ on the left to $y$ on the right when $x<y$, and a matching of size $m$ glues the elements into $n-m$ chains. For the boxes the largest matching is 2 (A to B, B to C), and $6-2=4$.
+## A sieve that works on any order
+!def Mobius function of a poset | Define $\mu(x,x)=1$ and, for $x<y$, $\mu(x,y)=-\sum_{x\le z<y}\mu(x,z)$. It is built from the bottom upwards and needs nothing but the order.
+!thm Mobius inversion | If $f(y)=\sum_{x\le y}g(x)$ for all $y$, then $g(y)=\sum_{x\le y}\mu(x,y)f(x)$.
+### Worked example 3: two old friends in one formula
+Work out $\mu$ for the subsets of a set, and for the divisors of a number.
+Step 1. Subsets ordered by inclusion: $\mu(\emptyset,\emptyset)=1$, $\mu(\emptyset,\{1\})=-1$, $\mu(\emptyset,\{1,2\})=-(1-1-1)=1$. In general $\mu(A,B)=(-1)^{|B|-|A|}$, and the inversion formula **is** inclusion and exclusion.
+Step 2. Divisors ordered by division: $\mu(1,n)$ is the classical $\mu(n)$, which is $(-1)^k$ for a product of $k$ different primes and 0 when a prime is repeated. So $\mu(1,12)=0$, because 12 is divisible by 4.
+Step 3. Two sieves that look nothing alike are the same theorem on two different posets. That was Gian-Carlo Rota's point in 1964, and it is why these things are now taught together.
+!fig {"t":"draw","h":235,"e":["line 240 195 120 145 dim","line 240 195 240 145 dim","line 240 195 360 145 dim","line 120 145 120 95 dim","line 120 145 240 95 dim","line 240 145 120 95 dim","line 240 145 360 95 dim","line 360 145 240 95 dim","line 360 145 360 95 dim","line 120 95 240 45 dim","line 240 95 240 45 dim","line 360 95 240 45 dim","ring 240 195 17 ink","ring 120 145 17 ink","ring 240 145 17 ink","ring 360 145 17 ink","ring 120 95 17 ink","ring 240 95 17 ink","ring 360 95 17 ink","ring 240 45 17 ink","text 240 201 ink |{ }","text 120 151 ink |1","text 240 151 ink |2","text 360 151 ink |3","text 120 101 ink |12","text 240 101 ink |13","text 360 101 ink |23","text 240 51 ink |123","text 437 200 red |+1","text 437 150 red |-1","text 437 100 red |+1","text 437 50 red |-1","text 240 222 t |the Mobius number of each subset, from the empty one"]} | Subsets of three things, ordered by inclusion. The alternating signs down the right are inclusion and exclusion, read off a diagram.
+### Worked example 4: necklaces that repeat, and necklaces that do not
+A string of $n$ beads has a period dividing $n$. Count the strings of period exactly $n$.
+Step 1. Let $f(n)=2^n$ be all binary strings of length $n$ and $g(d)$ those of period exactly $d$. Every string has exactly one period, so $f(n)=\sum_{d\mid n}g(d)$.
+Step 2. Invert: $g(n)=\sum_{d\mid n}\mu(n/d)2^d$. For $n=6$: $64-8-4+2=54$.
+Step 3. Those 54 strings fall into orbits of exactly 6 under turning, so there are $9$ necklaces that are not a shorter pattern repeated. These are the Lyndon words, and every string in the world factors uniquely into a falling sequence of them, which is how some compressors work.
+### Worked example 5: how many ways onto?
+Count the functions from 5 things onto 3 things.
+Step 1. Let $f(S)$ be the functions into $S$, so $f(S)=|S|^5$, and $g(S)$ those onto $S$. Then $f(S)=\sum_{T\subseteq S}g(T)$.
+Step 2. Invert on the subset poset: $g(S)=\sum_T(-1)^{|S|-|T|}|T|^5=3^5-3\cdot2^5+3\cdot1^5=150$.
+Step 3. $150$ onto functions, so $\frac{150}{3!}=25$ ways to split 5 things into 3 non-empty unlabelled groups. The sieve did not care that this was a question about functions.
+### Worked example 6: fractions in lowest terms
+Of the 100 pairs $(a,b)$ with $a,b$ from 1 to 10, how many have no common factor?
+Step 1. Pairs whose common factor is divisible by $d$: $\lfloor10/d\rfloor^2$. Sieve with $\mu$: $\sum_{d=1}^{10}\mu(d)\lfloor10/d\rfloor^2$.
+Step 2. $100-25-9-4+1-1+1=63$.
+Step 3. The share is $0.63$, and as the limit grows it settles at $\frac6{\pi^2}=0.608$. A random fraction is already in lowest terms about three times in five, which is one of the stranger places for $\pi$ to appear.
+### Worked example 7: a chain through the divisors, and a bound you cannot beat
+Choose numbers from 1 to 20 so that none divides another. How many at most?
+Step 1. Write each $n$ as $2^k m$ with $m$ odd. The ten odd numbers 1, 3, 5, ..., 19 each head a chain: $1|2|4|8|16$, $3|6|12$, $5|10|20$, and so on. Ten chains cover all twenty.
+Step 2. So by the easy half of Dilworth no antichain can have more than $10$ members.
+Step 3. And 11 to 20 is an antichain of exactly 10, since doubling 11 already passes 20. The bound is reached. Chains that you choose yourself are usually the cheapest proof in the subject.
+### Going deeper: a theorem about nothing in particular
+Robert Dilworth proved his decomposition theorem at Caltech and published it in the Annals of Mathematics in 1950. It is a strange sort of result: it mentions no numbers, no graphs and no shapes, only the bare idea of one thing being below another, and yet it turns up in scheduling, in sorting, in the theory of matchings and in half a dozen olympiad problems a year. Six years later Delbert Ray Fulkerson gave a proof of it that fits on one page by quoting Hall's marriage theorem, which was the first clear sign that all these statements about chains, matchings, flows and covers are one statement wearing different clothes. The sieve went the same way. Louis Weisner and Philip Hall, working separately in 1935 and 1936, had both defined a Mobius function for a general ordered set, and both left it there. In 1964 Gian-Carlo Rota, then at MIT, wrote "On the foundations of combinatorial theory I: Theory of Mobius functions", and showed that inclusion and exclusion, the sieve of number theory, Euler's formula for counting faces and several other tricks are the same theorem on different posets. Combinatorics had been a bag of clever arguments. After that paper it had a spine.
+!warn Dilworth gives the number of chains, not the chains. Finding them means solving a matching problem, which is fast but is real work.
+!exam In a question about "at most how many, none dividing another" or "fewest stacks", first hunt for the covering family of chains. The bound and the example then arrive together, and a proof that gives both is complete.
+>>>
+F: \text{width}=\text{fewest chains that cover} :: Dilworth
+F: \text{height}=\text{fewest antichains that cover} :: Mirsky
+F: g(y)=\sum_{x\le y}\mu(x,y)f(x) :: Mobius inversion on a poset
+F: \mu(x,y)=-\sum_{x\le z<y}\mu(x,z) :: how the Mobius function is built
+W: Thinking a poset must have a largest element. Most have several maximal ones and no largest.
+W: Reading the Hasse diagram as if every upward line were the whole order. Comparability is what you reach by walking up.
+W: Using the number-theory $\mu(n)$ where the poset is not the divisors.
+N: [2] The divisors of 36: the length of the longest chain? = 5 ~ 0.02
+N: [2] The divisors of 36: the size of the largest antichain? = 3 ~ 0.012
+N: [2] The divisors of 72: how many are there in all? = 12 ~ 0.048
+N: [2] Subsets of a 5-set: the Mobius number of the top, from the bottom? = -1 ~ 0.004
+N: [2] $\mu(30)$ for the classical Mobius function? = -1 ~ 0.004
+N: [2] Binary strings of length 8 with period exactly 8? = 240 ~ 0.96
+N: [2] Lyndon words of length 5 in two letters? = 6 ~ 0.024
+N: [2] Functions from 4 things onto 2 things? = 14 ~ 0.056
+N: [2] Numbers from 1 to 30, none dividing another: how many at most? = 15 ~ 0.06
+C: [1] An antichain is a set in which | all are comparable | *no two are comparable | all are equal | one of them is larger than all the rest | Nothing beats anything.
+C: [2] A chain and an antichain can share | nothing | *at most one element | at least two of their members | half | Two in both would be comparable and not.
+C: [2] Dilworth's theorem says the width equals | the height | the number of elements in the longest chain | *the fewest chains that cover | the number of covers | Antichain size, chain cover.
+C: [2] Mirsky's theorem is proved by labelling each element with | its degree | the number of elements below it | *the longest chain ending there | a random number | Equal labels are incomparable.
+C: [2] Mobius inversion on the subset poset is the same as | sorting | *inclusion and exclusion | Dilworth | ranking everything in a queue | Alternating signs.
+C: [2] The classical $\mu(n)$ is zero exactly when | $n$ is even | $n$ is prime | *a prime is repeated in $n$ | $n$ has more than three factors | A squared factor kills it.
+C: [2] From 1 to 20, writing each number as a power of two times an odd number gives | 20 chains | *10 chains | 2 chains | one long chain | One chain for each odd number.
+X: [2] How many divisors has $2^a3^b$? (in a,b) = (a+1)*(b+1)
+X: [2] Binary strings of length $p$ with period exactly $p$, for $p$ prime? (in p) = 2^p-2
+Q: [4] Twenty people stand in a queue, each with a height and a weight. Prove that you can always pick five of them who are in the same order by height as by weight, or five of them in exactly the opposite order.
++ order by height, then it is a poset under both-smaller :: poset|order|both|partial
++ a chain is a group agreeing in both, an antichain one reversing both :: chain|antichain|agree|revers
++ if every chain has at most 4, Mirsky or Dilworth covers with at most 4 classes :: 4|four|cover|Mirsky|Dilworth
++ 4 classes hold at most 16 people, fewer than 20, so one has 5 :: 16|pigeon|more than|contradiction
+A: Order the people by one attribute, so that person $x$ is below person $y$ when $x$ is smaller in both height and weight. That is a partial order. A chain is a group whose heights and weights agree in order, and an antichain is a group in which the two orders are exactly opposite. Suppose no chain and no antichain had five members. Then the height of the poset is at most 4, so by Mirsky the twenty people are covered by at most 4 antichains, each with at most 4 members. That accounts for at most 16 people, which is fewer than 20, a contradiction. So one of the two kinds of group of five exists.
+Q: [3] Why is one half of Dilworth's theorem obvious and the other half not?
++ a chain meets an antichain in at most one element :: at most one|once|meets
++ so you need at least as many chains as the width :: at least|lower bound|need
++ the hard half is building exactly that many chains, which needs a matching argument :: hard|build|matching|construct
+A: Any chain meets any antichain in at most one element, since two elements of a chain are comparable and two of an antichain are not. So if there is an antichain of size $w$, every chain can cover at most one of its members and you need at least $w$ chains: that is the easy half, a lower bound. The hard half claims that $w$ chains always suffice, and this is a construction, usually got by a matching argument or by induction on a maximal antichain. Nothing about counting alone forces it to be true, and in fact the matching version fails for some infinite posets.

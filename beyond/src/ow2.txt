@@ -1,0 +1,335 @@
+# Fresh Beyond, Optics and Waves, part two.
+
+== ow-4-1
+S: Cut a photo in half and you have half of the picture. Cut a hologram in half and each half still shows the whole scene, only a bit less sharp, as if through a smaller window. A photo stores how bright the light was. A hologram stores the light itself. To understand it we must look at a place where nobody ever looks: the point where a lens brings parallel light together.
+<<<
+## What a microscope really does
+Light falls on an object with a fine pattern. The pattern bends it into several beams, like a grating: each beam belongs to one spacing in the object.
+!thm A lens sorts by direction | All light that leaves the object in the direction $\theta$ meets in one point of the focal plane, at the distance $x=f\tan\theta\approx f\theta$ from the axis. So the pattern in the focal plane is the **Fourier transform** of the object: spacing $d$ makes a spot at $x=\dfrac{f\lambda}d$.
+### Proof
+Parallel rays with the direction $\theta$ meet in the focal plane at $f\tan\theta$. A pattern with the spacing $d$ sends light to $d\sin\theta=\lambda$. For small angles $x=f\theta=\frac{f\lambda}d$. A general object is a sum of such patterns, and each makes its own pair of spots, as bright as its share. $\blacksquare$
+### Worked example 1: where are the spots?
+A grid with 50 lines per mm is lit by a green laser (532 nm). Behind it is a lens with $f=200$ mm. How far apart are the spots?
+Step 1. $d=\frac1{50}$ mm $=20$ μm.
+Step 2. $x=\frac{0.2\cdot532\cdot10^{-9}}{2\cdot10^{-5}}=5.32$ mm.
+Step 3. Fine patterns make spots far out, coarse ones near the axis. In the middle is the plain average brightness.
+!fig {"t":"draw","h":230,"e":["line 50 50 50 180 ink","text 50 206 t |object","curve 172 30 194 115 172 200 dim","curve 172 30 150 115 172 200 dim","text 172 222 t |lens","dash 255 40 255 190 dim","text 262 212 t |spots","line 430 50 430 180 ink","text 430 206 t |picture","line 50 115 430 115 gold","line 50 115 172 60 red","line 172 60 430 115 red","line 50 95 172 40 red","line 172 40 430 157 red","line 50 115 172 170 blue","line 172 170 430 115 blue","disc 255 115 4 gold","disc 255 78 4 red","disc 255 152 4 blue","disc 50 95 3 ink","disc 50 115 3 ink"]} | Rays with the same direction meet in one spot, wherever they come from (red). Then all come together again as a picture. What is stopped at a spot is missing in the picture.
+!thm Abbe's limit | A microscope can show a spacing $d$ only if at least one bent beam enters the lens. With an opening angle $\alpha$ on each side and a liquid of index $n$: $d_{\min}=\dfrac{\lambda}{2n\sin\alpha}$ (with light that comes in at an angle).
+### Worked example 2: the best that light can do
+Find $d_{\min}$ for $\lambda=500$ nm, oil with $n=1.52$, $\alpha=68°$.
+Step 1. $n\sin\alpha=1.52\cdot0.927=1.41$.
+Step 2. $d_{\min}=\frac{500}{2.82}=177$ nm.
+Step 3. A bacterium (1000 nm) is fine, a virus (100 nm) is not. For viruses use electrons, with waves a hundred thousand times shorter.
+### Worked example 3: wipe out a fence
+A photo shows a lion behind a fence of thin upright bars with even spacing. How can you remove the fence with a lens and a piece of black tape?
+Step 1. Put the slide in laser light and look at the focal plane. An even fence makes a row of sharp spots **sideways**.
+Step 2. The lion is spread over all places. Cover the row of spots with small black dots.
+Step 3. After the second half of the way the picture comes back: the lion, without a fence. Phones do the same with numbers and never touch a lens.
+### Worked example 4: see what is clear as glass
+A living cell absorbs nothing. It only delays the light by a phase $\varphi=0.1$. So the picture is evenly bright: $|e^{i\varphi}|^2=1$. How did Frits Zernike make it visible?
+Step 1. $e^{i\varphi}\approx1+i\varphi$. The 1 is the straight light, which meets in one spot. The rest is spread.
+Step 2. Put a small plate in the spot that turns it by a quarter wave: $1\to i$. Then the wave is $i+i\varphi=i(1+\varphi)$.
+Step 3. Brightness: $(1+\varphi)^2\approx1+2\varphi=1.2$. A phase has become 20% more light. For the first time people could watch living cells divide without killing them with dye. Nobel Prize 1953.
+## Holograms
+!def Hologram | A film records where the light from the object ($O$) and a clean beam ($R$) add up: $|R+O|^2=|R|^2+|O|^2+R^*O+RO^*$. When the film is lit with $R$ again, the third part becomes $|R|^2O$: the **wave of the object** itself, with all its directions.
+### Proof
+The film lets through a share that depends on the recorded brightness. Lit by $R$, the light behind it is $R\,(|R|^2+|O|^2)+|R|^2O+R^2O^*$. The middle term is $O$ times a constant number, since the clean beam is equally bright everywhere. An eye behind the film cannot tell it from light that comes from the object. $\blacksquare$
+### Worked example 5: how fine must the film be?
+The two beams meet at 30° with $\lambda=633$ nm. How far apart are the lines?
+Step 1. Two plane waves with the angle $\theta$ make lines with the spacing $\frac\lambda{2\sin(\theta/2)}$.
+Step 2. $\frac{633}{2\sin15°}=1220$ nm.
+Step 3. That is 800 lines per mm. Nothing may move by even a tenth of this during the exposure, not even by a loud voice. And the light must keep its rhythm over the whole depth of the scene: only a laser does. Dennis Gabor had the idea in 1947, thirteen years before the first laser.
+### Worked example 6: why each piece shows everything
+Take a piece of 1 cm from a hologram of 10 cm. What is lost?
+Step 1. Light from each point of the object reached each place on the film. So each piece has news of every point.
+Step 2. The piece is a smaller window: fewer directions to look from.
+Step 3. Sharpness: a smaller opening bends more, so details ten times coarser. Nothing is missing, all is a bit softer.
+### Going deeper: a photo of what is behind the corner
+If light is a sum of waves, then a camera need not have a lens. Record the pattern and let a computer do the second half. So telescopes on several continents were joined into one with the size of the Earth. In 2019 they showed the shadow of a black hole in the galaxy M87, a ring of $\frac{40}{1\,000\,000}$ of a second of arc. That is like seeing an orange on the Moon. Each telescope had measured only a few points of the Fourier transform. Teams worked separately, so as not to infect each other with hopes, and all got the same ring. The thing they looked at was never in any camera as a picture.
+!exam If a question asks what happens when part of the focal plane is covered: middle covered, only edges stay visible; outside covered, the picture gets blurred.
+>>>
+F: x=\frac{f\lambda}d :: spot in the focal plane for the spacing d
+F: d_{\min}=\frac\lambda{2n\sin\alpha} :: Abbe
+F: |R+O|^2=|R|^2+|O|^2+R^*O+RO^* :: hologram: the third part holds the object
+W: Thinking that a better lens grinder could beat Abbe's limit. It comes from the wave, not from the glass.
+W: Mixing up focal plane and picture plane. In the first you see spacings, in the second places.
+W: Saying that a hologram is a 3D photo made of many pictures. It stores one light wave.
+N: [2] $\lambda=600$ nm, $f=0.5$ m, spacing 15 μm. How far from the axis is the first spot, in mm? = 20 ~ 0.08
+N: [2] A spot lies at 4 mm for $f=0.25$ m and $\lambda=500$ nm. What is the spacing in μm? Give your answer to 3 significant figures. = 31.25 ~ 0.06
+N: [2] $\lambda=400$ nm, $n\sin\alpha=0.8$. Find Abbe's limit in nm. = 250 ~ 1.0
+N: [2] For a chip $\lambda=13.5$ nm and $n\sin\alpha=0.33$. Find $\frac{\lambda}{2n\sin\alpha}$ in nm. Give your answer to 3 significant figures. = 20.4545 ~ 0.06
+N: [2] $\varphi=0.05$. By how many percent is the cell brighter in Zernike's microscope (first order)? = 10 ~ 0.04
+N: [2] Two beams with 532 nm meet at 60°. How far apart are the lines, in nm? = 532 ~ 2.1
+N: [2] How large does an orange of 8 cm on the Moon (384 000 km) look, in millionths of a second of arc? (1 rad = 206 265 seconds) Give your answer to 3 significant figures. = 42.9719 ~ 0.06
+N: [2] The angle of resolution of a telescope as large as the Earth (12 700 km) at 1.3 mm: find $\frac\lambda D$ in millionths of a second of arc. Give your answer to 3 significant figures. = 21.1137 ~ 0.06
+N: [2] A piece of a hologram has $\frac14$ of the width. By which factor are the finest details larger? = 4 ~ 0.016
+C: [1] In the focal plane of a lens fine details of the object are found | in the middle | *far from the axis | nowhere | at one side only | $x=\frac{f\lambda}d$.
+C: [2] You cover all but the central spot. The picture shows | only edges | the whole object | *an even brightness | nothing | The average is all that is left.
+C: [2] Oil between glass and lens helps because | it cleans | *the wave in it is shorter | it is yellow | it cools | $n$ stands below.
+C: [2] A normal photo loses | the brightness | the colour | *the phase | the size | Film sees only $|E|^2$.
+C: [2] Without the clean beam $R$ the film would record | the hologram | *only $|O|^2$, without directions | nothing | $R$ | The mixed terms are missing.
+C: [2] An electron microscope shows more because | electrons are small balls | *electron waves are far shorter | it is larger | it is dark | $\lambda=\frac hp$.
+C: [2] To take the fine grain out of a photo you cover | the middle | *the outside of the focal plane | one side | nothing | Grain is made of small spacings.
+X: [2] Spot for the spacing $d$ with focal length $f$ and wavelength $L$. (in f,L,d) = f*L/d
+X: [2] Exact brightness $|i+i\varphi|^2$ in Zernike's microscope. (in p) = (1+p)^2
+Q: [4] Explain why each half of a hologram still shows the whole object, but each half of a photo only half.
++ in a photo each point of the object goes to one point of the film :: one point|one place|each point
++ in a hologram light from each point reaches the whole film :: whole|everywhere|all
++ so each piece holds news of every point :: every|piece|all points
++ a smaller piece is a smaller window: less sharp, fewer directions :: sharp|window|direction
+A: In a camera the lens sends the light from one point of the object to one point of the film. Half of the film is half of the points. For a hologram there is no lens: light from each point of the object spreads over the whole film and leaves its trace everywhere. So each piece knows every point. A smaller piece only shows it from fewer directions and less sharply.
+Q: [3] Why could Ernst Abbe say for certain that nobody would ever see an atom in an ordinary light microscope?
++ smallest spacing is about half a wavelength :: half|\lambda|wavelength
++ about 200 nm :: 200|nm
++ atoms are about 0.1–0.3 nm, a thousand times smaller :: 0.1|0.2|0.3|thousand|smaller
+A: The finest spacing that light can carry through a lens is about half of its wavelength, so about 200 nm. Atoms are about 0.2 nm in size, a thousand times smaller. No better glass can help, because the limit lies in the light itself. One needs shorter waves, or other tricks, such as a needle or electrons.
+
+
+== ow-4-2
+S: Clap once in a cathedral and it answers for eight seconds. A Bach fugue sounds divine there and a speech is mud. In 1895 a young lecturer at Harvard was asked why nobody could understand a word in the new hall. Wallace Sabine carried seat cushions from the theatre across the street, night after night, blew an organ pipe, and listened with a stopwatch until it was silent. In the morning he had to bring the cushions back.
+<<<
+## How loud, how high
+!def Decibel | $L=10\log_{10}\dfrac I{I_0}$ with $I_0=10^{-12}$ W/m². Ten times the intensity is $+10$ dB, twice is $+3$ dB.
+### Worked example 1: a class full of voices
+One student speaks with 60 dB at your ear. How loud are 30 who all speak at once? How many are needed for 80 dB?
+Step 1. Intensities add: $30I$. $10\log_{10}30=14.8$ dB more: 74.8 dB.
+Step 2. $+20$ dB is a factor 100: a hundred students.
+Step 3. To the ear $+10$ dB sounds only about **twice** as loud. That is why it is so hard to feel danger: at a concert with 105 dB the power is 10 000 times that of a loud talk at 65.
+!warn Damage depends on intensity × time. 85 dB is allowed for 8 hours a day at work. Each $+3$ dB halves the time: 100 dB only 15 minutes.
+!def Ear | The inner ear is a coiled tube with a band that is stiff at the entrance and soft at the end. Each place swings best at one frequency. So the ear is a machine for Fourier transforms, with 3500 inner hair cells. They do not grow again.
+## Rooms
+!def Reverberation time | $T_{60}$ is the time in which the sound falls by 60 dB, to a millionth.
+!thm Sabine | $T_{60}=0.161\,\dfrac VA$ with the volume $V$ in m³ and $A=\sum\alpha_iS_i$, each surface times the share of sound it swallows.
+### Proof
+In a room full of sound with energy density $w$, sound runs in all directions and hits each m² of wall with the intensity $\frac{cw}4$. So $V\dot w=-\frac{cA}4w$, and $w=w_0e^{-\frac{cA}{4V}t}$. For a millionth: $\frac{cA}{4V}T=6\ln10=13.8$. With $c=343$ m/s: $T=\frac{55.3}{343}\frac VA=0.161\frac VA$. $\blacksquare$
+### Worked example 2: save a classroom
+A room $10\times7\times3$ m has hard walls and a hard floor ($\alpha=0.03$). 25 students swallow $0.5$ m² each. How long does it ring? How much changes if the ceiling is covered with $\alpha=0.7$?
+Step 1. $V=210$ m³. Surfaces: $2\cdot70+2\cdot51=242$ m². $A=7.26+12.5=19.8$. $T=1.71$ s.
+Step 2. For speech 0.6 s is good. New: ceiling $70\cdot0.7=49$ in place of 2.1: $A=66.7$. $T=0.507$ s.
+Step 3. Suddenly everybody is quieter too: nobody has to shout over the echo of the others.
+!fig {"t":"chart","x":[0,2.2],"y":[0,66],"lx":"time in s","ly":"dB above silence","c":[{"p":[[0,60],[1.71,0]],"col":"red","lab":"bare room: 1.7 s","at":1.1,"dx":60,"dy":-10},{"p":[[0,60],[0.51,0]],"col":"blue","lab":"soft: 0.5 s","at":0.3,"dx":-22,"dy":62}]} | In decibels the sound falls along a straight line. The steeper, the clearer the words.
+### Worked example 3: the organ pipe
+How long is an open pipe for 16 Hz, the lowest tone of large organs? And a pipe closed at one end?
+Step 1. Open: $f=\frac c{2l}$, $l=\frac{343}{32}=10.7$ m.
+Step 2. Closed: $f=\frac c{4l}$: half as long, $5.36$ m. It has only the odd overtones and sounds hollow, like a clarinet.
+Step 3. When it gets warmer the air in the pipes gets faster and all pipes go sharp, about 3 cents per degree. The strings of a violin go flat. So an orchestra must tune again when the hall is warm.
+## Seeing with sound
+!thm Echo | A pulse that comes back after the time $t$ was reflected at the depth $d=\frac{ct}2$. At a border between two media with $Z=\varrho c$ the share $\left(\dfrac{Z_1-Z_2}{Z_1+Z_2}\right)^2$ of the energy returns.
+### Worked example 4: a first photo
+Ultrasound at 5 MHz in the body ($c=1540$ m/s). How fine are the details? How long does a pulse take to 12 cm and back? How many pictures of 128 lines a second are possible?
+Step 1. $\lambda=\frac{1540}{5\cdot10^6}=0.31$ mm. Finer than that is not possible.
+Step 2. $t=\frac{0.24}{1540}=156$ μs.
+Step 3. 128 lines take 20 ms: 50 pictures a second. Enough to see a heart beat.
+### Worked example 5: how fast does the blood flow?
+The probe sends 4 MHz at 60° to an artery. The echo is higher by 1.56 kHz. Find the speed.
+Step 1. The shift happens twice (moving ear, then moving source): $\Delta f=2f\frac vc\cos\theta$.
+Step 2. $v=\frac{1560\cdot1540}{2\cdot4\cdot10^6\cdot0.5}=0.601$ m/s.
+Step 3. The shift lies in the range we can hear. So the doctor simply sends it to a loudspeaker: whoosh, whoosh.
+### Worked example 6: a bat and a moth
+A bat calls with 50 kHz every 0.1 s. How small may a moth be, and from how far can it be found before the next call?
+Step 1. $\lambda=\frac{343}{50\,000}=6.9$ mm. Things much smaller than that hardly reflect: a moth of 1 cm is fine.
+Step 2. Echo before the next call: $d=\frac{343\cdot0.1}2=17$ m. In truth the echo of a moth is too weak beyond some metres.
+Step 3. When it gets close the bat calls up to 200 times a second. Some moths hear it and drop like stones. Others click back and spoil the picture.
+### Going deeper: why an octave sounds the same
+Pluck a string: it sounds with $f,2f,3f,4f,\dots$ Two tones sound well together when many of their overtones meet. For $2:1$ all of the higher ones meet, for $3:2$ every second one. A piano cannot be right for all keys: twelve steps of $\frac32$ give 129.7, seven octaves give 128. So the small error is shared out among all fifths, each is $2^{7/12}=1.4983$. We have become used to it. But is it nature or habit? The Tsimané in the forest of Bolivia, who hardly ever hear western music, find chords that hurt our ears as pleasant as the smooth ones. They also do not hear an octave as "the same tone". Physics makes the overtones. What we love, we learn.
+!exam Never add decibels. Turn them into intensities, add these, turn back.
+>>>
+F: L=10\log_{10}\frac I{I_0} :: level in dB
+F: T_{60}=0.161\frac VA :: Sabine, metres and seconds
+F: d=\frac{ct}2 :: echo
+F: \Delta f=2f\frac vc\cos\theta :: Doppler echo
+W: 60 dB + 60 dB = 120 dB. It is 63 dB.
+W: Forgetting the way back in an echo.
+W: Mixing up insulation (sound does not pass the wall) and absorption (sound does not come back). Foam on a wall does not stop your neighbour's music.
+N: [2] A machine makes 80 dB. How loud are four of them, in dB? Give your answer to 3 significant figures. = 86.0206 ~ 0.06
+N: [2] Which intensity has 90 dB, in mW/m²? = 1 ~ 0.004
+N: [2] $V=5000$ m³, $A=400$ m². Find the reverberation time in s. Give your answer to 3 significant figures. = 2.0125 ~ 0.006
+N: [2] A church has 12 000 m³ and rings for 6 s. What is $A$ in m²? = 322 ~ 1.3
+N: [2] How long is a pipe closed at one end for 110 Hz, in m ($c=343$)? Give your answer to 3 significant figures. = 0.779545 ~ 0.0006
+N: [2] An echo in the body comes back after 65 μs ($c=1540$ m/s). How deep, in cm? Give your answer to 3 significant figures. = 5.005 ~ 0.006
+N: [2] Air $Z=415$, water $Z=1.48\cdot10^6$. What share of the sound energy enters the water from air, in percent? Give your answer to 3 significant figures. = 0.112099 ~ 0.0006
+N: [2] 85 dB are allowed for 8 h. How many minutes are allowed for 94 dB (halve for each 3 dB)? = 60 ~ 0.24
+N: [2] $f=5$ MHz, $v=0.5$ m/s, $\theta=0$, $c=1540$ m/s. Find the shift in kHz. Give your answer to 3 significant figures. = 3.24675 ~ 0.006
+C: [1] Twice the intensity is | +2 dB | *+3 dB | +6 dB | +10 dB | $10\log_{10}2=3.01$.
+C: [2] A full hall rings shorter than an empty one, because | people are warm | *clothes and bodies swallow sound | the volume is smaller | people talk | $A$ grows.
+C: [2] Gel is needed for ultrasound because | it cools | *air would send nearly all of it back | it conducts current | it is sterile | $Z$ of air is 4000 times smaller.
+C: [2] A clarinet (closed at one end) has mainly | even overtones | *odd overtones | no overtones | only one tone | It sounds $f,3f,5f$ and so on.
+C: [2] Higher ultrasound frequency gives | deeper pictures | *finer pictures, but not so deep | slower pictures | louder pictures | Short waves are swallowed faster.
+C: [2] High tones are lost first with age, because | they are louder | *the hair cells at the entrance of the inner ear work for every sound that comes in | high tones are rare | the ear grows | They sit at the stiff front end.
+C: [2] A pure fifth is $\frac32$. On the piano it is | exactly that | *a tiny bit smaller | much larger | $\frac43$ | 1.4983.
+X: [2] $n$ equal sources, each with the level $L$. What is the total level? Write log for the natural logarithm. (in L,n) = L+10*log(n)/log(10)
+X: [2] The absorption area of a room is doubled and the volume tripled. By which factor $k$ changes $T_{60}$, times $T$? (in T) = 1.5*T
+Q: [4] A band wants to stop the noise that the neighbours hear and glues egg cartons to the walls. Explain why this helps little and what would help.
++ soft stuff swallows echo inside the room :: echo|absor|inside|swallow
++ but sound still goes through thin light material :: through|light|thin
++ needed: heavy walls :: heavy|mass|thick
++ or two layers with air between, no gaps :: gap|double|two|air|seal
+A: Egg cartons are light. At best they swallow some echo inside the room, so the band sounds drier. The sound that goes through the wall hardly gets less. To stop it one needs mass: heavy walls and doors, better two separate heavy layers with an air gap, and no cracks, since sound slips through each gap.
+Q: [3] Why can an ultrasound picture not see the lungs well, but the liver very well?
++ lungs are full of air :: air
++ $Z$ of air is very different: nearly everything is reflected :: reflect|Z|back
++ liver is soft tissue with small differences :: small|similar|tissue|liver
+A: The lungs are full of air. At the border from tissue to air $Z$ changes by a factor of thousands, so nearly all of the sound is thrown back at once and nothing from behind can be seen. In the liver $Z$ changes only a little from place to place: each border sends back a small echo and lets the rest go on.
+
+== ow-5-1
+S: Glass is full of electrons, and yet you look through it. Milk is made of clear water and clear fat, and is white. The sky is made of clear air, and is blue. In the evening the same air is red. All this is done by one little actor: an electron on a spring, which swings along when light goes by. Ask only: how does the colour of the light compare with the pitch of the spring?
+<<<
+## An electron on a spring
+!thm Lorentz | $\ddot x+\gamma\dot x+\omega_0^2x=-\frac{eE}m$ gives $n^2\approx1+\frac{Ne^2}{\varepsilon_0m}\,\frac{1}{\omega_0^2-\omega^2-i\gamma\omega}$. Below $\omega_0$: $n>1$, and rising towards blue.
+### Worked example 1: does light slow down?
+Light in glass "travels at $\frac c{1.5}$". But between the atoms there is nothing. So why?
+Step 1. The incoming wave goes on at $c$. Each electron swings and sends out a small wave of its own, a little late.
+Step 2. The sum of both is again a wave of the same frequency, and its crests come later: as though it were slower.
+Step 3. A sheet of thickness $d$ delays the crests by $\frac{(n-1)d}c$. For 1 mm of glass: $1.67$ ps. When the light is out it is as quick as before, with no need to speed up: nothing was ever slow.
+### Worked example 2: a prism
+Crown glass: $n=1.522$ at 486 nm (blue), 1.514 at 656 nm (red). A thin prism with the angle 20°. How far apart?
+Step 1. Deflection of a thin prism: $\delta=(n-1)A$.
+Step 2. Blue $10.44°$, red $10.28°$: $0.16$° apart.
+Step 3. Small! At 3 m that is 8 mm. Newton used a hole in the shutter and 22 feet of room. For lenses it is a nuisance: blue is focused nearer than red. Two sorts of glass, one bending more, one spreading more, cure it: Newton thought that impossible and built mirrors.
+### Worked example 3: the group arrives later
+Fused silica at 800 nm: $n=1.4533$, $\frac{dn}{d\lambda}=-0.0173$ per µm. How fast is a pulse?
+!def Group index | $n_g=n-\lambda\frac{dn}{d\lambda}$. A pulse travels at $\frac c{n_g}$, the crests at $\frac cn$.
+Step 1. $n_g=1.4533+0.8\cdot0.0173=1.47$.
+Step 2. The pulse is 1% slower than its own crests: they run through it from back to front.
+Step 3. And blue slower than red: a pulse of 10 fs becomes three times as long in only a few millimetres of glass. In a fibre of 100 km it would run into its neighbour. So one uses 1.3 µm, where the curve has its flat place, or one undoes it at the end with a fibre that does the opposite.
+## Scattering
+!thm Rayleigh (1871) | A particle much smaller than the wavelength scatters $\propto\frac{a^6}{\lambda^4}$.
+### Worked example 4: blue
+How much more is blue (450 nm) scattered than red (650 nm)?
+Step 1. $\left(\frac{650}{450}\right)^4=4.35$.
+Step 2. Why $\lambda^{-4}$: a driven charge sends out $E\propto\ddot x\propto\omega^2$, power $\propto\omega^4$. All springs in air are tuned to ultraviolet, so they swing in step.
+Step 3. Why not violet, then? The Sun sends less of it, ozone takes some, and the eye is weak there. And at right angles to the Sun the sky is polarised: bees find their way by it.
+### Worked example 5: a red evening
+Seen straight up, 20% of the blue light is scattered out, 5% of the red. At sunset the path is 38 times as long. What comes?
+Step 1. Blue: $0.8^{38}=2.08\cdot10^{-4}$.
+Step 2. Red: $0.95^{38}=0.142$.
+Step 3. Seven hundred times as much red as blue. The blue that you miss is just then making the sky blue for someone further west. Moon in eclipse: all the sunsets of the Earth at once, thrown on its face.
+!fig {"t":"draw","h":220,"e":["ring 240 330 190 blue","arc 240 330 224 20 160 dim","disc 240 140 6 ink","line 240 134 240 106 gold","line 240 134 348 134 red","text 240 96 gold |noon: short","text 372 154 red |evening: 38 times as long","text 240 196 blue |Earth","text 80 110 dim |air (drawn too thick)"]} | The same air, another path. The blue gets lost on the way.
+### Worked example 6: milk and clouds
+Why is a cloud white and not blue?
+Step 1. Droplets of 10 µm are twenty times larger than $\lambda$: they do not know colours, they simply cast light about.
+Step 2. A gram of water as 10 µm drops: cross-section $\frac{3}{4a\rho}\cdot$ mass: $\frac{3\cdot10^{-3}}{4\cdot5\cdot10^{-6}\cdot1000}=0.15$ m². As vapour: almost nothing.
+Step 3. Milk with one drop in a glass of water: bluish from the side, reddish through. Fat droplets below $\lambda$. Blue eyes are that as well: there is no blue in them, only a clear mist before black. Butterflies and jays do it with layers.
+### Going deeper: a holiday on the Mediterranean
+In the summer of 1921 C. V. Raman, professor in Calcutta, sailed home from Europe. Lord Rayleigh had said that the blue of the sea is only the mirrored sky. Raman stood at the rail with a small prism of his own, looked at the water at the angle at which mirrored light vanishes, and it was still blue, even deeper. Before the ship was in Bombay he had written his paper: the water itself scatters. That did not let him go. If light scatters from molecules, could they not keep some of its energy, so that it changes **colour**? On 28 February 1928 he and K. S. Krishnan saw it, with sunlight, a telescope as lens and their own eyes: weak lines beside the strong one, one photon in ten million. Each molecule has its own set. He was so sure of himself that he booked the ship to Stockholm for the winter of 1930 in July, before anything had been announced. He got it. The instruments had cost about two hundred rupees. Today one points a laser at a tablet, a drop of paint or a stone on Mars, and the scattered light says what it is. In India 28 February is National Science Day.
+!exam Compare the size with the wavelength first. Much smaller: $\lambda^{-4}$, blue. About equal: rings and odd colours. Much larger: white.
+>>>
+F: n^2\approx1+\frac{Ne^2}{\varepsilon_0m(\omega_0^2-\omega^2)} :: the spring model
+F: n_g=n-\lambda\,\frac{dn}{d\lambda} :: how late a pulse is
+F: \sigma\propto\frac{a^6}{\lambda^4} :: Rayleigh's scattering
+W: "The sky is blue since it mirrors the sea." The other way round, in part.
+W: "Photons get tired in glass and speed up afterwards." The sum of waves has late crests, that is all.
+W: Using Rayleigh for fog. The drops are far too large.
+N: [2] How many times more strongly does air scatter 400 nm than 800 nm? = 16 ~ 0.064
+N: [2] $n=1.5$, $\frac{dn}{d\lambda}=-0.05$ per µm at 0.6 µm. $n_g$? = 1.53 ~ 0.0061
+N: [2] A prism of 10° with $n=1.62$. Deflection in degrees? = 6.2 ~ 0.025
+N: [2] 10% is lost on one unit of path. What share gets through 20 units? Give your answer to 3 significant figures. = 0.121577 ~ 0.0006
+N: [2] Particles twice as large, still tiny. By what factor does each scatter more? = 64 ~ 0.26
+N: [2] And the same mass of them in all: by what factor more? = 8 ~ 0.032
+N: [2] By how many ps does 6 mm of glass ($n_g=1.5$) delay a pulse against vacuum? Give your answer to 3 significant figures. = 10.0067 ~ 0.06
+N: [2] $n=1.33$. How fast do crests go in water, in $10^8$ m/s? Give your answer to 3 significant figures. = 2.25414 ~ 0.006
+N: [2] Thickness of air straight up 8 km. Path in evening light at 38 times, in km? = 304 ~ 1.2
+C: [1] The sky is blue because small molecules scatter | red more | *blue more | all alike | nothing | Fourth power.
+C: [2] The sunset is red as the blue | is weaker in the Sun | *has been scattered out on the long way | is swallowed by water | is bent up | Others see it as their blue sky.
+C: [2] In glass, blue compared with red is | faster | *slower and bent more | equal | not let through | Nearer to the ultraviolet spring.
+C: [2] A cloud is white since its drops | are water | *are much larger than the wavelength | are cold | shine | All colours alike.
+C: [2] A pulse travels at | the speed of the crests | *the group velocity | always c | the speed of the electrons | Group index.
+C: [2] In Raman scattering the light | gets stronger | *changes its colour a little | stops | is bent | The molecule keeps some.
+C: [2] Blue eyes are blue owing to | a blue dye | *scattering in a clear layer | the sky | little light | No dye at all.
+X: [2] How many times more is wavelength $a$ scattered than $b$, by tiny particles? (in a,b) = (b/a)^4
+X: [2] A share $p$ is lost on one unit. What share is left after $n$ units? (in n,p) = (1-p)^n
+Q: [4] A child asks why the sky is blue but the evening sky is red. Answer so that both follow from one thing.
++ sunlight has all colours :: all colours|white|mix
++ air throws blue about more :: blue|scatter|throw|more
++ by day blue comes from everywhere :: everywhere|all sides|sky
++ in the evening long path, blue lost, red left :: long|path|left|red
+A: Sunlight is a mixture of all colours. The tiny bits of air throw blue light about much more than red. By day some blue comes to you from every part of the sky after being thrown about: so the sky is blue. In the evening the light comes in flat and has to go through nearly forty times as much air. On this way almost all the blue is thrown out, and what is left when it gets to you is red.
+Q: [3] Why does a pulse of light get longer in glass even though nothing is taken from it?
++ short pulse contains many colours :: many|colours|frequencies|wide
++ each travels at its own speed (dispersion) :: speed|dispersion|slower
++ red arrives first, blue last :: first|last|spread|apart
+A: A short pulse is always made of a wide band of colours. In glass the colours do not travel equally fast: blue is slower than red. So after a stretch the red part is in front and the blue behind, and the pulse has been drawn out in time. If one delays the red by the same amount it is short again.
+
+
+== ow-5-2
+S: A green laser pointer has no green laser in it. Within there is an infrared one, which nobody sees, and a crystal that makes one green photon out of two red ones. In ordinary light such a thing never happens: two torch beams go through each other as if the other were not there. But if light is strong enough it shakes the electrons beyond what their spring can take. Then glass begins to answer, to focus, to sing in new colours, and one can film an electron.
+<<<
+## A spring that is pulled too far
+!def Nonlinear polarisation | $P=\varepsilon_0\left(\chi^{(1)}E+\chi^{(2)}E^2+\chi^{(3)}E^3+\dots\right)$. For weak light only the first counts.
+### Worked example 1: how strong is strong?
+The field in an atom is $5\cdot10^{11}$ V/m. Sunlight: 1 kW/m². A laser pulse: 1 mJ in 100 fs, focused on 100 µm². Fields?
+Step 1. $I=\frac12\varepsilon_0cE^2$. Sun: $E=\sqrt{\frac{2\cdot1000}{8.85\cdot10^{-12}\cdot3\cdot10^8}}=868$ V/m.
+Step 2. Pulse: $10^{10}$ W on $10^{-10}$ m²: $10^{20}$ W/m²: $E=2.74\cdot10^{11}$ V/m.
+Step 3. Sun: a thousand-millionth of the field in the atom. Pulse: half of it! That is why all this began only in 1961, one year after the laser.
+### Worked example 2: twice the tone
+$E=E_0\cos\omega t$. What does the $E^2$ do?
+Step 1. $\cos^2\omega t=\frac12+\frac12\cos2\omega t$.
+Step 2. The electrons swing at $2\omega$ too and send it out: 1064 nm becomes $532$ nm, green. And a constant part: a voltage from light.
+Step 3. In glass and all that looks the same from left and right $\chi^{(2)}=0$: with $E\to-E$ also $P\to-P$, and $E^2$ does not do so. One needs lopsided crystals. At a surface, too, left and right differ: so one sees **only** the topmost layer of molecules.
+### Worked example 3: in step
+In a crystal of 5 mm: at 1064 nm $n=1.75$, at 532 nm $n=1.79$. What comes out?
+Step 1. Each slice sends out green in step with the infrared there. But green from the front travels more slowly than the infrared: they get out of step.
+Step 2. After $L_c=\frac{\lambda}{4\,\Delta n}=\frac{1.064}{4\cdot0.04}=6.65$ µm the new green cancels the old. So only a few µm work, not 5 mm.
+Step 3. Cure 1: a birefringent crystal cut at the angle at which one polarisation at 532 sees the same $n$ as the other at 1064. Cure 2: turn the crystal over every 6.65 µm. Then all of 5 mm adds up in step: strength $\propto L^2$, hundreds of thousands of times more.
+!fig {"t":"chart","x":[0,6.6],"y":[0,8.4],"lx":"way through the crystal, in L_c","ly":"green light","h":240,"xt":[[1,"1"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],"c":[{"f":"0.22*x*x","col":"red","lab":"in step","at":5,"dx":-62,"dy":-6},{"f":"0.36*(sin(1.5708*x))^2","col":"blue","lab":"out of step","at":4.6,"dx":-6,"dy":-14}]} | In step the light grows with the square of the way. Out of step it comes and goes and never gets anywhere.
+### Worked example 4: one into two
+Backwards: a blue photon of 405 nm splits in two. One has 780 nm. The other?
+Step 1. Energy: $\frac1{405}=\frac1{780}+\frac1\lambda$.
+Step 2. $\lambda=842$ nm.
+Step 3. It happens to one in some $10^{9}$, by itself, and nobody knows when. But they always come in **pairs**, and what is measured on one is at once certain for the other. Almost all tests of Bell's inequality since 1990 use them. A click on one side says: now there is just one photon on the other.
+## The third term
+### Worked example 5: light makes its own lens
+$n=n_0+n_2I$, glass: $n_2=3\cdot10^{-20}$ m²/W. What does a beam do that is strongest in the middle?
+Step 1. $n$ is larger in the middle: that is a lens. The beam draws itself together, becomes stronger, the lens too…
+Step 2. Against this works diffraction. Both go with $\frac1{r^2}$: so it is only the **power** that decides. $P_c\approx\frac{0.15\,\lambda^2}{n_0n_2}=\frac{0.15\cdot(8\cdot10^{-7})^2}{1.45\cdot3\cdot10^{-20}}=2.21$ MW.
+Step 3. Above this it collapses and burns a thread into the glass. A pulse of 100 fs has it already with 0.2 µJ. That was the wall against which all lasers ran in 1980.
+### Worked example 6: stretch, strengthen, squeeze
+How did one get over the wall? (Donna Strickland and Gérard Mourou, 1985)
+Step 1. **Stretch**: with gratings let red go ahead: 100 fs become 1 ns: power $10^4$ times smaller.
+Step 2. **Strengthen** by a million: glass does not notice.
+Step 3. **Squeeze** with two gratings that do the opposite: $\frac{1\ \text J}{100\ \text{fs}}=10$ TW. That is half of what all the people in the world use, for a ten-million-millionth of a second. Some 30 million eye operations use such pulses: they cut without heat. It was the first paper of her life. Nobel Prize 2018.
+### Worked example 7: filming an electron
+Such a pulse in a gas: the field tears an electron out of its atom, turns round and throws it back. It hits and gives off light. How short?
+Step 1. It happens every half period: at 800 nm every 1.33 fs a flash.
+Step 2. Greatest energy: $I_p+3.17\,U_p$. Argon (15.8 eV) with $U_p=30$ eV: $111$ eV: X-rays from red light, the 71st harmonic.
+Step 3. Each flash lasts about 100 **attoseconds**. One second holds more than twice as many attoseconds as there have been seconds since the beginning of the world. With this one saw in 2010 that an electron leaves neon a shade later from one orbit than from another: 20 as. Pierre Agostini, Ferenc Krausz and Anne L'Huillier got the Nobel Prize for it in 2023. L'Huillier got the news on the telephone in the middle of a lecture, and went back in to finish it.
+### Going deeper: the printer's mistake
+In the summer of 1961 Peter Franken and three others in Ann Arbor borrowed a ruby laser, barely a year after the first, and shone 3 joules of deep red light, 694 nm, into a quartz crystal. Behind it stood a prism and a photographic plate. The red had burned a thick spot in it; and there, where 347 nm must be, was a tiny weak dot. Of ten million million million red photons some hundred thousand million had become ultraviolet. It was the first time in history that light of one colour had made light of another in clear matter, just as that. They sent the picture to Physical Review Letters. It was printed with an arrow that says "the second harmonic". The arrow points at nothing at all. Somebody at the press had seen a bit of dirt on the plate and touched it up. The most famous picture in nonlinear optics therefore shows only its own caption. Nobody doubted it nonetheless, for all could do it again. The green pointer in the classroom and the best clocks in the world stand on that little speck. And part of the Nobel prize for this field, in 1981, went to Nicolaas Bloembergen, who had worked out the theory within a year of that dot.
+!exam Which term? $E^2$: two photons, new sum or double, only in lopsided crystals. $E^3$: in everything, lens and three photons. And always ask: do they stay in step?
+>>>
+F: P=\varepsilon_0(\chi^{(1)}E+\chi^{(2)}E^2+\chi^{(3)}E^3) :: what strong light does to matter
+F: L_c=\frac{\lambda}{4\,\Delta n} :: how far old and new light stay in step
+F: \frac1{\lambda_p}=\frac1{\lambda_1}+\frac1{\lambda_2} :: one photon into two
+F: n=n_0+n_2I :: light that makes its own lens
+W: "Two photons join as soon as they meet." Only in matter, strong and in step.
+W: "Glass can double light." Not in bulk: it looks the same from both sides.
+W: Adding wavelengths. The **frequencies** add up.
+N: [2] The second harmonic of 1550 nm, in nm? = 775 ~ 3.1
+N: [2] The third harmonic of 1064 nm, in nm? Give your answer to 3 significant figures. = 354.667 ~ 0.6
+N: [2] Sum of 1064 nm and 532 nm: wavelength in nm? Give your answer to 3 significant figures. = 354.667 ~ 0.6
+N: [2] 532 nm splits; one photon has 810 nm. The other, in nm? Give your answer to 3 significant figures. = 1550.07 ~ 6.0
+N: [2] $\Delta n=0.02$ at 800 nm. $L_c$ in µm? = 10 ~ 0.04
+N: [2] 2 mJ in 50 fs. Power in GW? = 40 ~ 0.16
+N: [2] Half as long in step, how many times less light? = 4 ~ 0.016
+N: [2] $n_2=3\cdot10^{-20}$, $I=10^{17}$ W/m². By how much does $n$ rise? = 0.003 ~ 1.2e-05
+N: [2] Twice the laser power in doubling (little is used up): by what factor does the green grow? = 4 ~ 0.016
+C: [1] Doubling the frequency makes 1064 nm into | 2128 nm | *532 nm | 1064 nm | 266 nm | Half the wavelength.
+C: [2] $\chi^{(2)}$ is zero in materials that | are clear | *look the same from both sides (centre of symmetry) | are hard | are thin | So glass cannot.
+C: [2] Phase matching means that | colours are alike | *old and new light stay in step | the beam is round | the crystal is cold | Then all adds up.
+C: [2] Self-focusing starts above a certain | intensity | *power | colour | time | Both sides go like 1/r².
+C: [2] Chirped pulse amplification stretches a pulse so as | to save energy | *not to destroy the amplifier | to change colour | to see it | Then it is squeezed again.
+C: [2] In splitting one photon into two what is kept is | the wavelength | *the energy and the momentum | the number | the colour | So the pair is linked.
+C: [2] Attosecond flashes come from electrons that | fall to the ground | *are torn out and thrown back on their atom | run in a wire | decay | Twice in each period.
+X: [2] A photon of wavelength $a$ splits, one gets $b$. The other? (in a,b) = a*b/(b-a)
+X: [2] Coherence length for the wavelength $w$ and the difference $d$? (in d,w) = w/(4*d)
+Q: [4] In a green pointer sits an infrared laser of 1064 nm. How does it become green, and why does a cheap one endanger the eye?
++ crystal with chi2, two photons make one of 532 :: crystal|two|double|half
++ needs strong light and phase matching :: strong|in step|phase|angle
++ only part converted :: part|not all|rest|left
++ rest is infrared, invisible, no blink reflex, filter missing :: invisible|infrared|blink|filter
+A: In a lopsided crystal strong infrared light makes the electrons swing at twice the frequency as well. From two photons of 1064 nm comes one of 532 nm, green, if the crystal is cut so that both stay in step. But only a part is changed. The rest leaves as infrared, unless a filter holds it back, and in cheap pointers this is often missing. One does not see it, so the lid does not close, and it can burn the retina although the green spot seems weak.
+Q: [3] Why does doubling need a pulsed or tightly focused laser?
++ goes with E squared: green ~ intensity squared :: square|squared
++ in weak light chi1 only :: weak|tiny|small|ordinary
++ squeezing in time or space raises intensity :: focus|pulse|squeeze|intensity
+A: The new light comes from the term with $E^2$, so its power grows with the square of the intensity. In weak light it is unmeasurably small beside the ordinary answer. If one squeezes the same energy into a short pulse or a small spot the intensity rises by many powers of ten, and the share of light that is doubled rises with it.

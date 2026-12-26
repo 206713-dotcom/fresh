@@ -1,0 +1,350 @@
+# Fresh Beyond, Graphs and Counting, part two.
+
+== gc-4-1
+S: Three houses, three wells. Draw a path from each house to each well so that no two paths cross. People have tried for a hundred years on paper, in sand and on coffee cups. On paper it cannot be done, and two lines of counting prove it. On a coffee cup with a handle it can.
+<<<
+## Planar graphs
+!def Planar | A graph is **planar** if it can be drawn in the plane without crossing edges. The drawing cuts the plane into **faces**, and the outside counts as a face.
+!thm Euler | For a connected planar graph with $v$ vertices, $e$ edges and $f$ faces: $v-e+f=2$.
+### Proof
+Start with one vertex: $1-0+1=2$. Draw the graph edge by edge, always connected. A new edge either brings a new vertex ($v$ and $e$ grow by 1) or joins two old ones and cuts a face in two ($e$ and $f$ grow by 1). The sum $v-e+f$ never changes. $\blacksquare$
+!thm Not too many edges | A simple planar graph with $v\ge3$ has $e\le3v-6$. If it has no triangles, $e\le2v-4$.
+### Proof
+Each face has at least 3 edges on its border, and each edge lies on at most 2 borders: $3f\le2e$. Put $f=2-v+e$ in: $6-3v+3e\le2e$, so $e\le3v-6$. Without triangles each face has at least 4 edges: $4f\le2e$ gives $e\le2v-4$. $\blacksquare$
+### Worked example 1: houses and wells
+Prove that three houses and three wells ($K_{3,3}$) cannot be joined without crossing.
+Step 1. $v=6$, $e=9$.
+Step 2. There is no triangle: two houses are never joined. So $e\le2\cdot6-4=8$.
+Step 3. $9>8$. Impossible. (The weaker rule $e\le12$ would not have seen it.)
+### Worked example 2: five towns
+Can five towns be joined, each to each, without a crossing ($K_5$)?
+Step 1. $v=5$, $e=\binom52=10$.
+Step 2. $3v-6=9<10$. No.
+Step 3. $K_4$ has $6\le6$: possible. Draw the fourth town inside the triangle of the other three.
+!key Kuratowski (1930): these two are the only reasons. A graph is planar exactly when it hides no $K_5$ and no $K_{3,3}$ (possibly with extra vertices on the edges).
+!fig {"t":"draw","h":230,"e":["line 60 50 60 170 red","line 60 50 130 170 red","line 60 50 200 170 red","line 130 50 60 170 blue","line 130 50 130 170 blue","line 130 50 200 170 blue","line 200 50 60 170 green","line 200 50 130 170 green","dash 200 50 200 170 green","disc 60 50 7 ink","disc 130 50 7 ink","disc 200 50 7 ink","disc 60 170 7 dim","disc 130 170 7 dim","disc 200 170 7 dim","text 130 30 t |houses","text 130 202 t |wells","path 370 40 450 98 420 185 320 185 290 98 370 40 ink","path 370 40 420 185 290 98 450 98 320 185 370 40 ink","disc 370 40 7 red","disc 450 98 7 red","disc 420 185 7 red","disc 320 185 7 red","disc 290 98 7 red","text 370 215 t |five towns"]} | The two villains. Each graph that cannot be drawn without crossings hides one of them.
+### Worked example 3: someone has few friends
+Show that each planar graph has a vertex with at most 5 edges.
+Step 1. Suppose all have at least 6. Then the sum of the degrees is at least $6v$.
+Step 2. The sum of degrees is $2e$, so $e\ge3v$.
+Step 3. But $e\le3v-6$. Contradiction.
+!thm Six colours are enough | Each map can be coloured with 6 colours so that neighbours differ.
+### Proof
+Make each country a vertex and join neighbours: a planar graph. Take a vertex with at most 5 neighbours away and colour the rest (by induction). Put it back: its neighbours use at most 5 colours, so one of six is free. $\blacksquare$
+With a bit more care the proof gives 5. For 4 one needs a computer: Appel and Haken did it in 1976 with nearly 2000 cases, and many people did not like it.
+## Order in every crowd
+### Worked example 4: six guests
+Show that among any 6 people there are 3 who all know each other or 3 who are all strangers.
+Step 1. Colour the edge between two people red (know) or blue (strangers). Look at Ann. She has 5 edges, so at least 3 have the same colour, say red, to B, C, D.
+Step 2. If one of the edges BC, CD, BD is red, it makes a red triangle with Ann.
+Step 3. If none is red, BCD is a blue triangle.
+Step 4. Five people are not enough: put them in a circle, neighbours red, the others blue. No triangle of one colour.
+!def Ramsey number | $R(s,t)$ is the smallest $n$ such that each red-blue colouring of the edges of $K_n$ has a red $K_s$ or a blue $K_t$. So $R(3,3)=6$.
+!thm Ramsey | All these numbers exist, and $R(s,t)\le R(s-1,t)+R(s,t-1)$.
+### Proof
+Take $n=R(s-1,t)+R(s,t-1)$ people and look at Ann. She has $n-1$ edges, so either at least $R(s-1,t)$ red ones or at least $R(s,t-1)$ blue ones. In the first case her red neighbours contain a blue $K_t$ (done) or a red $K_{s-1}$, which with Ann is a red $K_s$. The second case is the same with the colours exchanged. $\blacksquare$
+### Worked example 5: a bound for $R(3,4)$ and $R(4,4)$
+Step 1. $R(2,t)=t$: one red edge, or all blue.
+Step 2. $R(3,4)\le R(2,4)+R(3,3)=4+6=10$. (A finer look gives the true value 9.)
+Step 3. $R(4,4)\le R(3,4)+R(4,3)=9+9=18$. And 18 is exactly right.
+### Worked example 6: order in a list of numbers
+Show that each list of 10 different numbers contains 4 that rise or 4 that fall (not necessarily next to each other).
+Step 1. Give each number the pair $(u,d)$: the length of the longest rising part that ends there, and of the longest falling one.
+Step 2. Two different numbers never have the same pair: if the later is larger, its $u$ is larger, else its $d$.
+Step 3. If all $u,d\le3$, there are only 9 pairs for 10 numbers. So some $u$ or $d$ is at least 4.
+!thm Erdős and Szekeres | Each list of $ab+1$ different numbers has $a+1$ that rise or $b+1$ that fall.
+### Going deeper: when aliens ask
+$R(5,5)$ is not known. It is at least 43 and at most 46. Why not let a computer try? With 43 people there are $903$ pairs and $2^{903}$ colourings, a number with 272 digits. Paul Erdős told it like this. Suppose aliens land and say: tell us $R(5,5)$ within a year or we destroy the Earth. Then we should put all computers and all mathematicians to work, and we might find it. But if they ask for $R(6,6)$, we had better attack them first. In 2023, after almost ninety years of tiny steps, four mathematicians proved the first real improvement of the old upper bound: $4^k$ became $(4-\varepsilon)^k$, with a very small $\varepsilon$.
+!exam To show that a graph is **not** planar, count: $e>3v-6$, or $e>2v-4$ when there are no triangles. To show that it is, draw it.
+>>>
+F: v-e+f=2 :: Euler, connected planar graph
+F: e\le3v-6 :: simple planar, v at least 3
+F: e\le2v-4 :: and without triangles
+F: R(s,t)\le R(s-1,t)+R(s,t-1) :: Ramsey
+W: Using $e\le3v-6$ backwards. A graph with few edges can still hide a $K_{3,3}$.
+W: Forgetting the outer face in $f$.
+W: Reading $R(3,3)=6$ as "exactly one triangle". There are always at least two, in fact.
+N: [1] A connected planar graph has 8 vertices and 12 edges. How many faces? = 6 ~ 0.024
+N: [2] What is the largest number of edges of a simple planar graph with 20 vertices? = 54 ~ 0.22
+N: [2] And if it has no triangles? = 36 ~ 0.14
+N: [2] A planar graph has 10 vertices, each with 3 edges, and is connected. How many faces? = 7 ~ 0.028
+N: [2] How many edges must be removed from $K_6$, at least, to have a chance of being planar? = 3 ~ 0.012
+N: [2] What is $R(2,7)$? = 7 ~ 0.028
+N: [2] $R(3,5)\le R(2,5)+R(3,4)$ with $R(3,4)=9$. What bound do you get? = 14 ~ 0.056
+N: [2] How long must a list of different numbers be to be sure of 6 that rise or 6 that fall? = 26 ~ 0.1
+N: [2] How many different red-blue colourings have the edges of $K_5$? Give your answer to 3 significant figures. = 1024.0 ~ 6.0
+C: [1] $K_4$ is | not planar | *planar | a tree | without triangles | Put one vertex inside the triangle.
+C: [2] A connected planar graph with 7 vertices and 7 edges has | 1 | *2 faces | 7 | 0 | $7-7+f=2$: inside and outside.
+C: [2] In a planar graph the average degree is always | 3 | exactly 6 | *less than 6 | more than 5 | $\frac{2e}v\le6-\frac{12}v$.
+C: [2] On a coffee cup with a handle, houses and wells | still fail | *can be joined without crossing | need two handles | need more wells | One path uses the handle.
+C: [2] $R(3,3)>5$ is shown by | trying all colourings | *one colouring of $K_5$ without a one-coloured triangle | Euler's formula | the pigeonhole principle | The circle of five.
+C: [2] Each map needs at most | 3 | *4 colours | 5 colours, and some need 5 | 7 | The four colour theorem.
+C: [2] In a list of 10 different numbers without 4 that rise there are | no falling parts | *4 that fall | 5 that fall always | 3 that are equal | $3\cdot3+1=10$.
+X: [2] A planar map has only triangles as faces (also outside) and $v$ vertices. How many faces has it? (in v) = 2*v-4
+X: [2] A connected planar graph has $v$ vertices, each of degree 4. How many faces has it? (in v) = v+2
+Q: [4] Prove that $K_{3,3}$ is not planar, starting from Euler's formula.
++ $v=6,e=9$, so $f=5$ would follow :: 5|f
++ no triangles, so each face has at least 4 edges :: 4|triangle|four
++ $4f\le2e$ gives $20\le18$ :: 20|18|2e
++ contradiction :: contradict|impossible|not
+A: Suppose it is planar. $v=6$ and $e=9$, so $f=2-6+9=5$. All circuits in $K_{3,3}$ have even length, so each face has at least 4 edges, and each edge borders at most two faces: $4f\le2e$. But $4\cdot5=20>18$. A contradiction, so it is not planar.
+Q: [3] 17 people write letters to each other, each to each, about one of three subjects. Show that three of them write to each other about the same subject.
++ one person has 16 partners, so at least 6 with one subject :: 6|six|16
++ if two of these six use this subject, done :: two|done|same
++ else six people with two subjects: $R(3,3)=6$ :: R(3,3)|six people|two subjects
+A: Take one person: 16 letters in 3 subjects, so at least 6 are about the same one, say art. If two of these six also write about art, we have three. If not, these six use only two subjects among themselves, and by $R(3,3)=6$ three of them share one.
+
+
+== gc-4-2
+S: How many ways are there to walk through your town in exactly 20 steps and come home? You would never finish drawing them. Write the town as a table of noughts and ones, multiply the table by itself, and the answer stands on the diagonal. The same kind of table decides which page a search engine shows you first.
+<<<
+## Powers count walks
+!def Adjacency matrix | Number the vertices. $A_{ij}=1$ if $i$ and $j$ are joined, else 0.
+!thm Walks | $(A^n)_{ij}$ is the number of walks with exactly $n$ steps from $i$ to $j$.
+### Proof
+By induction. A walk of $n+1$ steps to $j$ is a walk of $n$ steps to some neighbour $k$ and one more step: $\sum_k(A^n)_{ik}A_{kj}=(A^{n+1})_{ij}$. $\blacksquare$
+### Worked example 1: a triangle with a tail
+Edges 12, 13, 23, 34. How many walks of 3 steps lead from 1 to 4? How many triangles are there?
+Step 1. $A=\begin{pmatrix}0&1&1&0\\1&0&1&0\\1&1&0&1\\0&0&1&0\end{pmatrix}$, $A^2=\begin{pmatrix}2&1&1&1\\1&2&1&1\\1&1&3&0\\1&1&0&1\end{pmatrix}$. The diagonal of $A^2$ shows the degrees: out and back.
+Step 2. $(A^3)_{14}=\sum_k(A^2)_{1k}A_{k4}=(A^2)_{13}=1$: only 1, 2, 3, 4.
+Step 3. $(A^3)_{11}=(A^2)_{12}+(A^2)_{13}=2$, likewise 2 for vertex 2, 2 for vertex 3, 0 for 4. Sum 6. Each triangle is counted 6 times (3 starts, 2 directions): one triangle.
+### Worked example 2: the number that rules long walks
+In the complete graph $K_4$, how many closed walks of $n$ steps start at vertex 1?
+Step 1. $A$ has the eigenvalues 3 (once) and $-1$ (three times).
+Step 2. The sum of the diagonal of $A^n$ is $3^n+3(-1)^n$. By symmetry each vertex has a quarter: $\frac{3^n+3(-1)^n}4$.
+Step 3. Check: $n=2$: $\frac{9+3}4=3$. Right. $n=20$: $8.72\times10^{8}$. For long walks only the largest eigenvalue matters.
+## Counting trees with a determinant
+!def Laplacian | $L=D-A$, where $D$ has the degrees on its diagonal. Each row has the sum 0.
+!thm Kirchhoff's matrix tree theorem | Strike out one row and the column with the same number from $L$. The determinant of the rest is the number of spanning trees.
+### Worked example 3: trees of the tailed triangle
+Step 1. Degrees 2, 2, 3, 1. Strike out row and column 4: $\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&3\end{pmatrix}$.
+Step 2. Determinant: $2(6-1)+1(-3-1)-1(1+2)=10-4-3=3$.
+Step 3. True: the tail must stay, and one of the three sides of the triangle goes. 3 trees.
+!thm Cayley | There are $n^{n-2}$ trees on $n$ numbered vertices.
+### Worked example 4: check Cayley for $n=4$
+Step 1. For $K_4$ the shortened matrix is $\begin{pmatrix}3&-1&-1\\-1&3&-1\\-1&-1&3\end{pmatrix}$.
+Step 2. Its eigenvalues are 4, 4 and 1 (for the vector $(1,1,1)$). Determinant 16.
+Step 3. $4^{4-2}=16$. By hand: 4 stars and 12 paths.
+## Who is important?
+!def PageRank | A surfer sits on a page. With chance $d$ (say 0.85) a random link is followed, else a random page is opened. The **rank** of a page is the share of time spent there in the long run.
+$$r_j=\frac{1-d}N+d\sum_{i\to j}\frac{r_i}{\text{links out of }i}$$
+!fig {"t":"draw","h":220,"e":["ring 90 60 31 blue","text 90 65 blue |A","ring 300 60 21 red","text 300 65 red |B","ring 195 165 32 gold","text 195 170 gold |C","arrow 124 54 276 54 ink","arrow 118 79 178 134 ink","arrow 286 78 220 142 ink","arrow 163 158 94 95 ink","text 195 44 t |half","text 172 104 t |half","text 104 140 t |all","text 270 128 t |all","text 356 66 red |0.215","text 32 40 blue |0.388","text 262 186 gold |0.397"]} | A links to B and C, B links to C, C links to A. Whoever is linked by the important is important.
+### Worked example 5: three pages
+A links to B and C, B links to C, C links to A. Find the ranks with $d=0.85$.
+Step 1. $a=0.05+0.85c$, $b=0.05+0.425a$, $c=0.05+0.425a+0.85b$.
+Step 2. Put $b$ in $c$: $c=0.0925+0.78625a$. Put this in $a$: $a=0.128625+0.6683a$, so $a=0.388$.
+Step 3. $b=0.05+0.425a=0.215$, $c=0.397$. Together 1.
+Step 4. A has only one link, but it comes from the strongest page. That beats many weak ones.
+### Worked example 6: how fast does it settle?
+Programs start with equal ranks and apply the rule again and again. How many rounds for an error near $10^{-6}$?
+Step 1. In each round the total error shrinks at least by the factor $d=0.85$.
+Step 2. $0.85^n=10^{-6}$ gives $n=\frac{6\ln10}{-\ln0.85}=85.0$.
+Step 3. 85 rounds, for a million pages as for a hundred thousand million. The random jumps with chance 0.15 are there to make this work. Without them the surfer could be caught in a corner of the web.
+### Going deeper: hear the weak spot of a network
+Order the eigenvalues of $L$: $0=\lambda_1\le\lambda_2\le\dots$ The number of zeros is the number of separate pieces. The second one, $\lambda_2$, says how hard it is to cut the network in two. For a long chain it is tiny, for the complete graph it is $n$. Its eigenvector even shows **where** to cut: vertices with plus on one side, with minus on the other. Think of the network as masses joined by springs. $\lambda_2$ belongs to its deepest tone, in which two halves swing against each other, and the bridge between them hardly moves. Biologists find groups of proteins in this way, engineers weak lines in power nets, and your photo app cuts the person from the background. Linear algebra listens to a graph and hears where it would break.
+!exam $(A^n)_{ij}$ counts **walks**: they may use an edge again and again. It does not count paths.
+>>>
+F: (A^n)_{ij}=\#\text{walks of }n\text{ steps} :: adjacency matrix
+F: \#\text{triangles}=\tfrac16\operatorname{tr}A^3 :: diagonal sum of the third power
+F: \#\text{spanning trees}=\det(L\text{ without row and column }i) :: Kirchhoff, L = D - A
+F: n^{n-2} :: trees on n numbered vertices
+W: Taking the determinant of the whole $L$. It is always 0.
+W: Raising each entry of $A$ to a power. $A^n$ is matrix multiplication.
+W: Ranking pages by the number of links. It matters who links, and how many other links they give.
+N: [2] In $K_3$, how many walks of 4 steps lead from a vertex back to itself? = 6 ~ 0.024
+N: [1] The diagonal of $A^3$ has the sum 24. How many triangles has the graph? = 4 ~ 0.016
+N: [2] How many trees are there on 6 numbered vertices? Give your answer to 3 significant figures. = 1296.0 ~ 6.0
+N: [2] How many spanning trees has a circuit with 9 vertices? = 9 ~ 0.036
+N: [2] How many spanning trees has a square with one diagonal? = 8 ~ 0.032
+N: [2] The diagonal of $A^2$ has the sum 30. How many edges has the graph? = 15 ~ 0.06
+N: [2] $N=5$ pages, $d=0.85$. A page has no links to it. What is its rank? = 0.03 ~ 0.00012
+N: [2] With $d=0.5$, how many rounds make the factor $d^n$ smaller than $10^{-3}$? = 10 ~ 0.04
+N: [3] Two pages, A links to B and B links to A, and $d=0.85$. What is the rank of A? = 0.5 ~ 0.002
+C: [1] $(A^2)_{ii}$ is | 1 | *the degree of $i$ | the number of triangles | 0 | Out along an edge and back.
+C: [2] $(A^5)_{12}=0$ but $(A^4)_{12}>0$. This happens in | complete graphs | *graphs without odd circuits | all trees with 3 vertices only | no graph | In a bipartite graph the parity of a walk is fixed.
+C: [2] Each row of $L=D-A$ has the sum | 1 | *0 | the degree | $n$ | Degree minus the number of neighbours.
+C: [2] A graph is not connected. The determinant in Kirchhoff's theorem is | 1 | *0 | negative | $n$ | There is no spanning tree.
+C: [2] $L$ has the eigenvalue 0 three times. The graph has | 3 vertices | 3 edges | *3 pieces | 3 triangles | One for each piece.
+C: [2] Page X gets one link from a page with rank 0.4 and 40 links, page Y one from a page with rank 0.1 and 2 links. More rank comes to | X | *Y | both the same | neither | $0.01$ against $0.05$.
+C: [2] Why does the surfer sometimes jump? | to save time | *so as not to be caught in a corner of the web | because links are broken | to make all ranks equal | It also makes the ranks unique.
+X: [2] How many closed walks of 2 steps has the complete graph $K_n$ in total? (in n) = n*(n-1)
+X: [2] How many spanning trees has a chain of two circuits with $a$ and $b$ vertices that share exactly one vertex? (in a,b) = a*b
+Q: [4] Explain why the number of triangles is $\frac16$ of the diagonal sum of $A^3$.
++ $(A^3)_{ii}$ counts closed walks of 3 steps from i :: closed|3 steps|three steps|back
++ such a walk goes round a triangle :: triangle
++ each triangle is counted from 3 vertices :: 3|three
++ and in 2 directions :: two|2|direction
+A: $(A^3)_{ii}$ is the number of walks of three steps from $i$ back to $i$. With no loops such a walk must go round a triangle. Each triangle is counted once for each of its 3 starting points and each of 2 directions, so 6 times.
+Q: [3] A shop owner buys 1000 links from 1000 new, empty pages to push the shop up. Why does it help little with PageRank?
++ empty pages have almost no rank :: no rank|small rank|low|nothing
++ rank comes from the rank of the linking page :: from|passes|give|share
++ nobody links to them :: nobody|no links
+A: A page passes on only its own rank, divided by its number of links. Nobody links to the empty pages, so each has only the small basic rank $\frac{1-d}N$. A thousand times almost nothing is still very little compared with one link from an important page.
+
+== gc-5-1
+S: In how many ways can you write 5 as a sum, if order does not matter? 5, 4+1, 3+2, 3+1+1, 2+2+1, 2+1+1+1, 1+1+1+1+1: seven. For 100 there are 190 569 292. Behind this child's question sits one of the deepest corners of counting. Draw each sum as a staircase of boxes, and you learn why there are as many sums with odd parts as with different parts, how a pack of cards sorts itself, and why the buses in a Mexican town keep the same distances as the energy levels of a nucleus.
+<<<
+## Stairs of boxes
+!def Partition | $\lambda=(\lambda_1\ge\lambda_2\ge\dots)$ with $\sum\lambda_i=n$. Its **diagram**: rows of $\lambda_1,\lambda_2,\dots$ boxes. $p(n)$ = number of partitions: 1, 2, 3, 5, 7, 11, 15, 22, 30, 42 for $n=1$ to 10.
+### Worked example 1: turn it on its side
+Show: there are as many partitions of $n$ into **at most** 3 parts as into parts of **size** at most 3.
+Step 1. Mirror the diagram in its diagonal: rows become columns.
+Step 2. Number of rows $\leftrightarrow$ length of the first row. $(5,2,1)\to(3,2,1,1,1)$.
+Step 3. Doing it twice brings one back: a bijection. No formula, one look. For $n=6$ there are 7 of each.
+!fig {"t":"draw","h":210,"e":["box 30 30 30 30 blue","box 60 30 30 30 blue","box 90 30 30 30 blue","box 120 30 30 30 blue","box 150 30 30 30 blue","box 30 60 30 30 blue","box 60 60 30 30 blue","box 30 90 30 30 blue","dash 20 20 130 130 gold","arrow 205 75 255 75 ink","box 290 20 30 30 red","box 320 20 30 30 red","box 350 20 30 30 red","box 290 50 30 30 red","box 320 50 30 30 red","box 290 80 30 30 red","box 290 110 30 30 red","box 290 140 30 30 red","text 105 170 blue |5 + 2 + 1","text 340 192 red |3 + 2 + 1 + 1 + 1"]} | Mirrored in the gold line. Three rows become a longest row of three.
+### Worked example 2: Euler's surprise
+Partitions of 8 into odd parts, and into different parts. Count both.
+Step 1. Different: 8, 71, 62, 53, 521, 431: 6. Odd: 71, 53, 5111, 3311, 311111, 11111111: 6.
+Step 2. Why? Generating functions: different: $\prod(1+x^k)$. Odd: $\prod\frac1{1-x^{2k-1}}$.
+Step 3. $\prod(1+x^k)=\prod\frac{1-x^{2k}}{1-x^k}$: the even factors above cancel the even ones below, and only the odd ones are left. For **every** $n$ the same. (By hand: if a part occurs twice, melt the two together, until all are different.)
+### Worked example 3: a recursion that nobody expects
+!thm Pentagonal numbers (Euler) | $p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+p(n-15)-\dots$, with the steps $\frac{k(3k\mp1)}2$.
+Step 1. $p(11)=p(10)+p(9)-p(6)-p(4)=42+30-11-5$.
+Step 2. $=56$ ✓.
+Step 3. $p(12)=56+42-15-7+1=77$. So Percy MacMahon worked out $p(200)=3\,972\,999\,029\,388$ by hand around 1915. The formula says how many terms are needed: about $1.6\sqrt n$, not $n$.
+## Numbers in the boxes
+!def Standard tableau | Write 1 to $n$ in the boxes so that the numbers rise along each row and down each column.
+!thm Hooks (Frame, Robinson, Thrall, 1954) | Their number is $f^\lambda=\frac{n!}{\prod h}$, where the **hook** $h$ of a box counts it, those to its right and those below it.
+### Worked example 4: a race of two
+Votes come in: A gets 4, B gets 4. In how many orders is B never ahead?
+Step 1. Put the number of each vote for A in the first row, for B in the second: a tableau of shape $(4,4)$. "Never ahead" = columns rise.
+Step 2. Hooks: $5,4,3,2$ and $4,3,2,1$: product $120\cdot24=2880$.
+Step 3. $\frac{40320}{2880}=14$: a Catalan number. In general one gets $\frac1{n+1}\binom{2n}n$ in one line.
+!thm Robinson and Schensted | Permutations of $n$ ↔ pairs of standard tableaux of the same shape. So $\sum_\lambda\left(f^\lambda\right)^2=n!$. And the length of the first row is the length of the **longest rising subsequence**.
+### Worked example 5: patience
+Cards: 4 2 7 3 6 1 5. How long is the longest rising subsequence?
+Step 1. Play: put each card on the leftmost pile whose top card is **larger**; if there is none, start a new one.
+Step 2. 4; 2 on 4; 7 new; 3 on 7; 6 new; 1 on 2; 5 on 6. Piles: (4,2,1), (7,3), (6,5).
+Step 3. Three piles, so length 3 (e.g. 2 3 6). Proof: two cards of a rising run never lie in the same pile, since these fall; and from each card one can point to a smaller one in the pile to the left. It takes $n\log n$, and `diff`, which compares files, uses it.
+### Worked example 6: how long is it in a random pack?
+52 cards, well shuffled. How long is the longest rising run (with gaps)?
+Step 1. Erdős and Szekeres: longest rising $\times$ longest falling $\ge n$. So on average at least $\sqrt n=7.2$.
+Step 2. Vershik, Kerov, Logan, Shepp (1977): $2\sqrt n$. $2\sqrt{52}=14.4$; with the next correction $-1.77\,n^{1/6}$: $11.0$.
+Step 3. Shuffle badly (one riffle) and it is at least 26! So one can tell from one number whether somebody has shuffled. A card trick lives by this.
+### Going deeper: the buses of Cuernavaca
+How much does the longest rising run spread about its mean? In 1999 Jinho Baik, Percy Deift and Kurt Johansson found the exact curve. It was not the bell curve. It was lopsided, and somebody knew it: six years before Craig Tracy and Harold Widom had found it for something quite different, the largest eigenvalue of a random matrix. Eugene Wigner had used such matrices in the 1950s to describe the levels of heavy nuclei. Since then this curve turns up everywhere: how the edge of a coffee stain grows, how people board an aeroplane, how bacteria spread on a dish. And the Mexican town? In Cuernavaca the buses belong to the drivers. Each wants to have a gap in front of him, so they paid boys at the stops to write down when the last bus had gone by. The physicist Petr Šeba saw the slips of paper, asked for a pile of them, and put them into his computer. The gaps between the buses were spread **exactly** like the levels in a nucleus. When things push each other apart but have to share a road, then this is what comes out. It began with boxes in a staircase.
+!exam First draw the diagram. Often the proof is: mirror it, cut it, melt parts. If not: generating function.
+>>>
+F: \sum p(n)x^n=\prod_{k\ge1}\frac1{1-x^k} :: all partitions in one product
+F: f^\lambda=\frac{n!}{\prod h} :: the hook formula
+F: \sum_\lambda(f^\lambda)^2=n! :: Robinson and Schensted
+F: 2\sqrt n :: typical longest rising run in a random order
+W: Counting 3+2 and 2+3 twice. In partitions the order does not matter. If it does, there are $2^{n-1}$.
+W: The hook contains the box itself, only once.
+W: "Rising subsequence" may have gaps. The cards need not lie next to each other.
+N: [2] $p(6)$? = 11 ~ 0.044
+N: [2] In how many ways can 6 be written as a sum if the order **does** matter? = 32 ~ 0.13
+N: [2] How many partitions of 7 have only different parts? = 5 ~ 0.02
+N: [2] $p(13)$, from $p(12)=77$, $p(11)=56$, $p(8)=22$, $p(6)=11$, $p(1)=1$? = 101 ~ 0.4
+N: [2] How many standard tableaux of shape $(3,2)$? = 5 ~ 0.02
+N: [2] Of shape $(4,2,1)$? = 35 ~ 0.14
+N: [2] Longest rising subsequence of 3 1 4 8 5 9 2 6 7? = 5 ~ 0.02
+N: [2] $\sum\left(f^\lambda\right)^2$ over all shapes with 5 boxes? = 120 ~ 0.48
+N: [2] How long is the longest rising run in a random order of 10 000 numbers, by $2\sqrt n$? = 200 ~ 0.8
+C: [1] A partition of $n$ is a sum in which | the order matters | *the order does not matter | all parts differ | all are odd | 3+2 is 2+3.
+C: [2] Mirroring a diagram turns the number of parts into | the sum | *the largest part | the smallest part | the number of hooks | Rows into columns.
+C: [2] There are as many partitions into odd parts as into | even parts | *different parts | two parts | primes | Euler.
+C: [2] The hook of a corner box at the lower right end has length | 0 | *1 | 2 | n | Only the box itself.
+C: [2] In patience sorting the number of piles is | n | *the length of the longest rising subsequence | the number of swaps | always 7 | One card from each pile.
+C: [2] The first row of the tableau of a permutation gives | its sign | *the longest rising subsequence | its order | its fixed points | Schensted.
+C: [2] A pack after one riffle has a rising run of at least | 7 | 13 | *26 | 52 | One of the two halves is still in order.
+X: [2] Number of standard tableaux of the shape $(n,1)$, that is a row of $n$ boxes and one below? (in n) = n
+X: [2] In how many ways can $n$ be written as an ordered sum? (in n) = 2^(n-1)
+Q: [4] Prove: the number of partitions of $n$ into exactly $k$ parts equals the number of those whose largest part is $k$.
++ draw the diagram, k rows :: diagram|rows|Young|boxes
++ mirror in the diagonal :: mirror|transpose|reflect|conjugat
++ k rows become a first row of length k :: first row|largest|columns
++ mirroring twice gives the start: bijection :: twice|bijection|back|one-to-one
+A: I draw the partition as rows of boxes. If it has exactly $k$ parts there are $k$ rows. Now I mirror the diagram in its diagonal. The first column, which had $k$ boxes, becomes the first row, so the largest part of the new partition is $k$. The number of boxes stays $n$. Mirroring again gives back the first one, so this is a bijection between both kinds, and there are equally many.
+Q: [3] Why do the piles in patience give the longest rising subsequence?
++ within a pile numbers fall, so at most one card of a rising run per pile :: one card|fall|decreas|pile
++ so length at most number of piles :: at most|number of piles
++ from each card a smaller one in the pile to the left at that time: chain with one from each :: left|point|chain|back
+A: In each pile the later card is smaller, so a rising subsequence can take at most one card from each pile. It is therefore not longer than the number of piles. On the other hand, when a card is put on a pile, the top card of the pile to its left is smaller and was there before. Going back in this way from the last pile one gets a rising chain with one card from every pile. So both numbers are equal.
+
+
+== gc-5-2
+S: "Fifteen young ladies in a school walk out three abreast for seven days in succession: it is required to arrange them daily, so that no two shall walk twice abreast." The Reverend Thomas Kirkman put this in a ladies' diary in 1850. It is harder than it looks. From such games came the plans by which medicines are tested, the codes on every disc, a card game and one of the largest headlines that mathematics ever had.
+<<<
+## Everyone with everyone, exactly once
+!def Design | $v$ points, blocks of size $k$, each **pair** of points in exactly $\lambda$ blocks. $r$: blocks through one point, $b$: blocks in all.
+!thm Two countings | $r(k-1)=\lambda(v-1)$ and $bk=vr$.
+### Worked example 1: seven points, seven lines
+$v=7$, $k=3$, $\lambda=1$: does it add up? Build it.
+Step 1. $r\cdot2=6$, $r=3$. $b\cdot3=21$, $b=7$.
+Step 2. 124, 235, 346, 457, 561, 672, 713: always the same pattern, pushed on by one (after 7 comes 1).
+Step 3. Why does it work? The differences in $\{1,2,4\}$: $\pm1,\pm2,\pm3$: each distance from 1 to 6 occurs exactly once. This is the **Fano plane**, the smallest projective plane, and the secret of Hamming's seven bits.
+!fig {"t":"draw","h":250,"e":["ring 240 150.7 63.3 red","line 240 24 130 214 t","line 240 24 350 214 t","line 130 214 350 214 t","line 240 24 240 214 blue","line 130 214 295 119 blue","line 350 214 185 119 blue","disc 240 24 7 ink","disc 130 214 7 ink","disc 350 214 7 ink","disc 185 119 7 ink","disc 295 119 7 ink","disc 240 214 7 ink","disc 240 150.7 7 ink","text 240 238 dim |7 points, 7 lines (the circle is one of them)"]} | Any two points lie on just one line, any two lines meet in just one point. More even-handed is not possible.
+### Worked example 2: what cannot be
+For which $v$ can there be triples ($k=3$, $\lambda=1$)?
+Step 1. $r=\frac{v-1}2$ must be whole: $v$ odd.
+Step 2. $b=\frac{v(v-1)}6$ must be whole.
+Step 3. So $v$ leaves 1 or 3 on division by 6: 7, 9, 13, 15, … Kirkman proved in 1847 that for **all** of these it works. For the schoolgirls: $v=15$, $b=35$, seven days with five groups each. That one can also sort them by days is a second, harder demand. It works.
+### Worked example 3: a game with 81 cards
+Four properties, three values each. A *set*: three cards which in each property are all alike or all different. How many sets are there? How likely is one among 12 cards?
+Step 1. Any two cards fix the third: $\lambda=1$, $k=3$, $v=81$: $b=\frac{81\cdot80}6=1080$.
+Step 2. 12 cards contain $\binom{12}3=220$ triples, each a set with the chance $\frac1{79}$: on average $2.78$.
+Step 3. How many cards can lie there without a set? 20 (Pellegrino, 1971). For more properties nobody knows the number. In 2016 it was shown in three pages that it is a vanishing share: a small sensation.
+## The largest family
+!thm Sperner (1928) | A family of subsets of $\{1,\dots,n\}$ in which none contains another has at most $\binom n{\lfloor n/2\rfloor}$ members.
+### Worked example 4: prove it with queues
+Proof by Lubell (1966), with $n$ people who queue up.
+Step 1. A set $A$ *begins* a queue if its members stand in front. For $A$ with $k$ members this is so in $k!(n-k)!$ queues.
+Step 2. No queue begins with two sets of the family, for then one would contain the other. So $\sum_Ak!(n-k)!\le n!$, i.e. $\sum_A\frac1{\binom nk}\le1$.
+Step 3. Each term is at least $\frac1{\binom n{\lfloor n/2\rfloor}}$. Done. For $n=6$: at most $20$. So one asks: in how many ways can you choose committees so that none is superfluous?
+### Worked example 5: committees that always share somebody
+From 9 people as many committees of 3 as possible, any two with a common member.
+Step 1. Try: all with Anna: $\binom82=28$.
+Step 2. Better? Erdős, Ko and Rado: no, if $n\ge2k$: at most $\binom{n-1}{k-1}$.
+Step 3. Proof by Katona (1972): seat all in a circle. Among the $n$ arcs of length $k$ at most $k$ meet pairwise. Average over all circles: share $\frac kn$ of all sets. $\frac39\cdot84=28$ ✓. They had found it in 1938 and printed it in 1961: nobody seemed interested in such things.
+### Worked example 6: friends without a clique
+10 people. How many friendships at most, if no three (no four) are all friends with each other?
+Step 1. Turán, 1941, in a labour camp, without paper: split into $r$ groups as equal as possible, friends only **between** groups. Then no $r+1$ are all friends.
+Step 2. No three: 5 and 5: $25$. No four: 4, 3, 3: $12+12+9=33$ of 45.
+Step 3. More is impossible. In general about the share $1-\frac1r$ of all pairs. With one more there **must** be a clique. This was the first theorem of a whole field.
+## Latin squares
+### Worked example 7: testing four fertilisers fairly
+Four fields in each direction; to the north it is wet, to the east sunny. How does one lay out 4 sorts?
+Step 1. Each sort once in each row and column: a **Latin square**.
+Step 2. Then wet and sun hit all four sorts equally, and fall out of the comparison. 16 plots instead of 64.
+Step 3. Two such squares are *orthogonal* if laid over each other each pair occurs once: then one can test four manures as well, on the same 16 plots. R. A. Fisher made this the rule in Rothamsted in the 1920s. Sudoku is a Latin square with a further wish.
+### Going deeper: Euler's spoilers
+In 1782 Leonhard Euler, blind, asked: 36 officers from six regiments with six ranks, one of each kind. Can they stand in a square so that each row and each column has every regiment and every rank? He tried, did not find it, and wrote that it is impossible, and so it is for 10, 14, 18 and all numbers that leave 2 on division by 4. In 1901 Gaston Tarry, a French civil servant in Algeria, went through all cases for six by hand. Euler was right. So everybody believed the rest as well, for 177 years. In April 1959 R. C. Bose, S. S. Shrikhande and E. T. Parker stood up at a meeting in New York: for 10 it **is** possible, and for all larger ones as well. Only 2 and 6 are exceptions. The New York Times put it on the front page of its Sunday edition, and the three were called "Euler's spoilers" from then on. Scientific American printed the 10 by 10 square in colour on its cover; a woman wove a carpet from it. And in 2022 physicists found that even the 36 officers can be placed, if they may be **quantum** officers, a little of this rank and a little of that at the same time. It has not been known for long that Euler's question was not finished.
+!exam Count twice: pairs, or incidences of points and blocks. If a number does not come out whole there is no such design. If it does, that is not yet a proof.
+>>>
+F: r(k-1)=\lambda(v-1),\quad bk=vr :: the two countings of a design
+F: \sum_{A}\frac1{\binom n{|A|}}\le1 :: no set contains another (Lubell)
+F: \binom{n-1}{k-1} :: most k-sets that pairwise meet, for n at least 2k
+F: \left(1-\tfrac1r\right)\frac{n^2}2 :: most edges without r + 1 mutual friends
+W: "The numbers come out whole, so there is such a design." Necessary, not enough: 36 officers.
+W: In Turán's theorem the groups are **not** friends within themselves.
+W: Sperner's bound is reached by the middle size, not by all sizes together.
+N: [2] $v=13$, $k=4$, $\lambda=1$. How many blocks? = 13 ~ 0.052
+N: [2] $v=9$, $k=3$, $\lambda=1$. How many blocks? = 12 ~ 0.048
+N: [2] And in how many blocks lies each point there? = 4 ~ 0.016
+N: [2] The largest family of subsets of 7 things, none in another? = 35 ~ 0.14
+N: [2] 10 people, committees of 4, any two share a member. How many at most? = 84 ~ 0.34
+N: [2] 12 people, no three all friends. How many friendships at most? = 36 ~ 0.14
+N: [2] 12 people, no five all friends? = 54 ~ 0.22
+N: [2] A game like SET with 3 properties (27 cards). How many sets? = 117 ~ 0.47
+N: [2] How many days do 9 girls need, in threes, so that each has walked with each other once? = 4 ~ 0.016
+C: [1] In a design with $\lambda=1$ each pair of points lies in | no block | *exactly one block | two blocks | at least one | That is what lambda says.
+C: [2] In the Fano plane any two lines | are parallel | *meet in exactly one point | meet twice | are equal | Points and lines have the same rights.
+C: [2] A Latin square in a field trial serves to | save seed | *cancel differences in rows and columns | look nice | get more harvest | Wet and sun hit all equally.
+C: [2] Sperner's largest family consists of | all small sets | *all sets of middle size | all sets with 1 | singletons | None contains another, and there are most of them.
+C: [2] Lubell's proof counts | subsets | *orders (queues) | pairs | blocks | No queue begins with two of the sets.
+C: [2] The largest intersecting family for n ≥ 2k can be | all k-sets | *all k-sets with a fixed person | disjoint sets | half of all | Everybody knows Anna.
+C: [2] Euler's guess about orthogonal squares was right for | all of 2, 6, 10, … | *only 2 and 6 | none | 10 only | 1959.
+X: [2] $v$ points, blocks of 3, each pair once. How many blocks? (in v) = v*(v-1)/6
+X: [2] $n$ people ($n$ even), no three all friends. Most friendships? (in n) = n^2/4
+Q: [4] Derive $r(k-1)=\lambda(v-1)$ by counting twice.
++ fix a point P :: fix|point|P
++ pairs (other point Q, block through P and Q) :: pairs|other point|Q
++ first count: r blocks with k-1 others :: r|k-1
++ second: v-1 points with lambda blocks :: v-1|lambda|λ
+A: I fix a point P and count the pairs (Q, block) where Q is another point and the block contains P and Q. First way: P lies in $r$ blocks, and each has $k-1$ other points: $r(k-1)$. Second way: there are $v-1$ other points Q, and each lies together with P in exactly $\lambda$ blocks: $\lambda(v-1)$. Both count the same, so they are equal.
+Q: [3] Is there a plan for 8 people in groups of three, so that each pair meets exactly once? Give the reason.
++ r=(8-1)/2=3.5 not whole :: 3.5|not whole|7/2|half
++ each person meets two new ones per group, 7 others :: two|7|others
++ impossible :: no|impossible|cannot
+A: No. Each person has to meet 7 others, and in every group of three they meet 2. So they would have to be in $\frac72=3.5$ groups, which is impossible. With 7 or 9 people it does work.

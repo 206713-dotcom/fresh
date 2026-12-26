@@ -1,0 +1,49 @@
+{
+ "course": "cr",
+ "part": "cr-b",
+ "files": [
+  "src/cr2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Privacy by mathematics",
+   "lectures": [
+    {
+     "id": "cr-4-1",
+     "code": "4.1",
+     "title": "Money made of numbers, votes nobody can trace",
+     "blurb": "Hash trees, blockchains and blind signatures",
+     "mins": 50
+    },
+    {
+     "id": "cr-4-2",
+     "code": "4.2",
+     "title": "After the quantum computer",
+     "blurb": "Lattices, noise and keys made of light",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Voting, and money without a bank",
+   "lectures": [
+    {
+     "id": "cr-5-1",
+     "code": "5.1",
+     "title": "Can one vote in secret and still count?",
+     "blurb": "Elections one can check",
+     "mins": 60
+    },
+    {
+     "id": "cr-5-2",
+     "code": "5.2",
+     "title": "Money without a bank",
+     "blurb": "Chains of blocks, and what they cost",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

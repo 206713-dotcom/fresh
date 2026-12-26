@@ -36,14 +36,15 @@
       });
     });
     let at = 0;
-    scenes.forEach(s => { s.n = String(s.n || '').replace(/\s+/g, ' ').trim(); s.sen = sentences(s.n); s.m0 = s.min || 0; estimate(s); s.t0 = at; at += s.d; });
+    scenes.forEach(s => { s.n = String(s.n || '').replace(/\s+/g, ' ').trim(); s.sen = sentences(s.n); s.m0 = s.min || 0; estimate(s, v.wps); s.t0 = at; at += s.d; });
     chapters.forEach(c => { c.t0 = scenes[c.at].t0; });
     return Object.assign({}, v, { scenes, chapters, dur: at });
   }
   // timing before (or without) a recording: about 2.6 words a second, sentences back to back
-  function estimate(s) {
-    let a = 0.35; s.ss = s.sen.map(x => { const d = words(x) / 2.6 + 0.25, r = [a, a + d]; a += d + 0.2; return r; });
-    s.say = a; s.d = Math.max(a + 0.5, s.m0 ? a + s.m0 : 0, 2.5);
+  // (the 3D films say how fast they are told: wps, with shorter breaths)
+  function estimate(s, wps) {
+    let a = wps ? 0.2 : 0.35; s.ss = s.sen.map(x => { const d = words(x) / (wps || 2.6) + 0.25, r = [a, a + d]; a += d + (wps ? 0.1 : 0.2); return r; });
+    s.say = a; s.d = Math.max(a + (wps ? 0.25 : 0.5), s.m0 ? a + s.m0 : 0, 2.5);
   }
   // with a recording: each scene's length and each sentence's start and end come from the audio
   function timeWith(v, rec) {

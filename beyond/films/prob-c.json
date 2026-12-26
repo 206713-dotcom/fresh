@@ -1,0 +1,772 @@
+{
+ "part": "prob-c",
+ "films": [
+  {
+   "lecture": "pr-5-1",
+   "title": "No memory at all",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "No memory at all",
+     "sub": "States, steps and the matrix",
+     "items": [
+      {
+       "t": "net",
+       "nodes": [
+        {
+         "x": 630,
+         "y": 200,
+         "lab": "Dry",
+         "col": "gold"
+        },
+        {
+         "x": 830,
+         "y": 370,
+         "lab": "Wet",
+         "col": "blue"
+        }
+       ],
+       "P": [
+        [
+         0.8,
+         0.4
+        ],
+        [
+         0.2,
+         0.6
+        ]
+       ],
+       "p0": [
+        1,
+        0
+       ],
+       "per": 1.5,
+       "r": 40
+      }
+     ],
+     "say": "Drop a knight in the corner of an empty chessboard and let it jump at random for ever. Does it ever come back to that corner? It does, and on average after a hundred and sixty-eight moves. You can get that number in two lines. Here's the one rule that does it."
+    },
+    {
+     "kind": "la",
+     "h": "Today is all you need",
+     "items": [
+      {
+       "t": "net",
+       "nodes": [
+        {
+         "x": 300,
+         "y": 265,
+         "lab": "Dry",
+         "col": "gold"
+        },
+        {
+         "x": 670,
+         "y": 265,
+         "lab": "Wet",
+         "col": "blue"
+        }
+       ],
+       "P": [
+        [
+         0.8,
+         0.4
+        ],
+        [
+         0.2,
+         0.6
+        ]
+       ],
+       "p0": [
+        0,
+        1
+       ],
+       "per": 1.7,
+       "run": 8,
+       "labels": true,
+       "read": true,
+       "r": 62,
+       "wait": 5
+      }
+     ],
+     "say": "Let's start small. A dry day stays dry four times out of five. A wet day turns dry two times in five. Start on a wet day, and follow the chances along the arrows. Tomorrow leans on today, and on nothing else. Not on last Tuesday, once today is known."
+    },
+    {
+     "kind": "equation",
+     "h": "One matrix does the bookkeeping",
+     "lines": [
+      "\\pi^{(n+1)}=\\pi^{(n)}P",
+      "\\pi^{(n)}=\\pi^{(0)}P^{\\,n}",
+      "P^{m+n}=P^mP^n"
+     ],
+     "say": "Write today's chances as a row, one number for each state. To get tomorrow's, multiply by the table of arrows. After n steps, multiply n times. So all the probability has turned into one matrix power, and the hard part is now arithmetic that a machine can do."
+    },
+    {
+     "k": "q",
+     "q": "Dry today. Chance that the day after tomorrow is wet?",
+     "qn": "It's dry today. What's the chance that the day after tomorrow is wet?",
+     "o": [
+      "$0.2$",
+      "$0.28$",
+      "$0.4$"
+     ],
+     "c": 1,
+     "a": "$0.28$",
+     "w": [
+      "Dry, dry, wet: $0.8\\times0.2$",
+      "Dry, wet, wet: $0.2\\times0.6$",
+      "Add them: $0.16+0.12$"
+     ],
+     "an": "A little more than a quarter. There are two roads. It stays dry and then turns wet, or it turns wet and then stays wet. Add the two, and you get nought point two eight. That addition is the matrix multiplying itself."
+    },
+    {
+     "kind": "la",
+     "h": "Where it settles",
+     "side": [
+      "$\\pi P=\\pi$",
+      "In the long run, wet on $\\tfrac13$ of all days"
+     ],
+     "items": [
+      {
+       "t": "bars",
+       "x": 60,
+       "y": 175,
+       "w": 430,
+       "h": 240,
+       "vs": [
+        [
+         1,
+         0
+        ],
+        [
+         0.8,
+         0.2
+        ],
+        [
+         0.72,
+         0.28
+        ],
+        [
+         0.688,
+         0.312
+        ],
+        [
+         0.667,
+         0.333
+        ]
+       ],
+       "labs": [
+        "Dry",
+        "Wet"
+       ],
+       "cols": [
+        "gold",
+        "blue"
+       ],
+       "max": 1.1,
+       "wait": 1.2,
+       "per": 1.4,
+       "dp": 2
+      }
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "say": "Start dry, and watch the chances march. Day by day they creep towards two thirds dry, one third wet, and then they stop moving. That pair is called stationary. Start there and you stay there for ever, although the weather itself never stops changing."
+    },
+    {
+     "kind": "equation",
+     "h": "Solve it in two lines",
+     "lines": [
+      "u=(1-u)a+u(1-b)",
+      "u(a+b)=a,\\quad u=\\dfrac a{a+b}",
+      "a=0.2,\\;b=0.4:\\quad u=\\tfrac13"
+     ],
+     "say": "You don't have to wait for it. Call the settled chance of rain u, and say that one more day leaves it alone. Tidy that, and out comes a over a plus b. So the chain sits in each state in proportion to how eagerly the other one pushes into it."
+    },
+    {
+     "kind": "la",
+     "h": "A walk on a graph",
+     "side": [
+      "$\\pi_i\\propto d_i$, the number of lines",
+      "Here the degrees add to $12$"
+     ],
+     "items": [
+      {
+       "t": "graph",
+       "cx": 300,
+       "cy": 280,
+       "size": 22,
+       "deg": 1,
+       "nodes": [
+        {
+         "x": -170,
+         "y": -60,
+         "col": "gold"
+        },
+        {
+         "x": 0,
+         "y": -130,
+         "col": "gold"
+        },
+        {
+         "x": 0,
+         "y": 40,
+         "col": "gold"
+        },
+        {
+         "x": 170,
+         "y": -60,
+         "col": "gold"
+        },
+        {
+         "x": -70,
+         "y": 150,
+         "col": "blue"
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 1
+        },
+        {
+         "a": 0,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 1,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 2,
+         "b": 4
+        }
+       ],
+       "per": 0.5
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Here's the kindest family of all. Stand on a dot, pick one of its lines at random, and walk along it. Where do you spend your time? In proportion to how many lines meet there. The busy dot in the middle is visited four times as often as the lonely one at the bottom."
+    },
+    {
+     "k": "q",
+     "q": "A knight on an empty board: how often is it in a corner?",
+     "qn": "A knight jumps at random on an empty board. How often is it sitting in a corner?",
+     "o": [
+      "$\\tfrac1{64}$",
+      "$\\tfrac2{336}$",
+      "$\\tfrac8{336}$"
+     ],
+     "c": 1,
+     "a": "$\\tfrac2{336}$",
+     "w": [
+      "A corner has only $2$ moves",
+      "All the degrees add to $336$",
+      "Return time $\\tfrac1\\pi=168$"
+     ],
+     "an": "Two moves out of the three hundred and thirty six that the whole board offers. That's one square in nearly a hundred and seventy, so the knight comes home to the corner after a hundred and sixty-eight moves on average. Degrees, and nothing else."
+    },
+    {
+     "kind": "la",
+     "h": "A jar of gas forgets",
+     "side": [
+      "$\\pi_k=\\dbinom Nk\\big/2^N$",
+      "All on the left again: $2^N$ ticks"
+     ],
+     "items": [
+      {
+       "t": "hist",
+       "p": [
+        0.000977,
+        0.009766,
+        0.043945,
+        0.117188,
+        0.205078,
+        0.246094,
+        0.205078,
+        0.117188,
+        0.043945,
+        0.009766,
+        0.000977
+       ],
+       "cx": 300,
+       "cy": 290,
+       "w": 470,
+       "hh": 250,
+       "col": "blue",
+       "marks": [
+        {
+         "i": 5,
+         "col": "gold",
+         "at": 2
+        }
+       ]
+      }
+     ],
+     "sat": [
+      2,
+      4
+     ],
+     "say": "Put ten numbered balls in two boxes, and at each tick move one ball, chosen at random, to the other box. It settles exactly as if you had tossed a fair coin for each ball. With a hundred balls, waiting until they are all on the left again takes longer than the age of the universe."
+    },
+    {
+     "k": "q",
+     "q": "A token walks round a square, one corner a step. Does $P^n$ settle?",
+     "qn": "A token walks round a square, moving to a neighbouring corner at each step. Does the snapshot ever settle down?",
+     "o": [
+      "Yes",
+      "No, it swings for ever"
+     ],
+     "c": 1,
+     "a": "No, it swings for ever",
+     "w": [
+      "Colour the corners: every step changes colour",
+      "$\\pi=(\\tfrac14,\\tfrac14,\\tfrac14,\\tfrac14)$ is still stationary"
+     ],
+     "an": "No. Colour the corners like a chessboard, and every single step changes the colour. So the chance of being home is nothing, something, nothing, something, for ever. The share of time is still a quarter each. The cure is laziness: let the token sometimes stay where it is."
+    },
+    {
+     "kind": "compare",
+     "h": "Not this. This.",
+     "left": {
+      "title": "Columns, and a chain at rest",
+      "items": [
+       "$P\\pi=\\pi$",
+       "Stationary means it has stopped",
+       "$P^n$ always settles"
+      ]
+     },
+     "right": {
+      "title": "Rows, and a chain in motion",
+      "items": [
+       "$\\pi P=\\pi$",
+       "It moves as much as ever",
+       "Only with no hidden rhythm"
+      ]
+     },
+     "say": "Two traps, and both are cheap to avoid. Distributions are rows here, so they go on the left of the matrix. And stationary doesn't mean still: the chain moves as much as ever, and only the chances stand still. Check that your rows add to one before you believe any answer."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "The present sums up the whole past",
+      "$n$ steps are one matrix power",
+      "$\\pi P=\\pi$, and every row adds to $1$",
+      "On a graph, $\\pi$ follows the degrees"
+     ],
+     "say": "So one rule buys you all of this. The present is a complete summary of the past. Steps become matrix powers, the long run is one short equation, and on a graph you can read the answer straight off the degrees. And the starting day isn't forgotten slowly. It's divided by the same factor every step."
+    }
+   ]
+  },
+  {
+   "lecture": "pr-5-2",
+   "title": "One step, then start again",
+   "scenes": [
+    {
+     "kind": "la",
+     "title": "One step, then start again",
+     "sub": "Hitting times, patterns and shuffles",
+     "items": [
+      {
+       "t": "flips",
+       "cx": 720,
+       "cy": 280,
+       "s": 46,
+       "seq": [
+        {
+         "v": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+         ]
+        }
+       ]
+      }
+     ],
+     "say": "Toss a coin until you see heads, tails, heads in a row. On average it takes ten tosses. Now wait for heads, tails, tails instead. Both patterns have the same chance in any three given tosses, and yet the second takes only eight. How can that be?"
+    },
+    {
+     "kind": "la",
+     "h": "The same problem, one step along",
+     "side": [
+      "$k_i=1+\\sum_jp_{ij}k_j$",
+      "Across the cube: $10$ steps"
+     ],
+     "items": [
+      {
+       "t": "graph",
+       "cx": 300,
+       "cy": 280,
+       "size": 15,
+       "r": 0,
+       "nodes": [
+        {
+         "x": -130,
+         "y": -20,
+         "col": "gold"
+        },
+        {
+         "x": 40,
+         "y": -20,
+         "col": "gold"
+        },
+        {
+         "x": 40,
+         "y": 140,
+         "col": "gold"
+        },
+        {
+         "x": -130,
+         "y": 140,
+         "col": "green"
+        },
+        {
+         "x": -50,
+         "y": -110,
+         "col": "gold"
+        },
+        {
+         "x": 120,
+         "y": -110,
+         "col": "red"
+        },
+        {
+         "x": 120,
+         "y": 50,
+         "col": "gold"
+        },
+        {
+         "x": -50,
+         "y": 50,
+         "col": "gold"
+        }
+       ],
+       "edges": [
+        {
+         "a": 0,
+         "b": 1
+        },
+        {
+         "a": 1,
+         "b": 2
+        },
+        {
+         "a": 2,
+         "b": 3
+        },
+        {
+         "a": 3,
+         "b": 0
+        },
+        {
+         "a": 4,
+         "b": 5
+        },
+        {
+         "a": 5,
+         "b": 6
+        },
+        {
+         "a": 6,
+         "b": 7
+        },
+        {
+         "a": 7,
+         "b": 4
+        },
+        {
+         "a": 0,
+         "b": 4
+        },
+        {
+         "a": 1,
+         "b": 5
+        },
+        {
+         "a": 2,
+         "b": 6
+        },
+        {
+         "a": 3,
+         "b": 7
+        }
+       ],
+       "per": 0.25
+      }
+     ],
+     "sat": [
+      4,
+      5
+     ],
+     "say": "A fly walks along the edges of a cube, taking one of the three edges at each corner. The opposite corner is only three steps away. How long does the fly need? One step is taken for certain, and after it the very same problem starts again from wherever it lands."
+    },
+    {
+     "kind": "equation",
+     "h": "Do not lose the plain one",
+     "lines": [
+      "k_3=1+k_2",
+      "k_2=1+\\tfrac13k_3+\\tfrac23k_1",
+      "k_1=1+\\tfrac23k_2",
+      "k_3=10"
+     ],
+     "say": "Here are the fly's equations, grouped by distance from the target. Each one says the same sentence: take a step, which is the one at the front, then start again from where you land. Solve the three together and the answer drops out. Most marks in this topic go missing with that plain one."
+    },
+    {
+     "k": "q",
+     "q": "A fly on a cube: how many steps to the opposite corner?",
+     "qn": "How many steps does the fly need to reach the corner opposite the one it started at?",
+     "o": [
+      "$3$",
+      "$6$",
+      "$10$"
+     ],
+     "c": 2,
+     "a": "$10$",
+     "w": [
+      "Three edges at every corner",
+      "From the next-to-last corner, two edges of three turn back",
+      "$k_2=9$, $k_1=7$"
+     ],
+     "an": "Ten. Only three steps are needed, but the fly keeps undoing its own work. Right next to the target, two of the three edges carry it away again. So a short distance and a long wait live together very comfortably."
+    },
+    {
+     "kind": "compare",
+     "h": "Two patterns, two waits",
+     "left": {
+      "title": "Heads, tails, heads: ten",
+      "items": [
+       "After $HT$, a tails leaves you nothing",
+       "$E_2=1+\\tfrac12E_0$",
+       "It begins again inside itself"
+      ]
+     },
+     "right": {
+      "title": "Heads, tails, tails: eight",
+      "items": [
+       "After $HT$, a heads leaves you $H$",
+       "$E_2=1+\\tfrac12E_1$",
+       "No overlap"
+      ]
+     },
+     "say": "So why do two patterns of the same length wait differently? Look at the near miss. After heads tails, one wrong toss costs you everything in one case and almost nothing in the other. A pattern that starts again inside its own tail comes in clusters, and clusters leave long gaps between them."
+    },
+    {
+     "kind": "la",
+     "h": "Visits are evenly spread",
+     "side": [
+      "$\\mathbb E[\\text{return to }i]=\\dfrac1{\\pi_i}$",
+      "$\\pi_i=0.04$, so about $25$ steps"
+     ],
+     "items": [
+      {
+       "t": "numline",
+       "cx": 300,
+       "cy": 250,
+       "a": 0,
+       "b": 100,
+       "step": 20,
+       "w": 500,
+       "pts": [
+        {
+         "v": 0,
+         "col": "gold"
+        },
+        {
+         "v": 23,
+         "col": "gold"
+        },
+        {
+         "v": 51,
+         "col": "gold"
+        },
+        {
+         "v": 74,
+         "col": "gold"
+        },
+        {
+         "v": 99,
+         "col": "gold"
+        }
+       ],
+       "hops": [
+        {
+         "from": 0,
+         "to": 23,
+         "lab": "gap"
+        },
+        {
+         "from": 23,
+         "to": 51,
+         "lab": "gap"
+        },
+        {
+         "from": 51,
+         "to": 74,
+         "lab": "gap"
+        },
+        {
+         "from": 74,
+         "to": 99,
+         "lab": "gap"
+        }
+       ],
+       "per": 0.9
+      }
+     ],
+     "sat": [
+      3,
+      4
+     ],
+     "say": "Take a state the chain visits one time in twenty-five, and mark every visit on a line. Over a long run the visits are spread evenly, so the gaps between them average twenty-five. A rare state is visited rarely, and rarely means exactly one over its share, however tangled the chain is on the way."
+    },
+    {
+     "kind": "equation",
+     "h": "Deuce",
+     "lines": [
+      "w=\\dfrac{p^2}{p^2+(1-p)^2}",
+      "p=0.6:\\quad w=0.692",
+      "L=\\dfrac2{1-2p(1-p)}=3.85"
+     ],
+     "say": "Tennis has a chain hiding inside it. From deuce, two points decide the game unless they are split, and a split brings you straight back to deuce. Win both, lose both, or start again. That is why a small edge on each point turns into a much bigger edge on the game."
+    },
+    {
+     "k": "q",
+     "q": "Each point won with chance $0.6$. Chance of winning from deuce?",
+     "qn": "A player wins each point with chance nought point six. What's the chance of winning the game from deuce?",
+     "o": [
+      "$0.6$",
+      "$0.69$",
+      "$0.78$"
+     ],
+     "c": 1,
+     "a": "$0.69$",
+     "w": [
+      "Both points: $0.36$",
+      "Neither: $0.16$",
+      "Split: back to deuce",
+      "$\\frac{0.36}{0.52}$"
+     ],
+     "an": "About sixty-nine per cent. Winning both points has chance nought point three six, losing both nought point one six, and everything in between starts the problem again. Share out the deciding pairs and the edge grows. That is also why tennis is so unkind to the weaker player."
+    },
+    {
+     "kind": "graph",
+     "h": "Nothing, then everything",
+     "fn": "1/(1+exp(1.5*(x-6.6)))",
+     "x": [
+      1,
+      11
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "label": "how far a pack is from mixed",
+     "say": "How many riffle shuffles does a pack of cards need? Not a few more each time. After five shuffles the pack is still almost in order, and two shuffles later it is almost perfectly mixed. That sudden fall is called a cutoff, and it is why people tell you seven."
+    },
+    {
+     "k": "q",
+     "q": "Why does the ranking let its reader jump to a page at random?",
+     "qn": "Why does the page ranking let its reader sometimes jump to a page chosen at random?",
+     "o": [
+      "To be kind to new pages",
+      "To make the chain irreducible and aperiodic",
+      "To make the sum faster"
+     ],
+     "c": 1,
+     "a": "To make the chain irreducible and aperiodic",
+     "w": [
+      "Without it there may be no unique limit",
+      "A page nobody links to still gets $\\tfrac{0.15}n$"
+     ],
+     "an": "So that the walk can get from anywhere to anywhere, with no rhythm in it. Then there is exactly one long-run answer, whatever page you start from. It also means that a page nobody links to still gets a crumb, and no more."
+    },
+    {
+     "kind": "la",
+     "h": "Build a chain to order",
+     "items": [
+      {
+       "t": "net",
+       "nodes": [
+        {
+         "x": 250,
+         "y": 320,
+         "lab": "1",
+         "col": "gold"
+        },
+        {
+         "x": 480,
+         "y": 180,
+         "lab": "3",
+         "col": "blue"
+        },
+        {
+         "x": 710,
+         "y": 320,
+         "lab": "6",
+         "col": "green"
+        }
+       ],
+       "P": [
+        [
+         0,
+         0.1667,
+         0.0833
+        ],
+        [
+         0.5,
+         0.3333,
+         0.25
+        ],
+        [
+         0.5,
+         0.5,
+         0.6667
+        ]
+       ],
+       "p0": [
+        1,
+        0,
+        0
+       ],
+       "per": 1.6,
+       "run": 10,
+       "read": true,
+       "r": 48,
+       "wait": 4
+      }
+     ],
+     "say": "Here is the trick that made chains famous. You want to pick things in proportion to given weights, but you can only ever compare two of them. So propose a move, take it for certain if the weight goes up, and take it with the ratio of the weights if it goes down. Watch where that settles."
+    },
+    {
+     "kind": "list",
+     "h": "Take this with you",
+     "items": [
+      "One step, then the same problem again",
+      "Return time is $\\dfrac1{\\pi_i}$",
+      "Overlapping patterns wait longer",
+      "Mixing can arrive all at once"
+     ],
+     "say": "So nearly everything here comes from one move. Take a step, then ask the same question again from where you landed. Return times are one over the share of time. And if somebody offers you a bet on a run of heads, ask which pattern they have chosen first."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "course": "ai",
+ "part": "ai-a",
+ "files": [
+  "src/ai1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Learning from examples",
+   "lectures": [
+    {
+     "id": "ai-1-1",
+     "code": "1.1",
+     "title": "Teach by showing",
+     "blurb": "Nobody writes a rule for \"cat\". You show examples, and the machine copies the pattern.",
+     "mins": 20
+    },
+    {
+     "id": "ai-1-2",
+     "code": "1.2",
+     "title": "One neuron",
+     "blurb": "A small sum that draws a straight line. What it can do, and what it never can.",
+     "mins": 20
+    },
+    {
+     "id": "ai-1-3",
+     "code": "1.3",
+     "title": "Rolling downhill",
+     "blurb": "Learning is making one number smaller, step by step, in thick fog.",
+     "mins": 20
+    },
+    {
+     "id": "ai-1-4",
+     "code": "1.4",
+     "title": "Learning by heart",
+     "blurb": "Perfect in the lesson, hopeless in the exam. How to notice, and what helps.",
+     "mins": 20
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Networks",
+   "lectures": [
+    {
+     "id": "ai-2-1",
+     "code": "2.1",
+     "title": "Many neurons together",
+     "blurb": "Put them in rows and they solve corners, rings and spirals.",
+     "mins": 20
+    },
+    {
+     "id": "ai-2-2",
+     "code": "2.2",
+     "title": "How a computer sees",
+     "blurb": "A small window slides over a photo and finds edges. Then eyes, wheels and cats.",
+     "mins": 20
+    },
+    {
+     "id": "ai-2-3",
+     "code": "2.3",
+     "title": "Learning from rewards",
+     "blurb": "A mouse, some cheese, and nobody who tells it the way.",
+     "mins": 20
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Language and people",
+   "lectures": [
+    {
+     "id": "ai-3-1",
+     "code": "3.1",
+     "title": "What comes next?",
+     "blurb": "The one question a chat program asks, over and over.",
+     "mins": 20
+    },
+    {
+     "id": "ai-3-2",
+     "code": "3.2",
+     "title": "Words are places",
+     "blurb": "King minus man plus woman. Why that has an answer.",
+     "mins": 20
+    },
+    {
+     "id": "ai-3-3",
+     "code": "3.3",
+     "title": "Attention",
+     "blurb": "How a machine finds out what \"it\" means.",
+     "mins": 20
+    },
+    {
+     "id": "ai-3-4",
+     "code": "3.4",
+     "title": "When AI is wrong",
+     "blurb": "Right on average, and wrong for you. What fair can mean.",
+     "mins": 20
+    }
+   ]
+  }
+ ]
+}

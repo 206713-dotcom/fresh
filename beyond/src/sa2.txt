@@ -1,0 +1,350 @@
+# Fresh Beyond, Statistics, part two.
+
+== sa-4-1
+S: Tall people earn more. Is it the height? Tall people are more often men, they are often older than the ones who still grow, and they may have eaten better as children. One line through the dots mixes all of that into one number. What you want is the effect of height when everything else stays the same. There is a way to ask for exactly that, and three ways to fool yourself with it.
+<<<
+## A plane instead of a line
+!def Multiple regression | $\hat y=b_0+b_1x_1+b_2x_2+\dots+b_kx_k$. The numbers $b$ are chosen so that $\sum(y-\hat y)^2$ is as small as possible.
+!key $b_1$ says: compare two cases with the **same** $x_2,\dots,x_k$ that differ by 1 in $x_1$. Then $\hat y$ differs by $b_1$.
+### Worked example 1: read a fitted plane
+For flats: rent (in ringgit) $=300+25\cdot(\text{area in m}^2)-40\cdot(\text{km to the centre})$. Read it.
+Step 1. Two flats at the same distance, one 10 m² larger: 250 more.
+Step 2. Two flats of the same size, one 3 km further out: 120 less.
+Step 3. A flat of 80 m² at 5 km: $300+2000-200=2100$. The 300 is no real flat (0 m² in the centre). It only sets the height of the plane.
+### Worked example 2: the sign that turned round
+In a city, flats further out are also larger. A line with distance alone gives rent $=1700+30\cdot$km. How can rent rise with distance, when the plane says $-40$?
+Step 1. Suppose the area grows with distance: area $=56+2.8\cdot$km on average.
+Step 2. Put this in the plane: $300+25(56+2.8\,\text{km})-40\,\text{km}=1700+(70-40)\,\text{km}$.
+Step 3. So the simple slope is $+30$: the direct effect $-40$ plus $25\cdot2.8=70$ that comes in through the area.
+!thm Left-out variable | If $x_2$ is left out, the simple slope of $x_1$ is $b_1+b_2\cdot c$, where $c$ is the slope of $x_2$ against $x_1$.
+### Proof
+For $k=2$. Replace $x_2$ by its regression line on $x_1$ plus a rest $r$: $x_2=a+cx_1+r$, where $r$ is not correlated with $x_1$. Then $\hat y=(b_0+b_2a)+(b_1+b_2c)x_1+b_2r$. The rest $r$ does not change the best line against $x_1$, so the slope is $b_1+b_2c$. $\blacksquare$
+!fig {"t":"draw","h":200,"e":["box 30 70 110 44 blue","text 85 97 blue |km out","box 190 14 110 44 gold","text 245 41 gold |area","box 350 70 100 44 red","text 400 97 red |rent","arrow 140 92 348 92 ink","text 240 112 ink |-40","arrow 118 68 190 40 gold","text 134 42 gold |+2.8","arrow 300 40 374 68 gold","text 352 42 gold |+25","text 240 168 t |total: -40 + 2.8 times 25 = +30"]} | Two roads from distance to rent. The simple line sees only their sum.
+## How well does it fit?
+!def R squared | $R^2=1-\dfrac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2}$: the share of the spread of $y$ that the plane explains.
+!warn $R^2$ never falls when you add a variable, not even if you add the phase of the Moon. So a higher $R^2$ is no proof of a better model.
+!def Adjusted R squared | $R^2_{\text{adj}}=1-(1-R^2)\dfrac{n-1}{n-k-1}$ charges a price for each variable.
+### Worked example 3: is the third variable worth it?
+$n=30$. With 2 variables $R^2=0.600$, with 3 it is $0.605$.
+Step 1. $1-0.400\cdot\frac{29}{27}=0.570$.
+Step 2. $1-0.395\cdot\frac{29}{26}=0.559$.
+Step 3. It has fallen. The third variable does not earn its place.
+### Worked example 4: is a number different from zero?
+A program prints $b_1=2.4$ with standard error $0.9$ ($n=60$, 3 variables). Give a 95% interval and a verdict.
+Step 1. With 56 degrees of freedom the factor is about 2.0.
+Step 2. $2.4\pm1.8$: from 0.6 to 4.2.
+Step 3. $t=\frac{2.4}{0.9}=2.67>2$: such a value would be rare if the true number were 0. But 4.2 and 0.6 are very different effects. We know the sign better than the size.
+!warn **Twins.** If two variables say nearly the same (length in cm and in inches), the plane can lean on either. Their numbers become huge and shaky, although the prediction stays good.
+## When the answer is yes or no
+A plane can predict 1.3 or $-0.2$ for a chance. That makes no sense. So bend it.
+!def Logistic regression | $p=\dfrac1{1+e^{-(b_0+b_1x_1+\dots)}}$, which is the same as $\ln\dfrac p{1-p}=b_0+b_1x_1+\dots$ The left side is the **log odds**.
+### Worked example 5: hours and passing
+For an exam $\ln\frac p{1-p}=-4+0.5\cdot$hours. Find the chance with 8 hours and with 12. What does one more hour do?
+Step 1. 8 hours: $-4+4=0$, so $p=0.5$.
+Step 2. 12 hours: $+2$, so $p=\frac1{1+e^{-2}}=0.881$.
+Step 3. Each hour adds 0.5 to the log odds, so it multiplies the **odds** by $e^{0.5}=1.65$. In chance that is up to 12 points in the middle and almost nothing at the ends.
+!fig {"t":"chart","x":[0,17],"y":[0,1.08],"lx":"hours","ly":"chance of passing","c":[{"f":"1/(1+exp(4-0.5*x))","col":"blue"},{"p":[[8,0],[8,0.5],[0,0.5]],"col":"dim","dash":1}],"pts":[{"x":8,"y":0.5,"col":"red","lab":"8 h: one half","dx":12,"dy":16},{"x":12,"y":0.881,"col":"red","lab":"12 h: 88%","dx":10,"dy":18}]} | The same hour helps most where the result is open.
+### Worked example 6: twenty useless variables
+A student tests 20 variables that have nothing to do with $y$, each at the 5% level. How likely is at least one "discovery"?
+Step 1. None: $0.95^{20}=0.358$.
+Step 2. At least one: $0.642$. Nearly two in three.
+Step 3. Cure: decide the variables before you look, or test on new data what you found in the old. Bonferroni's simple rule: with 20 tests use the level $\frac{0.05}{20}=0.0025$ for each.
+### Going deeper: more variables than people
+A gene chip measures 20 000 genes in 100 patients. With more variables than patients a plane can fit **anything** perfectly, even pure noise. For a long time statisticians said: impossible. The way out is to charge rent. Ridge regression adds $\lambda\sum b_i^2$ to the sum of squares, the lasso (Robert Tibshirani, 1996) adds $\lambda\sum|b_i|$. The second one has a corner at 0, and because of this corner most $b_i$ become exactly 0. Out of 20 000 genes perhaps 30 are left. $\lambda$ is chosen by testing on patients who were not used. It works when the truth is simple, so that only few causes matter much. That is a hope about nature, not a theorem.
+!exam When you explain $b_1$ in words, always say "with the other variables held fixed". Without these words the sentence is wrong.
+>>>
+F: \text{simple slope}=b_1+b_2c :: when x2 is left out
+F: R^2=1-\frac{\sum(y-\hat y)^2}{\sum(y-\bar y)^2} :: share explained
+F: R^2_{\text{adj}}=1-(1-R^2)\frac{n-1}{n-k-1} :: with a price for each variable
+F: \ln\frac p{1-p}=b_0+b_1x\ \Rightarrow\ \text{odds}\times e^{b_1}\text{ per unit} :: logistic
+W: Comparing $b_1=25$ per m² with $b_2=-40$ per km and saying the second is "stronger". They have different units.
+W: Calling $e^{b}$ a factor for the chance. It is a factor for the odds.
+W: "Controlling for everything." You can only hold fixed what you measured.
+N: [1] $\hat y=12+3x_1-2x_2$. Find $\hat y$ for $x_1=5$, $x_2=4$. = 19 ~ 0.076
+N: [2] $b_1=5$, $b_2=-3$ and the slope of $x_2$ against $x_1$ is 2. What slope does a line with $x_1$ alone give? = -1 ~ 0.004
+N: [2] $\sum(y-\bar y)^2=500$ and $\sum(y-\hat y)^2=120$. Find $R^2$. = 0.76 ~ 0.003
+N: [2] $R^2=0.5$, $n=21$, $k=4$. Find the adjusted $R^2$. = 0.375 ~ 0.0015
+N: [2] $\ln\frac p{1-p}=-3+0.2x$. For which $x$ is $p=0.5$? = 15 ~ 0.06
+N: [2] The same model: find $p$ for $x=20$. Give your answer to 3 significant figures. = 0.731059 ~ 0.0006
+N: [2] $b_1=0.7$ in a logistic model. By which factor do the odds grow when $x_1$ grows by 2? Give your answer to 3 significant figures. = 4.0552 ~ 0.006
+N: [2] The chance is 0.8. What are the odds? = 4 ~ 0.016
+N: [2] 10 useless variables are tested at the 5% level. What is the chance of at least one false discovery? Give your answer to 3 significant figures. = 0.401263 ~ 0.0006
+C: [1] $b_1$ in a multiple regression is the change of $\hat y$ per unit of $x_1$ | in total | *with the other variables fixed | in percent | for the mean only | That is what the plane says.
+C: [2] You add a variable of random numbers. $R^2$ | falls | *stays or rises | becomes 0 | is not defined | The old plane is still allowed.
+C: [2] When does a left-out variable not disturb the slope of $x_1$? | never | *if it is not correlated with $x_1$ | if it is large | if $n$ is large | Then $c=0$.
+C: [2] Two variables are almost copies of each other. Then | the prediction fails | *their single coefficients are uncertain | $R^2=0$ | both are 0 | The plane can lean on either of them.
+C: [2] The odds are 3 to 1 for rain. The chance of rain is | 0.33 | 0.67 | *0.75 | 0.3 | $\frac3{3+1}$.
+C: [2] Why not use a plain plane for a yes/no result? | it is slower | *it can predict chances below 0 or above 1 | it has no slope | it needs more data | A chance must stay between 0 and 1.
+C: [2] The lasso sets many coefficients to 0, because | the data are noisy | *$|b|$ has a corner at 0 | $b^2$ is small | $\lambda=0$ | At a corner a small pull is not enough to move away.
+X: [2] $\ln\frac p{1-p}=a$. Write $p$. (in a) = 1/(1+exp(-a))
+X: [2] $R^2=r$, with $n$ cases and one variable. Write the adjusted $R^2$. (in r,n) = 1-(1-r)*(n-1)/(n-2)
+Q: [4] A newspaper: "Children who sleep with a light on are more often short-sighted later. The light harms the eyes." Name a variable that was left out and explain how it can make the connection.
++ short-sighted parents (or another common cause) :: parent|inherit|gene
++ they leave the light on more often :: light
++ and pass short sight on to the children :: inherit|gene|pass
++ hold it fixed: compare children whose parents are alike :: fixed|compare|same
+A: Short-sighted parents may leave a light on more often, and short sight is partly inherited. Then light and short sight go together without the light doing anything. If we compare only children whose parents see equally well, the slope of the light should shrink to about 0. (Later studies found just that.)
+Q: [3] Explain why a model with the highest $R^2$ on the data it was fitted to is not always the best one.
++ more variables always raise $R^2$ :: more|rise|raise|never falls
++ it fits noise too :: noise|chance|random
++ test on new data or use adjusted $R^2$ :: new data|adjusted|unseen
+A: Each new variable can only raise $R^2$, even if it is random, because the model then follows the noise of these data. On new data the noise is different and the prediction gets worse. So one should compare on unseen data or with a measure that charges for each variable.
+
+
+== sa-4-2
+S: "Correlation is not causation." Everybody can say it. Then how did we find out that smoking kills? Nobody ever drew lots to make people smoke. In 1854 a doctor in London found the cause of cholera with a map and a list of water bills, thirty years before anyone accepted the germ. There are ways from data to causes. They need less mathematics than courage and more thinking than either.
+<<<
+## Two worlds, and we see only one
+!def Causal effect | For each person imagine two outcomes: $Y_1$ with the treatment and $Y_0$ without. The effect is $Y_1-Y_0$. We always see only one of the two. The other is the **counterfactual**.
+So we compare groups. But then
+$$\text{difference of the groups}=\text{effect on the treated}+\text{difference there would have been anyway}.$$
+The last term is the **selection bias**.
+### Worked example 1: do hospitals make people ill?
+Health on a scale from 0 to 10: people who were in hospital last year have 5, the others 8. In truth a stay raises health by 1. Find the bias.
+Step 1. Difference: $5-8=-3$.
+Step 2. $-3=1+\text{bias}$, so the bias is $-4$: without the hospital these people would be at 4.
+Step 3. Hospitals do not make you ill. Ill people go to hospital.
+!thm Lots remove the bias | If chance decides who is treated, both groups are alike on average in **everything**, known or unknown. Then the difference of the means estimates the effect without bias.
+### Proof
+Who gets the treatment does not depend on $Y_0$ or $Y_1$. So $E(Y_0\mid\text{treated})=E(Y_0\mid\text{not treated})$ and the bias, the difference of these two, is 0. $\blacksquare$
+### Worked example 2: a real trial by the numbers
+In 1954 about 200 000 American children got the new polio vaccine and about 200 000 got salt water, by lot. 57 of the first group and 142 of the second fell ill. How good was the vaccine, and can it be luck?
+Step 1. Risk: $\frac{57}{200\,000}$ against $\frac{142}{200\,000}$. The vaccine prevented $1-\frac{57}{142}=0.599$, so 60%.
+Step 2. If it did nothing, each of the 199 cases would fall in either group like a coin. Expected: $99.5\pm\sqrt{199\cdot\frac14}=99.5\pm7.05$.
+Step 3. 57 is $\frac{42.5}{7.05}=6.0$ standard deviations away. Not luck.
+Step 4. Why salt water, and why did nobody know who got what? Because doctors who know may see polio more often in one group. That is a **double blind** trial.
+## Draw what you believe
+!def Causal graph | Draw an arrow from each cause to its effect. Three shapes decide everything: a **fork** $A\leftarrow C\to B$ (common cause), a **chain** $A\to M\to B$ (a middle step), and a **collider** $A\to S\leftarrow B$ (a common effect).
+!fig {"t":"draw","h":210,"e":["ring 80 45 20 gold","text 80 50 gold |C","ring 35 125 20 blue","text 35 130 blue |A","ring 125 125 20 red","text 125 130 red |B","arrow 70 63 46 106 ink","arrow 90 63 114 106 ink","text 80 180 t |fork: hold C fixed","ring 200 85 20 blue","text 200 90 blue |A","ring 262 85 20 gold","text 262 90 gold |M","ring 324 85 20 red","text 324 90 red |B","arrow 221 85 240 85 ink","arrow 283 85 302 85 ink","text 262 180 t |chain: leave M alone","ring 375 45 20 blue","text 375 50 blue |A","ring 455 45 20 red","text 455 50 red |B","ring 415 125 20 gold","text 415 130 gold |S","arrow 384 63 406 106 ink","arrow 446 63 424 106 ink","text 415 180 t |collider: hands off"]} | Three pictures that tell you what to hold fixed and what not to touch.
+!key Hold fixed the common causes. Do **not** hold fixed a middle step (you would cut off the effect) nor a common effect (you would create a false connection).
+### Worked example 3: a connection out of nothing
+At a drama school, talent and good looks have nothing to do with each other: each applicant has each with chance $\frac12$. The school takes everyone with at least one of the two. Among its students, how are they connected?
+Step 1. Four equal types of applicants: both, only talent, only looks, neither. The last is not taken.
+Step 2. Among students without looks: all have talent, 100%.
+Step 3. Among students with looks: half have talent. So looks seem to go with less talent. Nothing in the world made this connection, only the door. That is a collider.
+### Worked example 4: what should we hold fixed?
+Does sport lower blood pressure? Age makes people do less sport and raises the pressure. Sport lowers weight, and less weight lowers the pressure. Both sport and high pressure make people go to the doctor.
+Step 1. Age is a common cause: hold it fixed.
+Step 2. Weight is a middle step: leave it. If you fix it, you remove part of the good that sport does.
+Step 3. "Went to the doctor" is a common effect: do not take only patients from a waiting room.
+## When nature draws the lots
+!def Natural experiment | Something outside, a border, a law, a lottery, decides who is treated, almost as if by chance.
+### Worked example 5: John Snow's water bills
+In south London two companies sold water, in the same streets, to houses side by side. One took it from the dirty Thames, the other from above the city. In seven weeks of 1854 Snow counted: Southwark and Vauxhall, 40 046 houses, 1263 deaths. Lambeth, 26 107 houses, 98 deaths. Compare.
+Step 1. Per 10 000 houses: $\frac{1263}{4.0046}=315$ and $\frac{98}{2.6107}=37.5$.
+Step 2. Quotient: $8.40$ times as many.
+Step 3. Rich and poor, clean and dirty houses had both kinds of water, often by the choice of an owner years ago. Hardly anything else differed. So the water did it.
+!def Difference in differences | Compare the **change** in a treated group with the change in one that was not treated: $(T_2-T_1)-(C_2-C_1)$. It removes everything that stays constant and everything that changes for all, if both groups would have moved in parallel.
+### Worked example 6: does a higher minimum wage cost jobs?
+In 1992 New Jersey raised its minimum wage, its neighbour Pennsylvania did not. Full-time jobs per fast food restaurant: New Jersey from 20.4 to 21.0, Pennsylvania from 23.3 to 21.2.
+Step 1. Changes: $+0.6$ and $-2.1$ (rounded data).
+Step 2. Difference of the differences: $+2.7$ jobs per restaurant.
+Step 3. No loss of jobs was seen, against what the simple textbook says. The study by David Card and Alan Krueger started a debate that still goes on, and it helped to win Card a Nobel Prize in 2021.
+### Going deeper: how smoking was convicted
+In the 1950s Richard Doll and Austin Bradford Hill wrote to British doctors, asked what they smoked, and waited. Heavy smokers died of lung cancer more than twenty times as often as people who never smoked. The great statistician Ronald Fisher, a pipe smoker, objected: perhaps a gene makes people smoke and also gives them cancer, a fork. In 1959 Jerome Cornfield answered with one inequality. If a hidden gene is to explain a risk that is 9 times higher, it must be at least 9 times more common among smokers. No such gene is known or even likely. Add that the risk rises with each cigarette and falls after people stop, and that it is found in all countries, and the escape routes close one after another. This is how one proves a cause without lots: not with one blow, but by making each other story harder to believe.
+!exam If asked "can we conclude that A causes B?", first ask: were the groups made by lot? If not, name one common cause **by name**, and say in which direction it pushes.
+>>>
+F: \text{difference}=\text{effect}+\text{selection bias} :: what a plain comparison gives
+F: (T_2-T_1)-(C_2-C_1) :: difference in differences
+F: \text{prevented share}=1-\frac{\text{risk treated}}{\text{risk control}} :: how good is a vaccine
+W: Holding everything fixed that you can measure. Middle steps and common effects must be left alone.
+W: Mixing up a random **sample** (speaks for the population) with random **assignment** (speaks about causes).
+W: Reading "no lots, so we know nothing". Smoking was convicted without lots.
+N: [2] Two groups differ by 12. The true effect is 5. How large is the selection bias? = 7 ~ 0.028
+N: [2] Of 1000 treated 20 fall ill, of 1000 others 50. What share was prevented? = 0.6 ~ 0.0024
+N: [2] For the same numbers: how many people must be treated to prevent one case? Give your answer to 3 significant figures. = 33.3333 ~ 0.06
+N: [2] Treated group: from 50 to 62. Control group: from 45 to 52. Find the difference in differences. = 5 ~ 0.02
+N: [2] In the drama school example, talent has the chance 0.2 and looks 0.5, independent. What share of all applicants is taken? = 0.6 ~ 0.0024
+N: [3] For these numbers: among the students without looks all have talent. What share of the students with looks has talent? = 0.2 ~ 0.0008
+N: [2] 300 cases fell on two equal groups, 120 on the first. How many standard deviations is that from 150? Give your answer to 3 significant figures. = 3.4641 ~ 0.006
+N: [2] A gene explains away a 6-fold risk only if it is how many times more common among smokers, at least? = 6 ~ 0.024
+N: [2] $Y_0$ of the treated is on average 40, of the others 55. The effect is 10 for everyone. What difference (treated minus others) do we see? = -5 ~ 0.02
+C: [1] What does a random assignment do? | makes groups larger | *makes groups alike on average, in known and unknown things | removes all chance | makes the sample typical | The bias is 0.
+C: [2] Ice cream sales and drowning rise together. Summer is | a middle step | *a common cause | a common effect | an effect | A fork.
+C: [2] A drug lowers blood pressure and so prevents strokes. You hold blood pressure fixed. The drug then seems | stronger | *useless | dangerous | unchanged | You cut off the middle step.
+C: [2] Among famous actors looks and talent are negatively connected. Most likely because | beauty harms talent | *you get famous with one or the other | talent makes ugly | of a common cause | A collider, held fixed by the word "famous".
+C: [2] Difference in differences needs that | both groups start equal | *both would have changed equally without the treatment | the groups have the same size | lots were drawn | Parallel paths.
+C: [2] Why was salt water given to the second group? | it helps a little | *so that nobody knows who got the vaccine | it is cheap | by mistake | Hope and expectations change what is seen.
+C: [2] We see for each patient | both outcomes | *one of the two outcomes | the effect | neither | The other world stays hidden.
+X: [2] Risk $a$ in the treated group and $b$ in the control group. How many people must be treated to prevent one case? (in a,b) = 1/(b-a)
+X: [2] Applicants have talent with chance $t$ and looks with chance $s$, independent; at least one is needed. What share is taken? (in t,s) = 1-(1-t)*(1-s)
+Q: [5] A school offers extra lessons to those who want them. Those who came had 8 marks more in the exam. The head says: "The lessons bring 8 marks." Criticise this and design a better test.
++ those who come may be more eager from the start :: eager|motivat|keen|already|better
++ this is selection bias :: selection|bias|common cause
++ draw lots among those who want to come :: lot|random
++ compare the marks of both groups :: compare|difference
++ or compare the changes from an earlier exam :: change|earlier|before|same exam
+A: Pupils who choose extra lessons may be more eager or have more help at home, and would have done better anyway. So part of the 8 marks can be selection bias. Better: if more pupils want to come than there are places, draw lots. Then compare the average marks of those who got a place with those who did not, in the same exam. If lots are impossible, compare at least how much each group improved since an earlier exam.
+Q: [3] In a hospital, patients with a broken leg have less flu than patients without one. Does a broken leg protect against flu?
++ to be in hospital you need some reason :: hospital|reason
++ hospital is a common effect of both :: common effect|collider|both
++ those without a broken leg must have something else, often flu :: something else|other|without
+A: No. A broken leg and flu are both reasons to be in hospital, so being there is a common effect. A patient without a broken leg must have another reason to be there, and that is often flu. In the whole city there need be no connection at all. Looking only inside the hospital has made one.
+
+== sa-5-1
+S: On Monday 100 people visit a page, on Tuesday 104, on Wednesday 97. What on Thursday? With numbers in a row there is something that the usual formulas do not know: today knows about yesterday. If one forgets this one finds trends where there are none, believes in connections between storks and babies, and is a hundred times too sure. If one uses it one can forecast. How far? That, too, can be reckoned.
+<<<
+## Today knows about yesterday
+!def Autocorrelation | $r_k$: the correlation of the series with itself, $k$ steps later. $r_1$ near 1: it changes slowly. $r_7$ high for daily data: a weekly pattern.
+### Worked example 1: a hundred numbers, how many opinions?
+100 daily temperatures with $r_k=0.8^k$. How exact is the mean?
+Step 1. If they were independent: $\frac\sigma{\sqrt{100}}=0.1\sigma$.
+Step 2. Neighbours nearly say the same. As many independent values as $n_{\text{eff}}\approx n\,\frac{1-r}{1+r}=100\cdot\frac{0.2}{1.8}=11.1$.
+Step 3. So the error is $\frac\sigma{\sqrt{11.1}}=0.30\sigma$: three times as large. Whoever forgets this finds everything "significant".
+## Three simple forecasters
+!def The bar to jump over | **Naive**: tomorrow = today. **Seasonal**: as a week ago. **Mean**. A method that does not beat these is worth nothing, no matter how clever it looks.
+!def Exponential smoothing | $s_t=\alpha x_t+(1-\alpha)s_{t-1}$. The weights fall like $(1-\alpha)^k$: the past fades.
+### Worked example 2: smooth by hand
+Sales 20, 24, 22, 30, $\alpha=0.5$, start $s=20$. Forecast?
+Step 1. $s=20$; then $22$; then $22$; then $26$.
+Step 2. Forecast for the next day: 26. (Naive: 30. Mean: 24.)
+Step 3. $\alpha$ large: quick and nervous. Small: calm and late. One chooses it by trying out which would have had the smallest error **so far**.
+!thm AR(1) | $x_t-\mu=\varphi\,(x_{t-1}-\mu)+\varepsilon_t$. Forecast for $h$ steps: $\mu+\varphi^h(x_t-\mu)$, error variance $\sigma^2\frac{1-\varphi^{2h}}{1-\varphi^2}$.
+### Worked example 3: how far can one see?
+Temperature, mean 15 °C, $\varphi=0.7$, $\sigma=2$. Today 25 °C. Forecast for 1, 3, 10 days?
+Step 1. $15+0.7\cdot10=22$; $15+0.343\cdot10=18.4$; $15+0.028\cdot10=15.3$.
+Step 2. Error: 2.0; $2\sqrt{\frac{1-0.118}{0.51}}=2.63$; $2.80$.
+Step 3. After ten days the best forecast is the mean, and its error the usual spread: one knows nothing more. **Every** forecast has such a horizon. For weather it is about two weeks.
+!fig {"t":"chart","x":[0,16.5],"y":[8,29],"lx":"days ahead","ly":"°C","h":250,"xt":[[5,"5"],[10,"10"],[15,"15"]],"yt":[[15,"15"],[25,"25"]],"c":[{"f":"15+10*exp(-0.35667*x)","col":"red","from":0,"to":15.5},{"f":"15+10*exp(-0.35667*x)+3.92*sqrt((1-exp(-0.71335*x))/0.51)","col":"dim","from":0.01,"to":15.5,"dash":1},{"f":"15+10*exp(-0.35667*x)-3.92*sqrt((1-exp(-0.71335*x))/0.51)","col":"dim","from":0.01,"to":15.5,"dash":1}],"pts":[{"x":0,"y":25,"col":"gold","lab":"today","dx":8,"dy":-24}]} | The forecast runs back to the mean, the band opens to the usual spread. An honest forecast shows both.
+## The drunkard and the trend
+### Worked example 4: a trend out of nothing
+$x_t=x_{t-1}+\varepsilon_t$: a random walk ($\varphi=1$). After 100 steps with $\sigma=1$: how far away on average?
+Step 1. The variance adds up: $\sqrt{100}=10$.
+Step 2. No mean to go back to. The best forecast: today's value, for all time. The error grows as $\sqrt h$.
+Step 3. Fit a line to such a walk and in most cases it looks "highly significant". Share prices are nearly like this. Look at the **steps** instead: is their mean other than 0?
+### Worked example 5: storks and babies
+Two independent random walks of 100 steps. How often does the usual test at 5% find a correlation?
+Step 1. If the values were independent: in 5 of 100 cases.
+Step 2. Granger and Newbold tried it in 1974: in about **three quarters** of all cases. Udny Yule had asked in 1926 why one sometimes gets nonsense correlations: marriages in church and deaths in England fell together for 45 years, $r=0.95$.
+Step 3. Medicine: correlate the **changes** from year to year. If cause and effect are at work it is still seen there. If it was only two trends, it vanishes.
+## Take it apart
+### Worked example 6: ice cream in winter
+Sales by quarter: 40, 100, 140, 60; 48, 120, 168, 72. Growth? And is 72 good or bad?
+Step 1. Year on year: $\frac{48}{40}=1.2$, the same for all: +20% a year.
+Step 2. Season: share of the mean of the year (85): 0.47, 1.18, 1.65, 0.71.
+Step 3. $\frac{72}{0.706}=102$: seasonally adjusted that is as good as the summer. The newspaper writes: "Collapse after the third quarter!" Always compare with the same season.
+### Worked example 7: was it the law?
+Accidents: 50, 52, 47, 51, 49 a month, then a new law: 41, 44, 40. Effect?
+Step 1. Mean before 49.8, after 41.7: down by 8.1, 16%.
+Step 2. Counts spread like $\sqrt{50}=7$. Mean of three: $4.08$, of five: 3.2. Together 5.2.
+Step 3. $\frac{8.1}{5.2}=1.6$: a hint, no more. And one asks: was the law made **because** of a bad month (then it falls by itself)? Did it fall where there was no law, too? Without a comparison one knows little.
+### Going deeper: Admiral FitzRoy's word
+In October 1859 the steamer Royal Charter broke up in a storm off Wales; some 450 people drowned. Robert FitzRoy, who had been the captain of the Beagle with the young Darwin on board, had telegraphs put up along the coast and collected the pressure and wind of the morning. From this he wrote what would come. For it he made up a word: **forecast**. "Prophecies or predictions they are not." From 1 August 1861 it stood in The Times. When it was wrong people laughed. Members of parliament asked about the cost. Scientists said it had no theory. Fishermen on the other hand lived by it, and shipowners complained that the boats stayed in harbour. In 1865 FitzRoy, ill, in debt and worn out, died. A commission found that his forecasts had no scientific basis, and they were stopped. The fishermen protested until the storm warnings came back. Today the forecast for five days is as good as that for three was around 1990: a day gained every ten years, since better measurements, more computing and above all honest checking go on. Of all forecasters in the world the weather people are the best, for they learn every evening whether they were right. Since 2002 a sea area to the west of the Channel has been called FitzRoy.
+!exam First plot. Then: trend, season, rest. Name the simple forecaster that yours has to beat. And never give a forecast without a band.
+>>>
+F: n_{\text{eff}}\approx n\,\frac{1-r_1}{1+r_1} :: how many independent values a series is worth
+F: \hat x_{t+h}=\mu+\varphi^h(x_t-\mu) :: AR(1): back to the mean
+F: s_t=\alpha x_t+(1-\alpha)s_{t-1} :: exponential smoothing
+W: Correlating two series that both grow. Almost everything grows.
+W: Testing a forecaster on the data from which it was built. Hold back the **last** part, not a random part.
+W: "The model fits the past perfectly." So does a string.
+N: [2] $n=200$, $r_1=0.6$. How many independent values is that worth? = 50 ~ 0.2
+N: [2] $\alpha=0.2$, old value 50, new observation 60. New smoothed value? = 52 ~ 0.21
+N: [2] AR(1), mean 100, $\varphi=0.5$, today 140. Forecast for 2 steps? = 110 ~ 0.44
+N: [2] AR(1), $\sigma=3$, $\varphi=0.8$. The usual spread in the long run? = 5 ~ 0.02
+N: [2] A random walk with steps of 2 (standard deviation). How far does it stray in 25 steps? = 10 ~ 0.04
+N: [2] Sales of a December 180, season factor 1.5. Seasonally adjusted? = 120 ~ 0.48
+N: [2] Quarters 30, 50, 80, 40. Season factor of the third? = 1.6 ~ 0.0064
+N: [2] With $\alpha=0.3$: how many per cent weight has the observation of three steps before the latest? Give your answer to 3 significant figures. = 10.29 ~ 0.06
+N: [2] After how many steps has $\varphi=0.9$ forgotten half of a deviation? Give your answer to 3 significant figures. = 6.57881 ~ 0.006
+C: [1] The naive forecast is | zero | *the last value | the mean | the highest value | Tomorrow like today.
+C: [2] High autocorrelation makes the mean of $n$ values | more exact | *less exact than for independent ones | no different | wrong | Neighbours repeat each other.
+C: [2] The long-range forecast of an AR(1) with $|\varphi|<1$ goes to | zero | *the mean | infinity | today's value | It forgets.
+C: [2] Two independent random walks are often highly correlated because | they influence each other | *both drift about slowly | they are long | chance is rare | Nonsense correlation.
+C: [2] A large $\alpha$ in smoothing means | calm | *quick reaction and more noise | no reaction | a trend | The newest value counts most.
+C: [2] To test a forecasting method one holds back | random points | *the latest stretch of time | the first days | nothing | In life one does not know the future either.
+C: [2] Seasonal adjustment serves to | hide bad months | *compare months with each other fairly | raise sales | find the cause | Winter with summer.
+X: [2] AR(1) with mean $m$: forecast for $h$ steps from today's $x$, with $p=\varphi$? (in m,p,h,x) = m+p^h*(x-m)
+X: [2] Standard deviation of a random walk after $n$ steps of size $s$? (in n,s) = s*n^(1/2)
+Q: [4] In a country the number of televisions and life expectancy both rose for forty years, r = 0.97. What do you say?
++ both have a trend, correlation automatic :: trend|both rose|both grow|time
++ values not independent, test useless :: independent|autocorrel|test
++ common cause wealth :: wealth|income|rich|common cause
++ look at yearly changes or compare countries/experiment :: change|difference|compare|other countries
+A: Any two things that rise over forty years are highly correlated; time alone does that. The forty values are not independent, so the usual test means nothing. A common cause is likely: with growing wealth people buy televisions and have better medicine. I would look at whether years with an especially large rise in one are also special in the other, and compare countries with the same income.
+Q: [3] Why does an honest forecast get a wider band the further it looks, and why does the band stop growing for some series?
++ new surprises add up :: surprise|error|add|noise
++ mean-reverting: old ones forgotten, limit is the usual spread :: forget|mean|usual spread|limit
++ random walk: grows without limit like root h :: random walk|without limit|root|sqrt
+A: With each step new surprises come in and add up. If the series always returns to its mean, old surprises fade away, and the band grows only up to the ordinary spread of the series: then one knows no more than somebody who has never seen today's value. With a random walk nothing fades, so the band goes on growing like the root of the time.
+
+
+== sa-5-2
+S: Stanislaw Ulam lay ill in 1946 and played patience. How likely is it to come out? He began to calculate, gave up, and thought: why not play it a hundred times and count? His friend von Neumann saw at once what one could do with this in Los Alamos. It got a cover name, after the casino at which Ulam's uncle liked to lose his money. Today it is how one prices options, finds planets, traces rays in films and turns Bayes's formula into numbers.
+<<<
+## Count instead of calculate
+!thm Monte Carlo | $\int f\,p\,dx\approx\frac1N\sum f(x_i)$ with random $x_i$ from $p$. Error $\frac{\sigma_f}{\sqrt N}$, in **any** number of dimensions.
+### Worked example 1: π from rain
+Throw $N$ points into a square, count those in the circle. How many for three decimals?
+Step 1. The share is $p=\frac\pi4=0.785$, $\pi\approx4\hat p$, spread $4\sqrt{\frac{p(1-p)}N}=\frac{1.64}{\sqrt N}$.
+Step 2. For an error of 0.0005: $N=\left(\frac{1.64}{0.0005}\right)^2=10.8$ million.
+Step 3. A miserable method for π! Each further decimal costs a hundred times more. But with 100 dimensions a grid of only 10 points a side would need $10^{100}$. Chance does not mind the number of dimensions. There it has no rival.
+### Worked example 2: rare things
+How likely is $Z>5$ for a standard normal? Throwing directly?
+Step 1. True: $2.87\cdot10^{-7}$. A million throws: mostly no hit at all.
+Step 2. **Importance sampling**: throw from a normal around 5 and correct each with the weight $w=\frac{p(x)}{q(x)}=e^{-5x+12.5}$.
+Step 3. Half of all throws hit now. With 10 000 one has 2% accuracy. For the same by simple throwing one would need some $\frac{1}{0.02^2\cdot2.87\cdot10^{-7}}=8.71$ thousand million.
+### Worked example 3: mirror your dice
+Estimate $\int_0^1e^xdx$ with random $u$. Cheaper: use $u$ **and** $1-u$. What does it bring?
+Step 1. Spread of $e^u$: $\operatorname{Var}=\frac{e^2-1}2-(e-1)^2=0.242$.
+Step 2. Pairs: $\frac{e^u+e^{1-u}}2$. If one is large the other is small: $\operatorname{Var}=\frac12\left(0.242+e-(e-1)^2\right)=0.00391$.
+Step 3. Two throws independently: 0.121. Mirrored: 0.0039. Thirty times better for one minus sign. Pencil before power.
+## A walk that finds its own way
+!thm Metropolis (1953) | To get random $x$ from $p(x)$: propose a step $x\to x'$ (as likely there as back). Go if $p(x')\ge p(x)$, else go with the chance $\frac{p(x')}{p(x)}$; otherwise stay **and count $x$ once more**. In the long run each place is visited in proportion to $p$.
+### Proof
+For two places with $p(x')\ge p(x)$: flow there $p(x)\cdot q\cdot1$, back $p(x')\cdot q\cdot\frac{p(x)}{p(x')}=p(x)\,q$. Equal: **detailed balance**. So $p$ stays as it is. $\blacksquare$
+### Worked example 4: three islands
+A politician hops between three islands in a row with 1, 2 and 3 thousand people. He tosses a coin: left or right (no island there: stay). He then goes by Metropolis. Where is he how often?
+Step 1. From 3 to 2: propose with $\frac12$, accept with $\frac23$: $\frac13$. From 2 to 3: $\frac12\cdot1$. Balance: $\pi_3\cdot\frac13=\pi_2\cdot\frac12$, $\frac{\pi_3}{\pi_2}=\frac32$ ✓.
+Step 2. From 2 to 1: $\frac12\cdot\frac12=\frac14$; from 1 to 2: $\frac12$: $\frac{\pi_2}{\pi_1}=2$ ✓. So $\frac16,\frac13,\frac12$.
+Step 3. He never needed to know how many people there are **in all**. Only ratios. This is the whole trick, for in Bayes's formula it is precisely the denominator that nobody can work out.
+!fig {"t":"draw","h":210,"e":["box 40 130 90 30 t |1000","box 195 100 90 60 t |2000","box 350 70 90 90 t |3000","curve 90 122 160 60 236 92 blue","curve 244 92 316 30 390 62 blue","text 160 66 blue |always","text 312 32 blue |always","curve 392 168 316 206 246 166 red","curve 236 166 160 206 90 166 red","text 318 198 red |with 2/3","text 162 198 red |with 1/2"]} | Uphill always, downhill sometimes. So he spends one sixth, one third and one half of his days on the islands, without a census.
+### Worked example 5: a coin with a doubt
+7 heads in 10 throws, all $p$ equally plausible before. By Metropolis: at $p=0.7$ the step to 0.8 is proposed. Accept?
+Step 1. Posterior $\propto p^7(1-p)^3$.
+Step 2. $\frac{0.8^7\cdot0.2^3}{0.7^7\cdot0.3^3}=0.755$: go with 75%.
+Step 3. After 10 000 steps the visited $p$ are a sample: their mean comes out near $\frac8{12}=0.667$, and 95% of them lie between about 0.39 and 0.89. No integral was solved. With 1000 unknowns the program is the same.
+### Worked example 6: has it arrived?
+Someone shows you a chain of 10 000 steps. What do you ask?
+Step 1. **Start**: the first part still remembers where it began: throw it away.
+Step 2. **Several chains** from quite different starts: do they agree? If one sits on another mountain they have not found each other.
+Step 3. **Autocorrelation**: with $r_1=0.98$ the 10 000 are worth only $10\,000\cdot\frac{0.02}{1.98}=101$. Steps that are too small: a crawl. Too large: nearly everything refused. A rule of thumb: accept between a quarter and a half.
+### Going deeper: who wrote it?
+The paper of 1953, "Equation of State Calculations by Fast Computing Machines", has five authors: Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller. The method is called after the first, for he stood at the front of the alphabet and at the head of the computer. Fifty years later Marshall Rosenbluth said at a conference, quite calmly, that Metropolis had done nothing for it but give them time on the machine. The idea with the ratio had come from a talk with Teller, he himself had worked out the proof, and the program, the very first of its kind in the world, had been written by his wife Arianna. She was twenty-five, had taken her doctorate at twenty-one with later Nobel prize winners around her, and had learned to talk with a machine that had a thousand words of memory. Two years later she stopped work, to bring up four children. The program that she wrote ran in one form or another in every physics laboratory. Around 1990 statisticians discovered it for Bayes, and a formula from 1763 suddenly could be used for real. A magazine later put it among the ten most important algorithms of the century. She died in December 2020. Many of the first obituaries of her have the same sentence: hardly anyone had known.
+!exam Monte Carlo: what is averaged, from which $p$, and the error $\sigma/\sqrt N$. Metropolis: ratio, compare with 1, and count the place **also** when you stay.
+>>>
+F: \text{error}=\frac{\sigma_f}{\sqrt N} :: four times the work, half the error, in any dimension
+F: a=\min\left(1,\frac{p(x')}{p(x)}\right) :: chance of accepting a step
+F: p(x)\,P(x\to x')=p(x')\,P(x'\to x) :: detailed balance: as many go there as back
+W: Forgetting to count again when a step is refused. Then the result is false.
+W: "10 000 steps are 10 000 independent values." Neighbours cling together.
+W: "The computer's random numbers are random." They come from a formula. With the same seed the same ones, which helps when hunting for mistakes.
+N: [2] An estimate with 10 000 throws has the error 0.03. How many thousand throws for 0.01? = 90 ~ 0.36
+N: [2] 7850 of 10 000 points lie in the quarter circle. The estimate of π? = 3.14 ~ 0.013
+N: [2] $p(x')=0.06$, $p(x)=0.15$. With what chance is the step accepted? = 0.4 ~ 0.0016
+N: [2] Two places with weights 1 and 4. In the long run, what share of the time does Metropolis spend in the second? = 0.8 ~ 0.0032
+N: [2] Posterior $\propto p^3(1-p)$. Accept ratio from 0.5 to 0.6? Give your answer to 3 significant figures. = 1.3824 ~ 0.006
+N: [2] A chain of 5000 steps with $r_1=0.9$. How many independent values is it worth? Give your answer to 3 significant figures. = 263.158 ~ 0.6
+N: [2] Average of $u^2$ over uniform $u$ in $[0,1]$? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] A grid with 10 points a side in 6 dimensions: how many million points? = 1 ~ 0.004
+N: [2] To see at least one event of chance 1 in 1000 with 95%: how many throws? Give your answer to 3 significant figures. = 2995.0 ~ 6.0
+C: [1] Four times as many throws make the Monte Carlo error | a quarter | *half | twice | the same | One over the root.
+C: [2] Monte Carlo is especially good for | one integral | *many dimensions | small sums | exact values | The error does not know the dimension.
+C: [2] Metropolis needs $p$ only | exactly | *up to a constant factor | as a logarithm table | at one place | Ratios.
+C: [2] If a step is refused one | ends | *stays and counts the place again | goes back to the start | takes the next anyway | Else the shares are wrong.
+C: [2] Several chains from different starts serve to | save time | *see if they all find the same distribution | get more digits | be fair | Or do they sit on different mountains?
+C: [2] Importance sampling throws more often where | it is easy | *it matters, and corrects by weights | p is zero | the grid is | For rare events.
+C: [2] If nearly all steps are refused the steps are probably | too small | *too large | just right | not random | One lands in the valleys.
+X: [2] Accept ratio for the posterior $p^k(1-p)^m$ from $a$ to $b$? (in a,b,k,m) = (b/a)^k*((1-b)/(1-a))^m
+X: [2] An error $s$ with $n$ throws. How many throws for the error $t$? (in s,n,t) = n*(s/t)^2
+Q: [4] Explain how to get the posterior of a complicated model with Metropolis, and why one need not know the denominator.
++ posterior prop. to likelihood times prior :: likelihood|prior|proportional
++ propose, compute ratio, accept or stay :: propose|ratio|accept
++ denominator cancels :: cancel|denominator|constant
++ histogram of visited values, discard the start, several chains :: histogram|visited|discard|burn|chains|sample
+A: The posterior is likelihood times prior, divided by a constant which is an integral that one can hardly ever solve. I start anywhere, propose a small random step and work out likelihood times prior at both places. In their ratio the unknown constant cancels. If the ratio is above 1 I go, else with this chance; otherwise I stay and count the place again. After throwing away the beginning, the visited places are a sample from the posterior, and I read off means and intervals. Several chains from different starts must agree.
+Q: [3] Why does one not use Monte Carlo for a simple integral over one variable, but does for one over 50?
++ error 1/sqrt N slow :: slow|root|sqrt|1/
++ in one dimension a grid is much better :: grid|Simpson|rule|better
++ grid in 50 dimensions needs k^50 points :: 50|grow|explode|10^
+A: The error of Monte Carlo falls only like one over the root of N; for one more decimal one needs a hundred times the points. With one variable a rule such as Simpson's gets ten decimals from a hundred points. But a grid with 10 points a side has $10^{50}$ points in 50 dimensions, which nobody can visit. The error of Monte Carlo is the same in every dimension, so there it is the only way.

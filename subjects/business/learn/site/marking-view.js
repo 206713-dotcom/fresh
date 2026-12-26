@@ -323,8 +323,28 @@
       ? host : host.querySelector('[data-bm-live]');
     if (live) live._bmOpts = opts;
     const source = typeof opts.source === 'string' ? host.querySelector(opts.source) : opts.source;
+    let timer = 0;
     function sourceText() {
       return source && source.value != null ? String(source.value) : undefined;
+    }
+    /* The live preview only needs redrawing when it is visible (panel open)
+       and there is something to highlight (at least one AO switched on). */
+    function shouldRefresh() {
+      if (!live || !live.open) return false;
+      return AO_ORDER.some(function (ao) { return !!state.enabled[ao]; });
+    }
+    function refreshNow() {
+      if (!shouldRefresh()) return;
+      refreshLive(host, sourceText());
+    }
+    function flush() {
+      if (timer) { clearTimeout(timer); timer = 0; }
+      refreshNow();
+    }
+    function schedule() {
+      if (!shouldRefresh()) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { timer = 0; refreshNow(); }, 150);
     }
     function onClick(e) {
       if (!e.target || typeof e.target.closest !== 'function') return;
@@ -337,12 +357,23 @@
       refreshLive(host, sourceText());
       if (typeof opts.onChange === 'function') opts.onChange(getEnabled());
     }
-    function onInput() { refreshLive(host, sourceText()); }
+    function onInput() { schedule(); }
+    function onBlur() { flush(); }
+    function onToggle() { if (live && live.open) flush(); }
     host.addEventListener('click', onClick);
-    if (source && typeof source.addEventListener === 'function') source.addEventListener('input', onInput);
+    if (live && typeof live.addEventListener === 'function') live.addEventListener('toggle', onToggle);
+    if (source && typeof source.addEventListener === 'function') {
+      source.addEventListener('input', onInput);
+      source.addEventListener('blur', onBlur);
+    }
     return function unwire() {
+      if (timer) { clearTimeout(timer); timer = 0; }
       host.removeEventListener('click', onClick);
-      if (source && typeof source.removeEventListener === 'function') source.removeEventListener('input', onInput);
+      if (live && typeof live.removeEventListener === 'function') live.removeEventListener('toggle', onToggle);
+      if (source && typeof source.removeEventListener === 'function') {
+        source.removeEventListener('input', onInput);
+        source.removeEventListener('blur', onBlur);
+      }
     };
   }
 
@@ -361,6 +392,320 @@
     return '';
   }
 
+  /* ------------------------------------------------------------------ *
+   * Mark band ladder (display only).
+   *
+   * Built ONLY from the band/tier wording already stored in q.mark_scheme:
+   *   - explicit level bands (level_1_1_to_4, level_2_5_to_8, ...), or
+   *   - AO max tiers (knowledge_max_2, application_max_2, analysis_max_2,
+   *     evaluation_max_2, application_analysis_max_6), whose cumulative
+   *     mark ceilings give the 2 / 4 / 6 / 8 steps up to the question's
+   *     mark value. Each rung quotes that tier's own strings verbatim.
+   * Schemes without band/tier wording (for example working_marks alone, or
+   * an empty/missing mark_scheme) return null and render '' — no guessed
+   * ladder and no general 0264 fallback is shown as this scheme.
+   *
+   * After marking, reads result.totalScore and result.aoBreakdown (the AO
+   * rows the marker already produces) to highlight the reached rung and
+   * name what is missing for the next band. Never touches scoring.
+   * Pure functions: no DOM access, safe in a bare VM sandbox.
+   * ------------------------------------------------------------------ */
+  const BAND_AO_ORDER = ['ao1', 'ao2', 'ao3', 'ao4'];
+  const BAND_AO_FULL = { ao1: 'AO1 Knowledge', ao2: 'AO2 Application', ao3: 'AO3 Analysis', ao4: 'AO4 Evaluation' };
+  const BAND_AO_SHORT = { ao1: 'knowledge', ao2: 'application', ao3: 'analysis', ao4: 'evaluation' };
+  const BAND_PART_TITLES = {
+    knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis',
+    evaluation: 'Evaluation', application_analysis: 'Application and analysis'
+  };
+  const BAND_TIERS = [
+    { re: /^knowledge_max_(\d+)$/, aoKeys: ['ao1'], order: 1 },
+    { re: /^application_max_(\d+)$/, aoKeys: ['ao2'], order: 2 },
+    { re: /^application_analysis_max_(\d+)$/, aoKeys: ['ao2', 'ao3'], order: 2.5 },
+    { re: /^analysis_max_(\d+)$/, aoKeys: ['ao3'], order: 3 },
+    { re: /^evaluation_max_(\d+)$/, aoKeys: ['ao4'], order: 4 }
+  ];
+
+  function bandTexts(value) {
+    const list = Array.isArray(value) ? value : (typeof value === 'string' ? [value] : []);
+    return list.map(function (x) { return String(x == null ? '' : x).trim(); }).filter(Boolean);
+  }
+  function bandRowLabel(key) {
+    const m = /^(.*)_max_(\d+)$/.exec(key);
+    if (m) {
+      return (BAND_PART_TITLES[m[1]] || m[1].replace(/_/g, ' ')) +
+        ' (up to ' + m[2] + (m[2] === '1' ? ' mark)' : ' marks)');
+    }
+    const lv = /^level_(\d+)_(\d+)_to_(\d+)$/.exec(key);
+    if (lv) {
+      return 'Level ' + lv[1] + ' (' + lv[2] + (lv[2] === lv[3] ? ' mark)' : ' to ' + lv[3] + ' marks)');
+    }
+    return key.replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); });
+  }
+  /* For explicit level bands, which AOs the band leans on is read from words
+     actually present in that level's own descriptor (never invented). */
+  function bandAoLeanFromText(text) {
+    const t = String(text || '');
+    const found = {
+      ao1: /\b(?:knowledge|outline\w*|describ\w*|identif\w*|state\w*|basic)\b/i.test(t),
+      ao2: /\b(?:context\w*|appl\w*|applied)\b/i.test(t),
+      ao3: /\b(?:analys\w*|analyz\w*|discuss\w*|discussion|causal\w*)\b/i.test(t),
+      ao4: /\b(?:evaluat\w*|judg\w*|recommend\w*|justif\w*)\b/i.test(t)
+    };
+    return BAND_AO_ORDER.filter(function (k) { return found[k]; });
+  }
+
+  function buildBandLadder(q) {
+    const ms = q && q.mark_scheme && typeof q.mark_scheme === 'object' && !Array.isArray(q.mark_scheme)
+      ? q.mark_scheme : null;
+    if (!ms) return null;
+    const markValue = num(q.mark_value != null ? q.mark_value : q.marks, 0);
+    const keys = Object.keys(ms);
+
+    const levelRungs = [];
+    keys.forEach(function (key) {
+      const m = /^level_(\d+)_(\d+)_to_(\d+)$/.exec(key);
+      if (!m) return;
+      const texts = bandTexts(ms[key]);
+      const lo = num(m[2], 0), rawHi = num(m[3], 0);
+      if (!texts.length || lo <= 0 || rawHi < lo) return;
+      if (markValue > 0 && lo > markValue) return;
+      const hi = markValue > 0 ? Math.min(rawHi, markValue) : rawHi;
+      const range = lo === hi ? lo + ' mark' : lo + '–' + hi + ' marks';
+      const label = 'Level ' + m[1] + ' (' + range + ')';
+      levelRungs.push({
+        id: 'level-' + m[1], key: key, isLevel: true, level: num(m[1], 0),
+        lo: lo, hi: hi, cumMax: hi,
+        label: label, rangeLabel: range, bandPhrase: label,
+        verb: 'needs', schemeLabel: bandRowLabel(key), texts: texts,
+        aoKeys: bandAoLeanFromText(texts.join(' '))
+      });
+    });
+    if (levelRungs.length) {
+      levelRungs.sort(function (a, b) { return a.lo - b.lo || a.level - b.level; });
+      levelRungs.forEach(function (r, i) { r.verb = i === 0 ? 'needs' : 'adds'; });
+      return { markValue: markValue, kind: 'level', source: 'scheme', rungs: levelRungs };
+    }
+
+    const tiers = [];
+    keys.forEach(function (key) {
+      for (let i = 0; i < BAND_TIERS.length; i++) {
+        const m = BAND_TIERS[i].re.exec(key);
+        if (!m) continue;
+        const max = num(m[1], 0), texts = bandTexts(ms[key]);
+        if (max > 0 && texts.length) {
+          tiers.push({ key: key, max: max, order: BAND_TIERS[i].order, aoKeys: BAND_TIERS[i].aoKeys.slice(), texts: texts });
+        }
+      }
+    });
+    if (!tiers.length) return null;
+    tiers.sort(function (a, b) { return a.order - b.order; });
+
+    const rungs = [];
+    let cum = 0;
+    tiers.forEach(function (t) {
+      cum += t.max;
+      if (markValue > 0 && cum > markValue) return;
+      rungs.push({
+        id: 'band-' + cum, key: t.key, isLevel: false,
+        lo: rungs.length ? rungs[rungs.length - 1].cumMax + 1 : 1, hi: cum, cumMax: cum,
+        bandMark: cum,
+        label: cum + (cum === 1 ? ' mark' : ' marks'),
+        rangeLabel: cum + (cum === 1 ? ' mark' : ' marks'),
+        bandPhrase: cum + ' band',
+        verb: rungs.length ? 'adds' : 'needs',
+        schemeLabel: bandRowLabel(t.key), texts: t.texts, aoKeys: t.aoKeys.slice()
+      });
+    });
+    if (!rungs.length) return null;
+    rungs.forEach(function (r, i) { r.verb = i === 0 ? 'needs' : 'adds'; });
+    return { markValue: markValue, kind: 'ao', source: 'scheme', rungs: rungs };
+  }
+
+  function reachedIndexInLadder(ladder, result) {
+    if (!ladder || !result || result.totalScore == null) return -1;
+    const total = num(result.totalScore, 0);
+    if (total <= 0 || !ladder.rungs.length) return -1;
+    let idx = -1;
+    for (let i = 0; i < ladder.rungs.length; i++) {
+      const r = ladder.rungs[i];
+      if (ladder.kind === 'level') {
+        if (total >= r.lo && total <= r.hi) return i;
+        if (total >= r.lo) idx = i;
+      } else if (total >= r.cumMax) {
+        idx = i;
+      }
+    }
+    return idx;
+  }
+
+  function aoRowOf(result, key) {
+    const ao = result && result.aoBreakdown && result.aoBreakdown[key];
+    if (!ao || typeof ao !== 'object') return null;
+    const max = num(ao.max, 0), score = num(ao.score, 0);
+    if (max <= 0) return null; /* never quote a 0/0 row */
+    return { key: key, score: score, max: max, feedback: String(ao.feedback || '').trim() };
+  }
+  function cleanAoFeedback(fb) {
+    let s = String(fb || '').trim();
+    s = s.replace(/^AO\d\s*score:\s*/i, '')
+      .replace(/^\d+\/\d+\s*:\s*/, '')
+      .replace(/^(?:Partial\s+\w+\s*)?\(\d+\/\d+\)\s*:\s*/i, '');
+    if (/^\d+\/\d+\s*\(/.test(s)) s = s.replace(/^\d+\/\d+\s*/, '');
+    if (/^\([^()]+\)$/.test(s)) s = s.slice(1, -1);
+    return s.replace(/[\s.]+$/g, '').trim();
+  }
+  function joinWords(list) {
+    if (!list.length) return '';
+    if (list.length === 1) return list[0];
+    return list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1];
+  }
+
+  /* Shared post-marking verdict. Reads ONLY result.totalScore / result.level /
+     result.aoBreakdown (and r.improvements as a rare fallback when every AO
+     row is full). Returns null when there is neither a ladder nor AO rows. */
+  function bandVerdict(q, result) {
+    if (!result || typeof result !== 'object' || result.totalScore == null) return null;
+    const ladder = buildBandLadder(q);
+    const totalScore = num(result.totalScore, 0);
+    const maxMarks = num(result.maxMarks || (q && (q.mark_value || q.marks)) || ladder && ladder.markValue, 0);
+    if (!ladder) {
+      const assessed = BAND_AO_ORDER.map(function (k) { return aoRowOf(result, k); }).filter(Boolean);
+      if (!assessed.length) return null;
+      const missingRow = assessed.filter(function (r) { return r.score < r.max; })[0] || null;
+      const reachedPhrase = result.level ? String(result.level) : totalScore + '/' + maxMarks + ' marks';
+      let line;
+      if (!missingRow) {
+        line = 'You scored ' + totalScore + '/' + maxMarks + ': every assessed AO row is full.';
+      } else {
+        const fb = cleanAoFeedback(missingRow.feedback);
+        line = 'To reach the next band, ' + BAND_AO_SHORT[missingRow.key] + ' needs work (' +
+          missingRow.score + '/' + missingRow.max + ')' + (fb ? ': ' + fb + '.' : '.');
+      }
+      return { ladder: null, rungs: [], reachedIndex: -1, reachedPhrase: reachedPhrase, line: line, missingAo: missingRow ? missingRow.key : null, totalScore: totalScore, maxMarks: maxMarks };
+    }
+
+    const reachedIndex = reachedIndexInLadder(ladder, result);
+    const rungs = ladder.rungs;
+    const nextRung = reachedIndex + 1 < rungs.length ? rungs[reachedIndex + 1] : null;
+    const reachedPhrase = reachedIndex >= 0
+      ? (rungs[reachedIndex].isLevel ? rungs[reachedIndex].label : rungs[reachedIndex].bandPhrase)
+      : '';
+
+    /* AOs earned in full across the bands already reached */
+    const reachedAoKeys = [];
+    for (let i = 0; i <= reachedIndex; i++) {
+      rungs[i].aoKeys.forEach(function (k) { if (reachedAoKeys.indexOf(k) < 0) reachedAoKeys.push(k); });
+    }
+    const fullNames = reachedAoKeys.filter(function (k) {
+      const row = aoRowOf(result, k); return row && row.score >= row.max;
+    }).map(function (k) { return BAND_AO_SHORT[k]; });
+    const partialNames = reachedAoKeys.filter(function (k) {
+      const row = aoRowOf(result, k); return row && row.score < row.max;
+    }).map(function (k) {
+      const row = aoRowOf(result, k); return BAND_AO_SHORT[k] + ' (' + row.score + '/' + row.max + ')';
+    });
+
+    let prefix;
+    if (reachedIndex < 0) {
+      prefix = 'No band reached yet (' + totalScore + '/' + maxMarks + ')';
+    } else {
+      prefix = 'You\'re in the ' + reachedPhrase + ': ';
+      const parts = [];
+      if (fullNames.length) parts.push(joinWords(fullNames) + (fullNames.length === 1 ? ' is' : ' are') + ' there');
+      if (partialNames.length) parts.push('partial marks in ' + joinWords(partialNames));
+      prefix += parts.length ? parts.join('; ') : 'some credit earned';
+    }
+
+    if (!nextRung) {
+      return { ladder: ladder, rungs: rungs, reachedIndex: reachedIndex, reachedPhrase: reachedPhrase, line: prefix + '. Top band on this ladder reached — no higher band for this mark value.', missingAo: null, totalScore: totalScore, maxMarks: maxMarks };
+    }
+
+    /* Which AO rows stand between the student and the next band */
+    const candidateKeys = nextRung.aoKeys.slice();
+    BAND_AO_ORDER.forEach(function (k) {
+      const inRungs = rungs.some(function (r) { return r.aoKeys.indexOf(k) >= 0; });
+      if (inRungs && candidateKeys.indexOf(k) < 0) candidateKeys.push(k);
+    });
+    let missingRow = null;
+    for (let i = 0; i < candidateKeys.length && !missingRow; i++) {
+      const row = aoRowOf(result, candidateKeys[i]);
+      if (row && row.score < row.max) missingRow = row;
+    }
+
+    const nextPhrase = nextRung.isLevel ? nextRung.label : 'the ' + nextRung.bandPhrase;
+    if (!missingRow) {
+      const imp = Array.isArray(result.improvements) ? String(result.improvements[0] || '').trim() : '';
+      return { ladder: ladder, rungs: rungs, reachedIndex: reachedIndex, reachedPhrase: reachedPhrase,
+        line: prefix + '. For ' + nextPhrase + (imp ? ': ' + imp : ' — keep developing each point in the scheme.') , missingAo: null, totalScore: totalScore, maxMarks: maxMarks };
+    }
+    const fb = cleanAoFeedback(missingRow.feedback);
+    const action = missingRow.score === 0 ? 'add ' : 'extend ';
+    return { ladder: ladder, rungs: rungs, reachedIndex: reachedIndex, reachedPhrase: reachedPhrase,
+      line: prefix + '. For ' + nextPhrase + ', ' + action + BAND_AO_SHORT[missingRow.key] + ' (' +
+        missingRow.score + '/' + missingRow.max + ')' + (fb ? ': ' + fb + '.' : '.'),
+      missingAo: missingRow.key, totalScore: totalScore, maxMarks: maxMarks };
+  }
+
+  const RUNG_BASE_STYLE = 'min-width:0;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--card,#fff)';
+  const RUNG_REACHED_STYLE = 'min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--hue,#3f8f5f);background:color-mix(in srgb, var(--hue,#3f8f5f) 12%, var(--card,#fff))';
+
+  function aoChipsHtml(aoKeys) {
+    if (!aoKeys || !aoKeys.length) return '';
+    return '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">' +
+      aoKeys.map(function (k) {
+        return '<span class="ao-tag" data-band-ao="' + esc(k) + '" style="white-space:normal">' + esc(BAND_AO_FULL[k] || k) + '</span>';
+      }).join('') + '</div>';
+  }
+
+  function bandLadderHtml(q, result) {
+    const ladder = buildBandLadder(q);
+    if (!ladder) return '';
+    const reachedIndex = reachedIndexInLadder(ladder, result);
+    const hasResult = !!(result && result.totalScore != null);
+    let out = '<section class="bm-ladder" data-bm-band-ladder data-source="scheme" data-band-kind="' + esc(ladder.kind) + '" aria-label="Mark bands" style="margin:0;padding:12px 14px;display:grid;gap:8px">';
+    out += '<p class="kicker" style="margin:0">What each band needs · from this question\'s mark scheme</p>';
+    out += '<div style="display:grid;gap:7px">';
+    ladder.rungs.forEach(function (r, i) {
+      const reached = hasResult && i === reachedIndex;
+      const attrs = 'class="bm-band-rung' + (reached ? ' is-reached' : '') + '" data-bm-band-rung data-band-mark="' +
+        esc(r.isLevel ? r.label : r.bandMark) + '"' + (reached ? ' data-reached="true" aria-current="true"' : '');
+      const article = /^(?:8|11|18)/.test(String(r.bandMark)) ? 'an' : 'a';
+      const headLabel = r.isLevel ? r.label : 'What ' + article + ' ' + r.bandMark + ' ' + r.verb;
+      out += '<div ' + attrs + ' style="' + (reached ? RUNG_REACHED_STYLE : RUNG_BASE_STYLE) + '">';
+      out += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0">';
+      out += '<span class="chip' + (reached ? ' is-on' : '') + '" style="height:26px;font-size:12.5px;padding:0 10px">' + esc(r.label) + '</span>';
+      out += '<strong style="font:600 13px var(--display);color:var(--ink)">' + esc(headLabel) + '</strong>';
+      if (reached) out += '<span class="chip is-on" data-bm-reached-badge style="height:23px;font-size:11.5px;padding:0 9px">Reached</span>';
+      out += '</div>';
+      out += '<p class="hm-note" style="margin:4px 0 0;font-size:12px">' + esc(r.schemeLabel) + (r.verb === 'adds' && i > 0 ? ' · added at this step' : '') + '</p>';
+      out += aoChipsHtml(r.aoKeys);
+      out += '<p class="mark-scheme" data-bm-band-text style="margin:6px 0 0;font-size:13.5px;overflow-wrap:anywhere">' + esc(r.texts.join(' · ')) + '</p>';
+      out += '</div>';
+    });
+    out += '</div></section>';
+    return out;
+  }
+
+  /* Compact band block inside resultHtml, right beside the AO breakdown and
+     model answer: highlights the band reached and gives the one missing line. */
+  function bandFeedbackHtml(q, result) {
+    const v = bandVerdict(q, result);
+    if (!v) return '';
+    let out = '<div class="wr-sec bm-band-result" data-bm-band-result data-reached-band="' + esc(v.reachedPhrase) + '" style="display:grid;gap:6px;overflow-wrap:anywhere"><h5>Mark band</h5>';
+    if (v.ladder) {
+      out += '<div class="bm-band-pills" style="display:flex;flex-wrap:wrap;gap:6px" role="list" aria-label="Bands on this question\'s ladder">';
+      v.rungs.forEach(function (r, i) {
+        const reached = i === v.reachedIndex;
+        out += '<span role="listitem" class="chip' + (reached ? ' is-on is-reached' : '') + '" data-bm-band-pill data-band-mark="' +
+          esc(r.isLevel ? r.label : r.bandMark) + '"' + (reached ? ' data-reached="true" aria-current="true"' : '') +
+          ' style="height:28px;font-size:12.5px;padding:0 11px">' + esc(r.label) + '</span>';
+      });
+      out += '</div>';
+    }
+    out += '<p class="bm-band-next" data-bm-band-next style="margin:0">' + esc(v.line) + '</p></div>';
+    return out;
+  }
+
   window.BizMarkingView = Object.freeze({
     /* F5 */
     commandWordHelp: commandWordHelp,
@@ -376,6 +721,12 @@
     enabledAOs: getEnabled,
     setEnabledAOs: setEnabledAOs,
     /* F6b */
-    auditHtml: auditHtml
+    auditHtml: auditHtml,
+    /* Mark band ladder + post-mark band verdict (display only) */
+    buildBandLadder: buildBandLadder,
+    reachedIndexInLadder: reachedIndexInLadder,
+    bandVerdict: bandVerdict,
+    bandLadderHtml: bandLadderHtml,
+    bandFeedbackHtml: bandFeedbackHtml
   });
 }());

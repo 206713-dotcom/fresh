@@ -1,0 +1,503 @@
+# Fresh Beyond, Macroeconomics.
+
+== mc-1-1
+S: In 1930 the President of the United States had to steer through the worst crisis in history with a few railway figures and the price of steel. How much was the country producing? Nobody knew. A Russian immigrant added it up for the first time. When he handed it over, he warned: do not take this for a measure of happiness. Everybody remembered the number, and nobody the warning.
+<<<
+## One number, three ways
+!def GDP | The market value of all **final** goods and services made in a country in a year.
+!thm Three ways, one result | What is made (**value added**) = what is spent, $Y=C+I+G+NX$ = what is earned (wages, profits, rents, taxes on products).
+### Proof
+Each pound that someone spends on a finished thing is earned by someone. What is made and not sold counts as investment in stock. So all three are the same by the way they are counted. $\blacksquare$
+### Worked example 1: bread
+A farmer sells wheat for £1 to a miller, he sells flour for £2.50 to a baker, he sells bread for £6. What does this add to GDP?
+Step 1. Final good: £6. Not $1+2.5+6=9.5$: then the wheat would be counted three times.
+Step 2. Value added: $1+1.5+3.5=6$ ✓.
+Step 3. If the flour lies in the store on 31 December, it counts as investment. If you bake your bread yourself, it does not count at all.
+### Worked example 2: what is counted?
+Which belongs to this year's GDP: (a) an old car sold for £4000 by a dealer who bought it for £3500; (b) a grandmother who looks after the children; (c) a pension; (d) a hurricane and the rebuilding after it?
+Step 1. (a) £500, the dealer's service. (b) No. If she and her neighbour looked after each other's for pay, yes: the same work.
+Step 2. (c) No, that is only passed on. (d) The rebuilding yes, the loss **no**. A disaster can make GDP grow.
+Step 3. So it measures how **busy** a market is, not how well off people are. For that one looks also at health, spare time, how it is shared out, and what is used up.
+## Prices out
+!def Real and nominal | **Nominal**: at this year's prices. **Real**: at the prices of a base year. Deflator $=\frac{\text{nominal}}{\text{real}}\cdot100$.
+### Worked example 3: two years, two goods
+Year 1: 100 apples at £1, 10 haircuts at £20. Year 2: 105 apples at £1.10, 11 haircuts at £22. Find nominal and real growth and the deflator.
+Step 1. Nominal: $300$ → $115.5+242=357.5$: +19.2%.
+Step 2. Real (prices of year 1): $105+220=325$: $8.33$%.
+Step 3. Deflator: $\frac{357.5}{325}=1.10$: prices +10%. $1.0833\cdot1.10=1.1917$ ✓.
+!thm Rules of thumb | Growth of a product $\approx$ sum of the growths. Doubling time $\approx\frac{70}{g}$ years ($g$ in %).
+### Worked example 4: two countries
+In 1960 South Korea and Ghana were about equally poor. Korea's income per head grew by 6% a year for 50 years, Ghana's by 1%. Compare.
+Step 1. $1.06^{50}=18.4$; $1.01^{50}=1.64$.
+Step 2. Ratio $11.2$. Doubling every 12 or every 70 years.
+Step 3. "Once one starts to think about them, it is hard to think about anything else," wrote Robert Lucas about such differences.
+## Comparing countries
+### Worked example 5: where is one richer?
+Per head: Switzerland 100 000 dollars, India 2700. The same basket costs 120 there and 28 here (USA = 100). Compare at the exchange rate and at **purchasing power**.
+Step 1. $\frac{100\,000}{2700}=37$.
+Step 2. $\frac{100\,000}{1.2}=83\,300$; $\frac{2700}{0.28}=9640$. Ratio $8.64$.
+Step 3. Haircuts cannot be traded, so they are cheap where wages are low. For the standard of living take purchasing power; for buying aeroplanes the exchange rate.
+!fig {"t":"chart","x":[1000,2030],"y":[0,20],"h":290,"lx":"year","ly":"income per head, 1000 dollars","xt":[[1000,"1000"],[1500,"1500"],[1800,"1800"],[2020,"2020"]],"yt":[[5,"5"],[10,"10"],[15,"15"]],"c":[{"p":[[1000,0.9],[1200,0.95],[1500,1.0],[1700,1.05],[1820,1.2],[1870,1.5],[1913,2.3],[1950,3.3],[1970,5.8],[1990,8.2],[2000,9.9],[2010,13.2],[2020,15.5]],"col":"red"}]} | The world over a thousand years (estimates after Maddison, prices of 2011). For most of history nobody was richer than their grandparents.
+### Worked example 6: average and middle
+Nine people earn 20 each, the tenth 220. Then the tenth gets 40 more, all others nothing. What do GDP per head and the median say?
+Step 1. Mean: $\frac{180+220}{10}=40$ → 44: +10%.
+Step 2. Median: 20 → 20: 0%.
+Step 3. Nine out of ten hear of a boom and see nothing of it. They are not mistaken.
+### Going deeper: the man with the warning
+Simon Kuznets had come from Pinsk at twenty-one, with his brother, in 1922. In 1934 he handed the Senate 261 pages: America's income had been cut in half within three years. It became a bestseller at 20 cents. In it stands: "The welfare of a nation can scarcely be inferred from a measurement of national income." He did not want weapons, advertising and speculation counted as gain. Then came the war, and one needed just this: how many tanks can we build before people go short? The number won, and the army was in it. In 1942 Kuznets's sums showed that the generals' plans for 1942 were impossible; they were angry, and put them off by a year; it was right. In the 1960s Robert Kennedy said that this number counts napalm and the locks on our doors and the jails for those who break them, but not the health of our children or the joy of their play: "it measures everything, in short, except that which makes life worthwhile." The number has remained. Bhutan counts happiness; New Zealand has made a budget for well-being. And when you hear tonight on the news "the economy has grown by 0.3%", you now know both: how much went into this number, and how much did not.
+!exam Always say **real**, and **per head**, if you mean the standard of living. And "falls from 3% to 2%" means: it goes on **growing**, only more slowly.
+>>>
+F: Y=C+I+G+NX :: what is spent
+F: \text{deflator}=\frac{\text{nominal}}{\text{real}}\cdot100 :: price level
+F: T_2\approx\frac{70}g :: doubling time
+W: Counting parts and the finished thing.
+W: Subtracting imports as if they made one poorer. They stand in $C$, $I$, $G$ already, and are taken out again.
+W: Mixing up "slower growth" and "shrinking".
+N: [1] $C=1400,I=350,G=420,$ exports 600, imports 640. Find $Y$. = 2130 ~ 8.5
+N: [2] Nominal 2600, deflator 130. Find real GDP. = 2000 ~ 8.0
+N: [2] Nominal growth 7%, prices +4%. Find the exact real growth in %. Give your answer to 3 significant figures. = 2.88462 ~ 0.006
+N: [2] In how many years does income double at 2.5% (rule of 70)? = 28 ~ 0.11
+N: [2] GDP grows by 3%, the population by 1.2%. Find the growth per head in % (exact). Give your answer to 3 significant figures. = 1.77866 ~ 0.006
+N: [2] A firm buys parts for £40 and sells for £95. Find its value added. = 55 ~ 0.22
+N: [2] 200 pizzas at £8 and 50 books at £12; next year 210 at £9 and 60 at £12. Find the real growth in % (prices of year 1). Give your answer to 3 significant figures. = 9.09091 ~ 0.006
+N: [2] And the deflator of the second year? Give your answer to 3 significant figures. = 108.75 ~ 0.6
+N: [2] 1.5% a year for 40 years: by which factor? Give your answer to 3 significant figures. = 1.81402 ~ 0.006
+C: [1] This counts as investment ($I$): | shares | *a new machine | savings at the bank | a used house | In economics things are meant.
+C: [1] A British firm's factory in Vietnam adds to the GDP of | Britain | *Vietnam | both | neither | Where it is made.
+C: [2] A country imports £100 of phones, which are bought. GDP changes by | +100 | −100 | *0 | +200 | $C$ +100, $NX$ −100.
+C: [2] People work less and have more free time. GDP | rises | *may fall though they live better | stays | cannot be measured | Spare time is not counted.
+C: [2] GDP in the prices of 2020 has grown by 2% since last year. That is | nominal | *real | per head | adjusted for everything | Fixed prices.
+C: [2] A free app that all use shows up in GDP | fully | *hardly, only through advertising | as an export | as wages | Price zero.
+C: [2] If a quarter's GDP is 0.5% above the one before, that is per year about | 0.5% | *2% | 5% | 6% | Four times.
+X: [2] Nominal growth $n$, inflation $p$ (as numbers such as 0.05). Find real growth exactly. (in n,p) = (1+n)/(1+p)-1
+X: [2] Income $y$ grows at the rate $g$ for $t$ years. What is it then? (in y,g,t) = y*(1+g)^t
+Q: [4] "GDP per head has risen by 30%, so people are better off." Give four objections or additions.
++ nominal or real? :: real|price|inflation
++ how is it shared? median :: share|distribut|median|equal
++ not counted: housework, leisure, nature :: leisure|house|unpaid|environment|nature|free time
++ counted but no gain: repairs, commuting; health, freedom :: repair|health|disaster|freedom|happi|life expectancy
+A: First: was it real, or are only prices higher? Second: it is an average; if all went to a few, most have gained nothing (look at the median). Third: free time, housework and nature do not count; perhaps people only work longer, or the forest is gone. Fourth: also things count that only mend damage. All the same: across countries it goes together with health, schooling and long life.
+Q: [3] Why are the three ways of measuring GDP equal, at least in principle?
++ each purchase is someone's income :: income|earn|receive
++ value added sums to the final price :: value added|final|sum
++ unsold goods count as investment in stock :: stock|inventor|unsold
+A: What a buyer pays for a finished thing is shared out as wages, profits and rents to all who took part, so spending equals income. The parts added at each stage add up to the final price. And what was made but not sold is counted as investment in stock. In practice they differ a little, since one measures from different sources.
+
+
+== mc-1-2
+S: A worker in Norway earns in a day what a worker in Burundi earns in most of a year. He is not a hundred times as clever, nor as hard-working. If he moved, he would earn as little there. So what is it that he has around him?
+<<<
+## Machines alone do not do it
+!def Production function | $Y=AK^\alpha L^{1-\alpha}$, $\alpha\approx\frac13$: capital $K$ (machines, houses, roads), labour $L$, and $A$, how **well** one uses both. Per head: $y=Ak^\alpha$.
+!key **Diminishing returns.** The first computer in an office changes everything. The fourth on the same desk changes nothing. Ten times the capital per head: $10^{1/3}=2.15$ times the output.
+!thm Solow (1956) | A share $s$ is invested, a share $\delta$ wears out, the population grows by $n$: $\dot k=sAk^\alpha-(n+\delta)k$. It comes to rest at $k^*=\left(\frac{sA}{n+\delta}\right)^{\frac1{1-\alpha}}$.
+### Proof
+At rest $sAk^\alpha=(n+\delta)k$, so $k^{1-\alpha}=\frac{sA}{n+\delta}$. Below $k^*$ more is added than wears out; above it is the other way round. $\blacksquare$
+!fig {"t":"chart","x":[0,17],"y":[0,1.75],"h":300,"lx":"capital per head k","ly":"","xt":[[8,"8 = rest"]],"yt":[],"c":[{"f":"0.6*x^(1/3)","from":0.001,"col":"t","lab":"invested","at":14,"dx":4,"dy":-12},{"f":"0.15*x","from":0,"to":11.4,"col":"red","lab":"worn out","at":10.4,"dx":-36,"dy":-10}],"pts":[{"x":8,"y":1.2,"lab":"","dx":0,"dy":0,"drop":1}]} | Solow's picture. Left of 8 capital grows, right of it it shrinks. Saving alone does not give growth for ever.
+### Worked example 1: rest
+$A=2$, $\alpha=\frac13$, $s=0.3$, $n+\delta=0.15$. Find $k^*$ and $y^*$. And with $s=0.6$?
+Step 1. $k^*=\left(\frac{0.6}{0.15}\right)^{1.5}=4^{1.5}=8$; $y^*=2\cdot2=4$.
+Step 2. $k^*=8^{1.5}=22.6$; $y^*=2\cdot2.83=5.66$.
+Step 3. Twice the saving: 41% more income, **once**, and then it stands still again. (And people eat only 40% of 5.66, that is 2.26, instead of 2.8!)
+!thm Golden rule | Consumption at rest is largest for $s=\alpha$.
+### Worked example 2: how fast does one catch up?
+Germany and Japan lay in ruins in 1945. Why did they grow by 8% a year, and America by 3?
+Step 1. Far below $k^*$ each new machine brings a great deal. The people, their knowledge and their laws were still there.
+Step 2. The gap closes at about $(1-\alpha)(n+\delta+g)=\frac23\cdot0.08=5\%$ a year in theory; measured rather 2%.
+Step 3. Half the gap takes $\frac{\ln2}{0.02}=34.7$ years. This is how China grew: catching up is faster than leading.
+## Ideas
+!key **What is left over.** Solow added up for America 1909–1949: only one eighth of the growth per head came from more capital. The rest, $A$, he called "a measure of our ignorance". In it are inventions, schooling, order, trust.
+### Worked example 3: taking growth apart
+$Y$ grows by 5%, $K$ by 6%, $L$ by 1.5%, $\alpha=\frac13$. How much is left for $A$?
+Step 1. $g_A=5-\frac13\cdot6-\frac23\cdot1.5=2$%.
+!key **Why ideas are different** (Romer, 1990). An apple is eaten once. A recipe can be used by all at the same time (**non-rival**). The first pill costs a billion, the second 5 cents. So more people mean more ideas for everyone, and growth can go on without end. But who pays for the first one, if everybody can copy it? Hence patents, universities, prizes.
+### Worked example 4: patents, two-edged
+A drug costs £800m to find; one pill costs £1 to make. With a patent it is sold at £10 to 20m people a year, without one at £1 to 60m. When has it paid? What is lost each year?
+Step 1. $9\cdot20\text{m}=180$m a year: $\frac{800}{180}=4.44$ years.
+Step 2. 40 million people would have paid more than £1 but less than £10, and get nothing.
+Step 3. Without a patent there would have been no pill for anybody. That is why it lasts 20 years and not for ever.
+## Rules of the game
+### Worked example 5: a natural experiment
+In 1945 a line was drawn through Korea: the same people, language, climate. In 2020: South about 32 000 dollars per head, North about 1 200. By how much a year did they grow apart over 70 years?
+Step 1. Factor 27.
+Step 2. $\frac{\ln27}{70}=4.69$% a year.
+Step 3. Seen from space at night the North is black. It cannot be soil or people. What was different was the **rules**: who may own something, start something, disagree.
+!def Institutions | The rules of the game: property, courts, who may take part, and whether those in power can be got rid of. **Inclusive** or **extractive** (Acemoglu, Johnson and Robinson, Nobel Prize 2024).
+### Worked example 6: chance or cause?
+Rich countries have better courts. Do courts make rich, or do riches make courts? How can one tell?
+Step 1. One needs something that changed the courts but has nothing to do with today's riches otherwise.
+Step 2. Their idea: where settlers died of malaria around 1800, Europeans did not stay, but set up rules for **taking out**. These lasted.
+Step 3. High death rates then go with low income today. It is argued about to this day whether the numbers are good enough and whether malaria itself plays a part. So it goes in a field in which one cannot repeat history.
+### Going deeper: a loan of 27 dollars, and a test
+In 1976 Muhammad Yunus, a professor in Bangladesh, lent 27 dollars out of his pocket to 42 people, most of them women who wove bamboo stools and hung in the debt of the dealers. All paid back. Out of this grew a bank for millions, and in 2006 a Nobel Prize. Everybody loved the story: small loans end poverty! Then Esther Duflo, Abhijit Banerjee and others did something that economists had hardly ever done: they **tossed coins**. In 52 quarters of Hyderabad a bank opened, in 52 others later. After some years: people used the loans, some shops grew. But on average nobody ate more, women had no more say, children did not go to school more. Not useless, but no miracle. In Kenya such tests found something else that no one had expected: a tablet against worms, 50 cents a year for each child, brought more school days than uniforms or scholarships. (Even about that people now argue, and that is as it should be.) In 2019 they got the Nobel Prize, Duflo at 46 the youngest ever in economics. "Poverty" is too large a question, she says. "Do nets help more if they are free?" is one that one can answer. And from a hundred such answers something large grows.
+!exam Tell **level** from **growth**. More saving raises the level. Only $A$ makes it grow for good.
+>>>
+F: y=Ak^\alpha :: output per head
+F: sAk^\alpha=(n+\delta)k :: rest
+F: g_Y=g_A+\alpha g_K+(1-\alpha)g_L :: taking growth apart
+W: "More saving = faster growth for ever."
+W: "Poor countries are poor because people are lazy."
+W: Taking what goes together for cause and effect.
+N: [1] $y=2k^{1/3}$, $k=27$. Find $y$. = 6 ~ 0.024
+N: [2] $A=1,\alpha=\frac12,s=0.2,n+\delta=0.1$. Find $k^*$. = 4 ~ 0.016
+N: [2] And $y^*$? = 2 ~ 0.008
+N: [2] $Y$ +4%, $K$ +3%, $L$ +1.5%, $\alpha=\frac13$. Find $g_A$ in %. = 2 ~ 0.008
+N: [2] Eight times the capital per head, $\alpha=\frac13$. By which factor does $y$ grow? = 2 ~ 0.008
+N: [2] A country has a fifth of the income of a rich one. If only capital were to blame ($\alpha=\frac13$), it would have what fraction of the capital, 1 out of how many? = 125 ~ 0.5
+N: [2] China: 9% a year for 30 years: by which factor? Give your answer to 3 significant figures. = 13.2677 ~ 0.06
+N: [2] 7% against 2% a year, a tenth of the income at the start. After how many years equal? Give your answer to 3 significant figures. = 48.1148 ~ 0.06
+N: [2] The golden rule with $y=k^{1/2}$: which saving rate in %? = 50 ~ 0.2
+C: [1] Diminishing returns mean that the tenth machine | harms | *adds less than the first | is broken | costs more | Per worker.
+C: [1] Lasting growth per head comes in Solow's model from | saving | more people | *better ways of doing things ($A$) | luck | The rest comes to a stop.
+C: [2] A song can be heard by all at once. It is | rival | *non-rival | a capital good | worthless | Like a recipe.
+C: [2] After an earthquake that destroys factories but not people, a country grows for some years | more slowly | *faster than before | not at all | the same | Below $k^*$.
+C: [2] Much oil can make a country poorer ("resource curse"), because | oil is dirty | *power fights over it and other trades wither | it runs out | prices are fixed | Norway shows that it need not.
+C: [2] If the population grows faster, then at rest | $k^*$ is higher | *$k^*$ and $y^*$ are lower | nothing changes | $A$ falls | Capital is spread thinner.
+C: [2] Why toss coins for which villages get a programme? | It is fair | *so that the groups differ in nothing else on average | It is cheap | Everybody does it | Like in medicine.
+X: [2] $\alpha=\frac12$: $s$, $A$, $d=n+\delta$. Find $k^*$. (in s,A,d) = (s*A/d)^2
+X: [2] The poor one has income $a$ and grows by $g$, the rich one $b$ and $h$ (continuous rates). When are they equal? (in a,b,g,h) = ln(b/a)/(g-h)
+Q: [4] Explain why a country that only saves more does not go on growing faster for ever. Use the two curves.
++ investment curve bends (diminishing returns) :: diminish|bend|less|flatter
++ wear and tear grows in a straight line :: wear|depreciat|straight|proportion
++ they meet: rest at a higher level :: meet|cross|rest|steady|level
++ growth only on the way there; afterwards only through A :: way|until|temporary|A|technolog|ideas
+A: More saving lifts the investment curve. At first more is added than wears out, and capital and income grow. But each further machine brings less, while wear and tear grows in proportion to the number of machines. At a higher $k^*$ both are equal again. From then on everything new only replaces the old. Lasting growth needs better methods, a rising $A$.
+Q: [3] Why can ideas make growth possible without end, but machines cannot?
++ machines: rival, one user, diminishing returns :: rival|one|diminish
++ ideas can be used by all at once :: all|once|share|copy
++ ideas build on ideas :: build|new ideas|more ideas|combine
+A: A machine serves one worker, and each further one brings less. An idea, once found, can be used by everyone at the same time without wearing out. So all are raised at once, and new ideas grow out of old ones. The more there are, the more can be put together.
+
+
+== mc-2-1
+S: In November 1923 a loaf of bread in Berlin cost 200 billion marks. People papered walls with money and lit stoves with it. It is told that a man who had ordered a coffee for 5000 marks and drunk it had to pay 7000, since it had taken him an hour. What had happened? No one had stolen anything. There was only too much of something that had never been anything but a promise.
+<<<
+## A promise that goes round
+!def Money | What all accept, because all others accept it. Three uses: means of payment, measure, store. Cash is less than a tenth of it. The rest is numbers at banks.
+!key **Banks make money.** If a bank lends you £10 000, it writes 10 000 into your account. Nobody else has less for it. When you pay it back, it vanishes. What limits a bank: whoever takes the money to another bank must be paid out in central-bank money; borrowers may fail; and the law demands capital of its own.
+### Worked example 1: the old multiplier
+The central bank puts £100 into the system; each bank keeps 10% and lends the rest, which comes back to a bank. How much money arises at most?
+Step 1. $100+90+81+\dots=\frac{100}{0.1}=1000$.
+Step 2. That is the upper limit in the textbook. In real life banks lend first and get the reserves afterwards. What decides is whether anyone **wants** credit at this rate of interest.
+### Worked example 2: what does a bank run do?
+A bank: loans 90, reserves 10; deposits 92, its own capital 8. (a) 5% of the loans fail. (b) 15% of the savers want their money today.
+Step 1. (a) Loss 4.5: capital 3.5. A loss of 9% would wipe it out. ($\frac{100}8=12.5$ times "leverage".)
+Step 2. (b) $13.8>10$. The bank is **sound** and yet cannot pay: loans cannot be called in overnight.
+Step 3. If I fear that you will run, I must run before you. So the state guarantees deposits (in Britain £120 000 since December 2025), and just because of this hardly anyone runs.
+## Prices
+!thm Quantity equation | $MV=PY$. In growth rates: inflation ≈ growth of money + growth of its speed − real growth.
+### Worked example 3: 1923
+Money grows by 300% a month, output stays, and people spend it twice as fast. Find the inflation. After how many days have prices doubled?
+Step 1. $4\cdot2=8$: prices eightfold: 700% a month.
+Step 2. $\frac{30}{\log_28}=10$ days. In the worst month in Germany (October 1923) it was less than 4 days.
+Step 3. Speed is the vicious part: whoever expects prices to rise gets rid of money, and just by that they rise.
+!thm Fisher | Real interest $r\approx i-\pi$; exactly $1+r=\frac{1+i}{1+\pi}$.
+### Worked example 4: who wins?
+You have £1000 at 2%; inflation is 6%. What can you buy after 5 years? And who has gained?
+Step 1. $1000\left(\frac{1.02}{1.06}\right)^5=£825$ of today's money.
+Step 2. The one who owes money with a fixed rate: the house owner, and the **state**. Inflation is a tax for which no parliament has voted.
+### Worked example 5: how it is measured
+A basket: food 30%, housing 40%, the rest 30%. Prices +8%, +5%, +1%. Find the inflation. And for a poor family with 50/45/5?
+Step 1. $2.4+2.0+0.3=4.7\%$.
+Step 2. $4+2.25+0.05=6.3$%. Each has their own inflation.
+## The central bank
+!key It sets the **rate** at which banks get money, and with that all others. Higher: borrowing costs more, houses and machines are put off, the currency rises, demand and prices slacken, after one to two years. Aim mostly 2%. Why not 0? So that there is room to cut in a crisis, and since wages hardly ever fall in pounds.
+!thm Taylor rule | $i=r^*+\pi+0.5(\pi-2)+0.5\,(\text{output gap})$, with $r^*\approx2$ (in %).
+### Worked example 6: set the rate
+$\pi=5$, output 1% above normal. What does the rule say? And with $\pi=1$, output 4% below?
+Step 1. $2+5+1.5+0.5=9$%.
+Step 2. $2+1-0.5-2=0.5\%$. With a gap of −6 it would be below zero, and there hardly anything works any more.
+Step 3. Note: 3 points more inflation, and the rate goes up by **more** than 3. Only so does the real rate rise and slow things down.
+!fig {"t":"chart","x":[1970,2025],"y":[0,26],"h":290,"lx":"year","ly":"inflation in Britain, %","xt":[[1975,"1975"],[1990,"1990"],[2005,"2005"],[2022,"2022"]],"yt":[[2,"2"],[10,"10"],[20,"20"]],"c":[{"p":[[1970,6.4],[1972,7.1],[1974,16],[1975,24.2],[1976,16.5],[1977,15.8],[1978,8.3],[1979,13.4],[1980,18],[1981,11.9],[1983,4.6],[1985,6.1],[1988,4.6],[1990,8.1],[1992,4.3],[1995,2.7],[2000,0.8],[2005,2.1],[2008,3.6],[2011,4.5],[2015,0],[2019,1.8],[2021,2.6],[2022,9.1],[2023,7.3],[2024,2.5]],"col":"red"}]} | Oil in the 1970s, a hard brake around 1980, twenty calm years, then plague and war. (Yearly averages, rounded; the retail index until the 1980s.)
+### Going deeper: the man who was sent bricks
+In 1979 prices in America were rising by more than 11% a year, and all counted on it: whoever expects 10% asks for 10% more pay, and so there are 10%. President Carter made Paul Volcker head of the central bank: over two metres tall, cigars at 20 cents. On a Saturday evening in October he called the press together. From now on, he said, it was the quantity of money that he would hold down, let interest go where it liked. It went to 20%. Nobody bought houses any more. Building workers sent him beams of wood by post with a message on them: "Your interest rates are too high." Farmers drove their tractors round the bank. Car dealers sent coffins with the keys of cars that they could not sell. Ten million were out of work; it was the worst recession since the war, and it helped to cost Carter his office. Inflation fell from 13% to 3%. Was it right? It gave twenty calm years, and in some towns the factories never opened again. "The central bank", an earlier head of it had said, "is the one who takes away the punch bowl just when the party gets going."
+!exam Follow the chain in small steps: rate up → loans dearer → less building and buying → less demand → less pressure on prices. Name the **time** it takes.
+>>>
+F: MV=PY :: money and prices
+F: 1+r=\frac{1+i}{1+\pi} :: real interest
+F: i=r^*+\pi+0.5(\pi-2)+0.5\,\text{gap} :: Taylor
+W: "Inflation falls, so prices fall." They rise more slowly.
+W: "The bank lends out my savings." It creates new ones by lending.
+W: Taking the nominal rate for the return.
+N: [1] $i=5\%,\pi=3\%$: find the real rate in % (exact). Give your answer to 3 significant figures. = 1.94175 ~ 0.006
+N: [2] Reserves of 8%: the textbook multiplier? = 12.5 ~ 0.05
+N: [2] Money +7%, speed the same, output +2.5%. Find the inflation in % (approximately). = 4.5 ~ 0.018
+N: [2] The basket cost £250, now £262. Find the inflation in %. = 4.8 ~ 0.019
+N: [2] A wage of £2000 rises by 3%, prices by 5%. What is it worth in old pounds? Give your answer to 3 significant figures. = 1961.9 ~ 6.0
+N: [2] Taylor: $\pi=4$, gap 0. Find $i$ in %. = 7 ~ 0.028
+N: [2] Prices double each month. By which factor in half a year? = 64 ~ 0.26
+N: [2] A bank: assets 200, capital 10. A loss of which % of the assets wipes it out? = 5 ~ 0.02
+N: [2] £20 of 1975 at an index of 34; today 380. How many pounds today? Give your answer to 3 significant figures. = 223.529 ~ 0.6
+C: [1] Most money today is | coins | notes | *numbers in bank accounts | gold | Made by lending.
+C: [1] If the central bank raises its rate, then house building | rises | *falls | stays | moves abroad | Loans get dearer.
+C: [2] Unexpected inflation helps | savers | *those who owe at a fixed rate | pensioners | nobody | They pay back in lighter money.
+C: [2] Falling prices (deflation) are dangerous, because | things get cheap | *people put off buying and debts weigh more | banks close | gold rises | Japan in the 1990s.
+C: [2] A central bank is independent of the government, so that | it earns more | *nobody heats things up before an election | it is secret | it can tax | Promises become believable.
+C: [2] Prices rise since oil has become scarce. A higher rate would | bring oil | *slow prices down and output as well | help both | do nothing | A supply shock: no good way out.
+C: [2] "In 2023 inflation fell from 9 to 4%." The prices | fell by 5% | *rose by 4% | stayed the same | fell by 4% | On top of the 9.
+X: [2] $M$ grows by the factor $a$, $V$ by $b$, $Y$ by $c$. By which factor do prices grow? (in a,b,c) = a*b/c
+X: [2] $S$ pounds at interest $i$ for $t$ years, inflation $p$. What are they worth in today's money? (in S,i,p,t) = S*((1+i)/(1+p))^t
+Q: [4] Explain how a bank run can bring down a sound bank, and two measures against it.
++ deposits can be withdrawn at once, loans run for years :: loan|long|once|short
++ whoever comes first gets paid; so run if others run :: first|others|expect|fear
++ deposit insurance :: insur|guarantee
++ central bank lends (lender of last resort), or capital rules :: last resort|central bank|lend|capital|reserve
+A: A bank promises to pay deposits at once, but has lent the money for years. If too many come at the same time, it must sell loans at a loss, and so becomes really bankrupt. If each expects the others to run, it is wise to run first: the fear makes itself true. Against it help a guarantee of deposits (then nobody needs to run) and a central bank that lends against good loans.
+Q: [3] Why do expectations play such a part in inflation?
++ wages and prices are set in advance :: wage|contract|advance|set
++ whoever expects 10% asks for 10% :: ask|demand|raise|expect
++ so credible aims lower it without a slump :: credib|believe|target|trust
+A: Wages and many prices are fixed for a year. Whoever expects 10% asks for 10% more, and by this firms' costs rise by 10%. The expectation makes itself true. If people believe the central bank's 2%, they ask for 2 to 3%. Then it needs no hard brake.
+
+
+== mc-2-2
+S: Six people stand in a queue for soup in Chicago in 1931. The soup kitchen is paid for by Al Capone. Next door stands a factory with machines in order and nobody in it. The people want shoes, and could make shoes. Nothing is missing. No war, no drought. How can a country be poor in the midst of all its riches?
+<<<
+## Who counts as unemployed?
+!def Rate | $u=\frac{\text{no job, and looking}}{\text{working}+\text{looking}}$. Whoever has given up looking does not count.
+### Worked example 1: a rate that falls for the wrong reason
+950 work, 50 look. (a) Find $u$. (b) 20 of them give up. (c) 30 housewives start to look.
+Step 1. (a) $\frac{50}{1000}=5\%$. (b) $\frac{30}{980}=3.06$%: "better", though nobody has found work.
+Step 2. (c) $\frac{80}{1030}=7.77$%: "worse", though it is a sign of hope.
+!def Kinds | **Frictional**: between two jobs. **Structural**: the miner and the job as a nurse 300 km away. **Cyclical**: too little is being bought. The first two make the **natural rate** (some 4 to 5%).
+!thm Bathtub | If a share $s$ of those with a job lose it each month and a share $f$ of the jobless find one, then at rest $u=\frac s{s+f}$.
+### Proof
+At rest as many lose one as find one: $s(1-u)=fu$. $\blacksquare$
+### Worked example 2: two countries
+America: $s=1.5\%$, $f=30\%$. Italy: $s=0.8\%$, $f=6\%$. Find $u$ and how long one looks for work on average.
+Step 1. $\frac{1.5}{31.5}=4.76$%; $\frac{0.8}{6.8}=11.8$%.
+Step 2. $\frac1f$: 3.3 months; 16.7 months. In Italy one loses one's job less often, but whoever has lost it is stuck. It is not the same thing at all.
+## Too little demand
+!key **Keynes (1936).** My spending is your income. If all save at the same time because they are afraid, all earn less, and in the end nobody has saved more (**paradox of thrift**). Wages and prices do not fall quickly enough to mend it. "In the long run we are all dead."
+!thm Multiplier | If of each extra pound the share $c$ is spent again, spending of $\Delta G$ raises income by $\frac{\Delta G}{1-c}$. With tax $t$ and imports $m$: $\frac1{1-c(1-t)+m}$.
+### Proof
+$1+c+c^2+\dots=\frac1{1-c}$. $\blacksquare$
+### Worked example 3: from theory to life
+$c=0.8$. Find the multiplier; then with $t=0.3$, $m=0.25$.
+Step 1. $\frac1{0.2}=5$.
+Step 2. $\frac1{1-0.56+0.25}=1.45$. In studies 0.5 to 2: high in a slump at zero interest, low in a boom, when the central bank brakes against it.
+!fig {"t":"chart","x":[0,320],"y":[0,320],"h":300,"lx":"income","ly":"spending","xt":[[200,"200"],[250,"250"]],"yt":[[200,"200"],[250,"250"]],"c":[{"f":"x","from":0,"to":310,"col":"dim","dash":1,"lab":"spending = income","at":290,"dx":-86,"dy":-4},{"f":"40+0.8*x","from":0,"col":"blue","lab":"before","at":130,"dx":30,"dy":26},{"f":"50+0.8*x","from":0,"col":"red","lab":"+10 by the state","at":70,"dx":-6,"dy":-34}],"pts":[{"x":200,"y":200,"lab":"","dx":0,"dy":0,"drop":1},{"x":250,"y":250,"lab":"","dx":0,"dy":0,"drop":1}]} | Ten more spent, fifty more earned: the multiplier 5 of the simplest model. In real life it is far smaller.
+### Worked example 4: Okun
+Rule: each point of unemployment above normal costs about 2% of output. Normal 4.5%, now 8%. How much is lost with a GDP of £2700 bn?
+Step 1. $3.5\cdot2=7\%$.
+Step 2. £$189$ bn a year, about £2800 per head. Things that were never made. One cannot catch up on them.
+## Prices against jobs
+!def Phillips curve | $\pi=\pi^e-b(u-u_n)$: low unemployment presses wages and prices upwards. But if one expects ($\pi^e$) more, the whole curve moves up.
+### Worked example 5: trying to cheat
+$b=0.5$, $u_n=5$, $\pi^e=2$. The government wants $u=3$ for good. People expect each year what was last year. What happens?
+Step 1. Year 1: $2+0.5\cdot2=3$. Year 2: $3+1=4$. Year 3: 5. After 10 years: $12$%.
+Step 2. So there is no lasting exchange. Friedman and Phelps foretold this in 1968; in the 1970s it came.
+Step 3. The way back from 12 to 2 costs $\frac{10}{0.5}=20$ point-years of unemployment (such as 4 points more for five years), unless people **believe** you.
+### Worked example 6: two shocks
+Say what happens to output and prices, and what the central bank should do: (a) people get frightened and save; (b) oil gets three times as dear.
+Step 1. (a) Demand falls: output ↓, prices ↓. Lower the rate: helps both.
+Step 2. (b) Supply falls: output ↓, prices ↑ ("**stagflation**"). It can only fight one.
+Step 3. First ask which it is. The sign: do output and prices go the same way?
+### Going deeper: two Christmases
+In October 1929 the exchange crashed, and in the next three years over 9000 American banks closed. The central bank looked on; it thought it was a cleansing. ("Liquidate labour, liquidate stocks, liquidate the farmers," the finance minister is said to have advised.) Money shrank by a third, prices by a quarter, every fourth person was out of work. In Germany it brought to power those who had once been laughed at. Eighty years later, in September 2008, an investment bank called Lehman went under, and it began in just the same way: for some months trade and output fell as fast as in 1929. The head of the American central bank was a quiet professor, Ben Bernanke, who had spent his life on the study of the Great Depression. In 2002, at the ninetieth birthday of Milton Friedman, who had put the blame on the central bank, he had said: "You're right, we did it. We're very sorry. But thanks to you, we won't do it again." Now he cut the rate to zero, lent to whoever had something to pledge, and bought papers for trillions. States spent. Unemployment went to 10% and not to 25. Many were angry: the banks were saved, my house was not. Both are true. It is the only great experiment that this science has been able to repeat.
+!exam Always begin with: is it a **demand** or a **supply** shock? Everything else follows.
+>>>
+F: u=\frac s{s+f} :: the bathtub
+F: \frac1{1-c(1-t)+m} :: multiplier
+F: \pi=\pi^e-b(u-u_n) :: Phillips with expectations
+W: "Unemployment of 0% would be ideal." Then nobody could change jobs.
+W: "There is a fixed number of jobs." Whoever works also buys.
+W: Reckoning with the simple multiplier $\frac1{1-c}$ in real life.
+N: [1] 27 million work, 1.5 million look. Find $u$ in %. Give your answer to 3 significant figures. = 5.26316 ~ 0.006
+N: [2] $s=2\%,f=38\%$. Find $u$ in %. = 5 ~ 0.02
+N: [2] $c=0.75$: find the simple multiplier. = 4 ~ 0.016
+N: [2] $c=0.8,t=0.25,m=0.1$: find the multiplier. = 2 ~ 0.008
+N: [2] The state builds roads for £12 bn, multiplier 1.5. By how much does income rise in £ bn? = 18 ~ 0.072
+N: [2] $\pi^e=4,b=0.5,u_n=5,u=7$. Find $\pi$ in %. = 3 ~ 0.012
+N: [2] How many points must $u$ lie above $u_n$ to lower inflation from 6 to 4 within one year ($b=0.5$)? = 4 ~ 0.016
+N: [2] Okun (2 per point): output is 5% below normal. How many points is $u$ above normal? = 2.5 ~ 0.01
+N: [2] £100 is spent, $c=0.6$. How much has been spent in the first three rounds in all? = 196 ~ 0.78
+C: [1] A student who does not look for work is | unemployed | *not in the labour force | employed | structurally unemployed | Counted in neither.
+C: [1] A typist is replaced by a computer. That is | frictional | *structural | cyclical | seasonal | The kind of work has gone.
+C: [2] A recession is commonly called so after | one bad month | *two quarters of shrinking in a row | 10% unemployment | a crash | A rule of thumb.
+C: [2] Automatic stabilisers are | robots | *taxes and benefits that lean against a slump by themselves | central bankers | tariffs | Without any new law.
+C: [2] Output falls and prices rise. This was | a demand shock | *a supply shock | a boom | deflation | They go opposite ways.
+C: [2] If all countries save in the same slump, then | all recover | *each makes the others' slump deeper | exports rise everywhere | nothing happens | My saving is your lost sale.
+C: [2] Tax cuts for the poor work more strongly on demand than those for the rich, since the poor | are more | *spend a larger share of each extra pound | pay more tax | save more | $c$ is larger.
+X: [2] Find the unemployment at rest with loss rate $s$ and finding rate $f$. (in s,f) = s/(s+f)
+X: [2] What stimulus $G$ closes a gap $g$ if $c$ is spent again and $t$ is the tax rate (no imports)? (in g,c,t) = g*(1-c*(1-t))
+Q: [4] Explain the paradox of thrift step by step, and why it does not hold in the long run.
++ all save more: less is bought :: less|spend|buy|demand
++ firms sell less, cut output and jobs :: firm|sell|jobs|output
++ income falls, so saving does not rise :: income|falls|saving
++ long run: savings become investment, prices/interest adjust :: long run|invest|interest|adjust|price
+A: If all save more, less is bought. Firms sell less, make less and lay people off. Incomes fall, and out of smaller incomes less can be saved: in the end total saving has hardly risen, but all are poorer. In the long run it is different: interest and prices fall, firms borrow the savings to build machines, and more capital gives more output. So saving is good, but not all of a sudden and all at once in a slump.
+Q: [3] Why can the unemployment rate fall although nobody has found work?
++ only those who look count :: look|search|count
++ some give up :: give up|discouraged|stop
++ they leave both top and bottom of the fraction; so look at the share in work too :: labour force|fraction|employment rate|share
+A: Only those who are looking count. If some give up, they vanish from the unemployed and from the labour force, and the rate falls. So one should also look at how many of all people of working age have a job.
+
+
+== mc-3-1
+S: Japan owes more than twice what it earns in a year, and lends at low rates. Argentina owed about half of what it earned in 2001 and went bankrupt, not for the first time and not for the last. Greece fell at 130%, Britain stood at 250% after two world wars and paid it all. How much debt is too much? There is no number. There is a formula.
+<<<
+## Living on credit
+!def Words | **Deficit**: spending minus revenue in a year (a flow). **Debt**: all of what is owed (a stock). **Primary** deficit $d$: without interest.
+!thm Debt | With debt $b$ as a share of GDP, interest $r$, growth $g$: $\Delta b\approx(r-g)\,b+d$.
+### Proof
+$B'=(1+r)B+D$ and $Y'=(1+g)Y$. So $b'=\frac{1+r}{1+g}b+d\approx(1+r-g)b+d$. $\blacksquare$
+### Worked example 1: snowball or meltwater
+$b=100\%$. (a) $r=2,g=4,d=1$. (b) $r=6,g=1,d=1$ (all in %). What does $b$ do? Which $d$ keeps it steady?
+Step 1. (a) $-2+1=-1$: it falls, although new debt is made each year.
+Step 2. (b) $+5+1=+6$ points in a year. It needs a surplus of 5% to stand still.
+Step 3. That is how Britain came down from 250% (1946) to 50% (1973): not by paying back but by **growing** and by inflation, with low rates.
+!fig {"t":"chart","x":[0,30],"y":[0,270],"h":290,"lx":"years","ly":"debt, % of GDP","xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[100,"100"],[200,"200"]],"c":[{"f":"100*(1.02)^x+1*((1.02)^x-1)/0.02","col":"red","lab":"r two points above g","at":19,"dx":-46,"dy":-16},{"f":"100*(0.98)^x+1*(1-(0.98)^x)/0.02","col":"t","lab":"r two points below g","at":19,"dx":0,"dy":20}]} | The same deficit of 1% each year, the same debt at the start. All depends on whether growth or interest is ahead.
+### Worked example 2: why lenders suddenly take fright
+At 100% debt a country pays 3%. The market begins to fear that it will not pay, and asks for 8%. $g=2$. What becomes of it?
+Step 1. Before: $+1$ point a year. After: $+6$.
+Step 2. So it really cannot pay any more. The fear was "right", because it was there. Two states of rest: trust and flight.
+Step 3. In July 2012 Italy and Spain stood at this edge. Mario Draghi, head of the central bank, said: "Within our mandate, the ECB is ready to do whatever it takes to preserve the euro. And believe me, it will be enough." Within a year or so the rates had fallen by about half. Of the programme behind it not one euro was ever spent.
+!key **Whose money?** A state that owes in its **own** money can always pay, at worst with inflation. One that owes in dollars or euros cannot print them. That is why Japan stands and Argentina falls.
+## Taxes
+### Worked example 3: a tax and what it destroys
+Demand $P=100-Q$, supply $P=20+Q$. A tax of 20 on each piece. Find the quantity, who bears it, revenue and loss.
+Step 1. Without: $Q=40$, $P=60$. With: $100-Q-20=20+Q$: $Q=30$; buyers pay 70, sellers keep 50: each bears 10.
+Step 2. Revenue $20\cdot30=600$. Loss: the trades that do not happen: $\frac12\cdot20\cdot10=100$.
+Step 3. Twice the tax: loss $\frac12\cdot40\cdot20=400$: **four** times. So better many small taxes than one large one, and best on what does harm anyway (CO₂, tobacco).
+### Worked example 4: marginal and average
+0% up to 12 500, 20% up to 50 000, 40% above. Someone earns 60 000. Find the tax, the average rate, and what is left of £100 more.
+Step 1. $0.2\cdot37\,500+0.4\cdot10\,000=7500+4000=11500$.
+Step 2. Average $19.2\%$. Of £100 more, 60 are left.
+Step 3. "If I earn more, I slip into the higher bracket and have less" is **wrong**: only the part above the line is taxed at 40%.
+### Worked example 5: the Laffer curve
+Taxed income falls with the rate: $Y=100(1-t)^{0.5}$. At which $t$ is the revenue greatest?
+Step 1. $R=100t(1-t)^{0.5}$; $\ln R$: $\frac1t=\frac{0.5}{1-t}$: $1-t=0.5t$, $t=\frac23$.
+Step 2. With an elasticity $e$ in general $t^*=\frac1{1+e}$. Measured $e\approx0.25$ for high incomes: $80$%, by some studies less.
+Step 3. So it is right that there is a peak, and almost always wrong that "tax cuts pay for themselves". And the peak is not a goal: it leaves people as little as possible.
+## Who comes after us
+### Worked example 6: an ageing country
+Pensioners get 50% of the wage, paid by those who work. 4 workers for each pensioner. What rate does it need? And with 2?
+Step 1. $\frac{0.5}4=12.5\%$; $\frac{0.5}2=25\%$.
+Step 2. Or the pension falls to 25%, or people work longer, or more children, immigrants, machines. There are no more ways. Which, is politics.
+### Going deeper: a bankrupt king and a clever one
+Philip II of Spain, on whose empire the sun never set, was bankrupt four times. Silver came in ships from Potosí; it went at once to the bankers of Genoa and Augsburg. No one could sue him, and just for that he paid high rates. In little England after 1688 things went the other way: Parliament had the king's purse, and in Parliament sat those who had lent. Now one could trust him. Within ten years the state could borrow ten times as much, at half the interest. In this way a small island beat France, three times its size: the king who **could not** simply stop paying could borrow. (A law that binds you can make you stronger. That is a thought to keep.) In 1790 Alexander Hamilton, a former orphan from the Caribbean, had the new United States take on the war debts of all the states, at full value, though speculators profited. "A national debt, if it is not excessive, will be to us a national blessing." The capital had to be moved into a swamp by the Potomac for it; that was the price of the votes. Haiti went the other way round. In 1825 French warships forced it to pay for its freedom: 150 million francs to the former slave **owners**. It paid until 1947. Sometimes debt is just that: power.
+!exam On debt, never judge by the level alone. Name $r$, $g$, the currency, who holds it, and what the money was spent on.
+>>>
+F: \Delta b\approx(r-g)b+d :: how debt moves
+F: \text{loss}=\frac12\,t\,\Delta Q :: what a tax destroys
+F: t^*=\frac1{1+e} :: rate with the highest revenue
+W: "A state is like a household." It does not die, it can tax, and its spending is the income of others.
+W: Mixing up debt and deficit.
+W: Taking the marginal for the average rate.
+N: [1] Revenue 900, spending 1000, of which interest 60. Find the primary deficit. = 40 ~ 0.16
+N: [2] $b=80,r=4,g=2,d=1$ (in %). Find $\Delta b$ in points. = 2.6 ~ 0.01
+N: [2] Which primary surplus in % keeps $b=120$ steady at $r=5,g=2$? = 3.6 ~ 0.014
+N: [2] With $r=2,g=4,d=2$: at what $b$ in % does the debt come to rest? = 100 ~ 0.4
+N: [2] Demand $P=50-Q$, supply $P=10+Q$, tax 8. Find the new quantity. = 16 ~ 0.064
+N: [2] And the loss? = 16 ~ 0.064
+N: [2] 0% to 10 000, 25% to 40 000, 45% above. Find the tax on 50 000. = 12000 ~ 48.0
+N: [2] $e=0.6$: find the peak rate of Laffer's curve in %. = 62.5 ~ 0.25
+N: [2] Pension 60% of the wage, 3 workers for each pensioner. Which rate in %? = 20 ~ 0.08
+C: [1] A deficit is | all debts | *what is missing in one year | interest | a tax | A flow, not a stock.
+C: [1] Progressive tax means that with a higher income | one pays more pounds | *one pays a larger share | one pays less | nothing changes | The share counts.
+C: [2] A tax falls mostly on the side that | is richer | *can dodge less | the law names | is larger | The less elastic one.
+C: [2] Inflation lowers the burden of state debt | always | *only if it surprises the lenders, or the rate is fixed | never | if it is in foreign money | Else they ask for more interest.
+C: [2] In a deep slump at zero interest a state cuts spending. Then $b$ | surely falls | *can rise, since $g$ falls | stays | vanishes | The denominator shrinks as well.
+C: [2] New debt for a school instead of a party is | the same | *more easily justified, since it raises later $g$ | worse | forbidden | What for?
+C: [2] A country in the euro cannot | tax | *devalue its own currency | borrow | trade | So wages and prices must do it.
+X: [2] Demand $P=a-Q$, supply $P=b+Q$, tax $t$. Find the quantity. (in a,b,t) = (a-b-t)/2
+X: [2] Interest $r$, growth $g>r$, steady deficit $d$. To which $b$ does the debt go? (in r,g,d) = d/(g-r)
+Q: [4] Why can Japan bear a debt of more than 200% while others fall at 60%?
++ debt in its own currency :: own|yen|currency|print
++ held mostly at home :: home|domestic|Japanese|savers
++ low interest rates, r − g :: interest|r|rate
++ trust: courts, taxes, history; others owe dollars and have failed before :: trust|dollar|foreign|history|default
+A: Japan owes in yen, so the central bank can always stand behind it. Most of it is held by its own savers and institutions, who do not flee. Interest was close to zero for decades, so the burden $(r-g)b$ is small. And lenders trust the state to tax and pay. Others owe in dollars, to foreigners, have failed before, and pay high interest: there the snowball rolls at 60%.
+Q: [3] Explain why twice the tax rate brings more than twice the loss.
++ loss is a triangle :: triangle|half
++ height: tax, width: lost quantity :: height|width|quantity|base
++ both double: four times :: four|both|square
+A: The loss is the triangle between demand and supply over the trades that no longer happen: half of tax times lost quantity. If the tax doubles, the lost quantity doubles as well. So the loss is four times as large: it grows with the square.
+
+
+== mc-3-2
+S: Your T-shirt: cotton from Texas, spun in Vietnam, sewn in Bangladesh, printed in Portugal, and in the end perhaps second-hand in Ghana. Would it not be better if everyone made their own? A stockbroker showed in 1817 that even the one who is worse at **everything** gains by trade. It is one of the few sentences in economics that are true and not obvious.
+<<<
+## Even the clumsy one gains
+!thm Comparative advantage (Ricardo) | Each should make that for which they have to give up **least** of something else. Then both can have more, even if one is better at everything.
+### Worked example 1: cloth and wine
+Hours for one piece. Portugal: cloth 90, wine 80. England: cloth 100, wine 120. Each has just enough for one of both. Who should make what?
+Step 1. Portugal is faster at both. But a cloth costs there $\frac{90}{80}=1.125$ wine, in England $\frac{100}{120}=0.83$ wine.
+Step 2. England makes cloth: $\frac{220}{100}=2.2$. Portugal wine: $\frac{170}{80}=2.125$.
+Step 3. Together 2.2 cloths and 2.125 wines instead of 2 and 2. With a price between 0.83 and 1.125 both gain.
+Step 4. You see it at home: the surgeon who types faster than her secretary lets him type all the same.
+!fig {"t":"chart","x":[0,14],"y":[0,11],"h":290,"lx":"cloth","ly":"wine","xt":[[10,"10"]],"yt":[[6,"6"],[10,"10"]],"c":[{"p":[[0,6],[10,0]],"col":"blue","lab":"alone","at":2,"dx":-26,"dy":18},{"p":[[0,10],[10,0]],"col":"red","lab":"with trade at 1 : 1","at":2,"dx":70,"dy":-10}],"pts":[{"x":5,"y":3,"lab":"before","dx":-52,"dy":14,"col":"blue"},{"x":5.5,"y":4.5,"lab":"after","dx":10,"dy":-6,"col":"red"}]} | A country that can make 10 cloths or 6 wines. If a cloth fetches a wine abroad, it makes only cloth and can have more of **both**.
+### Worked example 2: who pays for a tariff?
+World price £10. At home demand is $Q=100-4P$ and supply $Q=2P$. A tariff of £5. Find imports, revenue, gains and losses.
+Step 1. Before: demand 60, supply 20, imports 40. After ($P=15$): 40, 30, imports 10.
+Step 2. Buyers lose $5\cdot\frac{60+40}2=250$. Firms gain $5\cdot\frac{20+30}2=125$. The state takes $5\cdot10=50$.
+Step 3. Loss for the country: $250-125-50=75$. If a job in this firm has been "saved", divide by the jobs: in studies on steel and washing machines several hundred thousand dollars for each.
+!key **Why then so many tariffs?** The gain is **thin**: a T-shirt £3 cheaper for sixty million. The loss is **thick**: one town, one factory, ten thousand people who know who is to blame. Trade makes a country richer on the whole; it does **not** by itself make everybody in it richer. After China joined the world market in 2001 some American towns had not recovered twenty years later. Whoever wants trade must have an answer for them.
+### Worked example 3: when a tariff can make sense
+Give two serious reasons and one bad one.
+Step 1. **Young industry**: it learns by doing, and needs time. (Korea's cars. But the child must grow up: there must be an end date.)
+Step 2. **Safety**: chips, medicines, food in war.
+Step 3. Bad: "Imports make us poor." Imports are what one **gets** for exports.
+## The exchange rate
+!def Exchange rate | $E$: how many dollars for a pound. If it falls, exports become cheaper for others and imports dearer for us.
+!thm Interest parity | $1+i_{UK}=(1+i_{US})\frac{E}{E^e}$: where interest is higher, the currency is expected to **fall** by as much.
+### Worked example 4: free lunch?
+$i_{UK}=5\%$, $i_{US}=3\%$, $E=1.25$. What does the market expect for next year?
+Step 1. $E^e=1.25\cdot\frac{1.03}{1.05}=1.23$.
+Step 2. Otherwise all would borrow in dollars and lend in pounds, until it holds. (In truth it often fails for years. Then "picking up pennies in front of a steamroller" pays, until the steamroller comes.)
+!thm Impossible trinity | A country can have only **two** of three: a fixed exchange rate, free movement of money, its own interest rate.
+### Worked example 5: 16 September 1992
+Britain had tied the pound to the German mark; money could move freely. Germany had high interest rates because of reunification. Britain was in a recession. What had to happen?
+Step 1. Fixed + free: so Britain had to take over the German rate. For its slump that was much too high.
+Step 2. Speculators (George Soros sold pounds for 10 billion dollars) bet: it will not hold. The bank raised the rate in one day from 10 to 12 and announced 15%, and bought pounds for billions. In the evening it gave up.
+Step 3. The pound fell by 15%; Soros had earned about a billion pounds. And Britain then grew **better**, since it had its own rate again. China chooses otherwise: rate and exchange rate, but no free money. The euro countries: fixed and free, but no rate of their own.
+### Worked example 6: is the pound too dear?
+A burger costs £5 in London and 5.80 dollars in New York. $E=1.30$. Find the exchange rate at which both cost the same.
+Step 1. $\frac{5.80}5=1.16$.
+Step 2. $\frac{1.30}{1.16}=1.12$: the pound is 12% "too dear" by this rule.
+Step 3. In the long run such gaps shrink (by half in three to five years). For next month it is worth nothing.
+## Out of balance
+!thm Saving and trade | $S-I=NX$ (with the state's saving in $S$). Whoever imports more than they export lives on others' savings.
+### Proof
+$Y=C+I+G+NX$, $S=Y-C-G$. Subtract. $\blacksquare$
+!key So a tariff hardly changes the **balance**: it rests on saving and investing. A deficit can be good (Norway borrowed in the 1970s to get at its oil) or bad (a party on credit). And if one has a surplus, another must have a deficit: all countries together export to nobody.
+### Going deeper: the box
+In 1956 a stubborn haulier from North Carolina, Malcolm McLean, had 58 metal boxes lifted on to an old tanker in Newark. As a young man he had once sat half a day on the pier while dockers unloaded his lorry bale by bale, and he had thought: why do they not simply lift up the whole lorry? Loading by hand cost 5.86 dollars a ton; with the box 16 cents. It was no invention, only a box. But all had to be made anew for it: ships, cranes, ports, lorries, and most of all the agreement on **one** size, which took ten years of quarrels. He gave his patents away for nothing so that all should build the same. The port of London, where tens of thousands had worked, died within fifteen years. Singapore, Busan, and later Shanghai rose. Studies say that the box did more for world trade than all the treaties of those fifty years. That your T-shirt comes from Bangladesh lies less in low wages than in this: that its journey costs a few pence. In March 2021 one ship, 400 metres long, ran aground in the Suez Canal, and for six days a tenth of world trade stood still. One had forgotten that it goes by sea at all.
+!exam Work out who gains, who loses, and how much **each**. A sum for "the country" is the beginning of the answer and not the end.
+>>>
+F: \text{cost of one}=\frac{a_{cloth}}{a_{wine}} :: what must be given up
+F: E^e=E\,\frac{1+i_{US}}{1+i_{UK}} :: interest parity
+F: S-I=NX :: saving and trade
+W: "He who is best at everything has nothing to gain by trade."
+W: Taking a trade deficit for a loss, like that of a firm.
+W: Leaving out the losers.
+N: [1] A makes 10 fish or 5 coconuts a day. What does a coconut cost in fish? = 2 ~ 0.008
+N: [2] B makes 6 fish or 4 coconuts. What does a coconut cost there in fish? = 1.5 ~ 0.006
+N: [2] A tariff of 2 lowers imports from 50 to 30. Find the revenue. = 60 ~ 0.24
+N: [2] World price 8, demand $Q=60-3P$, supply $Q=P$. Find the imports. = 28 ~ 0.11
+N: [2] With a tariff of 2? = 20 ~ 0.08
+N: [2] $i_{UK}=4,i_{US}=6$ (%), $E=1.20$. Find $E^e$. Give your answer to 3 significant figures. = 1.22308 ~ 0.006
+N: [2] $Y=1000,C=650,G=200,I=180$. Find $NX$. = -30 ~ 0.12
+N: [2] A burger: £4.50 and 6.30 dollars. At which rate do both cost the same? = 1.4 ~ 0.0056
+N: [2] The pound falls from 1.40 to 1.12 dollars. By how many % do American goods get dearer in pounds? = 25 ~ 0.1
+C: [1] In A's and B's case above (N 1 and 2) coconuts should be made by | A | *B | both alike | nobody | They cost less there.
+C: [1] The pound falls. This helps above all | holidaymakers going abroad | *British firms that export | importers | British shoppers | Cheaper for others.
+C: [2] A country with a fixed rate and free money can no longer | trade | *set its own interest rate | tax | borrow | The trinity.
+C: [2] A deficit with one **single** country is | always bad | *of no meaning by itself, like yours with your baker | a debt | forbidden | You have a surplus with your employer.
+C: [2] A tariff on steel hurts at home above all | steel firms | *those who make things out of steel | nobody | the state | More work there than in steel itself.
+C: [2] A country retaliates with a tariff of its own. As a rule | it wins it back | *both lose | nobody loses | prices fall | Like in the 1930s.
+C: [2] Big Mac prices differ for long, since | burgers go bad | *rents and wages in them cannot be traded | nobody eats them | customs forbid it | Only some goods travel.
+X: [2] Hours for cloth $a$ and wine $b$. What does one cloth cost in wine? (in a,b) = a/b
+X: [2] Demand $Q=a-bP$, supply $Q=cP$, world price $w$. Find the imports. (in a,b,c,w) = a-b*w-c*w
+Q: [4] "If they are cheaper than we are at everything, we shall have nothing left to do." Answer with comparative advantage and add what is true about the fear.
++ what counts is what one gives up, not who is faster :: give up|opportunity|relative|comparative
++ nobody can have a comparative advantage in everything :: everything|both|cannot
++ exchange rates/wages adjust; both gain :: wage|exchange rate|both|gain
++ true: single trades and towns lose, for long; help them :: lose|town|worker|retrain|help
+A: What counts is what one must give up for a thing. If they give up less for one, they give up more for another; nobody can have the advantage in everything. If they sold us everything, we could not pay; then our currency or wages fall until we are cheaper at something. On the whole both gain. What is true in the fear: single trades and whole towns lose, sometimes for decades. The gain is large enough to help them. Whether it is done is another question.
+Q: [3] Why can the whole world not have a trade surplus? And what follows for a country that wants to save its way out of a crisis?
++ each export is another's import :: import|other|sum|zero
++ sum is zero :: zero|balance|equal
++ if all save at once, demand is lacking everywhere :: all|demand|everyone|same time
+A: Each export is the import of somebody else; all balances add up to zero. A single country can save and sell abroad if the others buy. If all do it at the same time, nobody buys, and output falls everywhere. That was one reason why the crises of the 1930s and in the euro area after 2010 became so deep.

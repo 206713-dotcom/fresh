@@ -5,10 +5,11 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'b5', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'c4', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
+  let COUNT = {};   // course id -> { l: lectures, w: worked examples, q: questions }, written by scripts/beyond-counts.mjs
   const REC = {};   // lecture id -> parsed record
   const done = new Set(store.get('bx.done', []));
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -55,16 +56,35 @@
   }
   /* The notes. "### Proof …" and "### Going deeper …" open a section that folds away; "### Worked example …" is boxed.
      A folded or boxed section runs to the next ## or ### heading. */
+  // a guess before the reading: tap an answer, and the reason opens. Nothing is saved and nothing is counted.
+  const guessHtml = q => `<section class="guess" data-a="${q.a}"><p class="guess-k">Guess first</p><h3>${inline(q.q)}</h3><div class="guess-o" role="group" aria-label="Your guess">${q.o.map((o, i) => `<button type="button" data-g="${i}">${inline(o)}</button>`).join('')}</div><p class="guess-y" role="status" hidden><b></b> ${inline(q.y)}</p></section>`;
+  document.addEventListener('click', e => { const b = e.target.closest('.guess [data-g]'); if (!b) return; const g = b.closest('.guess'), a = +g.dataset.a, ok = +b.dataset.g === a, y = g.querySelector('.guess-y'); if (!y.hidden) return; g.querySelectorAll('[data-g]').forEach((x, i) => { x.classList.toggle('is-right', i === a); x.classList.toggle('is-mine', x === b); x.setAttribute('aria-disabled', 'true'); }); y.querySelector('b').textContent = ok ? 'Yes!' : 'Not quite.'; y.hidden = false; });
+  // A worked example shows its question and waits: "Show the first step" opens the working one step at a time, or all at once.
+  // The student can have every example open from the start (bx.wex, in a lecture's own row of buttons).
+  const wexOpen = () => store.get('bx.wex', 0) === 1;
+  function wexHtml(title, B) {
+    const isQ = b => b[0] === 'eq' || b[0] === 'code' || b[0] === 'tb' || b[0] === 'ul' || b[0] === 'ol' || b[0] === 'fig' || b[0] === 'lab'; let k = 1; while (k < B.length && isQ(B[k])) k++;
+    if (k >= B.length) k = 1;
+    if (B.length < 2) return `<section class="wex is-all"><h3>${inline(title)}</h3>${blocks(B)}</section>`;
+    // a formula, a table or a picture belongs to the line before it, so they open together
+    const steps = []; B.slice(k).forEach(b => { if (steps.length && b[0] !== 'p') steps[steps.length - 1].push(b); else steps.push([b]); });
+    return `<section class="wex${wexOpen() ? ' is-all' : ''}" data-n="0"><h3>${inline(title)}</h3><div class="wex-q">${blocks(B.slice(0, k))}</div><div class="wex-act"><span>Try it yourself first.</span><button type="button" class="btn small" data-wex="1">Show the first step</button><button type="button" class="chip" data-wex="all">Show it all</button></div><div class="wex-steps">${steps.map(x => `<div class="wex-s">${blocks(x)}</div>`).join('')}</div></section>`;
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-wex]'); if (!b) return; const x = b.closest('.wex'), S = [...x.querySelectorAll('.wex-s')]; let n = +x.dataset.n;
+    if (b.dataset.wex === 'all') { x.classList.add('is-all'); return; }
+    n++; x.dataset.n = n; S.forEach((s, i) => s.classList.toggle('is-on', i < n)); if (n >= S.length) x.classList.add('is-all'); else { x.querySelector('.wex-steps').after(x.querySelector('.wex-act')); x.querySelector('.wex-act span').textContent = `Step ${n} of ${S.length}`; b.textContent = 'Next step'; }
+  });
   function blocks(B) {
     let h = '', sec = 0, open = '';
     const close = () => { h += open; open = ''; };
-    for (const b of B) {
+    for (let i = 0; i < B.length; i++) { const b = B[i];
       if (b[0] === 'h2') { close(); sec++; h += `<h2 id="sec-${sec}" data-secno="${sec}"><i>${sec}</i><span>${inline(b[1])}</span></h2>`; continue; }
       if (b[0] === 'h3') {
         close(); const t = b[1];
         if (/^proof\b/i.test(t)) { h += `<details class="fold proof"><summary><span class="fold-k">Proof</span><b>${inline(t.replace(/^proof\b[.:]?\s*/i, '')) || ''}</b><span class="fold-act" aria-hidden="true"></span></summary><div class="fold-body">`; open = '<p class="qed"><span class="sr">End of proof</span><span aria-hidden="true">∎</span></p></div></details>'; }
         else if (/^going deeper\b/i.test(t)) { h += `<details class="fold deeper"><summary><span class="fold-k">Going deeper</span><b>${inline(t.replace(/^going deeper\b[.:—–-]?\s*/i, '')) || ''}</b><span class="fold-act" aria-hidden="true"></span></summary><div class="fold-body">`; open = '</div></details>'; }
-        else if (/^worked example\b/i.test(t)) { h += `<section class="wex"><h3>${inline(t)}</h3>`; open = '</section>'; }
+        else if (/^worked example\b/i.test(t)) { let j = i + 1; while (j < B.length && B[j][0] !== 'h2' && B[j][0] !== 'h3') j++; h += j > i + 1 ? wexHtml(t, B.slice(i + 1, j)) : `<h3>${inline(t)}</h3>`; i = j - 1; }
         else h += `<h3>${inline(t)}</h3>`;
         continue;
       }
@@ -74,11 +94,13 @@
         case 'ul': h += `<ul>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ul>`; break;
         case 'ol': h += `<ol>${b[1].map(x => `<li>${inline(x)}</li>`).join('')}</ol>`; break;
         case 'tb': h += table(b[1]); break;
+        case 'code': h += `<pre class="code" tabindex="0"><code>${esc(b[1])}</code></pre>`; break;
         case 'eq': h += `<div class="eq" tabindex="0">${tex(b[1], true)}</div>`; break;
         case 'def': h += `<div class="call def"><span class="lbl">Definition</span><b class="term">${inline(b[1])}</b>${inline(b[2])}</div>`; break;
         case 'thm': h += `<div class="call thm"><span class="lbl">Theorem</span>${b[1] ? `<b class="term">${inline(b[1])}</b>` : ''}${inline(b[2])}</div>`; break;
+        case 'guess': h += guessHtml(b[1]); break;
         case 'lab': { const [k, ...a] = b[1].split(/\s+/); h += `<div class="lab-host" data-lab="${esc(k)}" data-arg="${esc(a.join(' '))}"></div>`; break; }
-        case 'fig': { const k = b[1].lastIndexOf('} | '), js = k < 0 ? b[1] : b[1].slice(0, k + 1), cap = k < 0 ? '' : b[1].slice(k + 4); h += `<figure class="la-fig" data-fig="${esc(js)}"><canvas aria-hidden="true"></canvas>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}</figure>`; break; }
+        case 'fig': { const k = b[1].lastIndexOf('} | '), js = k < 0 ? b[1] : b[1].slice(0, k + 1), cap = k < 0 ? '' : b[1].slice(k + 4); let o; try { o = JSON.parse(js); } catch (e) { } if (o && window.Sketch && Sketch.KINDS[o.t]) { h += `<figure class="sk-fig">${Sketch.svg(o)}${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}</figure>`; break; } h += `<figure class="la-fig" data-fig="${esc(js)}"><canvas aria-hidden="true"></canvas>${cap ? `<figcaption>${inline(cap)}</figcaption>` : ''}</figure>`; break; }
         default: h += `<div class="call ${b[0]}"><span class="lbl">${LBL[b[0]] || 'Note'}</span>${inline(b[1])}</div>`;
       }
     }
@@ -114,28 +136,26 @@
 
   /* ---------- small pieces ---------- */
   function crumbs(list) { return `<nav class="crumbs" aria-label="Breadcrumb"><a href="#start">Beyond</a>${list.map(p => `<span>${p[0] ? `<a href="${p[0]}">${esc(p[1])}</a>` : esc(p[1])}</span>`).join('')}</nav>`; }
-  const tagsOf = L => `${window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Film</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Lab</span>' : ''}`;
+  const tagsOf = L => `${window.Cine && Cine.has(L.id) ? '<span class="dot-film">3D film</span>' : window.BVL && BVL.has(L.id) ? '<span class="dot-film">Video</span>' : window.Films && Films.has(L.id) ? '<span class="dot-film">Video</span>' : ''}${window.Labs && Labs.kinds(L).length ? '<span class="dot-lab">Diagram</span>' : ''}`;
+  const unit = S => S.track === 'discover' ? 'lesson' : 'lecture';
   const lectRow = l => `<li><a href="#${l.id}" class="${done.has(l.id) ? 'is-done' : ''}${l.missing ? ' is-soon' : ''}"><span class="tick">${TICK}</span><b>${esc(l.code)}</b><span>${esc(l.title)}</span><i>${l.missing ? 'being written' : tagsOf(l) || `${l.mins || ''}${l.mins ? ' min' : ''}`}</i></a></li>`;
-  const resumeCard = () => { const last = BY[store.get('bx.last', '')]; return last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${esc(last.stage.label)} ${esc(last.code)} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''; };
 
   // lectures with a video, a film or a longer video lesson
-  const videosOf = list => list.filter(L => window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
-  /* ---------- the hub: two tracks ---------- */
-  // a small drawing for each course card: lime and gold strokes on green
-  const ART = {
-    calc1: '<path d="M10 92 C70 92 90 30 150 34 S240 96 310 40" stroke="#e4eeb2" stroke-width="2.6" fill="none"/><path d="M96 74 L214 8" stroke="#e8bd62" stroke-width="2" stroke-dasharray="0"/><circle cx="150" cy="41" r="5" fill="#f5dca2"/>',
-    calc2: '<path d="M20 100 C80 100 110 30 170 30 S260 70 300 60" stroke="#e4eeb2" stroke-width="2.6" fill="none"/>' + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const x = 60 + i * 26, y = 100 - (i < 4 ? 18 + i * 17 : 70 - (i - 4) * 6); return `<rect x="${x}" y="${y}" width="24" height="${100 - y}" fill="rgba(232,189,98,.22)" stroke="#e8bd62" stroke-width="1"/>`; }).join(''),
-    calc3: [0, 1, 2, 3, 4, 5].map(i => `<path d="M${40 + i * 8} ${30 + i * 12} Q 160 ${80 - i * 10} ${280 - i * 8} ${30 + i * 12}" stroke="${i % 2 ? '#e8bd62' : '#e4eeb2'}" stroke-width="1.4" fill="none" opacity="${0.5 + i * 0.08}"/>`).join('') + [0, 1, 2, 3, 4].map(i => `<path d="M${70 + i * 45} 18 Q ${160} 70 ${70 + i * 45} 104" stroke="#e4eeb2" stroke-width="1" fill="none" opacity=".35"/>`).join(''),
-    linalg: '<g stroke="#e4eeb2" stroke-width="1" opacity=".35">' + [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${40 + i * 40} 10 l40 100"/>`).join('') + [0, 1, 2, 3].map(i => `<path d="M20 ${20 + i * 28} h280"/>`).join('') + '</g><path d="M120 90 L200 40" stroke="#e8bd62" stroke-width="2.6"/><path d="M120 90 L230 84" stroke="#e4eeb2" stroke-width="2.6"/><circle cx="120" cy="90" r="4" fill="#f5dca2"/>',
-    de: (() => { let x = 1, y = 1, z = 20, d = ''; for (let i = 0; i < 2600; i++) { const h = .009, a = 10 * (y - x), b = x * (28 - z) - y, c = x * y - 8 / 3 * z; x += a * h; y += b * h; z += c * h; if (i > 200 && i % 3 === 0) d += `${d ? 'L' : 'M'}${(160 + (x * .8 + y * .5) * 4.2).toFixed(1)} ${(112 - z * 2.25).toFixed(1)}`; } return `<path d="${d}" fill="none" stroke="#e8bd62" stroke-width=".9" stroke-linejoin="round" opacity=".8"/>`; })() + '<circle cx="160" cy="71" r="2.6" fill="#8cc8ff"/>',
-    cx: '<path d="M208.0 59.0 L118.4 35.0" stroke="#f0c66a" stroke-width="1.6" opacity=".6"/><path d="M201.6 35.0 L112.0 59.0" stroke="#d5ce71" stroke-width="1.6" opacity=".6"/><path d="M184.0 17.4 L118.4 83.0" stroke="#bad678" stroke-width="1.6" opacity=".6"/><path d="M160.0 11.0 L136.0 100.6" stroke="#91d28b" stroke-width="1.6" opacity=".6"/><path d="M136.0 17.4 L160.0 107.0" stroke="#68ce9e" stroke-width="1.6" opacity=".6"/><path d="M118.4 35.0 L184.0 100.6" stroke="#65bbc5" stroke-width="1.6" opacity=".6"/><path d="M112.0 59.0 L201.6 83.0" stroke="#62a8ec" stroke-width="1.6" opacity=".6"/><path d="M118.4 83.0 L208.0 59.0" stroke="#8097ec" stroke-width="1.6" opacity=".6"/><path d="M136.0 100.6 L201.6 35.0" stroke="#9e86ec" stroke-width="1.6" opacity=".6"/><path d="M160.0 107.0 L184.0 17.4" stroke="#c688bd" stroke-width="1.6" opacity=".6"/><path d="M184.0 100.6 L160.0 11.0" stroke="#ee8a8e" stroke-width="1.6" opacity=".6"/><path d="M201.6 83.0 L136.0 17.4" stroke="#efa87c" stroke-width="1.6" opacity=".6"/><circle cx="160" cy="59" r="48" stroke="#cfe3c4" stroke-width="1.2" opacity=".45"/><circle cx="208.0" cy="59.0" r="4.6" fill="#f0c66a"/><circle cx="201.6" cy="35.0" r="4.6" fill="#d5ce71"/><circle cx="184.0" cy="17.4" r="4.6" fill="#bad678"/><circle cx="160.0" cy="11.0" r="4.6" fill="#91d28b"/><circle cx="136.0" cy="17.4" r="4.6" fill="#68ce9e"/><circle cx="118.4" cy="35.0" r="4.6" fill="#65bbc5"/><circle cx="112.0" cy="59.0" r="4.6" fill="#62a8ec"/><circle cx="118.4" cy="83.0" r="4.6" fill="#8097ec"/><circle cx="136.0" cy="100.6" r="4.6" fill="#9e86ec"/><circle cx="160.0" cy="107.0" r="4.6" fill="#c688bd"/><circle cx="184.0" cy="100.6" r="4.6" fill="#ee8a8e"/><circle cx="201.6" cy="83.0" r="4.6" fill="#efa87c"/>',
-    rq: '<ellipse cx="160" cy="59" rx="118" ry="15" stroke="#e8bd62" stroke-width="7" opacity=".28"/><path d="M118 56 C118 6 202 6 202 56" stroke="#e8bd62" stroke-width="8" opacity=".8"/><path d="M124 64 C126 100 194 100 196 64" stroke="#e8bd62" stroke-width="2.4" opacity=".6"/><circle cx="160" cy="58" r="31" fill="#07110e"/><circle cx="160" cy="58" r="31" stroke="#f5dca2" stroke-width="1.4"/><path d="M42 59 C42 68 95 74 160 74 S278 68 278 59" stroke="#f5dca2" stroke-width="4"/>',
-    prob: [6, 15, 29, 45, 60, 66, 60, 45, 29, 15, 6].map((h, i) => `<rect x="${84 + i * 14}" y="${106 - h}" width="11" height="${h}" rx="1.5" fill="#e8bd62" opacity="${.45 + h / 150}"/>`).join('') + [0, 1, 2, 3].map(r => Array.from({ length: r + 1 }, (_, i) => `<circle cx="${160 + (i - r / 2) * 20}" cy="${8 + r * 9}" r="2" fill="#e4eeb2" opacity=".6"/>`).join('')).join('') + '<path d="M60 104 C110 100 122 38 160 38 S210 100 260 104" stroke="#e4eeb2" stroke-width="2.2"/>',
-    ofm: '<ellipse cx="160" cy="60" rx="112" ry="40" stroke="#e4eeb2" stroke-width="2" transform="rotate(-8 160 60)"/><circle cx="92" cy="69" r="13" fill="#e8bd62"/><path d="M92 69 L256 27" stroke="#e4eeb2" stroke-width="1.2" stroke-dasharray="4 5" opacity=".6"/><circle cx="256" cy="27" r="6" fill="#f5dca2"/><path d="M256 27 L214 9 m9 -2 l-9 2 l5 8" stroke="#e8bd62" stroke-width="2.2"/>',
-    'oly-ps': '<path d="M110 100 L210 100 L160 18 Z" stroke="#e4eeb2" stroke-width="2" fill="none"/><circle cx="160" cy="72" r="28" stroke="#e8bd62" stroke-width="1.6" fill="none"/><circle cx="160" cy="72" r="3" fill="#f5dca2"/>',
-    'oly-proof': [0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="${60 + i * 30}" y="${30 + i * 2}" width="10" height="64" rx="2" fill="${i < 3 ? '#e8bd62' : '#e4eeb2'}" opacity="${i < 3 ? .9 : .4}" transform="rotate(${i < 3 ? 28 - i * 4 : 0} ${70 + i * 30} 94)"/>`).join(''),
-  };
-  const art = id => `<span class="course-art" aria-hidden="true"><svg viewBox="0 0 320 118" preserveAspectRatio="xMidYMid slice" fill="none">${ART[id] || ART.calc1}</svg></span>`;
+  const videosOf = list => list.filter(L => window.Cine && Cine.has(L.id) || window.BVL && BVL.has(L.id) || window.Films && Films.has(L.id)).length;
+  /* ---------- the parts of the sky and their courses ---------- */
+  const LEVEL = { discover: 'Start here', university: 'University', olympiad: 'Olympiad' };   // how hard: the course's track
+  const LEVEL_SAYS = { discover: 'Short lessons for anyone. No maths needed to begin.', university: 'First-year university work: definitions, proofs and problems.', olympiad: 'Competition problems that reward patience.' };
+  const secOf = id => IDX.sections.find(x => x.id === id), inSec = id => IDX.stages.filter(S => S.sec === id);
+  const nOf = id => COUNT[id] || { q: 0, w: 0 };
+  const sky = (S, o) => window.Atlas ? Atlas.svg(S.id, Object.assign({ list: S.all, done, sec: S.sec }, o)) : '';
+  const levelTag = t => `<span class="lvl lvl-${t}">${LEVEL[t]}</span>`;
+  function courseCard(S) {
+    const c = S.course, d = stageDone(S), n = S.all.length, N = nOf(S.id);
+    return `<a class="ccard" href="#${S.hash}" data-sec="${S.sec}" data-level="${S.track}">${sky(S, { ink: 1 })}<div class="ccard-in">${levelTag(S.track)}<h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
+      <div class="ccard-foot"><span>${plural(n, unit(S))}</span>${N.w ? `<span>${N.w} worked examples</span>` : ''}${N.q ? `<span>${N.q.toLocaleString('en-GB')} questions</span>` : ''}</div>${d ? `<div class="meter" role="img" aria-label="${d} of ${n} done"><i style="--v:${pc(d, n)}%"></i></div>` : ''}</div></a>`;
+  }
+  const soonCard = c => `<div class="ccard is-soon"><div class="ccard-in"><span class="soon-tag">Coming soon</span><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div></div>`;
+  const secCourses = (X, lvl) => `<div class="ccards">${inSec(X.id).filter(S => !lvl || S.track === lvl).map(courseCard).join('')}${IDX.courses.filter(c => c.soon && c.section === X.id && (!lvl || c.track === lvl)).map(soonCard).join('')}</div>`;
   // the Riemann Hypothesis card: its page is ../riemann/, its looks and live board are ../riemann/beyond-card.css and .js
   const RIEMANN = `<section class="rh-home" id="riemann" aria-labelledby="rh-home-title">
   <div class="rh-home-card">
@@ -161,38 +181,68 @@
     </figure>
   </div>
 </section>`;
+  // every course on one page (#courses), one part of the sky (#maths …) or one level (#discover, #university, #olympiad)
+  function vCourses(X, lvl) {
+    document.title = `${X ? X.title : lvl ? LEVEL[lvl] : 'Courses'} · Fresh Beyond`;
+    const show = X ? [X] : IDX.sections.filter(x => inSec(x.id).some(S => !lvl || S.track === lvl));
+    const nav = `<nav class="part-nav" aria-label="Subjects"><a href="#courses"${X || lvl ? '' : ' aria-current="page"'}>All</a>${IDX.sections.map(x => `<a href="#${x.id}" data-sec="${x.id}"${x === X ? ' aria-current="page"' : ''}>${esc(x.title)}</a>`).join('')}</nav>`;
+    const levels = X ? '' : `<nav class="lvl-nav" aria-label="Level">${Object.keys(LEVEL).map(t => `<a href="#${lvl === t ? 'courses' : t === 'olympiad' ? 'level-olympiad' : t}" class="lvl lvl-${t}"${lvl === t ? ' aria-current="page"' : ''}><b>${LEVEL[t]}</b><span>${LEVEL_SAYS[t]}</span></a>`).join('')}</nav>`;
+    view.innerHTML = `<div class="page courses-page"><header class="page-head"${X ? ` data-sec="${X.id}"` : ''}><h1>${X ? esc(X.title) : lvl ? LEVEL[lvl] : 'Every course'}</h1><p>${X ? esc(X.sub) : lvl ? LEVEL_SAYS[lvl] : `${IDX.stages.length} courses in six parts of the sky. Choose a subject, or choose how hard.`}</p></header>${nav}${levels}</div>
+      <div class="leaf"><div class="leaf-in">${show.map(x => `<section class="part" id="part-${x.id}" data-sec="${x.id}"${X ? ' aria-label="Courses"' : ` aria-labelledby="ph-${x.id}"`}>${X ? '' : `<header><h2 id="ph-${x.id}"><a href="#${x.id}">${esc(x.title)}</a></h2><p>${esc(x.sub)}</p></header>`}${secCourses(x, lvl)}</section>`).join('')}
+      ${X || lvl ? '' : `<p class="leaf-more"><a href="#paths">Not sure what comes first? Follow a path</a><a href="#play">All the interactive diagrams on one page</a></p>`}</div></div>`;
+  }
+
+  /* ---------- the first page ---------- */
+  // the student's own desk: carry on, revise, practise; for someone new, three places to start
+  function desk() {
+    const last = BY[store.get('bx.last', '')];
+    if (!last) return `<section class="desk" aria-labelledby="deskH"><h2 id="deskH">Three good places to start</h2><div class="desk-row">${[['ai', 'I want to see if I like this', 'Short lessons, no maths needed.'], ['calc1', 'I like maths and want more', 'Where every science degree begins.'], ['oly-proof', 'I like problems that fight back', 'How to find a proof, from the beginning.']].filter(x => STAGE[x[0]] && STAGE[x[0]].all.length).map(([id, h, p]) => { const S = STAGE[id], L = S.all[0]; return `<a class="desk-card" href="#${L.id}" data-sec="${S.sec}">${sky(S)}<span><small>${h}</small><b>${esc(S.label)}</b><i>${p}</i></span></a>`; }).join('')}</div></section>`;
+    const S = last.stage, k = S.all.indexOf(last), next = done.has(last.id) ? S.all[k + 1] || last : last, was = store.get('bx.read.' + next.id, null), at = was && was.p > .03 && was.p < .97 ? `${Math.round(was.p * 100)}% read` : next === last ? 'Open where you stopped' : 'Next in the course';
+    return `<section class="desk" aria-labelledby="deskH"><h2 id="deskH">Your desk</h2><div class="desk-row"><a class="desk-card is-main" href="#${next.id}" data-sec="${S.sec}">${sky(S, { on: next.id })}<span><small>${at}</small><b>${esc(next.title)}</b><i>${esc(S.label)} ${esc(next.code)}</i></span></a>
+      <button type="button" class="desk-card is-do" data-rv="revise-all">${ico(ICON.track)}<span><b>Quick revision</b><i>Five questions on what you studied last</i></span></button>
+      <a class="desk-card is-do" href="#practice-sets/${last.topic.hash}">${ico(ICON.sets)}<span><b>Practise this topic</b><i>${esc(last.topic.title)}, in sets of ten</i></span></a>
+      <a class="desk-card is-do" href="#flashcards/${last.topic.hash}">${ico(ICON.cards)}<span><b>Flashcards</b><i>Its definitions and formulas</i></span></a></div></section>`;
+  }
+  let GLOBE = null;
   function vHub() {
-    document.title = 'Fresh Beyond · University and Olympiad mathematics and physics';
-    const tracks = IDX.tracks.map(T => {
-      const cs = IDX.courses.filter(c => c.track === T.id);
-      return `<section class="track" id="track-${T.id}" aria-labelledby="trk-${T.id}"><header class="track-head"><p class="kicker">${esc(T.kicker)}</p><h2 id="trk-${T.id}">${esc(T.title)}</h2><p>${esc(T.sub)}</p></header>
-        <div class="course-grid">${cs.map(c => {
-          const S = STAGE[c.id];
-          if (c.soon || !S) return `<div class="course panel is-soon" aria-label="${esc(c.title)}, coming soon">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span><span class="soon-tag">Coming soon</span></div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p></div>`;
-          const d = stageDone(S), n = S.all.length;
-          return `<a class="course panel" href="#${S.hash}">${art(c.id)}<div class="course-top"><span class="course-level">${esc(c.level || '')}</span>${n ? `<span class="course-n">${d} / ${n}</span>` : '<span class="soon-tag">Being written</span>'}</div><h3>${esc(c.title)}</h3><p>${esc(c.sub)}</p>
-            <div class="course-stats"><span>${plural(S.topics.length, 'topic')}</span><span>${plural(n, 'lecture')}</span>${videosOf(S.all) ? `<span>${plural(videosOf(S.all), 'video')}</span>` : ''}</div><div class="meter"><i style="--v:${pc(d, n)}%"></i></div><span class="go">Open the course map ${ARROW}</span></a>`;
-        }).join('')}</div></section>`;
-    }).join('');
+    document.title = 'Fresh Beyond';
+    const live = IDX.stages.filter(S => S.all.length), last = BY[store.get('bx.last', '')], first = last ? last.stage : STAGE.calc1 || live[0], sum = k => Object.values(COUNT).reduce((a, x) => a + (x[k] || 0), 0);
+    const order = IDX.sections.flatMap(x => inSec(x.id)).filter(S => window.Atlas && Atlas.has(S.id));
     view.innerHTML = `<div class="hub">
-      <section class="hero" aria-labelledby="heroH"><canvas id="heroArt" aria-hidden="true"></canvas>
-        <div class="hero-copy"><p class="eyebrow">Fresh Beyond · University and Olympiad</p><h1 id="heroH">Mathematics and physics, <em>beyond</em> the syllabus.</h1>
-          <p class="lede">University calculus, linear algebra, probability, differential equations and chaos, relativity and quantum physics, complex numbers and symmetry, the art of proof, olympiad problem solving and olympiad physics: every definition, every theorem and its proof, worked examples, pictures you can drag, and problems marked as you type.</p>
-          <div class="hero-cta"><a class="btn" href="#${(STAGE.calc1 || IDX.stages[0] || { hash: 'start' }).hash}">Start Calculus 1 ${ARROW}</a><a class="btn ghost" href="#track-university" data-jump="track-university">Browse the courses</a></div>
-          <div class="hero-facts">${[[IDX.stages.filter(S => S.all.length).length, IDX.stages.filter(S => S.all.length).length === 1 ? 'course' : 'courses'], [ALL.length, 'lectures'], [videosOf(ALL), 'narrated videos']].filter(x => x[0]).map(x => `<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
-        <p class="hero-cap" id="heroCap" aria-hidden="true"></p></section>
-      ${resumeCard()}
-      ${tracks}
+      <section class="sky" aria-labelledby="heroH"><div class="sky-globe" id="globe"></div>
+        <div class="sky-copy"><h1 id="heroH">Everything past the <em>syllabus</em>.</h1>
+          <p class="lede">Each constellation is a course and each star is a lesson, with clear notes, worked examples and marked questions. Finish one and it lights up.</p>
+          <div class="hero-cta">${last ? `<a class="btn" href="#${last.id}">Carry on: ${esc(last.title.length > 30 ? last.stage.label + ' ' + last.code : last.title)} ${ARROW}</a><a class="btn ghost" href="#courses">All courses</a>` : `<a class="btn" href="#courses">Choose a course ${ARROW}</a><a class="btn ghost" href="#paths">Follow a path</a>`}</div>
+          <div class="sky-parts" role="group" aria-label="Turn the globe to a subject">${IDX.sections.map(x => `<button type="button" data-part="${x.id}">${esc(x.title)}</button>`).join('')}</div></div>
+        <div class="sky-plate" id="skyPlate" aria-live="polite"></div></section>
+      ${desk()}
+      <div class="leaf"><div class="leaf-in">
+        <header class="leaf-head"><h2>Six parts of the sky</h2><p>${live.length} courses, ${ALL.length} lessons, ${sum('w').toLocaleString('en-GB')} worked examples and ${sum('q').toLocaleString('en-GB')} marked questions.</p></header>
+        <div class="plates">${IDX.sections.map(x => { const Ss = inSec(x.id); return `<section class="plate" data-sec="${x.id}" aria-labelledby="pl-${x.id}"><a class="plate-top" href="#${x.id}"><span class="plate-sky">${Ss.slice(0, 3).map(S => sky(S, { ink: 1 })).join('')}</span><h3 id="pl-${x.id}">${esc(x.title)}</h3><p>${esc(x.sub)}</p></a><ul>${Ss.map(S => { const d = stageDone(S); return `<li><a href="#${S.hash}"><b>${esc(S.label)}</b><span>${d ? `${d}/${S.all.length}` : LEVEL[S.track]}</span></a></li>`; }).join('')}</ul></section>`; }).join('')}</div>
+        ${window.Study ? Study.pathsRow() : ''}
+        <section class="how" aria-labelledby="howH"><header class="leaf-head"><h2 id="howH">How you study a lesson here</h2></header>
+          <ol class="how-list">${[['Read it', 'The whole idea in a few plain sentences first, then the full notes. Diagrams you can move sit beside the idea they explain.'], ['See it worked', 'Several worked examples. Each one lets you try it before it shows you the next step.'], ['Do it', 'Questions from easy to hard, marked as you go. Type a formula and any correct form counts.'], ['Keep it', 'Flashcards, practice sets and a formula sheet for every course, and a tracker that brings back what you missed.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
+        <section class="try" id="hubTry" hidden aria-labelledby="tryH"><header><h2 id="tryH">Try one now</h2><p>Type your answer as a formula. Any correct form counts.</p></header><div class="quiz" id="tryQ"></div></section>
+        <section class="study-tools" aria-labelledby="stH"><header class="leaf-head"><h2 id="stH">Study tools</h2></header><div class="tool-grid">${[['#examples', 'map', 'Worked examples', 'Every example of a topic together, to try before you look.'], ['#practice-sets', 'sets', 'Practice sets', 'Numbered sets of ten, marked as you go.'], ['#tests', 'track', 'Course tests', 'Twenty questions against the clock, marked at the end.'], ['#sheets', 'lab', 'Formula sheets', 'All the definitions and formulas of a course on one page.'], ['#flashcards', 'cards', 'Flashcards', 'The ones you miss come back sooner.'], ['#films', 'film', 'Videos', 'Short lessons, narrated and drawn as you watch.']].map(t => `<a href="${t[0]}">${ico(ICON[t[1]])}<b>${t[2]}</b><span>${t[3]}</span></a>`).join('')}</div></section>
+      </div></div>
       ${RIEMANN}
-      <section class="how" aria-labelledby="howH"><header class="track-head"><p class="kicker">Inside every lecture</p><h2 id="howH">How a lecture works</h2></header>
-        <ol class="how-list">${[['First look', 'The whole idea in a few plain sentences, before any detail.'], ['Notes and proofs', 'Definitions, theorems and their proofs, with proofs folded away until you want them.'], ['Worked examples', 'Several, step by step, each step with its reason.'], ['Films and labs', 'Narrated films drawn live, and graphs you can drag, slide and explore.'], ['Questions, marked as you go', 'Type a formula, not just a number: your expression is checked for equivalence.'], ['Revise', 'Practice sets of ten, flashcards from the definitions and formulas, and a tracker.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
-      <section class="try panel" id="hubTry" hidden aria-labelledby="tryH"><header><p class="kicker">Try one</p><h2 id="tryH">Type the answer as a formula.</h2></header><div class="quiz" id="tryQ"></div></section>
-      <section class="tools" aria-label="Study tools">${[['#films', 'film', 'Films', 'Narrated maths films, drawn live: graphs, limits, series and curves.'], ['#practice-sets', 'sets', 'Practice sets', 'Every topic in numbered sets of ten, marked as you go.'], ['#flashcards', 'cards', 'Flashcards', 'Definitions and formulas, with the ones you miss coming back sooner.'], ['#record', 'track', 'Tracker', 'What you have studied, how it went, and quick revision.']].map(t => `<a class="tool-card panel" href="${t[0]}">${ico(ICON[t[1]])}<b>${t[2]}</b><span>${t[3]}</span></a>`).join('')}</section>
-      <footer class="foot"><a href="#about">About Fresh Beyond</a><a href="${FRESH_HOME}">Back to Fresh</a></footer></div>`;
-    if (window.Hero) cleanups.push(Hero.mount($('#heroArt'), $('#heroCap')));
+      <footer class="foot"><a href="#record">Your tracker</a><a href="#play">Interactive diagrams</a><a href="#about">About Fresh Beyond</a><a href="${FRESH_HOME}">Back to Fresh</a></footer></div>`;
+    // the globe and the plate under it, which names the constellation it is turned to
+    const plate = id => { const S = STAGE[id], i = order.indexOf(S), N = nOf(id), d = stageDone(S), nb = k => order[(i + k + order.length) % order.length]; if (!S) return;
+      $('#skyPlate').dataset.sec = S.sec; $('#skyPlate').innerHTML = `<button type="button" data-sky="${nb(-1).id}" aria-label="${esc(nb(-1).label)}">‹</button><a href="#${S.hash}"><small>${esc(secOf(S.sec).title)} · ${LEVEL[S.track]}</small><b>${esc(S.label)}</b><span>${d ? `${d} of ${S.all.length} done` : plural(S.all.length, unit(S))}${N.q ? `, ${N.q.toLocaleString('en-GB')} questions` : ''}</span><i>Open ${ARROW}</i></a><button type="button" data-sky="${nb(1).id}" aria-label="${esc(nb(1).label)}">›</button>`;
+      $$('.sky-parts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.part === S.sec))); };
+    if (window.Atlas && order.length) {
+      GLOBE = Atlas.globe($('#globe'), { courses: order.map(S => ({ id: S.id, sec: S.sec, title: S.label, list: S.all })), done, pick: plate, start: order.includes(first) ? first.id : order[0].id }); cleanups.push(() => { GLOBE.stop(); GLOBE = null; });
+      plate(order.includes(first) ? first.id : order[0].id);
+    }
     if (window.RHCard) cleanups.push(RHCard.mount($('#riemann')));
     hubTry();
   }
+  view.addEventListener('click', e => {
+    const b = e.target.closest('[data-part], [data-sky]'); if (!b || !GLOBE) return;
+    if (b.dataset.sky) { const fwd = b === b.parentElement.lastElementChild; GLOBE.to(b.dataset.sky); const n = $$('#skyPlate button')[fwd ? 1 : 0]; if (n) n.focus({ preventScroll: true }); }
+    else { const S = inSec(b.dataset.part).find(x => Atlas.has(x.id)); if (S) GLOBE.to(S.id); }
+  });
   async function hubTry() {
     const S = STAGE.calc1 || IDX.stages[0]; if (!S || !S.all.length) return;
     let G; try { G = await partData(S, S.parts[0]); } catch (e) { return; }   // one part is enough for one question
@@ -202,30 +252,37 @@
     box.innerHTML = window.Revise ? Revise.card({ src: L.id, k: 'x', i, q: REC[L.id].x[i] }) : ''; $('#hubTry').hidden = !box.innerHTML;
   }
 
-  /* ---------- a course: its map ---------- */
+  /* ---------- a course: its constellation, then its topics ---------- */
   function vStage(S) {
     document.title = `${S.label} · Fresh Beyond`;
-    const d = stageDone(S), next = S.all.find(l => !done.has(l.id) && !l.missing) || S.all[0];
-    view.innerHTML = `<div class="page course-page">${crumbs([['', S.label]])}
-      <div class="stage-head"><header class="page-head"><p class="kicker">${esc(S.level || 'Course')}</p><h1>${esc(S.label)}</h1><p>${esc(S.sub)}</p></header>
-        <div class="stage-meta panel"><span><b>${d}</b> of ${S.all.length} lectures done</span><div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div><span id="stageNums">${plural(S.topics.length, 'topic')}</span>${next ? `<a class="btn small" href="#${next.id}">${d ? 'Continue' : 'Start'}: ${esc(next.code)} ${ARROW}</a>` : ''}</div></div>
+    const d = stageDone(S), next = S.all.find(l => !done.has(l.id) && !l.missing) || S.all[0], N = nOf(S.id), X = secOf(S.sec);
+    view.innerHTML = `<div class="page course-page" data-sec="${S.sec}">
+      <header class="chead"><div class="chead-copy">${crumbs([['#courses', 'Courses'], ['#' + X.id, X.title]])}<h1>${esc(S.label)}</h1><p>${esc(S.sub)}</p>
+        <div class="chead-facts">${levelTag(S.track)}<span>${plural(S.topics.length, 'topic')}</span><span>${plural(S.all.length, unit(S))}</span>${N.w ? `<span>${N.w} worked examples</span>` : ''}${N.q ? `<span>${N.q.toLocaleString('en-GB')} questions</span>` : ''}</div>
+        <div class="hero-cta">${next ? `<a class="btn" href="#${next.id}">${d ? 'Carry on' : 'Start'}: ${esc(next.title)} ${ARROW}</a>` : ''}</div>
+        <p class="chead-done"><b>${d}</b> of ${S.all.length} stars lit</p></div>
+        <figure class="chead-sky">${sky(S, { big: 1, on: d && next ? next.id : '' })}<figcaption id="skyCap" aria-hidden="true">Each star is a ${unit(S)}</figcaption></figure></header></div>
+      <div class="leaf" data-sec="${S.sec}"><div class="leaf-in">
+      <nav class="cbar" aria-label="Study this course">${[['practice-sets/' + S.topics[0].hash, 'sets', 'Practice sets'], ['examples/' + S.topics[0].hash, 'map', 'Worked examples'], ['flashcards/' + S.hash, 'cards', 'Flashcards'], ['sheets/' + S.hash, 'lab', 'Formula sheet'], [S.mock ? 'mock/' + S.id : 'tests/' + S.hash, 'track', S.mock ? 'OFM mock' : 'Course test']].map(x => `<a href="#${x[0]}">${ico(ICON[x[1]])}${x[2]}</a>`).join('')}</nav>
       ${S.missingParts.length ? `<p class="note-soon">Some lectures of this course are still being written and will appear here when they are ready.</p>` : ''}
-      ${window.BVL && S.all.some(l => BVL.has(l.id)) ? `<a class="panel vl-banner" href="#videos"><span class="vl-play" aria-hidden="true">▶</span><span><b>Video lessons</b><small>${plural(S.all.filter(l => BVL.has(l.id)).length, 'narrated lesson')} of ten minutes or more, with worked examples, questions and exam-style questions</small></span></a>` : ''}
-      ${S.mock && S.all.length ? `<div class="mock-cta panel"><div><span class="kicker">OFM practice</span><b>Take an OFM mock</b><span>25 multiple-choice questions in 60 minutes, from one semester's lectures, marked at the end with a full review.</span></div><a class="btn small" href="#mock/${S.id}">Start a mock ${ARROW}</a></div>` : ''}
-      ${S.all.length ? `<ol class="route">${S.topics.map((T, ti) => { const dn = T.lectures.filter(l => done.has(l.id)).length, head = S.partTitles && S.partTitles[T.part] && (ti === 0 || S.topics[ti - 1].part !== T.part) ? `<li class="part-head"><p class="kicker">Part ${S.parts.findIndex(p => p.id === T.part) + 1}</p><h2>${esc(S.partTitles[T.part])}</h2></li>` : ''; return `${head}<li class="topic panel" id="${T.hash}"><div class="topic-no"><b>${esc(T.n)}</b><span>${dn}/${T.lectures.length}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${plural(T.lectures.length, 'lecture')}</small></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></li>`; }).join('')}</ol>`
+      ${window.BVL && S.all.some(l => BVL.has(l.id)) ? `<a class="panel vl-banner" href="#videos"><span class="vl-play" aria-hidden="true">▶</span><span><b>Video lessons</b><small>${plural(S.all.filter(l => BVL.has(l.id)).length, 'narrated lesson')} of ten minutes or more, with worked examples and questions</small></span></a>` : ''}
+      ${S.all.length ? `<ol class="route">${S.topics.map((T, ti) => { const dn = T.lectures.filter(l => done.has(l.id)).length, head = S.partTitles && S.partTitles[T.part] && (ti === 0 || S.topics[ti - 1].part !== T.part) ? `<li class="part-head"><h2>${esc(S.partTitles[T.part])}</h2></li>` : ''; return `${head}<li class="topic" id="${T.hash}"><div class="topic-no"><b>${esc(T.n)}</b><span>${dn}/${T.lectures.length}</span></div><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a></h2><ol class="lect-list">${T.lectures.map(lectRow).join('')}</ol></div></li>`; }).join('')}</ol>`
         : '<div class="panel empty"><h2>This course is being written</h2><p>The lectures will appear here as soon as they are ready.</p></div>'}
-    </div>`;
-    stageData(S).then(() => { if (!here(S.hash)) return; const nQ = S.all.reduce((a, l) => a + (l.q || 0), 0); const el = $('#stageNums'); if (el) el.textContent = `${plural(S.topics.length, 'topic')} · ${nQ.toLocaleString('en-GB')} questions`; $$('.lect-list', view).forEach((ol, k) => { ol.innerHTML = S.topics[k].lectures.map(lectRow).join(''); }); }).catch(() => { });
+      ${window.Study ? Study.after(S) : ''}</div></div>`;
+    const cap = $('#skyCap'), was = cap.textContent, say = e => { const a = e.target.closest && e.target.closest('[data-star]'), L = a && BY[a.dataset.star]; cap.textContent = L ? `${L.code} ${L.title}` : was; };
+    $('.chead-sky').addEventListener('pointerover', say);
   }
   function vTopic(T) {
     const S = T.stage, i = S.topics.indexOf(T), prev = S.topics[i - 1], next = S.topics[i + 1];
     document.title = `${T.n} ${T.title} · ${S.label} · Fresh Beyond`;
-    const cards = () => T.lectures.map(l => `<a class="lcard panel${l.missing ? ' is-soon' : ''}" href="#${l.id}"><div class="lcard-top"><b>${esc(l.code)}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : tagsOf(l)}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb || '')}</p>${l.secs && l.secs.length ? `<ul>${l.secs.map(x => `<li>${inline(x)}</li>`).join('')}</ul>` : ''}<div class="lcard-foot">${l.missing ? '<span>Being written</span>' : `${l.mins ? `<span>${l.mins} min</span>` : ''}${l.q ? `<span>${plural(l.q, 'question')}</span>` : ''}${l.wx ? `<span>${plural(l.wx, 'worked example')}</span>` : ''}`}</div></a>`).join('');
-    view.innerHTML = `<div class="page">${crumbs([['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}
-      <header class="page-head"><p class="kicker">${esc(S.label)} · Topic ${esc(T.n)}</p><h1>${esc(T.title)}</h1><p>${plural(T.lectures.length, 'lecture')}. Work through them in order: each one builds on the last.</p></header>
+    const cards = () => T.lectures.map(l => `<a class="lcard${l.missing ? ' is-soon' : ''}" href="#${l.id}"><div class="lcard-top"><b>${esc(l.code)}</b>${done.has(l.id) ? `<span class="tick is-done">${TICK}</span>` : tagsOf(l)}</div><h3>${esc(l.title)}</h3><p>${esc(l.blurb || '')}</p>${l.secs && l.secs.length ? `<ul>${l.secs.filter(x => !/^going deeper/i.test(x)).slice(0, 7).map(x => `<li>${inline(x)}</li>`).join('')}</ul>` : ''}<div class="lcard-foot">${l.missing ? '<span>Being written</span>' : `${l.mins ? `<span>${l.mins} min</span>` : ''}${l.wx ? `<span>${plural(l.wx, 'worked example')}</span>` : ''}${l.q ? `<span>${plural(l.q, 'question')}</span>` : ''}`}</div></a>`).join('');
+    view.innerHTML = `<div class="page course-page" data-sec="${S.sec}">
+      <header class="chead is-topic"><div class="chead-copy">${crumbs([['#' + S.sec, secOf(S.sec).title], ['#' + S.hash, S.label], ['', 'Topic ' + T.n]])}<h1>${esc(T.title)}</h1><p>${S.track === 'discover' ? `${plural(T.lectures.length, 'lesson')}. Start with any of them.` : `${plural(T.lectures.length, 'lecture')}, best in order: each one builds on the last.`}</p></div>
+        <figure class="chead-sky">${sky(S, { big: 1, lit: new Set(T.lectures.map(l => l.id)) })}</figure></header></div>
+      <div class="leaf" data-sec="${S.sec}"><div class="leaf-in">
+      <nav class="cbar" aria-label="Study this topic"><a href="#practice-sets/${T.hash}">${ico(ICON.sets)}Practice sets</a><a href="#examples/${T.hash}">${ico(ICON.map)}Worked examples</a><a href="#flashcards/${T.hash}">${ico(ICON.cards)}Flashcards</a>${window.BVL ? T.lectures.filter(l => BVL.has(l.id)).map(l => `<a href="#video/${l.id}">${ico(ICON.film)}Video lesson ${esc(l.code)}</a>`).join('') : ''}</nav>
       <div class="cards" id="tCards">${cards()}</div>
-      <div class="hm-row">${window.BVL ? T.lectures.filter(l => BVL.has(l.id)).map(l => `<a class="chip" href="#video/${l.id}">${ico(ICON.film)} Video lesson ${esc(l.code)}</a>`).join('') : ''}<a class="chip" href="#practice-sets/${T.hash}">${ico(ICON.sets)} Practice sets for this topic</a><a class="chip" href="#flashcards/${T.hash}">${ico(ICON.cards)} Flashcards</a></div>
-      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${esc(prev.n)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${esc(next.n)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of the course</small><b>Back to the course map</b></a>`}</nav></div>`;
+      <nav class="lect-nav" aria-label="Topics">${prev ? `<a href="#${prev.hash}"><small>Previous topic</small><b>${esc(prev.n)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next topic</small><b>${esc(next.n)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of the course</small><b>Back to the course</b></a>`}</nav></div></div>`;
     lectData(T.lectures).then(() => { if (here(T.hash)) $('#tCards').innerHTML = cards(); }).catch(() => { });
   }
 
@@ -353,8 +410,8 @@
     const S = L.stage, T = L.topic, k = S.all.indexOf(L), prev = S.all[k - 1], next = S.all[k + 1]; store.set('bx.last', L.id); CUR = null;
     document.title = `${L.code} ${L.title} · ${S.label} · Fresh Beyond`;
     const side = `<aside class="rail side" aria-label="Lectures in this topic"><div class="rail-box panel"><h4>${esc(S.label)} · Topic ${esc(T.n)}</h4>${T.lectures.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"${l === L ? ' aria-current="page"' : ''}><b>${esc(l.code)}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 class="mt">Go to</h4><a href="#${T.hash}" class="one">Topic ${esc(T.n)} overview</a><a href="#${S.hash}" class="one">${esc(S.label)} course map</a></div></aside>`;
-    view.innerHTML = `<div class="lecture">${side}<article class="sheet" id="sheet">${crumbs([['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
-      <header class="lect-head"><div class="lect-tags"><span class="tag">${esc(S.short || S.label)} ${esc(L.code)}</span>${L.mins ? `<span>${L.mins} min</span>` : ''}<span id="lTags"></span></div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div></header>
+    view.innerHTML = `<div class="lecture">${side}<article class="sheet" id="sheet" data-ink="${S.sec}">${crumbs([['#' + S.hash, S.label], ['#' + T.hash, `${T.n} ${T.title}`], ['', L.code]])}
+      <header class="lect-head"><div class="lect-tags"><span class="tag">${esc(S.short || S.label)} ${esc(L.code)}</span>${L.mins ? `<span>${L.mins} min</span>` : ''}<span id="lTags"></span></div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div><nav class="lsteps" id="lSteps" aria-label="Study steps"></nav></header>
       <div class="lect-strip" id="strip" hidden><button type="button" class="strip-sec" data-act="toc" aria-expanded="false" aria-controls="stripToc"><span class="strip-n" id="stripN">§1</span><span class="strip-t" id="stripT"></span></button><span class="strip-bar" aria-hidden="true"><i id="stripBar"></i></span><span class="strip-pc" id="stripPc">0%</span><button type="button" class="chip strip-q" data-jump="questions">Questions</button><div class="strip-toc" id="stripToc" hidden></div></div>
       <div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lecture"><div class="rail-box panel" id="tocBox"><h4>In this lecture</h4></div></aside></div>`;
@@ -365,30 +422,49 @@
     if (!rec) { $('#firstLook').innerHTML = `<span class="lbl">Being written</span>This lecture is still being written. It will appear here as soon as it is ready. <a href="#${S.hash}">Back to the course map</a>.`; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
     const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], films = window.Films ? Films.of(L.id) : [];
-    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Film</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Lab</span>' : ''}`;
+    $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.Cine && Cine.has(L.id) ? ' · <span class="dot-film">3D film</span>' : window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Video</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Diagram</span>' : ''}`;
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
-    const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">Formulas and watch-outs</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
+    const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">${rec.f.length ? 'Formulas and watch-outs' : 'Watch out'}</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
     $('#tocBox').innerHTML = `<h4>In this lecture</h4>${toc}<div class="toc-tools"><button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button><button type="button" class="chip" data-act="print">Print</button></div>`;
     $('#stripToc').innerHTML = toc;
+    $('#lSteps').innerHTML = [['sec', 1, 'Read', plural(L.ns, 'section')], L.wx && ['wex', 1, 'See it worked', plural(L.wx, 'example')], L.q && ['jump', 'questions', 'Do it', plural(L.q, 'question')], ['jump', 'formulas', 'Keep it', rec.f.length ? plural(rec.f.length, 'formula') : 'watch-outs']].filter(Boolean).map((x, i) => `<a href="#${L.id}" data-${x[0] === 'wex' ? 'to-wex' : x[0]}="${x[1]}"><i>${i + 1}</i><b>${x[2]}</b><span>${x[3]}</span></a>`).join('');
     const nProof = rec.b.filter(b => b[0] === 'h3' && /^(proof|going deeper)\b/i.test(b[1])).length;
+    const atEnd = window.PLAY_AT && PLAY_AT[L.id] || [];   // diagrams that belong to the whole lecture come after the notes; the notes place the others
     $('#lectBody').innerHTML = `
-      <div class="lect-actions"><button type="button" class="chip" data-jump="questions">Jump to the questions ↓</button>${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}<span id="resumeAt"></span></div>
-      ${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      <div class="lect-actions">${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}${L.wx ? `<button type="button" class="chip" data-act="wexall" aria-pressed="${wexOpen()}">Show all working</button>` : ''}<span id="resumeAt"></span></div>
+      ${window.Cine && Cine.has(L.id) ? '<div data-cine></div>' : ''}${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${rec.b.some(b => b[0] === 'guess') || !(window.BGUESS && BGUESS[L.id]) ? '' : guessHtml(BGUESS[L.id])}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
-      ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length ? `<section class="block" id="labs"><h2>Explore it</h2><p class="sub">Live, on your device. Drag, slide and type your own functions.</p>${kinds.map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
+      ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length || atEnd.length ? `<section class="block" id="labs"><h2>See it move</h2><p class="sub">Change one thing at a time and watch what happens.</p>${atEnd.concat(kinds).map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
       <section class="block" id="formulas">${rec.f.length ? `<h2>Formulas to know</h2><div class="formulas">${rec.f.map(f => `<div><span class="f-eq">${fTex(f[0], f[2])}</span><span>${inline(f[1])}</span></div>`).join('')}</div>` : ''}
       ${rec.w.length ? `<h2>Watch out</h2><ul class="watch">${rec.w.map(w => `<li>${inline(w)}</li>`).join('')}</ul>` : ''}</section>
-      ${L.q ? `<section class="block" id="questions"><h2>Check yourself <small id="qScore"></small></h2><div class="q-progress"><span id="qProg">0 of ${L.q} answered</span><div class="meter"><i id="qBar"></i></div></div><p class="sub">${plural(L.q, 'question')}, easiest first, marked here as you go. Formulas are checked for equivalence, so any correct form counts.</p><div class="quiz" id="lectQuiz">${quizHtml(rec)}</div></section>` : ''}
+      ${L.q ? `<section class="block" id="questions"><h2>Check yourself <small id="qScore"></small></h2><div class="q-progress"><span id="qProg">0 of ${L.q} answered</span><div class="meter"><i id="qBar"></i></div></div><p class="sub">${plural(L.q, 'question')}, easiest first, marked here as you go.${rec.x.length ? ' Formulas are checked for equivalence, so any correct form counts.' : ''}</p><div class="qone" role="group" aria-label="Questions"><div class="qone-dots" id="qDots" aria-hidden="true"></div><button type="button" class="chip" data-act="one"></button></div><div class="quiz" id="lectQuiz">${quizHtml(rec)}</div><div class="qone-nav"><button type="button" class="chip" data-act="qprev">Previous</button><span id="qAt"></span><button type="button" class="btn small" data-act="qnext">Next question</button></div></section>` : ''}
       <div class="done-row"><p>${isDone ? 'You have finished this lecture.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lectures">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.code)} · ${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.code)} · ${esc(next.title)}</b></a>` : `<a href="#${S.hash}"><small>End of ${esc(S.label)}</small><b>Back to the course map</b></a>`}</nav>`;
     $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, films[+el.dataset.film])));
+    $$('[data-cine]', view).forEach(el => cleanups.push(Cine.mount(el, L.id)));
     $$('[data-vl]', view).forEach(el => cleanups.push(BVL.embed(el, L.id)));
     $$('.lab-host', view).forEach(el => cleanups.push(Labs.mount(el, el.dataset.lab, { arg: el.dataset.arg, L })));
     if (window.LA) $$('.la-fig', view).forEach(el => cleanups.push(LA.figure(el)));
+    if (L.q) one(store.get('bx.one', 1) ? 0 : -1);
     reading(L);
   }
+  // the questions one at a time (the usual way) or all on one page (bx.one)
+  let QI = 0; const firstOpen = () => Math.max(0, $$('#lectQuiz .q').findIndex(q => !q.dataset.res));
+  function one(i, move) {
+    const box = $('#questions'), Q = $$('#lectQuiz .q'); if (!box || !Q.length) return; const on = i >= 0; QI = Math.max(0, Math.min(Q.length - 1, i));
+    box.classList.toggle('is-one', on); $('[data-act="one"]', box).textContent = on ? 'Show all the questions' : 'One at a time'; Q.forEach((q, k) => q.classList.toggle('is-now', k === QI));
+    $('#qAt').textContent = `${QI + 1} of ${Q.length}`; $('[data-act="qprev"]').disabled = !QI; $('[data-act="qnext"]').disabled = QI === Q.length - 1; dots();
+    if (on && move) { const r = $('#qDots').getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) box.scrollIntoView({ block: 'start' }); }
+  }
+  const dots = () => { const d = $('#qDots'); if (d) d.innerHTML = $$('#lectQuiz .q').map((q, k) => `<i class="${q.dataset.res === '1' ? 'ok' : q.dataset.res === '0' ? 'no' : ''}${k === QI ? ' on' : ''}" data-q="${k}"></i>`).join(''); };
+  view.addEventListener('click', e => { const d = e.target.closest('#qDots [data-q]'); if (d) { const i = +d.dataset.q; if ($('#questions').classList.contains('is-one')) one(i, 1); else jumpTo($$('#lectQuiz .q')[i]); } });
   // long reading: the strip under the bar (section, progress, contents), the contents rail, and where you stopped
+  // phones: a long formula in a line of text scrolls by itself
+  const wideTex = () => { if (innerWidth < 760) $$('#sheet .katex', view).filter(k => k.getBoundingClientRect().right > innerWidth - 24 && !k.closest('.katex-display, .tb-wrap')).forEach(k => k.classList.add('is-wide')); };
+  view.addEventListener('toggle', wideTex, true);
   function reading(L) {
+    if (document.fonts) document.fonts.ready.then(wideTex); wideTex();
     const strip = $('#strip'), sheet = $('#sheet'), heads = $$('.notes h2', view), links = $$('#tocBox [data-sec]'), key = 'bx.read.' + L.id, was = store.get(key, null);
     strip.hidden = false; let raf = 0, best = was ? was.p : 0, curSec = -1;
     if (was && was.p > 0.08 && was.p < 0.97 && was.s > 1) $('#resumeAt').innerHTML = `<button type="button" class="chip is-gold" data-sec="${was.s}">Resume at §${was.s}</button>`;
@@ -411,6 +487,7 @@
   view.addEventListener('click', e => {
     const sec = e.target.closest('[data-sec]');
     if (sec) { e.preventDefault(); jumpTo($('#sec-' + sec.dataset.sec)); closeToc(); return; }
+    const tw = e.target.closest('[data-to-wex]'); if (tw) { e.preventDefault(); jumpTo($('.notes .wex')); return; }
     const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); jumpTo(document.getElementById(jump.dataset.jump)); closeToc(); return; }
     const qEl = e.target.closest('.q');
     if (qEl && !qEl.dataset.src && CUR) { const rec = CUR.rec, k = qEl.dataset.k, i = +qEl.dataset.i; if (mark(e, qEl, { k, i, q: rec[k][i] }, `practice:${CUR.L.id}:${k}:${i}`)) { tally(); return; } }
@@ -418,6 +495,9 @@
     const a = act.dataset.act;
     if (a === 'toc') { const t = $('#stripToc'), on = t.hidden; t.hidden = !on; act.setAttribute('aria-expanded', String(on)); }
     if (a === 'print') { $$('.notes details').forEach(d => { d.open = true; }); window.print(); }
+    if (a === 'wexall') { const on = act.getAttribute('aria-pressed') !== 'true'; store.set('bx.wex', on ? 1 : 0); act.setAttribute('aria-pressed', String(on)); $$('.wex[data-n]').forEach(x => { x.classList.toggle('is-all', on); }); return; }
+    if (a === 'one') { const box = $('#questions'), on = !box.classList.contains('is-one'); store.set('bx.one', on ? 1 : 0); one(on ? firstOpen() : -1); return; }
+    if (a === 'qprev' || a === 'qnext') { one(QI + (a === 'qnext' ? 1 : -1), 1); return; }
     if (a === 'folds') { const on = act.getAttribute('aria-pressed') !== 'true'; $$('.notes details.fold').forEach(d => { d.open = on; }); $$('[data-act="folds"]').forEach(b => { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Fold all proofs' : 'Open all proofs'; }); }
     if (a === 'done' && CUR) {
       const id = CUR.L.id; if (done.has(id)) done.delete(id); else done.add(id); store.set('bx.done', [...done]); const on = done.has(id);
@@ -428,26 +508,31 @@
   });
   function closeToc() { const t = $('#stripToc'); if (t && !t.hidden) { t.hidden = true; const b = $('.strip-sec'); if (b) b.setAttribute('aria-expanded', 'false'); } }
   document.addEventListener('click', e => { if (!e.target.closest('.lect-strip')) closeToc(); });
-  function tally() { const qs = $$('#lectQuiz .q'), d = qs.filter(q => q.dataset.res === '1' || q.dataset.res === '0'), r = qs.filter(q => q.dataset.res === '1'); const el = $('#qScore'); if (el) el.textContent = d.length ? `${r.length} of ${d.length} right` : ''; const n = qs.filter(q => q.dataset.res).length, p = $('#qProg'), b = $('#qBar'); if (p) p.textContent = `${n} of ${qs.length} answered`; if (b) b.style.setProperty('--v', (qs.length ? n / qs.length * 100 : 0) + '%'); }
+  function tally() { dots(); const qs = $$('#lectQuiz .q'), d = qs.filter(q => q.dataset.res === '1' || q.dataset.res === '0'), r = qs.filter(q => q.dataset.res === '1'); const el = $('#qScore'); if (el) el.textContent = d.length ? `${r.length} of ${d.length} right` : ''; const n = qs.filter(q => q.dataset.res).length, p = $('#qProg'), b = $('#qBar'); if (p) p.textContent = `${n} of ${qs.length} answered`; if (b) b.style.setProperty('--v', (qs.length ? n / qs.length * 100 : 0) + '%'); }
   window.addEventListener('beforeprint', () => $$('.notes details').forEach(d => { d.open = true; }));
 
   /* ---------- the films page ---------- */
   function vFilms(h) {
-    document.title = 'Films · Fresh Beyond';
+    document.title = 'Videos · Fresh Beyond';
     const all = Films.all().filter(f => BY[f.lecture]), pick = h.split('/')[1], cur = all.find(f => f.lecture === pick) || null;
-    const by = IDX.stages.map(S => [S, all.filter(f => BY[f.lecture].stage === S)]).filter(x => x[1].length);
-    view.innerHTML = `<div class="page films-page">${crumbs([['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${all.length ? `${plural(all.length, 'narrated film')}, drawn live as you watch: graphs, limits, areas, series and curves. Each one also sits at the top of its lecture.` : 'The films are being made. They will appear here as soon as they are ready.'}</p></header>
+    const of = S => all.filter(f => BY[f.lecture].stage === S), Ss = IDX.stages.filter(S => of(S).length), S = cur ? BY[cur.lecture].stage : Ss.find(x => x.hash === pick) || Ss.find(x => x === (BY[store.get('bx.last', '')] || {}).stage) || Ss.find(x => x.hash === 'calc1') || Ss[0], Ts = S ? S.topics.map(T => [T, of(S).filter(f => BY[f.lecture].topic === T)]).filter(x => x[1].length) : [];
+    const threeD = window.Cine ? Object.keys(Cine.list).map(k => BY[k]).filter(Boolean) : [];
+    const best = ['st-2-4', 'fo-1-2', 'gm-1-1', 'pa-1-3', 'br-2-2', 'al-1-2', 'ne-1-1', 'ht-1-1', 'st-1-1'].map(k => threeD.find(L => L.id === k)).filter(Boolean), picks = best.length ? best : threeD.slice(0, 9), rest = threeD.filter(L => !picks.includes(L));
+    const card = L => `<a class="cine-card" href="#${L.id}"><img src="img/cine-${L.id}.jpg?v=1" alt="" width="960" height="540" loading="lazy"><span><small>${esc(L.stage.label)}</small><b>${esc(Cine.list[L.id])}</b></span></a>`;
+    view.innerHTML = `<div class="page films-page">${crumbs([['', 'Videos']])}<header class="page-head"><h1>Videos</h1><p>${all.length ? `${plural(all.length, 'short lesson')}, narrated and drawn as you watch. Each one also sits inside its lecture.` : 'The films are being made. They will appear here as soon as they are ready.'}</p></header>
+      ${threeD.length && !cur ? `<section class="cine-row" aria-label="3D films"><h2>3D films</h2><p>One long shot through a world drawn as you watch. Drag to look round.</p><div>${picks.map(card).join('')}</div>${rest.length ? `<details class="cine-all"><summary>All ${threeD.length} 3D films, course by course</summary>${IDX.stages.map(St => [St, threeD.filter(L => L.stage === St)]).filter(x => x[1].length).map(([St, Ls]) => `<h3>${esc(St.label)}</h3><div>${Ls.map(card).join('')}</div>`).join('')}</details>` : ''}</section>` : ''}
       <div id="filmStage">${cur ? '<div class="film-host"></div>' : ''}</div>
-      ${by.map(([S, fs]) => `<section class="film-sec"><h2>${esc(S.label)}</h2><div class="film-list">${fs.map(f => { const L = BY[f.lecture]; return `<a class="film-card panel${cur === f ? ' is-on' : ''}" href="#films/${L.id}">${ico(ICON.film)}<span><small>${esc(L.code)} · ${esc(L.topic.title)}</small><b>${esc(f.title)}</b><i>${plural(f.scenes.length, 'scene')}</i></span></a>`; }).join('')}</div></section>`).join('')}</div>`;
+</div>${S ? `<div class="leaf" data-sec="${S.sec}"><div class="leaf-in leaf-side">${window.Study ? Study.chooser('films', S, x => Ss.includes(x)) : ''}<div class="leaf-main"><h2>${esc(S.label)}</h2>${window.BVL && S.all.some(l => BVL.has(l.id)) ? `<p><a class="chip" href="#videos">Long lessons for this course, over ten minutes each ${ARROW}</a></p>` : ''}${Ts.map(([T, fs]) => `<section class="film-sec"><h3>${esc(T.n)} ${esc(T.title)}</h3><div class="film-list">${fs.map(f => { const L = BY[f.lecture]; return `<a class="film-card${cur === f ? ' is-on' : ''}${done.has(L.id) ? ' is-done' : ''}" href="#films/${L.id}">${ico(ICON.film)}<span><small>${esc(L.code)}</small><b>${esc(f.title)}</b></span></a>`; }).join('')}</div></section>`).join('')}</div></div></div>` : ''}`;
     if (cur) { const host = $('#filmStage .film-host'); cleanups.push(Films.mount(host, cur)); const L = BY[cur.lecture]; host.insertAdjacentHTML('afterend', `<p class="film-from">From the lecture <a href="#${L.id}">${esc(L.stage.label)} ${esc(L.code)} · ${esc(L.title)}</a></p>`); }
   }
   function vAbout() {
     document.title = 'About · Fresh Beyond';
-    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>Fresh Beyond is the part of Fresh for students who want more than the school syllabus: university mathematics, proofs and problem solving for mathematics olympiads, and olympiad physics.</p></header>
-      <div class="prose panel"><h2>What is here</h2><ul>${IDX.stages.map(S => `<li><a href="#${S.hash}"><strong>${esc(S.label)}</strong></a>: ${esc(S.sub)} ${plural(S.topics.length, 'topic')}, ${plural(S.all.length, 'lecture')}.</li>`).join('')}</ul>
-        <h2>How a lecture is built</h2><ul><li><strong>First look</strong>: the idea in plain words.</li><li><strong>Notes</strong>: definitions, theorems, proofs (folded until you open them), worked examples and a "going deeper" section.</li><li><strong>Films</strong> and <strong>labs</strong>: narrated films drawn live, and interactive graphs.</li><li><strong>Questions</strong>: multiple choice, numbers, formulas and written proofs, marked on your device.</li></ul>
-        <h2>How formulas are marked</h2><p>When a question asks for a formula, your expression is read by a small maths parser (no code is ever run) and compared with the model answer at many random points. Equivalent forms all count. For an antiderivative, marked (+C), your answer may differ from the model by a constant on each interval.</p>
-        <h2>Honest notes</h2><ul><li>The lectures, questions and films are original, written for Fresh.</li><li>Your progress is saved in this browser only. There are no accounts and nothing is sent anywhere.</li><li>Built on the engine of Quilio, Fresh's chemistry site.</li></ul></div></div>`;
+    view.innerHTML = `<div class="page">${crumbs([['', 'About']])}<header class="page-head"><h1>About Fresh Beyond</h1><p>The part of Fresh for students who want more than the syllabus: ${IDX.stages.length} courses to study properly, from a first look to university and olympiad work.</p></header></div>
+      <div class="leaf"><div class="leaf-in about">
+        <section><h2>Where to start</h2><p>Courses marked <strong>Start here</strong> need no maths. <strong>University</strong> courses begin where school stops and prove what they use. <strong>Olympiad</strong> courses are for competition problems. If you know where you want to end up, <a href="#paths">follow a path</a>.</p></section>
+        <section><h2>How a lesson is built</h2><ol><li><strong>Read.</strong> The idea in a few plain sentences, then the notes: definitions, theorems, and proofs that stay folded until you open them.</li><li><strong>See it worked.</strong> Try each example first, then open the working one step at a time.</li><li><strong>Do it.</strong> Questions from easy to hard: multiple choice, numbers, formulas and written answers, marked on your device.</li><li><strong>Keep it.</strong> The formulas of the lesson become flashcards and go on the formula sheet of the course.</li></ol></section>
+        <section><h2>How formulas are marked</h2><p>Your expression is compared with the model answer at many random points, so any equivalent form counts. An antiderivative marked (+C) may differ from the model by a constant.</p></section>
+        <section><h2>Good to know</h2><p>The lessons, questions and videos are original, written for Fresh. Your progress is saved in this browser only. There are no accounts and nothing is sent anywhere. Built on the engine of Quilio, Fresh’s chemistry site.</p></section></div></div>`;
   }
 
   /* ---------- router ---------- */
@@ -456,23 +541,26 @@
     cleanups.forEach(f => { try { f && f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.BVL) BVL.stop();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     window.dispatchEvent(new Event('gc-view'));
-    let st = null, tool = '';
+    let tool = '';
     if (!h || h === 'start' || h === 'enter' || h === 'home') vHub();
     else if (h === 'about') vAbout();
     else if (h === 'films' || h.startsWith('films/')) { vFilms(h); tool = 'films'; }
-    else if ((h === 'videos' || h.startsWith('video/')) && window.BVL) { BVL.page(view, h); tool = 'videos'; }
+    else if ((h === 'videos' || h.startsWith('video/')) && window.BVL) { BVL.page(view, h); tool = 'films'; }
     else if (h.startsWith('practice-sets') && window.PracticeSets) { PracticeSets.page(view, h); tool = 'practice-sets'; }
     else if ((h === 'mock' || h.startsWith('mock/')) && window.PracticeSets) { PracticeSets.mock(view, h); tool = 'practice-sets'; }
     else if (h.startsWith('flashcards') && window.Revise) { Revise.cards(view, h); tool = 'flashcards'; }
+    else if ((h === 'play' || h.startsWith('play/')) && window.Play) { cleanups.push(Play.page(view, h)); }
     else if (h === 'record' && window.Revise) { Revise.page(view); tool = 'record'; }
-    else if (STAGE[h]) { vStage(STAGE[h]); st = h; }
-    else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; }
-    else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; }
+    else if (h === 'courses') { vCourses(); tool = 'courses'; }
+    else if (secOf(h)) { vCourses(secOf(h)); tool = 'courses'; }
+    else if (LEVEL[h] || h === 'level-olympiad') { vCourses(null, h === 'level-olympiad' ? 'olympiad' : h); tool = 'courses'; }
+    else if (window.Study && Study.is(h)) { cleanups.push(Study.page(view, h)); tool = Study.tool(h); }
+    else if (STAGE[h]) { vStage(STAGE[h]); tool = 'courses'; }
+    else if (TOPIC[h]) { vTopic(TOPIC[h]); tool = 'courses'; }
+    else if (BY[h]) { vLecture(BY[h]); tool = 'courses'; }
     else if (/^track-/.test(h) || h === 'questions' || h === 'formulas') return;   // in-page anchors
     else vHub();
-    $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + st; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === tool));
-    { const tb = $('#tabs'), on = tb && $('a.is-on', tb); if (on && tb.scrollWidth > tb.clientWidth + 1) tb.scrollLeft += on.getBoundingClientRect().left - tb.getBoundingClientRect().left - (tb.clientWidth - on.offsetWidth) / 2; }   // phones: the current course stays in view in the scrolling course tabs
+    $$('#tabs a').forEach(a => { const on = a.dataset.tool === tool; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.body.dataset.view = BY[h] ? 'lecture' : (!h || h === 'start') ? 'hub' : 'page';
     window.scrollTo(0, 0); try { view.focus({ preventScroll: true }); } catch (e) { }
   }
@@ -505,11 +593,12 @@
     let C;
     try { const r = await fetch('data/courses.json?v=' + VER); if (!r.ok) throw new Error(r.status); C = await r.json(); }
     catch (e) { const b = $('#boot'); b.classList.add('is-error'); $('#bootMsg').textContent = 'Fresh Beyond could not load. Check your connection and try again.'; return; }
-    IDX = { tracks: C.tracks, courses: C.courses, stages: [] };
+    COUNT = await fetch('data/counts.json?v=' + VER).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    IDX = { tracks: C.tracks, sections: C.sections, courses: C.courses, stages: [] };
     const live = C.courses.filter(c => !c.soon);
     const trees = await Promise.all(live.map(c => Promise.all(c.parts.map(p => fetch(`data/tree-${p}.json?v=${VER}`).then(r => r.ok ? r.json() : null).catch(() => null)))));
     live.forEach((c, ci) => {
-      const S = { id: c.id, hash: c.id, label: c.title, short: c.short || c.title, sub: c.sub, level: c.level, track: c.track, partTitles: c.partTitles || null, mock: !!c.mock, parts: [], topics: [], all: [], missingParts: [] };
+      const S = { id: c.id, hash: c.id, label: c.title, short: c.short || c.title, sub: c.sub, level: c.level, track: c.track, sec: c.section, course: c, partTitles: c.partTitles || null, mock: !!c.mock, parts: [], topics: [], all: [], missingParts: [] };
       trees[ci].forEach((t, pi) => {
         if (!t || !Array.isArray(t.topics)) { S.missingParts.push(c.parts[pi]); return; }
         const P = { id: t.part || c.parts[pi], files: t.files || [], course: S }; S.parts.push(P);
@@ -522,9 +611,9 @@
       S.topics.forEach(T => T.lectures.forEach(L => S.all.push(L)));
       IDX.stages.push(S); STAGE[S.hash] = S;
     });
-    $('#tabs').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}">${esc(S.short).replace(' Physics', '<i> Physics</i>')}</a>`).join('');
+    // a course with no films says so in courses.json (films: false), so that no missing file is asked for
     // the films (about half a megabyte of scene data) load alongside, so the first page never waits for them
-    filmsP = window.Films ? Films.load(IDX.stages.flatMap(S => S.parts.map(p => p.id))).catch(() => { }) : Promise.resolve();
+    filmsP = window.Films ? Films.load(IDX.stages.filter(S => S.course.films !== false).flatMap(S => S.parts.map(p => p.id))).catch(() => { }) : Promise.resolve();
     filmsP.then(() => { if (document.body.dataset.view === 'hub' || here('films') || location.hash.startsWith('#films/')) { const y = scrollY; route(); scrollTo(0, y); } });
     window.addEventListener('hashchange', route); route();
     $('#boot').hidden = true; window.dispatchEvent(new Event('fresh-science-ready'));

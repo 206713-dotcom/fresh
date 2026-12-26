@@ -1,0 +1,197 @@
+== c1-7-1
+S: Ask a calculator for the square root of two and it answers 1.4142135623730951. Ask where that number lives and there is trouble: among the fractions there is no smallest one whose square is at least 2. The Babylonian recipe, average and divide, reaches twelve correct digits in four steps, and yet every number it produces is still a fraction. So the fractions have a hole exactly where the answer should be. Calculus needs somewhere for a limit to land, and one short axiom provides it. Almost every theorem in this course leans on that one line.
+<<<
+## A hole you can watch forming
+Start with $x_1=1$ and use $x_{n+1}=\tfrac12\left(x_n+\tfrac{2}{x_n}\right)$. The numbers are $1$, $\tfrac32$, $\tfrac{17}{12}$, $\tfrac{577}{408}$, $\tfrac{665857}{470832}$. Each one is a ratio of whole numbers, and each one squares to a little above 2: the fourth has square $2.00$, missing 2 by $6.01\times10^{-6}$.
+The sequence is decreasing and every term is bigger than $1.41$. It is heading somewhere. If we work only with fractions, there is nothing at the end of the road for it to reach.
+!def Upper bound | A number $M$ with $x\le M$ for every $x$ in a set $S$. If one exists, $S$ is bounded above.
+!def Supremum | The least upper bound of $S$, written $\sup S$: an upper bound that is smaller than every other upper bound. The infimum $\inf S$ is the greatest lower bound.
+!key A supremum need not belong to the set. For $S=\{1-\tfrac1n:n\ge1\}$ we have $\sup S=1$, and $1$ is not in $S$.
+!thm The completeness axiom | Every non-empty set of real numbers that is bounded above has a supremum, and that supremum is a real number.
+This is not a theorem about the rationals. It is false there, as worked example 2 shows, and that single failure is the whole difference between $\mathbb{Q}$ and $\mathbb{R}$.
+### Worked example 1: finding suprema and infima
+Give $\sup$ and $\inf$ of $A=\{1-\tfrac1n\}$ and $B=\{\tfrac{(-1)^n}{n}\}$, for $n\ge1$, and say which are attained.
+Step 1. $A$ runs $0,\tfrac12,\tfrac23,\dots$, increasing towards 1. Every term is below 1, so 1 is an upper bound; any $M<1$ fails, because $1-\tfrac1n>M$ once $n>\tfrac{1}{1-M}$. So $\sup A=1$, not attained; $\inf A=0$, attained at $n=1$.
+Step 2. $B$ runs $-1,\tfrac12,-\tfrac13,\tfrac14,\dots$. The largest term is $\tfrac12=0.5$, so $\sup B=0.5$ and it is attained. The smallest is $-1$, so $\inf B=-1$, attained.
+Step 3. The lesson: a supremum is attained exactly when it is a maximum. Writing $\max$ when you only know $\sup$ is the commonest mistake in a first analysis course.
+### Worked example 2: the rationals fail
+Let $A=\{q\in\mathbb{Q}:q>0,\ q^2<2\}$. Show $A$ has no least rational upper bound.
+Step 1. Suppose $p>0$ is rational with $p^2>2$. Put $p'=p-\dfrac{p^2-2}{p+2}=\dfrac{2p+2}{p+2}$, again rational. Then $p'^2-2=\dfrac{2(p^2-2)}{(p+2)^2}>0$, so $p'$ is still an upper bound, and $p'<p$ because $p^2>2$.
+Step 2. Try $p=1.5$: $p'=\dfrac{5}{3.5}=1.43$, whose square is $2.04$, still above 2 and nearer to it.
+Step 3. So no rational upper bound is least: each one has a smaller one. Over $\mathbb{R}$ the supremum exists, and squaring it gives exactly 2. Completeness is what manufactures $\sqrt2$.
+## What completeness buys
+!thm Monotone convergence | An increasing sequence that is bounded above converges, and its limit is the supremum of its terms. The decreasing case is the mirror image.
+!note Watch where completeness enters the proof below. It is used once, at the word "exists", and everything after that is bookkeeping.
+### Proof: increasing and bounded means convergent
+Let $(x_n)$ be increasing with $x_n\le M$ for all $n$. The set $S=\{x_n\}$ is non-empty and bounded above, so by completeness $L=\sup S$ exists.
+Let $\varepsilon>0$. Since $L-\varepsilon$ is smaller than $L$, it is not an upper bound of $S$, so some term $x_N>L-\varepsilon$.
+For $n\ge N$ the sequence is increasing, so $L-\varepsilon<x_N\le x_n\le L<L+\varepsilon$, giving $|x_n-L|<\varepsilon$.
+That is the definition of $x_n\to L$. $\blacksquare$
+### Worked example 3: a sequence that builds its own limit
+Let $x_1=1$ and $x_{n+1}=\sqrt{2+x_n}$. Show it converges and find the limit.
+Step 1. Bounded: if $x_n<2$ then $x_{n+1}=\sqrt{2+x_n}<\sqrt4=2$, and $x_1=1<2$, so every term is below 2 by induction.
+Step 2. Increasing: $x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0$ for $0<x_n<2$. The terms are $1$, $1.73$, $1.93$, $1.98$, $2.00$.
+Step 3. By monotone convergence the limit $L$ exists, and letting $n\to\infty$ in $x_{n+1}^2=2+x_n$ gives $L^2=2+L$, so $L=2$ or $L=-1$. The terms are positive, so $L=2$.
+!warn You may only pass to the limit in the recursion after you know the limit exists. Doing the algebra first "proves" that $x_{n+1}=2x_n$ starting at 1 converges to 0.
+!fig {"t":"chart","x":[0,8],"y":[0,2.6],"lx":"term number","ly":"value","h":240,"xt":[[2,"2"],[4,"4"],[6,"6"]],"yt":[[1,"1"],[2,"2"]],"c":[{"p":[[0,2],[8,2]],"col":"dim","dash":1,"lab":"the bound 2","at":2.2,"dx":30,"dy":-12},{"p":[[1,1],[2,1.732],[3,1.932],[4,1.983],[5,1.996],[6,1.999],[7,2.0]],"col":"red","lab":"the sequence","at":4.4,"dx":24,"dy":30}]} | Each term is larger than the last and none reaches 2. Completeness says the climb has an end point, and the recursion then tells us it is 2.
+### Worked example 4: how close, and how soon
+How many bisections of $[1,2]$ pin down $\sqrt2$ to within $10^{-6}$, and how many steps does the Babylonian recipe need?
+Step 1. After $n$ halvings the interval has length $2^{-n}$. We need $2^{-n}<10^{-6}$, that is $n>\log_2 10^{6}=19.9$, so $n=20$ and the width is $9.54\times10^{-7}$.
+Step 2. The Babylonian errors in the value are $0.0858$, then $0.00245$, then $2.12\times10^{-6}$, then about $1.6$ times ten to the minus twelve. The number of correct digits doubles at every step.
+Step 3. Both methods are increasing or decreasing and bounded, so both converge by the same theorem. Speed is a separate question from existence, and students often confuse them.
+### Worked example 5: the approximation property
+Show that for any $\varepsilon>0$ there is an element of $S$ above $\sup S-\varepsilon$, and use it on $S=\{3-\tfrac1{n^2}\}$ with $\varepsilon=0.001$.
+Step 1. If no element of $S$ exceeded $\sup S-\varepsilon$, then $\sup S-\varepsilon$ would be an upper bound smaller than the least one. Contradiction.
+Step 2. Here $\sup S=3$. We need $\tfrac1{n^2}<0.001$, so $n>\sqrt{1000}=31.6$, and $n=32$ gives the element $3-\tfrac1{1024}=3.00$.
+Step 3. This little fact is the workhorse of the subject. Every time a proof says "choose a point of $S$ near the supremum", this is why it may.
+### Worked example 6: suprema add
+Let $A$ and $B$ be non-empty and bounded above, and $A+B=\{a+b\}$. Show $\sup(A+B)=\sup A+\sup B$.
+Step 1. For any $a,b$ we have $a+b\le\sup A+\sup B$, so the right side is an upper bound and $\sup(A+B)\le\sup A+\sup B$.
+Step 2. Given $\varepsilon>0$, pick $a>\sup A-\tfrac\varepsilon2$ and $b>\sup B-\tfrac\varepsilon2$ by worked example 5. Then $a+b>\sup A+\sup B-\varepsilon$.
+Step 3. So $\sup(A+B)$ exceeds $\sup A+\sup B-\varepsilon$ for every $\varepsilon$, hence is at least $\sup A+\sup B$. The two inequalities give equality. Note that products do not behave so well once negatives are allowed.
+### Worked example 7 (harder): a famous limit exists before it has a name
+Show that $a_n=\left(1+\tfrac1n\right)^n$ is increasing and bounded above by 3, so it converges.
+Step 1. Expand by the binomial theorem: $a_n=\sum_{k=0}^{n}\binom nk\frac1{n^k}=\sum_{k=0}^{n}\frac1{k!}\prod_{j=1}^{k-1}\left(1-\frac jn\right)$. Raising $n$ adds a term and raises every bracket, so $a_n$ increases.
+Step 2. Each bracket is below 1, so $a_n\le\sum_{k=0}^{n}\frac1{k!}\le1+1+\tfrac12+\tfrac14+\cdots<3$, using $k!\ge2^{k-1}$.
+Step 3. Monotone convergence gives a limit without telling us what it is. Numerically $a_{10}=2.59$ and $a_{1000}=2.72$, creeping towards 2.71828. The constant is defined by this limit, which is why the proof had to come first.
+### Going deeper: the year the real numbers were built
+For two hundred years calculus ran on numbers nobody had defined. Richard Dedekind felt it in 1858, in his first term of teaching calculus at the Polytechnic in Zurich, when he had to prove that an increasing bounded quantity approaches a limit and found that he could only appeal to a picture of a line. He wrote down his answer that November and then sat on it for fourteen years. The answer was the cut: split the rationals into a lower and an upper class, and declare the splitting point to be a number. The gap at the square root of two is filled by definition, because the cut itself is the new object.
+In 1872 he finally published it as "Stetigkeit und irrationale Zahlen". In the same year Georg Cantor, working on trigonometric series, built the reals a different way, out of Cauchy sequences of rationals, and Eduard Heine published the paper that carries the modern notion of uniform continuity. Karl Weierstrass had been teaching the epsilon and delta language in Berlin for years without printing it, so much of it reached the world through his students' notes. Earlier still, Bernard Bolzano had proved the intermediate value theorem in a pamphlet of 1817, using what is essentially the least upper bound property, and was ignored for decades.
+Three constructions, one result: any two complete ordered fields are the same up to relabelling. There is only one real line, and 1872 is when we got it.
+!exam Say which axiom or theorem you are using at each step. A proof that quietly assumes a limit exists earns no marks, however correct the algebra after it.
+>>>
+F: \sup(A+B)=\sup A+\sup B :: suprema add for non-empty bounded sets
+F: x_n\uparrow,\ x_n\le M\implies x_n\to\sup\{x_n\} :: monotone convergence
+F: \forall\varepsilon>0\ \exists a\in S:\ a>\sup S-\varepsilon :: the approximation property
+F: x_{n+1}=\tfrac12\left(x_n+\tfrac{a}{x_n}\right)\to\sqrt a :: the Babylonian iteration
+W: Writing $\max S$ when only $\sup S$ is known. The set may never reach it.
+W: Taking limits in a recursion before proving the limit exists.
+W: Thinking completeness is about the rationals being dense. They are dense and still full of holes.
+N: [2] $S=\{2-3/n:n\ge1\}$. Give $\sup S$. = 2 ~ 0.008
+N: [2] $S=\{2-3/n:n\ge1\}$. Give $\inf S$. = -1 ~ 0.004
+N: [2] How many halvings of an interval of length 5 are needed to get below $10^{-3}$? = 13 ~ 0.052
+N: [2] After 13 halvings, what is the length of an interval that began at 5? Give your answer to 3 significant figures. = 0.000610352 ~ 6e-07
+N: [2] One Babylonian step from $x=1.5$ towards $\sqrt2$: give $x$ to 6 decimal places. Give your answer to 3 significant figures. = 1.41667 ~ 0.006
+N: [2] For $S=\{4-1/n^2\}$ and $\varepsilon=0.004$, give the smallest $n$ with $4-1/n^2>\sup S-\varepsilon$. = 16 ~ 0.064
+N: [2] $x_1=1$, $x_{n+1}=\sqrt{6+x_n}$. Give the limit. = 3 ~ 0.012
+N: [2] $\left(1+1/50\right)^{50}$, to 3 significant figures. Give your answer to 3 significant figures. = 2.69159 ~ 0.006
+N: [2] $\sup A=7.2$ and $\sup B=-1.5$. Give $\sup(A+B)$. = 5.7 ~ 0.023
+C: [1] The supremum of a set is | any upper bound | *the least upper bound | the largest element | the mean of the bounds | Least, and it need not be in the set.
+C: [2] Completeness fails for the rationals because | they can be listed in a single infinite sequence | *no least rational upper bound need exist | they are dense | they have no order | The square root of two.
+C: [2] An increasing sequence bounded above | may oscillate for ever | *converges | diverges to infinity | has no supremum | Monotone convergence.
+C: [2] If $\sup S=L$ then for each $\varepsilon>0$ the interval $(L-\varepsilon,L]$ | may be empty of points of $S$ | *contains a point of $S$ | contains all of $S$ | contains only $L$ | Otherwise a smaller upper bound would exist.
+C: [2] A set with no upper bound at all | has supremum zero | *has no supremum | has supremum its largest element | is empty | The axiom needs boundedness.
+C: [2] Bisection halves the uncertainty each step, so what it gains is | one digit each step | *about 0.3 of a digit | three digits each step | ten digits each step | Log of two to base ten.
+C: [2] Two complete ordered fields are | different from each other in essential ways | *the same up to relabelling | never isomorphic | both countable | There is one real line.
+X: [2] If $\sup S=s$, give $\sup\{3x+1:x\in S\}$. (in s) = 3*s+1
+X: [2] An interval of width $w$ after $n$ bisections has width? (in n,w) = w/2^n
+Q: [4] State the completeness axiom and explain why the rationals do not satisfy it.
++ statement: every non-empty set bounded above has a least upper bound :: non-empty|bounded above|least upper bound|supremum
++ the set of rationals with square below two is bounded above :: square|two|bounded
++ any rational upper bound can be replaced by a smaller one :: smaller|no least|replace
++ in the reals the supremum exists and squares to two :: exists|square root|real
+A: The completeness axiom says that every non-empty set of real numbers which is bounded above has a least upper bound, called its supremum. The rationals fail this. Take the set of positive rationals whose square is below two. It is non-empty and bounded above by 2. Given any rational upper bound, a short calculation produces a smaller rational upper bound, so there is no least one. In the real numbers the supremum exists, and squaring it gives exactly two, which is the number the rationals were missing.
+Q: [3] Why must a proof show that a limit exists before computing it from a recursion?
++ the algebra assumes convergence :: assume|algebra|suppose
++ a divergent sequence satisfies the same equation and gives a false answer :: wrong|does not converge|counterexample
++ monotone and bounded is the usual way to supply existence :: monotone|bounded|increasing|decreasing
+A: Putting the limit into both sides of a recursion only works if the sequence has a limit in the first place, because the step silently assumes convergence. If it does not converge, the same algebra still produces a number, and that number is wrong. For example doubling from one satisfies the limit equation with answer zero, yet the terms run off to infinity. The usual honest route is to prove the sequence is increasing and bounded above, or decreasing and bounded below, so that monotone convergence supplies the limit, and only then to compute it.
+
+
+== c1-7-2
+S: On the closed interval from 0 to 1 the function $x(1-x)$ has a highest point, worth exactly 0.25. Remove one endpoint and the simple function $x$ itself on $[0,1)$ has no highest point at all: it climbs towards 1 and never arrives. Worse, $1/x$ on $(0,1]$ is continuous at every single point of its domain and still climbs past any number you care to name. Nothing in those examples is pathological, and nothing about continuity alone rules them out. The missing ingredient is a property of the interval, not of the function. Two words, closed and bounded, do all the work in this lecture.
+<<<
+## Continuity is not enough
+!def Bounded function | $f$ is bounded on $S$ if there is $M$ with $|f(x)|\le M$ for every $x\in S$.
+On $(0,1]$ the function $1/x$ is continuous everywhere and unbounded. On $[0,1)$ the function $x$ is bounded, has supremum 1, and never attains it. So "continuous" on its own guarantees neither boundedness nor a maximum.
+!fig {"t":"chart","x":[0,1.15],"y":[0,7],"lx":"x","ly":"value","h":245,"xt":[[0.5,"0.5"],[1,"1"]],"yt":[[2,"2"],[5,"5"]],"c":[{"f":"1/x","from":0.15,"to":1.08,"col":"red","lab":"one over x","at":0.72,"dx":34,"dy":-22},{"p":[[0,5],[1.15,5]],"col":"dim","dash":1,"lab":"any height you name","at":0.28,"dx":44,"dy":-12}],"pts":[{"x":0.2,"y":5,"col":"blue"}]} | Continuous at every point of the half-open interval, and still above any level you choose. Leaving out the single point zero costs you the boundedness theorem.
+!thm Boundedness theorem | A function continuous on a closed bounded interval $[a,b]$ is bounded there.
+!thm Extreme value theorem | A function continuous on $[a,b]$ attains a maximum and a minimum: there are $p,q\in[a,b]$ with $f(p)\le f(x)\le f(q)$ for all $x$.
+!key Both theorems need all three words: continuous, closed, bounded. Drop any one and a counterexample appears at once.
+### Proof: the maximum is attained
+Let $f$ be continuous on $[a,b]$ and suppose first that it is bounded, so $L=\sup\{f(x):x\in[a,b]\}$ exists by completeness.
+By the approximation property choose $x_n\in[a,b]$ with $f(x_n)>L-\tfrac1n$. The sequence $(x_n)$ lies in $[a,b]$, so by Bolzano–Weierstrass it has a subsequence $x_{n_k}\to q$, and $q\in[a,b]$ because the interval contains its endpoints.
+Continuity gives $f(x_{n_k})\to f(q)$. But $L-\tfrac1{n_k}<f(x_{n_k})\le L$, so $f(x_{n_k})\to L$ as well, and limits are unique. Hence $f(q)=L$, and the supremum is attained.
+Boundedness itself follows the same way: an unbounded $f$ would give $x_n$ with $|f(x_n)|>n$, a convergent subsequence $x_{n_k}\to q$, and then $f(x_{n_k})\to f(q)$, which is impossible for values growing past every $n$. $\blacksquare$
+### Worked example 1: the theorem used properly
+Find the maximum and minimum of $f(x)=x^3-3x$ on $[-2,3]$.
+Step 1. The theorem guarantees both exist, so a finite search is enough. Candidates are the endpoints and the points where $f'=0$.
+Step 2. $f'(x)=3x^2-3=0$ at $x=\pm1$. Values: $f(-2)=-2$, $f(-1)=2$, $f(1)=-2$, $f(3)=18$.
+Step 3. Maximum 18 at $x=3$; minimum $-2$ at $x=-2$ and at $x=1$. Without the theorem you would have to argue that no larger value hides somewhere in the interval.
+### Worked example 2: each hypothesis is needed
+Give a continuous function with no maximum on each of $[0,1)$, $(0,1]$ and $[0,\infty)$.
+Step 1. On $[0,1)$: $f(x)=x$. Bounded, supremum 1, never attained. The interval is not closed.
+Step 2. On $(0,1]$: $f(x)=1/x$. Continuous at every point of the domain and unbounded. Again not closed.
+Step 3. On $[0,\infty)$: $f(x)=x$ once more, this time unbounded because the set is not bounded. Each example removes exactly one word from the hypothesis.
+## From pointwise to uniform
+!def Uniform continuity | $f$ is uniformly continuous on $S$ if for every $\varepsilon>0$ there is one $\delta>0$ that works at every point: $|x-y|<\delta$ implies $|f(x)-f(y)|<\varepsilon$ for all $x,y\in S$.
+In ordinary continuity $\delta$ may depend on the point as well as on $\varepsilon$. Uniform continuity forbids that dependence, and the difference is exactly what makes integration theory work.
+!thm Heine–Cantor | A function continuous on a closed bounded interval is uniformly continuous there.
+### Worked example 3: finding a delta that works everywhere
+Show $f(x)=x^2$ is uniformly continuous on $[0,10]$ and give $\delta$ for $\varepsilon=0.01$.
+Step 1. $|x^2-y^2|=|x-y|\,|x+y|\le20|x-y|$ on $[0,10]$.
+Step 2. So $|x-y|<\delta$ gives $|f(x)-f(y)|<20\delta$. Choosing $\delta=\varepsilon/20=5\times10^{-4}$ works at every pair of points.
+Step 3. The same argument gives $\delta=\varepsilon/(2b)$ on $[0,b]$. A Lipschitz bound always hands you uniform continuity free.
+### Worked example 4: the same function fails on the whole line
+Show $f(x)=x^2$ is not uniformly continuous on $\mathbb{R}$.
+Step 1. Take $x=n$ and $y=n+\tfrac1n$. Then $|x-y|=\tfrac1n\to0$.
+Step 2. But $|f(x)-f(y)|=2+\tfrac1{n^2}\ge2$ always. With $n=1000$ the inputs differ by $0.001$ and the outputs by $2.00$.
+Step 3. So no single $\delta$ can serve $\varepsilon=1$. The function is continuous everywhere and uniformly continuous on every bounded piece, which is exactly what Heine–Cantor promises and no more.
+!warn Uniform continuity is a property of a function together with a set. "This function is uniformly continuous" with no set named means nothing.
+### Worked example 5: a square root beats a square
+Show $f(x)=\sqrt x$ is uniformly continuous on $[0,\infty)$, even though its slope is unbounded near 0.
+Step 1. For $x,y\ge0$, $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$. Check it by squaring: $(\sqrt x-\sqrt y)^2=x+y-2\sqrt{xy}\le|x-y|$ because $x+y-|x-y|=2\min(x,y)\le2\sqrt{xy}$.
+Step 2. So $\delta=\varepsilon^2$ works everywhere. For $\varepsilon=0.01$ take $\delta=10^{-4}$.
+Step 3. A steep graph is not the obstruction. Growing differences at large distance are. That is why $\sqrt x$ survives on an unbounded set and $x^2$ does not.
+### Worked example 6: how bad the dependence gets
+For $f(x)=1/x$ on $(0,1]$, find the largest $\delta$ that works at the point $x=0.01$ for $\varepsilon=0.1$.
+Step 1. For $y=x+d$ with $d>0$, $f(x)-f(y)=\dfrac{d}{x(x+d)}$. We need this below $\varepsilon$.
+Step 2. Solving, $d<\dfrac{\varepsilon x^2}{1-\varepsilon x}$. With $x=0.01$ and $\varepsilon=0.1$ this is $10^{-5}$.
+Step 3. The required $\delta$ shrinks like $x^2$, so no positive $\delta$ works for every point of $(0,1]$. Add the point 0 back and the function is not continuous there at all, which is why no theorem rescues it.
+### Worked example 7 (harder): uniform continuity extends a function
+Show that a uniformly continuous $f$ on $(0,1]$ has a limit as $x\to0^+$, so it extends continuously to $[0,1]$.
+Step 1. Take any $x_n\to0$. Given $\varepsilon$, pick $\delta$ for $f$; for large $m,n$ we have $|x_m-x_n|<\delta$, so $|f(x_m)-f(x_n)|<\varepsilon$. Hence $(f(x_n))$ is Cauchy and converges, by completeness again.
+Step 2. Two different sequences give the same limit: interleave them into one sequence tending to 0, whose image converges, so both subsequences share that limit.
+Step 3. Define $f(0)$ to be that value. Now test $1/x$: it is not uniformly continuous on $(0,1]$, and sure enough it has no such extension. The theorem detects the difference.
+## What the theorems do not give
+!note The extreme value theorem proves a maximum exists but offers no way to find it. Finding the global maximum of an arbitrary smooth function is unsolved in practice: no method is known that is guaranteed to find it with work growing slowly as the accuracy is tightened, and most real optimisation settles for a local answer with no certificate that it is the best one.
+### Going deeper: the covering idea
+The proof above used sequences. A second route, now the standard one in topology, uses coverings instead. Eduard Heine's 1872 paper on the elements of function theory contains the uniform continuity theorem that carries his name, though the underlying argument was already in use in Karl Weierstrass's Berlin lectures. The second half of the story is Emile Borel, whose 1895 thesis proved that if a closed bounded interval is covered by countably many open intervals, finitely many of them already cover it. Henri Lebesgue extended the result to arbitrary coverings a few years afterwards, and the combined statement became known as the Heine–Borel theorem in the early years of the twentieth century.
+That reformulation turned out to be the deep one. Sequences work on the real line but behave badly in general spaces, whereas the finite subcover property survives everywhere, and it is now simply the definition of a compact space. Pavel Alexandrov and Pavel Urysohn developed that general theory in the early 1920s. The practical lesson for a calculus student is smaller but worth keeping: every time a theorem in this course asks for a closed bounded interval, it is really asking for compactness, and the proof will somewhere squeeze infinitely many pieces of information into finitely many.
+!exam When a question says "show the maximum exists", quote continuity and a closed bounded interval, then find it. Marks are lost for calculus that never says why a maximum had to be there.
+>>>
+F: |f(x)-f(y)|\le K|x-y| :: a Lipschitz bound, which gives uniform continuity with \delta=\varepsilon/K
+F: \delta=\varepsilon/(2b)\ \text{for}\ x^2\ \text{on}\ [0,b] :: a uniform delta on a bounded interval
+F: |\sqrt x-\sqrt y|\le\sqrt{|x-y|} :: the square root is uniformly continuous on all of its domain
+W: Saying a function is uniformly continuous without naming the set.
+W: Using the extreme value theorem on an open interval.
+W: Believing a steep graph alone destroys uniform continuity. The square root is steep at zero and survives.
+N: [2] Maximum of $x(1-x)$ on $[0,1]$. = 0.25 ~ 0.001
+N: [2] Maximum of $x^3-3x$ on $[-2,3]$. = 18 ~ 0.072
+N: [2] Minimum of $x^3-3x$ on $[-2,3]$. = -2 ~ 0.008
+N: [2] A delta for $x^2$ on $[0,25]$ with $\varepsilon=0.02$. = 0.0004 ~ 1.6e-06
+N: [2] A delta for $\sqrt x$ on $[0,\infty)$ with $\varepsilon=0.05$. = 0.0025 ~ 1e-05
+N: [2] For $x^2$ on the whole line, $x=500$ and $y=500+1/500$. Give $|f(x)-f(y)|$. Give your answer to 3 significant figures. = 2.0 ~ 0.006
+N: [2] Largest $d$ with $1/x-1/(x+d)<0.2$ at $x=0.05$. Give your answer to 3 significant figures. = 0.000505051 ~ 6e-07
+N: [2] $f(x)=4x+7$ on any set. Give the smallest Lipschitz constant. = 4 ~ 0.016
+N: [2] A delta for $f(x)=4x+7$ with $\varepsilon=0.006$. = 0.0015 ~ 6e-06
+C: [1] A continuous function on a closed bounded interval is | unbounded on some such intervals | *bounded, with a maximum | differentiable everywhere too | always monotone increasing | The extreme value theorem.
+C: [2] On $(0,1]$ the function $1/x$ shows that continuity alone does not give | a limit | *boundedness | a derivative | a root | The interval is not closed.
+C: [2] Uniform continuity differs from continuity because the delta may not depend on | epsilon | *the point | the function | the set | One delta for the whole set.
+C: [2] $x^2$ is uniformly continuous on | the whole line | *every bounded interval | no interval | only the positive axis beyond one | Heine and Cantor.
+C: [2] A Lipschitz constant $K$ gives a delta equal to | epsilon times $K$ | *epsilon over $K$ | $K$ | epsilon squared | Divide by the slope bound.
+C: [2] A uniformly continuous function on $(0,1]$ must | be bounded by one on the whole set | *have a one-sided limit at zero | be increasing | be Lipschitz | Cauchy sequences map to Cauchy sequences.
+C: [2] The compactness idea behind these theorems is stated in general spaces by | convergent sequences only | *finite subcovers | bounded sets | open sets alone | Heine and Borel.
+X: [2] For $f(x)=cx^2$ on $[0,b]$, give the smallest Lipschitz constant. (in b,c) = 2*b*c
+X: [2] A delta that works everywhere for $\sqrt x$ at tolerance $t$. (in t) = t^2
+Q: [4] State the extreme value theorem and show by examples that each hypothesis is needed.
++ statement: continuous on a closed bounded interval attains max and min :: continuous|closed|bounded|attains
++ dropping closed: x on the half-open interval has no maximum :: half-open|not closed|never reaches
++ dropping bounded: x on the whole positive axis is unbounded :: unbounded|infinite|positive axis
++ dropping continuity: a jump can skip the supremum :: jump|discontinu|skip
+A: The extreme value theorem says that a function continuous on a closed bounded interval attains both a maximum and a minimum value on it. Each word is needed. On the half-open interval from zero to one the function $x$ is continuous and bounded, but its supremum one is never reached, so closed cannot be dropped. On the whole positive axis the same function is unbounded, so bounded cannot be dropped. And a function that jumps, for instance one equal to $x$ below one half and to zero above it, is defined on a closed bounded interval yet never attains its supremum, so continuity cannot be dropped either.
+Q: [3] Explain the difference between continuity and uniform continuity, with an example that separates them.
++ continuity allows delta to depend on the point :: depend|point|each point
++ uniform continuity needs one delta for the whole set :: one delta|single|whole set|every point
++ example: $x^2$ or $1/x$ on an unsuitable set :: square|one over x|unbounded|open
+A: Continuity at a point means that for every tolerance there is a delta, and that delta is allowed to depend on which point you are at. Uniform continuity asks for a single delta that works at every point of the set at the same time. The function $x$ squared on the whole real line separates them. It is continuous at every point, but near large $x$ a tiny step changes the value a great deal, so taking $x$ equal to $n$ and $y$ equal to $n$ plus one over $n$ keeps the inputs close while the outputs stay two apart. On any bounded closed interval, by contrast, Heine and Cantor guarantee uniform continuity.

@@ -1,0 +1,181 @@
+== po-6-1
+S: Imagine you are about to be born and may choose the rules of the society you land in, but not your place in it. Not your country, not your parents, not your health, not whether you are clever or lucky. Would you pick the rules we have? Here is the number that makes the question awkward: of all the income earned on Earth in a year, the richest tenth of people take about 52 per cent and the poorest half about 8.5, which is some 30.6 times as much a head. Almost all of that gap is decided before anyone has done a day's work, by where the birth happened. This lesson is about the arguments people make for and against living with that.
+<<<
+## Why obey at all
+!def The social contract | Not a historical deal but a test: are these arrangements ones that free and equal people could reasonably accept? Hobbes (*Leviathan*, 1651) argued that life without a common power is intolerable, so almost any sovereign beats none. Locke (1689) said no: the sovereign holds power in trust and may be resisted. Rousseau (1762) said the only legitimate law is one the people give themselves.
+### Worked example 1: what a state is worth
+Two farmers each grow 100 a year if nobody steals from them. Without a state each must spend 30 per cent of the time guarding, watching and hiding. With a state they pay 15 per cent in tax instead.
+Step 1. Without: $100\cdot0.70=70$ each.
+Step 2. With: $100\cdot0.85=85$ each. The gain is $15$, and the state is paid for out of it.
+Step 3. This is Hobbes's whole argument in one sum, and it has two holes. Nothing in it says the 15 must be spent well, and nothing in it stops the protector from taking 60 once the farmers have disarmed. Every later writer is working on one of those two holes.
+!key Legitimacy is not the same as power. The question "can they make me?" and the question "ought I to obey?" have different answers, and political theory is the second one.
+## Behind the veil
+!def The original position | (John Rawls, *A Theory of Justice*, 1971.) Choose the basic rules of society while knowing nothing about which person in it you will be. Self-interest then does the work of fairness, because you could be anyone.
+!thm Rawls's two principles | First, each person has an equal claim to the most extensive basic liberties compatible with the same for all, and this comes first. Second, inequalities are allowed only if offices are open to all under fair equality of opportunity and if they work to the greatest benefit of the **least advantaged** (the difference principle).
+### Worked example 2: how much risk would you take?
+Society A pays everyone 10. Society B pays 2, 5 and 38, with an equal chance of each place.
+Step 1. Average in B: $\frac{2+5+38}{3}=15$, half as much again as A. A gambler picks B.
+Step 2. Rawls says you are not gambling, because it is your whole life and you cannot try again, so look at the worst place: 2 against 10. Pick A. That is **maximin**.
+Step 3. Between the two lies risk aversion. If an extra pound matters less the more you have, say value is the logarithm of income, the certain income that feels like B is $7.24$, still below 10. John Harsanyi argued in 1953 that behind the veil you should maximise expected welfare, which gives utilitarianism; Rawls answered that under that much uncertainty, with no second chance, nobody would bet their liberty on an average.
+### Worked example 3: testing the difference principle
+A government cuts top taxes. National income rises 6 per cent, but the share going to the poorest tenth falls from 5.0 per cent to 4.6.
+Step 1. Before, the poorest tenth has 5 of 100.
+Step 2. After: $106\cdot0.046=4.88$.
+Step 3. Slightly worse off, so the difference principle forbids it, even though the country is richer and nobody was robbed. Change the numbers to a share of 4.8 and the poorest tenth has $5.09$, and the same policy is now required, not merely permitted. The principle is demanding and precise, which is rare in political theory and is why people argue about it.
+## The reply from liberty
+### Worked example 4: the basketball player
+Robert Nozick (*Anarchy, State, and Utopia*, 1974) asks you to start from any distribution you think just. Then a million people each pay a quarter extra to watch Wilt Chamberlain play.
+Step 1. He ends with $1\,000\,000\cdot0.25=2.50\times10^{5}$ more than anyone else.
+Step 2. Each step was voluntary and nobody was wronged, so if the start was just, the end must be. Any pattern you like, says Nozick, can only be kept up by forbidding what people freely do.
+Step 3. The replies are good ones. The fans did not consent to the whole resulting structure of power; Chamberlain's earnings depend on a league, courts, roads and a television system the rest built; and "the starting point was just" is doing all the work, when in real history it includes conquest and slavery. Nozick himself later said he had been too narrow.
+!warn "Nobody deserves their talents" does not by itself prove that the state may take the proceeds. It shifts the burden: it means the present distribution has to be defended rather than assumed.
+## Measuring it
+!def Gini coefficient | Half the average absolute difference in income between two people picked at random, divided by the mean: $G=\dfrac{\sum_i\sum_j|y_i-y_j|}{2n^2\mu}$. Zero if all are equal, one if one person has everything.
+!fig {"t":"chart","x":[0,100],"y":[0,100],"lx":"share of people, poorest first","ly":"share of the income","h":245,"xt":[[50,"50"],[100,"100"]],"yt":[[50,"50"],[100,"100"]],"c":[{"f":"x","col":"dim","dash":1,"lab":"if all were equal","at":55,"dx":-34,"dy":-16},{"f":"x*x/100","col":"red","lab":"a real country","at":82,"dx":-36,"dy":18}]} | The Lorenz curve. The Gini is twice the area between the two lines; for this curve it is exactly a third.
+### Worked example 5: a Gini by hand
+Four people have 1, 2, 3 and 10.
+Step 1. The six differences between pairs: 1, 2, 9, 1, 8, 7, which add to 28. Counting both orders doubles it to 56.
+Step 2. Mean 4, so the bottom is $2\cdot4^2\cdot4=128$.
+Step 3. $G=\frac{56}{128}=0.438$. Take one pound from the richest and give it to the poorest and recompute: the Gini falls, as it must. But it falls by the same amount whether that pound comes from the top or the middle, and that is the Gini's weakness: it has no opinion about **where** in the distribution a change happens.
+### Worked example 6: the lottery of birth
+About 1.2 thousand million of the world's 8.0 thousand million people live in countries the World Bank calls high income.
+Step 1. $\frac{1.2}{8.0}=15$ per cent. That is your chance of drawing that ticket.
+Step 2. Branko Milanović's work on global inequality finds that most of the variation in people's incomes is explained not by class, effort or education but by the country they live in.
+Step 3. Notice what this does to both sides of the argument. If birth decides most of it, Rawls's veil becomes very hard to answer; but Nozick can reply that nobody acquired a country by a transfer, so his own theory never claimed to justify borders.
+### Worked example 7: income is not the point
+Amartya Sen asked what a person is actually able to do and to be: to be well fed, to move about, to appear in public without shame. The Human Development Index is a rough version: the geometric mean of three indices between zero and one.
+Step 1. A life expectancy of 72 gives $\frac{72-20}{85-20}=0.8$.
+Step 2. With a schooling index of 0.65 and an income index of 0.70: $(0.80\cdot0.65\cdot0.70)^{1/3}=0.714$.
+Step 3. The geometric mean is the point: a country cannot buy off a terrible score on one with a wonderful score on another, as an average would let it. And here is what nobody knows how to settle: how to weigh the three against each other at all. Every such index hides a value judgement in its arithmetic, and the honest thing is to say which one.
+### Going deeper: the soldier who rewrote the question
+John Rawls was born in Baltimore in 1921. Two of his younger brothers died of illnesses they caught from him, and he stammered for the rest of his life. He went to Princeton, thought about becoming a priest, and then joined the infantry and served in the Pacific, in New Guinea and the Philippines, and was in Japan shortly after the bomb. He came back without his religious faith and with a question that would take him twenty years: not who should rule, which is what political philosophy had argued about for centuries, but what a just arrangement of society would even look like. For most of the twentieth century the English-speaking universities had half given up on such questions, treating them as expressions of taste. *A Theory of Justice* appeared in 1971, nearly six hundred pages, and put them back at the centre of the subject almost single-handed. Three years later his Harvard colleague Robert Nozick published *Anarchy, State, and Utopia*, a short, fast, funny book arguing against almost all of it; they went on teaching along the same corridor and reading each other closely. Rawls kept revising: *Political Liberalism* in 1993 asked how people who disagree about religion and the good life can still share rules. He was famously generous to students and reluctant to attack anyone in print. He died in 2002. You can disagree with every word of the difference principle and still be arguing on ground he laid out.
+!exam For any claim about justice, separate three questions: what is being distributed (money, liberty, opportunity, capability), by what rule, and what the rule does to the person at the bottom. Most disagreements that look deep are disagreements about the first question.
+>>>
+F: G=1-2\int_0^1 L(p)\,dp :: the Gini from the Lorenz curve
+F: \max\ \min_i\ y_i :: maximin, the rule behind the veil
+F: \text{HDI}=(I_1I_2I_3)^{1/3} :: three things at once, and a bad score cannot be bought off
+W: "The average went up, so people are better off." Ask who, and what happened at the bottom.
+W: Treating the veil of ignorance as a prediction about what people would really sign. It is a test of a rule, not a forecast.
+W: "Equality of outcome, or nothing." The difference principle positively allows inequality that lifts the worst off.
+N: [2] The top tenth take 52 per cent of world income, the bottom half 8.5. How many times as much a head? Give your answer to 3 significant figures. = 30.5882 ~ 0.06
+N: [2] Output 100 each; guarding costs 30 per cent, a state 15. The gain each? = 15 ~ 0.06
+N: [2] Behind the veil the places pay 2, 5 and 38. The mean? = 15 ~ 0.06
+N: [2] The same, valuing money by its logarithm. What certain income feels the same? Give your answer to 3 significant figures. = 7.24316 ~ 0.006
+N: [2] Output rises 6 per cent, the bottom tenth's share falls from 5.0 to 4.6 per cent. What has it now, having had 5? Give your answer to 3 significant figures. = 4.876 ~ 0.006
+N: [2] A million people each pay a quarter. How much does he gain? = 250000 ~ 1000.0
+N: [2] The Gini of 1, 2, 3 and 10? Give your answer to 3 significant figures. = 0.4375 ~ 0.0006
+N: [2] A Lorenz curve $L(p)=p^3$. The Gini? = 0.5 ~ 0.002
+N: [2] Indices 0.80, 0.65 and 0.70. The index they make together? Give your answer to 3 significant figures. = 0.714004 ~ 0.0006
+C: [1] The original position asks you to choose rules | after you have seen which place is yours | *not knowing who you will be | with your family | by majority | You could be anyone.
+C: [2] The difference principle allows an inequality if it | makes the average higher | *lifts the worst off | was freely chosen | is small | The test is the bottom, not the mean.
+C: [2] Rawls puts the basic liberties | after the economy | *first | to a vote | aside | They are not for trading against income.
+C: [2] Nozick's point about the basketball player is that a pattern | is always unjust, whoever chose it | *is upset by free acts | cannot be measured | needs more tax | Keeping it up means forbidding things.
+C: [2] A Gini of zero means | one person has the whole of it | *everyone has the same | the country is poor | nothing was measured | No differences at all.
+C: [2] The Human Development Index uses a geometric mean so that | the bigger countries weigh more than the small | *a bad score is not bought off | it is easier to work out | income counts twice | One near zero drags it all down.
+C: [2] Most of the variation in world incomes is explained by | the hours people work | *where they live | schooling | age | The lottery of birth.
+X: [2] A Lorenz curve $L(p)=p^k$ with $k>1$. What is the Gini? (in k) = (k-1)/(k+1)
+X: [2] Income $y$, flat tax $t$, the proceeds shared out equally where the mean is $m$. What is left? (in m,t,y) = (1-t)*y+t*m
+Q: [4] "Nobody deserves their talents, so nobody deserves what those talents earn." Set out the argument and the strongest reply.
++ talents, parents and country are unchosen, morally arbitrary :: arbitrary|unchosen|luck|birth|not deserve
++ so the distribution they produce must be justified, not assumed :: justif|defend|assume|burden
++ Rawls: inequality is allowed when it lifts the worst off :: difference|worst off|least|benefit
++ reply: entitlement, self-ownership, effort, consent, the line of history :: Nozick|entitle|own|effort|consent|histor
+A: The argument starts from the fact that nobody chose their genes, their parents, the country they were born in or the schools near it, and that these decide most of what a person earns. Since they are morally arbitrary, the distribution they produce cannot simply be assumed to be deserved; it has to be defended by some other argument. Rawls's defence is the difference principle: inequalities are fine if the person at the bottom is better off with them than without. The strongest reply is Nozick's: deserving is not the test at all, because what matters is how a holding came about, and if each transfer was free and the starting point was clean, the result is yours whether you deserved the talent or not. That reply is only as strong as the history behind it.
+Q: [3] What does the veil of ignorance do, and what is it not?
++ it removes the facts that let you design rules to suit yourself :: hide|remove|which person|suit|bias
++ it turns fairness into prudence: self-interest under uncertainty :: self-interest|prudence|uncertain|would choose
++ it is a device for testing rules, not a history or a prediction :: not a predict|never happened|device|test|thought
+A: It takes away the facts about yourself that would let you write rules to suit your own position: your class, your talents, your religion, your sex, your country. Once those are gone, asking what is best for me and asking what is fair give the same answer, so fairness can be tested by ordinary self-interest under uncertainty. It is not a claim that any such meeting happened, and not a prediction of what real people would sign up to. It is a device for examining a rule: if you would not accept it without knowing which end of it you are on, something is wrong with it.
+
+
+== po-6-2
+S: In December 1942 people queued in the rain outside the government bookshop in London to buy a dense official report on social insurance. It sold hundreds of thousands of copies, which is not normal for a document full of actuarial tables. Here is a fact about the thing it helped build that surprises nearly everybody: before taxes and benefits, France and the United States have almost the same inequality of household income, a Gini of about 0.52 and 0.51. Afterwards, France is at about 0.29 and the United States about 0.39. Nothing about the two economies explains that; it is a choice, made and remade, and this lesson is about how it is made and who really pays for it.
+<<<
+## What a welfare state actually is
+!def Public social spending | Pensions, health, disability, unemployment, family support and housing paid for publicly. Across rich countries it is around a fifth of everything produced: about 31 per cent of national income in France, about 22 in the United Kingdom and in the United States, about 15 in Korea.
+!key Most of it is not Robin Hood but a piggy bank. The biggest item everywhere is pensions, and most of what people receive over a lifetime is their own money moved from the years when they earn to the years when they do not.
+### Worked example 1: where the money goes
+Take a country spending 21 per cent of national income on social purposes: 8 on pensions, 6 on health, 7 on everything else.
+Step 1. Pensions are $\frac{8}{21}=38.1$ per cent of the total.
+Step 2. Health goes to everyone, and the old use most of it. Unemployment benefit, the part people argue about most, is usually under a tenth of the whole.
+Step 3. So a debate about "welfare" that is really a debate about the unemployed is arguing about a small corner of the budget. Ask what share of a programme's spending a speaker is actually talking about before believing anything they say about it.
+### Worked example 2: how much is moved
+Step 1. Market incomes in France: Gini about 0.52. After taxes and transfers: about 0.29. The fall is $\frac{0.52-0.29}{0.52}=44.2$ per cent.
+Step 2. In the United States, 0.51 to about 0.39: $23.5$ per cent.
+Step 3. And market incomes are themselves shaped by law: who may bargain collectively, what the minimum wage is, how patents and licences work. Arguing only about tax and benefits treats the market distribution as natural, when it is made of rules too.
+## What a tax rate means
+### Worked example 3: the rate nobody votes for
+In the United Kingdom the personal allowance of 12 570 pounds falls by a pound for every two pounds earned above 100 000. Take someone on 120 000.
+Step 1. Allowance left: $12\,570-\frac{120\,000-100\,000}{2}=2570$ pounds.
+Step 2. Tax: 20 per cent of the first 37 700 of taxable income and 40 per cent of the rest of 117 430, which is $39400$ pounds.
+Step 3. Average rate: $32.9$ per cent. But the next 100 pounds earned also destroys 50 pounds of allowance, so 150 extra pounds are taxed at 40 per cent: a marginal rate of 60 per cent, higher than the top rate of 45. Nobody ever proposed a 60 per cent band. It is what you get when two rules are written separately.
+!fig {"t":"chart","x":[0,150],"y":[0,72],"lx":"income, thousands of pounds","ly":"rate on the next pound, per cent","h":245,"xt":[[50,"50"],[100,"100"],[150,"150"]],"yt":[[20,"20"],[40,"40"],[60,"60"]],"c":[{"f":"0","col":"dim","from":0,"to":12.57},{"f":"20","col":"blue","from":12.57,"to":50.27,"lab":"basic","at":30,"dx":0,"dy":-12},{"f":"40","col":"blue","from":50.27,"to":100,"lab":"higher","at":74,"dx":0,"dy":-12},{"f":"60","col":"red","from":100,"to":125.14,"lab":"the spike","at":111,"dx":-6,"dy":-14},{"f":"45","col":"blue","from":125.14,"to":150,"lab":"top rate","at":140,"dx":-4,"dy":-12}]} | The rate on one more pound, as income rises. The step down after the spike is not a mistake in the drawing.
+!warn Confusing the marginal rate with the average one. Here the marginal rate is 60 per cent and the average under 33. Nobody is ever made worse off by earning one more pound through entering a tax band; only a withdrawn benefit can do that.
+### Worked example 4: who really pays
+!thm Incidence | The share of a tax borne by the sellers of something is $\dfrac{\varepsilon_d}{\varepsilon_d+\varepsilon_s}$, where $\varepsilon_d$ and $\varepsilon_s$ are the elasticities of demand and supply. The less able you are to walk away, the more of it you carry, whatever the law says.
+An employer pays a payroll tax on wages. Labour supply is inelastic, say 0.2; demand for labour is elastic, say 1.0.
+Step 1. Workers' share: $\frac{1.0}{1.0+0.2}=0.833$, that is $83.3$ per cent.
+Step 2. So most of a tax the employer hands over comes out of wages, through slower rises rather than cuts.
+Step 3. The same logic says a tax on land cannot be passed on at all, since the supply of land cannot shrink. That argument is two hundred years old and still the one economists most agree on and governments least act on.
+## How much can you take?
+### Worked example 5: the peak of the curve
+!thm Revenue-maximising top rate | $t^*=\dfrac{1}{1+a\,\varepsilon}$, where $\varepsilon$ is how much reported top income shrinks when the net-of-tax share falls by one per cent, and $a$ measures how thin the top tail is (about 1.5 to 2 in rich countries).
+Step 1. With $a=1.5$ and $\varepsilon=0.25$: $t^*=\frac{1}{1+0.375}=72.7$ per cent.
+Step 2. With $\varepsilon=0.5$, twice as responsive: $57.1$ per cent.
+Step 3. Everything turns on $\varepsilon$, and it is not a law of nature: most of the measured response is timing, reclassifying income as capital gains and plain avoidance, all of which depend on how the rules are written. Close the loopholes and $\varepsilon$ falls and the peak rises. This is the honest state of the subject: the economists arguing for 70 per cent and those arguing for 45 are mostly arguing about one number that policy itself controls.
+### Worked example 6: the trap at the bottom
+A benefit is withdrawn at 55 pence for every pound of net earnings, and income tax and contributions take 28 per cent.
+Step 1. Of an extra pound, $0.72$ survives tax, and 55 per cent of that is taken back.
+Step 2. Effective rate: $1-(1-0.28)(1-0.55)=67.6$ per cent.
+Step 3. So the poorest worker faces a higher rate on an extra hour than a millionaire does. Make the taper gentler and the trap eases, but the benefit then reaches much further up the income scale and costs far more. There is no setting of the dials that avoids this; it is arithmetic, not politics.
+!note Walter Korpi and Joakim Palme called it the paradox of redistribution (1998): systems that target the poor most tightly often redistribute least, because a benefit only the poor receive has only the poor to defend it at the next election. Universal pensions and health services are expensive and politically immovable; that is not an accident.
+### Worked example 7: what the median voter wants
+Incomes in a country: mean 36 000, median 28 000, because a long tail at the top pulls the mean up.
+Step 1. Ratio: $\frac{36}{28}=1.29$.
+Step 2. Under a flat tax paid back as an equal cash grant, the median voter gains $36\,000-28\,000=8000$ pounds before any cost of taxing is counted, so she votes for some tax.
+Step 3. As the top tail grows, the mean pulls further away from the median and the model says the majority should demand more redistribution. Allan Meltzer and Scott Richard set this out in 1981. Here is the trouble: across countries and across decades it is mostly not what happens. More unequal societies often redistribute less, which Peter Lindert named the Robin Hood paradox. Why remains open: lower turnout among the poor, the cost of organising, beliefs about whether poverty is bad luck or bad choices, and identities that cut across income.
+### Proof
+Write $y$ for a voter's income and $\mu$ for the mean. A flat tax at rate $t$ is paid back to everyone equally, and taxing costs the economy $D(t)$ a head, with $D(0)=0$, $D'(0)=0$, $D'>0$ and $D''>0$ for $t>0$. Then
+$$c(y,t)=(1-t)y+t\mu-D(t).$$
+**Claim.** A voter wants a positive tax exactly when her income is below the mean, and the rate she wants rises as the gap $\mu-y$ widens.
+Differentiate in $t$: $\dfrac{\partial c}{\partial t}=\mu-y-D'(t)$. At $t=0$ this is $\mu-y$, so the voter wants to move away from zero if and only if $y<\mu$. Since $D''>0$, $\partial c/\partial t$ is strictly decreasing in $t$, so $c$ is strictly concave in $t$ and the preferred rate $t^*(y)$ is the unique solution of $D'(t)=\mu-y$ (or $t^*=0$ when $y\ge\mu$). As $D'$ is increasing, $t^*$ rises when $\mu-y$ rises. Concavity makes every voter's preference single-peaked in $t$, so by the median voter theorem the rate chosen under majority rule is $t^*(y_{\text{med}})$, which rises with $\mu/y_{\text{med}}$. $\blacksquare$
+### Going deeper: the report that sold out
+Sir William Beveridge was a difficult, vain and extremely able civil servant whom the wartime government put in charge of a committee on the tidying up of social insurance, partly to get him out of the way. He turned it into something else. *Social Insurance and Allied Services* appeared on 1 December 1942, days after the victory at El Alamein, and people queued to buy it; within a year it had sold several hundred thousand copies, and copies were dropped into occupied Europe. Its power was in its plainness. Beveridge named five giants on the road of reconstruction, Want, Disease, Ignorance, Squalor and Idleness, and proposed one flat contribution buying one flat benefit for everyone from the cradle onwards, with family allowances, a health service and full employment as assumptions the plan needed in order to work. Churchill was wary and refused to promise it during the war; the Treasury disliked the cost. Labour won the election of 1945 by a landslide, and the National Health Service opened on 5 July 1948. Much of what was built departed from Beveridge's design almost at once: his flat benefits were too low to live on, so means-tested help, which he had hoped to make rare, grew back and is now central. The idea that survived was not the scheme but the sentence underneath it, that security against the ordinary accidents of a life is something a country buys together.
+!exam Three questions settle most arguments about tax: marginal or average? statutory or economic incidence? and what happens to the money once collected? Answer them before taking a side.
+>>>
+F: t^*=\frac{1}{1+a\,\varepsilon} :: the top rate that raises the most
+F: \frac{\varepsilon_d}{\varepsilon_d+\varepsilon_s} :: the share of a tax borne by the sellers
+F: 1-(1-t)(1-w) :: a tax rate and a withdrawal rate, stacked
+F: \frac{\partial c}{\partial t}=\mu-y-D'(t) :: who wants more tax, and how much
+W: Judging a tax by whose name is on the cheque. Incidence is settled by who can walk away.
+W: "Most of it goes to the poor." Most of it goes to pensions and health, that is, to everyone, later.
+W: Reading a single Gini as a verdict. Say whether it is before or after taxes and transfers, or it means nothing.
+N: [2] Market Gini 0.52, after taxes and transfers 0.29. The fall, in per cent? Give your answer to 3 significant figures. = 44.2308 ~ 0.06
+N: [2] Pensions 8 per cent of national income out of 21 spent socially. The share, in per cent? Give your answer to 3 significant figures. = 38.0952 ~ 0.06
+N: [2] Income 120 000; the allowance of 12 570 falls by a pound for every two above 100 000. What is left of it, in pounds? = 2570 ~ 10.0
+N: [2] Then 20 per cent of 37 700 and 40 per cent of the rest of 117 430. The bill, in pounds? Give your answer to 3 significant figures. = 39432.0 ~ 60.0
+N: [2] The average rate on 120 000 pounds, in per cent? Give your answer to 3 significant figures. = 32.86 ~ 0.06
+N: [2] Supply elasticity 0.2, demand elasticity 1.0. The share of a payroll tax borne by workers, in per cent? Give your answer to 3 significant figures. = 83.3333 ~ 0.06
+N: [2] With $a=1.5$ and an elasticity of 0.25, the revenue-maximising top rate, in per cent? Give your answer to 3 significant figures. = 72.7273 ~ 0.06
+N: [2] Tax and contributions take 28 per cent, the benefit is withdrawn at 55 pence. The effective rate, in per cent? = 67.6 ~ 0.27
+N: [2] Mean income 36 000, median 28 000. The ratio of one to the other? Give your answer to 3 significant figures. = 1.28571 ~ 0.006
+C: [1] The largest item of social spending in rich countries is | unemployment benefit | *pensions | housing | child benefit | Most of it is moved across a lifetime.
+C: [2] A marginal rate of 60 per cent in the United Kingdom arises because | Parliament voted for a 60 per cent band | *the allowance is withdrawn | of contributions | of council tax | Two rules written separately.
+C: [2] A payroll tax handed over by the employer is mostly paid by | the shareholders alone | *the workers | the customers | nobody | Labour supply moves least.
+C: [2] A tax on land is hard to pass on because | land is cheap | *its supply cannot shrink | it is already taxed more than once | it is visible | Nothing can be done to supply less of it.
+C: [2] In the formula for the best top rate, a larger elasticity means the rate should be | the same | *lower | higher | zero | More income disappears when you raise it.
+C: [2] A benefit withdrawn steeply as earnings rise creates | a cheaper system for all | *a high effective rate | a lower average rate | no effect | The taper stacks on top of tax.
+C: [2] The Meltzer and Richard model predicts more redistribution when | the median income rises faster than wages | *the mean exceeds the median by more | taxes are lower | turnout falls | The majority sits below the mean.
+X: [2] Supply elasticity $s$ and demand elasticity $d$. What share of a tax do the sellers bear? (in d,s) = d/(d+s)
+X: [2] A tax rate $t$ and a benefit withdrawn at rate $w$ on what is left. What is the effective rate? (in t,w) = 1-(1-t)*(1-w)
+Q: [4] "Tax the rich more and you will collect less, because they will leave." Assess this.
++ there is a revenue peak; above it more rate means less money :: peak|Laffer|falls|maximis
++ where the peak sits depends on the elasticity of reported income :: elastic|respons|depends on
++ most of the measured response is avoidance and timing, not emigration :: avoid|timing|shift|account|not leav
++ a conclusion: at usual estimates the peak is well above current top rates :: above|70|higher|not near|room
+A: It is true that a high enough rate collects less, because reported income shrinks as the rate rises, and the best top rate is one divided by one plus the thinness of the tail times that responsiveness. So everything depends on the elasticity. The evidence is that most of what is measured is not people emigrating or working less but income being shifted in time, relabelled as capital gains, or routed through companies, all of which depend on how the law is drafted. At the usual estimates the revenue peak sits somewhere near 70 per cent, well above the top rates rich countries actually charge, so the claim is not wrong in principle but is usually made about rates far below the peak.
+Q: [3] If the majority of voters earn less than the mean, why do unequal countries not tax more?
++ the model does predict rising demand for tax as mean pulls away from median :: median|mean|predict|model
++ the poor vote less and organise less; money shapes what is on offer :: turnout|vote less|organis|money|lobby
++ beliefs about why people are poor, and identities that cut across income :: belief|deserv|effort|luck|identity|race|religion
+A: The model says that as the top tail grows, the mean pulls away from the median, so the median voter should want more tax and get it. In practice the people below the mean turn out to vote less, are harder to organise, and have less influence on which policies are offered at all, so the demand does not reach the ballot. Beliefs matter too: where people think the poor are poor through their own choices, support for redistribution is low whatever the Gini says, and divisions of religion, region or race often split the very majority the model assumes would act together.

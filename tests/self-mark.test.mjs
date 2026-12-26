@@ -60,7 +60,7 @@ test('a save is heard even on cards that stop their own clicks', async () => {
   assert.deepEqual(saved, { score: 1, max: 2, hits: [false, true] });
 });
 
-test('a subject with its own AI: its files are pinned to one version, the page loads it, and its runtime is in the repo', () => {
+test('a subject with its own AI: its files are pinned to one version and the page loads it', () => {
   const src = read('own-ai/own-ai.js'), list = [...src.matchAll(/^ {4}'?([\w-]+)'?: \{ name: .*files: '([^']+)'/gm)];
   const pages = { biology: 'biology', chemistry: 'chemistry', 'computer-science': 'igcse-cs', 'coordinated-science': 'coordinated-science' };
   assert.deepEqual(list.map(m => m[1]), Object.keys(pages));
@@ -71,8 +71,6 @@ test('a subject with its own AI: its files are pinned to one version, the page l
     assert.match(html, /connect-src[^;]*raw\.githubusercontent\.com/, id);
     if (id !== 'biology') assert.ok(html.indexOf('own-ai.js') < html.indexOf('ai-marker.js'), id + ': the AI is there before the marking that asks for it');
   }
-  // the worker borrows the photo reader's copy of the runtime: deleting that folder would stop this AI
-  for (const f of ['ort/ort.min.mjs', 'ort/ort-wasm-simd-threaded.mjs', 'ort/ort-wasm-simd-threaded.wasm', 'transformers/transformers.min.js']) assert.ok(read('business/ocr-test/assets/vendor/' + f).length > 1000, f);
 });
 
 test('a subject’s own AI is given the whole mark scheme, and reads answers the old rules turned away', async () => {

@@ -1,0 +1,49 @@
+{
+ "course": "fl",
+ "part": "fl-b",
+ "files": [
+  "src/fl2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "At the surface",
+   "lectures": [
+    {
+     "id": "fl-4-1",
+     "code": "4.1",
+     "title": "The skin of water",
+     "blurb": "Surface tension, drops, soap and insects",
+     "mins": 50
+    },
+    {
+     "id": "fl-4-2",
+     "code": "4.2",
+     "title": "Water with an open top",
+     "blurb": "Ships, canals and the wall of water in your sink",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Flow you cannot see, and flow that stalls",
+   "lectures": [
+    {
+     "id": "fl-5-1",
+     "code": "5.1",
+     "title": "The thin skin",
+     "blurb": "Boundary layers and drag",
+     "mins": 60
+    },
+    {
+     "id": "fl-5-2",
+     "code": "5.2",
+     "title": "Ketchup, blood and bread",
+     "blurb": "Fluids that do not obey",
+     "mins": 55
+    }
+   ]
+  }
+ ]
+}

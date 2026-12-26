@@ -1,0 +1,35 @@
+{
+  "title": "How to un-blur a shaky photo, with a very shaky chihuahua",
+  "desc": "Somebody has run off with a chihuahua's sausages, and her only photo of the thief is a smear. The thief is still in there. One street lamp in the corner tells you how the camera shook, and Fourier's stripes let you undo it, as astronomers did for the Hubble telescope. A free lesson from Fresh Beyond, made by students at gisfresh.me.",
+  "tags": [
+    "Fourier transform",
+    "convolution",
+    "deblurring",
+    "photography",
+    "maths",
+    "Hubble telescope",
+    "image processing",
+    "fast Fourier transform",
+    "3D animation"
+  ],
+  "short": {
+    "title": "Who took the sausages?",
+    "cut": [
+      [
+        0,
+        0,
+        5
+      ],
+      [
+        3,
+        0,
+        5
+      ],
+      [
+        10,
+        0,
+        2
+      ]
+    ]
+  }
+}

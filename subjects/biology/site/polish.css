@@ -285,8 +285,11 @@ html.menu-open, html.zoom-open { overflow: hidden; }
   html .seg button { min-width: 44px; min-height: 44px; }
 }
 
-/* ---------- a lesson one part at a time (site/parts.js) ---------- */
+/* ---------- the lesson page (.in-parts, .part-bar, .part-end, .one-nav: the old one-part-at-a-time view, no longer used) ---------- */
+/* wider screens have the same list beside the lesson, so the row of sections at the top is for phones and upright tablets */
+@media (min-width: 981px) { .lecture .sec-chips { display: none; } }
 .lpart.notes > h2, .lpart.block > h2 { scroll-margin-top: calc(var(--bar) + 80px); }
+.lpart > h2, .sheet .lpart.block > h2 { justify-content: flex-start; }
 .in-parts .lpart { border-top: 0; margin-top: 0; padding-top: 0; }
 .in-parts .lpart > h2 { margin-top: 0; justify-content: flex-start; align-items: baseline; font-size: 27px; }
 .in-parts .lpart.notes > h2 { padding-top: 16px; }
@@ -330,8 +333,8 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 .one-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .one-nav p { margin: 0; text-align: center; font: 500 14.5px/1.3 var(--display); color: var(--ink-2); font-variant-numeric: tabular-nums; } .one-nav .btn:disabled { opacity: .35; cursor: default; }
 /* the list of parts: beside the lesson on wide screens, under the bar on phones */
-.rail.toc a[data-part], .pb-list a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; color: var(--ink-2); line-height: 1.3; }
-.rail.toc a[data-part] b, .pb-list a b { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; font: 600 12.5px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rail.toc a[data-sec], .pb-list a { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; color: var(--ink-2); line-height: 1.3; }
+.rail.toc a[data-sec] b, .pb-list a b { display: grid; place-items: center; width: 26px; height: 26px; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; font: 600 12.5px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .rail.toc a.is-done b, .pb-list a.is-done b { background: #e7f1da; border-color: #b9d39a; color: #24603a; } .rail.toc a.is-done span::after { content: none; }
 .rail.toc a.is-on b, .pb-list a.is-on b { background: var(--fresh); border-color: var(--fresh); color: #fbfde9; }
 .pb-list a.is-on { background: #eef4e2; color: var(--ink); font-weight: 500; }

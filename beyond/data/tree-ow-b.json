@@ -1,0 +1,49 @@
+{
+ "course": "ow",
+ "part": "ow-b",
+ "files": [
+  "src/ow2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Waves put to work",
+   "lectures": [
+    {
+     "id": "ow-4-1",
+     "code": "4.1",
+     "title": "Pictures made of waves",
+     "blurb": "A lens computes a Fourier transform, and a hologram remembers everything",
+     "mins": 50
+    },
+    {
+     "id": "ow-4-2",
+     "code": "4.2",
+     "title": "Sound you can use",
+     "blurb": "Rooms, ears, and pictures from echoes",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Light in matter, and light that bends itself",
+   "lectures": [
+    {
+     "id": "ow-5-1",
+     "code": "5.1",
+     "title": "Why the sky is blue and glass is clear",
+     "blurb": "Dispersion and scattering",
+     "mins": 60
+    },
+    {
+     "id": "ow-5-2",
+     "code": "5.2",
+     "title": "When light changes the glass",
+     "blurb": "Nonlinear optics",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

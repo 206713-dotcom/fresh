@@ -1,0 +1,338 @@
+# Fresh Beyond, Organic Chemistry, part two.
+
+== oc-4-1
+S: A chess player does not think "what can I move?" but "where do I want to be, and what must come just before?". Chemists did not think like this until about 1960. They tried things and hoped. Then Elias Corey said: start with the molecule you want and take it apart on paper, one bond at a time, until you reach something you can buy.
+<<<
+## Take it apart on paper
+!def Retrosynthesis | Reading reactions backwards. The arrow is a double one, ⇒, and means "can be made from". A cut through a bond gives two pieces, one that gives electrons and one that takes them.
+!def Synthon | The ideal piece of such a cut, such as CH₃⁻ or CH₃CO⁺. What you take from the shelf in its place, such as CH₃MgBr or CH₃COCl, is its real stand-in.
+!key Where to cut? Next to a functional group. In the middle of the molecule rather than at its edge. Where you know a good reaction.
+### Worked example 1: one alcohol, two ways
+Plan 2-phenylpropan-2-ol, C₆H₅–C(CH₃)₂–OH.
+Step 1. An alcohol with three carbons at its C–OH: think of a Grignard and a C=O.
+Step 2. Cut at the ring: C₆H₅MgBr + acetone, (CH₃)₂C=O. Cut at a methyl: CH₃MgBr + acetophenone, C₆H₅COCH₃.
+Step 3. Both work. Take the one whose parts are cheap and pure. A plan is a choice, not a single truth.
+!fig {"t":"draw","h":220,"e":["box 160 14 160 40 t","text 240 34 ink |the alcohol","arrow 200 58 120 104 gold","arrow 280 58 360 104 gold","text 120 78 gold |cut 1","text 362 78 gold |cut 2","box 20 108 190 40 blue","text 115 128 ink |ring–MgBr + acetone","box 270 108 194 40 blue","text 367 128 ink |CH₃MgBr + ring–CO–CH₃","text 115 170 dim |both on the shelf","text 367 170 dim |both on the shelf","text 240 204 t |read upwards, it is the recipe"]} | A tree of plans. Each branch ends where the shop begins.
+### Worked example 2: an ester you can smell
+Isoamyl acetate smells of bananas: CH₃CO–O–CH₂CH₂CH(CH₃)₂. Take it apart.
+Step 1. Cut the C–O bond next to C=O: acid part CH₃CO⁺, alcohol part ⁻O–CH₂CH₂CH(CH₃)₂.
+Step 2. Real ones: acetic acid and 3-methylbutan-1-ol.
+Step 3. Equilibrium with $K\approx4$: with equal amounts $\frac{x^2}{(1-x)^2}=4$, $x=\frac23$. Take three times as much acid: $\frac{x^2}{(1-x)(3-x)}=4$ gives $x=0.903$. The cheap one goes in excess.
+## The yield eats everything
+!thm Yields multiply | In a chain of steps with the yields $y_1,y_2,\dots$ one gets $y_1y_2\cdots$ in the end.
+### Worked example 3: in a line or as a tree?
+Six pieces are to be joined, each joining gives 80%. Compare one after another with two halves that are made apart and then joined.
+Step 1. In a line: 5 joinings one after another for the first piece: $0.8^5=0.328$.
+Step 2. As a tree: each half of 3 pieces needs 2, then 1 more: the longest way has 3: $0.8^3=0.51$.
+Step 3. That is more than half again as much, and the two halves can be made at the same time by two people. So cut in the middle. With 50 steps of 90% only 0.5% is left: 200 g at the start for 1 g.
+## Hide what must not react
+!def Protecting group | A cap on a group that would disturb. Put it on, do the work, take it off. Each costs two steps, so the best plan needs none.
+### Worked example 4: the wrong end is quicker
+You have O=CH–CH₂CH₂–COOCH₃ and want to change only the **ester** into CH₂OH. LiAlH₄ attacks aldehydes first. What to do?
+Step 1. Turn the aldehyde into an acetal with ethane-1,2-diol and acid. An acetal does not care about LiAlH₄ or bases.
+Step 2. LiAlH₄: the ester becomes CH₂OH.
+Step 3. Water and acid: the aldehyde is back. If you want the **other** end changed, it is easier: NaBH₄ takes the aldehyde and leaves the ester alone.
+## Only one hand
+### Worked example 5: a hundred to nothing
+A drug has 3 stereocentres. How many forms are there? What does it mean if each centre is made by chance?
+Step 1. $2^3=8$. One of them is wanted: 12.5% of the product. The rest is waste, or worse.
+Step 2. A **chiral catalyst** holds the molecule in a pocket with a left or right shape. Say each centre is made with 99 : 1.
+Step 3. $0.99^3=97.0$% are right. For such catalysts Knowles, Noyori and Sharpless got the Nobel Prize in 2001, and List and MacMillan in 2021 for small organic ones without any metal.
+### Worked example 6: how much is thrown away?
+In a synthesis 100 kg of a product come with 2500 kg of solvents, salts and water. Find the **E factor** (kg of waste per kg of product). Compare atom economy: C₂H₄ + H₂O → C₂H₅OH and C₂H₅Br + NaOH → C₂H₅OH + NaBr.
+Step 1. $E=25$. Petrol: 0.1. Drugs: 25 to 100.
+Step 2. First way: all atoms stay: 100%.
+Step 3. Second: $\frac{46}{46+103}=30.9$%. So even with a yield of 100% two thirds of the mass are salt. A good plan counts atoms too.
+### Going deeper: a red bark and a hundred chemists
+In 1962 a botanist cut bark from a Pacific yew in the state of Washington. In it was a substance that stopped cancer cells from dividing: taxol. One tree, a hundred years old, gave less than what one patient needs. In 1994 two groups, those of Robert Holton and K. C. Nicolaou, had built it from scratch within days of each other: 11 stereocentres, four rings, some 40 steps. It was a triumph, and useless for the hospital, for the yield was far too small. The solution was a plan of another kind: the **needles** of the common European yew hold a molecule that is nearly taxol, and they grow again. Four steps in the laboratory do the rest. Later one let cells of the tree grow in tanks. The best place to cut a molecule may lie in a hedge.
+!exam Write the steps backwards with ⇒, then forwards with reagents over each arrow. Check each step for **other** groups that the reagent would attack.
+>>>
+F: Y=y_1y_2\cdots y_n :: yields multiply
+F: E=\frac{\text{kg of waste}}{\text{kg of product}} :: E factor
+F: \text{atom economy}=\frac{M_{\text{wanted}}}{\sum M_{\text{all products}}} :: which share of the atoms stays
+W: Planning a Grignard with an OH, NH or COOH in the same molecule. It is destroyed at once.
+W: Adding the losses of the steps. They multiply.
+W: "The shortest plan is always best." Poison, price and purification count as well.
+N: [2] Four steps with 90, 80, 75 and 60%. Find the whole yield in %. = 32.4 ~ 0.13
+N: [2] Ten steps with 85% each. How much is left, in %? Give your answer to 3 significant figures. = 19.6874 ~ 0.06
+N: [2] Eight pieces as a tree: how many joinings are on the longest way? = 3 ~ 0.012
+N: [2] How many stereoisomers has a molecule with 5 stereocentres, at most? = 32 ~ 0.13
+N: [2] 98% selectivity at each of 4 centres. How many percent have all four right? Give your answer to 3 significant figures. = 92.2368 ~ 0.06
+N: [2] 20 kg of product and 900 kg of waste. Find the E factor. = 45 ~ 0.18
+N: [2] Atom economy of CH₃COOH (60) + C₂H₅OH (46) → ester (88) + H₂O (18), in %? Give your answer to 3 significant figures. = 83.0189 ~ 0.06
+N: [2] $K=4$, equal amounts. What percent of the acid becomes ester? Give your answer to 3 significant figures. = 66.6667 ~ 0.06
+N: [2] One needs 5 g in the end after steps with 50% in all. The molar mass doubles from start to end. How many grams at the start? = 5 ~ 0.02
+C: [1] The arrow ⇒ means | reacts to | *can be made from | is equal to | boils | Read backwards.
+C: [2] Which reagent changes the aldehyde and leaves the ester? | LiAlH₄ | *NaBH₄ | CH₃MgBr in excess | none | The milder one.
+C: [2] A cut in the middle is good, because | it looks nice | *both halves can be made apart, and fewer steps lie in a row | it needs no reagents | the middle is weak | Yields multiply along the longest way.
+C: [2] An acetal protects against | acid and water | *bases and Grignard reagents | everything | heat only | Acid with water takes it off.
+C: [2] A Grignard reagent with an OH in the same molecule | reacts at the C=O first | *takes the H of the OH and is gone | does nothing | gives an ether | An acid–base reaction is the fastest.
+C: [2] Atom economy of 100% is typical of | substitutions | *additions | eliminations | hydrolyses | Nothing leaves.
+C: [2] Taxol for patients came mostly from | total synthesis | *a precursor in yew needles and a few steps | old bark for ever | bacteria | A half-synthesis.
+X: [2] $n$ steps, each with the yield $y$. What is left? (in y,n) = y^n
+X: [2] A tree with $2^k$ pieces, each joining with the yield $y$. What is left of the longest way? (in y,k) = y^k
+Q: [4] Plan 1-phenylethanol, C₆H₅–CH(OH)–CH₃, by a Grignard in two ways, and say one thing that you must keep away.
++ C₆H₅MgBr + ethanal :: phenylmagnesium|C₆H₅MgBr|ethanal|acetaldehyde|CH₃CHO
++ CH₃MgBr + benzaldehyde :: CH₃MgBr|methylmagnesium|benzaldehyde|C₆H₅CHO
++ then dilute acid :: acid|H₃O|water after
++ no water or alcohol before that :: dry|no water|moisture
+A: Cut at the ring: phenylmagnesium bromide and ethanal. Or cut at the methyl group: methylmagnesium bromide and benzaldehyde. In both cases dilute acid is added at the end to turn the alkoxide into the alcohol. Until then all must be dry, for water or alcohol gives its hydrogen to the Grignard reagent and destroys it.
+Q: [3] A plan has 20 steps in a row with 90% each. Another has the same steps as a tree with at most 8 in a row. Compare them.
++ line: $0.9^{20}=12\%$ :: 12|0.9^{20}|0.9^20
++ tree: $0.9^8=43\%$ :: 43|0.9^8
++ less material at the start, and work side by side :: less|material|parallel|same time
+A: In a row $0.9^{20}$ is about 12%, in the tree $0.9^8$ is about 43% of the first materials of the longest branch. So one needs only a third or so as much of them. In addition several people can work on the branches at the same time, and a failure late in one branch does not ruin everything.
+
+
+== oc-4-2
+S: Nylon, silk, a plastic bag, wood, hair and the shell of a crab have one thing in common: the same small piece, hung on again and again, ten thousand times. In 1920 Hermann Staudinger said that there are such giant molecules. Colleagues told him to purify his stuff properly, then it would turn out small. He was right, and got the Nobel Prize 33 years later.
+<<<
+## Two ways to make a chain
+!def Chain growth | A radical (or ion) opens a double bond, and the new end opens the next one: $n\,$CH₂=CHX → –(CH₂–CHX)–. Few chains, each finished within a second. Polyethene, PVC, polystyrene, Teflon.
+!def Step growth | Molecules with **two** groups each join anywhere, mostly with loss of water: polyesters, nylon. All grow slowly together.
+!thm Carothers | In step growth with equal numbers of both groups, when the share $p$ of the groups has reacted, the chains have on average $\overline n=\dfrac1{1-p}$ pieces.
+### Proof
+At the start there are $N$ molecules. Each bond that forms makes one molecule fewer. After $pN$ bonds $N(1-p)$ are left. Average: $\frac N{N(1-p)}$. $\blacksquare$
+### Worked example 1: 95% is not good enough
+Which $\overline n$ does one get for 95%, 99%, 99.5%? A fibre needs about 150.
+Step 1. 20, 100, 200.
+Step 2. For 150: $p=1-\frac1{150}=99.3$%. In any other field a yield of 95% would be splendid. Here it is glue.
+Step 3. So everything must be very pure, exactly 1 : 1, and the water has to be driven out. With 1% too much of one kind: $\overline n$ at best $\frac{1+r}{1-r}$ with $r=0.99$: 199.
+!fig {"t":"chart","x":[0,1],"y":[0,60],"lx":"share p that has reacted","ly":"pieces in a chain","xt":[[0,"0"],[0.5,"0.5"],[0.9,"0.9"],[1,"1"]],"yt":[[10,"10"],[30,"30"],[50,"50"]],"c":[{"f":"1/(1-x)","to":0.983,"col":"red","lab":"step growth","at":0.94,"dx":-52,"dy":-14},{"p":[[0.02,48],[0.98,48]],"col":"blue","dash":1,"lab":"chain growth: long from the start","at":0.4,"dx":0,"dy":-12}]} | In step growth nothing much happens until the last few percent. Then the chains shoot up.
+### Worked example 2: nylon on a stick
+A layer of a diamine in water, below it a diacid chloride in a solvent. Pull at the skin between them, and an endless thread comes out. What reacts? How long is one piece in nylon-6,6?
+Step 1. –NH₂ + Cl–CO– → –NH–CO– + HCl: an **amide**.
+Step 2. The names count carbons: 6 in the diamine, 6 in the diacid. Mass of one repeat: $226$ g/mol.
+Step 3. A chain of 12 000 g/mol has $\frac{12\,000}{226}=53.1$ repeats. The N–H of one chain holds the C=O of the next by a hydrogen bond, every few atoms: so it is strong. Silk does the same.
+## What decides how it feels?
+!key **Long** and **straight** chains lie side by side: stiff and strong. **Branches** keep them apart: soft. **Cross-links** tie them into a net: it does not melt. **Bulky** groups stop the turning: hard like glass.
+### Worked example 3: one gas, two plastics
+Ethene gives a carrier bag that rustles (HDPE, 0.96 g/cm³) or a soft foil (LDPE, 0.92). Why? And what did Ziegler find?
+Step 1. Hot radicals at 2000 bar turn round and bite into their own chain: branches. Soft.
+Step 2. In 1953 Karl Ziegler found a mixture with titanium that does it at room pressure, in a jar for preserving fruit. The chains are straight.
+Step 3. Giulio Natta put propene in: all CH₃ groups on the **same** side. Such chains wind to spirals that fit together: it melts only at 165 °C. With the groups at random it is a sticky mass. The same formula, only the order is different.
+### Worked example 4: how rubber remembers
+Natural rubber flows in the sun and breaks in the cold. In 1839 Charles Goodyear dropped some with sulfur on a hot stove. What happened?
+Step 1. Sulfur bridges join the chains, about one for every hundred pieces: a net.
+Step 2. If you pull, the tangled chains get straight: less disorder. If you let go they tangle again. It is not energy that pulls it back but **entropy**.
+Step 3. So a stretched rubber band gets **shorter** when it is warmed, while a wire gets longer. Try it with a hair-dryer and a weight. More sulfur: 30% gives the hard black of old telephones.
+## The chains of life
+### Worked example 5: why wood is not a potato
+Starch and cellulose are both chains of glucose, C₆H₁₀O₅ in each piece. One is food, the other a tree. Where is the difference?
+Step 1. In starch the bond points down (α), in cellulose sideways (β). A single OH at one carbon.
+Step 2. α: the chain bends to a spiral, water gets in, enzymes cut it. β: each piece is turned by half a turn, the chain is straight, and lies in bundles held by hydrogen bonds.
+Step 3. We have the enzyme for α only. Cows do not have it for β either, but bacteria in their stomach do. The commonest plastic of the Earth is not made by us: about $10^{11}$ tonnes of cellulose grow each year.
+### Worked example 6: a protein in a machine
+Bruce Merrifield hung the first amino acid on a plastic ball, so that after each step all the rest could be washed away. Each amino acid needs 2 reactions of 99.5%. How much is right after 50 of them?
+Step 1. 100 reactions: $0.995^{100}=60.6$%.
+Step 2. With 95% each: 0.6%. That is why one uses each reagent in large excess: it can be washed off.
+Step 3. What took years before 1963 took days: a small protein of 124 pieces in 1969, by a machine that he had built in his cellar. Insulin of 51 pieces needs bacteria all the same: they do it with 99.99%.
+### Going deeper: the end of a bag
+A polyethene bag is used for a quarter of an hour, and lasts for centuries, since no enzyme knows a C–C chain without anything to hold on to. Esters are another matter: water can cut them. In 2016 Japanese researchers found in the dirt outside a bottle recycling plant a bacterium that **eats** PET bottles. It had made the enzyme for it in the seventy years since PET exists, probably from one that cuts the wax of leaves. By changing a few pieces, others have made it quicker: now a tonne of bottles falls apart into its two starting materials within a day, at 72 °C, and new clear bottles are made from them. For polyethene there is nothing nearly as good so far. A chemist of the future will ask before the first step: how does it come apart again? That is retrosynthesis, too.
+!exam To find the monomer: chain only of C → look for the C=C (two atoms per piece). Ester or amide in the chain → cut there and give back H and OH.
+>>>
+F: \overline n=\frac1{1-p} :: average length in step growth
+F: \overline n_{\max}=\frac{1+r}{1-r} :: if one kind is short, ratio r < 1
+F: M=n\cdot M_{\text{repeat}} :: mass of a chain
+W: "Polyethene contains double bonds." They are used up when the chain grows.
+W: "Plastics are all alike." A net does not melt, a branched chain is soft, a straight one is stiff.
+W: Forgetting the water that leaves when an ester or amide forms.
+N: [2] $p=0.98$. Find the average number of pieces. = 50 ~ 0.2
+N: [2] Which $p$ in % gives 400? Give your answer to 3 significant figures. = 99.75 ~ 0.06
+N: [2] $r=0.98$. How many pieces at most? = 99 ~ 0.4
+N: [2] Polyethene (28 g/mol per piece) with 420 000 g/mol. How many pieces? = 15000 ~ 60.0
+N: [2] How long is this chain stretched out, in μm (0.254 nm per piece)? = 3.81 ~ 0.015
+N: [2] Glucose has 180 g/mol. What is the mass of one piece in starch, in g/mol? = 162 ~ 0.65
+N: [2] A protein is made in 30 steps of 99%. How much is right, in %? Give your answer to 3 significant figures. = 73.97 ~ 0.06
+N: [2] How many different chains of 4 pieces can be made from 20 amino acids? = 160000 ~ 640.0
+N: [2] PET has 192 g/mol per repeat. How many grams of terephthalic acid (166) does 1 kg of PET give back? Give your answer to 3 significant figures. = 864.583 ~ 0.6
+C: [1] The monomer of –(CH₂–CHCl)– is | CH₃CH₂Cl | *CH₂=CHCl | CHCl=CHCl | CH₄ | PVC.
+C: [2] Kevlar is stronger than nylon, because its chains | are longer only | *are stiff with rings and lie side by side with hydrogen bonds | have branches | are cross-linked with sulfur | Flat and straight.
+C: [2] A plastic that chars but does not melt is | a straight chain | *a net with cross-links | branched | very pure | Bakelite.
+C: [2] In chain growth half way through one has | many middle-sized pieces | *long chains and untouched monomer | only dimers | a net | Few chains, each done quickly.
+C: [2] Humans cannot digest cellulose, since | it is poison | *our enzymes fit only the α bond | it contains no energy | it is too hard to bite | One bond points another way.
+C: [2] Adding a bit of a molecule with only **one** group in step growth | makes longer chains | *stops the chains and limits their length | does nothing | makes a net | A cap on the end.
+C: [2] And one with **three** groups? | stops it | *ties the chains to a net | makes oil | does nothing | Glue that sets.
+X: [2] Share $p$ has reacted. What share of all molecules is left? (in p) = 1-p
+X: [2] Each of $n$ steps is right with $y$. How many percent are right at the end? (in y,n) = 100*y^n
+Q: [4] Explain why nylon is made only from very pure materials in exactly equal amounts, although for most reactions this does not matter.
++ $\overline n=\frac1{1-p}$: long chains only near 100% :: long|99|near|\frac1
++ one kind too much: all ends are of the same kind and stop :: ends|excess|same|stop
++ impurities with one group cap the ends :: impurit|cap|one group
++ short chains make no strong fibre :: weak|short|strong|fibre
+A: The chains get long only when nearly all groups have reacted: with 95% they have 20 pieces, with 99.5% 200. If there is too much of one kind, in the end all chains have the same groups at both ends and nothing can react any more. An impurity with only one group closes an end for ever. Short chains slip past each other, so there is no strong fibre.
+Q: [3] Why does a rubber band get shorter when it is heated while stretched by a weight?
++ stretching puts the chains in order :: order|straight
++ warm: more motion, disorder counts more ($TS$) :: entropy|disorder|motion
++ so they pull together more strongly :: pull|short|contract
+A: In the stretched band the chains are drawn out straight, which is an ordered state. They want to be tangled, for there are many more ways to be so. This pull comes from entropy and is proportional to the temperature. If the band is heated, it pulls more strongly and lifts the weight a little.
+
+== oc-5-1
+S: A white powder lies in the flask. Nobody has ever seen a molecule of it, and nobody ever will: it is too small for any light. And yet in an hour a chemist can say exactly how its forty atoms are joined together. Not by looking. By listening to how it rings.
+<<<
+## Weighing
+### Worked example 1: whole numbers that are not whole
+!def Mass spectrum | Molecules are given a charge and bent in a magnetic field: the heavy ones less. One reads off mass divided by charge.
+A peak at 46.0055 and one at 46.0419. Which is which?
+Step 1. Possible: $\text{CH}_2\text{O}_2$ $=12.000+2(1.00783)+2(15.9949)=46.0$; $\text{C}_2\text{H}_6\text{O}=46.0$.
+Step 2. Formic acid and ethanol. Both "46" on a kitchen scale; a mass spectrometer at a resolution of 20 000 separates them easily.
+Step 3. The trick is that only carbon-12 is a whole number exactly, by definition. Hydrogen is slightly heavy (0.00783), oxygen slightly light. So each formula has its own fingerprint in the fourth decimal place.
+### Worked example 2: a brother in the peak
+A peak at 108 and another at 110, nearly as tall. What is in it?
+Step 1. Bromine is $^{79}$Br (50.7%) and $^{81}$Br (49.3%): two peaks two apart, nearly equal.
+Step 2. Chlorine: 3 to 1, two apart. Only carbon: $^{13}$C is 1.1%, so a peak one higher of about $1.1n$% for $n$ carbons.
+Step 3. $M+1$ at 6.6% of $M$: $6$ carbons. Nature labels its own atoms, and we only have to count.
+## Ringing
+!thm Nuclear magnetic resonance | A hydrogen nucleus in a field of $B$ tesla turns at $f=42.58\,B$ MHz. Electrons round it screen the field a little: so each kind of hydrogen rings at its own note.
+### Worked example 3: four kinds of hydrogen
+Ethanol, CH₃–CH₂–OH. How many signals, how tall, how split?
+Step 1. Three kinds: 3 H on the first carbon, 2 on the second, 1 on the oxygen. Areas 3 : 2 : 1.
+Step 2. A signal is split by the hydrogens on the **neighbouring** carbon into $n+1$ lines: CH₃ sees 2: a triplet; CH₂ sees 3: a quartet. The OH exchanges so fast that it usually stays one line.
+Step 3. The quartet lies further left (3.7 ppm) because the oxygen pulls electrons away and so takes the shield off. CH₃ at 1.2. Thus one reads: how many kinds, how many of each, who is next to whom, and who sits beside oxygen.
+!fig {"t":"draw","h":225,"e":["line 50 185 450 185 dim","text 250 212 dim |shift (ppm), larger to the left","text 60 168 dim |5","text 180 168 dim |3","text 300 168 dim |2","text 420 168 dim |1","line 150 185 150 70 red","line 142 185 142 95 red","line 158 185 158 95 red","line 134 185 134 125 red","line 166 185 166 125 red","text 150 50 red |CH₂: quartet","line 380 185 380 60 blue","line 370 185 370 85 blue","line 390 185 390 85 blue","text 380 40 blue |CH₃: triplet","line 70 185 70 130 green","text 70 110 green |OH"]} | Ethanol. Three groups; the heights of the lines in each follow the triangle of Pascal.
+### Worked example 4: how far apart are the lines?
+A doublet, 400 MHz machine, the two lines 0.018 ppm apart. What is $J$? And on a 100 MHz machine?
+Step 1. $0.018\cdot400=7.2$ Hz.
+Step 2. $J$ stays 7.2 Hz, for it comes from the bonds, not the magnet. In ppm it becomes four times as large: the lines seem to move apart.
+Step 3. So with a stronger magnet the groups move apart but the splitting stays: a tangle at 60 MHz becomes clean at 600. That is what the money is for.
+### Worked example 5: a whole molecule
+Formula C₄H₈O₂. NMR: 4.1 (quartet, 2H), 2.0 (singlet, 3H), 1.25 (triplet, 3H). Infrared: a strong band at 1740.
+Step 1. Degrees of unsaturation: $\frac{2\cdot4+2-8}2=1$: one ring or one double bond. 1740: a C=O of an ester.
+Step 2. Quartet-triplet of 2H and 3H: an ethyl group on oxygen (4.1 is far left). The singlet of 3H has no neighbours: CH₃ next to C=O.
+Step 3. CH₃–CO–O–CH₂–CH₃: ethyl ethanoate, the smell of nail varnish remover. Nobody has seen it. Everybody knows it.
+### Worked example 6: which band?
+Infrared: a bond vibrates like two balls on a spring, $\tilde\nu=\frac1{2\pi c}\sqrt{k/\mu}$. C–H about 3000 cm⁻¹. What about C–D?
+Step 1. $\mu$ for C–H: $\frac{12\cdot1}{13}=0.923$; C–D: $\frac{12\cdot2}{14}=1.714$.
+Step 2. $3000\sqrt{\frac{0.923}{1.714}}=2200$ cm⁻¹.
+Step 3. Heavier means slower, stiffer means faster: C=O (1700) is far above C–O (1100). O–H in alcohols is wide and round, since the molecules hold each other by hydrogen bonds and so pull the spring about.
+### Worked example 7: how much is in it at all?
+A medicine, 2.0 mg, a known standard of 1.0 mg (M = 122), and in the spectrum the medicine's peak has area 0.34 against the standard's 1.00 for one hydrogen each. What is the medicine's molar mass?
+Step 1. mol of standard: $\frac{1.0}{122}=8.2\ \mu$mol. Medicine: $0.34\cdot8.2=2.79\ \mu$mol.
+Step 2. $\frac{2.0\ \text{mg}}{2.79\ \mu\text{mol}}=717$ g/mol.
+Step 3. NMR counts nuclei, and so measures amounts without any calibration curve. Doping tests, the purity of medicines and the honey in honey are checked like this.
+### Going deeper: two men, two machines, one body
+In 1945, within a few weeks of each other, Felix Bloch in Stanford and Edward Purcell at Harvard saw nuclei ring; they shared a Nobel Prize for it in 1952. Chemists took no interest at first: the lines were all in one place. Then in 1949 somebody noticed that they were **not**: the shift, which was at first a nuisance, was the whole treasure. Richard Ernst, a Swiss who had wanted to be a chemist since finding a box of chemicals in his attic at thirteen, worked in the 1960s at a firm in California on a machine so insensitive that the measurement took hours. In 1966 he and Weston Anderson had the idea of hitting all the frequencies at once with a short pulse and taking the answer apart with a Fourier transform. A hundred times quicker. The paper was rejected twice. Then he went further: pulse, wait, pulse, and so unfold the spectrum into two dimensions, so that one sees which hydrogen sits next to which. In 1991 he got his Nobel Prize, alone, and said he had always wanted to be a rock climber. Paul Lauterbur, in 1971, had the same machine and asked a different question: what if the field were not equal everywhere, so that every place rang at another note? Then one could make a picture. A picture of what? Of a mouse. Of an arm. Today some 150 million people a year are pushed into a tube which is nothing but a very large NMR machine, and nobody calls it nuclear.
+!exam Always in this order: formula from the mass, degrees of unsaturation, what kind from the infrared, who is beside whom from the NMR.
+>>>
+F: \text{DoU}=\frac{2C+2+N-H-X}2 :: rings and double bonds together
+F: f=42.58\,B\ \text{MHz} :: hydrogen in a field of $B$ tesla
+F: \text{lines}=n+1 :: split by $n$ neighbouring hydrogens
+F: \tilde\nu\propto\sqrt{k/\mu} :: stiff and light vibrate fast
+W: Counting the hydrogens of the group itself in the splitting. Count the neighbours.
+W: Taking a peak two higher for an impurity. Look whether it is 1:1 or 3:1.
+W: "The spectrum is simple, so the molecule is small." It may be symmetrical.
+N: [2] C₆H₁₂O: degrees of unsaturation? = 1 ~ 0.004
+N: [2] C₅H₈: degrees of unsaturation? = 2 ~ 0.008
+N: [2] $M+1$ is 8.8% of $M$. How many carbons? = 8 ~ 0.032
+N: [2] NMR at 11.7 T: at how many MHz does hydrogen ring? Give your answer to 3 significant figures. = 498.186 ~ 0.6
+N: [2] 0.025 ppm on a 600 MHz machine: $J$ in Hz? = 15 ~ 0.06
+N: [2] $J=8$ Hz on a 400 MHz machine: how many ppm? = 0.02 ~ 8e-05
+N: [2] CH₃ next to a CH₂: into how many lines is it split? = 3 ~ 0.012
+N: [2] Mass of C₂H₆O to four places ($12$, $1.00783$, $15.9949$)? Give your answer to 3 significant figures. = 46.0419 ~ 0.06
+N: [2] A band at 3000 cm⁻¹; $\mu$ grows 1.5 times. New place? Give your answer to 3 significant figures. = 2449.49 ~ 6.0
+C: [1] Carbon-12 has the mass | 12.0107 | *12 exactly | 11.99 | 13 | By definition.
+C: [2] Two peaks two apart and of the same height show | chlorine | *bromine | carbon | nitrogen | 50.7 to 49.3.
+C: [2] The area under an NMR signal gives | the kind | *the number of hydrogens | the mass | the charge | Counting nuclei.
+C: [2] A signal is split by | its own hydrogens | *those on the neighbouring atom | the solvent | the field | $n+1$.
+C: [2] $J$ in Hz on a stronger magnet | grows | *stays the same | shrinks | doubles | It comes from the bonds.
+C: [2] A band at 1740 cm⁻¹ points to | O–H | C–H | *C=O | C–C | An ester or a ketone.
+C: [2] An NMR singlet of 3H without neighbours sits next to | CH₂ | CH₃ | *C=O or another atom without H | OH only | No neighbours.
+X: [2] Degrees of unsaturation for $c$ carbons and $h$ hydrogens (no N, no halogen)? (in c,h) = (2*c+2-h)/2
+X: [2] Splitting in ppm from $j$ Hz on a machine of $m$ MHz? (in j,m) = j/m
+Q: [4] A liquid has M = 60. NMR: 2.2 (singlet, 3H) and 11.5 (singlet, 1H, wide). Infrared: a wide band 2500 to 3300 and a strong one at 1710. What is it, and how do you know?
++ wide 2500-3300 plus 1710: carboxylic acid :: acid|COOH|carboxyl|wide
++ 11.5 far left, wide: acid hydrogen :: 11|acid H|far left|wide
++ 3H singlet: CH3 without neighbours :: CH3|singlet|no neighb
++ CH3COOH = 60: ethanoic acid :: 60|ethanoic|acetic|vinegar
+A: The wide band from 2500 to 3300 together with the strong one at 1710 is the mark of a carboxylic acid. The signal at 11.5 which is wide and stands for one hydrogen is its acid hydrogen. The three hydrogens as one line without splitting are a methyl group with no hydrogen next to it. CH₃COOH has the mass 60, so it is ethanoic acid, vinegar.
+Q: [3] Why does a stronger magnet make a spectrum easier to read?
++ shift in ppm the same, but in Hz the groups move apart :: ppm|Hz|apart|spread
++ J in Hz stays: patterns stay separate :: J|stays|same|overlap
++ also better signal :: signal|stronger|sensit
+A: The shift in ppm stays the same, but in hertz the groups move apart in proportion to the field. The splitting $J$ in hertz does not change, since it comes from the bonds. So groups that overlapped lie apart, and their patterns can be told apart. The signal itself is also stronger, so less substance is needed.
+
+
+== oc-5-2
+S: Every medicine, every scent, every dye has been through this: a brown sludge comes out of the flask, and something white and exact must come out of it. The chemistry is over by then. What follows is a craft with its own mathematics, and more than half of a chemist's days go on it. Nobody writes it into the papers.
+<<<
+## Sharing between two worlds
+!def Partition coefficient | $K=\frac{c_{\text{organic}}}{c_{\text{water}}}$, how a substance divides between two liquids that do not mix.
+### Worked example 1: once or three times?
+5 g in 100 ml water, $K=4$, 150 ml of ether. All at once, or 3 times 50?
+Step 1. Once: $\frac{\text{in ether}}{\text{in water}}=K\frac{V_o}{V_w}=4\cdot1.5=6$: $\frac67=85.7\%$.
+Step 2. Three times 50: each time $\frac{4\cdot0.5}{1+2}$ left over, that is $\frac1{3}$: $\left(\frac13\right)^3=\frac1{27}$ left: $96.3$%.
+Step 3. Little and often beats much at once, always. The same arithmetic as washing a shirt: rinse it three times with a little rather than once with a lot.
+### Worked example 2: an acid that can be switched
+Benzoic acid ($\text{p}K_a=4.2$) in ether and water. At pH 2 and at pH 10?
+Step 1. pH 2: not ionised, likes the ether: it goes over.
+Step 2. pH 10: as benzoate, charged: it stays in the water. Add acid, and it comes back out.
+Step 3. So a mixture of acid, base and neutral stuff is taken apart with nothing but a funnel, some sodium hydroxide and some acid. The oldest trick in the book, and still the cheapest.
+## A race down a column
+!def Chromatography | The mixture flows through a packed tube. Whoever sticks to the packing more is slower. Whoever likes the liquid more is quicker.
+### Worked example 3: did it work?
+Two substances leave a column at 5.00 and 5.40 min, each peak 0.14 min wide at the base. Are they separated?
+Step 1. $R=\frac{2(t_2-t_1)}{w_1+w_2}=\frac{2\cdot0.40}{0.28}=2.86$.
+Step 2. Above 1.5 means separated to the base line. 2.9 is luxury.
+Step 3. Plates: $N=16\left(\frac{t}{w}\right)^2=16\cdot\left(\frac{5.4}{0.14}\right)^2=23800$. Each "plate" is an imagined step of sharing out; a good column has 100 000 of them in a metre.
+!fig {"t":"chart","x":[0,9],"y":[0,1.15],"lx":"minutes","ly":"signal","h":235,"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"f":"exp(-((x-3)/0.09)^2)+exp(-((x-3.3)/0.09)^2)","col":"red","from":2.5,"to":3.9,"lab":"well apart","at":3.15,"dx":0,"dy":-18},{"f":"0.9*exp(-((x-6.4)/0.16)^2)+0.9*exp(-((x-6.65)/0.16)^2)","col":"blue","from":5.6,"to":7.5,"lab":"not apart","at":6.5,"dx":0,"dy":-24}]} | Two pairs on the same column. The first can be caught in separate flasks, the second cannot.
+### Worked example 4: how much may one put on?
+A column holds 50 mg before the peaks go crooked. 3 g of crude are to be cleaned.
+Step 1. 60 runs of 20 minutes: 20 hours.
+Step 2. Or a column of four times the diameter: $4^2=16$ times as much, 800 mg: 4 runs.
+Step 3. Hence in a factory nobody runs columns: there one crystallises, distils or extracts, which costs nothing per kilogram. The column is the tool of the laboratory, where time is cheaper than substance.
+## Crystals
+### Worked example 5: how much comes back?
+10.0 g of crude in boiling water: 100 g dissolve 25 g; cold, 2.0 g. How much pure substance, how much is lost?
+Step 1. Take the least water that just dissolves 10 g hot: 40 g of water.
+Step 2. Cold, 40 g of water hold $0.8$ g: back is $9.2$ g: 92%.
+Step 3. With too much water: 100 g holds 2 g cold: only 80% back. Too little, and it falls out while still hot, dirt and all. The art is in the right amount, and nothing else.
+### Worked example 6: why do crystals become pure?
+A crystal grows by a molecule fitting a hole of exactly its shape. A stranger fits 1000 times worse.
+Step 1. Impurity in the crude: 10%. In the crystal: roughly 100 times less: 0.1%.
+Step 2. Crystallise again: 0.001%. Two crystallisations beat nearly every column.
+Step 3. That is also why glass does **not** become pure: it never chooses. And why some substances will not crystallise at all: an oil that cannot make up its mind. Then one makes a salt of it, which can.
+### Worked example 7: how much is left at the end?
+A synthesis of 8 steps, each 85% yield.
+Step 1. $0.85^8=0.272$: 27%.
+Step 2. With 95% each: $0.663$: 66%.
+Step 3. With 20 steps at 85%: 3.9%. For this reason a long synthesis is planned so that the two halves are made apart and joined only at the end (**convergent**): two arms of 10 steps each at 27% joined once give about 7%, against 0.4%. Also for this reason a method that goes from 85% to 95% is worth more than a new reaction.
+### Going deeper: a Russian, some chalk and a forgotten paper
+In 1903 Mikhail Tsvet, a botanist born in Italy to a Russian father and an Italian mother, gave a lecture in Warsaw. He had taken a glass tube, filled it with powdered chalk, poured a green extract of leaves on top and let petroleum run through. The green band parted. Yellow, yellow-green, green, blue-green, in bands one under the other. He called it chromatography, writing with colour, and said at once that it had nothing to do with colours: it would work just as well with colourless things. Chemists of standing told him that he had destroyed the leaf pigments, that he was seeing artefacts. One of them, Willstätter, who would get the Nobel Prize for the chemistry of leaves, advised against the method. Tsvet died in 1919, at 47, of hunger and illness in the civil war, in Voronezh; on his grave stands "he gave us chromatography". The papers lay forgotten in Russian journals until in 1931 Edgar Lederer, in Heidelberg, got the idea of trying the thing with chalk again, and separated the pigments of egg yolk with it. By 1950 everyone was doing it. Archer Martin and Richard Synge got the Nobel Prize in 1952 for the partition version; in his speech Martin said the idea had come to him in the bath. Today a form of it stands in every laboratory on Earth, and the machines do what the chalk did: let them run, and see who sticks.
+!exam In a question about purifying: what is different about the substances? Solubility, acidity, boiling point, size, how they stick. Use that one difference.
+>>>
+F: \text{fraction left}=\left(\frac{1}{1+KV_o/V_w}\right)^n :: $n$ small extractions
+F: R=\frac{2\Delta t}{w_1+w_2} :: separated at the base from 1.5
+F: N=16\left(\frac{t}{w}\right)^2 :: how good the column is
+F: \text{overall}=\prod y_i :: yields multiply
+W: Using more solvent to extract more. Use it in portions.
+W: Washing crystals with hot solvent: they dissolve again.
+W: Adding percentages of yield instead of multiplying them.
+N: [2] $K=3$, 100 ml water, 100 ml ether. What share goes over? = 75 ~ 0.3
+N: [2] Same, but twice 50 ml: share left behind ($1/2.5^2$) in %? = 16 ~ 0.064
+N: [2] Peaks at 4.0 and 4.6 min, both 0.2 wide. Resolution? = 3 ~ 0.012
+N: [2] $t=6$ min, $w=0.12$: how many plates? = 40000 ~ 160.0
+N: [2] 100 g of water dissolve 30 g hot and 3 g cold. From 12 g crude, how much comes back (least water)? = 10.8 ~ 0.043
+N: [2] 6 steps at 90%: overall yield in %? Give your answer to 3 significant figures. = 53.1441 ~ 0.06
+N: [2] 12 steps at 80%: overall in %? Give your answer to 3 significant figures. = 6.87195 ~ 0.006
+N: [2] A column of 2 cm takes 50 mg. How many mg at 6 cm? = 450 ~ 1.8
+N: [2] One crystallisation takes an impurity from 5% to 0.05%. By what factor? = 100 ~ 0.4
+C: [1] It is better to extract | once with much | *several times with little | with hot solvent | not at all | The same total volume.
+C: [2] Benzoic acid goes into the water layer | at pH 2 | *at pH 10 | always | never | As the ion.
+C: [2] A resolution of 1.5 means | overlap | *separated to the base line | one peak | an error | The rule of thumb.
+C: [2] Narrower peaks mean | fewer plates | *more plates | a longer time | more substance | $N=16(t/w)^2$.
+C: [2] Crystals are pure since | they are cold | *the lattice takes only what fits | they are small | of the washing | A hole of the right shape.
+C: [2] Too much solvent in crystallising means | purer | *less comes back | quicker | hotter | It stays dissolved.
+C: [2] A long synthesis is better planned | in a line | *in two arms joined at the end | with more steps | with fewer flasks | Convergent.
+X: [2] Share left in the water after $n$ extractions with ratio $r=KV_o/V_w$? (in n,r) = (1/(1+r))^n
+X: [2] Overall yield of $n$ steps each of $y$ (as a fraction)? (in n,y) = y^n
+Q: [4] You have 5 g of a mixture: a carboxylic acid, an amine and a neutral hydrocarbon, all oily. How do you separate them with a funnel?
++ dissolve in ether; wash with NaHCO3 or NaOH: acid goes as salt into water :: NaOH|bicarb|base|acid goes
++ then wash with HCl: amine goes as salt into water :: HCl|acid wash|amine
++ what is left in the ether: the neutral one, dry and evaporate :: left|neutral|ether|evaporate
++ each water layer back with the opposite, extract again :: back|acidify|basify|recover
+A: I dissolve everything in ether and shake it with sodium hydroxide solution. The acid turns into its salt and goes into the water. Then I shake what is left with dilute hydrochloric acid: the amine becomes its salt and goes into the water too. In the ether only the neutral hydrocarbon is left, which I dry and evaporate. The first water layer I make acid again, the second alkaline, and shake each with fresh ether to get the acid and the amine back.
+Q: [3] Why does one hardly ever use a column in a factory, though it separates better than anything?
++ little substance per run, long time :: little|amount|load|slow
++ much solvent, which costs money and must be got back :: solvent|cost|waste|recover
++ instead: crystallise, distil, extract, cheap per tonne :: crystall|distil|extract|cheap
+A: A column takes only a small amount in each run and needs a long time and a great deal of solvent, which must be bought and then recovered. For a tonne that is impossible. Crystallising, distilling and extracting cost almost nothing per tonne, so a process is designed so that the product can be cleaned in one of those ways.

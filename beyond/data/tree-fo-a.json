@@ -1,0 +1,69 @@
+{
+ "course": "fo",
+ "part": "fo-a",
+ "files": [
+  "src/fo1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Sums of waves",
+   "lectures": [
+    {
+     "id": "fo-1-1",
+     "code": "1.1",
+     "title": "Any shape from sines",
+     "blurb": "Fourier series",
+     "mins": 50
+    },
+    {
+     "id": "fo-1-2",
+     "code": "1.2",
+     "title": "Turning arrows",
+     "blurb": "The complex form, other periods, filters",
+     "mins": 45
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "From series to transform",
+   "lectures": [
+    {
+     "id": "fo-2-1",
+     "code": "2.1",
+     "title": "The Fourier transform",
+     "blurb": "Signals that never repeat",
+     "mins": 50
+    },
+    {
+     "id": "fo-2-2",
+     "code": "2.2",
+     "title": "Smear and sharpen",
+     "blurb": "Convolution, sampling and the fast transform",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "Waves and heat",
+   "lectures": [
+    {
+     "id": "fo-3-1",
+     "code": "3.1",
+     "title": "Fourier's real problem",
+     "blurb": "Heat and strings, solved by sums",
+     "mins": 50
+    },
+    {
+     "id": "fo-3-2",
+     "code": "3.2",
+     "title": "Pictures from shadows",
+     "blurb": "Two dimensions, crystals and scanners",
+     "mins": 45
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,492 @@
+# Fresh Beyond, Linguistics.
+
+== li-1-1
+S: Say "pin" and then "spin", with your hand in front of your mouth. After the p of "pin" you feel a puff of air; after that of "spin" none. You have done this right every day of your life, and nobody ever told you. Your head is full of rules like this. Linguistics is the science of digging them out.
+<<<
+A linguist does not tell people how they should speak. She asks how they **do** speak, and what they must know to be able to.
+## An instrument from lung to lips
+!def Consonant | Named by three things: **voice** (do the vocal folds hum? s no, z yes), **place** (lips, teeth, palate, …), **manner** (closed, narrow, through the nose, …). [b] = voiced, lips, closed. The **IPA** gives every sound of every language one sign: ship = ʃɪp.
+### Worked example 1: one thing changed
+Which sound does one get from [b] if one (a) switches off the voice, (b) opens the nose, (c) moves to the back of the tongue?
+Step 1. (a) [p]. (b) [m] (with a cold it is the other way round: "I hab a code"). (c) [g].
+Step 2. So sounds are not a heap but a **grid**: p b m, t d n, k g ŋ. Rows and columns, as in the periodic table. Where a language has a gap, one can see it.
+!thm The vowel tube | A tube of length $L$, closed at one end, rings at $f_n=\frac{(2n-1)c}{4L}$. The tongue bends it; the first two notes $F_1,F_2$ (**formants**) make the vowel.
+### Worked example 2: the neutral vowel
+A throat 17.5 cm long, $c=350$ m/s. Find $F_1,F_2,F_3$. And for a child with 12 cm?
+Step 1. $\frac{350}{0.7}=500$, 1500, 2500 Hz. This is the vowel in "a**bou**t" without any effort: the *a*, called schwa, the commonest vowel of English.
+Step 2. Child: $\frac{350}{0.48}=729$ Hz, all almost 50% higher. And yet we hear the same vowel: the ear judges the **pattern**.
+!fig {"t":"chart","x":[600,2600],"y":[200,900],"h":310,"lx":"second formant, Hz","ly":"first formant, Hz","xt":[[1000,"1000"],[1500,"1500"],[2000,"2000"]],"yt":[[300,"300"],[500,"500"],[700,"700"]],"c":[{"p":[[2300,280],[1720,660],[1090,730],[870,310],[2300,280]],"col":"dim","dash":1}],"pts":[{"x":2300,"y":280,"lab":"i  see","dx":10,"dy":4},{"x":870,"y":310,"lab":"u  two","dx":-2,"dy":22},{"x":1090,"y":730,"lab":"father","dx":-46,"dy":-12},{"x":1720,"y":660,"lab":"æ  cat","dx":10,"dy":-8},{"x":1500,"y":500,"lab":"ə  about","dx":10,"dy":-6,"col":"red"}]} | The map of vowels. Its corners are the farthest that the tongue can go. Values of a man's voice, rounded. (Linguists mostly draw it the other way round, so that it looks like a mouth seen from the left.)
+## Same or different?
+!def Phoneme | Two sounds belong to different phonemes if swapping them changes a word (**minimal pair**: bat/pat). If each only occurs where the other cannot, they are one phoneme in two forms (**allophones**).
+### Worked example 3: the puff
+[pʰ] stands in pin, pot, pay; [p] in spin, spot. In Hindi *pal* means "moment" and *pʰal* "fruit". What follows for English and for Hindi?
+Step 1. English: at the start of a stressed syllable with, after s without. Never both in the same place: one phoneme /p/.
+Step 2. Hindi: a minimal pair: two phonemes.
+Step 3. So a Hindi speaker hears clearly what an English one overhears. You do not hear sounds, you hear **your** phonemes.
+### Worked example 4: solve it like a detective
+English plurals: cats [s], dogs [z], cups [s], bees [z], buses [ɪz], books [s], judges [ɪz]. Find the rule.
+Step 1. After a hissing sound (s, z, ʃ, tʃ, dʒ): [ɪz].
+Step 2. Otherwise after a voiceless one [s], after a voiced one (vowels too) [z].
+Step 3. Test with a word that nobody has ever heard: one *wug*, two …? Jean Berko asked children of four in 1958. "Wugs", with [z]. They had never heard it, so they had not copied it: they had the **rule**.
+## Where the ear draws the line
+### Worked example 5: b or p in milliseconds
+Between the opening of the lips and the hum of the voice there lie in "ba" about 0 ms, in "pa" 60 ms. A computer makes steps of 10 ms. People say "ba" up to 20, "pa" from 30. The share of "pa" is $\frac1{1+e^{-(t-25)/2}}$. Find it at 20, 25, 30.
+Step 1. $\frac1{1+e^{2.5}}=7.59$%, 50%, 92%.
+Step 2. The step from 20 to 30 one hears at once; that from 0 to 10, just as large, hardly at all. We hear in **drawers**.
+Step 3. Babies of one month do this too. And, a surprise, chinchillas. So the line was there first, in the ear, and languages have settled along it.
+### Worked example 6: the door closes
+At 6 to 8 months Japanese and American babies tell r and l apart equally well, about 65%. At 10 to 12 months the Americans reach 74%, the Japanese 60. What has happened?
+Step 1. They have not lost the ear, they have learnt what does **not** matter.
+Step 2. Learning a language begins with forgetting: all others.
+### Going deeper: the alphabet of a king
+In 15th-century Korea one wrote with Chinese characters, thousands of them, made for quite another language; so only a few could read. King Sejong found this unbearable. "Among the simple people there are many who have something to say and cannot express it," he wrote, and made something new in 1443, partly with his own hands: Hangul. The shapes were not chosen at random. ㄱ (g) is a drawing of the tongue, how its back rises; ㄴ (n) its tip at the teeth; ㅁ (m) the mouth. If the puff of air is added, the letter gets one stroke more: ㄱ → ㅋ, ㄷ → ㅌ. It is the **grid** of worked example 1, centuries before linguists drew it. "A clever man can learn them before the morning is over," says the handbook of 1446, "even a stupid one can learn them in ten days." The scholars at court were against it, for just that reason. A later king forbade it after insulting posters about him had appeared. In the 20th century, under Japanese rule, people went to prison for a dictionary of it. Today Korea celebrates its alphabet with a public holiday.
+!exam For data problems: write down **what stands to the left and right** of each sound. If you can foresee which one comes: allophones. If not, look for a minimal pair.
+>>>
+F: f_n=\frac{(2n-1)c}{4L} :: resonances of the throat
+F: \text{minimal pair}\Rightarrow\text{two phonemes} :: bat / pat
+F: \text{/z/}\to[ɪz],[s],[z] :: the plural rule
+W: Taking letters for sounds. "Ship" has three sounds; "box" four.
+W: "Dialects are sloppy." They have rules, only others.
+W: Calling a sound "hard" or "soft" instead of voiced, voiceless.
+N: [1] How many sounds (phonemes) are in "through"? = 3 ~ 0.012
+N: [1] And in "box"? = 4 ~ 0.016
+N: [2] $L=14$ cm, $c=350$ m/s. Find $F_1$ in Hz. = 625 ~ 2.5
+N: [2] $F_1=550$ Hz, $c=350$. Find $L$ in cm. Give your answer to 3 significant figures. = 15.9091 ~ 0.06
+N: [2] In helium $c$ is 2.7 times as high. $F_1$ was 500 Hz. Find it now. = 1350 ~ 5.4
+N: [2] $\frac1{1+e^{-(t-25)/2}}$: how many % hear "pa" at 28 ms? Give your answer to 3 significant figures. = 81.7574 ~ 0.06
+N: [2] A language has 5 vowels and 12 consonants. How many syllables of the form consonant + vowel are possible? = 60 ~ 0.24
+N: [2] The same with (consonant) + vowel + (consonant), both optional? = 845 ~ 3.4
+N: [2] We speak about 14 phonemes a second. How many in a speech of 5 minutes? = 4200 ~ 17.0
+C: [1] [z] differs from [s] by | place | manner | *voice | length | Hand on the throat.
+C: [1] [m] is made | at the teeth | *with the lips, through the nose | without voice | at the back | Hold your nose and try.
+C: [2] In Japanese r and l are | two phonemes | *not told apart by any words | missing entirely | vowels | One phoneme.
+C: [2] The past of "wug" as a verb ("yesterday he …") ends in | [t] | *[d] | [ɪd] | [s] | g is voiced.
+C: [2] And that of "to blick" in | *[t] | [d] | [ɪd] | [z] | k is voiceless.
+C: [2] Which of these could be an English word, though it is none? | bnick | *blick | ngick | tlick | The rules of beginnings.
+C: [2] Children's r is often w ("wabbit"). They mostly | hear no difference | *hear it but cannot make it yet | copy a parent | are naughty | They protest if you say "wabbit".
+X: [2] Give the third resonance of a tube of length $L$ closed at one end. (in c,L) = 5*c/(4*L)
+X: [2] $v$ vowels, $k$ consonants: how many words of the form CVCV? (in k,v) = k^2*v^2
+Q: [4] In a language [ʃ] stands in *ʃi, ʃima, oʃi*, and [s] in *sa, so, kasu, sen*. One phoneme or two? How do you find out, and what do you predict for a borrowed word "si"?
++ look at the neighbours: ʃ before i :: before i|next to i|neighbour|follow
++ s before all others :: s before|other|a|elsewhere
++ never in the same place, so one phoneme :: one phoneme|allophone|complementary|never
++ prediction: "si" is said ʃi :: ʃi|shi|predict|borrow
+A: I write down what follows: [ʃ] stands only before i, [s] only before a, o, u, e. So one can foresee which one comes and there is no minimal pair: they are two forms of one phoneme /s/. It becomes [ʃ] before i, since the tongue is already on its way there. A borrowed "si" should come out as "shi", and so it does in Japanese.
+Q: [3] What does the wug test show, and why did it need an invented word?
++ children have a rule :: rule
++ with real words they could have learnt it by heart :: heard|memor|heart|copied|imitat
++ they say wugs with z :: z|wugs|right
+A: Children of four say "two wugs" with the right [z]. Had one asked for "dogs", they could have learnt this by heart. They cannot have heard "wugs" from anybody, so they must have formed it by a rule that they had worked out themselves.
+
+
+== li-1-2
+S: "Antidisestablishmentarianism" is long; but in Turkish or Greenlandic a whole sentence can be one word that has never been said before and that everyone understands at once. And if you count the words of any book in any language, the same strange law comes out, and nobody knows for sure why.
+<<<
+## Bricks
+!def Morpheme | The smallest piece that means something. un-believ-able: three. Free ones can stand alone (dog), bound ones cannot (-s, un-). **Derivation** makes new words (teach → teacher), **inflection** forms of the same one (teach → teaches).
+### Worked example 1: the order of the bricks
+"Unlockable" means two things. Which, and why?
+Step 1. un + (lock + able): cannot be locked.
+Step 2. (un + lock) + able: can be unlocked.
+Step 3. The same bricks in the same row, but another **building**. Words are not chains but trees. Keep this in mind for sentences.
+!fig {"t":"draw","h":175,"e":["line 110 36 50 72 dim","line 110 36 160 72 dim","line 160 101 115 137 dim","line 160 101 205 137 dim","text 110 24 t |adjective","text 50 89 t |un","text 160 89 t |adjective","text 115 154 t |lock","text 205 154 t |able","line 360 36 420 72 dim","line 360 36 310 72 dim","line 310 101 265 137 dim","line 310 101 355 137 dim","text 360 24 t |adjective","text 420 89 t |able","text 310 89 t |verb","text 265 154 t |un","text 355 154 t |lock"]} | Left: "not lockable". Right: "able to be unlocked".
+### Worked example 2: four kinds of language
+"I shall not come." Chinese: *wǒ bù huì lái* (4 pieces, 4 words). Turkish: *gelmeyeceğim* = gel-me-yecek-im, come-not-will-I (4 pieces, 1 word). Latin: *non veniam* (the ending *-am* says I, one, future, all in one). Compute "pieces per word" for Chinese and Turkish.
+Step 1. $1$ and $4$.
+Step 2. English lies near 1.7. Greenlandic reaches 3.7 on average. None of it is more "primitive": what one language does with endings, the other does with order.
+### Worked example 3: read a language you have never seen
+Swahili: *ninasoma* I read, *unasoma* you read, *anasoma* he/she reads, *nilisoma* I read (past), *tutasoma* we shall read. What does "they will read" need, and what does *ulisoma* mean?
+Step 1. Compare in pairs: ni- I, u- you, a- he/she, tu- we; -na- now, -li- past, -ta- future; -soma read.
+Step 2. *ulisoma*: you read (past). "They" (*wa-*) cannot be found from the data: *watasoma*.
+Step 3. You have just done, in one minute, what a field linguist does for years.
+## Zipf's law
+!thm Zipf | Sort the words of a text by how often they occur. The word of rank $r$ comes about $f(r)\approx\frac Cr$ times.
+### Worked example 4: the first few do half the work
+In English "the" makes up about 6% of all words. What does Zipf give for ranks 2, 10, 1000? What share do the first 100 take?
+Step 1. 3%, 0.6%, 0.006%.
+Step 2. $6\%\cdot\left(1+\frac12+\dots+\frac1{100}\right)=6\cdot5.187=31.1$%. Measured: about half. Zipf is a bit too kind to the middle.
+Step 3. Of the **different** words in a book about half occur only once. So the words that you look up are the ones that you will hardly see again.
+!fig {"t":"chart","x":[0,4.3],"y":[-0.2,4.6],"h":290,"lx":"","ly":"log of the count","xt":[[1,"10"],[2,"100"],[3,"1000"],[4,"10 000"]],"yt":[[1,"10"],[2,"100"],[3,"1000"],[4,"10 000"]],"c":[{"f":"4.2-x","from":0,"to":4.2,"col":"red"}],"pts":[{"x":0,"y":4.2,"lab":"the","dx":10,"dy":-6},{"x":0.3,"y":3.9,"lab":"of","dx":10,"dy":-4},{"x":2,"y":2.2,"lab":"rank 100","dx":10,"dy":-6},{"x":4,"y":0.2,"lab":"","dx":0,"dy":0}]} | To the right the rank, both axes in powers of ten: a straight line with slope −1. True for English, Latin, Chinese, for Shakespeare and for Wikipedia.
+!key **Short means frequent.** Zipf saw also: what one says often gets worn down. *Going to* → *gonna*; *omnibus* → *bus*; *God be with ye* → *goodbye*. Speakers save breath, listeners want clarity; language is the truce between them.
+### Worked example 5: how much does a word surprise?
+Surprise (information): $I=\log_2\frac1p$. "the" with 6%, "giraffe" with one in 4 million. Find $I$.
+Step 1. $\log_2 16.7=4.06$ bits; $\log_24\cdot10^6=21.9$ bits.
+Step 2. A clever code gives the frequent short words. Morse did so with letters: E is a dot, Q is — — · —. Somebody had counted the types in a printer's box for it. Languages do it by themselves.
+### Worked example 6: how many words do you know?
+A dictionary has 60 000 headwords. In a random sample of 200 you know 130. Estimate, with a margin.
+Step 1. $0.65\cdot60\,000=39\,000$.
+Step 2. Margin: $2\sqrt{\frac{0.65\cdot0.35}{200}}=6.7\%$: $\pm4050$.
+Step 3. At 16 that makes some seven new words **a day** since your first birthday. Hardly any of them has been explained to you.
+### Going deeper: the strong and the weak
+Sing, sang, sung. Why do some English verbs do such things? A thousand years ago there was a whole army of them, some three hundred, in tidy classes: *help, holp, holpen*. Then came the upstart *-ed*, and they fell one after the other. In 2007 a group at Harvard followed the irregular verbs from *Beowulf* on. Of 177, 98 are still irregular. And who survived? Not the finest, but the most **used**. They found a law like that of radioactivity: a verb that is used 100 times as rarely loses its irregularity 10 times as fast. For to be irregular a verb must be learnt by heart, and for that one must hear it often. *Be, have, do, go, say, can, will, see, take, get*: the ten commonest verbs of English are all irregular. The researchers dared a forecast: the next to go is *wed*: "newly wedded" is already here. And now and then one swims against the current. *Sneaked* has been turning into *snuck* for a century, because it sounds as if it had always been like that.
+!exam Cut a data set by finding two words that differ in **one** piece of meaning. Then look which piece of sound differs.
+>>>
+F: f(r)\approx\frac Cr :: Zipf
+F: I=\log_2\frac1p :: surprise in bits
+F: \text{unlockable}: un(lock\ able),\ (un\ lock)able :: words are trees
+W: Cutting where there is no meaning: "corner" is not corn + er.
+W: "Languages with few endings have no grammar."
+W: Taking the number of words in a dictionary for the richness of a language.
+N: [1] How many morphemes has "unhappinesses"? = 4 ~ 0.016
+N: [2] How many has "rewritable"? = 3 ~ 0.012
+N: [2] The commonest word comes 9000 times in a book. How often, by Zipf, that of rank 45? = 200 ~ 0.8
+N: [2] $p=\frac1{1024}$. How many bits? = 10 ~ 0.04
+N: [2] A word with 3 bits less surprise is how many times as frequent? = 8 ~ 0.032
+N: [2] Sample of 150, known 90, dictionary 50 000. Estimate the vocabulary. = 30000 ~ 120.0
+N: [2] An irregular verb of a certain frequency has a half-life of 2000 years. How many % are still irregular after 1200? Give your answer to 3 significant figures. = 65.9754 ~ 0.06
+N: [2] And with 100 times less use (half-life 200 years)? Give your answer to 3 significant figures. = 1.5625 ~ 0.006
+N: [2] A text has 5000 words, 1400 different ones. Find the type–token ratio. = 0.28 ~ 0.0011
+C: [1] In "singers" the -s is | derivation | *inflection | a root | free | Still the same word.
+C: [1] "Smog" and "brunch" are | borrowings | *blends | acronyms | inflections | Smoke + fog.
+C: [2] Which cut is right? | un-cle | *read-able | fing-er | ham-mer | A finger does not "fing".
+C: [2] A child says "goed". This shows | a lack of ability | *that it has found the rule | that parents say it | bad hearing | Before that it often said "went".
+C: [2] After Zipf, doubling a text gives | twice as many new words | *fewer new words than the first half | none | more than double | They get rarer and rarer.
+C: [2] The ten commonest English verbs are | regular | *irregular | all borrowed | long | Use protects.
+C: [2] "Unhappier" cannot mean "not happier" though the bricks would allow it. It shows that meaning hangs on | the letters | *the structure | the length | the speaker | (un + happy) + er.
+X: [2] By Zipf the word of rank $r$ makes up the share $\frac Cr$. How many times as frequent is rank $a$ as rank $b$? (in a,b) = b/a
+X: [2] $k$ prefixes, $n$ roots, $s$ suffixes; prefix and suffix may each be left out. How many words are possible? (in k,n,s) = n*(k+1)*(s+1)
+Q: [4] Turkish: *ev* house, *evler* houses, *evim* my house, *evlerim* my houses, *evlerimde* in my houses, *okul* school, *okullar* schools. Give the pieces, "in my school", and say what you notice about the plural.
++ -ler/-lar plural, -im my, -de in :: -ler|lar|plural|im|de
++ order: plural, owner, place :: order|then|first
++ okulumda (accept okulimde with the remark) :: okulumda|okulim|okulum
++ plural vowel follows the vowel of the word (harmony) :: harmony|vowel|e|a|same
+A: -ler is plural, -im "my", -de "in", always in the order noun, plural, owner, place. "In my school" is built the same way: okul + my + in. But the plural is -ler after ev and -lar after okul: the vowel of the ending follows that of the word (vowel harmony). So I expect other vowels in the other endings too, not okulimde but something with darker vowels. And indeed it is okulumda.
+Q: [3] Why are the most frequent verbs irregular of all things?
++ irregular forms must be learnt by heart :: heart|memor|stored
++ only what is heard often is remembered :: often|frequen
++ rare ones fall to the rule -ed :: rule|regular|-ed|forgot
+A: An irregular form cannot be derived; one must have heard and stored it. This only works with words that one hears all the time, such as went or was. If a verb is rare, children do not hear its odd past often enough, use the rule -ed instead, and after a few generations the old form is gone.
+
+
+== li-2-1
+S: "The horse raced past the barn fell." This sentence is correct. Read it again. If you now have the feeling that your brain has stumbled over a step, then you have just noticed the machine that is otherwise so quiet: it builds a tree for every sentence, word by word, in fractions of a second.
+<<<
+## Sentences are trees
+!def Constituent | A group of words that belongs together. Tests: replace it by one word (*it, do so*), move it, ask for it.
+### Worked example 1: a man, a telescope
+"I saw the man with the telescope." Who has the telescope?
+Step 1. Replace: "I saw **him** with the telescope": I have it. "I saw **him**" for all of "the man with the telescope": he has it.
+Step 2. Two trees, two meanings. As with *unlockable*.
+!fig {"t":"draw","h":255,"e":["line 125 36 40 72 dim","line 125 36 150 72 dim","line 150 101 60 147 dim","line 150 101 125 147 dim","line 150 101 205 147 dim","text 125 24 t |sentence","text 40 89 t |I","text 150 89 t |verb group","text 60 164 t |saw","text 125 164 t |the man","text 205 164 red |with …","line 365 36 295 72 dim","line 365 36 385 72 dim","line 385 101 320 147 dim","line 385 101 415 147 dim","line 415 176 365 222 dim","line 415 176 445 222 dim","text 365 24 t |sentence","text 295 89 t |I","text 385 89 t |verb group","text 320 164 t |saw","text 415 164 t |noun group","text 365 239 t |the man","text 445 239 red |with …"]} | Left: "with the telescope" belongs to the seeing. Right: to the man.
+!def Grammar | Rules such as S → NP VP, VP → V NP, NP → Det N, NP → NP PP, PP → P NP. They rewrite until only words are left.
+### Worked example 2: this is the cat
+With 5 rules and 20 words, why is there no longest sentence?
+Step 1. NP → NP PP and PP → P NP: the NP stands inside itself. "The key **in** the box **on** the shelf **in** the room …". **Recursion**.
+Step 2. A finite head, infinitely many sentences. Almost every sentence that you hear today longer than ten words nobody has ever said before.
+### Worked example 3: how many readings?
+Put $n$ PPs behind a "saw the man": "in the park with the telescope on the hill". The number of trees is the Catalan number $C_{n+1}$, $C_k=\frac1{k+1}\binom{2k}k$. Find it for 1, 2, 3, 6.
+Step 1. $C_2=2$, $C_3=5$, $C_4=14$, $C_7=429$.
+Step 2. You notice at most two of them. The first computer programs that analysed sentences found hundreds and were at a loss. Knowledge of the world throws away what is nonsense.
+## Rules that nobody taught you
+### Worked example 4: the question
+"The dog is hungry" → "Is the dog hungry?" A clever child could think: take the first *is* and put it in front. Test this on "The dog that is barking is hungry".
+Step 1. First *is*: "Is the dog that barking is hungry?" Wrong.
+Step 2. Right: "Is the dog that is barking hungry?" One takes the *is* of the **main** clause. One needs the tree, not the row.
+Step 3. Children of three to five were asked in 1987 to put such questions to Jabba the Hutt. They made mistakes, but **never** this one. Rules of language always count in trees. Why only that? Chomsky: because we are born with it. Others: because it can be learnt from the sentences after all. The quarrel is sixty years old and good fun.
+### Worked example 5: what is not possible
+"Who do you think Mary said Tom kissed?" is fine, over any distance. "Who did you meet the man who kissed?" is not. Why not?
+Step 1. The second one drags the *who* out of a relative clause. Such **islands** cannot be left.
+Step 2. Nobody ever told you that this is wrong. How do you know? You have never heard it; but you have never heard "Who do you think the giraffe said the dentist kissed?" either, and that is fine.
+## Order in the world
+!key **Six orders of S, O, V.** Of the world's languages with a clear order some 48% have SOV (Japanese, Turkish, Hindi), 41% SVO (English, Chinese), 8% VSO (Irish, Arabic), 2% VOS, under 1% OVS and OSV. The subject comes first in some nine out of ten.
+### Worked example 6: all mirrored
+Japanese: "I Tokyo **to** went", "Taro**'s** friend's car", "yesterday bought book". What do you predict for a language with the verb first?
+Step 1. Greenberg, 1963: VO languages say "**to** Tokyo", "the book **that I bought**". OV languages turn all of it round.
+Step 2. As if there were **one** switch: head first or head last. English is head first, Japanese head last. Chance would give a wild mixture.
+Step 3. One reason may be the listener: what belongs together stays close that way, and memory is short.
+### Worked example 7: the price of distance
+"The rat **the cat the dog bit** chased died." Three subjects, then three verbs. Why does this break down, when "The dog bit the cat that chased the rat that died" is easy?
+Step 1. Rat must wait for *died*, five words of others in between; the cat as well. Two are open at the same time while a third comes.
+Step 2. The rule permits it; the **memory** does not. Knowing (competence) and doing (performance) are two things.
+### Going deeper: green ideas
+In 1957 a slim book appeared from a small publisher in The Hague: *Syntactic Structures*, by a 28-year-old at MIT who taught German and French to engineers there. In it are the sentences "Colorless green ideas sleep furiously" and "Furiously sleep ideas green colorless". Neither means anything; neither had ever been said. But every speaker of English knows at once that the first is **grammatical**. So grammar is not meaning and not habit. Two years later Chomsky took apart, in a book review, the learning theory of the time, on which it was all stimulus and reward, like rats in a box. His question turned the subject round: not "what do people say?" but "what must be in a head for it to be able to do this?" Half of what came of it has been given up since, also by himself. The question remained. Once there was even a competition for the best text in which the green ideas do make sense. And in 2000 somebody worked out with a simple statistical model that the first sentence is 200 000 times as probable as the second. Neither side thought that this settled it.
+!exam To prove that a sentence has two meanings, draw **two trees** and find for each a paraphrase that only this one has.
+>>>
+F: S\to NP\ VP,\ NP\to NP\ PP :: rules with recursion
+F: C_k=\frac1{k+1}\binom{2k}k :: number of trees
+F: \text{VO}\leftrightarrow\text{preposition},\ \text{OV}\leftrightarrow\text{postposition} :: Greenberg
+W: "Never end a sentence with a preposition." An invention of the 17th century, after Latin.
+W: "It means nothing, so it is ungrammatical."
+W: Thinking of a sentence as a chain of words.
+N: [1] In how many ways can S, V, O be ordered? = 6 ~ 0.024
+N: [2] How many trees with two branches at each fork are there over 5 words ($C_4$)? = 14 ~ 0.056
+N: [2] And over 6 words? = 42 ~ 0.17
+N: [2] 3 determiners, 10 nouns, 6 verbs; S → Det N V Det N. How many sentences? = 5400 ~ 22.0
+N: [2] The same with one optional adjective out of 4 before each noun? = 135000 ~ 540.0
+N: [2] Each NP has an 0.3 chance to contain another NP. How deep is it on average (1 + 0.3 + 0.09 …)? Give your answer to 3 significant figures. = 1.42857 ~ 0.006
+N: [2] 1000 choices for each word. How many sentences of 20 words are there: 10 to the power of? = 60 ~ 0.24
+N: [2] How many humans saying one sentence a second ($3.15\cdot10^7$ s a year) would need $10^{12}$ years for $10^{30}$ sentences? (in $10^{10}$) Give your answer to 3 significant figures. = 3.1746 ~ 0.006
+N: [2] "old men and women": how many readings? = 2 ~ 0.008
+C: [1] Which group is a constituent in "the little girl read a book"? | girl read | *a book | read a | little girl read | It.
+C: [2] "They are hunting dogs." How many trees? | one | *two | three | none | hunting as a verb or not.
+C: [2] A language says "house the in". Its verb probably stands | first | *at the end | in the middle | nowhere | Head last.
+C: [2] A grammar with recursion describes | few sentences | *infinitely many | only true ones | only short ones | Finite means.
+C: [2] "The horse raced past the barn fell": *raced* here means | ran | *that was raced | race | fast | The horse (that was) raced … fell.
+C: [2] "I ain't seen nobody" is, for a linguist, | nonsense | *correct in many dialects by clear rules | illogical | a slip | As in Spanish or Russian.
+C: [2] "Who did you see Tom and?" is impossible, since | it is rude | *one cannot pull one part out of "X and Y" | it is long | who is wrong | An island.
+X: [2] $d$ determiners, $n$ nouns, $v$ verbs: how many sentences of the form Det N V Det N? (in d,n,v) = d^2*n^2*v
+X: [2] Each NP contains another with chance $p$. Find the average number of NPs. (in p) = 1/(1-p)
+Q: [4] Show that "Visiting relatives can be boring" has two meanings, and give for each a sentence with only this one.
++ visiting them is boring :: to visit|visiting them|going
++ relatives who visit are boring :: who visit|come|relatives that
++ structure: verb + object / adjective + noun :: object|adjective|noun|tree|modif
++ "is" / "are" separates them :: is|are|singular|plural
+A: (1) It can be boring to visit relatives: *relatives* is the object of *visiting*, the whole is a clause as subject. (2) Relatives who come to visit can be boring: *visiting* describes the noun. The word *can* hides which one it is. With "is" only the first remains (Visiting relatives is boring), with "are" only the second (Visiting relatives are boring), because the head is a different one.
+Q: [3] What does "colorless green ideas sleep furiously" prove?
++ grammatical without meaning :: meaning|nonsense|sense
++ never heard before, and yet judged at once :: never|heard|new
++ so there is a system of rules in the head :: rule|system|grammar|structure
+A: The sentence makes no sense and nobody had said it before, and yet every speaker feels that it is built properly, whereas the same words backwards are a mere list. So the feeling for correctness comes neither from meaning nor from having heard it, but from rules that we have in our heads without knowing them.
+
+
+== li-2-2
+S: "Can you pass the salt?" "Yes," says he, and goes on eating. Every word was understood, and nothing. Between what a sentence says and what someone means by it there is a gap, and we leap over it a thousand times a day without looking down.
+<<<
+## What words mean
+!def Sense and reference | (Frege, 1892) "The morning star" and "the evening star" point to the same thing (Venus), but they do not mean the same: that they are one was a **discovery**.
+### Worked example 1: words come in nets
+Say the relation: hot/cold, dead/alive, dog/animal, big/large, bank/bank, buy/sell.
+Step 1. Opposites on a scale (there is *warm*); without anything in between; kind of; almost the same; the same sound by chance; seen from two sides.
+Step 2. Test for scale: "very hot" works, "very dead" only as a joke.
+!thm Meaning as conditions | To know what a sentence means is to know what the world would have to be like for it to be **true**. The meaning of the whole comes from those of the parts and the way they are put together.
+### Worked example 2: every student read a book
+Two meanings. Write them down.
+Step 1. $\forall s\,\exists b\,\text{read}(s,b)$: each one some book.
+Step 2. $\exists b\,\forall s\,\text{read}(s,b)$: one and the same.
+Step 3. If the second is true, so is the first; not the other way round.
+### Worked example 3: in how many worlds?
+3 students, 2 books; each student has read some set of the books. How many situations are there? In how many is reading 1 true, in how many reading 2?
+Step 1. $2^{6}=64$.
+Step 2. Reading 1: each has at least one: $3^3=27$.
+Step 3. Reading 2: book A read by all: $2^3=8$, B too, both: 1: $8+8-1=15$. All 15 lie within the 27.
+!def Any | "I haven't seen **anybody**." "*I have seen anybody." "Has anybody called?" "Everyone who saw **anything** …" *Any* wants a place where one may conclude from the larger to the smaller: "nobody ate fruit" → "nobody ate apples".
+## What people mean
+!thm Grice's maxims (1967) | People who talk work together. One expects: **enough** and not too much; **true**; **to the point**; **clear**. Whoever seems to break one of these wants to be understood **differently**.
+### Worked example 4: a letter of reference
+"Mr X's handwriting is excellent, and he has never been late. Yours …" for a post in philosophy. What does the reader understand, and how?
+Step 1. The writer could say more, and knows that it is asked for: he breaks "enough".
+Step 2. He must have a reason: he does not want to write down what he thinks. So: X is no good.
+Step 3. Nothing false has been said. The reader worked it out. This is an **implicature**.
+### Worked example 5: some
+"Some of the students passed." Did all pass? Is the sentence false if all did?
+Step 1. Logically "some" is true also with all.
+Step 2. But whoever knew that it was all would have said so. So one **infers**: not all.
+Step 3. Proof that this is not part of the meaning: it can be cancelled. "Some passed. In fact, all did." Works. "Three passed. In fact, none did" does not.
+!fig {"t":"draw","h":190,"e":["box 20 60 90 60 blue |none","box 130 60 200 60 green |some, not all","box 350 60 110 60 gold |all","line 130 140 460 140 t","text 295 162 t |where \"some\" is true","line 130 40 330 40 red","text 230 26 red |what we hear"]} | The word covers both boxes on the right. The listener cuts off the last one, since "all" would have been the better word.
+### Worked example 6: a listener who reckons
+Three friends: one with glasses only; one with glasses and a hat; one with nothing. Someone says "my friend has glasses". Whom does he mean? Work it out: a speaker picks at random among the true words (glasses, hat), and the listener turns it round.
+Step 1. For "glasses only" one says "glasses" with chance 1; for "glasses and hat" $\frac12$.
+Step 2. Bayes: $\frac{1}{1+0.5}=66.7$% for the one without a hat. "Else he would have said hat."
+Step 3. People asked about this answer with some 70%. Children of four can do it too. Models of this kind (Frank and Goodman, 2012) turn Grice into arithmetic.
+!def Speech acts | (Austin) Some sentences do not describe but **do**: "I promise", "I bet you five pounds", "You're fired", "I now pronounce you …". They cannot be false, only fail: if the one who says it is not the priest.
+!def Presupposition | "Have you stopped cheating?" Yes or no: you have cheated. It survives questions and denials. Ask for it in every advertisement: "Why are our customers happier?"
+### Worked example 7: polite is long
+Order by politeness: "Close the window." "Could you possibly close the window?" "It's cold in here." Why do we make life so hard for ourselves?
+Step 1. A request costs the other a bit of freedom and me the risk of a no.
+Step 2. The more indirect, the easier can both act as if nothing had happened. We pay with words and buy peace.
+### Going deeper: running out, sir
+On 25 January 1990 Avianca flight 52 from Bogotá circled over New York for more than an hour because of fog. The tanks ran empty. The co-pilot said on the radio: "We're running out of fuel, sir." The controller had heard this sentence from many aircraft that evening; everyone is running out of fuel, in a way, that is what flying is. The words "fuel emergency" were never said. "Is that fine with you and your fuel?" "I guess so. Thank you very much." It is terribly polite. Shortly after, the engines stopped one after the other. Seventy-three people died. In the report the investigators spoke not only of fuel but of language. The co-pilot had thought that he had cried for help. By the rules of his own politeness he had. The other had to **work out** what was meant, and did not. Since then crews train to say the same thing in steps of growing clearness, up to a fixed form of words that nobody can take for politeness: "Captain, you must listen." In medicine too, where nurses tell surgeons. Hints are a fine art. One must know when to stop.
+!exam For each inference ask: can I **cancel** it without contradiction? Yes: implicature. No: it is part of the meaning. If it survives "not" as well: presupposition.
+>>>
+F: \forall s\exists b\ \text{and}\ \exists b\forall s :: two readings
+F: \text{said}+\text{maxims}=\text{meant} :: Grice
+F: P(m\mid w)\propto P(w\mid m)P(m) :: the listener reckons
+W: Taking what is inferred for what is said.
+W: "The dictionary says what a word *really* means." It says how it has been used.
+W: "Literally" cannot mean "figuratively"? *Really* and *very* (from "truly") went the same way.
+N: [1] 2 students, 2 books, each has read any set of them. How many situations? = 16 ~ 0.064
+N: [2] In how many of them has each student read at least one book? = 9 ~ 0.036
+N: [2] In how many is there a book that both have read? = 7 ~ 0.028
+N: [2] Friends: only hat; hat and glasses; hat, glasses and scarf. "My friend has a hat." With what chance (in %) is it the first one? Give your answer to 3 significant figures. = 54.5455 ~ 0.06
+N: [2] And if one says "scarf"? = 100 ~ 0.4
+N: [2] A sentence has 4 words with 2 meanings each. How many combinations? = 16 ~ 0.064
+N: [2] How many truth tables are there for a connective of two sentences (like "and", "or")? = 16 ~ 0.064
+N: [2] "Exactly two of the four windows are open." In how many situations is it true? = 6 ~ 0.024
+N: [2] "At least one is open" of four? = 15 ~ 0.06
+C: [1] "It's cold in here", said at an open window, is as a rule | a weather report | *a request | a question | a lie | Indirect.
+C: [1] "Not all birds fly" means the same as | no bird flies | *some birds do not fly | all birds walk | most birds fly | $\neg\forall=\exists\neg$.
+C: [2] "He got into the car and drove off." That it was in this order is | part of "and" | *an implicature | a presupposition | false | Cancel: "but not in this order".
+C: [2] "The king of France is bald" (there is none). What fails is | the grammar | *the presupposition | politeness | the spelling | Russell and Strawson argued about it.
+C: [2] "I promise to come" said by someone who knows that they will not come is | false | *a promise in bad faith | no sentence | meaningless | It has been made all the same.
+C: [2] "Nice weather!" in pouring rain breaks openly the maxim of | enough | *truth | clearness | order | Irony.
+C: [2] "I never said **she** stole the money" and "I never said she **stole** the money" differ in | the words | *what is contrasted | grammar | truth of each word | Stress points to the alternatives.
+X: [2] $s$ students, $b$ books, each has read any set. In how many situations has each read at least one? (in s,b) = (2^b-1)^s
+X: [2] Friend 1 has only property A, friend 2 has A and $k$ others. "He has A": chance that it is friend 1? (in k) = (k+1)/(k+2)
+Q: [4] A: "Did you like my cake?" B: "It was very colourful." Explain with Grice what B says, means, and how A works it out. How can you show that it was not **said**?
++ said: about the colour :: colour|color|look
++ not to the point / too little: breaks relevance or quantity :: relevan|to the point|enough|quantity|maxim
++ so B has a reason: did not like it, wants to be polite :: not like|polite|hurt
++ cancel: "and it tasted wonderful too" :: cancel|and it tasted|add|contradict
+A: B says only that the cake was colourful. This is no answer to the question, so it breaks "to the point" and "enough". A assumes that B wants to cooperate all the same, and looks for a reason: B did not like it and does not want to say so. It was not said, for B could go on without contradiction: "… and it tasted wonderful, too."
+Q: [3] Why is "Have you stopped copying homework?" an unfair question, in the language of this lecture?
++ "stop" presupposes that one did it :: presuppos|assum|stop
++ stays with both yes and no :: yes|no|both|either
++ way out: reject the presupposition :: reject|never|deny|question itself
+A: "Stop" presupposes that one has done it before. Presuppositions survive answers with yes and with no: both admit the copying. One can only get out by not answering and attacking the presupposition itself: "I have never copied any."
+
+
+== li-3-1
+S: In 1786 a judge in Calcutta, who learned languages for pleasure, noticed that "mother" is *mātṛ* in Sanskrit, *mētēr* in Greek and *māter* in Latin. He said out loud what nobody had said so clearly: they must come from one language that perhaps no longer exists. It has never been written down. Today we can say a good deal in it.
+<<<
+## Sounds change like clockwork
+!key **The sound laws.** A sound does not change now and then in one word, but in **all** words at once in the same surroundings. That makes language history a science: one can calculate, and be wrong.
+!thm Grimm's law (1822) | From the ancestor to Germanic: p → f, t → th, k → h; b → p, d → t, g → k.
+### Worked example 1: find the brother
+Latin *pater, tres, cornu, decem, genu, pisces, canis*. Find the English relatives.
+Step 1. p → f: **f**ather, **f**ish. t → th: **th**ree. k → h: **h**orn, **h**ound. d → t: **t**en. g → k: **k**nee (the k was once spoken).
+Step 2. So English has many words twice: inherited and borrowed later from Latin or French: *foot/pedal, tooth/dental, heart/cardiac, father/paternal*.
+!fig {"t":"cells","cw":84,"rows":[{"lab":"Latin","v":["pater","tres","cornu","decem","genu"],"hot":[]},{"lab":"English","v":["father","three","horn","ten","knee"],"hot":[0,1,2,3,4]},{"lab":"German","v":["Vater","drei","Horn","zehn","Knie"],"hot":[3]}]} | The laws in five words. German went one step further: t → z.
+### Worked example 2: chance or kinship?
+Two unrelated languages with 1000 basic words each. If two words count as "similar" with a chance of 2%, how many hits come by chance alone? Is "15 similar words in Basque and an Indian language" a proof?
+Step 1. $1000\cdot0.02=20$.
+Step 2. No. Mbabaram in Australia had a word for dog: *dog*. By chance.
+Step 3. What proves kinship are not similar words but **regular** correspondences. *Two* and Armenian *erku* do not look alike at all, and are the same word, by laws that hold in other words as well.
+### Worked example 3: raise the dead
+Italian *capra*, Spanish *cabra*, French *chèvre* (goat); Italian *sapere*, Spanish *saber*, French *savoir*. What was the sound in the middle, and why?
+Step 1. p, b, v. Sounds between vowels get softer, never of themselves harder: p → b → v.
+Step 2. So **p**: *capra, sapere*. And that is Latin. Here we can check it! With Proto-Indo-European we cannot; but the method is the same.
+Step 3. The boldest check: Saussure, 21 years old, claimed in 1879 for reasons of mere symmetry sounds that no language had any more. Hittite was read in 1915: there they stood.
+## How fast?
+!thm Swadesh's clock | Of the 200 most basic words some 81% (of the 100 list 86%) survive a thousand years. Two sisters share $c=r^{2t}$, $t$ in thousands of years: $t=\frac{\ln c}{2\ln r}$.
+### Worked example 4: English and German
+They share about 60% of the 100 list. How long apart?
+Step 1. $t=\frac{\ln0.60}{2\ln0.86}=1.69$: 1700 years.
+Step 2. The Angles and Saxons sailed about 450, 1575 years ago. Not bad.
+Step 3. But Icelandic has kept 97% in a thousand years, others far fewer. So the clock is not trusted alone. After 8000 years 9% would be left, hardly more than chance. That is why nobody knows whether there was **one** first language.
+### Worked example 5: when was the wheel?
+All branches have the word for wheel (English *wheel*, Greek *kyklos*, Sanskrit *cakra*), for axle and yoke; but none for iron in common. Wheels exist since about 3500 BC. What follows?
+Step 1. They still spoke together when there were wheels: not before about 3500 BC.
+Step 2. Common: snow, wolf, bear, honey, horse, mother-in-law. They lived with these. So most think of the steppe north of the Black Sea. In 2015 old DNA showed a great movement from there to the west, just at that time.
+Step 3. Others vote for Anatolia and farmers, some 8000 years ago. Mathematical trees have been found for both. It is still being argued.
+## Contact
+### Worked example 6: cow and beef
+Cow, pig, sheep, calf: Germanic. Beef, pork, mutton, veal: French. What happened in 1066?
+Step 1. The Normans took the country. The English kept the animals; the French ate them.
+Step 2. Some 60% of the words in an English dictionary come from French and Latin. But of the 100 commonest almost all are Germanic. A language keeps its skeleton and changes its clothes.
+### Worked example 7: why "knight" is spelt like that
+In 1400 one said [knixt], with every letter. Then came printing (1476) and the spelling froze. Between 1400 and 1700 all long vowels moved up by one, and the highest broke in two: *bite* was [biːtə], *house* [huːs], *name* [naːmə], *meet* [meːtə]. What does this explain?
+Step 1. English spelling is not mad but old: a photograph of the pronunciation of 1450.
+Step 2. Shakespeare rhymed *love* with *prove*, and it rhymed.
+### Going deeper: water
+In 1906 German diggers in the middle of Turkey found the archive of a lost empire: ten thousand clay tablets in a script one could read and a language nobody knew. The Hittites had been known from little more than a few lines in the Bible. A Czech, Bedřich Hrozný, got at the tablets in the middle of the war, as a soldier on leave. One line would not leave him alone: *nu NINDA-an ezzatteni wātar-ma ekutteni*. NINDA is an old sign for bread. If there is bread, there may be eating. *Ezzatteni* … Old High German *ezzan*, Latin *edere*, English *eat*! And *wātar*? "Now you eat bread, and drink …" He read it aloud and it was like a voice through a wall: **water**. Three and a half thousand years old, and every English child would have understood. So it was an Indo-European language, the oldest that we have. And in the words where Saussure had once put his imaginary sounds, for no better reason than that the table would otherwise have had a hole, the tablets had a sign: ḫ. He had been dead for two years. Neptune was found in the same way.
+!exam To show kinship: a **table** of at least three words with the same correspondence. One similar pair shows nothing.
+>>>
+F: p\to f,\ t\to th,\ k\to h :: Grimm
+F: c=r^{2t} :: both sides lose words
+F: t=\frac{\ln c}{2\ln r} :: age in thousands of years
+W: "English comes from Latin." It is a cousin; the words were borrowed.
+W: "Young people ruin the language." There are complaints of this kind from every century.
+W: Comparing words that may be borrowed: *coffee, taxi, computer*.
+N: [1] By Grimm: Latin *t* in *tenuis* corresponds to the English beginning of "thin". How many letters write this one sound? = 2 ~ 0.008
+N: [2] $r=0.86$. What share (in %) of the 100 list is still there in one language after 2000 years? Give your answer to 3 significant figures. = 73.96 ~ 0.06
+N: [2] And what share do two sisters have in common after 2000 years, in %? Give your answer to 3 significant figures. = 54.7008 ~ 0.06
+N: [2] Two languages share 74% (0.86² = 0.74). How many years apart? = 1000 ~ 4.0
+N: [2] They share 30%. How many thousand years? Give your answer to 3 significant figures. = 3.99135 ~ 0.006
+N: [2] 200 words, 5% similar by chance. How many expected? = 10 ~ 0.04
+N: [2] The spread of this number (standard deviation)? Give your answer to 3 significant figures. = 3.08221 ~ 0.006
+N: [2] 7000 languages, 40% endangered. How many? = 2800 ~ 11.0
+N: [2] If one language dies every 40 days: how many in 100 years (365.25 days)? Give your answer to 3 significant figures. = 913.125 ~ 0.6
+C: [1] English is | a daughter of Latin | *a Germanic language with many French words | a mixture without family | Celtic | The skeleton is Germanic.
+C: [1] Which language is **not** Indo-European? | Hindi | Persian | *Hungarian | Welsh | It came from the Urals.
+C: [2] Latin *cord-* corresponds to English | cord | *heart | card | core | k → h, d → t.
+C: [2] Two languages have "mama" and "papa". This shows | kinship | *that babies babble alike | borrowing | nothing can be known | Lips first.
+C: [2] Between vowels p often becomes | t | *b or v | k | f before s | It gets softer.
+C: [2] "Nice" once meant "foolish", "silly" "blessed". Meanings | are fixed | *wander | get worse always | are set by dictionaries | From Latin *nescius*, not knowing.
+C: [2] The more **different** dialects live in a small area, the more likely this is | the newest region | *the old home of the language | a city | an island | They have had the longest time.
+X: [2] Of a list the share $r$ survives in 1000 years. What share do two sisters have in common after $t$ thousand years? (in r,t) = r^(2*t)
+X: [2] They share $c$. How many thousand years apart? (in c,r) = ln(c)/(2*ln(r))
+Q: [4] Hawaiian *kapu, kanaka, hale, maka*; Māori *tapu, tangata, whare, mata* (forbidden, human, house, eye). What are the correspondences? Which sound is older, t or k? Which English word comes from here?
++ t : k :: t|k
++ ng : n, r : l, wh : h (any one) :: ng|r|wh|l
++ t is older: t remains in the others / Hawaiian has merged k and t :: older|t is|merge|other
++ taboo :: taboo|tabu
+A: Māori t corresponds everywhere to Hawaiian k (tapu/kapu, mata/maka), ng to n, r to l and wh to h. Such regularity proves kinship. The t is probably older: other relatives such as Tongan and Samoan writing have t too, and one language changing is simpler than many. "Forbidden" came to English with Captain Cook as *taboo*.
+Q: [3] Why can we say something about a language of 5000 years ago, but hardly anything about one of 50 000?
++ words are lost at a steady rate :: lost|rate|replace|decay|clock
++ after about 10 000 years as few common ones as by chance :: chance|noise|10 000|8000
++ no writing before 5000 years ago :: writ|record
+A: Of the basic words some 14% are replaced every thousand years. After 5000 years two sister languages still share about a fifth, and with sound laws one can work with that. After 10 000 years 5% are left, about as many as resemble each other by pure chance. The signal has drowned in the noise, and writing only exists for 5000 years.
+
+
+== li-3-2
+S: No school, no grammar book, hardly any corrections; and yet every healthy child on Earth learns in some four years what no team of linguists has ever fully described. In 2022 machines began to talk as well. They had to read as much as a human could in tens of thousands of years. What does the child know that the machine does not?
+<<<
+## From babble to sentences
+!key **The same timetable everywhere.** 6 months: babble (deaf children with their **hands**). 12: first words. 18: 50 words. 24: two-word sentences ("more milk", "daddy gone"). 36: whole sentences. 6 years: some 10 000 words.
+### Worked example 1: a word every hour
+From 18 months (50 words) to 6 years (10 000), 13 hours awake a day. How many new words a day? How many hours per word?
+Step 1. $\frac{9950}{4.5\cdot365}=6.06$ a day.
+Step 2. One every two hours or so. Try it with Finnish.
+!fig {"t":"chart","x":[10,37],"y":[0,1080],"h":290,"lx":"age in months","ly":"words spoken","xt":[[12,"12"],[18,"18"],[24,"24"],[30,"30"],[36,"36"]],"yt":[[50,"50"],[300,"300"],[1000,"1000"]],"c":[{"f":"1050/(1+exp(-(x-28)/3.2))","from":10,"to":36.5,"col":"red"}],"pts":[{"x":18,"y":44,"lab":"50","dx":-4,"dy":-14},{"x":24,"y":234,"lab":"300 or so","dx":-70,"dy":-10}]} | A typical course. Children differ enormously: at 24 months from under 50 to over 600, and most of the late ones catch up.
+### Worked example 2: how does one find words in the stream?
+Speech has no gaps. A baby hears *pretty baby*. In what is said to babies *pre* is followed by *ty* in 80% of cases, *ty* by *ba* in 0.03%. What can one do with this?
+Step 1. Where the chance falls there is probably the end of a word.
+Step 2. Saffran, Aslin and Newport (1996): babies of 8 months heard for two minutes a monotonous *bidakupadotigolabubidaku…*. Then they listened longer to the "words" that were none. They had done **statistics**.
+### Worked example 3: the window
+American immigrants were tested on grammar (276 questions): those who came at 3 to 7 scored like natives (269), those at 17 and over on average 210. In Nicaragua, after 1979, deaf children who had had no language came together in a school for the first time. What happened?
+Step 1. The older ones agreed on signs, as in charades. The **little** ones who came later made of it a full language with grammar, which nobody had taught them, because nobody had it.
+Step 2. So the ability lies in children, and it closes slowly. (Adults learn words just as well, only accent and fine grammar suffer. It is never too late, just no longer for free.)
+## Where it sits
+### Worked example 4: two patients
+In 1861 a man was brought to Paul Broca who understood everything, but could only say "tan". Wernicke in 1874: patients who talk fluently and make no sense. What does this show?
+Step 1. Speaking and understanding can be lost **separately**. For most people on the left side, above and behind the ear.
+Step 2. It is language that sits there, not speech: deaf people who sign lose their **signs** after a stroke on the left.
+Step 3. Today's pictures of the brain show nets rather than two places. The old map is a first sketch.
+!def Sapir–Whorf | Does language shape thought? Strongly (what I have no word for I cannot think): no. Weakly: yes, measurably. Russians have two basic words for blue and tell shades across this border apart about 10% faster. The Guugu Yimithirr say not "left" but "north of you", and always know where north is.
+!note The "hundred Eskimo words for snow" are a legend that grew in the telling.
+## Machines that guess
+!thm The next word | A language model gives each possible next word a chance. How good it is, one measures as **perplexity** $=2^{H}$, $H$ = average surprise in bits: between how many equally likely words it hesitates.
+### Worked example 5: Shannon asks his wife
+In 1951 Shannon let people guess letter by letter how a text goes on. 27 signs at random would be $\log_227=4.75$ bits. People: about 1.3. How much of English is superfluous? How large would be a book of 500 000 letters?
+Step 1. $1-\frac{1.3}{4.75}=72.7$%.
+Step 2. $500\,000\cdot\frac{1.3}8=81$ kB instead of 500. y cn rd ths, cnt y?
+Step 3. This is not waste. It is what lets us understand each other in a noisy pub.
+### Worked example 6: the simplest model
+Text: "the cat sat on the mat the cat ran". Chances after "the"? The chance of "the cat ran" when starting from "the"?
+Step 1. After *the*: cat 2, mat 1: $\frac23,\frac13$. After *cat*: sat, ran: $\frac12$ each.
+Step 2. $\frac23\cdot\frac12=\frac13$.
+Step 3. The large models of today do the same in principle: guess what comes next. But they do not look at one word but at thousands, and they do not count, they learn numbers, up to a trillion.
+### Worked example 7: child against machine
+A child hears some 10 million words a year. A large model has read $10^{13}$. How many years would a child need?
+Step 1. $\frac{10^{13}}{10^7}=10^6$ years.
+Step 2. The child has something else: a world. "Ball" is something that rolls away. It wants something, points, and somebody looks.
+Step 3. Does the machine understand? It passes exams and makes mistakes that no child would make. An honest answer today: we do not even know exactly what we mean by the question.
+### Going deeper: the last speakers
+Of some 7000 languages about 40% are endangered; half of humankind speaks 23 of them. On 26 January 2010 Boa Sr died on the Andaman Islands, about 85 years old. She was the last to speak Aka-Bo, which had perhaps been there for tens of thousands of years. In her last years she talked to the birds, she said, because nobody else understood her. Does it matter? Each of these languages is an experiment with the human mind that cannot be repeated. Without Pirahã, ǃXóõ (with over a hundred consonants, dozens of them clicks) or Guugu Yimithirr we should hold for impossible what they do every day. And plants, stars and stories are in them that stand nowhere else. But a language does not die of itself. Children were beaten for it, in Wales, in Australia, in Canada; and parents decided that theirs should have it easier. It also goes the other way. In 1881 Eliezer Ben-Yehuda came to Jerusalem with an idea that everybody thought mad: to speak at home nothing but Hebrew, which for 1700 years had been a language of books and prayer. His son was the first child in all that time to have it as his mother tongue; he had nobody to play with. There was no word for ice cream, for doll, for bicycle. His father made them up. Today nine million speak it. In New Zealand grandmothers have been sitting in nurseries since 1982 and speaking only Māori. They call them *kōhanga reo*, language nests.
+!exam If someone claims that a language "has no word for …", ask: can they **say** it? They always can. Only not always in one word.
+>>>
+F: H=\sum p\log_2\frac1p :: average surprise
+F: \text{perplexity}=2^H :: how many words one hesitates between
+F: P(w_1w_2w_3)=P(w_1)P(w_2\mid w_1)P(w_3\mid w_2) :: the simplest model
+W: "Children learn by imitating." Nobody says "goed" to them.
+W: "Two languages confuse a child." Half the world grows up with them.
+W: "Sign language is mime" or "the same everywhere". There are over a hundred, with grammars of their own.
+N: [1] From 300 words at 24 months to 1000 at 36. How many new ones a month? Give your answer to 3 significant figures. = 58.3333 ~ 0.06
+N: [2] Four equally likely next words. What is the perplexity? = 4 ~ 0.016
+N: [2] $p=\frac12,\frac14,\frac14$. Find $H$ in bits. = 1.5 ~ 0.006
+N: [2] And the perplexity? Give your answer to 3 significant figures. = 2.82843 ~ 0.006
+N: [2] "a b a c a b": the chance that after a comes b (as a fraction or decimal)? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] $H=1.3$ bits per letter, 2 000 000 letters: how many kB (1000 bytes)? = 325 ~ 1.3
+N: [2] A child hears 30 000 words a day. How many million by its 4th birthday (365 days)? = 43.8 ~ 0.18
+N: [2] Reading 250 words a minute, 8 hours a day: how many years for $10^{13}$ words, in thousands (365 days)? Give your answer to 3 significant figures. = 228.311 ~ 0.6
+N: [2] After "pre" comes "ty" in 80%. How many bits of surprise? Give your answer to 3 significant figures. = 0.321928 ~ 0.0006
+C: [1] First words come at about | 6 months | *12 months | 24 months | 3 years | In all cultures.
+C: [1] A stroke hits the left side. A deaf signer | loses nothing | *can lose signing | becomes blind | hears again | Language, not speech.
+C: [2] The Nicaraguan children show that | signs are pictures | *children make a grammar if none is offered | schools teach language | adults learn faster | The younger, the more.
+C: [2] In running speech between two words there is | a short pause | *mostly none | a click | a breath | Listen to a foreign language.
+C: [2] A lower perplexity means the model | is larger | *guesses better | speaks longer | knows fewer words | Fewer doubts.
+C: [2] Someone says "a thought without a word cannot exist". A counterexample is | poetry | *when a word is on the tip of one's tongue | maths | a letter | You know just what you mean.
+C: [2] A dialect differs from a language mainly | by its grammar | by its value | *politically rather than linguistically | by its age | "A language is a dialect with an army and a navy", said a linguist.
+X: [2] $n$ words, all equally likely. How many bits is the surprise of a sentence of $k$ words, using natural logs? (in n,k) = k*ln(n)/ln(2)
+X: [2] A child knows $a$ words and learns $b$ a day. How many after $m$ months of 30 days? (in a,b,m) = a+30*b*m
+Q: [4] "Children learn to speak by imitating their parents." Give arguments against, and say what is right about it.
++ goed, mouses: never heard :: goed|never heard|mistake|mouses
++ wug / new sentences :: wug|new sentence|rule
++ Nicaragua / babies' statistics :: Nicarag|statistic|sign
++ right: words, accent, which language comes from outside :: words|accent|which language|input|hear
+A: Children say "goed" and "mouses", which nobody says to them, build plurals of invented words, and form sentences they have never heard. In Nicaragua children even made a grammar that no adult had. So they look for rules. It is right that they need others who talk with them: words, accent and which language it becomes come from what they hear.
+Q: [3] A language model writes a perfect poem about the sea. Does it know what "sea" means? Give one argument for each side and your view.
++ for: uses the word rightly in all contexts, answers questions :: use|answer|context|relation|pattern
++ against: has never seen, felt, wanted anything :: never|world|see|experience|body
++ own reasoned view :: I|think|depends|view
+A: For: it uses the word properly everywhere, can explain tides and correct mistakes; if meaning is use, it has it. Against: it knows only words about words; it has never got wet. I think that it knows part of the meaning, the net of relations, but not what ties the net to the world. A blind person who talks about red is perhaps in a similar position, and we do not say that they do not understand the word.

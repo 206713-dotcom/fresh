@@ -1,0 +1,49 @@
+{
+ "course": "ml",
+ "part": "ml-b",
+ "files": [
+  "src/ml2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Pictures, words and rewards",
+   "lectures": [
+    {
+     "id": "ml-4-1",
+     "code": "4.1",
+     "title": "Seeing and reading",
+     "blurb": "Convolutions, attention and how a machine guesses the next word",
+     "mins": 60
+    },
+    {
+     "id": "ml-4-2",
+     "code": "4.2",
+     "title": "Learning by trying",
+     "blurb": "Rewards, values and the price of curiosity",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Machines that make things up, and machines you can trust",
+   "lectures": [
+    {
+     "id": "ml-5-1",
+     "code": "5.1",
+     "title": "From noise to a cat",
+     "blurb": "Generative models",
+     "mins": 60
+    },
+    {
+     "id": "ml-5-2",
+     "code": "5.2",
+     "title": "Can you trust it?",
+     "blurb": "Bandits, fairness and explanations",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

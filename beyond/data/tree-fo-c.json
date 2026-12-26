@@ -1,0 +1,29 @@
+{
+ "course": "fo",
+ "part": "fo-c",
+ "files": [
+  "src/fo3.txt"
+ ],
+ "topics": [
+  {
+   "n": "6",
+   "title": "Waves that travel",
+   "lectures": [
+    {
+     "id": "fo-6-1",
+     "code": "6.1",
+     "title": "Two speeds",
+     "blurb": "Dispersion, group velocity and packets that spread",
+     "mins": 60
+    },
+    {
+     "id": "fo-6-2",
+     "code": "6.2",
+     "title": "Waves that keep their shape",
+     "blurb": "Steepening, shocks and solitons",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "course": "qm",
+ "part": "qm-b",
+ "files": [
+  "src/qm2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Things that collide, things that are linked",
+   "lectures": [
+    {
+     "id": "qm-4-1",
+     "code": "4.1",
+     "title": "Scattering",
+     "blurb": "How to see what is too small to see",
+     "mins": 55
+    },
+    {
+     "id": "qm-4-2",
+     "code": "4.2",
+     "title": "Entanglement at work",
+     "blurb": "Density matrices, no cloning, teleportation and quantum bits",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "When time joins in",
+   "lectures": [
+    {
+     "id": "qm-5-1",
+     "code": "5.1",
+     "title": "Kicks, swings and forgotten phases",
+     "blurb": "Two-level systems in time",
+     "mins": 65
+    },
+    {
+     "id": "qm-5-2",
+     "code": "5.2",
+     "title": "The equation that knew too much",
+     "blurb": "Dirac and the relativistic electron",
+     "mins": 65
+    }
+   ]
+  }
+ ]
+}

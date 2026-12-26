@@ -45,8 +45,14 @@ function makeElement(extra) {
         dataset: { bt: 'start', id: action.id, p: String(action.paper) },
         disabled: false,
         classList: { contains: () => false },
+        closest(sel) {
+          const m = /^\[data-([a-z-]+)\]$/.exec(sel);
+          if (!m) return null;
+          const key = m[1].replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+          return Object.prototype.hasOwnProperty.call(this.dataset, key) ? this : null;
+        },
       };
-      (this.listeners.click || []).forEach((fn) => fn({ target: { closest: () => button } }));
+      (this.listeners.click || []).forEach((fn) => fn({ target: button }));
     },
   };
   return Object.assign(el, extra || {});

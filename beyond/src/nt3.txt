@@ -1,0 +1,189 @@
+== nt-6-1
+S: A right-angled triangle with sides 3, 4 and 5 has area 6. Can a right-angled triangle with sides that are fractions have area 1? Fermat said no, and he was right, but the proof is not a line of algebra: it is a statement about the points of a curve. The curve has a shape that lets you add its points together, by drawing a straight line through two of them and seeing where it comes out. That odd arithmetic decides which triangles exist, factorises numbers, and guards most of the traffic on the internet.
+<<<
+## A curve you can add on
+!def Elliptic curve | The solutions of $y^2=x^3+ax+b$, together with one extra point $O$ far away up the $y$-axis. It is **non-singular**, that is $4a^3+27b^2\ne0$, so the cubic on the right has no repeated root. The discriminant is $\Delta=-16(4a^3+27b^2)$.
+!warn It is not an ellipse. The name came from the integrals that measure the arc length of an ellipse, and it stuck.
+A line meets a cubic three times, counting touching twice. So any two points on the curve name a third. Define $P+Q$ as that third point **reflected in the $x$-axis**. The reflection looks like a fiddle, and it is exactly what makes the rule a group: three points on a line now add up to $O$.
+!thm The group law | With this rule the points form an abelian group, with $O$ as the identity and $-P$ the mirror image of $P$. Writing $\lambda$ for the slope of the line, $\displaystyle x_3=\lambda^2-x_1-x_2$ and $\displaystyle y_3=\lambda(x_1-x_3)-y_1$, with $\lambda=\frac{y_2-y_1}{x_2-x_1}$ for a chord, and $\lambda=\frac{3x_1^2+a}{2y_1}$ for the tangent at $P$ when $P=Q$.
+### Proof
+(Where $x_3=\lambda^2-x_1-x_2$ comes from.) Put the line $y=\lambda x+\nu$ into the curve. Then $x^3+ax+b-(\lambda x+\nu)^2=0$, that is $x^3-\lambda^2x^2+(a-2\lambda\nu)x+(b-\nu^2)=0$. The three roots of this cubic are the $x$ of the three points where the line meets the curve. For a monic cubic the roots add up to minus the coefficient of $x^2$, so $x_1+x_2+x_3=\lambda^2$. Two roots are known, so the third costs one subtraction. Nothing here needs the field to be the rational numbers, so the same formula works modulo a prime. $\blacksquare$
+!key Addition on an elliptic curve is ruler work. No square roots, no searching, two divisions at most.
+### Worked example 1: double a point
+On $y^2=x^3-2$ the point $P=(3,5)$ lies (since $27-2=25$). Find $2P$.
+Step 1. Tangent: $\lambda=\frac{3\cdot9+0}{2\cdot5}=\frac{27}{10}=2.7$.
+Step 2. $x_3=\lambda^2-3-3=\frac{729}{100}-6=1.29$, and $y_3=\lambda(3-x_3)-5=\frac{27}{10}\cdot\frac{171}{100}-5=-0.383$.
+Step 3. Check: $y_3^2=0.147$ and $x_3^3-2=0.147$. They agree. One tangent line turned two whole numbers into fractions with three digits below the line, and the next doubling will be far worse. Height grows fast.
+!fig {"t":"chart","x":[-1.4,3.2],"y":[-6,6],"lx":"x","ly":"y","h":270,"xt":[[-1,"−1"],[1,"1"],[2,"2"],[3,"3"]],"yt":[[3,"3"],[-3,"−3"]],"c":[{"f":"sqrt(x^3+1)","from":-1,"to":3.1,"col":"blue"},{"f":"-sqrt(x^3+1)","from":-1,"to":3.1,"col":"blue"},{"f":"2*x-1","from":-0.6,"to":2.6,"col":"red"}],"pts":[{"x":2,"y":3,"col":"ink","lab":"P","dx":11,"dy":-12},{"x":0,"y":-1,"col":"gold","lab":"third point","dx":12,"dy":16},{"x":0,"y":1,"col":"gold","lab":"2P","dx":12,"dy":-14}]} | The curve y squared equals x cubed plus one, in blue, with the tangent at P in red. The tangent cuts the curve once more. Reflect that cut in the horizontal axis and you have twice P.
+### Worked example 2: a whole group, finite
+Work out the multiples of $P=(2,3)$ on $y^2=x^3+1$.
+Step 1. $\lambda=\frac{3\cdot4}{6}=2$, so $x=4-4=0$ and $y=2(2-0)-3=1$: $2P=(0,1)$.
+Step 2. $3P=2P+P$: $\lambda=\frac{3-1}{2-0}=1$, $x=1-0-2=-1$, $y=1(0+1)-1=0$. So $3P=(-1,0)$, a point with $y=0$.
+Step 3. A point with $y=0$ is its own mirror image, so $2\cdot3P=O$ and $P$ has order 6. The whole group of rational points here is $\{O,(2,\pm3),(0,\pm1),(-1,0)\}$, six points and no more.
+!thm Mazur (1977) | The points of finite order on a rational elliptic curve form one of fifteen groups. The largest has 16 points, and the largest order of a single point is 12. Nothing else ever happens.
+!thm Mordell (1922) | The rational points form a finitely generated group: $E(\mathbb Q)\cong\mathbb Z^r\oplus T$ with $T$ finite. The number $r$ is the **rank**. There is no known method guaranteed to work out $r$.
+### Worked example 3: which areas can a triangle have?
+A whole number $n$ is **congruent** if some right-angled triangle with rational sides has area $n$. Tie this to a curve.
+Step 1. From sides $a,b,c$ with $a^2+b^2=c^2$ and $\frac{ab}2=n$, put $x=\frac{n(a+c)}b$ and $y=\frac{2n^2(a+c)}{b^2}$. Then $y^2=x^3-n^2x$.
+Step 2. Take $n=5$ with the triangle $\frac32,\frac{20}3,\frac{41}6$ (area $\frac12\cdot\frac32\cdot\frac{20}3=5$). Then $x=\frac{5(3/2+41/6)}{20/3}=\frac{25}4=6.25$ and $y=\frac{75}8=9.38$, and indeed $\left(\frac{75}8\right)^2=87.9$ while $\left(\frac{25}4\right)^3-25\cdot\frac{25}4=87.9$.
+Step 3. Going back: from $(x,y)$ the sides are $\frac{x^2-n^2}y,\ \frac{2nx}y,\ \frac{x^2+n^2}y$. For $n=6$ the point $(-3,9)$ on $y^2=x^3-36x$ gives $\frac{9-36}9=-3$, $\frac{-36}9=-4$ and $\frac{9+36}9=5$: the 3, 4, 5 triangle, read off a curve. And $n$ is congruent exactly when the rank of $y^2=x^3-n^2x$ is at least 1. Fermat showed the rank is 0 for $n=1$, so no rational right-angled triangle has area one.
+## Counting points modulo a prime
+!thm Hasse (1933) | For a prime $p$ of good reduction, the curve has $N_p=p+1-a_p$ points over $\mathbb F_p$, counting $O$, and $|a_p|\le2\sqrt p$. So the count is always close to $p+1$.
+### Worked example 4: count them by hand
+How many points has $y^2=x^3+1$ over $\mathbb F_7$?
+Step 1. The squares mod 7 are 1, 2 and 4. For each $x$ work out $x^3+1$: $1,2,2,0,2,0,0$ for $x=0,\dots,6$.
+Step 2. A non-zero square gives two values of $y$, a zero gives one, a non-square none. That is $2+2+2+1+2+1+1=11$ points, plus $O$: $N_7=12$.
+Step 3. So $a_7=7+1-12=-4$, and $2\sqrt7=5.29$ leaves room for it. Note that 6 divides 12. The six rational points of example 2 all survive modulo 7, so the order of the group must be a multiple of 6. That is how one bounds torsion: count modulo two or three small primes and take the greatest common factor.
+!note Over $\mathbb F_p$ the group is finite and the chord and tangent rules still work, with division meaning multiplication by an inverse modulo $p$. That is the whole of what follows.
+## Two uses
+### Worked example 5: factorise with a curve that breaks
+Lenstra's idea (1987): run the group law modulo $n=1591$ and wait for a division to fail. Take $y^2=x^3+x-1$ and $P=(1,1)$.
+Step 1. Over the rationals $2P=(2,-3)$, $3P=(13,47)$ and $4P=\left(\frac{25}{36},\frac{37}{216}\right)$. Modulo 1591 that is $(752,37)$, since $25\cdot36^{-1}\equiv752$ and $37\cdot216^{-1}\equiv37$.
+Step 2. To double it we need $\frac1{2y}=\frac1{74}$. But $\gcd(74,1591)=37$, so the inverse does not exist.
+Step 3. The failure **is** the answer: $1591=37\cdot43$. Modulo 37 the point $4P$ has $y\equiv0$, so it has order 2 there and the group has quietly collapsed, while modulo 43 it has not. With ordinary numbers you get one group and one chance. With curves you get a fresh group for every $(a,b)$ you choose, so you keep trying until one of them has only small prime factors in its order.
+### Worked example 6: why a 256-bit key is enough
+Breaking a curve means solving $Q=kP$ for $k$. The best general attack is Pollard's rho on the group.
+Step 1. A curve over a 256-bit prime has about $2^{256}$ points, so rho needs about $\sqrt{2^{256}}=2^{128}\approx3.40\times10^{38}$ steps.
+Step 2. At a thousand million steps a second that is $22.0$ as a power of ten in years.
+Step 3. For the same safety, factorising needs about 3072 bits, because the number field sieve is far better than rho. Twelve times the key, and far more than twelve times the work for every signature. That is why your phone, your passport and most web sites use curves.
+### Worked example 7: how big can a point be?
+If a curve has rank 1, the generator can be enormous.
+Step 1. For $n=157$ the simplest right-angled triangle with that area has sides that are fractions with more than twenty digits above and below the line. Don Zagier found them in the 1980s with the theory of this lecture, not by searching.
+Step 2. Searching would have been hopeless. A computer that tried every pair of numerators up to $10^{20}$ at a thousand million a second would run for about $23.5$ as a power of ten in years.
+Step 3. Here is what nobody knows. There is no proved method that always finds the rank, no proof that the rank is bounded, and no proof that it is not. The largest rank anyone has exhibited is at least 28, found by Noam Elkies in 2006. Whether ranks go up for ever is open.
+!exam Work with fractions, not decimals. Check every new point by putting it back into the equation: one slip in $\lambda$ gives a point that is nowhere near the curve, and the check costs three multiplications.
+### Going deeper: a computer in Cambridge and a million dollars
+Mordell's theorem of 1922 says the rational points are generated by finitely many, but it does not say how many. In the early 1960s Bryan Birch and Peter Swinnerton-Dyer, in Cambridge, did something that had not been possible before: they used a computer, EDSAC 2, to count points modulo one prime after another for curve after curve. Their thought was simple. If a curve has many rational points, those points should still be there modulo every prime, so $N_p$ should tend to be a little larger than usual. They plotted the growing product of $\frac{N_p}p$ against $\log x$ and saw straight lines whose slope looked like the rank. Out of this came the Birch and Swinnerton-Dyer conjecture, published in 1965: the order of vanishing at $s=1$ of a certain complex function built from all the $a_p$ equals the rank. It is now one of the seven Millennium Problems named by the Clay Mathematics Institute in 2000, each carrying a million dollars. It is proved when the order of vanishing is 0 or 1, by work of Benedict Gross, Don Zagier and Victor Kolyvagin in the 1980s, and open otherwise. The same curves carried Andrew Wiles to Fermat's last theorem in 1995: he proved that every semistable rational elliptic curve is modular, and Gerhard Frey, Jean-Pierre Serre and Ken Ribet had already shown that a counterexample to Fermat would give a curve that could not be.
+>>>
+F: x_3=\lambda^2-x_1-x_2,\quad y_3=\lambda(x_1-x_3)-y_1 :: adding two points
+F: \lambda=\frac{3x_1^2+a}{2y_1} :: the tangent, for doubling
+F: N_p=p+1-a_p,\quad |a_p|\le2\sqrt p :: Hasse's count modulo p
+F: E(\mathbb Q)\cong\mathbb Z^r\oplus T :: Mordell: rank plus torsion
+W: Forgetting the reflection. The third point on the line is $-(P+Q)$, not $P+Q$.
+W: Using the chord formula when $P=Q$. The slope is then $\frac00$ and you need the tangent.
+W: Working modulo a prime that divides the discriminant. The curve is singular there and the group law fails.
+N: [2] The discriminant $-16(4a^3+27b^2)$ for $a=-2$, $b=1$. = 80 ~ 0.32
+N: [2] On $y^2=x^3+1$, the slope of the tangent at $(2,3)$. = 2 ~ 0.008
+N: [2] On $y^2=x^3-2$ with $P=(3,5)$, the $x$ of $2P$ as a decimal. = 1.29 ~ 0.0052
+N: [1] How many points has $y^2=x^3+1$ over $\mathbb F_5$, counting $O$? = 6 ~ 0.024
+N: [2] For that curve over $\mathbb F_{13}$ there are 12 points. What is $a_{13}$? = 2 ~ 0.008
+N: [2] By Hasse, the largest number of points a curve can have over $\mathbb F_{101}$, rounded down. = 122 ~ 0.49
+N: [2] From $(-3,9)$ on $y^2=x^3-36x$ with $n=6$, the hypotenuse $\frac{x^2+n^2}y$. = 5 ~ 0.02
+N: [2] $\gcd(74,1591)$, the factor Lenstra's method hands you. = 37 ~ 0.15
+N: [2] The order of the point $(2,3)$ on $y^2=x^3+1$. = 6 ~ 0.024
+C: [1] An elliptic curve is | an ellipse drawn in the plane | *$y^2=x^3+ax+b$ | the circle $x^2+y^2=1$ | the graph of $y=x^3$ | The name comes from arc length, not from the shape.
+C: [2] Three points of the curve on one straight line add up to | the first of them | *the identity $O$ | twice the third | a point of order two | That is what the reflection buys us.
+C: [2] To find $P+Q$ you | take the third point where the line cuts the curve | *reflect that third point in the $x$-axis | add the coordinates | multiply the coordinates | Without the mirror it is not a group.
+C: [2] Hasse: the count modulo $p$ differs from $p+1$ by at most | $p$ | *$2\sqrt p$ | $\frac{\sqrt p}2$ | $\frac p2$ | The count stays close to the middle.
+C: [2] By Mazur's theorem the points of finite order number at most | 10 | *16 | 24 | as many as you like | Fifteen groups are possible, and no more.
+C: [2] Lenstra's method finds a factor at the moment when | the curve has no rational points at all | *a slope cannot be worked out | the point reaches infinity | the rank is zero | A denominator shares a factor with $n$.
+C: [1] Whether the rank can be as large as you like is | proved true | proved false | *not known | known for small curves | Nobody has an argument either way.
+X: [2] The slope of the tangent at $(u,v)$ on $y^2=x^3+ax+b$? (in a,u,v) = (3*u^2+a)/(2*v)
+X: [2] The $x$ of the sum, from a slope $m$ and the two $x$ values $u$ and $v$? (in m,u,v) = m^2-u-v
+Q: [4] Explain how two points on an elliptic curve are added, and why the mirror step is needed.
++ draw the line through them, it meets the curve a third time :: line|chord|third
++ if the points coincide, take the tangent :: tangent|same point|equal
++ reflect the third point in the horizontal axis :: reflect|mirror|axis
++ so that three points on a line sum to the identity, giving inverses :: identity|group|inverse|O
+A: Draw the straight line through the two points. A cubic meets a line three times, so there is a third point of the curve on it, and if the two points are the same you take the tangent instead. Then reflect that third point in the $x$-axis: the result is the sum. The reflection is needed so that the rule is a group. With it, three points on a line add to the identity $O$, the mirror image of $P$ is $-P$, and the law is associative.
+Q: [3] A number $n$ is congruent if a right-angled triangle with rational sides has area $n$. Why is this a question about an elliptic curve?
++ the sides give a point on $y^2=x^3-n^2x$ and back again :: point|curve|y^2=x^3|map
++ such a point has infinite order, so the rank must be at least 1 :: rank|infinite order|torsion
++ so congruent numbers are those whose curve has positive rank :: positive rank|rank 1|at least
+A: From the sides of such a triangle one can write down a rational point on $y^2=x^3-n^2x$, and from any such point with $y\ne0$ one can get the sides back. The points of finite order on that curve are only the three with $y=0$, which give no triangle. So a triangle exists exactly when the curve has a point of infinite order, that is when its rank is at least 1. Deciding which $n$ those are is therefore a rank question, and that is why it is still open in general.
+
+
+== nt-6-2
+S: Ask how big the number 500 is and you will say five hundred. Ask a 5-adic mathematician and the answer is one hundred and twenty fifth: $500=4\cdot125$, so it is three steps deep in the powers of 5, and deep means small. This is not a joke. It is a second way of measuring size on the rational numbers, there is one for each prime, and Ostrowski proved in 1916 that apart from the usual one there are no others. In this world $1+5+25+125+\dots$ converges, and what it converges to is $-\frac14$.
+<<<
+## A second kind of size
+!def $p$-adic valuation | $v_p(x)$ is the power of $p$ in $x$: $v_p(p^k\frac ab)=k$ when $p$ divides neither $a$ nor $b$. Then $|x|_p=p^{-v_p(x)}$, and $|0|_p=0$. Many factors of $p$ means small.
+!thm Ultrametric | $|x+y|_p\le\max(|x|_p,|y|_p)$, which is much stronger than the triangle inequality. If $|x|_p\ne|y|_p$ there is equality.
+### Proof
+Write $x=p^m\frac ab$ and $y=p^n\frac cd$ in lowest terms with $m=v_p(x)\le n=v_p(y)$. Then $x+y=p^m\frac{ad+p^{n-m}cb}{bd}$. The denominator $bd$ is still prime to $p$, and the numerator is a whole number, so $v_p(x+y)\ge m$, that is $|x+y|_p\le p^{-m}=\max(|x|_p,|y|_p)$. If $m<n$ the numerator is $ad$ plus a multiple of $p$, and $p$ divides neither $a$ nor $d$, so the numerator is prime to $p$ and $v_p(x+y)=m$ exactly. $\blacksquare$
+!key Every triangle is isosceles. Every point of a ball is its centre. And a series converges exactly when its terms tend to zero, which is false in the ordinary world and makes life here much easier.
+### Worked example 1: measure one number four ways
+Take $x=\frac{48}5$ and work out $|x|_2$, $|x|_3$, $|x|_5$ and the ordinary $|x|$.
+Step 1. $48=2^4\cdot3$, so $v_2=4$ and $|x|_2=2^{-4}=0.0625$; $v_3=1$ gives $|x|_3=0.333$; $v_5=-1$ gives $|x|_5=5$.
+Step 2. The ordinary size is $9.6$.
+Step 3. Multiply them all: $\frac1{16}\cdot\frac13\cdot5\cdot\frac{48}5=1$. This is the product formula: for any rational number that is not zero, the ordinary size times all the $p$-adic sizes is exactly 1. The primes and infinity share the work of measuring, and none is special.
+!fig {"t":"draw","h":250,"e":["ring 240 115 100 dim","ring 185 80 30 ink","ring 295 80 30 ink","ring 240 160 30 ink","disc 185 65 7 t","disc 172 88 7 t","disc 198 88 7 t","disc 295 65 7 t","disc 282 88 7 t","disc 308 88 7 t","disc 240 145 7 t","disc 227 168 7 t","disc 253 168 7 t","text 185 42 ink |ends in 0","text 295 42 ink |ends in 1","text 240 203 ink |ends in 2","text 240 233 dim |the whole of Z_3"]} | Whole 3-adic numbers, sorted by their last digit, then by their last two. Each circle splits into three for ever, and two numbers are near when they sit in the same small circle.
+## Digits that run the other way
+!def $p$-adic integers | $\mathbb Z_p$ is the set of all sums $c_0+c_1p+c_2p^2+\dots$ with digits $c_i$ in $0,\dots,p-1$, never ending on the left. Knowing such a number is the same as knowing it modulo $p$, modulo $p^2$, modulo $p^3$, and so on, all consistently.
+### Worked example 2: a number that looks infinite and is a fraction
+What is $1+5+25+125+\dots$ in the 5-adic world?
+Step 1. The terms have sizes $1,\frac15,\frac1{25},\dots$, which tend to zero, so the sum converges.
+Step 2. The geometric formula holds as usual: $\frac1{1-5}=-0.25$.
+Step 3. Check it: $-\frac14$ means the solution of $4x=-1$. Modulo 5 that is $x\equiv1$, and the sum is 1. Modulo 25: $4x\equiv-1\equiv24$, so $x\equiv6$, and the sum is $1+5=6$. It keeps agreeing for ever.
+### Worked example 3: write $\frac12$ in base 5
+Find the first three 5-adic digits of $\frac12$.
+Step 1. $2x\equiv1$ mod 5 gives $x\equiv3$.
+Step 2. Mod 25: $2x\equiv1$, so $x\equiv13=13$, which is $23$ in base 5.
+Step 3. Mod 125: $2x\equiv1$ gives $x\equiv63=63$, which is $223$ in base 5. So $\frac12=\dots2223$. Check the last one: $2\cdot63=126$, which is $1+125$. Fractions with a denominator prime to $p$ are perfectly ordinary $p$-adic integers. Only $\frac1p$ needs a digit after the point.
+## Lifting a root
+!thm Hensel's lemma | Let $f$ have whole coefficients. If $f(a)\equiv0$ mod $p$ and $f'(a)\not\equiv0$ mod $p$, then there is exactly one $p$-adic integer $\alpha$ with $f(\alpha)=0$ and $\alpha\equiv a$ mod $p$. It is found by Newton's rule: $a\mapsto a-\frac{f(a)}{f'(a)}$, and the number of correct digits doubles each time.
+!warn A root modulo $p$ with $f'\equiv0$ there may lift in several ways, or not at all. Check the derivative before lifting.
+!note This is Newton's method, and here it always converges, because the ultrametric makes the error shrink by a whole factor of $p$ every step. No analysis, no worrying about starting close enough.
+### Worked example 4: a square root of 2 in the 7-adic numbers
+Solve $x^2=2$ in $\mathbb Z_7$.
+Step 1. Mod 7: $3^2=9\equiv2$, and $f'(3)=6\not\equiv0$. So a root exists and starts at 3.
+Step 2. Lift: $x=3+7t$ gives $9+42t\equiv2$ mod 49, that is $7+42t\equiv0$, so $1+6t\equiv0$ mod 7 and $t=1$: $x\equiv10$ mod 49. Check $10^2=100$, which is $2+2\cdot49$.
+Step 3. Again: $x=10+49u$ gives $u=2$ and $x\equiv108$ mod 343. Check $108^2=11664$, which is $2+34\cdot343$. Carry on and you have an exact square root of 2 that is a 7-adic integer. In $\mathbb Q_5$ the same question has no answer at all, because 2 is not a square modulo 5.
+### Worked example 5: how many factors of $p$ in a factorial
+Legendre's formula: $v_p(n!)=\left\lfloor\frac np\right\rfloor+\left\lfloor\frac n{p^2}\right\rfloor+\dots$
+Step 1. $v_2(100!)=50+25+12+6+3+1=97$.
+Step 2. $v_5(100!)=20+4=24$, so $100!$ ends in that many zeros. Zeros come in pairs of 2 and 5, and the fives always run out first.
+Step 3. $v_5(1000!)=200+40+8+1=249$. Each term counts the multiples of a power of $p$, and a number divisible by $p^3$ is counted three times, once in each of the first three terms. That is the whole proof.
+## One prime at a time
+!def Local and global | A rational solution is called **global**. A solution in $\mathbb Q_p$ for every prime, and in $\mathbb R$, is called **local**. Local is easy to test: solving modulo $p$, $p^2$, $p^3$ is a finite job thanks to Hensel.
+!thm Hasse and Minkowski (1921) | A quadratic form with rational coefficients has a non-trivial rational zero exactly when it has one in $\mathbb R$ and in every $\mathbb Q_p$. For quadratics, local everywhere means global.
+### Worked example 6: an equation that fails at a single prime
+Show that $x^2+y^2=3z^2$ has no whole solution but zero.
+Step 1. Take a solution with $x,y,z$ not all zero and with the smallest possible $|z|$. Squares are 0 or 1 modulo 3, so $x^2+y^2\equiv0$ mod 3 forces $x\equiv y\equiv0$ mod 3.
+Step 2. Then $9\mid x^2+y^2=3z^2$, so $3\mid z^2$ and $3\mid z$. Divide all three by 3 and you have a smaller solution, which contradicts the choice.
+Step 3. Over the real numbers there is no trouble, and modulo every prime except 3 there is no trouble either. The whole obstruction sits at one prime, and the 3-adic numbers see it at once. This is the useful half of the local-global principle: one prime can refuse, and then the answer is no.
+### Worked example 7: when it is not enough
+Selmer (1951): the curve $3x^3+4y^3+5z^3=0$ has a non-zero solution in $\mathbb R$ and in every $\mathbb Q_p$, and none at all in the rational numbers.
+Step 1. Locally there is nothing to stop it. Cubes modulo a prime $p$ with $p\not\equiv1$ mod 3 cover everything, so solutions exist there; the few awkward primes are checked by hand with Hensel.
+Step 2. Globally there is none. The proof uses the arithmetic of the field $\mathbb Q(\sqrt[3]{\,2\,})$ and a descent much like the one in example 6, but far longer.
+Step 3. So the principle is a theorem for quadratics and a false hope for cubics. The gap is measured by the Tate-Shafarevich group, and here is the honest part: nobody has proved that this group is finite for a single general family of curves. Much of what people would like to say about elliptic curves waits on that one word.
+!exam To show that an equation has no rational solution, hunt for one prime that refuses, and say which. To show one exists, local information is only evidence, unless the equation is a quadratic.
+### Going deeper: a book bought second-hand
+Kurt Hensel came to the $p$-adic numbers in 1897 by taking seriously an analogy: whole numbers factorise like polynomials, so a prime should behave like the point where a polynomial is expanded, and a number should have a power series in $p$. He set it out in his book of 1908. Most of his colleagues thought it a curiosity. In 1916 Alexander Ostrowski proved the fact that makes it inevitable: up to equivalence, the only ways of measuring size on the rational numbers are the ordinary one and the $p$-adic ones, one for each prime. Then a young student named Helmut Hasse, in Göttingen, picked up a second-hand copy of Hensel's book, read it, and went straight to Marburg to study with him. In his dissertation of 1921 and the papers that followed he proved the local-global principle for quadratic forms, which took Minkowski's work on rational quadratic forms and made it a statement about all the places of the rational numbers at once. Erik Selmer's cubic of 1951 showed the limits. Today $p$-adic methods are not a curiosity at all: Wiles's proof of Fermat's last theorem is built on $p$-adic representations of Galois groups, and the Langlands programme speaks the same language. An idea that looked like a pun about size became one of the two eyes with which number theory sees.
+>>>
+F: |x|_p=p^{-v_p(x)} :: deep in the powers of p means small
+F: |x+y|_p\le\max(|x|_p,|y|_p) :: the ultrametric inequality
+F: |x|\prod_p|x|_p=1 :: the product formula
+F: v_p(n!)=\sum_{k\ge1}\left\lfloor\frac n{p^k}\right\rfloor :: Legendre
+W: Thinking $p$-adic size measures how large a number looks. $5^{10}$ is tiny 5-adically.
+W: Expecting a series to converge because the terms shrink in the ordinary sense. Only $|a_n|_p\to0$ counts.
+W: Taking local solutions everywhere as a proof of a rational solution. True for quadratics, false for cubics.
+N: [2] $|48/5|_3$. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $|48/5|_5$. = 5 ~ 0.02
+N: [2] $v_2(100!)$. = 97 ~ 0.39
+N: [2] How many zeros does $100!$ end in? = 24 ~ 0.096
+N: [2] $v_5(1000!)$. = 249 ~ 1.0
+N: [2] The value of $1+5+25+125+\dots$ in $\mathbb Q_5$, as a decimal. = -0.25 ~ 0.001
+N: [2] $\frac12$ in $\mathbb Z_5$, modulo 125, as an ordinary whole number. = 63 ~ 0.25
+N: [2] A square root of 2 in $\mathbb Z_7$, modulo 343. = 108 ~ 0.43
+N: [3] The next one, modulo $7^4$. Give your answer to 3 significant figures. = 2166.0 ~ 6.0
+C: [1] In the 5-adic sense the smallest of these numbers is | $5$ | $25$ | *$125$ | $\frac1{25}$ | The more factors of five, the smaller.
+C: [2] A $p$-adic series converges exactly when its terms | grow | *tend to zero | alternate | are whole numbers | The ultrametric makes this enough.
+C: [2] In $\mathbb Q_p$ every triangle is | right-angled | large | *isosceles | flat | Two sides of unequal size force the third.
+C: [2] Hensel's lemma lifts a root modulo $p$ provided the derivative there is | zero | *not zero | a square | equal to $p$ | Otherwise Newton's step divides by nothing.
+C: [2] The number of zeros at the end of $100!$ is decided by | the twos | *the fives | the threes | the tens | The fives run out first.
+C: [2] For quadratic forms, solutions in every $\mathbb Q_p$ and in $\mathbb R$ | prove nothing | *give a rational solution | are impossible to check in practice | give a whole solution | Hasse and Minkowski.
+C: [2] Selmer's cubic $3x^3+4y^3+5z^3=0$ has | no local solutions at all | *local solutions but no rational one | solutions everywhere, including rational ones | only complex solutions | The principle fails for cubics.
+X: [2] $|p^k|_p$ for a prime $p$? (in k,p) = p^(-k)
+X: [2] The $p$-adic size of $\frac nm$ when $v_p(n)=a$ and $v_p(m)=b$? (in a,b,p) = p^(b-a)
+Q: [4] Prove that $x^2+y^2=3z^2$ has no solution in whole numbers apart from zero.
++ take a solution with the smallest $|z|$, or divide out a common factor :: smallest|least|descent|common factor
++ squares modulo 3 are 0 or 1 :: square|mod 3|0 or 1
++ so both $x$ and $y$ are multiples of 3 :: multiple of 3|divisible|3 divides
++ then 3 divides $z$ as well, giving a smaller solution :: smaller|contradiction|infinite descent
+A: Suppose there is a solution other than zero, and take one in which $|z|$ is smallest. Modulo 3 a square is 0 or 1, so $x^2+y^2\equiv0$ forces both $x^2$ and $y^2$ to be $0$ mod 3, that is 3 divides $x$ and 3 divides $y$. Then $9$ divides $x^2+y^2=3z^2$, so $3\mid z^2$ and $3\mid z$. Dividing all three by 3 gives a solution with a smaller $|z|$, which contradicts the choice. So only zero works. The whole argument lives at the prime 3.
+Q: [3] What does the local-global principle claim, and how far is it true?
++ local means a solution in R and in every Q_p :: local|every prime|real|Q_p
++ the claim is that local everywhere gives a rational solution :: rational|global|everywhere
++ proved for quadratic forms, false for cubics such as Selmer's :: quadratic|Hasse|Minkowski|Selmer|cubic
+A: An equation is said to have local solutions if it can be solved in the real numbers and in the $p$-adic numbers for every prime. The local-global principle claims that this is enough for a rational solution. Hasse and Minkowski proved it for quadratic forms, where it is a genuine theorem and a useful test. For cubic equations it is false: Selmer's curve $3x^3+4y^3+5z^3=0$ has local solutions everywhere and no rational one. So failing locally always proves there is no rational solution, but passing locally proves nothing in general.

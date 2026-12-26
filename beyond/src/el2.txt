@@ -1,0 +1,344 @@
+# Fresh Beyond, Electronics and Signals, part two.
+
+== el-4-1
+S: From Lisbon to Warsaw thousands of generators turn in step, as if they were fixed to one shaft. When you switch on a kettle, all of them get slower by an amount too small to feel, and somewhere a valve opens. In your wall there is one wire that swings. In the high masts there are always three, or six. Why three? And what has a washing machine in common with a wind turbine?
+<<<
+## Volts for the road
+!def Transformer | Two coils on one iron ring. The same changing field runs through both, so each turn gets the same voltage: $\dfrac{U_2}{U_1}=\dfrac{N_2}{N_1}$. Without losses the power is equal: $\dfrac{I_2}{I_1}=\dfrac{N_1}{N_2}$.
+### Worked example 1: a village at the end of a line
+A village needs 1 MW through a line of 2 Ω. What is lost at 10 kV, what at 100 kV?
+Step 1. 10 kV: $I=100$ A. Loss $I^2R=100^2\cdot2=20$ kW: 2%.
+Step 2. 100 kV: $I=10$ A. Loss 200 W: 0.02%.
+Step 3. Ten times the voltage, a hundredth of the loss. At 230 V the current would be 4348 A and the loss $37.8$ MW: impossible.
+!thm A load seen through a transformer | A resistor $R$ behind a transformer looks from the front like $\left(\dfrac{N_1}{N_2}\right)^2R$.
+### Proof
+$\frac{U_1}{I_1}=\frac{U_2N_1/N_2}{I_2N_2/N_1}=\left(\frac{N_1}{N_2}\right)^2\frac{U_2}{I_2}$. $\blacksquare$
+### Worked example 2: a loudspeaker for a valve
+A radio valve works best into 5000 Ω. The loudspeaker has 8 Ω. Which ratio of turns is needed?
+Step 1. $\left(\frac{N_1}{N_2}\right)^2=\frac{5000}8=625$.
+Step 2. $\frac{N_1}{N_2}=25$.
+Step 3. Without it: only $\frac{8}{5008}$ of the voltage would be at the loudspeaker. Your ear has a transformer too: three small bones fit the thin air to the heavy liquid inside.
+## Why three?
+!def Three phases | Three voltages of the same size, each a third of a period behind the last: $\hat U\cos\omega t$, $\hat U\cos(\omega t-120°)$, $\hat U\cos(\omega t-240°)$.
+!thm Two gifts | With three equal loads (1) the three currents add up to 0 at each moment, so no way back is needed. (2) The total power is **constant**: $P=3U_{\text{eff}}I_{\text{eff}}$.
+### Proof
+(1) Three arrows of the same length at $120°$ make a closed triangle. (2) Each power is $\frac{\hat U^2}R\cos^2=\frac{\hat U^2}{2R}(1+\cos(2\omega t-\dots))$. The three cosines are at $0°,-240°,-480°$, which are again $120°$ apart, and add up to 0. $\blacksquare$
+!fig {"t":"chart","x":[0,6.283],"y":[-1.35,1.6],"lx":"","ly":"","xt":[[0,"0°"],[2.094,"120°"],[4.189,"240°"],[6.283,"360°"]],"c":[{"f":"cos(x)","col":"red","lab":"A","at":0.35,"dx":14,"dy":-4},{"f":"cos(x-2.0944)","col":"blue","lab":"B","at":2.45,"dx":14,"dy":-4},{"f":"cos(x-4.18879)","col":"gold","lab":"C","at":4.55,"dx":14,"dy":-4},{"f":"1.5","col":"green","lab":"power, all three together","at":3.1,"dx":0,"dy":14}]} | Three voltages that swing. Their sum is always 0, and their power together (green) does not swing at all.
+### Worked example 3: 230 and 400
+Between a phase and the neutral wire are 230 V. How much is between two phases?
+Step 1. Two arrows of 230 at $120°$. Their difference: $2\cdot230\cdot\sin60°$.
+Step 2. $\sqrt3\cdot230=398$ V. That is why a cooker says 400 V.
+Step 3. An electric car with 16 A on each of the three wires gets $3\cdot230\cdot16=11$ kW. From a socket with 10 A only 2.3 kW: five times longer.
+### Worked example 4: why not two, or ten?
+Compare the copper: one phase needs two wires for $P=UI$. Three phases need three wires for $3UI$.
+Step 1. One phase: 2 wires for 1 unit. Three phases: 1 wire for 1 unit. Half the copper.
+Step 2. Two phases ($90°$ apart): the power is constant as well, but the currents do not add up to 0, so a thick third wire is needed.
+Step 3. Six or twelve phases give hardly anything new, only more wires. Three is the smallest number with both gifts.
+## A field that turns
+Put three coils round a circle, $120°$ apart, one on each phase. Their fields add up to **one** field of constant size that turns 50 times a second. A magnet inside follows it. Nothing sparks, nothing wears out.
+### Worked example 5: the motor that is always late
+In an **induction motor** the rotor is only a cage of copper bars. The turning field makes currents in it, and pulls it along. Why can it never quite catch up? A motor with 4 poles runs at 1440 rpm on 50 Hz. Find its slip.
+Step 1. If it turned with the field, it would feel no change, have no current and no force.
+Step 2. With 4 poles the field turns half as fast: $\frac{50}2\cdot60=1500$ rpm.
+Step 3. Slip: $\frac{1500-1440}{1500}=4$%. That much of the power warms the rotor. If wind pushes the rotor **faster** than 1500, the slip is negative, and the same machine gives power back: a wind turbine.
+### Worked example 6: a power station fails
+The grid holds as much energy in its turning masses as it uses in some seconds: $E=\frac12J\omega^2$. A grid of 300 GW with a stored $E=1500$ GWs loses a station of 3 GW. How quickly does the frequency fall at first?
+Step 1. $\frac{dE}{dt}=J\omega\frac{d\omega}{dt}=2E\frac1f\frac{df}{dt}$.
+Step 2. $\frac{df}{dt}=-\frac{Pf}{2E}=-\frac{3\cdot50}{3000}=-0.05$ Hz/s.
+Step 3. In 4 s it is at 49.8. Within 30 s other stations must have given more. At 49.0 whole districts are cut off to save the rest. Solar panels have no turning mass, so with much sun the grid reacts faster and needs quick batteries.
+### Going deeper: the war of the currents
+Around 1890 Edison's company had copper under the streets of New York with 110 V direct current, and a power station every mile or so, because the voltage could not be changed. George Westinghouse bought the patents of a young Serb who had walked through a park in Budapest, reciting Goethe, when he suddenly saw the turning field before him: Nikola Tesla. Edison's side warned of the deadly alternating current and had animals killed with it in public. In 1891 at Lauffen on the Neckar a small water power station sent three phases at about 15 000 V over 175 km to an exhibition in Frankfurt, where it lit a thousand lamps and drove an artificial waterfall. Three quarters of the power arrived. After that the question was settled for a hundred years. Today direct current is coming back: for the longest lines and for cables under the sea it is better, since we have learned to change its voltage with switches. That is the next lesson.
+!exam $P=3U_{\text{phase}}I=\sqrt3\,U_{\text{line}}I$. Use one of the two, not a mixture. In a loss $I^2R$ always take the current **in the line**.
+>>>
+F: \frac{U_2}{U_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2} :: transformer
+F: U_{\text{line}}=\sqrt3\,U_{\text{phase}} :: 230 V and 400 V
+F: n_{\text{field}}=\frac{60f}{p/2} :: turns per minute with p poles
+W: Thinking that a transformer makes energy. More volts, fewer amperes.
+W: Using a transformer with direct current. No change, no voltage, only smoke.
+W: "Current is used up in the kettle." The same current goes back. Energy is used.
+N: [2] A transformer has 1200 and 60 turns. The first side has 230 V. What has the second, in V? = 11.5 ~ 0.046
+N: [2] It gives 4 A there. What current flows on the first side, in A? = 0.2 ~ 0.0008
+N: [2] 50 MW go through a line of 6 Ω at 110 kV (one phase). What percent is lost? Give your answer to 3 significant figures. = 2.47934 ~ 0.006
+N: [2] Three phases, 32 A each at 230 V. Find the power in kW. Give your answer to 3 significant figures. = 22.08 ~ 0.06
+N: [2] How large is the line voltage if the phase has 120 V? Give your answer to 3 significant figures. = 207.846 ~ 0.6
+N: [2] A motor with 6 poles on 50 Hz. How fast does its field turn, in rpm? = 1000 ~ 4.0
+N: [2] It runs at 965 rpm. Find the slip in %. = 3.5 ~ 0.014
+N: [2] Which ratio of turns makes a 4 Ω loudspeaker look like 100 Ω? = 5 ~ 0.02
+N: [2] Stored energy 800 GWs, a loss of 2 GW at 50 Hz. How fast does $f$ fall, in Hz/s? = 0.0625 ~ 0.00025
+C: [1] Power goes at high voltage, because then | it is faster | *the current and so the heat in the wire is small | it is safer | wires are cheaper to hang | $I^2R$.
+C: [2] In a balanced grid with three phases the way back carries | three currents | *nothing | the largest current | only direct current | They add up to 0.
+C: [2] The rotor of an induction motor gets its current | through brushes | *by the change of the field round it | from a battery | from the bearings | So it must be late.
+C: [2] Iron in a transformer is made of thin sheets | to save iron | *to stop currents that run in circles in it | to cool it | to make it light | Each sheet is insulated.
+C: [2] When people use more power than is made, the grid's frequency | rises | *falls | stays | jumps | The generators are slowed down.
+C: [2] A house with solar panels at noon | takes current | *may push power back into the street | stops the grid | changes the frequency to 60 | The meter runs the other way.
+C: [2] A single-phase motor shakes twice per period, since its power | is constant | *swings with $\cos^2$ | is negative | is too small | Three phases do not.
+X: [2] Loss in a line of $R$ that carries $P$ at the voltage $U$. (in P,R,U) = P^2*R/U^2
+X: [2] A transformer with the ratio $n=\frac{N_1}{N_2}$ has a resistor $R$ behind it. What does it look like from the front? (in n,R) = n^2*R
+Q: [4] Explain to a friend why the masts carry three wires and not two, and why three phases run a motor more smoothly.
++ each a third of a period later :: third|120
++ currents add to zero: no way back needed :: zero|back|add
++ total power is constant :: constant|power
++ the fields of three coils make a turning field :: turn|rotat|field
+A: The three wires carry the same voltage, each a third of a period behind the last. With equal loads the three currents add up to zero at each moment, so no wires back are needed, which halves the copper. Their total power does not swing, so a motor is pushed evenly. And three coils round a circle make a field that turns by itself and pulls the rotor along.
+Q: [3] Why does an induction motor draw a very large current when it starts?
++ standing rotor: slip 100% :: slip|stand|rest
++ the field sweeps over it at full speed, large voltage in the cage :: voltage|induc|speed|change
++ as it gets faster the slip and the current fall :: faster|fall|less
+A: At the start the rotor stands still and the field sweeps over its bars at full speed. So the largest voltage is induced, and a large current flows, which has to be fed from outside, five to eight times the normal one. As the rotor gets faster, the difference in speed and with it the current become smaller. The lights may dim for a moment when a large motor starts.
+
+
+== el-4-2
+S: The charger of your laptop weighs a tenth of what one of 1990 weighed, and it stays cool. Inside, a switch turns on and off a hundred thousand times a second. A switch is a wonderful thing: when it is closed there is no voltage across it, when it is open there is no current in it. Either way it wastes nothing. With a switch, a coil and a diode you can turn any voltage into any other.
+<<<
+## Don't burn it, chop it
+### Worked example 1: the old way
+A phone needs 5 V and 2 A, and you have 12 V. A resistor or a **linear regulator** drops the rest. How much is wasted?
+Step 1. Used: 10 W. Taken: $12\cdot2=24$ W.
+Step 2. Waste: 14 W as heat. Efficiency $\frac5{12}=41.7$%.
+Step 3. Now chop: close the switch for 42% of the time. On average there are 5 V. And in theory nothing is lost. But the phone does not want 12 V in short blows: we need a coil that smooths.
+!def Duty cycle | $D$ is the share of the time in which the switch is closed.
+!thm The coil's balance | In steady running the voltage across a coil is 0 on average.
+### Proof
+$U=L\frac{dI}{dt}$. After each period the current is the same as before, so $\int U\,dt=L\,\Delta I=0$. $\blacksquare$
+!thm Buck and boost | Down (**buck**): $U_{\text{out}}=D\,U_{\text{in}}$. Up (**boost**): $U_{\text{out}}=\dfrac{U_{\text{in}}}{1-D}$.
+### Proof
+Buck: closed, the coil has $U_{\text{in}}-U_{\text{out}}$, for $D$. Open, the diode closes the loop and it has $-U_{\text{out}}$, for $1-D$. Balance: $D(U_{\text{in}}-U_{\text{out}})=(1-D)U_{\text{out}}$, so $DU_{\text{in}}=U_{\text{out}}$. Boost: closed, the coil lies alone on $U_{\text{in}}$. Open, it has $U_{\text{in}}-U_{\text{out}}$. $DU_{\text{in}}+(1-D)(U_{\text{in}}-U_{\text{out}})=0$. $\blacksquare$
+!fig {"t":"draw","h":220,"e":["line 40 60 110 60 ink","line 110 60 150 40 red","disc 110 60 4 ink","disc 154 60 4 ink","text 130 26 red |switch","line 154 60 220 60 ink","coil 220 60 320 60 6 gold","text 270 34 gold |coil","line 320 60 430 60 ink","line 190 60 190 110 ink","poly 176 134 204 134 190 112 blue","line 176 110 204 110 blue","line 190 134 190 180 ink","text 226 128 blue |diode","line 360 60 360 112 ink","line 344 112 376 112 t","line 344 122 376 122 t","line 360 122 360 180 ink","text 324 122 t |store","line 430 60 430 100 ink","box 418 100 24 40 ink","line 430 140 430 180 ink","text 400 90 ink |phone","line 40 180 430 180 ink","text 22 124 ink |12 V"]} | The buck. Closed: the battery feeds coil and phone. Open: the coil keeps its current going, through the diode.
+### Worked example 2: choose the coil
+12 V to 5 V, $f=500$ kHz. The current shall swing by no more than 0.6 A. Which $L$?
+Step 1. $D=0.417$. Open time: $\frac{1-D}f=\frac{0.583}{5\cdot10^5}=1.17$ μs.
+Step 2. In this time the coil has $-5$ V: $\Delta I=\frac{5\cdot1.17\cdot10^{-6}}L$.
+Step 3. $L=\frac{5.83\cdot10^{-6}}{0.6}=9.72$ μH: smaller than a fingernail. At 50 Hz it would have to be ten thousand times larger. That is why the charger got small: **faster switches, smaller coils**.
+### Worked example 3: where the last 5% go
+A transistor with $R=10$ mΩ carries 20 A. It switches 200 000 times a second, and each switching (on and off) costs 100 μJ. How much heat?
+Step 1. Closed: $I^2R=4$ W.
+Step 2. Switching: $2\cdot10^5\cdot10^{-4}=20$ W.
+Step 3. In the middle of switching there is voltage **and** current, and that is what costs. New materials, gallium nitride and silicon carbide, switch about ten times faster. They are in the smallest chargers and in electric cars.
+## Sun
+!def Solar cell | A large diode in the light. $I=I_L-I_0\left(e^{U/U_T}-1\right)$, with $U_T\approx26$ mV. Without load: $U_{oc}=U_T\ln\dfrac{I_L}{I_0}$, about 0.7 V.
+### Worked example 4: the best point
+A module gives 0 V at 10 A, 32 V at 9.5 A, 34 V at 9.0 A, 36 V at 7.5 A, 40 V at 0 A. Where should it work?
+Step 1. Power: 0, 304, 306, 270, 0 W.
+Step 2. Near 34 V. Joined straight to a 24 V battery it would give only about $24\cdot9.8=235$ W.
+Step 3. So a converter sits between them. It changes $D$ a little, looks whether the power rose, and goes on in that direction or turns back: a **maximum power point tracker**. It walks up the hill in fog, all day.
+### Worked example 5: how much from the roof?
+A roof has 30 m² of modules with 21%. The place gets 1100 kWh of sun per m² and year. 15% are lost on the way. How much does it make? A family uses 4000 kWh.
+Step 1. $30\cdot1100\cdot0.21=6930$ kWh.
+Step 2. Times 0.85: $5890$ kWh. More than they use in a year.
+Step 3. But in December a tenth of June, and at night nothing. The hard part is not to make it but to **keep** it.
+### Worked example 6: a battery for the night
+A house needs 10 kWh from evening to morning. A cell has 3.2 V and 100 Ah and shall use only 90%. How many cells? What voltage in a row?
+Step 1. One cell: $3.2\cdot100\cdot0.9=288$ Wh.
+Step 2. $\frac{10\,000}{288}=34.7$: 35 or, better, 36 cells.
+Step 3. $36\cdot3.2=115$ V. A boost converter makes 400 V of it, and four or six switches then write a sine wave of 50 Hz with short and long pulses: an **inverter**. Each cell needs a guard, because the weakest in a row decides for all.
+### Going deeper: a ghost in a sandwich
+In an electric car an inverter makes three phases for the motor from the direct current of the battery, and it can make any frequency, from 0 to 1000 Hz and more. So a car needs no gears. When you brake, the same switches turn the energy round: the motor becomes a generator and up to 70% of the motion goes back into the battery. All this rests on one part, a sandwich of silicon that can stop a thousand volts and carry hundreds of amperes, and obeys a gate that takes almost no power. Jayant Baliga worked it out around 1980 at General Electric. The company feared that it would "latch", so that it could never be turned off again. He found a layout in which it does not, and set the speed of the finished chips by shooting electrons at them. The part is in trains, wind turbines, welding sets and stoves. By some counts it has saved more energy than any other invention of the last fifty years. Hardly anybody knows its name: IGBT.
+!exam For any converter: write the coil's voltage in both states, times the time of each, sum 0. You need no list of formulas.
+>>>
+F: U_{\text{out}}=DU_{\text{in}} :: buck, down
+F: U_{\text{out}}=\frac{U_{\text{in}}}{1-D} :: boost, up
+F: \Delta I=\frac{U\,\Delta t}L :: swing of the coil's current
+F: U_{oc}=U_T\ln\frac{I_L}{I_0} :: voltage of a solar cell without load
+W: "A boost makes energy." Twice the voltage, half the current.
+W: Opening a switch in series with a coil without a diode. The coil makes thousands of volts and a spark.
+W: Giving kWh as power. kW is how fast, kWh is how much.
+N: [2] A buck makes 3.3 V from 12 V. Find $D$ in %. = 27.5 ~ 0.11
+N: [2] A boost with $D=0.6$ gets 12 V. What does it give, in V? = 30 ~ 0.12
+N: [2] A linear regulator makes 5 V from 9 V at 1.5 A. How much heat, in W? = 6 ~ 0.024
+N: [2] 100 μH lie on 12 V for 5 μs. By how much does the current grow, in A? = 0.6 ~ 0.0024
+N: [2] $R=5$ mΩ, 40 A. How much heat while closed, in W? = 8 ~ 0.032
+N: [2] A module has 25 V at 8 A. A converter with 96% makes 48 V. Find the current there, in A. = 4 ~ 0.016
+N: [2] The light on a cell doubles. By how many mV does $U_{oc}$ rise ($U_T=26$ mV)? Give your answer to 3 significant figures. = 18.0218 ~ 0.06
+N: [2] A car of 1800 kg brakes from 90 km/h and gets 65% back. How many Wh? Give your answer to 3 significant figures. = 101.562 ~ 0.6
+N: [2] How many cells of 3.7 V in a row make about 400 V? = 108 ~ 0.43
+C: [1] A switch wastes hardly anything, because | it is small | *it has either no voltage or no current | it is made of copper | it is fast | $P=UI$.
+C: [2] Higher switching frequency allows | higher voltage | *smaller coils and capacitors | less loss in switching | thicker wires | But it costs more in switching.
+C: [2] What does the diode in a buck do? | makes light | *gives the coil's current a way while the switch is open | stops the battery | measures | The coil insists on its current.
+C: [2] A boost with $D\to1$ would give | 0 V | the input | *without limit in theory, but the losses stop it | half | About five times is the practical end.
+C: [2] A solar module gives its greatest power | at short circuit | without load | *near the bend of its curve | at half the voltage | Best rectangle under the curve.
+C: [2] One cell in a row of 60 is in the shade. The current | stays | *falls for all, unless a diode leads round it | rises | turns | They carry the same current.
+C: [2] An electric car needs no gears, because | it is light | *its inverter can make any frequency | it has four motors | batteries are strong | The turning field goes as fast as you like.
+X: [2] A buck-boost has $U_{\text{in}}$ on the coil while closed ($D$) and $-U$ while open. Find $\frac U{U_{\text{in}}}$. (in D) = D/(1-D)
+X: [2] A regulator makes $a$ volts from $b$ volts by burning the rest. What share is used well? (in a,b) = a/b
+Q: [4] Explain how a switch, a coil and a diode can make 5 V from 12 V with almost no loss.
++ switch opens and closes quickly, on for 42% of the time :: 42|share|time|quickly
++ closed: battery drives current through coil :: closed|coil|grow
++ open: the coil keeps the current going through the diode :: open|diode|keeps
++ no loss, since the switch has either no voltage or no current :: no voltage|no current|loss
+A: The switch is closed for 42% of the time, a hundred thousand times a second. While it is closed the battery drives a growing current through the coil to the phone. When it opens, the coil does not let its current stop, and it goes on in a circle through the diode. A capacitor smooths the rest, so the phone sees 5 V, the average. The switch itself hardly gets warm, for it has either no voltage or no current.
+Q: [3] Why can a small coil give you a strong electric shock when its circuit to a 1.5 V battery is opened?
++ $U=L\frac{dI}{dt}$ :: L|change
++ the current stops very quickly :: quick|fast|sudden
++ so the voltage is very large :: large|high|volts
+A: The voltage of a coil is $L\frac{dI}{dt}$. When the circuit is opened, the current has to stop almost at once, so its rate of change is enormous. The coil answers with a voltage of hundreds or thousands of volts, enough for a spark or a shock. In a car this trick lights the fuel.
+
+== el-5-1
+S: In a school circuit the current is the same everywhere at once. That is a lie, only a small one. A signal runs along a wire at two thirds of the speed of light: 20 cm in a nanosecond. Your computer beats three times in a nanosecond. So at one end of the wire it is already morning while the other still sleeps. Then waves run up and down in the wire, get thrown back at the end, and a thing as harmless as a plug can shoot a computer dead.
+<<<
+## How long is long?
+!key If the wire is longer than about a tenth of the wavelength (or of the way that the signal runs while it rises) it has to be treated as a **line**.
+### Worked example 1: is it a line?
+Speed $2\cdot10^8$ m/s. A mains cable of 50 m at 50 Hz; a 10 cm trace with 1 GHz. Which?
+Step 1. 50 Hz: $\lambda=4000$ km. 50 m is nothing: a wire.
+Step 2. 1 GHz: $\lambda=20$ cm: 10 cm is half of it. A line!
+Step 3. And an overhead line of 1500 km across China, where the wave runs almost at the speed of light, is a quarter: there it counts for 50 Hz as well. It is never the length alone.
+!thm Telegraph equations (Heaviside) | With inductance $L'$ and capacitance $C'$ per metre: waves with $v=\frac1{\sqrt{L'C'}}$ and the fixed ratio $\frac UI=Z_0=\sqrt{\frac{L'}{C'}}$, the **characteristic impedance**.
+### Worked example 2: what does 50 Ω on the cable mean?
+Coax: $L'=250$ nH/m, $C'=100$ pF/m. $Z_0$, $v$? Measure it with an ohmmeter: endless. Why?
+Step 1. $Z_0=\sqrt{\frac{250\cdot10^{-9}}{100\cdot10^{-12}}}=50$ Ω.
+Step 2. $v=\frac1{\sqrt{2.5\cdot10^{-17}}}=2\cdot10^8$ m/s.
+Step 3. For the first nanoseconds the source sees 50 Ω: it charges one piece of cable after another. It cannot know what is at the end. The ohmmeter waits too long. Nothing in the cable becomes warm: the energy travels.
+## Echo
+!thm Reflection | At the end with $Z_L$ there comes back the share $\Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}$.
+### Worked example 3: three ends
+50 Ω cable: open, short-circuited, 75 Ω. What comes back?
+Step 1. Open: $\Gamma=1$: the wave comes back upright, at the end stands **double** voltage. Shorted: $-1$: upside down.
+Step 2. 75: $\frac{25}{125}=0.2$; in power $\Gamma^2=4\%$.
+Step 3. $Z_L=Z_0$: nothing comes back. The end looks like an endless cable. So each aerial socket has 75 Ω, each network cable 100 Ω.
+### Worked example 4: a step on its way
+A source of 2 V with 50 Ω inside, 1 m of cable (5 ns), at the end an open input. What does one see at both ends?
+Step 1. At the start: divider $50:50$: 1 V runs off. The start shows 1 V.
+Step 2. 5 ns: at the end $1+1=2$ V. The receiver sees at once the full step. The echo runs back.
+Step 3. 10 ns: back at the source, swallowed by its 50 Ω: now 2 V there as well. With a source of 10 Ω instead: 1.67 V go off, 3.33 V at the end (!), then $\Gamma=-\frac{40}{60}$: 1.1 V, and so on: it **rings**. For a chip that stands 2.5 V this is the end. One small resistor of 40 Ω at the source cures it.
+!fig {"t":"chart","x":[0,46],"y":[0,3.9],"lx":"time in ns","ly":"volts at the end","h":245,"xt":[[5,"5"],[15,"15"],[25,"25"],[35,"35"]],"yt":[[2,"2"]],"c":[{"p":[[0,0],[5,0],[5.01,3.33],[15,3.33],[15.01,1.11],[25,1.11],[25.01,2.59],[35,2.59],[35.01,1.6],[45,1.6]],"col":"red","lab":"10 Ω source: rings","at":20,"dx":-26,"dy":-84},{"p":[[0,0],[5,0],[5.01,2],[45,2]],"col":"blue","lab":"50 Ω: clean","at":44,"dx":-28,"dy":-12}]} | The same step into the same cable. The echo decides.
+### Worked example 5: where is the cable broken?
+You send in a pulse, after 860 ns comes an echo, upright. What is wrong where?
+Step 1. There and back: $\frac{2\cdot10^8\cdot860\cdot10^{-9}}2=86$ m.
+Step 2. Upright: open: torn. Upside down: squashed, short circuit.
+Step 3. For cables under a street that is a bucket of money saved: dig one hole instead of fifty. In 1858 one had only a voltmeter for the cable on the bed of the Atlantic, and one wrong idea.
+### Worked example 6: a quarter wave does magic
+75 Ω aerial on a 300 Ω line at 100 MHz. Without resistors, without echo?
+Step 1. A piece of line of length $\frac\lambda4$ with $Z_1$ turns the load $Z_L$ into $\frac{Z_1^2}{Z_L}$.
+Step 2. $Z_1=\sqrt{75\cdot300}=150$ Ω. Length: at $2\cdot10^8$ m/s: $\frac24=0.5$ m.
+Step 3. The echo from its front and from its back come back half a wave apart and cancel. This is precisely the **coating on your glasses**: $n_1=\sqrt{n_{\text{air}}n_{\text{glass}}}$, a quarter wave thick. All waves have only one theory.
+### Worked example 7: the long wire at sea
+A cable without enough inductance: $R'$ and $C'$ only. How long does a dot take over 3000 km?
+Step 1. Then it is no wave but **diffusion**: $t\approx\frac{R'C'l^2}2$ or so. $R'=2$ mΩ/m, $C'=0.2$ nF/m: $\frac{2\cdot10^{-3}\cdot2\cdot10^{-10}\cdot9\cdot10^{12}}2=1.8$ s.
+Step 2. Twice as long: four times as slow. So some words a minute.
+Step 3. Heaviside (1887): make $L'$ larger until $\frac{R'}{L'}=\frac{G'}{C'}$, then the shape stays. Coils every two kilometres brought telephones right across America. He had left school at sixteen and was partly deaf. The chief of the telegraphs, Preece, thought him mad.
+### Going deeper: the voltage of Doctor Whitehouse
+In August 1858 the first cable lay between Ireland and Newfoundland, 3000 km, after four tries. Queen Victoria sent President Buchanan 98 words. They took sixteen hours. In New York there were fireworks; the town hall nearly burned down. The electrician of the company was a surgeon, Wildman Whitehouse. He believed electricity goes through a pipe like water, and that one must press harder. William Thomson, professor in Glasgow, had shown that it is like heat in a rod: more push does not help at all, only thicker copper and a finer instrument; he had built one, a tiny mirror on a thread, which could see a thousandth of a milliampere. Whitehouse laughed at him, took his own induction coils, and put 2000 volts on the cable. After three weeks it was dead. In the inquiry it came out that he had used Thomson's mirror in secret and pretended that his own machine had written it. In 1866 a second cable was laid, by the Great Eastern, the largest ship in the world, following Thomson's rules: eight words a minute instead of one in ten. Thomson became rich, and later Lord Kelvin. Each of us today sends more bits when opening one picture than the first cable did in its life.
+!exam First compare length with wavelength. Then $\Gamma$ at each end. Draw the way of the step back and forth, add up what arrives.
+>>>
+F: Z_0=\sqrt{\frac{L'}{C'}} :: voltage to current in a running wave
+F: v=\frac1{\sqrt{L'C'}} :: speed on the line
+F: \Gamma=\frac{Z_L-Z_0}{Z_L+Z_0} :: what comes back
+F: Z_1=\sqrt{Z_0Z_L} :: a quarter wave that hides the step
+W: Measuring 50 Ω with an ohmmeter. It is no resistor.
+W: "A higher voltage makes it quicker." Diffusion does not care for the size.
+W: Joining three cables simply in a star: echo at each joint.
+N: [2] $L'=360$ nH/m, $C'=100$ pF/m. $Z_0$ in Ω? = 60 ~ 0.24
+N: [2] $v=2\cdot10^8$ m/s, 400 MHz. Wavelength in cm? = 50 ~ 0.2
+N: [2] $Z_0=50$, $Z_L=150$. $\Gamma$? = 0.5 ~ 0.002
+N: [2] How many per cent of the power comes back there? = 25 ~ 0.1
+N: [2] $\Gamma$ for 25 Ω at a 75 Ω line? = -0.5 ~ 0.002
+N: [2] Echo after 1.2 µs with $2\cdot10^8$ m/s. Distance in m? = 120 ~ 0.48
+N: [2] Quarter-wave piece between 50 Ω and 200 Ω: $Z_1$ in Ω? = 100 ~ 0.4
+N: [2] Two 50 Ω cables side by side at the end of one of 50 Ω. $\Gamma$? Give your answer to 3 significant figures. = -0.333333 ~ 0.0006
+N: [2] A diffusion cable three times as long. By what factor slower? = 9 ~ 0.036
+C: [1] At an open end the voltage is | zero | *double | half | negative | The echo adds itself.
+C: [2] No echo comes back if the load is | zero | endless | *equal to Z₀ | very large | It looks like an endless cable.
+C: [2] 50 Ω on a cable means | its resistance | *the ratio of voltage to current in a wave on it | the plug | the loss | No heat.
+C: [2] At a short circuit the voltage pulse comes back | upright | *upside down | not at all | doubled | Gamma = −1.
+C: [2] A wire must be treated as a line if it is | thick | *not short against the wavelength | made of copper | warm | About a tenth.
+C: [2] Coated glasses and quarter-wave lines both work by | absorbing | *two echoes that cancel | polarising | colour | Half a wave apart.
+C: [2] Whitehouse's mistake was | too little current | *pressing harder where only a better cable helps | too thick copper | too slow Morse | It diffuses.
+X: [2] $\Gamma$ of a load $r$ on a line $z$? (in r,z) = (r-z)/(r+z)
+X: [2] Voltage at the end when a wave of 1 V comes to the load $r$ on the line $z$? (in r,z) = 2*r/(r+z)
+Q: [4] A fast signal rings at the input of a chip. Explain why, and give two cures.
++ line, end open reflects, voltage doubles :: reflect|echo|open|double
++ source low impedance reflects again, back and forth :: source|again|back and forth
++ series resistor at source :: series|resistor|source
++ or terminate at end with Z0, or shorter trace, slower edge :: terminat|end|shorter|slower
+A: The trace is a line. At the chip, nearly an open end, the wave is thrown back and the voltage doubles. The echo runs to the source, which has less resistance than the line, and is thrown back there with the opposite sign. So the voltage swings up and down around its end value. Cure one: a resistor in series at the source, so that source and resistor together are $Z_0$ and swallow the echo. Cure two: a resistor $Z_0$ at the end. A shorter trace or a slower edge helps as well.
+Q: [3] Why does a light go on "at once" although the current has to come through 20 m of cable, and why does no ringing trouble you there?
++ wave at 2/3 c: 0.1 µs :: speed|100 ns|0.1|fast
++ electrons themselves slow, need not travel :: electrons|slow|drift
++ echoes die within microseconds, much shorter than a period/eye :: echo|die|period|50 Hz|quick
+A: Not the electrons travel but the wave in the field, at about 200 000 km/s: 20 m take a tenth of a microsecond. The echoes at lamp and switch run to and fro as well, but after a few microseconds they have died away. Against the 20 ms of one mains period or the slowness of the eye that is nothing, so here the wire is just a wire.
+
+
+== el-5-2
+S: Take a broomstick on your palm. You watch, and move your hand. That is a controller. Every tram, every pancreas, each drone and the pupil of your eye does it. The rule sounds simple: too low, more; too high, less. But if you do it too late or too strongly it swings, further and further. You know it from the shower. In 1986 that took a power station apart.
+<<<
+## Look, compare, act
+!def Loop | Wanted $r$, measured $y$, error $e=r-y$. The controller $C$ makes $u$ from it, the plant $P$ makes $y$. $\frac yr=\frac{CP}{1+CP}$; a disturbance is made smaller by $\frac1{1+CP}$.
+### Worked example 1: a car on a hill
+Cruise control: 1% of gas gives 2 km/h; a hill costs 10 km/h. Wanted 100. Controller: $K=5$% of gas for each km/h of error. How fast on the hill?
+Step 1. $y=2\cdot5\,(r'-y)-10$ about the flat setting: the deviation is $y=-\frac{10}{1+10}$.
+Step 2. $=-0.909$ km/h instead of $-10$.
+Step 3. Eleven times better, without having measured the hill. But a remainder stays: with no error it would give no gas. More $K$: smaller remainder. As much as you like?
+### Worked example 2: too much of a good thing
+The tap answers 5 s late. Each 5 s you correct by $K$ times the error. For which $K$ does it calm down?
+Step 1. Error after each round: $e_{n+1}=(1-K)\,e_n$.
+Step 2. $K=1$: gone after one round. $K=1.5$: $-0.5,\ 0.25$: swings, dies. $K=2$: for ever. $K=2.5$: $-1.5,\ 2.25,…$: scald, freeze, scald.
+Step 3. Calm only for $0<K<2$. The **delay** sets the limit: if it is longer than what the thing itself needs, all strength is harmful. So astronauts on the Moon cannot be steered from Earth (2.6 s), and pandemics are so hard to rein in (two weeks).
+!thm Nyquist's rule, short | Go round the loop once. If at the frequency where everything has been delayed by 180° the gain is $\ge1$, it swings by itself: "less" has become "more". Gain margin = how much more would be allowed.
+!fig {"t":"chart","x":[0,9.6],"y":[-1.7,2.2],"lx":"rounds","ly":"error","h":240,"xt":[[2,"2"],[4,"4"],[6,"6"],[8,"8"]],"c":[{"p":[[0,1],[1,0.5],[2,0.25],[3,0.125],[4,0.06],[5,0.03],[6,0.015],[8,0]],"col":"blue","lab":"K = 0.5","at":0.4,"dx":0,"dy":-22},{"p":[[0,1],[1,-0.7],[2,0.49],[3,-0.343],[4,0.24],[5,-0.168],[6,0.118],[7,-0.08],[8,0.058]],"col":"gold","lab":"K = 1.7","at":8,"dx":-10,"dy":-16},{"p":[[0,1],[1,-1.1],[2,1.21],[3,-1.33],[4,1.46],[5,-1.6],[6,1.77]],"col":"red","lab":"K = 2.1","at":6,"dx":10,"dy":-4}]} | The same tap, three tempers. Timid, nervous, disastrous.
+## Three letters
+!def PID | $u=K_pe+K_i\int e\,dt+K_d\,\dot e$: **P**: what is now, **I**: what has gathered, **D**: what is coming.
+### Worked example 3: what each is for
+A drone hangs at 9 m instead of 10. Only P. Then I, then D: what for?
+Step 1. P alone: to hold its weight it needs some thrust, so some error: it stays at 9 m.
+Step 2. I adds up the metre, second after second, and raises the thrust until the error is **zero**. Only then does it stop. But it comes late: it overshoots.
+Step 3. D sees that it rises quickly, and brakes **before** it is there. But D takes noise for movement: a trembling sensor makes a trembling motor. More than nine of ten controllers in industry are PI or PID.
+### Worked example 4: damping by rule
+A motor turns an arm: $\ddot\theta=u$, $u=-K_p\theta-K_d\dot\theta$. Wanted: 2 rad/s, damping $\zeta=0.7$.
+Step 1. $\ddot\theta+K_d\dot\theta+K_p\theta=0$, compared with $\ddot\theta+2\zeta\omega\dot\theta+\omega^2\theta=0$.
+Step 2. $K_p=4$, $K_d=2\cdot0.7\cdot2=2.8$.
+Step 3. Overshoot $e^{-\pi\zeta/\sqrt{1-\zeta^2}}=4.60$%. Without $K_d$ it swings for ever. One can choose the behaviour like a suit, as long as the motor is strong enough.
+### Worked example 5: the stick on the hand
+$\ddot\theta=\frac gl\theta$: falls over. With your hand: $u=-K\theta$. What does it take? Which stick is easier?
+Step 1. $K>\frac gl$, and some damping.
+Step 2. It falls with the time $\sqrt{\frac lg}$: broom 1.2 m: $0.350$ s, pencil 0.15 m: 0.12 s.
+Step 3. Your reaction time: 0.2 s. The broom works, the pencil doesn't, however much you practise. A rocket is such a stick, standing on its flame; so were the two-wheeled Segway and a fighter plane that is unstable on purpose since it then turns quicker. If the computer fails for a second, it is over.
+### Worked example 6: the forgotten wall
+Your I part goes on adding while the valve is already fully open. What happens?
+Step 1. 100 s with an error of 5: 500 stored, although nothing more was to be had.
+Step 2. When the goal is reached the I part is still full: the valve stays open until it has been emptied with errors of the other sign. Huge overshoot. *Windup*.
+Step 3. Cure: stop adding when the valve is at its end. One line of code. Without it aircraft have been lost. The Swedish Gripen crashed in 1989 and 1993 (both pilots lived): the rudder was already moving as fast as it could, the pilot pulled more, all came too late.
+### Worked example 7: sugar in the blood
+After a meal the sugar goes from 5 to 8 mmol/l and in two hours back to 5. Which letters does the pancreas know?
+Step 1. At once a push of insulin, larger the **faster** the sugar rises: D (and P).
+Step 2. Then a slow, growing part: I. So the sugar is at 5 again, and not at 5.5, though one eats every day.
+Step 3. Insulin under the skin comes 60 minutes late: with this delay P must be small, or one gets too low at night. So an artificial pancreas asks "How much are you going to eat?" That is **feed-forward**: act on what is coming before the error is there. Your heart does it too, at "On your marks".
+### Going deeper: the night of Chernobyl
+On 26 April 1986, at 1:23 a.m., in block 4 an experiment was running that had been put off by ten hours. The reactor had been held at too little power. It had a property that its operators had not been told of clearly: if water in it turned to steam it became **stronger**, not weaker. Positive feedback. More power, more steam, more power. Up to then the control rods had held this in check, a person and a machine with a delay of some seconds; but almost all had been pulled out. And as they went in at the push of the red button the tips of graphite came first, and for a moment they pushed upwards as well. In four seconds the power was a hundred times what the reactor was built for. Each loop in this story can be drawn on a sheet of paper: gain, delay, sign. Harold Black had found out in 1927, on the Hudson ferry, on his way to work, how good it is to feed the output back with a **minus**; he wrote it on a page of the New York Times. The patent office took nine years, as they could not believe that one makes an amplifier better by throwing away its gain. Gunter Stein, an engineer who built controllers for unstable aircraft, gave a lecture in 1989 whose title everybody in the field knows: "Respect the Unstable". One must be able to say what happens when the controller fails.
+!exam Find the sign of the loop, the gain and the delay. Then: does something stay (needs I)? Does it swing (less P, more D, less delay)?
+>>>
+F: \frac yr=\frac{CP}{1+CP} :: how well it follows
+F: \frac1{1+CP} :: what is left of a disturbance
+F: u=K_pe+K_i\int e\,dt+K_d\,\dot e :: now, past, future
+F: \text{overshoot}=e^{-\pi\zeta/\sqrt{1-\zeta^2}} :: depends on the damping only
+W: "More gain is always better." Until the delay turns it round.
+W: Expecting that P alone removes the error. Something remains.
+W: Using D on a noisy sensor without smoothing.
+N: [2] $CP=19$. A disturbance of 10 °C becomes how many °C? = 0.5 ~ 0.002
+N: [2] $CP=4$, wanted 100. What comes out? = 80 ~ 0.32
+N: [2] $K=1.4$ in the delayed tap. Error after 3 rounds, beginning with 10? = -0.64 ~ 0.0026
+N: [2] $\ddot\theta=u$: wanted $\omega=5$, $\zeta=1$. $K_d$? = 10 ~ 0.04
+N: [2] Overshoot for $\zeta=0.5$ in per cent? Give your answer to 3 significant figures. = 16.3034 ~ 0.06
+N: [2] $K_p=2$, $K_i=0.5$, error constantly 3. $u$ after 4 s? = 12 ~ 0.048
+N: [2] Time of falling $\sqrt{l/g}$ for a stick of 2.45 m, in s? Give your answer to 3 significant figures. = 0.499745 ~ 0.0006
+N: [2] $\ddot\theta+3\dot\theta+9\theta=0$. Damping $\zeta$? = 0.5 ~ 0.002
+N: [2] The gain where the phase is 180° is 0.4. How many times more gain is allowed? = 2.5 ~ 0.01
+C: [1] Negative feedback means: too high leads to | more | *less | nothing | the same | It works against it.
+C: [2] A delay in the loop makes it | more exact | *more likely to swing | quicker | cheaper | "Less" comes when "more" would be needed.
+C: [2] The I part serves to | brake | *remove the last error | smooth noise | save power | It adds until e is zero.
+C: [2] The D part serves to | *brake before it overshoots | find the error | make it stronger | save memory | It looks ahead.
+C: [2] A short stick is harder to balance since it | is light | *falls faster than you react | is thin | slips | 0.12 s against 0.2 s.
+C: [2] Windup comes from | too much D | *adding up while the valve is at its limit | a loose wire | too little I | Stop adding.
+C: [2] Feed-forward acts on | the past error | *what is about to come | the average | nothing | Before there is an error.
+X: [2] Remaining error for the wish 1 and the loop gain $k$? (in k) = 1/(1+k)
+X: [2] Damping $\zeta$ of $\ddot x+d\dot x+k\,x=0$? (in d,k) = d/(2*k^(1/2))
+Q: [4] Your shower runs hot, cold, hot. Explain with gain and delay, and say what you should do.
++ water in pipe: delay of several seconds :: delay|late|pipe|seconds
++ you turn on although correction is on its way :: too much|already|on its way|keep turning
++ comes too late, wrong sign: swings :: swing|overshoot|opposite
++ turn less, wait :: less|small|wait|slowly
+A: The water needs some seconds from the tap to the head. It is too cold, I turn it up, nothing happens, I turn further. When the hot water comes I have turned much too far. So my correction is too strong for this delay and always comes when already the opposite would be right. I should turn only a little, wait until I feel what it does, and then turn again: small gain. Or a tap nearer to the head: less delay.
+Q: [3] Why does each microphone sometimes howl when it stands before its own loudspeaker?
++ loop: sound - mic - amp - speaker - mic :: loop|round|again
++ at a frequency in phase with gain > 1 :: gain|1|phase|in step
++ grows until amplifier at limit; turn down or move away :: turn down|move|away|limit
+A: The sound goes from the loudspeaker into the microphone, is amplified, and comes out again: a loop. For some frequency the echo arrives exactly in step. If it comes back louder than it was, a gain above 1, it grows with each round, up to the limit of the amplifier: it howls with this one tone. One turns it down, moves further away or takes just this frequency out.

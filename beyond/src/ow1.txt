@@ -1,0 +1,493 @@
+# Fresh Beyond, Waves and Optics.
+
+== ow-1-1
+S: Tie a rope to a door and flick it. The bump runs to the door, and comes back upside down. Tie it to a ring that can slide, and it comes back the right way up. Why? The answer is the same as for the dark spot in a soap bubble, the shape of a trumpet, and the jelly a doctor puts on your skin before an ultrasound.
+<<<
+## Describing a wave
+!def Travelling wave | $y=A\cos(kx-\omega t)$ with $k=\frac{2\pi}\lambda$, $\omega=2\pi\nu$, $v=\frac\omega k=\nu\lambda$. It carries energy, not matter.
+!key On a string $v=\sqrt{\frac F\mu}$. In a gas $v=\sqrt{\frac{\gamma RT}M}$. In a solid rod $v=\sqrt{\frac E\rho}$. Always: root of stiffness over inertia. The **impedance** $Z$ says how hard the medium is to shake: $Z=\sqrt{F\mu}$ on a string, $Z=\rho v$ for sound.
+!thm Power | A wave of amplitude $A$ carries the power $P=\frac12Z\omega^2A^2$ (per area, for sound).
+### Proof
+At one place the string on the left pulls with the force $-F\frac{\partial y}{\partial x}$ and moves with $\frac{\partial y}{\partial t}$. For $y=A\cos(kx-\omega t)$ the product is $Fk\omega A^2\sin^2(kx-\omega t)$, on average $\frac12Fk\omega A^2$, and $Fk=\frac{F\omega}v=Z\omega$. $\blacksquare$
+### Worked example 1: the quietest sound
+At 1000 Hz we just hear $10^{-12}$ W/m². In air $Z=\rho v=1.2\cdot343=412$. How far do the air molecules move?
+Step 1. $A=\sqrt{\frac{2I}{Z\omega^2}}=\sqrt{\frac{2\cdot10^{-12}}{412\cdot(6283)^2}}=11.1$ pm.
+Step 2. A tenth of the size of an atom. If your ear were a little better you would hear the air itself.
+## At the border
+!thm Reflection | Coming from a medium with $Z_1$ to one with $Z_2$: reflected amplitude $r=\frac{Z_1-Z_2}{Z_1+Z_2}$, passed on $t=\frac{2Z_1}{Z_1+Z_2}$. Reflected share of the energy: $r^2$.
+### Proof
+At the join both sides move together: $1+r=t$. And the forces are equal: the coming wave pushes with $Z_1$, the reflected one with $-Z_1r$, the passed one with $Z_2t$: $Z_1(1-r)=Z_2t$. Solve. $\blacksquare$
+So a wall ($Z_2\to\infty$) gives $r=-1$: upside down. A free end ($Z_2=0$) gives $r=+1$.
+### Worked example 2: why the doctor uses jelly
+Ultrasound: air $Z=410$, skin $1.6\cdot10^6$, bone $6\cdot10^6$ (in kg/m²s). What share of the energy gets in, and what comes back from a bone?
+Step 1. Air to skin: $r^2=\left(\frac{1.6\cdot10^6-410}{1.6\cdot10^6+410}\right)^2=0.999$. Only 0.1% gets in.
+Step 2. Jelly has nearly the $Z$ of skin: almost all gets in.
+Step 3. Tissue to bone: $\left(\frac{4.4}{7.6}\right)^2=0.34$. A third comes back: a bright line in the picture.
+### Worked example 3: the trick with a quarter
+Between $Z_1$ and $Z_3$ put a layer with $Z_2=\sqrt{Z_1Z_3}$ and a thickness of $\frac\lambda4$. Why is nothing reflected?
+Step 1. At both faces $r=\frac{Z_1-Z_2}{Z_1+Z_2}=\frac{Z_2-Z_3}{Z_2+Z_3}$: the same, since $\frac{Z_1}{Z_2}=\frac{Z_2}{Z_3}$.
+Step 2. The second echo travels $\frac\lambda2$ further: it arrives in the opposite phase. To first order they cancel (and exactly, if you add up all echoes).
+Step 3. This is on the lenses of your glasses, and on ultrasound heads.
+## Standing
+!thm Standing waves | Two equal waves in opposite directions: $2A\sin kx\cos\omega t$. String with fixed ends, pipe open at both ends: $\nu_n=\frac{nv}{2L}$, $n=1,2,3,\dots$ Pipe closed at one end: $\nu_n=\frac{nv}{4L}$, only $n=1,3,5,\dots$
+!fig {"t":"draw","h":250,"e":["line 40 30 440 30 ink","line 40 90 440 90 ink","curve 40 34 240 60 440 34 t","curve 40 86 240 60 440 86 t","text 240 112 dim |open at both ends: L = ½ λ","line 40 150 440 150 ink","line 40 210 440 210 ink","line 440 150 440 210 ink","path 40 154 100 155 160 158 220 163 280 168 340 173 400 178 440 180 red","path 40 206 100 205 160 202 220 197 280 192 340 187 400 182 440 180 red","text 240 232 dim |closed at one end: L = ¼ λ"]} | How far the air swings along the pipe. At a closed end it cannot move.
+### Worked example 4: the same length, an octave apart
+A flute and a clarinet are both about 60 cm long. $v=345$ m/s. Find the lowest notes.
+Step 1. Flute, open at both ends: $\frac{345}{1.2}=288$ Hz.
+Step 2. Clarinet, closed by the lips: $\frac{345}{2.4}=144$ Hz: an octave lower.
+Step 3. Blow harder: the flute jumps to $n=2$, an octave. The clarinet to $n=3$: an octave and a fifth. That is why its fingering is so awkward.
+### Worked example 5: beats
+Two strings with 440 Hz and 443 Hz. What do you hear?
+Step 1. $\cos\omega_1t+\cos\omega_2t=2\cos\frac{\omega_1-\omega_2}2t\,\cos\frac{\omega_1+\omega_2}2t$.
+Step 2. A tone of 441.5 Hz that swells and fades. The first cosine is zero twice in each of its periods, so 3 times a second.
+Step 3. Piano tuners count these beats. No beats: in tune.
+### Going deeper: the whispering giants
+Elephants talk with each other over ten kilometres, and we hear nothing. In 1984 Katy Payne stood beside a cage in a zoo and felt a throbbing in the air, as she had when she sang near the big organ pipes as a girl. She came back with recorders, played the tapes ten times too fast, and there were voices. Elephants call at 14 to 35 Hz, below our hearing. Why so low? Losses in the air grow with $\nu^2$, and a wave of twenty metres simply walks round trees. In the evening the ground cools, and cold air lies under warm. Sound that wants to go up bends back down. Then their range is ten times as great as at noon. Families that have not seen each other for days move in step with each other, and nobody knew how.
+!exam For reflections first say which $Z$ is larger. To a larger $Z$: upside down. Then work with energies, $r^2$, and check that $r^2+\frac{Z_2}{Z_1}t^2=1$.
+>>>
+F: r=\frac{Z_1-Z_2}{Z_1+Z_2} :: reflected amplitude
+F: \nu_n=\frac{nv}{2L},\quad\nu_n=\frac{(2n-1)v}{4L} :: open pipe, closed pipe
+F: \nu_{\rm beat}=|\nu_1-\nu_2| :: beats
+F: P=\frac12Z\omega^2A^2 :: power of a wave
+W: $r+t=1$. The rule is $1+r=t$. The passed wave can even be larger than the coming one, and still carry less energy.
+W: Giving a closed pipe even overtones.
+W: Taking half the difference for the beats. You hear every maximum of $|\cos|$.
+N: [1] $\lambda=0.4$ m, $\nu=850$ Hz. Find $v$ in m/s. = 340 ~ 1.4
+N: [2] $Z_1=3$, $Z_2=1$. Find $r$. = 0.5 ~ 0.002
+N: [2] $Z_1=1$, $Z_2=9$. Which share of the energy is reflected? = 0.64 ~ 0.0026
+N: [2] The same border: a quarter-wave layer shall remove the reflection. Find its $Z$. = 3 ~ 0.012
+N: [2] A pipe closed at one end is 0.5 m long, $v=340$ m/s. Find the second lowest frequency in Hz. = 510 ~ 2.0
+N: [2] A steel rod has $E=2.0\cdot10^{11}$ Pa and $\rho=7800$ kg/m³. Find the speed of sound in m/s. Give your answer to 3 significant figures. = 5063.7 ~ 6.0
+N: [2] Speed of sound in air ($\gamma=1.4$, $M=0.029$ kg/mol) at 253 K, in m/s. Give your answer to 3 significant figures. = 318.662 ~ 0.6
+N: [2] A string sounds with 256 Hz. With a second one you hear 4 beats a second; when the second is tightened, they get faster. Find the frequency of the second at first, in Hz. = 260 ~ 1.0
+N: [2] Sound is made 20 dB louder. By which factor does the **amplitude** grow? = 10 ~ 0.04
+C: [1] A pulse on a rope meets a heavier rope. The reflected pulse is | the right way up | *upside down | larger | not there | $Z_2>Z_1$.
+C: [1] In helium a voice sounds higher, because | the vocal cords swing faster | *sound is faster, so the resonances of the mouth lie higher | helium is warm | the ear changes | $\nu=\frac v\lambda$.
+C: [2] A whip cracks because | it is hard | *the rope gets thinner, and the same energy in less mass moves faster | the wave gets slower | it hits the ground | The tip breaks the sound barrier.
+C: [2] In a standing wave the energy | runs to the right | *stays between the knots, on average | is zero | doubles | Two equal streams cancel.
+C: [2] An organ pipe of 5 m sounds 34 Hz. Is it open or closed? ($v=340$ m/s) | *open at both ends | closed at one end | both possible | neither | $\frac{340}{10}=34$.
+C: [2] Doubling the tension and halving $\mu$ changes $v$ by the factor | 4 | *2 | $\sqrt2$ | 1 | $\sqrt4$.
+C: [2] Rooms with bare walls sound echoing because | sound is slow | *walls have a $Z$ quite different from air | walls are flat | air is thin | Nearly all is reflected.
+X: [2] Find the share of energy that passes a border. Write $a$ for $Z_1$ and $b$ for $Z_2$. (in a,b) = 4*a*b/(a+b)^2
+X: [2] Find the distance between neighbouring overtones of a pipe closed at one end. (in v,L) = v/(2*L)
+Q: [4] Two strings with $\mu_1$ and $\mu_2=4\mu_1$ are tied together, with the same tension. A wave comes from the light one. Find $r$, $t$, and check the energy.
++ $Z_2=2Z_1$ :: 2Z|twice|Z_2=2
++ $r=-\frac13$, $t=\frac23$ :: 1/3|\frac13|2/3
++ energy $\frac19$ :: 1/9|\frac19
++ $\frac{Z_2}{Z_1}t^2=2\cdot\frac49=\frac89$, sum 1 :: 8/9|\frac89|sum
+A: $Z=\sqrt{F\mu}$, so $Z_2=2Z_1$. $r=\frac{1-2}{1+2}=-\frac13$, $t=\frac23$. Reflected energy $\frac19$. Passed: $\frac{Z_2}{Z_1}t^2=2\cdot\frac49=\frac89$. Together 1.
+Q: [3] Why does a trumpet have a bell at its end?
++ border between tube and open air reflects strongly :: border|reflect|end|impedance|sudden
++ a slow widening matches the impedance :: slow|gradual|match|widen
++ more sound gets out, high tones above all; some reflection is needed for the note :: out|louder|radiat|high
+A: At the sudden end of a tube most of the sound is thrown back, because the wide air is much easier to move than the narrow column. A bell widens gradually and adapts one to the other. So more sound gets out, most of all the high tones. Enough is still reflected to keep the standing wave alive.
+
+
+== ow-1-2
+S: Throw a stone into a pond and watch closely. The ring moves outward. But inside the ring, small crests are born at the back, run through it faster than the ring itself, and die at the front. A wave has two speeds. One of them can be faster than light, and nothing is wrong.
+<<<
+## Two speeds
+!thm Group velocity | Crests move with the **phase velocity** $v_p=\frac\omega k$. The packet, its energy and every message move with $v_g=\frac{d\omega}{dk}$.
+### Proof
+Add two near waves: $\cos(k_1x-\omega_1t)+\cos(k_2x-\omega_2t)=2\cos\frac{\Delta k\,x-\Delta\omega\,t}2\cos(\bar kx-\bar\omega t)$. The slow factor, the envelope, moves with $\frac{\Delta\omega}{\Delta k}\to\frac{d\omega}{dk}$. $\blacksquare$
+The formula $\omega(k)$ is called the **dispersion relation**. If $\omega=vk$, both speeds are equal and every shape keeps its form.
+!fig {"t":"chart","x":[0,10],"y":[-1.35,1.5],"h":250,"lx":"x","c":[{"f":"exp(-(x-5)^2/4)*cos(5*x)","col":"t"},{"f":"exp(-(x-5)^2/4)","col":"red","dash":1,"lab":"envelope: group velocity","at":6.6,"dx":44,"dy":-52},{"f":"-exp(-(x-5)^2/4)","col":"red","dash":1}]} | The crests run with $v_p$, the packet with $v_g$.
+### Worked example 1: deep water
+On deep water $\omega^2=gk$ (for waves longer than some centimetres). Find both speeds and compare.
+Step 1. $v_p=\frac\omega k=\sqrt{\frac gk}=\sqrt{\frac{g\lambda}{2\pi}}$. Long waves are faster.
+Step 2. $2\omega\,d\omega=g\,dk$: $v_g=\frac g{2\omega}=\frac12v_p$.
+Step 3. So crests run through the packet at twice its speed. This is what you see in the pond.
+### Worked example 2: a storm far away
+On a beach in Hawaii surfers see swell with a period of 20 s; 24 hours later it has 16 s. How far away was the storm?
+Step 1. $v_g=\frac g{2\omega}=\frac{gT}{4\pi}$: $15.61$ m/s and $12.49$ m/s.
+Step 2. $\frac D{12.49}-\frac D{15.61}=86\,400$ s: $D=5400$ km.
+Step 3. In 1963 Walter Munk followed such waves from storms near Antarctica right across the Pacific to Alaska, more than 10 000 km.
+### Worked example 3: a tsunami
+Where the wave is much longer than the depth $h$: $v=\sqrt{gh}$, without dispersion. The ocean is 4000 m deep.
+Step 1. $v=\sqrt{9.81\cdot4000}=198$ m/s: as fast as an airliner.
+Step 2. Energy is conserved: $A^2\sqrt h$ stays the same. From 4000 m to 10 m depth: $A$ grows by $400^{1/4}=4.47$.
+Step 3. Half a metre at sea, felt by no ship, is over two metres at the coast, and the wave behind it is still kilometres long.
+### Worked example 4: faster than light
+In the thin plasma high above the Earth $\omega^2=\omega_p^2+c^2k^2$. Find the speeds.
+Step 1. $v_p=\frac\omega k=\frac c{\sqrt{1-\omega_p^2/\omega^2}}>c$. Nothing is carried by a crest, so Einstein is not disturbed.
+Step 2. $v_g=\frac{c^2k}\omega=c\sqrt{1-\omega_p^2/\omega^2}<c$, and $v_pv_g=c^2$.
+Step 3. Below $\omega_p$ (about 10 MHz) $k$ is imaginary: the wave is thrown back. That is why you can hear short-wave radio from the other side of the world.
+## Moving sources
+!thm Doppler | For sound in still air: $\nu'=\nu\,\frac{v\pm v_o}{v\mp v_s}$, upper signs for approaching. For light: $\nu'=\nu\sqrt{\frac{1+\beta}{1-\beta}}$ for approaching, $\beta=\frac vc$.
+### Worked example 5: catch the speeder
+A radar gun sends 24.0 GHz. The echo from a car is higher by 5.33 kHz. How fast is the car?
+Step 1. The car hears $\nu(1+\beta)$, and sends it back as a moving source: together $\nu(1+2\beta)$.
+Step 2. $\Delta\nu=\frac{2v}c\nu$: $v=\frac{5330\cdot3\cdot10^8}{2\cdot24\cdot10^9}=33.3$ m/s $=120$ km/h.
+!thm Mach's cone | If the source is faster than the wave, all wave fronts pile up on a cone with $\sin\theta=\frac v{v_s}$.
+### Worked example 6: the bang
+A jet flies with Mach 1.5 at 9 km. How long after it is overhead do you hear the bang?
+Step 1. $\sin\theta=\frac1{1.5}$, $\theta=41.8°$.
+Step 2. The cone touches the ground at $\frac{9000}{\tan41.8°}=10\,060$ m behind the plane.
+Step 3. With $v_s=1.5\cdot340=510$ m/s: 19.7 s. (In truth the speed of sound changes with height.) The bang does not come when it "breaks the barrier". It drags along behind the plane all the way.
+### Going deeper: the wave that would not die
+In August 1834 the engineer John Scott Russell was watching a barge on a canal near Edinburgh, pulled by two horses. It stopped suddenly. From its bow a heap of water detached itself, a smooth round hill, a foot high and thirty feet long, and rolled away along the canal. Russell went after it on horseback. It kept its form and its speed, eight or nine miles an hour, for more than a mile, until he lost it in the bends. He called it the great wave of translation, and built tanks to study it. The leading experts said it was impossible: every hill of water must either spread or break. They were both right and wrong. Dispersion spreads the wave. But the top of a high wave runs faster than its foot, which steepens it. If the two balance exactly, you get a **soliton**. The equation came in 1895, and today solitons of light run through glass fibres under the sea.
+!exam Given $\omega(k)$: divide for the crests, differentiate for the packet. If asked how fast a signal or energy goes, it is always $v_g$.
+>>>
+F: v_p=\frac\omega k,\quad v_g=\frac{d\omega}{dk} :: crest and packet
+F: \omega^2=gk\tanh kh :: water of depth $h$
+F: \Delta\nu=\frac{2v}c\nu :: radar echo
+F: \sin\theta=\frac v{v_s} :: Mach's cone
+W: Using the Doppler formula for sound symmetrically. It matters whether source or listener moves.
+W: Forgetting the 2 for an echo.
+W: "Phase velocity above $c$ breaks relativity." No signal travels with it.
+N: [2] Deep water, $\lambda=100$ m. Find $v_p$ in m/s. Give your answer to 3 significant figures. = 12.4952 ~ 0.06
+N: [1] Find $v_g$ for the same wave in m/s. Give your answer to 3 significant figures. = 6.24762 ~ 0.006
+N: [2] $\omega=Ck^{3/2}$ (tiny ripples). Find $\frac{v_g}{v_p}$. = 1.5 ~ 0.006
+N: [2] A free quantum particle has $\omega=\frac{\hbar k^2}{2m}$. Find $\frac{v_g}{v_p}$. = 2 ~ 0.008
+N: [2] Tsunami: the depth falls from 5000 m to 50 m. By which factor does its height grow? Give your answer to 3 significant figures. = 3.16228 ~ 0.006
+N: [2] A siren of 600 Hz comes towards you with 30 m/s ($v=340$). Which frequency do you hear, in Hz? Give your answer to 3 significant figures. = 658.065 ~ 0.6
+N: [2] You run with 30 m/s towards a siren at rest with 600 Hz. Which frequency do you hear, in Hz? Give your answer to 3 significant figures. = 652.941 ~ 0.6
+N: [2] Mach 2: find the half angle of the cone in degrees. = 30 ~ 0.12
+N: [2] Ultrasound of 5 MHz comes back from blood ($v=1540$ m/s) shifted by 3.0 kHz. Find the speed of the blood in m/s, moving straight towards the probe. = 0.462 ~ 0.0018
+C: [1] In a medium without dispersion | all waves have the same $k$ | *$v_p=v_g$ | waves cannot run | crests stand still | $\omega=vk$.
+C: [1] A prism spreads white light, because | glass is coloured | *the speed in glass depends on the frequency | light is slow in air | of its angle only | Dispersion.
+C: [2] In the ring on a pond the first waves to arrive far away are | the short ones | *the long ones | all together | the highest | $v_g\propto\sqrt\lambda$.
+C: [2] A pulse in a glass fibre gets longer, because | the fibre bends | *it contains different frequencies with different $v_g$ | light gets tired | it is absorbed | So bits run into each other.
+C: [2] The wake of a duck has the same angle, about 19.5° to each side, at any speed (deep water). This follows from | Mach's cone | *$v_g=\frac12v_p$ | the shape of the duck | surface tension | $\sin\theta=\frac13$. Kelvin found it.
+C: [2] A galaxy's lines are at 1.1 times their usual wavelength. Naively it recedes with about | $0.01c$ | *$0.1c$ | $1.1c$ | $0.5c$ | $\beta\approx0.095$.
+C: [2] Waves come straight in on a beach even when the wind is slanting, because | the wind turns | *they are slower in shallow water and bend towards the beach | they reflect | of the tide | Refraction.
+X: [2] $\omega^2=a^2+c^2k^2$. Find $v_g$ in terms of $k$. (in a,c,k) = c^2*k/sqrt(a^2+c^2*k^2)
+X: [2] $\omega=C\,k^n$. Find $\frac{v_g}{v_p}$. (in n) = n
+Q: [4] A bat flies with $u$ towards a wall and calls with $\nu$. Find the frequency of the echo that it hears.
++ wall receives $\nu\frac v{v-u}$ :: v-u|v/(v
++ the wall sends this back at rest :: wall|same|rest
++ bat moves towards it: factor $\frac{v+u}v$ :: v+u
++ $\nu\frac{v+u}{v-u}$ :: (v+u)/(v-u)|\frac{v+u}{v-u}
+A: The wall gets $\nu\frac v{v-u}$, as the source moves towards it. It sends back the same frequency. The bat is now a moving listener, factor $\frac{v+u}v$. Together $\nu\frac{v+u}{v-u}$. Bats do hear this shift, and even lower their call so that the echo stays where they hear best.
+Q: [3] Why is there no bang when a car drives faster and faster, up to 200 km/h, but there is one behind a jet?
++ waves run away ahead as long as the source is slower :: ahead|slower|escape|run away
++ faster than sound: fronts pile up on a cone :: pile|cone|overtak
++ all arrive at once :: once|together|sudden|same time
+A: A source slower than sound sends its waves out ahead of it: you hear it coming. If it is faster than its own sound, it overtakes its waves. They pile up on a cone, and all the sound of a long stretch reaches you in the same moment. This is the bang.
+
+
+== ow-2-1
+S: A lifeguard sees somebody drowning. Running is faster than swimming, so the best way is not a straight line: a bit more sand, a bit less water. Light does exactly this at the surface of a lake. How does it know the quickest way before it has gone there? The question led Feynman to a new form of all of physics.
+<<<
+## Fermat
+!thm Fermat's principle | Between two points light takes a path for which the time does not change to first order when the path is changed a little (usually the shortest time). In a medium the speed is $\frac cn$.
+### Proof
+(Why, from waves.) Light goes along **all** paths. Where the time is stationary, neighbouring paths arrive in phase and add up. Everywhere else they cancel. $\blacksquare$
+### Worked example 1: Snell from laziness
+From $(0,a)$ in medium 1 to $(d,-b)$ in medium 2, crossing the border at $x$.
+Step 1. $T(x)=\frac{n_1}c\sqrt{a^2+x^2}+\frac{n_2}c\sqrt{b^2+(d-x)^2}$.
+Step 2. $T'=0$: $n_1\frac x{\sqrt{a^2+x^2}}=n_2\frac{d-x}{\sqrt{b^2+(d-x)^2}}$.
+Step 3. These are the sines: $n_1\sin\theta_1=n_2\sin\theta_2$.
+!key If $n_1>n_2$, there is no way out beyond the critical angle $\sin\theta_c=\frac{n_2}{n_1}$: **total reflection**. Glass fibres live on it.
+### Worked example 2: a fibre
+Core 1.480, cladding 1.460. Within which angle, from outside, does light stay in?
+Step 1. Inside, the ray must meet the wall at more than $\theta_c$; so its angle $\alpha$ to the axis has $\cos\alpha\ge\frac{1.460}{1.480}$.
+Step 2. Entering from air: $\sin\theta=n_1\sin\alpha=\sqrt{n_1^2-n_2^2}=0.242$.
+Step 3. $\theta=14.0°$. This number, 0.242, is the **numerical aperture**.
+## Lenses
+!thm Thin lens | $\frac1s+\frac1{s'}=\frac1f$, magnification $m=-\frac{s'}s$, and $\frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right)$. Signs: $s'>0$ behind the lens (real), $f<0$ for a diverging lens, $R>0$ if the centre lies behind.
+### Proof
+(With Fermat.) All paths from object to image must take the same time. At the height $y$ the way outside is longer by $\frac{y^2}{2s}+\frac{y^2}{2s'}$. The glass is thinner there by $\frac{y^2}2\left(\frac1{R_1}-\frac1{R_2}\right)$, which saves $(n-1)$ times this. Equate, and $y^2$ drops out. $\blacksquare$ So a lens is a device that makes all ways equally long.
+!fig {"t":"draw","h":240,"e":["line 20 120 460 120 dim","curve 200 40 216 120 200 200 t","curve 200 40 184 120 200 200 t","arrow 80 120 80 70 ink","text 60 66 ink |object","arrow 320 120 320 170 red","text 350 182 red |image","line 80 70 200 70 blue","line 200 70 320 170 blue","line 80 70 320 170 blue","line 80 70 200 170 blue","line 200 170 320 170 blue","disc 260 120 3 ink |","text 262 104 ink |F","disc 140 120 3 ink |","text 138 104 ink |F′","text 140 222 dim |s","text 260 222 dim |s′"]} | Three rays are enough: parallel, through the middle, through F′. Here $s=s'=2f$.
+### Worked example 3: a camera
+$f=50$ mm. How far must the lens move to change from far away to 1 m?
+Step 1. Far: $s'=50$ mm.
+Step 2. $\frac1{s'}=\frac1{50}-\frac1{1000}$: $s'=52.63$ mm.
+Step 3. 2.6 mm outwards. $m=-0.053$: a face of 25 cm becomes 13 mm.
+### Worked example 4: two lenses
+$f_1=10$ cm, $f_2=20$ cm, 40 cm apart. An object stands 15 cm before the first. Where is the picture?
+Step 1. $\frac1{s'}=\frac1{10}-\frac1{15}=\frac1{30}$: 30 cm behind the first, $m_1=-2$.
+Step 2. That is 10 cm before the second: $\frac1{s'}=\frac1{20}-\frac1{10}=-\frac1{20}$: $s'=-20$ cm, virtual, $m_2=+2$.
+Step 3. Together $m=-4$: upside down and four times as large, seen 20 cm before the second lens.
+!thm Ray matrices | Near the axis, describe a ray by height and angle $\binom y\theta$. Free way $d$: $\begin{pmatrix}1&d\\0&1\end{pmatrix}$. Lens: $\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}$. A whole instrument is the product, the last one on the left. Two lenses at the distance $d$: $\frac1f=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}$.
+## Instruments
+!key Magnifier: $M=\frac{25\text{ cm}}f$. Telescope: $M=\frac{f_o}{f_e}$, with the lenses $f_o+f_e$ apart. Microscope: $M=\frac L{f_o}\cdot\frac{25\text{ cm}}{f_e}$.
+### Worked example 5: Galileo's moons
+Galileo's best telescope had $f_o=980$ mm and $f_e=-50$ mm. How much did it magnify, and how long was it?
+Step 1. $M=\frac{980}{50}=20$. With a **diverging** eyepiece the picture stands upright.
+Step 2. Length $980-50=930$ mm.
+Step 3. Jupiter's moon Callisto, 1.9 million km from it at a distance of 630 million km, is $0.17°$ away. Through the tube: $3.4°$, seven times the Moon's width. In January 1610 he saw four small stars that changed places every night. They turned round Jupiter, so not everything turned round the Earth.
+### Going deeper: Feynman's question to light
+As a schoolboy Richard Feynman was bored in physics. His teacher Mr Bader took him aside and told him about Fermat, and about the same law for a thrown ball: of all possible paths it takes the one with the least "action". Feynman never forgot it. How can a ball "know" about paths it does not take? In 1942 he turned the answer for light into a law for everything. A particle goes from A to B on **every** path, straight, crooked, by way of the Moon. Each path contributes an arrow of the same length, turned by its action divided by $\hbar$. Add them. For large things only the paths near Newton's survive: there the arrows line up. For an electron they do not, and you see interference. The ball knows nothing. It tries them all.
+!exam Always make a sketch with two rays. If the sum gives a positive $s'$ and the sketch a virtual picture, one of them is wrong.
+>>>
+F: n_1\sin\theta_1=n_2\sin\theta_2 :: Snell
+F: \frac1s+\frac1{s'}=\frac1f,\quad m=-\frac{s'}s :: thin lens
+F: \frac1f=(n-1)\left(\frac1{R_1}-\frac1{R_2}\right) :: lens maker
+F: M=\frac{f_o}{f_e} :: telescope
+W: Mixing up the signs of $R$ for the second face. For a lens thick in the middle $R_2<0$.
+W: Forgetting that the picture of lens 1 is the object of lens 2, seen from lens 2.
+W: Total reflection from thin to dense. It happens only from dense to thin.
+N: [1] Water has $n=1.33$. Find the critical angle in degrees. Give your answer to 3 significant figures. = 48.7535 ~ 0.06
+N: [1] $f=20$ cm, $s=30$ cm. Find $s'$ in cm. = 60 ~ 0.24
+N: [2] $f=20$ cm, $s=15$ cm. Find $s'$ in cm. = -60 ~ 0.24
+N: [2] $f=-10$ cm, $s=10$ cm. Find $s'$ in cm. = -5 ~ 0.02
+N: [2] A lens with $n=1.5$, both faces with radius 30 cm, thick in the middle. Find $f$ in cm. = 30 ~ 0.12
+N: [2] The same lens under water ($n=1.33$). Find $f$ in cm. Give your answer to 3 significant figures. = 117.353 ~ 0.6
+N: [2] Glasses of $-2.5$ dioptres. Find $f$ in cm. = -40 ~ 0.16
+N: [2] Two lenses with $f=10$ cm each, 5 cm apart. Find the focal length of both together in cm. Give your answer to 3 significant figures. = 6.66667 ~ 0.006
+N: [2] A telescope with $f_o=900$ mm and $f_e=15$ mm. Find $M$. = 60 ~ 0.24
+C: [1] You see a fish in the water | where it is | *higher than it is | deeper | not at all from above | Rays bend away from the perpendicular when they leave.
+C: [1] A lens is covered over its upper half. The picture | loses its upper half | loses its lower half | *is complete, but darker | vanishes | Each point is made by all parts of the lens.
+C: [2] A diamond ($n=2.42$) sparkles, because | it shines by itself | *its critical angle is only 24°, so light is thrown about inside | it absorbs light | it is hard | And its dispersion adds the colours.
+C: [2] An object stands exactly at the focus. The picture is | at the focus | *infinitely far away | at $2f$ | virtual at $f$ | Parallel light.
+C: [2] A mirage on a hot road is | water | *sky light bent upwards by hot thin air | a shadow | dust | Fermat: a detour through the fast air saves time.
+C: [2] A plane mirror gives a picture that is | real | *virtual, upright, of the same size | upside down | smaller | As far behind as you are before it.
+C: [2] A camera sees a wider scene with | a larger $f$ | *a smaller $f$ | a larger opening | a smaller opening | The picture gets smaller, so more fits.
+X: [2] Find $s'$ for a thin lens. (in s,f) = s*f/(s-f)
+X: [2] Find the numerical aperture of a fibre with core $a$ and cladding $b$. (in a,b) = sqrt(a^2-b^2)
+Q: [4] Show that the smallest distance between an object and its real picture is $4f$.
++ $D=s+s'$ with $\frac1s+\frac1{s'}=\frac1f$ :: s+s'|1/f|\frac1f
++ $s'=\frac{sf}{s-f}$, $D=\frac{s^2}{s-f}$ :: s^2|s-f
++ derivative 0: $s=2f$ :: 2f
++ $D=4f$ :: 4f
+A: $s'=\frac{sf}{s-f}$, so $D=s+s'=\frac{s^2}{s-f}$. $D'=0$ gives $2s(s-f)=s^2$, $s=2f$. Then $s'=2f$ and $D=4f$. For $s\to f$ and $s\to\infty$ $D$ grows without limit, so it is the smallest.
+Q: [3] Explain with Fermat's principle why a lens is thicker in the middle.
++ all paths from object to image must take the same time :: same time|equal time
++ paths through the edge are longer outside :: edge|longer|outside
++ in the middle more glass delays the short path :: delay|slow|glass|middle
+A: All the light from one point must arrive at the picture at the same time, otherwise the waves would not add up. The straight way through the middle is the shortest. So it must be delayed by more glass. Ways through the edge are longer, and get less glass.
+
+
+== ow-3-1
+S: In 1801 Thomas Young let sunlight through two small holes and saw stripes: light and dark. Where light met light, it was dark. The same trick puts the colours on a soap bubble, keeps your glasses from glaring, and in 2015 measured a trembling of space hundreds of times smaller than a proton.
+<<<
+## Two waves
+!key Add **amplitudes** first, then square. Two waves of intensities $I_1,I_2$ with the phase difference $\delta$: $\;I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta$. Equal ones: $I=4I_0\cos^2\frac\delta2$. The phase comes from the difference in optical path: $\delta=\frac{2\pi}\lambda\Delta(nL)$.
+### Worked example 1: Young
+Two slits $a=0.25$ mm apart, a screen at $D=1.5$ m; ten stripes take 38 mm. Find the wavelength.
+Step 1. Path difference $a\sin\theta\approx\frac{ax}D$; bright at $m\lambda$.
+Step 2. Distance of the stripes $\frac{\lambda D}a=3.8$ mm.
+Step 3. $\lambda=\frac{3.8\cdot10^{-3}\cdot0.25\cdot10^{-3}}{1.5}=633$ nm: a red helium–neon laser.
+Step 4. Cover one slit with a glass sheet 10 µm thick, $n=1.5$: extra path $(n-1)d=5\ \mu$m $=7.9\lambda$. The pattern moves by 7.9 stripes.
+## Thin films
+!thm Films | Light is reflected with a flip of the phase ($\pi$) when it goes to a larger $n$. A film of thickness $d$ and index $n$, seen from straight above, with **one** flip in all, is bright for $2nd=\left(m+\frac12\right)\lambda$, dark for $2nd=m\lambda$. With two flips or none it is the other way round.
+### Worked example 2: the death of a bubble
+A soap film ($n=1.33$) hangs in a frame. Which colour does it have at 320 nm? And at 10 nm?
+Step 1. One flip (front face). Bright: $\lambda=\frac{2nd}{m+1/2}=\frac{851}{m+1/2}$: 1702, 567, 340 nm.
+Step 2. Only 567 nm is visible: yellow-green.
+Step 3. At 10 nm $2nd\ll\lambda$. No path difference, but one flip: all colours cancel. The film is **black**, and then it bursts.
+### Worked example 3: glasses that do not glare
+Glass with $n=1.50$ reflects $\left(\frac{0.5}{2.5}\right)^2=4\%$. Cover it with MgF₂, $n=1.38$. Find the thickness for 550 nm and what is left.
+Step 1. Two flips, so dark means $2nd=\frac\lambda2$: $d=\frac\lambda{4n}=99.6$ nm.
+Step 2. The two amplitudes: $r_1=\frac{0.38}{2.38}=0.160$, $r_2=\frac{0.12}{2.88}=0.042$. They are not equal: left are about $(0.160-0.042)^2=1.4\%$.
+Step 3. Red and blue are cancelled less: hence the purple shine of camera lenses.
+## How long does the wave remember?
+!def Coherence | Light keeps its rhythm only over the **coherence length** $L_c\approx\frac{\lambda^2}{\Delta\lambda}$. For a longer path difference the stripes vanish.
+### Worked example 4: sunlight and lasers
+Find $L_c$ for white light (400 to 700 nm), a sodium lamp ($\Delta\lambda\approx0.02$ nm for one of its lines), a good laser ($\Delta\nu=1$ MHz).
+Step 1. White: $\frac{550^2}{300}\approx1\ \mu$m. So only very thin films show colours. A window pane never does.
+Step 2. Sodium: $\frac{589^2}{0.02}$ nm $=17.3$ mm.
+Step 3. Laser: $\frac c{\Delta\nu}=300$ m.
+### Worked example 5: Michelson
+In Michelson's instrument a beam is split, sent along two arms and joined again. One mirror is moved, and 1000 stripes pass. $\lambda=633$ nm. How far was it moved?
+Step 1. The light goes there and back: each stripe is $\frac\lambda2$.
+Step 2. $1000\cdot316.5$ nm $=0.3165$ mm.
+!fig {"t":"draw","h":270,"e":["box 20 122 56 26 ink |laser","arrow 78 135 214 135 red","dash 200 155 240 115 ink","text 168 166 ink |half mirror","arrow 220 130 220 30 red","line 190 22 250 22 ink","text 288 22 ink |mirror 1","arrow 224 135 400 135 red","line 410 105 410 165 ink","text 440 92 ink |mirror 2","arrow 220 140 220 236 t","text 220 254 t |both come together here","both 424 122 424 148 dim"]} | Michelson's interferometer. Move one mirror by half a wavelength and one stripe goes by.
+### Going deeper: listening to black holes
+Two black holes, each about thirty times as heavy as the Sun, circled each other 1.3 billion years ago, and melted into one. In a fifth of a second they threw out three suns' worth of energy, as waves of space itself. On 14 September 2015 these waves passed through the Earth. Two Michelson interferometers in America, with arms of 4 km, had been switched on for a test only days before. The arms changed their length by $4\cdot10^{-18}$ m, less than a hundredth of the size of a proton. How can light of 1000 nm measure this? With tricks: mirrors that send it to and fro 300 times, a power of 100 kilowatts between them, and a pattern set to dark, so that any flicker shows. Einstein had predicted these waves in 1916 and thought that nobody would ever see them. Michelson, who had built the instrument to find the ether and had found nothing, would have been surprised.
+!exam Films: write down **every** flip before the formula. Count them. Only then decide what $m$ and what $m+\frac12$ means.
+>>>
+F: I=4I_0\cos^2\frac\delta2 :: two equal waves
+F: \Delta x=\frac{\lambda D}a :: distance of Young's stripes
+F: 2nd=\left(m+\frac12\right)\lambda :: bright film with one flip
+F: L_c\approx\frac{\lambda^2}{\Delta\lambda} :: coherence length
+W: Adding intensities of light from one source. They only add if the phases are random.
+W: Using $\lambda$ of the vacuum inside the film without $n$.
+W: "Dark stripes destroy energy." It is moved to the bright ones: 4 there and 0 here.
+N: [2] Slits 0.4 mm apart, 600 nm, screen at 2 m. Find the distance of the stripes in mm. = 3 ~ 0.012
+N: [2] $\delta=\frac\pi3$, two equal waves of intensity 1. Find $I$. = 3 ~ 0.012
+N: [2] Intensities 9 and 1. Find the ratio of the brightest to the darkest place. = 4 ~ 0.016
+N: [2] An oil film ($n=1.45$) on water, 300 nm thick: find the visible wavelength (400 to 700 nm) that is brightest, in nm. = 580 ~ 2.3
+N: [2] A coating with $n=1.25$ shall cancel 500 nm on glass. Find the thinnest layer in nm. = 100 ~ 0.4
+N: [2] $\lambda=800$ nm, $\Delta\lambda=40$ nm (an eye scanner). Find the coherence length in µm. = 16 ~ 0.064
+N: [2] A Michelson mirror moves by 0.10 mm, and 400 stripes pass. Find $\lambda$ in nm. = 500 ~ 2.0
+N: [2] One arm holds a tube of air 10 cm long. It is pumped empty, and 92 stripes pass at 633 nm. Find $n-1$ in units of $10^{-4}$. Give your answer to 3 significant figures. = 2.9118 ~ 0.006
+N: [2] Three slits with equal amplitude $E$: how many times the intensity of a single slit is the brightest place? = 9 ~ 0.036
+C: [1] Two lamps give no stripes, because | they are too bright | *their phases jump at random | light is no wave | of their colour | They are not coherent.
+C: [1] In water Young's stripes | stay | *come closer together | move apart | vanish | $\lambda$ is smaller in water.
+C: [2] Newton's rings: a curved lens lies on a flat glass. The middle is | bright | *dark | coloured | always white | No gap, one flip.
+C: [2] The coating with $n=\sqrt{n_{\rm glass}}$ | reflects most | *cancels completely at one wavelength | works for all colours | is too thick | Then both amplitudes are equal.
+C: [2] In Young's experiment one slit is made darker. The dark stripes | become darker | *are no longer quite dark | move | vanish | The amplitudes do not cancel.
+C: [2] The colours of a CD come from | the dye | *many reflected waves with regular path differences | absorption | heat | The tracks are 1.6 µm apart.
+C: [2] Why does an oil spot have rings of colour? | the oil is mixed | *its thickness changes from the middle to the edge | water is blue | the Sun moves | Each thickness favours one colour.
+X: [2] Find the thinnest coating that cancels the wavelength $L$ (coating index $n$, between those of air and glass). (in L,n) = L/(4*n)
+X: [2] Find $\frac{I_{max}-I_{min}}{I_{max}+I_{min}}$ for two waves with intensities $a$ and $b$. (in a,b) = 2*sqrt(a*b)/(a+b)
+Q: [4] Two glass plates touch at one edge; at the other, 5 cm away, a hair lies between them. In light of 589 nm there are 170 dark stripes. How thick is the hair, and why is the edge dark?
++ air gap, one flip :: flip|one
++ dark for $2d=m\lambda$ :: 2d|m\lambda|half a wavelength|\frac\lambda2
++ $d\approx170\cdot\frac{589}2$ nm $=50\ \mu$m :: 50
++ edge: $d=0$, only the flip is left :: d=0|edge|touch|no path
+A: The light is reflected at both sides of the air gap, with a flip only at the lower one (from air to glass). So it is dark for $2d=m\lambda$, a stripe for each $\frac\lambda2=294.5$ nm. $170\cdot294.5$ nm $=50\ \mu$m. At the edge $d=0$: no path difference, only the flip, so it is dark.
+Q: [3] In a dark stripe two beams cancel. Where has the energy gone?
++ to the bright stripes :: bright
++ there $4I_0$ instead of $2I_0$ :: 4|four
++ on average $2I_0$, conserved :: average|mean|conserv|2I
+A: It was not destroyed but went elsewhere. In the bright stripes the intensity is $4I_0$, twice as much as two beams would give without interference. The mean of $4I_0\cos^2\frac\delta2$ over a stripe is $2I_0$: just what comes in.
+
+
+== ow-3-2
+S: How good can a telescope get? You may polish the mirror for years; stars will never be points. Light itself blurs the picture, because it is a wave and the mirror has an edge. The same law sets the size of the smallest parts on a chip, the smallest letter you can read, and it has been beaten only once, by cheating beautifully.
+<<<
+## One slit, many slits
+!thm Slit and grating | One slit of width $b$: $I=I_0\left(\frac{\sin\beta}\beta\right)^2$, $\beta=\frac{\pi b\sin\theta}\lambda$. $N$ narrow slits at the distance $a$: $I=I_1\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2$, $\gamma=\frac{\pi a\sin\theta}\lambda$. Real gratings: the product.
+### Proof
+Add $N$ arrows, each turned by $2\gamma$ against the last: a geometric series, $\left|\frac{1-e^{2iN\gamma}}{1-e^{2i\gamma}}\right|=\left|\frac{\sin N\gamma}{\sin\gamma}\right|$. For one slit let the arrows be infinitely many and infinitely small. $\blacksquare$
+!key **Grating:** bright at $a\sin\theta=m\lambda$, height $N^2$, width $\propto\frac1N$. More slits: the same places, but sharper. It separates two colours if $\frac\lambda{\Delta\lambda}\le mN$.
+!fig {"t":"chart","x":[-3.4,3.4],"y":[0,1.15],"h":270,"lx":"a sin θ / λ","xt":[[-3.1416,"−1"],[0,"0"],[3.1416,"1"]],"c":[{"f":"cos(x)^2","col":"dim","lab":"2 slits","at":-2.55,"dx":28,"dy":6},{"f":"(sin(8*(x+0.0001))/(8*sin(x+0.0001)))^2","col":"t","lab":"8 slits","at":0.05,"dx":44,"dy":-8}]} | Two slits give broad stripes, eight give sharp lines at the same places.
+### Worked example 1: the yellow twins
+Sodium has two yellow lines, 589.0 and 589.6 nm. How many slits must a grating have to separate them in the first order? At which angle with 500 lines per millimetre, and how far apart are they on a screen at 2 m?
+Step 1. $\frac{589.3}{0.6}=982$ slits.
+Step 2. $a=2\ \mu$m: $\sin\theta=\frac{0.5893}2$, $\theta=17.1°$.
+Step 3. $\Delta\theta=\frac{\Delta\lambda}{a\cos\theta}=\frac{0.6\cdot10^{-9}}{2\cdot10^{-6}\cdot0.956}=3.1\cdot10^{-4}$ rad: 0.63 mm (measured across the beam).
+### Worked example 2: a missing line
+A grating has slits of width $b$ at the distance $a=3b$. Which orders are missing?
+Step 1. Zeros of the single slit: $b\sin\theta=k\lambda$.
+Step 2. Orders: $3b\sin\theta=m\lambda$. For $m=3,6,\dots$ they fall on a zero.
+Step 3. Missing: 3, 6, 9, … The waves would add up, but no slit sends anything there.
+## A round opening
+!thm Airy and Rayleigh | A round opening of diameter $D$ makes a disc of light with the first dark ring at $\sin\theta=1.22\frac\lambda D$. Two points can just be told apart if they are this angle apart.
+### Worked example 3: eyes, telescopes and spies
+$\lambda=550$ nm. Find the limit of (a) your eye, pupil 3 mm; (b) Hubble, 2.4 m; (c) a spy satellite like it at 250 km.
+Step 1. (a) $1.22\cdot\frac{550\cdot10^{-9}}{3\cdot10^{-3}}=2.2\cdot10^{-4}$ rad: 0.8 minutes of arc. At 30 cm: 0.07 mm. The cells in your eye are set just this closely. Finer would be useless.
+Step 2. (b) $2.8\cdot10^{-7}$ rad $=0.058''$.
+Step 3. (c) $2.8\cdot10^{-7}\cdot250$ km $=7$ cm. It sees that you hold a newspaper. It cannot read it.
+### Worked example 4: why a chip factory costs billions
+A machine prints lines of about $0.3\frac\lambda{NA}$. With light of 193 nm under water, $NA=1.35$. With extreme ultraviolet, 13.5 nm, $NA=0.33$?
+Step 1. $0.3\cdot\frac{193}{1.35}=43$ nm.
+Step 2. $0.3\cdot\frac{13.5}{0.33}=12$ nm.
+Step 3. For 13.5 nm no lens exists: all matter swallows it. One uses mirrors of a hundred layers in a vacuum, and makes the light by shooting a laser at falling drops of tin, 50 000 times a second.
+## Near the edge
+!thm Fresnel zones | Seen from the distance $D$, a wave front is divided into rings of radius $r_n=\sqrt{n\lambda D}$. Neighbouring rings nearly cancel. The whole wave gives only half of what the first ring alone would give in amplitude.
+### Worked example 5: the spot that killed a theory
+In 1818 Poisson showed that by Fresnel's wave theory there must be a **bright** point in the middle of the shadow of a round disc. How bright?
+Step 1. The disc covers the first few rings. The others are still there.
+Step 2. Their sum is half of the first uncovered ring, nearly as much as the free wave.
+Step 3. So in the exact middle it is nearly as bright as without the disc. Poisson thought: absurd, so the theory is dead. Arago made the experiment. The spot was there.
+### Going deeper: how to cheat Rayleigh
+A light microscope cannot separate things nearer than about 200 nm: Ernst Abbe's law of 1873 is carved on his monument in Jena. The inside of a living cell seemed out of reach for ever. Stefan Hell did not believe it. As an unknown researcher in Finland he had the idea in 1993: you cannot make the bright spot smaller, but you can **switch off** its edge. A first laser makes the dye molecules glow. A second one, shaped like a ring with a dark hole in the middle, forces those at the edge down by stimulated emission. Only the tiny centre is left shining. The stronger the ring, the smaller the centre: 30 nm, and less. Others, Eric Betzig and William Moerner, let the molecules flash one at a time, and noted the middle of each blurred spot. In 2014 they got the Nobel Prize together. Abbe's law is still true. They only asked it a different question.
+!exam First decide which law you need. Two or many slits: **bright** at $a\sin\theta=m\lambda$. One slit: **dark** at $b\sin\theta=k\lambda$. The same formula, the opposite meaning.
+>>>
+F: a\sin\theta=m\lambda :: grating, bright
+F: \theta=1.22\frac\lambda D :: Rayleigh
+F: \frac\lambda{\Delta\lambda}=mN :: resolving power
+F: r_n=\sqrt{n\lambda D} :: Fresnel zones
+W: Taking the slit formula $b\sin\theta=k\lambda$ for bright places.
+W: Thinking that more slits move the lines. They only sharpen them.
+W: More magnification does not beat diffraction. You only see the blur larger.
+N: [1] A grating has 300 lines per mm. Find $a$ in µm. Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+N: [2] With 633 nm on this grating: find the angle of the second order in degrees. Give your answer to 3 significant figures. = 22.3213 ~ 0.06
+N: [2] How many orders on one side has a grating with $a=2.5\ \mu$m at 600 nm? = 4 ~ 0.016
+N: [2] $N=5000$ slits, second order, 500 nm. Find the smallest $\Delta\lambda$ in nm. = 0.05 ~ 0.0002
+N: [2] 8 slits: how many times as bright as one slit is a main maximum? = 64 ~ 0.26
+N: [2] A telescope of 10 m at 500 nm. Find Rayleigh's angle in $10^{-8}$ rad. = 6.1 ~ 0.024
+N: [2] The lamps of a car are 1.5 m apart. From how many km can an eye (pupil 5 mm, 550 nm) just separate them? Give your answer to 3 significant figures. = 11.1773 ~ 0.06
+N: [2] A radio dish of 100 m at 21 cm. Find Rayleigh's angle in degrees. Give your answer to 3 significant figures. = 0.146792 ~ 0.0006
+N: [2] Find the radius of the first Fresnel zone for 500 nm and $D=2$ m, in mm. = 1 ~ 0.004
+C: [1] If you make a slit narrower, the stripe on the wall gets | narrower | *wider | brighter | no change | $\sin\theta=\frac\lambda b$.
+C: [1] White light on a grating: which colour is bent most in the first order? | violet | *red | green | all alike | The longest wave. In a prism it is violet.
+C: [2] You can hear somebody round a corner but not see them, because | sound is louder | *sound waves are about as long as doors are wide | light is faster | walls absorb light | Diffraction needs $\lambda\approx b$.
+C: [2] Seen with blue light a microscope shows | less detail | *more detail | the same | nothing | Shorter waves.
+C: [2] Electron microscopes see atoms, because electrons | are small | *have wavelengths of picometres | are charged | are fast as light | 200 kV gives 2.5 pm.
+C: [2] A complete shadow of a hair and a slit of the same width give, away from the middle, | opposite patterns | *the same pattern | no pattern | different colours | Babinet: together they are the free wave.
+C: [2] Telescopes with very large mirrors on Earth need adaptive optics, since | mirrors bend | *the air blurs more than diffraction | stars move | light is too weak | About $0.5''$ against $0.01''$.
+X: [2] A satellite at height $h$ with a mirror of diameter $D$ and light of wavelength $L$: find the smallest detail on the ground. (in h,D,L) = 1.22*L*h/D
+X: [2] $N$ slits: how many dark places lie between two neighbouring main maxima? (in N) = N-1
+Q: [4] A grating with 400 lines/mm is lit with white light (400 to 700 nm). Show that the second and the third order overlap.
++ $a=2.5\ \mu$m, $\sin\theta=\frac{m\lambda}a$ :: 2.5|m\lambda|sin
++ second order red: $\frac{1400}{2500}=0.56$ :: 0.56|1400
++ third order violet: $\frac{1200}{2500}=0.48$ :: 0.48|1200
++ $0.48<0.56$, so they overlap :: overlap|less|before
+A: $\sin\theta=\frac{m\lambda}a$ with $a=2500$ nm. The second order ends with red at $\frac{2\cdot700}{2500}=0.56$. The third begins with violet at $\frac{3\cdot400}{2500}=0.48$, before the second has ended. So red of the second order lies on blue of the third.
+Q: [3] Why are the pupils of eyes and the density of the cells in the retina well matched?
++ diffraction blurs each point to a spot :: diffraction|blur|spot
++ cells as far apart as the spot is wide :: cells|distance|same size|spacing
++ more cells would show nothing new; fewer would waste sharpness :: useless|waste|nothing|no more
+A: Because of diffraction every star becomes a spot of about 5 µm on the retina. The cells in the middle of the retina are about 2 to 3 µm apart: just enough to use all the detail there is. More cells would only see the same blur more finely. Fewer would waste detail.
+
+
+== ow-3-3
+S: Tilt your head with polarised sunglasses on, and the reflections on the lake come back. Look at a phone through them and turn it: at some angle the screen goes black. Light has a direction sideways, and we cannot see it. Bees can. Then we shut light in between two mirrors, and make the tidiest thing in the universe.
+<<<
+## Sideways
+!def Polarisation | In light the electric field swings at right angles to the way. **Linear**: along one line. **Circular**: the arrow turns. Sunlight: at random. Write it as a pair: $\mathbf E=\binom{E_x}{E_ye^{i\delta}}$.
+!thm Malus | A filter lets pass the part along its axis: $I=I_0\cos^2\theta$. Unpolarised light: half passes.
+### Worked example 1: a third filter
+Two crossed filters let nothing through. Put a third between them at 45°. What now?
+Step 1. After the first: $\frac{I_0}2$. After the second: $\frac{I_0}2\cos^245°=\frac{I_0}4$.
+Step 2. After the third: $\frac{I_0}4\cos^245°=\frac{I_0}8$.
+Step 3. With one more filter in the way, light comes through. A filter does not only stop. It **turns** what it lets pass.
+!thm Brewster | At the angle $\tan\theta_B=\frac{n_2}{n_1}$ the reflected light is completely polarised, along the surface.
+### Proof
+Then the reflected and the bent ray are at right angles: $\sin\theta_2=\cos\theta_B$. The electrons in the glass swing across the bent ray, for the part of the light in the plane exactly **along** the reflected one. A swinging charge sends nothing along its own line. $\blacksquare$
+### Worked example 2: fishing glasses
+At which height of the Sun do polarised glasses take away all the glare from a lake ($n=1.33$)?
+Step 1. $\theta_B=\arctan1.33=53.1°$ from the perpendicular.
+Step 2. So the Sun stands $36.9°$ above the horizon.
+Step 3. The glare swings horizontally. The glasses let pass only vertical light. Tilt your head by 90° and the glare is back.
+!key **The blue sky is polarised too**, most strongly at 90° from the Sun. Bees see the pattern and find their way even when the Sun is hidden. Small particles scatter with $\frac1{\lambda^4}$: blue (450 nm) $\left(\frac{650}{450}\right)^4=4.4$ times as strongly as red (650 nm).
+## Crystals
+!def Birefringence | In some crystals $n$ depends on the direction of the field: $n_o$ and $n_e$. A plate of thickness $d$ shifts the two parts by $\delta=\frac{2\pi}\lambda|n_e-n_o|d$. **Quarter-wave plate**: $\delta=\frac\pi2$, turns linear light at 45° into circular. **Half-wave plate**: $\delta=\pi$, mirrors the direction, so turns it by $2\theta$.
+### Worked example 3: a quarter-wave plate
+Quartz has $n_o=1.544$, $n_e=1.553$. How thick is a quarter-wave plate for 589 nm?
+Step 1. $|n_e-n_o|d=\frac\lambda4$.
+Step 2. $d=\frac{589}{4\cdot0.009}$ nm $=16.4$ µm. As thin as cling film.
+### Worked example 4: how a screen works
+Each dot of a liquid crystal screen sits between two crossed filters. In between, long molecules form a spiral staircase of 90°. What happens without and with a voltage?
+Step 1. Without: the light follows the staircase and is turned by 90°. It passes the second filter. Bright.
+Step 2. A voltage of a few volts stands the molecules up. The staircase is gone, nothing is turned: dark.
+Step 3. In between: every grey. In front of the dots are red, green and blue filters. So your screen makes no light itself: it is a wall of eight million tiny shutters (on a 4K screen, 25 million).
+!fig {"t":"draw","h":250,"e":["text 120 18 ink |no voltage","text 360 18 ink |voltage on","box 60 36 120 12 ink |","box 60 200 120 12 ink |","box 300 36 120 12 ink |","box 300 200 120 12 ink |","line 80 70 160 70 t","line 88 95 152 95 t","line 98 120 142 120 t","line 108 145 132 145 t","line 115 170 125 170 t","line 320 66 320 100 t","line 345 66 345 100 t","line 370 66 370 100 t","line 395 66 395 100 t","line 320 120 320 154 t","line 345 120 345 154 t","line 370 120 370 154 t","line 395 120 395 154 t","arrow 40 52 40 240 red","arrow 280 52 280 190 red","text 120 232 red |light passes","text 360 232 ink |dark"]} | The molecules turn the light, or they do not.
+## The laser
+!thm Three things | A laser needs (1) atoms with more in the upper level than in the lower, (2) a **pump** that lifts them, (3) two mirrors. It starts when the gain on a round trip beats the losses: $R_1R_2e^{2gL}>1$.
+### Worked example 5: a helium–neon laser
+$L=30$ cm, mirrors with $R_1=0.999$ and $R_2=0.985$. Find the gain $g$ needed, and the distance between the possible frequencies.
+Step 1. $g>\frac1{2L}\ln\frac1{R_1R_2}=\frac{0.0161}{0.6}=0.027$ per metre. Only 2.7% per metre.
+Step 2. Between the mirrors only standing waves fit: $\nu_m=\frac{mc}{2L}$, distance $\frac c{2L}=500$ MHz.
+Step 3. Neon amplifies over 1500 MHz: about three frequencies at once. For a single one make the laser 10 cm short.
+!thm The narrowest beam | A laser beam with the waist $w_0$ spreads with the half angle $\theta=\frac\lambda{\pi w_0}$. No beam can do better.
+### Worked example 6: to the Moon
+A laser of 532 nm is sent to the Moon through a telescope with $w_0=1.5$ m. How large is the spot (radius) there without the air, and what comes back from a reflector 1 m wide?
+Step 1. $\theta=\frac{532\cdot10^{-9}}{\pi\cdot1.5}=1.13\cdot10^{-7}$ rad. At 384 000 km: 43 m.
+Step 2. In truth the air spreads it to a radius of about 2 km. The reflector catches about 1 part in 10 million, and the way back is as bad again.
+Step 3. Out of $10^{17}$ photons a few come home. Their time tells the distance to a millimetre. The Moon goes away from us by 3.8 cm each year.
+### Going deeper: a solution looking for a problem
+On 16 May 1960 Theodore Maiman, at a company in California, wound the flash lamp of a photographer around a stick of artificial ruby the size of a finger joint. Large teams in famous laboratories had declared that ruby would not work. He had measured it again himself, and found an error in their numbers. The red light came. The journal *Physical Review Letters* rejected his paper as "just another maser article". The newspapers wrote of a death ray. Maiman's assistant called it a solution looking for a problem. Since then it has found some: it reads the prices in the supermarket, carries every word of the internet through glass, welds cars, cuts eyes so that people can throw their glasses away, and measures the Moon. Nobody had asked for it. That is worth remembering when someone wants to know what research is good for.
+!exam For filters go step by step, and take care: the first one, in natural light, always gives ½, not $\cos^2$.
+>>>
+F: I=I_0\cos^2\theta :: Malus
+F: \tan\theta_B=\frac{n_2}{n_1} :: Brewster
+F: \delta=\frac{2\pi}\lambda|n_e-n_o|d :: crystal plate
+F: \theta=\frac\lambda{\pi w_0} :: spread of a laser beam
+W: Measuring the angle from the surface. All angles in optics are from the perpendicular.
+W: "Polarised light has only one colour." The two have nothing to do with each other.
+W: A half-wave plate at $\theta$ turns by $2\theta$, not by $\theta$.
+N: [1] Polarised light, filter at 60°. Which share passes? = 0.25 ~ 0.001
+N: [2] Natural light through two filters at 30° to each other: which share passes? = 0.375 ~ 0.0015
+N: [2] Find Brewster's angle for glass ($n=1.52$) in degrees. Give your answer to 3 significant figures. = 56.6593 ~ 0.06
+N: [2] A half-wave plate stands at 20° to the light. By how many degrees is the light turned? = 40 ~ 0.16
+N: [2] Calcite: $n_o-n_e=0.172$. Find the thickness of a half-wave plate for 600 nm in µm. Give your answer to 3 significant figures. = 1.74419 ~ 0.006
+N: [2] How many times as strongly is 400 nm scattered in the sky as 600 nm? Give your answer to 3 significant figures. = 5.0625 ~ 0.006
+N: [2] A laser diode has mirrors with $R=0.3$ each, 0.3 mm apart. Find the gain needed per cm. Give your answer to 3 significant figures. = 40.1324 ~ 0.06
+N: [2] A laser pointer: 650 nm, $w_0=0.5$ mm. Find the radius of the spot at 100 m, in mm (far field). Give your answer to 3 significant figures. = 41.3803 ~ 0.06
+N: [2] A cavity is 15 cm long. Find the distance of its frequencies in GHz. Give your answer to 3 significant figures. = 0.999333 ~ 0.0006
+C: [1] Sound in air cannot be polarised, because | it is slow | *it swings along its way | it is weak | air is thin | There is no sideways.
+C: [1] A clear sky is most strongly polarised | near the Sun | *at 90° from the Sun | at the horizon only | nowhere | Seen from the side, the charges swing in one line.
+C: [2] Circular light through a linear filter: which share passes? | 0 | *half, at any angle | all | $\cos^2\theta$ | Equal parts along every axis.
+C: [2] A sunset is red, because | the Sun cools | *the blue is scattered out on the long way | red is brighter | of clouds | $\lambda^{-4}$.
+C: [2] Clear sticky tape between crossed filters shows colours, since | it is coloured | *it is birefringent, and the phase depends on $\lambda$ | it is thin | it scatters | For some colours it is a half-wave plate.
+C: [2] A two-level system can never lase by lighting it strongly, because | light is too weak | *at best both levels become equally full | it gets hot | mirrors are missing | Stimulated emission empties it as fast.
+C: [2] In 3D cinemas each eye gets | another colour | *light of another circular polarisation | the same picture | half the brightness of one picture | You may tilt your head.
+X: [2] Natural light goes through a filter and then a second one at the angle $a$. Which share passes? (in a) = cos(a)^2/2
+X: [2] Between crossed filters stands a third at the angle $a$ to the first. Which share of natural light passes all? (in a) = sin(2*a)^2/8
+Q: [4] Show with $\mathbf E=\binom1{e^{i\delta}}$ that a quarter-wave plate turns light polarised at 45° into circular light, and say what a second one does.
++ equal parts, phase $\frac\pi2$: $\binom1i$ :: 1, i|binom1i|phase|\frac\pi2|90
++ real part $(\cos\omega t,\pm\sin\omega t)$: a circle :: circle|cos|sin
++ second plate: phase $\pi$, $\binom1{-1}$ :: -1|pi|180
++ linear again, turned by 90° :: linear|90|turned
+A: At 45° both parts are equal. The plate adds the phase $\frac\pi2$: $\binom1i$. With the time: $(\cos\omega t,\pm\sin\omega t)$, an arrow of fixed length that turns. A second plate makes the phase $\pi$: $\binom1{-1}$, linear again, at $-45°$, so turned by 90° in all.
+Q: [3] What is special about laser light compared with a lamp?
++ all photons in the same wave, in step :: step|phase|coheren|same wave
++ nearly one frequency :: one colour|frequency|monochrom
++ narrow beam, can be focused to a point :: beam|narrow|direction|focus
+A: In a lamp each atom sends when it likes, in any direction, with any phase. In a laser each new photon is a copy of one already there. So all swing in step, with nearly one frequency, in one direction. Such a beam hardly spreads, and can be focused to a spot as small as a wavelength.

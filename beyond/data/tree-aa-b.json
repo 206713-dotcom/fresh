@@ -1,0 +1,49 @@
+{
+ "course": "aa",
+ "part": "aa-b",
+ "files": [
+  "src/aa2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Groups at work",
+   "lectures": [
+    {
+     "id": "aa-4-1",
+     "code": "4.1",
+     "title": "Groups that act",
+     "blurb": "Orbits, stabilisers and how to count what symmetry hides",
+     "mins": 50
+    },
+    {
+     "id": "aa-4-2",
+     "code": "4.2",
+     "title": "Sylow, and all small groups",
+     "blurb": "Which groups exist at all?",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Groups as matrices, equations as shapes",
+   "lectures": [
+    {
+     "id": "aa-5-1",
+     "code": "5.1",
+     "title": "A group writes itself in numbers",
+     "blurb": "Representations and characters",
+     "mins": 60
+    },
+    {
+     "id": "aa-5-2",
+     "code": "5.2",
+     "title": "When curves meet",
+     "blurb": "Many equations at once",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

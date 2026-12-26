@@ -974,8 +974,8 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .sq-gw { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
 .sq-svg { display: block; width: 100%; height: auto; font: 400 12.5px var(--body); fill: #1b241f; }
 .sq-svg .gl { stroke: #dde3d8; stroke-width: 1; } .sq-svg .ax { stroke: #1b241f; stroke-width: 1.6; } .sq-svg .al { font: 600 13px var(--display); }
-.sq-svg .ln { fill: none; stroke: #1b241f; stroke-width: 1.8; } .sq-svg .pt > * { fill: #fff; stroke: #1b241f; stroke-width: 1.6; } .sq-svg .key .pt > * { fill: #fff; }
-.sq-svg .bar.s0 { fill: #4d6b5a; } .sq-svg .bar.s1 { fill: #c9d5c4; stroke: #1b241f; stroke-width: 1; } .sq-svg .bar.s2 { fill: #fff; stroke: #1b241f; stroke-width: 1.2; }
+.sq-svg .ln { fill: none; stroke: #1b241f; stroke-width: 1.8; } .sq-svg .sq-pt > * { fill: #fff; stroke: #1b241f; stroke-width: 1.6; } .sq-svg .key .sq-pt > * { fill: #fff; }
+.sq-svg .sq-bar.s0 { fill: #4d6b5a; } .sq-svg .sq-bar.s1 { fill: #c9d5c4; stroke: #1b241f; stroke-width: 1; } .sq-svg .sq-bar.s2 { fill: #fff; stroke: #1b241f; stroke-width: 1.2; }
 .sq-artbox { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; overflow-x: auto; }
 .sq-artbox svg { width: 100%; min-width: 520px; max-height: 480px; display: block; }
 .sq-artbox .sq-letter { font-weight: 700 !important; font-size: 17px !important; fill: #1b241f !important; }

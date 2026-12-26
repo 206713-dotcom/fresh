@@ -69,6 +69,8 @@ for (const t of list) {
       if (f.kind === 'art') {
         if (!ART[f.key]) errs.push(`${at}: ${f.id} unknown diagram ${f.key}`);
         else for (const [k, v] of Object.entries(f.letters || {})) { if (!/^[A-Z]$/.test(k)) errs.push(`${at}: letter ${k}`); if (!ART[f.key].has(String(v).toLowerCase())) errs.push(`${at}: ${f.key} has no label "${v}"`); }
+        for (const v of f.keep || []) if (ART[f.key] && !ART[f.key].has(String(v).toLowerCase())) errs.push(`${at}: ${f.key} has no label "${v}" to keep`);
+        if (f.crop && !(f.crop.length === 4 && f.crop.every(Number.isFinite) && f.crop[2] > 0 && f.crop[3] > 0)) errs.push(`${at}: ${f.id} crop must be [x, y, width, height]`);
       } else if (f.kind === 'table') {
         if (!Array.isArray(f.headers) || !Array.isArray(f.rows) || !f.rows.length) errs.push(`${at}: ${f.id} table needs headers and rows`);
         else if (f.rows.some(r => r.length !== f.headers.length)) errs.push(`${at}: ${f.id} ragged table`);
@@ -115,7 +117,7 @@ for (const t of list) {
   else console.log(`${t}: ok · ${subs.length} subtopics · ${words} words of notes · ${(d.questions || []).length} questions, ${marks} marks · ${cards.length} cards`);
   if (warn.length) console.log('  note: ' + warn.join('\n  note: '));
 }
-// asks.json (the question that ends each part of a lesson) and where.json (which subtopics a shared item belongs to)
+// asks.json (the question that ends each section of a lesson's notes) and where.json (which subtopics a shared item belongs to)
 if (!args.length) {
   const errs = [], J = (...f) => JSON.parse(readFileSync(join(site, ...f), 'utf8')), asks = J('sub', 'asks.json'), where = J('sub', 'where.json'), { ART_MAP } = await import(pathToFileURL(join(site, 'art', 'map.js')).href);
   let n = 0, none = 0; const known = new Set();

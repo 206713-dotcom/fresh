@@ -1,0 +1,344 @@
+# Fresh Beyond, Fluids and Flight, part two.
+
+== fl-4-1
+S: A pond skater stands on water. Not in it, on it, with six dents under its feet. Throw a needle in and it sinks. Lay it down gently and it floats, although steel is eight times heavier than water. Trees pull water a hundred metres high without a pump. And two soap bubbles that touch do something odd: the small one blows up the large one.
+<<<
+## Why a surface pulls
+Inside water a molecule is pulled from all sides. At the surface half of its neighbours are missing. So each piece of surface costs energy, and water makes its surface as small as it can.
+!def Surface tension | $\gamma$ is the energy per area of surface (J/m²), and also the force per length with which the surface pulls at its edge (N/m). Water at 20 °C: 0.073. Soapy water: 0.025. Mercury: 0.49.
+### Proof
+Why are they the same? Stretch a surface with the width $l$ by $dx$. The new area is $l\,dx$, which costs $\gamma l\,dx$. The work is $F\,dx$. So $F=\gamma l$. $\blacksquare$
+!thm Young and Laplace | Inside a curved surface the pressure is higher by $\Delta p=\gamma\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$. For a drop: $\dfrac{2\gamma}R$. For a soap bubble with its two surfaces: $\dfrac{4\gamma}R$.
+### Proof
+For a drop: cut it in half in your mind. The pressure pushes the halves apart with $\Delta p\cdot\pi R^2$. The skin holds them along the circle with $\gamma\cdot2\pi R$. So $\Delta p=\frac{2\gamma}R$. $\blacksquare$
+### Worked example 1: the small blows up the large
+Two soap bubbles, with $R=1$ cm and 3 cm, are joined by a tube. What happens?
+Step 1. Small: $\frac{4\cdot0.025}{0.01}=10$ Pa. Large: 3.3 Pa.
+Step 2. Air flows from high to low pressure: from the small into the large one.
+Step 3. The small one shrinks, so its pressure grows further, and it disappears. In your lungs 300 million small bubbles are joined in this way. They would fall together if they were not covered with a kind of soap that lowers $\gamma$ most where they are smallest. Babies who are born too early do not have it yet, and doctors give it to them.
+### Worked example 2: standing on water
+A pond skater has a mass of 10 mg. Its legs touch the water along 5 cm in total. Can the surface carry it?
+Step 1. Weight: $10^{-5}\cdot9.81=9.8\cdot10^{-5}$ N.
+Step 2. The skin pulls on both sides of each leg: at most $2\gamma l=2\cdot0.073\cdot0.05=7.3$ mN.
+Step 3. 74 times enough. A person of 60 kg would need feet with an edge of 4 km in all. Weight grows with the volume, an edge only with the length: the world of the small obeys other forces.
+!key Compare the two: $l_c=\sqrt{\dfrac\gamma{\varrho g}}$, for water 2.7 mm. Smaller things are ruled by the skin, larger ones by weight. Small drops are balls, large ones are flat.
+## Wet or dry
+!def Contact angle | The angle $\theta$ in the water where it meets a wall. $\theta<90°$: water likes the wall (clean glass, about 0°). $\theta>90°$: it does not (wax 110°, lotus leaf 160°).
+!thm Climbing in a tube | In a tube with radius $r$ water rises by $h=\dfrac{2\gamma\cos\theta}{\varrho gr}$.
+### Proof
+The skin pulls upwards along the edge with $\gamma\cos\theta\cdot2\pi r$ and carries the column with the weight $\varrho g\pi r^2h$. $\blacksquare$
+!fig {"t":"draw","h":245,"e":["line 30 180 450 180 blue","line 80 60 80 200 ink","line 140 60 140 200 ink","curve 80 146 110 162 140 146 blue","text 110 226 t |wide tube","line 218 40 218 200 ink","line 242 40 242 200 ink","curve 218 82 230 94 242 82 blue","text 230 226 t |narrow","line 340 60 340 200 ink","line 390 60 390 200 ink","curve 340 214 365 188 390 214 red","text 365 226 red |mercury","dash 260 86 300 86 dim","arrow 290 178 290 90 gold","text 306 134 gold |h"]} | Water climbs, the higher the narrower. Mercury does not like glass and is pushed down.
+### Worked example 3: how does a tree drink?
+The finest pipes in wood have $r=10$ μm. How high does water climb by itself? What is needed for 100 m?
+Step 1. $h=\frac{2\cdot0.073}{1000\cdot9.81\cdot10^{-5}}=1.49$ m. Far too little.
+Step 2. For 100 m: $r=\frac{2\cdot0.073}{1000\cdot9.81\cdot100}=0.15$ μm. The pores in the walls of the leaves are much finer still, about 5 nm: enough for kilometres.
+Step 3. So the leaf holds the top and evaporates water, and the whole column hangs from it like a rope, under a pull of ten atmospheres and more. Water can be **pulled**. If a bubble gets in, the rope breaks, and the tree loses this pipe.
+### Worked example 4: a tower of sand
+Why does wet sand hold a castle and dry sand does not, nor sand under water?
+Step 1. Small bridges of water sit between the grains. Their surface is hollow, with $R\approx10$ μm.
+Step 2. So the pressure inside is **lower** by $\frac\gamma R=\frac{0.073}{10^{-5}}=7300$ Pa: the grains are sucked together.
+Step 3. No water, no bridges. All water, no surface. About one bucket of water for a hundred buckets of sand is best.
+## Drops, jets and soap
+!thm Plateau and Rayleigh | A thread of water longer than its own circumference breaks into drops.
+### Worked example 5: from thread to drops
+Show that drops save surface. A thread with the radius $r$ breaks into pieces of length $L=9r$, each of which becomes a ball.
+Step 1. Volume $\pi r^2\cdot9r=\frac{4\pi}3R^3$, so $R=\left(\frac{27}4\right)^{1/3}r=1.89r$.
+Step 2. Surface before: $2\pi r\cdot9r=56.5r^2$. After: $4\pi R^2=44.9r^2$.
+Step 3. 21% less. Each tap does it, about 10 cm below its mouth. An ink jet printer uses it to make thousands of equal drops a second.
+### Worked example 6: what does soap do?
+A soap molecule has a head that loves water and a tail that hates it. Why does it clean?
+Step 1. The molecules stand at the surface, tails out. The surface now costs less: $\gamma$ falls to a third.
+Step 2. Water can wet cloth and get into fine gaps, and break fat into small drops with a coat of soap. These float away.
+Step 3. Put pepper on water and touch the middle with a soapy finger. The pepper flees to the rim: outside the skin still pulls strongly, in the middle weakly. A flow along a surface from weak to strong is called **Marangoni flow**. It also makes the "tears" in a glass of wine.
+### Going deeper: a leaf that is never dirty
+A lotus grows in mud and is always clean. In the 1970s Wilhelm Barthlott looked at its leaf with an electron microscope and saw thousands of tiny hills, each covered with even finer hairs of wax. A drop lies on the tips like a fakir on his nails: it touches only 2% of the leaf, the rest is air. It stays a ball, rolls off at the smallest tilt, and takes the dirt with it. Now there are paints, glass and spoons for honey that do the same. The opposite exists as well. A beetle in the Namib desert has a back with small bumps that like water, in a field of wax that does not. In the morning it stands on its head in the fog. Drops grow on the bumps until they are heavy, and roll into its mouth.
+!exam Count the surfaces. A drop has one ($\frac{2\gamma}R$), a bubble in the air has two ($\frac{4\gamma}R$), a bubble **in** water has one.
+>>>
+F: \Delta p=\frac{2\gamma}R\ (\text{drop}),\quad\frac{4\gamma}R\ (\text{soap bubble}) :: extra pressure inside
+F: h=\frac{2\gamma\cos\theta}{\varrho gr} :: climbing in a tube
+F: l_c=\sqrt{\frac\gamma{\varrho g}} :: below this length the skin rules
+W: "The large bubble has the higher pressure." The small one has.
+W: Using the diameter in place of the radius.
+W: Thinking that a needle floats by Archimedes. The skin carries it.
+N: [2] Find the extra pressure in a drop of water with $R=0.5$ mm, in Pa ($\gamma=0.073$). = 292 ~ 1.2
+N: [2] Find the extra pressure in a soap bubble with $R=2$ cm, in Pa ($\gamma=0.025$). = 5 ~ 0.02
+N: [2] How high does water climb in clean glass with $r=0.2$ mm, in cm ($\gamma=0.073$)? Give your answer to 3 significant figures. = 7.44139 ~ 0.006
+N: [2] Mercury: $\gamma=0.49$, $\varrho=13\,600$, $\theta=140°$, $r=0.5$ mm. By how many mm is it pushed down? Give your answer to 3 significant figures. = 11.2539 ~ 0.06
+N: [2] How much energy is needed to blow a soap bubble with $R=5$ cm, in mJ ($\gamma=0.025$, two surfaces)? Give your answer to 3 significant figures. = 1.5708 ~ 0.006
+N: [2] 1 cm³ of water is sprayed into drops with $R=10$ μm. What is their total surface in m²? = 0.3 ~ 0.0012
+N: [2] $l_c$ for mercury ($\gamma=0.49$, $\varrho=13\,600$) in mm? Give your answer to 3 significant figures. = 1.91643 ~ 0.006
+N: [2] A wire ring with a circumference of 12 cm is pulled out of water. Which force does the skin add, in mN? Give your answer to 3 significant figures. = 17.52 ~ 0.06
+N: [2] 8 equal drops merge into one. By which factor does the total surface change? = 0.5 ~ 0.002
+C: [1] Small drops are round because | air presses them | *a ball has the smallest surface | they spin | water is soft | Surface costs energy.
+C: [2] Hot water cleans better, also because | it is lighter | *$\gamma$ falls with temperature | it is thicker | it has more soap | It wets better.
+C: [2] Water in a wax tube | climbs | *is pushed down | boils | stays level always | $\cos\theta<0$.
+C: [2] A bubble of air under water, $R=1$ mm. The extra pressure is | $\frac{4\gamma}R$ | *$\frac{2\gamma}R$ | 0 | $\frac\gamma R$ | Only one surface.
+C: [2] An elephant cannot stand on water, because | it is wet | *weight grows with the volume and the skin's force only with the length | its feet are round | it has only four feet | Square and cube again.
+C: [2] Two wet glass plates stick together because | water is glue | *the pressure in the thin film is below that of the air | they are charged | they are heavy | A hollow surface sucks.
+C: [2] Pepper runs from the soap because | soap is hot | *the skin outside pulls more strongly | soap pushes | pepper is heavy | From weak to strong.
+X: [2] $n$ equal drops merge into one. By which factor does the total surface change? (in n) = n^(-1/3)
+X: [2] Extra pressure in a long round thread with the tension $s$ and the radius $r$. (in s,r) = s/r
+Q: [4] Two balloons, one blown up a little and one a lot, are joined by a tube. For soap bubbles the small one empties into the large one. Explain why, and say why it is dangerous for our lungs.
++ $\Delta p=\frac{4\gamma}R$: smaller radius, higher pressure :: smaller|radius|higher|pressure
++ air flows from high to low pressure :: flow|high|low
++ lungs are many joined bubbles; the small ones would collapse :: lung|collapse|small
++ a soap-like film lowers $\gamma$ there :: film|soap|surfactant|lower
+A: The skin of a small bubble is more curved, so the pressure in it is higher ($\frac{4\gamma}R$). Air flows from high to low pressure, so the small one empties into the large one. Our lungs are millions of small joined bubbles of different size, so the smallest would collapse. A natural soap on their walls lowers the surface tension, and most of all in the small ones, so that all stay open.
+Q: [3] Why does a needle float if you lay it down gently, but sink if you drop it in?
++ the skin bends and carries it :: skin|surface|tension
++ needs an unbroken surface :: broken|unbroken|break|pierce
++ once under water only buoyancy is left, too weak for steel :: buoyan|Archimedes|under|steel
+A: Laid down gently, the needle bends the skin without breaking it, and the pull of the skin along its length is enough for its small weight. If it is dropped it breaks through. Under water there is no skin round it, only buoyancy, which is an eighth of the weight of steel. So it sinks.
+
+
+== fl-4-2
+S: Turn on the tap over a flat plate. The water runs out thin and fast in a circle, and then suddenly, at a sharp ring, it jumps up and goes on slowly. That ring is the same thing as a wall of water that runs up a river, and it kills swimmers below small dams. In the same way that a jet has a sound barrier, a boat has one too: its own wave. And a hull has a top speed that no captain can bribe.
+<<<
+## The speed of a wave decides
+!def Froude's number | In water of the depth $h$ long waves run with $c=\sqrt{gh}$. $Fr=\dfrac v{\sqrt{gh}}$ compares the flow with them. $Fr<1$: calm, waves can run upstream. $Fr>1$: shooting, no news gets upstream.
+### Worked example 1: a stream and a stone
+A stream is 0.4 m deep and flows with 1.5 m/s. Throw a stone in. Do the rings go upstream? At which speed does it become shooting?
+Step 1. $c=\sqrt{9.81\cdot0.4}=1.98$ m/s.
+Step 2. $1.5<1.98$: yes, upstream with 0.48 m/s. $Fr=0.76$.
+Step 3. Above 1.98 m/s all rings are carried down. This is just as with sound and Mach's number.
+!def Specific energy | Seen from the bed: $E=h+\dfrac{v^2}{2g}=h+\dfrac{q^2}{2gh^2}$, with $q=vh$, the flow per metre of width.
+!thm Least energy | For a given $q$, $E$ is least at the **critical depth** $h_c=\left(\dfrac{q^2}g\right)^{1/3}$. There $Fr=1$ and $E=\frac32h_c$.
+### Proof
+$\frac{dE}{dh}=1-\frac{q^2}{gh^3}=0$ gives $h^3=\frac{q^2}g$, so $\frac{v^2h^2}{gh^3}=Fr^2=1$. Then $E=h_c+\frac{h_c^3}{2h_c^2}=\frac32h_c$. $\blacksquare$
+!fig {"t":"chart","x":[0,3.2],"y":[0,3],"lx":"energy E","ly":"depth h","c":[{"p":[[3.2,3.14],[2.72,2.65],[2.2,2.09],[1.8,1.62],[1.6,1.33],[1.5,1.0],[1.6,0.78],[1.8,0.65],[2.2,0.54],[2.72,0.47],[3.2,0.42]],"col":"blue"},{"p":[[0,0],[3,3]],"col":"dim","dash":1}],"pts":[{"x":1.5,"y":1,"col":"red","lab":"critical","dx":-58,"dy":4},{"x":2.2,"y":2.09,"lab":"calm","dx":-46,"dy":-12},{"x":2.2,"y":0.54,"lab":"shooting","dx":4,"dy":-12}]} | For the same energy there are two depths: deep and slow, or thin and fast. (Lengths in units of the critical depth.)
+### Worked example 2: a hump in the bed
+Water 1 m deep flows with 1 m/s over a low hump of 10 cm. Does the surface rise or sink above it?
+Step 1. $E=1+\frac1{19.6}=1.051$ m. Above the hump only $E'=0.951$ m is left.
+Step 2. $q=1$: $h+\frac{0.051}{h^2}=0.951$. Try $h=0.89$: $0.89+0.064=0.954$. So $h\approx0.885$.
+Step 3. Surface: $0.885+0.1=0.985$. It **sinks** by 1.5 cm. A dip in a smooth stream shows a stone below. In shooting water it is the other way round: a hill.
+### Worked example 3: how much water comes over the dam?
+Water flows over a broad edge. Upstream it stands $H=0.6$ m above it, nearly at rest. How much per metre?
+Step 1. The flow goes through the critical state on top: $h_c=\frac23H=0.4$ m.
+Step 2. $q=\sqrt{gh_c^3}=\sqrt{9.81\cdot0.064}=0.792$ m²/s.
+Step 3. One stick with a scale, and you know the flow of a river. Hydraulic engineers have used it for a hundred and fifty years.
+## The jump
+!thm Hydraulic jump | Shooting water ($h_1$, $Fr_1>1$) can jump to calm water with $\dfrac{h_2}{h_1}=\dfrac12\left(\sqrt{1+8Fr_1^2}-1\right)$. Momentum is kept, energy is not: $\Delta E=\dfrac{(h_2-h_1)^3}{4h_1h_2}$ is lost in foam.
+### Proof
+Momentum per metre: $\frac{gh_1^2}2+v_1^2h_1=\frac{gh_2^2}2+v_2^2h_2$, with $v_2=\frac{v_1h_1}{h_2}$. So $\frac g2(h_1-h_2)(h_1+h_2)=v_1^2h_1\frac{h_1-h_2}{h_2}$. Divide by $h_1-h_2$: $h_2(h_1+h_2)=\frac{2v_1^2h_1}g$. With $x=\frac{h_2}{h_1}$: $x^2+x=2Fr_1^2$. Solve for $x$. $\blacksquare$
+### Worked example 4: at the foot of a dam
+Water leaves a dam with 14 m/s and 0.5 m depth. How deep is it after the jump, and how much energy is destroyed?
+Step 1. $Fr_1=\frac{14}{\sqrt{4.905}}=6.32$.
+Step 2. $h_2=\frac{0.5}2\left(\sqrt{1+8\cdot39.96}-1\right)=4.23$ m.
+Step 3. $\Delta E=\frac{(3.72)^3}{4\cdot0.5\cdot4.22}=6.1$ m of $0.5+10=10.5$ m: 58% gone, into warmth and noise. The engineer **wants** this. Without the jump the river would eat its bed and then the dam. For a swimmer it is a trap: at the surface the water flows back towards the dam.
+## The wave that ships cannot leave
+A ship makes a wave that runs with it at the speed of the ship. In deep water a wave of length $\lambda$ has $c=\sqrt{\frac{g\lambda}{2\pi}}$.
+!thm Hull speed | When this wave gets as long as the ship, $\lambda=L$, the ship sits in the hollow between two crests and must climb its own wave: $v\approx\sqrt{\dfrac{gL}{2\pi}}=1.25\sqrt L$ (in m/s and metres).
+### Worked example 5: a duck, a yacht, a container ship
+Find the hull speeds for 0.3 m, 12 m and 400 m.
+Step 1. Duck: $1.25\sqrt{0.3}=0.684$ m/s. You can outwalk every duckling.
+Step 2. Yacht: $8.41$ knots.
+Step 3. Container ship: 25 m/s, 49 knots. It sails at 20, far below: no wave problem, only friction. That is why large ships use so little fuel per box. Who wants to go fast in a small boat must get **on top** of the water and plane, or put it on wings.
+### Worked example 6: always the same angle
+Ducks and tankers draw the same V behind them: $19.5°$ on each side. Why the same?
+Step 1. In deep water long waves run faster. So for each direction there is a wave that stays with the ship. But their energy runs only at **half** of the wave's speed.
+Step 2. While the ship goes a distance $s$, a wave in the direction $\varphi$ runs with $v\cos\varphi$, and its energy gets as far as $\frac s2\cos\varphi$. All these points lie on a circle with the diameter $\frac s2$.
+Step 3. The ship is at the distance $\frac{3s}4$ from its centre, the radius is $\frac s4$. The tangent has $\sin\alpha=\frac{1/4}{3/4}=\frac13$: $\alpha=19.47°$. The speed has dropped out. Lord Kelvin found it in 1887.
+### Going deeper: a rider and a wave
+In August 1834 John Scott Russell was watching a boat drawn by two horses on a canal near Edinburgh. The boat stopped. The heap of water in front of it did not. It ran on, a smooth single hill half a metre high, without changing its form. Russell followed it on horseback for one or two miles before he lost it in the bends of the canal. He built a tank in his garden to make it again. The great names said it could not be: waves should either spread out or break. Sixty years later an equation showed that in shallow water the two faults can cancel exactly. Today we call it a **soliton**. Pulses of this kind carry data through glass fibres without getting blurred. An aqueduct on the canal bears his name, and in 1995 people met there and made the wave again.
+!exam First find $Fr$. Below 1 use the calm branch, above 1 the shooting one. Across a jump use momentum, never Bernoulli.
+>>>
+F: Fr=\frac v{\sqrt{gh}} :: below 1 calm, above 1 shooting
+F: h_c=\left(\frac{q^2}g\right)^{1/3} :: critical depth for the flow q per metre
+F: \frac{h_2}{h_1}=\frac12\left(\sqrt{1+8Fr_1^2}-1\right) :: hydraulic jump
+F: v_{\text{hull}}=\sqrt{\frac{gL}{2\pi}} :: hull speed
+W: Using Bernoulli through a jump. Energy is lost there.
+W: Thinking that a stronger motor gives any speed. Beyond the hull speed the power needed shoots up.
+W: Mixing up $c=\sqrt{gh}$ (long waves in shallow water) and $\sqrt{\frac{g\lambda}{2\pi}}$ (deep water).
+N: [2] Water 2.0 m deep flows with 3.0 m/s. Find $Fr$. Give your answer to 3 significant figures. = 0.677285 ~ 0.0006
+N: [2] $q=4$ m²/s. Find the critical depth in m. Give your answer to 3 significant figures. = 1.17711 ~ 0.006
+N: [2] $Fr_1=3$, $h_1=0.2$ m. Find $h_2$ in m. Give your answer to 3 significant figures. = 0.7544 ~ 0.0006
+N: [2] How much energy height is lost in this jump, in m? Give your answer to 3 significant figures. = 0.282344 ~ 0.0006
+N: [2] Water stands 0.9 m above a broad edge. How many m³/s flow over each metre? Give your answer to 3 significant figures. = 1.45566 ~ 0.006
+N: [2] Find the hull speed of an 8 m boat in m/s. Give your answer to 3 significant figures. = 3.53419 ~ 0.006
+N: [2] How fast does a flood wave run in a river 5 m deep, on top of the flow of 2 m/s, in m/s? Give your answer to 3 significant figures. = 9.00357 ~ 0.006
+N: [2] A model of a ship at 1:25 is towed so that $\frac v{\sqrt{gL}}$ is equal. The ship does 10 m/s. How fast must the model be, in m/s? = 2 ~ 0.008
+N: [2] Kelvin's angle: half the opening of the V, in degrees. Give your answer to 3 significant figures. = 19.4712 ~ 0.06
+C: [1] A stone's rings cannot run upstream. The flow is | calm | *shooting | at rest | deep | $Fr>1$.
+C: [2] In a hydraulic jump | energy is kept | *momentum is kept and energy lost | mass is lost | nothing changes | Foam and warmth.
+C: [2] Calm water flows over a low hump. Its surface | rises | *dips | stays | jumps | It speeds up there.
+C: [2] A longer ship with the same mass can go faster without climbing its wave, because | it is thinner | *long waves run faster | it floats higher | it has less friction | $v\propto\sqrt L$.
+C: [2] In very shallow water ($Fr>1$) a boat's V | stays 19.5° | *becomes narrower with speed | becomes wider | vanishes | Like the cone of a jet.
+C: [2] Dam builders make a deep basin at the foot in order to | keep fish | *hold the jump there and destroy the energy | store water | look good | Else the river digs under the dam.
+C: [2] The same $q$ can flow with the same energy in | one depth | *two depths | any depth | three depths | Deep and slow or thin and fast.
+X: [2] Critical depth for the flow $q$ per metre. (in q,g) = (q^2/g)^(1/3)
+X: [2] For which $Fr_1$ is $\frac{h_2}{h_1}=x$? (in x) = sqrt(x*(x+1)/2)
+Q: [4] Explain the ring in the sink where the thin fast water suddenly gets deep.
++ near the jet it is thin and fast: $Fr>1$ :: thin|fast|Fr
++ friction and spreading slow it down outwards :: slow|friction|spread
++ it cannot stay shooting, and news of the slow water cannot run inwards :: wave|upstream|news|cannot
++ so it changes in a jump, with energy lost :: jump|energy|foam
+A: Where the jet hits, the water is thin and faster than its own waves ($Fr>1$). As it runs out it spreads and rubs against the plate and gets slower. Further out the water is deep and slow ($Fr<1$). Waves from there can run inwards only until they meet water that is as fast as they are. There they pile up into a standing step: a hydraulic jump, where energy is lost and the depth suddenly grows.
+Q: [3] Why does a rowing boat for races have a length of 18 m and a width of only 60 cm?
++ long: higher hull speed :: long|hull|wave
++ narrow: small wave and little wetted area or friction :: narrow|friction|thin|small
++ $v\propto\sqrt L$ :: \sqrt|root|1.25
+A: The speed at which a boat gets caught in its own wave grows with the root of its length: $1.25\sqrt{18}=5.3$ m/s. Races are rowed at about that speed, so a short boat would be hopeless. The narrow hull pushes little water aside, so its wave stays small.
+
+== fl-5-1
+S: In 1904 fluid mechanics was two sciences. The mathematicians could work out everything, and in their world a ball feels no drag at all. The engineers measured drag, and could work out nothing. Then a shy professor of twenty-nine spoke for ten minutes in Heidelberg about a skin as thin as a sheet of paper. In it the whole riddle was hidden. It explains why golf balls have dimples, why dust stays on a fan, and why a Tour de France is won behind other people's backs.
+<<<
+## Air sticks
+!def Boundary layer | Right at a wall the fluid **stands still**. Within the thickness $\delta$ its speed rises to that of the stream. Friction matters only there.
+!thm Prandtl, Blasius | On a flat plate with smooth flow: $\delta\approx\frac{5x}{\sqrt{\text{Re}_x}}$, $\text{Re}_x=\frac{Ux}\nu$. Friction for one side: $C_f=\frac{1.33}{\sqrt{\text{Re}_L}}$, $F=C_f\cdot\frac12\rho U^2A$.
+### Worked example 1: how thick is the skin?
+A car roof, 1 m from the edge, 10 m/s, $\nu=1.5\cdot10^{-5}$ m²/s. Thickness?
+Step 1. $\text{Re}=\frac{10\cdot1}{1.5\cdot10^{-5}}=6.7\cdot10^5$.
+Step 2. $\delta=\frac{5}{\sqrt{6.7\cdot10^5}}=6.12$ mm.
+Step 3. So dust 0.01 mm in size lies in air that barely moves: no wind blows it off, whatever your speed. Washing needs a sponge. A flea on a dog runs in a calm.
+### Proof
+Why the root? In the time $t=\frac xU$ that air needs from the edge to the place $x$, friction gets $\sqrt{\nu t}=\sqrt{\frac{\nu x}U}$ deep: diffusion of slowness. $\blacksquare$
+### Worked example 2: a plank
+A plank of 1 × 0.3 m, both sides wetted, is pulled lengthwise at 1 m/s through water. Force?
+Step 1. $\text{Re}=10^6$: $C_f=0.00133$. (If the water is calm; just at the limit.)
+Step 2. $F=0.00133\cdot\frac12\cdot1000\cdot1\cdot0.6=0.399$ N.
+Step 3. Turbulent it would be $C_f\approx\frac{0.074}{\text{Re}^{0.2}}=0.0047$: three and a half times as much. So for slim bodies calm flow is a treasure: wings and dolphins are made so that it lasts as long as possible.
+## Letting go
+### Worked example 3: why does a ball feel a drag?
+Behind a ball the stream should close again and press from behind as it does from in front. Then all would cancel (d'Alembert, 1752). Why not?
+Step 1. From the widest place on, the pressure **rises** along the way: the stream slows down. Outside it has the swing for that.
+Step 2. In the skin the air is slow. It cannot climb this hill, stops, turns round: the flow **separates**. Behind it there is a wake of whirls with low pressure.
+Step 3. So the drag of a ball is not friction but the pressure missing at the back. The friction, tiny, only pulls the trigger. A body with a long tail lets the pressure rise gently: at equal width it has a tenth of the drag.
+!fig {"t":"draw","h":220,"e":["ring 110 110 40 blue","path 10 56 60 52 110 48 160 40 220 34 dim","path 10 164 60 168 110 172 160 180 220 186 dim","curve 112 68 160 70 214 62 red","curve 112 152 160 150 214 158 red","text 176 94 red |wake","text 176 134 red |whirls","path 266 110 276 86 300 74 330 78 380 94 440 110 380 126 330 142 300 146 276 134 266 110 gold","curve 254 66 330 60 462 98 dim","curve 254 154 330 160 462 122 dim","text 110 206 blue |ball","text 344 206 gold |drop: ten times less"]} | The same width. Behind the ball the skin lets go. Along the drop the pressure rises gently and the skin holds on.
+### Worked example 4: a golf ball
+43 mm, 70 m/s. Smooth: $C_D=0.5$. With dimples: 0.25. What does that do?
+Step 1. $\text{Re}=\frac{70\cdot0.043}{1.5\cdot10^{-5}}=2\cdot10^5$. For a smooth ball the skin is still calm; it only becomes turbulent at $4\cdot10^5$.
+Step 2. Dimples make it turbulent. A turbulent skin brings fast air down from above, has more swing, and holds on longer: narrow wake.
+Step 3. Drag $\frac12\cdot1.2\cdot4900\cdot1.45\cdot10^{-3}\cdot0.25=1.07$ N, smooth twice that, with a weight of 0.45 N. So it flies about twice as far. People noticed when old scratched balls went further than new ones. More friction, less drag: only the wake explains it.
+### Worked example 5: in the pack
+A cyclist, $C_DA=0.32$ m², 12 m/s, rolling 4 N. Power? And in the slipstream with 0.20?
+Step 1. $\frac12\cdot1.2\cdot0.32\cdot144=27.6$ N; $P=(27.6+4)\cdot12=380$ W.
+Step 2. Behind: $(17.3+4)\cdot12=255$ W: a third less.
+Step 3. In the middle of a big pack there is only a tenth of the drag left (measured with 121 model riders in a wind tunnel, 2018). So a single one can hardly escape: they are ahead by doing several times the work. And lorries on the motorway: every litre in three goes into the air behind.
+### Worked example 6: how do you save the most?
+A car: $C_D=0.28$, $A=2.2$ m², rolling 180 N. At 100 and 130 km/h?
+Step 1. 27.8 m/s: $0.6\cdot0.616\cdot772=285$ N; 36.1 m/s: $482$ N.
+Step 2. With rolling: 465 and 662 N: 42% more petrol for the same road, for 23% less time.
+Step 3. The sum per 100 km: $465\cdot10^5\ \text J=12.9$ kWh. Windows, mirrors and wheels make half of $C_D$; the round front hardly matters, the **back** decides. Drops have the thick end in front.
+### Going deeper: a professor who fished with a paddle
+Ludwig Prandtl had worked in a machine factory. A pipe that was to suck up shavings had become wider, and by all the books the pressure should have risen in it. It did not: the flow came off the wall. Why? That question would not let him go. In Hanover he built a water channel of wood with a paddle wheel turned by hand, strewed fine iron mica in it, and looked. In August 1904 he spoke at the congress of mathematicians in Heidelberg; ten minutes had been given him, eight pages were printed. Hardly anybody noticed. One who did, Felix Klein, brought him to Göttingen, and there the whole of modern aerodynamics grew up around him: his students built the wings and the rockets of half the world. He himself was as unworldly as a child. When he thought it was time to marry, he wrote to his old teacher's wife that he would like to marry one of her daughters, but did not say which; the family decided on the elder one. Science owes him the thought that a thing may be as small as you like and yet decide all: the term $\nu\nabla^2u$ is a millionth of the others, and if you strike it out you get another world. Mathematicians call that a *singular perturbation* today, and it has uses from chemistry to finance. He never got the Nobel Prize.
+!exam First Re. Then: slender body (friction in the skin counts, keep it calm) or blunt body (wake counts, keep it narrow)?
+>>>
+F: \delta\approx\frac{5x}{\sqrt{\text{Re}_x}} :: how thick the skin is
+F: C_f=\frac{1.33}{\sqrt{\text{Re}_L}} :: friction of a calm flat plate
+F: F=\tfrac12\rho U^2C_DA :: drag, and its power grows with the cube
+W: "Smooth is always faster." Not for a ball: dimples narrow the wake.
+W: "Friction is so small, one can leave it out." It decides where the flow lets go.
+W: "The pointed end belongs in front." Below the speed of sound the back should be pointed.
+N: [2] $\text{Re}_x=10^4$, $x=0.1$ m. $\delta$ in mm? = 5 ~ 0.02
+N: [2] Four times as far from the edge. By what factor is the skin thicker? = 2 ~ 0.008
+N: [2] $C_f$ for $\text{Re}=4\cdot10^4$, calm? = 0.00665 ~ 2.7e-05
+N: [2] $\rho=1.2$, 20 m/s, $C_D=0.3$, $A=2$ m². Drag in N? = 144 ~ 0.58
+N: [2] Twice the speed: by what factor does the **power** against the air grow? = 8 ~ 0.032
+N: [2] A sky diver, 80 kg, $C_DA=0.7$ m². Final speed in m/s? Give your answer to 3 significant figures. = 43.227 ~ 0.06
+N: [2] A ball with $C_D=0.5$, a drop with 0.05. How many times wider may the drop be (diameter) for the same drag? Give your answer to 3 significant figures. = 3.16228 ~ 0.006
+N: [2] $\nu=1.5\cdot10^{-5}$, 30 m/s, 0.5 m. Re in millions? = 1 ~ 0.004
+N: [2] At 100 km/h: 300 N against the air. At 80 km/h? = 192 ~ 0.77
+C: [1] Right at the wall the speed of the fluid is | largest | *zero | that of the stream | half | It sticks.
+C: [2] A ball's drag comes mostly from | friction | *the low pressure in the wake | its weight | the front | That is what is missing at the back.
+C: [2] Separation happens where along the way the pressure | falls | *rises | is zero | is even | The slow air cannot climb.
+C: [2] Dimples help because the turbulent skin | is thinner | *holds on longer | is smoother | is warmer | Narrow wake.
+C: [2] For a long thin plate a turbulent skin gives | less | *more drag | the same | none | No wake here, only friction.
+C: [2] The skin grows along the plate like | x | *the root of x | x squared | not at all | Diffusion.
+C: [2] Dust stays on fast fan blades since | it sticks with glue | *in the skin the air is nearly still | fans are slow | it is heavy | At the wall: zero.
+X: [2] Final speed with mass $m$, $g$, density $r$ and $k=C_DA$? (in g,k,m,r) = (2*m*g/(r*k))^(1/2)
+X: [2] Power against the air at speed $v$ with density $r$ and $k=C_DA$? (in k,r,v) = r*k*v^3/2
+Q: [4] Two balls, one smooth, one with dimples, are hit equally hard. Explain why the rough one flies further.
++ smooth: calm layer separates early, wide wake :: early|wide|wake|smooth
++ dimples make layer turbulent :: turbulent|dimple
++ brings fast air to wall, stays longer :: longer|energy|fast|hold
++ narrow wake, less pressure drag, more than extra friction :: narrow|less|smaller|pressure
+A: Behind the smooth ball the calm skin comes off already at the widest place, since it has little swing. A wide wake with low pressure stays, and that brakes. The dimples make the skin turbulent. Fast air from outside is mixed in, so the skin can run longer against the rising pressure, and only comes off further back. The wake is narrower, and the drag about half as large. The friction grows a little, but it is tiny beside this.
+Q: [3] Why did the mathematicians before 1904 find no drag, although their equations were right?
++ left out viscosity as it is tiny :: viscosity|friction|left out|ideal
++ without it fluid slides along wall, closes behind: pressures cancel :: slide|cancel|close
++ in thin layer viscosity cannot be neglected, separation :: layer|wall|skin|separat
+A: They left out friction, as for air and water it is extremely small. Then the fluid slides along the wall, closes behind the body, and the pressure in front and behind cancel. But in truth it sticks to the wall. In a very thin layer there the speed changes so quickly that friction counts, however small it is. This layer comes off at the back, and with it the whole flow is another one.
+
+
+== fl-5-2
+S: You turn the bottle upside down. Nothing. You shake, nothing. You knock once more, and all of it is on your chips. Newton said: twice the push, twice as quick. Ketchup has not read that. Nor have blood, paint, snow, dough or quicksand. And there is a porridge of cornflour over which one can run, but in which one sinks if one stands still.
+<<<
+## Whoever isn't Newton
+!def Viscosity | $\tau=\eta\,\dot\gamma$: shear stress = viscosity × rate at which layers slide. For water and honey $\eta$ is a number. For others it depends on $\dot\gamma$ itself.
+!thm Two simple laws | **Power law**: $\tau=K\dot\gamma^{\,n}$; $n<1$: gets thinner when sheared (paint, blood), $n>1$: thicker (cornflour). **Yield stress** (Bingham): below $\tau_0$ it does not flow at all: $\tau=\tau_0+\eta\dot\gamma$ (ketchup, toothpaste, mud).
+### Worked example 1: painting a door
+Paint: $K=5$, $n=0.4$ (SI). Viscosity in the brush ($\dot\gamma=1000$/s) and on the door ($0.1$/s)?
+Step 1. $\eta=\frac\tau{\dot\gamma}=K\dot\gamma^{\,n-1}$: $5\cdot1000^{-0.6}=0.0792$ Pa s: like oil.
+Step 2. $5\cdot0.1^{-0.6}=19.9$ Pa s: 250 times stiffer, thicker than honey.
+Step 3. So it goes on easily and does not run down. Its long molecules lie in a tangle; pulled quickly they line up.
+!fig {"t":"chart","x":[0,10.4],"y":[0,10.4],"lx":"rate of shear","ly":"stress","h":250,"c":[{"f":"0.8*x","col":"dim","lab":"water, honey","at":3.2,"dx":10,"dy":14},{"f":"3.2*x^0.4","col":"blue","lab":"paint, blood","at":4.6,"dx":-70,"dy":-14},{"f":"0.12*x^1.9","col":"red","lab":"cornflour","at":6.6,"dx":8,"dy":26},{"f":"4+0.25*x","col":"gold","lab":"ketchup","at":8.4,"dx":4,"dy":20}]} | Newton is a straight line through zero. Ketchup needs a push before it starts at all.
+### Worked example 2: ketchup by numbers
+$\tau_0=20$ Pa, density 1100. A bottle with an opening of radius 1 cm, upside down, 10 cm of ketchup. Does it flow?
+Step 1. Weight on the area: $\pi r^2\rho gh$. Held by the wall: $2\pi rh\,\tau$.
+Step 2. $\tau=\frac{\rho gr}2=\frac{1100\cdot9.81\cdot0.01}2=54.0$ Pa $>20$: it should flow! (The height has cancelled.)
+Step 3. But it does not start without **air** coming in. In a narrow neck of 3 mm: 16 Pa: it stands. Knock: the stress rises above $\tau_0$, the net of tomato fibres tears, and it takes a minute to form again. Such a memory is called *thixotropy*. Ideal knock: at the neck, with the bottle at a slant.
+### Worked example 3: how high is a mud slope?
+Fresh concrete: $\tau_0=200$ Pa, 2300 kg/m³, on a slope of 10°. How thick can it lie without flowing?
+Step 1. At the bottom the stress is $\rho gh\sin\theta$.
+Step 2. $h=\frac{200}{2300\cdot9.81\cdot0.174}=5.10$ cm.
+Step 3. Builders lift off a cone and see by how much the concrete slumps: this is a measurement of $\tau_0$, with a bucket and a ruler. On volcanoes and after rain one reckons in the same way how thick a mudflow will be. And the lava on Mars tells us so what it is made of.
+### Worked example 4: running on porridge
+Two parts of cornflour, one of water. Slow: like cream. Quick: like stone. What happens?
+Step 1. The grains touch almost. Slowly, a film of water stays between them: they slip by.
+Step 2. Quickly the film is pressed out, they **rub**, and in a moment a solid lump of jammed grains grows under your foot: a jam, as on the motorway.
+Step 3. Stand still, and it dissolves. Whoever sinks in must pull out **slowly**. For a protective waistcoat one soaks cloth in such stuff: soft when moving, hard when hit. The dog that will not be pulled, and the seat belt, know the trick.
+## In the body
+### Worked example 5: blood
+Why does the heart have it easier than one would think?
+Step 1. 45% of blood are cells. As an equal suspension of hard balls it would be thick as honey. But red cells are soft: they bend, and turn like the track of a tank.
+Step 2. In arteries $\eta=3$ to 4 mPa s, four times water. At standstill they stack up like coins and it becomes twenty times as thick.
+Step 3. In vessels of 0.03 mm they swim in the middle, and at the wall there is a lubricating film of plasma: only $\eta=2$ (Fåhræus and Lindqvist, 1931). In sickle-cell disease they become stiff, and the trick is over. Pipelines for heavy oil copy it with a ring of water.
+### Worked example 6: climbing up the rod
+Stir water: a hollow in the middle. Stir dough or egg white: it climbs **up** the whisk. Why?
+Step 1. Long chains are pulled along the circles and are stretched like rubber bands.
+Step 2. A stretched rubber band laid round something squeezes it. So all bands press inward and the stuff goes up (Weissenberg, 1947).
+Step 3. How long does it remember? The relaxation time $\lambda$. If you are quicker than $\lambda$ it is solid, if slower, liquid: $\text{De}=\frac\lambda t$. Silly Putty, $\lambda=0.1$ s: a ball that drops (0.01 s, De = $10$) bounces; on the table for an hour it is a puddle.
+### Worked example 7: a drop per decade
+In Brisbane there has been pitch in a funnel since 1927. In 1930 it was opened. Nine drops so far. Viscosity?
+Step 1. Flow in a pipe: $Q=\frac{\pi r^4\Delta p}{8\eta l}$. $r=4.7$ mm, about: $\frac{\Delta p}l=2.8\cdot10^4$ Pa/m.
+Step 2. A drop of some 5 cm³ in 9 years: $Q=1.8\cdot10^{-14}$ m³/s. $\eta=\frac{\pi\cdot(4.7\cdot10^{-3})^4\cdot2.8\cdot10^4}{8\cdot1.8\cdot10^{-14}}=2.98\cdot10^8$ Pa s.
+Step 3. A hundred thousand million times water. With a hammer it breaks into splinters. Up to 2013 no human being had ever **seen** one of the drops fall: once somebody had gone for a cup of tea, once the camera failed.
+### Going deeper: "The mountains flowed before the Lord"
+Markus Reiner, engineer in Haifa, and Eugene Bingham, chemist in Pennsylvania, sat together in 1928 and noticed that they needed a new science: about all that is neither proper solid nor proper liquid. Physicists said: that is chemistry. Chemists said: that is physics. Bingham asked a professor of classics for a word, and he offered *rheology*, from Heraclitus: *panta rhei*, all flows. At a dinner long after, Reiner told that Heraclitus had not been the first. The prophetess Deborah sings in the Book of Judges: "The mountains flowed before the Lord." With this, he said, she had known two things. Mountains flow, as all does. But they flow **before the Lord** and not before man, for man in his short life cannot see it, whereas the time of God is endless. So the number that compares the time of the stuff with the time of the watcher should be called after her: the **Deborah number**. It has been called so ever since, probably the only quantity in physics named after a prophetess. The rock below your feet has $\eta\approx10^{21}$. In an hour it is as hard as rock. In ten thousand years Scandinavia comes up like dough, a centimetre a year, where the ice pressed it down.
+!exam Ask first: is there a push below which nothing flows? Then: does it get thinner or thicker when it goes faster? And: how long does it remember, against how long do I look?
+>>>
+F: \tau=K\dot\gamma^{\,n} :: power law, n below 1: thinner when quick
+F: \tau=\tau_0+\eta\dot\gamma :: nothing below the yield stress
+F: \text{De}=\frac{\lambda}{t} :: time to forget against time of looking
+W: "Glass flows, old church windows show it." They were made uneven. At room temperature it would take longer than the world is old.
+W: Speaking of **the** viscosity of blood or paint. At what rate?
+W: "Quicksand sucks you down." You float at the waist. Moving slowly gets you out.
+N: [2] $K=2$, $n=0.5$, $\dot\gamma=100$. Stress in Pa? = 20 ~ 0.08
+N: [2] And the viscosity there, in Pa s? = 0.2 ~ 0.0008
+N: [2] $\tau_0=50$, $\eta=2$, $\dot\gamma=10$. Stress? = 70 ~ 0.28
+N: [2] $K=0.1$, $n=1.5$, $\dot\gamma=16$. Viscosity? = 0.4 ~ 0.0016
+N: [2] $\tau_0=30$ Pa, density 1000. Up to which radius in mm does it stay in an upright pipe? Give your answer to 3 significant figures. = 6.11621 ~ 0.006
+N: [2] $\tau_0=100$ Pa, 1500 kg/m³, slope 30°. Thickness that just stays, in cm? Give your answer to 3 significant figures. = 1.35916 ~ 0.006
+N: [2] $\lambda=2$ s, you pull for 0.5 s. Deborah number? = 4 ~ 0.016
+N: [2] Paint with $n=0.5$: shear 100 times quicker. By what factor is it thinner? = 10 ~ 0.04
+N: [2] Rock: $\eta=10^{21}$ Pa s, stiffness $10^{11}$ Pa. Memory $\frac\eta G$ in years? Give your answer to 3 significant figures. = 316.857 ~ 0.6
+C: [1] A fluid is Newtonian if its viscosity | is small | *does not depend on how fast one shears | is zero | grows | A straight line through zero.
+C: [2] Ketchup does not start by itself since it has | much weight | *a yield stress | no viscosity | air in it | It needs a minimum push.
+C: [2] Good paint is | thin always | *thin in the brush and thick on the wall | thick in the brush | equally thick | n below 1.
+C: [2] Cornflour in water becomes hard since the grains | swell | *jam and rub against each other when pressed quickly | melt | freeze | The water film goes.
+C: [2] Red cells in small vessels swim | at the wall | *in the middle | not at all | backwards | With a film of plasma at the wall.
+C: [2] A large Deborah number means the stuff behaves | like a liquid | *like a solid | like a gas | never the same | You are quicker than it can flow.
+C: [2] Dough climbs up the whisk because | it is light | *its stretched chains squeeze inwards | of the air | it sticks | Rubber bands around the rod.
+X: [2] Viscosity in the power law with $K=k$, rate $g$ and exponent $n$? (in g,k,n) = k*g^(n-1)
+X: [2] Greatest thickness on a slope with yield stress $t$, density $r$, $g$ and $s=\sin\theta$? (in g,r,s,t) = t/(r*g*s)
+Q: [4] Toothpaste: what does it have to be able to do, and what curve of stress against shear rate does it need for it?
++ stays on the brush: yield stress :: stays|yield|not flow|own weight
++ comes out with light press: yield small enough :: press|squeeze|out
++ flows easily once moving, shear thinning :: thin|easily|flows
++ stress curve starts above zero, then flat :: above zero|start|flat|intercept
+A: It must lie on the brush without running down: so it needs a yield stress larger than its own weight can bring about. It must come out with a light press: so the yield stress may not be too high. And once in motion it should flow easily. The curve starts above zero at $\tau_0$ and then rises only gently.
+Q: [3] Is the Earth's mantle solid or liquid? Answer with the Deborah number.
++ memory about 300 years (eta/G) :: 300|hundred|memory|relax
++ earthquake waves seconds: solid :: earthquake|second|solid
++ millions of years: liquid, convection :: million|liquid|flow|convection
+A: It depends on how long one looks. Its memory $\frac\eta G$ is some hundreds of years. For an earthquake wave, which lasts seconds, De is enormous: the mantle is solid, and even lets shear waves through. For the drift of the continents over millions of years De is tiny: it flows and turns over like soup.

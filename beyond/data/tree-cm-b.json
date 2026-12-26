@@ -1,0 +1,49 @@
+{
+ "course": "cm",
+ "part": "cm-b",
+ "files": [
+  "src/cm2.txt"
+ ],
+ "topics": [
+  {
+   "n": "3",
+   "title": "Swinging together, spinning alone",
+   "lectures": [
+    {
+     "id": "cm-3-1",
+     "code": "3.1",
+     "title": "Oscillators that talk to each other",
+     "blurb": "Damping, resonance and normal modes",
+     "mins": 55
+    },
+    {
+     "id": "cm-3-2",
+     "code": "3.2",
+     "title": "The world from a turning chair",
+     "blurb": "Coriolis, and why a tennis racket flips",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "4",
+   "title": "Many worlds and a new language",
+   "lectures": [
+    {
+     "id": "cm-4-1",
+     "code": "4.1",
+     "title": "Three bodies",
+     "blurb": "Tides, Lagrange points and slingshots",
+     "mins": 60
+    },
+    {
+     "id": "cm-4-2",
+     "code": "4.2",
+     "title": "The space of all motions",
+     "blurb": "Hamilton's mechanics and phase space",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

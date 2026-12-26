@@ -1,0 +1,49 @@
+{
+ "course": "ds",
+ "part": "ds-b",
+ "files": [
+  "src/ds2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Flows, chance and hard problems",
+   "lectures": [
+    {
+     "id": "ds-4-1",
+     "code": "4.1",
+     "title": "Pipes, pairs and narrow places",
+     "blurb": "The strongest tool for matching things up",
+     "mins": 50
+    },
+    {
+     "id": "ds-4-2",
+     "code": "4.2",
+     "title": "Coins, shortcuts and good enough",
+     "blurb": "Randomness and approximation",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Text, and structures that repair themselves",
+   "lectures": [
+    {
+     "id": "ds-5-1",
+     "code": "5.1",
+     "title": "Finding words in a sea of letters",
+     "blurb": "Tries, hashes, suffixes",
+     "mins": 60
+    },
+    {
+     "id": "ds-5-2",
+     "code": "5.2",
+     "title": "Paid in instalments",
+     "blurb": "Amortised cost and balance",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

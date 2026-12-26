@@ -748,6 +748,8 @@
     {
      "id": "Fig. 6.1",
      "kind": "art",
+     "keep": ["gut", "blood"],
+     "crop": [0, 0, 500, 330],
      "key": "t10-cholera",
      "letters": {
       "A": "cholera bacterium",

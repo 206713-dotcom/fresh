@@ -1,0 +1,396 @@
+{
+ "part": "calc3-c",
+ "films": [
+  {
+   "lecture": "c3-6-1",
+   "title": "How a surface bends",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "How a surface bends",
+     "sub": "Normal curvature, and the two numbers that matter",
+     "say": "Hold a slice of pizza out flat and the tip droops into the sauce. Now fold the crust gently upwards, and the same slice holds itself straight out. You added nothing. No extra dough, no stiffener. You used a theorem, and this lecture is about that theorem."
+    },
+    {
+     "kind": "surface",
+     "h": "Fold it one way",
+     "fn": "0.6*y^2",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      1
+     ],
+     "say": "Here's the fold. Across the slice the surface bends a great deal. Along the slice it is dead straight. So one surface can bend by quite different amounts depending on which way you walk. That is the first thing to get clear."
+    },
+    {
+     "kind": "surface",
+     "h": "Slice it, and look at the curve",
+     "fn": "x^2 - y^2",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "z": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "slice x=0",
+      "slice y=0"
+     ],
+     "say": "Stand at a point and choose a direction. Slice the surface with an upright plane through that direction. What you get is a curve, and a curve has just one curvature. That number is the normal curvature for your direction. Walk a different way and you get a different number."
+    },
+    {
+     "kind": "equation",
+     "h": "One number for each direction",
+     "lines": [
+      "\\kappa_n(\\mathbf u)=\\mathrm{II}(\\mathbf u,\\mathbf u)=-\\mathbf n'\\cdot\\mathbf u",
+      "\\mathbf n\\cdot\\boldsymbol\\gamma'=0\\ \\Rightarrow\\ \\mathbf n\\cdot\\boldsymbol\\gamma''=-\\mathbf n'\\cdot\\boldsymbol\\gamma'"
+     ],
+     "say": "Here's the surprise. It makes no difference which curve you draw, as long as it sets off the same way. Every one of them leaves the tangent plane at the same rate. So the number belongs to the direction, not to the curve. That is worth checking, and the second line checks it."
+    },
+    {
+     "kind": "graph",
+     "h": "Turn round on the spot",
+     "fn": "0.5*cos(x)^2 - 0.2*sin(x)^2",
+     "x": [
+      0,
+      3.15
+     ],
+     "y": [
+      -0.3,
+      0.6
+     ],
+     "label": "normal curvature against direction",
+     "say": "At a mountain pass, turn slowly on the spot and watch the bending change. One way it is biggest, and at a right angle to that it is most negative. Twice on the way round it passes through zero. Walk along one of those directions and, just for a moment, you are not bending at all."
+    },
+    {
+     "kind": "equation",
+     "h": "Euler's formula",
+     "lines": [
+      "\\kappa_n(\\theta)=\\kappa_1\\cos^2\\theta+\\kappa_2\\sin^2\\theta",
+      "\\kappa_1=0.5,\\ \\kappa_2=-0.2:\\quad\\kappa_n(30^\\circ)=0.325",
+      "\\kappa_n=0\\iff\\tan^2\\theta=2.5,\\quad\\theta=\\pm57.7^\\circ"
+     ],
+     "say": "Euler found that the biggest and the smallest always sit at right angles to each other, and that those two fix every other direction. Take them as a half, and minus a fifth. At thirty degrees from the first you get nought point three two five. And the flat directions are at about fifty-eight degrees."
+    },
+    {
+     "kind": "equation",
+     "h": "Multiply them, and average them",
+     "lines": [
+      "K=\\kappa_1\\kappa_2,\\qquad H=\\tfrac12(\\kappa_1+\\kappa_2)",
+      "\\text{can: }25\\times0=0,\\qquad\\text{ball: }25\\times25=625"
+     ],
+     "say": "Two combinations are worth naming. Multiply the two and you get the Gaussian curvature. Average them and you get the mean curvature. A drinks can bends round one way and not at all along its length, so its product is nothing. A ball of the same size gives six hundred and twenty-five."
+    },
+    {
+     "kind": "contour",
+     "h": "A saddle from above",
+     "fn": "x*y",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "levels": 11,
+     "show": [
+      "point 0 0"
+     ],
+     "say": "This is a saddle, seen from above. Along one diagonal the ground rises, along the other it falls. So the two principal curvatures have opposite signs, and their product is negative. Negative Gaussian curvature always means a saddle, or a mountain pass."
+    },
+    {
+     "kind": "equation",
+     "h": "Straight from the derivatives",
+     "lines": [
+      "K=\\frac{f_{xx}f_{yy}-f_{xy}^2}{(1+f_x^2+f_y^2)^2}",
+      "z=xy:\\quad K(0,0)=-1,\\qquad K(1,1)=-\\tfrac19"
+     ],
+     "say": "If the surface is a graph, the curvature comes straight from the second derivatives. And look at the top of that fraction. It is the discriminant from the second derivative test. So the test you already use for maxima and minima is a curvature test in disguise."
+    },
+    {
+     "k": "q",
+     "q": "Find $K$ at the origin for $z=x^2+2y^2$.",
+     "qn": "Find the Gaussian curvature at the origin for z equals x squared plus two y squared.",
+     "a": "$4$",
+     "m": 1,
+     "w": [
+      "$f_{xx}=2,\\ f_{yy}=4,\\ f_{xy}=0$",
+      "at a critical point $K=f_{xx}f_{yy}-f_{xy}^2$"
+     ],
+     "an": "It's four. The second derivatives are two and four, the mixed one is nothing, and at a critical point you simply multiply them together."
+    },
+    {
+     "kind": "surface",
+     "h": "Room for a tail",
+     "fn": "x^3 - 3*x*y^2",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "z": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "Here's a saddle with room for a tail. Three valleys and three ridges. Out at the side the curvature is clearly negative. But right in the middle every second derivative vanishes, so the Gaussian curvature there is exactly zero. A surface can be genuinely curved and still have flat points."
+    },
+    {
+     "kind": "equation",
+     "h": "A doughnut has all three kinds",
+     "lines": [
+      "K=\\frac{\\cos u}{r(R+r\\cos u)}",
+      "u=0:\\ \\tfrac14,\\qquad u=\\pi:\\ -\\tfrac12,\\qquad u=\\tfrac\\pi2:\\ 0"
+     ],
+     "say": "Now a doughnut, with the small radius one and the big radius three. Outside it is dome shaped, so the curvature is positive. Inside it is a saddle, and twice as strong. On the top and bottom circles it is nothing at all. Add it up over the whole surface and you get zero. Next time we'll see why."
+    },
+    {
+     "kind": "surface",
+     "h": "A soap film pulls itself tight",
+     "fn": "ln(cos(y)/cos(x))",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "z": [
+      -2.5,
+      2.5
+     ],
+     "say": "Dip a wire frame in soapy water and the film shrinks until it can shrink no further. That makes the mean curvature nothing everywhere, so the two principal curvatures are equal and opposite at every single point. Here is one. It bends up one way exactly as much as it bends down the other."
+    },
+    {
+     "kind": "compare",
+     "h": "Two numbers, two different jobs",
+     "left": {
+      "title": "Gaussian $K$",
+      "items": [
+       "$K=\\kappa_1\\kappa_2$",
+       "survives bending",
+       "cylinder: $K=0$"
+      ]
+     },
+     "right": {
+      "title": "Mean $H$",
+      "items": [
+       "$H=\\tfrac12(\\kappa_1+\\kappa_2)$",
+       "changes when you bend",
+       "soap film: $H=0$"
+      ]
+     },
+     "say": "So don't mix them up. A cylinder has Gaussian curvature zero but its mean curvature is not zero. A soap film is the other way round. And here is the thing to take with you. Only the Gaussian one survives bending, which is why the pizza trick works."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-6-2",
+   "title": "The theorem Gauss called remarkable",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The theorem Gauss called remarkable",
+     "sub": "Curvature from the inside, and Gauss-Bonnet",
+     "say": "Gauss spent years on hillsides with a theodolite, measuring triangles between mountain tops. One of his triangles had corners about seventy, eighty-five and a hundred kilometres apart. While he was out there he saw something strange. An ant living inside a surface, which had never heard of a third dimension, could work out the curvature for itself."
+    },
+    {
+     "kind": "list",
+     "h": "What bending leaves alone",
+     "items": [
+      "Lengths of curves drawn on the surface",
+      "Angles where two of them cross",
+      "Areas of patches",
+      "And so anything built from those three"
+     ],
+     "say": "Bend a sheet of paper. Don't stretch it, and don't tear it. Lengths along the paper do not change. Neither do angles, and neither do areas. So anything you can build out of those three is the same before and after. We call such a thing intrinsic."
+    },
+    {
+     "kind": "surface",
+     "h": "An ant on a cylinder",
+     "fn": "sqrt(4.5 - x^2)",
+     "x": [
+      -1.8,
+      1.8
+     ],
+     "y": [
+      -1.4,
+      1.4
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "Here's a half pipe, rolled from a flat sheet. To us it is obviously curved. To an ant crawling about on it, nothing has changed. Its triangles still have angles adding to a hundred and eighty degrees. In Gauss's sense the cylinder is flat, and it stays flat however you roll it."
+    },
+    {
+     "kind": "equation",
+     "h": "The remarkable theorem",
+     "lines": [
+      "K\\ \\text{needs only lengths measured inside the surface}",
+      "\\text{sheet: }K=0,\\qquad\\text{sphere: }K=\\tfrac{1}{R^2}"
+     ],
+     "say": "And that is the theorem. The Gaussian curvature can be worked out without ever leaving the surface. Which settles an old question. A flat sheet has curvature nothing, a sphere has one over the radius squared, and bending cannot change either. So no paper will wrap a football smoothly, and no orange peel will lie flat."
+    },
+    {
+     "kind": "graph",
+     "h": "Every flat map tells a lie",
+     "fn": "1/cos(x)^2",
+     "x": [
+      0,
+      1.3
+     ],
+     "y": [
+      0,
+      16
+     ],
+     "label": "how much area is stretched, by latitude",
+     "say": "So a mapmaker has to spoil something. Mercator chose to keep angles right, and paid for it in area. At sixty degrees of latitude his map blows things up four times over, and the further towards the pole you go the worse it gets."
+    },
+    {
+     "kind": "equation",
+     "h": "Greenland against Africa",
+     "lines": [
+      "\\frac{\\text{Africa}}{\\text{Greenland}}=\\frac{30.4}{2.17}=14.0",
+      "\\sec^2 72^\\circ=10.5"
+     ],
+     "say": "Here is the famous one. On the map, Greenland looks about the size of Africa. In truth Africa is fourteen times bigger. Greenland sits at about seventy-two degrees, where the map multiplies areas by ten and a half. Those two numbers are close, which is exactly why the illusion is so convincing."
+    },
+    {
+     "kind": "steps",
+     "h": "Why the angles add to more",
+     "steps": [
+      "Extend the three sides to full great circles",
+      "A wedge of angle $\\alpha$ has area $2\\alpha R^2$",
+      "Three wedges and their opposites cover the sphere",
+      "The triangle and its twin get covered three times",
+      "So area $=R^2(\\alpha+\\beta+\\gamma-\\pi)$"
+     ],
+     "say": "Why should the angles of a triangle on a ball add to more than usual? Extend its three sides into complete great circles. They cut the sphere into wedges, and those wedges cover the whole ball, with the triangle and its opposite counted three times over instead of once. Tidy that up and the area falls out."
+    },
+    {
+     "kind": "equation",
+     "h": "Girard's theorem",
+     "lines": [
+      "\\text{area}=R^2(\\alpha+\\beta+\\gamma-\\pi)",
+      "\\text{three right angles: }\\tfrac{3\\pi}2-\\pi=\\tfrac\\pi2"
+     ],
+     "say": "So the extra angle is the area, divided by the radius squared. Walk from the north pole down to the equator, a quarter of the way round, and back up again. Every corner is a right angle, so the angles add to two hundred and seventy degrees, and you have walked round an eighth of the sphere."
+    },
+    {
+     "k": "q",
+     "q": "A triangle on the unit sphere has angles $\\tfrac\\pi2,\\tfrac\\pi2,\\tfrac\\pi3$. Find its area.",
+     "qn": "A triangle on the unit sphere has two right angles and one angle of sixty degrees. Find its area.",
+     "a": "$\\tfrac\\pi3$",
+     "m": 1,
+     "w": [
+      "$\\alpha+\\beta+\\gamma=\\tfrac{4\\pi}{3}$",
+      "area $=1^2\\left(\\tfrac{4\\pi}3-\\pi\\right)$"
+     ],
+     "an": "Pi over three. The angles add to four pi over three, and taking away pi leaves pi over three. The radius is one, so that is the area."
+    },
+    {
+     "kind": "surface",
+     "h": "A cap, and its leaning rim",
+     "fn": "sqrt(1.1 - x^2 - y^2)",
+     "x": [
+      -0.7,
+      0.7
+     ],
+     "y": [
+      -0.7,
+      0.7
+     ],
+     "z": [
+      0,
+      1.1
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "Now take a cap off the top of a ball. Its rim is a circle of latitude, and a circle of latitude is not a straightest path. It has to lean, and that leaning counts too. Push the rim down towards the equator and the curvature inside grows while the leaning shrinks. The two always add to the same thing."
+    },
+    {
+     "kind": "equation",
+     "h": "Gauss-Bonnet",
+     "lines": [
+      "\\iint_S K\\,dA+\\oint_{\\partial S}\\kappa_g\\,ds+\\sum\\text{(corners)}=2\\pi\\chi(S)",
+      "\\chi=1\\ \\text{for a disc},\\quad2\\ \\text{for a sphere},\\quad2-2g"
+     ],
+     "say": "Here it is in one line. The curvature inside, plus the leaning of the edge, plus the corners, always comes to two pi times a whole number. And that whole number only counts holes. The shape does not come into it anywhere."
+    },
+    {
+     "kind": "equation",
+     "h": "Three numbers to check against",
+     "lines": [
+      "\\text{sphere: }\\iint_S K\\,dA=4\\pi",
+      "\\text{torus: }0,\\qquad\\text{two holes: }-4\\pi"
+     ],
+     "say": "So the total curvature of a closed surface is fixed before you begin. A sphere gives four pi, however you dent it. A doughnut gives nothing. A pretzel with two holes gives minus four pi, whatever shape it was baked in. Push the curvature about all you like: a dent grows a ring of the opposite kind around it."
+    },
+    {
+     "kind": "surface",
+     "h": "All of it hidden in one point",
+     "fn": "3 - 2*sqrt(x^2 + y^2)",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "z": [
+      0,
+      3
+     ],
+     "say": "A cone is the cleanest case of all. Everywhere except the tip it is flat, because you made it from a flat sheet. Cut it open and lay it down, and a slice of the angle is missing. Carry an arrow once round the tip, as parallel as the surface allows, and it comes back turned by exactly that missing angle."
+    },
+    {
+     "kind": "compare",
+     "h": "What to remember",
+     "left": {
+      "title": "Bending changes",
+      "items": [
+       "how the surface sits in space",
+       "which way the normal points",
+       "each principal curvature"
+      ]
+     },
+     "right": {
+      "title": "Bending cannot change",
+      "items": [
+       "lengths, angles and areas",
+       "the Gaussian curvature $K$",
+       "$\\iint_S K\\,dA=2\\pi\\chi$"
+      ]
+     },
+     "say": "So here is the whole lecture. Bending moves a surface about in space and changes nearly everything you can see. It cannot change lengths inside the surface, and so it cannot change the Gaussian curvature. Add that curvature up over a closed surface and you are counting holes. A very strange bridge between calculus and shape."
+    }
+   ]
+  }
+ ]
+}

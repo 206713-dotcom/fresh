@@ -1,0 +1,495 @@
+# Fresh Beyond, Organic Chemistry.
+
+== oc-1-1
+S: Millions of molecules are built from a handful of atoms, and chemists draw them as simple zigzags. Once you can read the drawing you can see three things in it at once: the shape, the weak spots, and where the electrons would like to go. Everything later in this course is done with those three.
+<<<
+## Reading a skeletal formula
+Every corner and every end of a line is a carbon. Hydrogens on carbon are not drawn. You add them in your head until each carbon has four bonds. Every other atom is written, with its hydrogens.
+!fig {"t":"mol","h":150,"a":[[60,95],[105,65],[150,95],[195,65,"OH"],[290,95],[335,65],[380,95],[425,65,"NH_2"],[335,22,"O"]],"b":[[0,1],[1,2],[2,3],[4,5],[5,6],[6,7],[5,8,2]],"e":["text 125 130 dim |propan-1-ol, CH_3CH_2CH_2OH","text 365 130 dim |CH_3COCH_2NH_2"]} | Two molecules in the shorthand. The left one has three carbons and seven hydrogens on them.
+!def Functional group | The small part of a molecule where the reactions happen, such as $\mathrm{{-}OH}$, $\mathrm{C{=}O}$ or $\mathrm{{-}NH_{2}}$. The rest is mostly a frame that holds it.
+### Worked example 1: count the hydrogens
+A ring of six carbons has one double bond in it and one $\mathrm{{-}OH}$ on a carbon next to the double bond. Give the molecular formula.
+Step 1. Two carbons are in the double bond: each has two ring neighbours and one extra bond, so 1 H each.
+Step 2. The carbon with OH has two ring bonds and one to O: 1 H.
+Step 3. The other three carbons have 2 H each: 6 H.
+Step 4. Total: $2+1+6=9$ on carbon and 1 on O. $\mathrm{C_{6}H_{10}O}$.
+### Worked example 2: degrees of unsaturation
+A liquid has the formula $\mathrm{C_{8}H_{8}O}$. How many rings and double bonds does it have?
+Step 1. A chain with no rings and no double bonds has $2C+2$ hydrogens: 18 here. Oxygen changes nothing.
+Step 2. Each ring or double bond costs two H: $\frac{18-8}2=5$.
+Step 3. Five for only eight carbons nearly always means a benzene ring (it counts as four) and one more, such as $\mathrm{C{=}O}$.
+!key Degrees of unsaturation $=\dfrac{2C+2+N-H-X}2$. X is any halogen. Work it out before anything else.
+## Shapes from hybrid orbitals
+!def Hybridisation | Mix the 2s orbital of carbon with some of its three 2p orbitals to make equal orbitals that point as far apart as they can.
+| Neighbours (atoms + lone pairs) | Mix | Shape | Angle | Left over |
+| 4 | $sp^3$ | tetrahedral | 109.5° | none |
+| 3 | $sp^2$ | flat, triangular | 120° | one p |
+| 2 | $sp$ | straight | 180° | two p |
+A single bond is a **σ bond**: head-on overlap, and the ends can turn. A double bond is one σ and one **π bond**. The π bond is the sideways overlap of the leftover p orbitals, above and below the plane. To turn it you would have to break the π bond, which costs about 270 kJ mol⁻¹. So double bonds do not turn at room temperature.
+### Worked example 3: read the shape
+Give the hybridisation of each carbon in $\mathrm{CH_{3}{-}CH{=}C{=}O}$ (methylketene), and say which bond angles you expect.
+Step 1. $\mathrm{CH_{3}}$: four neighbours, $sp^3$, about 109.5°.
+Step 2. $\mathrm{CH}$: three neighbours, $sp^2$, about 120°.
+Step 3. $\mathrm{C}$ in the middle of $\mathrm{C{=}C{=}O}$: two neighbours, $sp$, 180°.
+## Where the electrons are
+Oxygen, nitrogen and the halogens pull electrons harder than carbon does (they are more **electronegative**). So in $\mathrm{C{-}Cl}$ and $\mathrm{C{=}O}$ the carbon is a little positive, $\delta^+$. Electron-rich atoms will attack there.
+!def Resonance | Some molecules cannot be drawn with one formula. The true molecule is a single blend of several drawings that differ only in where π electrons and lone pairs sit. It is more stable than any one of them.
+!fig {"t":"mol","h":170,"a":[[70,80],[120,80],[155,35,"O"],[155,125,"O^−"],[300,80],[350,80],[385,35,"O^−"],[385,125,"O"]],"b":[[0,1],[1,2,2],[1,3],[4,5],[5,6],[5,7,2]],"e":["both 205 80 262 80 dim","text 52 80 ink |H_3C","text 282 80 ink |H_3C"]} | The ethanoate ion. Neither drawing is right. Both $\mathrm{C{-}O}$ bonds are the same length, and each oxygen carries half of the charge.
+### Worked example 4: who is the stronger acid?
+Ethanoic acid has $pK_a=4.8$ and ethanol $16$. By what factor do their $K_a$ differ, and why?
+Step 1. The factor is $10^{16-4.8}=10^{11.2}$, more than a hundred billion.
+Step 2. Ask how happy the ion is **after** the proton has left. In ethoxide the charge is stuck on one oxygen.
+Step 3. In ethanoate it is spread over two by resonance. A more stable ion means a stronger acid.
+!key To compare acids, compare the ions that are left. Spread-out charge is stable charge.
+### Going deeper: orbitals are waves that add
+Two p orbitals side by side combine in two ways. In step they give the bonding orbital π, which is lower in energy. Out of step they give π*, higher, with a node between the atoms. The two electrons sit in π. Light of the right energy lifts one into π*, and for that moment the bond can turn. That is how you see: in your eye a photon turns one double bond in the molecule retinal, and its new shape sets off a nerve.
+!exam In a resonance drawing only electrons move. If you moved an atom, you drew another molecule.
+>>>
+F: \text{DoU}=\frac{2C+2+N-H-X}2 :: rings plus π bonds
+F: pK_a=-\log_{10}K_a :: lower means a stronger acid
+F: sp^3:109.5^\circ,\quad sp^2:120^\circ,\quad sp:180^\circ :: angles
+W: Forgetting that a line's end is a $\mathrm{CH_{3}}$, not a loose bond.
+W: Giving a carbon five bonds. Count every time.
+W: Saying a molecule flips between its resonance forms. It is one thing all the time.
+N: [1] How many hydrogens does a chain alkane with 12 carbons have? = 26 ~ 0.1
+N: [1] Find the degrees of unsaturation of $\mathrm{C_{6}H_{6}}$. = 4 ~ 0.016
+N: [2] Find the degrees of unsaturation of caffeine, $\mathrm{C_{8}H_{10}N_{4}O_{2}}$. = 6 ~ 0.024
+N: [2] Find the degrees of unsaturation of $\mathrm{C_{5}H_{8}Cl_{2}}$. = 1 ~ 0.004
+N: [2] How many σ bonds are there in propene, $\mathrm{CH_{3}CH{=}CH_{2}}$? = 8 ~ 0.032
+N: [1] How many π bonds are there in $\mathrm{HC{\equiv}C{-}CH{=}CH_{2}}$? = 3 ~ 0.012
+N: [2] Two acids have $pK_a$ 3.2 and 5.2. How many times larger is the $K_a$ of the stronger one? = 100 ~ 0.4
+N: [2] A weak acid has $pK_a=4.76$. Find the pH of a 0.10 mol dm⁻³ solution. = 2.88 ~ 0.02
+N: [2] How many carbon atoms in $\mathrm{CH_{3}{-}C{\equiv}C{-}CH{=}CH_{2}}$ are $sp$? = 2 ~ 0.008
+N: [2] An organic liquid is 40.0% C, 6.7% H and 53.3% O by mass, and $M=60$ g mol⁻¹. How many carbon atoms are in one molecule? = 2 ~ 0.008
+C: [1] The carbon in $\mathrm{C{=}O}$ of a ketone is | $sp^3$ | *$sp^2$ | $sp$ | not hybridised | Three neighbours.
+C: [1] Which carbon will an electron-rich atom attack? | *the C in $\mathrm{C{-}Br}$ | the C in $\mathrm{CH_{4}}$ | the end C of a long alkane | any of them equally | Bromine makes it $\delta^+$.
+C: [2] Why does ethene not turn about its double bond? | The σ bond is too short | *Turning breaks the π overlap | The hydrogens are in the way | It does turn freely | It costs about 270 kJ mol⁻¹.
+C: [2] The two $\mathrm{C{-}O}$ bonds in an ethanoate ion are | one short and one long | swapping quickly | *equal, between single and double | both double | One real structure, a blend.
+C: [2] Phenol is a stronger acid than ethanol because | it is heavier | *the ion's charge spreads into the ring | the ring gives electrons | oxygen is $sp$ there | Resonance makes phenoxide more stable.
+C: [2] The nitrogen of an amide, $\mathrm{R{-}CO{-}NH_{2}}$, is flat. The reason is | nitrogen is always flat | *its lone pair is shared with $\mathrm{C{=}O}$ | it has no lone pair | hydrogen bonds | For that overlap it must be $sp^2$. All proteins depend on it.
+C: [2] Which acid is the strongest? | $\mathrm{CH_{3}COOH}$ | $\mathrm{ClCH_{2}COOH}$ | *$\mathrm{Cl_{3}CCOOH}$ | $\mathrm{CH_{3}CH_{2}OH}$ | Each chlorine pulls electrons away and steadies the ion.
+C: [1] A π bond lies | along the line of the atoms | *above and below the plane of the atoms | only on one atom | in the nucleus | It is a sideways overlap of p orbitals.
+Q: [3] Explain why ethanoic acid is a much stronger acid than ethanol.
++ compares the ions after losing $\mathrm{H^{+}}$ :: ion|ethanoate|conjugate|carboxylate
++ the charge is shared over two oxygens by resonance :: resonance|delocal|shared|spread|two oxygen
++ in ethoxide it sits on one oxygen; more stable ion, stronger acid :: one oxygen|stable|stabil
+A: Compare the ions that are left. In ethanoate the negative charge is shared over two oxygens by resonance, so the ion is stable. In ethoxide the charge sits on one oxygen. The more stable the ion, the more easily the acid gives up its proton, so ethanoic acid is far stronger.
+Q: [3] A substance has the formula $\mathrm{C_{3}H_{6}O}$. Say what its degree of unsaturation tells you and name two different possible kinds of molecule.
++ one ring or one double bond :: one ring|one double|1|ring or
++ a carbonyl such as propanone or propanal :: propan|ketone|aldehyde|C=O|carbonyl
++ another kind: an unsaturated alcohol, a ring with O or OH :: alcohol|ring|epox|ether|enol|cyclo|allyl|oxetane
+A: DoU $=\frac{2\cdot3+2-6}2=1$, so there is one ring or one double bond. It can be a carbonyl compound such as propanone or propanal, or an alcohol with a $\mathrm{C{=}C}$ such as prop-2-en-1-ol, or a ring such as cyclopropanol or oxetane.
+
+
+== oc-1-2
+S: Your hands have the same parts in the same order, and yet a left glove does not fit your right hand. Many molecules come in two such forms. Your body is made of only one of them, so it can tell them apart: one smells of oranges and its mirror image smells of pine.
+<<<
+## Chiral centres
+!def Chiral | A molecule that cannot be laid on top of its mirror image. The two forms are called **enantiomers**.
+The usual cause is a **stereocentre**: a carbon with four **different** groups on it.
+!fig {"t":"mol","h":190,"a":[[130,95],[130,35,"COOH"],[72,125,"H_3C"],[150,150,"H"],[190,118,"OH"],[350,95],[350,35,"COOH"],[408,125,"CH_3"],[330,150,"H"],[290,118,"HO"]],"b":[[0,1],[0,2],[0,3,1,"dash"],[0,4,1,"wedge"],[5,6],[5,7],[5,8,1,"dash"],[5,9,1,"wedge"]],"e":["dash 240 14 240 180 dim","text 240 188 dim |"]} | Lactic acid and its mirror image. A solid wedge comes towards you, and a dashed one goes back. One form is made in tired muscles. Some bacteria make the other.
+### Worked example 1: find the stereocentres
+How many stereocentres are there in 2,3-dibromobutane, $\mathrm{CH_{3}{-}CHBr{-}CHBr{-}CH_{3}}$?
+Step 1. C1 and C4 have three equal H: no.
+Step 2. C2 has $\mathrm{H}$, $\mathrm{Br}$, $\mathrm{CH_{3}}$ and $\mathrm{CHBrCH_{3}}$: four different groups. Yes. C3 too.
+Step 3. Two stereocentres.
+## Naming them: R and S
+!def The CIP rules | (1) Rank the four groups by the atomic number of the first atom. (2) If two are equal, go outwards to the first difference. A double bond counts as two single bonds. (3) Look with the lowest rank pointing away from you. If $1\to2\to3$ turns clockwise it is **R**, anticlockwise **S**.
+### Worked example 2: name lactic acid
+Name the left-hand molecule in the picture above.
+Step 1. Ranks: $\mathrm{OH}$ (O) is 1. $\mathrm{COOH}$, a carbon with (O,O,O), is 2. $\mathrm{CH_{3}}$, with (H,H,H), is 3. $\mathrm{H}$ is 4.
+Step 2. H is on the dashed bond, away from us. Good: we can look straight at the page.
+Step 3. $\mathrm{OH}$ (lower right) → $\mathrm{COOH}$ (top) → $\mathrm{CH_{3}}$ (lower left). That goes anticlockwise.
+Step 4. So it is S: (S)-lactic acid.
+!warn If H points **towards** you, read off the turn and then swap the answer.
+## How enantiomers differ
+Enantiomers have the same melting point, boiling point, density and energy. They differ in two ways only:
+- They turn the plane of polarised light by equal angles in opposite directions.
+- They behave differently with other **chiral** things: enzymes, the receptors in your nose, chiral drugs.
+!def Specific rotation | $[\alpha]=\dfrac{\alpha}{\ell c}$, with the measured angle $\alpha$ in degrees, the tube length $\ell$ in **decimetres** and $c$ in g cm⁻³. An equal mixture (a **racemate**) has $\alpha=0$.
+### Worked example 3: how pure is it?
+Pure (S)-ibuprofen has $[\alpha]=+54.5$. A sample has $+38.2$. What does it contain?
+Step 1. Enantiomeric excess $ee=\frac{38.2}{54.5}=70.1\%$.
+Step 2. So $70.1\%$ is S beyond the balance, and the other $29.9\%$ is half and half.
+Step 3. S: $70.1+14.95=85.0\%$. R: the rest.
+## More than one centre
+With $n$ stereocentres there are at most $2^n$ forms. Those that are not mirror images of each other are **diastereomers**. They differ in ordinary ways, such as in melting point, and can be separated.
+### Worked example 4: the one that cancels
+How many forms of tartaric acid, $\mathrm{HOOC{-}CH(OH){-}CH(OH){-}COOH}$, are there?
+Step 1. Two centres, so at most four: RR, SS, RS and SR.
+Step 2. RR and SS are mirror images of each other.
+Step 3. RS has a mirror plane through its middle. Its mirror image, SR, is the same molecule turned round. It is called a **meso** form, and it does not turn light.
+Step 4. So three forms. Pasteur sorted crystals of a salt of the first two by hand, with a lens and tweezers, in 1848.
+!key Stereocentres do not make a molecule chiral if there is a mirror plane.
+## Double bonds: E and Z
+A double bond cannot turn, so it freezes a shape too. Rank the two groups at each end. If the higher ones are on the same side it is **Z**, on opposite sides **E**.
+### Going deeper: why is life one-handed?
+All your proteins are made of L amino acids, and all your sugars are D. Mirror life would work just as well on its own, but it could not eat our food. A mix does not work, because a protein with some of each cannot fold neatly. So once one hand was slightly ahead, it won. What gave the first push is not known. There are ideas: polarised starlight, crystals, or plain luck. Drug makers have learned to respect it. Thalidomide was sold as a racemate in the 1950s and harmed thousands of unborn children, and even a pure form turns into the mixture inside the body.
+!exam To show that a molecule is chiral, point to a stereocentre **and** check that there is no mirror plane.
+>>>
+F: [\alpha]=\frac{\alpha}{\ell c} :: $\ell$ in dm, $c$ in g cm⁻³
+F: ee=\frac{[\alpha]_{\text{sample}}}{[\alpha]_{\text{pure}}}\times100\% :: enantiomeric excess
+F: 2^n :: the most stereoisomers for $n$ stereocentres
+W: Calling a carbon with two equal groups a stereocentre.
+W: Thinking that R means "turns light to the right". The two have nothing to do with each other.
+W: Forgetting to swap when the lowest rank points towards you.
+N: [1] What is the largest possible number of stereoisomers with 4 stereocentres? = 16 ~ 0.064
+N: [2] How many stereocentres does glucose have in its open form, $\mathrm{HOCH_{2}{-}(CHOH)_{4}{-}CHO}$? = 4 ~ 0.016
+N: [2] How many stereoisomers does $\mathrm{CH_{3}{-}CHBr{-}CHBr{-}CH_{3}}$ have? = 3 ~ 0.012
+N: [2] How many stereoisomers does $\mathrm{CH_{3}{-}CHBr{-}CHCl{-}CH_{3}}$ have? = 4 ~ 0.016
+N: [2] A solution of 0.050 g cm⁻³ in a 20 cm tube turns light by +5.2°. Find $[\alpha]$. = 52 ~ 0.21
+N: [2] A sample is 80% R and 20% S. Find its enantiomeric excess in %. = 60 ~ 0.24
+N: [2] A sample has $ee=90\%$. What percentage is the main form? = 95 ~ 0.38
+N: [2] The pure R form has $[\alpha]=-24$. Find $[\alpha]$ for a mix of 75% S and 25% R. = 12 ~ 0.048
+N: [2] How many stereoisomers does hexa-2,4-diene, $\mathrm{CH_{3}CH{=}CH{-}CH{=}CHCH_{3}}$, have? = 3 ~ 0.012
+N: [1] How many of the alkanes with formula $\mathrm{C_{7}H_{16}}$ are chiral, counting each mirror pair once? The nine are heptane, 2- and 3-methylhexane, 2,2-, 2,3-, 2,4- and 3,3-dimethylpentane, 3-ethylpentane and 2,2,3-trimethylbutane. = 2 ~ 0.008
+C: [1] Which molecule is chiral? | propan-2-ol | *butan-2-ol | butan-1-ol | 2-methylpropan-2-ol | C2 has H, OH, methyl and ethyl.
+C: [1] Two enantiomers have different | boiling points | densities | *effects on polarised light | bond lengths | Everything not chiral treats them alike.
+C: [2] In the CIP rules, which group ranks highest? | $\mathrm{{-}CH_{2}OH}$ | *$\mathrm{{-}COOH}$ | $\mathrm{{-}CH_{3}}$ | $\mathrm{{-}CHO}$ | (O,O,O) beats (O,O,H) and (O,H,H).
+C: [2] A meso form | is one of two enantiomers | has no stereocentres | *has stereocentres but a mirror plane | turns light to the left | Its two halves cancel.
+C: [2] A reaction in a flask with nothing chiral in it makes a new stereocentre. The product is | all R | all S | *a racemate | meso | Both faces of the molecule are equally easy to attack.
+C: [2] A racemate can be separated by | boiling it | *joining it to one pure chiral acid or base first | filtering it | shining light on it | That makes diastereomers, which differ in ordinary ways.
+C: [2] In (Z)-but-2-ene the two methyl groups are | *on the same side | on opposite sides | on the same carbon | free to turn | Z is from German *zusammen*, together.
+C: [1] A compound is (R) and turns light by +12°. Its enantiomer is | (R), −12° | (S), +12° | *(S), −12° | (R), +12° | Both change.
+Q: [3] Explain why a drug's two mirror-image forms can act differently in the body although they have the same melting point.
++ the body's enzymes and receptors are chiral, one-handed :: chiral|enzyme|receptor|one-handed|protein
++ only one form fits, like a glove :: fit|glove|shape|bind
++ melting point depends only on forces that are the same for both :: same forces|same|equal|identical
+A: Enzymes and receptors are proteins made of one-handed amino acids, so they are chiral themselves. One form of the drug fits, like a hand in the right glove, and the other fits badly or somewhere else. Melting depends on the forces between equal molecules, and these are the same in both forms.
+Q: [3] Show that 2,3-dihydroxybutane has exactly three stereoisomers.
++ two stereocentres, at most four :: two|four|2^2
++ RR and SS are enantiomers :: RR|enantiomer|mirror image
++ RS = SR, meso, because of a mirror plane :: meso|mirror plane|same molecule|RS
+A: C2 and C3 are stereocentres with the same four kinds of groups. RR, SS, RS and SR are possible. RR and SS are a pair of enantiomers. In RS there is a mirror plane between C2 and C3, so RS and SR are the same molecule, a meso form. In all three.
+
+
+== oc-2-1
+S: A reaction is not magic. A pair of electrons moves from a place that has too many to a place that has too few. Chemists draw that with a curved arrow. With two kinds of arrow stories, SN2 and SN1, you can predict what happens to thousands of molecules.
+<<<
+## The curly arrow
+!def Curly arrow | It shows a **pair of electrons** moving: the tail starts at a lone pair or a bond, and the head points to where the pair goes.
+!def Nucleophile and electrophile | A nucleophile gives a pair of electrons ($\mathrm{OH^{-}}$, $\mathrm{CN^{-}}$, $\mathrm{NH_{3}}$). An electrophile takes it: often a $\delta^+$ carbon. The group that leaves with its pair is the **leaving group**.
+Good leaving groups are weak bases, happy on their own: $\mathrm{I^{-}}>\mathrm{Br^{-}}>\mathrm{Cl^{-}}\gg\mathrm{F^{-}}$, and $\mathrm{OH^{-}}$ is very bad.
+## SN2: in one push
+!fig {"t":"mol","h":180,"a":[[40,85,"HO^−"],[150,85],[205,85,"Br"],[128,40,"H"],[128,130,"H"],[172,140,"CH_3"],[320,85,"HO"],[375,85],[400,40,"H"],[400,130,"H"],[350,140,"CH_3"],[450,85,"Br^−"]],"b":[[1,2],[1,3,1,"dash"],[1,4,1,"wedge"],[1,5],[6,7],[7,8,1,"dash"],[7,9,1,"wedge"],[7,10]],"e":["curl 56 72 98 30 142 76 red","curl 176 78 190 44 208 68 red","arrow 245 85 290 85 dim"]} | The nucleophile comes from behind, and bromide leaves at the front, at the same time. The other three groups flip like an umbrella in the wind.
+One step with two molecules in it, so the rate is $k[\text{RX}][\text{Nu}]$. The attack is from the back, so the centre is turned inside out (**inversion**). Bulky groups block the way: methyl > primary > secondary, and tertiary does not react like this at all.
+## SN1: first one, then the other
+If the carbon has three carbon groups, the leaving group can go first. That leaves a **carbocation**, $\mathrm{R_{3}C^{+}}$. Then any nucleophile adds quickly.
+- The slow step has only one molecule in it: rate $=k[\text{RX}]$.
+- The cation is flat, so attack comes from both sides. A pure R form gives (nearly) a racemate.
+- The more carbon groups on the cation, the more stable it is: tertiary > secondary > primary. They lend it electrons.
+- Water and alcohols help, since they hold on to ions.
+!key SN2: strong nucleophile, open carbon, inversion. SN1: stable cation, polar solvent, a mix of both hands.
+### Worked example 1: which way?
+Say which mechanism each takes: (a) $\mathrm{CH_{3}CH_{2}Br}$ with $\mathrm{NaCN}$ in propanone, (b) $\mathrm{(CH_{3})_{3}CBr}$ in warm water.
+Step 1. (a) Primary carbon, strong nucleophile: SN2. Product $\mathrm{CH_{3}CH_{2}CN}$.
+Step 2. (b) Tertiary carbon, weak nucleophile, water: SN1. Product $\mathrm{(CH_{3})_{3}COH}$.
+### Worked example 2: read the rate table
+| [RX] | [Nu] | rate |
+| 0.10 | 0.10 | 2.0 |
+| 0.20 | 0.10 | 4.0 |
+| 0.20 | 0.30 | 4.0 |
+(in mol dm⁻³ and $10^{-5}$ mol dm⁻³ s⁻¹.) Which mechanism is it, and what is $k$?
+Step 1. Doubling [RX] doubles the rate: first order in RX.
+Step 2. Tripling [Nu] changes nothing: order zero. So SN1.
+Step 3. $k=\frac{2.0\times10^{-5}}{0.10}=2.0\times10^{-4}$ s⁻¹.
+### Worked example 3: which hand?
+(R)-2-bromobutane reacts with $\mathrm{NaSH}$ by SN2. What is the product?
+Step 1. $\mathrm{SH^{-}}$ comes in from behind, so the centre is inverted.
+Step 2. S and Br both rank first among the four groups. So the order of ranks has not changed, and inversion turns R into S.
+Step 3. (S)-butane-2-thiol. (If the new group had another rank, the letter might not change although the shape does.)
+## Elimination: the rival
+A nucleophile is also a base. Instead of the carbon it can take an H from the **next** carbon. A double bond forms, and the leaving group goes.
+!def E2 | Base, H, C–C and leaving group all move in one step: rate $=k[\text{RX}][\text{base}]$. H and the leaving group must point in opposite directions (**anti**).
+!thm Zaitsev's rule | The main alkene is usually the one with more carbon groups on the double bond, as it is more stable. A bulky base gives the other one.
+| | weak base, good nucleophile ($\mathrm{I^{-}}$, $\mathrm{CN^{-}}$, $\mathrm{RS^{-}}$) | strong small base ($\mathrm{OH^{-}}$, $\mathrm{EtO^{-}}$) | strong bulky base ($\mathrm{^{t}BuO^{-}}$) |
+| primary | SN2 | SN2 | E2 |
+| secondary | SN2 | mostly E2 | E2 |
+| tertiary | SN1 | E2 | E2 |
+Heat helps elimination, because it makes more molecules out of fewer, and entropy counts for more when it is hot.
+### Worked example 4: predict the main product
+2-bromo-2-methylbutane is heated with sodium ethoxide in ethanol.
+Step 1. Tertiary, strong base, hot: E2.
+Step 2. H can come from the $\mathrm{CH_{3}}$ side (gives 2-methylbut-1-ene) or from the $\mathrm{CH_{2}}$ side (gives 2-methylbut-2-ene).
+Step 3. Zaitsev: the one with three carbon groups on the double bond, **2-methylbut-2-ene**.
+### Going deeper: what the hill looks like
+In SN2 there is one hill between start and end. At its top, the carbon is half bonded to both groups. You can never put that state in a bottle: it lasts about $10^{-13}$ s. In SN1 there are two hills with a dip between them, and in the dip sits the cation, a real if short-lived molecule. **Hammond's idea** says that the top of a hill looks like whatever is near it in energy. The cation is high up, so the first hilltop looks like it. That is why everything that steadies the cation also lowers the hill and speeds up the reaction. George Olah kept carbocations alive in extremely strong acids and won the Nobel Prize for it in 1994.
+!exam Start arrows from electrons, never from $\mathrm{H^{+}}$ or from a plus sign. This is the commonest lost mark in the subject.
+>>>
+F: \text{rate}=k[\text{RX}][\text{Nu}] :: SN2 (and E2 with a base)
+F: \text{rate}=k[\text{RX}] :: SN1 (and E1)
+F: k=Ae^{-E_a/RT} :: Arrhenius, for the height of the hill
+W: Drawing an arrow from the electrophile to the nucleophile. Electrons go the other way.
+W: Letting a tertiary halide do SN2. There is no room at the back.
+W: Using $\mathrm{OH^{-}}$ as a leaving group. Give it a proton first, and then it leaves as water.
+N: [1] In an SN2 reaction both concentrations are doubled. By what factor does the rate rise? = 4 ~ 0.016
+N: [1] In an SN1 reaction [RX] is doubled and [Nu] is tripled. By what factor does the rate rise? = 2 ~ 0.008
+N: [2] An SN2 reaction has $k=3.0\times10^{-3}$ dm³ mol⁻¹ s⁻¹, [RX] = 0.20 and [Nu] = 0.50 mol dm⁻³. Find the starting rate in units of $10^{-4}$ mol dm⁻³ s⁻¹. = 3 ~ 0.012
+N: [2] An SN1 reaction has $k=2.0\times10^{-4}$ s⁻¹. Find the half-life of RX in minutes. Give your answer to 3 significant figures. = 57.7623 ~ 0.06
+N: [2] A reaction has $E_a=80$ kJ mol⁻¹. By what factor does it speed up from 300 K to 310 K? ($R=8.314$) Give your answer to 3 significant figures. = 2.81414 ~ 0.006
+N: [3] An SN1 reaction of a pure R form gives 55% S and 45% R. Find the $ee$ of the product in %. = 10 ~ 0.04
+N: [2] How many different alkenes (counting E and Z) can E2 make from 2-bromobutane? = 3 ~ 0.012
+N: [2] How many different alkenes can E2 make from 2-bromo-2-methylbutane? = 2 ~ 0.008
+N: [2] How many different alkenes can E2 make from 1-bromobutane? = 1 ~ 0.004
+N: [2] 10.9 g of $\mathrm{C_{2}H_{5}Br}$ ($M=109$) gives 3.68 g of ethanol ($M=46$) with NaOH. Find the yield in %. = 80 ~ 0.32
+C: [1] A curly arrow shows the movement of | a proton | one electron | *a pair of electrons | an atom | From an electron-rich place to a poor one.
+C: [1] Which reacts fastest by SN2? | $\mathrm{(CH_{3})_{3}CBr}$ | $\mathrm{(CH_{3})_{2}CHBr}$ | $\mathrm{CH_{3}CH_{2}Br}$ | *$\mathrm{CH_{3}Br}$ | The least crowded carbon.
+C: [1] Which is the best leaving group? | $\mathrm{F^{-}}$ | $\mathrm{OH^{-}}$ | *$\mathrm{I^{-}}$ | $\mathrm{CH_{3}^{-}}$ | The weakest base.
+C: [2] A pure R halide gives almost a racemate. The mechanism is | SN2 | *SN1 | E2 | none | A flat cation is attacked from both sides.
+C: [2] Which carbocation is the most stable? | $\mathrm{CH_{3}^{+}}$ | $\mathrm{CH_{3}CH_{2}^{+}}$ | $\mathrm{(CH_{3})_{2}CH^{+}}$ | *$\mathrm{(CH_{3})_{3}C^{+}}$ | The most carbon groups that lend electrons.
+C: [2] You want elimination and not substitution from 1-bromobutane. You choose | NaI in propanone | NaCN | water | *potassium tert-butoxide | A strong, bulky base cannot reach the carbon.
+C: [2] An alcohol does not react with $\mathrm{Br^{-}}$ until strong acid is added. The acid | is a nucleophile | *turns OH into $\mathrm{OH_{2}^{+}}$, a good leaving group | gives more $\mathrm{Br^{-}}$ only | removes water | Water leaves far more easily than hydroxide.
+C: [2] In E2 the H and the leaving group are best | side by side | *pointing in opposite directions | on the same carbon | far apart in the chain | So that the new π bond can form as they leave.
+Q: [4] Explain why the SN1 reaction of $\mathrm{(CH_{3})_{3}CBr}$ is not made faster by more nucleophile, but is made faster by water as a solvent.
++ slow step: $\mathrm{C{-}Br}$ breaks alone :: slow|rate-determining|first step|break
++ the nucleophile comes in only later, in a fast step :: later|fast|after|second step
++ water surrounds and steadies the ions :: water|solvat|polar|stabil|surround
++ this lowers the energy of the hilltop that looks like the cation :: lower|hill|activation|barrier|transition
+A: The slow step is the breaking of the $\mathrm{C{-}Br}$ bond, and the nucleophile takes no part in it. It adds later, in a fast step, so its concentration does not matter. In the slow step two ions form. Water is polar and surrounds both ions, which steadies them. That lowers the activation energy, because the hilltop looks much like the cation.
+Q: [3] Explain why SN2 turns a stereocentre inside out.
++ the nucleophile attacks from the side opposite the leaving group :: opposite|back|behind
++ into the empty σ* orbital / no room at the front :: orbital|front|repel|room
++ the other three groups swing over, like an umbrella :: umbrella|flip|swing|invert
+A: The nucleophile comes from the side opposite the leaving group. There the empty σ* orbital of the C–X bond points, and it is not pushed away by the electrons of the leaving group. As the new bond forms and the old one breaks, the other three groups swing over to the other side, like an umbrella in the wind. So the arrangement is inverted.
+
+
+== oc-2-2
+S: The π bond of an alkene is a cloud of electrons with nothing on top of it. Anything that is short of electrons comes to take it. The question is always the same: which end gets which piece? The answer is not a rule to learn. It is a carbocation choosing where to sit.
+<<<
+## Electrophilic addition
+### Worked example 1: HBr and propene
+Add $\mathrm{HBr}$ to propene. What is the main product?
+!fig {"t":"mol","h":170,"a":[[30,90],[72,62],[114,90],[82,18,"H"],[128,18,"Br"],[230,90],[272,62],[314,90],[380,90],[422,62],[464,90],[422,22,"Br"]],"b":[[0,1],[1,2,2],[3,4],[5,6],[6,7],[8,9],[9,10],[9,11]],"e":["curl 98 66 72 48 80 30 red","curl 105 12 118 0 128 6 red","arrow 156 80 210 80 dim","text 280 44 red |+","arrow 330 80 370 80 dim","text 350 62 dim |Br^−","text 272 130 dim |cation in the middle","text 422 130 dim |2-bromopropane"]} | The π electrons take the proton. Then bromide joins the cation.
+Step 1. The π pair takes $\mathrm{H^{+}}$ from $\mathrm{HBr}$. H can go to the end carbon or to the middle one.
+Step 2. H on the **end** leaves the plus in the middle: a secondary cation. H in the middle would leave a primary cation, which is much higher in energy.
+Step 3. So the secondary cation forms, and $\mathrm{Br^{-}}$ adds to it. Product: 2-bromopropane.
+!thm Markovnikov's rule | H adds to the carbon that already has more H. The reason is that the more stable carbocation forms faster.
+!key Never learn the rule without the reason. The reason still works when the rule does not.
+## Cations can move
+### Worked example 2: a surprise
+$\mathrm{HCl}$ adds to 3-methylbut-1-ene, $\mathrm{CH_{2}{=}CH{-}CH(CH_{3})_{2}}$. The main product is 2-chloro-2-methylbutane. Why?
+Step 1. The first cation is secondary: $\mathrm{CH_{3}{-}CH^{+} {-}CH(CH_{3})_{2}}$.
+Step 2. The next carbon has an H. This H moves over **with its pair of electrons** (a hydride shift).
+Step 3. Now the plus is on a tertiary carbon: $\mathrm{CH_{3}{-}CH_{2}{-}C^{+}(CH_{3})_{2}}$. Chloride adds there.
+!warn After drawing any carbocation, look at its neighbours. If one step makes it more stable, it will happen.
+## Bromine adds from two sides
+$\mathrm{Br_{2}}$ has no plus end, but near the π cloud its electrons are pushed away and one end becomes $\delta^+$. It forms a three-membered ring, the **bromonium ion**. This blocks one face, so $\mathrm{Br^{-}}$ has to come from the other: **anti addition**.
+### Worked example 3: cyclohexene
+What is formed from cyclohexene and $\mathrm{Br_{2}}$?
+Step 1. A bromonium ion forms on one face.
+Step 2. Bromide opens it from the back: the two Br end up on opposite faces, *trans*.
+Step 3. Attack at either carbon is equally likely, so you get a racemate of trans-1,2-dibromocyclohexane. The orange colour of bromine disappears. That is the test for a double bond.
+## Other additions
+| Add | With | Which way | Faces |
+| $\mathrm{H_{2}}$ | Pd, Pt or Ni | – | both H on the same face (syn) |
+| $\mathrm{H_{2}O}$ | dilute acid | Markovnikov | both |
+| $\mathrm{H_{2}O}$ | $\mathrm{BH_{3}}$, then $\mathrm{H_{2}O_{2}/OH^{-}}$ | OH on the **less** crowded carbon | syn |
+| two OH | cold $\mathrm{KMnO_{4}}$ or $\mathrm{OsO_{4}}$ | – | syn |
+| cut in two | $\mathrm{O_{3}}$, then Zn | each C becomes C=O | – |
+### Worked example 4: work backwards from ozone
+An alkene $\mathrm{C_{6}H_{12}}$ gives **only** propanone with ozone and zinc. What is it?
+Step 1. Each half ends in $\mathrm{C{=}O}$. Both halves are propanone, $\mathrm{(CH_{3})_{2}C{=}O}$.
+Step 2. Take off the oxygens and join the carbons: $\mathrm{(CH_{3})_{2}C{=}C(CH_{3})_{2}}$, 2,3-dimethylbut-2-ene.
+Ozone was a detective's tool for a century: cut a big unknown into small known pieces.
+### Going deeper: long chains
+Start with something that adds to an alkene and leaves a new reactive end, and it adds to the next alkene, and the next, ten thousand times. That is **polymerisation**: ethene gives poly(ethene). With ordinary radicals the side groups point anywhere and the plastic is soft. In the 1950s Ziegler and Natta found metal catalysts that set every side group the same way, so the chains pack together. The same propene that gave a useless goo now gives car bumpers, ropes and most of the world's plastic chairs.
+!exam In a mechanism show the cation. If you do not draw it, you cannot explain the direction of addition.
+>>>
+F: \text{tertiary}>\text{secondary}>\text{primary} :: stability of carbocations
+F: \mathrm{R_{2}C{=}CR_{2} \xrightarrow{\text{O₃, Zn}} R_{2}C{=}O + O{=}CR_{2}} :: ozonolysis cuts the double bond
+F: \mathrm{C{=}C + Br_{2} \longrightarrow  CBr{-}CBr} :: anti addition; the test for alkenes
+W: Putting the H on the more crowded carbon.
+W: Forgetting that a secondary cation next to a tertiary carbon will rearrange.
+W: Drawing the two Br on the same face.
+N: [1] How many moles of $\mathrm{H_{2}}$ does one mole of $\mathrm{CH_{2}{=}CH{-}CH{=}CH{-}C{\equiv}CH}$ take up in all? = 4 ~ 0.016
+N: [2] 0.50 g of an alkene reacts with 1.14 g of $\mathrm{Br_{2}}$ ($M=159.8$), one to one. Find its molar mass in g mol⁻¹. Give your answer to 3 significant figures. = 70.0877 ~ 0.06
+N: [2] A fat of $M=880$ g mol⁻¹ takes up 3 mol of $\mathrm{I_{2}}$ ($M=253.8$) for each mole. Find its iodine number, the grams of iodine per 100 g of fat. Give your answer to 3 significant figures. = 86.5227 ~ 0.06
+N: [2] A poly(ethene) chain has $M=560\,000$ g mol⁻¹. How many ethene units ($M=28$) are in it, in thousands? = 20 ~ 0.08
+N: [2] $\mathrm{C_{6}H_{10}}$ takes up one mole of $\mathrm{H_{2}}$. How many rings does it have? = 1 ~ 0.004
+N: [2] The heat of hydrogenation of cyclohexene is −120 kJ mol⁻¹. For benzene it is −208. How much more stable is benzene than three separate double bonds, in kJ mol⁻¹? = 152 ~ 0.61
+N: [3] $\mathrm{HBr}$ adds to but-1-ene. How many stereoisomers of the main product are formed? = 2 ~ 0.008
+N: [2] How many stereoisomers form when $\mathrm{Br_{2}}$ adds to (E)-but-2-ene? = 1 ~ 0.004
+C: [1] What takes the first step in adding HBr to an alkene? | $\mathrm{Br^{-}}$ attacks | *the π electrons take $\mathrm{H^{+}}$ | the σ bond breaks | HBr splits into atoms | The alkene is the nucleophile.
+C: [1] The main product of HCl and 2-methylpropene is | 1-chloro-2-methylpropane | *2-chloro-2-methylpropane | 1-chlorobutane | 2-chlorobutane | It goes through the tertiary cation.
+C: [2] Water and $\mathrm{H_{2}SO_{4}}$ add to 1-methylcyclohexene. OH ends up | on C2 | *on C1, with the methyl group | on the methyl group | on C3 | C1 gives the tertiary cation.
+C: [2] The same alkene with $\mathrm{BH_{3}}$ and then $\mathrm{H_{2}O_{2}}$ gives OH | on C1 | *on C2 | on both | on neither | Boron goes to the less crowded carbon, and OH takes its place.
+C: [2] A clear sign of an alkene is that | it burns | *bromine water loses its colour | it smells sweet | it dissolves in water | Bromine adds to the double bond.
+C: [2] Hydrogen on a metal adds syn because | the cation is flat | *both H come from the same metal surface | the π bond turns | of Markovnikov's rule | The molecule lies on the surface with one face down.
+C: [2] An alkene gives $\mathrm{CH_{3}CHO}$ and $\mathrm{(CH_{3})_{2}CO}$ with ozone. It is | pent-2-ene | *2-methylbut-2-ene | 2-methylbut-1-ene | 3-methylbut-1-ene | Join the two carbonyl carbons.
+C: [2] A hydride shift moves | $\mathrm{H^{+}}$ | a hydrogen atom | *H with its pair of electrons | a methyl group | The pair fills the empty place.
+C: [2] A drop of HBr with peroxides adds to propene and gives 1-bromopropane. Why the other way round? | the cation moves | *a bromine **radical** adds first and leaves the more stable radical | the peroxide blocks C2 | it is an SN2 reaction | The same idea, with radicals: the better one forms.
+C: [1] In the bromonium ion the positive bromine is joined to | one carbon | *both carbons of the old double bond | a hydrogen | another Br | A ring of three.
+Q: [4] Explain, with the mechanism, why HBr and propene give mainly 2-bromopropane.
++ π electrons take $\mathrm{H^{+}}$ :: H+|\mathrm{H^{+}}|proton
++ two cations are possible: secondary and primary :: secondary|primary
++ the secondary one is more stable, so it forms faster :: stable|lower energy|stabil
++ $\mathrm{Br^{-}}$ adds to the cation :: Br-|\mathrm{Br^{-}}|bromide
+A: The π electrons take a proton from HBr. If H goes to the end carbon, a secondary cation is left in the middle. If H goes to the middle, a primary one is left at the end. The secondary cation has two alkyl groups that lend it electrons, so it is more stable and forms faster. Then bromide adds to it, which gives 2-bromopropane.
+Q: [3] An alkene $\mathrm{C_{7}H_{12}}$ takes up one mole of hydrogen. With ozone and zinc it gives one single product, $\mathrm{C_{7}H_{12}O_{2}}$, a chain with a ketone at C2 and an aldehyde at the other end. Work out the alkene.
++ DoU 2: one double bond and one ring :: ring|two|2
++ one product means the double bond is in the ring :: in the ring|one product|cyclic|cyclo
++ joining the two carbonyl carbons gives 1-methylcyclohexene :: 1-methylcyclohexene|methylcyclohexene
+A: DoU $=2$. One is the double bond, so the other is a ring. Ozone gives one piece, so the double bond is in the ring. The product is $\mathrm{CH_{3}{-}CO{-}CH_{2}CH_{2}CH_{2}CH_{2}{-}CHO}$. Join the two carbonyl carbons with a double bond: a six-membered ring with a methyl group on the double bond, 1-methylcyclohexene.
+
+== oc-3-1
+S: If you could keep only one functional group, keep C=O. It is in sugars, proteins, perfumes, plastics and aspirin. It has two talents: its carbon welcomes attack, and the hydrogens next door are easily removed. Together they let you build large molecules out of small ones, which is how nature does it too.
+<<<
+## First talent: attack at carbon
+Oxygen pulls the electrons of the double bond, so the carbon is $\delta^+$. A nucleophile adds, the π pair goes up to oxygen, and then the oxygen takes a proton.
+!fig {"t":"mol","h":170,"a":[[70,95],[112,70],[154,95],[112,25,"O"],[20,40,"Nu^−"],[270,95],[312,70],[354,95],[312,25,"O^−"],[340,120,"Nu"],[430,70,"R_2C(OH)Nu"]],"b":[[0,1],[1,2],[1,3,2],[5,6],[6,7],[6,8],[6,9]],"e":["curl 38 48 70 44 102 64 red","curl 120 52 140 42 122 24 red","arrow 178 75 238 75 dim","text 392 40 dim |then H^+"]} | The arrow that begins every carbonyl reaction. The flat carbon turns into a tetrahedral one.
+| Nucleophile | Product |
+| $\mathrm{NaBH_{4}}$ (gives $\mathrm{H^{-}}$) | alcohol |
+| $\mathrm{RMgBr}$ (Grignard, gives $\mathrm{R^{-}}$) | alcohol with a **new C–C bond** |
+| $\mathrm{HCN}$ | cyanohydrin |
+| ROH, with acid | hemiacetal, then acetal |
+| $\mathrm{RNH_{2}}$ | imine, $\mathrm{C{=}N}$ (water leaves) |
+Aldehydes react faster than ketones: they are less crowded, and one alkyl group fewer feeds electrons to the carbon.
+### Worked example 1: plan a Grignard
+Make 2-phenylpropan-2-ol, $\mathrm{C_{6}H_{5}{-}C(OH)(CH_{3})_{2}}$, from a ketone.
+Step 1. The OH carbon was the carbonyl. One of its three carbon groups came from the Grignard.
+Step 2. Take off phenyl: propanone + $\mathrm{C_{6}H_{5}MgBr}$. Or take off methyl: acetophenone, $\mathrm{C_{6}H_{5}COCH_{3}}$, + $\mathrm{CH_{3}MgBr}$. Both work.
+Step 3. Add acid and water only at the end. A Grignard reagent takes any proton it can find, so everything must be dry until then.
+## When something can leave: acids, esters, amides
+If the carbonyl carbon carries a group that can leave, the first step is the same, but then the $\mathrm{C{=}O}$ comes back and throws the group out. The result is a **swap**: addition, then elimination.
+$$\text{acid chloride}>\text{anhydride}>\text{ester}\approx\text{acid}>\text{amide}$$
+This is the order of how fast they react. You can go down the list easily, but not up. Amides are the slowest because nitrogen shares its lone pair with the $\mathrm{C{=}O}$. It is just as well: your proteins are amides, and at pH 7 the bond lasts for hundreds of years.
+### Worked example 2: an equilibrium
+Ethanoic acid and ethanol give an ester with $K=4.0$. Start with 1.0 mol of each. How much ester is there at equilibrium? And with 3.0 mol of ethanol?
+Step 1. $\frac{x^2}{(1-x)^2}=4$, so $\frac x{1-x}=2$ and $x=0.667$ mol.
+Step 2. With 3 mol: $\frac{x^2}{(1-x)(3-x)}=4$, so $3x^2-16x+12=0$.
+Step 3. $x=\frac{16-\sqrt{112}}6=0.903$ mol. More of one side pushes the balance over.
+## Second talent: the hydrogens next door
+!def Enolate | A base can take an H from the carbon next to $\mathrm{C{=}O}$ (the **α carbon**, $pK_a\approx20$). The charge is shared with oxygen. The enolate is a **carbon nucleophile**.
+### Worked example 3: the aldol reaction
+What does ethanal give with a little cold NaOH?
+Step 1. One molecule loses an α H and becomes $\mathrm{^{-}CH_{2}{-}CHO}$.
+Step 2. This attacks the $\mathrm{C{=}O}$ of a second molecule. After a proton: $\mathrm{CH_{3}{-}CH(OH){-}CH_{2}{-}CHO}$, 3-hydroxybutanal. An **ald**ehyde and an alcoh**ol**: aldol.
+Step 3. On heating water leaves, and you get but-2-enal, with $\mathrm{C{=}C}$ next to $\mathrm{C{=}O}$, which is extra stable.
+!key New C–C bonds are the hard part of making molecules. Grignard and aldol are your first two tools.
+### Worked example 4: which H is acidic?
+Rank the acidity: the $\mathrm{CH_{3}}$ of propanone, the middle $\mathrm{CH_{2}}$ of pentane-2,4-dione, the $\mathrm{CH_{3}}$ of ethane.
+Step 1. Ethane: the charge has nowhere to go. $pK_a\approx50$.
+Step 2. Propanone: shared with one oxygen. About 19–20.
+Step 3. Pentane-2,4-dione: shared with **two** oxygens. About 9. Even a weak base will do.
+### Going deeper: nature does it at 37 °C
+Your body makes six-carbon sugars out of two three-carbon pieces with an enzyme called aldolase. No strong base, no heat: the enzyme turns the ketone into an imine with one of its own amino groups. The $\mathrm{C{=}N^{+}}$ pulls electrons even harder than $\mathrm{C{=}O}$, so the α hydrogen comes off at pH 7. Fats are built two carbons at a time by a cousin of the same reaction. That is why nearly all natural fatty acids have an even number of carbons.
+!exam When you plan a synthesis, look for the bond that was made last, and ask which C=O it came from.
+>>>
+F: \mathrm{R_{2}C{=}O + R'MgBr \xrightarrow{\text{then H⁺}} R_{2}R'C{-}OH} :: Grignard
+F: \mathrm{RCOOH + R'OH \rightleftharpoons  RCOOR' + H_{2}O} :: ester formation, an equilibrium
+F: \text{chloride}>\text{anhydride}>\text{ester}>\text{amide} :: how fast they react
+W: Letting water near a Grignard reagent.
+W: Stopping at the tetrahedral stage when a good leaving group is there.
+W: Taking the acidic H from the C=O carbon itself. It is the **next** carbon that loses it.
+N: [2] How many α hydrogens does butanone, $\mathrm{CH_{3}COCH_{2}CH_{3}}$, have? = 5 ~ 0.02
+N: [2] 1.0 mol of acid and 1.0 mol of alcohol give 0.75 mol of ester at equilibrium. Find $K$. = 9 ~ 0.036
+N: [2] 4.4 g of ethyl ethanoate ($M=88$) needs how many cm³ of 0.50 mol dm⁻³ NaOH to be split completely? = 100 ~ 0.4
+N: [2] 13.8 g of salicylic acid ($M=138$) gives 14.4 g of aspirin ($M=180$). Find the yield in %. = 80 ~ 0.32
+N: [3] The atom economy is the mass of the product over the mass of everything that went in. For aspirin from salicylic acid ($M=138$) and ethanoic anhydride ($M=102$), find it in %. = 75 ~ 0.3
+N: [1] The $pK_a$ of an α hydrogen is 20 and that of water is 15.7. In water with $\mathrm{OH^{-}}$, the constant for making the enolate is $10^{-n}$. Find $n$. = 4.3 ~ 0.017
+N: [2] How many different aldol products (ignoring stereoisomers) can a mix of ethanal and propanal give? = 4 ~ 0.016
+N: [2] $\mathrm{NaBH_{4}}$ gives four $\mathrm{H^{-}}$. How many grams ($M=37.8$) are needed at least to reduce 0.40 mol of a ketone? = 3.78 ~ 0.015
+C: [1] In $\mathrm{C{=}O}$ a nucleophile attacks | the oxygen | *the carbon | the α hydrogen always | the double bond in the middle | It is $\delta^+$.
+C: [1] Which reacts fastest with ammonia? | an amide | an ester | *an acid chloride | a carboxylic acid | The best leaving group, and the most electron-poor carbon.
+C: [2] Methanal is more reactive than propanone because | it is heavier | *it is less crowded and nothing feeds electrons to its carbon | it has more α hydrogens | it is a gas | Both reasons count.
+C: [2] Propanal and $\mathrm{CH_{3}MgBr}$ (then acid) give | propan-1-ol | *butan-2-ol | butan-1-ol | butanone | The new methyl joins the CHO carbon.
+C: [2] Glucose closes into a ring. The new group is | an ester | an ether only | *a hemiacetal | an amide | Its own OH adds to its own CHO.
+C: [2] Amides are hard to split because | they are not polar | *the N lone pair is shared with C=O | they have no carbon | N is a good leaving group | The bond is partly double.
+C: [2] Soap is made by boiling fat with NaOH. This cannot run backwards because | soap floats | *the acid that forms loses its proton to the base for good | fat does not dissolve | glycerol evaporates | The carboxylate ion does not react with alcohols.
+C: [2] Which cannot do an aldol reaction with **itself**? | ethanal | propanone | *benzaldehyde | butanal | It has no α hydrogen.
+C: [1] $\mathrm{NaBH_{4}}$ turns butanone into | butane | butanoic acid | *butan-2-ol | butan-1-ol | $\mathrm{H^{-}}$ adds to the carbonyl carbon.
+C: [2] An ester and an extra amount of $\mathrm{CH_{3}MgBr}$ give, after acid | a ketone | an aldehyde | *a tertiary alcohol with two new methyl groups | nothing | The ketone made first reacts even faster.
+Q: [4] Write the steps by which a base turns ethanal into 3-hydroxybutanal, and name the two parts that carbonyl compounds play.
++ base takes an α hydrogen, giving the enolate :: enolate|alpha|α|base
++ the enolate carbon is the nucleophile :: nucleophile
++ it attacks the C=O carbon of a second molecule :: second|another|attack|C=O
++ the $\mathrm{O^{-}}$ takes a proton from water :: proton|water|H+
+A: Hydroxide takes an α hydrogen from one ethanal molecule. The enolate that is left is a nucleophile at its α carbon. It attacks the $\delta^+$ carbonyl carbon of a second molecule, which is the electrophile. The $\mathrm{O^{-}}$ that forms takes a proton from water, which gives back hydroxide. The base is a catalyst.
+Q: [3] Explain why the $\mathrm{CH_{2}}$ between the two C=O groups in pentane-2,4-dione is about $10^{10}$ times more acidic than the $\mathrm{CH_{3}}$ in propanone.
++ after the H leaves, the charge is shared over both oxygens :: both|two oxygen|two C=O|two carbonyl
++ in propanone only one :: one
++ more sharing means a more stable ion and a stronger acid :: stable|stabil|delocal|resonance
+A: When the middle $\mathrm{CH_{2}}$ loses a proton, the charge is shared by resonance with the oxygens of both C=O groups. In propanone only one oxygen can share it. The ion with more sharing is much more stable, so its acid is stronger: $pK_a$ 9 against 19, a factor of about $10^{10}$.
+
+
+== oc-3-2
+S: Benzene should have three double bonds, and it should react like an alkene. It does not. It has six equal bonds and it hardly reacts at all. The reason is a circle of six electrons, and the rule that explains it is one of the prettiest in chemistry.
+<<<
+## What is special
+All six C–C bonds in benzene are 139 pm long. A single bond is 154 and a double bond 134. The six p orbitals overlap all the way round, and six electrons run in two rings, above and below the plane.
+!def Aromatic (Hückel's rule) | A ring is aromatic if it is flat, has a p orbital on **every** atom of the ring, and holds $4n+2$ π electrons (2, 6, 10, …). With $4n$ electrons it is especially unstable.
+### Worked example 1: aromatic or not?
+Test (a) the cyclopentadienyl anion $\mathrm{C_{5}H_{5}^{-}}$, (b) cyclobutadiene, (c) pyrrole, $\mathrm{C_{4}H_{4}NH}$.
+Step 1. (a) Two double bonds make 4 electrons, and the lone pair on $\mathrm{C^{-}}$ makes 2 more: 6. Aromatic. That is why cyclopentadiene is as acidic as water ($pK_a$ 16), though it is a hydrocarbon.
+Step 2. (b) 4 electrons: a $4n$ number. Not aromatic. It lives only at very low temperatures.
+Step 3. (c) 4 from the double bonds and 2 from the lone pair on N: 6. Aromatic. So this lone pair is busy, and pyrrole is hardly a base.
+## Substitution, not addition
+To add something, benzene would have to give up its ring of electrons, worth about 150 kJ mol⁻¹. So it does something cleverer: an electrophile $\mathrm{E^{+}}$ adds, the ring is lost for a moment, and then $\mathrm{H^{+}}$ leaves and the ring comes back.
+!fig {"t":"mol","h":190,"a":[[90,40],[130,63],[130,109],[90,132],[50,109],[50,63],[172,30,"E^+"],[270,40],[310,63],[310,109],[270,132],[230,109],[230,63],[345,38,"E"],[348,84,"H"],[430,40],[468,63],[468,109],[430,132],[392,109],[392,63],[468,28,"E"]],"b":[[0,1,2],[1,2],[2,3,2],[3,4],[4,5,2],[5,0],[7,8],[8,9],[9,10,2],[10,11],[11,12,2],[12,7],[8,13],[8,14],[15,16],[16,17,2],[17,18],[18,19,2],[19,20],[20,15,2],[16,21]],"e":["curl 112 50 130 20 156 26 red","arrow 160 90 208 90 dim","text 262 70 red |+","text 372 66 dim |−H^+","text 90 165 dim |slow","text 280 165 dim |the ring is broken","text 412 165 dim |and back again"]} | Electrophilic aromatic substitution. The middle ion has its charge spread over three carbons.
+| Put in | Reagents | The electrophile |
+| $\mathrm{{-}NO_{2}}$ | $\mathrm{HNO_{3}}$ and $\mathrm{H_{2}SO_{4}}$ | $\mathrm{NO_{2}^{+}}$ |
+| $\mathrm{{-}Br}$ | $\mathrm{Br_{2}}$ and $\mathrm{FeBr_{3}}$ | $\mathrm{Br^{+}}$ held by $\mathrm{FeBr_{4}^{-}}$ |
+| $\mathrm{{-}R}$ | RCl and $\mathrm{AlCl_{3}}$ | $\mathrm{R^{+}}$ |
+| $\mathrm{{-}COR}$ | RCOCl and $\mathrm{AlCl_{3}}$ | $\mathrm{RCO^{+}}$ |
+## Where does the second group go?
+A group already on the ring decides how fast the next one comes and where.
+| Group | Speed | Sends the next to |
+| $\mathrm{{-}NH_{2}}$, $\mathrm{{-}OH}$, $\mathrm{{-}OR}$ (lone pair next to the ring) | much faster | 2, 4, 6 (ortho, para) |
+| $\mathrm{{-}CH_{3}}$, alkyl | faster | 2, 4, 6 |
+| $\mathrm{{-}Cl}$, $\mathrm{{-}Br}$ | slower | 2, 4, 6 |
+| $\mathrm{{-}NO_{2}}$, $\mathrm{{-}CN}$, $\mathrm{{-}COR}$, $\mathrm{{-}COOH}$ | much slower | 3, 5 (meta) |
+### Worked example 2: why meta?
+Why does nitrobenzene react mainly at position 3?
+Step 1. Draw the ion after attack at 2 or 4. In one of its three drawings the plus sits on the carbon that carries $\mathrm{NO_{2}}$.
+Step 2. The nitrogen there is already positive. Two plus charges side by side: very bad.
+Step 3. After attack at 3 the plus never comes to that carbon. Position 3 is not good. It is just the least bad.
+### Worked example 3: the right order
+Make 3-bromonitrobenzene, and then 4-bromonitrobenzene, from benzene.
+Step 1. The groups are at 1 and 3: the first one must be meta-directing. So nitrate first, then brominate.
+Step 2. For 1 and 4 the first must be ortho/para-directing. So brominate first, then nitrate, and separate the 4-product from the 2-product.
+Step 3. Same two reactions in another order, and another molecule.
+### Worked example 4: how much of each?
+Methylbenzene is nitrated and gives 59% of the 2-, 4% of the 3- and 37% of the 4-product. How much more reactive is one position 4 than one position 2?
+Step 1. There are two positions 2 (2 and 6), so each gets $29.5\%$.
+Step 2. There is one position 4: $37\%$.
+Step 3. The ratio is $\frac{37}{29.5}=1.25$. Position 4 is better, since the methyl group is in the way at 2. There are just two chances at 2.
+!key Ask first how stable the ion in the middle is. The stable ion decides both the speed and the place.
+### Going deeper: Hückel's circle
+Put a ring of $N$ p orbitals into Schrödinger's equation in its simplest form. The energies come out as $E_k=\alpha+2\beta\cos\frac{2\pi k}N$, where $\beta$ is negative. There is a neat way to see them: stand the polygon on one corner inside a circle, and its corners show the levels. There is always one lowest level and then **pairs**. To fill complete shells you need $2$, then $2+4=6$, then $10$: that is $4n+2$. For benzene the total is $6\alpha+8\beta$, against $6\alpha+6\beta$ for three separate double bonds. The ring wins by $2\beta$. It is the same sum that explains the shells of atoms, bent into a circle.
+!exam Draw the three resonance forms of the middle ion. They answer every "why there?" question.
+>>>
+F: 4n+2 :: number of π electrons in an aromatic ring
+F: E_k=\alpha+2\beta\cos\frac{2\pi k}N :: Hückel's levels for a ring of $N$
+F: \mathrm{C_{6}H_{6} + E^{+} \longrightarrow  C_{6}H_{5}E + H^{+}} :: electrophilic aromatic substitution
+W: Counting a lone pair that points out of the ring (as in pyridine) among the π electrons.
+W: Drawing addition of $\mathrm{Br_{2}}$ to benzene, as if it were an alkene.
+W: Calling halogens "activating" because they send groups to 2 and 4. They slow the reaction down.
+N: [1] How many π electrons are there in naphthalene, two benzene rings that share a side? = 10 ~ 0.04
+N: [2] How many π electrons does the ring of the cycloheptatrienyl cation, $\mathrm{C_{7}H_{7}^{+}}$, hold? = 6 ~ 0.024
+N: [2] In how many ways can two equal groups sit on a benzene ring? = 3 ~ 0.012
+N: [2] In how many ways can three equal groups sit on a benzene ring? = 3 ~ 0.012
+N: [2] How many different products with one nitro group more can 1,4-dimethylbenzene give? = 1 ~ 0.004
+N: [2] How many different products with one nitro group more can 1,3-dimethylbenzene give? = 3 ~ 0.012
+N: [2] 7.8 g of benzene ($M=78$) gives 9.84 g of nitrobenzene ($M=123$). Find the yield in %. = 80 ~ 0.32
+N: [2] In Hückel's model, find the lowest energy of a ring of 6 as $\alpha+x\beta$. Give $x$. = 2 ~ 0.008
+N: [3] Find the total π energy of the cyclopentadienyl anion as $6\alpha+x\beta$. Give $x$. Give your answer to 3 significant figures. = 6.47214 ~ 0.006
+C: [1] The C–C bonds in benzene are | three short, three long | *all equal | all as long as in ethane | all as short as in ethene | The electrons are spread evenly.
+C: [1] Which number of π electrons can make a ring aromatic? | 4 | 8 | *6 | 12 | $4n+2$.
+C: [2] Which of these is aromatic? | cyclobutadiene | cyclooctatetraene | *$\mathrm{C_{5}H_{5}^{-}}$ | cyclohexadiene | Six electrons, flat, and a p orbital on each atom.
+C: [2] Pyridine is a better base than pyrrole because its lone pair | is larger | *points out of the ring and is free | is part of the six | is on carbon | In pyrrole the pair is needed for the six.
+C: [2] Bromine reacts at once with phenol, with no catalyst, because | phenol is an acid | *the OH lone pair feeds the ring | water is present | OH is meta-directing | It gives 2,4,6-tribromophenol.
+C: [2] Which reacts most slowly with $\mathrm{NO_{2}^{+}}$? | methylbenzene | benzene | chlorobenzene | *nitrobenzene | $\mathrm{{-}NO_{2}}$ pulls electrons out of the ring the hardest.
+C: [2] To make 3-nitroacetophenone you should | nitrate first, then acylate | *acylate first, then nitrate | do both at once | use $\mathrm{Br_{2}}$ | Friedel–Crafts fails on nitrobenzene, and $\mathrm{{-}COCH_{3}}$ sends to 3.
+C: [2] Benzene does substitution and not addition because | it has no double bonds | addition is too fast | *addition would destroy the aromatic ring | it is a gas | It would cost about 150 kJ mol⁻¹.
+C: [2] Friedel–Crafts with 1-chloropropane gives mostly 2-propylbenzene (cumene) because | position 2 is faster | *the primary cation rearranges to a secondary one | $\mathrm{AlCl_{3}}$ adds a methyl group | the ring moves | A hydride shift, as with alkenes.
+Q: [4] Explain with resonance forms why methylbenzene is nitrated mainly at 2 and 4.
++ in the middle ion the charge is spread over three carbons :: three|spread|resonance|delocal
++ after attack at 2 or 4 one form has the plus on the carbon with the methyl group :: carbon with|carbon that carries|methyl
++ a tertiary cation, steadied by the methyl group :: tertiary|stabil|electron
++ after attack at 3 there is no such form :: 3|meta|no such|never
+A: After attack the ring holds a positive charge that is spread over three carbons. If the attack is at 2 or 4, one of the three forms has the plus on the carbon that carries the methyl group. That is a tertiary cation, and the methyl group steadies it by lending electrons. After attack at 3 the plus never reaches that carbon. So the ions for 2 and 4 are more stable and form faster.
+Q: [3] Use Hückel's rule to explain why cyclopentadiene ($pK_a$ 16) is so much more acidic than cyclopentane ($pK_a$ above 50).
++ losing $\mathrm{H^{+}}$ gives $\mathrm{C_{5}H_{5}^{-}}$ with 6 π electrons :: 6|six
++ flat, p orbital on every atom: aromatic :: aromatic
++ very stable ion, so a strong acid :: stable|stabil
+A: When cyclopentadiene loses a proton, the lone pair joins the four π electrons. The ring $\mathrm{C_{5}H_{5}^{-}}$ is flat, with a p orbital on all five atoms and six π electrons: aromatic, and very stable. Cyclopentane gives an ion with the charge stuck on one carbon. The more stable ion belongs to the stronger acid.

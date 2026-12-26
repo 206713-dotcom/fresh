@@ -32,9 +32,9 @@ const toMs = (value) => {
 };
 
 function parseVtt(file) {
-  const raw = read(file);
-  assert.ok(raw.startsWith('WEBVTT\r\n\r\n'), `${file} must start with a WEBVTT header and CRLF, like the topic files`);
-  const blocks = raw.replace(/\r\n/g, '\n').replace(/^WEBVTT\n\n/, '').replace(/\n$/, '').split('\n\n');
+  const raw = read(file).replace(/\r\n/g, '\n');
+  assert.ok(raw.startsWith('WEBVTT\n\n'), `${file} must start with a WEBVTT header and a blank line, like the topic files`);
+  const blocks = raw.replace(/^WEBVTT\n\n/, '').replace(/\n$/, '').split('\n\n');
   return blocks.map((block) => {
     const lines = block.split('\n');
     const [from, to] = lines[1].split(' --> ');

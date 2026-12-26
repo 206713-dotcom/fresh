@@ -1,0 +1,337 @@
+# Fresh Beyond, Astrophysics, part two.
+
+== as-4-1
+S: On a moon of Jupiter it is $-150$ °C, and still more than 400 volcanoes are burning there. No sunlight feeds them. Saturn has rings, and the Earth has none. Our Moon always shows the same face, and it is leaving us, by about the speed at which your fingernails grow. One small force explains all of this: gravity that is a little stronger on one side than on the other.
+<<<
+## Tides
+!thm Tidal acceleration | A body with mass $M$ at the distance $d$ pulls at the near side of a ball with radius $r$ more strongly than at its middle, by $\Delta a\approx\dfrac{2GMr}{d^3}$. The far side is pulled less by the same amount. So the ball is stretched in both directions.
+### Proof
+$\frac{GM}{(d-r)^2}-\frac{GM}{d^2}\approx\frac{GM}{d^2}\left(1+\frac{2r}d\right)-\frac{GM}{d^2}=\frac{2GMr}{d^3}$ for $r\ll d$. $\blacksquare$
+### Worked example 1: Moon against Sun
+Whose tides on Earth are stronger? Moon: $7.35\cdot10^{22}$ kg at $3.84\cdot10^8$ m. Sun: $1.99\cdot10^{30}$ kg at $1.496\cdot10^{11}$ m.
+Step 1. Compare $\frac M{d^3}$. Moon: $\frac{7.35\cdot10^{22}}{5.66\cdot10^{25}}=0.00130$. Sun: $5.94\times10^{-4}$.
+Step 2. Quotient 2.2: the Moon wins, although the Sun pulls 180 times as strongly. It is the **cube** of the distance that decides.
+Step 3. At new and full moon both work together (1 + 0.46), at half moon against each other (1 − 0.46): the highest tides are about 2.7 times the lowest.
+!key $\frac M{d^3}$ is the density times (angular size)³. Moon and Sun look equally large in the sky, so the tides compare their densities: 3.3 to 1.4.
+!thm Roche's limit | A moon that is held together only by its own gravity is torn apart inside $d=2.44\,R\left(\dfrac{\varrho_{\text{planet}}}{\varrho_{\text{moon}}}\right)^{1/3}$.
+### Proof
+(Rough, for a stiff ball.) A stone on its surface stays if $\frac{Gm}{r^2}>\frac{2GMr}{d^3}$. With $M=\frac{4\pi}3\varrho_pR^3$ and $m=\frac{4\pi}3\varrho_mr^3$: $d>R\left(\frac{2\varrho_p}{\varrho_m}\right)^{1/3}=1.26\,R\,(\dots)^{1/3}$. A soft moon is drawn out long, which makes it worse: 2.44 in place of 1.26. $\blacksquare$
+### Worked example 2: whose rings?
+Saturn: $R=60\,300$ km, density 690 kg/m³. Ice: 917. Find the limit and compare with the rings, which end at 137 000 km.
+Step 1. $\left(\frac{690}{917}\right)^{1/3}=0.910$.
+Step 2. $2.44\cdot60\,300\cdot0.910=1.34\times10^{5}$ km.
+Step 3. The bright rings lie just inside. No moon can form there, and an old one that came too close is spread out now. The rings are as wide as from the Earth to two thirds of the way to the Moon, and in most places only about ten metres thick.
+### Worked example 3: a moon that is kneaded
+Io's orbit round Jupiter is slightly long, so its distance changes by 0.4% each way in 42 hours. Why is Io hot?
+Step 1. The tidal stretch is $\propto\frac1{d^3}$: it changes by $3\cdot0.4\%=1.2\%$ each way. The solid ground goes up and down by up to 100 metres.
+Step 2. Bend a wire to and fro and it gets warm. So does Io. The heat, $10^{14}$ W, comes from the energy of the orbit.
+Step 3. The orbit should have become round long ago. But the moons Europa and Ganymede, which go round once for every 2 and 4 turns of Io, pull at it always at the same places. A good place to look for life may be the ocean under Europa's ice, warmed in the same way.
+### Worked example 4: the Moon leaves
+The tide hills on Earth are carried a bit ahead of the Moon by the turning Earth, and they pull it forward. The Moon goes 3.8 cm further out each year. Where was it 100 million years ago, and how long was the day?
+Step 1. $0.038\cdot10^8=3.8\cdot10^6$ m: 1% closer.
+Step 2. The day grows by about 1.8 ms in a century: $10^6$ centuries give 1800 s, half an hour. A day had 23.5 hours, a year 373 days.
+Step 3. Corals from 400 million years ago show about 400 fine rings per year, one for each day. They had counted.
+## Birth in a disc
+!key A cloud that falls together keeps its angular momentum. It cannot fall inwards in the plane, but it can along the axis: it becomes a **disc**. In the middle a star, in the disc dust, grains, stones, planets. So all planets run the same way round in nearly one plane.
+### Worked example 5: where is it cold enough for ice?
+Dust at the distance $d$ from the young Sun has $T\approx280\text{ K}\cdot\sqrt{\frac{1\text{ AU}}d}$. In the vacuum ice is stable below 170 K. Where does it begin?
+Step 1. $\sqrt{\frac1d}=\frac{170}{280}$, so $d=\left(\frac{280}{170}\right)^2=2.71$ AU.
+Step 2. Inside: only stone and metal, which are rare: small, dense planets. Outside: ice as well, much more material: cores of ten Earth masses, which can hold hydrogen. Jupiter sits at 5.2 AU.
+Step 3. Then the first planet of another sun was found in 1995: a giant at 0.05 AU! It cannot have been born there. Planets wander.
+!fig {"t":"chart","x":[0.3,8],"y":[0,520],"lx":"distance in AU","ly":"temperature in K","c":[{"f":"280/sqrt(x)","col":"red"},{"p":[[0.3,170],[8,170]],"col":"blue","dash":1,"lab":"ice below this line","at":6,"dx":0,"dy":-34},{"p":[[2.71,0],[2.71,170]],"col":"dim","dash":1}],"pts":[{"x":1,"y":280,"lab":"Earth","dx":12,"dy":-8},{"x":5.2,"y":122.8,"lab":"Jupiter","dx":4,"dy":22}]} | The snow line. On the warm side stones, on the cold side giants.
+### Worked example 6: from dust to a planet, the hard metre
+A stone of 1 m in the disc feels a head wind of 50 m/s, because the gas is carried a bit by its pressure and runs slower. Why is that dangerous?
+Step 1. Dust swims with the gas, large rocks do not care. Stones of about a metre are braked most.
+Step 2. They fall into the star within about 100 years.
+Step 3. So the step from pebbles to kilometres must be quick. The best idea today: pebbles gather in dense swarms, like cyclists behind each other, until a whole swarm falls together by its own gravity. In 2019 a spacecraft flew past Arrokoth, two soft balls that touch gently, just as this idea says.
+### Going deeper: how to make a moon by accident
+The Moon is odd. It has nearly no iron, its rock is like the Earth's down to the third decimal, and it is far too large for a planet like ours. The best story is a crash. About 4.5 thousand million years ago a body as large as Mars, now called Theia, struck the young Earth at an angle. Its iron sank into ours. The rest flew up as glowing vapour and became a ring, and in perhaps less than a hundred years the ring became the Moon, fifteen times closer than today. It filled the sky and pulled tides of molten rock. Is it true? The likeness of the rocks is almost too good, since Theia should have been a bit different. So people still argue. But the Moon keeps our axis steady, and so our seasons. Without that accident perhaps nobody would be here to argue.
+!exam For tides always use the difference in gravity, $\propto\frac M{d^3}$, never the force $\propto\frac M{d^2}$.
+>>>
+F: \Delta a=\frac{2GMr}{d^3} :: tidal acceleration
+F: d_R=2.44\,R\left(\frac{\varrho_p}{\varrho_m}\right)^{1/3} :: Roche, soft moon
+F: T\approx280\text{ K}\cdot\sqrt{\frac{1\text{ AU}}d} :: temperature in the disc of a Sun
+W: "The tide on the far side comes from centrifugal force of the Earth's own turning." It comes from the weaker pull there.
+W: Thinking that astronauts are torn apart inside Roche's limit. They are held together by chemistry, not by gravity.
+W: "The Moon does not turn, since we always see one side." It turns once in each orbit.
+N: [2] The Moon at half its distance: by which factor would its tides be stronger? = 8 ~ 0.032
+N: [2] Find the tidal acceleration of the Moon on Earth ($r=6.37\cdot10^6$ m) in units of $10^{-6}$ m/s². Give your answer to 3 significant figures. = 1.1037 ~ 0.006
+N: [2] Roche's limit for a soft moon with half the density of its planet, in planet radii. Give your answer to 3 significant figures. = 3.07421 ~ 0.006
+N: [2] Mars ($R=3390$ km, density 3930) and Phobos (1860) at 9380 km. Find Roche's limit in km. Give your answer to 3 significant figures. = 10614.1 ~ 60.0
+N: [2] How warm is dust at 4 AU in this model, in K? = 140 ~ 0.56
+N: [2] The Moon goes out 3.8 cm a year. How many km in 10 million years? = 380 ~ 1.5
+N: [2] A moon's distance changes by 2% each way. By how many percent does the tidal stretch change each way (first order)? = 6 ~ 0.024
+N: [3] A star radiates 16 times as much as the Sun ($T\propto L^{1/4}$). Where is its snow line in AU, if the Sun's is at 2.7? = 10.8 ~ 0.043
+N: [2] Near a black hole with 10 solar masses, at 1000 km: how large is the difference in pull over 1 m of your body ($\frac{2GMr}{d^3}$ with $r=1$ m), in m/s²? Give your answer to 3 significant figures. = 2654.92 ~ 6.0
+C: [1] Tides are strongest at | half moon | *new and full moon | full moon only | winter | Sun and Moon pull along one line.
+C: [2] Why are there two tides a day? | there are two moons | *the Earth is stretched on both sides | the Moon turns twice | the wind | Near side pulled more, far side less.
+C: [2] Rings are found close to planets because | they are light | *moons cannot form or survive there | it is warm | of the magnetic field | Roche.
+C: [2] The energy of Io's volcanoes comes from | sunlight | radioactive rock mainly | *its orbit, by tides | Jupiter's heat | Bent to and fro.
+C: [2] All planets go round in the same direction because | the Sun pulls them round | *the disc they came from was turning | of chance | of the tides | Angular momentum stays.
+C: [2] Giants are born outside the snow line because there | it is dark | *ice gives much more solid material | gravity is stronger | the Sun is weak | Large cores can hold gas.
+C: [2] Months and days get longer because | the Earth cools | *tides carry angular momentum from the Earth to the Moon | the Moon is heavy | of meteors | The Moon goes out, the Earth slows.
+X: [2] By which factor do tides change if the mass is $m$ times and the distance $k$ times as large? (in m,k) = m/k^3
+X: [2] Snow line in AU for a dust temperature $T=280/\sqrt d$ and ice below $s$ kelvin. (in s) = (280/s)^2
+Q: [4] Explain why the Sun pulls the Earth far more strongly than the Moon does, but the Moon makes the larger tides.
++ tides come from the difference between near and far side :: difference|near|far
++ the difference goes like $\frac M{d^3}$ :: d^3|cube|third power
++ the Moon is 390 times closer :: close|distance|near
++ so the cube beats the mass of the Sun :: cube|outweigh|beats|more
+A: A tide is made by the difference between the pull at the near side and at the middle of the Earth. The pull goes like $\frac M{d^2}$, its difference like $\frac M{d^3}$. The Sun has 27 million times the mass of the Moon, but it is 390 times further away, and $390^3$ is 59 million. So the Moon wins by about 2.2.
+Q: [3] Why is it likely that a planet very close to its star always shows it the same face?
++ strong tides in the planet, $\frac1{d^3}$ :: tide|strong
++ friction in the tide hills slows the turning :: friction|brake|slow
++ until one turn takes as long as one orbit :: same|orbit|equal|one turn
+A: Close to the star the tides are very strong. As long as the planet turns faster than it goes round, the hills run through its rock and air, and friction slows it down. This ends only when one turn takes as long as one orbit, so that the hills stand still. Then one side has day for ever. Our Moon did the same with the Earth.
+
+
+== as-4-2
+S: On 23 February 1987 at 7:35, two dozen flashes lit up in tanks of water deep under Japan and America. Nobody noticed. A few hours later the light of an exploding star in a neighbouring galaxy arrived. The flashes were neutrinos from its heart, and they had left before the light could get out. For all of history we had known the sky only from its light. Now it has begun to speak in other ways.
+<<<
+## Neutrinos
+!key Neutrinos hardly touch anything. So they come straight from places where light is trapped. But a detector must be huge and patient.
+### Worked example 1: ten seconds in 1987
+A collapsing star sends out $3\cdot10^{46}$ J in neutrinos with about 15 MeV each. The star was 168 000 light years away ($1.6\cdot10^{21}$ m). How many went through each cm² of the Earth? How many reacted in 2000 t of water?
+Step 1. Number: $\frac{3\cdot10^{46}}{2.4\cdot10^{-12}}=1.25\cdot10^{58}$, of all six kinds.
+Step 2. Divide by $4\pi d^2=3.2\cdot10^{43}$ m²: $3.9\cdot10^{14}$ per m², $4\cdot10^{10}$ per cm². Through you went about $10^{14}$.
+Step 3. Only one kind in six reacts well with the protons, with $\sigma\approx2\cdot10^{-45}$ m². 2000 t of water have $1.3\cdot10^{32}$ free protons: $\frac{3.9\cdot10^{14}}6\cdot2\cdot10^{-45}\cdot1.3\cdot10^{32}=16.9$. In Japan they saw about a dozen. That is a good match for a thing that nobody had ever seen.
+### Worked example 2: a cube of ice
+At the South Pole more than 5000 lamps in reverse, light sensors, hang in 1 km³ of ice. They look for single neutrinos with energies a thousand times larger than at CERN. Why ice, and why so much?
+Step 1. A neutrino that hits a nucleus makes a muon. It runs through the ice faster than light does **in ice**, and makes a blue shock wave, as a jet makes a bang.
+Step 2. The angle: $\cos\theta=\frac1n=\frac1{1.31}$, $\theta=40.2$°. From the times at which the sensors see it, one gets the direction.
+Step 3. Even at these energies only a few in a hundred thousand react in the cube. In 2017 one came from the direction of a galaxy whose black hole shoots a beam at us, 4 thousand million light years away.
+## Gravitational waves
+!def Gravitational wave | Moving masses send out ripples of space itself. A ring of free stones is stretched one way and squeezed the other, by turns. The **strain** is $h=\dfrac{\Delta L}L$.
+### Worked example 3: how much is $10^{-21}$?
+The first wave had $h\approx10^{-21}$. By how much did an arm of 4 km change?
+Step 1. $\Delta L=10^{-21}\cdot4000=4\cdot10^{-18}$ m.
+Step 2. A proton is about $1.7\cdot10^{-15}$ m wide: 400 times more.
+Step 3. How can one measure this with mirrors made of atoms? Laser light goes to and fro in each arm some 300 times, and there are about $10^{20}$ photons a second. The beam averages over the whole surface, and the number of photons averages out the noise.
+!def Chirp mass | Two masses circle each other, lose energy and come closer. The frequency climbs: $\dot f=\dfrac{96}5\pi^{8/3}\left(\dfrac{G\mathcal M}{c^3}\right)^{5/3}f^{11/3}$, with $\mathcal M=\dfrac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}}$. Measure $f$ and $\dot f$ and you know the masses.
+!fig {"t":"chart","x":[0,0.98],"y":[-2.6,2.6],"lx":"","ly":"strain","c":[{"f":"0.55*(1-x)^(-0.25)*cos(42*(1-x)^0.625)","from":0,"to":0.975,"col":"blue"}]} | The sound of two black holes, in the last moments: faster and stronger until it breaks off. Played on a loudspeaker it is a short chirp.
+### Worked example 4: the first two
+14 September 2015: two black holes with about 36 and 29 solar masses. Find $\mathcal M$, and the energy sent out if the final hole has 62.
+Step 1. $\mathcal M=\frac{(1044)^{0.6}}{65^{0.2}}=28.1$ solar masses.
+Step 2. $36+29-62=3$ solar masses are missing: $E=3\cdot1.99\cdot10^{30}\cdot9\cdot10^{16}=5.36\times10^{47}$ J.
+Step 3. Most of it in a fifth of a second. For that moment it was brighter than all the stars in the visible universe together, and it was completely dark.
+### Worked example 5: how far away were they?
+Near the end the orbit has about twice the size of the holes. A rough rule: $h\approx\frac{R_s}{d}\cdot0.1$ with $R_s=\frac{2GM}{c^2}$ for the total mass 65. Find $d$ for $h=10^{-21}$ (at the source it is a bit weaker after turning the detector).
+Step 1. $R_s=2.95$ km $\cdot65=192$ km.
+Step 2. $d=\frac{0.1\cdot1.92\cdot10^5}{10^{-21}}=1.9\cdot10^{25}$ m.
+Step 3. That is $2\cdot10^9$ light years. The exact result is 1.4. When the wave set out, there were only single cells on Earth.
+### Worked example 6: one event, two messengers
+17 August 2017: a chirp of 100 seconds from two neutron stars, 130 million light years away. 1.7 seconds after its end a flash of gamma rays arrived. What does this say about the speed of gravity?
+Step 1. Way: $130\cdot10^6\cdot3.15\cdot10^7$ s $=4.1\cdot10^{15}$ light seconds.
+Step 2. If they left together, the speeds differ by at most $\frac{1.7}{4.1\cdot10^{15}}=4.15\times10^{-16}$ of $c$.
+Step 3. Dozens of theories of gravity died that afternoon. Seventy telescopes turned to the place and saw a glow that was red with fresh heavy elements: several Earth masses of gold.
+## Cosmic rays
+Protons and nuclei rain from all directions. The strongest one, seen in 1991, had $3\cdot10^{20}$ eV: one single proton, or nucleus, with the energy of a well-thrown tennis ball. People named it after what they said when they saw it: the "Oh-My-God" particle.
+!warn Charged particles are bent by magnetic fields in space, so they do not point back to where they came from. Neutrinos, light and gravitational waves do.
+### Going deeper: the hum of the whole universe
+Pulsars are clocks. If a very long gravitational wave rolls through the galaxy, some of them seem to tick a bit early and others a bit late, and how this depends on the angle between them was worked out in 1983. Teams on four continents watched some hundred pulsars for up to 25 years. In 2023 they reported a sign of the pattern: a slow hum with waves that are light years long. The likely singers are pairs of black holes with thousands of millions of solar masses, all over the universe, circling each other in the middle of galaxies that have merged. Each turn takes years. We have used dead stars as a detector the size of the Milky Way.
+!exam For each messenger say three things: where it is made, what it can pass through, and if it points back to its source.
+>>>
+F: h=\frac{\Delta L}L :: strain
+F: \mathcal M=\frac{(m_1m_2)^{3/5}}{(m_1+m_2)^{1/5}} :: chirp mass
+F: \cos\theta=\frac1{n\beta} :: angle of the blue light in water or ice
+F: N=\Phi\,\sigma\,N_{\text{targets}} :: how many react
+W: "Nothing is faster than light", used for ice. Faster than light **in ice** is allowed.
+W: Mixing up gravitational waves with gravity waves on water.
+W: Thinking that sound from space was recorded. The loudspeaker plays the strain at its own frequency.
+N: [2] $h=5\cdot10^{-22}$ on an arm of 3 km. Find $\Delta L$ in units of $10^{-18}$ m. = 1.5 ~ 0.006
+N: [2] Two neutron stars with 1.4 solar masses each. Find the chirp mass. Give your answer to 3 significant figures. = 1.21877 ~ 0.006
+N: [2] In water $n=1.33$. Find the angle of the blue light for a very fast muon, in degrees. Give your answer to 3 significant figures. = 41.2465 ~ 0.06
+N: [2] How fast must an electron be at least to shine in water, as a share of $c$? Give your answer to 3 significant figures. = 0.75188 ~ 0.0006
+N: [2] $10^{15}$ neutrinos per m², $\sigma=10^{-45}$ m², $10^{33}$ targets. How many react? = 1000 ~ 4.0
+N: [2] $3\cdot10^{20}$ eV in joules? Give your answer to 3 significant figures. = 48.06 ~ 0.06
+N: [2] Two sources are equal, but one is 3 times as far away. By which factor is its strain smaller? = 3 ~ 0.012
+N: [2] An orbit takes 0.02 s. The wave has twice the frequency of the orbit. What is it, in Hz? = 100 ~ 0.4
+N: [2] $\dot f\propto f^{11/3}$. By which factor does $\dot f$ grow when $f$ doubles? Give your answer to 3 significant figures. = 12.6992 ~ 0.06
+C: [1] The neutrinos of 1987 came before the light, because | they are faster than light | *they left the star at once, and light was trapped inside for hours | the light went a longer way | of the telescope | The shock had to reach the surface first.
+C: [2] A chirp gets higher because | the holes grow | *they come closer and circle faster | space cools | the detector warms up | They lose energy.
+C: [2] The strain falls with distance like | *$\frac1d$ | $\frac1{d^2}$ | $\frac1{d^3}$ | it does not fall | We measure the amplitude, not the energy.
+C: [2] Why are there two or three detectors far apart? | to save money | *to find the direction and to rule out a lorry passing by | for summer and winter | one is always broken | The wave arrives at slightly different times.
+C: [2] A cosmic proton does not show its source, because | it is too fast | *magnetic fields bend its path | it is too heavy | it decays | Only neutral messengers go straight.
+C: [2] A detector for neutrinos is built deep underground, because | it is cool there | *rock keeps out the rain of other particles | neutrinos come from below only | ground is cheap | The Earth is a filter that only neutrinos pass.
+C: [2] Two black holes merge without any light, because | they are too far away | *there is no matter around that could shine | light is too slow | they are cold stars | Dark and still the loudest event.
+X: [2] Chirp mass of two equal masses $m$. (in m) = m/2^(1/5)
+X: [2] Smallest speed for blue light in a medium with index $n$, as a share of $c$. (in n) = 1/n
+Q: [4] What could one learn from the neutron star event of 2017 that light alone or the waves alone would not have told?
++ waves gave the masses and the distance :: mass|distance
++ light showed the place and the galaxy :: place|galaxy|where
++ both together: gravity is as fast as light :: speed|fast|same time
++ the glow showed heavy elements such as gold :: gold|heavy element
+A: The waves told the masses of the two stars and how far away they were, but only roughly where. Light showed the exact place and the galaxy. Together: both signals came within 1.7 s after 130 million years, so gravity runs as fast as light. The colours of the glow showed fresh heavy elements, so such crashes make gold. And distance and redshift together gave a new way to measure how fast the universe grows.
+Q: [3] Why do we need a detector of a cubic kilometre for neutrinos, when a phone camera is enough for light?
++ neutrinos react extremely rarely :: rare|hardly|seldom|small cross
++ nearly all fly through :: through|pass
++ many targets make up for it :: many|more|targets|volume
+A: A photon is caught by the first atoms it meets. A neutrino flies through the whole Earth and in nearly all cases nothing happens. The only cure for such a small chance is a huge number of targets, so one takes a cubic kilometre of ice, and waits for years.
+
+== as-5-1
+S: Look through the foot of a wine glass at a candle: you see a ring, an arc, sometimes four candles. The sky does the same. A galaxy stands before another one further back, bends its light, and we see the back one four times. From the shape of the arc one reads how heavy the front one is, whether it shines or not. That is how one weighs what cannot be seen. And the scales say: most of it cannot be seen.
+<<<
+## One angle
+!thm Einstein's deflection | Light that passes a mass $M$ at the distance $b$ is bent by $\hat\alpha=\frac{4GM}{c^2b}$. Twice as much as Newton's particle would be.
+### Worked example 1: the edge of the Sun
+$M=1.99\cdot10^{30}$ kg, $b=6.96\cdot10^8$ m. How much?
+Step 1. $\frac{4GM}{c^2}=5.91$ km.
+Step 2. $\frac{5910}{6.96\cdot10^8}=8.49\cdot10^{-6}$ rad $=1.75''$.
+Step 3. As wide as a coin seen from three kilometres. On 29 May 1919 Eddington measured it in the eclipse on Príncipe, Crommelin in Brazil. "Lights all askew in the heavens", wrote the New York Times. Today radio telescopes check it to one part in ten thousand, without waiting for an eclipse.
+!thm The ring | If source, lens and we stand in one line we see a ring with the radius $\theta_E=\sqrt{\frac{4GM}{c^2}\,\frac{D_{LS}}{D_L\,D_S}}$.
+### Worked example 2: weigh a galaxy with a ruler
+A ring of $1.5''$. $D_L=1.0$, $D_S=1.7$, $D_{LS}=1.0$ Gpc. How heavy is the front galaxy inside the ring?
+Step 1. $\theta_E=7.27\cdot10^{-6}$ rad. $M=\frac{c^2\theta_E^2}{4G}\,\frac{D_LD_S}{D_{LS}}$.
+Step 2. $=\frac{9\cdot10^{16}\cdot5.29\cdot10^{-11}}{2.67\cdot10^{-10}}\cdot1.7\cdot3.09\cdot10^{25}=4.70\cdot10^{11}$ solar masses.
+Step 3. No assumption about what it is made of, whether it is at rest, or how it moves. A ruler suffices. Its stars weigh about half of it.
+### Worked example 3: two pictures
+The source lies $\beta=0.6''$ beside the line, $\theta_E=1''$. Where are the pictures, how bright?
+Step 1. $\theta=\frac{\beta\pm\sqrt{\beta^2+4\theta_E^2}}2=\frac{0.6\pm2.088}2$: $1.34''$ and $-0.744''$, one on each side.
+Step 2. Together brighter by $\frac{u^2+2}{u\sqrt{u^2+4}}$ with $u=\frac\beta{\theta_E}$: $\frac{2.36}{0.6\cdot2.088}=1.88$.
+Step 3. The lens throws no light away and makes none: it only draws the picture larger. With the brightest clusters it reaches a factor of thousands. In 2022 Hubble so saw **one single star**, Earendel, whose light left 12.9 thousand million years ago.
+!fig {"t":"draw","h":220,"e":["disc 50 110 7 blue","ring 240 110 18 gold","disc 430 110 7 ink","line 50 110 240 60 blue","line 240 60 430 110 blue","line 50 110 240 160 blue","line 240 160 430 110 blue","dash 430 110 60 12 red","dash 430 110 60 208 red","text 50 136 blue |quasar","text 240 114 gold |M","text 430 136 ink |we","text 150 16 red |here we see it","text 150 206 red |and here"]} | Light goes both ways round. We look back along straight lines and see the one source twice.
+### Worked example 4: a clock in the sky
+A quasar flares up. In picture A one sees it at once, in B 30 days later. What does one learn?
+Step 1. The ways differ in length by 30 light days, of thousands of millions of light years.
+Step 2. The angles give all **ratios** of distances, the delay one real length. So: the size of the universe. $H_0\propto\frac1{\Delta t}$.
+Step 3. Sjur Refsdal thought of this in 1964, fifteen years before the first double quasar was found. In 2014 a supernova appeared four times round a galaxy; from the model of the cluster one foretold a fifth for the end of 2015. It came on 11 December. A film of which one knew the end.
+## What the scales say
+### Worked example 5: two clusters that ran through each other
+In the Bullet Cluster two clusters collided. The gas (hot, seen in X-rays, most of the ordinary matter) lies in the middle, braked. The galaxies went through. Where is the mass?
+Step 1. If there is no dark matter the mass has to be where the gas is.
+Step 2. Lensing (2006): it lies with the **galaxies**, on both sides, away from the gas.
+Step 3. So most of it is something that does not even bump into itself. This is hard to explain by changing the law of gravity. Hard, not impossible: people keep trying, and that is right.
+### Worked example 6: count the dark stars
+Could it be dark lumps, planets, old stars, black holes? If one passes before a star it becomes brighter for a while. $M=0.5$ suns, half way to a star at 50 kpc, moving at 200 km/s. For how long?
+Step 1. Radius: $R_E=\sqrt{\frac{4GM}{c^2}\cdot\frac{25\cdot25}{50}\ \text{kpc}}=\sqrt{1477\cdot2\cdot3.86\cdot10^{20}}$ m $=7.14$ AU.
+Step 2. $t=\frac{R_E}v=61.8$ days.
+Step 3. Two teams watched ten million stars every night for years. They found some dozen such events, not hundreds: at most a small part of what is needed. The dark matter is not made of dark stars. With the same method, though, one finds **planets**: a second little spike of a few hours. Some 200 so far.
+### Worked example 7: a hint in the shapes
+A cluster stretches the pictures behind it by 1%. Galaxies are themselves oval, with a spread of 0.3. How many must one average?
+Step 1. The oval shapes lie at random. $\frac{0.3}{\sqrt N}=0.002$ for 5σ.
+Step 2. $N=150^2=22500$.
+Step 3. So since 2023 the space telescope Euclid has been measuring one and a half thousand million galaxies. From the tiny, common tilt it draws a map of the dark matter in the whole sky, and how it has clotted in ten thousand million years.
+### Going deeper: a dishwasher and a letter
+In spring 1936 a Czech engineer, Rudi Mandl, came to Einstein's house in Princeton. He washed dishes for a living, and he had an idea: stars could act as lenses, and that might even explain why whole groups of animals had died out. Einstein was friendly, worked out the lens and left the animals out. Mandl did not let go, until Einstein wrote two pages for Science. "Some time ago R. W. Mandl paid me a visit and asked me to publish the results of a little calculation, which I had made at his request." There was "of course no hope of observing this phenomenon directly". To the editor he wrote: "It is of little value, but it makes the poor guy happy." A year later Fritz Zwicky in Pasadena read it. Zwicky, whom hardly anyone could bear, for he called his colleagues spherical bastards (bastards from whichever side one looks), had already found in 1933 that the galaxies in the Coma cluster fly far too fast, and had written of *dunkle Materie*. He saw at once: not stars, whole **galaxies** must be the lenses, and these one would see, and weigh the dark matter with them. That was in 1937. The first lens was found in 1979. In Einstein's notebooks people later found the same calculation from 1912, three years before his theory was finished. He had forgotten it.
+!exam The deflection falls as $\frac1b$, the ring grows as $\sqrt M$. And lensing sees **all** mass, light or dark.
+>>>
+F: \hat\alpha=\frac{4GM}{c^2b} :: how strongly a mass bends light
+F: \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_LD_S}} :: radius of Einstein's ring
+F: \mu=\frac{u^2+2}{u\sqrt{u^2+4}} :: how much brighter
+W: "A gravitational lens has a focus." It bends most in the middle: rings and arcs, not a point.
+W: Forgetting the root: four times the mass is twice the ring.
+W: Lensing changes no colours: red and blue are bent alike. So one recognises copies.
+N: [2] How large is the bending at 3 solar radii, in arcseconds? Give your answer to 3 significant figures. = 0.583333 ~ 0.0006
+N: [2] A ring with 4 times the mass, same distances. By what factor larger? = 2 ~ 0.008
+N: [2] $\beta=0$, $\theta_E=1.2''$. Diameter of the ring in arcseconds? = 2.4 ~ 0.0096
+N: [2] $\beta=1$, $\theta_E=1$. The outer picture? Give your answer to 3 significant figures. = 1.61803 ~ 0.006
+N: [2] $u=1$. How many times brighter? Give your answer to 3 significant figures. = 1.34164 ~ 0.006
+N: [2] $u=0.1$. How many times brighter? Give your answer to 3 significant figures. = 10.0375 ~ 0.06
+N: [2] 9 times the mass of a dark lens. By what factor does the brightening last longer? = 3 ~ 0.012
+N: [2] Tilt of 0.3%, spread of shape 0.3. How many galaxies for a tilt at 3σ? = 90000 ~ 360.0
+N: [2] $\frac{4GM}{c^2}$ for $10^{12}$ solar masses, in light years? Give your answer to 3 significant figures. = 0.624426 ~ 0.0006
+C: [1] If source, lens and we are in line we see | nothing | *a ring | two points | a cross | The same all round.
+C: [2] Einstein's deflection is ... Newton's | half | equal to | *twice | four times | That is what 1919 decided.
+C: [2] Lensing measures | only stars | only gas | *all mass | only dark matter | Whatever bends space.
+C: [2] In the Bullet Cluster the mass lies | with the gas | *with the galaxies, away from the gas | nowhere | in the middle | It went through.
+C: [2] A star that becomes brighter once, evenly and in all colours alike, was probably | a variable star | *lensed by something passing in front | a supernova | an eclipse | Symmetric and without colour.
+C: [2] The delay between two pictures gives | the mass alone | *a real length and so the size of the universe | the colour | the age of the quasar | All else are angles.
+C: [2] Pictures of the same source are recognised by | the same brightness | *the same spectrum | the same place | nothing | Lenses change no colours.
+X: [2] Bending with $s=\frac{2GM}{c^2}$ at the distance $b$? (in b,s) = 2*s/b
+X: [2] Mass in a ring of angle $t$ with $k=\frac{4G}{c^2}$, distances $l$, $s$, and between them $d$? (in d,k,l,s,t) = t^2*l*s/(k*d)
+Q: [4] Give three independent hints that there is dark matter, and say what each measures.
++ rotation of galaxies / clusters: speeds :: rotation|speed|fast|cluster
++ lensing: bending of light :: lens|bend|ring|arc
++ Bullet Cluster: mass not where gas is :: bullet|collision|gas
++ (or) background radiation, growth of structure :: background|structure|microwave|early
+A: First: stars at the edge of galaxies, and galaxies in clusters, move much faster than the visible mass allows; one measures speeds. Second: gravitational lenses bend the light of what lies behind more strongly than the visible matter could; one measures angles. Third: in colliding clusters the mass lies beside the gas, although the gas is most of the ordinary matter. And the ripples in the cosmic background fit only if about five sixths of matter is dark.
+Q: [3] Why does one need a statistic over thousands of galaxies to see weak lensing, and why does it work nevertheless?
++ effect 1%, own shape 30% :: 1%|small|tiny|own shape
++ own directions random, cancel :: random|cancel|average
++ lensing tilts all in the same way :: same|common|together
+A: The lens stretches each picture by only about 1%, but galaxies are oval by themselves, by some 30%. In a single one it cannot be seen. The directions of their own shapes however are random and cancel when one averages over many. The stretching is the same for neighbours, and stays. With $N$ galaxies the noise falls like $1/\sqrt N$.
+
+
+== as-5-2
+S: In April 2019 people saw for the first time a black hole: an orange ring, a little blurred, with a dark spot. To see it one had to make out a doughnut on the Moon. No mirror can do that. So eight telescopes from Hawaii to the South Pole looked at the same moment, wrote everything on hard discs, and the discs flew by aeroplane. In a hall the pieces were put together to an eye as large as the Earth. How does that work?
+<<<
+## Collecting light
+### Worked example 1: how many photons?
+A star of magnitude 0 gives about $10^{10}$ photons per second and m² in visible light. Your pupil has 0.4 cm². The faintest star, magnitude 6?
+Step 1. Five magnitudes are a factor 100; six: $100^{6/5}=251$.
+Step 2. $\frac{10^{10}}{251}\cdot4\cdot10^{-5}=1590$ photons per second.
+Step 3. A mirror of 8 m has 50 m²: a million times more, and it can look for hours. With Hubble's deepest picture, magnitude 31, there comes in **one** photon per minute from a galaxy.
+### Worked example 2: how long must one look?
+!key Signal $S\,t$, noise $\sqrt{(S+B)\,t}$ (sky $B$). $\text{SNR}=\frac{S\sqrt t}{\sqrt{S+B}}$.
+A galaxy gives 2 electrons a second, the sky below it 48. For SNR 10?
+Step 1. $t=\frac{100\cdot(S+B)}{S^2}=\frac{100\cdot50}{4}=1250$ s.
+Step 2. Half as bright: $100\cdot49=4900$ s: nearly four times. In a dark sky time goes with $\frac1{S^2}$.
+Step 3. So a dark sky is worth as much as a large mirror. A town that lights its streets downwards and not upwards makes telescopes larger.
+### Worked example 3: how sharp?
+Mirror 8 m, 550 nm: $1.22\frac\lambda D$. And in truth?
+Step 1. $8.4\cdot10^{-8}$ rad $=17.3$ milliarcseconds.
+Step 2. Air trembles: about $0.8''$ $=$ 40 times worse. Without help 8 m see no sharper than 15 cm. They only see fainter things.
+Step 3. **Adaptive optics**: watch a bright star, or make one with a laser 90 km up in the sodium layer, measure how the wave is bent, and bend a thin mirror against it, a thousand times a second. With this one followed the star S2 round the black hole at the centre of the Milky Way for thirty years. Nobel Prize 2020 for Andrea Ghez and Reinhard Genzel.
+## Two are better than one
+!thm Interferometer | Two dishes at the distance $B$ (across the line of sight) see together a stripe pattern in the sky with the width $\frac\lambda B$. They measure **one** Fourier component of the picture. Finest detail: $\approx\frac\lambda{B_{\max}}$.
+### Worked example 4: which direction?
+Two dishes, 300 m apart, wavelength 21 cm. A source stands $\theta$ from the vertical. Path difference? How narrow are the stripes?
+Step 1. $300\sin\theta$. If that is $m\lambda$: in step.
+Step 2. Stripes: $\frac{0.21}{300}=7\cdot10^{-4}$ rad $=2.41'$.
+Step 3. One dish of 25 m sees $\frac{\lambda}{D}$: 29'. So together ten times as fine. What they do not have is the area. An interferometer is a mirror with almost everything scraped off.
+!fig {"t":"draw","h":220,"e":["line 40 180 440 180 dim","path 90 150 105 164 120 168 135 164 150 150 ink","line 120 168 120 180 ink","path 330 150 345 164 360 168 375 164 390 150 ink","line 360 168 360 180 ink","line 238 10 215 39 blue","arrow 470 20 370 144 blue","dash 360 156 215 39 dim","both 215 39 123 152 red","text 240 200 t |baseline B","both 124 188 356 188 t","text 126 88 red |extra way","text 340 40 blue |from the source"]} | The wave reaches one dish earlier. From the delay comes the direction, and from many pairs a picture.
+### Worked example 5: how many pairs?
+27 dishes in New Mexico. How many pairs? And if one waits?
+Step 1. $\frac{27\cdot26}2=351$ Fourier components at one glance.
+Step 2. The Earth turns, and with it each pair draws an ellipse in Fourier space. After 8 hours the plane is well covered.
+Step 3. Martin Ryle and Antony Hewish got the Nobel Prize for this in 1974, the first for astronomy. What stays empty has to be guessed: as few and simple sources as possible. It is the tomography of the heavens.
+### Worked example 6: the doughnut on the Moon
+M87*: $6.5\cdot10^9$ solar masses, 16.8 Mpc. How large is the ring? Does the Earth suffice?
+Step 1. The shadow has the diameter $\sqrt{27}\cdot\frac{2GM}{c^2}=5.2\cdot1.92\cdot10^{13}$ m $=1.0\cdot10^{14}$ m.
+Step 2. Angle: $\frac{1.0\cdot10^{14}}{5.18\cdot10^{23}}=1.93\cdot10^{-10}$ rad $=39.7$ µas.
+Step 3. At 1.3 mm and 10 700 km: $\frac\lambda B=25.1$ µas. It just suffices. Seen was: $42\pm3$ µas. The light of the ring left when the dinosaurs had been gone for ten million years and the first primates were climbing about in the trees.
+### Worked example 7: put half a ton of discs together
+Each station writes 64 Gbit/s for 8 hours. How much? Why aeroplanes?
+Step 1. $64\cdot10^9\cdot28\,800/8=230$ TB.
+Step 2. By a line of 100 Mbit/s: 213 days. By aeroplane: a day. From the South Pole one had to wait till spring, for in winter none flies.
+Step 3. At each station stands a hydrogen maser which loses a second in some ten million years. Shift the tapes until they fit to a million-millionth of a second, multiply, average. Four teams made pictures without being allowed to speak with each other. When they laid them side by side in July 2018 there was the same ring on all.
+### Going deeper: a merry-go-round
+In 1931 a young engineer of the telephone company, Karl Jansky, was to find out what crackled in radio calls over the Atlantic. In a potato field in New Jersey he built an aerial thirty metres long on four wheels of a Ford Model T, which turned once in twenty minutes; the people called it "Jansky's merry-go-round". He heard near thunderstorms, distant thunderstorms, and a faint steady hiss whose source he did not know. It wandered through the sky once a day. The Sun? No: it came four minutes **earlier** every day. He asked an astronomer friend what that means. Four minutes a day: that is what the **stars** do. It came from the middle of the Milky Way. The New York Times had it on the front page in May 1933. Jansky wanted to build a large dish; the company knew now that one could do nothing about the noise and gave him other work. No astronomer took it up. Only a radio amateur, Grote Reber, built a dish of nine metres in his mother's garden in 1937, by himself with his own money, and for ten years he was the only radio astronomer in the world. Jansky died at forty-four. The unit of radio brightness is called after him: $10^{-26}$ W per m² and Hz. All the energy that all radio telescopes have ever collected would not melt a snowflake.
+!exam Area gives light, diameter gives sharpness. $\frac\lambda D$ in radians, times 206 265 for arcseconds.
+>>>
+F: \text{SNR}=\frac{S\sqrt t}{\sqrt{S+B}} :: signal against star and sky
+F: \theta\approx\frac\lambda{B_{\max}} :: sharpness of an array
+F: \frac{N(N-1)}2 :: pairs from N dishes
+F: \sqrt{27}\,\frac{2GM}{c^2} :: diameter of a black hole's shadow
+W: "Larger mirrors see sharper." From the ground only with adaptive optics.
+W: "The ring is the horizon." It is the light that just got away, 2.6 times as large.
+W: "An array collects as much as one dish of that size." As sharp, not as bright.
+N: [2] How many times more light has a mirror of 8 m than one of 2 m? = 16 ~ 0.064
+N: [2] Star of magnitude 10 against magnitude 5: how many times fainter? = 100 ~ 0.4
+N: [2] $S=5$, $B=20$ electrons per second. SNR after 400 s? = 20 ~ 0.08
+N: [2] $S=1$, $B=99$. Seconds for SNR 5? = 2500 ~ 10.0
+N: [2] How many pairs do 66 dishes make? Give your answer to 3 significant figures. = 2145.0 ~ 6.0
+N: [2] $\lambda=1$ mm, baseline 16 km. Sharpness in milliarcseconds? Give your answer to 3 significant figures. = 12.8916 ~ 0.06
+N: [2] $1.22\frac\lambda D$ for 6.5 m at 2 µm, in arcseconds? Give your answer to 3 significant figures. = 0.0774287 ~ 6e-05
+N: [2] The shadow of Sagittarius A*, $4.3\cdot10^6$ suns at 8.28 kpc, in µas? Give your answer to 3 significant figures. = 53.2767 ~ 0.06
+N: [2] How many times weaker does a source look by 2.5 magnitudes? = 10 ~ 0.04
+C: [1] The sharpness of a telescope in space goes with | its length | *wavelength over diameter | its area | its price | Diffraction.
+C: [2] An interferometer of two dishes measures | the whole picture | *one Fourier component | only brightness | only the distance | One pattern of stripes.
+C: [2] That the Earth turns | disturbs | *gives each pair new directions | makes it blurred | does not matter | More of the plane is filled.
+C: [2] If the sky is much brighter than the source, half the brightness needs | twice the time | *four times the time | the same | half | 1/S².
+C: [2] Adaptive optics corrects | the colour | *the trembling of the air | the mirror's weight | the Earth's turning | A thousand times a second.
+C: [2] Jansky knew it was stars and not the Sun, as | it was loud | *it came four minutes earlier each day | it was hot | it was at night | Sidereal day.
+C: [2] A black hole's shadow is ... its horizon | smaller than | equal to | *2.6 times as wide as | ten times | Half of the root of 27.
+X: [2] Time for the ratio $r$ with signal $s$ and sky $b$ per second? (in b,r,s) = r^2*(s+b)/s^2
+X: [2] How many times fainter is a star by $m$ magnitudes? (in m) = 100^(m/5)
+Q: [4] How can eight telescopes be as sharp as one of the size of the Earth? What is missing?
++ each pair measures stripes of width lambda/B :: pair|stripes|Fourier|baseline
++ record the wave with time stamp and combine later :: record|clock|time|combine|disc
++ largest distance gives finest detail :: largest|distance|finest
++ little area and gaps in Fourier space, must be filled by assumptions :: area|gaps|missing|assum|faint
+A: Each station records the wave itself, with the time from an atomic clock. Later each pair is brought together. A pair at the distance $B$ sees stripes of the width $\lambda/B$ in the sky, one Fourier component of the picture. The largest distance, nearly the diameter of the Earth, decides the finest detail. What is missing is the area: only bright things can be seen. And there are gaps in the Fourier plane, so one must fill in with assumptions and check that different methods give the same.
+Q: [3] Why do astronomers build telescopes in space or on high deserts though it costs so much?
++ air blurs :: blur|tremble|seeing|sharp
++ air swallows infrared, UV, X-ray, water vapour :: absorb|swallow|infrared|X-ray|water
++ dark sky :: dark|light|town|glow
+A: Air trembles and blurs the picture; in space or high up there is less of it or none. Air also swallows most kinds of light: X-rays, much ultraviolet and, owing to water vapour, much of the infrared and of millimetre waves. In a dry high desert much more comes through. And far away from towns the sky is dark, so that faint things stand out and one needs less time.

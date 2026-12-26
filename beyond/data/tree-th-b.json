@@ -1,0 +1,49 @@
+{
+ "course": "th",
+ "part": "th-b",
+ "files": [
+  "src/th2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Real stuff, hot and cold",
+   "lectures": [
+    {
+     "id": "th-4-1",
+     "code": "4.1",
+     "title": "From gas to liquid",
+     "blurb": "Van der Waals, critical points and the way to almost zero",
+     "mins": 50
+    },
+    {
+     "id": "th-4-2",
+     "code": "4.2",
+     "title": "Heat on the move",
+     "blurb": "Conduction, convection, radiation and how to keep warm",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "When many act as one",
+   "lectures": [
+    {
+     "id": "th-5-1",
+     "code": "5.1",
+     "title": "Magnets, opals and forest fires",
+     "blurb": "Phase transitions and the critical point",
+     "mins": 60
+    },
+    {
+     "id": "th-5-2",
+     "code": "5.2",
+     "title": "Forces made of disorder",
+     "blurb": "Rubber, salt water and the price of a bit",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

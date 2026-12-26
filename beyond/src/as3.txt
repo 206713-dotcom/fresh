@@ -1,0 +1,179 @@
+== as-6-1
+S: Take a cubic centimetre of the space between the stars and you hold, on average, one atom. The best vacuum chambers on Earth still leave thousands of molecules in every cubic centimetre, so the space between the stars is emptier than anything we can make. And yet, stacked along a line of sight of twenty-six thousand light years, that nothing hides the centre of our own Galaxy so completely that only one visible photon in a million million gets through. Everything that will ever be a star is in there now, cold and dark and waiting. This lecture is about how to read it.
+<<<
+## Several kinds of nothing
+!def Interstellar medium | The gas and dust between the stars: about 10 to 15 per cent of the mass of the Milky Way's disc, by mass roughly 70 per cent hydrogen, 28 per cent helium, 1.5 per cent heavier elements, and about 1 per cent solid dust grains.
+!key The medium is not one thing. It sits in several phases at once, from 10 K to a million K, and they survive side by side because they are at nearly the same pressure.
+| phase | temperature | atoms per cm³ |
+| molecular cloud | 10 to 20 K | $10^2$ to $10^6$ |
+| cold neutral | 80 K | 30 |
+| warm neutral | 8000 K | 0.3 |
+| warm ionised | 8000 K | 0.1 |
+| hot ionised | $10^6$ K | $10^{-3}$ |
+### Worked example 1: why cold and warm can touch
+A cold cloud has $n=50$ cm$^{-3}$ at $T=80$ K. A warm cloud nearby has $n=0.5$ cm$^{-3}$ at $T=8000$ K. Can they share a boundary without one crushing the other?
+Step 1. For a gas, $P=nkT$, so compare $nT$: cold, $50\times80=4000$ K cm$^{-3}$.
+Step 2. Warm, $0.5\times8000=4000$ K cm$^{-3}$. The same.
+Step 3. So a cloud a hundred times denser and a hundred times colder is in balance with its surroundings and simply sits there. Astronomers quote $P/k$ in kelvin per cubic centimetre, and the value through most of the disc is a few thousand. The hot phase, blown by supernovae, is the odd one out: it is far above this pressure where it is young, and it is what tears the quiet structure apart.
+### Worked example 2: how much is there altogether?
+Take a disc of radius 15 kpc and thickness 300 pc with one hydrogen atom per cubic centimetre, with helium bringing the mean mass per atom to $1.4m_H$. What mass is that?
+Step 1. Density: $10^6\times1.4\times1.67\times10^{-27}=2.3\times10^{-21}$ kg m$^{-3}$. Per cubic parsec that is $0.0346$ solar masses, about a thirtieth of a Sun.
+Step 2. Volume: $\pi(15\,000\times3.09\times10^{16})^2(300\times3.09\times10^{16})=6.2\times10^{60}$ m³.
+Step 3. Mass: $7.33$ thousand million suns. A thirtieth of a star per cubic parsec, spread over a volume that size, is a Galaxy's worth of raw material.
+## The dust
+!def Extinction | Dust takes light out of the beam by absorbing and by scattering it. $A_\lambda=1.086\,\tau$ magnitudes, with $\tau=n\sigma L$ the optical depth. It is much stronger at short wavelengths: roughly $A_\lambda\propto\lambda^{-1.7}$ in the near infrared.
+### Worked example 3: a few grains and a wall of fog
+Grains are about 0.1 µm across with a density near 2500 kg m$^{-3}$, and hold 1 per cent of the mass. In gas of one atom per cm³, how many grains per cubic metre, and how much do they dim a star 1 kpc away?
+Step 1. Grain mass: $\frac43\pi(10^{-7})^3(2500)=1.05\times10^{-17}$ kg. Dust density is $0.01\times2.3\times10^{-21}$, so $n_d=2.24\times10^{-6}$ grains per m³: one grain in half a million cubic metres.
+Step 2. Cross-section $\pi r^2=3.1\times10^{-14}$ m²; over 1 kpc $=3.1\times10^{19}$ m, $\tau=n_d\sigma L=2.17$.
+Step 3. $A_V=1.086\tau=2.35$ magnitudes per kiloparsec, and the measured value is one to two. Grains that could be counted on the fingers in a cube the size of a house add up, over a kiloparsec, to a fog you cannot see through.
+!fig {"t":"chart","x":[0.35,2.5],"y":[0,2.1],"lx":"wavelength in micrometres","ly":"extinction, taking visible as 1","h":245,"xt":[[0.55,"V"],[1.25,"J"],[2.2,"K"]],"yt":[[0.5,"0.5"],[1,"1"],[2,"2"]],"c":[{"f":"(x/0.55)^(-1.7)","col":"gold","lab":"dust extinction","at":1.3,"dx":20,"dy":-26}],"pts":[{"x":0.55,"y":1,"col":"red","lab":"visible","dx":8,"dy":-14},{"x":2.2,"y":0.095,"col":"blue","lab":"infrared","dx":-14,"dy":-20}]} | The same cloud that stops thirty magnitudes of visible light stops only three in the infrared. That one curve is why the big new telescopes are built to see heat.
+### Worked example 4: looking into the middle
+Towards the Galactic centre $A_V\approx30$ magnitudes. By what factor is the visible light cut, and what happens at 2.2 µm?
+Step 1. $10^{30/2.5}=10^{12}$. One photon in a million million.
+Step 2. At 2.2 µm the extinction is about $0.11A_V=3.3$ magnitudes, a factor of $20.9$.
+Step 3. That is the whole reason the orbits of the stars around the black hole at the centre were measured in the infrared and not in visible light. The honest unknown here is what the grains are made of. Silicates and carbon, certainly, from the features at 9.7 µm and 3.4 µm; but the interstellar spectrum also carries more than five hundred broad absorption bands, first noticed by Mary Lea Heger in 1919, and after a century only one of them has a named carrier, the C$_{60}$ molecule with an electron missing.
+## Reading the gas
+!thm The 21 cm line | The electron and proton spins in neutral hydrogen can be parallel or opposed, split by $5.9\times10^{-6}$ eV. The flip is forbidden: an atom does it on average once in eleven million years. Its photon has $\nu=1420.4$ MHz.
+### Worked example 5: a line nobody should be able to see
+Why is a transition that slow the most useful line in radio astronomy, and what does its shift tell us?
+Step 1. There are $10^{21}$ atoms in a column of one square centimetre through the disc. At one flip per $3.5\times10^{14}$ s each, that column still emits $2.86\times10^{6}$ photons per second per cm², which is a strong radio signal.
+Step 2. Being forbidden is an advantage: the line is thin and optically thin, so the brightness counts the atoms directly, with no guesswork about how much light is trapped.
+Step 3. A cloud moving at 200 km s$^{-1}$ shifts it by $\frac vc\nu=0.948$ MHz, easily measured. Along one line of sight you see several clouds at several speeds; a model of how the Galaxy turns then puts each at its own distance. The spiral arms of the Milky Way were drawn this way, from inside, by people who could not step outside to look.
+### Worked example 6: the bubble one hot star blows
+A young O star pours out $Q=10^{49}$ ionising photons per second into gas with $n=10$ cm$^{-3}$. Ionisation balances recombination at the rate $\alpha_B=2.6\times10^{-19}$ m³ s$^{-1}$. How large is the ionised sphere?
+Step 1. Balance: $Q=\frac43\pi R^3n^2\alpha_B$, so $R=\left(\frac{3Q}{4\pi n^2\alpha_B}\right)^{1/3}$.
+Step 2. With $n=10^7$ m$^{-3}$: $R=14.6$ pc, and the mass inside is about $4530$ solar masses of glowing gas.
+Step 3. Each atom recombines every $\frac1{n\alpha_B}=12200$ years, so the whole nebula is re-ionised thousands of times during the star's life. What you photograph as a pink cloud is a steady state, not a thing.
+!note Molecular hydrogen is the commonest molecule in the universe and almost invisible. It is symmetric, so it has no dipole and no low rotational line; its first available transition needs about 510 K, and a cloud at 10 K has nothing like that. So we count CO instead, whose lowest line at 2.60 mm needs only 5.5 K, and multiply by a conversion factor measured elsewhere. That factor is good to about a factor of two, and most masses of molecular gas inherit its error.
+### Worked example 7: how far can we trust a tracer?
+A survey finds a cloud of $10^5$ solar masses from CO. What does that number actually rest on?
+Step 1. The CO line counts CO molecules, and CO is about one molecule in $10^4$ of the gas.
+Step 2. The ratio is set by comparing CO maps with gamma rays made by cosmic rays hitting gas, and with dust emission, in regions where both can be measured.
+Step 3. So the mass is a calibration carried from one place to another, and it is known to perhaps a factor of two, worse in galaxies poorer in heavy elements. When you read that a cloud holds $10^5$ suns, read it as somewhere between $5\times10^4$ and $2\times10^5$.
+### Going deeper: a line predicted in an occupied country
+In 1944 the Netherlands was under occupation, the observatories were nearly idle, and Jan Oort, in Leiden, had been struck by the news from America that radio waves were coming from the sky. Oort saw that radio would be useless for measuring distances unless there was a spectral line in it, and asked a student, Hendrik van de Hulst, to look for one. Van de Hulst worked out that the spin flip of neutral hydrogen should give a line near 21 cm, and said so at a colloquium in April 1944, though he thought the chances of detecting it modest. After the war three groups raced for it. On 25 March 1951 Harold Ewen and Edward Purcell at Harvard found it, using a plywood horn fixed outside a window on the corner of the building, so untidy that passers-by assumed it was for rubbish. Purcell told them to delay publication until the Dutch, whose equipment had just burned, could confirm. Seven weeks later Muller and Oort at Kootwijk had it too, and the two results appeared side by side in Nature in September 1951; Christiansen and Hindman in Australia published theirs within weeks. Within three years the first maps of the Milky Way's spiral arms were drawn from them.
+!exam For any tracer, ask three things: what does it count, what did it take to convert that into a mass, and what is the line of sight doing to it on the way.
+>>>
+F: P/k=nT :: the pressure of interstellar gas, in kelvin per cubic centimetre
+F: \tau=n\sigma L :: optical depth: how much is in the way
+F: A_\lambda=1.086\,\tau :: from optical depth to magnitudes lost
+F: R_S=\left(\frac{3Q}{4\pi n^2\alpha_B}\right)^{1/3} :: the bubble one hot star ionises
+W: "The dust is only one per cent, so it can be ignored." It decides what we can see at all.
+W: Taking extinction as the same at every wavelength. It falls steeply towards the infrared.
+W: Reading a CO mass as a measurement. It is a calibration carried in from elsewhere.
+N: [2] $P/k$ in K cm$^{-3}$ for $n=30$ cm$^{-3}$ at $T=100$ K? = 3000 ~ 12.0
+N: [2] Extinction in magnitudes for an optical depth of 1.50? Give your answer to 3 significant figures. = 1.629 ~ 0.006
+N: [2] By what factor is a star dimmed by 2.40 magnitudes? Give your answer to 3 significant figures. = 9.12011 ~ 0.006
+N: [2] Wavelength in cm of the 1420.4 MHz line? Give your answer to 3 significant figures. = 21.1067 ~ 0.06
+N: [2] Shift in MHz of that line for a cloud at 120 km s$^{-1}$? Give your answer to 3 significant figures. = 0.568539 ~ 0.0006
+N: [2] Strömgren radius in pc for $Q=10^{48}$ s$^{-1}$, $n=10^7$ m$^{-3}$, $\alpha_B=2.6\times10^{-19}$ m³ s$^{-1}$? Give your answer to 3 significant figures. = 6.78618 ~ 0.006
+N: [2] How many dust grains in a cubic kilometre, at $2.24\times10^{-6}$ per m³? = 2240 ~ 9.0
+N: [2] Mass in solar masses of one cubic parsec of gas at one atom per cm³ (mean $1.4m_H$)? Give your answer to 3 significant figures. = 0.0345897 ~ 6e-05
+N: [2] Extinction at 2.2 µm, as a fraction of the visible, if $A\propto\lambda^{-1.7}$? Give your answer to 3 significant figures. = 0.0947323 ~ 6e-05
+C: [1] Cold and warm interstellar clouds sit side by side because they have nearly the same | temperature | *pressure | density | colour | $nT$ is what must match.
+C: [2] Extinction by dust is strongest for | radio waves | *blue light | infrared light that has come a very long way | heat | Short waves are scattered most.
+C: [2] The centre of the Galaxy is studied in the infrared because dust there | glows blue | *takes out ten times less of it | is not present at all in that direction | is cold | Thirty magnitudes against three.
+C: [2] The 21 cm line comes from | an electron changing orbit | *a spin flipping over | a molecule turning end over end | a nucleus splitting | Hyperfine splitting.
+C: [2] Being a forbidden line makes 21 cm | useless to observe | *thin enough to count atoms directly | brighter than any other line in the radio sky | impossible | Optically thin.
+C: [2] A Strömgren sphere has a sharp edge because recombination | is slow | *goes as the square of the density | stops the star shining its hardest | is forbidden | Supply meets demand abruptly.
+C: [2] We measure CO rather than $H_2$ because molecular hydrogen | is too rare | *has no low-energy line | is heavier than carbon monoxide in a cold cloud | is ionised | Symmetry forbids it.
+X: [2] Optical depth for number density $n$, cross-section $s$ and path length $l$? (in l,n,s) = n*s*l
+X: [2] Strömgren radius for output $q$, density $n$ and coefficient $a$? (in a,n,q) = (3*q/(4*pi*n^2*a))^(1/3)
+Q: [4] Explain why the centre of our Galaxy is observed in the infrared, and what is given up by doing so.
++ visible extinction is about 30 magnitudes, a factor of 10^12 :: 30|magnitud|million million|10
++ extinction falls steeply with wavelength, so 2 µm loses only a few magnitudes :: falls|wavelength|less|2.2|infrared
++ the price: the sky and the telescope themselves glow at those wavelengths :: glow|warm|background|sky|thermal
++ and resolution is worse, since it goes as wavelength over diameter :: resolution|sharp|diffraction|lambda over
+A: In visible light the dust towards the centre takes out about thirty magnitudes, a factor of a million million, so nothing useful arrives. Extinction falls steeply with wavelength, so at 2.2 micrometres only about three magnitudes are lost and the stars can be seen and followed. What is given up is first the background: at infrared wavelengths the sky, the air and the telescope itself glow, so the instrument must be cooled and the sky subtracted constantly. Second, the resolution of a telescope goes as the wavelength over the diameter, so the same mirror gives a picture four times less sharp at 2.2 micrometres than in the visible.
+Q: [3] A transition that an atom makes once in eleven million years gives the best map of the Galaxy. Explain.
++ there are enormous numbers of atoms, so the rate per column is large :: many|10^21|column|number
++ the line is optically thin, so brightness counts atoms with no correction :: thin|count|direct|no correction
++ radio passes through the dust, and the Doppler shift gives speed and so distance :: dust|through|Doppler|shift|speed|distance
+A: The chance per atom is tiny, but a column through the disc holds something like $10^{21}$ atoms per square centimetre, so the number of flips per second is large and the signal is strong. Because the line is weak it is also optically thin, so the brightness is proportional to the number of atoms and needs no correction for trapped radiation. Radio waves pass through the dust that blocks everything else, and the Doppler shift of each cloud gives its speed, which a rotation model turns into a distance. Together that gives a map drawn from inside.
+
+
+== as-6-2
+S: A molecular cloud is about 10 K, colder than liquid nitrogen, and the sound of its own thunder would crawl through it at 190 metres a second. Gravity should crush such a thing in a few hundred thousand years, and if it did the Milky Way would turn its gas into some 250 new suns a year. It makes between one and two. Something is holding the collapse back by a factor of a hundred, and which of the candidates does most of the holding is still argued about. Everything else in this lecture, from the mass of a star to the jets that give it away, follows from the same tug of war.
+<<<
+## When gravity wins
+!thm Jeans criterion | A uniform cloud of mass $M$, radius $R$, temperature $T$ collapses if its gravitational energy beats twice its thermal energy. The critical mass is $M_J=\left(\frac{5kT}{G\mu m_H}\right)^{3/2}\left(\frac3{4\pi\rho}\right)^{1/2}$.
+### Proof: where the Jeans mass comes from
+Write the thermal energy as $K=\frac32NkT=\frac32\frac M{\mu m_H}kT$ and the gravitational energy of a uniform sphere as $|U|=\frac{3GM^2}{5R}$. The virial theorem says a cloud is in balance when $2K=|U|$; more mass than that and gravity wins. Setting $\frac{3MkT}{\mu m_H}=\frac{3GM^2}{5R}$ gives $M=\frac{5kTR}{G\mu m_H}$. Now eliminate $R$ with $M=\frac43\pi R^3\rho$, that is $R=\left(\frac{3M}{4\pi\rho}\right)^{1/3}$, and solve for $M$: $M^{2/3}=\frac{5kT}{G\mu m_H}\left(\frac3{4\pi\rho}\right)^{1/3}$, which on cubing and taking the square root gives the expression above. Note what it says: the critical mass falls as the density rises, like $\rho^{-1/2}$. $\blacksquare$
+### Worked example 1: the smallest lump that will fall in
+A cloud core has $T=10$ K and $10^4$ hydrogen molecules per cm³, with mean particle mass $\mu=2.3$. Find the sound speed and the Jeans mass.
+Step 1. $c_s=\sqrt{\frac{kT}{\mu m_H}}=189$ m s$^{-1}$, slower than a rifle bullet.
+Step 2. $\rho=10^{10}\times2.3\times1.67\times10^{-27}=3.85\times10^{-17}$ kg m$^{-3}$, which is some thirty thousand million million times thinner than air.
+Step 3. $M_J=5.52$ solar masses. So a few suns' worth of this material, gathered into one lump, cannot hold itself up.
+### Worked example 2: how fast does it fall?
+If pressure is simply removed, how long does a cloud of that density take to collapse?
+Step 1. Every shell falls on the mass inside it, and the answer depends on the density alone: $t_{\text{ff}}=\sqrt{\frac{3\pi}{32G\rho}}$.
+Step 2. $t_{\text{ff}}=3.39\times10^{5}$ years.
+Step 3. Denser gas falls faster, as $\rho^{-1/2}$: at $10^6$ cm$^{-3}$ it is only $33900$ years. Collapse runs away with itself, because the inner parts always have the shorter clock.
+### Worked example 3: the hundredfold problem
+The Milky Way holds about $10^9$ solar masses of molecular gas with free-fall times of a few million years. What star formation rate does that predict, and what is seen?
+Step 1. $\frac{10^9}{4\times10^6}=250$ solar masses a year.
+Step 2. Observed: one to two. So only about one per cent of the gas turns into stars per free-fall time.
+Step 3. Three things are offered: turbulence, which pushes outwards as pressure does; magnetic fields threading the cloud, which resist being squeezed sideways; and feedback, meaning the winds, the ionising light and finally the supernovae of the stars already made. All three are certainly present. Which one sets the one per cent, and whether the answer is the same in a dwarf galaxy and in a starburst, is not settled. It is the central open problem of the subject.
+### Worked example 4: why clouds break into many stars
+As a cold cloud collapses at constant temperature, what happens to the critical mass, and when does it stop happening?
+Step 1. $M_J\propto\rho^{-1/2}$ at fixed $T$. Going from $10^4$ to $10^6$ molecules per cm³ takes it from 5.5 suns to $0.552$.
+Step 2. So lumps inside the collapsing cloud become unstable in their turn, and those lumps break up again: fragmentation. One cloud makes a cluster, not a star.
+Step 3. It stops when the gas can no longer get rid of the heat of compression. Above about $10^{10}$ molecules per cm³ the core becomes opaque to its own infrared, the temperature starts to climb, and since $M_J\propto T^{3/2}$ the critical mass turns round and rises. That sets the smallest fragment at roughly a hundredth of a solar mass and is why the Galaxy makes no stars of Jupiter's mass by this route.
+!fig {"t":"chart","x":[1.5,13.5],"y":[-3,2.2],"lx":"log of the density","ly":"log of the Jeans mass, in suns","h":250,"xt":[[2,"2"],[13,"13"]],"yt":[[1,"1"],[0,"0"],[-1,"-1"],[-2,"-2"]],"c":[{"p":[[2,1.74],[4,0.74],[6,-0.26],[8,-1.26],[10,-2.26]],"col":"blue","lab":"cold: finer and finer","at":7,"dx":0,"dy":-69},{"p":[[10,-2.26],[11,-2.1],[12,-1.75],[13,-1.3]],"col":"red","lab":"it turns round","at":12.0,"dx":-10,"dy":30}]} | While the gas can radiate its heat away it stays cold, and every squeeze makes finer fragments. Once it traps its own heat the trend reverses, and that sets the smallest star.
+## Keeping the spin and losing it
+### Worked example 5: the thirty-second day
+A core of radius 0.1 pc turns once in twenty million years, which is a very gentle turn. If it collapses to the size of the Sun and keeps its angular momentum, how fast does it spin?
+Step 1. $\omega\propto r^{-2}$, and $\frac r{R_\odot}=\frac{0.1\times3.09\times10^{16}}{6.96\times10^8}=4.44\times10^{6}$.
+Step 2. So $\omega$ grows by the square of that, about $2\times10^{13}$, and a period of twenty million years becomes $31.9$ seconds.
+Step 3. The equator would then move at $1.4\times10^8$ m s$^{-1}$, about $313$ times the speed at which the star would fly apart. The Sun turns once in 25 days. So nearly all the angular momentum has to go somewhere else, and it does: into a disc, into a companion star, into magnetised jets that throw matter out along the axis. The jets are what we see first.
+### Worked example 6: a star that shines before it burns
+Material falls onto a protostar of one solar mass and three solar radii at $10^{-5}$ solar masses a year. How bright is it, and how long can it live on gravity alone?
+Step 1. $\dot M=\frac{10^{-5}\times1.99\times10^{30}}{3.16\times10^7}=6.30\times10^{17}$ kg s$^{-1}$.
+Step 2. $L_{\text{acc}}=\frac{GM\dot M}R=105$ solar luminosities, from a thing in which no nuclear reaction has yet begun.
+Step 3. Once accretion stops it contracts slowly and lives on that: $t_{KH}=\frac{GM^2}{RL}=31.4$ million years for the Sun. Kelvin and Helmholtz offered exactly this as the energy source of the Sun itself; it is far too short for the Sun, which is why their argument with the geologists had to wait for nuclear physics, but for a star still on its way to the main sequence it is the right answer.
+### Worked example 7: how many of each size
+Salpeter's law says the number born with mass $M$ goes as $M^{-2.35}$. Between 0.5 and 100 solar masses, what fraction of the stars, and of the mass, is above 10 solar masses?
+Step 1. By number: $\frac{\int_{10}^{100}M^{-2.35}dM}{\int_{0.5}^{100}M^{-2.35}dM}=0.0168$, about one star in sixty.
+Step 2. By mass, the integrand carries one more power of $M$: $0.230$, nearly a quarter of all the mass.
+Step 3. And by light they are everything, since $L\propto M^{3.5}$: a 20 solar mass star outshines the Sun by some $35800$ times. Those few stars make almost all the ultraviolet, almost all the oxygen, and all of the supernovae. Why the law has that slope, and why it looks much the same in clouds of very different density and composition, is not understood.
+### Going deeper: little glowing knots, and what they turned out to be
+In 1946 and 1947 George Herbig, at the Lick Observatory in California, took spectra of some small, faint, fuzzy patches near the Orion nebula. Independently, Guillermo Haro, working at Tonantzintla in Mexico, was photographing the same region and found objects of the same odd kind. Both published in the early 1950s. The patches had emission lines but no star in them, and nobody could say what they were; they came to be called Herbig-Haro objects, a name due to Viktor Ambartsumian, who suspected they had something to do with the birth of stars. For thirty years they stayed a curiosity. Then in the 1980s, with better detectors and with radio maps of the gas around young stars, the picture came together. Each knot is where a narrow jet, thrown out along the rotation axis of a star still being built, rams into the surrounding cloud at a few hundred kilometres a second and makes it glow. The jets are the way the forming star sheds the spin it cannot keep. The faint patches Herbig and Haro could not explain are now the most visible sign we have of star birth in progress, and the usual way of finding a protostar still buried too deep in its cloud to be seen at all.
+!exam Collapse questions nearly always reduce to two numbers: the Jeans mass, which says whether it falls in, and the free-fall time, which says how fast. Work out both before saying anything else.
+>>>
+F: M_J=\left(\frac{5kT}{G\mu m_H}\right)^{3/2}\left(\frac3{4\pi\rho}\right)^{1/2} :: the smallest lump gravity can take
+F: t_{\text{ff}}=\sqrt{\frac{3\pi}{32G\rho}} :: how long falling takes: density alone decides
+F: L_{\text{acc}}=\frac{GM\dot M}R :: the light of a star that is still being built
+F: \frac{dN}{dM}\propto M^{-2.35} :: Salpeter: how many are born of each mass
+W: "A cloud is cold, so nothing happens." Cold is exactly the condition for collapse.
+W: Forgetting angular momentum. Nothing collapses by a factor of a million without shedding spin.
+W: Taking the free-fall time as the time a real cloud takes. Clouds are a hundred times slower.
+N: [2] Jeans mass in suns at $T=20$ K and $10^4$ cm$^{-3}$, given 5.52 suns at 10 K? Give your answer to 3 significant figures. = 15.6129 ~ 0.06
+N: [2] Sound speed in m s$^{-1}$ at $T=10$ K with $\mu=2.3$? Give your answer to 3 significant figures. = 189.468 ~ 0.6
+N: [2] Free-fall time in years for $\rho=3.85\times10^{-17}$ kg m$^{-3}$? Give your answer to 3 significant figures. = 339367.0 ~ 600.0
+N: [2] Free-fall time in years at a hundred times that density? Give your answer to 3 significant figures. = 33936.7 ~ 60.0
+N: [2] Jeans mass in suns at $10^6$ cm$^{-3}$ and 10 K, given 5.52 at $10^4$? = 0.552 ~ 0.0022
+N: [2] How many solar radii is 0.1 pc? Give your answer to 3 significant figures. = 4435390.0 ~ 6000.0
+N: [2] Accretion luminosity in suns for 1 $M_\odot$, 3 $R_\odot$ and $10^{-5}M_\odot$ a year? Give your answer to 3 significant figures. = 104.714 ~ 0.6
+N: [2] Kelvin-Helmholtz time of the Sun in million years? Give your answer to 3 significant figures. = 31.4141 ~ 0.06
+N: [2] Fraction of Salpeter stars above 10 $M_\odot$, between 0.5 and 100? Give your answer to 3 significant figures. = 0.0167534 ~ 6e-05
+C: [1] A cloud collapses when its mass is | below | *above | equal to | unrelated to | The Jeans mass is a threshold.
+C: [2] The free-fall time depends on | the mass | *the density | the radius alone and nothing else | the temperature | Every shell arrives together.
+C: [2] At constant temperature a collapsing cloud fragments because the Jeans mass | rises | *falls | stays put | becomes infinite as the gas is squeezed | It goes as one over the root of the density.
+C: [2] Fragmentation stops when the gas | runs out | *can no longer radiate its heat | turns into molecules of hydrogen | cools | Then the temperature climbs.
+C: [2] Angular momentum forces a collapsing core to | spin slower | *form a disc | heat up and expand again | stop | It cannot keep all of it.
+C: [2] Before fusion begins, a protostar shines on | nothing at all | *falling matter | the light it absorbed from nearby stars | fusion | Gravitational energy.
+C: [2] Massive stars are, among newly born stars, | the commonest | *about one in sixty | half of them by number of objects | absent | Salpeter's slope.
+X: [2] Free-fall time for density $d$ and gravitational constant $g$? (in d,g) = sqrt(3*pi/(32*g*d))
+X: [2] Accretion luminosity for constant $g$, mass $m$, infall rate $r$ and radius $s$? (in g,m,r,s) = g*m*r/s
+Q: [4] Molecular clouds should turn themselves into stars about a hundred times faster than they do. Set out what is thought to hold them back and say what is not settled.
++ free-fall argument gives about 250 solar masses a year against one or two :: 250|hundred|free-fall|rate
++ turbulence acts like a pressure and holds the cloud up :: turbulen|motions|pressure
++ magnetic fields thread the cloud and resist being squeezed :: magnetic|field
++ feedback from the stars already made, and which effect dominates is unsettled :: feedback|wind|supernova|ionis|unsettled|not known|argued
+A: Taking the molecular gas of the Galaxy and its free-fall time gives about 250 solar masses of new stars a year, and the real rate is one or two, so only about one per cent of a cloud is converted per free-fall time. Clouds are strongly turbulent, and those random motions act like an extra pressure that holds them up. Magnetic fields thread them and resist being squeezed across the field lines. And the stars that do form push back with winds, ionising light and supernovae, which disperses the rest of the cloud. All three are real; which of them sets the one per cent, and whether the same answer holds in other galaxies, is not settled.
+Q: [3] Why must a collapsing core get rid of angular momentum, and how does it do so?
++ omega goes as one over radius squared, so a gentle turn becomes absurd :: r^2|radius squared|spin up|faster
++ the equator would exceed break-up speed, so collapse would stall :: break|apart|centrifug|stall
++ it is shed into a disc, a companion, and magnetised jets :: disc|binary|companion|jet|magnet
+A: Angular momentum is conserved, and for a shrinking body the rotation rate goes as one over the radius squared, so a core that turns once in twenty million years would end up turning once in half a minute. At that rate the equator would be moving hundreds of times faster than the speed at which the star flies apart, so the collapse would simply stall. The spin is therefore passed outwards: most of it into a rotating disc, some into a companion if the core splits in two, and some is carried away by magnetised jets along the axis, which is also what gives a forming star away.

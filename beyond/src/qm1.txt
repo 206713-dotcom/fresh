@@ -1,0 +1,484 @@
+# Fresh Beyond, Quantum Mechanics.
+
+== qm-1-1
+S: A quantum system is an arrow. Not an arrow in the room, but in a space whose directions are the possible answers to a question. Turn the axes, and you ask a different question about the same arrow. That is the whole theory. The rest is learning to turn axes without getting dizzy.
+<<<
+## Arrows
+!def Ket, bra, bracket | A state is a vector $|\psi\rangle$ in a complex vector space, of length 1. Its **bra** $\langle\psi|$ is the row of complex conjugates. $\langle\phi|\psi\rangle$ is the inner product, a complex number, with $\langle\psi|\phi\rangle=\langle\phi|\psi\rangle^*$. For waves: $\langle\phi|\psi\rangle=\int\phi^*(x)\psi(x)\,dx$.
+!key **The rules.** (1) What you can measure is a Hermitian operator $\hat A$: $\hat A^\dagger=\hat A$. (2) The possible results are its eigenvalues $a_n$, with $\hat A|n\rangle=a_n|n\rangle$. (3) The probability of $a_n$ is $|\langle n|\psi\rangle|^2$. (4) Afterwards the state is $|n\rangle$. (5) In between: $i\hbar\frac d{dt}|\psi\rangle=\hat H|\psi\rangle$.
+!thm Why Hermitian | A Hermitian operator has real eigenvalues, and eigenvectors with different eigenvalues are perpendicular.
+### Proof
+$\langle n|\hat A|m\rangle=a_m\langle n|m\rangle$. Acting to the left instead, $=a_n^*\langle n|m\rangle$. For $m=n$: $a_n=a_n^*$, real. For $a_n\ne a_m$: $(a_n-a_m)\langle n|m\rangle=0$. $\blacksquare$
+### Worked example 1: a system with two answers
+$|\psi\rangle=\frac1{\sqrt{13}}\left(3|1\rangle+2i|2\rangle\right)$, energies $E_1=1$ eV, $E_2=4$ eV. Find the probabilities, the mean energy and the spread.
+Step 1. Length: $\frac{9+4}{13}=1$. $\checkmark$ $P_1=\frac9{13}$, $P_2=\frac4{13}$. The $i$ does not matter here.
+Step 2. $\langle E\rangle=\frac{9+16}{13}=1.92$ eV. No single measurement ever gives this value.
+Step 3. $\langle E^2\rangle=\frac{9+64}{13}=5.62$, $\Delta E=\sqrt{5.62-3.70}=1.38$ eV.
+## Order matters
+!def Commutator | $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$. The most important one: $[\hat x,\hat p]=i\hbar$.
+### Worked example 2: check it
+In the position picture $\hat p=-i\hbar\frac d{dx}$. Show $[\hat x,\hat p]=i\hbar$.
+Step 1. Always let it act on some $\psi$. $\hat x\hat p\psi=-i\hbar x\psi'$.
+Step 2. $\hat p\hat x\psi=-i\hbar(x\psi)'=-i\hbar\psi-i\hbar x\psi'$.
+Step 3. The difference is $i\hbar\psi$. $\checkmark$
+!thm Compatible questions | $\hat A$ and $\hat B$ have a common set of eigenvectors exactly when $[\hat A,\hat B]=0$. Only then can both have sharp values in every such state.
+!thm The general uncertainty relation | $\Delta A\,\Delta B\ge\frac12\left|\langle[\hat A,\hat B]\rangle\right|$.
+### Proof
+Shift both so that the means are 0. Let $|f\rangle=\hat A|\psi\rangle$, $|g\rangle=\hat B|\psi\rangle$. Then $\Delta A^2\Delta B^2=\langle f|f\rangle\langle g|g\rangle\ge|\langle f|g\rangle|^2$ (Cauchy and Schwarz). The imaginary part of $\langle f|g\rangle=\langle\hat A\hat B\rangle$ is $\frac1{2i}\langle[\hat A,\hat B]\rangle$, and a number is at least as large as its imaginary part. $\blacksquare$ With $x$ and $p$: $\Delta x\,\Delta p\ge\frac\hbar2$.
+### Worked example 3: three questions in a row
+Let $|\pm\rangle=\frac1{\sqrt2}(|1\rangle\pm|2\rangle)$. A system is in $|1\rangle$. You ask "1 or 2?", then "+ or −?", then "1 or 2?" again. What do you get?
+Step 1. First: 1 for certain.
+Step 2. Second: $|\langle+|1\rangle|^2=\frac12$. Say $+$. The state is now $|+\rangle$.
+Step 3. Third: 1 or 2 with probability $\frac12$ each. The answer that was certain is lost, only because you asked something else in between.
+## Clocks
+!thm What a state does | If $|\psi(0)\rangle=\sum c_n|n\rangle$ with $\hat H|n\rangle=E_n|n\rangle$, then $|\psi(t)\rangle=\sum c_ne^{-iE_nt/\hbar}|n\rangle$.
+!thm Ehrenfest | $\frac d{dt}\langle\hat A\rangle=\frac i\hbar\langle[\hat H,\hat A]\rangle$. So whatever commutes with $\hat H$ is conserved.
+### Worked example 4: a molecule that breathes
+Ammonia: the nitrogen sits on the left $|L\rangle$ or on the right $|R\rangle$ of the hydrogens. The states of fixed energy are $\frac1{\sqrt2}(|L\rangle\pm|R\rangle)$, with a difference of $9.8\cdot10^{-5}$ eV. It starts on the left. What happens?
+Step 1. $|L\rangle=\frac1{\sqrt2}(|{+}\rangle+|{-}\rangle)$. After $t$: $\frac1{\sqrt2}\left(|{+}\rangle+e^{-i\Delta E\,t/\hbar}|{-}\rangle\right)$ up to a common factor.
+Step 2. $P_L=\cos^2\frac{\Delta E\,t}{2\hbar}$. It swings to the other side and back.
+Step 3. Frequency $\frac{\Delta E}h=23.7$ GHz. The first maser, built in 1954 by Townes, sang at this frequency.
+!fig {"t":"chart","x":[0,6.9],"y":[0,1.2],"h":260,"lx":"time","xt":[[3.1416,"½ T"],[6.2832,"T"]],"yt":[[0.5,"½"],[1,"1"]],"c":[{"f":"cos(x/2)^2","to":6.2832,"col":"t","lab":"left","at":0.9,"dx":30,"dy":-8},{"f":"sin(x/2)^2","to":6.2832,"col":"red","lab":"right","at":3.1416,"dy":-12}]} | The probability of finding the nitrogen on each side.
+### Going deeper: what is the state?
+Everybody agrees on the rules above. In a hundred years no experiment has contradicted them. But what is $|\psi\rangle$? Bohr: a tool for predicting results, and it is no use to ask for more. Einstein: an incomplete description of something real behind it. Everett, 1957: the only real thing, and in a measurement **all** results happen, each with its own copy of you. Others say: a note about what somebody may bet. They all calculate the same numbers. Physicists have a rude name for the most popular attitude: "Shut up and calculate." Yet John Bell, who did not shut up, found in 1964 that some of these pictures can be tested after all. The prize for the tests came in 2022.
+!exam Always write a state in the eigenstates of what is **measured**. Then squares of the coefficients are probabilities. For time, write it in the eigenstates of the **energy**.
+>>>
+F: P(a_n)=|\langle n|\psi\rangle|^2 :: probability of a result
+F: [\hat x,\hat p]=i\hbar :: the basic commutator
+F: \Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle| :: general uncertainty
+F: \frac d{dt}\langle\hat A\rangle=\frac i\hbar\langle[\hat H,\hat A]\rangle :: Ehrenfest
+W: Forgetting the complex conjugate in the bra.
+W: Adding probabilities where you must add amplitudes.
+W: Taking the mean value for a possible result.
+N: [1] $|\psi\rangle=\frac1{\sqrt{29}}(2|1\rangle+5i|2\rangle)$. Find $P_2$. Give your answer to 3 significant figures. = 0.862069 ~ 0.0006
+N: [2] $|\psi\rangle=N(|1\rangle+2|2\rangle+2|3\rangle)$. Find $N$. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] The same state, with energies 1, 2, 4 eV. Find $\langle E\rangle$ in eV. Give your answer to 3 significant figures. = 2.77778 ~ 0.006
+N: [2] Find $\Delta E$ in this state, in eV. Give your answer to 3 significant figures. = 1.13312 ~ 0.006
+N: [2] $|\phi\rangle=\frac1{\sqrt2}(|1\rangle+i|2\rangle)$ and $|\psi\rangle=\frac15(3|1\rangle+4|2\rangle)$. Find $|\langle\phi|\psi\rangle|^2$. = 0.5 ~ 0.002
+N: [2] The matrix $\begin{pmatrix}2&1\\1&2\end{pmatrix}$ is measured. Find the largest possible result. = 3 ~ 0.012
+N: [2] The state is $\begin{pmatrix}1\\0\end{pmatrix}$ and the matrix is the same. Find the probability of this result. = 0.5 ~ 0.002
+N: [2] Two levels differ by 1 meV. With what frequency, in GHz, does a mixture of them swing? Give your answer to 3 significant figures. = 241.799 ~ 0.6
+N: [2] Find $[\hat x^2,\hat p]$ in units of $i\hbar x$. = 2 ~ 0.008
+C: [1] $\langle\psi|$ is found from $|\psi\rangle$ by | squaring | *turning the column into a row and conjugating | dividing by its length | multiplying by $i$ | Row and conjugate.
+C: [1] $|\psi\rangle$ and $e^{i\alpha}|\psi\rangle$ | give different probabilities | *describe the same state | are perpendicular | differ in energy | A common phase drops out of every square.
+C: [2] If $[\hat H,\hat A]=0$, then | $\hat A=0$ | *the mean of $\hat A$ never changes | $\hat A$ has only one value | time stands still | Ehrenfest.
+C: [2] A system is in an eigenstate of $\hat A$. $[\hat A,\hat B]\ne0$. A measurement of $\hat B$ gives | nothing | *in general different results with probabilities | always the same | the eigenvalue of $\hat A$ | It is a mixture for $\hat B$.
+C: [2] Which of these is **not** Hermitian? | $\hat x$ | $\hat p$ | *$\hat x\hat p$ | $\hat x\hat p+\hat p\hat x$ | $(\hat x\hat p)^\dagger=\hat p\hat x\ne\hat x\hat p$.
+C: [2] A mixture of two states of different energy: $|\psi|^2$ | is constant | *swings with $\frac{E_2-E_1}h$ | falls to zero | grows | Only the difference of the phases can be seen.
+C: [2] $\langle[\hat A,\hat B]\rangle=0$ in one single state means | they commute | *no lower limit in this state from the theorem | both are zero | they are equal | They may still not commute.
+X: [2] A state is $\cos a\,|1\rangle+\sin a\,|2\rangle$ with the energies $E$ and $3E$. Find the mean energy. (in a,E) = E*(1+2*sin(a)^2)
+X: [2] In the ammonia molecule, find $P_R$ at time $t$ if $w=\frac{\Delta E}\hbar$. (in w,t) = sin(w*t/2)^2
+Q: [4] Show $\frac d{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}m$ from Ehrenfest's theorem with $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$.
++ $V$ commutes with $\hat x$ :: commute|V
++ $[\hat p^2,\hat x]=\hat p[\hat p,\hat x]+[\hat p,\hat x]\hat p$ :: p^2|\hat p
++ $=-2i\hbar\hat p$ :: 2i|-2i
++ $\frac i\hbar\cdot\frac{-2i\hbar}{2m}\langle\hat p\rangle=\frac{\langle\hat p\rangle}m$ :: /m|over m|\frac
+A: $V(\hat x)$ commutes with $\hat x$. $[\hat p^2,\hat x]=\hat p[\hat p,\hat x]+[\hat p,\hat x]\hat p=-2i\hbar\hat p$. So $\frac d{dt}\langle\hat x\rangle=\frac i\hbar\cdot\frac{-2i\hbar\langle\hat p\rangle}{2m}=\frac{\langle\hat p\rangle}m$. On average the quantum particle obeys the old rule.
+Q: [3] Explain why a state of exact energy never seems to change.
++ only its phase turns, $e^{-iEt/\hbar}$ :: phase|e^
++ all probabilities contain the square of the length :: square|probab
++ change needs at least two energies :: two|difference|mixture
+A: Such a state only gets a factor $e^{-iEt/\hbar}$, of length 1. It cancels in every probability and every mean value. Something can only move if at least two energies are mixed, for then their phases turn against each other.
+
+
+== qm-1-2
+S: Everything that sits in a hollow and shakes is an oscillator: an atom in a crystal, a molecule, the light in a box. The equation looks nasty. Then Dirac noticed that you need not solve it. A little algebra builds a ladder, and you climb from one energy to the next. It is the most beautiful trick in physics, and light itself is made of its rungs.
+<<<
+## Two operators
+!def The problem | $\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2$.
+!def Ladder operators | $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i\hat p}{m\omega}\right)$, $\quad\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{i\hat p}{m\omega}\right)$.
+### Worked example 1: factorise the energy
+Show $[\hat a,\hat a^\dagger]=1$ and $\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\frac12\right)$.
+Step 1. $\hat a\hat a^\dagger=\frac{m\omega}{2\hbar}\left(\hat x^2+\frac{\hat p^2}{m^2\omega^2}-\frac i{m\omega}[\hat x,\hat p]\right)=\frac{\hat H}{\hbar\omega}+\frac12$.
+Step 2. In the other order the sign of the commutator changes: $\hat a^\dagger\hat a=\frac{\hat H}{\hbar\omega}-\frac12$.
+Step 3. The difference is 1, and the second line is what we wanted.
+!thm Climb and descend | If $\hat H|\psi\rangle=E|\psi\rangle$, then $\hat a^\dagger|\psi\rangle$ has the energy $E+\hbar\omega$ and $\hat a|\psi\rangle$ has $E-\hbar\omega$.
+### Proof
+$[\hat H,\hat a^\dagger]=\hbar\omega\hat a^\dagger[\hat a,\hat a^\dagger]=\hbar\omega\hat a^\dagger$. So $\hat H\hat a^\dagger|\psi\rangle=\hat a^\dagger\hat H|\psi\rangle+\hbar\omega\hat a^\dagger|\psi\rangle=(E+\hbar\omega)\hat a^\dagger|\psi\rangle$. The other one likewise. $\blacksquare$
+!thm The energies | $E_n=\left(n+\frac12\right)\hbar\omega$, $n=0,1,2,\dots$
+### Proof
+Energy cannot be negative: $\langle\hat a^\dagger\hat a\rangle$ is the squared length of $\hat a|\psi\rangle$. So the way down must end: there is $|0\rangle$ with $\hat a|0\rangle=0$. Then $\hat H|0\rangle=\frac12\hbar\omega|0\rangle$, and going up adds $\hbar\omega$ each time. A state between the rungs would lead down below zero. $\blacksquare$
+!fig {"t":"chart","x":[-4.4,4.4],"y":[0,6],"h":330,"lx":"x","yt":[[0.5,"½"],[1.5,"1½"],[2.5,"2½"],[3.5,"3½"]],"c":[{"f":"x^2/2","col":"dim","from":-3.4,"to":3.4},{"f":"0.5+0.7*0.7511*exp(-x^2/2)","col":"t"},{"f":"1.5+0.7*1.0622*x*exp(-x^2/2)","col":"red"},{"f":"2.5+0.7*0.5311*(2*x^2-1)*exp(-x^2/2)","col":"blue"},{"f":"3.5+0.7*0.4336*(2*x^3-3*x)*exp(-x^2/2)","col":"gold"}]} | The first four states, each drawn at the height of its energy in units of $\hbar\omega$.
+!key $\hat a|n\rangle=\sqrt n\,|n-1\rangle$, $\quad\hat a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle$, $\quad\hat x=\sqrt{\frac\hbar{2m\omega}}\left(\hat a+\hat a^\dagger\right)$.
+### Worked example 2: the lowest state
+Find $\psi_0(x)$ and check the uncertainty relation.
+Step 1. $\hat a\psi_0=0$: $x\psi_0+\frac\hbar{m\omega}\psi_0'=0$. A first-order equation instead of a second-order one.
+Step 2. $\psi_0=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}$, a Gaussian.
+Step 3. $\langle x^2\rangle=\frac\hbar{2m\omega}\langle0|(\hat a+\hat a^\dagger)^2|0\rangle=\frac\hbar{2m\omega}\langle0|\hat a\hat a^\dagger|0\rangle=\frac\hbar{2m\omega}$. Likewise $\langle p^2\rangle=\frac{m\hbar\omega}2$.
+Step 4. $\Delta x\,\Delta p=\frac\hbar2$: as sharp as nature allows. For $|n\rangle$ you get $\left(n+\frac12\right)\hbar$.
+## The rungs are real
+### Worked example 3: carbon monoxide
+CO absorbs infrared light of $\lambda=4.67\ \mu$m. Its reduced mass is $1.14\cdot10^{-26}$ kg. How stiff is the bond, and how much does the molecule shake at absolute zero?
+Step 1. $\hbar\omega=\frac{hc}\lambda=0.265$ eV, $\omega=\frac{2\pi c}\lambda=4.03\cdot10^{14}$ /s.
+Step 2. $k=\mu\omega^2=1850$ N/m: as stiff as a good steel spring.
+Step 3. $\Delta x=\sqrt{\frac\hbar{2\mu\omega}}=3.39$ pm, 3% of the length of the bond. Even at absolute zero it cannot keep still.
+### Worked example 4: which jumps give light?
+Light couples to $\hat x$. Between which rungs are jumps possible?
+Step 1. $\langle m|\hat x|n\rangle\propto\langle m|\hat a+\hat a^\dagger|n\rangle=\sqrt n\,\delta_{m,n-1}+\sqrt{n+1}\,\delta_{m,n+1}$.
+Step 2. Only $m=n\pm1$. All these have the same energy difference, so one single line.
+Step 3. In a real molecule the rungs get closer towards the top, and weak lines near $2\omega$ appear.
+!thm States that swing | $|\alpha\rangle=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}|n\rangle$ satisfies $\hat a|\alpha\rangle=\alpha|\alpha\rangle$. It is a Gaussian that swings to and fro without changing its shape: the most classical thing there is. The number of quanta has the mean $|\alpha|^2$ and a Poisson distribution. The light of a laser is of this kind.
+### Going deeper: the energy of nothing
+Each possible wave of light in a box is an oscillator, and $n$ is the number of photons in it. So $\hat a^\dagger$ creates a photon and $\hat a$ destroys one. But then even the empty box has $\frac12\hbar\omega$ for each wave, and there are infinitely many waves. In 1948 Hendrik Casimir asked: what if you hold two metal plates close together? Between them only some waves fit; outside, all of them. The emptiness outside pushes harder. The plates must attract, with $\frac{\pi^2\hbar c}{240d^4}$ per square metre. In 1997 it was measured. At a distance of 10 nanometres it is more than the pressure of the air. And the infinite sum itself? If you cut it off at the smallest length that we believe in, and weigh it, the result is wrong by some 120 powers of ten. Nobody knows why. It has been called the worst prediction in physics.
+!exam Never integrate for the oscillator. Write $x$ and $p$ with $\hat a,\hat a^\dagger$, and keep only the terms that lead back to the same rung.
+>>>
+F: E_n=\left(n+\frac12\right)\hbar\omega :: the ladder
+F: \hat a|n\rangle=\sqrt n|n-1\rangle,\;\hat a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle :: down and up
+F: \hat x=\sqrt{\frac\hbar{2m\omega}}(\hat a+\hat a^\dagger) :: position from the ladder
+F: \langle x^2\rangle_n=\frac\hbar{m\omega}\left(n+\frac12\right) :: how wide
+W: Beginning to count at $n=1$. The lowest state is $n=0$ and has energy.
+W: Mixing up $\sqrt n$ and $\sqrt{n+1}$.
+W: $\hat a\hat a^\dagger=\hat a^\dagger\hat a$. They differ by 1.
+N: [1] Find $E_4$ in units of $\hbar\omega$. = 4.5 ~ 0.018
+N: [2] $\omega=5\cdot10^{14}$ /s. Find the zero point energy in eV. Give your answer to 3 significant figures. = 0.164553 ~ 0.0006
+N: [2] Find $\langle7|\hat a^\dagger|6\rangle$. Give your answer to 3 significant figures. = 2.64575 ~ 0.006
+N: [2] Find $\langle3|\hat a^\dagger\hat a|3\rangle$. = 3 ~ 0.012
+N: [2] Find $\langle2|(\hat a+\hat a^\dagger)^2|2\rangle$. = 5 ~ 0.02
+N: [2] $|\psi\rangle=\frac1{\sqrt2}(|0\rangle+|1\rangle)$. Find $\langle\hat a+\hat a^\dagger\rangle$ at $t=0$. = 1 ~ 0.004
+N: [2] HCl: $\omega=5.63\cdot10^{14}$ /s, $\mu=1.63\cdot10^{-27}$ kg. Find the spring constant in N/m. Give your answer to 3 significant figures. = 516.659 ~ 0.6
+N: [2] In a laser wave the mean number of photons is 400. Find the standard deviation. = 20 ~ 0.08
+N: [2] A swinging state has $|\alpha|^2=2$. Find the probability of finding no quantum. Give your answer to 3 significant figures. = 0.135335 ~ 0.0006
+C: [1] The distance between neighbouring energies of an oscillator | grows with $n$ | *is always the same | shrinks | is random | $\hbar\omega$.
+C: [1] $\hat a|0\rangle$ is | $|0\rangle$ | *zero (the zero vector) | $|1\rangle$ | $|-1\rangle$ | The bottom of the ladder.
+C: [2] The mean of $x$ in the state $|n\rangle$ is | $\sqrt n$ | *0 | $\frac12$ | $n$ | $\hat a+\hat a^\dagger$ never leads back to the same rung.
+C: [2] For heavy hydrogen (D instead of H) in the same bond the zero point energy is | larger | *smaller by about $\sqrt2$ | the same | half | $\omega\propto\frac1{\sqrt\mu}$. So its bonds are harder to break.
+C: [2] In $|n\rangle$, the mean kinetic and the mean potential energy are | 1 : 2 | *equal | 2 : 1 | both zero | Each is $\frac{E_n}2$.
+C: [2] Helium stays liquid at absolute zero (at normal pressure), because | it is a metal | *the atoms are light and shake too much | it is hot inside | helium has no electrons | Zero point motion against weak forces.
+C: [2] $|n\rangle$ for large $n$ is most likely found | in the middle | *near the turning points | everywhere alike | outside | As a pendulum spends most time where it turns.
+X: [2] Find $\langle n|(\hat a+\hat a^\dagger)^2|n\rangle$. (in n) = 2*n+1
+X: [2] Find $\Delta x\,\Delta p$ in the state $|n\rangle$, in units of $\hbar$. (in n) = n+1/2
+Q: [4] Show with ladder operators that $\langle n|\hat x^2|n\rangle=\frac\hbar{m\omega}\left(n+\frac12\right)$.
++ $\hat x^2=\frac\hbar{2m\omega}(\hat a^2+\hat a^{\dagger2}+\hat a\hat a^\dagger+\hat a^\dagger\hat a)$ :: a^2|square|expand
++ $\hat a^2$ and $\hat a^{\dagger2}$ give 0 :: 0|zero|vanish
++ $\hat a\hat a^\dagger\to n+1$, $\hat a^\dagger\hat a\to n$ :: n+1|n + 1
++ sum $2n+1$ :: 2n+1|2n + 1
+A: $\hat x^2=\frac\hbar{2m\omega}\left(\hat a^2+\hat a^{\dagger2}+\hat a\hat a^\dagger+\hat a^\dagger\hat a\right)$. The first two change the rung, so they give 0 between equal states. The others give $n+1$ and $n$. Together $\frac\hbar{2m\omega}(2n+1)=\frac\hbar{m\omega}\left(n+\frac12\right)$.
+Q: [3] Why can an oscillator not simply lie still at the lowest point?
++ then $x=0$ and $p=0$ exactly :: both|exact|x=0|sharp
++ against $\Delta x\Delta p\ge\frac\hbar2$ :: uncertain|hbar|\hbar
++ the best compromise has the energy $\frac12\hbar\omega$ :: 1/2|half|\frac12|zero point
+A: Lying still at the bottom would mean that place and momentum are both exactly zero. The uncertainty relation forbids it. A narrower wave costs kinetic energy, a wider one potential energy. The best compromise has $\frac12\hbar\omega$: the zero point energy.
+
+
+== qm-2-1
+S: An electron in an atom can turn round the nucleus, but only in steps, and it can never tell you its axis exactly. From this one fact follow the shapes of atoms, the colours of neon signs, and the periodic table. And once more you need no integrals, only a ladder.
+<<<
+## A ladder for turning
+!def Angular momentum | $\hat{\mathbf L}=\hat{\mathbf r}\times\hat{\mathbf p}$, so $\hat L_z=\hat x\hat p_y-\hat y\hat p_x=-i\hbar\frac\partial{\partial\varphi}$. The rules: $[\hat L_x,\hat L_y]=i\hbar\hat L_z$ and round the circle; $[\hat L^2,\hat L_z]=0$.
+So the length and **one** component can be sharp at the same time, never two components.
+!thm The possible values | $\hat L^2$ has the values $\hbar^2l(l+1)$ and $\hat L_z$ the values $\hbar m$ with $m=-l,-l+1,\dots,l$.
+### Proof
+Let $\hat L_\pm=\hat L_x\pm i\hat L_y$. Then $[\hat L_z,\hat L_\pm]=\pm\hbar\hat L_\pm$: they raise and lower $m$ by 1 and leave $\hat L^2$ alone. Since $L_z^2\le L^2$, the ladder ends at the top, $\hat L_+|{\rm top}\rangle=0$, and at the bottom. From $\hat L_-\hat L_+=\hat L^2-\hat L_z^2-\hbar\hat L_z$ the top $m=l$ gives $L^2=\hbar^2l(l+1)$. The bottom gives $m=-l$ in the same way. From $-l$ to $l$ in whole steps: $2l$ is a whole number. $\blacksquare$ Orbits need whole $l$, so that the wave fits after one turn. But the algebra allows halves too. Nature uses them: next lecture.
+### Worked example 1: how far is it from the axis?
+Find the smallest angle between $\mathbf L$ and the $z$ axis for $l=2$.
+Step 1. Length $\hbar\sqrt6=2.45\hbar$; the largest component $2\hbar$.
+Step 2. $\cos\theta=\frac2{\sqrt6}$: $\theta=35.3°$. It can never point exactly along the axis, for then $L_x=L_y=0$ would be sharp too.
+### Worked example 2: a spinning molecule
+A molecule with moment of inertia $I$ has $E_l=\frac{\hbar^2l(l+1)}{2I}$. CO absorbs microwaves at 115.3 GHz for $l=0\to1$. Find the length of the bond.
+Step 1. $h\nu=\frac{\hbar^2}{2I}(2-0)$, so $I=\frac\hbar{2\pi\nu}=1.46\times10^{-46}$ kg m².
+Step 2. $r=\sqrt{\frac I\mu}=\sqrt{\frac{1.456\cdot10^{-46}}{1.14\cdot10^{-26}}}=113$ pm.
+Step 3. With this line astronomers map the cold gas of the Milky Way, from which new stars are born.
+## Hydrogen
+!thm One dimension is enough | With $\psi=\frac{u(r)}rY_{lm}$ the equation becomes $-\frac{\hbar^2}{2m}u''+\left[-\frac{e^2}{4\pi\varepsilon_0r}+\frac{\hbar^2l(l+1)}{2mr^2}\right]u=Eu$, with $u(0)=0$.
+The second term is a wall that keeps a turning electron away from the middle.
+!key $E_n=-\frac{13.6\text{ eV}}{n^2}$, with $n=1,2,3,\dots$, $l=0,\dots,n-1$ and $m=-l,\dots,l$: together $n^2$ states of the same energy (twice as many with spin). Size: $\langle r\rangle=\frac{a_0}2\left(3n^2-l(l+1)\right)$ with $a_0=52.9$ pm.
+### Worked example 3: find the lowest state yourself
+Try $u=re^{-r/a}$ for $l=0$.
+Step 1. $u''=\left(-\frac2a+\frac r{a^2}\right)e^{-r/a}$.
+Step 2. Put in: $\frac{\hbar^2}{ma}-\frac{\hbar^2r}{2ma^2}-\frac{e^2}{4\pi\varepsilon_0}=Er$ for all $r$.
+Step 3. Without $r$: $a=\frac{4\pi\varepsilon_0\hbar^2}{me^2}=a_0$. With $r$: $E=-\frac{\hbar^2}{2ma_0^2}=-13.6$ eV. Bohr's numbers, now without Bohr's orbits.
+!fig {"t":"chart","x":[0,14.8],"y":[0,0.62],"h":290,"lx":"distance in a₀","xt":[[1,"1"],[4,"4"],[5,"5"],[10,"10"]],"c":[{"f":"4*x^2*exp(-2*x)","col":"t","lab":"1s","at":1.3,"dx":26,"dy":-6},{"f":"x^2*(2-x)^2*exp(-x)/8","col":"red","lab":"2s","at":6.4,"dx":16,"dy":-10},{"f":"x^4*exp(-x)/24","col":"blue","lab":"2p","at":3.2,"dx":-6,"dy":-14}]} | How likely the electron is at each distance from the nucleus.
+### Worked example 4: most likely, and on average
+For the lowest state find the most likely distance and the mean.
+Step 1. $P(r)=u^2=\frac4{a_0^3}r^2e^{-2r/a_0}$. $P'=0$: $2r-\frac{2r^2}{a_0}=0$, $r=a_0$. Bohr's radius!
+Step 2. $\langle r\rangle=\frac4{a_0^3}\int r^3e^{-2r/a_0}dr=\frac4{a_0^3}\cdot\frac{6a_0^4}{16}=\frac32a_0$. Larger, because of the long tail.
+Step 3. Outside $2a_0$, where a classical electron with this energy can never be: $\int_{2a_0}^\infty P\,dr=13e^{-4}=0.238$. A quarter of the time it is where it cannot be.
+### Worked example 5: a very large atom
+Astronomers hear hydrogen atoms jump from $n=110$ to $109$. Find the frequency and the size.
+Step 1. $\Delta E=13.6\left(\frac1{109^2}-\frac1{110^2}\right)=2.07\cdot10^{-5}$ eV.
+Step 2. $\nu=\frac{\Delta E}h=5.01$ GHz: a radio wave.
+Step 3. $r\approx n^2a_0=0.64\ \mu$m. As large as a bacterium. Only in empty space can such an atom live.
+### Going deeper: the secret symmetry
+Why do 2s and 2p have the same energy? They have different shapes and different $l$. For any other force the energies would differ. In physics such a coincidence is never one: it means a hidden symmetry. The planets knew it already. For a force $\frac1{r^2}$ exactly, an ellipse does not turn: its long axis points to the same place for ever. So there is one more conserved arrow, called after Laplace, Runge and Lenz. In 1926 Wolfgang Pauli, 25 years old, wrote this arrow as an operator. With $\mathbf L$ it makes the algebra of rotations in **four** dimensions. From it he got the spectrum of hydrogen, some weeks before Schrödinger, without any waves. A hydrogen atom is, in a sense, a ball in four dimensions, seen from three.
+!exam The allowed numbers: $l<n$, $|m|\le l$. Check them before you calculate anything. And for distances use $u^2=r^2R^2$, not $R^2$.
+>>>
+F: L^2=\hbar^2l(l+1),\quad L_z=\hbar m :: length and component
+F: E_n=-\frac{13.6\text{ eV}}{n^2} :: hydrogen
+F: E_l=\frac{\hbar^2l(l+1)}{2I} :: turning molecule
+F: P(r)=r^2|R|^2 :: probability for a distance
+W: Taking $L=\hbar l$. It is $\hbar\sqrt{l(l+1)}$.
+W: The electron is densest **at** the nucleus, but most likely at distance $a_0$. Both are true: a thin shell further out has more room.
+W: $l=n$. The largest is $n-1$.
+N: [1] How many values of $m$ are there for $l=4$? = 9 ~ 0.036
+N: [1] Find $L$ for $l=3$ in units of $\hbar$. Give your answer to 3 significant figures. = 3.4641 ~ 0.006
+N: [2] Find the smallest angle to the axis for $l=1$, in degrees. = 45 ~ 0.18
+N: [2] How many states (with spin) have $n=4$? = 32 ~ 0.13
+N: [2] Find $\langle r\rangle$ in units of $a_0$ for $n=3$, $l=2$. = 10.5 ~ 0.042
+N: [2] Find the wavelength of $n=3\to2$ in nm (use 13.606 eV and $hc=1239.8$ eV nm). Give your answer to 3 significant figures. = 656.111 ~ 0.6
+N: [2] HCl: the line $l=0\to1$ lies at 626 GHz. Find the frequency of $l=2\to3$ in GHz. Give your answer to 3 significant figures. = 1878.0 ~ 6.0
+N: [2] He⁺ has $Z=2$. Find its lowest energy in eV. Give your answer to 3 significant figures. = -54.4228 ~ 0.06
+N: [2] Find the most likely distance for 2p, in units of $a_0$. = 4 ~ 0.016
+C: [1] Which can be known at the same time? | $L_x$ and $L_y$ | *$L^2$ and $L_z$ | $L_x,L_y,L_z$ | $x$ and $p_x$ | Those that commute.
+C: [1] For $n=3$ the possible $l$ are | 1, 2, 3 | *0, 1, 2 | only 2 | 0 to 3 | $l<n$.
+C: [2] The lines of a rotating molecule for $l\to l+1$ are | all at one place | *at equal distances | closer and closer | without order | $h\nu\propto2(l+1)$.
+C: [2] $\hat L_+$ acting on $|l,l\rangle$ gives | $|l,l+1\rangle$ | *0 | $|l+1,l\rangle$ | $|l,l\rangle$ | The top of the ladder.
+C: [2] In sodium 3s lies lower than 3p, because | of spin | *an s electron dives through the inner electrons and feels more of the nucleus | sodium is heavy | $l$ is larger | Then the hidden symmetry is gone.
+C: [2] The function for 2s is zero at $r=2a_0$. This means | the atom breaks | *the electron is never found just there | it stops there | it changes direction | A ball-shaped knot.
+C: [2] In the state $|l=1,m=0\rangle$ the mean of $L_x$ is | $\hbar$ | *0 | $\sqrt2\hbar$ | not defined | But $\langle L_x^2\rangle=\hbar^2$.
+X: [2] Find the frequency of $l\to l+1$ in units of the first line. (in l) = l+1
+X: [2] Find $\langle L_x^2+L_y^2\rangle$ in units of $\hbar^2$ in the state $|l,m\rangle$. (in l,m) = l*(l+1)-m^2
+Q: [4] Show that in hydrogen the energy $E_n$ belongs to $n^2$ states (without spin).
++ $l=0,\dots,n-1$ :: n-1
++ each has $2l+1$ values of $m$ :: 2l+1
++ sum $1+3+5+\dots+(2n-1)$ :: 1+3|odd|sum
++ $=n^2$ :: n^2
+A: For given $n$, $l$ runs from 0 to $n-1$, and each $l$ has $2l+1$ values of $m$. The sum of the first $n$ odd numbers $1+3+\dots+(2n-1)$ is $n^2$.
+Q: [3] Why does the electron not fall into the nucleus? Use the uncertainty relation.
++ confined to $r$ it has $p\approx\frac\hbar r$ :: hbar/r|\hbar|momentum|confin
++ kinetic energy grows like $\frac1{r^2}$, potential falls like $-\frac1r$ :: 1/r^2|r^2|kinetic
++ so there is a lowest energy at a finite $r$ :: minimum|lowest|finite|balance
+A: If the electron is squeezed into a radius $r$, its momentum is at least about $\frac\hbar r$ and its kinetic energy about $\frac{\hbar^2}{2mr^2}$. For small $r$ this grows faster than the electric energy $-\frac{e^2}{4\pi\varepsilon_0r}$ falls. So the sum has a minimum at a finite distance: just $a_0$.
+
+
+== qm-2-2
+S: In 1922 Otto Stern and Walther Gerlach sent silver atoms through a crooked magnet. Turning little magnets should have made a smear. They got two spots. The electron carries a turning that is no turning of anything, that has only two answers, and that must be turned round **twice** before it is the same again. Your body, in an MRI scanner, is full of such things.
+<<<
+## Two by two
+!def Spin ½ | $\hat{\mathbf S}=\frac\hbar2\boldsymbol\sigma$ with Pauli's matrices $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. They obey the same rules as $\hat{\mathbf L}$, with $l$ replaced by $s=\frac12$.
+!key $\sigma_x^2=\sigma_y^2=\sigma_z^2=1$, $\;\sigma_x\sigma_y=i\sigma_z$ (and round the circle), and different ones change sign when you swap them.
+!thm Up along any direction | Spin up along the direction with the angles $\theta,\varphi$ is $\cos\frac\theta2|\!\uparrow\rangle+e^{i\varphi}\sin\frac\theta2|\!\downarrow\rangle$. So if a spin is up along one axis, and you measure along an axis at the angle $\theta$, you get up with $P=\cos^2\frac\theta2$.
+### Worked example 1: three magnets
+Atoms with spin up along $z$ go through a magnet turned by 60°, and those that are up through a third, turned by 60° more. What share comes out? And without the one in the middle?
+Step 1. Each: $\cos^230°=\frac34$. Together $\frac9{16}=56\%$.
+Step 2. Without the middle one the angle is 120°: $\cos^260°=\frac14$.
+Step 3. A filter in the way lets **more** through. Asking a question changes the state.
+!thm Turning a spin | Turning by $\alpha$ round $z$: $e^{-i\alpha\sigma_z/2}=\begin{pmatrix}e^{-i\alpha/2}&0\\0&e^{i\alpha/2}\end{pmatrix}$. At $\alpha=360°$ this is $-1$. Only after 720° is it 1.
+### Proof
+$\hat S_z$ generates turns, as $\hat L_z=-i\hbar\frac\partial{\partial\varphi}$ does. Since $\sigma_z^2=1$, the series of $e$ gives $\cos\frac\alpha2-i\sigma_z\sin\frac\alpha2$. $\blacksquare$ The minus sign has been seen: split a beam of neutrons, turn one half by 360° with a magnet, bring them together, and bright becomes dark (1975).
+## In a magnetic field
+!def Magnetic moment | $\boldsymbol\mu=-g\frac{\mu_B}\hbar\mathbf S$ with $g=2.0023$ and $\mu_B=\frac{e\hbar}{2m}=5.79\cdot10^{-5}$ eV/T. In a field $B$ up and down differ by $g\mu_BB$, and the spin circles round the field with $\omega=\frac{g\mu_BB}\hbar$.
+### Worked example 2: electrons and protons
+Which frequency turns over (a) an electron in 0.34 T, (b) a proton in 3 T ($\mu_p=1.41\cdot10^{-26}$ J/T)?
+Step 1. (a) $\nu=\frac{g\mu_BB}h=9.53$ GHz: microwaves.
+Step 2. (b) $\nu=\frac{2\mu_pB}h=128$ MHz: radio waves. That is what an MRI scanner sends into you.
+Step 3. How many more point along the field than against, at body temperature? $\frac{h\nu}{2kT}=\frac{8.46\cdot10^{-26}}{2\cdot4.28\cdot10^{-21}}\approx10^{-5}$. Ten in a million. It is enough, because you contain so many.
+!thm Rabi | A field that turns with the frequency $\omega$ near $\omega_0$ and has the strength $\Omega$ flips the spin with $P(t)=\frac{\Omega^2}{\Omega^2+\delta^2}\sin^2\left(\frac{\sqrt{\Omega^2+\delta^2}}2t\right)$, $\;\delta=\omega-\omega_0$.
+### Worked example 3: a pulse
+$\Omega=2\pi\cdot5$ MHz, exactly in tune. How long must it last to turn a spin upside down? And for an equal mixture?
+Step 1. $\sin^2\frac{\Omega t}2=1$: $\Omega t=\pi$, $t=100$ ns. A "$\pi$ pulse".
+Step 2. Half of it, 50 ns: $\frac1{\sqrt2}(|\!\uparrow\rangle-i|\!\downarrow\rangle)$. These two pulses are the gates of a quantum computer.
+## Two spins
+!thm Adding | Two spins ½ make total spin $S=1$ (three states: $|\!\uparrow\uparrow\rangle$, $\frac1{\sqrt2}(|\!\uparrow\downarrow\rangle+|\!\downarrow\uparrow\rangle)$, $|\!\downarrow\downarrow\rangle$) or $S=0$ (one: $\frac1{\sqrt2}(|\!\uparrow\downarrow\rangle-|\!\downarrow\uparrow\rangle)$). In general $j_1$ and $j_2$ make $J=|j_1-j_2|,\dots,j_1+j_2$ in whole steps.
+### Worked example 4: how two spins feel each other
+$\hat H=A\,\mathbf S_1\cdot\mathbf S_2$. Find the energies.
+Step 1. $(\mathbf S_1+\mathbf S_2)^2=S_1^2+S_2^2+2\mathbf S_1\cdot\mathbf S_2$. So $\mathbf S_1\cdot\mathbf S_2=\frac{\hbar^2}2\left(S(S+1)-\frac32\right)$.
+Step 2. $S=1$: $+\frac{\hbar^2}4$. $S=0$: $-\frac34\hbar^2$. The difference is $A\hbar^2$.
+Step 3. In hydrogen (electron and proton) it is $5.87\cdot10^{-6}$ eV: $\lambda=\frac{hc}{\Delta E}=21.1$ cm. The 21 cm line, by which we know the arms of our galaxy.
+!fig {"t":"draw","h":240,"e":["line 60 120 150 120 ink","text 105 100 ink |without coupling","text 105 140 dim |4 states","dash 150 120 220 80 dim","dash 150 120 220 190 dim","line 220 80 330 80 t","line 220 190 330 190 red","text 275 60 t |S = 1, three states","text 275 212 red |S = 0, one state","both 350 84 350 186 ink","text 408 135 ink |21 cm"]} | Electron and proton side by side, or against each other: two energies.
+### Going deeper: a postcard to Bohr
+In 1922 nobody knew of spin. Stern wanted to test Bohr's orbits, and most colleagues laughed at him. Money was short in Germany's inflation; a cheque from America saved the work. When Gerlach took the plate out, there was nothing on it. Stern leaned over it and suddenly the traces appeared, black on white. He smoked cheap cigars, with much sulphur in them, and his breath turned the invisible silver into black silver sulphide. That is how Stern told it for the rest of his life. Gerlach sent Bohr a postcard with a photograph: "We congratulate you on the confirmation of your theory." But it confirmed something quite different. Silver has no angular momentum of orbit at all. The splitting comes from the spin, which was only thought of in 1925. A famous experiment, done for the wrong reason, explained wrongly, and right for ever.
+!exam Any direction: turn the state by the **half** angle. And for $\mathbf S_1\cdot\mathbf S_2$ always square the total spin.
+>>>
+F: P(\uparrow)=\cos^2\frac\theta2 :: measuring at the angle $\theta$
+F: \Delta E=g\mu_BB :: electron spin in a field
+F: P=\sin^2\frac{\Omega t}2 :: Rabi, in tune
+F: \mathbf S_1\cdot\mathbf S_2=\frac{\hbar^2}2\left(S(S+1)-\frac32\right) :: two spins ½
+W: Using $\cos^2\theta$. That is for polarised light. For spin ½ the angle is halved.
+W: Thinking of a little ball that turns. Its surface would be faster than light.
+W: Taking $|\!\uparrow\downarrow\rangle$ for a state of definite total spin. It is a mixture of $S=1$ and $S=0$.
+N: [1] Spin up along $z$ is measured at 90°. Find the probability of up. = 0.5 ~ 0.002
+N: [2] At 40°: find the probability of up. Give your answer to 3 significant figures. = 0.883022 ~ 0.0006
+N: [2] Find $\langle S_x\rangle$ in units of $\hbar$ for up along an axis in the $xz$ plane at 30° to $z$. = 0.25 ~ 0.001
+N: [2] Find the splitting of an electron in 10 T, in meV. Give your answer to 3 significant figures. = 1.15901 ~ 0.006
+N: [2] A $\pi$ pulse lasts 40 ns. Find $\frac\Omega{2\pi}$ in MHz. = 12.5 ~ 0.05
+N: [2] $\delta=\Omega$. What is the largest probability of flipping? = 0.5 ~ 0.002
+N: [2] $l=1$ and $s=\frac12$. Find the largest $J$. = 1.5 ~ 0.006
+N: [2] How many states do $j_1=2$ and $j_2=1$ have in all? = 15 ~ 0.06
+N: [2] $|\!\uparrow\downarrow\rangle$: find the probability of total spin 0. = 0.5 ~ 0.002
+C: [1] $\sigma_x|\!\uparrow\rangle=$ | $|\!\uparrow\rangle$ | *$|\!\downarrow\rangle$ | 0 | $-|\!\uparrow\rangle$ | A flip.
+C: [1] Silver atoms make how many spots in Stern and Gerlach's experiment? | 1 | *2 | 3 | a smear | One unpaired electron with spin ½.
+C: [2] Atoms with $J=\frac32$ would make | 2 | 3 | *4 spots | 1 | $2J+1$.
+C: [2] After a turn by 360° a single spin ½ | is unchanged in every experiment | *has the factor $-1$, seen only against an unturned part | is upside down | vanishes | Interference shows it.
+C: [2] In the state $S=0$ of two spins, measuring both along any same axis gives | the same result | *always opposite results | no connection | up twice | It has no direction at all.
+C: [2] $\sigma_x\sigma_z$ equals | $\sigma_z\sigma_x$ | *$-\sigma_z\sigma_x$ | 1 | $\sigma_y$ | They anticommute.
+C: [2] An MRI scanner uses a stronger magnet, because | it is safer | *more spins line up, so the signal is stronger | the waves are longer | the body gets warmer | The surplus grows like $B$.
+X: [2] Find the probability of **down**, if up along $z$ is measured at the angle $a$. (in a) = sin(a/2)^2
+X: [2] $n$ magnets, each turned by a further $\frac\pi n$, start from up along $z$. Which share passes all? (in n) = cos(pi/(2*n))^(2*n)
+Q: [4] Show $\sigma_x\sigma_y=i\sigma_z$ and use $\sigma_y\sigma_x=-i\sigma_z$ to find $[\hat S_x,\hat S_y]$.
++ product of the matrices $\begin{pmatrix}i&0\\0&-i\end{pmatrix}$ :: i|matrix|product
++ $[\sigma_x,\sigma_y]=2i\sigma_z$ :: 2i
++ factor $\frac{\hbar^2}4$ :: /4|\frac{\hbar^2}4|hbar^2
++ $=i\hbar\hat S_z$ :: i\hbar|ihbar|S_z
+A: $\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z$. So $[\sigma_x,\sigma_y]=2i\sigma_z$, and $[\hat S_x,\hat S_y]=\frac{\hbar^2}4\cdot2i\sigma_z=i\hbar\cdot\frac\hbar2\sigma_z=i\hbar\hat S_z$: the rule for every angular momentum.
+Q: [3] The 21 cm line of a single atom takes about 11 million years to be sent out. Why do radio telescopes hear it nevertheless?
++ gigantic number of atoms :: number|many|huge|gigantic
++ collisions keep refilling the upper state :: collision|refill|upper
++ the wave goes through dust :: dust|absorb|through|pass
+A: One atom hardly ever sends it. But a cloud of gas in the galaxy contains perhaps $10^{60}$ atoms. Collisions put three quarters of them into the upper state again and again. So in each second countless atoms send. And waves of 21 cm pass through the dust that hides the galaxy from our eyes.
+
+
+== qm-3-1
+S: Hydrogen can be solved exactly. Helium, with one electron more, cannot. Nor can anything else in the world. So the real art of quantum physics is to be nearly right on purpose, and to know how nearly. Three tools do almost all the work: a small push, a good guess, and a wave that is short.
+<<<
+## A small push
+!thm First and second order | $\hat H=\hat H_0+\hat V$ with $\hat V$ small, levels not degenerate. Then $E_n\approx E_n^{(0)}+\langle n|\hat V|n\rangle+\sum_{k\ne n}\frac{|\langle k|\hat V|n\rangle|^2}{E_n^{(0)}-E_k^{(0)}}$.
+### Proof
+Write $\lambda\hat V$ and expand $|\psi\rangle=|n\rangle+\lambda|1\rangle+\dots$, $E=E^{(0)}+\lambda E^{(1)}+\dots$ with $\langle n|1\rangle=0$. Order $\lambda$: $\hat H_0|1\rangle+\hat V|n\rangle=E^{(0)}|1\rangle+E^{(1)}|n\rangle$. Multiply by $\langle n|$: $E^{(1)}=\langle n|\hat V|n\rangle$. Multiply by $\langle k|$: $\langle k|1\rangle=\frac{\langle k|\hat V|n\rangle}{E_n^{(0)}-E_k^{(0)}}$. Order $\lambda^2$ with $\langle n|$: $E^{(2)}=\langle n|\hat V|1\rangle$, and this is the sum. $\blacksquare$
+!key First order: the mean of the push in the **old** state. Second order: always pushes the lowest state **down**. Levels repel each other.
+### Worked example 1: test it on something you know
+Two levels $0$ and $\varepsilon$, with $\hat V=\begin{pmatrix}0&v\\v&0\end{pmatrix}$.
+Step 1. First order: 0. Second: $E_1\approx-\frac{v^2}\varepsilon$, $E_2\approx\varepsilon+\frac{v^2}\varepsilon$.
+Step 2. Exact: $E=\frac\varepsilon2\pm\sqrt{\frac{\varepsilon^2}4+v^2}$. For $v=0.1\varepsilon$: $E_1=-0.00990\,\varepsilon$ against $-0.0100\,\varepsilon$.
+Step 3. Only 1% off. For $\varepsilon\to0$ the formula explodes. Then you must first find the right mixtures: the eigenvectors of $\hat V$ among the equal levels, with $E=\pm v$.
+### Worked example 2: an anharmonic spring
+A real bond: $\hat V=\beta\hat x^4$. Find the shift of the lowest state.
+Step 1. $\langle0|\hat x^4|0\rangle=3\left(\frac\hbar{2m\omega}\right)^2$ (Gaussian: $\langle x^4\rangle=3\langle x^2\rangle^2$).
+Step 2. $\Delta E=\frac{3\beta\hbar^2}{4m^2\omega^2}$.
+Step 3. For $\hat V=\alpha\hat x$ (a constant force) first order gives 0. Second: only $k=1$: $-\frac{\alpha^2\hbar/(2m\omega)}{\hbar\omega}=-\frac{\alpha^2}{2m\omega^2}$. This is even exact: the hollow is only shifted.
+## A good guess
+!thm The variational principle | For **every** state $|\phi\rangle$ of length 1, $\langle\phi|\hat H|\phi\rangle\ge E_0$.
+### Proof
+Write $|\phi\rangle=\sum c_n|n\rangle$. Then $\langle\hat H\rangle=\sum|c_n|^2E_n\ge E_0\sum|c_n|^2=E_0$. $\blacksquare$ So choose a guess with a knob in it, and turn the knob until the energy is lowest. You can never overshoot.
+### Worked example 3: helium
+Each electron gets the function of hydrogen with an **effective** charge $Z$. This gives $E(Z)=\left(2Z^2-8Z+\frac54Z\right)\cdot13.6$ eV. Find the best $Z$.
+Step 1. $4Z-\frac{27}4=0$: $Z=\frac{27}{16}=1.69$. Each electron hides a third of a proton from the other.
+Step 2. $E=-2Z^2\cdot13.6=-77.5$ eV.
+Step 3. Measured: $-79.0$ eV. Only 2% off, with a single knob. With more knobs people have reached more than forty digits.
+!fig {"t":"chart","x":[1.2,2.3],"y":[-79.6,-68],"h":290,"lx":"effective charge Z","xt":[[1.4,"1.4"],[1.6875,"1.69"],[2,"2"]],"yt":[[-70,"−70"],[-75,"−75"],[-79,"−79"]],"c":[{"f":"13.6057*(2*x^2-6.75*x)","col":"t"},{"f":"-79.0","col":"red","dash":1,"lab":"measured","at":1.42,"dy":-13}],"pts":[{"x":1.6875,"y":-77.49,"col":"t","lab":"−77.5 eV","dx":-24,"dy":-18}]} | Turn the knob until the energy is lowest. The truth lies a little below, never above.
+## A short wave
+!thm WKB | Where the potential changes slowly compared with the wavelength, $\psi\approx\frac C{\sqrt p}e^{\pm\frac i\hbar\int p\,dx}$ with $p=\sqrt{2m(E-V)}$. Two results: bound states satisfy $\oint p\,dx=\left(n+\frac12\right)h$, and a barrier lets through $T\approx\exp\left(-\frac2\hbar\int\sqrt{2m(V-E)}\,dx\right)$.
+### Worked example 4: seeing atoms with a needle
+A fine needle hangs above a metal. Electrons need 4.5 eV to leave it. By which factor does the current fall if the needle is lifted by 0.1 nm?
+Step 1. $\kappa=\frac{\sqrt{2m\phi}}\hbar=10.9$ per nm.
+Step 2. $e^{-2\kappa\cdot0.1}=e^{-2.17}=0.114$: a factor of nearly 9 for a tenth of a nanometre.
+Step 3. So the current feels single atoms. In 1981 Binnig and Rohrer built this microscope, and five years later had the Nobel Prize.
+### Worked example 5: energies of a bouncing neutron
+A neutron falls on a mirror and bounces: $V=mgz$. Estimate the lowest energy with WKB. (With one hard wall the ½ becomes ¾.)
+Step 1. $\oint p\,dz=2\int_0^{E/mg}\sqrt{2m(E-mgz)}\,dz=\frac{4\sqrt{2m}E^{3/2}}{3mg}=\frac34h$.
+Step 2. $E=\left(\frac{9hg\sqrt m}{16\sqrt2}\right)^{2/3}=1.40$ peV.
+Step 3. The height is $\frac E{mg}=13.6\ \mu$m. In 2002 in Grenoble it was seen: neutrons do not bounce lower than about this. Quantum steps made by gravity, a fifth as thick as a hair.
+### Going deeper: the clock in the uranium
+Radioactive uranium-238 has a half-life of 4.5 billion years; polonium-212 one of 0.3 microseconds. That is a factor of $10^{23}$, and yet the energies of their alpha particles are only 4.3 and 9.0 MeV: a factor of two. How can that be? In 1928 George Gamow, a 24-year-old Russian on a visit to Göttingen, used exactly the formula above. The alpha particle runs against the electric wall of the nucleus $10^{21}$ times a second, and each time it has a tiny chance to tunnel. This chance sits in an **exponent**. A little more energy makes the wall both lower and thinner. In the exponent this makes a difference of 53, and $e^{53}=10^{23}$. It was the first time that anybody used quantum mechanics inside a nucleus. The same formula, read backwards, says how the Sun can burn although it is much too cold for it.
+!exam Say why the push is small: compare $|\langle k|\hat V|n\rangle|$ with the distance between the levels, not with the energy itself.
+>>>
+F: E^{(1)}=\langle n|\hat V|n\rangle :: first order
+F: E^{(2)}=\sum_{k\ne n}\frac{|V_{kn}|^2}{E_n-E_k} :: second order
+F: \langle\phi|\hat H|\phi\rangle\ge E_0 :: variational principle
+F: T\approx e^{-2\kappa d},\;\kappa=\frac{\sqrt{2m(V-E)}}\hbar :: tunnelling
+W: Using the second-order formula for equal levels. You divide by zero.
+W: A low energy from a guess does not prove that the **state** is good.
+W: Forgetting the 2 in $e^{-2\kappa d}$: probability is the square.
+N: [2] Levels 0 and 2 eV, $v=0.1$ eV. Find the second-order shift of the lower one in meV. = -5 ~ 0.02
+N: [2] The same, exact, in meV. Give your answer to 3 significant figures. = -4.98756 ~ 0.006
+N: [2] Two **equal** levels with $v=3$ meV. Find the splitting in meV. = 6 ~ 0.024
+N: [2] A box of width $L$ gets a floor raised by 0.2 eV in its left half. Find the first-order shift of the lowest state in eV. = 0.1 ~ 0.0004
+N: [2] Lithium ion Li⁺ ($Z=3$): $E(Z')=\left(2Z'^2-12Z'+\frac54Z'\right)13.6$ eV. Find the best $Z'$. Give your answer to 3 significant figures. = 2.6875 ~ 0.006
+N: [2] Find the energy of this guess in eV (use 13.606). Give your answer to 3 significant figures. = -196.539 ~ 0.6
+N: [2] $\phi=4$ eV. Find $\kappa$ in 1/nm. Give your answer to 3 significant figures. = 10.2463 ~ 0.06
+N: [2] An electron with 1 eV meets a wall of 3 eV, 0.5 nm thick. Estimate $T=e^{-2\kappa d}$. Give your answer to 3 significant figures. = 0.000713554 ~ 6e-07
+N: [2] The electron tunnels with $T=10^{-6}$ through a wall. The wall is made twice as thick. Find the power of ten of the new $T$. = -12 ~ 0.048
+C: [1] First order perturbation of the energy uses | the new state | *the old state | the sum over all states | the largest matrix element | The mean of the push.
+C: [1] A guess gives $-12.9$ eV for hydrogen. The true lowest energy is | $-12.0$ eV | *lower | higher | unknown | Never above the guess.
+C: [2] Second order for the lowest state is always | positive | *negative or zero | zero | large | All $E_0-E_k<0$.
+C: [2] Two levels come closer when you turn a knob, and then move apart again without crossing. This is | an error | *repulsion by the coupling between them | tunnelling | spin | The distance is at least $2v$.
+C: [2] In the box, a small bump in the middle shifts | all levels alike | *the first state more than the second | only the second | none | The second has a knot there.
+C: [2] WKB is good where | the potential jumps | *the wavelength is short compared with the size of the changes | $E=V$ | $n$ is small | At turning points it fails.
+C: [2] A heavy particle tunnels | better | *much worse than a light one | equally | never | $\kappa\propto\sqrt m$, in the exponent.
+X: [2] Two levels $\pm a$ with coupling $b$. Find the exact upper energy. (in a,b) = sqrt(a^2+b^2)
+X: [2] A nucleus with charge $Z$ and two electrons has the best effective charge. Find it. (in Z) = Z-5/16
+Q: [4] Use the guess $\phi\propto e^{-bx^2}$ for the oscillator: $\langle H\rangle=\frac{\hbar^2b}{2m}+\frac{m\omega^2}{8b}$. Find the best $b$ and the energy, and comment.
++ derivative $\frac{\hbar^2}{2m}-\frac{m\omega^2}{8b^2}=0$ :: derivative|=0|8b^2
++ $b=\frac{m\omega}{2\hbar}$ :: m\omega|mw|2\hbar
++ $E=\frac12\hbar\omega$ :: 1/2|\frac12|half
++ exact, because the true state is of this shape :: exact|true
+A: $\frac{\hbar^2}{2m}=\frac{m\omega^2}{8b^2}$ gives $b=\frac{m\omega}{2\hbar}$. Then both terms are $\frac{\hbar\omega}4$, together $\frac12\hbar\omega$. This is exactly the true energy, since the true lowest state is one of the guesses.
+Q: [3] Why do atoms attract each other a little even if they are neutral and round (van der Waals)? Use second order.
++ first order is zero: mean dipole is 0 :: first order|zero|mean|average
++ second order mixes in excited states; swinging dipoles :: excited|second|mix|fluctuat|dipole
++ lowers the energy, like $-\frac1{r^6}$ :: lower|r^6|negative|attract
+A: On average a round neutral atom has no dipole, so the first order vanishes. But in second order the coupling of the two atoms mixes in excited states in which both have dipoles that point suitably. For the lowest state second order always lowers the energy. The coupling falls like $\frac1{r^3}$, its square like $\frac1{r^6}$: a weak attraction.
+
+
+== qm-3-2
+S: Two electrons are not like two eggs from the same box. They are more alike than twins: there is no mark, no scratch, no number, nothing at all that could tell them apart. This sounds like philosophy. It is the reason why the floor holds you up, why copper shines, and why lasers exist.
+<<<
+## Swap them
+!thm Two kinds | If you swap two identical particles, nothing that can be measured may change, so $\psi(2,1)=\pm\psi(1,2)$. **Bosons** ($+$) have whole spin: photons, helium-4. **Fermions** ($-$) have half spin: electrons, protons, neutrons. (Pauli proved the link with spin in 1940, from relativity.)
+!key Two fermions cannot be in the same state: $\psi=\frac1{\sqrt2}\left(a(1)b(2)-b(1)a(2)\right)$ is 0 for $a=b$. That is Pauli's exclusion principle. Bosons **like** to be in the same state.
+### Worked example 1: three ways to fill two boxes
+Two particles, two states $a,b$. How many possibilities are there, and how likely is "both in the same", if each possibility is equally likely?
+Step 1. Different things: $aa,ab,ba,bb$: $\frac24=50\%$.
+Step 2. Bosons: $aa$, $bb$ and one mixture: $\frac23=67\%$.
+Step 3. Fermions: only the mixture: 0%.
+### Worked example 2: a force that is no force
+Two electrons in helium, one in 1s and one in 2s. Why is the state with total spin 1 lower?
+Step 1. The whole must change sign when swapped. Spin 1 is symmetric, so the space part must be $\frac1{\sqrt2}(ab-ba)$: it vanishes where the two meet.
+Step 2. So they keep away from each other and repel each other less. Spin 0 goes with $ab+ba$: they come close.
+Step 3. $E=J\mp K$. In helium the difference is 0.80 eV. It is no magnetic force: that would be 10 000 times weaker. The same effect lines up the electrons in iron. A fridge magnet holds because electrons are identical.
+!fig {"t":"chart","x":[-3.2,3.2],"y":[0,1.25],"h":270,"lx":"distance between the two","xt":[[0,"0"]],"c":[{"f":"x^2*exp(-x^2/2)*1.0","col":"t","lab":"fermions keep apart","at":1.42,"dx":44,"dy":-22},{"f":"exp(-x^2/2)","col":"red","lab":"bosons crowd","at":0.35,"dx":58,"dy":-8}]} | How likely two particles in an oscillator are at each distance, for an antisymmetric and a symmetric pair.
+## A sea of electrons
+!thm Fermi energy | Fill $N$ electrons into a box of volume $V$, two in each state: $E_F=\frac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3}$, $n=\frac NV$. The mean energy is $\frac35E_F$.
+### Proof
+Waves in a box of side $L$ have $\mathbf k$ on a grid with volume $\left(\frac{2\pi}L\right)^3$ for each point. A ball of radius $k_F$ holds $2\cdot\frac43\pi k_F^3\cdot\frac V{8\pi^3}=\frac{Vk_F^3}{3\pi^2}=N$. $\blacksquare$
+### Worked example 3: copper
+$n=8.5\cdot10^{28}$ /m³.
+Step 1. $k_F=(3\pi^2n)^{1/3}=1.36\cdot10^{10}$ /m. $E_F=7.05$ eV.
+Step 2. Speed $\frac{\hbar k_F}m=1.57\cdot10^6$ m/s, half a per cent of the speed of light, even at absolute zero.
+Step 3. $\frac{E_F}k=82\,000$ K. Room temperature is nothing against it: only about 1 electron in 100 can take up heat at all.
+Step 4. The sea resists squeezing with $\frac25nE_F=38.4$ GPa. This, and not the electric repulsion, is why you do not fall through the floor. In a dead star it holds up a whole Sun.
+!thm Bands | In a crystal, atoms at the distance $d$ pass an electron on with the strength $t$: $E(k)=E_0-2t\cos kd$. Each level of an atom becomes a **band** of width $4t$ with room for 2 electrons per atom.
+### Proof
+Try $c_j=e^{ikjd}$ in $E_0c_j-t(c_{j-1}+c_{j+1})=Ec_j$: $E=E_0-t\left(e^{-ikd}+e^{ikd}\right)$. $\blacksquare$
+### Worked example 4: metal or glass?
+Sodium has one outer electron per atom. Diamond has its bands full, with a gap of 5.5 eV. Silicon has a gap of 1.1 eV. What do they do?
+Step 1. Sodium: a band half full. Next to each filled state there is an empty one. It conducts.
+Step 2. Diamond: to move, an electron must jump over 5.5 eV. No current; and light of 1.6 to 3.1 eV passes. Transparent.
+Step 3. Silicon: $e^{-E_g/2kT}=e^{-21}\approx10^{-9}$ at room temperature. A few electrons get up, more when it is warm. You can add more by hand, with other atoms. Your phone lives on this.
+## Jumps
+!thm Fermi's golden rule | A weak push $\hat V$ with frequency $\omega$ makes a system jump from $i$ to states near $E_f=E_i+\hbar\omega$ at the rate $\Gamma=\frac{2\pi}\hbar|\langle f|\hat V|i\rangle|^2\rho(E_f)$, where $\rho$ is the number of final states per energy.
+!def Einstein's three | In light with $n$ photons in the wave: absorption $\propto n$, emission $\propto n+1$. The 1 is **spontaneous**, the $n$ is **stimulated**: the new photon joins the others. It is just $\hat a^\dagger|n\rangle=\sqrt{n+1}|n+1\rangle$, squared.
+### Worked example 5: what a laser needs
+Light passes through atoms, $N_1$ below, $N_2$ above. When does it get stronger?
+Step 1. Gain $\propto N_2n$, loss $\propto N_1n$. So $N_2>N_1$.
+Step 2. With heat alone $\frac{N_2}{N_1}=e^{-\Delta E/kT}<1$ at any temperature. Heating is not enough.
+Step 3. So use a third level: pump atoms up to it, from where they fall quickly into the upper one, which lives long. That is a laser.
+### Going deeper: a letter from Dacca
+In 1924 Einstein got a letter from a stranger, Satyendra Nath Bose, lecturer in Dacca. He had derived Planck's law of light in a new way. A journal had rejected the paper. Would Einstein have a look? Einstein saw what Bose himself had hardly noticed: he had counted photons as if they were indistinguishable. Einstein translated the paper into German, had it printed, and went on: if atoms were like that, then below a certain temperature a large part of them should suddenly gather in one single state. He did not quite believe it. "The theory is pretty, but is there also some truth to it?" he wrote to a friend. It took seventy years. In June 1995, in Boulder, Eric Cornell and Carl Wieman cooled two thousand rubidium atoms to less than two ten-millionths of a degree above zero. A peak shot up on their screen: one wave, made of thousands of atoms, big enough to see in a photograph.
+!exam For two electrons: symmetric spin goes with antisymmetric space, and the other way round. Write the total sign down, and you cannot go wrong.
+>>>
+F: \psi(2,1)=\pm\psi(1,2) :: bosons $+$, fermions $-$
+F: E_F=\frac{\hbar^2}{2m}(3\pi^2n)^{2/3} :: Fermi energy
+F: E(k)=E_0-2t\cos kd :: a band
+F: \Gamma=\frac{2\pi}\hbar|V_{fi}|^2\rho :: golden rule
+W: "Two electrons repel each other because of Pauli." The exclusion is no force. It is a rule for the states.
+W: Forgetting the factor 2 for spin when filling levels.
+W: Thinking a full band conducts well, since it has many electrons. No empty states, no current.
+N: [1] 5 electrons in a box with levels 1, 4, 9 (units $E_1$), lowest state. Find the total energy. = 19 ~ 0.076
+N: [1] 5 identical bosons without spin in the same box: find the total energy. = 5 ~ 0.02
+N: [2] Two bosons, 3 states: how many possibilities are there? = 6 ~ 0.024
+N: [2] Two fermions, 5 states: how many? = 10 ~ 0.04
+N: [2] Sodium: $n=2.5\cdot10^{28}$ /m³. Find $E_F$ in eV. Give your answer to 3 significant figures. = 3.11767 ~ 0.006
+N: [2] A metal is squeezed to $\frac18$ of its volume. By which factor does $E_F$ grow? = 4 ~ 0.016
+N: [2] A band has $t=0.8$ eV. Find its width in eV. = 3.2 ~ 0.013
+N: [2] Gallium nitride has a gap of 3.4 eV. From which wavelength downwards, in nm, does it absorb? Give your answer to 3 significant figures. = 364.659 ~ 0.6
+N: [2] There are 9 photons in a wave. How many times as likely is emission into it as into an empty wave? = 10 ~ 0.04
+C: [1] Which is a boson? | electron | *photon | proton | neutrino | Whole spin.
+C: [1] Helium-3 (2 protons, 1 neutron, 2 electrons) is | a boson | *a fermion | neither | both | Five halves: an odd number.
+C: [2] Two electrons with total spin 0 have a space part that is | antisymmetric | *symmetric | zero | either | The total must change sign.
+C: [2] Silicon conducts better when it is heated, a metal worse, because | metals melt | *in silicon more electrons get over the gap; in a metal they are only disturbed more | silicon is heavier | of the Pauli principle | Number against friction.
+C: [2] A laser pointer's photons are | all different | *all in nearly the same state | fermions | at rest | Stimulated emission.
+C: [2] Neutron stars do not collapse, because | they are cold | *neutrons are fermions, and their nuclear forces repel at short distance | they turn | gravity is weak there | The sea of neutrons resists.
+C: [2] The golden rule needs many final states close together, so that | energy is not conserved | *a steady rate appears instead of a swing to and fro | the push is strong | spin is conserved | With one state only you get Rabi.
+X: [2] $N$ electrons ($N$ even) fill a box with the levels $n^2E_1$. Which $n$ is the highest filled? (in N) = N/2
+X: [2] Two identical bosons and $n$ states: how many possibilities are there? (in n) = n*(n+1)/2
+Q: [4] Show that at $k$ near 0 an electron in the band $E_0-2t\cos kd$ moves as if it had the mass $m^*=\frac{\hbar^2}{2td^2}$.
++ $\cos kd\approx1-\frac{k^2d^2}2$ :: 1-|k^2|series|expand
++ $E\approx E_0-2t+tk^2d^2$ :: t k^2|tk^2|td^2
++ compare with $\frac{\hbar^2k^2}{2m^*}$ :: compare|\hbar^2k^2|hbar^2
++ $m^*=\frac{\hbar^2}{2td^2}$ :: 2td^2|2 t d^2
+A: For small $k$, $\cos kd\approx1-\frac{k^2d^2}2$, so $E\approx E_0-2t+td^2k^2$. A free particle has $\frac{\hbar^2k^2}{2m^*}$. Comparing: $m^*=\frac{\hbar^2}{2td^2}$. If the atoms pass the electron on easily, it seems light.
+Q: [3] Why can you see through glass but not through a metal?
++ glass: gap larger than the energy of visible light :: gap|energy
++ no state to jump to, so not absorbed :: no state|not absorb|pass|absor
++ metal: empty states right above the filled ones; electrons take up or throw back light :: empty|reflect|half|absorb
+A: In glass the lower band is full and the next one lies more than 3 eV higher. A photon of visible light has too little energy, so no electron can take it, and the light passes. In a metal there are empty states just above the filled ones. The electrons can follow the light at once, and absorb it or throw it back.

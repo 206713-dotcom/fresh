@@ -25,7 +25,9 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 /* ---------------------------------------------------------------- the bank */
 
 const SECTIONS = 6;
-const PER_SECTION = 2000;
+/* Rechapthering moved questions between section banks, so the six sections are
+ * no longer 2,000 each even though the total stays at 12,000. */
+const PER_SECTION = [2013, 2000, 2010, 2166, 2000, 1811];
 const TOTAL = 12000;
 
 const banks = [];
@@ -33,13 +35,13 @@ for (let i = 1; i <= SECTIONS; i++) {
   banks.push(JSON.parse(read(`data/mcq-section${i}.json`)));
 }
 
-test('MCQ bank: six sections of 2,000 make 12,000 questions', () => {
+test('MCQ bank: six sections make 12,000 questions', () => {
   assert.equal(banks.length, SECTIONS, 'six section files loaded');
   let total = 0;
   banks.forEach((bank, idx) => {
     const n = idx + 1;
     assert.ok(Array.isArray(bank), `section ${n} is an array`);
-    assert.equal(bank.length, PER_SECTION, `section ${n} holds ${PER_SECTION} questions`);
+    assert.equal(bank.length, PER_SECTION[idx], `section ${n} holds ${PER_SECTION[idx]} questions`);
     total += bank.length;
   });
   assert.equal(total, TOTAL, `all sections add up to ${TOTAL} questions`);

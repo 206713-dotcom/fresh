@@ -1,0 +1,611 @@
+# Fresh Beyond, Informatics Olympiad.
+
+== oi-1-1
+S: A sheet of paper, five hours, three problems, and a machine that has no pity: your program is run on hundreds of secret tests, and each one must be right within a second. Two pupils write programs that are both correct. One needs 0.2 seconds, the other 300 years. They have the same computer.
+<<<
+You should know loops, lists and functions in some language. The programs here are in **Python**, since they read like English; at the Olympiad itself one writes C++, which is some 50 times as fast. The ideas are the same. For the first steps see Algorithms and Data Structures.
+## Read the limits first
+!key **The budget.** A computer does about $10^8$ simple steps a second (in C++; Python some $10^7$ at best). The size $n$ in the problem gives away which idea is wanted:
+!note $n\le10$: all orders, $n!$. $\;n\le20$: all subsets, $2^n$. $\;n\le500$: $n^3$. $\;n\le5000$: $n^2$. $\;n\le10^6$: $n\log n$ or $n$. $\;n\le10^{18}$: $\log n$ or a formula.
+### Worked example 1: what does the author want?
+(a) $n\le18$ towns, shortest tour. (b) $n\le2\cdot10^5$ numbers, 1 second. (c) $n\le10^{18}$, one number. What comes into question?
+Step 1. (a) $18!=6.4\cdot10^{15}$: no. $2^{18}\cdot18^2=8.49\cdot10^7$: yes. So: subsets.
+Step 2. (b) $n^2=4\cdot10^{10}$: 400 seconds. $n\log_2n=3.52\cdot10^6$: yes.
+Step 3. (c) One cannot even count up to it (300 years). A formula, or halving.
+!fig {"t":"chart","x":[0,6.4],"y":[0,13],"h":310,"lx":"","ly":"steps","xt":[[1,"10"],[2,"100"],[3,"1000"],[4,"10⁴"],[5,"10⁵"],[6,"10⁶"]],"yt":[[4,"10⁴"],[8,"10⁸"],[12,"10¹²"]],"c":[{"f":"8","from":0,"to":6.3,"col":"dim","dash":1},{"f":"x","from":0,"to":6.2,"col":"t","lab":"n","at":5.9,"dx":6,"dy":18},{"f":"x+log(3.32*x+0.0001)/2.3026","from":0.4,"to":6.2,"col":"blue","lab":"n log n","at":5,"dx":-14,"dy":-14},{"f":"2*x","from":0,"to":6.2,"col":"gold","lab":"n²","at":5.2,"dx":-18,"dy":-6},{"f":"3*x","from":0,"to":4.2,"col":"red","lab":"n³","at":3.5,"dx":-20,"dy":-6},{"f":"0.30103*10^x","from":0,"to":1.62,"col":"ink","lab":"2ⁿ","at":1.55,"dx":-16,"dy":-4}]} | To the right the size n, upwards the steps, both in powers of ten. What is under the dashed line fits into a second.
+## Try everything, but cleverly
+### Worked example 2: all subsets with bits
+Which subset of 3, 34, 4, 12, 5, 2 has the sum 9? The number `mask` from 0 to $2^n-1$ is the list of ticks.
+```
+def subset(a, goal):
+    n = len(a)
+    for mask in range(1 << n):
+        s = sum(a[i] for i in range(n) if mask >> i & 1)
+        if s == goal: return mask
+    return -1
+```
+Step 1. $2^6=64$ subsets, 6 looks each: 384 steps.
+Step 2. Answer 20 = 010100 in binary: ticks at places 2 and 4 (counted from 0): $4+5$.
+Step 3. For $n=40$: $10^{12}$, too slow. **Meet in the middle**: halves of 20 have each $2^{20}=10^6$ sums; sort one, look up in it for each of the other. From hours to a second.
+### Worked example 3: queens and cutting off
+8 queens on a board, none attacks another. How many positions must one look at?
+Step 1. Anywhere: $\binom{64}8=4.43\cdot10^9$. One in each row: $8^8=1.7\cdot10^7$. Each column once: $8!=40\,320$.
+Step 2. **Backtracking**: put row by row, and stop at once if two attack each other: 2057 positions in all, for 92 solutions.
+Step 3. Do not calculate faster. Look at less.
+## Prefix sums
+!thm Prefix sums | $P_0=0$, $P_k=a_1+\dots+a_k$. Then $a_l+\dots+a_r=P_r-P_{l-1}$ in **one** step.
+### Worked example 4: a thousand questions
+Numbers 3, 1, 4, 1, 5, 9, 2, 6. The sum from the 3rd to the 6th? What do $10^5$ questions about $10^5$ numbers cost, with and without?
+Step 1. $P=0,3,4,8,9,14,23,25,31$: $P_6-P_2=23-4=19$.
+Step 2. Without: up to $10^{10}$. With: $2\cdot10^5$.
+!fig {"t":"cells","rows":[{"lab":"a","v":["",3,1,4,1,5,9,2,6],"hot":[3,4,5,6]},{"lab":"P","v":[0,3,4,8,9,14,23,25,31],"hot":[2,6]}]} | The sum of the green numbers above is the difference of the two below: 23 − 4.
+### Worked example 5: how many pieces with sum K?
+How many stretches of 1, 2, 3, −3, 3 have the sum 3? $n\le10^6$.
+```
+def count(a, K):
+    seen = {0: 1}; p = 0; ways = 0
+    for x in a:
+        p += x
+        ways += seen.get(p - K, 0)
+        seen[p] = seen.get(p, 0) + 1
+    return ways
+```
+Step 1. A stretch has sum $K$ if $P_r-P_{l-1}=K$. So for each $r$ ask: how often has $P_r-K$ occurred **already**?
+Step 2. $P=1,3,6,3,6$: found $0+1+1+1+2=5$: (1, 2); (3); (1, 2, 3, −3); (3, −3, 3); and the last 3 alone.
+Step 3. One run. This turn, "for each right end, what do I need to know about the past?", solves a third of all easy Olympiad problems.
+### Worked example 6: the other way round
+$10^5$ times "add $v$ to all from $l$ to $r$"; at the end print all. How?
+Step 1. Note only the **differences**: $d_l$ += $v$, $d_{r+1}$ −= $v$. At the end form prefix sums.
+Step 2. Example, 6 places, +5 on 2–4, +3 on 3–6: $d=0,5,3,0,-5,0$: result 0, 5, 8, 8, 3, 3.
+### Going deeper: two boys in Pravetz
+The first International Olympiad in Informatics took place in 1989 in Pravetz in Bulgaria, a small town in which the computers of the Eastern bloc were made (copies of the Apple II). Thirteen countries, 46 pupils, one single problem. $2n$ boxes stand in a row, two next to each other are empty, in the rest lie as many A as B; one may always move two neighbouring letters into the gap; in the end all A are to stand before all B. One could solve it by letting the machine try everything. For small $n$ that works. The jury had, without saying it aloud, invented the whole sport: the simple idea gets you points, and the good one the medal. Today almost ninety countries come, with four pupils each. Some of the most famous names in programming sat there at sixteen, homesick, with a lucky charm beside the screen. Anyone can solve the problems of all the years; they are free on the internet, with the tests. And those who win have, if one asks them, all the same boring secret: some two thousand problems, one after the other, and after each one that they could not do, the solution read **and then written themselves**.
+!exam In the contest: first read **all** the problems, write down the limit and the wished-for complexity beside each. Then the subtasks: the first 20 points are nearly always brute force. Take them.
+>>>
+F: 10^8\ \text{steps}\approx1\ \text{s} :: the budget
+F: a_l+\dots+a_r=P_r-P_{l-1} :: prefix sums
+F: d_l{+}{=}v,\ d_{r+1}{-}{=}v :: many additions to ranges
+W: Starting to type before the complexity is clear.
+W: Being out by one: draw the example with five numbers.
+W: Overflow: in C++ `int` ends at $2.1\cdot10^9$; for sums take `long long`.
+N: [1] $n=3000$, $n^2$ steps, $10^8$ a second: how many seconds? = 0.09 ~ 0.00036
+N: [2] $2^{25}$ steps: how many seconds? Give your answer to 3 significant figures. = 0.335544 ~ 0.0006
+N: [2] $11!$ steps: how many seconds? Give your answer to 3 significant figures. = 0.399168 ~ 0.0006
+N: [2] $n^3$ in 1 s: the largest $n$ (rounded)? Give your answer to 3 significant figures. = 464.159 ~ 0.6
+N: [2] How many subsets has a set of 15? Give your answer to 3 significant figures. = 32768.0 ~ 60.0
+N: [2] $\text{mask}=22$. How many elements are ticked? = 3 ~ 0.012
+N: [2] $P=0,2,7,8,15,21$. Find $a_2+a_3+a_4$. = 13 ~ 0.052
+N: [2] How many stretches of 2, −2, 2, −2 have the sum 0? = 4 ~ 0.016
+N: [2] 5 places at 0; +2 on 1–3, +4 on 2–5, −1 on 3–3. Find the third value. = 5 ~ 0.02
+C: [1] $n\le10^5$. Which will do? | $n^2$ | *$n\log n$ | $2^n$ | $n^3$ | $1.7\cdot10^6$.
+C: [1] $n\le20$ in a limit whispers | sort | *all subsets | formula | $n!$ | $2^{20}=10^6$.
+C: [2] Your program is right, but gives a negative sum for large tests. Probably | the test is wrong | *overflow | too slow | a bad prefix sum | 32 bits.
+C: [2] Doubling $n$ makes a program 8 times as slow. It is | $n$ | $n^2$ | *$n^3$ | $2^n$ | $2^3$.
+C: [2] A program is 100 times as fast because of a better computer. For $2^n$ the possible $n$ grows by | 100 times | 10 times | *about 7 | nothing | $2^{6.6}=100$.
+C: [2] Prefix sums do **not** help if between the questions | one asks often | *numbers change | the numbers are negative | $n$ is large | Then a tree is needed.
+C: [2] In a contest you have an idea worth 30 points and none for 100. You | go on thinking for 3 hours | *write the 30 now and think afterwards | give up | ask | Safe points.
+X: [2] Meet in the middle on $n$ numbers: how many sums does one form in all? (in n) = 2*2^(n/2)
+X: [2] How many stretches (non-empty, connected) does a list of $n$ numbers have? (in n) = n*(n+1)/2
+Q: [4] A strip has $n\le10^6$ numbers. Find the largest sum of a stretch. Describe the $n^2$ idea and one that needs only one run.
++ n²: all l, r with prefix sums :: all|prefix|pair|every
++ for each r one needs the smallest prefix before it :: smallest|minimum|min|lowest
++ answer = max(P_r − min P) / or Kadane: best ending here :: max|ending here|best
++ one run, n steps; all-negative case noted :: one run|once|n steps|linear|negative
+A: With prefix sums each stretch is $P_r-P_{l-1}$, and trying all pairs takes $n^2/2=5\cdot10^{11}$: too slow. But for a fixed $r$ the best start is simply the smallest prefix sum so far. So I go through once, keep the smallest $P$ seen, and compare $P_r-\min P$ with the best. That takes $n$ steps. If all numbers are negative and the stretch must not be empty, I compare before I update the minimum.
+Q: [3] Why is it worth writing the slow solution even if you know the fast one?
++ points for subtasks :: point|subtask|partial
++ compare the two on random small tests (stress test) :: compare|random|test|check
++ finds rare cases :: bug|mistake|corner|case|error
+A: First it is quickly written and safely brings the points of the small subtasks. Above all, it is simple and so nearly certainly right: I can let both run on thousands of small random inputs and compare. Where they differ, I have a tiny example for my mistake, which I should never have found by staring at it.
+
+
+== oi-1-2
+S: "Find the smallest number of days in which all parcels can be shipped" is hard. "Can it be done in 15 days?" is easy. Whoever can answer the second question can do the first one too, with twenty questions of the second kind. The trick is so good that it feels like cheating.
+<<<
+## Two fingers
+### Worked example 1: a pair with a sum
+Sorted: 1, 3, 4, 6, 8, 11, 15. Two with the sum 14? Without trying all 21 pairs.
+```
+def pair(a, goal):
+    i, j = 0, len(a) - 1
+    while i < j:
+        s = a[i] + a[j]
+        if s == goal: return a[i], a[j]
+        if s < goal: i += 1
+        else: j -= 1
+```
+Step 1. $1+15=16$ too much: 15 goes. $1+11=12$: 1 goes. $3+11=14$. ✓
+Step 2. Why may 15 go for good? Even with the smallest it is too large. Each step throws one number out for ever: at most $n$ steps.
+### Worked example 2: a window that crawls
+The longest stretch without a repeated letter in "abcabcbb"?
+Step 1. Right finger forward; if there is a double, the left one follows until it is gone.
+Step 2. abc: 3. The left finger **never goes back**: together at most $2n$ steps, though there is a loop within a loop.
+## Halve the answer
+!thm Binary search on the answer | If from some $x$ on the answer to "does it work with $x$?" is always yes, one finds the border with $\log_2$(range) questions.
+!fig {"t":"cells","cw":44,"rows":[{"lab":"capacity","v":["10","11","12","13","14","15","16","17","18"],"idx":0},{"lab":"works?","v":["no","no","no","no","no","yes","yes","yes","yes"],"hot":[5,6,7,8]}]} | No, no, no, …, yes, yes, yes. As soon as you see this picture, the problem is solved.
+### Worked example 3: parcels
+Weights 1 to 10 in this order, 5 days. Smallest capacity of the lorry?
+```
+def ok(w, days, cap):
+    need, load = 1, 0
+    for x in w:
+        if load + x > cap: need += 1; load = 0
+        load += x
+    return need <= days
+
+lo, hi = max(w), sum(w)
+while lo < hi:
+    mid = (lo + hi) // 2
+    if ok(w, days, mid): hi = mid
+    else: lo = mid + 1
+```
+Step 1. Range 10 to 55. 32: yes; 21: yes; 15: yes; 12: no; 14: no. Answer 15.
+Step 2. Days: 1–5, 6 7, 8, 9, 10. ✓
+Step 3. Cost: $n\log(\text{range})$: for $10^5$ parcels up to $10^9$ in all: 30 runs.
+### Worked example 4: the largest smallest
+Stalls at 1, 2, 4, 8, 9; three cows shall stand as far from each other as possible. Largest smallest distance?
+Step 1. "Largest smallest" or "smallest largest" in the text: nearly always this trick.
+Step 2. Test $d$: put each cow as far left as allowed. $d=3$: 1, 4, 8 ✓. $d=4$: 1, 8, – no.
+Step 3. 3.
+## Greedy, and how to prove it
+!def Greedy | Always take what looks best now, never look back. Fast, short, and mostly **wrong**, unless one can prove it.
+!thm Exchange argument | Take a best solution that differs from the greedy one. Show: one may exchange the first difference for the greedy choice without getting worse. Repeat, until both are the same.
+### Worked example 5: as many films as possible
+Films: 1–4, 3–5, 0–6, 5–7, 3–9, 5–9, 6–10, 8–11, 8–12, 2–14, 12–16. You can only see one at a time. How many?
+Step 1. Shortest first? Earliest start? Counterexamples come quickly. Right: the one that **ends** first.
+Step 2. 1–4, 5–7, 8–11, 12–16: 4.
+### Proof
+Let $g$ be the film that ends first, and $f$ the first of a best plan. $g$ ends no later than $f$, so $f$ can be exchanged for $g$, and all the later ones still fit. The plan is as large and begins like the greedy one. The rest follows in the same way with the films that are left. $\blacksquare$
+### Worked example 6: where greed fails
+Coins 1, 3, 4: pay 6 with as few as possible. And with 1, 2, 5, 10?
+Step 1. Greedy: 4, 1, 1: three. Better: 3, 3.
+Step 2. With usual coins it works. Why? Because two rules of exchange hold (two 5s are a 10, …). One needs a proof, not a feeling.
+### Worked example 7: who goes first?
+Jobs with time $t$ and penalty $w$ for each hour until they are done: (3, 1), (1, 2), (2, 4). Smallest total penalty?
+Step 1. Compare **neighbours**: $a$ before $b$ costs $w_bt_a$ more, the other way $w_at_b$. So $a$ first if $\frac{t_a}{w_a}<\frac{t_b}{w_b}$.
+Step 2. Ratios 3, 0.5, 0.5. Order: second, third, first: $1\cdot2+3\cdot4+6\cdot1=20$. In the order given: $3+8+24=35$.
+Step 3. If you do not know by what to sort: write down two neighbours and see when swapping helps.
+### Going deeper: the Huffman bet
+In 1951 a professor at MIT, Robert Fano, let his students choose: a final examination or a term paper. The paper: find the best way of replacing letters by strings of zeros and ones so that a text gets as short as possible. He did not mention that he and Shannon himself had not managed it. Their method went from the top: split the letters into two halves as equal as possible, then again. It was good, but not always best. David Huffman, twenty-five, worked on it for months, gave up, threw his notes into the waste-paper basket, and began to revise for the examination. In that moment, he said, it came to him like a flash: **from below**. Take the two *rarest* letters, join them into one, and begin again. Each step greedy, and provably best: the two rarest may lie side by side at the very bottom, since if others lay there one could exchange them without loss. A single exchange argument. He had beaten his professor. Later he said that if he had known that Shannon had struggled with it he would never have tried. The method sits today in each ZIP file, each photo and each piece of music on your phone. (Try it: 5, 9, 12, 13, 16, 45: first 5 + 9.)
+!exam Do not trust greed until you have tried to **break** it with five random small cases by hand, or with your brute force.
+>>>
+F: \lceil\log_2(\text{hi}-\text{lo})\rceil\ \text{questions} :: search on the answer
+F: \frac{t_a}{w_a}<\frac{t_b}{w_b} :: order from the swap of neighbours
+W: Binary search without monotony: check "if 10 works, does 11 too?".
+W: `mid = (lo+hi)//2` with `lo = mid`: runs for ever. Take `hi = mid`, `lo = mid + 1`.
+W: "It works in the sample, so greedy is right."
+N: [1] How many questions at most for a range of 1000 values? = 10 ~ 0.04
+N: [2] And for $10^9$? = 30 ~ 0.12
+N: [2] Two fingers on 10 000 numbers: how many steps at most (in one run inwards)? Give your answer to 3 significant figures. = 9999.0 ~ 6.0
+N: [2] Weights 3, 2, 2, 4, 1, 4 in this order, 3 days. Smallest capacity? = 6 ~ 0.024
+N: [2] Stalls 1, 3, 6, 10, 15, 3 cows. Largest smallest distance? = 5 ~ 0.02
+N: [2] Films 1–3, 2–5, 4–7, 6–8, 8–10, 9–11 (the next may start when one ends). How many at most? = 3 ~ 0.012
+N: [2] Coins 1, 7, 10: fewest for 14? = 2 ~ 0.008
+N: [2] Jobs (time, weight): (2, 1), (1, 3), (4, 2), best order. Total penalty? = 20 ~ 0.08
+N: [2] Huffman with 5, 9, 12, 13, 16, 45: sum of the joined pairs (length in bits)? = 224 ~ 0.9
+C: [1] The text says "minimise the maximum". Try first | sorting | *binary search on the answer | brute force | recursion | A signal.
+C: [1] A greedy method is right if | it is fast | *one can prove it | the sample fits | it is short | Exchange.
+C: [2] Two fingers need a list that is | short | *sorted, or a condition that only gets worse when the window grows | positive only | even | Monotony.
+C: [2] A loop inside a loop always means $n^2$? | yes | *no, if the inner one runs $n$ steps in all | only in Python | only with lists | Crawling window.
+C: [2] To see as many films as possible one takes first the one that | is shortest | starts first | *ends first | is best | It leaves the most time.
+C: [2] For real numbers one stops the search | when lo = hi | *after a fixed number of rounds, say 100 | after 10 | never | Doubles rarely become equal.
+C: [2] Filling a rucksack with gold **dust** and silver dust greedily by value per kilo is | wrong | *right, since one may take parts | right only for gold | unclear | With bars it fails.
+X: [2] How many pairs do $n$ numbers have? (in n) = n*(n-1)/2
+X: [2] Two jobs $(a,p)$ and $(b,q)$ (time, weight). By how much is "first, then second" dearer than the other way round? (in a,b,p,q) = a*q-b*p
+Q: [4] $n\le10^5$ wooden boards with lengths up to $10^9$. Cut out $k$ equal pieces, as long as possible (gluing not allowed). Describe your solution and its cost.
++ question: with length L, how many pieces? sum of floor(a/L) :: floor|divide|sum|how many pieces
++ monotone: longer gives fewer :: longer|fewer|monoton|decreas
++ binary search 1..10^9, about 30 rounds :: binary|30|halv
++ cost n·30, result 0 if impossible :: 3|n log|impossible|0
+A: For a fixed length $L$ the number of pieces is the sum of $\lfloor a_i/L\rfloor$. If $L$ grows, this only gets smaller, so there is a border: up to some $L$ at least $k$, after that fewer. I search it between 1 and the longest board by halving: 30 rounds of $10^5$ divisions, $3\cdot10^6$ steps. If even $L=1$ gives too few, the answer is 0.
+Q: [3] Explain the exchange argument to somebody with the films.
++ take a best plan :: best|optimal
++ swap its first film for the one ending earliest :: swap|exchange|replace
++ still fits, same number, so greedy is as good :: fits|same|as good|not worse
+A: Suppose that somebody shows you a perfect plan that does not begin with the film ending earliest. Then cross out its first film and put that one in. It ends no later, so nothing after it gets in the way, and the number is the same. So there is a perfect plan that begins like mine; and for the evening that is left you say the same thing again.
+
+
+== oi-2-1
+S: Two texts of 1000 letters: how alike are they? The number of ways to compare them has 600 digits. The answer comes in a hundredth of a second, from a table that a child could fill in. In the 1950s its inventor called it "dynamic programming", since his minister could not stand the word "research" and nobody can object to "dynamic".
+<<<
+## Three questions
+!key **The recipe.** (1) **State**: what must I know about the past, as little as possible? (2) **Transition**: what was the last step? (3) **Order**: what must be ready beforehand? Cost = states × transitions.
+### Worked example 1: the rucksack
+It carries 10. Things (weight, value): (5, 10), (4, 40), (6, 30), (3, 50). Each only once. Best value?
+```
+best = [0] * (W + 1)
+for w, v in items:
+    for c in range(W, w - 1, -1):
+        best[c] = max(best[c], best[c - w] + v)
+```
+Step 1. State: best value with weight at most $c$ from the first things. Last step: take this one or not.
+Step 2. Answer 90 (4 and 3). By value per weight greedy finds the same here, but not always.
+Step 3. Why **backwards**? Forwards one would take the same thing several times. If this is allowed (coins), run forwards.
+Step 4. Cost $nW$. For $W=10^9$ that is too much; then turn the table: the smallest weight for each **value**.
+### Worked example 2: how alike?
+Longest common subsequence of ABCBDAB and BDCABA.
+Step 1. $L(i,j)$ for the first $i$ and $j$ letters. Same last letter: $L(i-1,j-1)+1$. Otherwise the better of $L(i-1,j)$, $L(i,j-1)$.
+Step 2. Answer 4 (BCBA). It is in each `diff`, in each comparison of genes.
+!fig {"t":"cells","cw":42,"rows":[{"lab":"","v":["","B","D","C","A","B","A"]},{"lab":"A","v":[0,0,0,0,1,1,1]},{"lab":"B","v":[0,1,1,1,1,2,2],"hot":[1]},{"lab":"C","v":[0,1,1,2,2,2,2],"hot":[3]},{"lab":"B","v":[0,1,1,2,2,3,3],"hot":[5]},{"lab":"D","v":[0,1,2,2,2,3,3]},{"lab":"A","v":[0,1,2,2,3,3,4],"hot":[6]},{"lab":"B","v":[0,1,2,2,3,4,4]}]} | Row by row. Where a green field stands, a letter was shared: B, C, B, A.
+### Worked example 3: the longest climb
+Longest increasing subsequence of 10, 9, 2, 5, 3, 7, 101, 18. First in $n^2$, then in $n\log n$.
+```
+from bisect import bisect_left
+tails = []
+for x in a:
+    k = bisect_left(tails, x)
+    if k == len(tails): tails.append(x)
+    else: tails[k] = x
+```
+Step 1. $n^2$: $L(i)=1+\max L(j)$ over all $j<i$ with $a_j<a_i$: 1 1 1 2 2 3 4 4. Answer 4.
+Step 2. Faster: `tails[k]` = the **smallest** end of a climb of length $k+1$. [10], [9], [2], [2,5], [2,3], [2,3,7], [2,3,7,101], [2,3,7,18].
+Step 3. The list stays sorted, so halve. For $10^5$ numbers from 50 s to 0.02.
+## Subsets as states
+### Worked example 4: the travelling salesman
+$n=15$ towns. All tours: $14!=8.7\cdot10^{10}$. With DP?
+Step 1. What must I know halfway? **Which** towns I have visited (not in what order) and **where** I am.
+Step 2. $D(S,j)=\min_{i}D(S\setminus j,i)+d_{ij}$: $2^{15}\cdot15$ states, 15 transitions: $7.37\cdot10^6$. (Held and Karp, 1962.)
+Step 3. The order is what one may forget. That is the soul of DP: to **forget** the right thing.
+### Worked example 5: dominoes
+In how many ways can one cover a $2\times n$ board with dominoes? A $3\times n$ one?
+Step 1. $2\times n$: last one upright: $f(n-1)$; two lying: $f(n-2)$. Fibonacci: $f(10)=89$.
+Step 2. $3\times n$: $g(n)=4g(n-2)-g(n-4)$: 1, 3, 11, 41, $153$ for $n=0,2,4,6,8$.
+Step 3. For wide boards the state is the jagged edge of the front row as a bit mask: $2^m$ states.
+### Worked example 6: matrices and pieces
+Join three heaps of 10, 20, 30, 40 stones **that lie side by side** always two at a time; cost = sum. Smallest total?
+Step 1. $C(l,r)=\min_kC(l,k)+C(k+1,r)+\text{sum}(l,r)$: intervals, from short to long.
+Step 2. $C(1,3)=30+60=90$, $C(2,4)=50+90=140$. $C(1,4)=100+\min(0+140,\ 30+70,\ 90+0)=190$.
+Step 3. $n^3$: up to $n=500$. (Which heap one joins **last** is the question that takes it apart.)
+### Worked example 7: how many numbers?
+How many numbers up to $10^{18}$ contain no two equal digits side by side? The idea: **digit DP**.
+Step 1. State: position, last digit, "still equal to the limit?". 18 · 10 · 2.
+Step 2. Without a limit: $9^k$ numbers with exactly $k$ digits. Up to 3 digits (1 to 999): $9+81+729=819$.
+### Going deeper: the secret of the secretary
+Richard Bellman wrote in his memoirs how the name came about. It was 1950, he was at the RAND Corporation, paid by the Air Force, and its head was a Secretary of Defense who "had a pathological fear and hatred of the word *research*. His face would suffuse, he would turn red, and he would get violent if people used the term in his presence." So what was one to call it if one did mathematics there? "Programming" sounded like planning. "Dynamic" had, he found, a splendid quality: "it's impossible to use the word *dynamic* in a pejorative sense. Try thinking of some combination that will possibly give it a pejorative meaning. It's impossible." So he had an umbrella for his work, "something not even a Congressman could object to". (The dates do not quite fit; but the story is too good.) What is under the umbrella is a single sentence, which he called the principle of optimality: whatever the first step was, the rest must be the best for the place where one then stands. With it genes are compared, routes planned, speech recognised, rockets steered. In the head of a chess player it runs too: they do not think of how they got into this position. Only of where they are.
+!exam Write the state as a **sentence**: "$D[i][c]$ = the largest value with the first $i$ things and weight at most $c$." If you cannot finish the sentence, you cannot write the program either.
+>>>
+F: B_i(c)=\max(B_{i-1}(c),\ B_{i-1}(c-w_i)+v_i) :: rucksack
+F: L(i,j)=L(i-1,j-1)+1\ \text{or}\ \max(\dots) :: common subsequence
+F: \text{cost}=\text{states}\times\text{transitions} :: always
+W: Forgetting something in the state, so that two different situations look the same.
+W: Too much in the state: then it is brute force again.
+W: Not setting the start: $D[0]=0$, all else $\infty$.
+N: [1] States $10^4$, transitions 100. How many million steps? = 1 ~ 0.004
+N: [2] $f(12)$ for the $2\times12$ board? = 233 ~ 0.93
+N: [2] Rucksack 7, things (1,1), (3,4), (4,5), (5,7). Best value? = 9 ~ 0.036
+N: [2] Longest climb in 3, 1, 4, 1, 5, 9, 2, 6? = 4 ~ 0.016
+N: [2] Longest common subsequence of AGGTAB and GXTXAYB? = 4 ~ 0.016
+N: [2] Edit distance (insert, delete, replace) from "kitten" to "sitting"? = 3 ~ 0.012
+N: [2] How many ways up a stair of 7 steps with 1, 2 or 3 at a time? = 44 ~ 0.18
+N: [2] TSP with $n=18$: $2^n\cdot n^2$ in units of $10^6$? Give your answer to 3 significant figures. = 84.9347 ~ 0.06
+N: [2] Heaps 4, 1, 1, 4 side by side: smallest total? = 18 ~ 0.072
+C: [1] In DP one stores | all ways | *the answers of small problems | only the last one | random numbers | Never twice.
+C: [2] Coins may be used as often as one likes. The inner loop runs | backwards | *forwards | not at all | in both directions | So the same one can be used again.
+C: [2] "Largest sum of elements no two of which are neighbours." State | the sum | *best up to $i$, with and without the $i$-th | all subsets | the largest number | Two values.
+C: [2] DP needs that the parts | are equal | *once best stay best, whatever came before | are sorted | are independent of $n$ | Principle of optimality.
+C: [2] Longest **path without repeated points** in a general graph by simple DP on "where am I" fails since | it is too long | *one must also know where one has been | there are none | of loops only | Then subsets.
+C: [2] A recursive program with a memory (`cache`) is | slower in principle | *the same DP, from the top | wrong | greedy | Top-down.
+C: [2] One wants the **solution** itself, not only its value. One | starts again | *remembers for each state the choice and walks back | takes greedy | cannot do it | Traceback.
+X: [2] Table with $n$ things and capacity $W$, 8 bytes each. How many bytes with the full table (rows 0..n, columns 0..W)? (in n,W) = 8*(n+1)*(W+1)
+X: [2] How many subsequences (the empty one too) has a list of $n$ different numbers? (in n) = 2^n
+Q: [4] A path through a number triangle from the top to the bottom, each time down left or down right; largest sum. Give state, transition, order, cost for $n=1000$ rows, and compare with trying all.
++ state: best sum from here to the bottom (or top to here) :: best|state|sum|D
++ transition: a + max of the two below :: max|two|below|left|right
++ order from the bottom row upwards; answer at the top :: bottom|order|upward|row
++ n²/2 = 500 000 against 2^999 :: 500|2^|n²|million|half a million
+A: $D(i,j)$ is the best sum of a path from field $(i,j)$ down to the bottom. In the last row it is the number itself; otherwise $D(i,j)=a(i,j)+\max(D(i+1,j),D(i+1,j+1))$. I fill it from the bottom row upwards, and the answer stands at the top. These are 500 000 fields with one comparison each. All paths would be $2^{999}$.
+Q: [3] What is the difference between greedy and DP?
++ greedy decides at once, never goes back :: once|never|back|local
++ DP compares all last steps by stored answers :: compare|all|store|table
++ greedy needs a proof, faster; example coins 1,3,4 :: proof|faster|example|coin
+A: Greedy commits itself to what looks best now. DP tries every last step, but does so cheaply, because the answers for the rest are already in the table. So DP finds 3 + 3 for 6 with coins 1, 3, 4 where greedy takes 4 + 1 + 1. Greedy is faster and shorter, but only right with a proof.
+
+
+== oi-2-2
+S: A list of a million numbers. Someone changes one; someone else asks for the sum from place 200 000 to 700 000; and so on, a million times. Prefix sums break at every change. A plain list is slow with each question. There is something in between, which needs twenty steps for both. In contests it is the most used tool of all.
+<<<
+## Segment trees
+!thm The idea | Store the answer for the whole, for both halves, for the quarters … Each stretch can be put together from at most $2\log_2n$ stored pieces; a change touches only the $\log_2n+1$ pieces above it.
+!fig {"t":"tree","v":[31,9,22,4,5,14,8,3,1,4,1,5,9,2,6],"hot":[4,5]} | The sum of the 3rd to the 6th of 3, 1, 4, 1, 5, 9, 2, 6: only two green nodes, 5 + 14 = 19.
+```
+def build(a):
+    n = len(a); t = [0] * n + a[:]
+    for i in range(n - 1, 0, -1): t[i] = t[2*i] + t[2*i+1]
+    return t
+
+def change(t, i, x):
+    i += len(t) // 2; t[i] = x
+    while i > 1: i //= 2; t[i] = t[2*i] + t[2*i+1]
+
+def ask(t, l, r):            # l included, r not
+    n = len(t) // 2; l += n; r += n; s = 0
+    while l < r:
+        if l & 1: s += t[l]; l += 1
+        if r & 1: r -= 1; s += t[r]
+        l //= 2; r //= 2
+    return s
+```
+### Worked example 1: count the steps
+$n=2^{20}$, $10^6$ changes and questions. Compare with a plain list and with prefix sums.
+Step 1. Plain list: question up to $10^6$ steps: $10^{12}$. Prefix sums: the same with each change.
+Step 2. Tree: 21 for a change, at most 40 for a question: about $3\cdot10^7$. A fraction of a second.
+Step 3. Instead of + one can use anything that can be **joined**: min, max, gcd, "best stretch". Only the join changes.
+### Worked example 2: a node that knows more
+"Largest sum of a stretch" with changes. What must each node store?
+Step 1. The best stretch in the whole is in the left, in the right, **or across the middle**. So store: sum, best, best from the left edge, best up to the right edge.
+Step 2. Join: best $=\max(L.\text{best},R.\text{best},L.\text{right}+R.\text{left})$; left $=\max(L.\text{left},L.\text{sum}+R.\text{left})$.
+Step 3. The question is always: what must the halves tell me so that I can answer **without looking inside**?
+### Worked example 3: laziness
+"Add 5 to all from $l$ to $r$", $10^5$ times, with questions in between.
+Step 1. Mark only the few nodes that cover the range: "all below me +5, not passed on yet".
+Step 2. If somebody comes by later, the mark is pushed down one floor. **Lazy propagation**: never do today what perhaps nobody will ever ask for.
+## Fenwick's bits
+!def Fenwick tree | $T_i$ holds the sum of the last $i\,\&\,(-i)$ numbers up to $i$. Prefix sum: go down by `i -= i & -i`; change: go up by `i += i & -i`.
+### Worked example 4: where to?
+Which cells does one read for the prefix up to 13? Which does a change at 5 touch, for $n=16$?
+Step 1. $13=1101_2\to1100_2=12\to1000_2=8\to0$: cells 13, 12, 8: as many as there are ones: 3.
+Step 2. $5\to6\to8\to16$.
+Step 3. Six lines of program, half the memory. Works for what can be **taken away** again (sum, not maximum).
+### Worked example 5: count inversions
+How many pairs of 3, 1, 4, 1, 5, 9, 2, 6 stand the wrong way round (larger before smaller)?
+Step 1. From left to right: for each number ask a Fenwick tree over the **values**: how many larger ones have been before?
+Step 2. $0,1,0,2,0,0,4,1$: $8$.
+Step 3. $n\log n$ instead of $n^2$. The same number says how many swaps of neighbours are needed to sort it.
+## Union–find
+!thm Union–find | Each group has a chief; each element points to someone nearer to the chief. *find*: follow the arrows, and hang all on the way directly under the chief. *union*: hang the smaller group under the larger one. Practically constant time per step.
+```
+def find(x):
+    while up[x] != x:
+        up[x] = up[up[x]]; x = up[x]
+    return x
+
+def union(a, b):
+    a, b = find(a), find(b)
+    if a == b: return False
+    if size[a] < size[b]: a, b = b, a
+    up[b] = a; size[a] += size[b]
+    return True
+```
+### Worked example 6: when is the country connected?
+6 villages, roads built in this order: 1–2, 3–4, 2–1, 4–5, 1–4, 5–3, 6–2. After which one is everything connected? Which were superfluous?
+Step 1. Groups: 6. 1–2: 5. 3–4: 4. 2–1: same chief: superfluous. 4–5: 3. 1–4: 2. 5–3: superfluous. 6–2: 1.
+Step 2. After the 7th. In general exactly $n-1$ useful ones.
+Step 3. It can only join, not cut. If roads are **destroyed**, read the film backwards: then they are built.
+## Halving in advance
+!def Sparse table | For minima without changes: store the minimum of all stretches of length $2^k$. A question = two overlapping pieces: **one** step. Memory $n\log n$.
+### Worked example 7: 3 to 12
+Length 10. Which two pieces?
+Step 1. $2^3=8$: from 3 to 10 and from 5 to 12. That they overlap does not matter for a minimum (for a sum it would).
+### Going deeper: almost nothing, but not quite
+How fast is union–find? It was in use since 1964 and everyone knew that it was fast; nobody knew how fast. In 1975 a young man of twenty-seven, Robert Tarjan, proved something odd. The time per step is not constant. But it grows like the inverse of the **Ackermann function**, which was invented in 1928 to grow faster than anything one can write with loops of a fixed number: its values begin 1, 3, 7, 61, and the next one has so many digits that the universe has no room for writing down even their *number*. Its inverse is thus at most 4, for everything that will ever be. In theory it grows for ever; in practice one waits for the 5 in vain. One would have thought that such monsters occur only in logic. And here one sat, in six lines, which every student writes. Four years later he showed even that it cannot be done better: this ridiculous, creeping quantity is not a weakness of the proof, it is really there. And Fenwick's tree? Peter Fenwick, of Auckland, found it in 1994 for compressing data. A Russian, Boris Ryabko, had already had it in 1989. It bears the name of the one who explained it better. That too is a lesson for an Olympiad.
+!exam First check whether the simpler one will do: no changes: prefix sums or sparse table. Points and sums: Fenwick. Only then a segment tree. The shorter the program the fewer the mistakes at 3 in the afternoon.
+>>>
+F: 2\log_2n\ \text{pieces} :: a question to a segment tree
+F: i\mathbin{\&}(-i) :: the lowest one of i
+F: n-1\ \text{joins} :: until all is one group
+W: Mixing up "r included" and "r not included".
+W: Fenwick tree with index 0: runs for ever. Begin at 1.
+W: Forgetting to pass on a lazy mark before one looks below.
+N: [1] $n=1024$. How many nodes does a change touch? = 11 ~ 0.044
+N: [2] How many nodes has a segment tree over 512 leaves? Give your answer to 3 significant figures. = 1023.0 ~ 6.0
+N: [2] $12\,\&\,(-12)$? = 4 ~ 0.016
+N: [2] How many cells does one read for the prefix up to 255? = 8 ~ 0.032
+N: [2] $n=32$: how many cells does a change at 3 touch? = 5 ~ 0.02
+N: [2] How many inversions has 5, 4, 3, 2, 1? = 10 ~ 0.04
+N: [2] 20 islands, 12 bridges are built, 3 of them within a group. How many groups remain? = 11 ~ 0.044
+N: [2] Sparse table for $n=1000$: how many levels $2^0,2^1,\dots\le1000$? = 10 ~ 0.04
+N: [2] $2\cdot10^5$ steps of $2\log_2n$ with $n=2^{17}$: how many million? = 6.8 ~ 0.027
+C: [1] Many questions, no changes, sums: | segment tree | *prefix sums | union–find | sort | The simplest.
+C: [2] A Fenwick tree is not enough directly for | sums | *the maximum of a stretch l..r with changes | counting inversions | prefix sums | One cannot subtract a maximum.
+C: [2] Union–find **cannot** | join groups | tell whether two are together | *separate a group again | count groups | Read it backwards.
+C: [2] In a segment tree for "number of zeros at the end of the product" it is enough to store | the product | *how many factors 2 and 5 there are | the last digit | the length | Minimum of the two.
+C: [2] Values up to $10^9$, but only $10^5$ of them. For a Fenwick tree over values one | needs $10^9$ cells | *replaces them by their rank | gives up | divides by 1000 | Compression.
+C: [2] With lazy marks a change of a range costs | $n$ | *$\log n$ | 1 | $n\log n$ | Only the covering nodes.
+C: [2] The sum of overlapping pieces is wrong but the minimum right, since | min is faster | *min of x and x is x | sums are larger | of chance | Idempotent.
+X: [2] Segment tree over $2^k$ leaves: how many nodes? (in k) = 2^(k+1)-1
+X: [2] $n$ elements, $j$ successful joins, all others superfluous. How many groups? (in j,n) = n-j
+Q: [4] $n\le10^5$ lamps in a row, all off. Commands: "switch all from l to r over" and "how many are on from l to r?" What does each node store, how do you join, what is the lazy mark?
++ node: number on (and length) :: number|count|on
++ join: add :: add|sum|left + right|plus
++ switching over: on becomes length − on :: length|minus|−|-
++ mark: one bit, two cancel each other, pass on before going down :: bit|flip|cancel|twice|push|pass
+A: Each node stores how many lamps in its range are on; two halves are joined by adding. If a whole range is switched over, "on" becomes length minus "on", without looking below. The mark is one bit: "below me still to be switched". Two of them cancel each other. Before one goes below a node, one passes the mark on to both children. So both commands cost some $2\log n$, about 34 steps.
+Q: [3] Why does hanging the smaller group under the larger one help?
++ depth of an element grows only if its group at least doubles :: double|twice
++ this happens at most log₂ n times :: log
++ so paths stay short :: short|depth|height|path
+A: An element only gets one step farther from the chief if its group is hung under another one that is at least as large. So its group has then at least doubled. This can happen at most $\log_2n$ times, with a million elements 20 times. So no path is longer than 20, even without shortening the paths.
+
+
+== oi-3-1
+S: A route planner knows some 50 million junctions and finds the best way in milliseconds. A Dutchman thought up how in 1956, in twenty minutes, on a café terrace, while shopping with his fiancée, without paper. He later said that this was precisely the reason why it turned out so simple.
+<<<
+## The nearest first
+!thm Dijkstra (1956) | Weights $\ge0$. Always take the unfinished point with the smallest distance; it is **final**; try from it all neighbours. With a heap: $(n+m)\log n$.
+```
+import heapq
+def dijkstra(g, s):
+    d = {s: 0}; heap = [(0, s)]
+    while heap:
+        x, u = heapq.heappop(heap)
+        if x > d[u]: continue
+        for v, w in g[u]:
+            if x + w < d.get(v, 1e18):
+                d[v] = x + w; heapq.heappush(heap, (d[v], v))
+    return d
+```
+### Proof
+Let $u$ have the smallest distance $x$ among the unfinished. Any other way to $u$ leaves the finished region somewhere at an unfinished point, which already costs at least $x$, and then goes on with weights $\ge0$. So it is not shorter. $\blacksquare$
+!fig {"t":"draw","h":220,"e":["line 60 110 180 40 dim","line 60 110 180 180 dim","line 180 40 180 180 dim","line 180 40 320 40 dim","line 180 180 320 180 dim","line 320 40 320 180 dim","line 320 40 430 110 dim","line 320 180 430 110 dim","disc 60 110 17 red |A","disc 180 40 17 blue |B","disc 180 180 17 blue |C","disc 320 40 17 blue |D","disc 320 180 17 blue |E","disc 430 110 17 green |F","text 112 62 t |4","text 112 164 t |2","text 194 114 t |1","text 250 28 t |5","text 250 200 t |10","text 334 114 t |2","text 384 62 t |6","text 384 162 t |3"]} | From A to F. What is the shortest way?
+### Worked example 1: by hand
+Do it on the picture.
+Step 1. A 0. C 2 (final). Over C: B $\min(4,3)=3$, E 12. B final: D 8. D final: E $\min(12,10)=10$, F 14. E final: F $\min(14,13)=13$.
+Step 2. A–C–B–D–E–F: $2+1+5+2+3=13$.
+Step 3. With a negative road the proof breaks. Then **Bellman–Ford**: $n-1$ times over all edges ($nm$); if in the $n$-th round something still improves, there is a circle with a negative sum.
+### Worked example 2: the state is not always the place
+A maze, 1000 × 1000, and three walls that you may break. Shortest way?
+Step 1. State: (row, column, walls broken): $4\cdot10^6$ points. Each step costs 1: breadth-first search is enough.
+Step 2. As in DP: what must I know? Half of all graph problems are hidden: the points are **situations** (jugs of water, positions of a sliding puzzle), the edges moves.
+## Connect everything cheaply
+!thm Kruskal (1956) | Sort the roads by cost; take each one that joins two different groups (union–find). The result is a cheapest tree that connects all.
+### Worked example 3: on the same picture
+Find the cheapest network of pipes.
+Step 1. 1 (BC), 2 (AC), 2 (DE), 3 (EF), 4 (AB): no, a circle; 5 (BD): yes. Finished: 5 edges.
+Step 2. $1+2+2+3+5=13$. (That it is the same number as above is chance.)
+Step 3. Why right? Exchange: if a best tree leaves out the cheapest edge between two groups, put it in, a circle arises, and take out a dearer one.
+## Trees
+### Worked example 4: ask your ancestors
+In a tree with $10^5$ points: $10^5$ questions "how far from $u$ to $v$?".
+Step 1. $d(u,v)=\text{depth}(u)+\text{depth}(v)-2\,\text{depth}(\text{lca})$, where lca is the lowest common ancestor.
+Step 2. Store for each point the ancestor 1, 2, 4, 8, … steps above (**binary lifting**): 17 each. A jump of 13 = 8 + 4 + 1.
+Step 3. $10^5\cdot2\cdot17=3.4\cdot10^6$.
+### Worked example 5: the longest way in a tree
+Two runs suffice. Which?
+Step 1. From any point go to the farthest one, $a$. From $a$ to the farthest one, $b$. Then $a$–$b$ is the **diameter**.
+Step 2. Because the farthest point from anywhere is always an end of a longest way.
+## Order and flow
+!def Topological order | In a graph without directed circles all arrows can be made to point forwards: always take a point into which no arrow leads any more. Then DP along this order: longest paths, number of paths.
+!thm Ford and Fulkerson (1956) | The greatest flow from $s$ to $t$ equals the smallest **cut** that separates them.
+### Worked example 6: find the narrow place
+Pipes: s→a 10, s→b 5, a→b 15, a→t 5, b→t 10. Greatest flow?
+Step 1. s–a–t 5, s–b–t 5, s–a–b–t 5: 15.
+Step 2. Cut around $s$: $10+5=15$. So more is impossible. The cut is the **proof**.
+### Worked example 7: who gets which job?
+4 people, 4 jobs, each person can do some of them. How many can be placed at most? What has this to do with water?
+Step 1. Source → each person (1), person → each possible job (1), job → sink (1). Greatest flow = greatest **matching**.
+Step 2. Ann {1, 2}, Ben {1}, Cem {1}, Dil {3, 4}. Ben and Cem both only want 1: at most 3. (**Hall**: a group that together knows too few jobs is the only obstacle.)
+Step 3. Image segmentation, timetables, football tables ("can my team still win?"): flows in disguise. The art is only in building the graph.
+### Going deeper: a railway and a secret
+In 1955 two men at RAND, Theodore Harris and Frank Ross, were working on a map. It showed the railway network of the Soviet Union and Eastern Europe: 44 junctions, 105 lines, and beside each one how many tons a day it can carry. How much can be moved to the west? 163 000 tons, they found. They put the general question to two mathematicians in the same house, Lester Ford and Delbert Fulkerson, and got back a theorem. The report with the map was secret until 1999. When a mathematician had it released then, he saw what it had really been about. The authors were not interested in the flow. They were interested in the **cut**: which lines must one bomb so that nothing gets through any more, with as few bombs as possible? On the map it is drawn in: "the bottleneck". Both questions have the same answer, that is just what the theorem says; one belongs to a railwayman, the other to a general. A year later in Amsterdam Dijkstra was looking for a problem that even non-mathematicians would understand, for showing off a new computer: the shortest route from Rotterdam to Groningen. He published it only in 1959, on three pages; journals had no room for algorithms, for that was not regarded as mathematics.
+!exam Draw the graph and write beside it: **what is a point, what is an edge, what is the weight?** Then the name of the algorithm comes by itself: all weights 1: BFS; $\ge0$: Dijkstra; negative: Bellman–Ford; all pairs, $n\le400$: Floyd.
+>>>
+F: d(u,v)=t_u+t_v-2t_{\text{lca}} :: distance in a tree
+F: \text{max flow}=\text{min cut} :: Ford and Fulkerson
+F: (n+m)\log n :: Dijkstra with a heap
+W: Dijkstra with negative weights.
+W: Marking a point as visited when it is put in the queue, in Dijkstra. Only when it is taken out.
+W: Recursion $10^5$ deep: in Python it stops at 1000.
+N: [1] How many edges has a tree with 50 points? = 49 ~ 0.2
+N: [2] In the picture: the distance from A to D? = 8 ~ 0.032
+N: [2] And from C to F? = 11 ~ 0.044
+N: [2] $\text{depth}(u)=7,\text{depth}(v)=9$, lca at depth 4. Find the distance. = 8 ~ 0.032
+N: [2] Floyd: $n^3$ for $n=400$, $10^8$ a second: how many seconds? = 0.64 ~ 0.0026
+N: [2] A chessboard 8 × 8, one knight, one bishop (both move): how many states at most (different fields)? Give your answer to 3 significant figures. = 4032.0 ~ 6.0
+N: [2] Pipes s→a 3, s→b 7, a→t 6, b→t 4, a→b 2, b→a 2. Greatest flow? = 9 ~ 0.036
+N: [2] Edges 1–2 (4), 2–3 (3), 1–3 (1), 3–4 (6), 2–4 (5). Cost of the cheapest tree? = 9 ~ 0.036
+N: [2] How many paths lead from the lower left to the upper right corner of a 4 × 4 grid of streets (4 right, 4 up)? = 70 ~ 0.28
+C: [1] All roads are equally long. Enough is | Dijkstra | *breadth-first search | Floyd | flow | A queue.
+C: [1] Kruskal needs | a heap | *union–find | a matrix | a source | Circles.
+C: [2] A minimum cut of 7 has been found, and a flow of 7. Then | more may be possible | *both are best | one of them is wrong | start again | Each proves the other.
+C: [2] Exchange rates: is there money for nothing in a circle? Weights $-\log(\text{rate})$, and look for | a shortest path | *a negative circle | a tree | a matching | Bellman–Ford.
+C: [2] Lessons with "A before B" can be planned in some order exactly if there is | a tree | *no directed circle | one start | no crossing | Topological.
+C: [2] Distances from **several** fire stations at once: | one Dijkstra for each | *put all into the heap at the start with 0 | impossible | take the middle | A common source.
+C: [2] In the cheapest tree the way between two points is | the shortest | *not necessarily the shortest | always the longest | forbidden | See B to C to A.
+X: [2] $n$ points, each joined to each. How many edges? (in n) = n*(n-1)/2
+X: [2] A grid with $a$ rows and $b$ columns, neighbours joined. How many edges? (in a,b) = a*(b-1)+b*(a-1)
+Q: [4] A car's tank holds 50 km worth of petrol. Some towns have a petrol station; prices differ. You look for the cheapest trip from A to B. What are the points and the edges? How large is it with 1000 towns?
++ point: (town, petrol left) :: town|petrol|fuel|state|pair
++ edges: drive (cost 0, petrol −km) :: drive|road|cost 0|less
++ edges: buy 1 km worth (price of the town) :: buy|fill|price
++ 51 000 points, Dijkstra :: 51|50 000|Dijkstra
+A: The place alone is not enough: with a full tank I stand there differently from with an empty one. A point is (town, petrol for 0 to 50 km): 51 000 points. Edges: drive to a neighbouring town, cost 0, petrol less by the distance if it is enough; or buy one kilometre's worth, at the price there. No weight is negative, so Dijkstra finds the cheapest trip.
+Q: [3] Why does Dijkstra go wrong with negative edges? Give an example.
++ he calls a point final too early :: final|early|finished|never looks
++ later way over a negative edge is shorter :: later|negative|shorter
++ example with three points :: 2|3|example|A|−
+A: A point is called final as soon as it is the nearest one, because any detour could only be longer. With a negative edge that is wrong. A–B costs 2, A–C 3, C–B −2: Dijkstra finishes B with 2, but by way of C it costs 1. If B has already been used to go on from, everything behind it is wrong as well.
+
+
+== oi-3-2
+S: Two seconds before the end a girl deletes a line that she had put in for testing. 100 points. Next to her a boy has had the right idea for four hours and 0 points: he had written $\le$ instead of $<$. Contests are won with ideas and lost with details. The last lecture is about both.
+<<<
+## Words as numbers
+!thm Rolling hash | $H(s)=\sum s_ib^{\,n-1-i}\bmod p$. With prefix hashes $H(l,r)=H_r-H_l\,b^{\,r-l}$: compare two stretches of any length in **one** step.
+### Worked example 1: a small one
+Letters a = 1, b = 2, c = 3, base 10, $p=97$. Find the hash of "abc", "bca". Do "ab" and "da" (d = 4) collide?
+Step 1. $123\bmod97=26$; $231\bmod97=37$.
+Step 2. $12$ and $41$: no. But there must be collisions: 97 values for infinitely many words.
+Step 3. With $p\approx10^9$ and $10^5$ words: birthday! $\frac{10^{10}/2}{10^9}=5$ expected collisions. So take **two** moduli, or $p=2^{61}-1$, and a random base.
+!thm Prefix function (Knuth, Morris, Pratt, 1977) | $\pi_i$ = length of the longest proper beginning that is also the end of the first $i$ letters. One finds a word in a text with $n+m$ steps, never going back.
+### Worked example 2: ababaca
+Find $\pi$. What happens after "ababa" if a b comes instead of the c?
+Step 1. a 0, ab 0, aba 1, abab 2, ababa 3, ababac 0, ababaca 1.
+Step 2. "ababa" ends with "aba": one keeps these 3 and compares on. The next letter wanted is b: fits. Nothing was read twice.
+!fig {"t":"cells","rows":[{"lab":"text","v":["a","b","a","b","a","b","a","c","a"],"hot":[2,3,4]},{"lab":"word","v":["a","b","a","b","a","c","a"]},{"lab":"then","v":["","","a","b","a","b","a","c","a"],"hot":[2,3,4]}]} | At the sixth letter it fails. The word slides on by two, and the green part need not be compared again.
+## Numbers that are too large
+!key "**Print the answer modulo $10^9+7$.**" Because it has thousands of digits. One may add, subtract and multiply as usual, and reduce each time; only **dividing** needs the inverse.
+!thm Inverse | $p$ prime: $a^{-1}\equiv a^{p-2}$ (Fermat). Powers by squaring: $\log_2$ steps.
+### Worked example 3: divide modulo 13
+$\frac{10}4\bmod13$? And check.
+Step 1. $4^{11}\bmod13$: $4^2=3$, $4^4=9$, $4^8=81=3$; $4^{11}=4^8\cdot4^2\cdot4=3\cdot3\cdot4=36=10$.
+Step 2. $10\cdot10=100\bmod13=9$. Check: $9\cdot4=36=10$ ✓.
+Step 3. For $\binom nk$ with $n\le10^6$: all factorials and their inverses in advance, then each question 2 multiplications.
+### Worked example 4: Fibonacci number $10^{18}$
+Not even counting up is possible. How?
+Step 1. $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n$ contains $F_n$. Power by squaring: 60 squarings of 8 multiplications.
+Step 2. So for **each** recursion with constant numbers.
+## Games
+!thm Nim (Bouton, 1901) | Heaps; one takes from one heap as many as one likes; whoever takes the last one wins. The one to move loses exactly if the **XOR** of the heaps is 0.
+### Worked example 5: 3, 4, 5
+Who wins? With which move?
+Step 1. $011\oplus100\oplus101=010=2\ne0$: the first one.
+Step 2. Make it 0: heap 3 → $3\oplus2=1$. Take 2 from the first.
+Step 3. Each fair game is a hidden Nim (Sprague, Grundy): the value of a position is the smallest number that is **not** among the values of its followers.
+## Finding mistakes
+### Worked example 6: let the machine search
+Your fast program fails at test 37, which you cannot see.
+```
+import random
+for k in range(10000):
+    random.seed(k)
+    n = random.randint(1, 6)
+    a = [random.randint(-5, 5) for _ in range(n)]
+    if fast(a) != slow(a):
+        print(k, a, fast(a), slow(a)); break
+```
+Step 1. **Small** numbers: mistakes show up at $n=3$, and there one can see them.
+Step 2. If it finds nothing: largest test for time, all equal, all zero, $n=1$, sorted, reversed.
+### Worked example 7: five hours, three problems
+Problems of 100 each. You estimate: A: 100 in 60 min with 90%; B: 40 points brute force in 25 min (95%), 100 in 150 min with 50%; C: 15 in 15 min (95%), 100 with 10% in 200 min. Plan?
+Step 1. Points per minute: A $1.5$, B small $1.52$, C small $0.95$; B rest: $\frac{0.5\cdot60}{125}=0.24$; C rest: $0.05$.
+Step 2. B small, A, C small (100 min), then the rest of B, 75 minutes left over for checking and dreaming. Expected $38+90+14.25+30=172$.
+Step 3. After 45 minutes without progress: change. Your head goes on working at it in secret.
+!warn **Before each submission.** Array large enough? `long long`? $n=1$? Output format? Debug lines out? Everything reset between tests?
+### Going deeper: the plan for a year
+Nobody is born with it. In Gomel in Belarus there grew up a boy whose father taught programming at the university, and who tried his first problems as a small child. In 2006, at eleven, he was at the IOI, the youngest ever, and won silver. Then came six golds, one after the other from 2007 to 2012, and several times he was first in the world. His name is Gennady Korotkevich; on the internet he is "tourist". When people ask him for his secret he says little. Others have counted: he had solved thousands of problems before he could shave. But do look at the other end too. Most of those who sit in the hall go home without a medal, and nearly all of them say afterwards that it was the best week of their life. What stays is something odd: to have a problem that one does **not** understand, and not to be afraid of it. A plan. First month: loops, sorting, prefix sums, 50 easy problems. Up to the fourth: search on the answer, greedy, BFS, simple DP. Up to the eighth: trees, Dijkstra, union–find, bitmasks. After that past papers of your own country, each Saturday, with a clock. After each one that you could not do: read the solution, close it, write it yourself, and note one sentence: *what should have made me think of it?* This notebook is your real coach.
+!exam The last half hour belongs to checking, not to a new idea. Resubmit all the brute forces that are not in yet.
+>>>
+F: H(l,r)=H_r-H_l\,b^{\,r-l} :: hash of a stretch
+F: a^{-1}\equiv a^{p-2}\pmod p :: dividing modulo a prime
+F: x_1\oplus x_2\oplus\dots=0\iff\text{the one to move loses} :: Nim
+W: In C++ `(a-b)%p` can be negative: add $p$.
+W: Reducing after an overflow. Reduce before, or multiply in 64 bits.
+W: Changing a working program five minutes before the end, without a copy.
+N: [1] $5\oplus3$? = 6 ~ 0.024
+N: [2] $7\oplus10\oplus13$? = 0 ~ 1e-09
+N: [2] Nim with 1, 2, 7: how many must one take from the heap of 7 to win? = 4 ~ 0.016
+N: [2] $3^{-1}\bmod11$? = 4 ~ 0.016
+N: [2] $2^{10}\bmod7$? = 2 ~ 0.008
+N: [2] $\frac{20}{6}\bmod17$? = 9 ~ 0.036
+N: [2] $\pi$ of the last letter of "aabaaab"? = 3 ~ 0.012
+N: [2] $10^4$ words, $p=10^9$: expected number of collisions? = 0.05 ~ 0.0002
+N: [2] How many multiplications at most (squarings and extra ones) for $a^{1000}$ by squaring? (1000 has 10 binary digits, 6 ones) = 14 ~ 0.056
+C: [1] $x\oplus x$ is | $2x$ | *0 | $x$ | 1 | So one finds the only single one among pairs.
+C: [1] For each number but one there is a partner in the list. One finds it with | sorting only | *the XOR of all | the sum | the maximum | All pairs vanish.
+C: [2] In Nim with two equal heaps wins | the first | *the second, by imitating | nobody | the luckier one | XOR 0.
+C: [2] Modulo $10^9+7$, "is $a>b$?" for the true values can | be compared as usual | *no longer be answered | be answered with the inverse | be tested by hash | The size is lost.
+C: [2] Both programs agree on 10 000 random tests with $n\le6$. Then the fast one is | proved | *probably right, but time and overflow are untested | wrong | slow | Test large ones too.
+C: [2] Longest stretch that occurs twice in a text of $10^5$: hash and | DP | *binary search on the length | Dijkstra | greedy | If length 10 works, so does 9.
+C: [2] A palindrome test on many stretches: compare the hash forwards with | the length | *the hash of the reversed text | the middle | the first letter | Two prefix tables.
+X: [2] $k$ words, $p$ values: expected number of equal pairs? (in k,p) = k*(k-1)/(2*p)
+X: [2] One may take 1 to $m$ from **one** heap. From which size (the smallest above 0) does the one to move lose? (in m) = m+1
+Q: [4] Nim with heaps 6, 9, 12. Who wins, with which move? Show that after it every answer of the other leaves a non-zero XOR.
++ 0110 xor 1001 xor 1100 = 0011 = 3, first player wins :: 3|0011|first|wins
++ move: 6 → 5, or 9 → 10 no; 12 → 15 no: take 1 from 6 :: 5|take 1|one from
++ then 5 xor 9 xor 12 = 0 :: 0|zero
++ any move changes exactly one heap, so some bit of the XOR changes :: one heap|chang|bit
+A: $6\oplus9\oplus12=0110\oplus1001\oplus1100=0011=3$, so the first one wins. She must make a heap $x$ into $x\oplus3$, smaller than $x$: $6\to5$ works, $9\to10$ and $12\to15$ would be larger. So take 1 from the heap of 6. Now $5\oplus9\oplus12=0$. Whoever moves now changes exactly one heap, that is at least one bit of one number, and so the XOR is no longer 0. The first one can always make it 0 again, and at the end 0, 0, 0 is hers.
+Q: [3] You have one hour left, one problem with 60 of 100 points, and one untouched. What do you do? Give your reasons.
++ read the untouched one, take its easy subtask first :: read|untouched|subtask|easy|brute
++ then compare chances per minute :: chance|per minute|estimate|expected
++ keep a copy, leave the end for checking :: copy|check|save|last
+A: First I read the untouched problem: its brute force is usually 15 to 30 points in twenty minutes, nearly certain. After that I estimate: do I know what is missing for the other 40 points? If I have an idea, I go on with it, on a copy of the program that already has 60. If not, I look at the next subtask of the other. I keep the last ten minutes for checking formats and arrays.

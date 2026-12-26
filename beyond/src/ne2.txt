@@ -1,0 +1,339 @@
+# Fresh Beyond, Neuroscience, part two.
+
+== ne-4-1
+S: A third of your life you lie still with your eyes shut, and anybody could eat you. No animal has given it up. Dolphins sleep with one half of the brain at a time. In 1964 a schoolboy of 17 stayed awake for eleven days for a science fair. He read words wrongly, saw things that were not there and could not count down in sevens. Then he slept for fourteen hours. What is it that has to be done at night?
+<<<
+## Two forces that make you sleep
+!def Sleep pressure | $S$ grows while you are awake, towards a ceiling, and falls while you sleep. One of its substances is **adenosine**, what is left when cells burn their fuel. Coffee blocks its receptors: you do not get less tired, you only do not hear it.
+!def Body clock | $C$ is a wave of about 24 hours. It keeps running without sun.
+!thm Two-process model | Awake: $S(t)=1-(1-S_0)e^{-t/\tau_w}$ with $\tau_w\approx18$ h. Asleep: $S(t)=S_0e^{-t/\tau_s}$ with $\tau_s\approx4.2$ h. You fall asleep when $S$ is high **and** $C$ is low.
+### Worked example 1: a day and a night
+In the morning $S=0.15$. How high is it after 16 h awake? And after 8 h of sleep?
+Step 1. $S=1-0.85e^{-16/18}=1-0.85\cdot0.411=0.651$.
+Step 2. $0.65e^{-8/4.2}=0.0968$.
+Step 3. Nearly where we began. After 40 h awake $S=0.91$. Eight hours more bring it to 0.14 again: you need not sleep the lost hours one by one. The first hours of the night do most of the work.
+!fig {"t":"chart","x":[0,48],"y":[0,1.05],"lx":"hours","ly":"sleep pressure","xt":[[0,"7:00"],[16,"23:00"],[24,"7:00"],[40,"23:00"],[48,"7:00"]],"c":[{"f":"1-0.85*exp(-x/18)","from":0,"to":16,"col":"red","lab":"awake","at":6,"dx":-20,"dy":-16},{"f":"0.65*exp(-(x-16)/4.2)","from":16,"to":24,"col":"blue","lab":"asleep","at":19,"dx":32,"dy":-8},{"f":"1-0.903*exp(-(x-24)/18)","from":24,"to":40,"col":"red"},{"f":"0.629*exp(-(x-40)/4.2)","from":40,"to":48,"col":"blue"}]} | Pressure builds up all day and is let off in the first hours of the night.
+### Worked example 2: a coffee at five
+Coffee has a half-life of about 5 hours in the blood. You drink 200 mg at 17:00. How much is there at midnight?
+Step 1. 7 hours $=1.4$ half-lives.
+Step 2. $200\cdot2^{-1.4}=75.8$ mg: as if you had drunk a small coffee at midnight.
+Step 3. In a study 400 mg taken six hours before bed cost an hour of sleep, and the sleepers did not notice it. In pregnancy the half-life is up to 15 hours.
+## The clock in each cell
+!key A gene makes a protein. The protein, after some hours, goes into the nucleus and **turns off its own gene**. Then it decays, and the gene is on again. A delay and a brake make a swing of about 24 hours.
+### Worked example 3: from delay to day
+A quantity is braked by its own value a time $T$ ago. The period is then between $2T$ and $4T$. Which delay fits a day?
+Step 1. $4T=24$ h: $T=6$ h. $2T=24$: 12 h.
+Step 2. Making, changing and carrying the protein into the nucleus takes just 6 to 12 hours.
+Step 3. Seymour Benzer and Ronald Konopka found flies in 1971 with a clock of 19 h, of 28 h, and with none. All three had a change in the **same** gene. For the machinery behind it Hall, Rosbash and Young got the Nobel Prize in 2017.
+### Worked example 4: how does the clock know the sun?
+Our clock runs at 24.2 h on average. By how much would you be late after 30 days in a cave? What sets it right?
+Step 1. $0.2\cdot30=6$ hours.
+Step 2. In the eye are special cells, which do not see pictures, only blueish daylight. They lead to a grain of 20 000 cells behind the eyes, the **suprachiasmatic nucleus**. Light in the evening puts the clock back, in the morning forward.
+Step 3. So after a flight to the east (day shorter by 8 h) you need light in the late morning and none in the evening. We can shift by about an hour a day: a week. Westwards is easier, since the clock is slow anyway.
+## The waves
+!def EEG | Electrodes on the skin add up the currents of some millions of cells that lie side by side. If they fire together there are large waves, else only a small tremble. Waking: 13 to 30 per second, small. Eyes shut: 10, larger (**alpha**). Deep sleep: 1 per second, huge.
+### Worked example 5: together or not
+One cell gives $a$ at the skin. A million cells in step give $10^6a$, a million at random only $\sqrt{10^6}\,a$. What if 1% of them are in step?
+Step 1. In step: $10^4a$. The others, at random: $\sqrt{990\,000}\,a\approx1000a$.
+Step 2. The 1% win ten to one.
+Step 3. So the EEG shows how well cells sing **together**, not how hard they work. In deep sleep and in an epileptic fit the waves are huge.
+!def The night | About five rounds of 90 minutes. At first much deep sleep. Towards morning more **REM** sleep: eyes darting, brain as busy as by day, muscles switched off. Most vivid dreams come then.
+### Worked example 6: does sleep help learning?
+Two groups learn 40 pairs of words at 9 in the morning and at 9 in the evening. After 12 hours the first (awake) knows 28, the second (slept) 34, both with a standard deviation of 5 and 25 people each. Is the difference real?
+Step 1. $SE=\sqrt{\frac{25}{25}+\frac{25}{25}}=1.41$.
+Step 2. $\frac{34-28}{1.41}=4.24$ standard errors: yes.
+Step 3. But is it the sleep, or the time of day? One needs a third group that learns in the evening and is kept awake. In rats one can see more: cells that fired in a row while running through a maze by day fire at night in the same row, some ten times faster. The brain plays the day again.
+### Going deeper: the family that could not sleep
+In Venice lives a family in which for two hundred years some members, at about fifty, suddenly stop sleeping. They sweat, dream with open eyes, and die within a year or so. Doctors in Bologna described it in 1986. The cause, found some years later, is a protein with a wrong fold that makes others fold wrongly, a **prion**, eats holes in the part of the brain that lets us fall asleep. A healthy person whose sleep is taken away suffers sooner than one might think: after 17 hours awake people drive as badly as with 0.5 per mille of alcohol. Not long ago it was found in mice that the gaps between cells get wider in sleep and that a liquid washes waste out of them. How much of this is true, and for people, is still being argued about. So here is an honest answer: we know many things that sleep does. Why it must be **sleep**, nobody knows.
+!exam Take the hours in $e^{-t/\tau}$ since the last switch between waking and sleep, and use the end value of one part as the start of the next.
+>>>
+F: S=1-(1-S_0)e^{-t/18} :: pressure while awake (hours)
+F: S=S_0e^{-t/4.2} :: pressure while asleep
+F: \text{amplitude}\propto n\ \text{(in step)},\ \sqrt n\ \text{(at random)} :: why slow waves are large
+W: "The brain is switched off in sleep." In REM sleep it uses as much as by day.
+W: "Coffee gives energy." It hides the tiredness.
+W: "A large EEG wave means much activity." It means that cells act together.
+N: [2] $S_0=0.2$. How high is $S$ after 10 h awake? Give your answer to 3 significant figures. = 0.540997 ~ 0.0006
+N: [2] $S=0.8$ in the evening. How much is it after 6 h of sleep? Give your answer to 3 significant figures. = 0.191721 ~ 0.0006
+N: [2] After how many hours of sleep has $S$ fallen to half? Give your answer to 3 significant figures. = 2.91122 ~ 0.006
+N: [2] 150 mg of caffeine, half-life 5 h. How many mg after 10 h? = 37.5 ~ 0.15
+N: [2] A clock of 24.5 h in a cave. By how many hours is it late after 20 days? = 10 ~ 0.04
+N: [2] 10 000 cells in step against 10 000 at random: how many times larger is their wave? = 100 ~ 0.4
+N: [2] A night of 7.5 h: how many rounds of 90 minutes? = 5 ~ 0.02
+N: [2] A delayed brake with a period of 4 times its delay. The delay is 7 h. Find the period in h. = 28 ~ 0.11
+N: [2] The brain is 2% of the body's mass and uses 20% of its energy. How many times more than average does a gram of brain use? = 10 ~ 0.04
+C: [1] In REM sleep the muscles are | tense | *switched off | as by day | growing | So you do not act out your dreams.
+C: [2] An afternoon nap of three hours makes it hard to fall asleep at night, because | the clock is off | *it lets off the pressure | you eat less | it is dark | $S$ is low.
+C: [2] The clock of a blind person whose eyes were removed often | is perfect | *drifts a bit each day | stops | runs twice as fast | No light to set it.
+C: [2] Bright light at 11 p.m. moves the clock | forward | *back, to later | not at all | by 12 hours | As if the day were longer.
+C: [2] Teenagers get up late, mostly because | they are lazy | *their clock runs later in these years | they drink coffee | they need no sleep | Seen in all cultures, and in other mammals.
+C: [2] Flies with clocks of 19 h, 28 h and none had changes in | three genes | *one and the same gene | no gene | their eyes | Benzer and Konopka.
+C: [2] Deep sleep is mostly | *in the first half of the night | towards morning | spread evenly | in REM | The pressure is highest.
+X: [2] $S_0$ in the morning. How high is $S$ after $t$ hours awake? Call the start $s$. (in s,t) = 1-(1-s)*e^(-t/18)
+X: [2] A drug has the half-life $h$. Which share is left after $t$? (in t,h) = 2^(-t/h)
+Q: [4] After a night without sleep people often feel better at 10 in the morning than at 5. Explain this with the two processes.
++ sleep pressure rises all the time :: pressure|rises|grow
++ the body clock is a wave with its low at about 4 or 5 :: clock|wave|low
++ in the morning the clock rises and helps :: morning|helps|wake
++ both together decide; the pressure is still there :: both|together|still
+A: The pressure to sleep grows with every hour awake, so it is higher at 10 than at 5. But how awake you feel depends on the body clock too. It has its lowest point at about 4 or 5 in the morning and then rises. At 10 the clock pushes towards waking so strongly that you feel better, although you are more tired. In the evening, when it falls again, the full pressure hits you.
+Q: [3] How do we know that we have a clock inside and do not just follow the sun?
++ in caves or rooms without time the rhythm goes on :: cave|dark|without|goes on
++ with a period not exactly 24 h :: 24|not exactly|drift
++ single cells in a dish swing; genes change it :: cell|gene|dish
+A: People who live for weeks in a cave without any clock still sleep and wake in a steady rhythm. It is not exactly 24 hours, so they drift slowly against the sun, which shows that it comes from within. Even single cells in a dish swing in this rhythm, and there are genes whose change makes it shorter or longer.
+
+
+== ne-4-2
+S: A woman who has not been able to move her arms for fifteen years thinks of a cup of coffee. A robot arm takes it and brings it to her lips. She drinks, and smiles. That was in 2011. Between her thought and the arm there were 96 needles, each shorter than a grain of rice, and some mathematics that you can do on paper.
+<<<
+## Ways of looking
+!key **EEG**: thousandths of a second, but where is it? Centimetres. **fMRI**: millimetres, but slow, seconds. **Needles**: single cells and single spikes, but one has to open the skull.
+!def fMRI | Active cells need oxygen. After 2 s more blood comes, with **more** oxygen than is used. Blood with oxygen disturbs the magnet less, so the picture gets a bit brighter, by 1%, with its peak after 5 s.
+### Worked example 1: a dead salmon that thinks
+In 2009 researchers put a dead salmon into a scanner and showed it photos of people. In 8000 small cubes of brain they looked for "activity" at $p<0.001$. They found some. Was it alive?
+Step 1. By chance alone each cube has the chance 0.001.
+Step 2. $8000\cdot0.001=8$ false alarms on average.
+Step 3. With Bonferroni's correction, $p<\frac{0.05}{8000}=6\cdot10^{-6}$, all of them were gone. The joke had a serious aim: at that time one in four studies did not correct.
+### Worked example 2: how often must one look?
+A signal of 1% hides in noise of 2% per picture. How many pictures of each kind (rest and task) does one need for 5 standard errors?
+Step 1. $SE=2\sqrt{\frac2n}$.
+Step 2. $\frac1{2\sqrt{2/n}}=5$: $n=200$.
+Step 3. At 2 s each, 13 minutes in the tube for one question.
+## Reading movement
+!thm Tuning | A cell in the motor cortex fires for a movement in the direction $\theta$ with $r=b+m\cos(\theta-\theta_0)$. Each has its own favourite direction $\theta_0$.
+!def Population vector | Let each cell vote for its favourite direction, with a strength $r-b$. Add the arrows. The sum points where the hand will go.
+### Proof
+With favourites spread evenly round the circle, the sum of $\cos(\theta-\theta_0)\binom{\cos\theta_0}{\sin\theta_0}$ is $\frac n2\binom{\cos\theta}{\sin\theta}$, since the parts with $\cos\theta_0\sin\theta_0$ cancel. $\blacksquare$
+### Worked example 3: four cells vote
+Four cells like 0°, 90°, 180°, 270°. $b=20$, and they fire with 35, 28, 5, 12 spikes per second. Where does the hand go?
+Step 1. Votes: $+15,+8,-15,-8$.
+Step 2. $x=15-(-15)=30$, $y=8-(-8)=16$.
+Step 3. $\theta=\arctan\frac{16}{30}=28.1°$. No single cell knows it. All together do.
+!fig {"t":"draw","h":230,"e":["ring 130 115 102 dim","arrow 130 115 190 115 blue","arrow 130 115 130 83 blue","arrow 130 115 188 84 red","text 206 72 red |28°","text 208 130 blue |15","text 118 74 blue |8","text 30 18 ink |the vote","line 280 190 450 190 ink","box 290 85 26 105 t","box 330 106 26 84 t","box 370 175 26 15 t","box 410 154 26 36 t","dash 280 130 450 130 dim","text 303 208 dim |0°","text 343 208 dim |90°","text 383 208 dim |180°","text 423 208 dim |270°","text 380 72 ink |spikes per second"]} | Right: how fast four cells fire (dashed: at rest). Left: their votes added up.
+### Worked example 4: how many needles?
+Counting spikes for 0.1 s at 20 per second gives 2, with an error of $\sqrt2$. How large is the error of the direction with 1 cell, with 100? ($m=15$)
+Step 1. One cell: signal at most $1.5$ spikes, noise 1.4: useless.
+Step 2. With $n$ cells the signal grows with $n$, the noise with $\sqrt n$. For 100: ten times better. Angle error: $\sqrt{\frac{2b}{n\,m^2t}}=\sqrt{\frac{40}{100\cdot225\cdot0.1}}=0.133$ rad: 8°.
+Step 3. Good enough for a cup. For playing the piano one would need thousands. People have many millions of cells there.
+## From cells to words
+### Worked example 5: how fast can one write?
+In 2021 a man with paralysed hands **thought** of writing letters by hand. A computer read them from 192 needles: 90 signs a minute with 94% right. How many bits per minute is that, at about 4.9 bits for one of 30 signs? And with a speller by EEG, 5 signs a minute?
+Step 1. $90\cdot4.9=441$ bits per minute, some less for the mistakes.
+Step 2. EEG: 25 bits per minute.
+Step 3. People of his age type 115 signs a minute on a phone. In 2023 two groups read **attempted speech** at 62 and 78 words a minute. Talking is about 150.
+## Writing into the brain
+!def Cochlear implant | 22 wires in the inner ear touch the nerve directly. More than a million people hear with one. High tones near the entrance, low ones deep inside: it uses the map that is there already.
+!def Deep brain stimulation | A thin wire gives about 130 pulses per second into a grain of cells deep inside. In Parkinson's disease the tremor can stop within seconds.
+### Worked example 6: 22 instead of 3500
+A healthy ear has 3500 inner hair cells, an implant 22 wires, of which about 8 can be used independently. Why does speech work and music hardly?
+Step 1. Speech lives in how the loudness of a few wide bands changes with time. Tests with healthy people show: four bands are enough for simple sentences.
+Step 2. Two notes a semitone apart differ by 6%. Eight bands over 200 to 8000 Hz (5.3 octaves) are $\frac{5.3\cdot12}8=8$ semitones wide each.
+Step 3. So a tune becomes a rhythm. The brain needs some months to learn the new language. Small children, whose brain is still building, learn it best: the earlier, the better.
+### Going deeper: what a brain says about guilt
+If machines can read words from a brain, can they read a lie? Companies have offered it. The trouble is the base rate. In the laboratory such tests are right for 90 of 100, with students who were told to lie about a card. Among 1000 travellers of whom one is a smuggler, such a test finds him and accuses a hundred others. And someone who believes his own false memory does not lie. No court of rank accepts it so far. The other question is nearer. Those who can speak again through a machine want it to say only what they **mean** to say, not each stray thought. In the present devices it works only if the person tries to speak, and one can put a password in front that is thought, not said. In 2021 Chile wrote the protection of brain data into its constitution, as the first country. It is good to think about such things before one needs to.
+!exam Votes are $r-b$, not $r$. A cell that fires **less** than at rest votes for the opposite direction.
+>>>
+F: r=b+m\cos(\theta-\theta_0) :: tuning curve of a motor cell
+F: \mathbf P=\sum(r_i-b_i)\binom{\cos\theta_i}{\sin\theta_i} :: population vector
+F: \text{false alarms}=n\,p :: tests that hit by chance
+W: "A coloured spot means that this area does love." It was a bit more active than in the other task.
+W: "We use only 10% of our brain." Every part is used, and a small stroke anywhere can be felt.
+W: Forgetting that blood is 5 s behind the cells.
+N: [2] 50 000 cubes at $p<0.001$. How many false alarms on average? = 50 ~ 0.2
+N: [2] $b=15$, $m=20$, $\theta-\theta_0=60°$. How fast does the cell fire? = 25 ~ 0.1
+N: [2] Votes: $+12$ at 0°, $+5$ at 90°, $-12$ at 180°, $-5$ at 270°. Find the direction in degrees. Give your answer to 3 significant figures. = 22.6199 ~ 0.06
+N: [2] Three cells like 0°, 120°, 240° and vote $+10,-5,-5$. How long is the sum? = 15 ~ 0.06
+N: [2] Four times as many cells. By which factor does the error of the direction fall? = 2 ~ 0.008
+N: [2] Signal 0.5%, noise 2% per picture. How many pictures of each kind for 4 standard errors? = 512 ~ 2.0
+N: [2] How many bits are in a choice between 32 signs? = 5 ~ 0.02
+N: [2] A test finds 90% of liars and accuses 10% of the honest. 1 of 1000 lies. What share of those accused lie, in %? Give your answer to 3 significant figures. = 0.892857 ~ 0.0006
+N: [2] An implant sends 1000 pulses a second through each of 8 wires in turn. How many µs has each pulse? = 125 ~ 0.5
+C: [1] fMRI measures | the spikes | *the oxygen in the blood | the thickness | the temperature | Slow, but fine in space.
+C: [2] To find **when** something happens in the brain, take | fMRI | *EEG | an X-ray | a scale | Thousandths of a second.
+C: [2] A motor cell fires less than at rest. It votes | for its favourite | *for the opposite direction | not at all | for up | $r-b<0$.
+C: [2] A robot arm gets better after weeks, also because | the needles grow | *the brain learns to use it | the arm gets warm | of luck | Both sides adapt.
+C: [2] Music is hard with a cochlear implant, because | it is too loud | *pitch is much too coarse | it is too fast | the wires rust | Eight bands of eight semitones.
+C: [2] The dead salmon showed that | fish think | *many tests without correction give false hits | fMRI is useless | brains live on | Correct for the number.
+C: [2] Needles in the brain get worse over years, since | the battery dies | *a scar grows round them | cells move away | the computer ages | A softer thread is better.
+X: [2] A cell has $b$, $m$ and the angle $x$ (in radians) to its favourite. How fast does it fire? (in b,m,x) = b+m*cos(x)
+X: [2] $n$ tests at the level $p$ without any real effect. What is the chance of at least one false hit? (in n,p) = 1-(1-p)^n
+Q: [4] Explain how a computer can find out where a paralysed person wants to move an arm.
++ needles record single cells in the motor cortex :: needle|electrode|record|cell
++ each cell has a favourite direction :: favourite|direction|prefer
++ it fires more, the closer the wish is to that :: more|close|cos
++ votes are added up and the arm moves that way :: add|vote|sum
+A: The motor cortex still works, only the way to the arm is cut. Needles in it record some hundred cells. Each cell has a direction that it likes, and fires more, the closer the wished movement is to it. In a training the computer learns the favourite of each. Then it adds up their votes about twenty times a second, and the arm moves in the direction of the sum.
+Q: [3] A newspaper writes: "Scan proves: chocolate is like love for the brain." What do you object?
++ the same area does many things :: many|same area|other
++ fMRI shows only a difference in blood flow :: blood|difference|flow
++ how many people, how many tests, corrected? :: people|tests|correct|sample
+A: An area that is active for both chocolate and love is active for many other things as well, so one cannot read a feeling back from it. The scan only shows slightly more blood than in another task. And I would like to know how many people took part and whether the number of tests was corrected for, else it may be a second dead salmon.
+
+== ne-5-1
+S: A monkey gets a drop of juice. In its midbrain a few thousand cells fire. The next day a light goes on before the juice. After a while the cells fire at the **light**, and at the juice: nothing. And if the juice fails to come they fall silent for a moment, exactly then. Engineers who wanted to teach a computer backgammon had, a few years before, written down a formula. It gave the same curve.
+<<<
+## The sum of a surprise
+!def Prediction error | $\delta=r-V$: what I got minus what I expected. Learning: $V\leftarrow V+\alpha\,\delta$, with the learning rate $\alpha$ (Rescorla and Wagner, 1972).
+### Worked example 1: learning by hand
+Reward 10, $V=0$, $\alpha=0.3$. Expected after 1, 2, 3 tries? After $n$?
+Step 1. $V_1=3$; $\delta=7$: $V_2=5.1$; $\delta=4.9$: $V_3=6.57$.
+Step 2. $V_n=10\,(1-0.7^n)$; after 10: $9.72$.
+Step 3. One learns fast at first and then ever less, since the surprise vanishes. Whoever already knows learns nothing. That is why a test with mistakes teaches more than reading a page for the fifth time.
+### Worked example 2: why the bell comes before
+!thm Temporal difference (Sutton and Barto) | $\delta=r+\gamma V(\text{next})-V(\text{now})$. The value runs backwards from the reward to the first sign of it. $\gamma$: how much later counts.
+Light, 3 steps, juice 1. $\gamma=0.9$, all learned. Values? $\delta$ at the light, at the juice, and if none comes?
+Step 1. Before the juice: $V=1$, one step earlier 0.9, then $0.81$; the light: $0.9^3=0.729$.
+Step 2. At the light (nobody expected it): $\delta=+0.73$. At the juice: $1-1=0$.
+Step 3. No juice: $0-1=-1$: the pause. Wolfram Schultz had seen just these three pictures in monkeys. In 1997 Peter Dayan and Read Montague laid the formula beside them. So dopamine does not say "lovely". It says "better than thought".
+!fig {"t":"draw","h":250,"e":["line 60 60 440 60 dim","line 60 130 440 130 dim","line 60 200 440 200 dim","path 60 60 330 60 336 26 344 60 440 60 red","path 60 130 150 130 156 98 164 130 440 130 red","path 60 200 150 200 156 168 164 200 330 200 334 214 350 214 354 200 440 200 red","dash 156 20 156 222 blue","dash 336 20 336 222 gold","text 156 240 blue |light","text 336 240 gold |juice","text 400 46 ink |new","text 400 116 ink |learned","text 402 186 ink |juice fails"]} | Firing of dopamine cells. The surprise moves from the juice to the light. If the juice fails, a gap.
+### Worked example 3: blocked
+A bell already means food. Now bell **and** light, then food. What does the animal learn about the light?
+Step 1. $V=V_{\text{bell}}+V_{\text{light}}=1+0$; reward 1; $\delta=0$.
+Step 2. Nothing! Though light and food came together a hundred times (Kamin, 1969).
+Step 3. So it is not about being together, but about **news**. The same with you: what a teacher says that you already expected does not go in.
+## Choosing
+### Worked example 4: how brave?
+!thm Softmax | $P(A)=\frac{1}{1+e^{-\beta(V_A-V_B)}}$. $\beta$ large: always the better one; small: tries things out.
+$V_A=6$, $V_B=4$. $\beta=0.5$ and 3?
+Step 1. $\frac{1}{1+e^{-1}}=0.731$.
+Step 2. $\frac1{1+e^{-6}}=0.998$.
+Step 3. Young people have, measured in many experiments, a smaller $\beta$: they choose worse, and find out more. If the world changes, that is an advantage.
+### Worked example 5: too little
+In Parkinson's disease dopamine cells die. A task: choose between symbols which mostly bring gain (A, 80%) and which mostly loss (B, 80%). Patients without their medicine, with it?
+Step 1. Good surprises raise dopamine, bad ones make a gap. Without medicine there is little to raise: they learn badly from gain and well from loss: they avoid B.
+Step 2. With L-dopa the level is high **all the time**: the gap is filled up: they learn from gain and hardly from loss (Frank, 2004).
+Step 3. Some patients begin to gamble under certain medicines, people who had never been in a casino. If the gap is missing, losing doesn't hurt. When the dose goes down it stops. That is worth knowing before one calls somebody weak in character.
+### Worked example 6: a drug that cheats the formula
+Cocaine sets free dopamine directly, whatever is expected: $\delta\ge D$ always. What becomes of $V$?
+Step 1. Normally $V$ grows until $\delta=0$. Here $\delta$ never gets to 0: $V\leftarrow V+\alpha D$ at each dose: without limit.
+Step 2. With $\alpha=0.1$, $D=2$: after 100 doses $V=20$, and everything else, food, friends, is at 1.
+Step 3. (Redish, 2004; a model, not the whole truth.) *Wanting* grows, *liking* falls. Slot machines get near this without any substance: a reward that can never be foretold never stops surprising. Likes on a telephone, too, come at irregular times.
+### Worked example 7: waiting for the marshmallow
+10 now, or 20 in a month? And 10 in a year or 20 in 13 months? Most people take the 10 first, then the 20. With $V=\frac{A}{1+kt}$, $k=1.5$ per month.
+Step 1. $10$ against $\frac{20}{2.5}=8$: now.
+Step 2. $\frac{10}{1+18}=0.53$ against $\frac{20}{1+19.5}=0.976$: the 20.
+Step 3. So one is **two** people: the wise one in January, the weak one in the evening. Whoever knows it binds oneself: savings that go off by themselves, the telephone in another room. The exponential $e^{-kt}$ of economics never changes its mind; we do.
+### Going deeper: the man who felt nothing
+In 1954 James Olds and Peter Milner in Montreal wanted to put a wire into the brain of a rat, missed their aim, and the rat kept going back to the corner where it had had the current. They gave it a lever. It pressed two thousand times an hour, and forgot to eat. "Pleasure centre" stood in the newspapers. For forty years dopamine was the stuff of happiness. Then Kent Berridge at Michigan did something simple: he watched rats' faces. A rat with sugar on its tongue licks its lips, as babies do. He destroyed almost all dopamine cells. The rats would starve before a full bowl. But if one put sugar on their tongue: they licked their lips just as happily. They still **liked** it. They no longer **wanted** it. He had expected the opposite and for a while no one believed him. Between 1917 and 1927 a sleeping sickness had left thousands of people who sat motionless like statues for decades. In 1969 a young doctor in the Bronx, Oliver Sacks, gave them L-dopa. They got up, sang, asked after friends long dead. For some weeks. Then it became too much, with tics and frenzy, and most sank back. Some told him that they had seen everything all those years. They had only not been able to want anything.
+!exam Always write down $\delta=r-V$. Where is it above zero, where below, where zero? Learning is only where it is not zero.
+>>>
+F: \delta=r+\gamma V'-V :: better or worse than thought
+F: V\leftarrow V+\alpha\delta :: learning from the error
+F: P(A)=\frac1{1+e^{-\beta(V_A-V_B)}} :: choosing, more or less strictly
+F: V=\frac{A}{1+kt} :: how later becomes less, in people
+W: "Dopamine = happiness." It drives wanting and learning.
+W: "Rewards must be large." They must surprise.
+W: "Two things come together, so we learn they belong together." Not if there is no news.
+N: [2] $V=4$, $r=10$, $\alpha=0.5$. New $V$? = 7 ~ 0.028
+N: [2] $V=8$, no reward, $\alpha=0.25$. New $V$? = 6 ~ 0.024
+N: [2] $\alpha=0.2$, from 0 towards 100. Value after 5 rewards? Give your answer to 3 significant figures. = 67.232 ~ 0.06
+N: [2] $\gamma=0.8$, reward 1 in 2 steps. Value now? = 0.64 ~ 0.0026
+N: [2] $r=0$, $\gamma V'=3.6$, $V=3$. $\delta$? = 0.6 ~ 0.0024
+N: [2] $\beta=1$, $V_A-V_B=2$. $P(A)$? Give your answer to 3 significant figures. = 0.880797 ~ 0.0006
+N: [2] $A=30$, $k=0.5$ per week, 4 weeks. Worth now? = 10 ~ 0.04
+N: [2] For which wait in months are 20 later as good as 10 now, with $k=1.5$? Give your answer to 3 significant figures. = 0.666667 ~ 0.0006
+N: [2] Two signs, together $V=0.6+0.2$, reward 1, $\alpha=0.5$. By how much does each rise? = 0.1 ~ 0.0004
+C: [1] After learning, the dopamine cells fire at | the juice | *the sign that foretells it | nothing | night | The surprise wanders forward.
+C: [2] If an expected reward fails to come, they | fire more | *fall silent for a moment | fire as ever | die | δ is negative.
+C: [2] Blocking shows that learning needs | much time | *surprise | pain | sugar | The light told nothing new.
+C: [2] With a small β one | always takes the best | *often tries other things | never chooses | chooses faster | Explore.
+C: [2] Rats without dopamine | dislike sugar | *still like it but do not go and get it | eat more | sleep | Wanting and liking are two things.
+C: [2] Rewards that come at random are so catching since | they are large | *they never cease to surprise | they are free | they are seldom | δ does not go to zero.
+C: [2] One who takes 10 now but 20 in 13 months discounts | exponentially | *hyperbolically | not at all | linearly | He changes his mind.
+X: [2] Value after $n$ rewards of size $r$ with the learning rate $a$, from 0? (in a,n,r) = r*(1-(1-a)^n)
+X: [2] Value of $a$ after the time $t$ with the impatience $k$? (in a,k,t) = a/(1+k*t)
+Q: [4] Explain with the prediction error why a pupil who gets a sweet for each right answer soon no longer cares.
++ first unexpected, large error :: surprise|unexpected|first|large
++ learned: expected = got, error zero :: expected|zero|used to
++ no sweet: negative, disappointment :: missing|negative|disappoint|without
++ varying praise / progress works longer :: vary|sometimes|unexpected|progress
+A: The first sweet is a surprise: the error is large, and something is learned. Soon the pupil expects it, reward and expectation are equal, the error is zero, and nothing drives any more. If it fails to come once the error is even negative: worse than before. Praise that comes unexpectedly and for something of substance surprises for longer; and best of all is noticing that one can do more than one thought.
+Q: [3] In what way did an idea from computer science help to understand the brain?
++ TD learning written for machines :: temporal|TD|machine|computer|formula
++ same signal seen in dopamine cells :: dopamine|cells|same|Schultz
++ explained shift and gap, made predictions testable :: explain|shift|gap|predict
+A: To teach machines, a rule was written down in which value runs back from the reward to earlier signs, driven by the difference between expectation and what came. The recordings of dopamine cells had puzzled people: why do they fire at the light and not at the juice, why the gap? The rule foretold precisely these three patterns. So one had not only a picture but a formula that could be tested.
+
+
+== ne-5-2
+S: You hear three words a second. For each you have to find the right one among some fifty thousand, in a quarter of a second, while the next is already on its way. No gaps between them: they are only in your head. At the age of three, a child who cannot tie its shoes can do it, without a single lesson. A few centimetres of cortex on the left side, and in most people we know since one day in April 1861 where to look.
+<<<
+## From sound to words
+### Worked example 1: b or p?
+Say "ba" and "pa". The only difference is when the voice begins after the lips open: 0 ms or 60 ms. A computer makes steps in between. What does one hear at 20, at 30 ms?
+Step 1. Not "a bit more p". Up to 25 ms: b. From 30 ms on: p. Between: it flips.
+Step 2. Two sounds 20 ms apart on the same side of the border one can hardly tell apart; across it at once. *Categorical* perception.
+Step 3. Babies of a month can hear **all** such borders of all languages. At ten to twelve months only those of their own. Japanese babies lose r and l. Not: they learn to hear. They learn what to ignore.
+### Worked example 2: how does a baby find words?
+Eight-month-old babies hear two minutes of "bidakupadotigolabubidaku…", without pause or stress (Saffran, 1996). Three-syllable words, each followed by one of the three others. What could tell them the borders?
+Step 1. Within a word: after "bi" always "da": chance 1. At its end: after "ku" one of three: $0.333$.
+Step 2. They listen longer to "non-words" across the borders: these surprise them.
+Step 3. So they had counted. Two minutes were enough. With English "pretty baby": after "pre" comes "ty" in 80%, after "ty" comes "ba" in 0.03%. Language begins as statistics.
+### Worked example 3: what comes next?
+!def Surprisal | $-\log_2p(\text{word}\mid\text{so far})$ in bits.
+"He spread the warm bread with …" *butter* ($p=0.8$), *jam* (0.05), *socks* ($10^{-5}$). Bits? What does the brain do?
+Step 1. $-\log_20.8=0.32$; $-\log_20.05=4.32$; $16.6$.
+Step 2. With *socks*, 400 ms after it, a wave of some microvolts, negative: the **N400** (Kutas and Hillyard, 1980). The larger the surprisal the larger the wave.
+Step 3. So you are always guessing ahead. Reading time grows straight with the bits, some 4 ms for each. And today's language models make good forecasts of the size of the wave: they guess as well. Whether they understand is another question.
+!fig {"t":"chart","x":[0,760],"y":[-3.4,6.4],"lx":"ms after the word","ly":"negative upwards, µV","h":250,"xt":[[200,"200"],[400,"400"]],"c":[{"f":"1.6*exp(-(x-110)^2/1400)-2*exp(-(x-200)^2/2600)+0.6*exp(-(x-400)^2/9000)","col":"blue","lab":"butter","at":400,"dx":-22,"dy":-8},{"f":"1.6*exp(-(x-110)^2/1400)-2*exp(-(x-200)^2/2600)+5.4*exp(-(x-400)^2/9000)","col":"red","lab":"socks","at":450,"dx":14,"dy":-4}]} | The same sentence, two endings. 400 ms after the wrong word the brain raises an eyebrow.
+## Where is it?
+### Worked example 4: "tan"
+A patient could say only "tan", but understood everything. Another speaks fluently, and it makes no sense. Where is it broken?
+Step 1. Paul Broca, 1861: after the death of the first: a hole at the left front. Speaking.
+Step 2. Carl Wernicke, 1874: left, further back at the top of the temple: understanding, and choosing words.
+Step 3. If only the cable between them is torn: understands, speaks fluently, cannot **repeat**. Wernicke foretold this case before anyone had it. Today one knows that the picture is too simple: larger areas, two paths, one for "what does it mean" and one for "how do I say it". But as a first map it is still in use.
+### Worked example 5: is it always left?
+Before an operation one side is put to sleep for minutes (Wada). Speech on the left in 96% of right-handers, 70% of left-handers, 10% of people are left-handed. Someone has speech on the right. How likely left-handed?
+Step 1. (Of the left-handers' 30% half have it right, half on both sides: 15%.) Right-handers: 4%.
+Step 2. $\frac{0.1\cdot0.15}{0.1\cdot0.15+0.9\cdot0.04}=0.294$.
+Step 3. Signers who are deaf have a stroke at the left front and lose **signing**, though their hands move well. So this place is not for sounds, nor for the mouth. It is for language.
+### Worked example 6: is there a door that shuts?
+Second language; how well at the end? Learned from the age of 3, 10, 20? In a study with 670 000 people online (2018) the talent for grammar held until about 17.4 and then fell. Does that mean: too late?
+Step 1. Accent: hardly ever perfect if one begins after 10 or so.
+Step 2. Words: no limit at any age; one learns about one a day all one's life.
+Step 3. Grammar: slower, not impossible. Whoever hears **no** language at all until twelve never gets it fully: deaf children who are kept from sign language are robbed of something. The first language must come early. Which one does not matter.
+### Worked example 7: reading is stolen
+Writing is 5400 years old: too short for evolution. And yet all who read have a small region at the same place on the left below, 4 mm this way or that. Why?
+Step 1. It lies between seeing and speaking and before that recognises faces and corners of things.
+Step 2. Stanislas Dehaene: reading **recycles** it. In people who learn to read as adults the faces move over to the right a little.
+Step 3. Junctions like T, L, Y, on which this place is keen, are found in all scripts, equally often as in pictures of nature. Our brain was not fitted to writing. Writing was fitted to the brain. Mirror writing in children: the region had learned that a tiger from the left is a tiger from the right too. b and d are against its nature.
+### Going deeper: the children of Managua
+Before 1977 there was no school for the deaf in Nicaragua. Each child lived alone with its hearing family, with a few gestures of its own. Then a school was opened, and after the revolution of 1979 it had four hundred children. The teachers wanted to teach them to read lips and spell with their fingers. It failed. But in the yard and in the bus something went on between the children which the teachers did not understand. In 1986 the ministry asked an American linguist, Judy Kegl, to come and see. She found that the older ones had put their gestures together to a kind of common makeshift. And the **little ones**, who came at four or five and saw it, had made something else of it: with verbs that agree, with places in the air for who does what to whom, with sentences inside sentences. Nobody had shown them that, for there was nobody. Within some ten years a language with grammar had come into being, and there were tapes of it. Ann Senghas later showed that each new class of small children made it more regular still. A man who rolls down a hill: the older ones show it in one picture, as it is. The little ones break it up: *roll*, *down*. That is what language is. Not for the first time children had done what no academy can.
+!exam Ask on which level: sound (b or p), word (which one, how likely), sentence (who does what). And with a patient: understand, speak, repeat?
+>>>
+F: -\log_2p :: surprise of a word in bits
+F: p(\text{B}\mid\text{A})=\frac{\#(AB)}{\#A} :: how a baby finds the borders of words
+F: \text{N400}\propto-\log_2p :: about 400 ms after the word that does not fit
+W: "There are pauses between the words." Look at the sound curve: there are not.
+W: "Broca's area makes sounds." It is needed for signing too.
+W: "Children learn by being corrected." They are hardly ever corrected in grammar.
+N: [2] $p=0.25$. Surprisal in bits? = 2 ~ 0.008
+N: [2] $p=0.01$? Give your answer to 3 significant figures. = 6.64386 ~ 0.006
+N: [2] "New" 2000 times, "New York" 500 times. $p(\text{York}\mid\text{New})$? = 0.25 ~ 0.001
+N: [2] At 4 ms a bit: how many ms longer does one read a word with $p=\frac1{1024}$ than one with $\frac12$? = 36 ~ 0.14
+N: [2] 3 words a second. How many in a lecture of 45 minutes? = 8100 ~ 32.0
+N: [2] Four made-up words in random order without repeats: chance of a given word following? Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] 60 000 words known at 20, learned from the age of 1: how many a day? Give your answer to 3 significant figures. = 8.65177 ~ 0.006
+N: [2] Speech on the right in 15% of left-handers (10% of people), in 4% of the others. In what share of all people? = 0.051 ~ 0.0002
+N: [2] A sentence with 5 words of 2, 3, 1, 4 and 2 bits. Its probability is 1 in …? Give your answer to 3 significant figures. = 4096.0 ~ 6.0
+C: [1] Between b and p in hearing there is | a gradual change | *a sharp border | no difference | a pause | Categorical.
+C: [2] Babies of one month can tell apart | nothing | only their own sounds | *the sounds of all languages | only vowels | Later they lose some.
+C: [2] Babies find the borders of words by | pauses | *how surely one syllable follows another | the dictionary | loudness only | They count.
+C: [2] The N400 is large at words that are | loud | *unexpected | long | written | Socks on bread.
+C: [2] One who understands and speaks but cannot repeat has damage in | the ear | *the link between the two areas | Broca's area | the tongue | Foretold by Wernicke.
+C: [2] Deaf signers with a stroke at the left front | can sign as ever | *can no longer sign well | hear better | lose their sight | Language, not sound.
+C: [2] The Nicaraguan sign language was made above all by | teachers | *small children | the ministry | parents | More regular in each class.
+X: [2] Share of people with speech on the right: $l$ left-handers with $a$, the others with $b$? (in a,b,l) = l*a+(1-l)*b
+X: [2] Probability of a word with $s$ bits? (in s) = 2^(-s)
+Q: [4] What speaks for it that language is laid down in the human brain, and what for it that it is learned?
++ laid down: same areas, also in signing; all children same steps; Nicaragua :: same|area|all children|Nicaragua|invent
++ learned: which language depends on surroundings; statistics :: which language|surroundings|statistic|hear
++ early time matters :: early|critical|age
++ both: prepared to learn :: both|prepared|ready
+A: For "laid down" speaks that in almost all people it is the same areas on the left, whether they speak or sign, that all children go through the same steps without lessons, and that deaf children in Nicaragua made a grammar by themselves. For "learned" speaks that each child gets exactly the language around it, counting which syllables go together, and that without any language in early years it never comes fully. So both: the brain is prepared to learn a language, and needs one in time.
+Q: [3] Why do small children often write letters the wrong way round, and why is this no cause for worry?
++ recognising things regardless of side :: mirror|both sides|left or right|same thing
++ region recycled for reading, must unlearn :: recycle|unlearn|region|learn
++ normal until about 8 :: normal|goes|7|8|time
+A: For millions of years it was useful that a thing seen from the left and from the right is taken for the same. The place in the brain that learns to read had just this habit. With letters it has to unlearn it, as b and d differ only in that. This takes time, and until about the age of seven or eight mirror writing is quite normal. It has nothing to do with being clever.

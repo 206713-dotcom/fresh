@@ -1,0 +1,49 @@
+{
+ "course": "oi",
+ "part": "oi-b",
+ "files": [
+  "src/oi2.txt"
+ ],
+ "topics": [
+  {
+   "n": "4",
+   "title": "Shapes, words and square roots",
+   "lectures": [
+    {
+     "id": "oi-4-1",
+     "code": "4.1",
+     "title": "Points without decimals",
+     "blurb": "Cross products, hulls and sweep lines",
+     "mins": 55
+    },
+    {
+     "id": "oi-4-2",
+     "code": "4.2",
+     "title": "Every piece of a word",
+     "blurb": "Tries, suffix arrays, blocks and lines",
+     "mins": 55
+    }
+   ]
+  },
+  {
+   "n": "5",
+   "title": "Flows, and thinking under the clock",
+   "lectures": [
+    {
+     "id": "oi-5-1",
+     "code": "5.1",
+     "title": "Everything is a flow",
+     "blurb": "Matchings, cuts and costs",
+     "mins": 60
+    },
+    {
+     "id": "oi-5-2",
+     "code": "5.2",
+     "title": "An hour and three problems",
+     "blurb": "How to think in a contest",
+     "mins": 60
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+== de-5-1
+S: A circuit is switched on, and a question that needs calculus to ask takes three lines of school algebra to answer. That is the trade the Laplace transform makes: every derivative becomes a multiplication by $s$, every initial condition walks in by itself, and the differential equation turns into a fraction. You then have a new problem, which is to recognise the fraction. Engineers have been reading those fractions since Oliver Heaviside, a telegraph clerk with no degree, began treating $\frac{d}{dt}$ as an ordinary number in the 1880s and was told off by mathematicians for forty years. He was right, and the proof came afterwards.
+<<<
+## Turning calculus into algebra
+!def Laplace transform | For $f$ defined on $t\ge0$, $\mathcal L\{f\}(s)=F(s)=\int_0^\infty \mathrm e^{-st}f(t)\,\mathrm dt$, for every $s$ at which the integral converges.
+The factor $\mathrm e^{-st}$ is a weight that dies away. If $f$ itself grows no faster than some $\mathrm e^{ct}$, the integral converges for $s>c$ and $F$ is defined on a half line. Everything we do lives there.
+!key The transform turns a function of time into a function of $s$. Nothing is lost: two continuous functions with the same transform are the same function.
+### Worked example 1: three transforms from the definition
+Find the transforms of $1$, of $\mathrm e^{at}$ and of $t$.
+Step 1. $\int_0^\infty \mathrm e^{-st}\,\mathrm dt=\left[-\tfrac1s\mathrm e^{-st}\right]_0^\infty=\frac1s$, valid for $s>0$. At $s=0$ the integral is infinite, which is the transform telling you that a constant does not die away.
+Step 2. $\int_0^\infty \mathrm e^{-st}\mathrm e^{at}\,\mathrm dt=\int_0^\infty \mathrm e^{-(s-a)t}\,\mathrm dt=\frac1{s-a}$, valid for $s>a$. The pole sits exactly at the growth rate of the function.
+Step 3. For $t$, integrate by parts: $\int_0^\infty t\,\mathrm e^{-st}\mathrm dt=\frac1{s^2}$, and repeating gives $\mathcal L\{t^n\}=\frac{n!}{s^{n+1}}$. So $\mathcal L\{t^3\}$ at $s=2$ is $\frac6{16}=0.375$.
+!thm Derivative rule | If $f$ is continuous and $f'$ has a transform, $\mathcal L\{f'\}=sF(s)-f(0)$, and twice over, $\mathcal L\{f''\}=s^2F(s)-sf(0)-f'(0)$.
+### Proof
+Integrate by parts: $\int_0^\infty \mathrm e^{-st}f'(t)\,\mathrm dt=\left[\mathrm e^{-st}f(t)\right]_0^\infty+s\int_0^\infty \mathrm e^{-st}f(t)\,\mathrm dt$. For $s$ large enough the bracket at infinity is zero, and at zero it is $-f(0)$. So the whole is $sF(s)-f(0)$. Applying this to $f'$ in place of $f$ gives the second line. $\blacksquare$
+!key This is the whole trick. A derivative costs you a factor of $s$ and the value at the start. There is nowhere for an initial condition to hide, which is why the transform never needs the two-stage business of finding a general solution and then fitting constants.
+### Worked example 2: a tank that fills
+Solve $y'+3y=6$ with $y(0)=5$, and say what each piece means.
+Step 1. Transform: $sY-5+3Y=\frac6s$, so $Y=\frac{5s+6}{s(s+3)}$.
+Step 2. Split it: $\frac{5s+6}{s(s+3)}=\frac As+\frac B{s+3}$. Cover up $s$ and put $s=0$: $A=\frac63=2$. Cover up $s+3$ and put $s=-3$: $B=\frac{-15+6}{-3}=3$.
+Step 3. Read it back: $y=2+3\mathrm e^{-3t}$. The pole at $s=0$ is the steady state, the pole at $s=-3$ is the transient, and its position is the decay rate. At $t=0.5$, $y=2.67$.
+## Reading the fraction
+Every linear equation with constant coefficients gives a ratio of polynomials. The bottom one is the characteristic polynomial, and its roots, the **poles**, are what you really want: each pole $p$ contributes a term in $\mathrm e^{pt}$.
+!key Real pole: a decaying or growing exponential. A pair of complex poles $\alpha\pm \mathrm i\beta$: an oscillation at $\beta$ inside an envelope $\mathrm e^{\alpha t}$. A repeated pole: the same exponential multiplied by $t$.
+### Worked example 3: two real poles
+Solve $y''+5y'+6y=0$ with $y(0)=1$, $y'(0)=0$.
+Step 1. Transform: $s^2Y-s+5(sY-1)+6Y=0$, so $Y=\frac{s+5}{(s+2)(s+3)}$. The initial values have become the numerator.
+Step 2. Cover up: at $s=-2$, $\frac{-2+5}{-2+3}=3$; at $s=-3$, $\frac{-3+5}{-3+2}=-2$.
+Step 3. $y=3\mathrm e^{-2t}-2\mathrm e^{-3t}$. At $t=1$ that is $0.306$. Check the start: $3-2=1$, and the derivative at zero is $-6+6=0$, as asked.
+### Worked example 4: complex poles, and never factorise them
+Solve $y''+4y'+13y=0$ with $y(0)=1$, $y'(0)=0$.
+Step 1. $Y=\frac{s+4}{s^2+4s+13}$. Do not hunt for roots. Complete the square: $s^2+4s+13=(s+2)^2+9$.
+Step 2. Arrange the top to match the two standard shapes $\frac{s-\alpha}{(s-\alpha)^2+\beta^2}\to \mathrm e^{\alpha t}\cos\beta t$ and $\frac{\beta}{(s-\alpha)^2+\beta^2}\to \mathrm e^{\alpha t}\sin\beta t$: write $s+4=(s+2)+2$.
+Step 3. So $y=\mathrm e^{-2t}\left(\cos3t+\tfrac23\sin3t\right)$. The envelope has amplitude $\sqrt{1+\tfrac49}=1.20$, and at $t=1$, $y=-0.121$. Shifting $s$ by 2 is the same as multiplying by $\mathrm e^{-2t}$: that is the first shift rule, and it does all the work here.
+!fig {"t":"chart","x":[0,3],"y":[-0.35,1.15],"lx":"time","ly":"y","h":250,"xt":[[1,"1"],[2,"2"],[3,"3"]],"yt":[[0,"0"],[1,"1"]],"c":[{"f":"3*exp(-2*x)-2*exp(-3*x)","col":"blue","lab":"two real poles","at":1.4,"dx":30,"dy":-22},{"f":"exp(-2*x)*(cos(3*x)+0.6667*sin(3*x))","col":"red","lab":"a complex pair","at":0.75,"dx":34,"dy":26}]} | The same equation twice, with the poles moved. Real poles creep back; a complex pair overshoots and rings. The envelope in both cases is set by the real part.
+!warn A quadratic with complex roots should be completed into a square, not forced apart into complex factors. The answer is real, and the shortest route keeps it real all the way.
+### Worked example 5: a repeated pole
+Solve $y''+4y'+4y=0$ with $y(0)=0$, $y'(0)=1$, and find the largest value of $y$.
+Step 1. $Y=\frac1{s^2+4s+4}=\frac1{(s+2)^2}$. A double pole, so partial fractions in the usual sense give nothing.
+Step 2. The first shift rule again: $\frac1{s^2}\to t$, so $\frac1{(s+2)^2}\to t\,\mathrm e^{-2t}$.
+Step 3. $y=t\,\mathrm e^{-2t}$, largest where $y'=(1-2t)\mathrm e^{-2t}=0$, at $t=0.5$, value $0.184$. This is critical damping: the fastest return that does not overshoot, and what a door closer, a car damper and a meter needle are all set near.
+## Circuits, tanks and systems
+!thm Final value | If all poles of $sF(s)$ have negative real part, $\lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s)$. The behaviour after a long time is read off near $s=0$.
+### Worked example 6: switching on a circuit
+A resistor of 10 kilohms charges a capacitor of 47 microfarads from a 5 volt supply, switched on at $t=0$. Find the voltage after one second, and the time to reach 99 per cent.
+Step 1. $RC\,V'+V=5$, so $(RC\,s+1)V(s)=\frac5s$ and $V(s)=\frac5{s(RCs+1)}$. The time constant is $RC=0.47$ seconds.
+Step 2. Final value: $sV(s)\to5$ as $s\to0$, so the capacitor ends at the supply voltage, as it must. Inverting gives $V=5\left(1-\mathrm e^{-t/RC}\right)$, and at $t=1$ that is $4.40$ volts.
+Step 3. For 99 per cent, $\mathrm e^{-t/RC}=0.01$, so $t=RC\ln100=2.16$ seconds. The useful rule is that any first-order system is done after about five time constants.
+### Worked example 7: two tanks, one algebra
+Brine runs between two tanks: $x'=-2x+y$, $y'=x-2y$, with $x(0)=1$ and $y(0)=0$. Find $x(t)$.
+Step 1. Transform both at once: $(s+2)X-Y=1$ and $-X+(s+2)Y=0$. This is a pair of linear equations in $X$ and $Y$, with no calculus left in it.
+Step 2. Solve: $X=\frac{s+2}{(s+2)^2-1}=\frac{s+2}{(s+1)(s+3)}$. Cover up: $\frac12$ at $s=-1$ and $\frac12$ at $s=-3$.
+Step 3. $x=\tfrac12\mathrm e^{-t}+\tfrac12\mathrm e^{-3t}$, and at $t=1$, $x=0.209$. The slow pole is the total amount of salt running away, the fast pole is the difference between the tanks evening out. The transform found the two normal modes without anybody mentioning eigenvalues.
+!exam Set out the four steps every time and name them: transform, solve for $Y$, split into standard shapes, read back. Marks are usually lost between the second and the third, by failing to complete a square or by dropping an initial value.
+!note Here is what we do not know how to do. There is an exact formula for going back, a contour integral down a line to the right of every pole, and it almost never helps by hand. In practice we recognise shapes from a short list. For transforms that match nothing on the list there may be no answer in elementary functions at all, and we invert them numerically, carefully, because the problem is badly conditioned.
+### Going deeper: the man who refused his dinner
+Oliver Heaviside (1850 to 1925) left school at sixteen, worked as a telegraph operator in Newcastle, and retired at twenty-four, deaf and more or less unemployable, to do physics in his brother's house. He rewrote Maxwell's twenty equations as the four vector equations everyone now learns, invented the words impedance, inductance and conductance, and showed that adding coils to a telegraph line would stop speech from smearing out, which is why long-distance telephony worked. For solving circuits he treated the operator $p=\frac{d}{dt}$ as an algebraic quantity, divided by it, expanded in series in it, and got right answers by methods nobody could justify. The mathematicians of the Royal Society objected to the lack of rigour. His published reply has been quoted ever since: "Shall I refuse my dinner because I do not fully understand the process of digestion?" He was made a Fellow in 1891 anyway. The justification came after him: Thomas Bromwich in 1916 showed the operational calculus was an inversion integral in the complex plane, and in the 1920s and 1930s the whole subject was rebuilt on Laplace's integral of 1785, which is why the transform carries the name of a French astronomer rather than the name of the man who made it useful. Heaviside died poor in Torquay, having refused most honours and all visitors.
+>>>
+F: \mathcal L\{f'\}=sF(s)-f(0) :: a derivative costs a factor of s and the start value
+F: \mathcal L\{\mathrm e^{at}f(t)\}=F(s-a) :: shifting s is multiplying by an exponential
+F: \mathcal L\{t^n\}=\frac{n!}{s^{n+1}} :: powers of t
+F: \lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s) :: the end of the story is read near the origin
+W: Forgetting $f(0)$ when transforming a derivative. The initial condition enters there and nowhere else.
+W: Factorising a quadratic with complex roots instead of completing the square.
+W: Using the final value rule on something that does not settle, such as $\frac1{s^2+1}$. Check the poles first.
+N: [2] Value of $\mathcal L\{\mathrm e^{3t}\}$ at $s=5$? = 0.5 ~ 0.002
+N: [2] Value of $\mathcal L\{t^3\}$ at $s=2$? = 0.375 ~ 0.0015
+N: [2] $y'+3y=6$, $y(0)=5$. Find $y(0.5)$. Give your answer to 3 significant figures. = 2.66939 ~ 0.006
+N: [2] $y''+5y'+6y=0$, $y(0)=1$, $y'(0)=0$. Find $y(1)$. Give your answer to 3 significant figures. = 0.306432 ~ 0.0006
+N: [2] $y''+4y'+13y=0$, $y(0)=1$, $y'(0)=0$. Amplitude of the envelope? Give your answer to 3 significant figures. = 1.20185 ~ 0.006
+N: [2] $R=10$ kilohms, $C=47$ microfarads, 5 volt step. Volts after 1 second? Give your answer to 3 significant figures. = 4.40442 ~ 0.006
+N: [2] Inverse of $\frac1{(s+1)(s+4)}$, evaluated at $t=0.5$? Give your answer to 3 significant figures. = 0.157065 ~ 0.0006
+N: [2] $x'=-2x+y$, $y'=x-2y$, $x(0)=1$, $y(0)=0$. Find $x(1)$. Give your answer to 3 significant figures. = 0.208833 ~ 0.0006
+N: [2] Final value of the function whose transform is $\frac{10}{s(s+4)}$? = 2.5 ~ 0.01
+C: [1] Transforming $y'$ gives | $sY$ | *$sY-y(0)$ | $Y/s$ | $sY+y(0)$ exactly | Integration by parts leaves the start value behind.
+C: [2] A pole at $s=-3$ means a term in | $\mathrm e^{3t}$, growing | *$\mathrm e^{-3t}$ | $\sin3t$ | $t^3$ | The pole is the rate.
+C: [2] A pair of poles at $-2\pm3\mathrm i$ gives an oscillation at 3 inside an envelope | that grows without limit for ever | *$\mathrm e^{-2t}$ | $\mathrm e^{-3t}$ | that is flat | The real part sets the envelope.
+C: [2] A double pole at $s=-2$ gives | $\mathrm e^{-4t}$ | *$t\,\mathrm e^{-2t}$ | two separate exponentials added | nothing at all | Shift the rule for $1/s^2$.
+C: [2] The initial conditions enter the working | at the very end | *as part of the numerator | not at all | as a separate solution added at the end | They come in with the derivative rule.
+C: [2] The final value rule may be used when every pole of $sF(s)$ | is real | *lies to the left of the axis | is simple | is at the origin and nowhere else | Otherwise nothing settles.
+C: [2] Critical damping is the case of | two real poles far apart | *a repeated pole | a complex pair | no poles | The fastest return without overshoot.
+X: [2] Transform of $t\,\mathrm e^{at}$, as a function of $s$? (in a,s) = 1/(s-a)^2
+X: [2] Steady value of $y$ for $y'+ay=bu$ with a constant input $u$? (in a,b,u) = b*u/a
+Q: [4] Explain why the Laplace transform turns a linear differential equation with constant coefficients into algebra, and what the poles of the answer tell you.
++ the derivative rule replaces d/dt by multiplication by s :: derivative rule|times s|multipl
++ initial conditions appear automatically in the numerator :: initial|y(0)|numerator|start value
++ the equation becomes a ratio of polynomials, solved by ordinary algebra :: polynomial|fraction|ratio|algebra
++ each pole gives a term: real part the growth or decay, imaginary part the oscillation :: pole|real part|decay|oscillat
+A: Transforming a derivative multiplies by $s$ and subtracts the value at the start, so every derivative in the equation becomes a power of $s$ and every initial condition appears as part of the numerator. What is left is a linear equation for $Y(s)$ whose solution is a ratio of two polynomials, found by ordinary algebra. The roots of the bottom polynomial are the poles, and each one contributes a term to the answer: a real pole gives an exponential whose rate is the pole, and a complex pair gives an oscillation at the imaginary part inside an envelope set by the real part. So the position of the poles, and nothing else, decides whether the solution decays, rings or runs away.
+Q: [3] A student solving $y''+4y'+13y=0$ factorises $s^2+4s+13$ into complex factors and gets lost. Give a better route and say why it works.
++ complete the square to get (s+2)^2 + 9 :: complete the square|(s+2)^2
++ split the numerator to match cos and sin shapes :: split|match|standard form|cos and sin
++ the shift in s is multiplication by e^{-2t}, so the answer stays real :: shift|e^{-2t}|real|envelope
+A: Complete the square instead: $s^2+4s+13=(s+2)^2+9$. Then write the numerator $s+4$ as $(s+2)+2$, so the fraction splits into $\frac{s+2}{(s+2)^2+9}$ and $\frac23\cdot\frac3{(s+2)^2+9}$. These are the standard transforms of a cosine and a sine with $s$ shifted by 2, and a shift in $s$ is the same as multiplying by $\mathrm e^{-2t}$. The answer is therefore $\mathrm e^{-2t}(\cos3t+\frac23\sin3t)$, which is real throughout, and no complex arithmetic was ever needed.
+
+
+== de-5-2
+S: Hit a tuning fork once and it rings for a long time on the strength of a blow that lasted a thousandth of a second. In the transform that blow is the simplest object there is: its transform is 1. Divide by the fork and you have its whole character in a single fraction, which tells you what it does to a kick, to a switch, to a steady push at any frequency, and whether a loop built round it will hold steady or shake itself apart. The last question killed people before anybody could answer it, in aircraft, in steering gear and in the first long telephone amplifiers.
+<<<
+## Switching on part way through
+!def Step function | $u(t)=0$ for $t<0$ and $1$ for $t\ge0$. A signal switched on at time $a$ is $u(t-a)$ times whatever it is.
+!thm Second shift | $\mathcal L\{u(t-a)f(t-a)\}=\mathrm e^{-as}F(s)$ for $a\ge0$. A delay in time is an exponential factor in $s$.
+!key Watch the argument. The rule needs $f(t-a)$, the whole signal slid along, not $f(t)$ switched on late. If you have the second, rewrite it first.
+### Worked example 1: a late switch
+A tank obeys $V'+V=5u(t-2)$ with $V(0)=0$. Find $V(3)$.
+Step 1. Transform: $(s+1)V(s)=\frac{5\mathrm e^{-2s}}s$, so $V(s)=\mathrm e^{-2s}\cdot\frac5{s(s+1)}$.
+Step 2. Invert the fraction alone: $\frac5{s(s+1)}\to5(1-\mathrm e^{-t})$. The exponential factor then slides it: $V(t)=u(t-2)\cdot5\left(1-\mathrm e^{-(t-2)}\right)$.
+Step 3. At $t=3$ only one time constant has passed since the switch, so $V=5(1-\mathrm e^{-1})=3.16$ volts. Nothing at all happened before $t=2$, and the transform knew it without being told.
+### Worked example 2: a pulse
+The same tank, driven by 5 for $0<t<2$ and nothing after. Find $V(5)$.
+Step 1. Write the drive as $5u(t)-5u(t-2)$, a step on and a step off. Transforms add, so $V(s)=\frac5{s(s+1)}\left(1-\mathrm e^{-2s}\right)$.
+Step 2. Up to $t=2$ it charges: $V(2)=5(1-\mathrm e^{-2})=4.32$. After that the drive is gone and it decays freely.
+Step 3. Three more time constants: $V(5)=0.215$ volts. The transform handles the join automatically, which matters when a drive is switched twenty times and not twice.
+## A kick
+!def Impulse | $\delta(t)$ is not a function but a limit of tall thin pulses of area 1. It is defined by what it does inside an integral: $\int_0^\infty\delta(t-a)f(t)\,\mathrm dt=f(a)$, so $\mathcal L\{\delta\}=1$.
+!def Impulse response | $h(t)$, the output when the input is $\delta$. Its transform is the transfer function $G(s)$ itself, since $H(s)=G(s)\cdot1$.
+### Worked example 3: a hammer blow
+A mass of 2 kilograms on a spring of stiffness 50 newtons per metre is struck by a hammer delivering an impulse of 3 newton seconds. Find the amplitude of the ringing.
+Step 1. $2x''+50x=3\delta(t)$ with $x(0)=x'(0)=0$. Transform: $(2s^2+50)X=3$, so $X=\frac3{2(s^2+25)}=\frac3{10}\cdot\frac5{s^2+25}$.
+Step 2. Read back: $x=\frac3{10}\sin5t$, amplitude $0.3$ metres at $\omega=\sqrt{50/2}=5$ radians per second.
+Step 3. Check it by mechanics: the impulse gives momentum 3, so speed $\frac32=1.5$ metres per second, and a free oscillation of that speed has amplitude $\frac{1.5}5=0.3$. An impulse is exactly a jump in velocity, and the transform says so by putting $\frac{J}{m}$ where $x'(0)$ would have been.
+!key A kick at the start and an initial velocity are the same thing to the equation. That is why you may model a struck string either way.
+## Everything from one response
+!thm Convolution | If $y$ solves the system with input $f$ and zero initial state, then $Y=G(s)F(s)$, and in time $y(t)=\int_0^t h(t-\tau)f(\tau)\,\mathrm d\tau$. Multiplication in $s$ is convolution in $t$.
+### Why it is true: cut the input into kicks
+Chop $f$ into slices of width $\mathrm d\tau$. The slice at $\tau$ is a kick of size $f(\tau)\,\mathrm d\tau$, so it adds $h(t-\tau)f(\tau)\,\mathrm d\tau$ to the output at time $t$. Add the slices up. Linearity does the rest, and the transform of that integral is the product of the transforms.
+### Worked example 4: a steadily rising input
+The tank $y'+y=f$ with $y(0)=0$ and $f(t)=t$. Use convolution.
+Step 1. $h(t)=\mathrm e^{-t}$, since $G(s)=\frac1{s+1}$.
+Step 2. $y(t)=\int_0^t\mathrm e^{-(t-\tau)}\tau\,\mathrm d\tau=t-1+\mathrm e^{-t}$ after one integration by parts.
+Step 3. At $t=3$, $y=2.05$. Note the shape: the output follows the ramp but one time constant behind it for ever. A first-order system can keep up with a ramp, but never catches it.
+## The transfer function
+!def Transfer function | For $my''+cy'+ky=f$, $G(s)=\frac1{ms^2+cs+k}$. Put $s=\mathrm i\omega$ and $|G(\mathrm i\omega)|$ is the gain at that frequency, $\arg G$ the lag.
+### Worked example 5: how sharp is a resonance?
+Take $m=1$, $c=0.2$, $k=100$. Find the natural frequency, the gain at zero, the gain at resonance, and the width of the peak.
+Step 1. $\omega_0=\sqrt{k/m}=10$ radians per second. At $\omega=0$ the gain is $\frac1k=0.01$: push steadily and you get a steady small deflection.
+Step 2. At $\omega=\omega_0$ the $ms^2$ and $k$ terms cancel, leaving $|G|=\frac1{c\omega_0}=0.5$. That is $50$ times the steady answer, from a force of the same size.
+Step 3. The sharpness is $Q=\frac{m\omega_0}c=50$, and the peak is about $\frac cm=0.2$ radians per second wide. A wine glass has $Q$ near a thousand, which is why it must be sung to almost exactly in tune before it breaks.
+!fig {"t":"chart","x":[0,20],"y":[0,0.56],"lx":"driving frequency","ly":"gain","h":245,"xt":[[5,"5"],[10,"10"],[15,"15"],[20,"20"]],"yt":[[0.25,"0.25"],[0.5,"0.5"]],"c":[{"f":"1/sqrt((100-x^2)^2+0.04*x^2)","col":"red","lab":"gain","at":13.5,"dx":26,"dy":-18}]} | Light damping, seen from the frequency side. Away from ten the answer is tiny; at ten it is fifty times larger. The whole peak is only a fifth of a unit wide.
+## Loops that hold, and loops that shake
+!key A system is stable exactly when every pole lies strictly to the left of the imaginary axis. A pole on the axis rings for ever, a pole to the right runs away.
+### Worked example 6: how much gain is too much?
+A plant $\frac1{s(s+1)(s+2)}$ is put in a feedback loop with gain $K$. For which $K$ is the loop stable?
+Step 1. The closed loop poles satisfy $s(s+1)(s+2)+K=0$, that is $s^3+3s^2+2s+K=0$.
+Step 2. Look for the moment a pair of poles crosses the axis. Put $s=\mathrm i\omega$: the real part gives $-3\omega^2+K=0$ and the imaginary part $-\omega^3+2\omega=0$, so $\omega=\sqrt2=1.41$ and $K=3\omega^2=6$.
+Step 3. So the loop is stable for $0<K<6$ and shakes at $K=6$ with period $\frac{2\pi}{\sqrt2}=4.44$ seconds. More gain means faster correction and less margin, and that trade is the whole of control engineering.
+!fig {"t":"draw","h":235,"e":["line 60 120 440 120 dim","line 240 25 240 215 dim","line 182 37 198 53 red","line 198 37 182 53 red","line 182 187 198 203 red","line 198 187 182 203 red","text 190 28 red |a pair of poles","text 150 214 dim |stable half","text 345 214 dim |unstable half","text 424 112 dim |real","text 282 34 dim |imaginary","text 240 136 dim |0"]} | Where the poles sit is the whole answer. Move them right by raising the gain and the crosses cross the line, and the machine begins to shake.
+### Worked example 7: dead time
+A heater controls a room whose sensor reads the temperature 10 minutes late, and the room behaves as an integrator. At what gain does the thermostat begin to hunt, and with what period?
+Step 1. Open loop $\frac{K\mathrm e^{-10s}}s$. The integrator alone lags by a quarter of a cycle; the delay adds a lag of $\omega T$ radians.
+Step 2. Hunting begins when the total lag is half a cycle: $\frac\pi2+10\omega=\pi$, so $\omega=\frac\pi{20}=0.157$ radians per minute, and the period is $\frac{2\pi}\omega=40$ minutes, which is four times the dead time.
+Step 3. The gain at which it starts is the one that makes the loop gain 1 there, $K=\omega=0.157$ per minute. Dead time cannot be corrected away by any amount of cleverness in the controller: all it does is add lag, and lag is what costs you the loop.
+!warn A delay is $\mathrm e^{-sT}$, which is not a ratio of polynomials. It has no poles and infinitely many solutions of the closed loop equation, so pole counting on a polynomial will not find the trouble. Use the frequency response.
+!exam Say which test you are using and check its conditions. For a polynomial, substituting $s=\mathrm i\omega$ and separating real and imaginary parts finds the crossing exactly. Quote both the gain and the frequency.
+### Going deeper: a sketch on a ferry
+Telephone calls across America needed repeaters, and every repeater added distortion, so that after a few hundred the speech was mud. Harold Black, a young engineer at Western Electric, spent six years on the problem. On the morning of 6 August 1927, crossing the Hudson on the Lackawanna ferry, he wrote his answer on a spare page of his New York Times: throw most of the amplifier's gain away by feeding the output back to the input out of phase. The distortion is divided by the same large factor as the gain, and what is left is set by the feedback network, which can be made of components that do not drift. The patent office did not believe it, and the British Post Office reportedly thought it would not work; amplifiers of this kind often howled. Why some did and some did not was answered by Harry Nyquist in 1932, in a paper that drew the loop gain as a curve in the complex plane and counted how many times it encircled a single point. Hendrik Bode followed with the plots of gain and phase that engineers still draw by hand today. Three people, one company, and the reason your phone call does not sound like a swarm of bees.
+!note Here is what we do not know. For a loop whose gain is not constant but stays inside a range that would be stable for every fixed value, it was long guessed that the loop must be stable. Aizerman asked it in 1949; Pliss found a counterexample in 1958. Sharper conditions exist, the circle and Popov criteria among them, but there is still no complete test for a general nonlinear feedback loop.
+>>>
+F: \mathcal L\{u(t-a)f(t-a)\}=\mathrm e^{-as}F(s) :: a delay in time, an exponential in s
+F: \mathcal L\{\delta(t-a)\}=\mathrm e^{-as} :: a kick transforms to an exponential, and at a=0 to 1
+F: Y(s)=G(s)F(s) :: the whole machine in one fraction
+F: |G(\mathrm i\omega_0)|=\frac1{c\omega_0} :: the height of a lightly damped resonance
+W: Writing $\mathcal L\{u(t-a)f(t)\}=\mathrm e^{-as}F(s)$. The function must be slid along as well.
+W: Treating $\delta$ as a function with a value at zero. It is defined only inside an integral.
+W: Counting poles of a loop that contains a delay. There is no polynomial to count.
+N: [2] $V'+V=5u(t-2)$, $V(0)=0$. Find $V(3)$. Give your answer to 3 significant figures. = 3.1606 ~ 0.006
+N: [2] The same tank driven by 5 only for $0<t<2$. Find $V(5)$. Give your answer to 3 significant figures. = 0.215246 ~ 0.0006
+N: [2] Mass 2 kg on a spring of 50 N per m, impulse 3 N s. Amplitude in metres? = 0.3 ~ 0.0012
+N: [2] The same system: angular frequency in radians per second? = 5 ~ 0.02
+N: [2] $m=1$, $c=0.2$, $k=100$. Gain at resonance? = 0.5 ~ 0.002
+N: [2] The same system: sharpness $Q$? = 50 ~ 0.2
+N: [2] $y'+y=t$, $y(0)=0$. Find $y(3)$. Give your answer to 3 significant figures. = 2.04979 ~ 0.006
+N: [2] $s^3+3s^2+2s+K=0$. Gain $K$ at which a pair of poles reaches the axis? = 6 ~ 0.024
+N: [2] A loop with an integrator and 10 minutes of dead time. Period of the hunting, in minutes? = 40 ~ 0.16
+C: [1] The transform of an impulse at $t=0$ is | 0 | *1 | $1/s$ | infinite | It is the simplest input there is.
+C: [2] A delay of $a$ in time appears in the transform as | $F(s-a)$, a shift in $s$ | *$\mathrm e^{-as}F(s)$ | $F(s)/a$ | $aF(as)$ | Second shift.
+C: [2] Multiplying two transforms corresponds in time to | multiplying them as well | *convolution | adding them | differentiating | Cut the input into kicks.
+C: [2] A hammer blow on a mass at rest is equivalent to giving it | a displacement | *a velocity | an acceleration for ever | nothing | Impulse equals change of momentum.
+C: [2] The gain of $\frac1{ms^2+cs+k}$ at zero frequency is | $1/m$ | *$1/k$ | $1/c$ | zero exactly | Push slowly and only the spring answers.
+C: [2] A system is stable exactly when every pole has | a negative imaginary part | *a negative real part | modulus below 1 | an even order | The real part is the growth rate.
+C: [2] Dead time in a loop can be cured by | raising the gain a good deal more | *no controller at all | a smaller sensor | more feedback | It only adds lag.
+X: [2] Amplitude of the ringing when a mass $m$ on a spring of natural frequency $w$ is given an impulse $j$? (in j,m,w) = j/(m*w)
+X: [2] Gain at resonance of a lightly damped system with damping $c$ and natural frequency $w$? (in c,w) = 1/(c*w)
+Q: [4] A machine is described by its transfer function $G(s)$. Explain what $G$ tells you about a kick, about a steady sinusoid, and about stability, and why one fraction can carry all three.
++ the impulse response is the inverse transform of G itself :: impulse|h(t)|inverse of G
++ at frequency w the gain is |G(iw)| and the lag is its argument :: G(iw)|gain|phase|lag
++ stability is decided by the poles lying to the left of the axis :: pole|left|negative real part|stable
++ any input is a sum of kicks, so convolution with h gives every answer :: convolution|sum of kicks|linear|superpos
+A: The impulse has transform 1, so the response to a kick is the inverse transform of $G$ itself, written $h(t)$. Putting $s=\mathrm i\omega$ gives the response to a steady sinusoid: the size of $G(\mathrm i\omega)$ is the gain at that frequency and its argument is the lag. The poles of $G$ decide stability, since each pole contributes a term whose growth rate is its real part, so every pole must lie strictly to the left of the imaginary axis. One fraction carries all three because the system is linear: any input can be cut into kicks, and the output is the convolution of the input with $h$, which in the transform is simply multiplication by $G$.
+Q: [3] Why does dead time in a control loop make it hunt, and why does lowering the gain help when better control does not?
++ a delay adds a lag that grows with frequency, without reducing the gain :: lag|phase|delay|grows with frequency
++ when the total lag reaches half a cycle, feedback becomes positive :: half a cycle|180|positive feedback|in phase
++ lowering the gain keeps the loop gain below 1 at that frequency :: lower the gain|below one|gain margin
+A: A delay multiplies the loop by $\mathrm e^{-\mathrm i\omega T}$, which leaves the size of the gain untouched but subtracts a lag that grows in proportion to the frequency. At the frequency where the total lag reaches half a cycle, the correction arrives exactly when it does the most harm, so the negative feedback has become positive. If the loop gain is still above one there, the oscillation grows and the loop hunts. Lowering the gain does not remove the lag, but it brings the loop gain below one at that frequency, so the oscillation dies instead of growing. No controller can undo a delay, because the information simply is not there yet.

@@ -1,159 +1,866 @@
 {
-  "tracks": [
-    {
-      "id": "university",
-      "title": "University",
-      "kicker": "First-year university mathematics and physics",
-      "sub": "The calculus, linear algebra, probability and differential equations every science and engineering degree begins with, and the physics of the twentieth century, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
-    },
-    {
-      "id": "olympiad",
-      "title": "Olympiad",
-      "kicker": "Competition mathematics and physics",
-      "sub": "Problem solving for the olympiads: how to write a proof, the ideas behind olympiad mathematics, and the Malaysian Physics Olympiad (OFM) on the road to IPhO. Careful arguments, elegant ideas and hard problems that reward patience."
-    }
-  ],
-  "courses": [
-    {
-      "id": "calc1",
-      "track": "university",
-      "title": "Calculus 1",
-      "short": "Calc 1",
-      "parts": [
-        "calc1-a",
-        "calc1-b"
-      ],
-      "sub": "Limits, continuity, derivatives and their applications, and the definite integral.",
-      "level": "Year 1 · single-variable calculus"
-    },
-    {
-      "id": "calc2",
-      "track": "university",
-      "title": "Calculus 2",
-      "short": "Calc 2",
-      "parts": [
-        "calc2-a",
-        "calc2-b"
-      ],
-      "sub": "Techniques of integration, applications, differential equations, sequences, series and power series.",
-      "level": "Year 1 · single-variable calculus"
-    },
-    {
-      "id": "calc3",
-      "track": "university",
-      "title": "Calculus 3",
-      "short": "Calc 3",
-      "parts": [
-        "calc3-a",
-        "calc3-b"
-      ],
-      "sub": "Vectors, curves in space, partial derivatives, multiple integrals and the theorems of Green, Stokes and Gauss.",
-      "level": "Year 1–2 · multivariable calculus"
-    },
-    {
-      "id": "linalg",
-      "track": "university",
-      "title": "Linear Algebra",
-      "short": "Lin Alg",
-      "parts": [
-        "linalg-a",
-        "linalg-b"
-      ],
-      "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
-      "level": "Year 1"
-    },
-    {
-      "id": "prob",
-      "track": "university",
-      "title": "Probability",
-      "short": "Prob",
-      "parts": [
-        "prob-a",
-        "prob-b"
-      ],
-      "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
-      "level": "Year 1"
-    },
-    {
-      "id": "de",
-      "track": "university",
-      "title": "Differential Equations and Chaos",
-      "short": "Chaos",
-      "parts": [
-        "de-a",
-        "de-b"
-      ],
-      "sub": "Everything that moves and changes: tipping points, pendulums, epidemics, the Lorenz butterfly, the Mandelbrot set, heat and the sound of a string.",
-      "level": "Year 1–2"
-    },
-    {
-      "id": "rq",
-      "track": "university",
-      "title": "Relativity and Quantum Physics",
-      "short": "Quantum",
-      "parts": [
-        "rq-a",
-        "rq-b"
-      ],
-      "sub": "Spacetime, black holes, two slits, the hydrogen atom, qubits and Bell’s test: the two ideas that changed physics, with everything you need to work them out yourself.",
-      "level": "Year 1–2 · physics"
-    },
-    {
-      "id": "cx",
-      "track": "university",
-      "title": "Complex Numbers and Symmetry",
-      "short": "Complex",
-      "parts": [
-        "cx-a",
-        "cx-b"
-      ],
-      "sub": "Functions you can see in colour, integrals round a loop, groups, the seventeen wallpaper patterns, and why there is no formula for equations of degree five.",
-      "level": "Year 1–2 · pure maths"
-    },
-    {
-      "id": "ofm",
-      "track": "olympiad",
-      "title": "Physics Olympiad: OFM",
-      "short": "OFM Physics",
-      "parts": [
-        "ofm-1",
-        "ofm-2",
-        "ofm-3",
-        "ofm-4"
-      ],
-      "sub": "The Malaysian Physics Olympiad, the selection for IPhO: every STPM Physics topic from Semester 1 to 3, taught for OFM, then beyond STPM towards the International Physics Olympiad.",
-      "level": "STPM Semester 1–3 → IPhO",
-      "partTitles": {
-        "ofm-1": "STPM Semester 1: Mechanics and thermodynamics",
-        "ofm-2": "STPM Semester 2: Electricity and magnetism",
-        "ofm-3": "STPM Semester 3: Waves, optics and modern physics",
-        "ofm-4": "Beyond STPM: towards IPhO"
-      },
-      "mock": true
-    },
-    {
-      "id": "oly-ps",
-      "track": "olympiad",
-      "title": "Olympiad Problem Solving",
-      "sub": "Algebra, number theory, counting and geometry for UKMT and BMO style problems, with full solutions, games and figures you can drag.",
-      "level": "UKMT · BMO",
-      "short": "Olympiad",
-      "parts": [
-        "ps-a",
-        "ps-b"
-      ]
-    },
-    {
-      "id": "oly-proof",
-      "track": "olympiad",
-      "title": "The Proof Toolkit",
-      "sub": "What a proof is and how to find one: contradiction, induction, the pigeonhole principle, counting twice, invariants, colourings and extremal arguments, on competition problems.",
-      "level": "Foundations → UKMT · BMO",
-      "short": "Proof",
-      "parts": [
-        "proof-a",
-        "proof-b"
-      ]
-    }
-  ]
+ "tracks": [
+  {
+   "id": "discover",
+   "title": "Discover",
+   "kicker": "No maths needed to begin",
+   "sub": "Big ideas from computers, space, the Earth, money, life and the mind. Short lessons, no maths needed to begin."
+  },
+  {
+   "id": "university",
+   "title": "University",
+   "kicker": "First-year university courses",
+   "sub": "The calculus, linear algebra, probability and differential equations every science and engineering degree begins with, and the physics of the twentieth century, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
+  },
+  {
+   "id": "olympiad",
+   "title": "Olympiad",
+   "kicker": "Competition mathematics and physics",
+   "sub": "Problem solving for the olympiads: how to write a proof, the ideas behind olympiad mathematics, and the Malaysian Physics Olympiad (OFM) on the road to IPhO. Careful arguments, elegant ideas and hard problems that reward patience."
+  }
+ ],
+ "sections": [
+  {
+   "id": "maths",
+   "title": "Mathematics",
+   "sub": "Calculus, algebra, chance and proof: the language the rest is written in."
+  },
+  {
+   "id": "physics",
+   "title": "Physics and Engineering",
+   "sub": "Why things move, burn, shine and stay up, from bridges to black holes."
+  },
+  {
+   "id": "science",
+   "title": "Chemistry, Life and Earth",
+   "sub": "Molecules, cells, brains, planets and the ground you stand on."
+  },
+  {
+   "id": "computing",
+   "title": "Computing and AI",
+   "sub": "How machines sort, hide, learn and decide."
+  },
+  {
+   "id": "society",
+   "title": "Mind, Money and Society",
+   "sub": "How people choose, trade, argue and know anything at all."
+  },
+  {
+   "id": "olympiad",
+   "title": "Olympiad",
+   "sub": "Competition problems in maths and physics, and how to think your way in."
+  }
+ ],
+ "courses": [
+  {
+   "id": "ai",
+   "track": "discover",
+   "title": "How AI Works",
+   "short": "AI",
+   "parts": [
+    "ai-a"
+   ],
+   "sub": "From one tiny neuron to a program that writes. Train everything yourself.",
+   "level": "Computers · 11 short lessons",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "al",
+   "track": "discover",
+   "title": "Algorithms and Secret Codes",
+   "short": "Codes",
+   "parts": [
+    "al-a"
+   ],
+   "sub": "Find, sort, pack, squash and hide things. How computers do it, and how to break it.",
+   "level": "Computers · 12 short lessons",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "st",
+   "track": "discover",
+   "title": "Stars and the Universe",
+   "short": "Universe",
+   "parts": [
+    "st-a"
+   ],
+   "sub": "Shrink the Sun, build a planet, make a black hole, and run the universe backwards.",
+   "level": "Space · 12 short lessons",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "gm",
+   "track": "discover",
+   "title": "Games, Money and Choices",
+   "short": "Games",
+   "parts": [
+    "gm-a"
+   ],
+   "sub": "Beat a machine, fix a price, share a cake, and see why a new road can make traffic worse.",
+   "level": "People · 12 short lessons",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "br",
+   "track": "discover",
+   "title": "Life and the Brain",
+   "short": "Life",
+   "parts": [
+    "br-a"
+   ],
+   "sub": "Evolution, epidemics, nerve cells and the tricks your own eyes play on you.",
+   "level": "Life · 12 short lessons",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "ea",
+   "track": "discover",
+   "title": "Restless Earth",
+   "short": "Earth",
+   "parts": [
+    "ea-a"
+   ],
+   "sub": "Earthquakes, storms, tides, climate, and how anyone can know what happened 4 billion years ago.",
+   "level": "Earth · 12 short lessons",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "ht",
+   "track": "discover",
+   "title": "How Things Work",
+   "short": "How it works",
+   "parts": [
+    "ht-a"
+   ],
+   "sub": "Planes, bridges, headphones, GPS, fridges, and the jam that nobody caused.",
+   "level": "Engineering · 12 short lessons",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "pa",
+   "track": "discover",
+   "title": "Paradoxes and Infinity",
+   "short": "Paradoxes",
+   "parts": [
+    "pa-a"
+   ],
+   "sub": "True things that sound impossible: full hotels with room, dice with no best one, sentences nobody can say.",
+   "level": "Puzzles · 12 short lessons",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "calc1",
+   "track": "university",
+   "title": "Calculus 1",
+   "short": "Calc 1",
+   "parts": [
+    "calc1-a",
+    "calc1-b",
+    "calc1-c"
+   ],
+   "sub": "Limits, continuity, derivatives and their applications, and the definite integral.",
+   "level": "Year 1 · single-variable calculus",
+   "section": "maths"
+  },
+  {
+   "id": "calc2",
+   "track": "university",
+   "title": "Calculus 2",
+   "short": "Calc 2",
+   "parts": [
+    "calc2-a",
+    "calc2-b",
+    "calc2-c"
+   ],
+   "sub": "Techniques of integration, applications, differential equations, sequences, series and power series.",
+   "level": "Year 1 · single-variable calculus",
+   "section": "maths"
+  },
+  {
+   "id": "calc3",
+   "track": "university",
+   "title": "Calculus 3",
+   "short": "Calc 3",
+   "parts": [
+    "calc3-a",
+    "calc3-b",
+    "calc3-c"
+   ],
+   "sub": "Vectors, curves in space, partial derivatives, multiple integrals and the theorems of Green, Stokes and Gauss.",
+   "level": "Year 1–2 · multivariable calculus",
+   "section": "maths"
+  },
+  {
+   "id": "linalg",
+   "track": "university",
+   "title": "Linear Algebra",
+   "short": "Lin Alg",
+   "parts": [
+    "linalg-a",
+    "linalg-b",
+    "linalg-c"
+   ],
+   "sub": "Vectors, matrices as movements of space, determinants, eigenvalues, least squares and the SVD, with grids and spaces you can drag.",
+   "level": "Year 1",
+   "section": "maths"
+  },
+  {
+   "id": "prob",
+   "track": "university",
+   "title": "Probability",
+   "short": "Prob",
+   "parts": [
+    "prob-a",
+    "prob-b",
+    "prob-c"
+   ],
+   "sub": "Chance, conditions, expectation, the famous distributions, the bell curve and random walks, with experiments you can run ten thousand times.",
+   "level": "Year 1",
+   "section": "maths"
+  },
+  {
+   "id": "de",
+   "track": "university",
+   "title": "Differential Equations and Chaos",
+   "short": "Chaos",
+   "parts": [
+    "de-a",
+    "de-b",
+    "de-c"
+   ],
+   "sub": "Everything that moves and changes: tipping points, pendulums, epidemics, the Lorenz butterfly, the Mandelbrot set, heat and the sound of a string.",
+   "level": "Year 1–2",
+   "section": "maths"
+  },
+  {
+   "id": "rq",
+   "track": "university",
+   "title": "Relativity and Quantum Physics",
+   "short": "Quantum",
+   "parts": [
+    "rq-a",
+    "rq-b",
+    "rq-c"
+   ],
+   "sub": "Spacetime, black holes, two slits, the hydrogen atom, qubits and Bell’s test: the two ideas that changed physics, with everything you need to work them out yourself.",
+   "level": "Year 1–2 · physics",
+   "section": "physics"
+  },
+  {
+   "id": "cx",
+   "track": "university",
+   "title": "Complex Numbers and Symmetry",
+   "short": "Complex",
+   "parts": [
+    "cx-a",
+    "cx-b",
+    "cx-c"
+   ],
+   "sub": "Functions you can see in colour, integrals round a loop, groups, the seventeen wallpaper patterns, and why there is no formula for equations of degree five.",
+   "level": "Year 1–2 · pure maths",
+   "section": "maths"
+  },
+  {
+   "id": "cm",
+   "track": "university",
+   "title": "Classical Mechanics",
+   "short": "Mechanics",
+   "parts": [
+    "cm-a",
+    "cm-b",
+    "cm-c"
+   ],
+   "sub": "Newton with calculus, energy wells, rockets, spinning things, orbits and Lagrange's method.",
+   "level": "Year 1 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "em",
+   "track": "university",
+   "title": "Electricity and Magnetism",
+   "short": "Electromagnetism",
+   "parts": [
+    "em-a",
+    "em-b",
+    "em-c"
+   ],
+   "sub": "Fields, Gauss's law, circuits, magnets that make electricity, and why light is an electric wave.",
+   "level": "Year 1–2 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "oc",
+   "track": "university",
+   "title": "Organic Chemistry",
+   "short": "Organic",
+   "parts": [
+    "oc-a",
+    "oc-b",
+    "oc-c"
+   ],
+   "sub": "Read a molecule, follow the electrons and predict the product: shapes, mirror images, substitution, carbonyls and benzene.",
+   "level": "Year 1 · chemistry",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "ds",
+   "track": "university",
+   "title": "Algorithms and Data Structures",
+   "short": "Data structures",
+   "parts": [
+    "ds-a",
+    "ds-b",
+    "ds-c"
+   ],
+   "sub": "How fast is a program? Recursion, hash tables, trees, graphs and dynamic programming, with every trace worked out.",
+   "level": "Year 1 · computer science",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "ec",
+   "track": "university",
+   "title": "Microeconomics",
+   "short": "Economics",
+   "parts": [
+    "ec-a",
+    "ec-b",
+    "ec-c"
+   ],
+   "sub": "How people and firms choose, what a market does well, when it fails, and what to do about it, with calculus.",
+   "level": "Year 1 · economics",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "ph",
+   "track": "university",
+   "title": "Philosophy and Logic",
+   "short": "Philosophy",
+   "parts": [
+    "ph-a",
+    "ph-b",
+    "ph-c"
+   ],
+   "sub": "What makes an argument good, what you can really know, what is right, and whether you are free.",
+   "level": "Year 1 · philosophy",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "bi",
+   "track": "university",
+   "title": "Molecules of Life",
+   "short": "Biochemistry",
+   "parts": [
+    "bi-a",
+    "bi-b",
+    "bi-c"
+   ],
+   "sub": "Proteins, enzymes, membranes, energy and genes, with the numbers that make them work.",
+   "level": "Year 1 · biology",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "th",
+   "track": "university",
+   "title": "Heat, Entropy and Statistical Physics",
+   "short": "Thermal",
+   "parts": [
+    "th-a",
+    "th-b",
+    "th-c"
+   ],
+   "sub": "Why heat flows one way, what entropy counts, how good an engine can be, and Boltzmann’s one formula for everything.",
+   "level": "Year 1–2 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "ra",
+   "track": "university",
+   "title": "Real Analysis",
+   "short": "Analysis",
+   "parts": [
+    "ra-a",
+    "ra-b",
+    "ra-c"
+   ],
+   "sub": "Calculus with nothing taken on trust: why limits, areas and derivatives work, and the strange functions that show why you must ask.",
+   "level": "Year 1–2 · maths",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "ml",
+   "track": "university",
+   "title": "Machine Learning",
+   "short": "Machine learning",
+   "parts": [
+    "ml-a",
+    "ml-b",
+    "ml-c"
+   ],
+   "sub": "How a computer learns from examples, worked by hand: lines, trees, networks and hidden directions, and how not to fool yourself.",
+   "level": "Year 2 · computer science",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "aa",
+   "track": "university",
+   "title": "Abstract Algebra",
+   "short": "Abstract algebra",
+   "parts": [
+    "aa-a",
+    "aa-b",
+    "aa-c"
+   ],
+   "sub": "Symmetry turned into arithmetic: groups, rings and fields, and why no formula solves every equation.",
+   "level": "Year 2 · maths",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "nt",
+   "track": "university",
+   "title": "Number Theory",
+   "short": "Number theory",
+   "parts": [
+    "nt-a",
+    "nt-b",
+    "nt-c"
+   ],
+   "sub": "Primes, remainders and whole-number equations: simple questions, clever answers, and some that nobody can answer yet.",
+   "level": "Year 1–2 · maths",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "to",
+   "track": "university",
+   "title": "Topology: The Shape of Space",
+   "short": "Topology",
+   "parts": [
+    "to-a",
+    "to-b",
+    "to-c"
+   ],
+   "sub": "What is left of a shape when lengths and angles are gone: surfaces, knots, loops and holes.",
+   "level": "Year 2–3 · maths",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "sa",
+   "track": "university",
+   "title": "Statistics",
+   "short": "Statistics",
+   "parts": [
+    "sa-a",
+    "sa-b",
+    "sa-c"
+   ],
+   "sub": "What a sample can tell you about the world, how sure you may be, and how people get it wrong.",
+   "level": "Year 1–2 · every science",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "gc",
+   "track": "university",
+   "title": "Graphs and Counting",
+   "short": "Graphs",
+   "parts": [
+    "gc-a",
+    "gc-b",
+    "gc-c"
+   ],
+   "sub": "Networks, colourings, matchings and clever ways to count things without listing them.",
+   "level": "Year 1–2 · maths and computing",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "fo",
+   "track": "university",
+   "title": "Fourier Series and Waves",
+   "short": "Fourier",
+   "parts": [
+    "fo-a",
+    "fo-b",
+    "fo-c"
+   ],
+   "sub": "Build any shape out of waves, then use it on heat, on music and on pictures.",
+   "level": "Year 2 · maths and physics",
+   "section": "maths",
+   "films": false
+  },
+  {
+   "id": "qm",
+   "track": "university",
+   "title": "Quantum Mechanics",
+   "short": "Quantum",
+   "parts": [
+    "qm-a",
+    "qm-b",
+    "qm-c"
+   ],
+   "sub": "Waves of chance, worked out properly: wells, tunnels, spin and the hydrogen atom.",
+   "level": "Year 2 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "ow",
+   "track": "university",
+   "title": "Waves and Optics",
+   "short": "Optics",
+   "parts": [
+    "ow-a",
+    "ow-b",
+    "ow-c"
+   ],
+   "sub": "Standing waves, lenses, thin films, gratings and lasers: how light really behaves.",
+   "level": "Year 1–2 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "as",
+   "track": "university",
+   "title": "Stars, Galaxies and Cosmology",
+   "short": "Astrophysics",
+   "parts": [
+    "as-a",
+    "as-b",
+    "as-c"
+   ],
+   "sub": "Weigh a star, date the universe and find out why a dead star does not fall in.",
+   "level": "Year 2 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "pn",
+   "track": "university",
+   "title": "Nuclear and Particle Physics",
+   "short": "Particles",
+   "parts": [
+    "pn-a",
+    "pn-b"
+   ],
+   "sub": "What holds a nucleus together, how it breaks, and the few particles that everything is made of.",
+   "level": "Year 2–3 · physics",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "fl",
+   "track": "university",
+   "title": "Fluids and Flight",
+   "short": "Fluids",
+   "parts": [
+    "fl-a",
+    "fl-b"
+   ],
+   "sub": "Pressure, flow and drag: why ships float, why aeroplanes fly and why pipes burst.",
+   "level": "Year 1–2 · engineering",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "se",
+   "track": "university",
+   "title": "Structures and Materials",
+   "short": "Structures",
+   "parts": [
+    "se-a",
+    "se-b"
+   ],
+   "sub": "Bridges, beams and cracks: find the force in every bar and the load that breaks it.",
+   "level": "Year 1 · engineering",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "el",
+   "track": "university",
+   "title": "Electronics and Signals",
+   "short": "Electronics",
+   "parts": [
+    "el-a",
+    "el-b"
+   ],
+   "sub": "From a resistor to a radio: filters, transistors, amplifiers and the way sound becomes numbers.",
+   "level": "Year 1 · engineering",
+   "section": "physics",
+   "films": false
+  },
+  {
+   "id": "pc",
+   "track": "university",
+   "title": "Physical Chemistry",
+   "short": "Physical chemistry",
+   "parts": [
+    "pc-a",
+    "pc-b"
+   ],
+   "sub": "Will it react, how far and how fast? Energy, equilibrium, electricity and rates, with the numbers.",
+   "level": "Year 1–2 · chemistry",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "ge",
+   "track": "university",
+   "title": "Genetics and Evolution",
+   "short": "Genetics",
+   "parts": [
+    "ge-a",
+    "ge-b"
+   ],
+   "sub": "From a pea plant to a family tree of all life: how traits are passed on, and how they change.",
+   "level": "Year 1 · biology",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "ne",
+   "track": "university",
+   "title": "The Neuron and the Brain",
+   "short": "Neuroscience",
+   "parts": [
+    "ne-a",
+    "ne-b"
+   ],
+   "sub": "How a salty membrane makes a signal, and how signals make seeing, moving and remembering.",
+   "level": "Year 1–2 · neuroscience",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "hp",
+   "track": "university",
+   "title": "The Human Body",
+   "short": "Physiology",
+   "parts": [
+    "hp-a",
+    "hp-b"
+   ],
+   "sub": "Heart, lungs, kidneys, hormones and defence, explained as a doctor learns them.",
+   "level": "Year 1 · medicine",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "cl",
+   "track": "university",
+   "title": "Climate Science",
+   "short": "Climate",
+   "parts": [
+    "cl-a",
+    "cl-b"
+   ],
+   "sub": "The physics of a warm planet: balance, feedbacks, oceans, carbon and what the models say.",
+   "level": "Year 1–2 · Earth science",
+   "section": "science",
+   "films": false
+  },
+  {
+   "id": "cs",
+   "track": "university",
+   "title": "How Computers Work",
+   "short": "Computer systems",
+   "parts": [
+    "cs-a",
+    "cs-b",
+    "cs-c"
+   ],
+   "sub": "From a switch to a running program: bits, logic, processors, memory and the operating system.",
+   "level": "Year 1 · computer science",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "tc",
+   "track": "university",
+   "title": "The Limits of Computing",
+   "short": "Theory of computation",
+   "parts": [
+    "tc-a",
+    "tc-b",
+    "tc-c"
+   ],
+   "sub": "What no computer can ever do, what takes too long, and how anybody can prove such a thing.",
+   "level": "Year 2 · computer science",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "cr",
+   "track": "university",
+   "title": "Codes, Secrets and Security",
+   "short": "Security",
+   "parts": [
+    "cr-a",
+    "cr-b",
+    "cr-c"
+   ],
+   "sub": "How to keep a secret from the whole world, prove who you are, and how systems get broken.",
+   "level": "Year 2 · computer science",
+   "section": "computing",
+   "films": false
+  },
+  {
+   "id": "mc",
+   "track": "university",
+   "title": "Macroeconomics",
+   "short": "Macroeconomics",
+   "parts": [
+    "mc-a",
+    "mc-b",
+    "mc-c"
+   ],
+   "sub": "Growth, prices, jobs, money and crises: how a whole country adds up.",
+   "level": "Year 1 · economics",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "fi",
+   "track": "university",
+   "title": "Finance",
+   "short": "Finance",
+   "parts": [
+    "fi-a",
+    "fi-b",
+    "fi-c"
+   ],
+   "sub": "What tomorrow’s money is worth today: loans, bonds, shares, risk and options.",
+   "level": "Year 1–2 · economics and finance",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "li",
+   "track": "university",
+   "title": "Linguistics",
+   "short": "Linguistics",
+   "parts": [
+    "li-a",
+    "li-b",
+    "li-c"
+   ],
+   "sub": "The hidden rules you follow each time you speak: sounds, words, sentences, meaning and change.",
+   "level": "Year 1 · linguistics",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "lw",
+   "track": "university",
+   "title": "Law",
+   "short": "Law",
+   "parts": [
+    "lw-a",
+    "lw-b",
+    "lw-c"
+   ],
+   "sub": "Think like a lawyer: contracts, crimes, accidents and the limits of power, case by case.",
+   "level": "Year 1 · law",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "po",
+   "track": "university",
+   "title": "Politics and International Relations",
+   "short": "Politics",
+   "parts": [
+    "po-a",
+    "po-b",
+    "po-c"
+   ],
+   "sub": "Who gets power, how votes become seats, why states fight and why they mostly do not.",
+   "level": "Year 1 · politics",
+   "section": "society",
+   "films": false
+  },
+  {
+   "id": "oi",
+   "track": "olympiad",
+   "title": "Informatics Olympiad",
+   "short": "Informatics",
+   "parts": [
+    "oi-a",
+    "oi-b",
+    "oi-c"
+   ],
+   "sub": "How to win at programming contests: ideas, speed, and tricks that turn hours into milliseconds.",
+   "level": "BIO and IOI · competitions",
+   "section": "olympiad",
+   "films": false
+  },
+  {
+   "id": "ofm",
+   "track": "olympiad",
+   "title": "Physics Olympiad: OFM",
+   "short": "OFM Physics",
+   "parts": [
+    "ofm-1",
+    "ofm-2",
+    "ofm-3",
+    "ofm-4"
+   ],
+   "sub": "The Malaysian Physics Olympiad, the selection for IPhO: every STPM Physics topic from Semester 1 to 3, taught for OFM, then beyond STPM towards the International Physics Olympiad.",
+   "level": "STPM Semester 1–3 → IPhO",
+   "partTitles": {
+    "ofm-1": "STPM Semester 1: Mechanics and thermodynamics",
+    "ofm-2": "STPM Semester 2: Electricity and magnetism",
+    "ofm-3": "STPM Semester 3: Waves, optics and modern physics",
+    "ofm-4": "Beyond STPM: towards IPhO"
+   },
+   "mock": true,
+   "section": "olympiad"
+  },
+  {
+   "id": "oly-ps",
+   "track": "olympiad",
+   "title": "Olympiad Problem Solving",
+   "sub": "Algebra, number theory, counting and geometry for UKMT and BMO style problems, with full solutions, games and figures you can drag.",
+   "level": "UKMT · BMO",
+   "short": "Olympiad",
+   "parts": [
+    "ps-a",
+    "ps-b"
+   ],
+   "section": "olympiad"
+  },
+  {
+   "id": "oly-proof",
+   "track": "olympiad",
+   "title": "The Proof Toolkit",
+   "sub": "What a proof is and how to find one: contradiction, induction, the pigeonhole principle, counting twice, invariants, colourings and extremal arguments, on competition problems.",
+   "level": "Foundations → UKMT · BMO",
+   "short": "Proof",
+   "parts": [
+    "proof-a",
+    "proof-b"
+   ],
+   "section": "olympiad"
+  }
+ ]
 }

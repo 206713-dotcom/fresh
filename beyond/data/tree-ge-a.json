@@ -1,0 +1,69 @@
+{
+ "course": "ge",
+ "part": "ge-a",
+ "files": [
+  "src/ge1.txt"
+ ],
+ "topics": [
+  {
+   "n": "1",
+   "title": "Passing it on",
+   "lectures": [
+    {
+     "id": "ge-1-1",
+     "code": "1.1",
+     "title": "Mendel's peas",
+     "blurb": "Crosses, chances and exceptions",
+     "mins": 45
+    },
+    {
+     "id": "ge-1-2",
+     "code": "1.2",
+     "title": "On the same string",
+     "blurb": "Linkage, sex and family trees",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "2",
+   "title": "Populations",
+   "lectures": [
+    {
+     "id": "ge-2-1",
+     "code": "2.1",
+     "title": "Darwin with numbers",
+     "blurb": "Hardy, Weinberg and selection",
+     "mins": 50
+    },
+    {
+     "id": "ge-2-2",
+     "code": "2.2",
+     "title": "Luck and many genes",
+     "blurb": "Drift, mutation and heritability",
+     "mins": 50
+    }
+   ]
+  },
+  {
+   "n": "3",
+   "title": "The tree of life",
+   "lectures": [
+    {
+     "id": "ge-3-1",
+     "code": "3.1",
+     "title": "Species and trees",
+     "blurb": "How to read a family tree of everything",
+     "mins": 50
+    },
+    {
+     "id": "ge-3-2",
+     "code": "3.2",
+     "title": "Reading and writing genomes",
+     "blurb": "Sequencing, ancient DNA and CRISPR",
+     "mins": 50
+    }
+   ]
+  }
+ ]
+}

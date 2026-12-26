@@ -1,0 +1,358 @@
+{
+ "part": "calc2-c",
+ "films": [
+  {
+   "lecture": "c2-8-1",
+   "title": "One integral that knows every factorial",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The Gamma function",
+     "sub": "Factorials between the whole numbers",
+     "say": "What is a half factorial? It sounds like a joke, until you plot the factorials as dots and feel how badly they want a curve drawn through them. Euler found that curve when he was twenty two, and it turns out to be an integral you can already do."
+    },
+    {
+     "kind": "equation",
+     "h": "Join up the dots",
+     "lines": [
+      "0!=1,\\quad 1!=1,\\quad 2!=2,\\quad 3!=6,\\quad 4!=24",
+      "\\tfrac12!\\ =\\ ?"
+     ],
+     "say": "Here are the dots. Each one is the one before times the next whole number, and that rule only ever speaks about whole numbers. Nothing in it tells you what sits half way along. We want a formula that agrees with the dots and still makes sense between them."
+    },
+    {
+     "kind": "graph",
+     "h": "An area that is three factorial",
+     "fn": "x^3*exp(-x)",
+     "x": [
+      0,
+      14
+     ],
+     "y": [
+      0,
+      1.6
+     ],
+     "show": [
+      "area 0 14"
+     ],
+     "label": "y = x^3\\mathrm{e}^{-x}",
+     "say": "Look at this. A power pushing the curve up, an exponential pulling it down, and a hump where they argue. The exponential always wins in the end, so the area is finite. Work it out and the area is six. Six is three factorial, and the power on the curve was three."
+    },
+    {
+     "kind": "equation",
+     "h": "The definition",
+     "lines": [
+      "\\Gamma(s)=\\int_0^\\infty t^{\\,s-1}\\mathrm{e}^{-t}\\,dt\\qquad(s>0)",
+      "\\text{near }0:\\ t^{\\,s-1},\\ \\ \\int_0^1 t^{\\,s-1}dt=\\tfrac1s",
+      "\\text{near }\\infty:\\ t^{\\,s-1}\\mathrm{e}^{-t}\\le C_s\\,\\mathrm{e}^{-t/2}"
+     ],
+     "say": "So turn that power into a dial. Call it s minus one, and the integral becomes a function of s. Two things could spoil it, one at each end. The tail is always fine. The end near nought is fine exactly when s is positive, and that condition will matter later on."
+    },
+    {
+     "kind": "equation",
+     "h": "One integration by parts",
+     "lines": [
+      "\\Gamma(s+1)=\\left[-t^{\\,s}\\mathrm{e}^{-t}\\right]_0^\\infty+s\\int_0^\\infty t^{\\,s-1}\\mathrm{e}^{-t}\\,dt",
+      "\\Gamma(s+1)=s\\,\\Gamma(s)",
+      "\\Gamma(1)=1\\implies\\Gamma(n+1)=n!"
+     ],
+     "say": "Now the whole subject, in one move. Integrate by parts, taking the power as the piece you differentiate. The boundary term dies at both ends. What is left is s times the same integral one step down. That is the factorial rule, and it holds for every positive s, not only the whole ones."
+    },
+    {
+     "kind": "compare",
+     "h": "Mind the shift",
+     "left": {
+      "title": "$\\Gamma$",
+      "items": [
+       "$\\Gamma(1)=1$",
+       "$\\Gamma(4)=6$",
+       "$\\Gamma(n)=(n-1)!$"
+      ]
+     },
+     "right": {
+      "title": "Factorials",
+      "items": [
+       "$0!=1$",
+       "$3!=6$",
+       "$\\Gamma(n+1)=n!$"
+      ]
+     },
+     "say": "Before you go on, learn the annoying bit. Gamma of n is n minus one factorial, not n factorial. Legendre chose that shift two centuries ago, Gauss complained about it, and we are stuck with it. So whenever you match an integral to a Gamma, say out loud what s is."
+    },
+    {
+     "kind": "graph",
+     "h": "A half power",
+     "fn": "sqrt(x)*exp(-x)",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      0,
+      0.5
+     ],
+     "show": [
+      "area 0 12"
+     ],
+     "label": "y = \\sqrt{x}\\,\\mathrm{e}^{-x}",
+     "say": "Try a half power, then. The dial reads three halves, so this area is a half factorial in Legendre's language. It comes out near nine tenths. Nothing in the picture mentions factorials, and the shifting rule still works on it perfectly well."
+    },
+    {
+     "kind": "graph",
+     "h": "Where the root of pi comes from",
+     "fn": "exp(-x^2)",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "y = \\mathrm{e}^{-x^2}",
+     "say": "Push the dial to a half and substitute t equal to u squared. The integral becomes the bell curve, whose area out to infinity is half the square root of pi. So a question about whole numbers has answered with a circle constant, and Euler was delighted by it."
+    },
+    {
+     "kind": "equation",
+     "h": "Every half-integer at once",
+     "lines": [
+      "\\Gamma\\!\\left(\\tfrac12\\right)=\\sqrt\\pi=1.77",
+      "\\Gamma\\!\\left(\\tfrac32\\right)=\\tfrac12\\sqrt\\pi=0.886",
+      "\\Gamma\\!\\left(\\tfrac52\\right)=\\tfrac32\\cdot\\tfrac12\\sqrt\\pi=1.33"
+     ],
+     "say": "One value, and the shifting rule gives you all the rest for nothing. Multiply by a half, then by three halves, and up the ladder you climb. That is how the curve gets its height everywhere the dial reads a half, and it is why the root of pi turns up in so many answers."
+    },
+    {
+     "k": "q",
+     "q": "Evaluate $\\displaystyle\\int_0^\\infty x^4\\mathrm{e}^{-x}\\,dx$.",
+     "qn": "Evaluate the integral from nought to infinity of x to the fourth, times e to the minus x.",
+     "a": "$24$",
+     "m": 1,
+     "w": [
+      "$s-1=4$, so $s=5$",
+      "$\\Gamma(5)=4!=24$"
+     ],
+     "an": "Twenty four. The power is s minus one, so s is five, and Gamma of five is four factorial."
+    },
+    {
+     "kind": "equation",
+     "h": "Reading it backwards",
+     "lines": [
+      "\\Gamma(s)=\\frac{\\Gamma(s+1)}{s}",
+      "\\Gamma\\!\\left(-\\tfrac12\\right)=\\frac{\\Gamma\\!\\left(\\tfrac12\\right)}{-\\tfrac12}=-2\\sqrt\\pi=-3.54",
+      "\\Gamma(0)=\\frac{\\Gamma(1)}{0}:\\ \\text{a pole, and one at each negative integer}"
+     ],
+     "say": "The rule runs backwards too. Divide instead of multiplying, and the curve extends to the left of nought, strip by strip. At nought itself you would be dividing by nothing, so the curve shoots away there, and at every negative whole number as well."
+    },
+    {
+     "kind": "list",
+     "h": "A ball in ten dimensions",
+     "items": [
+      "$V_n=\\dfrac{\\pi^{n/2}}{\\Gamma\\!\\left(\\tfrac n2+1\\right)}$",
+      "$V_5=5.26$",
+      "$V_{10}=2.55$",
+      "$V_{20}=0.0258$"
+     ],
+     "say": "One payoff, to finish on. The volume of a unit ball in n dimensions has a Gamma underneath it. The volume peaks in five dimensions and then collapses, because Gamma eventually beats any power. In twenty dimensions the ball has almost no volume left, which is why sampling up there is so hard."
+    },
+    {
+     "kind": "steps",
+     "h": "What to remember",
+     "steps": [
+      "$\\Gamma(s)=\\int_0^\\infty t^{\\,s-1}\\mathrm{e}^{-t}dt$ for $s>0$",
+      "Match the power: $x^k$ means $s=k+1$",
+      "$\\Gamma(s+1)=s\\,\\Gamma(s)$, from one integration by parts",
+      "$\\Gamma(n+1)=n!$ and $\\Gamma\\!\\left(\\tfrac12\\right)=\\sqrt\\pi$",
+      "Backwards for negative $s$; poles at $0,-1,-2,\\dots$"
+     ],
+     "say": "Three habits. Name s before you do anything else, because the power is s minus one. Use the shifting rule in both directions. And keep the two anchor values in your head, one at the whole numbers and the root of pi at a half, since most questions are those two plus some shifting."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-8-2",
+   "title": "Wallis, Stirling and the size of a factorial",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "How big is a factorial",
+     "sub": "Beta integrals, Wallis and Stirling",
+     "say": "Shuffle a pack of cards properly and you make one of fifty two factorial orders, a number with sixty eight digits that has almost certainly never happened before. Nobody multiplies fifty two numbers to see how big that is. There is a formula instead, and it is wrong by under two parts in a thousand."
+    },
+    {
+     "kind": "graph",
+     "h": "An area on the unit interval",
+     "fn": "x^2*(1-x)^3",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      0.04
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = t^2(1-t)^3",
+     "say": "Start somewhere easier. A power of t, times a power of one minus t, between nought and one. The hump leans towards whichever power is smaller. You could expand that bracket and integrate four separate terms. Or you could notice a pattern and save yourself the work."
+    },
+    {
+     "kind": "equation",
+     "h": "Beta, and where it comes from",
+     "lines": [
+      "B(x,y)=\\int_0^1 t^{\\,x-1}(1-t)^{\\,y-1}\\,dt",
+      "B(x,y)=\\frac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)}=B(y,x)",
+      "B(m,n)=\\frac{(m-1)!\\,(n-1)!}{(m+n-1)!}"
+     ],
+     "say": "The pattern is a second integral, called Beta, with two dials on it instead of one. And it is built out of Gammas. For whole numbers it is just a ratio of factorials, so the area you were looking at is one over sixty, with no expanding at all."
+    },
+    {
+     "kind": "steps",
+     "h": "Why, for whole numbers",
+     "steps": [
+      "Parts, with $u=(1-t)^{\\,y-1}$ and $dv=t^{\\,x-1}dt$",
+      "The boundary term vanishes when $x>0$ and $y>1$",
+      "$B(x,y)=\\dfrac{y-1}{x}B(x+1,y-1)$",
+      "Repeat until the second index is $1$",
+      "$B(m+n-1,1)=\\dfrac{1}{m+n-1}$",
+      "Multiply up: $\\dfrac{(m-1)!\\,(n-1)!}{(m+n-1)!}$"
+     ],
+     "say": "You can prove that here, with parts and nothing heavier. Each use moves one from the second index to the first, and leaves a fraction behind as it goes. Keep going until the second index is one, where the integral is easy. Collect the fractions and the factorials fall out."
+    },
+    {
+     "kind": "graph",
+     "h": "Turn it into an angle",
+     "fn": "sin(x)^4",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "area 0 1.5708"
+     ],
+     "label": "y = \\sin^4\\theta",
+     "say": "Now substitute t equal to sine squared. The interval from nought to one becomes a quarter turn, and powers of t become powers of sine. So every integral of a power of sine over a quarter turn is secretly a Beta value. This one is three pi over sixteen."
+    },
+    {
+     "k": "q",
+     "q": "Evaluate $\\displaystyle\\int_0^1 t^4(1-t)^2\\,dt$.",
+     "qn": "Evaluate the integral from nought to one of t to the fourth, times one minus t all squared.",
+     "a": "$\\tfrac{1}{105}$",
+     "m": 2,
+     "w": [
+      "$x=5$ and $y=3$",
+      "$B(5,3)=\\dfrac{4!\\,2!}{7!}=\\dfrac{48}{5040}$"
+     ],
+     "an": "One over a hundred and five. Shift each power up by one to get the two indices, then write the ratio of factorials, which is forty eight over five thousand and forty."
+    },
+    {
+     "kind": "graph",
+     "h": "Each power is thinner",
+     "fn": "sin(x)^6; sin(x)^2",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "area 0 1.5708"
+     ],
+     "label": "y = \\sin^6\\theta",
+     "say": "Raise the power and the area shrinks, because sine is under one all the way along. Each step down is the same recipe: n minus one over n, times the integral two powers below. There are two chains, one for even powers and one for odd, and both of them know about pi."
+    },
+    {
+     "kind": "equation",
+     "h": "Wallis's product",
+     "lines": [
+      "I_n=\\frac{n-1}{n}I_{n-2},\\qquad I_0=\\tfrac\\pi2,\\ \\ I_1=1",
+      "\\frac{\\pi}{2}=\\prod_{k\\ge1}\\frac{2k}{2k-1}\\cdot\\frac{2k}{2k+1}",
+      "\\text{eight factors: }1.53\\ \\text{against}\\ \\tfrac\\pi2=1.57"
+     ],
+     "say": "Squeeze the even chain against the odd one, and their ratio is forced to one. What drops out is Wallis's product for pi over two. It crawls: eight factors and you have barely two correct digits. Wallis published it before calculus existed, which is slightly humbling."
+    },
+    {
+     "kind": "equation",
+     "h": "Stirling's formula",
+     "lines": [
+      "n!\\sim\\sqrt{2\\pi n}\\left(\\frac{n}{\\mathrm{e}}\\right)^{n}",
+      "\\ln n!=\\sum_{k=1}^{n}\\ln k\\approx\\int_1^n\\ln x\\,dx+\\tfrac12\\ln n",
+      "\\text{relative error}\\approx\\frac{1}{12n}"
+     ],
+     "say": "Here is the formula we were after. Where does it come from? Take logs, and the sum of logs sits right beside the integral of the log. That gives n log n minus n, and a half log n from the trapezium correction. Only the constant is hard, and the constant is Wallis's job."
+    },
+    {
+     "kind": "equation",
+     "h": "Ten factorial, two ways",
+     "lines": [
+      "\\sqrt{2\\pi\\cdot10}=7.93,\\qquad (10/\\mathrm{e})^{10}=4.54\\times10^{5}",
+      "\\text{Stirling: }3.60\\times10^{6},\\qquad 10!=3.63\\times10^{6}",
+      "\\text{ratio }0.992,\\qquad \\tfrac1{120}=0.0083"
+     ],
+     "say": "Test it somewhere small. At ten, the estimate is low by about eight parts in a thousand, and one over twelve n predicted exactly that. Notice that it is low, not high. And notice how much you got from two square roots and a power."
+    },
+    {
+     "kind": "graph",
+     "h": "How fast the error falls",
+     "fn": "1/(12*x)",
+     "x": [
+      1,
+      20
+     ],
+     "y": [
+      0,
+      0.09
+     ],
+     "show": [
+      "point 10"
+     ],
+     "label": "y = 1/(12n)",
+     "say": "The error behaves itself. At ten it is already under a per cent, at a hundred it is about one part in twelve hundred, and it keeps falling like one over n. Which is why nobody worries about turning the formula loose on a pack of cards."
+    },
+    {
+     "kind": "equation",
+     "h": "A pack of cards",
+     "lines": [
+      "\\sqrt{2\\pi\\cdot52}\\,(52/\\mathrm{e})^{52}=8.0529\\times10^{67}",
+      "52!=8.0658\\times10^{67}",
+      "\\text{ratio }0.9984,\\qquad \\tfrac{1}{12\\cdot52}=0.00160"
+     ],
+     "say": "So, the cards. The estimate and the truth agree to three figures, and the predicted error of about one part in six hundred is what you actually get. The same trick counts digits. A thousand factorial has two thousand five hundred and sixty eight of them, found in a single line."
+    },
+    {
+     "kind": "list",
+     "h": "More terms can make it worse",
+     "items": [
+      "$n!\\approx\\sqrt{2\\pi n}\\left(\\frac n{\\mathrm{e}}\\right)^n\\left(1+\\tfrac1{12n}\\right)$",
+      "At $n=10$ the error falls to about $3\\times10^{-5}$",
+      "The series $1+\\tfrac1{12n}+\\tfrac1{288n^2}-\\cdots$ diverges",
+      "Best stopping point: near $2\\pi n$ terms"
+     ],
+     "say": "One correction term buys you two more digits, which feels like a free lunch. It is not. The series of corrections diverges for every fixed n. Take too many terms and the answer gets worse again. Series like that are called asymptotic, and they were trusted for a century before anyone could explain why."
+    },
+    {
+     "kind": "steps",
+     "h": "What to remember",
+     "steps": [
+      "$B(x,y)=\\frac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)}$; for whole numbers, factorials",
+      "$t=\\sin^2\\theta$ turns Beta into powers of sine",
+      "Wallis's product supplies the $\\sqrt{2\\pi}$",
+      "$n!\\sim\\sqrt{2\\pi n}(n/\\mathrm{e})^n$: about the ratio, not the difference",
+      "Quote the relative error as $\\tfrac1{12n}$"
+     ],
+     "say": "Keep these. Beta is Gammas over a Gamma, and over whole numbers it is nothing but factorials. Sine squared is the substitution that lets pi in. And Stirling is a statement about the ratio, never the difference, so always quote the relative error as one over twelve n."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+== fi-6-1
+S: In October 1923 workers in Berlin were paid twice a day and ran from the gate to the shops. Prices were doubling about every three and a half days, and the paper in a banknote was worth more than the number printed on it. That is the famous kind. The dangerous kind is the quiet one: at 5% a year nothing seems to happen, and after twenty years nearly two thirds of what your savings could buy has gone. This lecture is about telling the number in the account from what the account can buy.
+<<<
+## The number and the basket
+!def Real return | What the money buys, not what the number says. With interest $r$ and a rise in prices $i$ over the same period, $1+r_{\text{real}}=\dfrac{1+r}{1+i}$.
+### Worked example 1: a safe loss
+A savings account pays 3% a year. Prices rise 5%. The bank calls it a safe account. What happens to a thousand pounds?
+Step 1. $\frac{1.03}{1.05}=0.98095$, so the real return is $-1.90$% a year. Safe, and a loss.
+Step 2. Over ten years the factor is $0.98095^{10}=0.825$. The thousand pounds buys what $825$ buys today.
+Step 3. Now tax the interest at 20%: the account pays 2.4%, and $\frac{1.024}{1.05}-1=-2.48$% a year. Tax is charged on the number, not on the basket, so the state taxes you on a loss.
+### Proof: why it is a ratio and not a difference
+Let $r$ be the interest over a period and $i$ the rise in prices over the same period, and let $R$ be the real return, defined as the growth in what the money buys.
+Step 1. One pound becomes $1+r$ pounds. A basket that cost 1 pound now costs $1+i$ pounds.
+Step 2. So the number of baskets you can buy at the end, per basket at the start, is $\frac{1+r}{1+i}$, and by the definition of $R$ this equals $1+R$.
+Step 3. Hence $R=\frac{1+r}{1+i}-1=\frac{r-i}{1+i}$. The familiar $R\approx r-i$ is got by dropping the denominator, and the error is $\frac{(r-i)\,i}{1+i}$, which is small only when $i$ is small. At $r=0.60$ and $i=0.50$ the difference says 10% and the truth is $6.67$%. $\blacksquare$
+### Worked example 2: how long until half of it is gone
+Prices rise at a steady $i$. When has money lost half its power?
+Step 1. We want $(1+i)^t=2$, so $t=\frac{\ln 2}{\ln(1+i)}$.
+Step 2. At 2%: $35.0$ years. At 7%: $10.2$ years.
+Step 3. The old trick is 70 divided by the percentage: 35 and 10. It works because $\ln(1+i)\approx i$ and $100\ln 2=69.3$. Below about 15% it is good to a few per cent.
+!key Prices compound exactly as money does. Twenty years at 3% is not 60% dearer but $1.03^{20}=1.81$ times dearer.
+!fig {"t":"chart","x":[0,40],"y":[0,1.05],"lx":"years","ly":"what one pound buys","h":245,"xt":[[10,"10"],[20,"20"],[30,"30"],[40,"40"]],"yt":[[0.25,"0.25"],[0.5,"0.50"],[0.75,"0.75"],[1,"1.00"]],"c":[{"p":[[0,1],[5,0.906],[10,0.82],[15,0.743],[20,0.673],[25,0.61],[30,0.552],[35,0.5],[40,0.453]],"col":"blue","lab":"2 per cent","at":30,"dx":6,"dy":-12},{"p":[[0,1],[5,0.784],[10,0.614],[15,0.481],[20,0.377],[25,0.295],[30,0.231],[35,0.181],[40,0.142]],"col":"gold","lab":"5 per cent","at":22,"dx":8,"dy":-14},{"p":[[0,1],[5,0.621],[10,0.386],[15,0.239],[20,0.149],[25,0.092],[30,0.057],[35,0.036],[40,0.022]],"col":"red","lab":"10 per cent","at":11,"dx":10,"dy":-16}]} | What one pound buys as the years pass, at three rates. At five per cent a working life takes four fifths of it.
+## What the market thinks, and what people feel
+### Worked example 3: read the expectation off two bonds
+An ordinary ten-year government bond yields 4.6% a year. An index-linked one, whose payments are raised with prices, yields 1.1%. What does the market expect prices to do?
+Step 1. If inflation turns out to be $i$, the two give the same only when $\frac{1.046}{1+i}=1.011$.
+Step 2. $i=\frac{1.046}{1.011}-1=3.46$% a year.
+Step 3. This is the **breakeven** rate. It is not a forecast but a price: it includes what people will pay to be rid of the risk, so it usually sits a little above what they really expect. Still, it is the cheapest opinion poll in economics, and it is taken every second.
+### Worked example 4: two pay rises
+Shafir, Diamond and Tversky asked people in 1997 about two women. Ann gets a 2% rise in a year with no inflation. Barbara gets a 5% rise in a year with 4% inflation. Who is doing better?
+Step 1. Ann: $+2$% in real terms. Barbara: $\frac{1.05}{1.04}-1=0.962$%.
+Step 2. So Ann is ahead by about one percentage point. Asked who was better off, most people said Ann. Asked who would be **happier**, most said Barbara.
+Step 3. That is money illusion, and it is not stupidity: the number on the payslip is certain and the basket is a guess. It is also why a pay cut of 2% in a quiet year feels like an insult, while 3% with 5% inflation passes without a word.
+!warn Do not subtract when the numbers are large. At 48% interest and 42% inflation the real return is not 6% but $4.23$%.
+### Worked example 5: who gains when prices surprise
+A family borrows on a fixed 25-year loan when everyone expects 2% inflation. Inflation turns out to be 6%. What has the lender given away?
+Step 1. A payment due in ten years is worth, in today's baskets, $1/1.02^{10}=0.820$ of its number if 2% had held.
+Step 2. At 6% it is worth $1/1.06^{10}=0.558$.
+Step 3. The lender gets about a third less in real terms for that payment, and the borrower keeps it. Surprise inflation is a transfer from lenders to borrowers, and the biggest borrower in most countries is the state. That is the sense in which it is a tax nobody votes for.
+### Worked example 6: the arithmetic of a disaster
+At the German peak in October 1923 prices rose about 29,500% in the month. What is that a day, and how fast did money halve?
+Step 1. A month multiplies prices by 296. A day: $296^{1/30}=1.21$, that is about 21% a day.
+Step 2. Doubling time: $\frac{\ln 2}{\ln 1.2089}=3.65$ days.
+Step 3. Hold cash for a week and you keep $1/1.2089^{7}=0.265$ of it. So wages were spent within the hour, nobody would lend, and the firms that survived were the ones with debts. A currency is a promise, and this is what it looks like when the promise is let go.
+### Worked example 7: an average of what?
+Inflation is measured on a basket. In December 1996 the Boskin commission reported to the United States Senate that the official index overstated the rise in the cost of living by about 1.1 percentage points a year.
+Step 1. Why? Because people buy less of what grows dear, new goods enter the basket late, and shops change.
+Step 2. Over thirty years an error of 1.1 points compounds to $1.011^{30}=1.39$, that is about 39%.
+Step 3. Pensions and wages are often tied to the index, so the argument was about very large sums. The number has since been cut, not settled. Here is the honest part: there is no single true inflation. A student who rents and a pensioner who heats a house live under different rates, and the published one belongs to neither.
+!exam Say over what period, and always divide, never subtract. If tax is mentioned, take it off the interest before you divide.
+### Going deeper: the day the money stopped falling
+By November 1923 one dollar cost 4.2 million million marks in Germany. Firms printed their own notes, towns printed theirs, and children played with bricks of banknotes. Then, on 15 November 1923, a new money was issued, the Rentenmark, and one of them was swapped for a million million of the old paper marks. It was backed by nothing that anybody could carry: a notional mortgage on the farmland and industry of the country, which no holder could ever have claimed. Hjalmar Schacht was put in charge of the currency a few days later and sat, by his own account, in a small dark room with one table. Within weeks prices stopped. Nothing physical had changed: the same fields, the same ruined finances, the same reparations. What had changed was that the printing for the government stopped and people believed it would stay stopped. Economists still argue about which half of that sentence did the work, the stopping or the believing, and the same argument runs through every stabilisation since, in Brazil in 1994 and in Zimbabwe in 2009. What is not in doubt is the cost of the years before. Savings in German bonds and bank accounts, the careful kind of money belonging to the careful kind of family, were gone, and a generation learned that the state can quietly take everything without sending anybody to the door.
+>>>
+F: 1+r_{\text{real}}=\frac{1+r}{1+i} :: real return from nominal and inflation
+F: t=\frac{\ln 2}{\ln(1+i)} :: years until prices double
+F: \text{breakeven}=\frac{1+r_{\text{nom}}}{1+r_{\text{ind}}}-1 :: what the bond market expects
+F: P_T=P_0(1+i)^T :: prices compound like money
+W: "My account grew by 4%" without saying what prices did. Half a sentence is not a return.
+W: Subtracting instead of dividing. At high rates the gap is large, and it is always in the lender's favour.
+W: Taking the published rate as your own. Rent, fees and heating have their own rates, and so do you.
+N: [2] Interest 6%, prices 2.5%. Real return in %? Give your answer to 3 significant figures. = 3.41463 ~ 0.006
+N: [2] Prices rise 3% a year. How many years until they double? Give your answer to 3 significant figures. = 23.4498 ~ 0.06
+N: [2] What will 1000 pounds buy in 40 years, in today's money, at 4% inflation? Give your answer to 3 significant figures. = 208.289 ~ 0.6
+N: [2] A bond yields 4.6%, an index-linked one 1.1%. Breakeven inflation in %? Give your answer to 3 significant figures. = 3.46192 ~ 0.006
+N: [2] Prices double every month. What is that a day, in %? Give your answer to 3 significant figures. = 2.33739 ~ 0.006
+N: [2] Pay rise 3%, prices 4.5%. Real change in %? Give your answer to 3 significant figures. = -1.43541 ~ 0.006
+N: [2] Interest 55%, inflation 48%. Real return in %? Give your answer to 3 significant figures. = 4.72973 ~ 0.006
+N: [2] A price index stands at 118.4 and stood at 112.0 a year ago. Inflation in %? Give your answer to 3 significant figures. = 5.71429 ~ 0.006
+N: [2] An index overstates prices by 0.9 points a year for 25 years. By what factor is it too high? Give your answer to 3 significant figures. = 1.25106 ~ 0.006
+C: [1] Real return means | interest minus tax | *what the money buys, after prices | the interest the bank promises you before any tax | the bank's profit | Divide by the basket.
+C: [2] Interest 2%, inflation 2%, tax on interest 25%. In real terms you | gain a little, since the interest matches prices | break even | *lose a little | gain a lot | Tax is charged on the number.
+C: [2] At 7% a year prices double in about | about 7 years, as the rule of seventy gives | *10 years | 14 years | 20 years | Seventy over seven.
+C: [2] Surprise inflation helps | savers | *borrowers at a fixed rate | pensioners living on a fixed income | lenders | The debt stays, the basket grows.
+C: [2] The gap between an ordinary and an index-linked bond is | a forecast published by the state's own economists | the tax rate | *a price, close to expected inflation | the real growth of the country | Breakeven.
+C: [2] Money illusion is | printing too much | a kind of fraud | *judging a wage by its number rather than its basket | a deliberate trick played by employers at the review | The payslip feels certain.
+C: [2] An official index may overstate the cost of living because | shops lie | *people switch to what has not grown dear | the weather and the seasons move prices about anyway | wages rise | Substitution.
+X: [2] Real return as a decimal from nominal $r$ and inflation $i$. (in i,r) = (1+r)/(1+i)-1
+X: [2] Years until prices double at a yearly rate $i$. (in i) = ln(2)/ln(1+i)
+Q: [4] A friend says: "Inflation is only 4%, and my account pays 4%, so I am fine." Answer carefully.
++ real return is the ratio, here about zero before tax :: ratio|divide|real|zero|break even
++ tax falls on the whole 4%, so after tax it is a loss :: tax|after tax|loss
++ their own basket may not rise at 4% :: own|basket|rent|average|different
++ what matters is the plan: cash is for short needs, not for thirty years :: long|years|cash|short|plan
+A: Before tax he is roughly standing still, since the real return is 1.04 divided by 1.04, which is nothing at all, not 4%. Then tax is charged on the whole interest, not on the real part, so after tax he is losing a little every year. His own basket may also rise faster than the published average if he rents or travels. Cash is right for money he may need soon, but over thirty years a steady small real loss compounds into a large one.
+Q: [3] Why can a country with 20% interest rates be a worse place to save than one with 1%?
++ what matters is interest against inflation there :: inflation|real|against|compare
++ 20% with 30% inflation is a real loss :: 30|higher|loss|negative
++ the currency may also fall, and the tax is on the number :: currency|fall|exchange|tax
+A: The number on its own says nothing. If prices in that country are rising 30% a year, then 20% interest is a real loss of about eight per cent, while 1% interest with no inflation keeps its value. On top of that the currency of a high-inflation country tends to fall against others, so a foreign saver loses again when changing back, and the tax is charged on the whole twenty per cent.
+
+
+== fi-6-2
+S: In the Bank for International Settlements survey of April 2022 the currency market turned over about 7.5 million million dollars on an average day. In the whole of that year the world shipped about 25 million million dollars of goods across borders. So the market moves a year of world trade in under four days, and almost none of it is anybody buying anything. Most of it is one promise being swapped for another. Behind all that noise sit three sober equations, and if any of them breaks for more than a moment somebody is being handed money for nothing.
+<<<
+## The price of one money in another
+!def Spot and forward | The **spot** rate $S$ is for changing money now. The **forward** rate $F$ is agreed now for an exchange on a fixed date later. Both are prices, and a rate must always be read with its direction: 1.25 dollars per pound is 0.80 pounds per dollar.
+### Worked example 1: three rates and a free lunch
+A screen shows 1.10 dollars per euro, 150 yen per dollar, and 163 yen per euro. Is anything wrong?
+Step 1. Going round through the dollar, a euro should fetch $1.10\times150=165$ yen.
+Step 2. The screen says 163. So buy euros with yen at 163, sell them for dollars, sell the dollars for yen: each euro returns $2$ yen more than it cost.
+Step 3. That is $\frac{2}{163}=1.23$% in the time it takes a computer to send three messages. Such gaps do appear, and they last milliseconds, which is exactly why they do not last.
+!thm Covered interest parity | With home interest $i_d$, foreign interest $i_f$ and spot $S$ (home money per unit of foreign money) over the same period, the forward rate must satisfy $F=S\,\dfrac{1+i_d}{1+i_f}$.
+### Worked example 2: the forward rate is not a forecast
+A pound buys 1.25 dollars today. Over a year dollars earn 5% and pounds 4%. What is the one-year forward rate, in dollars per pound?
+Step 1. Two routes take a pound to dollars in a year. Keep it in pounds: $1.04$ pounds, changed at $F$. Or change now and lend dollars: $1.25\times1.05=1.31$ dollars.
+Step 2. Both are fixed today with no risk left, so they must be equal: $F=\frac{1.3125}{1.04}=1.26$ dollars per pound.
+Step 3. The dollar trades forward at a **discount** because dollars pay more interest. Notice what has not been used: nobody's opinion about where the dollar is going. The forward rate is interest arithmetic, not a forecast, and students lose marks for every year by saying it predicts.
+!fig {"t":"draw","h":235,"e":["box 40 30 140 36 blue","box 300 30 140 36 blue","box 40 150 140 36 green","box 300 150 140 36 green","arrow 180 48 298 48 ink","arrow 180 168 298 168 ink","arrow 75 70 75 146 ink","arrow 405 70 405 146 ink","text 240 40 ink |spot S","text 240 192 ink |forward F","text 140 112 dim |add 4%","text 345 112 dim |add 5%","text 110 53 ink |pounds now","text 370 53 ink |dollars now","text 110 173 ink |pounds in a year","text 370 173 ink |dollars in a year"]} | Two ways from pounds today to dollars in a year. If the four prices do not close the square, somebody is being given money for nothing.
+### Worked example 3: picking up pennies
+A fund borrows yen at 0.5% for a year and lends the money in a country paying 11%. The gap looks like free money. Then that currency falls 12%.
+Step 1. Each yen borrowed grows to $1.11$ units abroad.
+Step 2. Changed back at the weaker rate: $1.11\times0.88=0.977$.
+Step 3. The debt is 1.005, so the trade returns $\frac{0.9768}{1.005}-1=-2.81$%. Years of small gains and one bad month. The carry trade works most of the time and loses badly all at once, which is the shape of risk that people are worst at pricing.
+## When the rate is wrong, and when it is only different
+### Worked example 4: the same basket in two places
+Say the same burger costs 5.69 dollars in America and 480 yen in Japan. What rate would make them equal, and what does it tell us?
+Step 1. $\frac{480}{5.69}=84.4$ yen per dollar.
+Step 2. The market rate is 150. So on this basket the yen is $1-\frac{84.4}{150}=43.8$% below the level that would equalise prices.
+Step 3. Purchasing power parity is a poor guide to next year and a fair guide to the next decade. Burgers do not cross borders, wages differ, and poor countries are cheap for a reason: their traded goods must match world prices, their haircuts need not. So read it as a thermometer, not a timetable.
+### Worked example 5: a bill to pay in six months
+A British firm must pay one million euros in six months. The spot rate is 0.85 pounds per euro, and over six months euro rates are 2% and sterling rates 4% a year. What can it do?
+Step 1. Buy the euros forward: $F=0.85\times\frac{1.02}{1.01}=0.858$ pounds per euro, so the bill is fixed at $8.58\times10^{5}$ pounds.
+Step 2. Or do nothing and hope. If the euro rises to 0.92 the bill becomes 920,000 pounds, a swing of some 60,000 on one invoice.
+Step 3. Hedging does not make the firm richer on average: the forward price already contains the interest gap. It buys certainty, and a firm that sells bread should not also be betting on Europe.
+### Worked example 6: why a peg is a one-way bet
+A country holds its currency at a fixed rate. A fund sells 10 thousand million of it forward for three months. The home central bank defends by lifting its rate 10 percentage points above the world's.
+Step 1. If the peg holds, the cost is the interest gap for a quarter: $10{,}000\times\frac{0.10}{4}=250$ million, that is 250 million.
+Step 2. If it breaks by 15%, the gain is $1500$ million, that is 1,500 million.
+Step 3. Six to one, and the defender must pay its own citizens that rate on every mortgage in the country. That asymmetry, not any opinion about fundamentals, is what makes defending a fixed rate so hard, and it is why pegs usually go not slowly but in an afternoon.
+### Worked example 7: can anyone see where it is going?
+Richard Meese and Kenneth Rogoff tested the exchange rate models of the day in 1983, feeding them the true future values of interest rates, money and output.
+Step 1. Even so, none beat the simplest rule of all at horizons up to a year: tomorrow's rate equals today's.
+Step 2. Worse for theory: high-interest currencies ought, by the forward rate, to fall by the interest gap. On average over decades they have fallen by less, so the carry trade earned something. That is the forward premium puzzle, and after forty years there is no settled explanation.
+Step 3. So here is the honest state of it. Over long horizons prices and rates pull together. Over a month nobody, including the people with the fastest computers, can tell you where a major currency is going, and anyone who says otherwise is selling something.
+!exam Write the rate with its units every single time. Then check that the two routes round the square give the same, and only then put in numbers.
+### Going deeper: fifteen minutes in Zurich
+On 6 September 2011 the Swiss National Bank announced that it would no longer let the franc rise above a line: one euro would buy at least 1.20 francs, and it would create francs without limit to hold it. Money had poured into Switzerland looking for safety, and Swiss exporters and hotels were being ruined. The bank held the line for over three years and bought hundreds of thousands of millions of euros doing it. Its officials repeated, right to the end, that the floor was a cornerstone of policy. Then on the morning of 15 January 2015, with no warning, they let it go. Within minutes the franc rose by something like 30% against the euro, the biggest move a major currency has made in the age of electronic trading, before settling near parity. Brokers who had lent their customers twenty or fifty times their money could not close the positions in time; Alpari's British arm went under that week and others needed rescuing. The bank's own holdings of foreign money lost a fortune on paper. Two lessons sit in that morning, and they fight each other. A central bank can hold any rate it likes, because it can print its own money without limit. And it will stop when the bill in its own politics grows too large, which is why no promise about a price is ever quite believed.
+>>>
+F: F=S\,\frac{1+i_d}{1+i_f} :: the forward rate comes from the two interest rates
+F: \frac{A}{C}=\frac{A}{B}\cdot\frac{B}{C} :: cross rates must agree
+F: S_{\text{ppp}}=\frac{P_d}{P_f} :: the rate that equalises one basket
+F: \text{carry}=\frac{S_1}{S_0}(1+i_f)-(1+i_d) :: what borrowing here and lending there earns
+W: Writing a rate without its direction. "1.25" is not a rate; dollars per pound is.
+W: Calling the forward rate a forecast. It is the interest gap, and nothing else.
+W: Judging a currency cheap on purchasing power parity and expecting it back within the year. It can stay away for a decade.
+N: [2] 1.08 dollars per euro and 155 yen per dollar. Yen per euro? Give your answer to 3 significant figures. = 167.4 ~ 0.6
+N: [2] Spot 1.30 dollars per pound, dollar rate 5%, sterling 3%, one year. Forward in dollars per pound? Give your answer to 3 significant figures. = 1.32524 ~ 0.006
+N: [2] Spot 0.80 pounds per euro. How many euros per pound? = 1.25 ~ 0.005
+N: [2] A basket costs 100 at home and 1,450 abroad. The parity rate, in foreign money per unit of home money? = 14.5 ~ 0.058
+N: [2] Borrow at 1%, lend at 9%, the foreign currency falls 6%. Net return in %? Give your answer to 3 significant figures. = 1.44554 ~ 0.006
+N: [2] A firm owes 2 million euros at a forward rate of 0.87 pounds per euro. The bill in pounds? = 1740000 ~ 7000.0
+N: [2] A currency falls from 7.8 to 9.1 per dollar. By what % has it fallen against the dollar? Give your answer to 3 significant figures. = 14.2857 ~ 0.06
+N: [2] Spot 100, forward 102 for a year, foreign rate 3%. What is the home rate, in %? = 5.06 ~ 0.02
+N: [2] 7.5 million million dollars a day. How many days to turn over 25 million million? Give your answer to 3 significant figures. = 3.33333 ~ 0.006
+C: [1] A forward rate is | a forecast of where the spot rate will be on that date | the average of the year | *a price agreed now for an exchange later | the central bank's target | Fixed today, settled later.
+C: [2] If dollars pay more interest than pounds, the dollar trades forward at | a premium | *a discount | the spot rate | nothing | Otherwise lending dollars would be free money.
+C: [2] Triangular arbitrage is possible when | one of the currencies is weaker than it ought to be | rates are high | *three quoted rates do not multiply out | a peg breaks | The round trip must come home.
+C: [2] The carry trade earns the interest gap but carries | no risk | only the risk that the interest gap closes slowly over the year | *the risk of a sudden fall in the currency borrowed against | tax risk | Small gains, rare large losses.
+C: [2] Purchasing power parity works best | over a month, once the markets have had time to settle | for haircuts | *over many years, for goods that can be shipped | for wages | Traded goods must match.
+C: [2] Defending a peg is hard mainly because | the central bank's reserves are always smaller than the money in the market | speculators are rich | *the attacker risks a little interest and the defender risks a lot | the press is hostile | A one-way bet.
+C: [2] Meese and Rogoff found that exchange rate models | beat a simple no-change rule easily at every horizon | *did not beat no change within a year | only work for the yen | predict crises | Even given the future data.
+X: [2] Forward rate from spot $s$, home rate $h$ and foreign rate $f$. (in f,h,s) = s*(1+h)/(1+f)
+X: [2] Borrow at home rate $h$, lend at foreign rate $f$, the foreign currency changes by factor $c$. Net return? (in c,f,h) = c*(1+f)-(1+h)
+Q: [4] Explain why the forward exchange rate is fixed by interest rates and not by opinion.
++ two riskless routes from one money today to the other later :: two routes|two ways|both|square
++ both are agreed today, so no risk is left :: no risk|today|fixed|agreed
++ if they differ, borrow on one and lend on the other for a certain profit :: arbitrage|borrow|certain|free|profit
++ so F = S times the ratio of one plus the rates :: one plus|ratio|formula
+A: There are two ways to turn pounds today into dollars in a year. You can hold pounds, earn sterling interest and change at the forward rate, or change at once and earn dollar interest. Every price in both routes is agreed today, so neither carries any risk. If one route gave more, a trader could borrow in it and lend in the other and take a certain profit without putting up anything of his own. So the two must be equal, which gives the forward rate as the spot rate times one plus the home rate over one plus the foreign rate. Opinion about the future never enters.
+Q: [3] A country's currency is 40% below purchasing power parity. Should you buy it?
++ parity is a weak guide over short horizons :: short|slow|weak|years|decade
++ cheapness may be deserved: low productivity, risk, inflation :: productiv|risk|inflation|reason|poor
++ the interest and the carry matter as well as the level :: interest|carry|yield|cost
+A: Not on that number alone. Purchasing power parity pulls rates together only over many years, and a currency can stay far from it for a decade. Much of the gap is usually deserved: prices of things that cannot be shipped are low because wages there are low, and the rest may be paying for the risk of inflation or default. You would also have to look at what you earn or pay in interest while you wait, since that can swallow the gain.

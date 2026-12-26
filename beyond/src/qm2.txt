@@ -1,0 +1,346 @@
+# Fresh Beyond, Quantum Mechanics, part two.
+
+== qm-4-1
+S: In 1909 a student sat for hours in a dark room in Manchester and counted tiny flashes. Alpha particles were flying at a gold foil. Nearly all went straight on. One in several thousand came back. Ernest Rutherford said it was as if you had fired a shell at tissue paper and it had come back and hit you. Everything we know about the inside of atoms, nuclei and protons was found in this way: throw something at it, and look where it goes.
+<<<
+## Cross sections
+!def Cross section | If a beam with $j$ particles per area and second meets one target, and $N$ particles a second are thrown out of their path, then $\sigma=\dfrac Nj$. It is an area: how large the target **looks** to the beam. Unit: 1 barn $=10^{-28}$ m².
+!def Differential cross section | $\dfrac{d\sigma}{d\Omega}$ counts only those that go into a small cone in a given direction. The sum over all directions is $\sigma$.
+### Worked example 1: how much gets through?
+Neutrons fly through 1 cm of water. Each molecule has $\sigma\approx100$ barn, and there are $3.34\cdot10^{28}$ molecules per m³. How many come through without a hit?
+Step 1. In a thin slice $dx$ the targets cover the share $n\sigma\,dx$ of the area.
+Step 2. So $I=I_0e^{-n\sigma x}$, with $n\sigma=3.34\cdot10^{28}\cdot10^{-26}=334\text{ m}^{-1}$.
+Step 3. $e^{-3.34}=0.0354$. Lead of the same thickness lets most of them pass: $n\sigma\approx37\text{ m}^{-1}$, so $e^{-0.37}=0.69$. Water stops neutrons, lead stops X-rays. With both kinds of light you see different things in the same old statue.
+## Waves meet a target
+Far from the target the wave is $e^{ikz}+f(\theta)\dfrac{e^{ikr}}r$: the old one plus a ball-shaped one. The **scattering amplitude** $f$ holds everything, and $\frac{d\sigma}{d\Omega}=|f(\theta)|^2$.
+!thm Born's approximation | For a weak potential $f$ is the Fourier transform of $V$: $\displaystyle f(\mathbf q)=-\frac m{2\pi\hbar^2}\int V(\mathbf r)\,e^{-i\mathbf q\cdot\mathbf r}\,d^3r$, where $\hbar\mathbf q$ is the momentum that was passed on, $q=2k\sin\frac\theta2$.
+!key Large angle means large $q$, and large $q$ means **small details**. To see something of size $d$ you need $q\approx\frac1d$: a short wave, so high energy.
+### Worked example 2: Rutherford's formula
+The potential is $V=\frac{Z_1Z_2e^2}{4\pi\varepsilon_0r}$. Its Fourier transform is $\frac{Z_1Z_2e^2}{\varepsilon_0q^2}$. Find $\frac{d\sigma}{d\Omega}$.
+Step 1. $f=-\frac{m}{2\pi\hbar^2}\cdot\frac{Z_1Z_2e^2}{\varepsilon_0q^2}$ with $q=2k\sin\frac\theta2$ and $\hbar^2k^2=2mE$.
+Step 2. $\hbar^2q^2=8mE\sin^2\frac\theta2$, so $|f|=\frac{Z_1Z_2e^2}{4\pi\varepsilon_0}\cdot\frac1{4E\sin^2\frac\theta2}$.
+Step 3. $\displaystyle\frac{d\sigma}{d\Omega}=\left(\frac{Z_1Z_2e^2}{16\pi\varepsilon_0E}\right)^2\frac1{\sin^4\frac\theta2}$. Planck's constant has gone. Rutherford found the same formula with classical paths. He was lucky: only for this force do both agree.
+!fig {"t":"chart","x":[10,180],"y":[0,6],"lx":"angle in degrees","ly":"log of the count","xt":[[60,"60"],[90,"90"],[120,"120"]],"c":[{"f":"1-4*log(sin(x*3.14159/360))/2.302585","col":"blue","lab":"small charged nucleus","at":60,"dx":78,"dy":-10},{"p":[[10,5.24],[20,3.9],[30,2.7],[40,1.4],[48,0]],"col":"red","lab":"soft pudding","at":42,"dx":52,"dy":4}]} | A soft, spread out charge never throws anything back. A tiny hard one does. The count at large angles decided it.
+### Worked example 3: how close did they come?
+An alpha particle ($Z=2$) with 5.5 MeV flies straight at gold ($Z=79$). What is the shortest distance?
+Step 1. There all of its energy is electrical: $E=\frac{2\cdot79\,e^2}{4\pi\varepsilon_0r}$, with $\frac{e^2}{4\pi\varepsilon_0}=1.44$ MeV fm.
+Step 2. $r=\frac{158\cdot1.44}{5.5}=41.4$ fm.
+Step 3. Rutherford's formula was still exact. So the nucleus is smaller than 41 fm, while the atom has 300 000 fm: a fly in a cathedral. (Gold's nucleus has a radius of 7 fm.)
+### Worked example 4: which energy for which size?
+Which energy must electrons have to show details of 1 fm?
+Step 1. We need $k\approx\frac1{1\text{ fm}}$, so $pc=\hbar ck=197$ MeV fm $\cdot1\text{ fm}^{-1}=197$ MeV.
+Step 2. That is far above $mc^2=0.511$ MeV, so $E\approx pc\approx200$ MeV.
+Step 3. In the 1950s Robert Hofstadter did it and found that the proton is no point: about 0.8 fm. For details inside the proton one needs GeV. In 1968 electrons with 20 GeV bounced off hard points in there: quarks. Rutherford's trick had worked again.
+## Slow particles know only one number
+!def Scattering length | For slow particles ($k\to0$) the outgoing wave is the same in all directions: $f=-a$ and $\sigma=4\pi a^2$.
+### Worked example 5: a hard ball
+A hard ball with radius $R$ does not let the wave in. Find $\sigma$ for slow particles.
+Step 1. Outside: $u(r)=r\psi=\sin(kr+\delta)$ with $u(R)=0$, so $\delta=-kR$.
+Step 2. $\sigma=\frac{4\pi}{k^2}\sin^2\delta\to4\pi R^2$.
+Step 3. That is **four times** the shadow $\pi R^2$ of a ball. A long wave feels the target from all sides, it bends round it. It never knows how sharp the edge is.
+### Worked example 6: a window in the wall of atoms
+Electrons with about 0.7 eV pass through argon as if it were not there. How can that be?
+Step 1. Inside the atom the potential is deep. The wave swings faster there and comes out shifted by $\delta$.
+Step 2. If $\delta$ is exactly $\pi$, the wave outside looks as if nothing had happened: $\sin^2\delta=0$, so $\sigma=0$.
+Step 3. Carl Ramsauer saw it in 1921, and nobody could explain it with little balls. It was one of the first pictures of the electron as a wave, two years before de Broglie.
+### Going deeper: a photo of a molecule that never stood still
+X-rays scatter from the electrons of a crystal, and the picture of spots is the Fourier transform of the molecule, squared. From some ten thousand spots you compute the place of each atom. But crystals of proteins are hard to grow and are burned by the rays. In 2009 the first X-ray laser was switched on. Its flash lasts less than $10^{-13}$ s and is so strong that it blows the molecule to pieces. But the light has gone through before the atoms have moved. "Diffraction before destruction", people call it. Shoot at a million tiny crystals, one after the other, take a picture of each just before it dies, and put them together. Do it at different times after a flash of green light, and you have a film of how a leaf splits water.
+!exam Remember the two meanings: $\sigma$ is how often, $\frac{d\sigma}{d\Omega}$ is how often **in this direction**. In Born's formula weak potential and high energy are the conditions.
+>>>
+F: I=I_0e^{-n\sigma x} :: what comes through
+F: \frac{d\sigma}{d\Omega}=|f(\theta)|^2,\quad q=2k\sin\frac\theta2 :: amplitude and momentum passed on
+F: \frac{d\sigma}{d\Omega}=\left(\frac{Z_1Z_2e^2}{16\pi\varepsilon_0E}\right)^2\frac1{\sin^4(\theta/2)} :: Rutherford
+F: \sigma=4\pi a^2 :: slow particles, scattering length a
+W: Reading a cross section as the real size of the target. It depends on what you throw and how fast.
+W: Using $\theta$ instead of $\frac\theta2$ in Rutherford's formula.
+W: Thinking that a deeper well always scatters more. At certain depths it scatters nothing.
+N: [2] $n=5\cdot10^{28}$ m⁻³, $\sigma=4$ barn, 5 cm. What share comes through without a hit? Give your answer to 3 significant figures. = 0.367879 ~ 0.0006
+N: [2] By which factor are there more alphas (per solid angle) at 60° than at 180°? = 16 ~ 0.064
+N: [2] The energy of the alphas is doubled. By which factor does the Rutherford cross section fall? = 4 ~ 0.016
+N: [2] How close does a 7.7 MeV alpha come to gold, in fm? Give your answer to 3 significant figures. = 29.5481 ~ 0.06
+N: [2] Which $pc$ in MeV is needed for details of 0.1 fm? ($\hbar c=197$ MeV fm) = 1970 ~ 7.9
+N: [2] A scattering length is 5.0 nm. Find $\sigma$ for slow atoms in nm². Give your answer to 3 significant figures. = 314.159 ~ 0.6
+N: [2] $k=10\text{ nm}^{-1}$. Find $q$ at $\theta=90°$ in nm⁻¹. Give your answer to 3 significant figures. = 14.1421 ~ 0.06
+N: [2] 1000 particles per mm² and second meet one target with $\sigma=0.02$ mm². How many are scattered each second? = 20 ~ 0.08
+N: [2] How thick must a layer with $n\sigma=20\text{ m}^{-1}$ be to halve the beam, in cm? Give your answer to 3 significant figures. = 3.46574 ~ 0.006
+C: [1] Most alphas went straight through the gold, because | gold is soft | *atoms are almost empty | they are fast | they have no charge | The nucleus is tiny.
+C: [2] Small details are seen in particles that were scattered | hardly at all | *through large angles | forwards | slowly | Large $q$.
+C: [2] Neutrons show hydrogen well and X-rays do not, because | hydrogen is light in colour | *X-rays see electrons, and hydrogen has only one | neutrons are charged | X-rays are slow | Neutrons see nuclei.
+C: [2] A slow quantum particle meets a hard ball of radius $R$. $\sigma$ is | $\pi R^2$ | $2\pi R^2$ | *$4\pi R^2$ | 0 | The whole surface, not the shadow.
+C: [2] A charge that is spread over the whole atom would throw alphas | back often | *never back | sideways only | into the atom | Its field is too weak everywhere.
+C: [2] $\delta=\pi$ for slow electrons means | total reflection | *no scattering | absorption | an error | $\sin^2\pi=0$.
+C: [2] Rutherford's formula fails at high energy, because | alphas get tired | *the alphas touch the nucleus and feel the strong force | gold melts | $\hbar=0$ | Then they come closer than its radius.
+X: [2] $n\sigma=s$ and the thickness is $x$. What share is scattered? (in s,x) = 1-exp(-s*x)
+X: [2] Shortest distance for charges with $V=\frac cr$ and energy $E$, head-on. (in c,E) = c/E
+Q: [4] Explain how Rutherford could conclude from a few flashes that the atom has a tiny heavy nucleus.
++ some alphas came back :: back|large angle
++ for that a very strong field in a small space is needed :: strong|small|concentrat
++ a spread out charge would be too weak :: spread|pudding|weak
++ the target must be heavier than the alpha :: heav|mass
++ most went through: mostly empty :: empty|through|most
+A: Nearly all alphas went straight on, so the atom is mostly empty. But a few came back. For that a very strong electric force is needed, which is only possible if the whole positive charge is packed in a tiny space, and this piece must be heavier than the alpha, or it would be pushed away. In a charge spread over the whole atom the field is too weak to turn an alpha round.
+Q: [3] Why do physicists build larger and larger accelerators to see smaller and smaller things?
++ particles are waves with $\lambda=\frac hp$ :: wave|\lambda|h/p
++ details smaller than the wave cannot be seen :: smaller|detail
++ higher momentum means shorter waves :: energy|momentum|shorter
+A: Each particle is a wave with $\lambda=\frac hp$, and a wave cannot show details much smaller than itself. Smaller details need a shorter wave, so a larger momentum and more energy. For 1 fm one needs about 200 MeV, for a thousandth of it 200 GeV.
+
+
+== qm-4-2
+S: You want to copy a file: one click. You want to copy the state of one single atom: impossible. Not hard, impossible, and the proof has three lines. The same three lines make a secret line possible that nobody can listen to without being noticed. And although you cannot copy the state, you can send it across the sea, and it vanishes here in the moment it can appear there.
+<<<
+## When you do not know everything
+!def Density matrix | If a system is in state $|\psi_i\rangle$ with chance $p_i$: $\rho=\sum_ip_i|\psi_i\rangle\langle\psi_i|$. The average of a measurement $A$ is $\operatorname{tr}(\rho A)$. The state is **pure** exactly if $\operatorname{tr}\rho^2=1$.
+### Worked example 1: two kinds of fifty-fifty
+Compare (a) a spin in the state $\frac{|0\rangle+|1\rangle}{\sqrt2}$ and (b) a spin that is $|0\rangle$ or $|1\rangle$ by the toss of a coin.
+Step 1. (a) $\rho=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, (b) $\rho=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+Step 2. Measure up or down: both give 50:50. Now measure along $x$: (a) gives $+$ always, (b) gives 50:50 again.
+Step 3. $\operatorname{tr}\rho^2$ is 1 for (a), $\frac12$ for (b). The numbers off the diagonal are the difference between "both at once" and "one, but I do not know which".
+!def Entangled | A state of two systems that cannot be written as (state of A)·(state of B). Example: $|\Phi\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}$.
+### Worked example 2: what does one half know?
+Alice and Bob share $|\Phi\rangle$. What is the density matrix of Alice's spin alone?
+Step 1. Sum over the possible results of Bob (half each): he finds 0, then she has $|0\rangle$; he finds 1, then she has $|1\rangle$.
+Step 2. $\rho_A=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$: pure chance, in each direction.
+Step 3. The whole is known perfectly ($\operatorname{tr}\rho^2=1$), and its parts are completely unknown. No such thing exists in the everyday world. And whatever Bob does, $\rho_A$ stays the same: he cannot send a message in this way.
+!key **Decoherence.** An air molecule that touches a spin becomes entangled with it. If you look at the spin alone, the numbers off the diagonal have gone. That is why cats are never half dead: too many molecules are watching.
+## No copies
+!thm No cloning | There is no machine that turns $|\psi\rangle|0\rangle$ into $|\psi\rangle|\psi\rangle$ for every state $|\psi\rangle$.
+### Proof
+Suppose it works for $|0\rangle$ and $|1\rangle$: $|0\rangle|0\rangle\to|0\rangle|0\rangle$ and $|1\rangle|0\rangle\to|1\rangle|1\rangle$. Quantum mechanics is linear, so $\frac{|0\rangle+|1\rangle}{\sqrt2}|0\rangle\to\frac{|00\rangle+|11\rangle}{\sqrt2}$. But the copy should be $\frac{(|0\rangle+|1\rangle)(|0\rangle+|1\rangle)}2$, which has $|01\rangle$ and $|10\rangle$ in it as well. A contradiction. $\blacksquare$
+### Worked example 3: a key that nobody can steal
+Alice sends single photons, each in one of two "languages": straight ($0$ or $1$) or slanted ($+$ or $-$), chosen at random. Bob measures in a random language. Later they tell each other the languages (not the results) and keep the photons where they agree. A spy catches each photon, measures and sends a new one. How is she noticed?
+Step 1. The spy guesses the wrong language half of the time. Then the photon she sends on is in the wrong state.
+Step 2. In that case Bob gets a wrong result with chance $\frac12$. Together: $\frac12\cdot\frac12=\frac14$ of the kept bits are wrong.
+Step 3. Alice and Bob compare 50 bits in public. The chance that a spy stays unseen: $\left(\frac34\right)^{50}=5.66\times10^{-7}$. If all agree, nobody was there. This is BB84, thought of by Charles Bennett and Gilles Brassard in 1984.
+## Send a state
+### Worked example 4: teleportation, step by step
+Alice has a spin $a|0\rangle+b|1\rangle$ that she does not know. She and Bob share $|\Phi\rangle$. How does the state get to Bob?
+Step 1. All three: $\frac1{\sqrt2}(a|0\rangle+b|1\rangle)(|00\rangle+|11\rangle)$. Write Alice's two spins in the four entangled states $\Phi^\pm=\frac{|00\rangle\pm|11\rangle}{\sqrt2}$, $\Psi^\pm=\frac{|01\rangle\pm|10\rangle}{\sqrt2}$.
+Step 2. Sorted: $\frac12\big[\Phi^+(a|0\rangle+b|1\rangle)+\Phi^-(a|0\rangle-b|1\rangle)+\Psi^+(a|1\rangle+b|0\rangle)+\Psi^-(a|1\rangle-b|0\rangle)\big]$.
+Step 3. Alice measures which of the four it is. Each has the chance $\frac14$. She tells Bob the result, 2 ordinary bits, by phone.
+Step 4. Bob does nothing, flips a sign, swaps 0 and 1, or both. Then he has $a|0\rangle+b|1\rangle$. Alice's own state is destroyed: no copy. And before the phone call Bob has only noise: nothing went faster than light.
+!fig {"t":"draw","h":240,"e":["box 30 130 150 60 blue","text 105 165 blue |Alice","box 300 130 150 60 red","text 375 165 red |Bob","ring 240 50 24 gold","text 240 55 gold |pair","arrow 220 66 130 126 gold","arrow 260 66 350 126 gold","arrow 40 60 62 126 ink","text 50 50 ink |a, b","arrow 184 160 296 160 t","text 240 150 t |2 bits","arrow 420 126 442 62 ink","text 432 50 ink |a, b","text 240 226 t |the state is gone here when it is there"]} | One entangled pair and two ordinary bits carry one unknown quantum state.
+## Computing with quantum bits
+!def Qubit and gate | A **qubit** is $a|0\rangle+b|1\rangle$. $n$ qubits need $2^n$ numbers. A **gate** is a unitary matrix, such as $H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$: it makes both out of one, and undoes itself.
+### Worked example 5: one question instead of two
+A box computes $f(x)$ for one bit $x$, with $f(x)$ 0 or 1. Is $f(0)=f(1)$? An ordinary computer must ask twice. Do it with one question.
+Step 1. The box can be built so that it sends $|x\rangle\to(-1)^{f(x)}|x\rangle$.
+Step 2. Start with $H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}$. After the box: $\frac{(-1)^{f(0)}|0\rangle+(-1)^{f(1)}|1\rangle}{\sqrt2}$.
+Step 3. Apply $H$ again. If the signs are equal, $|0\rangle$ comes out for sure, else $|1\rangle$. One question.
+Step 4. You did **not** learn both values. You learned only if they are equal. A quantum computer does not try all answers and pick the best. It lets the wrong ones cancel.
+### Worked example 6: how many numbers for 50 qubits?
+Step 1. $2^{50}=1.13\cdot10^{15}$ complex numbers.
+Step 2. At 16 bytes each: $1.8\cdot10^{16}$ bytes, 18 million gigabytes. No ordinary computer has so much memory at hand.
+Step 3. And with 300 qubits there are more numbers than atoms in the visible universe. But when you measure, you get only 300 bits. The art is to make these bits useful.
+### Going deeper: repair without looking
+A quantum bit is spoiled by the smallest touch. How can one compute for hours with it? An ordinary code would make three copies and ask the majority. But copies are forbidden, and looking destroys. In 1995 Peter Shor found the way out. Spread one qubit over several, as in $a|000\rangle+b|111\rangle$. Then do not ask "what are you?" but only "are the first and the second equal?" This tells you if and where a flip happened, and nothing about $a$ and $b$. So you can repair it without having learned what you repaired. A small slip becomes either no slip or a full one, just by asking. For years this was only theory. In 2024 a chip showed for the first time that a larger code makes a better qubit: more parts, fewer mistakes. That was the point where many people began to believe.
+!exam To test if a state of two spins is entangled, write it as $c_{00}|00\rangle+c_{01}|01\rangle+c_{10}|10\rangle+c_{11}|11\rangle$. It is a product exactly if $c_{00}c_{11}=c_{01}c_{10}$.
+>>>
+F: \rho=\sum_ip_i|\psi_i\rangle\langle\psi_i|,\quad\langle A\rangle=\operatorname{tr}(\rho A) :: density matrix
+F: \operatorname{tr}\rho^2=1\iff\text{pure} :: otherwise smaller
+F: c_{00}c_{11}=c_{01}c_{10}\iff\text{not entangled} :: two spins
+W: "Entanglement sends messages faster than light." Each side alone sees pure chance.
+W: "Teleportation makes a copy." The first state is destroyed.
+W: "A quantum computer tries all answers at once and shows the right one." Without clever cancelling you get a random one.
+N: [2] A spin is $|0\rangle$ with chance 0.8 and $|1\rangle$ with chance 0.2. Find $\operatorname{tr}\rho^2$. = 0.68 ~ 0.0027
+N: [2] The same spin: what is the average of $\sigma_z$ (values $+1$ for 0, $-1$ for 1)? = 0.6 ~ 0.0024
+N: [2] A spy is on the line. What is the chance to notice her with 10 compared bits? Give your answer to 3 significant figures. = 0.943686 ~ 0.0006
+N: [2] How many compared bits push the chance of an unseen spy below 1%? = 17 ~ 0.068
+N: [2] How many complex numbers describe 12 qubits? Give your answer to 3 significant figures. = 4096.0 ~ 6.0
+N: [2] In BB84 1000 photons are sent and all arrive. How many bits are kept, on average? = 500 ~ 2.0
+N: [2] $|\psi\rangle=0.6|0\rangle+0.8|1\rangle$. After $H$, what is the chance for 0? = 0.98 ~ 0.0039
+N: [2] How many ordinary bits must be sent to teleport 5 qubits? = 10 ~ 0.04
+N: [2] $\frac{|00\rangle+|01\rangle+|10\rangle+c|11\rangle}N$ is not entangled for which $c$? = 1 ~ 0.004
+C: [1] Which state is entangled? | $|01\rangle$ | $\frac{|00\rangle+|01\rangle}{\sqrt2}$ | *$\frac{|01\rangle-|10\rangle}{\sqrt2}$ | $|11\rangle$ | $0\cdot0\ne\frac12\cdot(-\frac12)$.
+C: [2] Decoherence means that | the spin stops | *the surroundings become entangled with the system | energy is lost | the spin is copied | The part alone looks mixed.
+C: [2] No cloning follows from | energy | *linearity | relativity | the size of atoms | Three lines of proof.
+C: [2] Before Alice phones, Bob's teleported spin | is already right | *looks like pure chance | does not exist | is Alice's copy | One of four versions, he does not know which.
+C: [2] $H$ applied twice gives | $H$ | *the same state as before | 0 | a random state | $H^2=1$.
+C: [2] Measuring $n$ qubits gives | $2^n$ numbers | *$n$ bits | one bit | the whole state | The rest is gone.
+C: [2] Why is an ordinary amplifier no way to spy on BB84? | it is too slow | *it cannot copy an unknown photon without mistakes | photons have no energy | it is forbidden by law | No cloning.
+X: [2] A spin is $|0\rangle$ with chance $p$, else $|1\rangle$. Write $\operatorname{tr}\rho^2$. (in p) = p^2+(1-p)^2
+X: [2] What is the chance that a spy on BB84 stays unseen in $n$ compared bits? (in n) = (3/4)^n
+Q: [5] Alice and Bob share the pair $\frac{|00\rangle+|11\rangle}{\sqrt2}$. A friend says: "Alice measures, Bob's spin jumps at once. So she can send a message faster than light." Explain what is right and what is wrong.
++ results agree, for any distance :: agree|same|equal
++ Alice cannot choose her result: it is random :: random|choose|chance
++ Bob sees 50:50 whatever she does :: 50|half|whatever|same statistics
++ only when they compare do they see the connection :: compare|phone|later
++ and comparing needs an ordinary message :: ordinary|light|signal|message
+A: It is right that the results agree, however far apart they are. But Alice cannot choose what she gets: 0 or 1 comes by chance. So Bob sees half zeros and half ones, whether she has measured or not, and whatever she measured. He can learn nothing from his spin alone. Only when they compare their lists do they see the connection, and for that they need an ordinary message, which is not faster than light.
+Q: [3] Why is it impossible to copy an unknown quantum state, but no problem to copy a book?
++ to copy a book you read it and it stays as it is :: read|look
++ reading a state changes it and gives only part of it :: chang|destroy|disturb|part
++ or: linearity forbids it :: linear|clon
+A: A book can be read without changing it, and reading tells everything. A single quantum state gives only one result when it is measured, not its numbers $a$ and $b$, and it is changed by it. And a machine that copies without reading is forbidden, because quantum mechanics is linear: a machine that copies $|0\rangle$ and $|1\rangle$ makes an entangled pair out of their sum, not two copies.
+
+== qm-5-1
+S: A pendulum in quantum mechanics has two places only: up and down. Give it light of just the right colour, and it swings between them as calmly as a child on a swing. Stop at half time and it is in both. On this swing hang the best clocks in the world, the scanner in the hospital, and every quantum computer. Then the environment walks past, just once, and looks. What is left is a coin.
+<<<
+## The swing
+!thm Rabi (1937) | Two levels, energy apart $\hbar\omega_0$, driven at the frequency $\omega$ with the strength $\hbar\Omega$. If it starts below: $P_{\text{up}}(t)=\frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2\!\left(\frac{\sqrt{\Omega^2+\Delta^2}}2\,t\right)$, with $\Delta=\omega-\omega_0$.
+### Worked example 1: exactly half
+$\Omega=2\pi\cdot50$ kHz, exactly on resonance. When is it surely up? When half?
+Step 1. $\Omega t=\pi$: $t=\frac{1}{2\cdot50\,000}=10$ µs. A **π pulse**: turns 0 into 1. A NOT gate.
+Step 2. Half the time, 5 µs: a **π/2 pulse**: $\frac{|0\rangle-i|1\rangle}{\sqrt2}$, both at once.
+Step 3. Twice as long, 20 µs: below again. But not quite as before: the state has changed its **sign**. One has to turn a spin twice round to have it back. This minus has been seen in the interference of neutrons (1975).
+### Worked example 2: a little out of tune
+$\Delta=2\Omega$. How far up does it get at most?
+Step 1. $\frac{1}{1+4}=0.2$. And it swings $\sqrt5$ times as fast.
+Step 2. The width of the resonance is about $\Omega$: a gentle drive is choosy, a strong one is not.
+Step 3. So one hits **one** atom's colour and leaves its neighbours alone, and in an MRI one slice of the body: there the field, and with it $\omega_0$, is a little different at each height.
+!fig {"t":"chart","x":[0,13.5],"y":[0,1.25],"lx":"time, in units of 1/Ω","ly":"P(up)","h":240,"xt":[[3.1416,"π"],[6.2832,"2π"],[9.4248,"3π"]],"yt":[[1,"1"]],"c":[{"f":"(sin(x/2))^2","col":"red","lab":"in tune","at":3.1,"dx":0,"dy":-14},{"f":"0.2*(sin(1.118*x))^2","col":"blue","lab":"out of tune","at":4.2,"dx":6,"dy":-46}]} | In tune the swing goes all the way. Out of tune it is quicker and hardly leaves the ground.
+## Two pulses and a wait
+### Worked example 3: Ramsey's clock
+π/2, wait for $T$, π/2. The chance of being up is $\cos^2\frac{\Delta T}2$. $T=0.5$ s. How narrow is the line?
+Step 1. From top to zero: $\Delta T=\pi$; in frequency $\frac{1}{2T}=1$ Hz.
+Step 2. Caesium: $\nu=9\,192\,631\,770$ Hz, by which the second is **defined**. The half width is one part in $10^{10}$, and one finds the middle to a millionth of that.
+Step 3. The wait is the ruler: the longer, the finer. So one throws the atoms up like water in a fountain; for they come back after half a second. Light clocks with strontium ($4.3\cdot10^{14}$ Hz) are better than $10^{-18}$ today: less than a second in the age of the universe, and they notice if you lift them by a centimetre.
+### Worked example 4: how long can one keep a secret?
+!def Density matrix | $\rho=\sum p_i|\psi_i\rangle\langle\psi_i|$. The diagonal: chances. Off it: **coherence**, the ability to interfere. $\langle A\rangle=\operatorname{Tr}(\rho A)$.
+$\frac{|0\rangle+|1\rangle}{\sqrt2}$ against a coin that lies at 0 or 1. What is the difference?
+Step 1. $\rho_1=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, $\rho_2=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$. Looking for 0 or 1: the same.
+Step 2. Do a π/2 pulse first: the first gives a **sure** result, the coin still 50:50. $\operatorname{Tr}\rho^2$: 1 and $\frac12$.
+Step 3. Noise makes the first into the second: the corners fall like $e^{-t/T_2}$. With $T_2=100$ µs, after 30 µs: $0.741$ left. That is what quantum computers fight against.
+### Worked example 5: why is there no cat in both states?
+A grain of dust, 10 µm, in two places 10 µm apart. Air molecules hit it: $10^{18}$ each second at normal pressure. How long does the "both" live?
+Step 1. Each molecule that bounces off carries off where the grain is. The two states of the **air** soon have nothing in common: $\langle E_1|E_2\rangle\to0$.
+Step 2. The corner of $\rho$ is multiplied by just this. One hit is enough: $10^{-18}$ s.
+Step 3. Nobody needs to look. The world looks. That is called **decoherence** (H. Dieter Zeh, 1970). It explains why one never sees both; why then this one and not the other comes, it does not explain. About this people argue to this day.
+## The angle that remembers the way
+### Worked example 6: once round
+!thm Berry (1984) | Turn the field that holds a spin slowly once round a closed way. Besides $-\frac{Et}\hbar$ the state gets a phase $\gamma=-m\,\Omega_{\text{solid}}$: minus $m$ times the solid angle that the way encloses.
+Field at 60° to the axis, once round. A spin $\frac12$ along it?
+Step 1. Solid angle: $2\pi(1-\cos60°)=\pi$.
+Step 2. $\gamma=-\frac\pi2$. It does not depend on how fast (if only slow), nor on how strong the field is. Only on the **shape** of the way.
+Step 3. You know this without quanta: Foucault's pendulum in Paris (49° N) comes back after a day turned by $360°\sin48.85°=271$°: 360° less the solid angle. Or: arm forward, turn, down: the thumb points elsewhere although you never twisted it.
+### Worked example 7: a push at the wrong time
+An oscillator in the ground state is pushed evenly for a time $T$ with the force $F$. Chance of still finding it below?
+Step 1. The push makes $|\alpha|^2=\frac{F^2}{2m\hbar\omega}\left(\frac{2\sin(\omega T/2)}{\omega}\right)^2$ quanta on average.
+Step 2. $P_0=e^{-|\alpha|^2}$. For $|\alpha|^2=0.7$: $0.497$.
+Step 3. If $T$ is exactly one period: nothing at all, the second half undoes the first. A crane driver knows that: brake after a full swing, and the load hangs still.
+### Going deeper: a good question
+Isidor Rabi came to New York as a small child in 1899, from a family so devout that at home one did not say the Earth goes round the Sun. When he came back from school his mother did not ask what he had learned but: "Izzy, did you ask a good question today?" In 1937 he sent molecules in a beam through a magnet and turned the frequency of a small coil until they fell out of step: he had heard the nucleus. For this he got the Nobel Prize in 1944. His pupil Norman Ramsey was annoyed that the magnet was not even everywhere, and then had the idea of the two short pulses with nothing between: the line became narrower **and** no longer cared about the magnet. That is the clock. In the 1940s Felix Bloch and Edward Purcell heard the same tone in water and in wax. Purcell wrote that on his way home through the snow he saw the heaps by the roadside with new eyes: great piles of protons, quietly turning in the Earth's field. When Rabi was old and ill he was pushed into a scanner. In the shiny inside of the tube he saw his face, oddly bent. "I never thought my work would come to this," he said.
+!exam On resonance: chance $\sin^2\frac{\Omega t}2$. A π pulse turns over, a π/2 pulse makes both. "Both" and "one or the other" differ only in the corners of $\rho$.
+>>>
+F: P=\frac{\Omega^2}{\Omega^2+\Delta^2}\sin^2\frac{\sqrt{\Omega^2+\Delta^2}\,t}2 :: Rabi's swing
+F: \delta\nu\approx\frac1{2T} :: Ramsey: wait longer, see finer
+F: \rho_{01}(t)=\rho_{01}(0)\,e^{-t/T_2} :: coherence that fades
+F: \gamma=-m\,\Omega_{\text{solid}} :: Berry's phase of a turned spin
+W: "Both at once is the same as not knowing." A π/2 pulse tells one from the other.
+W: "A π pulse twice is nothing." The state has changed its sign.
+W: "Decoherence needs an observer." One molecule of air will do.
+N: [2] $\Omega=2\pi\cdot2$ MHz on resonance. Length of a π pulse in µs? = 0.25 ~ 0.001
+N: [2] On resonance, $\Omega t=\frac{2\pi}3$. The chance of being up? = 0.75 ~ 0.003
+N: [2] $\Delta=\Omega$. The greatest chance of being up? = 0.5 ~ 0.002
+N: [2] $T=0.2$ s between Ramsey's pulses. From the top to the first zero, in Hz? = 2.5 ~ 0.01
+N: [2] $T_2=50$ µs. After how many µs is half of the coherence left? Give your answer to 3 significant figures. = 34.6574 ~ 0.06
+N: [2] $\operatorname{Tr}\rho^2$ for $\rho=\operatorname{diag}(0.8,0.2)$? = 0.68 ~ 0.0027
+N: [2] $\rho=\frac12\begin{pmatrix}1&0.6\\0.6&1\end{pmatrix}$. $\langle\sigma_x\rangle$? = 0.6 ~ 0.0024
+N: [2] By how many degrees does a Foucault pendulum turn in a day at 30° north? = 180 ~ 0.72
+N: [2] A strontium clock with $4.29\cdot10^{14}$ Hz, one part in $10^{18}$. By how many mHz is that? = 0.429 ~ 0.0017
+C: [1] A π pulse turns the state 0 into | both | *1 | nothing | 0 | NOT.
+C: [2] A weaker drive makes the resonance | wider | *narrower | higher | vanish | Gentle is choosy.
+C: [2] The corners of the density matrix say | how likely 0 is | *whether it can interfere | the energy | how warm it is | Coherence.
+C: [2] For a pure state $\operatorname{Tr}\rho^2$ is | 0 | 1/2 | *1 | 2 | And smaller for any mixture.
+C: [2] Decoherence arises since | the grain is heavy | *the surroundings learn which state it is | somebody thinks | time ends | Air is enough.
+C: [2] Berry's phase depends on | the time | the strength of the field | *the solid angle of the way | the mass | Geometry.
+C: [2] Ramsey's method gets finer if one | drives harder | *waits longer between the pulses | takes more light | cools the magnet | The wait is the ruler.
+X: [2] On resonance: chance of being up after the time $t$ with the drive $w$ ($=\Omega$)? (in t,w) = sin(w*t/2)^2
+X: [2] Greatest chance of being up with the drive $w$ and the detuning $d$? (in d,w) = w^2/(w^2+d^2)
+Q: [4] Somebody gives you a thousand atoms. Either all are in (|0⟩+|1⟩)/√2, or half are in 0 and half in 1. How do you find out which?
++ measuring directly gives 50:50 in both :: directly|both|50|same
++ first a π/2 pulse (known phase) :: pi/2|π/2|pulse|rotate|x
++ then superposition gives a sure result :: sure|all|always|certain
++ mixture still 50:50 :: mixture|still|half
+A: If I simply look, both give half 0 and half 1. So I first give each atom a π/2 pulse with the right phase. This turns the state (|0⟩+|1⟩)/√2 entirely into one of the two levels, so all the atoms give the same. An atom in 0 or 1 however is made into "both" by the pulse, and then gives half and half. If all thousand are alike it was the superposition.
+Q: [3] Why does a quantum computer have to be so cold and so well shut off?
++ any contact carries off information :: contact|environment|surroundings|air|heat
++ coherence decays, T2 :: coherence|T2|decay|interfere
++ calculation must be done before :: before|time|gates|enough
+A: The calculation lives on the interference of many possibilities. Each photon of heat and each molecule that touches a qubit carries off a little of what state it is in. Then the coherence fades, within the time $T_2$, and the qubit becomes an ordinary coin. Cold and shut off, $T_2$ is long enough for many gates to be done before that.
+
+
+== qm-5-2
+S: Schrödinger's equation has a blot: it knows nothing of Einstein. For the fast electrons in gold it gives the wrong colour: silver. In 1928 a silent man of twenty-five in Cambridge looked for an equation that is as beautiful with space as with time. He found it. It explained the spin, which nobody had put in. And it demanded a kind of matter that nobody had ever seen.
+<<<
+## The root of a sum
+### Worked example 1: why not simply square?
+$E^2=p^2c^2+m^2c^4$ with $E\to i\hbar\partial_t$, $p\to-i\hbar\nabla$ gives the Klein–Gordon equation. What is wrong with it?
+Step 1. It has $\partial_t^2$: one must know $\psi$ **and** $\dot\psi$ at the start. The state alone is not enough.
+Step 2. The density that is conserved is $\propto\operatorname{Im}(\psi^*\dot\psi)$ and can be **negative**. A chance of −20%?
+Step 3. (For particles without spin it is right today: read as a density of charge.) Dirac wanted something of first order in time. Then space has to come in first order too: $E=c\,\boldsymbol\alpha\cdot\mathbf p+\beta mc^2$.
+!thm Dirac's condition | $(\alpha p\,c+\beta mc^2)^2=p^2c^2+m^2c^4$ holds if $\alpha_i^2=\beta^2=1$ and all of them **anticommute**: $\alpha_i\alpha_j=-\alpha_j\alpha_i$, $\alpha_i\beta=-\beta\alpha_i$.
+### Worked example 2: numbers cannot do that, matrices can
+In one dimension: find $\alpha$, $\beta$. What are the energies?
+Step 1. $\alpha=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\beta=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. $\alpha\beta=\begin{pmatrix}0&-1\\1&0\end{pmatrix}=-\beta\alpha$ ✓.
+Step 2. $H=\begin{pmatrix}mc^2&pc\\pc&-mc^2\end{pmatrix}$: trace 0, determinant $-(m^2c^4+p^2c^2)$.
+Step 3. $E=\pm\sqrt{p^2c^2+m^2c^4}$. In three dimensions one needs **four** such matrices, and that takes $4\times4$. So $\psi$ has four entries. Two are for the spin. And the other two?
+## What came out unasked
+### Worked example 3: the spin is a present
+Put a magnetic field in: $\mathbf p\to\mathbf p+e\mathbf A$. For slow electrons there remains $\frac{(\boldsymbol\sigma\cdot(\mathbf p+e\mathbf A))^2}{2m}$. What is in it?
+Step 1. $(\sigma\cdot a)(\sigma\cdot b)=a\cdot b+i\sigma\cdot(a\times b)$. Since $\mathbf p$ also acts on $\mathbf A$: $\frac{(\mathbf p+e\mathbf A)^2}{2m}+\frac{e\hbar}{2m}\,\boldsymbol\sigma\cdot\mathbf B$.
+Step 2. A little magnet of strength $\frac{e\hbar}{2m}$ with the spin $\frac\hbar2$: twice as much as a rotating charge would have. $g=2$.
+Step 3. That had been measured and was a riddle. Today: $g=2.002\,319\,304\,36$, and theory agrees in some twelve digits. The bit above 2 comes from the vacuum: $\frac{g-2}2\approx\frac\alpha{2\pi}=0.00116$ (Schwinger, 1948; it is carved on his gravestone).
+### Worked example 4: hydrogen, a hair finer
+!key $E_{n,j}\approx-\frac{13.6\ \text{eV}}{n^2}\left[1+\frac{\alpha^2}{n^2}\left(\frac n{j+\frac12}-\frac34\right)\right]$
+The two levels with $n=2$: $j=\frac12$ and $j=\frac32$. Difference?
+Step 1. Brackets: $\frac21-\frac34=1.25$; $\frac22-\frac34=0.25$.
+Step 2. $\Delta E=\frac{13.6}4\cdot\frac{(1/137)^2}4\cdot1=4.53\cdot10^{-5}$ eV, i.e. 10.9 GHz.
+Step 3. So the red line of hydrogen is in truth double. One had seen it since 1887. But $2s_{1/2}$ and $2p_{1/2}$ should be exactly equal, says Dirac. In 1947 Willis Lamb found a gap of 1.06 GHz: again the vacuum. With that modern physics began.
+### Worked example 5: why gold is golden
+Innermost electron of gold, $Z=79$. How fast is it? What does this do?
+Step 1. $\frac vc\approx Z\alpha=\frac{79}{137}=0.576$.
+Step 2. $\gamma=\frac1{\sqrt{1-0.332}}=1.22$: heavier, so its orbit is about 20% closer. All s shells shrink with it, also the outer one; the d shells are better shielded and swell.
+Step 3. So the step from 5d to 6s is smaller: 2.4 eV instead of more than 3: blue light is swallowed, yellow stays. Silver swallows only ultraviolet. For the same reason mercury is liquid, and a car battery owes most of its 2 volts to Einstein.
+## The other two
+### Worked example 6: a sea and a hole
+!fig {"t":"draw","h":240,"e":["box 60 24 360 60 blue","box 60 150 360 60 red","dash 60 117 420 117 dim","text 448 88 ink |+mc²","text 448 156 ink |-mc²","text 450 121 dim |0","disc 240 58 7 blue","ring 240 180 7 red","arrow 240 168 240 70 gold","text 268 104 gold |2mc²","text 140 58 blue |electron","text 132 184 red |hole = positron"]} | A photon of more than 1.02 MeV lifts an electron out of the full sea. The hole behaves like an electron with a plus.
+There are states with $E<-mc^2$, without a floor. Why does an electron not fall in, for ever?
+Step 1. Dirac, 1930: they are all **full**. Pauli forbids it.
+Step 2. A photon with $E\ge2mc^2=1.02$ MeV can lift one out. What stays is a hole: missing negative charge = positive, with the same mass.
+Step 3. He thought at first it was the proton (mass wrong by 1836 times!). In 1931 he took heart: "an anti-electron". On 2 August 1932 Carl Anderson, who did not know this, saw in his cloud chamber a track that curved the wrong way. Today every hospital with PET uses them. (The sea is no longer needed: field theory gives antiparticles a positive energy. It is a good picture nonetheless; in a semiconductor it is the plain truth.)
+### Worked example 7: the wall that lets through
+A wall, twice as high as $mc^2$ and more, stands before an electron. What does Dirac's equation say?
+Step 1. Within the wall there are states of the "sea" at just the same energy: it goes **through**, almost without loss (Klein, 1929). A scandal.
+Step 2. For electrons that would need $\frac{2mc^2}{e\lambda_C}$: about $\frac{1.02\cdot10^6}{3.9\cdot10^{-13}}=2.65\cdot10^{18}$ V/m. No one has that.
+Step 3. But in **graphene** electrons obey $E=\pm v|p|$: Dirac without mass, at $v=\frac c{300}$. There it was seen in 2009. So electrons in a pencil line cannot be stopped by any barrier that they hit head on: lovely for physics, dreadful for a transistor, which should be able to say "off".
+### Going deeper: the strangest man
+Paul Dirac grew up in Bristol. His father, a Swiss teacher of French, allowed only French at table, and as Paul could not say in it what he wanted to say he said nothing. He kept this up. His colleagues at Cambridge defined a unit, the *dirac*: one word an hour. When after a talk a listener said "I don't understand the equation on the top right" he was silent for a long time. The chairman asked if he would like to answer. "That was not a question. It was a comment." He wanted to refuse the Nobel Prize for 1933 for fear of the newspapers, until Rutherford told him that then there would be more of them. In his equation he saw above all that it was **beautiful**, and said later that this is more important than that it fits the experiment, for the experiment might yet be wrong. When he was asked how he had found it he answered: "I was playing with it." In Westminster Abbey there lies a stone not far from Newton's with one line: $i\gamma\cdot\partial\psi=m\psi$. Nearly all of chemistry hangs on that one line.
+!exam Always first $\frac vc\approx Z\alpha$: is it worth being relativistic at all? Corrections go like $(Z\alpha)^2$.
+>>>
+F: E=\pm\sqrt{p^2c^2+m^2c^4} :: two signs, one of them antimatter
+F: \alpha_i\alpha_j=-\alpha_j\alpha_i,\ \alpha_i^2=1 :: what numbers cannot do and matrices can
+F: \frac vc\approx Z\alpha :: speed of the innermost electron
+F: E_\gamma\ge2mc^2 :: to make a pair
+W: "Spin comes from relativity." It needs only the first order; but with Dirac it comes by itself, and with $g=2$.
+W: "Antimatter has negative energy." It has positive mass and energy, and falls down.
+W: "A pair can form in empty space from one photon." It needs a nucleus nearby to take up momentum.
+N: [2] $pc=3$ MeV, $mc^2=4$ MeV. $E$ in MeV? = 5 ~ 0.02
+N: [2] $\frac vc$ of the innermost electron of uranium ($Z=92$)? Give your answer to 3 significant figures. = 0.671356 ~ 0.0006
+N: [2] And its $\gamma$? Give your answer to 3 significant figures. = 1.34928 ~ 0.006
+N: [2] The least photon energy in MeV for a muon pair (105.7 MeV each)? Give your answer to 3 significant figures. = 211.4 ~ 0.6
+N: [2] The bracket $\frac n{j+1/2}-\frac34$ for $n=3$, $j=\frac52$? = 0.25 ~ 0.001
+N: [2] $\alpha^2$ in units of $10^{-5}$? Give your answer to 3 significant figures. = 5.32514 ~ 0.006
+N: [2] An electron and a positron at rest become two photons. Energy of each in MeV? = 0.511 ~ 0.002
+N: [2] Compton wavelength $\frac{h}{mc}$ of the electron in pm? Give your answer to 3 significant figures. = 2.42635 ~ 0.006
+N: [2] How many entries has Dirac's $\psi$ in three dimensions? = 4 ~ 0.016
+C: [1] Dirac wanted an equation of first order in | mass | *time and space | charge | temperature | As fair to one as to the other.
+C: [2] The matrices must | commute | *anticommute and have the square 1 | be real | be 2 by 2 | So that the mixed terms cancel.
+C: [2] Of the four entries two are for the spin and two for | gravity | *the antiparticle | light | the proton | Negative energies.
+C: [2] That $g=2$ | was put in by hand | *came out of the equation | is false | holds for all particles | A present.
+C: [2] Gold is yellow since | it is heavy to lift | *its s electrons are fast and sit deeper | it is pure | it rusts | Zα is 0.58.
+C: [2] A single photon in empty space makes no pair since | it is too weak | *momentum and energy cannot both be kept | of the charge | of the spin | Somebody has to take the recoil.
+C: [2] In graphene electrons move as if they had | much mass | *no mass | no charge | spin 1 | A straight cone.
+X: [2] Energy of a particle with $p$, $m$ and $c=1$? (in m,p) = (m^2+p^2)^(1/2)
+X: [2] $\gamma$ of the innermost electron, with $z=Z$ and $a=\alpha$? (in a,z) = (1-a^2*z^2)^(-1/2)
+Q: [4] How did Dirac come from a formula to a new particle?
++ equation linear in E and p, square gives Einstein :: linear|first order|root|square
++ solutions with negative energy :: negative
++ all filled, hole acts as positive charge :: filled|sea|hole
++ positron found 1932 :: positron|Anderson|1932|found
+A: Dirac looked for an equation of first order in energy and momentum whose square gives Einstein's formula. This only works with matrices, and it has twice as many solutions as expected: half have negative energy. So that ordinary electrons do not fall down there he took these states to be full. If one is lifted out a hole remains, and it behaves like a particle of the same mass with positive charge. In 1932 Anderson found just this in cosmic rays: the positron.
+Q: [3] Mercury is liquid at room temperature, its neighbours are not. What has relativity to do with that?
++ Z = 80, inner electrons near 0.58 c :: 80|fast|0.58|speed
++ s shells shrink, 6s held tight :: s|shrink|closer|tight
++ hardly shares its electrons, weak bonds, low melting point :: weak|bond|share|melting
+A: With 80 protons the inner electrons go at more than half the speed of light. They become heavier, and the s shells shrink. So the two outer 6s electrons of mercury are bound unusually tightly, and the atom hardly shares them with its neighbours. The bonds in the metal are weak, and the melting point lies at −39 °C. Calculated without relativity mercury would be solid at room temperature.

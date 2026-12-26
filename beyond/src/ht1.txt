@@ -1,0 +1,447 @@
+# Fresh Beyond, Discover: How Things Work.
+
+== ht-1-1
+S: A full jumbo weighs as much as sixty elephants, and it rides on air. Ask ten adults why it flies, and most will tell you a story that is wrong. You can find out the right one with your hand out of a car window.
+<<<
+!guess Many books say: the air over the wing has a longer way and must hurry to meet the air from below again. What is wrong with that? | Nothing, it is right | The air below is faster | *The two never meet again | There is no air above | The air above gets to the back first. It has no date with the other half.
+## Fly level
+!lab aerofoil
+Hold your hand flat out of a car window and tilt it up a little at the front. It is pushed up. That is a wing.
+A wing turns the air downwards. The air is pushed down, and so it pushes the wing up. Above the wing the air is thinner and faster, below it is a bit thicker. Both descriptions are true, and they are the same thing.
+!key Wing pushes air down, air pushes wing up.
+## Three things decide the lift
+1. Speed. Twice as fast gives four times the lift.
+2. The area of the wing.
+3. How much the wing is tilted against the air.
+That is why slow planes fly with their nose up, and why flaps come out before landing: they make the wing bigger and more bent.
+!def Stall | When the wing is tilted too far, the air no longer follows its top side and breaks away. The lift drops suddenly.
+A stall has nothing to do with the engine. Every pilot practises it. What helps: nose down, pick up speed, and the air follows the wing again.
+## And what does a paper plane need?
+The same. It has no engine, so it must always go down a little to stay fast. If you give it a small weight at the front, it flies better, because then it does not tip up and stall.
+!note Some planes can fly upside down. By the story with the longer way they would have to fall out of the sky. In truth they just tilt the wing enough, the other way.
+!warn Bernoulli's law is not wrong. Faster air does have lower pressure. Wrong is only the reason given for why it is faster.
+>>>
+F: L=\tfrac12\,\varrho\,v^2 A\,C_L :: lift: density of the air, speed, area, and how the wing is tilted
+W: Telling the story in which the air has to meet again.
+W: Thinking that a stall means the engine has stopped.
+C: [1] What does a wing do with the air? | It sucks it in | *It pushes it down | It heats it | It holds it still | The push back carries the plane.
+N: [1] A plane flies three times as fast, all else the same. How many times the lift does it get? = 9 ~ 0
+A: $3^2=9$.
+C: [1] What happens in a stall? | The engine stops | *The air breaks away from the top of the wing | The wing breaks | The wheels jam | The wing was tilted too far.
+C: [2] Why does a plane fly with its nose higher when it is slow? | To see better | To save fuel | *A slow wing must be tilted more to give the same lift | It is lighter then | Less speed has to be made up for by more tilt.
+N: [2] At 100 km/h a wing carries 500 kg. How many kg does it carry at 200 km/h, tilted the same? = 2000 ~ 0
+A: Twice the speed, four times the lift.
+C: [2] Your plane is stalling. What do you do? | Pull the nose up | *Push the nose down and get faster | Turn the engine off | Put the wheels out | Then the air follows the wing again. Pulling up makes it worse.
+C: [2] Why do flaps come out before landing? | To brake only | *So that the wing gives enough lift at a low speed | To cool the wing | So that you can see the plane | And they do brake as well.
+Q: [2] How can a plane fly upside down?
++ what matters is that the wing pushes air down :: push|down|air
++ upside down the pilot tilts the wing far enough against the air, and it still does that :: tilt|angle|nose
+A: A wing carries because it pushes air down. That does not depend on which side is painted. Upside down the pilot tilts the wing so far that it still pushes air down, and then the air pushes it up.
+
+== ht-1-2
+S: Your legs are an engine that likes one speed. Too slow and it hurts, too fast and you kick at nothing. Everything that sits between the pedals and the back wheel is there to keep that engine happy.
+<<<
+!guess You change to an easier gear on a hill. What does the gear give you? | More power | *Less force, but more turns | Less weight | A shorter hill | The work is the same. You cut it into more and smaller pieces.
+## Find your gear
+!lab bike
+A gear is a trade. Big wheel at the front, small one at the back: one turn of your feet turns the back wheel four times. That is far for one turn, but heavy. Small at the front, big at the back: easy, but you hardly get anywhere.
+!def Gear ratio | How many times the back wheel turns while the pedals turn once. Teeth in front divided by teeth at the back.
+!key Force times way stays the same. What you save in force you pay in way.
+## Where does your strength go?
+On the flat at 15 km/h or more, most of it goes into the air. And the air is mean: twice as fast needs about eight times the power. That is why racers crouch, and ride close behind one another.
+Up a hill, nearly all of it goes into lifting: you, the bicycle and your school bag. There the air hardly matters, but every kilogram does.
+## The best machine for getting about
+Per kilometre, a person on a bicycle needs only about a third to a fifth of the energy of a person walking. Hardly any animal and hardly any machine gets that far on so little. The reason: on wheels you need not lift your body at each step.
+!note Your car does it too. An engine turns well only between about 1,000 and 6,000 times a minute. The gears make both fit: pulling off and the motorway.
+!warn Electric cars mostly have only one gear. Their motors pull strongly from standing still and can also turn very fast. They do not need the trade.
+>>>
+F: \text{ratio}=\frac{\text{teeth in front}}{\text{teeth at the back}} :: turns of the back wheel for one of the pedals
+W: Thinking that a gear makes you stronger. It changes only how the work is split up.
+W: Forgetting the air. Twice as fast is far more than twice as hard.
+N: [1] 48 teeth in front, 16 at the back. How many times does the back wheel turn for one turn of the pedals? = 3 ~ 0
+A: $48\div16=3$.
+C: [1] You are riding up a steep hill. Which gear? | Big in front, small at the back | *Small in front, big at the back | It does not matter | Always the middle one | Less force for each turn, and more turns.
+N: [2] The back wheel measures 2.1 m round, the ratio is 3. You turn the pedals 80 times a minute. How many metres is that in one minute? = 504 ~ 0.5
+A: $2.1\times3\times80=504$ m, which is about 30 km/h.
+C: [1] Why do racers ride so close behind each other? | To talk | *They save strength, because the one in front breaks the wind | It is a rule | To brake together | At that speed almost all of the power goes into the air.
+C: [2] In an easy gear you need half the force. How often must you turn the pedals for the same way? | Half as often | Just as often | *Twice as often | Four times as often | Force times way stays the same.
+N: [2] Against the wind the power grows with the cube of the speed. You ride 1.5 times as fast. How many times the power is that? = 3.375 ~ 0.03
+A: $1.5^3=3.375$.
+C: [2] Why do most electric cars need only one gear? | They are slow | They are light | *Their motor pulls well from zero and also turns very fast | The battery would break | A petrol engine works well only in a narrow band.
+Q: [2] Explain why a gear does not make you stronger, and still helps.
++ the work or energy needed stays the same :: work|energy|same|power
++ in a low gear you push with less force but turn more often :: less force|easier|light|more turns|more often
++ so your legs stay at the force and speed they are good at :: legs|comfort|speed|muscle|good at
+A: The work for the hill stays the same whatever the gear. An easy gear splits it into many turns with little force. That helps because your legs work best when they turn at 70 to 95 a minute and do not have to push too hard.
+
+== ht-1-3
+S: Take four sticks and nail them into a square. Push at a corner and it folds. Now three sticks. Push as hard as you like. This small difference holds up bridges, cranes and the roof over the sports hall.
+<<<
+!guess You have a square of four sticks. How many sticks more do you need so that it no longer folds? | None | *One | Two | Four | One from corner to corner. It turns the square into two triangles.
+## Build it
+!lab truss
+!def Truss | A frame of straight bars, joined into triangles. Each bar is only pulled or only pushed.
+Why the triangle? If you know the length of all three sides, there is only one triangle. With four sides there are endlessly many shapes. So a square can change its shape without any side getting longer or shorter. A triangle cannot.
+!key Triangles hold their shape. Everything else must be cut up into triangles.
+## Pulled or pushed?
+When a truck stands on the bridge, the lower bars are pulled and the upper ones are pushed together. For pulling, a thin steel rope is enough. For pushing you need something thick, because thin things bend out to the side: try it with a strand of spaghetti.
+So you can read a bridge. Thick bars are mostly being pushed, thin ones pulled.
+| Material | Pulled | Pushed |
+| Steel | very good | good, if it is thick |
+| Stone, concrete | bad, it cracks | very good |
+| Rope | very good | not at all |
+That is why there are steel bars in concrete: the concrete takes the push, the steel takes the pull. And that is why the old Romans built arches. In an arch every stone is only pushed.
+!note The Eiffel Tower is all triangles. It weighs about 7,300 tonnes of iron. Melt it down over its own footprint, and it would be only about 6 cm thick.
+!warn More bars do not always mean stronger. Every bar adds weight, and a bar in the wrong place carries nothing.
+>>>
+W: Building with squares and hoping that the nails will hold them.
+W: Thinking that concrete is strong in every way. If you pull it, it cracks easily.
+C: [1] Why is a triangle stiff? | It has sharp corners | *Three given sides fit together in only one way | It is lighter | It has fewer nails | To change its shape you would have to stretch a side.
+C: [1] A truck stands on a bridge. What happens to the lower bars? | They are pushed together | *They are pulled | Nothing | They get shorter | The bridge sags a little, and its lower edge gets longer.
+C: [1] For which job can you use a rope? | Pushing | *Pulling | Both | Neither | You cannot push with a rope.
+N: [2] A flat frame of 5 joints needs at least 2 × 5 − 3 bars to be stiff. How many is that? = 7 ~ 0
+A: $2\times5-3=7$.
+C: [2] Why is there steel in concrete? | So that it looks good | It makes it lighter | *Steel takes the pull that would crack the concrete | It keeps it warm | Concrete is good only at being pushed.
+C: [2] Why did the Romans build arches out of stone? | They look nice | *In an arch the stones are only pushed together | Stones are light | They had no straight stones | Stone can bear a great push but hardly any pull.
+N: [2] The rope of a bridge can bear 12 tonnes for each cm² of steel. How many tonnes does one of 50 cm² bear? = 600 ~ 0
+A: $12\times50=600$ t.
+Q: [2] A shelf without a back wobbles from side to side. Explain why, and what helps.
++ it is a square or rectangle and can change its shape :: square|rectangle|shape|fold
++ put in a bar from corner to corner, or a back panel :: diagonal|corner|panel|back|cross
++ that makes triangles, which hold their shape :: triangle|stiff
+A: The shelf is a rectangle, and that can be pushed over without any side getting longer. A bar from corner to corner makes two triangles of it, and triangles hold their shape. A back panel does the same.
+
+== ht-1-4
+S: In a garage one person lifts a car, with one arm, by moving a little lever. No motor. Only oil that cannot be squashed, and a very old law.
+<<<
+!guess A small piston and a big one, with oil in between. The big one has 100 times the area. You push the small one with 10 kg. How much does the big one lift? | 10 kg | 100 kg | *1,000 kg | 100,000 kg | The pressure is the same everywhere. A hundred times the area gives a hundred times the force.
+## Lift the car
+!lab press
+!def Pressure | Force divided by the area it acts on.
+!key If you press on a liquid that is shut in, the pressure is the same everywhere in it.
+Blaise Pascal wrote that down about 370 years ago. Push with 10 N on each square centimetre here, and it pushes with 10 N on each square centimetre there. If there are more square centimetres over there, more force comes out.
+## And the catch?
+There is always one. The oil that you push out on the small side spreads over a hundred times the area on the big side. So the car goes up only a hundredth as far. A hundred times the force, a hundredth of the way. The energy is the same.
+That is why you have to pump. A valve lets oil in and does not let it out again, so that you can add up many small pushes.
+Levers, pulleys, gears and ramps all make the same trade: long way with little force, for short way with a lot of force. None of them gives you anything for nothing.
+## Where it hides
+In every car: you press the brake pedal lightly, and four pairs of pads grip with the force of tonnes. In diggers and in the wheels of planes, which must fold in within seconds.
+!note Air does not work half as well. You can squash it, so part of the push goes into squashing it. If there is air in the brake pipe, the pedal goes soft. That is why it must be "bled" now and then.
+!warn Never crawl under a car that is held only by a jack. If the oil leaks, it comes down.
+>>>
+F: \frac{F_1}{A_1}=\frac{F_2}{A_2} :: the same pressure on both sides
+W: Thinking that the machine makes energy. It swaps way for force.
+W: Working with the diameter instead of the area. Twice as wide is four times the area.
+N: [1] The big piston has 50 times the area of the small one. You push with 200 N. How many N come out? = 10000 ~ 0
+A: $50\times200=10\,000$ N.
+C: [1] What is the same everywhere in the oil? | The force | *The pressure | The way | The speed | The force depends on the area as well.
+N: [2] Push the small piston in 20 cm. The big one has 40 times the area. How many cm does it rise? = 0.5 ~ 0.001
+A: $20\div40=0.5$ cm.
+N: [2] The big piston is 5 times as wide as the small one. How many times the force do you get? = 25 ~ 0
+A: The area grows with the square: $5^2=25$.
+C: [1] What do you pay for more force? | Nothing | Time only | *A longer way | A heavier car | Force times way stays the same.
+C: [2] There is air in the brake pipe. What do you notice? | The car brakes harder | *The pedal goes soft and the car brakes badly | The pedal gets hard | Nothing | Your push goes into squashing the air.
+C: [2] What makes the same trade as the press? | A lamp | *A ramp | A magnet | A battery | Longer way, less force.
+Q: [2] Explain why a press can lift a car and still does not give you anything for nothing.
++ the pressure is the same, and the bigger area gives more force :: pressure|area|bigger|force
++ the big piston moves much less far than the small one :: less|shorter|way|distance|far
++ force times way, the energy, stays the same :: energy|work|same|times
+A: The pressure in the oil is the same everywhere, so the big piston with its big area pushes much harder. But it moves only a small way, while you push a long way. Force times way is the same on both sides, so no energy is won.
+
+== ht-2-1
+S: The lamp on the stairs goes on from below and off from above. How does the switch upstairs know what the one downstairs has done? It does not. And from the same trick you can build a computer.
+<<<
+!guess A computer chip in a phone holds billions of tiny switches. How many different kinds of gate do you need at least to build everything? | Thousands | About 100 | 10 | *One | NAND is enough. All the others can be made from it.
+## Set the gates
+!lab gates
+!def Gate | A small circuit that makes one yes or no out of two.
+| Gate | It is on when |
+| AND | both are on |
+| OR | at least one is on |
+| NAND | not both are on |
+| NOR | neither is on |
+| XOR | exactly one is on |
+The lamp on the stairs is an XOR. Whichever switch you flip, "exactly one" turns into "not exactly one", or the other way round.
+!key From simple yes and no you can build everything that can be worked out at all.
+## Adding with lamps
+In binary, 1 + 1 = 10. So the last digit of the sum is on when exactly one of the two is on: XOR. The one you carry is on when both are: AND. Two gates, and you have added two digits. Join up 64 of those steps, and you can add numbers of up to 19 digits, billions of times a second.
+In 1937 a student of 21, Claude Shannon, wrote in his thesis that switches can do logic, and that logic can do sums. Many call it the most important thesis of the century.
+## What a switch is made of
+It used to be a lever, later a glowing tube as big as a light bulb. Today it is a transistor: a gate for electric current that is itself opened by electricity, with no moving part. The smallest parts of it are only a few dozen atoms wide.
+!note You can also build gates from water, dominoes, marbles or crabs. It has been done with real soldier crabs. It all works. It is only slower.
+!warn "OR" in logic means one, or the other, or both. When your mum says "cake or ice cream", she means XOR.
+>>>
+W: Mixing up OR and XOR. With OR, both may be on.
+W: Thinking that computers know numbers. They know on and off, and numbers are built from that.
+C: [1] A = on, B = on. Which gate is off? | AND | OR | *XOR | None | XOR wants exactly one.
+C: [1] The lamp on the stairs is which gate? | AND | OR | NOR | *XOR | Each switch always changes it.
+N: [1] Two switches, each on or off. How many different cases are there? = 4 ~ 0
+A: $2\times2=4$.
+N: [2] And how many with 10 switches? = 1024 ~ 0
+A: $2^{10}=1024$.
+C: [2] You add two binary digits. Which gate gives the digit to carry? | *AND | OR | XOR | NOR | Only 1 + 1 needs a carry.
+C: [2] A car beeps when the door is open while the key is in. Which gate? | OR | *AND | XOR | NOR | Both must be true.
+C: [2] You join both inputs of a NAND to the same switch. What do you get? | Always on | Always off | The same as the switch | *The opposite of the switch | On gives "not both", so off. Off gives on. That is a NOT.
+Q: [2] Explain how two gates add two binary digits.
++ XOR gives the last digit: 1 if exactly one of them is 1 :: xor|exactly one|different
++ AND gives the carry: 1 if both are 1 :: and|both|carry
+A: The last digit of the sum is 1 if exactly one of the two digits is 1. That is XOR. If both are 1, the sum is 10 in binary, so the last digit is 0 and 1 is carried. The carry is an AND.
+
+== ht-2-2
+S: A song on your phone is a list of numbers. Nothing else. 44,100 of them for each second and each ear. Why just that many? And what do you hear if you take fewer?
+<<<
+!guess In a film the wheels of a car sometimes seem to turn backwards. Why? | The car is braking | *The camera takes too few pictures of them | It is a trick | The wheels are loose | Between two pictures the wheel has almost gone round once. It looks as if it had gone back a little.
+## Count and join the dots
+!lab sample
+!def Sampling | Measuring something again and again at equal times and keeping only the numbers.
+You need more than two dots for each wave. Then there is only one smooth wave that fits, and the speaker can find it again exactly. That is not "nearly right". It is a theorem.
+With fewer dots, there is a slower wave that fits just as well. The speaker takes that one. You hear a tone that was never there. It is called an alias.
+!key Measure more than twice as often as the highest tone waves. Then nothing is lost.
+Young people hear up to about 20,000 waves a second. Twice that is 40,000. With a little to spare: 44,100. That is the CD.
+## The second question: how fine?
+Each measurement is rounded to steps. With 3 bits there are only 8 steps, and it hisses. With 16 bits there are 65,536. The hiss is then so quiet that you cannot hear it in normal music.
+So one second in stereo is $44\,100\times16\times2$ bits, about 1.4 million. One minute is about 10 megabytes. MP3 makes that about ten times smaller, by leaving out what your ear would not notice: a quiet tone right beside a loud one, for example.
+!note Pictures have the ghost as well. Fine stripes on a shirt make strange wavy patterns on television. Presenters are told not to wear them.
+!warn "More is always better" is not true. A file with 192,000 numbers a second sounds no different to a human. In blind tests hardly anybody can tell.
+>>>
+F: f_s>2f :: samples a second, more than twice the highest frequency
+W: Thinking that sampling always loses something. If you measure often enough, the wave comes back exactly.
+W: Mixing up how often (samples) and how fine (bits).
+N: [1] A tone has 5,000 waves a second. How many measurements a second must you go above, at least? = 10000 ~ 0
+A: Twice as many.
+C: [1] What is an alias? | A louder tone | *A slower wave that fits the same dots | An echo | A broken speaker | It comes from measuring too seldom.
+C: [1] Why does a CD have 44,100 numbers a second? | It is a lucky number | *It is a little more than twice the highest tone we hear | More would not fit on it | The machine can do no more | We hear up to about 20,000.
+N: [2] How many steps do 8 bits give? = 256 ~ 0
+A: $2^8=256$.
+N: [2] You measure 10 times a second, and the wave goes 9 times a second. The ghost waves at the difference. How many times a second is that? = 1 ~ 0
+A: $10-9=1$.
+C: [2] A recording hisses, but the tone is right. What is missing? | More measurements a second | *More bits for each measurement | A louder voice | A longer song | Coarse steps make a hiss.
+C: [2] What does MP3 leave out? | Every second number | All the high notes | *Mostly what your ear would not notice | The left ear | For example quiet tones right beside loud ones.
+Q: [3] Explain why the wheels of a car sometimes turn backwards in a film.
++ the camera takes only a certain number of pictures a second :: picture|frame|camera|second
++ between two pictures the wheel turns almost a whole turn, or almost one spoke further :: almost|nearly|whole|spoke
++ the eye takes the shorter way, and that is a little back :: back|shorter|looks|seems
+A: A camera takes for example 24 pictures a second. If between two pictures the wheel turns almost as far as to the next spoke, it looks nearly the same, only a little behind. Your eye joins the pictures by the shortest way, and that is backwards. It is an alias, only with pictures.
+
+== ht-2-3
+S: You sit in a plane and press a button. The roaring stops. The headphones have not blocked it. They have played even more sound into your ear, and together the two make silence.
+<<<
+!guess Two waves meet: one goes up just when the other goes down, equally far. What is left? | Twice as much | *Nothing | Half | A new tone | Up and down add to zero.
+## Make silence
+!lab quiet
+Sound is air that shakes to and fro. If one sound pushes the air forward just as another pulls it back by the same amount, the air stays still. And air that stays still is silence.
+!def Interference | What happens when waves meet: their pushes add up. Together they can be louder or quieter.
+!key Louder or silent depends only on when the second one comes.
+## The race inside the headphone
+A little microphone on the outside hears the noise. A chip turns it upside down. The speaker plays it. All of that must happen before the sound itself has gone the last centimetre into your ear. Sound needs about 30 millionths of a second for one centimetre.
+For a hum this is easy. A plane hums the same thing over and over, so it is enough to be right about the next wave. A voice or a clatter is new at every moment. If you are late there, the hill no longer meets the valley.
+High tones are hard as well. Their waves are only a few centimetres long. A small mistake, and it gets louder instead of quieter. So for high tones the headphones rely on foam and a good seal.
+## Where does the energy go?
+It is not destroyed. In other places the waves add up and it is louder there. And in the headphone the speaker works with the air in such a way that less sound can get in at all.
+!note Lenses do the same with light. The thin layer on glasses is made so that the light thrown back from its front and from its rear cancels out. So you see the eyes and not the window.
+!warn You do not hear a noise at zero as "silence inside noise". The pressure in your ear really is steady. But if you hear nothing, you do not hear the car either. Take them off when you cross the road.
+>>>
+F: y+(-y)=0 :: a wave and the same wave upside down
+W: Thinking that the headphones just block the noise. They add sound.
+W: Thinking that two sounds always make more sound.
+C: [1] What do the headphones play into your ear? | Silence | Quiet music | *The noise, upside down | A high tone | Hill meets valley.
+C: [1] Why does it work well for a hum? | It is quiet | *It repeats, so you know what comes next | It is high | It comes from the front | A new noise comes as a surprise.
+N: [2] A hum repeats 100 times a second. How many ms does one wave last? = 10 ~ 0
+A: $1000\div100=10$ ms.
+C: [2] The same wave upside down comes half a wave too late. What do you hear? | Silence | *It twice as strong | Half of it | Another tone | Now hill meets hill.
+N: [2] Sound goes 340 m in a second. How many cm long is a wave of 3,400 a second? = 10 ~ 0.01
+A: $340\div3400=0.1$ m.
+C: [2] The upside-down wave is only half as strong. What is left? | Nothing | *Half | All of it | Twice as much | $1-0.5=0.5$.
+C: [2] Why do high tones get past? | They are too loud | *Their waves are so short that a tiny delay spoils it | You cannot hear them | They are not waves | A few centimetres, and hill meets hill.
+Q: [2] Explain why such headphones are good against an engine and bad against a baby crying.
++ the headphones must play the noise upside down at just the right time :: upside|opposite|time|moment
++ an engine always makes the same wave, so it can be foretold :: same|repeat|regular|predict
++ crying changes all the time and is high, so the answer comes too late :: change|late|sudden|high|new
+A: The headphones have to play the noise upside down at just the right time. An engine hums the same wave over and over, so the next one is known. Crying changes from moment to moment and is high. The answer comes a little too late and no longer fits.
+
+== ht-2-4
+S: Your phone hears a whisper from 20,000 km up. It is weaker than the light of a lamp in another country. From a few such whispers it works out which side of the road you are on.
+<<<
+!guess How does a satellite tell your phone where it is? | It sees you with a camera | Your phone calls it | *It only sends its place and the exact time | It feels your warmth | The satellite does not know that you exist. Your phone does all the work.
+## Set your clock
+!lab gps
+Each satellite calls out all the time: "I am here, and it is now exactly this time." Your phone looks at how old the message is. Radio goes 300,000 km in a second. So the age of the message gives the distance.
+With one distance you are somewhere on a ball round the satellite. Two balls meet in a circle, three in two points, and one of those is far out in space.
+!def GPS | The American system of satellites that send out the time. Europe has Galileo, Russia GLONASS, China BeiDou. Your phone uses all of them at once.
+## Why a fourth?
+The satellites carry atomic clocks. Your phone has a cheap one. If it is wrong by a millionth of a second, all distances are wrong by 300 m. But they are all wrong by the same amount. So there is only one setting of the clock at which all the balls meet in one point. A fourth satellite gives the phone what it needs to find that.
+!key Four unknowns: three for the place, one for the time. So four satellites.
+So your phone also gets the time from the sky, exact to far less than a millionth of a second. Banks, power stations and phone networks use that.
+## Einstein in your pocket
+Up there clocks run differently. Because they are fast, they lose 7 millionths of a second a day. Because gravity is weaker up there, they gain 45. Together they gain 38 millionths a day. That sounds like nothing. Light goes more than 11 km in that time.
+!note Before launch the satellite clocks are set to tick a tiny bit slow, so that they are right up there.
+!warn GPS does not tell anyone where you are. Your phone only listens. But apps can pass your place on. That is a setting, and you can turn it off.
+>>>
+F: d=c\cdot t :: distance from the time the radio wave was on its way
+W: Thinking that satellites watch you. They only send.
+W: Thinking that three satellites are enough. Your clock has to be found as well.
+N: [1] Radio goes 300,000 km a second. A message is 0.07 s old. How many km away is the satellite? = 21000 ~ 1
+A: $300\,000\times0.07=21\,000$ km.
+C: [1] What does a satellite send? | Pictures | Maps | *Its place and the time | Your name | The phone works out the rest.
+N: [1] Your clock is wrong by 2 millionths of a second. By how many metres is each distance wrong? = 600 ~ 1
+A: $3\times10^8\times2\times10^{-6}=600$ m.
+C: [2] Why do you need a fourth satellite? | One is always broken | *To find out how wrong the clock in the phone is | For the map | To be faster | Four unknowns need four measurements.
+C: [2] Why does it often not work in a cellar? | It is too warm | *The signals are very weak and do not get through the ceiling | The map is missing | The clock stops | They are weaker than a whisper even outside.
+C: [2] Up there clocks run faster than here, all told. Why? | It is colder | They are better | *Gravity is weaker there, and that counts more than their speed | They get more light | +45 and −7 millionths of a second a day.
+N: [2] Nobody corrects the clocks: 38 millionths of a second a day. How many km is that after 2 days? = 22.8 ~ 0.2
+A: $3\times10^5\ \text{km/s}\times76\times10^{-6}\ \text{s}=22.8$ km.
+Q: [3] Explain how your phone finds out where it is.
++ satellites send their place and the time :: satellite|send|time|signal
++ the phone works out the distance from how long the signal took :: distance|how long|delay|took
++ where the circles or balls round several satellites meet, there it is; a fourth gives the clock :: meet|cross|four|sphere|circle|ball|clock
+A: Satellites send their place and the exact time. From how long the signal was on its way, the phone works out how far each satellite is. It must be where the balls round all of them meet. A fourth satellite is needed because the clock in the phone is not exact.
+
+== ht-3-1
+S: Your fridge has no "cold" in it. It takes heat out of the milk and lets it out at the back. Turn it round and stick it in a window, and you have the best heating there is.
+<<<
+!guess It is hot in the kitchen. You leave the fridge door open. What happens? | It gets cooler | It stays the same | *It gets warmer | Only the floor gets cooler | It takes heat in at the front and gives off the same heat at the back, plus what the motor uses.
+## Move the ends
+!lab fridge
+Heat goes by itself only from warm to cold. If it is to go the other way, somebody must pump.
+!def Heat pump | A machine that takes heat from a cold place and carries it to a warm one. A fridge, an air conditioner and a modern heating system all do that.
+How? With a trick you know from a spray can. When a liquid turns to gas, it takes in heat and gets cold. When you squash the gas until it is liquid again, it gives the heat back. So let it dry off inside, where it should be cold, and squash it outside. And round again.
+!key It does not make heat. It carries it. That is why more comes out than you put in as electricity.
+## Three for one
+An electric heater turns 1 unit of electricity into 1 unit of heat. More is not possible. A heat pump puts in 1, picks up 2 or 3 outside, and gives you 3 or 4. That does not break any law. The rest comes from the air outside, even in winter. For at −5° there is still a lot of heat in the air.
+The smaller the step up, the better. So a heat pump goes well with a warm floor of 35°, and less well with old radiators that need 65°.
+!note The gases in old fridges ate holes in the ozone layer. In 1987 the world agreed to give them up. It is the best example so far that this can work.
+!warn "Cold" is not a thing that comes in through the door. It is heat that goes out.
+>>>
+F: \text{heat out}=\text{heat in}+\text{electricity} :: nothing gets lost
+W: Thinking that a fridge makes cold. It moves heat.
+W: Thinking that more heat than electricity is impossible. Most of the heat was already there, outside.
+C: [1] Where does the heat from the milk go? | It is destroyed | *Out at the back of the fridge | Into the freezer | Into the light | Put your hand there: it is warm.
+N: [1] A pump takes 3 units of heat from outside and uses 1 of electricity. How many units come into the house? = 4 ~ 0
+A: $3+1=4$.
+C: [1] When does a heat pump work best? | With a big step from cold to warm | *With a small step | Only in summer | It is always the same | The higher the step, the more work.
+N: [2] A house needs 12,000 units of heat a year. The pump gives 4 for each unit of electricity. How many units of electricity does it use? = 3000 ~ 0
+A: $12\,000\div4$.
+C: [2] What happens inside when the liquid turns to gas? | It gets hot | *It takes in heat, so it gets cold round it | Nothing | It gets heavier | Like sweat that dries on your skin.
+C: [2] At −5° outside. Can a pump still get heat out of that air? | No, there is none | *Yes, everything above −273° has heat | Only by day | Only from snow | It is only a bit more work.
+C: [2] Why does the fridge hum now and then? | The door is open | *A motor squashes the gas | The milk shakes | The lamp hums | That is the work you pay for.
+Q: [2] Explain why you cannot cool a room by leaving the fridge open.
++ the fridge takes heat from the front :: takes|inside|front|remove
++ it gives the same heat off at the back into the same room :: back|same room|gives|out
++ and the heat of its motor comes on top, so it gets warmer :: motor|electric|warmer|more
+A: The fridge takes heat from the air at the front and gives it off at the back, into the same room. The electricity for its motor turns to heat as well. So altogether the room gets warmer.
+
+== ht-3-2
+S: You want the shower warm. It is cold, so you turn it up. Still cold, so further up. Then it scalds you. You turn it down, and now it freezes you. You have just learned how hard it is to steer something that answers late.
+<<<
+!guess A drone hangs half a metre too low, and always by the same amount. What does its computer need? | More strength at once | *A feeling for how long it has been wrong | A better battery | A camera | A mistake that stays must slowly add up until something happens.
+## Fly it to ten metres
+!lab pilot
+!def Feedback control | Measure, compare with what you want, correct, and measure again. Many times a second.
+Three questions are enough:
+1. How far am I off right now? The further, the harder it pulls. (P)
+2. How long have I been off? This adds up and removes the last little bit. (I)
+3. How fast is it changing? This brakes before it is too late. (D)
+!key Now, before and soon: that is the present, the past and the future of a mistake.
+## Too much of a good thing
+If it pulls too hard, it swings past, comes back, swings past again. If it adds up for too long, it swings too. If it brakes too hard, it creeps. Every machine needs its own three numbers. To find them is half science and half feeling.
+The same thing sits in the cruise control of a car, in the oven, in 3D printers, and in the rockets that land standing up. Most of the machines in a factory are steered like this.
+## You do it too
+Hold a broomstick upright on your hand. You look where it is tipping, and how fast, and you move your hand there before it falls. Your body keeps its temperature at 37° in the same way, and its sugar in the blood. When that one fails, it is called diabetes. Today little pumps with exactly such a controller can help.
+!note An early one was built by James Watt in about 1788: two iron balls that turned with the steam engine. When it went too fast, they flew outwards and shut off the steam.
+!warn The greatest enemy is delay. If the answer comes late, even a careful correction makes it swing. That is what happens in the shower.
+>>>
+F: u=K_P\,e+K_I\!\int\! e\,dt+K_D\,\frac{de}{dt} :: what the machine does, from the mistake e
+W: Thinking that stronger is always better. Too strong starts to swing.
+W: Turning again before the first turn has had any effect.
+C: [1] The drone swings up and down for ever. What helps? | Pull harder | *Brake more | Add up for longer | A heavier drone | The D part brakes before it goes past.
+C: [1] It always stays 20 cm too low. What helps? | The braking part | *The part that adds up over time | Nothing | Switching it off | Even a small mistake becomes big if you add it up for long enough.
+N: [1] It should be at 10 m and is at 7.5 m. How big is the mistake, in metres? = 2.5 ~ 0
+A: $10-7.5=2.5$.
+N: [2] The P number is 4. How hard does it pull with a mistake of 2.5? = 10 ~ 0
+A: $4\times2.5=10$.
+C: [2] Why does everyone turn the shower too far? | Out of greed | The tap is broken | *The water answers late | The water is too cold | You correct a second time before the first has arrived.
+C: [2] What does your body do in this way? | Grow | *Keep its temperature | Dream | Digest | Too hot: sweat. Too cold: shiver.
+C: [2] What does the D part look at? | How far off it is | How long it has been off | *How fast the mistake is changing | What time it is | So it can brake early.
+Q: [3] Explain the job of each of the three parts in a car that is to keep to 100 km/h.
++ P: the more it is off, the more gas :: far|more|differ|gas|now
++ I: adds up small mistakes, for example on a long hill :: add|long|hill|sum|time
++ D: brakes or eases off when the speed changes quickly :: fast|quick|change|brake|ease
+A: P gives more gas the further the car is below 100. I adds up a mistake that stays, for example on a long hill, until the car really is at 100. D sees how fast the speed is changing and takes back gas in time, so that it does not go over.
+
+== ht-3-3
+S: You stand on the motorway for twenty minutes. Then it moves again. No accident, no roadworks, nothing. Where was the jam? It was just behind you, and it is still travelling.
+<<<
+!guess The cars in a jam drive slowly forwards. Which way does the jam itself move? | Forwards too | It stands still | *Backwards | To the side | Cars leave it at the front, and new ones join it at the back.
+## Make one car brake
+!lab jam
+In 2008 Japanese scientists had 22 cars drive round a circle of 230 m. Everyone was to drive at an even 30 km/h. For a while it went well. Then one drove a bit slower. The next one braked a little harder, the one after that harder still. Soon some were standing. And the jam wandered backwards round the ring at about 20 km/h.
+!def Phantom jam | A jam without any cause you can see. It comes from many small reactions that make each other bigger.
+!key If each driver brakes a little more than the one in front, a small thing grows into a big one.
+## When does it happen?
+Two things decide. The first is how full the road is. With few cars there is room to swallow a small mistake. With many there is not. The second is how quickly everyone reacts.
+So there is a best number of cars. If there are more, not more get through but fewer. That is why there are lights at some slip roads that let the cars on one by one, and signs that say 80 although the road looks clear.
+## What you can do
+Leave a gap. Look past the car in front of you. If you roll slowly instead of driving up and braking, you swallow the wave. One calm car can calm a whole lane. In an experiment in America, one car steered by a computer on such a ring was enough to make the jam vanish.
+!note Pedestrians do it as well, and ants do not. Ants hardly ever jam, even on crowded trails. They do not overtake, and they do not push.
+!warn A bigger road does not always help. Often it fills up within a few years, because more people then drive.
+>>>
+F: \text{cars an hour}=\text{cars per km}\times\text{speed} :: more cars help only as long as they stay fast
+W: Looking for the one to blame. Usually there is nobody.
+W: Driving right up close, in order to "get there faster".
+C: [1] Which way does a phantom jam move? | With the cars | *Against the cars | Not at all | In a circle | At the front one leaves, at the back one joins.
+N: [1] 20 cars per km drive at 100 km/h. How many cars an hour pass by? = 2000 ~ 0
+A: $20\times100=2000$.
+N: [2] Later it is 60 cars per km, but only 25 km/h. How many cars an hour now? = 1500 ~ 0
+A: $60\times25=1500$. More cars on the road, and fewer get through.
+C: [2] Why does the braking get stronger from car to car? | The brakes get worse | *Each one reacts a bit late, so must brake a bit harder | They are angry | The road goes down | Late means: the gap is already smaller.
+C: [2] What helps best against a phantom jam? | Changing lanes a lot | Driving up close | *Leaving a gap and rolling evenly | Hooting | The gap swallows the small waves.
+C: [2] Why do signs sometimes say 80 on an empty-looking motorway? | It is a mistake | To earn money | *So that everyone drives evenly and no jam starts | Because of the noise only | An even flow carries more cars.
+N: [2] A jam moves backwards at 20 km/h. How many km back is it after 45 minutes? = 15 ~ 0
+A: $20\times0.75=15$.
+Q: [2] Explain how a jam can start without an accident.
++ there are many cars and small gaps :: many|full|close|gap|dense
++ one brakes a little, the next reacts late and must brake harder :: brake|late|harder|react
++ this grows from car to car until some stand still :: grow|bigger|stand|stop|wave
+A: The road is full and the gaps are small. One car slows down a little. The next one notices it late and must brake harder, the one after that harder still. So the small wave grows from car to car, until some have to stop.
+
+== ht-3-4
+S: The shop has three tills, and on average they have time to spare. Still you stand there for ten minutes. Is it bad luck? No. It can be worked out, and somebody in Copenhagen did it in 1909, for telephones.
+<<<
+!guess A till is busy 50% of the time. Then so many people come that it is busy 95% of the time. How does the wait change? | It doubles | It gets 45% longer | It stays | *It gets about 19 times as long | Near 100% it shoots up. That is the whole secret of queues.
+## Run a day
+!lab queue
+People do not come evenly. Sometimes three at once, and then nobody for five minutes. The till cannot store up the empty minutes. If nobody comes, that time is lost. If three come, two must wait.
+!key A slow moment is lost for ever. A crowd stays until it is worked off.
+| Till busy | People there on average |
+| 50% | 1 |
+| 80% | 4 |
+| 90% | 9 |
+| 95% | 19 |
+| 99% | 99 |
+From 90 to 95% the till does hardly any more work, and the line doubles. So whoever wants short lines must pay for tills that sometimes have nothing to do.
+!def Utilisation | The share of the time for which a till, a doctor or a road is busy.
+## One line or many?
+You stand in the wrong line. Of course you do. With three lines, one of them is the fastest, and in two cases out of three it is not yours.
+With one line for all tills this cannot happen. If someone in front takes ages, the others go on past. The wait gets shorter and, above all, fairer. That is why airports and banks do it.
+## It is everywhere
+Hospitals have it, and web pages, lifts and motorways. A hospital with 98% of its beds full looks well run. But one wave of flu, and people lie in the corridor.
+!note Waiting feels shorter when you have something to do. One airport had complaints about slow suitcases. It moved the belt further away. People walked for longer, waited for less time, and the complaints stopped.
+!warn If more people come than can be served, no trick helps. Then the line grows until people stay away.
+>>>
+F: L=\frac{r}{1-r} :: people at the till on average, if it is busy for a share r of the time
+W: Thinking that a till that is 95% busy still has room. The line is already long.
+W: Thinking that you have bad luck. In two cases out of three another of three lines is faster.
+N: [1] 25 people an hour come to a till that can serve 50. What percentage of the time is it busy? = 50 ~ 0
+A: $25\div50$.
+N: [2] A till is busy 75% of the time. How many people are there on average? Use r ÷ (1 − r). = 3 ~ 0.01
+A: $0.75\div0.25=3$.
+C: [1] Why is there a line, although the till could manage them all? | It is slow | *People come unevenly, and lost time does not come back | The till is lazy | People like it | With one every two minutes, exactly, nobody would wait.
+C: [1] There are four lines. How likely is it that yours is the fastest, if you know nothing? | 1/2 | *1/4 | 3/4 | 1 | So in three cases out of four another one is faster.
+C: [2] A till goes from 90% to 99% busy. What does the line do? | It gets 9% longer | It doubles | *It gets about eleven times as long | It stays the same | From 9 people to 99.
+C: [2] Why is one line for all tills fairer? | It looks shorter | *Whoever comes first is served first | There are more tills | People are nicer | And one slow customer does not hold up only the people behind them.
+C: [2] A hospital wants all its beds to be full at all times. What do you say? | Good, that saves money | *Then every small wave leads to long waits | It makes no difference | Then it needs fewer doctors | A bit of slack is not waste.
+Q: [2] Explain why a shop needs more tills than it needs on average.
++ people do not come evenly :: even|random|once|irregular|crowd
++ time without customers cannot be saved up :: lost|save|store|empty|idle
++ near 100% the line gets very long :: 100|long|full|busy
+A: People do not come evenly but sometimes many at once. The empty minutes before that cannot be saved up. The nearer the tills are to being busy all the time, the longer the line gets, and close to 100% it explodes. So some spare tills are needed.

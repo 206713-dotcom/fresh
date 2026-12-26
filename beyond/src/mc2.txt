@@ -1,0 +1,327 @@
+# Fresh Beyond, Macroeconomics, part two.
+
+== mc-4-1
+S: Let all the people of a country walk past you in one hour, each as tall as their income: the average earner has a normal height. For half an hour you see only small people. The first of average height comes after about forty minutes. In the last minute come giants of twenty metres, and in the last second heads that are lost in the clouds. Jan Pen, a Dutch economist, invented this parade in 1971. Who walks in it where, and why?
+<<<
+## One curve, one number
+!def Lorenz curve | Line up people from poor to rich. $L(x)$ is the share of all income that the poorest share $x$ has together. If all have the same: $L(x)=x$.
+!def Gini | Twice the area between the straight line and the curve: $G=1-2\int_0^1L\,dx$. 0: all equal. 1: one has everything.
+### Worked example 1: five people
+Incomes 10, 20, 30, 40, 100. Find the Lorenz curve and $G$.
+Step 1. Sum 200. Shares added up: 0.05, 0.15, 0.30, 0.50, 1.
+Step 2. Area by trapeziums of width 0.2: $0.2\left(\frac{0+1}2+0.05+0.15+0.30+0.50\right)=0.3$.
+Step 3. $G=1-0.6=0.4$. For countries after taxes: Slovakia about 0.22, Germany 0.30, Britain 0.35, USA 0.39, South Africa 0.63.
+!fig {"t":"chart","x":[0,1],"y":[0,1.05],"lx":"share of the people, poorest first","ly":"share of income","xt":[[0.2,"20%"],[0.6,"60%"],[1,"100%"]],"yt":[[0.5,"50%"],[1,"100%"]],"c":[{"f":"x","col":"dim","dash":1,"lab":"all equal","at":0.62,"dx":-40,"dy":-12},{"p":[[0,0],[0.2,0.05],[0.4,0.15],[0.6,0.3],[0.8,0.5],[1,1]],"col":"red","lab":"five people","at":0.7,"dx":44,"dy":12}]} | The further the curve sags, the more unequal. The Gini number is twice the area in between.
+### Worked example 2: a smooth curve
+Let $L(x)=x^3$. Find $G$ and the share of the richest tenth.
+Step 1. $G=1-2\cdot\frac14=0.5$.
+Step 2. Top tenth: $1-0.9^3=0.271$.
+Step 3. In general $L=x^a$ gives $G=\frac{a-1}{a+1}$. Two countries can have the same $G$ with quite different curves: one with many poor, one with a few super-rich. One number never tells it all.
+## Income is not wealth
+!key **Income** flows, **wealth** stands. Wealth is far more unequal: in many countries the richest tenth owns more than half and the poorer half next to nothing.
+### Worked example 3: the 80–20 rule
+High up, wealth follows Pareto: the share of people above $w$ is $\left(\frac{w_0}w\right)^\alpha$. The top share $p$ then owns $p^{1-1/\alpha}$. Which $\alpha$ gives "20% own 80%"? What does the top 1% own?
+Step 1. $0.2^{1-1/\alpha}=0.8$: $1-\frac1\alpha=\frac{\ln0.8}{\ln0.2}=0.1386$.
+Step 2. $\alpha=\frac1{0.8614}=1.16$.
+Step 3. Top 1%: $0.01^{0.1386}=0.528$: half of everything. The same in the small: within the richest 1% again 20% own 80% of it. Mountains look like this too.
+### Worked example 4: when money earns more than work
+Wealth yields $r=5\%$ a year, wages grow with $g=1.5\%$. A family lives on its wages and lets the wealth grow. By how much does the ratio change in 50 years? (Thomas Piketty's $r>g$.)
+Step 1. $\left(\frac{1.05}{1.015}\right)^{50}=5.45$.
+Step 2. But: rich families also spend, pay taxes, have several children, and make mistakes. If they use up 3.5% a year, nothing grows.
+Step 3. So $r>g$ is a push, not a law. In the 20th century wars, taxes and inflation held it back. How strong it is today is argued about.
+## Why did it grow?
+### Worked example 5: a race
+Since 1980 people with a degree have moved ahead in many countries. The wage ratio of the two groups follows $\ln\frac{w_H}{w_L}=\frac1\sigma\left(\text{demand}-\text{supply}\right)$ with $\sigma\approx1.6$. Demand for degrees grew by 3.5% a year, supply by 2.3%. What happens in 25 years?
+Step 1. Difference: 1.2% a year, over 25 years 0.30.
+Step 2. $\frac{0.30}{1.6}=0.19$: $e^{0.19}=1.21$: 21% more.
+Step 3. "A race between education and technology" (Tinbergen). When schools were quicker (1910 to 1970) the gap shrank. Other causes: trade, weaker unions, winners who sell to the whole world.
+### Worked example 6: what does a state do?
+Market incomes 0, 20, 40, 60, 180. A flat tax of 30%, and everybody gets the same amount back. What is left of $G$?
+Step 1. Tax: $0.3\cdot300=90$: 18 each. New: 18, 32, 46, 60, 144.
+Step 2. Before: shares added up 0, $\frac{20}{300},\frac{60}{300},\frac{120}{300},1$: $G=1-0.4\left(\frac12+\frac{200}{300}\right)=0.533$.
+Step 3. After: each income is $0.7y+18$, with the same average. So $G$ falls to $0.7\cdot0.533=0.373$. A flat tax with equal shares makes the Gini smaller by just the tax rate. Germany's falls from about 0.5 to 0.3.
+### Going deeper: the elephant
+In 2012 Branko Milanović drew a picture of the whole world. From left to right: all people, from the poorest to the richest. Upwards: how much their income grew from 1988 to 2008. It looks like an elephant. The high back: the middle of the world, above all in China and India, grew by 60 to 80%. The low place in the trunk: the lower middle of the rich countries, hardly anything. The raised tip: the richest 1%. **Within** many countries inequality grew. Between **all people** of the earth it fell for the first time since the industrial revolution. Both are true at once, and people who quote only one of them want to sell you something. There is another question which no curve answers: how much is too much? About that economists know no more than you do.
+!exam Do not forget the point (0,0) and (1,1) of the Lorenz curve. With $n$ equal groups: area $=\frac1n\left(\frac12+\text{sum of all shares added up but the last}\right)$.
+>>>
+F: G=1-2\int_0^1L(x)\,dx :: Gini number from the Lorenz curve
+F: L=x^a\Rightarrow G=\frac{a-1}{a+1} :: a simple family of curves
+F: \text{top share}=p^{\,1-1/\alpha} :: Pareto, what the richest share p owns
+W: "A higher Gini means that the poor are poorer." It says something about shares, not about how much.
+W: Mixing up income and wealth.
+W: Ordering people wrongly. The Lorenz curve starts with the poorest and never lies above the diagonal.
+N: [2] Two groups of equal size, the poor one has 30% of the income. Find $G$ (straight pieces). = 0.2 ~ 0.0008
+N: [2] $L=x^2$. Find $G$. Give your answer to 3 significant figures. = 0.333333 ~ 0.0006
+N: [2] $L=x^2$. What share does the richest fifth have? = 0.36 ~ 0.0014
+N: [2] $L=x^4$. What share has the poorer half? = 0.0625 ~ 0.00025
+N: [2] Market Gini 0.5. A flat tax of 40% is given back in equal parts. Find the new Gini. = 0.3 ~ 0.0012
+N: [2] Four people with 1, 2, 3, 4. Find $G$ (trapeziums). = 0.25 ~ 0.001
+N: [2] $\alpha=2$. What share does the top 1% own? = 0.1 ~ 0.0004
+N: [2] $r=4\%$, $g=2\%$. By how many percent does wealth grow against wages in 10 years? Give your answer to 3 significant figures. = 21.4316 ~ 0.06
+N: [2] In Pen's parade of 60 minutes the mean income passes at minute 40. What percent of people have less than the mean? Give your answer to 3 significant figures. = 66.6667 ~ 0.06
+C: [1] All incomes double. The Gini | doubles | *stays | halves | is 1 | Only shares count.
+C: [2] Everybody gets 100 more. The Gini | rises | *falls | stays | is 0 | It matters more to the poor.
+C: [2] The mean income lies above that of the middle person, because | of mistakes | *a few very high ones pull it up | poor people are not counted | of taxes | The average earner comes late in the parade.
+C: [2] Two curves cross. Then | one is more equal | *one has to say which part matters before one compares | both are wrong | Gini is 0 | One number hides it.
+C: [2] A country with many students and young people has a higher Gini, partly since | the young are lazy | *incomes are taken in one year and not over a life | taxes are low | they borrow | Most of them will earn more later.
+C: [2] In the race of education and technology the gap grows if | more people study | *the demand for skills grows faster than schools supply them | prices fall | wages are fixed | The race.
+C: [2] Between all people of the world inequality fell after 1990, mostly because of | aid | *growth in China and India | lower taxes | the internet | Some thousand million people moved up.
+X: [2] $L=x^a$. Find the Gini. (in a) = (a-1)/(a+1)
+X: [2] Two equal groups, the poor one has the share $s$. Find the Gini. (in s) = 1/2-s
+Q: [4] A politician says "Inequality has risen", another "It has fallen". How can both be right?
++ income or wealth :: income|wealth
++ before or after taxes :: tax|before|after
++ within a country or in the whole world :: world|country|within
++ which years, which measure :: year|measure|Gini|top
+A: One may speak of wealth and the other of income. One may count before taxes and the other after them. Inequality can grow within a country and at the same time fall between all people of the world. And it depends on the first and last year and on whether one looks at the Gini number or at the richest 1%. So always ask: of what, among whom, since when, and measured how?
+Q: [3] Why does an equal gift to everybody, paid by a flat tax, make incomes more equal although all pay the same rate?
++ rich pay more in money :: more|rich
++ all get the same back :: same|equal
++ poor get more than they pay :: poor|gain|more than
+A: At the same rate the rich pay much more money than the poor. But everybody gets the same amount back. So who earns less than the average gets more than he pays, and who earns more gets less. The distances between incomes shrink by just the tax rate.
+
+
+== mc-4-2
+S: In September 2008 a bank with 25 000 people and 600 thousand million dollars on its books died over one weekend. On Monday nobody lent money to anybody. In the months that followed world trade fell faster than in 1929. The Queen of England asked the economists: "Why did nobody notice it?" It is a good question. It has an uncomfortable answer.
+<<<
+## How a small loss gets large
+!def Leverage | $\lambda=\dfrac{\text{assets}}{\text{own money}}$. A loss of $x$ percent on the assets is a loss of $\lambda x$ percent of the own money.
+### Worked example 1: thirty to one
+A bank has 600 in assets and 20 of its own. The assets lose 4%. What happens?
+Step 1. $\lambda=30$.
+Step 2. Loss: $0.04\cdot600=24$. Own money: $20-24=-4$.
+Step 3. It is broke, though 96% is still there. You with 100% of your own money would have shrugged. In good years the same lever makes 1% into 30%, and everybody calls the boss a genius.
+!thm The spiral | A bank that must keep its leverage $\lambda$ has to sell assets worth $(\lambda-1)L$ after each loss $L$.
+### Proof
+Before: assets $A$, own $E=\frac A\lambda$. After the loss: assets $A-L$, own $E-L$. Allowed: $\lambda(E-L)=A-\lambda L$. To sell: $(A-L)-(A-\lambda L)=(\lambda-1)L$. $\blacksquare$
+### Worked example 2: all through one door
+$\lambda=20$. A loss of 1. How much must it sell? If all sell, prices fall by a further 0.03 for each unit sold. Does it end?
+Step 1. Sell 19.
+Step 2. New loss: $19\cdot0.03=0.57$. Then again $0.57\cdot0.57$, and so on.
+Step 3. Sum: $\frac1{1-0.57}=2.33$ times the first loss. If the price effect were 0.053 the factor would reach 1 and it would never end. So the same small spark is harmless or deadly, depending on how full the room is.
+!fig {"t":"chart","x":[1,30],"y":[0,10],"lx":"leverage","ly":"total loss / first loss","xt":[[10,"10"],[20,"20"],[30,"30"]],"yt":[[1,"1"],[5,"5"],[10,"10"]],"c":[{"f":"1/(1-0.03*(x-1))","from":1,"to":30.9,"col":"red","lab":"grows without limit","at":24,"dx":-76,"dy":-20}],"pts":[{"x":20,"y":2.33,"col":"gold","lab":"20 : 1","dx":-20,"dy":-14}]} | With little leverage a loss stays a loss. Near a certain point it becomes an avalanche.
+## Why nobody saw it
+### Worked example 3: a thousand bad loans, tied into gold
+100 loans each fail with 5%. One sells them in slices: the "safe" slice loses something only if more than 12 fail. How likely is that, (a) if they are independent, (b) if there is a year in which all house prices fall, and then each fails with 20% (one year in ten)?
+Step 1. (a) Mean 5, spread $\sqrt{100\cdot0.05\cdot0.95}=2.2$. 12.5 lies 3.4 spreads up: 0.15%, by exact counting. The best grade, AAA.
+Step 2. (b) In the bad year: mean 20, spread 4. More than 12 in 97% of cases.
+Step 3. In all about $0.1\cdot0.97=9.7$%: 65 times more. The mathematics was right. The word **independent** was wrong. And nobody who earned on it asked.
+### Worked example 4: is my money safe?
+Banks lend for long what people can take back at any time. If all come, no bank can pay. What does insurance of deposits up to 100 000 do?
+Step 1. Without it: if you fear that others run, you must run first. Two balances: all stay, or all run (Diamond and Dybvig, 1983).
+Step 2. With it: whether others run is no matter to you. So nobody runs, and the insurance mostly costs nothing.
+Step 3. The price: nobody looks any more at what the bank does. So insurance needs an inspector. In 2008 the run was not at the counters but between banks, where nothing was insured.
+## How to get out
+### Worked example 5: the paradox of thrift
+After the crash each household saves 5% more of its income, to be safe. Income is $Y=\frac{A}{s}$, with $A=200$ of spending that is fixed, and $s$ grows from 0.20 to 0.25. What happens?
+Step 1. Before: $Y=1000$. Saved: 200.
+Step 2. After: $Y=800$. Saved: 200.
+Step 3. All save a larger share and **nobody saves more in all**, but all are poorer by a fifth. What is wise for one is folly for all. So in a deep crisis the state should do the opposite of a careful housewife, and pay it back in good years. The second half of the sentence is mostly forgotten.
+### Worked example 6: how long does it hurt?
+Reinhart and Rogoff looked at a hundred bank crises: on average income per head falls by 10% and needs 8 years to be back. Usual growth would be 1.5%. How much is lost by year 8 against the path without a crisis?
+Step 1. Without: $1.015^8=1.126$. With: 1.
+Step 2. Gap: $\frac{0.126}{1.126}=11.2$% per year still in year 8.
+Step 3. And the sum over the years: about a whole year's income. Against this the cost of more own money for banks is tiny. That is why the rules say today: at least about 3% own money against everything, and more against risky things.
+### Going deeper: the answer to the Queen
+In July 2009 thirty-three economists wrote the Queen a letter. Many people **had** seen parts of it, they said: some the houses, some the banks, some the debts. Each thought that his part was in order and that someone else saw the whole. "It was a failure of the collective imagination of many bright people." There was more to it. In the models that central banks used there were no banks. In 2003 a famous man had said that the central problem of preventing depressions was solved. Hyman Minsky, who had written since the sixties that quiet years **themselves** make people careless until it cracks, was hardly read; he had died in 1996. And those who did see it could be early by years, which in business is the same as being wrong. In physics one theory replaces another when it fails. In economics the world changes while one describes it, because people read what is written about them. That does not make it useless. It makes it hard.
+!exam Leverage works both ways: percent on own money = $\lambda$ × percent on assets (minus the interest on what was borrowed).
+>>>
+F: \lambda=\frac AE,\quad\text{loss of own money}=\lambda x :: leverage
+F: \text{to sell}=(\lambda-1)L :: to keep the leverage after a loss L
+F: Y=\frac As :: saving a larger share lowers income
+W: "The bank lost all its money." Often it has 95% still, but owes 97%.
+W: Multiplying chances that hang together. Houses in one country fall together.
+W: "The state must save when it has less." If all save at once, all have less.
+N: [2] A bank has 500 in assets and 25 of its own. Find $\lambda$. = 20 ~ 0.08
+N: [2] By how many percent may its assets fall before it is broke? = 5 ~ 0.02
+N: [2] $\lambda=12$ and a loss of 3. How much must be sold to keep $\lambda$? = 33 ~ 0.13
+N: [2] Each round makes a new loss of 0.4 times the last. How many times the first is the total? Give your answer to 3 significant figures. = 1.66667 ~ 0.006
+N: [2] A house is bought for 300 with 30 of own money. Its price rises by 8%. By how many percent does the own money grow (without interest)? = 80 ~ 0.32
+N: [2] $A=300$, $s$ rises from 0.25 to 0.30. By how much does income fall? = 200 ~ 0.8
+N: [2] 10 independent loans, each fails with 10%. What is the chance that none fails, in %? Give your answer to 3 significant figures. = 34.8678 ~ 0.06
+N: [2] The same 10, but they all fail together or not at all. What is the chance that none fails, in %? = 90 ~ 0.36
+N: [2] Income falls by 10%. By how many percent must it grow to be back? Give your answer to 3 significant figures. = 11.1111 ~ 0.06
+C: [1] With a leverage of 25 a loss of 4% on the assets means | 4% of own money | 25% | *all of it | half | $25\cdot4=100$.
+C: [2] When all banks sell at once, | prices stay | *prices fall and make new losses | they gain | nothing is sold | One door for all.
+C: [2] The AAA slices failed, because | the sums were wrong | *the loans were not independent | people were poor | of a virus | One cause for all.
+C: [2] Deposit insurance mostly costs nothing, since | banks pay | *it keeps people from running at all | it is small | it is secret | It works by being there.
+C: [2] A bank with too little own money likes risk, because | it is brave | *it wins if all goes well, and others pay if not | rules want it | it is young | Heads I win, tails you lose.
+C: [2] In a deep crisis a rate of 0% may not help, because | it is illegal | *nobody wants to borrow while all pay back debts | banks are shut | prices are too high | A string pulls but does not push.
+C: [2] Minsky's main thought: | crises come from outside | *calm years make people careless | gold is best | states are to blame | Stability makes instability.
+X: [2] A house costs $h$, own money $e$. The price rises by the share $x$. By which share does the own money grow? (in h,e,x) = h*x/e
+X: [2] Each round makes a loss of $q$ times the last ($q<1$). Total loss for a first loss of $L$? (in L,q) = L/(1-q)
+Q: [4] Explain in simple words how falling house prices in some American states could bring banks in Germany and Iceland to their knees.
++ loans were bundled and sold worldwide :: bundle|sold|slice|world
++ banks had bought them with borrowed money :: borrow|leverage|own money|debt
++ small losses ate their own money :: loss|small|own
++ nobody knew who was hit, so nobody lent any more :: trust|lent|knew|lend
+A: The loans on the houses had been bundled, cut into slices and sold all over the world as safe. Banks elsewhere had bought them, mostly with borrowed money, twenty or thirty times as much as their own. So a loss of a few percent was enough to eat up what they owned. And because nobody knew who had how much of it, banks stopped lending to each other. For banks that live on borrowed money this is the end within days.
+Q: [3] Why can it be right for a family to save after a crash, and wrong if all do it?
++ one's spending is another's income :: spending|income|another
++ if all spend less, all earn less :: all|earn less|less
++ in the end no more is saved in all :: not more|same|no more
+A: What one person spends is what another earns. If only one family saves, hardly anything changes for the others, and it is better off. If all save at the same time, everybody sells less and earns less. In the end all are poorer, and because of the lower incomes not even more is saved in total.
+
+== mc-5-1
+S: In 2008 the central banks did something they had told the world for decades they would never do. They made money out of nothing and bought with it, on a scale no one had seen in peacetime. Prices did not explode. In 2021 they did it again, and prices did explode. Learning why one and not the other is the best lesson in macroeconomics there is, and it needs no more than a table with two columns.
+<<<
+## Two columns
+!def A bank's balance sheet | Left: what it owns (loans, bonds). Right: what it owes (deposits, notes) and its own capital. The two sides are always equal, by construction.
+### Worked example 1: making money
+You take a loan of 100 000 for a house. What happens on the bank's two sides?
+Step 1. Left: a loan to you, 100 000. Right: 100 000 in your account.
+Step 2. Nothing was taken from anybody. The money did not exist a second ago. About 97% of the money in Britain or Malaysia was made in exactly this way, by commercial banks, not by the state.
+Step 3. What stops them? Not a vault of gold. Whoever you pay has an account at another bank, so money flows out, and the bank must hold reserves at the central bank, and capital against the loan going bad, and it must find the loan worth making.
+### Worked example 2: the rate
+The central bank wants an interest rate of 3%. It does not order it. How does it get it?
+Step 1. Banks keep reserves at the central bank. It pays 3% on them.
+Step 2. No bank will lend to another at less than 3%, for it can get 3% risk-free. So the market rate sits on that floor.
+Step 3. That is the whole lever. Everything else, mortgages, firms' loans, the currency, hangs off it, loosely and with a delay of a year or more.
+!fig {"t":"chart","x":[0,16],"y":[-1,7],"lx":"year","ly":"%","h":240,"xt":[[2,"2"],[6,"6"],[10,"10"],[14,"14"]],"c":[{"p":[[0,5.2],[1,4.8],[2,4.2],[3,2],[4,0.25],[8,0.25],[9,0.4],[10,0.1],[12,0.1],[13,2],[14,5],[15,4.5],[16,3.8]],"col":"blue","lab":"the rate","at":6,"dx":0,"dy":-14},{"p":[[0,2.5],[1,3.5],[2,1.5],[3,-0.3],[4,1.6],[5,2.2],[6,1.5],[7,1.8],[8,0.8],[9,1.2],[10,0.5],[11,1.5],[12,4.7],[13,8],[14,6],[15,3.5],[16,2.8]],"col":"red","lab":"prices rising","at":9,"dx":-10,"dy":-18}]} | Years of a rate at nearly nothing, and prices below target. Then the opposite, in a hurry.
+### Worked example 3: the floor
+Prices are falling, unemployment is high; the rule says the rate should be $-3\%$. Why not?
+Step 1. Below about $-0.5\%$ people take cash out instead: a note pays 0%. The **zero lower bound**.
+Step 2. So: buy long bonds with new reserves (**QE**), to push the ten-year rate down; and promise to keep rates low for years, so that people believe it.
+Step 3. Between 2009 and 2014 the American central bank's balance sheet went from 0.9 to 4.5 trillion. Many predicted runaway prices. Prices rose at 1.5% a year.
+## Why not then and why now
+### Worked example 4: where did the money go?
+Reserves grew by 2 trillion; the money people actually hold grew by much less. Why?
+Step 1. Reserves sit **between banks**. They become money for you only when a bank lends them out.
+Step 2. Banks were repairing their balance sheets, firms did not want to borrow. The money stayed in the pipe.
+Step 3. In 2020 it was different: governments sent money to households directly. That is not a swap of one asset for another, it is new spending power, and at the same time ships stood still. Demand up, supply down.
+### Worked example 5: how much extra?
+A country produces 100 at full stretch. Spending rises to 108. Supply can stretch by 3.
+Step 1. Excess demand 5%: prices take the strain.
+Step 2. With spare capacity (say 10% unemployed) the same spending raises output, not prices. The **slope** of the supply curve depends on where you are.
+Step 3. So the same policy is right in one year and wrong in the next, and nobody can see the slope directly. One guesses it from unemployment, vacancies and how fast wages are rising.
+### Worked example 6: expectations
+Prices rose 8% last year. Workers ask for 8%. Firms raise prices 8%.
+Step 1. Then 8% is next year's answer whatever happens to oil.
+Step 2. A central bank's real job is to stop that belief from setting. That is why it raises rates far enough to hurt, and says so loudly.
+Step 3. In 1979 Paul Volcker raised the American rate to 20%. Unemployment reached 10.8%, farmers drove tractors round the building, and in three years price rises fell from 14% to 3%. The cost was about two years of a bad recession. People argue to this day whether it was the only way.
+### Worked example 7: who pays for it?
+The central bank holds bonds at 1% and pays 5% on reserves. 5 trillion of each.
+Step 1. Loss: $0.04\cdot5\cdot10^{12}=2\cdot10^{11}$, that is 200 thousand million a year, paid to banks.
+Step 2. It does not go bankrupt: it can always make the money. But it stops handing profits to the treasury, so the taxpayer feels it.
+Step 3. That is the part nobody mentioned in 2010. A policy with no cost at the time can have one eight years later.
+### Going deeper: the chairman who did not smile
+Paul Volcker was two metres tall, smoked cheap cigars, and when he became head of the Federal Reserve in August 1979 American prices were rising at 13% a year and nobody believed they would stop. In October, on a Saturday, he called a press conference, which was unheard of, and said the bank would stop steering the interest rate and steer the quantity of money instead: a technical change, and in effect a way of letting rates go wherever they had to. They went to 20%. Builders posted him blocks of wood, car dealers posted keys of unsold cars. A man walked into the building with a gun. Congress called him in again and again. He kept going for three years. The strange thing is that his model, monetarism, was largely abandoned afterwards as a guide; the numbers it watched turned out to move unreliably. What worked was something simpler and older: everyone came to believe that this man would accept a recession rather than let prices run. His successors spent the next forty years living off that belief, and in 2021 found out, when prices jumped again, that they still had it: workers did not ask for 8%, and the fall came quicker and more cheaply than almost anyone predicted. Volcker died in 2019, two years before the test of the thing he had built.
+!exam Always ask: is this a swap of assets, or new spending power? And: is there spare capacity?
+>>>
+F: \text{assets}=\text{liabilities}+\text{capital} :: always, for every bank
+F: \text{money}=\text{bank credit} :: a loan makes a deposit
+F: i\ge\text{about}-0.5\% :: cash sets a floor
+W: "The central bank prints the money we spend." Banks make most of it by lending.
+W: Taking the size of the balance sheet for the amount of money people hold.
+W: "QE must cause inflation." It did not in 2010; the question is where the money goes.
+N: [2] Reserves 3 trillion at 5%, bonds at 1.5%. Loss in thousand millions? = 105 ~ 0.42
+N: [2] Output 200, spending 214, supply can stretch 6. Excess demand in %? = 4 ~ 0.016
+N: [2] Prices rise 8% and wages 3%. Real wages change by how many %? = -5 ~ 0.02
+N: [2] A balance sheet from 0.9 to 4.5 trillion: by what factor? = 5 ~ 0.02
+N: [2] A rate of 20% on a loan of 50 000: interest a year? = 10000 ~ 40.0
+N: [2] Prices rise 14% then 3%: fall in percentage points? = 11 ~ 0.044
+N: [2] A loan of 250 000 at 97% made by banks: how much by the state? = 7500 ~ 30.0
+N: [2] 2% a year for 35 years: by what factor do prices rise? Give your answer to 3 significant figures. = 1.99989 ~ 0.006
+N: [2] Unemployment 10.8% of 110 million: how many million? Give your answer to 3 significant figures. = 11.88 ~ 0.06
+C: [1] Most of the money in a modern economy is made by | the mint | *banks lending | the treasury | gold | A loan makes a deposit.
+C: [2] The central bank sets the short rate by | ordering it | *paying that rate on reserves | taxing | buying shares | A floor.
+C: [2] Rates cannot go far below zero because | it is illegal | *cash pays zero | banks refuse | of inflation | Take the notes out.
+C: [2] QE in 2010 did not raise prices much because | it was small | *the money stayed between banks | taxes rose | of oil | Banks were not lending.
+C: [2] The same spending raises prices rather than output when | there is unemployment | *the economy is at full stretch | rates are low | money is new | The slope.
+C: [2] A central bank's hardest job is to keep | rates low | *expectations anchored | banks happy | the currency strong | What people believe.
+C: [2] When a central bank loses money it | goes bankrupt | *stops paying profits to the treasury | closes | raises taxes | It cannot run out.
+X: [2] Loss per year with $r$ reserves at rate $a$ and assets earning $b$ (as fractions)? (in a,b,r) = r*(a-b)
+X: [2] Real change in wages with wage rise $w$ and price rise $p$ (in %)? (in p,w) = w-p
+Q: [4] Why did the same policy, buying bonds with new money, do so little to prices in 2010 and so much in 2021?
++ 2010: swap of assets, money stayed as reserves between banks :: reserves|between banks|swap|stayed
++ banks repairing, firms not borrowing, much spare capacity :: spare|unemploy|repair|not borrow
++ 2021: money sent to households, spending directly :: household|direct|cheque|fiscal|spending
++ supply restricted at the same time :: supply|ships|shortage|chain
+A: In 2010 the central bank mostly swapped one asset for another: banks got reserves instead of bonds, and those reserves sat between banks. Banks were repairing their own balance sheets and firms did not want to borrow, and there was a great deal of unemployment, so more spending raised output rather than prices. In 2021 governments sent money to households, which is spending power at once, and at the same time supply was held back by closed factories and ships, so the demand ran into a wall.
+Q: [3] A politician says: "A country with its own currency can never go broke, so it can spend what it likes." What is right and what is missing?
++ right: can always pay in its own currency, no forced default :: own currency|always pay|default
++ missing: real resources are limited; too much spending → prices, exchange rate :: real|resource|prices|inflation|currency falls
++ borrowing from abroad in another currency, and credibility :: foreign|abroad|trust|credib
+A: It is true that a state which borrows in its own currency can always pay, since it can make that currency, so it cannot be forced to default. What is missing is that goods, workers and machines are limited: if spending goes beyond what the country can produce, the result is higher prices and a weaker currency, not more goods. And debts owed abroad in another currency do not work this way at all, so trust in the policy still matters.
+
+
+== mc-5-2
+S: Unemployment at 3.5%, say the figures, and everyone in the town knows it is not so. Prices up 3%, says the index, and your shopping costs 9% more. Neither is a lie. Both are decisions, made by people, written down in manuals of several hundred pages, and if you do not know what the decisions were you will read the news wrongly every single time.
+<<<
+## Who counts as unemployed
+### Worked example 1: the three boxes
+Adults 40 million. Working 24 million; looking and ready: 1.2; neither: 14.8. What is the rate?
+Step 1. Labour force $=24+1.2=25.2$. Rate $=\frac{1.2}{25.2}=4.76$%.
+Step 2. Not $\frac{1.2}{40}=3\%$. The 14.8 million are not in the sum at all: students, carers, the retired, the ill, and those who have given up.
+Step 3. One hour of paid work in the week counts as working. So the figure says nothing about hours or pay.
+### Worked example 2: good news that is not
+500 000 stop looking. What happens to the rate?
+Step 1. Labour force $24.7$, unemployed $0.7$: $2.83$%. It fell.
+Step 2. Nobody found work. The **participation rate** fell: $\frac{24.7}{40}=61.8\%$ from 63%.
+Step 3. Hence always read the two together. In 2010 America's rate fell for years partly like this. A broader figure which counts people working part time who want full time, and those who have given up, stood at 17% when the headline said 10%.
+!fig {"t":"draw","h":225,"e":["box 150 40 200 40 green","text 250 62 green |working: 24.0 m","box 150 95 200 40 red","text 250 117 red |looking: 1.2 m","box 150 150 200 40 dim","text 250 172 dim |neither: 14.8 m","line 60 40 60 135 blue","line 60 40 72 40 blue","line 60 135 72 135 blue","text 36 88 blue |labour","text 36 108 blue |force","text 250 212 ink |rate = 1.2 of 25.2, not of 40"]} | Three boxes. The rate is a fraction of the top two only, and people move between the bottom two without anybody finding a job.
+### Worked example 3: the natural rate
+Even in a boom some are between jobs. If 2% of the employed lose their job each month and 40% of the unemployed find one each month, what is the steady rate $u$?
+Step 1. Flows equal: $0.02(1-u)=0.40u$.
+Step 2. $u=\frac{0.02}{0.42}=4.76$%.
+Step 3. So a country with quick hiring and firing (high both ways) can have a low rate and much churn; a country with low flows both ways has long spells. Spain and America have had the same rate in some years and nothing else in common.
+## What a price index is
+### Worked example 4: the basket
+Rent 30% rises 2%, food 15% rises 9%, energy 7% rises 20%, the rest 48% rises 1.5%.
+Step 1. $0.3\cdot2+0.15\cdot9+0.07\cdot20+0.48\cdot1.5=4.07$%.
+Step 2. Your own basket is different: a student pays rent and food and nothing else, so sees 4.3%. There is no such person as the average household.
+Step 3. **Core** leaves out food and energy, not because they do not matter but because they jump about and tell you little about where things are heading.
+### Worked example 5: a television
+A set costs the same as last year but has twice the pixels. What does the index say?
+Step 1. Statisticians adjust for quality (**hedonics**): the price per unit of quality fell, so the index records a fall of perhaps 15%.
+Step 2. Reasonable, and it makes measured prices lower and measured real growth higher than a naive count.
+Step 3. And when the thing is new, a medicine, a telephone, how do you price what did not exist? Every index is an argument about what "the same thing" means.
+### Worked example 6: compounding quietly
+An index overstates price rises by 0.8 a year. Pensions are raised by it, for 30 years.
+Step 1. $1.008^{30}=1.27$: 27% too much.
+Step 2. Billions, from this one decimal place. A commission in America in 1996 said the index was 1.1 points too high, and the argument was about budgets, not statistics.
+Step 3. The other way: if it understates, the poor get poorer than the figures say. People in the room when the manual is written have more power than most ministers.
+### Worked example 7: what is produced, and what counts
+A woman looks after her own children: nothing in GDP. She pays a nursery: GDP rises. An oil spill: cleaning it up raises GDP.
+Step 1. GDP counts what is bought and sold, not what is good.
+Step 2. Simon Kuznets, who built the thing for America in the 1930s, wrote in his first report that "the welfare of a nation can scarcely be inferred from a measurement of national income". Nobody listened.
+Step 3. It is still the best single number we have for how much a country produces, and it is a bad number for how well people live. Both are true, and most arguments about it come from refusing to hold the two together.
+### Going deeper: a basket in a drawer
+During the second world war the British government wanted to know whether rationing was keeping people fed and whether wages should rise. There was a cost of living index, built in 1914, with weights taken from a survey of working-class households made in 1904: forty years out of date, heavy with bread and candles, light with everything a family actually bought. The government found this convenient, since it rose slowly, and resisted changing it for years. The statisticians who wanted to fix it were told it was a political matter. In 1947 it was finally replaced, after a survey of what people really spent. The lesson has been learnt again in nearly every country since: Argentina's statistics office was taken over by the government in 2007 and published price rises of 10% while private estimates said 25%, until the president of the statistical institute was fined and economists who published their own numbers were threatened. The independence of the people who count is not a technicality. It is the thing that makes the numbers worth reading at all, and it is usually the first thing to go.
+!exam With any statistic: who is in the denominator, what is in the basket, and who decided?
+>>>
+F: u=\frac{\text{looking}}{\text{working}+\text{looking}} :: not of all adults
+F: u^*=\frac{s}{s+f} :: steady rate from the flows
+F: \pi=\sum w_i\,\pi_i :: the index is a weighted average
+W: Reading a falling rate as good without looking at participation.
+W: Thinking the index is your own cost of living.
+W: Taking GDP for welfare. Kuznets said so first.
+N: [2] Working 30 m, looking 2.4 m. Rate in %? Give your answer to 3 significant figures. = 7.40741 ~ 0.006
+N: [2] The same, of 50 m adults: participation in %? = 64.8 ~ 0.26
+N: [2] $s=0.03$, $f=0.25$: steady rate in %? Give your answer to 3 significant figures. = 10.7143 ~ 0.06
+N: [2] Weights 0.4 at 3% and 0.6 at 1%: the index rises by? = 1.8 ~ 0.0072
+N: [2] 0.5 points too high a year, for 20 years: in % too much? Give your answer to 3 significant figures. = 10.4896 ~ 0.06
+N: [2] Headline 6%, broader 11%: the gap in points? = 5 ~ 0.02
+N: [2] 2% of 24 million lose their job each month: how many thousand? = 480 ~ 1.9
+N: [2] Prices up 9%, wages up 4%: real wages in %? = -5 ~ 0.02
+N: [2] Rate 5%, labour force 26 m: how many unemployed, in millions? = 1.3 ~ 0.0052
+C: [1] To count as unemployed one must be | out of work only | *out of work, looking and ready | poor | registered | Three conditions.
+C: [2] Someone who gives up looking makes the rate | rise | *fall | stay | double | They leave the labour force.
+C: [2] One hour of paid work a week counts as | unemployed | *working | neither | half | Hours are not in the figure.
+C: [2] Core inflation leaves out | rent | *food and energy | everything | services | They jump about.
+C: [2] Adjusting for quality makes measured prices | higher | *lower | the same | zero | Per unit of quality.
+C: [2] Unpaid care of one's own children is | in GDP | *not in GDP | half in | a cost | Only what is bought.
+C: [2] Two countries with the same rate may differ in | nothing | *how long people stay unemployed | the weather | the currency | Flows.
+X: [2] Rate in % with $w$ working and $l$ looking? (in l,w) = 100*l/(l+w)
+X: [2] Steady rate with monthly loss $s$ and finding $f$? (in f,s) = s/(s+f)
+Q: [4] A minister says unemployment has fallen from 8% to 6% in two years. What four things would you look at before agreeing it is good news?
++ participation rate: did people leave the labour force? :: particip|leave|gave up|labour force
++ employment rate or number in work :: employ|number|jobs|in work
++ hours, part time wanting full time, broader measure :: hours|part time|broad|U-6|underemploy
++ pay, and who: age, region, long term :: pay|wages|region|young|long term
+A: First the participation rate, since the figure falls if people stop looking. Then the number actually in work or the employment rate, which cannot be improved by anyone giving up. Then hours and the broader measure, because jobs of a few hours a week count the same as full time. And lastly who got the work and at what pay, since a fall can hide long-term unemployment or bad jobs in one region.
+Q: [3] Why can the official price index be right and your shopping still cost much more?
++ weights are an average household, yours differs :: weight|average|basket|your own
++ you buy more of what rose; rent or fuel share differs :: more|share|rent|food|energy
++ quality adjustment and substitution; you notice rises more :: quality|substitut|notice|salient
+A: The index weights everything by what an average household spends, and nobody is that household. If you spend much more of your money on rent, food or fuel, and those rose most, your own rise is larger. The index also assumes people switch to cheaper things and adjusts for goods that got better, which you may not feel, and you notice the prices that rose far more than those that fell.

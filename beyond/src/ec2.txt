@@ -1,0 +1,338 @@
+# Fresh Beyond, Microeconomics, part two.
+
+== ec-4-1
+S: In 2000 the British government sold air: the right to send mobile phone signals. Economists had planned the sale for three years. It brought 22.5 billion pounds. The Dutch copied it carelessly a few months later and got less than a third of what they had hoped for. The rules of a sale are worth more than the thing. Who writes them must think like a chess player, for all sides at once.
+<<<
+## Four ways to sell a painting
+!def Forms | **English**: the price rises until one is left. **Dutch**: it falls until someone shouts. **First price**: sealed letters, the highest wins and pays its bid. **Second price** (Vickrey): sealed, the highest wins, and pays the **second** highest bid.
+!thm Truth pays | In a second price auction it is best to bid just what the thing is worth to you, whatever the others do.
+### Proof
+Your value is $v$, the highest other bid $h$. You never set the price, only whether you win. If $h<v$ you want to win: bidding $v$ does it, and more changes nothing. If $h>v$ you want to lose: bidding $v$ does it. A lower bid can only lose a good deal, a higher one can only win a bad one. $\blacksquare$
+### Worked example 1: why not a bit more?
+Your value is 100. Compare a bid of 100 with one of 120, if the best other bid is 90, 110, 130.
+Step 1. 90: both win and pay 90. Gain 10 each.
+Step 2. 110: with 100 you lose, gain 0. With 120 you win and pay 110: $-10$.
+Step 3. 130: both lose. So 120 is never better and once worse. On eBay it works in the same way: enter your true limit and go to sleep.
+### Worked example 2: how low in a first price auction?
+Two bidders, each with a value anywhere from 0 to 1, all equally likely, known only to themselves. Show that bidding half of your value is stable.
+Step 1. Suppose the other bids half of his. With the bid $b$ you win if his value is below $2b$: chance $2b$.
+Step 2. Expected gain: $(v-b)\cdot2b$. Greatest at $b=\frac v2$.
+Step 3. So if one does it, it is best for the other as well. With $n$ bidders: $b=\frac{n-1}nv$. The more rivals, the closer to the truth.
+!thm Revenue equivalence | If bidders are alike, know only their own value and do not mind risk, all four forms bring the seller the **same** on average.
+### Worked example 3: check it for two
+Two bidders, values from 0 to 1. What does each form bring?
+Step 1. Second price: the smaller of two values. On average $\frac13$.
+Step 2. First price: half of the larger one. The larger is $\frac23$ on average: half of it $\frac13$.
+Step 3. The same. With $n$: $\frac{n-1}{n+1}$. For $n=5$: $0.667$. So one more bidder is worth more than any clever rule.
+!fig {"t":"chart","x":[1,12],"y":[0,1.05],"lx":"number of bidders","ly":"what the seller gets","xt":[[2,"2"],[5,"5"],[10,"10"]],"yt":[[0.333,"⅓"],[0.667,"⅔"],[1,"1"]],"c":[{"f":"(x-1)/(x+1)","from":1,"to":12,"col":"red","lab":"average price","at":7,"dx":34,"dy":22},{"f":"1","from":1,"to":12,"col":"dim","dash":1,"lab":"highest possible value","at":4,"dx":-10,"dy":16}],"pts":[{"x":2,"y":0.333,"col":"gold"},{"x":5,"y":0.667,"col":"gold"}]} | From two bidders to five the price doubles. Bring people into the room: that is the first rule of selling.
+## When you win and lose
+!def Winner's curse | If the thing has **one** true value that nobody knows (an oil field, a jar of coins), each one guesses. The highest guess wins, and it is mostly too high.
+### Worked example 4: a jar of coins
+In a jar are coins worth 80. Ten people guess, on average right, with a spread of 20. About how high is the highest guess?
+Step 1. The highest of ten normal guesses lies about 1.54 standard deviations above the mean.
+Step 2. $80+1.54\cdot20=111$.
+Step 3. Who bids his own guess pays 31 too much. So ask: "If mine is the **highest** of ten guesses, what is it then worth?" and bid less. The more rivals, the more careful. In the 1960s firms that bought oil fields in the Gulf of Mexico earned less than a savings bank gives, until three engineers wrote down why.
+## Selling many things at once
+### Worked example 5: a pair of shoes
+A left and a right licence are for sale. Anna: both together 10, one alone 0. Ben: either one 6, a second adds nothing. Who should get them? Why does selling one after the other go wrong?
+Step 1. Sum of values: Anna both: 10. Ben one: 6. Best: Anna.
+Step 2. One after the other: for the first Anna must bid up to 6. If she then loses the second or has to pay 6 again, she has paid 12 for 10.
+Step 3. If she sees this she does not even begin, and Ben gets one for almost nothing. One must let people bid for **packages**. Then finding the best split is a problem of the hard kind (NP), and computers work for days.
+### Worked example 6: what each one costs the others
+**Vickrey, Clarke, Groves:** each pays the harm his presence does to the others. Three want one of two equal seats: values 10, 7, 4. Who wins, who pays what?
+Step 1. The seats go to 10 and 7.
+Step 2. Without the first: 7 and 4 would sit. The others together would have 11 in place of 7. He pays 4.
+Step 3. The second pays also 4 (without him 14 in place of 10). Everybody says the truth, and the two who want it most sit. Search engines sell the places for ads billions of times a day with a relative of this.
+### Going deeper: air for sale
+Until 1994 America gave radio licences away by hearings and later by **lottery**. One group of dentists won one and soon sold it on for 41 million dollars. Then Paul Milgrom and Robert Wilson planned an auction in which all licences rise together, round by round, until nobody bids any more on any, and who sits still loses his right to bid. It has brought more than 200 billion dollars since. People tried to cheat, too: in one auction a firm bid 313 378, where 378 was the number of a town that it wanted a rival to keep away from. After that bids had to be round numbers. In 2020 both got the Nobel Prize. When the call came at night Milgrom had switched his phone off. Wilson, 83 years old and living across the street, went over in the dark and knocked at his door.
+!exam First ask: does each have his own value, or is there one common value? In the first case count rivals, in the second beware of the winner's curse.
+>>>
+F: b=\frac{n-1}nv :: stable bid in a first price auction, values even from 0 to v's range
+F: E=\frac{n-1}{n+1} :: what the seller gets on average (values from 0 to 1)
+F: \text{pay}=\text{harm to the others} :: Vickrey, Clarke, Groves
+W: "In a second price auction the seller gives money away." Bids are higher in turn.
+W: Bidding your own guess when the value is common. You win just when you were too hopeful.
+W: "A higher price for the state means dearer phone calls." What is paid once does not change the best price per minute.
+N: [2] Second price auction, bids 70, 95, 88, 40. What does the winner pay? = 88 ~ 0.35
+N: [2] First price, 4 bidders, your value 60, values even from 0 to 100. Find the stable bid. = 45 ~ 0.18
+N: [2] Values from 0 to 1, 9 bidders. What does the seller get on average? = 0.8 ~ 0.0032
+N: [2] The same with values from 0 to 500 and 3 bidders? = 250 ~ 1.0
+N: [2] Common value 200, spread 30, the highest of 5 guesses is 1.16 deviations up. How high is it? Give your answer to 3 significant figures. = 234.8 ~ 0.6
+N: [2] Three equal seats, values 12, 9, 8, 5, 3. What does each winner pay (VCG)? = 5 ~ 0.02
+N: [2] You value a thing at 50, others bid at most 42. What do you gain in a second price auction with a true bid? = 8 ~ 0.032
+N: [2] Two bidders, your value is 0.8, you bid 0.3, the other bids half of his value. What is your expected gain? = 0.3 ~ 0.0012
+N: [2] And with the best bid? = 0.32 ~ 0.0013
+C: [1] In a second price auction with a value of 100 you bid | 50 | 99 | *100 | 150 | Truth pays.
+C: [2] A Dutch auction is, for the thinking, the same as | an English one | *a first price auction | a second price auction | a lottery | One decides when to stop without seeing anything.
+C: [2] The winner's curse is worst with | two bidders | *many bidders and a common value | private values | a low price | The highest of many guesses.
+C: [2] The seller gains most by | a secret form | *one more serious bidder | longer speeches | a red carpet | From two to three: $\frac13$ to $\frac12$.
+C: [2] A lowest price set by the seller | is always bad | *can raise the income, at the risk of keeping the thing | is useless | is illegal | Like a monopolist's price.
+C: [2] In a first price auction everybody bids | the truth | *less than the truth | more than the truth | zero | Else there would be no gain in winning.
+C: [2] Rivals agree beforehand who wins. This is easiest | in a sealed first price auction | *in an English auction, where a cheat is seen and answered at once | with many bidders | never | So one often uses sealed bids.
+X: [2] Stable bid with $n$ bidders and the value $v$. (in n,v) = (n-1)*v/n
+X: [2] What does the seller get on average with $n$ bidders and values from 0 to $a$? (in n,a) = a*(n-1)/(n+1)
+Q: [4] Explain to your grandmother, who sells an old clock at an auction with sealed bids, why "the second highest bid is paid" does not have to bring her less.
++ people bid their full value then :: full|true|honest
++ with "pay what you bid" they bid less :: less|lower|shade
++ on average the same :: same|equal|average
++ more important: many bidders :: many|more bidders
+A: If the winner has to pay his own bid, everybody writes down less than the clock is worth to him, or he would gain nothing. If he pays only the second bid, nobody has to be cunning and all write their full value. So the second honest bid is about as high as the highest cunning one. On average it comes to the same. More important is that many people hear of the clock.
+Q: [3] Why should you be a bit sad when you win an auction for an oil field?
++ common value, everyone guesses :: common|guess|estimate
++ winner had the highest guess :: highest|most optimistic
++ probably too high: paid too much :: too high|too much|over
+A: The field contains the same oil for everyone, and each firm only has a guess. Winning means that all the others thought it was worth less. So my guess was the highest, and probably too high. If I did not allow for this beforehand, I have paid too much.
+
+
+== ec-4-2
+S: Some things may not be sold: a place at a school, a kidney, a partner. Still they have to be shared out, and one can do it well or badly. In New York 30 000 children a year got a school that they had not even named. Then an algorithm from 1962 was put in. After that it was 3000. In the same way strangers save each other's lives, in chains, one of them with thirty-five kidneys in a row.
+<<<
+## Stable
+!def Matching | Two sides, students and schools. Each has a list of wishes. A pair is **blocking** if both would rather have each other than what they have. A matching without a blocking pair is **stable**.
+!thm Gale and Shapley, 1962 | There is always a stable matching. **Deferred acceptance**: each student asks his favourite. Each school keeps the best so far, up to its places, and turns the others away. Those ask the next on their list. And so on, until nobody asks any more.
+### Proof
+It ends, since nobody asks the same school twice. Suppose student $s$ and school $S$ were blocking. Then $s$ likes $S$ better than his own, so he asked there before and was turned away for somebody better. A school only ever gets better. So $S$ does not want him. $\blacksquare$
+### Worked example 1: by hand
+Anna: X, Y, Z. Ben: X, Z, Y. Cem: Y, X, Z. Schools with one place: X likes Cem, Ben, Anna. Y: Anna, Cem, Ben. Z: Anna, Ben, Cem.
+Step 1. Round 1: X gets Anna and Ben, keeps Ben. Y gets Cem. Anna is out.
+Step 2. Anna asks Y. Y likes her better than Cem. Cem is out, and asks X. X likes him better than Ben. Ben is out, and asks Z.
+Step 3. End: Anna–Y, Ben–Z, Cem–X. Check Ben and X: X would rather keep Cem. Stable.
+### Worked example 2: who asks matters
+The same lists, but the schools ask. What comes out? Who is better off?
+Step 1. X asks Cem, Y asks Anna, Z asks Anna. Anna has Y and Z, she keeps Y. Z asks Ben, who has nothing yet.
+Step 2. Anna–Y, Ben–Z, Cem–X: the same here, so this is the only stable matching.
+Step 3. In general the side that **asks** gets the best it can have in any stable matching, and the other side the worst. American hospitals used to ask. Since 1998 the young doctors do.
+!key For the side that asks it is best to say the truth. Nobody needs to be cunning. (Not so for the other side.)
+### Worked example 3: the Boston way
+Before 2005 Boston gave each school first to those who had named it **first**, then to those who had named it second. Why did clever parents lie?
+Step 1. A good school X has 1 place, and Anna, who lives next to Y, has priority at Y, her second wish.
+Step 2. If she says "X, Y" and loses at X, then Y may already be full with those who named it first.
+Step 3. So it was wiser to write "Y" first. Parents with time and friends knew that, others did not. With deferred acceptance a second wish costs nothing. "Fair" here means: no reward for being cunning.
+## Swapping
+!def Top trading cycles | Everybody owns something. Each points to what he likes best. There is always a **circle**. All in it swap and go home. The others point anew.
+### Proof
+There are only $n$ people and each points to one. Follow the arrows: at some time you must come to somebody again. That is a circle. $\blacksquare$
+### Worked example 4: four rooms
+Four students own rooms 1 to 4. Wishes: A (1): 2, 3, 1. B (2): 1, 4, 2. C (3): 1, 2, 4. D (4): 3, 1, 4. Who gets what?
+Step 1. A→B's, B→A's: a circle. A gets 2, B gets 1.
+Step 2. Left: C and D. C wanted 1 and 2, both gone, then 4: →D. D→3: C. A circle: C gets 4, D gets 3.
+Step 3. Nobody has less than before. No group could do better by swapping among themselves. (**Core**, Shapley and Scarf, 1974.)
+!fig {"t":"draw","h":220,"e":["disc 90 60 22 t","disc 200 60 22 t","disc 90 160 22 t","disc 200 160 22 t","text 90 28 ink |A","text 200 28 ink |B","text 90 196 ink |C","text 200 196 ink |D","arrow 112 54 178 54 red","arrow 178 68 112 68 red","arrow 112 154 178 154 blue","arrow 178 168 112 168 blue","text 330 62 red |first circle: they swap","text 330 162 blue |then these two"]} | Arrows always make a circle somewhere. Those in it go home happy, and the rest begin again.
+## A kidney for a kidney
+### Worked example 5: my wife's blood does not fit
+Everybody has two kidneys and needs one. A healthy husband wants to give, but his blood group does not fit. O gives to all, A to A and AB, B to B and AB. Husband A, wife B. In another town: husband B, wife A. What to do? How often does a random person's blood group fit (O 45%, A 40%, B 11%, AB 4%)?
+Step 1. Swap: each husband gives to the other's wife. All four operations at the **same** hour, so that nobody can change his mind.
+Step 2. Fit: receiver O: 0.45. A: 0.85. B: 0.56. AB: 1.
+Step 3. $0.45^2+0.40\cdot0.85+0.11\cdot0.56+0.04=0.644$. So one in three pairs of the willing cannot help each other directly.
+### Worked example 6: a chain
+Now someone gives a kidney away to nobody in particular. Pairs 1, 2, 3 and so on: each willing partner gives only **after** his own has got one. Why may one now operate one after the other?
+Step 1. In a swap, one who runs away leaves a pair which has lost its kidney and got nothing.
+Step 2. In a chain each pair has already received before it gives. If somebody runs away, the next only goes on waiting as before.
+Step 3. So chains can be long. One in America had 35 operations in a row. One stranger's gift, and thirty-five people got a kidney. To find the best chains among 300 pairs is NP-hard, and is worked out by a program each night.
+### Going deeper: the secretary who was right
+The young doctors of America had been matched with hospitals since 1952 by a clearing house. Nobody knew the mathematics. In 1984 Alvin Roth looked at the old rules and found with surprise that they were just the algorithm of Gale and Shapley, ten years before their paper. It had survived because it was stable: other places in Britain had used other rules, where people went round them in secret, and these had died. Then came couples, who wanted two jobs in one town. For couples there may be **no** stable matching at all. Roth mended it in 1998. In 2012 he and Shapley got the Nobel Prize in economics. Shapley, 89, said: "I consider myself a mathematician and the award is for economics. I never, never in my life took a course in economics." Their first example had not been about schools but about marriages. It is still told so in every lecture, and everybody laughs, and then grows thoughtful.
+!exam To test stability go through all pairs that are not matched and ask **both** sides. One blocking pair is enough to say no.
+>>>
+F: \text{stable}\Leftrightarrow\text{no blocking pair} :: nobody can do better by running off together
+F: \text{asks}\le n^2 :: deferred acceptance ends soon
+F: \text{the side that asks gets its best stable partner} :: who asks matters
+W: "Stable means that all are happy." It means that no two of them can do better together.
+W: Letting a school keep the first who comes. It keeps the best **so far**, only for the time being.
+W: "Without prices there can be no good solution." Rules do the work of prices.
+N: [2] How many matchings are there between 5 students and 5 schools with one place each? = 120 ~ 0.48
+N: [2] $n=6$ on each side. How many times at most does somebody ask? = 36 ~ 0.14
+N: [2] Anna: X, Y. Ben: X, Y. X likes Ben, Y likes Ben. How many of the 2 matchings are stable? = 1 ~ 0.004
+N: [2] Anna: X, Y. Ben: Y, X. X likes Ben, Y likes Anna. How many are stable? = 2 ~ 0.008
+N: [2] What is the chance that a random donor's blood group fits a receiver of group B, in %? (O 45, B 11) = 56 ~ 0.22
+N: [2] And for two independent pairs, each with a chance of 0.36 not to fit: how likely do both not fit? Give your answer to 3 significant figures. = 0.1296 ~ 0.0006
+N: [2] A chain begins with a stranger and has 12 pairs. How many people get a kidney (each pair one)? = 12 ~ 0.048
+N: [2] In four trading rounds circles of 3, 2, 2 and 1 people are formed. How many people were there? = 8 ~ 0.032
+N: [2] 1000 children, 85% get one of their three wishes. How many do not? = 150 ~ 0.6
+C: [1] A blocking pair consists of two who | hate each other | *would both rather have each other | live close | are matched | They would run off.
+C: [2] With deferred acceptance students should | be cunning | *write down their true wishes | write only one | write the easiest first | For the side that asks.
+C: [2] A school turns somebody away at the start, and he | is lost for ever | *asks the next on his list, with no loss | waits a year | pays | Second wishes cost nothing.
+C: [2] In top trading cycles nobody | gets his first wish | *gets something worse than what he had | is in a circle | swaps twice in one round | He can always point to his own.
+C: [2] Swaps of kidneys take place at the same hour, since | it is cheaper | *nobody can be made to give later | doctors like it | kidneys grow back | A promise of this kind cannot be enforced.
+C: [2] In the old Boston way it paid to | say the truth | *name a safe school first | name none | name all | A lie for the better.
+C: [2] For flatmates (only **one** group, all with lists) a stable matching | always exists | *may not exist | is unique | needs money | Three who like each other in a circle and all dislike the fourth.
+X: [2] How many matchings are there between $n$ students and $n$ schools? Give the ratio of the number for $n$ to that for $n-1$. (in n) = n
+X: [2] Blood group O has the share $p$. How likely is it that both partners are O? (in p) = p^2
+Q: [4] Explain to a friend why it is safe to write down his dream school first in deferred acceptance, even if he has hardly a chance there.
++ if turned away he asks the next :: next|turned away|refused
++ schools hold places only for the time being :: time being|keep|not final|provisional
++ he is judged at the second as if he had named it first :: as if|same|equal|no loss
++ so nothing is lost :: nothing|safe|no risk
+A: If the dream school turns you away, you simply ask the next one on your list. That one has given no place for good yet: it keeps the best so far and compares you with them just as if you had come first. So asking the dream school first costs you nothing. The worst that can happen is that you end where you would have been anyway.
+Q: [3] Why are chains of kidneys more useful than swaps between two pairs?
++ need not all be done at once :: one after|same time|once
++ who runs away harms nobody that has already given :: harm|lost|already
++ longer, so more people fit :: longer|more|fit
+A: In a swap all operations must happen at the same time, for nobody can be forced to give later. In a chain each pair receives before it gives. If someone breaks his word nobody has lost a kidney for nothing. So a chain can go on for weeks and grow long, and with many pairs it is easier to find one that fits next.
+
+== ec-5-1
+S: The models you have met so far all assume one thing: that people know what they want and reckon it out. They do not. And they get it wrong in ways that repeat themselves, so one can measure them, build them into the models, and sell them. In 1979 two psychologists wrote the most cited paper in the whole of economics, and neither of them had ever studied economics.
+<<<
+## Losses hurt more
+!thm Prospect theory | People do not count their wealth but **changes** from where they stand now. Losses weigh about 2.25 times as much as the same gain, and small probabilities are overweighted.
+### Worked example 1: a bet nobody takes
+Heads you win 110, tails you lose 100. Worth taking?
+Step 1. On average: $+5$. Take it.
+Step 2. Felt: $0.5\cdot110-0.5\cdot2.25\cdot100=-57.5$. Refuse.
+Step 3. How much must the prize be? $2.25\cdot100=225$. In 1963 Samuelson wrote about a colleague he had offered 200 against 100. Even that he refused, but he said he would take a hundred such bets. Which, as Samuelson showed, cannot both be sensible.
+!fig {"t":"chart","x":[-100,100],"y":[-230,120],"lx":"gain or loss","ly":"how it feels","h":245,"xt":[[-50,"−50"],[50,"50"]],"c":[{"f":"12*sqrt(x)","col":"red","from":0,"to":100},{"f":"0-27*sqrt(0-x)","col":"red","from":-100,"to":0}],"pts":[{"x":50,"y":84.8,"col":"blue","lab":"+50 feels like this","dx":-96,"dy":18},{"x":-50,"y":-190.9,"col":"blue","lab":"−50 like this","dx":44,"dy":6}]} | The curve is steeper below zero than above. And it bends, so the second hundred counts for less than the first.
+### Worked example 2: the same thing, said twice
+600 ill. A: 200 are saved. B: a third chance that all 600 are saved. Then: C: 400 die. D: a third chance nobody dies.
+Step 1. A and C are the same, B and D are the same. In Tversky and Kahneman's study 72% chose A, but 78% chose D.
+Step 2. "Saved" is a gain: people avoid the gamble. "Die" is a loss: people gamble to escape it.
+Step 3. So the wording decides, not the thing. Hence: "95% survive the operation" or "5% die". Doctors do it too.
+### Worked example 3: what you own is worth more
+Students get a mug. They want at least 7 dollars for it. Students without one offer 3.
+Step 1. If both groups valued it the same, half the mugs should change hands.
+Step 2. Hardly any do. **Endowment effect**: parting with it is a loss.
+Step 3. Thence: free trials, "30 days to return it", a car for the weekend. Once it is yours, giving it back hurts.
+## Time
+### Worked example 4: tomorrow I begin
+!def Hyperbolic discounting | Value $=\frac{1}{1+kt}$ instead of $\delta^t$. Near things are discounted sharply, far things hardly at all.
+100 now or 110 in a week; or 100 in a year or 110 in a year and a week? $k=0.02$ per day.
+Step 1. Now: $\frac{110}{1+0.02\cdot7}=96.5$ against 100: take the 100 now.
+Step 2. In a year: $\frac{110}{1+0.02\cdot372}=13.0$ against $\frac{100}{1+0.02\cdot365}=12.1$: wait.
+Step 3. The same week, another answer. That is why one plans to begin on Monday and then does not. A remedy: decide now what is to happen later (saving taken from the pay, the alarm clock on the other side of the room). In a study of 2004, people who promised to save part of their **next rise** raised their saving from 3.5% to 13.6% in four years.
+### Worked example 5: the setting decides
+A country where organ donation must be ticked to join: 15% join. One where it must be ticked to refuse: 98%.
+Step 1. Nobody is forced. The **default** is what differs.
+Step 2. People take what is set unless it matters to them very much. A pension scheme in which joining is automatic: 90% instead of 40%.
+Step 3. For that reason whoever writes the form has more power than whoever writes the law. The word for it, "nudge", won a second Nobel Prize in 2017.
+## And yet
+### Worked example 6: does the market put it right?
+If some people pay too much, cannot the clever ones earn from it?
+Step 1. Partly. In a market with practice and clear prices the slips become smaller.
+Step 2. But often the clever ones earn **from** the slips rather than removing them: the extra charge for a hotel room, the free month, the printer that is cheap and the ink that is not.
+Step 3. And some slips the market makes stronger. Whoever sells does best by catching the eye at the moment of the choice. Economics without psychology is a map without hills.
+### Worked example 7: how much is it worth?
+A firm sells a subscription at 9 a month which 20% cancel in the first month. With a reminder before the renewal 60% cancel.
+Step 1. Income before: $0.8\cdot9\cdot12$ a year, roughly. After: much less.
+Step 2. That is why nobody reminds. A law that forces it (as in California since 2018) costs the firms money and gives it to the customers.
+Step 3. Behavioural economics is not only "people are silly". It is: here is a lever. Who holds it, and for whom?
+### Going deeper: two men in a café
+Amos Tversky and Daniel Kahneman met in 1969 in Jerusalem; Kahneman had invited Tversky to give a talk, then tore it to pieces, and from then on they could hardly be parted. They worked by talking, for hours, in cafés, and wrote every sentence together, line by line, taking turns at the typewriter; which of them had had an idea they could not have said. They tossed a coin for whose name went first on the first paper and then alternated. "Judgement under uncertainty" appeared in *Science* in 1974, "Prospect Theory" in *Econometrica* in 1979, submitted to that journal, said Kahneman, because economists read it. It worked: a young economist named Richard Thaler read it and said later it felt like a door opening. In the 1980s the two drifted apart; the fame fell unevenly, Tversky got the genius grant, and it hurt. They made it up. In 1996 Tversky died of cancer, 59 years old. In 2002 Kahneman received the Nobel Prize, and said in his lecture that it was theirs, and that the prize is not given to the dead. He died in 2024, 90 years old. He had said once that he had never believed his own work improved his own judgement. He still made the same mistakes. He only had names for them.
+!exam In an exam question: name the effect, say in which direction it pushes, and give one way of putting it right or using it.
+>>>
+F: v(x)=x^{0.88}\ \text{for gains},\ -2.25(-x)^{0.88}\ \text{for losses} :: losses weigh more
+F: \text{value}=\frac{1}{1+kt} :: discounting that changes its mind
+F: \text{the default wins} :: whoever writes the form decides
+W: "Not rational" means "random". The slips are regular and can be predicted.
+W: Thinking the market removes every slip. Often it sells them.
+W: Mixing up risk aversion and loss aversion. The second is about the point you start from.
+N: [2] Win 150, lose 100, equal chances, $\lambda=2.25$. What is it worth as felt? = -37.5 ~ 0.15
+N: [2] How large must the prize be at $\lambda=2.5$ against a loss of 80? = 200 ~ 0.8
+N: [2] $\frac{110}{1+0.02\cdot7}$? Give your answer to 3 significant figures. = 96.4912 ~ 0.06
+N: [2] $k=0.01$, 30 days, 100: what is it worth now? Give your answer to 3 significant figures. = 76.9231 ~ 0.06
+N: [2] From 40% to 90% participation: by what factor? = 2.25 ~ 0.009
+N: [2] Mug: owner 7, buyer 3. The gap as a share of the owner's price, in %? Give your answer to 3 significant figures. = 57.1429 ~ 0.06
+N: [2] 20% cancel: what share stays after two months (same rate)? = 0.64 ~ 0.0026
+N: [2] $v(50)=50^{0.88}$? Give your answer to 3 significant figures. = 31.2675 ~ 0.06
+N: [2] Losses at 2.25 times: how large must a gain be for a loss of 60? = 135 ~ 0.54
+C: [1] Loss aversion means | fear of risk | *losses weigh more than equal gains | people are poor | greed | About 2.25.
+C: [2] Framing changes | the facts | *the choice at the same facts | prices | nothing | Saved or die.
+C: [2] The endowment effect makes the owner's price | lower | *higher | the same | zero | Giving up is a loss.
+C: [2] Hyperbolic discounting explains | saving | *why plans for tomorrow are broken tomorrow | interest | taxes | The nearer, the steeper.
+C: [2] Defaults work because the setting | forces people | *is taken as a hint and costs no effort | is secret | is cheap | Nobody is forced.
+C: [2] Markets | remove all slips | *often earn from them | strengthen them always | ignore them | It depends.
+C: [2] Prospect theory counts | total wealth | *changes from where one stands | income | age | A point of reference.
+X: [2] Felt value of a bet: win $w$, lose $l$, equal chances, loss weight $m$? (in l,m,w) = (w-m*l)/2
+X: [2] Value of $v$ in $t$ days with $k$ per day? (in k,t,v) = v/(1+k*t)
+Q: [4] A gym wants more people to keep coming. Name three things from this lesson it could do, and say why each works.
++ pay in advance / lose money if absent: loss aversion :: loss|advance|forfeit|deposit
++ automatic renewal or a fixed time, default :: default|automatic|set|booking
++ decide now for later (sign up for next month's classes) :: commit|now for later|promise|future
++ small rewards close by, visible progress :: reward|progress|near|streak
+A: It could let people put down money they lose if they do not come, since a loss hurts more than the same gain. It could book the next classes automatically, so that coming is the default and one has to act in order to stay away. It could let people sign up now for classes next month, because plans made for the future are made coolly. And it could make progress visible with small rewards soon, as what is far away counts for little.
+Q: [3] "If people really behaved like this, clever firms would have competed it away long ago." Answer.
++ competition can be over who exploits the slip best :: compet|exploit|use|earn
++ a firm that informs honestly may earn less :: honest|inform|lose|worse off
++ practice and clear prices help; one-off choices do not :: practice|repeat|clear|one-off|rare
+A: Competition can also be about who makes best use of the slip: whoever puts the cost in the small print sells more cheaply at first sight. A firm that explains everything honestly often earns less and disappears. Where people buy often and prices are plain, the slips do become smaller. Pensions, insurance and houses are chosen a few times in a life, and there they stay.
+
+
+== ec-5-2
+S: Countries with more police have more crime. Children who go to kindergarten do better later. People who drink two glasses a day live longest. Three sentences, all true as measured, and in all three the obvious reading is probably false. This lesson is about the methods that economists spent forty years building to tell them apart, and about what they still cannot do.
+<<<
+## The problem
+!def The counterfactual | What would have happened to **the same** person without the treatment. It is never observable. Everything else is an attempt to replace it.
+### Worked example 1: who chooses?
+A training programme: those who went earn 2000 a year more than those who did not. What is wrong?
+Step 1. Those who go are more eager, younger, better informed. **Selection**.
+Step 2. One can correct for age and schooling. For eagerness one cannot: it is not in the data.
+Step 3. $\text{seen}=\text{effect}+\text{they were different anyway}$. The second part can be larger than the first, and can even have the other sign.
+### Worked example 2: tossing a coin
+200 people, 100 at random into the programme. Afterwards: 18 000 against 16 500, standard deviations 4000.
+Step 1. Difference 1500. Error: $\sqrt{\frac{4000^2}{100}+\frac{4000^2}{100}}=566$.
+Step 2. $t=\frac{1500}{566}=2.65$: clearly real.
+Step 3. Chance makes the two groups alike in **everything**, also in what is not measured. That is the whole trick, and why it is the gold standard. How many are needed for an effect of 500? $n\approx\frac{16\sigma^2}{d^2}=\frac{16\cdot16\cdot10^6}{250\,000}=1020$ per group.
+## When one cannot toss
+### Worked example 3: two groups, two times
+A minimum wage rises in one state and not in the next. Jobs in fast food: there from 20.4 to 21.0, here from 23.3 to 21.2.
+Step 1. Difference of differences: $(21.0-20.4)-(21.2-23.3)=2.7$.
+Step 2. So no job losses, rather the opposite. Card and Krueger, 1994: an uproar, since every textbook said otherwise. They had telephoned restaurants themselves.
+Step 3. It stands or falls with one assumption: without the law both would have moved **in parallel**. One tests that by looking at the years before. If they ran apart already, the whole thing is worthless.
+!fig {"t":"chart","x":[0,5],"y":[18,25],"lx":"year","ly":"jobs per restaurant","h":240,"xt":[[1,"−2"],[2,"−1"],[3,"law"],[4,"+1"]],"c":[{"p":[[1,19.6],[2,20.0],[3,20.4],[4,21.0]],"col":"blue","lab":"law here","at":2,"dx":14,"dy":18},{"p":[[1,22.5],[2,22.9],[3,23.3],[4,21.2]],"col":"red","lab":"the other state","at":2.4,"dx":26,"dy":-12},{"p":[[3,20.4],[4,18.3]],"col":"dim","dash":1,"lab":"what was expected","at":3.5,"dx":44,"dy":-6}]} | Before the law both rise in parallel: that is what makes the comparison believable. Afterwards they part.
+### Worked example 4: just above, just below
+A grant for whoever scores under 50 points. Those with 49 and those with 51 differ by chance alone.
+Step 1. Compare 48 to 49 with 50 to 51: the difference is the effect, **at that point**.
+Step 2. Here 12% more go on to study. For someone with 20 points it says nothing.
+Step 3. Watch out: can the score be pushed? If teachers mark a 51 down to 49 out of kindness, it is spoilt. One checks whether there are suspiciously many just below the line.
+### Worked example 5: a lever from outside
+Does a year more schooling raise pay? Use the month of birth: whoever is born in January leaves school with less, for the leaving age counts in years.
+Step 1. Those born early get 0.1 years less schooling and earn 0.8% less.
+Step 2. $\frac{0.8\%}{0.1}=8$% per year.
+Step 3. Three conditions: the month must really change the schooling (it does, weakly), must have nothing to do with pay otherwise (arguable: children born in winter differ a little), and must act only through schooling. The second cannot be tested, only argued. If the lever is weak, small flaws are magnified hugely.
+### Worked example 6: a story that runs backwards
+More police, more crime. How does one turn it round?
+Step 1. Use something that changes the number of police but not crime: a terror alert in Washington in 2002 put more police on the streets for reasons that had nothing to do with ordinary crime.
+Step 2. Thefts fell by 7% on the high-alert days.
+Step 3. Otherwise one measures only that cities with much crime hire police. The cause one wants runs the other way round from the one in the data.
+### Worked example 7: does it hold elsewhere?
+A programme in a Kenyan village raised school attendance by 7%. May one do it in India?
+Step 1. **Internal** validity: within the trial it is right. **External**: outside, unknown.
+Step 2. What is different? Other illnesses, other teachers, other prices. And: a trial with 400 children is run with care; in a whole country it is run by the state.
+Step 3. For this reason: repeat it, in several places, and say why one thinks it works. A number without a mechanism does not travel.
+### Going deeper: the shoemaker's son and the draft lottery
+Joshua Angrist grew up in Pittsburgh, left school early, worked as a care worker in a mental hospital, and went to Israel to be a soldier. At Princeton in the 1980s he and his teacher Orley Ashenfelter asked themselves what the Vietnam war had done to the men who went. One cannot compare: whoever went was not a chance selection. But in 1969 the United States had drawn a lottery: 366 capsules with dates of birth, pulled out of a drum on television. Whoever had a low number went. There it lay, an experiment by the state, twenty years old. The men with low numbers earned in the 1980s about 15% less than the others. In the same years Angrist and David Card and Alan Krueger found one such lever after another: the month of birth, the distance to the nearest university, the size of a class capped by law in Israel at 40 (the rule, strangely, comes from Maimonides in the twelfth century). Economists had argued for decades with ever larger models; these people went and looked for the places where chance had already done the work. Their colleagues called it, half mockingly, the credibility revolution, and the name stuck. In 2021 Card, Angrist and Guido Imbens received the Nobel Prize. Krueger, who should have shared it, had died in 2019. Angrist said that the most important question he asks a student is still the oldest one: compared to what?
+!exam Every question of cause: what is the comparison group, and why is it a good one? Name the assumption in a sentence.
+>>>
+F: \text{seen}=\text{effect}+\text{selection} :: the second part is the danger
+F: \text{DiD}=(y^{A}_{1}-y^{A}_{0})-(y^{B}_{1}-y^{B}_{0}) :: with parallel trends
+F: \text{effect}=\frac{\text{change in the outcome}}{\text{change in the treatment}} :: when a lever is used
+F: n\approx\frac{16\sigma^2}{d^2} :: how many are needed per group
+W: Controlling for a thing that lies **after** the treatment. That hides the effect.
+W: "The sample is large, so it is right." Bias does not shrink with the sample.
+W: Taking the result from one place to be a law for everywhere.
+N: [2] $\sigma=3000$, 100 per group: error of the difference? Give your answer to 3 significant figures. = 424.264 ~ 0.6
+N: [2] Difference 900, error 400: $t$? = 2.25 ~ 0.009
+N: [2] How many per group for $d=400$, $\sigma=2000$? = 400 ~ 1.6
+N: [2] Here $+1.2$, there $-0.9$: difference of differences? = 2.1 ~ 0.0084
+N: [2] Treatment rises by 0.2 years, the outcome by 1.6%. Effect per year, in %? = 8 ~ 0.032
+N: [2] 20.4 to 21.0: change in %? Give your answer to 3 significant figures. = 2.94118 ~ 0.006
+N: [2] $\sigma$ halved: by what factor do the numbers needed change? = 0.25 ~ 0.001
+N: [2] 7% fewer thefts of 1200: how many fewer? = 84 ~ 0.34
+N: [2] A lever explains only 1% of the treatment. By how much is the error magnified ($1/\sqrt{0.01}$)? = 10 ~ 0.04
+C: [1] The counterfactual is | the control group | *what would have happened to the same person | the mean | an error | Never seen.
+C: [2] Chance makes groups alike in | the measured things | *everything, also the unmeasured | nothing | age only | That is the point.
+C: [2] Difference in differences needs the assumption that | the groups are equal | *without the treatment both would move in parallel | the sample is large | prices are fixed | Test it on earlier years.
+C: [2] A line in the rules helps because near it | everyone is equal | *who falls on which side is almost chance | nobody applies | the effect is largest | Only near it.
+C: [2] A good lever must | be large | *change the treatment and act only through it | be new | be cheap | Three conditions.
+C: [2] More police and more crime together shows mostly | that police cause crime | *that cities with crime hire police | nothing at all | an error | The cause runs backwards.
+C: [2] A result found in one village | holds everywhere | *may hold there only | is wrong | is a law | External validity.
+X: [2] Difference in differences with $a_1,a_0$ here and $b_1,b_0$ there? (in a,b,c,d) = (a-b)-(c-d)
+X: [2] Number needed per group for effect $d$ and spread $s$? (in d,s) = 16*s^2/d^2
+Q: [4] A newspaper writes: "People who eat breakfast are slimmer. So eat breakfast." Take it apart and say what you would do.
++ who eats breakfast differs: sleep, work, smoking, income :: differ|other|income|sleep|habit
++ reverse: those on a diet or heavy skip breakfast :: reverse|backwards|diet|skip
++ controlling helps only for what is measured :: measur|control|unobserv
++ randomise: assign breakfast at random, measure months later :: random|trial|assign|experiment
+A: People who eat breakfast differ in many other ways: they sleep more regularly, smoke less, often earn more, and all of that affects weight. It may also run the other way round, in that heavier people skip breakfast to save calories. Correcting for age and income helps only for what has been measured. I would take a few hundred people, tell half at random to eat breakfast, and weigh everybody after some months.
+Q: [3] Why is a randomised trial not always the answer?
++ impossible or wrong: one cannot assign poverty, war, smoking :: cannot|wrong|ethic|unemploy|war
++ small, short, special; external validity :: small|short|special|elsewhere
++ costly and slow; and a state does it differently from a study :: cost|slow|scale|state
+A: Many things cannot be assigned at random, for one may not make people poor or ill. Trials are often small, short and done in one special place, so one does not know whether the result holds elsewhere. They are dear and slow. And a measure that works in a carefully run study can turn out differently when a whole country has to carry it out.
