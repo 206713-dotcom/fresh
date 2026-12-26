@@ -32,7 +32,7 @@ function makePage() {
     if (u === '../data/marker-question-index.json') {
       return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(index) });
     }
-    const m = /^\.\.\/data\/(paper1\.sections\/paper1-section-\d+\.json)$/.exec(u);
+    const m = /^\.\.\/data\/(paper1\.sections\/paper1-section-\d+\.json|paper2\.sections\/paper2-section-\d+\.json|other-paper2-cases\.json)$/.exec(u);
     if (m) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(readJSON('data/' + m[1])) });
     return Promise.resolve({ ok: false, status: 404 });
   };
@@ -63,10 +63,10 @@ function makePage() {
 }
 
 test('version tags are bumped on the changed files', () => {
-  assert.match(read('learn/index.html'), /site\/tools\.js\?v=biz-42/);
+  assert.match(read('learn/index.html'), /site\/tools\.js\?v=biz-44/);
   assert.match(read('learn/site/practice.js'), /\.\.\/js\/views\/ai-marker\.js\?v=fresh-24/);
   assert.match(read('js/app.js'), /\.\/js\/views\/ai-marker\.js\?v=fresh-24/);
-  assert.doesNotMatch(read('learn/index.html'), /site\/tools\.js\?v=biz-41/);
+  assert.doesNotMatch(read('learn/index.html'), /site\/tools\.js\?v=biz-43/);
 });
 
 test('the bank index resolves the exact question to a section with a real scheme', () => {
@@ -135,4 +135,109 @@ test('check 3: unknown question shows the no-scheme line and no score', async ()
   assert.match(result, /data-bt-no-scheme/);
   assert.doesNotMatch(result, /<\/b><span>\/ \d+<\/span>/, 'no 0 out of marks score');
   assert.equal(JSON.parse(p.localStorage.getItem('ecbiz_submissions') || '[]').length, 0, 'nothing scored is saved');
+});
+
+/* Paper 2 bank: case stem + question text, exact normalised match only. */
+const FIRST_P2 = readJSON('data/paper2.sections/paper2-section-1.json');
+const FIRST_CASE = FIRST_P2[0];
+const CASE_STEM = FIRST_CASE.case_study_insert.main_stem;
+const P2_EVAL = FIRST_CASE.questions.find(q => q.number === '3(b)');
+const P2_EXPLAIN = FIRST_CASE.questions.find(q => q.number === '2(a)');
+
+test('the compact Paper 2 index covers the sections and other cases without shipping case text', () => {
+  const p2 = index.paper2;
+  assert.ok(p2 && p2.cases, 'index has Paper 2 cases');
+  assert.ok(Object.keys(p2.cases).length >= 3000, 'all Paper 2 case stems indexed');
+  assert.equal(p2.total, 24002, '24000 section questions plus 2 other-case questions');
+  assert.ok(p2.cases[hash(CASE_STEM)], 'first case stem hashes to a section entry');
+  assert.match(read('data/marker-question-index.json').length.toString(), /\d+/);
+  assert.ok(read('data/marker-question-index.json').length < 1e6, 'index stays compact');
+  assert.doesNotMatch(read('data/marker-question-index.json'), /Tasty Treats \(TT\) was established/, 'no whole cases in the index');
+  const other = readJSON('data/other-paper2-cases.json')[0];
+  const stem = [other.backgroundStory, other.operationsAndWorkforce, other.marketAndStrategy].filter(Boolean).join('\n\n');
+  assert.ok(p2.cases[hash(stem)][0] === 0, 'other-paper2-cases.json is indexed');
+});
+
+test('check 4: 12-mark Paper 2 evaluation pasted with no scheme marks 12/12 for the bank model answer', async () => {
+  const p = makePage();
+  assert.equal(P2_EVAL.mark_value, 12);
+  assert.ok(P2_EVAL.mark_scheme['level_3_9_to_12'], 'bank question has its own level scheme');
+  p.set('[data-bt-type]', 'paper2_12m_b');
+  p.set('[data-bt-qtext]', P2_EVAL.question_text);
+  p.set('[data-bt-case]', CASE_STEM);
+  p.set('[data-bt-answer]', P2_EVAL.model_answer);
+  const { result, status } = await p.clickMark();
+  assert.match(status, /Matched a bank question \(Paper 2, 12 marks\)/);
+  assert.match(result, /<b>12<\/b><span>\/ 12<\/span>/, 'full marks for the bank model answer');
+  assert.doesNotMatch(result, /data-bt-no-scheme/);
+  assert.ok(p.urls.some(u => u === '../data/paper2.sections/paper2-section-1.json'), 'loaded the Paper 2 bank section');
+  assert.equal(JSON.parse(p.localStorage.getItem('ecbiz_submissions') || '[]').length, 1);
+  assert.equal(JSON.parse(p.localStorage.getItem('ecbiz_submissions') || '[]')[0].paper, 2);
+});
+
+test('check 5: 8-mark Paper 2 explain pasted with no scheme marks sensibly against its own scheme', async () => {
+  const p = makePage();
+  assert.equal(P2_EXPLAIN.mark_value, 8);
+  p.set('[data-bt-type]', 'paper2_8m_a');
+  p.set('[data-bt-qtext]', P2_EXPLAIN.question_text);
+  p.set('[data-bt-case]', CASE_STEM);
+  p.set('[data-bt-answer]', 'Benefit 1: A formal contract clearly sets out job duties and working hours for the 10 employees, so they understand what is expected when serving customers and preparing luxury desserts. Benefit 2: It gives legal security and notice periods, reducing sudden staff turnover so the 50 cafes can keep operating smoothly.');
+  const { result, status } = await p.clickMark();
+  assert.match(status, /Matched a bank question \(Paper 2, 8 marks\)/);
+  const m = /<b>(\d+)<\/b><span>\/ 8<\/span>/.exec(result);
+  assert.ok(m, 'scored out of 8');
+  assert.ok(Number(m[1]) >= 3 && Number(m[1]) <= 8, 'sensible 8-mark score: ' + m[1]);
+  assert.doesNotMatch(result, /data-bt-no-scheme/);
+
+  const full = makePage();
+  full.set('[data-bt-type]', 'paper2_8m_a');
+  full.set('[data-bt-qtext]', P2_EXPLAIN.question_text);
+  full.set('[data-bt-case]', CASE_STEM);
+  full.set('[data-bt-answer]', P2_EXPLAIN.model_answer);
+  const r2 = await full.clickMark();
+  assert.match(r2.result, /<b>8<\/b><span>\/ 8<\/span>/, 'bank model answer reaches full marks');
+});
+
+test('check 6: Paper 2 question not in the bank, or with the wrong case stem, shows the no-scheme line', async () => {
+  const p = makePage();
+  p.set('[data-bt-type]', 'paper2_12m_b');
+  p.set('[data-bt-qtext]', 'Evaluate the impact of a totally made-up Paper 2 question on a hypothetical company.');
+  p.set('[data-bt-case]', CASE_STEM);
+  p.set('[data-bt-answer]', 'This is a long and detailed evaluation with plenty of words about the made-up topic and its consequences.');
+  const { result } = await p.clickMark();
+  assert.match(result.replace(/&#39;/g, "'"), /No mark scheme for this question, so it can't be marked/);
+  assert.match(result, /data-bt-no-scheme/);
+  assert.doesNotMatch(result, /<\/b><span>\/ \d+<\/span>/, 'no score shown');
+  assert.equal(JSON.parse(p.localStorage.getItem('ecbiz_submissions') || '[]').length, 0);
+
+  const wrong = makePage();
+  wrong.set('[data-bt-type]', 'paper2_12m_b');
+  wrong.set('[data-bt-qtext]', P2_EVAL.question_text);
+  wrong.set('[data-bt-case]', FIRST_P2[1].case_study_insert.main_stem);
+  wrong.set('[data-bt-answer]', P2_EVAL.model_answer);
+  const r2 = await wrong.clickMark();
+  assert.match(r2.result.replace(/&#39;/g, "'"), /No mark scheme for this question, so it can't be marked/);
+  assert.doesNotMatch(r2.result, /<\/b><span>\/ \d+<\/span>/, 'no score when the case does not match');
+});
+
+test('a bank hit does not leak its scheme into the next scheme-less question on the same page', async () => {
+  const p = makePage();
+  p.set('[data-bt-type]', 'paper2_12m_b');
+  p.set('[data-bt-qtext]', P2_EVAL.question_text);
+  p.set('[data-bt-case]', CASE_STEM);
+  p.set('[data-bt-answer]', P2_EVAL.model_answer);
+  const first = await p.clickMark();
+  assert.match(first.result, /<b>12<\/b><span>\/ 12<\/span>/);
+
+  p.set('[data-bt-qtext]', 'Evaluate the impact of a totally made-up Paper 2 question on a hypothetical company.');
+  p.set('[data-bt-answer]', 'This is a long and detailed evaluation with plenty of words about the made-up topic and its consequences for the business.');
+  const second = await p.clickMark();
+  assert.match(second.result.replace(/&#39;/g, "'"), /No mark scheme for this question, so it can't be marked/);
+  assert.doesNotMatch(second.result, /<\/b><span>\/ \d+<\/span>/);
+
+  p.set('[data-bt-qtext]', "Define 'globalisation'.");
+  p.set('[data-bt-case]', '');
+  p.set('[data-bt-answer]', 'Globalisation is the increasing integration and interconnectedness of world economies, markets and cultures through international trade and the movement of capital.');
+  const third = await p.clickMark();
+  assert.match(third.result, /<b>2<\/b><span>\/ 2<\/span>/);
 });

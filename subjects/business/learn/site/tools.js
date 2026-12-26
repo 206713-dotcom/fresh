@@ -1190,9 +1190,11 @@
   const QTYPES = [['paper1_2m', 'Paper 1 · 2 marks (knowledge)', 2, 1], ['paper1_4m', 'Paper 1 · 4 marks', 4, 1], ['paper1_6m', 'Paper 1 · 6 marks', 6, 1], ['paper1_8m', 'Paper 1 · 8 marks', 8, 1], ['paper2_8m_a', 'Paper 2 (a) · 8 marks (levels)', 8, 2], ['paper2_12m_b', 'Paper 2 (b) · 12 marks (levels)', 12, 2]];
 
   /* Bank lookup for the marker tool page. The compact index maps a hash of the
-     normalised question text to the paper1 section file(s) containing it; the
-     exact text is confirmed in that section before its own scheme is used.
-     Nothing is ever invented: if the bank has no scheme, there is no match. */
+     normalised question text to the paper1 section file(s) containing it, and
+     a hash of the normalised case stem to the paper2 section/scenario plus
+     short hashes of its questions. The exact strings are confirmed in that
+     section before its own scheme is used. Nothing is ever invented: if the
+     bank has no scheme, there is no match. */
   const normQuestion = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const questionHash = s => {
     const text = normQuestion(s);
@@ -1212,26 +1214,50 @@
   });
   let bankIndexPromise = null; const bankSections = {};
   const bankIndex = () => bankIndexPromise || (bankIndexPromise = getJSON('marker-question-index.json').catch(e => { bankIndexPromise = null; throw e; }));
-  const bankSection = (idx, n) => bankSections[n] || (bankSections[n] = fetch(DATA + (idx.sectionPath || 'paper1.sections/paper1-section-') + n + '.json').then(r => { if (!r.ok) throw new Error('section ' + n + ' did not load'); return r.json(); }).catch(e => { delete bankSections[n]; throw e; }));
-  async function findBankQuestion(qtext) {
-    const norm = normQuestion(qtext);
+  const bankSection = path => bankSections[path] || (bankSections[path] = fetch(DATA + path).then(r => { if (!r.ok) throw new Error(path + ' did not load'); return r.json(); }).catch(e => { delete bankSections[path]; throw e; }));
+  const otherP2Stem = c => [c.backgroundStory, c.operationsAndWorkforce, c.marketAndStrategy]
+    .filter(Boolean).join('\n\n') || c.overviewSummary || '';
+  async function findBankQuestion(qtext, stem) {
+    const norm = normQuestion(qtext), normStem = normQuestion(stem);
     if (!norm) return null;
     const h = questionHash(norm);
     let idx;
     try { idx = await bankIndex(); } catch (e) { return null; }
+    /* Paper 1: the question text alone identifies the bank question. */
     const list = idx && idx.questions && idx.questions[h];
-    if (!Array.isArray(list) || !list.length) return null;
-    for (const n of list) {
-      let sec;
-      try { sec = await bankSection(idx, n); } catch (e) { continue; }
-      if (!Array.isArray(sec)) continue;
-      for (const sc of sec) {
-        for (const q of (sc && sc.questions) || []) {
-          if (normQuestion(q && q.question_text) !== norm) continue;
-          if (!schemeHasPoints(q.mark_scheme)) continue;
-          return { question: q, scenario: sc, section: n };
+    if (Array.isArray(list) && list.length) {
+      for (const n of list) {
+        let sec;
+        try { sec = await bankSection((idx.sectionPath || 'paper1.sections/paper1-section-') + n + '.json'); } catch (e) { continue; }
+        if (!Array.isArray(sec)) continue;
+        for (const sc of sec) {
+          for (const q of (sc && sc.questions) || []) {
+            if (normQuestion(q && q.question_text) !== norm) continue;
+            if (!schemeHasPoints(q.mark_scheme)) continue;
+            return { question: q, scenario: sc, paper: 1 };
+          }
         }
       }
+    }
+    /* Paper 2: a question only means something with its case, so the exact
+       normalised case stem AND question text must both match. */
+    const p2 = idx && idx.paper2;
+    if (!normStem || !p2 || !p2.cases) return null;
+    const entry = p2.cases[questionHash(normStem)];
+    if (!Array.isArray(entry) || !Array.isArray(entry[2]) || entry[2].indexOf(h.slice(0, 8)) === -1) return null;
+    const path = entry[0] === 0 ? 'other-paper2-cases.json'
+      : (p2.sectionPath || 'paper2.sections/paper2-section-') + entry[0] + '.json';
+    let bank;
+    try { bank = await bankSection(path); } catch (e) { return null; }
+    const sc = Array.isArray(bank) ? bank[entry[1]] : null;
+    if (!sc) return null;
+    const p2Stem = entry[0] === 0 ? otherP2Stem(sc)
+      : ((sc.case_study_insert && sc.case_study_insert.main_stem) || '');
+    if (normQuestion(p2Stem) !== normStem) return null;
+    for (const q of (sc.questions || [])) {
+      if (normQuestion(q && (q.question_text || q.questionText)) !== norm) continue;
+      if (!schemeHasPoints(q.mark_scheme)) continue;
+      return { question: q, scenario: sc, stem: p2Stem, paper: 2 };
     }
     return null;
   }
@@ -1269,7 +1295,7 @@
         const pasted = !!model.trim() || schemeHasPoints(scheme);
         if (!pasted) {
           st.textContent = 'Looking for this question in the bank…';
-          const found = await findBankQuestion(qtext);
+          const found = await findBankQuestion(qtext, stem);
           if (!found) {
             $b('[data-bt-result]').innerHTML = resultHtml({ unmarkable: true, reason: "No mark scheme for this question, so it can't be marked" }, t[2], model);
             st.textContent = '';
@@ -1278,14 +1304,16 @@
           }
           const bq = found.question, sc = found.scenario;
           pScheme = bq.mark_scheme; pModel = bq.model_answer || '';
-          pStem = sc.scenario_stem || stem;
+          pStem = found.paper === 2 ? found.stem : (sc.scenario_stem || stem);
           pApp = ((bq.qwen_marking_keys || {}).valid_app_words || []).slice();
-          pMarks = num(bq.mark_value) || t[2];
-          pType = 'paper1_' + pMarks + 'm'; pPaper = 1;
+          pMarks = num(bq.mark_value || bq.marks) || t[2];
+          pPaper = found.paper;
+          pType = pPaper === 2 ? (pMarks >= 12 ? 'paper2_12m_b' : 'paper2_8m_a') : ('paper1_' + pMarks + 'm');
           const opt = QTYPES.find(x => x[0] === pType);
           if (opt) $b('[data-bt-type]').value = pType;
-          scheme = pScheme;
-          note = `Matched a bank question (${pMarks} marks) — marking against its own mark scheme.`;
+          /* Keep `scheme` as the user-pasted scheme only: a bank hit must not
+             leak its scheme into the next scheme-less question. */
+          note = `Matched a bank question (Paper ${pPaper}, ${pMarks} marks) — marking against its own mark scheme.`;
         }
         const p = { answer: ans, questionId: 'marker', questionType: pType, paper: pPaper, markValue: pMarks, mark_value: pMarks, questionText: qtext, question_text: qtext, caseStem: pStem, caseMainStem: pStem, scenario_stem: pStem, model_answer: pModel, modelAnswer: pModel, mark_scheme: pScheme, markScheme: pScheme, qwen_marking_keys: { valid_app_words: pApp }, validAppWords: pApp, requireScheme: true };
         st.textContent = note || aiBusyText();
