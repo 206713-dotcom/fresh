@@ -376,3 +376,24 @@ html.intro body { overflow: hidden; }
   .op-title { font-size: 15px; }
 }
 
+/* Diagnostic desktop hero: use the standard page width so the room band keeps
+   its clear wall on the left of the heading and intro copy. At >=1300px
+   format.css's `.page { max-width: none }` still governs wide screens. Phone
+   (<=620px) keeps its stacked hero untouched. */
+@media (min-width: 621px) and (max-width: 1299px) {
+  body #view .page.dx-page { max-width: 1200px; }
+}
+@media (min-width: 1150px) {
+  body #view .dx-page .page-head:has(> .band) { padding: 26px 48% 20px clamp(24px, 3vw, 48px); }
+  body #view .dx-page .page-head:has(> .band) > p:not(.kicker):not(.hm-note) { max-width: 50ch; }
+}
+/* Narrower desktop/tablet widths have too short a wall beside the room: use the
+   stacked band-over-card header (same pattern as rooms.css below 1000px). */
+@media (min-width: 1001px) and (max-width: 1149px) {
+  body #view .dx-page .page-head:has(> .band) { min-height: 0; padding: 0 20px 20px; background: var(--card, #fff); box-shadow: var(--soft); color: var(--ink); }
+  body #view .dx-page .page-head:has(> .band) > .band { position: relative; inset: auto; order: -1; height: 236px; margin: 0 -20px 10px; }
+  body #view .dx-page .page-head:has(> .band) > .band::after { content: none; }
+  body #view .dx-page .page-head:has(> .band) :is(h1, p, p.kicker) { color: var(--ink); }
+  html.dark body #view .dx-page .page-head:has(> .band) :is(p, p.kicker) { color: var(--ink-2); }
+}
+

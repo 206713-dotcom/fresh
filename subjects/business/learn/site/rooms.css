@@ -99,3 +99,21 @@ html.dark :is(.sheet .notes h2, .sheet .block) { border-top-color: color-mix(in 
 @media (max-width: 1000px) { html.dark:root body .page-head:has(> .band) { background: var(--card); color: var(--ink); } html.dark #view .page-head:has(> .band) :is(p, p.kicker) { color: var(--ink-2); } }
 @media (max-width: 620px) { html.dark .sheet.has-band .lect-head :is(h1, .crumbs, .crumbs a, .crumbs span, .lect-tags) { color: var(--ink); } }
 @media print { .band, .room, .hg-room { display: none; } }
+
+/* 10. desktop "In this lesson" rail: no bottom fade, so Check yourself and the links below stay at full contrast while the list scrolls */
+@media (min-width: 1181px) {
+  .rail.toc {
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-color: color-mix(in srgb, var(--ink-3) 45%, transparent) transparent;
+  }
+}
+
+/* Fix 6a: one-page sheets "Section N" label contrast */
+body #view .op-group > h2 small { color: var(--ink, #132c27); }
+html.dark body #view .op-group > h2 small,
+html[data-theme="midnight"] body #view .op-group > h2 small { color: #e8f0eb; }
+
+/* Fix 6b: films video-tile room wrapper computed text color (SVG fills untouched) */
+#view .vid-still > .room.is-tile { color: #fff8e6; }
+#view .vid-still > .room.is-tile[style*="#b07a1e"] { color: #0d1613; }

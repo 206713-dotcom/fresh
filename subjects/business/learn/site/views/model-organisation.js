@@ -58,6 +58,14 @@
     g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`;
     g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y);
   }
+  /* Opt-in label reporting for diagram labelling (#diagrams): only labels given a key are reported, and only
+     when the .fig root carries __labelHook. Normal rendering is untouched. */
+  function slotTxt(g, key, s, x, y, col, px = 13, al = 'left', w = 500) {
+    let hk = null;
+    try { const f = g && g.canvas && g.canvas.closest ? g.canvas.closest('.fig') : null; if (f && typeof f.__labelHook === 'function') hk = f.__labelHook; } catch (e) { hk = null; }
+    if (hk) { hk(key, s, x, y, { align: al, color: col, size: Math.max(12, px) }); return; }
+    txt(g, s, x, y, col, px, al, w);
+  }
   function rr(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }
 
   /* The chart as a tree. Row 0 is the top manager, rows 1..levels-1 are the further management levels and
@@ -125,8 +133,8 @@
       g.globalAlpha = 0.15; g.fillStyle = C.g; rr(g, 12, pillY - pillH / 2, w1, pillH, 11); g.fill();
       g.globalAlpha = 0.16; g.fillStyle = C.blue; rr(g, w - 12 - w2, pillY - pillH / 2, w2, pillH, 11); g.fill();
       g.restore();
-      txt(g, sTxt, 12 + w1 / 2, pillY + 0.5, C.g, fPx, 'center', 600);
-      txt(g, pTxt, w - 12 - w2 / 2, pillY + 0.5, C.blue, fPx, 'center', 600);
+      slotTxt(g, 'org-structure', sTxt, 12 + w1 / 2, pillY + 0.5, C.g, fPx, 'center', 600);
+      slotTxt(g, 'org-span-type', pTxt, w - 12 - w2 / 2, pillY + 0.5, C.blue, fPx, 'center', 600);
 
       /* Row geometry: a gutter for the level tags, then evenly spaced slots. */
       const gutter = tiny ? 32 : small ? 36 : 46;
@@ -179,7 +187,7 @@
         const pcx = cl((topCx + xLast) / 2, topCx + 12 + pw / 2, w - 10 - pw / 2);
         g.save(); g.fillStyle = C.surface; rr(g, pcx - pw / 2, busY - ph / 2, pw, ph, 8.5); g.fill();
         g.globalAlpha = 0.75; g.strokeStyle = C.blue; g.lineWidth = 1.2; rr(g, pcx - pw / 2, busY - ph / 2, pw, ph, 8.5); g.stroke(); g.restore();
-        txt(g, label, pcx, busY + 0.5, C.blue, fs, 'center', 700);
+        slotTxt(g, 'org-span', label, pcx, busY + 0.5, C.blue, fs, 'center', 700);
       }
 
       /* Boxes: top manager solid green, managers outlined, staff solid orange, overflow as a dashed +N chip. */
@@ -189,7 +197,7 @@
           const x = ly.cx(i) - ly.bw / 2, y = ly.cy - ly.bh / 2;
           if (r === 0) {
             g.fillStyle = C.g; rr(g, x, y, ly.bw, ly.bh, 7); g.fill();
-            txt(g, 'Top manager', ly.cx(i), ly.cy + 0.5, C.on, small ? 10.5 : 11.5, 'center', 600);
+            slotTxt(g, 'org-top', 'Top manager', ly.cx(i), ly.cy + 0.5, C.on, small ? 10.5 : 11.5, 'center', 600);
           } else if (r === L) {
             g.save(); g.globalAlpha = 0.92; g.fillStyle = C.p; rr(g, x, y, ly.bw, ly.bh, 5); g.fill(); g.restore();
           } else {
@@ -210,7 +218,7 @@
       /* Legend along the bottom. */
       const lyY = h - 13, legFs = small ? 10.5 : 11;
       g.save(); g.strokeStyle = C.gold; g.lineWidth = 2.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(xL, lyY); g.lineTo(xL + 16, lyY); g.stroke(); g.restore();
-      txt(g, 'Chain of command', xL + 22, lyY + 0.5, C.ink2, legFs, 'left', 600);
+      slotTxt(g, 'org-chain', 'Chain of command', xL + 22, lyY + 0.5, C.ink2, legFs, 'left', 600);
       if (T.ghosts.some(v => v > 0)) {
         g.font = `600 ${Math.max(12, legFs)}px Jost, system-ui, sans-serif`;
         const x2 = xL + 22 + g.measureText('Chain of command').width + 14;

@@ -50,13 +50,13 @@ test('service worker and matching ?v= tags are bumped together', () => {
   const sw = read('sw.js');
   const reg = read('learn/site/sw-register.js');
   const html = read('learn/index.html');
-  assert.match(sw, /const CACHE_VERSION = 'v92';/);
+  assert.match(sw, /const CACHE_VERSION = 'v97';/);
   const jsTag = /sw\.js\?v=(biz-SW[\w-]+)'/.exec(reg);
   const htmlTag = /src="site\/sw-register\.js\?v=(biz-SW[\w-]+)"/.exec(html);
   assert.ok(jsTag && htmlTag, 'both biz-SW tags exist');
-  assert.equal(jsTag[1], 'biz-SW30');
-  assert.equal(htmlTag[1], 'biz-SW30');
+  assert.equal(jsTag[1], 'biz-SW32');
+  assert.equal(htmlTag[1], 'biz-SW32');
   assert.match(html, /features\.js\?v=biz-menu-5/);
-  assert.match(html, /site\/app\.js\?v=inside-6/);
+  assert.match(html, /site\/app\.js\?v=inside-9/);
   assert.match(html, /site\/app\.css\?v=biz-18/);
 });

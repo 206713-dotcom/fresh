@@ -212,6 +212,15 @@
     var parts = String(key).split('|');
     return (parts[0] || 'Unknown year') + ' · ' + (parts[1] || 'Unknown series');
   }
+  /* Display-only question label: "1a)" / "1a" -> "1(a)", leaving already
+     bracketed "2(b)" / "2(b)(i)" and non-question strings untouched. Raw
+     vq.question and caseFor's /^(\\d+)/ lookup are never mutated. */
+  function qPartLabel(q) {
+    var s = String(q == null || q === '' ? 'Question' : q).trim();
+    s = s.replace(/^(\d+)\s*([a-zA-Z])\s*\)/, '$1($2)');
+    s = s.replace(/^(\d+)([a-zA-Z])(?=\s|$|\[|·)/, '$1($2)');
+    return s;
+  }
   function availableSessions() {
     var out = [], seen = Object.create(null);
     state.all.forEach(function (vq) {
@@ -264,7 +273,7 @@
       var parts = String(sessionKey(v)).split('|');
       var year = parts[0] || '', series = String(parts[1] || '').replace(/^\d{4}\s*/, '');
       var p = paperOf(v);
-      return [year, series, p ? 'P' + p : '', String(v.question || 'Question')].filter(Boolean).join(' ') +
+      return [year, series, p ? 'P' + p : '', qPartLabel(v.question)].filter(Boolean).join(' ') +
         ' · ' + num(v.marks, 0) + ' marks';
     }
     return '<div class="pp-chips pp-qlist" role="group" aria-label="Questions">' + list.map(function (v) {
@@ -325,7 +334,7 @@
       '</span></div>' + contextHtml(vq, cs) + pdfLinks(vq) + '</section>';
     html += '<section style="display:grid;gap:10px;margin-top:14px"><div class="case-head">' +
       '<div><p class="kicker">' + esc(vq.unit || 'Official past paper') + '</p><h3 style="font:400 22px/1.2 var(--display);margin:4px 0">' +
-      'Question ' + esc(vq.question || '') + ' · ' + esc(num(vq.marks, 0)) + ' marks</h3></div>' +
+      'Question ' + esc(vq.question ? qPartLabel(vq.question) : '') + ' · ' + esc(num(vq.marks, 0)) + ' marks</h3></div>' +
       '<span class="code-chip">' + esc(vq.id) + '</span></div>' +
       '<p class="hm-note">Practice only: the mark scheme shown here is indicative. Always check the official mark scheme PDF above.</p>';
     html += withMarking ? P.questionHtml(sc, q, paper) : fallbackQuestion(sc, q, paper);
