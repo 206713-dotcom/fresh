@@ -178,7 +178,7 @@ S: The models you have met so far all assume one thing: that people know what th
 Heads you win 110, tails you lose 100. Worth taking?
 Step 1. On average: $+5$. Take it.
 Step 2. Felt: $0.5\cdot110-0.5\cdot2.25\cdot100=-57.5$. Refuse.
-Step 3. How much must the prize be? $2.25\cdot100=225$. Samuelson offered this bet to a colleague in 1963, who refused it but said he would take a hundred of them. Which, as Samuelson showed, cannot both be sensible.
+Step 3. How much must the prize be? $2.25\cdot100=225$. In 1963 Samuelson wrote about a colleague he had offered 200 against 100. Even that he refused, but he said he would take a hundred such bets. Which, as Samuelson showed, cannot both be sensible.
 !fig {"t":"chart","x":[-100,100],"y":[-230,120],"lx":"gain or loss","ly":"how it feels","h":245,"xt":[[-50,"−50"],[50,"50"]],"c":[{"f":"12*sqrt(x)","col":"red","from":0,"to":100},{"f":"0-27*sqrt(0-x)","col":"red","from":-100,"to":0}],"pts":[{"x":50,"y":84.8,"col":"blue","lab":"+50 feels like this","dx":-96,"dy":18},{"x":-50,"y":-190.9,"col":"blue","lab":"−50 like this","dx":44,"dy":6}]} | The curve is steeper below zero than above. And it bends, so the second hundred counts for less than the first.
 ### Worked example 2: the same thing, said twice
 600 ill. A: 200 are saved. B: a third chance that all 600 are saved. Then: C: 400 die. D: a third chance nobody dies.
