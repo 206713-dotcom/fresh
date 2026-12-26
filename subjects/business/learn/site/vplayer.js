@@ -1954,6 +1954,54 @@
   /* ---------------------------------------------------------------- data */
   var dataPromise = null;
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+  var MCQ_BANK = {};
+  function loadMcqBank(root, sec) {
+    if (!MCQ_BANK[sec]) {
+      MCQ_BANK[sec] = getJSON(root + "data/mcq-section" + sec + ".json").catch(function (e) { delete MCQ_BANK[sec]; throw e; });
+    }
+    return MCQ_BANK[sec];
+  }
+  /* ---------- end-of-video 3 questions: topic filter from the MCQ bank ----------
+     Pure functions over a video's chapter_code and its section's bank, so tests
+     can check matching and the empty case without a canvas or audio. */
+  function vqCode(q) { return String((q && q.chapter) || "").trim().split(/\s+/)[0]; }
+  function videoSection(video) {
+    if (!video) return "";
+    var cc = String(video.chapter_code || "").trim(), s = String(video.unit_number || cc.split(".")[0] || "");
+    return /^[1-6]$/.test(s) ? s : "";
+  }
+  function videoTopicPool(video, bank) {
+    if (!video || !Array.isArray(bank)) return [];
+    var vc = String(video.chapter_code || "").trim();
+    if (!vc || !/^\d+\.\d+/.test(vc)) return [];
+    var usable = bank.filter(function (q) { return q && q.options && q.correctOption && String(q.question || "").trim(); });
+    var exact = usable.filter(function (q) { return vqCode(q) === vc; });
+    if (exact.length >= 3) return exact;
+    var within = usable.filter(function (q) { var c = vqCode(q); return c === vc || c.indexOf(vc + ".") === 0; });
+    if (within.length >= 3) return within;
+    var parts = vc.split("."), parent = parts[0] + "." + parts[1];
+    if (parent === vc) return within;
+    return usable.filter(function (q) { var c = vqCode(q); return c === parent || c.indexOf(parent + ".") === 0; });
+  }
+  function vqSeed(str) { var h = 7; str = String(str); for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 2147483647; return h; }
+  function vqSeeded(arr, seed) {
+    var a = arr.slice(), s = Math.abs(seed) % 2147483647 || 7;
+    for (var i = a.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; var j = s % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function pickVideoQuestions(video, bank, n) {
+    n = n || 3;
+    var pool = videoTopicPool(video, bank);
+    if (pool.length < n) return [];
+    return vqSeeded(pool, vqSeed("video-topic-q:" + String(video.video_id || video.chapter_code || ""))).slice(0, n).map(function (raw) {
+      var keys = Object.keys(raw.options || {});
+      return {
+        id: String(raw.id || raw.questionNumber || ""), code: vqCode(raw), chapter: String(raw.chapter || ""), q: String(raw.question || ""),
+        keys: keys, options: keys.map(function (k) { return String(raw.options[k]); }), answer: keys.indexOf(String(raw.correctOption)),
+        why: String((raw.explanation && raw.explanation.correct_reason) || "")
+      };
+    });
+  }
   function loadData(root) {
     if (dataPromise) return dataPromise;
     /* Captions exist only for the 25 topic videos. Keep the captions index on its own promise so a missing
@@ -2080,12 +2128,12 @@
           '<button type="button" class="bv-btn bv-speed" aria-label="Playback speed" title="Playback speed">1×</button>' +
           '<button type="button" class="bv-btn bv-icon bv-full" aria-label="Full screen" title="Full screen (F)">' + SVG.full + '</button>' +
         '</div></div></div>' +
-      '<div class="bv-quiz" hidden></div>';
+      '<div class="bv-quiz" hidden></div><div class="bv-vq" hidden></div>';
     host.appendChild(el);
     function q(s) { return el.querySelector(s); }
     var canvas = q(".bv-canvas"), ctx = canvas.getContext("2d", { alpha: false }) || canvas.getContext("2d");
     var snap = document.createElement("canvas"), sctx = snap.getContext("2d");
-    var stageEl = q(".bv-stage"), msgEl = q(".bv-msg"), bigBtn = q(".bv-big"), capEl = q(".bv-cap"), quizEl = q(".bv-quiz");
+    var stageEl = q(".bv-stage"), msgEl = q(".bv-msg"), bigBtn = q(".bv-big"), capEl = q(".bv-cap"), quizEl = q(".bv-quiz"), vqEl = q(".bv-vq");
     var seekEl = q(".bv-seek"), fillEl = q(".bv-fill"), thumbEl = q(".bv-thumb"), marksEl = q(".bv-marks"), tipEl = q(".bv-tip");
     var playBtn = q(".bv-play"), voiceBtn = q(".bv-voice"), ccBtn = q(".bv-cc"), speedBtn = q(".bv-speed"), fullBtn = q(".bv-full"), timeEl = q(".bv-time"), sceneEl = q(".bv-scene");
     var prevBtn = q(".bv-prev"), nextBtn = q(".bv-next");
@@ -2107,6 +2155,7 @@
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
     var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
+    var vqItems = null, vqToken = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
     var LAYOUTS = null, layoutSig = "";   /* per-scene numbered-list treatment, built once per video */
@@ -2468,9 +2517,67 @@
         (qz.options || []).map(function (o, i) { return '<button type="button" class="bv-opt" data-i="' + i + '"><span>' + String.fromCharCode(65 + i) + '</span>' + esc(o) + '</button>'; }).join("") +
         '</div><p class="bv-exp" hidden></p><div class="bv-qa"><button type="button" class="bv-btn bv-again">' + SVG.replay + ' Watch again</button>' +
         (opts.onClose ? '<button type="button" class="bv-btn bv-done">Close video</button>' : '') + '</div>';
+      prepareVideoQ();
     }
-    function quizHide() { if (quizShown) { quizShown = false; quizEl.hidden = true; quizEl.innerHTML = ""; } }
+    function resetVideoQ() {
+      vqToken++; vqItems = null;
+      if (vqEl) { vqEl.hidden = true; vqEl.innerHTML = ""; }
+    }
+    function prefetchTopicBank() {
+      var sec = videoSection(video);
+      if (sec) loadMcqBank(root, sec).catch(function () { });
+    }
+    function prepareVideoQ() {
+      resetVideoQ();
+      if (!video) return;
+      var sec = videoSection(video), tok = vqToken, vid = currentId;
+      if (!sec) return;
+      loadMcqBank(root, sec).then(function (bank) {
+        if (dead || tok !== vqToken || vid !== currentId || !ended || !quizShown || !vqEl) return;
+        var items = pickVideoQuestions(video, bank, 3);
+        /* No matching questions -> the button stays unrendered, never a random set. */
+        if (items.length !== 3 || quizEl.querySelector("[data-vq-open]")) return;
+        var row = quizEl.querySelector(".bv-qa");
+        if (!row) return;
+        vqItems = items;
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "bv-btn bv-vq-btn"; btn.setAttribute("data-vq-open", "");
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "3 questions on this video";
+        row.appendChild(btn);
+      }).catch(function () { });
+    }
+    function openVideoQ(btn) {
+      if (!vqEl || !vqItems) return;
+      if (!vqEl.hidden) { vqEl.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+      var label = video ? (video.chapter_code + " · " + (video.chapter_title || "")) : "";
+      vqEl.innerHTML = '<p class="bv-qk">Three questions on this topic</p><h4>' + esc(label) + '</h4>' +
+        vqItems.map(function (q, i) {
+          return '<div class="bv-vq-item" data-vq-i="' + i + '"><p class="bv-vq-q"><b>' + (i + 1) + '.</b> ' + esc(q.q) + '</p>' +
+            '<div class="bv-opts">' + q.options.map(function (o, k) { return '<button type="button" class="bv-opt" data-vq-o="' + k + '"><span>' + esc(q.keys[k]) + '</span>' + esc(o) + '</button>'; }).join("") + '</div>' +
+            '<p class="bv-exp" hidden></p></div>';
+        }).join("");
+      vqEl.hidden = false; btn.setAttribute("aria-expanded", "true");
+      if (vqEl.scrollIntoView) { try { vqEl.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "nearest" }); } catch (e) {} }
+    }
+    vqEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".bv-vq-item .bv-opt");
+      if (!b) return;
+      var item = b.closest(".bv-vq-item");
+      if (!item || item.getAttribute("data-done") === "1" || !vqItems) return;
+      var q = vqItems[+item.getAttribute("data-vq-i")];
+      if (!q) return;
+      var pick = +b.getAttribute("data-vq-o"), ok = pick === q.answer;
+      item.setAttribute("data-done", "1");
+      item.querySelectorAll(".bv-opt").forEach(function (x) { var xi = +x.getAttribute("data-vq-o"); if (xi === q.answer) x.dataset.res = "right"; else if (xi === pick) x.dataset.res = "wrong"; x.disabled = true; });
+      var ex = item.querySelector(".bv-exp");
+      if (ex) { ex.hidden = false; ex.innerHTML = "<strong>" + (ok ? "Correct." : "Not quite: the answer is " + esc(q.keys[q.answer]) + ".") + "</strong> " + esc(q.why); }
+      if (window.BizMcq) window.BizMcq.record({ correct: ok, source: "video", qid: q.id });
+    });
+    function quizHide() { resetVideoQ(); if (quizShown) { quizShown = false; quizEl.hidden = true; quizEl.innerHTML = ""; } }
     quizEl.addEventListener("click", function (e) {
+      var openB = e.target.closest("[data-vq-open]");
+      if (openB) { openVideoQ(openB); return; }
       var b = e.target.closest(".bv-opt");
       if (b && !quizEl.querySelector(".bv-opt[data-res]")) {
         var qz = video.end_of_video_recap_quiz, i = +b.dataset.i, ok = i === qz.correct_index;
@@ -2555,7 +2662,7 @@
 
     el.addEventListener("keydown", function (e) {
       if (!video || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.target.closest && e.target.closest(".bv-quiz, .bv-resume")) return;
+      if (e.target.closest && e.target.closest(".bv-quiz, .bv-vq, .bv-resume")) return;
       var k = e.key;
       if (k === " " || k === "Spacebar" || k === "k" || k === "K") { e.preventDefault(); if (!e.repeat) toggle(); }
       else if (k === "ArrowRight") { e.preventDefault(); if (e.shiftKey) jumpScene(1); else nudge(5); }
@@ -2571,7 +2678,7 @@
       else if (k === "f" || k === "F") { e.preventDefault(); toggleFull(); }
       else if (k === "Escape" && el.classList.contains("bv-fs")) { e.preventDefault(); toggleFull(); }
     });
-    el.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Spacebar") && !(e.target.closest && e.target.closest(".bv-quiz, .bv-resume"))) e.preventDefault(); });
+    el.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Spacebar") && !(e.target.closest && e.target.closest(".bv-quiz, .bv-vq, .bv-resume"))) e.preventDefault(); });
 
     /* fullscreen, with a CSS fallback for phones that cannot full-screen an element (iPhone Safari) */
     function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
@@ -2724,6 +2831,7 @@
         if (dead || tok !== loadToken) return;
         video = d.by[currentId];
         if (!video) { msgEl.textContent = "That video was not found."; return; }
+        prefetchTopicBank();
         audioIndex = d.audio;
         var list = Object.keys(d.by).map(function (k) { return d.by[k]; });   /* manifest first, then syllabus points */
         if (opts.playlist && opts.playlist.length) {
@@ -2781,6 +2889,7 @@
     };
   }
 
+  window.BizVideoTopicQs = { section: videoSection, pool: videoTopicPool, pick: pickVideoQuestions };
   window.BizVideo = {
     mount: mount,
     stopAll: function () { PLAYERS.forEach(function (p) { p.pause(); }); },

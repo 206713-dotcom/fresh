@@ -545,3 +545,14 @@ html.dark:root body .fresh-subject-bar a:focus-visible { outline-color: var(--gr
    control group and its unselected buttons on the dark card surface. */
 html.dark:root body .ctl .seg { background: rgba(232, 240, 235, .06); }
 html.dark:root body .ctl .seg button:not(.is-on) { background: var(--card); color: var(--ink); border-color: var(--line); }
+
+/* ---------- Case of the day on the start page ---------- */
+.cod-card { margin: 0 0 20px; padding: 20px 22px; max-width: 880px; }
+.cod-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 6px; }
+.cod-head h2 { margin: 0; font: 500 24px/1.2 var(--display); color: var(--ink); }
+.cod-time { font: 600 12px/1.3 var(--display); color: var(--ink-2); padding: 5px 10px; border-radius: 999px; background: var(--soft, rgba(127, 127, 127, .12)); }
+.cod-sub { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 760px) {
+  .cod-card { padding: 14px; }
+  .cod-head h2 { font-size: 20px; }
+}
