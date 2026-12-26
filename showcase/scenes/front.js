@@ -29,7 +29,7 @@ vec3 base(vec2 p){vec3 c=mix(${look[0]},${look[1]},smoothstep(0.,1.,v.y));for(in
 
   let born = 0, lx = 0, ly = 0, px = 1, bands = false;
   return {
-    scene, camera, own: true,
+    scene, camera, own: true, doors: DOORS,          // doors: for pages.mjs, which draws their still pictures
     enter() { DOORS[2].hold.add(hand.group); hand.plan.color.set('#e4eeb2'); hand.group.position.set(0, 0, 0); hand.group.rotation.set(0, 0, 0); hand.group.scale.setScalar(1); dress(); born = 0; },
     size(w, h) {
       const a0 = $('sky').getBoundingClientRect(), links = [...document.querySelectorAll('.sc-door a')]; if (links.length < 3) return; px = H / h; camera.aspect = w / h; camera.updateProjectionMatrix(); u.res.value.set(w, h);

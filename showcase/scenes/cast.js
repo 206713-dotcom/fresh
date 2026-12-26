@@ -1,8 +1,8 @@
 // Fresh Showcase · the three things that stand for Play, Study and Make: an astronaut with a game controller, a glass spine in flower that grows out of a book,
 // and a big hand with an empty island on its fingertip. The front page shows all three on its doors, and each stands alone on its own page (float.js, spine.js, hand.js).
 //   FreshCast.astronaut(kit)                -> { group, tick(t, dt, wave), spin() }     about 5 high, 0 in the middle of the body
-//   FreshCast.column(kit, tall, thick)      -> { group, u, run }                        `tall` high, 0 in the middle; u.run moves it upwards, u.t is the time
-//   await FreshCast.hand(kit)               -> { group, tick(t, dt, wave), tip }        wrist at 0, fingertip at about 4.4; the island turns on it
+//   FreshCast.column(kit, tall, thick)      -> { group, u }                             `tall` high, 0 in the middle; u.run moves it upwards, u.t is the time
+//   await FreshCast.hand(kit)               -> { group, plan, tick(t, dt, wave) }       plan: the lines of the house not built yet; wrist at 0, fingertip at about 4.4; the island turns on it
 // The hand is worked out only once and lent to whichever scene is on the screen, because that takes a moment.
 window.FreshCast = (() => {
   const T = window.THREE, F = window.FreshIsle, mix = (a, b, k) => a + (b - a) * k;

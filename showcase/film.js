@@ -82,14 +82,14 @@ void main(){vec2 q=abs(vec2(u.x,1.-u.y)*res-box.xy)-box.zw+rad;float d=length(ma
   function tick(t, dt) {
     n++; const y = through(); if (y !== was) { was = y; moved = t; }
     if (cut) {
-      if (cut.v < 1) cut.v = Math.min(1, cut.v + dt / (cut.back ? .2 : .42));
+      if (cut.v < 1) cut.v = Math.min(1, cut.v + dt / (cut.back ? .18 : .36));
       else if (cut.v === 1) {
         const k = cut.to; if (!cut.shown) { cut.shown = true; say.view(); }
         if (!made[k] && !SCENES[k].off) { build(k); if (performance.now() - (cut.wait = cut.wait || performance.now()) > 9000) SCENES[k].off = true; }
         else if (!made[k]) return say.lost();             // it cannot be drawn: the page gets its still picture
         else if (on !== k && made[k].ready && !made[k].ready()) { /* it keeps its plain colour a moment longer */ }
         else if (on !== k) { swap(k); cut.held = 0; } else if ((cut.held += dt || .01) > .05) { cut.v = 1.0001; if (cut.back) cut.rect = local(say.door()); }
-      } else { cut.v += Math.min(dt, .034) / (cut.back ? .5 : .45); if (cut.v > 1.2 && !cut.said) { cut.said = true; hero.classList.remove('is-cut'); } if (cut.v >= 2) cut = null; }
+      } else { cut.v += Math.min(dt, .034) / (cut.back ? .46 : .38); if (cut.v > 1.2 && !cut.said) { cut.said = true; hero.classList.remove('is-cut'); } if (cut.v >= 2) cut = null; }
       over.visible = !!cut; if (cut) draw(cut);
     }
     const m = made[on]; if (!m) return;

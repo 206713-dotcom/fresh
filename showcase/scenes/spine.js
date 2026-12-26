@@ -24,10 +24,10 @@ float edge=smoothstep(-.055,-.02,d);k=mix(k,mix(vec3(.72,.88,.7),vec3(.95,1.,.8)
   // the panel a line of sight meets on the near side of the roll
   const hit = (ray) => { inv.copy(world.matrixWorld).invert(); o.copy(ray.origin).applyMatrix4(inv); d.copy(ray.direction).transformDirection(inv); const A = d.x * d.x + d.z * d.z, B = o.x * d.x + o.z * d.z, C = o.x * o.x + o.z * o.z - R * R, q = B * B - A * C; if (q < 0) return null; const s = (-B - Math.sqrt(q)) / A, x = o.x + d.x * s, y = o.y + d.y * s, z = o.z + d.z * s, a = Math.atan2(x, z); for (const [k, c] of slots) { const [b, h] = where(k), e = a - b, w = Math.atan2(Math.sin(e), Math.cos(e)); if (Math.abs(w) * R < W / 2 && Math.abs(y - h) < H / 2) return c; } return null; };
   return {
-    scene, camera,
+    scene, camera, panels,
     size() { const tall = kit.free.tall; kit.fit(camera, tall ? 7.2 : 7.4, tall ? 5.6 : 7.4, 17); veil.size(); },
-    enter() { slots.clear(); choose(); f = Math.round(f); inn = 1; wait = 0; },
-    step() { choose(); to = Math.round(f) + 5; wait = 0; },
+    enter() { slots.clear(); choose(); f = 0; inn = 1; wait = 0; },
+    step() { choose(); to = Math.round(f) + 4; while (to % show.length) to++; wait = 0; },          // on to the first answer of the new list
     press() { start = f; to = null; },
     let(h) { wait = -3; to = Math.round(f + (h.far ? clamp(-I.vx * 1.6, -4, 4) : 0)); },
     tap() { const c = hit(kit.aim(camera)); return c ? kit.say.go(list[c.id].at || list[c.id].id) : -1; },

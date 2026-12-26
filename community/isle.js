@@ -233,7 +233,7 @@ c+=(r(gl_FragCoord.xy*.13+t)-.5)*.012;gl_FragColor=vec4(c,1.);}`;
     function draw() { sky.material.uniforms.t.value = time; api.frame && api.frame(time, 0); if (!api.view) { clouds(time); api.shade(); paint(time); } shot(); }
     function loop(now) { raf = requestAnimationFrame(loop); const gap = now - last; if (gap < 14) return; last = now; const dt = Math.min(.05, gap / 1000); time += dt; n++; sky.material.uniforms.t.value = time;
       api.frame && api.frame(time, dt); if (!api.view) { if (n % 2) clouds(time); if (tint(dt) || n % 8 === 0) paint(time); if (api.shadows && n % api.shadows === 0) R.shadowMap.needsUpdate = true; } shot();
-      if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
+      if (n > 20) { slow = slow * .95 + Math.min(gap, 100) * .05; if (n % 45 === 0 && slow > 21) { if (dpr > .8) { dpr = Math.max(.8, dpr * .82); R.setPixelRatio(dpr); R.setSize(api.w, api.h, false); shot(); } else if (api.shadows === 2) api.shadows = 4; slow = 17; } } }
     const go = (v) => { if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); n = 0; slow = 17; raf = requestAnimationFrame(loop); } };
     let seen = true; const ask = () => go(seen && !document.hidden && !still);
     new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; ask(); }).observe(canvas); document.addEventListener('visibilitychange', ask); new ResizeObserver(fit).observe(canvas);
