@@ -597,9 +597,10 @@
     const id = qid(sc, q), prev = saved()[id], draft = drafts()[id], label = paper === 1 ? `(${q.part})` : q.number;
     const text = draft ? draft.text : prev ? prev.answer : '';
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
+    const ladder = mv('bandLadderHtml', q, null);
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
       <p class="wq-q"><b>${esc(label)}</b> ${esc(shown(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
-      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
+      ${ladder ? `<div class="bm-ladder-slot" data-bm-band-slot style="margin:8px 0">${ladder}</div>` : ''}<textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}${window.BizPhotoAnswer?.markup() || ''}
       <div class="wq-row">${window.SelfMark ? '<button type="button" class="btn small" data-wq-self>Mark it myself</button>' : ''}<button type="button" class="${window.SelfMark ? 'chip' : 'btn small'}" data-wq-mark>Mark it for me</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(schemeName(k))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}${String(q.model_answer || '').trim() ? `<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${modelHtml(q.model_answer, q.mark_value)}</details>` : ''}</div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
@@ -730,6 +731,7 @@
     const model = modelAnswerText(r, q);
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${selfAssess ? selfAssessHtml(r, max) : ''}${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
+      ${mv('bandFeedbackHtml', q, r)}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${Array.isArray(r.marksAwarded) && r.marksAwarded.length ? `<div class="wr-sec wr-marks"><h5>Mark by mark</h5><p style="margin:0 0 6px"><small>Each quote is copied exactly from your answer. A mark with no quote is not awarded.</small></p><ol>${r.marksAwarded.map(m => `<li><b>${esc(m.ao)} +${esc(m.mark)}</b><blockquote>${esc(m.quote)}</blockquote><small>${esc(m.why)}</small></li>`).join('')}</ol></div>` : ''}
       ${Array.isArray(r.marksWithheld) && r.marksWithheld.length ? `<div class="wr-sec wr-held"><h5>Marks withheld</h5><ul>${r.marksWithheld.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -871,6 +873,8 @@
         await load(); const pl = payload(sc, q, paper, answer);
         const r = await Promise.resolve(EC.autoMark(pl)); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
+        const bandSlot = card.querySelector('[data-bm-band-slot]');
+        if (bandSlot) bandSlot.innerHTML = mv('bandLadderHtml', q, r);
         paintResultMarks(card);
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
           window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
