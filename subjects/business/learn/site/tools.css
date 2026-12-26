@@ -244,7 +244,8 @@ button.bt-opt:not(:disabled):active { transform: scale(.995); }
 .bt-part { display: grid; gap: 6px; }
 .bt-res-top { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; padding: 20px 22px; }
 .bt-res-top > div:first-child { max-width: 46em; display: grid; gap: 6px; } .bt-res-top h2 { font: 300 clamp(28px, 3.4vw, 40px)/1.1 var(--display); } .bt-res-top p:not(.kicker) { font: 400 16px/1.5 var(--body); color: var(--ink-2); }
-.bt-res-score { display: flex; gap: 16px; align-items: center; } .bt-res-score > div:last-child { display: grid; } .bt-grade-big { font: 300 44px/1 var(--display); color: var(--ink); } .bt-res-score small { color: var(--ink-3); }
+.bt-res-score { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; } .bt-res-score > div:last-child { display: grid; gap: 4px; min-width: 0; max-width: min(34em, 100%); } .bt-mock-est { flex: 1 1 180px; } .bt-grade-big { font: 300 44px/1 var(--display); color: var(--ink); } .bt-res-score small { color: var(--ink-3); font-size: 12.5px; line-height: 1.45; }
+.bt-mock-source, .bt-proxy-history-note a, .bt-proxy-src a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; } .bt-proxy-tag { font-size: 11px; color: var(--ink-3); }
 .bt-review { display: grid; gap: 14px; margin-top: 14px; } .bt-rq { border-left: 4px solid var(--hue); display: grid; gap: 10px; } .bt-rq h3 { font: 400 21px var(--display); }
 html.bt-exam-on .bar, html.bt-exam-on .fresh-subject-bar, html.bt-exam-on .gisp-floating, html.bt-exam-on .bt-page > .crumbs, html.bt-exam-on .bt-page > .bt-head, html.bt-exam-on .bt-page > .bt-jump { display: none !important; }
 html.bt-exam-on .bt-page { padding-top: 12px; max-width: 1400px; }

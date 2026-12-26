@@ -143,17 +143,49 @@ function loadGradeMod() {
   return sandbox.window;
 }
 
-test('shipped grade boundaries config has no invented numbers and yields no grade', () => {
-  const w = loadGradeMod();
-  assert.equal(w.BizGradeBoundaries.loaded, false);
-  assert.deepEqual(Object.keys(w.BizGradeBoundaries.tables), []);
-  assert.match(w.BizMockGrade.NO_BOUNDARIES_TEXT, /boundaries are not loaded yet/i);
-  assert.equal(w.BizMockGrade.estimate(64, 80, 1), null, 'no grade when boundaries are not loaded');
-  assert.equal(w.BizMockGrade.estimate(64, 80, 1, { loaded: false, tables: { paper1: { maxMark: 80, grades: { A: 50 } } } }), null);
+test('shipped config loads only the official 0450 June 2026 proxy numbers and labels them as a proxy', () => {
+  const w = loadGradeMod(), cfg = w.BizGradeBoundaries, est = w.BizMockGrade.estimate;
+  assert.equal(cfg.loaded, true);
+  assert.equal(cfg.syllabus, '0264');
+  assert.equal(cfg.thresholdSyllabus, '0450');
+  assert.equal(cfg.proxy, true);
+  assert.equal(cfg.session, 'June 2026');
+  assert.equal(cfg.source, 'https://www.cambridgeinternational.org/Images/762814-business-studies-0450-june-2026-grade-threshold-table.pdf');
+
+  const p1 = { A: 47, B: 39, C: 30, D: 25, E: 20, F: 14, G: 8 };
+  const p2 = { A: 42, B: 34, C: 27, D: 23, E: 19, F: 15, G: 11 };
+  const full = { 'A*': 105, A: 89, B: 73, C: 57, D: 48, E: 39, F: 29, G: 19 };
+  assert.equal(cfg.tables.paper1.maxMark, 80);
+  assert.deepEqual({ ...cfg.tables.paper1.grades }, p1);
+  assert.equal(cfg.tables.paper2.maxMark, 80);
+  assert.deepEqual({ ...cfg.tables.paper2.grades }, p2);
+  assert.equal(cfg.tables.syllabus.maxMark, 160);
+  assert.deepEqual({ ...cfg.tables.syllabus.grades }, full);
+  assert.equal('A*' in cfg.tables.paper1.grades, false, 'no component A* in Paper 1 table');
+  assert.equal('A*' in cfg.tables.paper2.grades, false, 'no component A* in Paper 2 table');
+
+  const order = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  for (const [paper, grades] of [[1, p1], [2, p2]]) {
+    order.forEach((g, i) => {
+      assert.equal(est(grades[g], 80, paper).grade, g, `paper ${paper} min for ${g}`);
+      if (i < order.length - 1) assert.equal(est(grades[g] - 1, 80, paper).grade, order[i + 1], `paper ${paper} just below ${g}`);
+    });
+    assert.equal(est(80, 80, paper).grade, 'A', 'top mark on one paper is A, never A*');
+    assert.equal(est(grades.G - 1, 80, paper), null, 'below G has no supplied letter threshold');
+    assert.equal(est(grades.A, 40, paper), null, 'half-length mock is never pro-rated');
+    assert.equal(est(20, 20, paper), null, '20-mark mock never gets a grade');
+    assert.equal(est(grades.A, 80, paper).proxy, true);
+  }
+  assert.equal(w.BizMockGrade.estimateSyllabus(105).grade, 'A*', 'A* only for a two-paper total out of 160');
+  assert.equal(w.BizMockGrade.estimateSyllabus(104).grade, 'A');
+  assert.equal(est(105, 160, 'syllabus').grade, 'A*');
+  assert.equal(est(105, 160, 1), null, 'a 160-mark total is not graded from a single-paper table');
+  assert.match(w.BizMockGrade.PROXY_TEXT, /0450 June 2026 proxy\. 0264 grade thresholds do not exist yet, the first 0264 exams are in 2027\./);
 });
 
-test('supplied real boundaries map only matching full marks and never pro-rate or invent', () => {
+test('custom boundary configs still map only matching marks and never award single-paper A*', () => {
   const w = loadGradeMod();
+  assert.equal(w.BizMockGrade.estimate(64, 80, 1, { loaded: false, tables: { paper1: { maxMark: 80, grades: { A: 50 } } } }), null);
   const cfg = {
     loaded: true, session: 'Test session', source: 'Official table',
     tables: {
@@ -162,7 +194,7 @@ test('supplied real boundaries map only matching full marks and never pro-rate o
     },
   };
   const est = (m, max, p) => w.BizMockGrade.estimate(m, max, p, cfg);
-  assert.equal(est(72, 80, 1).grade, 'A*');
+  assert.equal(est(72, 80, 1).grade, 'A', 'A* is stripped from a single-paper lookup even if a custom config has it');
   assert.equal(est(60, 80, 1).grade, 'A');
   assert.equal(est(64, 80, 2).grade, 'U', 'paper 2 uses its own boundary table (below its A threshold)');
   assert.equal(est(66, 80, 2).grade, 'A');
@@ -175,7 +207,7 @@ test('supplied real boundaries map only matching full marks and never pro-rate o
   assert.equal(w.BizMockGrade.estimate(70, 80, 1, { loaded: true, tables: { paper1: { maxMark: 80, grades: { A: 'abc' } } } }), null);
 });
 
-test('mock result markup renders boundary grade or the one-line notice and never gradeFor', () => {
+test('mock result markup renders boundary grade or the no-grade notice with proxy label and source link, never gradeFor', () => {
   const src = read('learn/site/tools.js');
   const start = src.indexOf('function drawFinished()');
   const end = src.indexOf('function countdownHtml()', start);
@@ -183,6 +215,9 @@ test('mock result markup renders boundary grade or the one-line notice and never
   const slice = src.slice(start, end);
   assert.match(slice, /mockEst\(tot, exam\.totalMarks, exam\.paper\)/);
   assert.match(slice, /data-mock-no-boundaries/);
+  assert.match(slice, /mockProxyNoteHtml\(eg\)/, 'a proxy grade renders the proxy note and source link');
+  assert.doesNotMatch(slice, />Official boundaries</, 'proxy is never labelled Official boundaries');
+  assert.match(src, /href="\$\{esc\(eg\.source\)\}" target="_blank" rel="noopener noreferrer"/, 'source link points at the table URL');
   assert.doesNotMatch(slice, /gradeFor\(/, 'invented percentage bands are gone from mock result');
 
   const html = read('learn/index.html');
