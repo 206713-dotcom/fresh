@@ -195,7 +195,7 @@
     'site/views/model-businessForms.js?v=2',
     'site/views/model-stakeholders.js?v=2',
     'site/views/model-recruitment.js?v=2',
-    'site/views/model-organisation.js?v=2',
+    'site/views/model-organisation.js?v=3',
     'site/views/model-communication.js?v=2',
     'site/views/model-motivation.js?v=3',
     'site/views/model-marketShare.js?v=2',
@@ -209,7 +209,7 @@
     'site/views/model-ethics.js?v=2',
     'site/views/model-pricingStrategies.js?v=2'
   ];
-  const loadModels = () => modelsJs || (modelsJs = (window.Models ? Promise.resolve() : loadScript('site/models.js?v=mint-15'))
+  const loadModels = () => modelsJs || (modelsJs = (window.Models ? Promise.resolve() : loadScript('site/models.js?v=mint-16'))
     .then(() => Promise.all(MODEL_SCRIPTS.map(loadScript)))
     .catch(e => { modelsJs = null; throw e; }));
   let vplayerJs = null;
@@ -226,6 +226,7 @@
   let extrasJs = null;
   const loadLessonExtras = () => extrasJs || (extrasJs = window.BizLessonExtras ? Promise.resolve() : loadScript('site/lesson-extras.js?v=biz-G21').catch(e => { extrasJs = null; throw e; }));
   const loadPlan = () => window.BizPlan ? Promise.resolve() : loadScript('site/plan.js?v=biz-1');
+  const loadDiagramLabelling = () => loadStyle('site/diagram-labelling.css?v=dl-1').then(() => window.BizDiagramLabelling ? null : loadScript('site/diagram-labelling.js?v=dl-1'));
   const TOWN_HTML = `<details class="film-strip town-strip"><summary><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span><b>Six big ideas, drawn live</b><small>The chain of production, cash flow, break-even, the product life cycle, stakeholders and global trade</small></span></summary><div class="town-in"><div class="seg" id="twChips" role="group" aria-label="Choose an idea to show"></div><div class="town-swipe"><canvas id="town" role="img" aria-label="A live scene showing one business idea at a time"></canvas></div><p id="twKey"></p><p id="twSay"></p><p class="hm-note">The numbers in the scene are made up to show the idea.</p></div></details>`;
   function townWire(root) {
     const d = $('.town-strip', root); let tw = null, gone = false; if (!d) return;
@@ -539,7 +540,7 @@
     const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}${head('tools', '', 'Tools', 'Everything else for revision. What you do is saved on this device.')}
       ${groups.map(g => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${L.filter(t => t[3] === g).map(t => `<a class="toolcard panel" href="${t[4] || '#tool/' + t[0]}">${Rooms.room(Rooms.roomOf(t[4] || 'tool/' + t[0]))}<b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}
-      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms">${Rooms.room(Rooms.roomOf("terms"))}<b>Key terms</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards">${Rooms.room(Rooms.roomOf("flashcards"))}<b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films">${Rooms.room(Rooms.roomOf("films"))}<b>Videos</b><span>Short narrated videos on every topic.</span></a><a class="toolcard panel" href="#quiz">${Rooms.room(Rooms.roomOf("quiz"))}<b>Quick quiz</b><span>Ten multiple-choice questions.</span></a><a class="toolcard panel" href="#diagnostic">${Rooms.room(Rooms.roomOf("diagnostic"))}<b>Diagnostic test</b><span>Twenty questions that find your weakest sections.</span></a><a class="toolcard panel" href="#record">${Rooms.room(Rooms.roomOf("record"))}<b>Your record</b><span>Lessons, questions and cards done.</span></a><a class="toolcard panel" href="#pastpapers">${Rooms.room(Rooms.roomOf("pastpapers"))}<b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a></div></section></div>`;
+      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms">${Rooms.room(Rooms.roomOf("terms"))}<b>Key terms</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards">${Rooms.room(Rooms.roomOf("flashcards"))}<b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films">${Rooms.room(Rooms.roomOf("films"))}<b>Videos</b><span>Short narrated videos on every topic.</span></a><a class="toolcard panel" href="#quiz">${Rooms.room(Rooms.roomOf("quiz"))}<b>Quick quiz</b><span>Ten multiple-choice questions.</span></a><a class="toolcard panel" href="#diagnostic">${Rooms.room(Rooms.roomOf("diagnostic"))}<b>Diagnostic test</b><span>Twenty questions that find your weakest sections.</span></a><a class="toolcard panel" href="#record">${Rooms.room(Rooms.roomOf("record"))}<b>Your record</b><span>Lessons, questions and cards done.</span></a><a class="toolcard panel" href="#pastpapers">${Rooms.room(Rooms.roomOf("pastpapers"))}<b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a><a class="toolcard panel" href="#diagrams">${Rooms.room(Rooms.roomOf("models"))}<b>Diagram labelling</b><span>Place the missing labels on four key diagrams, check and reveal.</span></a></div></section></div>`;
   }
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
@@ -649,6 +650,7 @@
       : `<span class="dg-gstatic"><span class="dg-gtitle">${label}</span><span class="dg-gcount" aria-label="${g.items.length} models">${g.items.length}</span></span>`;
     const tabsHtml = groupMeta.map(meta => `<div class="dg-group is-open" data-dg-group="${esc(meta.n)}"><h3 class="dg-ghead">${headHtml(meta)}</h3><div class="dg-gchips" id="${meta.gid}">${meta.g.items.map(m => `<button type="button" class="chip${m.name === first ? ' is-on' : ''}" data-sim="${esc(m.name)}">${esc(m.title)}</button>`).join('')}</div></div>`).join('');
     view.innerHTML = `<div class="page dg-page">${crumbs([['#business', 'Business'], ['', 'Live models']])}${head('models', '', 'Live models', 'Pick one, move the controls and watch the numbers follow.')}
+      <p style="margin:0 0 14px"><a class="chip" href="#diagrams">Diagram labelling practice: place the missing labels on four key diagrams →</a></p>
       <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${tabsHtml}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section>${TOWN_HTML}</div>`; townWire(view);
     const tabs = $('.dg-tabs', view), stage = $('#dgStage'), used = $('#dgUsed');
     const groupEls = $$('.dg-group', tabs);
@@ -763,7 +765,9 @@
   }
   function vRecord() {
     document.title = 'Your record · EcBiz Business'; const syl = store.get('biz.syl', []).length;
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Your record']])}${head('record', '', 'Your record', 'Lessons, questions and cards on this device. Saved answers and mock results are in <a href="#tool/progress">My progress</a>.')}<div class="rec-grid"><a class="rec-card panel" href="#plan" data-plan-card="record" style="--hue:var(--ch0)"><span class="kicker">Revision plan</span><b style="font-size:26px">Your next 20 minutes</b><span>Three ordered things to do next · about 20 min</span></a>${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}">${Rooms.room(Rooms.SEC[T.i])}<span class="kicker">Section ${T.n}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div><div class="rec-card panel" style="--hue:var(--ch4)"><span class="kicker">Syllabus points</span><b>${syl} / ${D.syl.length}</b><span>ticked as known</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('biz.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
+    const DL_IDS = ['organisation', 'cash-flow', 'break-even', 'product-life-cycle'];
+    const dlRaw = store.get('biz.diagramLabelling', []), dlDone = (Array.isArray(dlRaw) ? dlRaw : []).filter((id, i, a) => DL_IDS.includes(id) && a.indexOf(id) === i).length;
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Your record']])}${head('record', '', 'Your record', 'Lessons, questions and cards on this device. Saved answers and mock results are in <a href="#tool/progress">My progress</a>.')}<div class="rec-grid"><a class="rec-card panel" href="#plan" data-plan-card="record" style="--hue:var(--ch0)"><span class="kicker">Revision plan</span><b style="font-size:26px">Your next 20 minutes</b><span>Three ordered things to do next · about 20 min</span></a>${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}">${Rooms.room(Rooms.SEC[T.i])}<span class="kicker">Section ${T.n}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div><div class="rec-card panel" style="--hue:var(--ch4)"><span class="kicker">Syllabus points</span><b>${syl} / ${D.syl.length}</b><span>ticked as known</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('biz.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}<a class="rec-card panel" href="#diagrams" data-diagram-card="record" style="--hue:var(--ch2)"><span class="kicker">Diagram labelling</span><b>${dlDone} / ${DL_IDS.length}</b><span>diagram types completed on this device</span><div class="meter"><i style="--v:${Math.round(dlDone / DL_IDS.length * 100)}%"></i></div></a></div></div>`;
   }
 
   /* ---------- concept videos play inside the page ---------- */
@@ -821,6 +825,7 @@
      page (including #tool/mocks) lights up Tools, never a sticky Practice pill. */
   function navTarget(h) {
     if (!h || h === 'start' || h === 'enter') return 'business';
+    if (h === 'diagrams' || h.startsWith('diagrams/')) return 'models';
     if (h.startsWith('tool/')) return '';
     /* The past-paper reader is a tool page even though it has a top-level
        alias, so it must light up the same header pill as #tool/pastpapers. */
@@ -863,6 +868,7 @@
       if (canon === 'checklist') jobs.push(loadVPlayer().catch(() => { }));
     }
     else if (TOP[h] || BY[h] || /^l\d+-\d+\/on-one-page$/.test(h)) jobs.push(loadModels().catch(() => { }), loadLessonExtras().catch(() => { }));
+    if (h === 'diagrams' || h.startsWith('diagrams/')) jobs.push(loadModels().catch(() => { }), loadDiagramLabelling().catch(() => { }));
     return Promise.all(jobs);
   }
   async function route() {
@@ -895,7 +901,7 @@
     }
     const onePageLesson = /^l\d+-\d+\/on-one-page$/.test(h) ? BY[h.slice(0, -12)] : null;
     let handled = true;
-    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'plan') { document.title = 'Your next 20 minutes · EcBiz Business'; const stopPlan = window.BizPlan && window.BizPlan.mount(view); if (typeof stopPlan === 'function') cleanups.push(stopPlan); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (/^practice\/case\/P[12]_[A-Z0-9_]+$/.test(h)) vPractice(+h[15], h.slice(14)); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'plan') { document.title = 'Your next 20 minutes · EcBiz Business'; const stopPlan = window.BizPlan && window.BizPlan.mount(view); if (typeof stopPlan === 'function') cleanups.push(stopPlan); } else if (h === 'record') vRecord(); else if (h === 'diagrams' || h.startsWith('diagrams/')) { document.title = 'Diagram labelling · EcBiz Business'; const stopDl = window.BizDiagramLabelling && window.BizDiagramLabelling.mount(view, h.indexOf('/') > -1 ? h.slice(h.indexOf('/') + 1) : ''); if (typeof stopDl === 'function') cleanups.push(stopDl); } else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (/^practice\/case\/P[12]_[A-Z0-9_]+$/.test(h)) vPractice(+h[15], h.slice(14)); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
     else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
       const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
       if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {

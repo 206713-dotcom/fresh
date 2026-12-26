@@ -55,18 +55,30 @@
   }
   /* Never under 12 px, and never cut off: a label that would cross the edge of the canvas is moved in. */
   function txt(g, s, x, y, col = C.ink, px = 13, al = 'left', w = 500) { g.fillStyle = col; g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, inside(g, s, x, al), y); }
+  /* Diagram labelling: when a .fig root carries __labelHook(key, text, x, y, meta), labels that pass a key
+     report their computed position to the practice overlay instead of being painted on the canvas. Without
+     that property (every normal lesson and #models view) rendering is byte-for-byte unchanged. */
+  function labelHook(g) { try { const c = g && g.canvas, f = c && c.closest ? c.closest('.fig') : null; return f && typeof f.__labelHook === 'function' ? f.__labelHook : null; } catch (e) { return null; } }
+  function slotTxt(g, key, s, x, y, col, px, al, w) {
+    const hk = key && labelHook(g);
+    if (hk) { const size = Math.max(12, px || 13); g.font = `${w || 500} ${size}px Jost, system-ui, sans-serif`; hk(key, s, inside(g, s, x, al || 'left'), y, { align: al || 'left', color: col, size }); return; }
+    txt(g, s, x, y, col, px, al, w);
+  }
   function inside(g, s, x, al) { const m = g.getTransform(), n = g.measureText(s).width, l = al === 'center' ? x - n / 2 : al === 'right' ? x - n : x; return x + cl(l, 3, Math.max(3, g.canvas.width / m.a - 3 - n)) - l; }
   /* Labels that move with the sliders: each takes the first of its places ([x, y, alignment], …) that is clear of the lines and of the labels already put down. */
   function placer(g, h) {
     const segs = [], boxes = [], hit = (b, [x1, y1, x2, y2]) => { const n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 3) || 1; for (let i = 0; i <= n; i++) { const x = x1 + (x2 - x1) * i / n, y = y1 + (y2 - y1) * i / n; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true; } return false; };
     return {
       line(P, x1, y1, x2, y2) { segs.push([P.X(x1), P.Y(y1), P.X(x2), P.Y(y2)]); },
-      put(s, places, col, px = 12, w = 700) {
+      put(s, places, col, px = 12, w = 700, key) {
         g.font = `${w} ${Math.max(12, px)}px Jost, system-ui, sans-serif`; const n = g.measureText(s).width, r = Math.max(12, px) * .6;
         const box = ([x, y, al]) => { const X = inside(g, s, x, al), l = al === 'center' ? X - n / 2 : al === 'right' ? X - n : X; return [l - 1, y - r, l + n + 1, y + r]; };
         const clash = b => segs.filter(q => hit(b, q)).length + 3 * boxes.filter(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]).length + (b[1] < 2 || b[3] > h - 2 ? 5 : 0);
         const best = places.map(p => [clash(box(p)), p]).reduce((a, b) => b[0] < a[0] ? b : a);
-        boxes.push(box(best[1])); txtOn(g, s, best[1][0], best[1][1], col, px, best[1][2], w);
+        boxes.push(box(best[1]));
+        const hk = key && labelHook(g);
+        if (hk) hk(key, s, inside(g, s, best[1][0], best[1][2]), best[1][1], { align: best[1][2], color: col, size: Math.max(12, px) });
+        else txtOn(g, s, best[1][0], best[1][1], col, px, best[1][2], w);
       }
     };
   }
@@ -295,13 +307,13 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
       if (be < QMAX) { draw(x(be), 0, x(be), y(p * be), C.gold, 1.4, [3, 4]); dot(g, P, x(be), y(p * be)); }
       if (q > 0) { draw(x(q), y(Math.min(tr, tc)), x(q), y(Math.max(tr, tc)), tr >= tc ? C.g : C.red, 5); draw(x(q), 0, x(q), y(Math.min(tr, tc)), C.ink3, 1, [2, 4]); }
       /* under the axis: where the business breaks even, and how far expected sales are beyond it */
-      if (be < q) { const a = P.X(x(be)), b = P.X(x(q)); g.save(); g.strokeStyle = C.lav; g.lineWidth = 3; g.beginPath(); g.moveTo(a, base + 7); g.lineTo(b, base + 7); g.stroke(); g.restore(); T.put('Margin of safety', [[(a + b) / 2, base + 20, 'center'], [a + 4, base + 20, 'left']], C.lav, 12, 600); }
-      if (be < QMAX) T.put('Break-even', [[P.X(x(be)), base + 20, 'center'], [P.X(x(be)) - 2, base + 20, 'right'], [P.X(x(be)), base + 40, 'center']], C.gold);
+      if (be < q) { const a = P.X(x(be)), b = P.X(x(q)); g.save(); g.strokeStyle = C.lav; g.lineWidth = 3; g.beginPath(); g.moveTo(a, base + 7); g.lineTo(b, base + 7); g.stroke(); g.restore(); T.put('Margin of safety', [[(a + b) / 2, base + 20, 'center'], [a + 4, base + 20, 'left']], C.lav, 12, 600, 'be-mos'); }
+      if (be < QMAX) T.put('Break-even', [[P.X(x(be)), base + 20, 'center'], [P.X(x(be)) - 2, base + 20, 'right'], [P.X(x(be)), base + 40, 'center']], C.gold, 12, 700, 'be-point');
       const Xt = P.X(trEnd), Yt = P.Y(y(p * trEnd * QMAX)), Xc = P.X(tcEnd), Yc = P.Y(y(f + v * tcEnd * QMAX));
-      T.put('Revenue', [[Xt - 6, Yt - 10, 'right'], [Xt - 12, Yt, 'right'], [Xt + 8, Yt + 4, 'left'], [Xt - 16, Yt + 8, 'right'], [Xt - 4, Yt + 22, 'right'], [Xt - 4, Yt - 24, 'right']], C.g);
-      T.put('Total costs', [[Xc - 4, Yc - 13, 'right'], [Xc - 4, Yc + 18, 'right'], [Xc - 12, Yc, 'right'], [Xc - 4, Yc + 32, 'right'], [Xc + 8, Yc + 8, 'left'], [Xc - 4, Yc - 28, 'right']], C.p);
-      T.put('Fixed costs', [[P.X(1), P.Y(y(f)) + 12, 'right'], [P.X(1), P.Y(y(f)) - 12, 'right'], [P.X(0) + 6, P.Y(y(f)) - 12, 'left'], [P.X(0.5), P.Y(y(f)) + 12, 'left']], C.ink3, 12, 600);
-      if (q > 0) { const m = P.Y(y((tr + tc) / 2)), X = P.X(x(q)); T.put(tr >= tc ? 'Profit' : 'Loss', [[X + 8, m, 'left'], [X - 8, m, 'right'], [X + 8, m - 14, 'left'], [X - 8, m + 14, 'right'], [X + 8, m + 26, 'left'], [X + 8, m - 30, 'left'], [X - 8, m - 34, 'right'], [X - 8, m + 34, 'right']], tr >= tc ? C.g : C.red); } });
+      T.put('Revenue', [[Xt - 6, Yt - 10, 'right'], [Xt - 12, Yt, 'right'], [Xt + 8, Yt + 4, 'left'], [Xt - 16, Yt + 8, 'right'], [Xt - 4, Yt + 22, 'right'], [Xt - 4, Yt - 24, 'right']], C.g, 12, 700, 'be-rev');
+      T.put('Total costs', [[Xc - 4, Yc - 13, 'right'], [Xc - 4, Yc + 18, 'right'], [Xc - 12, Yc, 'right'], [Xc - 4, Yc + 32, 'right'], [Xc + 8, Yc + 8, 'left'], [Xc - 4, Yc - 28, 'right']], C.p, 12, 700, 'be-tc');
+      T.put('Fixed costs', [[P.X(1), P.Y(y(f)) + 12, 'right'], [P.X(1), P.Y(y(f)) - 12, 'right'], [P.X(0) + 6, P.Y(y(f)) - 12, 'left'], [P.X(0.5), P.Y(y(f)) + 12, 'left']], C.ink3, 12, 600, 'be-fc');
+      if (q > 0) { const m = P.Y(y((tr + tc) / 2)), X = P.X(x(q)); T.put(tr >= tc ? 'Profit' : 'Loss', [[X + 8, m, 'left'], [X - 8, m, 'right'], [X + 8, m - 14, 'left'], [X - 8, m + 14, 'right'], [X + 8, m + 26, 'left'], [X + 8, m - 30, 'left'], [X - 8, m - 34, 'right'], [X - 8, m + 34, 'right']], tr >= tc ? C.g : C.red, 12, 700, 'be-profit'); } });
     wire(body, S, ui, L);
     CASE_TOOLS.wireCaseBar(root, key => {
       if (!CASES[key]) return;
@@ -548,7 +560,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
       read.innerHTML = `<span>Stage</span><span class="big">${k === 3 && S.ext ? 'Extended' : st[0]}</span><span>${k === 3 && S.ext ? 'The extension strategy has lifted sales again instead of letting them fall.' : st[1]}</span><span><b>Marketing:</b> ${k === 3 && S.ext ? 'Keep refreshing the product, or plan its replacement.' : st[2]}</span>`; }
     const L = loop(c, dt => { const u = ease(sh, 't', S.t, dt) / 100, e = ease(sh, 'e', S.ext, dt), P = plot(g, w, h, 'Time', 'Sales');
       const small = w < 480, stageNames = small ? ['Intro', 'Growth', 'Maturity', 'Decline'] : STAGES.map(s => s[0]);
-      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; txt(g, stageNames[i], P.X((b[i] + b[i + 1]) / 2), P.Y(0.96), i === stageOf(u) ? C.ink : C.ink3, small ? 10.5 : 12, 'center', i === stageOf(u) ? 700 : 500); });
+      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; slotTxt(g, 'plc-stage-' + i, stageNames[i], P.X((b[i] + b[i + 1]) / 2), P.Y(0.96), i === stageOf(u) ? C.ink : C.ink3, small ? 10.5 : 12, 'center', i === stageOf(u) ? 700 : 500); });
       if (e > 0.02) { g.save(); g.globalAlpha = 0.45; g.strokeStyle = C.ink3; g.setLineDash([5, 5]); g.lineWidth = 2; g.beginPath(); for (let i = 65; i <= 100; i++) { const v = i / 100; i > 65 ? g.lineTo(P.X(v), P.Y(f(v, 0))) : g.moveTo(P.X(v), P.Y(f(v, 0))); } g.stroke(); g.restore(); }
       g.save(); g.strokeStyle = C.g; g.lineWidth = 3.4; g.beginPath(); for (let i = 0; i <= 100; i++) { const v = i / 100; i ? g.lineTo(P.X(v), P.Y(f(v, e))) : g.moveTo(P.X(v), P.Y(f(v, e))); } g.stroke(); g.restore();
       if (e > 0.5) txt(g, 'Extension strategy', P.X(0.83), P.Y(f(0.83, e)) + 18, C.gold, 12, 'center', 700);
