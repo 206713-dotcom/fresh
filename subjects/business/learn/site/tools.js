@@ -1053,7 +1053,7 @@
       const tot = total(), pct = exam.totalMarks ? Math.round(tot / exam.totalMarks * 100) : 0, eg = mockEst(tot, exam.totalMarks, exam.paper);
       const mg = window.BizMockGrade || {}, cfgLoaded = !!(window.BizGradeBoundaries && window.BizGradeBoundaries.loaded);
       const noGradeText = !cfgLoaded ? (mg.NO_BOUNDARIES_TEXT || 'Grade boundaries are not loaded yet — showing your mark only.')
-        : (Number(exam.totalMarks) !== 80 ? (mg.SHORT_MOCK_TEXT || 'Full 80-mark papers only — no grade estimate for a shorter mock.') : (mg.BELOW_G_TEXT || 'Below grade G on the proxy table — showing your mark only.'));
+        : (mg.SHORT_MOCK_TEXT || 'Full 80-mark papers only — no grade estimate for a shorter mock.');
       const estHtml = eg
         ? `<div class="bt-mock-est"><span class="kicker">Grade estimate${eg.proxy ? ' · proxy' : ''}</span><b class="bt-grade-big" data-mock-grade="${esc(eg.grade)}">${esc(eg.grade)}</b>${eg.proxy ? mockProxyNoteHtml(eg) : `<small>Official 0264 boundaries${eg.session ? ' · ' + esc(eg.session) : ''}</small>`}</div>`
         : `<div class="bt-mock-est"><span class="kicker">Grade estimate</span><p class="hm-note" data-mock-no-boundaries style="margin:4px 0 0;max-width:30ch">${esc(noGradeText)}</p>${cfgLoaded && Number(exam.totalMarks) === 80 && window.BizGradeBoundaries.proxy ? `<p class="hm-note" data-mock-proxy-note style="margin:4px 0 0">${esc(mockProxyText())}</p>${mockSourceLink(window.BizGradeBoundaries)}` : ''}</div>`;
