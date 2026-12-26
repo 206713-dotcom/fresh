@@ -330,4 +330,4 @@ One long shot of two and a half to four minutes through a world built in code (t
 1. Read the lesson in `src/`. Write the words, then the sets, then `draw` for each scene.
 2. `node scripts/cine.mjs say <id>`, `stills <id> <folder> both` and look at every sheet, wide and phone: is it beautiful, is it right, can a stranger tell what it is? Change it until it is. Then `try <id> <folder>` (every line must say ok) and `poster <id> <scene> <0..1>` for `beyond/img/cine-<id>.jpg`, the most striking moment.
 3. `FILM=<id> node --test tests/beyond-cine.test.mjs`.
-4. `node scripts/cine.mjs list` puts it in `js/cine.js`; raise `V` there and `cine.js?v=` in `index.html`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it.
+4. `node scripts/cine.mjs list` puts it in `js/cine.js`; raise `V` there and `cine.js?v=` in `index.html`. Once its voice is recorded, add the id to `REC`; until then the device's own voice reads it. A lecture with an older recorded video (`OLD` in `cine.js`: the first eight big courses and the olympiad ones) keeps that video until the recording is there; then the 3D film takes its place.
