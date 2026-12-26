@@ -234,10 +234,10 @@ test('plan is lazy-loaded behind #plan with cards on start and record, and SW pi
   assert.doesNotMatch(planSrc, /\.(?:setItem|removeItem)\s*\(/, 'plan.js never writes or deletes stored keys');
   assert.match(planSrc, /NOT_STORED/);
 
-  assert.match(sw, /const CACHE_VERSION = 'v97';/);
-  assert.match(html, /site\/app\.js\?v=inside-9/);
-  assert.match(html, /site\/sw-register\.js\?v=biz-SW32/);
-  assert.match(reg, /sw\.js\?v=biz-SW32/);
+  assert.match(sw, /const CACHE_VERSION = 'v98';/);
+  assert.match(html, /site\/app\.js\?v=inside-10/);
+  assert.match(html, /site\/sw-register\.js\?v=biz-SW33/);
+  assert.match(reg, /sw\.js\?v=biz-SW33/);
   assert.equal(apiVersion(), 'biz-1');
 });
 

@@ -681,10 +681,10 @@
       out += '<div ' + attrs + ' style="' + (reached ? RUNG_REACHED_STYLE : RUNG_BASE_STYLE) + '">';
       out += '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0">';
       out += '<span class="chip' + (reached ? ' is-on' : '') + '" style="height:26px;font-size:12.5px;padding:0 10px">' + esc(r.label) + '</span>';
-      out += '<strong style="font:600 13px var(--display);color:var(--ink)">' + esc(headLabel) + '</strong>';
+      if (!r.isLevel) out += '<strong style="font:600 13px var(--display);color:var(--ink)">' + esc(headLabel) + '</strong>';
       if (reached) out += '<span class="chip is-on" data-bm-reached-badge style="height:23px;font-size:11.5px;padding:0 9px">Reached</span>';
       out += '</div>';
-      out += '<p class="hm-note" style="margin:4px 0 0;font-size:12px">' + esc(r.schemeLabel) + (r.verb === 'adds' && i > 0 ? ' · added at this step' : '') + '</p>';
+      if (!r.isLevel) out += '<p class="hm-note" style="margin:4px 0 0;font-size:12px">' + esc(r.schemeLabel) + '</p>';
       out += aoChipsHtml(r.aoKeys);
       out += '<p class="mark-scheme" data-bm-band-text style="margin:6px 0 0;font-size:13.5px;overflow-wrap:anywhere">' + esc(r.texts.join(' · ')) + '</p>';
       out += '</div>';
