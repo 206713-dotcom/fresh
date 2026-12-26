@@ -227,3 +227,43 @@ test('real marker output drives reached band and next-band line across 2, 4, 6, 
     }
   }
 });
+
+test('wording rule between rungs, on a rung, and below the first rung (highlighting unchanged)', () => {
+  const q6 = findP1(6).q;
+  const aoRows = (k1, k2, k3) => ({
+    ao1: { score: k1, max: 2, feedback: k1 === 2 ? 'Full 0264 mark scheme knowledge demonstrated.' : '0/2: insufficient syllabus knowledge matching the mark scheme.' },
+    ao2: { score: k2, max: 2, feedback: '0/2: no concrete case study context applied.' },
+    ao3: { score: k3, max: 2, feedback: 'Partial analysis (1/2): deepen causal chains inside each body paragraph.' },
+    ao4: { score: 0, max: 0, feedback: 'Not assessed for this mark tier.' }
+  });
+  const mk = (total, max, ao) => ({ totalScore: total, maxMarks: max, aoBreakdown: ao, improvements: [] });
+
+  // 5/6: above 4, below next rung 6 -> "between", 4 rung still highlighted
+  const v56 = MV.bandVerdict(q6, mk(5, 6, aoRows(2, 2, 1)));
+  assert.equal(v56.reachedIndex, 1);
+  assert.ok(v56.line.startsWith("You're between the 4 and 6 bands"));
+  assert.ok(v56.line.includes('For the 6 band'));
+  assert.ok(MV.bandLadderHtml(q6, mk(5, 6, aoRows(2, 2, 1))).includes('data-band-mark="4" data-reached="true"'));
+
+  // 6/6: equal to reached rung's maximum -> "in the 6 band", 6 rung highlighted
+  const v66 = MV.bandVerdict(q6, mk(6, 6, aoRows(2, 2, 2)));
+  assert.equal(v66.reachedIndex, 2);
+  assert.ok(v66.line.startsWith("You're in the 6 band"));
+  assert.ok(MV.bandLadderHtml(q6, mk(6, 6, aoRows(2, 2, 2))).includes('data-band-mark="6" data-reached="true"'));
+
+  // 3/4 on a 4-mark question: above 2, below next rung 4 -> "between the 2 and 4 bands", 2 rung highlighted
+  const q4 = findP1(4).q;
+  const r34 = { totalScore: 3, maxMarks: 4, aoBreakdown: { ao1: { score: 2, max: 2, feedback: 'Full knowledge.' }, ao2: { score: 1, max: 2, feedback: 'Partial application (1/2): applied context in only some paragraphs.' }, ao3: { score: 0, max: 0, feedback: '' }, ao4: { score: 0, max: 0, feedback: '' } }, improvements: [] };
+  const v34 = MV.bandVerdict(q4, r34);
+  assert.equal(v34.reachedIndex, 0);
+  assert.ok(v34.line.startsWith("You're between the 2 and 4 bands"));
+  assert.ok(v34.line.includes('For the 4 band'));
+  assert.ok(MV.bandLadderHtml(q4, r34).includes('data-band-mark="2" data-reached="true"'));
+
+  // 0/6: below first rung -> "Not at the 2 band yet", next step given, no rung newly highlighted
+  const v06 = MV.bandVerdict(q6, mk(0, 6, aoRows(0, 0, 0)));
+  assert.equal(v06.reachedIndex, -1);
+  assert.ok(v06.line.startsWith('Not at the 2 band yet'));
+  assert.ok(v06.line.includes('For the 2 band'));
+  assert.ok(!MV.bandLadderHtml(q6, mk(0, 6, aoRows(0, 0, 0))).includes('data-reached="true"'));
+});

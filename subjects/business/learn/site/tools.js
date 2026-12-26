@@ -104,6 +104,8 @@
   /* one submission record in the shape the old progress dashboard reads (ecbiz_submissions) */
   function saveSubmission(rec) { const subs = S.arr('submissions'); subs.unshift(rec); S.set('submissions', subs.slice(0, 100)); }
   function gradeFor(p) { return p >= 80 ? { grade: 'A*', label: 'Outstanding (A*)' } : p >= 70 ? { grade: 'A', label: 'Excellent (A)' } : p >= 60 ? { grade: 'B', label: 'Good (B)' } : p >= 50 ? { grade: 'C', label: 'Competent (C)' } : p >= 40 ? { grade: 'D', label: 'Developing (D)' } : { grade: 'U', label: 'Ungraded (U)' }; }
+  /* Mock grades come only from loaded official grade boundaries (site/grade-boundaries.js), never guessed bands. */
+  const mockEst = (mark, totalMarks, paper) => (window.BizMockGrade && typeof window.BizMockGrade.estimate === 'function' ? window.BizMockGrade.estimate(mark, totalMarks, paper) : null);
   function csvCell(v) { let t = String(v == null ? '' : v); if (/^[\s\u0000-\u001f]*[=+@-]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; }
   function download(name, text, type) { const blob = new Blob([text], { type: type || 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   /* a little confetti, made of spans; nothing when the reader prefers less motion */
@@ -173,8 +175,17 @@
     document.title = `${t[1]} · EcBiz Business`;
     host.innerHTML = shell(name, t);
     const root = host.querySelector('.bt-page'), body = root.querySelector('.bt-body'), cleans = [];
-    /* Scroll the active tool chip into view on the horizontal nav row (phone). */
-    try { const on = root.querySelector('.bt-jump .chip.is-on'); if (on) on.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (e) { }
+    /* Bring the active tool chip into the opaque part of the horizontal nav row
+       by moving ONLY the row's own scrollLeft (never scroll the page sideways). */
+    try {
+      const nav = root.querySelector('.bt-jump'), on = nav && nav.querySelector('.chip.is-on');
+      if (nav && on) {
+        const nr = nav.getBoundingClientRect(), cr = on.getBoundingClientRect(), padL = 20, padR = 28;
+        if (cr.left < nr.left + padL) nav.scrollLeft += (cr.left - nr.left) - padL;
+        else if (cr.right > nr.right - padR) nav.scrollLeft += (cr.right - nr.right) + padR;
+        if (nav.scrollLeft < 0) nav.scrollLeft = 0;
+      }
+    } catch (e) { }
     root.addEventListener('click', e => { const u = e.target.closest('[data-bt-unit]'); if (u) practiceUnit(u.dataset.btUnit); });
     const ctx = { root, body, arg: arg == null ? '' : String(arg), cleanup: f => cleans.push(f), alive: () => root.isConnected };
     try { const r = PAGES[name](ctx); if (typeof r === 'function') cleans.push(r); else if (r && typeof r.then === 'function') r.catch(err => fail(body, err)); }
@@ -1033,8 +1044,11 @@
       if (pct >= 50) earn(10, 'Mock exam completed', 'mock:' + exam.id + ':' + todayUTC());
     }
     function drawFinished() {
-      const tot = total(), pct = exam.totalMarks ? Math.round(tot / exam.totalMarks * 100) : 0, g = gradeFor(pct);
-      body.innerHTML = `<section class="bt-res-top panel"><div><p class="kicker">Exam review · ${esc(exam.title)}</p><h2>${out ? 'Time’s up!' : 'Exam submitted'}</h2><p>${out ? 'The clock reached zero and your paper was submitted automatically. ' : ''}Each answer below has been marked with the Cambridge 0264 rules, next to the mark scheme and a model answer.</p></div><div class="bt-res-score"><div class="ring" style="--p:${pct}"><b>${tot}</b><span>/ ${exam.totalMarks}</span></div><div><span class="kicker">Indicative grade</span><b class="bt-grade-big">${g.grade}</b><small>${esc(g.label)} · ${pct}%</small></div></div></section>
+      const tot = total(), pct = exam.totalMarks ? Math.round(tot / exam.totalMarks * 100) : 0, eg = mockEst(tot, exam.totalMarks, exam.paper);
+      const estHtml = eg
+        ? `<div><span class="kicker">Grade estimate</span><b class="bt-grade-big" data-mock-grade="${esc(eg.grade)}">${esc(eg.grade)}</b><small>Official boundaries${eg.session ? ' · ' + esc(eg.session) : ''}</small></div>`
+        : `<div><span class="kicker">Grade estimate</span><p class="hm-note" data-mock-no-boundaries style="margin:4px 0 0;max-width:30ch">${esc(window.BizMockGrade ? window.BizMockGrade.NO_BOUNDARIES_TEXT : 'Grade boundaries are not loaded yet — showing your mark only.')}</p></div>`;
+      body.innerHTML = `<section class="bt-res-top panel"><div><p class="kicker">Exam review · ${esc(exam.title)}</p><h2>${out ? 'Time’s up!' : 'Exam submitted'}</h2><p>${out ? 'The clock reached zero and your paper was submitted automatically. ' : ''}Each answer below has been marked with the Cambridge 0264 rules, next to the mark scheme and a model answer.</p></div><div class="bt-res-score"><div class="ring" style="--p:${pct}"><b>${tot}</b><span>/ ${exam.totalMarks}</span></div>${estHtml}</div></section>
         <div class="bt-stats bt-gap">${[['Time used', clock(exam.durationSeconds - left)], ['Questions answered', exam.questions.filter(answered).length + ' / ' + exam.questions.length], ['Marks available', exam.totalMarks], ['Words written', totalWords()]].map(s => `<div class="bt-stat panel"><span class="kicker">${s[0]}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
         ${exam.sc ? caseHtml(null).replace(' open>', '>') : ''}
         <div class="bt-review">${exam.questions.map(q => `<article class="panel bt-pad bt-rq" style="${secHue(secOfId(q.sc.scenario_id) || 1)}"><div class="bt-row-between"><h3>${esc(q.number)}</h3><span class="tag">${qScore(q)} / ${q.marks} marks</span></div>${q.caseStem ? `<details class="bt-rec"><summary><b>${esc(q.caseLabel)}</b></summary><div class="wq-case">${para(q.caseStem)}</div></details>` : ''}
@@ -1102,7 +1116,7 @@
         ${d ? `<div class="bt-draft panel"><div><span class="kicker">Paper in progress</span><b>${esc(cfg(d.examId).title)}</b><small>${clock(num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft))} left · saved ${esc(dateLabel(d.savedAt))}</small></div><div class="hm-row"><button type="button" class="btn small" data-bt="resume">Resume the paper ${ARROW}</button><button type="button" class="chip bt-danger" data-bt="discard">Discard</button></div></div>` : ''}
         <div class="bt-row-between bt-gap"><h2 class="bt-h3">Choose a paper</h2><label class="bt-inline">Paper 1 topics <select class="bt-input" data-bt-unit-sel><option value="mixed">Mixed sections</option>${SECS.map(n => `<option value="${n}"${p1Unit === n ? ' selected' : ''}>Section ${n} · ${SHORT[n]}</option>`).join('')}</select></label></div>
         <div class="bt-exams">${EXAMS.map(c => `<button type="button" class="bt-exam-card panel" data-bt="start" data-id="${c.id}" data-p="${c.paper}"><span class="tag">${esc(c.label)}</span><b>${esc(c.title)}</b><span>${esc(c.desc)}</span><small>${esc(c.mix)}</small><span class="bt-exam-foot"><i>⏱ ${esc(c.dur)}</i><i>${c.total} marks</i><em>Start ${ARROW}</em></span></button>`).join('')}</div>
-        <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const p = num(r.percentage), g = gradeFor(p); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span><i class="bt-grade" data-g="${g.grade}">${g.grade}</i></div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
+        <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const eg = mockEst(num(r.selfScore), num(r.totalMarks), r.paper); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span>${eg ? `<i class="bt-grade" data-g="${esc(eg.grade)}">${esc(eg.grade)}</i>` : ''}</div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
         <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p></div>
         <div id="mf-panel-formulas" role="tabpanel" aria-labelledby="mf-tab-formulas" data-mf-panel="formulas" hidden></div>`;
       applyTab(mockTab, false);
