@@ -88,6 +88,7 @@ code { padding: .08em .35em; border-radius: .35rem; background: #eef0e6; font-si
 .topbar { display: flex; align-items: center; gap: .25rem; min-height: var(--header-h); }
 .brand {
   display: inline-flex;
+  flex: none;   /* on phones the links scroll; the name never shrinks under them */
   align-items: center;
   gap: .6rem;
   min-height: 44px;

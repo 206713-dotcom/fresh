@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { read } from '../figs/build.mjs';
 
-const root = new URL('../', import.meta.url), text = f => readFileSync(new URL(f, root), 'utf8');
+const root = new URL('../', import.meta.url), text = f => readFileSync(new URL(f, root), 'utf8').replace(/\r\n/g, '\n');   // Windows checkouts use CRLF
 const PAGES = {
   history: 'subjects/history.html', sociology: 'subjects/sociology/index.html', english: 'subjects/english/technique.html',
   mandarin: 'subjects/mandarin/index.html', ielts: 'subjects/ielts/index.html', cs: 'subjects/igcse-cs/index.html',

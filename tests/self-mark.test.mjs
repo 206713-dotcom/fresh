@@ -73,6 +73,12 @@ test('a subject with its own AI: its files are pinned to one version and the pag
   }
 });
 
+test('the files the AI markers run on are in the repo', () => {
+  const src = read('own-ai/worker.mjs'), base = src.match(/const VENDOR = new URL\('([^']+)'/)[1], used = [...src.matchAll(/VENDOR \+ '([^']+)'/g)].map(m => m[1]);
+  assert.equal(used.length, 4);
+  for (const f of used) assert.ok(fs.existsSync(new URL('../subjects/own-ai/' + base + f, import.meta.url)), `own-ai/${base}${f} is missing: Mark with AI would fail`);
+});
+
 test('a subject’s own AI is given the whole mark scheme, and reads answers the old rules turned away', async () => {
   const load = p => { const module = { exports: {} }; new Function('module', 'window', read(p))(module, undefined); return module.exports; };
   const asked = [], reader = { whole: true, yesAt: .5, promptFor: (stem, answer, point, all, i) => ({ stem, answer, rubric: all, i }), pYes: () => null, readVerdict: t => t === 'yes' };
