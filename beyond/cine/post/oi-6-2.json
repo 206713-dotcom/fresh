@@ -1,0 +1,38 @@
+{
+  "title": "Five lions put on the wrong manes. How likely is that?",
+  "desc": "Five lions grab a mane in the dark. How often does nobody get his own? Count all 120 ways, take away too many, put some back, and the answer falls out: 44. And here's the odd part: with a million lions, the odds hardly change. It's called inclusion and exclusion. More lessons, free: gisfresh.me",
+  "tags": [
+    "derangements",
+    "inclusion exclusion",
+    "combinatorics",
+    "probability",
+    "counting",
+    "maths olympiad",
+    "competitive programming"
+  ],
+  "short": {
+    "title": "These lions got dressed in the dark",
+    "cut": [
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        3
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        3
+      ]
+    ]
+  }
+}

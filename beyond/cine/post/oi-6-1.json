@@ -1,0 +1,39 @@
+{
+  "title": "Eight frogs find every prime number, and never do a sum",
+  "desc": "Put a number on every lily pad and let a frog jump two at a time. Then one that jumps three at a time. Each leaves a flower where nobody has been before, and the pads left empty are the primes. It's the sieve of Eratosthenes, with one small change that lets a computer factorise 200,000 numbers in a second. More lessons, free: gisfresh.me",
+  "tags": [
+    "prime numbers",
+    "sieve of Eratosthenes",
+    "smallest prime factor",
+    "factorisation",
+    "number theory",
+    "competitive programming",
+    "informatics olympiad",
+    "maths"
+  ],
+  "short": {
+    "title": "Frogs that find prime numbers",
+    "cut": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        5
+      ],
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        7,
+        0,
+        3
+      ]
+    ]
+  }
+}
