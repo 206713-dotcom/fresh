@@ -175,8 +175,17 @@
     document.title = `${t[1]} · EcBiz Business`;
     host.innerHTML = shell(name, t);
     const root = host.querySelector('.bt-page'), body = root.querySelector('.bt-body'), cleans = [];
-    /* Scroll the active tool chip into view on the horizontal nav row (phone). */
-    try { const on = root.querySelector('.bt-jump .chip.is-on'); if (on) on.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' }); } catch (e) { }
+    /* Bring the active tool chip into the opaque part of the horizontal nav row
+       by moving ONLY the row's own scrollLeft (never scroll the page sideways). */
+    try {
+      const nav = root.querySelector('.bt-jump'), on = nav && nav.querySelector('.chip.is-on');
+      if (nav && on) {
+        const nr = nav.getBoundingClientRect(), cr = on.getBoundingClientRect(), padL = 20, padR = 28;
+        if (cr.left < nr.left + padL) nav.scrollLeft += (cr.left - nr.left) - padL;
+        else if (cr.right > nr.right - padR) nav.scrollLeft += (cr.right - nr.right) + padR;
+        if (nav.scrollLeft < 0) nav.scrollLeft = 0;
+      }
+    } catch (e) { }
     root.addEventListener('click', e => { const u = e.target.closest('[data-bt-unit]'); if (u) practiceUnit(u.dataset.btUnit); });
     const ctx = { root, body, arg: arg == null ? '' : String(arg), cleanup: f => cleans.push(f), alive: () => root.isConnected };
     try { const r = PAGES[name](ctx); if (typeof r === 'function') cleans.push(r); else if (r && typeof r.then === 'function') r.catch(err => fail(body, err)); }

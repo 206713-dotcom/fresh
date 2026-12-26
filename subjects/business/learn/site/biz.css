@@ -428,6 +428,22 @@ html[data-theme="midnight"] .pr-select option { background: var(--card); color: 
   html.fresh-tuck #freshly-root { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 }
 
+/* Phones: calm.css loads after this sheet and resets `#view` bottom padding to
+   24px, so #view lost its share of --float-clearance. Restore the full phone
+   clearance on the scroll content itself (scoped to phones; desktop keeps its
+   existing spacing) so the last page copy and buttons can scroll clear above
+   the Game pill (top ~690px at 390x844), and give the four reported blocks and
+   buttons enough scroll-margin that scrollIntoView() stops above both floats
+   and below the ~120px sticky top bars. Floats themselves are never hidden or
+   moved. */
+@media (max-width: 600px) {
+  body main#view { padding-bottom: var(--float-clearance) !important; }
+  main#view :is(.bt-lede, .ai-card, .ai-card h3, .plan-cta, .plan-cta-info, .plan-cta b, .plan-card, .plan-card h2, .fcx-progress, .fcx-note, .btn, button) {
+    scroll-margin-top: calc(132px + env(safe-area-inset-top, 0px));
+    scroll-margin-bottom: calc(180px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Practice: "Case N" jump box in the case toolbar. */
 .pr-jump { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--display); color: var(--ink-2); }
 .pr-jump input { width: 4.2em; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--glass); color: var(--ink); font: inherit; }

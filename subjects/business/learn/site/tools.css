@@ -430,6 +430,21 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
   .bt-ach-n { gap: 14px; }
 }
 
+/* Phone tool sub-nav: keep chips whole at both scroll ends (padding inside the
+   scroll area >= solid part of the fade) and show a clear edge fade so the row
+   reads as horizontally scrollable. Leftmost chip is 100% opaque at scrollLeft=0
+   and rightmost chip is 100% opaque at max scrollLeft. */
+@media (max-width: 720px) {
+  .bt-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 24px 8px 16px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 24px), transparent 100%);
+  }
+  .bt-jump .chip { flex: 0 0 auto; white-space: nowrap; }
+}
+
 /* ---------- shared tools nav for themes, avatar, boss ---------- */
 /* Match .page / .bt-page horizontal alignment so the shared nav lines up with
    Chapter sheets and the other tool pages at every viewport width. */
