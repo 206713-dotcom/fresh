@@ -1,0 +1,77 @@
+/* Diagram labelling practice (#diagrams). Only styles its own .dl-* blocks and the practice overlay state. */
+.dl-head { margin-bottom: 14px; }
+.dl-overview { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 18px; margin-bottom: 14px; }
+.dl-overview b { font-size: 1.1rem; }
+.dl-overview .meter { flex: 1 1 160px; max-width: 320px; }
+.dl-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.dl-picker .chip { min-height: 42px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; font-size: 13.5px; }
+.dl-picker .chip.is-on { background: var(--fresh, #203e32); border-color: var(--fresh, #203e32); color: var(--tint, #f3f6e9); }
+.dl-pick-tick { font-weight: 800; color: #2f7a55; }
+.dl-picker .chip.is-on .dl-pick-tick { color: inherit; }
+
+.dl-card { padding: 18px; }
+.dl-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.dl-card-head h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.dl-badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--fresh, #2f7a55); border: 1px solid currentColor; border-radius: 999px; padding: 2px 9px; }
+.dl-hint { margin: 8px 0 12px; color: var(--ink-2, #3f5a50); font-size: 14px; line-height: 1.45; }
+
+.dl-stage { position: relative; min-width: 0; }
+.dl-model-host { min-width: 0; }
+.dl-model-host .fig { margin-top: 0; }
+.dl-stage.is-labelling .fig .ctl,
+.dl-stage.is-labelling .fig .mc-bar,
+.dl-stage.is-labelling .fig [data-mc-answer],
+.dl-stage.is-labelling .fig .fig-note { display: none !important; }
+.dl-stage.is-labelling .fig .fig-split { grid-template-columns: minmax(0, 1fr) !important; }
+.dl-stage--cash.is-labelling .cf-table tbody th[scope="row"] { color: transparent !important; }
+
+.dl-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+.dl-overlay[hidden] { display: none; }
+.dl-slot {
+  position: absolute; pointer-events: auto; margin: 0; box-sizing: border-box;
+  min-height: 23px; min-width: 28px; max-width: 46%; padding: 1px 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.8px dashed var(--ink-3, #4f6759); border-radius: 7px;
+  background: var(--card, #fffefa); color: var(--ink-3, #4f6759);
+  font: 600 11.5px/1.2 var(--display, Jost, system-ui, sans-serif);
+  text-align: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+}
+.dl-slot:hover { border-style: solid; }
+.dl-slot:focus-visible { outline: 2px solid var(--fresh, #2f7a55); outline-offset: 2px; }
+.dl-slot.has-label { border-style: solid; border-color: var(--ink, #142a23); color: var(--ink, #142a23); font-weight: 700; box-shadow: 0 2px 5px rgba(0, 0, 0, .14); }
+.dl-slot-text { overflow-wrap: anywhere; }
+.dl-stage--cash .dl-slot { max-width: none; min-height: 26px; font-size: 11.5px; padding: 2px 6px; }
+.dl-slot.is-right { border: 2px solid #2f7a55; background: var(--card, #fffefa); color: var(--ink, #142a23); }
+.dl-slot.is-right::after { content: "✓"; margin-left: 4px; font-weight: 800; color: #2f7a55; flex: none; }
+.dl-slot.is-wrong { border: 2px solid #c2483c; background: var(--card, #fffefa); color: var(--ink, #142a23); }
+.dl-slot.is-wrong::after { content: "✗"; margin-left: 4px; font-weight: 800; color: #c2483c; flex: none; }
+
+html.dark .dl-slot { background: var(--card, #16211c); color: var(--ink-2, #b8c9c0); }
+html.dark .dl-slot.has-label, html.dark .dl-slot.is-right, html.dark .dl-slot.is-wrong { color: var(--ink, #e8f0eb); }
+html.dark .dl-slot.is-right { border-color: #6fc394; } html.dark .dl-slot.is-right::after { color: #6fc394; }
+html.dark .dl-slot.is-wrong { border-color: #ef8f84; } html.dark .dl-slot.is-wrong::after { color: #ef8f84; }
+
+.dl-tray-box { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line-2, rgba(20, 42, 35, .14)); border-radius: 12px; background: var(--card, #fff); }
+.dl-tray-box[hidden] { display: none; }
+.dl-tray-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; font-size: 13.5px; }
+.dl-muted { color: var(--ink-3, #4f6759); font-size: 12.5px; }
+.dl-tray { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; }
+.dl-label-chip { min-height: 40px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.dl-label-chip[hidden] { display: none; }
+.dl-label-chip.is-selected { background: var(--fresh, #203e32); border-color: var(--fresh, #203e32); color: var(--tint, #f3f6e9); box-shadow: 0 0 0 3px rgba(47, 122, 85, .22); }
+
+.dl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.dl-actions .btn { min-height: 44px; }
+.dl-actions .btn:disabled { opacity: .45; cursor: not-allowed; }
+.dl-reset { min-height: 40px; cursor: pointer; }
+.dl-status { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.45; min-height: 1.4em; }
+.dl-feedback { margin: 10px 0 0; padding: 11px 14px; border-left: 3px solid var(--fresh, #2f7a55); border-radius: 8px; background: rgba(47, 122, 85, .08); font-size: 14px; line-height: 1.45; }
+.dl-feedback[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .dl-card { padding: 14px 12px; }
+  .dl-hint { font-size: 13px; }
+  .dl-label-chip { min-height: 42px; font-size: 13px; padding: 8px 12px; }
+  .dl-slot { font-size: 11px; padding: 1px 5px; }
+  .dl-stage--cash .dl-slot { font-size: 11px; }
+}
