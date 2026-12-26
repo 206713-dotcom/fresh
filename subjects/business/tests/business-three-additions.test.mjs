@@ -171,13 +171,23 @@ test('shipped config loads only the official 0450 June 2026 proxy numbers and la
       if (i < order.length - 1) assert.equal(est(grades[g] - 1, 80, paper).grade, order[i + 1], `paper ${paper} just below ${g}`);
     });
     assert.equal(est(80, 80, paper).grade, 'A', 'top mark on one paper is A, never A*');
-    assert.equal(est(grades.G - 1, 80, paper), null, 'below G has no supplied letter threshold');
+    const belowG = est(grades.G - 1, 80, paper);
+    assert.equal(belowG.grade, 'U', `paper ${paper} just below G is U`);
+    assert.equal(belowG.minMark, null, 'U has no invented threshold number');
+    assert.equal(belowG.proxy, true, 'U keeps the proxy label');
+    assert.equal(belowG.session, 'June 2026');
+    assert.equal(belowG.source, cfg.source);
+    assert.equal(est(0, 80, paper).grade, 'U', `paper ${paper} at zero marks is U`);
     assert.equal(est(grades.A, 40, paper), null, 'half-length mock is never pro-rated');
     assert.equal(est(20, 20, paper), null, '20-mark mock never gets a grade');
     assert.equal(est(grades.A, 80, paper).proxy, true);
   }
+  assert.equal(est(7, 80, 1).grade, 'U', 'Paper 1 at 7/80 is U');
+  assert.equal(est(10, 80, 2).grade, 'U', 'Paper 2 at 10/80 is U');
+  assert.equal(est(7, 20, 1), null, 'a short 20-mark mock still shows no grade');
   assert.equal(w.BizMockGrade.estimateSyllabus(105).grade, 'A*', 'A* only for a two-paper total out of 160');
   assert.equal(w.BizMockGrade.estimateSyllabus(104).grade, 'A');
+  assert.equal(w.BizMockGrade.estimateSyllabus(18).grade, 'U', 'two-paper total below G is U');
   assert.equal(est(105, 160, 'syllabus').grade, 'A*');
   assert.equal(est(105, 160, 1), null, 'a 160-mark total is not graded from a single-paper table');
   assert.match(w.BizMockGrade.PROXY_TEXT, /0450 June 2026 proxy\. 0264 grade thresholds do not exist yet, the first 0264 exams are in 2027\./);
@@ -205,6 +215,14 @@ test('custom boundary configs still map only matching marks and never award sing
   // malformed or partial threshold tables are rejected, never half-used
   assert.equal(w.BizMockGrade.estimate(70, 80, 1, { loaded: true, tables: { paper1: { maxMark: 80, grades: {} } } }), null);
   assert.equal(w.BizMockGrade.estimate(70, 80, 1, { loaded: true, tables: { paper1: { maxMark: 80, grades: { A: 'abc' } } } }), null);
+
+  const noZeroRow = { loaded: true, session: 'Test', source: 'Table', tables: { paper1: { maxMark: 80, grades: { A: 50, G: 10 } } } };
+  const u = w.BizMockGrade.estimate(7, 80, 1, noZeroRow);
+  assert.equal(u.grade, 'U', 'below the lowest threshold of any loaded table is U');
+  assert.equal(u.minMark, null, 'U does not invent a threshold number');
+  assert.equal(u.session, 'Test');
+  assert.equal(u.source, 'Table');
+  assert.equal(w.BizMockGrade.estimate(7, 20, 1, noZeroRow), null, 'short mocks still have no grade');
 });
 
 test('mock result markup renders boundary grade or the no-grade notice with proxy label and source link, never gradeFor', () => {
@@ -216,6 +234,8 @@ test('mock result markup renders boundary grade or the no-grade notice with prox
   assert.match(slice, /mockEst\(tot, exam\.totalMarks, exam\.paper\)/);
   assert.match(slice, /data-mock-no-boundaries/);
   assert.match(slice, /mockProxyNoteHtml\(eg\)/, 'a proxy grade renders the proxy note and source link');
+  assert.match(slice, /data-mock-grade="\$\{esc\(eg\.grade\)\}"[^>]*>\$\{esc\(eg\.grade\)\}/, 'U is shown in place of the letters');
+  assert.doesNotMatch(slice, /BELOW_G_TEXT|Below grade G/, 'the old below-G note is gone');
   assert.doesNotMatch(slice, />Official boundaries</, 'proxy is never labelled Official boundaries');
   assert.match(src, /href="\$\{esc\(eg\.source\)\}" target="_blank" rel="noopener noreferrer"/, 'source link points at the table URL');
   assert.doesNotMatch(slice, /gradeFor\(/, 'invented percentage bands are gone from mock result');
