@@ -214,8 +214,8 @@
     .catch(e => { modelsJs = null; throw e; }));
   let vplayerJs = null;
   const loadVPlayer = () => vplayerJs || (vplayerJs = Promise.all([
-    loadStyle('site/vplayer.css?v=2'),
-    window.BizVideo ? Promise.resolve() : loadScript('site/vplayer.js?v=biz-40')
+    loadStyle('site/vplayer.css?v=3'),
+    window.BizVideo ? Promise.resolve() : loadScript('site/vplayer.js?v=biz-41')
   ]).catch(e => { vplayerJs = null; throw e; }));
   let bossJs = null;
   const loadBoss = () => bossJs || (bossJs = window.BizBossCanvas ? Promise.resolve() : loadScript('site/boss-canvas.js?v=biz-13').catch(e => { bossJs = null; throw e; }));
@@ -259,9 +259,12 @@
     view.innerHTML = `<section class="wow is-light" aria-label="Business"><div class="wow-scene" id="hq" aria-hidden="true"></div><div class="wow-copy"><p class="wow-label">Cambridge IGCSE Business</p><h1>Learn how businesses work.</h1><p class="wow-line">Read a lesson, then answer exam-style questions, marked right here.</p><a class="wow-go" href="#${go.id}"><span>${last ? `<b>Carry on</b> <i>${last.num} ${esc(last.title)}</i>` : 'Start learning'}</span>${ARROW}</a><nav class="wow-pick" aria-label="Exam practice and A Level"><a href="#practice">Paper 1</a><a href="#practice/p2">Paper 2</a><a href="#a-level">A Level</a></nav></div></section>
       <div class="page"><div class="hg"><div class="hg-top hq-under"><div class="stage-meta"><span>${n} of ${LESSONS.length} lessons done</span><div class="meter"><i style="--v:${Math.round(n / LESSONS.length * 100)}%"></i></div></div><div class="hm-row"><a class="chip" href="../../key-notes/#business-studies">Key notes ${ARROW}</a><a class="chip" href="#diagnostic">Find my weak sections ${ARROW}</a></div></div>
        <div style="margin:14px 0 18px"><a class="rec-card panel" href="#plan" data-plan-card="start" style="--hue:var(--ch0);max-width:560px"><span class="kicker">Revision plan</span><b style="font-size:26px">Your next 20 minutes</b><span>Three ordered things to do next, built from what is saved on this device</span></a></div>
+       <section class="cod-card panel" id="caseOfDay" data-case-of-day aria-labelledby="codTitle"><div class="cod-head"><div><p class="kicker">Case of the day</p><h2 id="codTitle">One case, one question</h2></div><span class="cod-time" data-cod-meta>Paper 1 · about 3 minutes</span></div><p class="cod-sub">Picked by today’s date from the hand-picked Paper 1 cases. Write your answer, then mark it here or reveal the mark scheme.</p><div data-cod-body><p class="def-wait">Loading today’s case…</p></div></section>
        <div class="hg-floors">${SECS.map(T => `<section class="hg-floor topic panel" style="${hue(T)}"><a class="hg-room" href="#${T.hash}" tabindex="-1" aria-hidden="true">${Rooms.room(Rooms.SEC[T.i])}<b class="plaque">${T.n}</b></a><div class="topic-main"><h2><a href="#${T.hash}">${esc(T.title)}</a><small>${nDone(T) ? nDone(T) + ' of ' + T.lessons.length + ' done' : plural(T.lessons.length, 'lesson')}</small></h2><ul class="lect-list">${T.lessons.map(L => `<li><a href="#${L.id}">${tickOf(L)}<b>${L.num}</b><span>${esc(L.title)}</span></a></li>`).join('')}</ul></div></section>`).join('')}</div></div>
       <div class="ps-cta">${cta('#practice', 'Exam practice', 'Paper 1 and Paper 2 questions, marked here')}${cta('#tool/mocks', 'Mock exams', 'Full papers against the clock')}${cta('#films', 'Videos', 'Every topic in a few minutes')}${cta('#models', 'Live models', 'Change a number, see what happens')}</div></div>`;
     if (window.BizHQ) BizHQ.mount(document.getElementById('hq'));
+    const codHost = $('#caseOfDay', view);
+    if (codHost && window.BizCaseOfDay) cleanups.push(window.BizCaseOfDay.mount(codHost, { loadCases: () => loadFeatured(1), onMarked: writtenDone }));
   }
   function vSection(T) {
     document.title = `${T.title} · EcBiz Business`; const i = SECS.indexOf(T), prev = SECS[i - 1], next = SECS[i + 1], doc = NOTES_DOC[T.n];
