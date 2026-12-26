@@ -1,0 +1,6 @@
+{
+  "title": "How to stop a party with five bites: max flow, min cut",
+  "desc": "A mole-rat wants to sleep, and the guests keep coming over five rope bridges. The most that can get across turns out to equal the least she has to bite through, and that works for any network. It's max flow and min cut, one of the most useful ideas in programming contests. More lessons, free: gisfresh.me",
+  "tags": ["max flow", "min cut", "algorithms", "graph theory", "competitive programming", "informatics olympiad", "computer science"],
+  "short": { "title": "She has to stop this party with her teeth", "cut": [[0, 0, 4], [2, 4, 8], [5, 0, 4], [11, 0, 1]] }
+}
