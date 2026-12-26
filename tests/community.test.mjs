@@ -55,3 +55,20 @@ test('the Showcase goes step by step: a few answers on each screen, and every bu
   assert.ok(sky.includes('scenes/blocks.js?v=') && existsSync(at('showcase/scenes/blocks.js')), 'scenes/blocks.js'); assert.ok(film.includes('scenes/${s.id}.js?v=')); for (const f of ['astronaut', 'column', 'hand']) assert.ok(cast.includes(f), `cast.js has no ${f}`);
   assert.match(js, /classList\.remove\('sc-film'\)/, 'if a picture breaks, the page must go on with the still ones'); assert.match(css, /\.sc-top :is\(\.gisp-floating/, 'nothing floats over the first screen of a step');
 });
+test('a quick tap or Back in the middle of a change never leaves the Showcase on an empty screen', async () => {
+  const names = new Set(), classes = { add: (c) => names.add(c), remove: (c) => names.delete(c), contains: (c) => names.has(c) }, box = { left: 0, top: 0, right: 800, bottom: 600, width: 800, height: 600 };
+  const el = () => ({ classList: classes, style: {}, hidden: false, offsetHeight: 600, addEventListener() {}, getBoundingClientRect: () => box }), els = {};
+  const w = { console, performance, setTimeout, scrollY: 0, innerWidth: 800, innerHeight: 600, document: { getElementById: (id) => (els[id] ||= el()), fonts: { load: async () => {} } } }; w.window = w.self = w;
+  vm.createContext(w); vm.runInContext(read('practical/vendor/three.min.js'), w);
+  const st = { R: { capabilities: { isWebGL2: true } }, w: 800, h: 600, time: 0, fit() {}, pause() {}, draw() {} }; w.FreshIsle = { stage: () => st };
+  const scene = () => async () => ({ scene: {}, camera: {}, frame() {}, step() {} }); w.FreshScenes = { front: scene(), list: scene() };
+  vm.runInContext(read('showcase/film.js'), w);
+  let next = 0, shown = 0; const SCENE = [0, 1, 1];          // the front, and two steps that share a picture
+  const film = await w.FreshFilm({ scenes: [{ id: 'front' }, { id: 'list' }], list: [{ sky: [] }], v: 1, view: () => { shown = next; }, at: () => SCENE[next], ground: () => ['#000000', '#ffffff'], door: () => null, lost: () => assert.fail('the picture was given up') });
+  const go = (step, back) => { next = step; film.open(SCENE[step], { back }); }, run = async (n) => { for (let i = 0; i < n; i++) { st.frame(st.time += .016, .016); await new Promise((r) => setImmediate(r)); } };
+  const open = (l) => { assert.ok(!film.busy() && !names.has('is-cut'), `${l}: the screen stays empty`); assert.equal(shown, next, `${l}: the wrong step`); assert.equal(film.on(), SCENE[next], `${l}: the wrong picture`); };
+  // a change takes about 60 frames: the second tap comes after every number of them, forwards and back
+  for (let n = 0; n < 70; n += 2) for (const [first, then, back] of [[1, 2, false], [1, 0, true], [2, 1, true]]) {
+    go(0, true); await run(90); open('at the start'); go(first); await run(n); go(then, back); await run(90); open(`step ${first}, then ${then} after ${n} frames`);
+  }
+});
