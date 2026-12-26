@@ -4,64 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Showcase | Fresh</title>
-<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Pick one and its island opens, see how it was made, and send in your own.">
+<meta name="description" content="Games, space worlds, 3D labs and study sites, all built with AI by students at GIS. Choose play, study or make, pick one, and open it. Or send in your own.">
 <meta name="theme-color" content="#070a1c">
 <link rel="canonical" href="https://gisfresh.me/showcase/">
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gis-points.css?v=9">
 <link rel="stylesheet" href="../community/look.css?v=4">
-<link rel="stylesheet" href="showcase.css?v=3">
+<link rel="stylesheet" href="showcase.css?v=7">
 <script src="../gis-points.js?v=25"></script>
 <script src="../fresh-lite.js?v=1"></script>
 <script>if (window.WebGL2RenderingContext && CSS.supports('height', '100svh') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('sc-film')</script>
 </head>
 <body class="fc">
 <main id="main">
-<div class="sc-track">
 <section class="fc-hero sc-hero" id="sky" aria-label="The Fresh Showcase">
   <div class="sc-still" id="still" aria-hidden="true"></div>
   <canvas id="isles" aria-hidden="true"></canvas>
-  <div class="fc-wrap">
+  <div class="fc-wrap sc-in">
     <div class="sc-say" id="say">
-      <div id="hello">
-        <h1>Look what <em>we made.</em></h1>
-        <p class="fc-lede"><span id="count">Games</span> worlds, games and study sites, all built with AI by students at GIS. Every one has its own island.</p>
-        <div class="fc-row"><button type="button" class="fc-btn" id="start">Start exploring</button><a class="fc-btn is-quiet" href="#all">See them all</a></div>
-        <p class="sc-hint" aria-hidden="true">or just scroll</p>
-      </div>
-      <div id="pick" aria-live="polite" hidden>
-        <p class="sc-win" id="p-win" hidden></p>
-        <h2 id="p-name"></h2>
-        <p class="fc-lede" id="p-line"></p>
-        <div class="fc-row"><a class="fc-btn" id="p-open" href="#all">Open it</a><a class="fc-btn is-quiet" id="p-how" href="#all">How we made it</a></div>
-      </div>
-      <div id="whole" hidden>
-        <h2>Pick <em>any one.</em></h2>
-        <p class="fc-lede">That’s everything we’ve made so far. Spin it round, then tap a poster to open it.</p>
-        <div class="fc-row"><a class="fc-btn" href="#all">See them all</a></div>
-      </div>
+      <p class="sc-win" id="win" hidden></p>
+      <h1 id="title">Look what <em>we made.</em></h1>
+      <h2 id="ask" tabindex="-1" hidden></h2>
+      <p class="sc-q" id="question">What do you want to do?</p>
+      <p class="fc-lede" id="line" hidden></p>
+      <div class="sc-do"><a class="fc-btn" id="open" href="#" hidden>Open it</a><button type="button" id="more" hidden>How we made it</button></div>
     </div>
-  </div>
-  <div class="sc-dock" role="group" aria-label="Pick an island">
-    <button type="button" class="sc-arrow" id="prev" aria-label="Island before">‹</button>
-    <ul id="dock"></ul>
-    <button type="button" class="sc-arrow" id="next" aria-label="Next island">›</button>
+    <nav class="sc-choose" id="choose" aria-labelledby="question"><ul id="picks"></ul></nav>
   </div>
   <span class="sc-tag" id="tag" aria-hidden="true" hidden></span>
 </section>
-</div>
-<section class="fc-sec sc-all" id="all" aria-labelledby="all-title">
+<section class="fc-sec sc-how" id="how" aria-labelledby="how-title" hidden>
   <div class="fc-wrap">
-    <h2 id="all-title">All of them</h2>
-    <div class="sc-find"><div class="sc-kinds" id="kinds" role="group" aria-label="Show"></div><input id="find" type="search" placeholder="Find one" aria-label="Find a build" autocomplete="off" enterkeyhint="search"></div>
-    <ul class="sc-wall" id="wall"></ul>
-    <p class="sc-none" id="none" role="status" hidden></p>
-    <noscript><p>The list needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></noscript>
+    <div><h2 id="how-title">How we made it</h2><p class="fc-p" id="made"></p><p class="sc-by" id="by"></p></div>
+    <a class="sc-shot" id="shot" tabindex="-1" aria-hidden="true"><img alt="" width="1200" height="750"></a>
   </div>
 </section>
+<section class="fc-sec sc-list" id="every" aria-label="Every build" hidden>
+  <div class="fc-wrap">
+    <input id="find" type="search" placeholder="Type a name or a subject" aria-label="Find a build" autocomplete="off" enterkeyhint="search">
+    <div id="list"></div>
+    <p class="sc-none" id="none" role="status" hidden></p>
+  </div>
+</section>
+<noscript><section class="fc-sec"><div class="fc-wrap"><p>This page needs JavaScript. Everything is also on the <a href="../">Fresh homepage</a>.</p></div></section></noscript>
 </main>
-<dialog id="about" aria-labelledby="a-name"></dialog>
 <dialog id="send-box" aria-labelledby="send-title">
   <button type="button" class="fc-x" data-close aria-label="Close">×</button>
   <h2 id="send-title">Send us your build</h2>
@@ -78,7 +65,7 @@
   <div id="send-done" hidden><p id="send-say" role="status"></p><textarea id="send-text" rows="8" readonly aria-label="Your message"></textarea><div class="fc-row"><a class="fc-btn" id="send-go" target="_blank" rel="noopener">Open the form</a><button type="button" class="fc-btn is-quiet" id="send-back">Change something</button></div></div>
 </dialog>
 <script src="../community/bar.js?v=3" data-page="showcase"></script>
-<script src="data.js?v=3"></script>
-<script src="showcase.js?v=3"></script>
+<script src="data.js?v=5"></script>
+<script src="showcase.js?v=7"></script>
 </body>
 </html>
