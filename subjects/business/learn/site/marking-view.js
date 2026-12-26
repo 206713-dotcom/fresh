@@ -605,15 +605,22 @@
       const row = aoRowOf(result, k); return BAND_AO_SHORT[k] + ' (' + row.score + '/' + row.max + ')';
     });
 
+    /* Wording only: never changes reachedIndex, nextRung or highlighting. */
     let prefix;
     if (reachedIndex < 0) {
-      prefix = 'No band reached yet (' + totalScore + '/' + maxMarks + ')';
+      const first = rungs[0];
+      prefix = 'Not at ' + (first.isLevel ? first.label : 'the ' + first.bandPhrase) + ' yet';
     } else {
-      prefix = 'You\'re in the ' + reachedPhrase + ': ';
+      const rung = rungs[reachedIndex];
       const parts = [];
       if (fullNames.length) parts.push(joinWords(fullNames) + (fullNames.length === 1 ? ' is' : ' are') + ' there');
       if (partialNames.length) parts.push('partial marks in ' + joinWords(partialNames));
-      prefix += parts.length ? parts.join('; ') : 'some credit earned';
+      const between = !rung.isLevel && nextRung && !nextRung.isLevel &&
+        totalScore > rung.cumMax && totalScore < nextRung.cumMax;
+      const lead = between
+        ? 'You\'re between the ' + rung.bandMark + ' and ' + nextRung.bandMark + ' bands'
+        : 'You\'re in the ' + reachedPhrase;
+      prefix = lead + ': ' + (parts.length ? parts.join('; ') : 'some credit earned');
     }
 
     if (!nextRung) {
