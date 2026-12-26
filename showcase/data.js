@@ -1,8 +1,9 @@
 // Fresh · everything on the Showcase. One entry per build; the page draws its cards from this list, in this order.
 //   id     its address on the page (#since-1958) and its pictures: img/<id>.webp, the build itself (1200 by 750), and two of its island,
-//          posters/<id>.webp and posters/s-<id>.webp, which  node showcase/posters.mjs <id>  draws
+//          posters/<id>.webp and the cut-out posters/c-<id>.webp, which  node showcase/posters.mjs <id>  draws
 //   kind   Games | Space | Labs and tools | Study sites
 //   group, teaches   for a study site: which of GROUPS (showcase.js) it stands in, and the subject it teaches as a student would say it
+//   is     for the others: what it is in a few words, under its name in the list
 //   isle   its island: one of `make` in community/isle.js or showcase/isles.js. Every build has one of its own.
 //   sky    the colours of its sky: horizon, middle, top, sun. Words stand on the middle and the top, so keep those two dark.
 //   by     how its makers are credited: a team or a nickname they chose, never a full name they have not agreed to
@@ -11,26 +12,26 @@
 //   pose   (if it matters) the moment of its movement the poster shows, in seconds
 // A new build: add its pictures and one entry here, then run  node --test tests/community.test.mjs
 window.FRESH_BUILDS = [
-  { id: 'since-1958', name: 'Since 1958: Beyond', kind: 'Space', isle: 'space', sky: ['#8f9bd8', '#2a3570', '#070a1c', '#eef2ff'], href: '../since-1958/', by: 'Team Concinendial',
+  { id: 'since-1958', name: 'Since 1958: Beyond', is: 'Fly to machines in space', kind: 'Space', isle: 'space', sky: ['#8f9bd8', '#2a3570', '#070a1c', '#eef2ff'], href: '../since-1958/', by: 'Team Concinendial',
     award: 'NASA Space Apps: Global Nominee and Best Global Connection, Kuala Lumpur',
     line: 'Fly to every machine NASA left on the Moon, on Mars and in deep space.',
     made: 'Plain JavaScript and three.js, built on NASA’s own data and 3D models. Claude helped write the code and the artwork, and the team checked every fact against NASA’s pages.' },
-  { id: 'krillion', name: 'Krillion', kind: 'Games', isle: 'krill', pose: 1.3, sky: ['#ffc59a', '#1f7480', '#07282f', '#fff0c0'], href: '../krillion/', by: 'The Fresh team',
+  { id: 'krillion', name: 'Krillion', is: 'A quiz, new every day', kind: 'Games', isle: 'krill', pose: 1.3, sky: ['#ffc59a', '#1f7480', '#07282f', '#fff0c0'], href: '../krillion/', by: 'The Fresh team',
     line: 'Seven questions a day. The rarer your right answer, the deeper you dive.',
     made: 'Claude wrote the code and the questions, round after round of “make it better” from the team. Every creature is drawn in code, so there isn’t one picture file in the game.' },
-  { id: 'world', name: 'Fresh World', kind: 'Games', isle: 'blocks', sky: ['#ffb98a', '#8a4a72', '#2a1238', '#ffe9b0'], href: '../world/', by: 'The Fresh team',
+  { id: 'world', name: 'Fresh World', is: 'Nine islands, nine games', kind: 'Games', isle: 'blocks', sky: ['#ffb98a', '#8a4a72', '#2a1238', '#ffe9b0'], href: '../world/', by: 'The Fresh team',
     line: 'Everything we’ve built, as nine islands with a game on each. Opening on Roblox soon.',
     made: 'Claude wrote the whole place in code, every island and all nine games. You can fly round it on the page now.' },
-  { id: 'celestial-atlas', name: 'Celestial Atlas', kind: 'Space', isle: 'atlas', sky: ['#b79be8', '#46307f', '#100a2c', '#fff0d0'], href: '../celestial-atlas/', by: 'The Fresh team',
+  { id: 'celestial-atlas', name: 'Celestial Atlas', is: 'Planets and stars in 3D', kind: 'Space', isle: 'atlas', sky: ['#b79be8', '#46307f', '#100a2c', '#fff0d0'], href: '../celestial-atlas/', by: 'The Fresh team',
     line: 'Planets, stars and galaxies in 3D, and a rocket you can fly to the Moon.',
     made: 'Built with three.js and AI. The planets move on orbits worked out from NASA’s numbers, so they are where they should be on any date.' },
-  { id: 'practical', name: 'Fresh Practical', kind: 'Labs and tools', isle: 'lab', sky: ['#f0b27c', '#306657', '#091a17', '#ffe6a8'], href: '../practical/', by: 'The Fresh team',
+  { id: 'practical', name: 'Fresh Practical', is: 'A 3D science lab', kind: 'Labs and tools', isle: 'lab', sky: ['#f0b27c', '#306657', '#091a17', '#ffe6a8'], href: '../practical/', by: 'The Fresh team',
     line: 'Walk round a 3D science lab and do the experiments yourself.',
     made: 'Built with three.js and AI. In Physics the hidden numbers change every visit, so you have to take real readings.' },
-  { id: 'pyquest', name: 'PyQuest', kind: 'Labs and tools', isle: 'code', sky: ['#ffd98a', '#2f5fa0', '#0b1a3a', '#fff3c4'], href: '../subjects/pyquest/', by: 'The Fresh team',
+  { id: 'pyquest', name: 'PyQuest', is: 'Learn to code in Python', kind: 'Labs and tools', isle: 'code', sky: ['#ffd98a', '#2f5fa0', '#0b1a3a', '#fff3c4'], href: '../subjects/pyquest/', by: 'The Fresh team',
     line: 'Learn Python and run your code right in the browser.',
     made: 'Real Python runs inside the page, with nothing to install. AI helped with the starter exercises, the navigation and the link to GIS Points.' },
-  { id: 'capture', name: 'Capture', kind: 'Games', shot: false, isle: 'chess', sky: ['#e8c890', '#4d6a42', '#10201a', '#fff0c8'], href: 'https://junyi-chai.github.io/fresh-extracurricular/chess/', by: 'Fresh Extracurricular',
+  { id: 'capture', name: 'Capture', is: 'Get good at chess', kind: 'Games', shot: false, isle: 'chess', sky: ['#e8c890', '#4d6a42', '#10201a', '#fff0c8'], href: 'https://junyi-chai.github.io/fresh-extracurricular/chess/', by: 'Fresh Extracurricular',
     line: 'Chess openings, gambits and tactics, at your own pace.',
     made: 'The first of Fresh’s online clubs.' },
   { id: 'beyond', name: 'Fresh Beyond', kind: 'Study sites', group: 'maths', teaches: 'University maths', isle: 'beyond', sky: ['#f3d29a', '#3f7a5c', '#0c2a22', '#fff3c8'], href: '../beyond/', by: 'The Fresh team',

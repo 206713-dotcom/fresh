@@ -1,27 +1,23 @@
-// Fresh Showcase · a build's own island: its blocks (blocks.js) fall out of the sky and build it, with the next islands behind it. The mouse or a tap knocks
-// blocks loose, a drag turns it round, and press and hold takes it apart. So does scrolling down, on the way to How we made it.
+// Fresh Showcase · a build's own island, alone in its own sky: its blocks (blocks.js) fall and build it. The mouse or a tap knocks blocks loose, a drag turns
+// it round, and press and hold takes it apart. So does scrolling down, on the way to How we made it.
 window.FreshScenes.sky = async (kit) => {
   if (!window.FreshBlocks) await kit.load('scenes/blocks.js?v=3');
-  const { F, T, L, st, clamp, ease, touch, small } = kit, $ = (id) => document.getElementById(id), hero = $('sky'), cv = $('isles'), N = L.length;
+  const { F, T, L, st, clamp, ease, touch, small } = kit, $ = (id) => document.getElementById(id), hero = $('sky'), cv = $('isles');
   const WAYS = [4, 0, 3, 1, 2];                         // how the blocks travel (way() in blocks.js) when one island turns into another
-  const root = new T.Group(); root.visible = false; st.scene.add(root); const X = FreshBlocks(st, small ? 1450 : touch ? 2100 : 2600), U = X.uni, mod = (n) => ((n % N) + N) % N;
+  const root = new T.Group(); root.visible = false; st.scene.add(root); const X = FreshBlocks(st, small ? 1450 : touch ? 2100 : 2600), U = X.uni;
 
-  // where each island stands, by its place in the queue (0 is in front): across the free part of the screen and up it (-1 to 1), and how far away
-  const WIDE = [[0, .02, -.12, 18.5], [1, .74, .3, 31], [2, -.44, .42, 40], [3, .16, .56, 50], [4, .84, .62, 60], [5, -.3, .68, 72], [6, .46, .72, 86]];
-  // (on an upright screen the front one is fitted under the words, whatever their height: see room)
-  const TALL = [[0, 0, -.2, 21], [1, .66, .0, 50], [2, -.68, .02, 56], [3, .2, .1, 76], [4, -.3, .12, 92], [5, .84, .13, 104]], BACK = TALL.map((k) => k[2]);
-  let tall = false, side = .6, n = 0, clock = st.time, gap = null, aim = [0, 0], lean = [0, 0];
+  // where it stands: across the free part of the screen and up it (-1 to 1), and how far away. On an upright screen it is fitted under the words
+  let tall = false, stand = [0, 0, 16.5], n = 0, clock = st.time, gap = null, aim = [0, 0], lean = [0, 0];
   function room(tan) {
     if (n % 10 === 1 || !gap) { const r = hero.getBoundingClientRect(); gap = [($('say').getBoundingClientRect().bottom - r.top + 8) / r.height, 1 - 26 / r.height]; }
-    const D = clamp(7.4 / (2 * tan * Math.max(.1, gap[1] - gap[0])), 21, 38); TALL[0][3] = D; TALL[0][2] = 1 - gap[0] - gap[1] + .1 / (tan * D);
-    for (let q = 1; q < TALL.length; q++) TALL[q][2] = BACK[q] + Math.min(0, .7 - 2 * gap[0]);
+    const D = clamp(7.2 / (2 * tan * Math.max(.1, gap[1] - gap[0])), 17, 38); stand = [0, 1 - gap[0] - gap[1] + .1 / (tan * D), D];
   }
 
-  /* the islands: built when they come near and thrown away when they are long gone, so only about a dozen exist at once. Their blocks are kept */
+  /* the islands that have been looked at. The oldest are thrown away; their blocks are kept */
   const made = new Map(), kept = new Map();
   function isle(i) { let o = made.get(i); if (!o) { const m = F.make[L[i].isle](), g = new T.Group(); g.add(m.group); g.traverse((x) => { x.userData.i = i; x.castShadow = false; }); root.add(g); o = { m, g, i, cast: false, loose: false, cells: kept.get(i) }; made.set(i, o); } o.used = n; return o; }
   function cells(o) { if (!o.cells) { const g = o.m.group; o.g.remove(g); o.m.tick(clock + o.i * 3); o.cells = X.cells(g); o.g.add(g); kept.set(o.i, o.cells); } return o.cells; }
-  function tidy() { if (made.size < 15) return; const old = [...made.values()].sort((a, b) => a.used - b.used)[0]; if (old.used > n - 60) return; root.remove(old.g); X.free(old); made.delete(old.i); }
+  function tidy() { if (made.size < 6) return; const old = [...made.values()].sort((a, b) => a.used - b.used)[0]; if (old.used > n - 60) return; root.remove(old.g); X.free(old); made.delete(old.i); }
 
   /* which build is in front: `want`. `at` is what the picture shows: standing at a (b is null), or v of the way from a to b (from the sky, with rain) */
   let mine = false, at = { a: 0, b: null, v: 0 }, want = 0, opened = 0, yaw = 0, turn = 0, apart = 0;
@@ -51,41 +47,30 @@ window.FreshScenes.sky = async (kit) => {
 
   /* one frame */
   const v3 = new T.Vector3(); let tan = 1;
-  function stand(d) {                                     // where place d in the queue is -> how far away, how far across
-    const K = tall ? TALL : WIDE; let j = 1; while (j < K.length - 1 && K[j][0] < d) j++; const A = K[j - 1], B = K[j], u = clamp((d - A[0]) / (B[0] - A[0])), e = u * u * (3 - 2 * u), mix = (k) => A[k] + (B[k] - A[k]) * (k === 3 ? u : e), D = mix(3);
-    v3.set(mix(1) * side * tan * D * st.camera.aspect, mix(2) * tan * D, -D); return [D, mix(1)];
-  }
-  function put(i, d, open, size, t, dt) {
-    const o = isle(i), [D, across] = stand(d), rise = 1 - Math.pow(1 - clamp(open * 1.5 - Math.min(d, 6) * .08), 3), g = o.g; g.visible = true;
-    v3.y -= (1 - rise) * D * .42; v3.applyMatrix4(st.camera.matrixWorld);
-    g.position.set(v3.x, v3.y - .6 + Math.sin(t * .7 + i * 1.9) * .1, v3.z); g.scale.setScalar((.55 + .45 * rise) * Math.max(.001, size)); g.rotation.y = .32 - across * .5 + Math.sin(t * .22 + i) * .12 + (d ? 0 : yaw); g.updateMatrixWorld();
-    if (d < 1.6 || !dt || (n + i) % 3 === 0) o.m.tick(t + i * 3);       // far islands move at a third of the rate: nobody can tell
-    const cast = d < .7; if (cast !== o.cast) { o.cast = cast; g.traverse((m) => { if (m.isMesh && m.material.isMeshLambertMaterial) m.castShadow = cast; }); }
+  function place3() { const [x, y, D] = stand; v3.set(x * tan * D * st.camera.aspect, y * tan * D, -D); return D; }
+  function put(i, t) {
+    const o = isle(i), D = place3(), rise = 1 - Math.pow(1 - opened, 3), g = o.g; g.visible = true; v3.y -= (1 - rise) * D * .1; v3.applyMatrix4(st.camera.matrixWorld);
+    g.position.set(v3.x, v3.y - .6 + Math.sin(t * .7 + i * 1.9) * .1, v3.z); g.rotation.y = .32 + Math.sin(t * .22 + i) * .12 + yaw; g.updateMatrixWorld(); o.m.tick(t + i * 3);
+    if (!o.cast) { o.cast = true; g.traverse((m) => { if (m.isMesh && m.material.isMeshLambertMaterial) m.castShadow = true; }); }
     return o;
   }
   function place(t, dt) {
     clock = t; n++; if (dt) { lean[0] += (aim[0] * over - lean[0]) * dt * 2; lean[1] += (aim[1] * over - lean[1]) * dt * 2; opened = Math.min(1, opened + dt / 1.6); follow(dt); if (held && held.gone) turn = held.v / Math.max(dt, .008); else { yaw += turn * dt; turn *= Math.exp(-dt * 2.4); } if (held) held.v = 0; }
     const c = st.camera; c.position.set(lean[0] * .7, 3.4 + lean[1] * .3, 18.5); c.lookAt(lean[0] * .15, .4, 0); c.updateMatrixWorld(); tan = Math.tan(c.fov * Math.PI / 360); if (tall) room(tan);
-    const { a, b, v } = at, D0 = (tall ? TALL : WIDE).length - 1, seen = new Set(); let built = 0;
-    // the ones in front
-    const A = !at.rain && (b === null || v < .3) ? put(mod(a), 0, 1, 1, t, dt) : null, B = b !== null ? put(mod(b), 0, 1, 1, t, dt) : null; if (A) seen.add(A.i); if (B) { seen.add(B.i); U.mB.value.copy(B.g.matrixWorld); }
-    seen.add(mod(a));
-    // the queue behind them. When the island in front changes, it sinks out of the way and comes up again
-    const from = b === null || (!at.rain && v < .5) ? a : b, open = b === null || at.rain ? opened : v < .5 ? 1 - ease(0, .42, v) : ease(.5, 1, v);
-    if (open > 0) for (let q = 1; q <= D0; q++) { const i = mod(from + q); if (seen.has(i)) continue; if (!made.has(i) && dt) { if (built) continue; built++; } put(i, q, open, 1, t, dt); seen.add(i); }
+    const { a, b, v } = at, A = !at.rain && (b === null || v < .3) ? put(a, t) : null, B = b !== null ? put(b, t) : null; if (B) U.mB.value.copy(B.g.matrixWorld);
     blocks(A, B, t, dt);
-    made.forEach((o) => { if (!seen.has(o.i) || (b !== null && o.i === mod(a) && !A && o !== B)) o.g.visible = false; }); if (n % 30 === 0) tidy();
+    made.forEach((o) => { if (o !== A && o !== B) o.g.visible = false; }); if (n % 30 === 0) tidy();
   }
   function blocks(A, B, t, dt) {
     const { a, b, v } = at; let on = false; U.t.value = t; U.eye.value.copy(st.camera.position);
     const loose = A ? stir(A, dt || 0) : false;
     if (b === null) { X.u.value = 0; if (A) { if (loose) { X.set(cells(A), null); X.loosen(A, 0); U.mA.value.copy(A.g.matrixWorld); on = true; } else if (A.loose) X.tighten(A); } }
     else {
-      X.u.value = v; on = true; const [D] = stand(0); v3.applyMatrix4(st.camera.matrixWorld); U.mid.value.copy(v3); U.size.value = clamp(tan * D * st.camera.aspect / 5.4, .55, 1.05); const w = at.rain ? 6 : WAYS[mod(b) % WAYS.length]; U.road.value = w; U.chunk.value = [.05, .05, .22, -.05, .2, 0, 0][w];
-      const oa = at.rain ? null : A || isle(mod(a)), ob = B; if (oa && !A) { put(mod(a), 0, 1, 1, t, 0); oa.g.visible = false; }
+      X.u.value = v; on = true; const D = place3(); v3.applyMatrix4(st.camera.matrixWorld); U.mid.value.copy(v3); U.size.value = clamp(tan * D * st.camera.aspect / 5.4, .55, 1.05); const w = at.rain ? 6 : WAYS[b % WAYS.length]; U.road.value = w; U.chunk.value = [.05, .05, .22, -.05, .2, 0, 0][w];
+      const oa = at.rain ? null : A || isle(a), ob = B; if (oa && !A) { put(a, t); oa.g.visible = false; }
       const cb = cells(ob), ca = at.rain ? at.rain === true ? at.rain = X.rain(cb) : at.rain : cells(oa); X.set(ca, cb);
       U.mA.value.copy(at.rain ? U.mB.value : oa.g.matrixWorld);
-      if (A) X.loosen(A, 0); const c = L[mod(b)].sky; U.warm.value.set(c[0]); U.warm2.value.set(c[1]).offsetHSL(0, .12, .26);
+      if (A) X.loosen(A, 0); const c = L[b].sky; U.warm.value.set(c[0]); U.warm2.value.set(c[1]).offsetHSL(0, .12, .26);
       if (v < .69) ob.g.visible = false; else X.loosen(ob, 1);
       ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const r = ray.ray.direction; U.ray.value.set(r.x, r.y, r.z, over ? 1 : 0);
     }
@@ -100,19 +85,21 @@ window.FreshScenes.sky = async (kit) => {
   cv.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - held.last) / cv.clientWidth * 7; held.last = e.clientX; if (Math.hypot(e.clientX - held.x, e.clientY - held.y) > 8) held.gone = true; if (held.gone && hold < .3) { yaw += d; held.v += d; } });
   const letGo = (e) => {
     if (!held) return; const h = held; held = null; if (e.pointerType !== 'mouse') over = false; if (h.gone) { turn = clamp(turn, -5, 5); return; } turn = 0; if (e.type !== 'pointerup' || at.b !== null) return; if (e.timeStamp - h.at > 400) { wave(null); return; }
-    ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const o = made.get(mod(at.a)), w = ray.intersectObject(o.g, true)[0]; if (w) wave(o.g.worldToLocal(w.point.clone()));
+    ray.setFromCamera({ x: aim[0], y: aim[1] }, st.camera); const o = made.get(at.a), w = ray.intersectObject(o.g, true)[0]; if (w) wave(o.g.worldToLocal(w.point.clone()));
   };
   cv.addEventListener('pointerup', letGo); cv.addEventListener('pointercancel', letGo); cv.addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
 
-  // the build on the page, and the ones behind it, are made ready before the curtain opens
+  const puffs = (on) => st.scene.children.forEach((m) => { if (m.isInstancedMesh && m !== X.mesh) m.visible = on; });          // a clear sky: no clouds here
+  // the build on the page is made ready first
+  const sky = () => [...L[want].sky, .93];             // its own colours, with only a few stars
   const now = () => { const b = kit.step().build; return b === undefined ? 0 : b; };
-  want = now(); cells(isle(want)); await kit.rest(); for (let i = 1; i < 6; i++) { isle(mod(want + i)); await kit.rest(); } X.warm(made.get(want)); await kit.breathe();
+  want = now(); cells(isle(want)); await kit.rest(); X.warm(made.get(want)); await kit.breathe();
   return {
     sky: true,
-    size(w, h) { tall = w < 761 || h > w; const c = st.camera; c.fov = tall ? clamp(2 * Math.atan(3.15 / 21 / (w / h)) * 57.3, 28, 50) : 31; side = tall ? 1 : .6; gap = null; if (tall) c.setViewOffset(w, h, 0, 0, w, h); else c.setViewOffset(w, h, -w * .2, h * .02, w, h); c.updateProjectionMatrix(); },
-    step() { want = now(); st.look(L[want].sky); },
-    enter() { mine = root.visible = true; st.sky.visible = true; st.sky.material.uniforms.sun.value.set(.93, .4); clock = st.time; opened = yaw = turn = hold = 0; held = null; const s = st.sun; s.position.set(8, 13, 12); s.target.position.set(0, 0, 0); Object.assign(s.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5 }); s.shadow.camera.updateProjectionMatrix(); want = now(); at = { a: want, b: want, v: 0, rain: true }; st.look(L[want].sky, true); },
-    leave() { mine = over = root.visible = X.mesh.visible = false; held = null; cv.style.cursor = ''; },
+    size(w, h) { tall = w < 761 || h > w; st.sky.material.uniforms.sun.value.set(...(tall ? [.84, .52] : [.585, .8])); const c = st.camera; c.fov = tall ? clamp(2 * Math.atan(3.15 / 21 / (w / h)) * 57.3, 28, 50) : 31; if (!tall) stand = [0, -.03, clamp(3.1 / (Math.tan(15.5 * Math.PI / 180) * w / h * .5), 15.5, 24)]; gap = null; if (tall) c.setViewOffset(w, h, 0, 0, w, h); else c.setViewOffset(w, h, -w * .23, 0, w, h); c.updateProjectionMatrix(); },
+    step() { want = now(); st.look(sky()); },
+    enter() { mine = root.visible = true; st.sky.visible = true; puffs(false); clock = st.time; opened = yaw = turn = hold = 0; held = null; const s = st.sun; s.position.set(8, 13, 12); s.target.position.set(0, 0, 0); Object.assign(s.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5 }); s.shadow.camera.updateProjectionMatrix(); want = now(); at = { a: want, b: want, v: 0, rain: true }; st.look(sky(), true); },
+    leave() { puffs(true); mine = over = root.visible = X.mesh.visible = false; held = null; cv.style.cursor = ''; },
     frame(p, t, dt) { apart = ease(.06, .5, p); place(t, dt); },
   };
 };
