@@ -18,7 +18,6 @@
   const SOURCE_URL = 'https://www.cambridgeinternational.org/Images/762814-business-studies-0450-june-2026-grade-threshold-table.pdf';
   const NO_BOUNDARIES_TEXT = 'Grade boundaries are not loaded yet — showing your mark only.';
   const SHORT_MOCK_TEXT = 'Full 80-mark papers only — no grade estimate for a shorter mock, and marks are never pro-rated.';
-  const BELOW_G_TEXT = 'Below grade G on the 0450 June 2026 proxy table — showing your mark only.';
   const PROXY_TEXT = '0450 June 2026 proxy. 0264 grade thresholds do not exist yet, the first 0264 exams are in 2027.';
   const PROXY_SOURCE_LABEL = 'Source: Cambridge 0450 June 2026 grade threshold table (PDF)';
 
@@ -67,14 +66,16 @@
       .sort((a, b) => b.min - a.min);
     if (!rows.length) return null;
     const hit = rows.find(r => m >= r.min);
-    return hit ? {
-      grade: hit.grade,
-      minMark: hit.min,
+    /* Cambridge awards U below the lowest threshold of the table in use. U has
+       no threshold number of its own — minMark stays null rather than inventing one. */
+    return {
+      grade: hit ? hit.grade : 'U',
+      minMark: hit ? hit.min : null,
       session: cfg.session || '',
       source: cfg.source || '',
       proxy: cfg.proxy === true,
       thresholdSyllabus: cfg.thresholdSyllabus || ''
-    } : null;
+    };
   }
 
   function estimateSyllabus(totalMark, cfg) {
@@ -88,7 +89,6 @@
     estimateSyllabus,
     NO_BOUNDARIES_TEXT,
     SHORT_MOCK_TEXT,
-    BELOW_G_TEXT,
     PROXY_TEXT,
     PROXY_SOURCE_LABEL
   };
