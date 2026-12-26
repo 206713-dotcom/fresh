@@ -188,6 +188,6 @@ test('mock result markup renders boundary grade or the one-line notice and never
   const html = read('learn/index.html');
   assert.ok(html.includes('site/grade-boundaries.js?v='));
   assert.ok(html.includes('site/case-of-day.js?v='));
-  assert.match(html, /site\/app\.js\?v=inside-10/);
-  assert.match(read('sw.js'), /const CACHE_VERSION = 'v98';/);
+  assert.match(html, /site\/app\.js\?v=inside-11/);
+  assert.match(read('sw.js'), /const CACHE_VERSION = 'v99';/);
 });
