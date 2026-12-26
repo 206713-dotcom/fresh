@@ -5,7 +5,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'c4', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'c8', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
@@ -421,7 +421,7 @@
     if (!here(L.id)) return; const rec = REC[L.id], S = L.stage;
     if (!rec) { $('#firstLook').innerHTML = `<span class="lbl">Being written</span>This lecture is still being written. It will appear here as soon as it is ready. <a href="#${S.hash}">Back to the course map</a>.`; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
-    const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], films = window.Films ? Films.of(L.id) : [];
+    const isDone = done.has(L.id), kinds = window.Labs ? Labs.kinds(L) : [], three = !!(window.Cine && Cine.has(L.id)), films = window.Films && !three ? Films.of(L.id) : [];   // a 3D film takes the place of the older videos
     $('#lTags').innerHTML = `${plural(L.ns, 'section')} · ${plural(L.q, 'question')}${L.wx ? ' · ' + plural(L.wx, 'worked example') : ''}${window.Cine && Cine.has(L.id) ? ' · <span class="dot-film">3D film</span>' : window.BVL && BVL.has(L.id) ? ' · <span class="dot-film">Video</span>' : films.length ? ' · <span class="dot-film">Video</span>' : ''}${kinds.length ? ' · <span class="dot-lab">Diagram</span>' : ''}`;
     $('#firstLook').innerHTML = `<span class="lbl">First look</span>${inline(rec.s)}`;
     const toc = L.secs.map((x, i) => `<a href="#${L.id}" data-sec="${i + 1}"><i>${i + 1}</i><span>${inline(x)}</span></a>`).join('') + `<a href="#${L.id}" data-jump="formulas" class="toc-x">${rec.f.length ? 'Formulas and watch-outs' : 'Watch out'}</a><a href="#${L.id}" data-jump="questions" class="toc-x">Questions (${L.q})</a>`;
@@ -432,7 +432,7 @@
     const atEnd = window.PLAY_AT && PLAY_AT[L.id] || [];   // diagrams that belong to the whole lecture come after the notes; the notes place the others
     $('#lectBody').innerHTML = `
       <div class="lect-actions">${nProof ? '<button type="button" class="chip" data-act="folds" aria-pressed="false">Open all proofs</button>' : ''}${L.wx ? `<button type="button" class="chip" data-act="wexall" aria-pressed="${wexOpen()}">Show all working</button>` : ''}<span id="resumeAt"></span></div>
-      ${window.Cine && Cine.has(L.id) ? '<div data-cine></div>' : ''}${window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
+      ${window.Cine && Cine.has(L.id) ? '<div data-cine></div>' : ''}${!three && window.BVL && BVL.has(L.id) ? '<div class="vl-embed" data-vl></div>' : ''}${films.map((f, i) => `<div class="film-host" data-film="${i}"></div>`).join('')}
       ${rec.b.some(b => b[0] === 'guess') || !(window.BGUESS && BGUESS[L.id]) ? '' : guessHtml(BGUESS[L.id])}
       <div class="notes" id="notes">${blocks(rec.b)}</div>
       ${kinds.filter(kd => !rec.b.some(b => b[0] === 'lab' && b[1].split(/\s+/)[0] === kd)).length || atEnd.length ? `<section class="block" id="labs"><h2>See it move</h2><p class="sub">Change one thing at a time and watch what happens.</p>${atEnd.concat(kinds).map(kd => `<div class="lab-host" data-lab="${kd}"></div>`).join('')}</section>` : ''}
@@ -516,7 +516,7 @@
     document.title = 'Videos · Fresh Beyond';
     const all = Films.all().filter(f => BY[f.lecture]), pick = h.split('/')[1], cur = all.find(f => f.lecture === pick) || null;
     const of = S => all.filter(f => BY[f.lecture].stage === S), Ss = IDX.stages.filter(S => of(S).length), S = cur ? BY[cur.lecture].stage : Ss.find(x => x.hash === pick) || Ss.find(x => x === (BY[store.get('bx.last', '')] || {}).stage) || Ss.find(x => x.hash === 'calc1') || Ss[0], Ts = S ? S.topics.map(T => [T, of(S).filter(f => BY[f.lecture].topic === T)]).filter(x => x[1].length) : [];
-    const threeD = window.Cine ? Object.keys(Cine.list).map(k => BY[k]).filter(Boolean) : [];
+    const threeD = window.Cine ? Object.keys(Cine.list).filter(Cine.has).map(k => BY[k]).filter(Boolean) : [];
     const best = ['st-2-4', 'fo-1-2', 'gm-1-1', 'pa-1-3', 'br-2-2', 'al-1-2', 'ne-1-1', 'ht-1-1', 'st-1-1'].map(k => threeD.find(L => L.id === k)).filter(Boolean), picks = best.length ? best : threeD.slice(0, 9), rest = threeD.filter(L => !picks.includes(L));
     const card = L => `<a class="cine-card" href="#${L.id}"><img src="img/cine-${L.id}.jpg?v=1" alt="" width="960" height="540" loading="lazy"><span><small>${esc(L.stage.label)}</small><b>${esc(Cine.list[L.id])}</b></span></a>`;
     view.innerHTML = `<div class="page films-page">${crumbs([['', 'Videos']])}<header class="page-head"><h1>Videos</h1><p>${all.length ? `${plural(all.length, 'short lesson')}, narrated and drawn as you watch. Each one also sits inside its lecture.` : 'The films are being made. They will appear here as soon as they are ready.'}</p></header>

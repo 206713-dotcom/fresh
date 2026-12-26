@@ -91,6 +91,7 @@
     return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
   };
   function resultHtml(r, max, model) {
+    if (r && r.unmarkable) return `<div class="call warn panel" data-bt-no-scheme><b>${esc(r.reason || "No mark scheme for this question, so it can't be marked")}.</b><p>Paste the official mark scheme or model answer above, or enter a question from the question bank.</p></div>`;
     max = r.maxMarks || max; const pct = Math.round(num(r.totalScore) / Math.max(1, max) * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
@@ -104,8 +105,12 @@
   /* one submission record in the shape the old progress dashboard reads (ecbiz_submissions) */
   function saveSubmission(rec) { const subs = S.arr('submissions'); subs.unshift(rec); S.set('submissions', subs.slice(0, 100)); }
   function gradeFor(p) { return p >= 80 ? { grade: 'A*', label: 'Outstanding (A*)' } : p >= 70 ? { grade: 'A', label: 'Excellent (A)' } : p >= 60 ? { grade: 'B', label: 'Good (B)' } : p >= 50 ? { grade: 'C', label: 'Competent (C)' } : p >= 40 ? { grade: 'D', label: 'Developing (D)' } : { grade: 'U', label: 'Ungraded (U)' }; }
-  /* Mock grades come only from loaded official grade boundaries (site/grade-boundaries.js), never guessed bands. */
+  /* Mock grades come only from loaded Cambridge threshold tables (site/grade-boundaries.js), never guessed bands. */
   const mockEst = (mark, totalMarks, paper) => (window.BizMockGrade && typeof window.BizMockGrade.estimate === 'function' ? window.BizMockGrade.estimate(mark, totalMarks, paper) : null);
+  const mockProxyText = () => (window.BizMockGrade && window.BizMockGrade.PROXY_TEXT) || '0450 June 2026 proxy. 0264 grade thresholds do not exist yet, the first 0264 exams are in 2027.';
+  const mockSourceLink = eg => eg && eg.source ? `<a class="bt-mock-source" data-mock-source href="${esc(eg.source)}" target="_blank" rel="noopener noreferrer">${esc(window.BizMockGrade && window.BizMockGrade.PROXY_SOURCE_LABEL ? window.BizMockGrade.PROXY_SOURCE_LABEL : 'Source: grade threshold table')}</a>` : '';
+  const mockProxyNoteHtml = eg => eg && eg.proxy ? `<small class="bt-proxy-note" data-mock-proxy-note>${esc(mockProxyText())}</small>${mockSourceLink(eg) ? `<small class="bt-proxy-src">${mockSourceLink(eg)}</small>` : ''}` : '';
+  const isMockRecord = r => /^mock-/i.test(String(r.questionId || r.id || '')) || /\(mock\)\s*$/i.test(String(r.questionTitle || ''));
   function csvCell(v) { let t = String(v == null ? '' : v); if (/^[\s\u0000-\u001f]*[=+@-]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; }
   function download(name, text, type) { const blob = new Blob([text], { type: type || 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   /* a little confetti, made of spans; nothing when the reader prefers less motion */
@@ -399,9 +404,11 @@
       body._data = data;
     }
     function recHtml(r, i, isOpen) {
-      const g = r.maxMarks ? gradeFor(r.percentage) : null, bits = [r.timestamp ? dateLabel(r.timestamp) : '', r.wordCount + ' words', r.timeSpentSeconds ? 'Time ' + clock(r.timeSpentSeconds) : ''].filter(Boolean);
-      return `<div class="bt-rec${isOpen ? ' is-open' : ''}"><div class="bt-rec-top"><div><b>${esc(r.questionTitle)}</b><span>${esc(bits.join(' · '))}</span></div><div class="bt-rec-score"><span>${r.totalScore} / ${r.marks || r.maxMarks || '?'} marks</span>${g ? `<i class="bt-grade" data-g="${g.grade}">${g.grade}</i>` : ''}<button type="button" class="chip" data-bt="rec" data-i="${i}" aria-expanded="${isOpen}">${isOpen ? 'Collapse' : 'Review answer'}</button></div></div>
-        ${isOpen ? `<div class="bt-rec-body">${r.questionText || r.paper !== '' || r.unit ? `<div class="bt-box"><h5>Question</h5>${r.paper !== '' || r.unit ? `<p class="bt-muted">${[r.paper !== '' ? 'Paper ' + esc(r.paper) : '', esc(r.unit)].filter(Boolean).join(' · ')}</p>` : ''}${r.questionText ? `<p class="bt-answer">${esc(r.questionText)}</p>` : ''}</div>` : ''}
+      const mockRec = isMockRecord(r), me = mockRec ? mockEst(r.totalScore, num(r.maxMarks), r.paper) : null;
+      const g = mockRec ? null : (r.maxMarks ? gradeFor(r.percentage) : null), bits = [r.timestamp ? dateLabel(r.timestamp) : '', r.wordCount + ' words', r.timeSpentSeconds ? 'Time ' + clock(r.timeSpentSeconds) : ''].filter(Boolean);
+      const badge = me ? `<i class="bt-grade" data-g="${esc(me.grade)}"${me.proxy ? ' data-proxy="1"' : ''} title="${esc(me.proxy ? mockProxyText() : 'Grade estimate')}">${esc(me.grade)}</i>${me.proxy ? '<small class="bt-proxy-tag">proxy</small>' : ''}` : '';
+      return `<div class="bt-rec${isOpen ? ' is-open' : ''}"><div class="bt-rec-top"><div><b>${esc(r.questionTitle)}</b><span>${esc(bits.join(' · '))}${me && me.proxy ? ' · 0450 proxy grade estimate' : ''}</span></div><div class="bt-rec-score"><span>${r.totalScore} / ${mockRec ? (r.maxMarks || '?') : (r.marks || r.maxMarks || '?')} marks</span>${mockRec ? badge : (g ? `<i class="bt-grade" data-g="${g.grade}">${g.grade}</i>` : '')}<button type="button" class="chip" data-bt="rec" data-i="${i}" aria-expanded="${isOpen}">${isOpen ? 'Collapse' : 'Review answer'}</button></div></div>
+        ${isOpen ? `<div class="bt-rec-body">${me && me.proxy ? `<p class="hm-note" data-mock-proxy-note>${esc(mockProxyText())}</p><p class="bt-proxy-src">${mockSourceLink(me)}</p>` : ''}${r.questionText || r.paper !== '' || r.unit ? `<div class="bt-box"><h5>Question</h5>${r.paper !== '' || r.unit ? `<p class="bt-muted">${[r.paper !== '' ? 'Paper ' + esc(r.paper) : '', esc(r.unit)].filter(Boolean).join(' · ')}</p>` : ''}${r.questionText ? `<p class="bt-answer">${esc(r.questionText)}</p>` : ''}</div>` : ''}
           <div class="bt-box"><h5>Your answer</h5><p class="bt-answer">${r.studentAnswer ? esc(r.studentAnswer) : 'No answer text saved.'}</p></div>
           <div class="bt-box"><h5>Examiner assessment</h5><p>${esc(r.examinerNotes)}</p>${r.hasAO ? `<div class="bt-ao-mini">${AO_META.map(m => `<div><small>AO${m.key.slice(2)}</small><b>${r.ao[m.key].score} / ${r.ao[m.key].max}</b></div>`).join('')}</div>` : ''}${r.source === 'site' ? `<a class="chip" href="#practice${/^P2/i.test(r.questionId) ? '/p2' : ''}">Open Practice ${ARROW}</a>` : ''}</div></div>` : ''}</div>`;
     }
@@ -1045,9 +1052,12 @@
     }
     function drawFinished() {
       const tot = total(), pct = exam.totalMarks ? Math.round(tot / exam.totalMarks * 100) : 0, eg = mockEst(tot, exam.totalMarks, exam.paper);
+      const mg = window.BizMockGrade || {}, cfgLoaded = !!(window.BizGradeBoundaries && window.BizGradeBoundaries.loaded);
+      const noGradeText = !cfgLoaded ? (mg.NO_BOUNDARIES_TEXT || 'Grade boundaries are not loaded yet — showing your mark only.')
+        : (mg.SHORT_MOCK_TEXT || 'Full 80-mark papers only — no grade estimate for a shorter mock.');
       const estHtml = eg
-        ? `<div><span class="kicker">Grade estimate</span><b class="bt-grade-big" data-mock-grade="${esc(eg.grade)}">${esc(eg.grade)}</b><small>Official boundaries${eg.session ? ' · ' + esc(eg.session) : ''}</small></div>`
-        : `<div><span class="kicker">Grade estimate</span><p class="hm-note" data-mock-no-boundaries style="margin:4px 0 0;max-width:30ch">${esc(window.BizMockGrade ? window.BizMockGrade.NO_BOUNDARIES_TEXT : 'Grade boundaries are not loaded yet — showing your mark only.')}</p></div>`;
+        ? `<div class="bt-mock-est"><span class="kicker">Grade estimate${eg.proxy ? ' · proxy' : ''}</span><b class="bt-grade-big" data-mock-grade="${esc(eg.grade)}">${esc(eg.grade)}</b>${eg.proxy ? mockProxyNoteHtml(eg) : `<small>Official 0264 boundaries${eg.session ? ' · ' + esc(eg.session) : ''}</small>`}</div>`
+        : `<div class="bt-mock-est"><span class="kicker">Grade estimate</span><p class="hm-note" data-mock-no-boundaries style="margin:4px 0 0;max-width:30ch">${esc(noGradeText)}</p>${cfgLoaded && Number(exam.totalMarks) === 80 && window.BizGradeBoundaries.proxy ? `<p class="hm-note" data-mock-proxy-note style="margin:4px 0 0">${esc(mockProxyText())}</p>${mockSourceLink(window.BizGradeBoundaries)}` : ''}</div>`;
       body.innerHTML = `<section class="bt-res-top panel"><div><p class="kicker">Exam review · ${esc(exam.title)}</p><h2>${out ? 'Time’s up!' : 'Exam submitted'}</h2><p>${out ? 'The clock reached zero and your paper was submitted automatically. ' : ''}Each answer below has been marked with the Cambridge 0264 rules, next to the mark scheme and a model answer.</p></div><div class="bt-res-score"><div class="ring" style="--p:${pct}"><b>${tot}</b><span>/ ${exam.totalMarks}</span></div>${estHtml}</div></section>
         <div class="bt-stats bt-gap">${[['Time used', clock(exam.durationSeconds - left)], ['Questions answered', exam.questions.filter(answered).length + ' / ' + exam.questions.length], ['Marks available', exam.totalMarks], ['Words written', totalWords()]].map(s => `<div class="bt-stat panel"><span class="kicker">${s[0]}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
         ${exam.sc ? caseHtml(null).replace(' open>', '>') : ''}
@@ -1116,7 +1126,7 @@
         ${d ? `<div class="bt-draft panel"><div><span class="kicker">Paper in progress</span><b>${esc(cfg(d.examId).title)}</b><small>${clock(num(d.deadline) ? Math.ceil((num(d.deadline) - Date.now()) / 1000) : num(d.timeLeft))} left · saved ${esc(dateLabel(d.savedAt))}</small></div><div class="hm-row"><button type="button" class="btn small" data-bt="resume">Resume the paper ${ARROW}</button><button type="button" class="chip bt-danger" data-bt="discard">Discard</button></div></div>` : ''}
         <div class="bt-row-between bt-gap"><h2 class="bt-h3">Choose a paper</h2><label class="bt-inline">Paper 1 topics <select class="bt-input" data-bt-unit-sel><option value="mixed">Mixed sections</option>${SECS.map(n => `<option value="${n}"${p1Unit === n ? ' selected' : ''}>Section ${n} · ${SHORT[n]}</option>`).join('')}</select></label></div>
         <div class="bt-exams">${EXAMS.map(c => `<button type="button" class="bt-exam-card panel" data-bt="start" data-id="${c.id}" data-p="${c.paper}"><span class="tag">${esc(c.label)}</span><b>${esc(c.title)}</b><span>${esc(c.desc)}</span><small>${esc(c.mix)}</small><span class="bt-exam-foot"><i>⏱ ${esc(c.dur)}</i><i>${c.total} marks</i><em>Start ${ARROW}</em></span></button>`).join('')}</div>
-        <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const eg = mockEst(num(r.selfScore), num(r.totalMarks), r.paper); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span>${eg ? `<i class="bt-grade" data-g="${esc(eg.grade)}">${esc(eg.grade)}</i>` : ''}</div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
+        <section class="panel bt-pad bt-gap"><h2 class="bt-h3">Your mock history</h2>${window.BizGradeBoundaries && window.BizGradeBoundaries.loaded && window.BizGradeBoundaries.proxy ? `<p class="hm-note bt-proxy-history-note" data-mock-proxy-note>${esc(mockProxyText())}</p><p class="hm-note bt-proxy-src">${mockSourceLink(window.BizGradeBoundaries)}</p>` : ''}${R.length ? `<div class="bt-hist">${R.slice(0, 12).map(r => { const eg = mockEst(num(r.selfScore), num(r.totalMarks), r.paper); return `<div class="bt-hist-row"><div><b>${esc(r.title || r.examId)}</b><small>${esc(dateLabel(r.date))} · ${clock(num(r.timeUsedSeconds))} used · ${num(r.questionsAnswered)}/${num(r.questionCount)} answered${r.marking ? ' · auto-marked' : ' · self-marked'}${r.ranOutOfTime ? ' · ran out of time' : ''}${eg && eg.proxy ? ' · 0450 proxy grade estimate' : ''}</small></div><span>${num(r.selfScore)} / ${num(r.totalMarks)}</span>${eg ? `<i class="bt-grade" data-g="${esc(eg.grade)}"${eg.proxy ? ' data-proxy="1" title="0450 June 2026 proxy grade estimate"' : ''}>${esc(eg.grade)}</i>` : ''}</div>`; }).join('')}</div>` : '<p class="hm-note">No mocks yet. Your results will be kept here, and in My progress.</p>'}</section>
         <p class="hm-note">Before you start: the paper fills the screen while the clock runs, and submits itself at zero. You can finish early at any time.</p></div>
         <div id="mf-panel-formulas" role="tabpanel" aria-labelledby="mf-tab-formulas" data-mf-panel="formulas" hidden></div>`;
       applyTab(mockTab, false);
@@ -1178,6 +1188,53 @@
   /* marker — AI marker (the ai-marker.js page)                        */
   /* ================================================================ */
   const QTYPES = [['paper1_2m', 'Paper 1 · 2 marks (knowledge)', 2, 1], ['paper1_4m', 'Paper 1 · 4 marks', 4, 1], ['paper1_6m', 'Paper 1 · 6 marks', 6, 1], ['paper1_8m', 'Paper 1 · 8 marks', 8, 1], ['paper2_8m_a', 'Paper 2 (a) · 8 marks (levels)', 8, 2], ['paper2_12m_b', 'Paper 2 (b) · 12 marks (levels)', 12, 2]];
+
+  /* Bank lookup for the marker tool page. The compact index maps a hash of the
+     normalised question text to the paper1 section file(s) containing it; the
+     exact text is confirmed in that section before its own scheme is used.
+     Nothing is ever invented: if the bank has no scheme, there is no match. */
+  const normQuestion = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const questionHash = s => {
+    const text = normQuestion(s);
+    let fnv = 0x811c9dc5, djb = 5381;
+    const bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(text)
+      : Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0));
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      fnv = Math.imul(fnv ^ b, 0x01000193) >>> 0;
+      djb = (Math.imul(djb, 33) + b) >>> 0;
+    }
+    return (fnv >>> 0).toString(16).padStart(8, '0') + (djb >>> 0).toString(16).padStart(8, '0');
+  };
+  const schemeHasPoints = ms => isObj(ms) && Object.keys(ms).some(k => {
+    const v = ms[k];
+    return Array.isArray(v) ? v.some(x => String(x || '').trim()) : String(v || '').trim();
+  });
+  let bankIndexPromise = null; const bankSections = {};
+  const bankIndex = () => bankIndexPromise || (bankIndexPromise = getJSON('marker-question-index.json').catch(e => { bankIndexPromise = null; throw e; }));
+  const bankSection = (idx, n) => bankSections[n] || (bankSections[n] = fetch(DATA + (idx.sectionPath || 'paper1.sections/paper1-section-') + n + '.json').then(r => { if (!r.ok) throw new Error('section ' + n + ' did not load'); return r.json(); }).catch(e => { delete bankSections[n]; throw e; }));
+  async function findBankQuestion(qtext) {
+    const norm = normQuestion(qtext);
+    if (!norm) return null;
+    const h = questionHash(norm);
+    let idx;
+    try { idx = await bankIndex(); } catch (e) { return null; }
+    const list = idx && idx.questions && idx.questions[h];
+    if (!Array.isArray(list) || !list.length) return null;
+    for (const n of list) {
+      let sec;
+      try { sec = await bankSection(idx, n); } catch (e) { continue; }
+      if (!Array.isArray(sec)) continue;
+      for (const sc of sec) {
+        for (const q of (sc && sc.questions) || []) {
+          if (normQuestion(q && q.question_text) !== norm) continue;
+          if (!schemeHasPoints(q.mark_scheme)) continue;
+          return { question: q, scenario: sc, section: n };
+        }
+      }
+    }
+    return null;
+  }
   PAGES.marker = ({ body, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f())); let scheme = {};
     const recent = () => S.arr('submissions').filter(s => isObj(s) && String(s.id || '').indexOf('marker-') === 0).slice(0, 8);
@@ -1206,11 +1263,40 @@
       if (b.dataset.bt !== 'mark') return;
       const ans = $b('[data-bt-answer]').value.trim(), st = $b('[data-bt-status]'); if (!ans) { st.textContent = 'Paste an answer first.'; $b('[data-bt-answer]').focus(); return; }
       const t = QTYPES.find(x => x[0] === $b('[data-bt-type]').value) || QTYPES[3], qtext = $b('[data-bt-qtext]').value.trim(), stem = $b('[data-bt-case]').value, model = $b('[data-bt-model]').value, app = $b('[data-bt-app]').value.split(',').map(x => x.trim()).filter(Boolean);
-      const p = { answer: ans, questionId: 'marker', questionType: t[0], paper: t[3], markValue: t[2], mark_value: t[2], questionText: qtext, question_text: qtext, caseStem: stem, caseMainStem: stem, scenario_stem: stem, model_answer: model, modelAnswer: model, mark_scheme: scheme, markScheme: scheme, qwen_marking_keys: { valid_app_words: app }, validAppWords: app };
-      b.disabled = true; st.textContent = aiBusyText();
-      try { const r = await mark(p); $b('[data-bt-result]').innerHTML = resultHtml(r, t[2], model); st.textContent = '';
-        const now = new Date().toISOString(); saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + t[1] + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: t[2], paper: t[3], syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || t[2], percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / t[2] * 100), evaluatedAt: now }), timestamp: now });
-        drawRecent(); $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      b.disabled = true;
+      let pScheme = scheme, pStem = stem, pApp = app, pModel = model, pMarks = t[2], pType = t[0], pPaper = t[3], note = '';
+      try {
+        const pasted = !!model.trim() || schemeHasPoints(scheme);
+        if (!pasted) {
+          st.textContent = 'Looking for this question in the bank…';
+          const found = await findBankQuestion(qtext);
+          if (!found) {
+            $b('[data-bt-result]').innerHTML = resultHtml({ unmarkable: true, reason: "No mark scheme for this question, so it can't be marked" }, t[2], model);
+            st.textContent = '';
+            $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const bq = found.question, sc = found.scenario;
+          pScheme = bq.mark_scheme; pModel = bq.model_answer || '';
+          pStem = sc.scenario_stem || stem;
+          pApp = ((bq.qwen_marking_keys || {}).valid_app_words || []).slice();
+          pMarks = num(bq.mark_value) || t[2];
+          pType = 'paper1_' + pMarks + 'm'; pPaper = 1;
+          const opt = QTYPES.find(x => x[0] === pType);
+          if (opt) $b('[data-bt-type]').value = pType;
+          scheme = pScheme;
+          note = `Matched a bank question (${pMarks} marks) — marking against its own mark scheme.`;
+        }
+        const p = { answer: ans, questionId: 'marker', questionType: pType, paper: pPaper, markValue: pMarks, mark_value: pMarks, questionText: qtext, question_text: qtext, caseStem: pStem, caseMainStem: pStem, scenario_stem: pStem, model_answer: pModel, modelAnswer: pModel, mark_scheme: pScheme, markScheme: pScheme, qwen_marking_keys: { valid_app_words: pApp }, validAppWords: pApp, requireScheme: true };
+        st.textContent = note || aiBusyText();
+        const r = await mark(p);
+        $b('[data-bt-result]').innerHTML = resultHtml(r, pMarks, pModel); st.textContent = note;
+        if (r && !r.unmarkable) {
+          const now = new Date().toISOString(), label = (QTYPES.find(x => x[0] === pType) || t)[1];
+          saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + label + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: pMarks, paper: pPaper, syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || pMarks, percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / pMarks * 100), evaluatedAt: now }), timestamp: now });
+          drawRecent();
+        }
+        $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (er) { st.textContent = (er && er.message) || 'The answer could not be marked. Try again.'; }
       finally { b.disabled = false; }
     });

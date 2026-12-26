@@ -114,8 +114,8 @@ test('renderers keep normal label drawing unless __labelHook is present on the .
   assert.match(read('learn/site/app.js'), /models\.js\?v=mint-16/);
 });
 
-test('CACHE_VERSION is bumped to v97 with the existing SW pins in sync', () => {
-  assert.match(read('sw.js'), /const CACHE_VERSION = 'v97';/);
+test('CACHE_VERSION is bumped to v99 with the existing SW pins in sync', () => {
+  assert.match(read('sw.js'), /const CACHE_VERSION = 'v99';/);
   const reg = read('learn/site/sw-register.js');
   const html = read('learn/index.html');
   const jsTag = /sw\.js\?v=(biz-SW[\w-]+)'/.exec(reg)[1];

@@ -15,8 +15,8 @@ Step 3. Area $=\frac{|D|}2=5$. Notice that no division happened until the last l
 ### Worked example 2: a sign you cannot trust
 Coordinates come from a map as whole numbers up to $10^9$. Someone stores them as doubles. How wrong can the orientation be?
 Step 1. The differences reach $2\cdot10^9$, so each product reaches $4\cdot10^{18}$ and $D$ itself can reach $8\cdot10^{18}$, which still fits in a signed 64-bit integer (it holds up to $9.22\cdot10^{18}$).
-Step 2. A double carries 53 bits. Near $4\cdot10^{18}$ the gap between one representable number and the next is $4\cdot10^{18}\cdot2^{-52}=888$.
-Step 3. So a true value of $D=500$ can be computed as 0, or as $-400$. Three points that really do turn left are reported as turning right. A hull builder then throws away a point it needed, and the "hull" is not convex. This is not a rare edge case: it was shown in 2004 by Lutz Kettner and co-workers that every standard hull algorithm can be made to crash or to return nonsense this way.
+Step 2. A double carries 53 bits. Near $4\cdot10^{18}$ the gap between one representable number and the next is $2^{61}\cdot2^{-52}=2^9=512$.
+Step 3. So both products can round to the same number, and a true value of $D=500$ comes out as 0. Three points that really do turn left are reported as lying on one line. (With coordinates that are not whole, the differences are rounded too, and then even the sign can flip.) A hull builder then throws away a point it needed, and the "hull" is not convex. This is not a rare edge case: it was shown in 2004 by Lutz Kettner and co-workers that every standard hull algorithm can be made to crash or to return nonsense this way.
 !warn Never compare a floating-point determinant with zero. Use integers when the input is integral; otherwise use exact arithmetic for the sign and floating point only for speed, checking the result.
 !fig {"t":"draw","h":235,"e":["path 55 175 150 38 330 45 425 150 245 196 55 175 blue","disc 55 175 5 red","disc 150 38 5 red","disc 330 45 5 red","disc 425 150 5 red","disc 245 196 5 red","disc 170 130 4 dim","disc 250 110 4 dim","disc 300 150 4 dim","disc 120 140 4 dim","disc 350 110 4 dim","text 150 26 red |on the hull","text 250 98 dim |inside","text 240 218 ink |walk the edge: every other point is on your left"]} | Ten points, five of them corners. The hull is the rubber band, and the test for each corner is one determinant.
 ## The rubber band
@@ -70,7 +70,7 @@ N: [2] Expected hull corners for a million points in a square, $\frac83\ln n$? G
 N: [2] Chan's cost $n\log_2 h$ in millions, for $n=10^6$ and $h=40$? Give your answer to 3 significant figures. = 5.32193 ~ 0.006
 N: [2] How many points can lie in the strip rectangle, by the square argument? = 8 ~ 0.032
 N: [2] Distance calculations for the plain closest pair with 2000 points? Give your answer to 3 significant figures. = 1999000.0 ~ 6000.0
-N: [2] Gap between neighbouring doubles near $4\cdot10^{18}$, that is $4\cdot10^{18}\cdot2^{-52}$? Give your answer to 3 significant figures. = 888.178 ~ 0.6
+N: [2] Gap between neighbouring doubles near $4\cdot10^{18}$, which lies between $2^{61}$ and $2^{62}$, so that the gap is $2^{61}\cdot2^{-52}$? = 512 ~ 0.6
 N: [2] Sweep cost $(n+k)\log_2 n$ in thousands, $n=1000$, $k=3000$? Give your answer to 3 significant figures. = 39.8631 ~ 0.06
 N: [2] Radius of the smallest circle round $(0,0),(6,0),(0,8)$? = 5 ~ 0.02
 C: [1] The sign of $D$ tells you | the distance between the points | *which side $c$ lies on | the area only | the order of sorting | Left, right or in a line.

@@ -257,7 +257,7 @@
     /\b(?:so(?!\s+(?:far|many|much|long|called|on)\b)|meaning|means|ensur(?:e|es|ing)|allow(?:s|ing)?|enabl(?:e|es|ing)|lets?|giv(?:es|ing)|spread(?:s|ing)?|dilut(?:e|es|ing)|limit(?:s|ing)|strain(?:s|ing)?|squeez(?:e|es|ing)|absorb(?:s|ing)?|free(?:s|ing)|add(?:s|ing)|lift(?:s|ing)?|fall(?:s|ing)?|ris(?:e|es|ing)|grow(?:s|ing)?|shrink(?:s|ing)?|los(?:e|es|ing)|gain(?:s|ing)?|keep(?:s|ing)|forc(?:e|es|ing)|push(?:es|ing)?|turn(?:s|ing)|double[sd]?|doubling|halv(?:e|es|ing)|burden(?:s|ing)?|drain(?:s|ing)?|tie[sd]?\s+up|incur(?:s|red|ring)?|requir(?:e|es|ing)|never\s+has\s+to|no\s+need\s+to|help(?:s|ing)?|assist(?:s|ing)?|support(?:s|ing)?|win(?:s|ning)?|expand(?:s|ing)?|captur(?:e|es|ing)|command(?:s|ing)?|generat(?:e|es|ing)|bring(?:s|ing)?|brought|recover(?:s|ing)?|pay(?:s|ing)?\s+back|elevat(?:e|es|ing)|contribut(?:e|es|ing)\s+to|suppress(?:es|ing)?|de-?motivat\w*|motivat(?:e|es|ing)|discourag\w*|encourag\w*|weaken\w*|strengthen\w*|undermin\w*|threaten\w*|jeopardi[sz]\w*|exceed(?:s|ing)?|wast(?:e|es|ing)|enhanc(?:e|es|ing)|yield(?:s|ing)?)\b/i
   ];
 
-  var MITIGATION_RE = /\b(?:provided(?: that)?|as long as|assuming|unless|until|if|while|relies on|rely on|relying on|on the condition|depends on|depends upon|depending on|as long as|on condition that|only if|in the short term|in the short run|to overcome|to minimi[sz]e|to mitigate|can mitigate|helps? mitigate|mitigat(?:e|ing)|to offset|can offset|to counter|to reduce (?:the|this) (?:risk|drawback|cost|delay|bottleneck|impact|disruption)|to limit (?:the|this) (?:risk|drawback|cost|delay|bottleneck|impact|disruption)|to manage (?:the|this) (?:risk|drawback|cost|delay|bottleneck|workload)|by scheduling|by staggering|by allocating|by delegating|by outsourcing|by hiring|by phasing|by training|by retaining|negotiating|phased approach|off-peak|outside (?:core|peak) hours)\b/i;
+  var MITIGATION_RE = /\b(?:provided(?: that)?|as long as|assuming|unless|until|if|while|relies on|rely on|relying on|on the condition|depends on|depends upon|depending on|as long as|on condition that|only if|in the short term|in the short run|to overcome|to minimi[sz]e|to mitigate|can mitigate|helps? mitigate|mitigat(?:e|ing)|to offset|can offset|(?:can|could|may|might|should|would|will|to)\s+be\s+(?:offset|mitigated|countered|managed|absorbed|reduced|limited)|be\s+(?:offset|mitigated|countered)\s+by|to counter|to reduce (?:the|this) (?:risk|drawback|cost|delay|bottleneck|impact|disruption)|to limit (?:the|this) (?:risk|drawback|cost|delay|bottleneck|impact|disruption)|to manage (?:the|this) (?:risk|drawback|cost|delay|bottleneck|workload)|by scheduling|by staggering|by allocating|by delegating|by outsourcing|by hiring|by phasing|by training|by retaining|negotiating|phased approach|off-peak|outside (?:core|peak) hours)\b/i;
 
   /* ================================================================ */
   /* Text structure helpers                                            */
@@ -350,16 +350,21 @@
     return "";
   }
 
-  /* A figure's identity, ignoring the currency symbol and thousands commas:
-   * "£9,000", "9,000" and "9000" are one fact and must never count twice. */
+  /* A figure's identity, ignoring the currency symbol, thousands commas and
+   * equivalent spellings: "£9,000", "9,000", "9000" and "£9k" are one fact,
+   * as are "14.0%", "14%" and "14 per cent", and "£13.40"/"£13.4". */
   function factSignature(value) {
     var s = String(value == null ? "" : value).toLowerCase();
-    var m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(million|billion|bn|m|k)\b/);
-    if (m) return "n:" + m[1].replace(/,/g, "") + ":" + m[2].charAt(0);
-    m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*%/);
-    if (m) return "p:" + m[1].replace(/,/g, "");
+    function numStr(x) { var n = parseFloat(String(x).replace(/,/g, "")); return isFinite(n) ? String(n) : String(x).replace(/,/g, ""); }
+    var m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*(?:%|per\s*cent|percent)/);
+    if (m) return "p:" + numStr(m[1]);
+    m = s.match(/(?:[$£€]\s*)?(\d[\d,]*(?:\.\d+)?)\s*(million|billion|bn|m|k)\b/);
+    if (m) {
+      var mult = /^(?:million|m)$/.test(m[2]) ? 1e6 : /^(?:billion|bn)$/.test(m[2]) ? 1e9 : 1e3;
+      return "n:" + numStr(parseFloat(m[1].replace(/,/g, "")) * mult);
+    }
     m = s.match(/(\d[\d,]*(?:\.\d+)?)/);
-    if (m) return "n:" + m[1].replace(/,/g, "");
+    if (m) return "n:" + numStr(m[1]);
     return "";
   }
 
@@ -1016,6 +1021,15 @@
     if (/^(?:advantage|advantages|benefit|benefits|pro|pros)\s*[:.-]/i.test(t)) return "advantage";
     if (/^(?:disadvantage|disadvantages|drawback|drawbacks|con|cons|risk|risks)\s*[:.-]/i.test(t)) return "disadvantage";
     var first = t.split(/[.!?]\s+/)[0] || t;
+    /* The student's own framing of the first sentence ("One advantage...",
+     * "One point in favour...", "A disadvantage...") names the side being
+     * argued. A consequence word inside it ("only lose the money invested"
+     * in a limited-liability advantage) must not flip the side. */
+    var FRAME_ADV = /\b(?:advantages?|benefits?|beneficial|in favour of|in favor of|pros?|strengths?|upside|positive)\b/i;
+    var FRAME_DIS = /\b(?:disadvantages?|drawbacks?|downside|cons?|weakness(?:es)?|negative|limitations?)\b/i;
+    var fa = FRAME_ADV.test(first), fd = FRAME_DIS.test(first);
+    if (fa && !fd) return "advantage";
+    if (fd && !fa) return "disadvantage";
     function count(re, s) { var c = 0, g = new RegExp(re.source, "gi"), mm; while ((g.exec(s)) !== null) { c++; if (c > 20) break; } return c; }
     var adv = count(POINT_ADV_RE, first) * 3 + count(POINT_ADV_RE, t);
     var dis = count(POINT_DIS_RE, first) * 3 + count(POINT_DIS_RE, t);
@@ -1465,31 +1479,84 @@
     return false;
   }
 
+  /* Numeric spellings a student may use for the same case figure:
+   * "14.0%" / "14%" / "14 per cent", "£13.40" / "£13.4",
+   * "£700,000" / "£700k" / "£0.7m" / "700,000". The same amount written a
+   * different way is still the case's figure. */
+  function numericCore(raw) {
+    var s = String(raw || "");
+    if (s.indexOf(".") !== -1) {
+      var p = s.split(".");
+      var frac = p[1].replace(/0+$/, "");
+      if (frac) return p[0] + "\\." + frac + "0*";
+      return p[0] + "(?:\\.0+)?";
+    }
+    return s;
+  }
+  function commaDigits(raw) {
+    var s = String(raw || "").replace(/,/g, "");
+    if (s.length <= 3) return s;
+    var first = s.length % 3 || 3, out = s.slice(0, first);
+    for (var i = first; i < s.length; i += 3) out += ",?" + s.slice(i, i + 3);
+    return out;
+  }
+  var NUM_END = "(?![\\d]|[.,]\\d|\\s*%)";
+  function amountAlternatives(raw, value) {
+    var alts = [], seen = {};
+    function add(pat, boundary) {
+      var full = pat + (boundary || NUM_END);
+      if (pat && !seen[full]) { seen[full] = true; alts.push(full); }
+    }
+    var noComma = String(raw).replace(/,/g, "");
+    if (noComma.indexOf(".") !== -1) add(numericCore(noComma));
+    else add(commaDigits(noComma));
+    if (isFinite(value) && Math.round(value) === value) {
+      var whole = String(Math.round(value));
+      if (whole.length >= 4) add(commaDigits(whole));
+      if (Math.abs(value) >= 1000) {
+        var k = value / 1000;
+        if (Math.abs(k - Math.round(k)) < 1e-9) add(String(Math.round(k)) + "\\s*k", "(?![a-z0-9])");
+        var m = value / 1e6;
+        if (Math.abs(m * 10 - Math.round(m * 10)) < 1e-9) {
+          var ms = String(Math.round(m * 10) / 10).replace(/\.0$/, "");
+          add(ms.replace(".", "\\.") + "0*\\s*(?:m|million)", "(?![a-z0-9])");
+        }
+      }
+    }
+    return alts;
+  }
   function keywordRegex(kw) {
     var t = String(kw).trim();
     if (!t) return null;
-    var scaled = t.match(/^([$£€])?\s*(\d[\d,]*(?:\.\d+)?)\s*(million|billion|bn|m|k)$/i);
-    if (scaled) {
-      var num = escapeRegExp(scaled[2]).replace(/,/g, ",?");
-      var unit = scaled[3].toLowerCase();
-      var unitPat = (unit === "million" || unit === "m") ? "(?:million|m)" : (unit === "billion" || unit === "bn") ? "(?:billion|bn)" : escapeRegExp(unit);
-      return new RegExp("(?:^|[^\\d.,])(?:[$£€]\\s*)?" + num + "\\s*" + unitPat + "\\b", "i");
+    /* Percentages: exact value, trailing-zero tolerant, any common spelling. */
+    if (/^\d+(?:\.\d+)?%$/.test(t)) {
+      var pct = numericCore(t.replace("%", ""));
+      return new RegExp("(?:^|[^\\d.])" + pct + "\\s*(?:%|per\\s*cent|percent|pct)(?![a-z])", "i");
     }
-    /* Whole figures only: "$36" must not match "$36,000" and "6%" must not
-     * match "16%" (a different case's figures are not application). */
-    var END_NUM = "(?![\\d]|[.,]\\d|\\s*%)";
-    if (/^[$£€]\s*\d[\d,]*(?:\.\d+)?$/.test(t)) {
-      return new RegExp("(?:^|[^\\d.,])(?:[$£€]\\s*)?" + escapeRegExp(t.replace(/[$£€]\s*/, "")).replace(/,/g, ",?") + END_NUM, "i");
+    /* Money / quantities, with or without a currency symbol, scaled or
+     * written out in full ("£1.2 million" = "£1,200,000"). */
+    var money = t.match(/^([$£€])?\s*(\d[\d,]*(?:\.\d+)?)\s*(million|billion|bn|m|k)?$/i);
+    if (money) {
+      var unit = (money[3] || "").toLowerCase();
+      var mult = /^(?:million|m)$/.test(unit) ? 1e6 : /^(?:billion|bn)$/.test(unit) ? 1e9 : unit === "k" ? 1e3 : 1;
+      var value = parseFloat(money[2].replace(/,/g, "")) * mult;
+      var alts = [];
+      if (unit) {
+        /* A scaled fact ("£1.2 million") matches the same scale written any
+         * way ("£1.2m", "£1.20 million"), but not a different case's
+         * written-out amount that merely happens to be the same value. */
+        var unitPat = /^(?:million|m)$/.test(unit) ? "(?:million|m)" : /^(?:billion|bn)$/.test(unit) ? "(?:billion|bn)" : "k";
+        alts.push(numericCore(String(money[2]).replace(/,/g, "")) + "\\s*" + unitPat + "(?![a-z0-9])");
+      } else {
+        alts = amountAlternatives(money[2], value);
+      }
+      return new RegExp("(?:^|[^\\d.,])(?:[$£€]\\s*)?(?:" + alts.join("|") + ")", "i");
     }
-    if (/^\d+(?:\.\d+)?%$/.test(t)) return new RegExp("(?:^|[^\\d.])" + escapeRegExp(t.replace("%", "")) + "\\s*%", "i");
-    /* A bare case quantity ("36,000 trays") is not the same fact as a sum of
-     * money ("$36,000 interest"). */
-    if (/^\d[\d,]*(?:\.\d+)?$/.test(t)) return new RegExp("(?:^|[^\\d.,$£€])" + escapeRegExp(t).replace(/,/g, ",?") + END_NUM, "i");
     var parts = t.split(/\s+/);
     var pats = [];
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
-      if (/\d/.test(p)) { pats.push(escapeRegExp(p).replace(/,/g, ",?") + (/\d$/.test(p) ? END_NUM : "")); continue; }
+      if (/\d/.test(p)) { pats.push(escapeRegExp(p).replace(/,/g, ",?") + (/\d$/.test(p) ? NUM_END : "")); continue; }
       p = p.replace(/[^A-Za-z-]/g, "");
       if (!p) continue;
       if (p.length >= 4) {
@@ -1528,6 +1595,142 @@
         var nre = keywordRegex(nums[n]);
         var nhit = nre ? src.match(nre) : null;
         if (nhit) { record(nhit[0]); break; }
+      }
+    }
+    return { passed: found.length > 0, found: found };
+  }
+
+  /* The business's own name(s) in the case: the full name given before an
+   * acronym ("Lumen River Cruises (LCU)") and the proper name a Paper 1 stem
+   * opens with ("TimberCraft is a sole trader..."). Using the business's
+   * name in a point applies that point to this case. */
+  var ENTITY_STOP = lowerArr(["the", "and", "for", "but", "not", "all", "new", "may", "can", "has", "are", "was", "were",
+    "with", "from", "this", "that", "their", "its", "appendix", "figure", "table", "source", "extract", "unit", "paper",
+    "question", "answer", "total", "gross", "net", "yes", "no", "per", "year", "month", "week", "day", "case", "study",
+    "plc", "ltd", "llp", "inc", "limited", "company", "business", "a", "an", "it", "they", "we", "you"]);
+  function extractCaseEntities(caseContext) {
+    var text = String(caseContext || "");
+    if (!text) return [];
+    var out = [], seen = {};
+    function add(name) {
+      var n = String(name || "").replace(/\s+/g, " ").trim();
+      if (n.length < 2) return;
+      var key = n.toLowerCase();
+      if (seen[key] || ENTITY_STOP[key]) return;
+      seen[key] = true;
+      out.push(n);
+    }
+    var reName = /\b([A-Z][A-Za-z&'.-]*(?:\s+[A-Z][A-Za-z&'.-]*){0,4})\s*(?:plc|ltd|llp|inc)?\s*\(([A-Z]{2,6})\)/g;
+    var m;
+    while ((m = reName.exec(text))) { add(m[1]); add(m[2]); }
+    var firstLine = text.split(/\n/)[0] || "";
+    var lead = firstLine.match(/^\s*([A-Z][A-Za-z&'.-]*(?:\s+[A-Z][A-Za-z&'.-]*){0,3})(?:\s+(?:plc|ltd|llp|inc|limited))?\s+(?:is|are|was|were|has|have|operates|runs|sells|makes|produces|plans|wants|needs|employs|owns)\b/);
+    if (lead) add(lead[1]);
+    return out;
+  }
+  function caseEntityRegex(entities) {
+    if (!entities || !entities.length) return null;
+    var parts = [];
+    for (var i = 0; i < entities.length; i++) {
+      parts.push(escapeRegExp(entities[i]).replace(/\s+/g, "\\s+"));
+    }
+    return new RegExp("(?<![A-Za-z0-9])(?:" + parts.join("|") + ")(?:'s|’s)?(?![A-Za-z0-9])", "i");
+  }
+
+  /* The specific changes a case (or its question) names: "base interest
+   * rate", "minimum wage", "marine fuel and port charges". Used so a student
+   * who names the case's changes in their own words still applies the case;
+   * it only counts when the sentence also ties them to the business. */
+  var CHANGE_TERM_STOP = lowerArr(["evaluate", "explain", "discuss", "analyse", "analyze", "assess", "consider", "using",
+    "how", "which", "do", "you", "think", "justify", "answer", "describe", "outline", "state", "identify", "calculate",
+    "affect", "affects", "impact", "impacts", "mean", "means", "lead", "leads", "cause", "causes", "help", "helps",
+    "change", "changes", "the", "a", "an", "its", "their", "this", "that", "these", "those", "will", "would", "has",
+    "have", "had", "is", "are", "was", "were", "to", "by", "from", "of", "at", "in", "on", "for", "with", "and", "or",
+    "as", "than", "then", "who", "when", "while", "been", "being", "also", "new", "plan", "plans", "planned", "it",
+    "they", "there", "can", "could", "may", "might", "must", "should", "not", "no", "more", "most", "less", "least",
+    "over", "under", "about", "around", "into", "onto", "per"]);
+  function cleanChangePhrase(raw) {
+    var p = String(raw || "").toLowerCase().replace(/[^a-z\s-]/g, " ").replace(/\s+/g, " ").trim();
+    p = p.replace(/\s+(?:from|by|to|at|of|for|on|with|that|which|while|where|when|after|before|over|under|per|affect|affects|impact|impacts|mean|means|lead|leads|cause|causes|help|helps|change|changes)\b.*$/, "").trim();
+    p = p.replace(/^(?:evaluate|explain|discuss|analyse|analyze|assess|consider|using|how|which|do|you|think|justify|describe|outline|state|identify|calculate)\s+(?:how\s+|the\s+|a\s+|an\s+)?/, "").trim();
+    var words = p.split(/\s+/).filter(function (w) { return w && w.length >= 3 && !CHANGE_TERM_STOP[w]; });
+    if (words.length < 2 || words.length > 6) return "";
+    return words.join(" ");
+  }
+  function extractChangeTerms(text) {
+    var out = [], seen = {};
+    var CHANGE_BEFORE = /(?:the\s+|a\s+|an\s+|its\s+|their\s+)?([a-z][a-z-]*(?:\s+(?:and\s+)?[a-z][a-z-]*){0,5})\s+(?:will\s+|would\s+|has\s+|have\s+|had\s+|is\s+|are\s+|was\s+|were\s+|to\s+)?(?:rise|rises|rose|risen|rising|increase[sd]?|increasing|fall|falls|fell|fallen|falling|drop(?:s|ped)?|grow(?:s|ing)?|grew|grown|cut[s]?|jump(?:s|ed)?|climb(?:s|ed)?|surge[sd]?)\b/g;
+    var CHANGE_AFTER = /\b(?:raised|raise[sd]?|cut|cuts|reduced|reduce[sd]?|introduced|introduce[sd]?|launched|launch(?:ed|es)?|banned|ban(?:s|ned)?|lowered|lower(?:s|ed)?|hiked|hike[sd]?|increased|increase[sd]?)\s+(?:the\s+|a\s+|an\s+|its\s+|their\s+)?([a-z][a-z-]*(?:\s+(?:and\s+)?[a-z][a-z-]*){0,5})/g;
+    var CHANGE_IN = /\b(?:rise|risen|rising|increase[sd]?|increasing|fall|fallen|falling|cut|cuts|drop|dropped|growth|reduction|decline|declined)\s+(?:of\s+[\d.,]+\s*(?:%|per\s*cent|percent)?\s+)?in\s+(?:the\s+|a\s+|an\s+|its\s+|their\s+)?([a-z][a-z-]*(?:\s+(?:and\s+)?[a-z][a-z-]*){0,5})/g;
+    var sents = String(text || "").split(/[.!?]\s+|\n+/);
+    for (var i = 0; i < sents.length; i++) {
+      if (!/\d/.test(sents[i])) continue;
+      var s = sents[i].toLowerCase(), m;
+      function add(raw) {
+        var p = cleanChangePhrase(raw);
+        if (p && !seen[p]) { seen[p] = true; out.push(p); }
+      }
+      CHANGE_BEFORE.lastIndex = 0;
+      while ((m = CHANGE_BEFORE.exec(s))) add(m[1]);
+      CHANGE_AFTER.lastIndex = 0;
+      while ((m = CHANGE_AFTER.exec(s))) add(m[1]);
+      CHANGE_IN.lastIndex = 0;
+      while ((m = CHANGE_IN.exec(s))) add(m[1]);
+    }
+    return out;
+  }
+  function changeTermCovered(text, term) {
+    var words = String(term || "").toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 3 && !CHANGE_TERM_STOP[w]; });
+    if (!words.length) return false;
+    var lower = normalizeText(text);
+    var set = lowerArr(lower.split(/\s+/).map(stemWord));
+    var hits = 0;
+    for (var i = 0; i < words.length; i++) {
+      var st = stemWord(words[i]);
+      if (set[st] || hasTerm(lower, words[i]) || synonymHit(set, st)) hits++;
+    }
+    var need = words.length <= 2 ? 1 : Math.ceil(words.length * 0.6);
+    return hits >= need;
+  }
+  function changeTermWord(sentence, term) {
+    var words = String(term || "").toLowerCase().split(/\s+/).filter(function (w) { return w.length >= 3 && !CHANGE_TERM_STOP[w]; });
+    var s = String(sentence || "");
+    for (var i = 0; i < words.length; i++) {
+      var base = words[i].replace(/(?:ing|ed|es|s)$/, "");
+      if (base.length < 3) base = words[i];
+      var m = s.match(new RegExp("(?<![A-Za-z0-9])" + escapeRegExp(base) + "[a-z]*(?![A-Za-z0-9])", "i"));
+      if (m) return m[0];
+    }
+    return "";
+  }
+  /* Answer-level application check: case figures/phrases, the business's own
+   * name, and the case's named changes tied to the business. */
+  function detectCaseApplication(text, effective, entities, entityRe, changeTerms) {
+    var base = detectCaseContext(text, effective);
+    var found = base.found.slice(), seen = {};
+    for (var i = 0; i < found.length; i++) seen[factSignature(found[i]) || normalizeText(found[i]).trim()] = true;
+    function add(q) {
+      if (!q) return;
+      var sig = factSignature(q) || normalizeText(q).trim();
+      if (!sig || seen[sig]) return;
+      seen[sig] = true;
+      found.push(q);
+    }
+    if (entityRe) {
+      var em = String(text || "").match(entityRe);
+      if (em) add(exactSpan(text, em[0]) || trimFact(em[0]));
+    }
+    if (changeTerms && changeTerms.length) {
+      var sents = splitSentences(String(text || ""));
+      for (var s = 0; s < sents.length; s++) {
+        var sent = sents[s];
+        var tied = (entityRe && entityRe.test(sent)) || detectCaseContext(sent, effective).found.some(function (f) { return /\d/.test(f); });
+        if (!tied) continue;
+        for (var c = 0; c < changeTerms.length; c++) {
+          if (!changeTermCovered(sent, changeTerms[c])) continue;
+          var w = changeTermWord(sent, changeTerms[c]);
+          if (w) add(exactSpan(sent, w) || w);
+        }
       }
     }
     return { passed: found.length > 0, found: found };
@@ -1750,7 +1953,7 @@
      * answers commonly say "The disadvantages are greater because ...",
      * "I think ...", "therefore ...", "on balance ..." or "the advantages
      * outweigh ..." — all of these state which side wins. */
-    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i bel(?:ie|ei|i|e)ve|more important (?:than|then)|more significant (?:than|then)|matters more (?:than|then)|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|is best|are best|best option|better option|better choice|is better|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
+    var DECISION_PATTERN = /\b(?:overall|therefore|thus|i think|i bel(?:ie|ei|i|e)ve|more important (?:than|then)|more significant (?:than|then)|matters more (?:than|then)|i conclude|in my (?:opinion|view)|i recommend|recommend(?:ation)?|advantages (?:are greater|outweigh)|disadvantages (?:are greater|outweigh)|benefits (?:are greater|outweigh)|costs (?:are greater|outweigh)|(?:advantages|benefits|disadvantages|costs) outweigh|outweighs?|should choose|should use|should select|should adopt|should invest|should focus|must choose|i choose|we choose|in conclusion|to conclude|on balance|all in all|on the whole|all things considered|in the end|ultimately|to sum up|summing up|is best|are best|best option|better option|better choice|is better|are better|would be better|would be best|is the best|are the best|is worse|are worse|the better|is greater|are greater|preferable|most suitable|more suitable|worthwhile|worth it|i would (?:choose|recommend|go with|pick|argue|say)|should (?:go with|take|pick)|should|must)\b/i;
     var clearDecision = DECISION_PATTERN.test(finalP) ||
       /* a headed Conclusion / Recommendation paragraph states the decision ("Conclusion: Invest while ...") */
       (/^(?:conclusion|recommendation|in conclusion|overall|decision)\s*[:,.-]/i.test(finalP) && finalWords >= 6);
@@ -1769,7 +1972,8 @@
       (/\bshort[\s-]+term\b/i.test(finalP) && /\blong[\s-]+term\b/i.test(finalP)) ||
       /\bwhile\b[^.!?;]{4,110}\b(?:cost\w*|expensive|fee\w*|time|delay\w*|risk\w*|drawback\w*|disadvantage\w*|limit\w*|interest|overdraft|training|capital|burden|loss|strain)\b/i.test(finalP);
     var causalMarker = /\b(?:because|since|so|therefore|as a result|which means|this means|given\s+(?:that|the|its|their)|as\s+(?:the|it|this|they|there|demand|sales|costs?)|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
-    var weighsBoth = ((contrastFinal || weighing) && drawback && benefit) || (weighing && causalMarker);
+    var weighsBoth = ((contrastFinal || weighing) && drawback && benefit) || (weighing && causalMarker) ||
+      (weighing && MITIGATION_RE.test(finalP));
     var caseCheck = detectCaseContext(finalP, opts.effectiveAppWords || []);
     var number = /(?:\$\s*\d[\d,.]*(?:k|m|million)?|\b\d+(?:\.\d+)?%|\b\d+(?:\.\d+)?:1\b|\b\d[\d,]*\s*(?:units?|million)\b)/i.test(finalP);
     /* Context means THIS case: a figure counts when the answer applies this
@@ -1803,33 +2007,50 @@
     var questionTerms = {};
     var qWords = normalizeText(opts.questionText || "").split(/\s+/);
     for (var qw = 0; qw < qWords.length; qw++) { if (qWords[qw].length >= 3) questionTerms[stemWord(qWords[qw])] = true; }
-    function ideaWords(s) {
+    /* Change words a student uses interchangeably ("increase" / "rise",
+     * "cut" / "reduce") name the same point in the conclusion. */
+    function canonIdea(w) {
+      var st = stemWord(w);
+      if (/^(?:rise|ris|increas|incre|increasing|grow|grew|growth|higher)$/.test(st)) return "rise";
+      if (/^(?:fal|fall|decreas|decrease|decreasing|cut|drop|dropp|reduc|reduce|reducing|lower)$/.test(st)) return "fall";
+      return st;
+    }
+    function ideaWords(s, includeQuestionTerms) {
       var out = {};
       var list = normalizeText(s).split(/\s+/);
       for (var i = 0; i < list.length; i++) {
         var w = list[i];
         if (w.length < 4) continue;
-        var st = stemWord(w);
+        var st = canonIdea(w);
         if (GENERIC_FILLER[w] || GENERIC_FILLER[st]) continue;
         if (RELEVANCE_STOP[st]) continue;
-        if (questionTerms[st]) continue;
+        if (!includeQuestionTerms && questionTerms[st]) continue;
         out[st] = true;
       }
       return out;
     }
-    var finalIdeas = ideaWords(finalP);
+    var finalIdeas = ideaWords(finalP, false);
+    var finalIdeasLoose = ideaWords(finalP, true);
     var referenced = [];
     for (var pp = 0; pp < priorPoints.length; pp++) {
-      var pIdeas = ideaWords(priorPoints[pp]);
+      var pIdeas = ideaWords(priorPoints[pp], false);
       var shared = 0;
       for (var key in pIdeas) { if (finalIdeas[key]) shared++; }
-      if (shared >= 2) referenced.push(pp);
+      if (shared >= 2) { referenced.push(pp); continue; }
+      /* The question's own change terms ("interest rate", "minimum wage") are
+       * the subject of the body points, so a conclusion that takes those
+       * points up again by name IS referring to them. */
+      var pLoose = ideaWords(priorPoints[pp], true);
+      var sharedLoose = 0;
+      for (var lkey in pLoose) { if (finalIdeasLoose[lkey]) sharedLoose++; }
+      if (sharedLoose >= 2) referenced.push(pp);
     }
 
     /* An outweighing judgement says which point wins and why. "Overall" and
      * "Although" are not reasoning and never earn a mark on their own. */
-    var outweighing = /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|is greater|are greater|greater\b|the main reason|the strongest reason|more valuable|worth more than|counts for more|defeats the whole point|rather than increase)\b/i.test(finalP);
-    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " "));
+    var outweighing = /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|is greater|are greater|greater\b|greatest|biggest|largest|most important|most significant|the main reason|the strongest reason|more valuable|worth more than|counts for more|defeats the whole point|rather than increase)\b/i.test(finalP);
+    var justification = /\b(?:because|since|as a result|which means|this means|therefore|so that|given that|as(?!\s+(?:well|such|long|soon|many|much|far)\b))\b/i.test(String(finalP).replace(/\bas\s+(?:well|long|soon|many|much|far)\s+as\b/ig, " ")) ||
+      causalMarker || hasClearBusinessConsequenceChain(finalP).passed;
     /* New information: a figure the answer has not used before. A conclusion
      * may weigh what has been said; it may not introduce a new fact. */
     var bodyText = String(opts.answer || "").replace(finalP, " ");
@@ -1858,7 +2079,7 @@
       if (referenced.length >= 2 && outweighing && justification && !introducesNewInfo) {
         return {
           score: 2, max: 2, quote: decisionSentence,
-          weighQuote: sentenceMatching(finalP, function (sn) { return /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|the main reason|the strongest reason|more valuable|worth more than|counts for more)\b/i.test(sn); }) || finalP,
+          weighQuote: sentenceMatching(finalP, function (sn) { return /\b(?:outweigh\w*|more important than|matters more|more significant|greater than|bigger than|greatest|biggest|largest|most important|most significant|the main reason|the strongest reason|more valuable|worth more than|counts for more)\b/i.test(sn); }) || finalP,
           feedback: "Full evaluation (2/2): the Conclusion weighs " + referenced.length + " points already made and explains which one outweighs the other."
         };
       }
@@ -2049,10 +2270,15 @@
    * scores; passing null gives the rule-only mark. */
   function markCore(answer, questionInfo, aiParagraphs) {
     var info = questionInfo || {};
+    /* Only the marker tool page sets this: it asks the examiner to refuse a
+     * scheme-less question instead of awarding 0 out of the marks. Practice,
+     * mock and local-AI paths never set it, so their marking is unchanged. */
+    var requireScheme = false;
 
     /* Compatibility with the paper1.js hook: autoMark({ answer, markValue, ... }). */
     if (arguments.length === 1 && answer && typeof answer === "object" && answer.answer !== undefined) {
       var bundle = answer;
+      requireScheme = bundle.requireScheme === true;
       answer = bundle.answer;
       info = {
         mark_value: bundle.markValue,
@@ -2083,6 +2309,30 @@
     var caseStem = info.caseMainStem || info.case_stem || info.caseStem || info.scenario_stem || "";
     var modelAnswer = info.model_answer || info.modelAnswer || "";
     var markScheme = info.mark_scheme || info.markScheme || {};
+    /* No scheme to check against: say so and score nothing, never 0/marks.
+       Never invent a scheme from the question text or the student's answer. */
+    if ((requireScheme || info.requireScheme === true) &&
+        !flattenScheme(markScheme).length && !String(modelAnswer).trim()) {
+      var noSchemeNote = "No mark scheme for this question, so it can't be marked";
+      return {
+        unmarkable: true,
+        reason: noSchemeNote,
+        totalScore: null,
+        maxMarks: marks,
+        percentage: null,
+        questionType: qtype,
+        examinerNotes: noSchemeNote + ". Paste the official mark scheme or model answer, or choose a question from the bank.",
+        feedback: noSchemeNote + ". Paste the official mark scheme or model answer, or choose a question from the bank.",
+        level: "Not marked",
+        aoBreakdown: null,
+        strengths: [],
+        improvements: [],
+        marksAwarded: [],
+        marksWithheld: [],
+        isAiEvaluated: false,
+        evaluatedAt: new Date().toISOString()
+      };
+    }
     /* How many points the question actually asks for, and whether it names
      * two sides (advantages AND disadvantages). Down-only: used for caps. */
     var pointReq = requiredPointCount(qtext, marks);
@@ -2153,7 +2403,14 @@
     /* Figures given in the question ("a lease of $168,000 a year") are case
      * facts too. */
     var effective = getActiveAppWords(valid, caseStem + "\n" + questionFigures(qtext), caps[1]);
-    var appDet = detectCaseContext(text, effective);
+    /* The business's name and the specific changes the case/question names:
+     * using either in a sentence that makes the student's own point is
+     * application to this case, however the student words it. */
+    var caseEntities = extractCaseEntities(caseStem + "\n" + qtext);
+    var caseEntityRe = caseEntityRegex(caseEntities);
+    var caseChangeTerms = extractChangeTerms(caseStem + "\n" + qtext);
+    var qChangeTerms = extractChangeTerms(qtext);
+    var appDet = detectCaseApplication(text, effective, caseEntities, caseEntityRe, caseChangeTerms);
     var evalScan = caps[3] > 0 ? scanEvaluationKeywords(text) : { passed: true, found: [], judgmentCount: 0, qualifierCount: 0 };
     var causal = scanCausalAnalysis(text);
     var p2Causal = scanCausalChains(text);
@@ -2186,7 +2443,7 @@
     var requiresApp = effective.length > 0 && caps[1] > 0;
     var ao2Capped = requiresApp && !appDet.passed;
     if (requiresApp) {
-      if (ao2Capped) ruleNotes.push("[Application Rule] Capped to 0: none of the required case facts (" + effective.slice(0, 5).join(", ") + ") were detected. Company names alone earn no AO2.");
+      if (ao2Capped) ruleNotes.push("[Application Rule] Capped to 0: the answer uses none of the case facts (" + effective.slice(0, 5).join(", ") + "), does not name the business and does not refer to its specific changes.");
       else ruleNotes.push("[Application Rule] Matched " + appDet.found.length + " case fact(s) [" + appDet.found.slice(0, 4).join(", ") + "].");
     }
 
@@ -2331,11 +2588,34 @@
         var fresh = found.filter(function (w) { return indexOf(appLedger, w.toLowerCase()) === -1; });
         /* Application needs the case fact AND the student's own topic point in
          * the SAME sentence, not merely somewhere in the paragraph. */
-        var sameSentence = false, sentList = splitSentences(appText);
+        var sameSentence = false, sentList = splitSentences(appText), extraFound = [];
+        function addFound(q) { if (q && indexOf(found, q) === -1 && indexOf(extraFound, q) === -1) extraFound.push(q); }
         for (var ss = 0; ss < sentList.length; ss++) {
-          var anchored = anchoredAppWords(sentList[ss], found, { qtext: qtext, markScheme: markScheme });
-          if (anchored.length && topicHits(sentList[ss], opts.topic).length) { sameSentence = true; break; }
+          var sent = sentList[ss];
+          var sentTopic = topicHits(sent, opts.topic).length > 0;
+          var anchored = anchoredAppWords(sent, found, { qtext: qtext, markScheme: markScheme });
+          if (anchored.length && sentTopic) sameSentence = true;
+          if (!sentTopic) continue;
+          /* Using the business's own name applies the point to this case. */
+          if (caseEntityRe) {
+            var em = sent.match(caseEntityRe);
+            if (em) { addFound(exactSpan(appText, em[0]) || trimFact(em[0])); sameSentence = true; }
+          }
+          /* Naming one of the case's specific changes (in the student's own
+           * words) applies the case too, provided the sentence ties the change
+           * to the business (its name or one of its figures) — "the interest
+           * rate rise raises costs" on its own is generic. */
+          for (var ct = 0; ct < caseChangeTerms.length; ct++) {
+            if (!changeTermCovered(sent, caseChangeTerms[ct])) continue;
+            var tied = (caseEntityRe && caseEntityRe.test(sent)) ||
+              detectCaseContext(sent, effective).found.some(function (f) { return /\d/.test(f); });
+            if (!tied) continue;
+            var cword = changeTermWord(sent, caseChangeTerms[ct]);
+            if (cword) addFound(exactSpan(appText, cword) || cword);
+            sameSentence = true;
+          }
         }
+        if (extraFound.length) found = found.concat(extraFound);
         if (requiresApp) {
           /* Each paragraph must carry its own case fact (no carry-over from an
            * earlier paragraph). A new point may cite a figure already used
@@ -2978,6 +3258,25 @@
         if (missingLine) extraImprovements.push(missingLine);
       }
 
+      /* 1b. Coverage rule (8-mark evaluation questions that name several
+       *     changes to evaluate, e.g. "evaluate how X, Y and Z will affect
+       *     ..."): Level 3 needs every named change evaluated. Two of three
+       *     changes caps at Level 2 (6/8); one caps at Level 1 (4/8). */
+      if (marks === 8 && caps[3] > 0 && !twoSidedCaps && /\bevaluate\s+how\b/i.test(qtext) && qChangeTerms.length >= 3) {
+        var coveredTerms = [], missedTerms = [];
+        for (var qct = 0; qct < qChangeTerms.length; qct++) {
+          if (changeTermCovered(text, qChangeTerms[qct])) coveredTerms.push(qChangeTerms[qct]); else missedTerms.push(qChangeTerms[qct]);
+        }
+        if (coveredTerms.length < qChangeTerms.length) {
+          var coverCap = coveredTerms.length <= qChangeTerms.length - 2 ? 4 : 6;
+          lowerTotal(coverCap, "[Coverage Rule] The question asks you to evaluate " + numWord(qChangeTerms.length) +
+            " changes; the answer addresses " + numWord(coveredTerms.length) + " (" + coveredTerms.join(", ") +
+            "), so it cannot reach Level 3 (7–8).");
+          extraImprovements.push("Evaluate all " + numWord(qChangeTerms.length) + " changes the question names: " +
+            missedTerms.join("; ") + ".");
+        }
+      }
+
       /* 2. Judgement questions: a one-sided or unjustified answer cannot be
        *    Level 3 (Cambridge 0264: Level 2 tops out at 6/8). */
       if (marks === 8 && askedConclusion) {
@@ -3047,6 +3346,13 @@
      * words the conclusion actually used. */
     if (ao4 >= 1) markRows.push(markRow("AO4", 1, (ao4Result && ao4Result.quote) || "", "the Conclusion states a judgement"));
     if (ao4 >= 2) markRows.push(markRow("AO4", 2, (ao4Result && (ao4Result.weighQuote || ao4Result.quote)) || "", "the Conclusion weighs the points already made"));
+    /* 12-mark evaluation carries three AO4 marks: the third is the trade-off
+     * or mitigation reasoning, quoted from the Conclusion itself. */
+    if (ao4 >= 3) {
+      var mitQuote = "";
+      if (ao4Result && ao4Result.quote) mitQuote = sentenceMatching(ao4Result.quote, function (sn) { return MITIGATION_RE.test(sn); }) || "";
+      markRows.push(markRow("AO4", 3, mitQuote || (ao4Result && ao4Result.quote) || "", "the Conclusion weighs the trade-offs and how to mitigate the main drawback"));
+    }
     var verifiedRows = [], withheldMap = {}, withheldOrder = [];
     function withhold(key, markNo, line) {
       var id = key + "-" + markNo;
@@ -5329,6 +5635,9 @@
        * Clear the prior reason so the note reflects this call, not a stale one. */
       aiState.lastMarkFailure = "";
     }
+    /* A flagged scheme-less question must never reach the local AI either:
+       the deterministic examiner returns the no-score unmarkable result. */
+    if (b && b.requireScheme === true) return tagLocalAiNote(deterministicAutoMark(b));
     if (b && engineMode !== "instant" && aiReady && generator && !aiBusy) {
       var info = {
         mark_value: b.markValue != null ? b.markValue : b.mark_value,
