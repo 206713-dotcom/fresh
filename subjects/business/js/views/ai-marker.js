@@ -2270,10 +2270,15 @@
    * scores; passing null gives the rule-only mark. */
   function markCore(answer, questionInfo, aiParagraphs) {
     var info = questionInfo || {};
+    /* Only the marker tool page sets this: it asks the examiner to refuse a
+     * scheme-less question instead of awarding 0 out of the marks. Practice,
+     * mock and local-AI paths never set it, so their marking is unchanged. */
+    var requireScheme = false;
 
     /* Compatibility with the paper1.js hook: autoMark({ answer, markValue, ... }). */
     if (arguments.length === 1 && answer && typeof answer === "object" && answer.answer !== undefined) {
       var bundle = answer;
+      requireScheme = bundle.requireScheme === true;
       answer = bundle.answer;
       info = {
         mark_value: bundle.markValue,
@@ -2304,6 +2309,30 @@
     var caseStem = info.caseMainStem || info.case_stem || info.caseStem || info.scenario_stem || "";
     var modelAnswer = info.model_answer || info.modelAnswer || "";
     var markScheme = info.mark_scheme || info.markScheme || {};
+    /* No scheme to check against: say so and score nothing, never 0/marks.
+       Never invent a scheme from the question text or the student's answer. */
+    if ((requireScheme || info.requireScheme === true) &&
+        !flattenScheme(markScheme).length && !String(modelAnswer).trim()) {
+      var noSchemeNote = "No mark scheme for this question, so it can't be marked";
+      return {
+        unmarkable: true,
+        reason: noSchemeNote,
+        totalScore: null,
+        maxMarks: marks,
+        percentage: null,
+        questionType: qtype,
+        examinerNotes: noSchemeNote + ". Paste the official mark scheme or model answer, or choose a question from the bank.",
+        feedback: noSchemeNote + ". Paste the official mark scheme or model answer, or choose a question from the bank.",
+        level: "Not marked",
+        aoBreakdown: null,
+        strengths: [],
+        improvements: [],
+        marksAwarded: [],
+        marksWithheld: [],
+        isAiEvaluated: false,
+        evaluatedAt: new Date().toISOString()
+      };
+    }
     /* How many points the question actually asks for, and whether it names
      * two sides (advantages AND disadvantages). Down-only: used for caps. */
     var pointReq = requiredPointCount(qtext, marks);
@@ -5606,6 +5635,9 @@
        * Clear the prior reason so the note reflects this call, not a stale one. */
       aiState.lastMarkFailure = "";
     }
+    /* A flagged scheme-less question must never reach the local AI either:
+       the deterministic examiner returns the no-score unmarkable result. */
+    if (b && b.requireScheme === true) return tagLocalAiNote(deterministicAutoMark(b));
     if (b && engineMode !== "instant" && aiReady && generator && !aiBusy) {
       var info = {
         mark_value: b.markValue != null ? b.markValue : b.mark_value,

@@ -91,6 +91,7 @@
     return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
   };
   function resultHtml(r, max, model) {
+    if (r && r.unmarkable) return `<div class="call warn panel" data-bt-no-scheme><b>${esc(r.reason || "No mark scheme for this question, so it can't be marked")}.</b><p>Paste the official mark scheme or model answer above, or enter a question from the question bank.</p></div>`;
     max = r.maxMarks || max; const pct = Math.round(num(r.totalScore) / Math.max(1, max) * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
@@ -1187,6 +1188,53 @@
   /* marker — AI marker (the ai-marker.js page)                        */
   /* ================================================================ */
   const QTYPES = [['paper1_2m', 'Paper 1 · 2 marks (knowledge)', 2, 1], ['paper1_4m', 'Paper 1 · 4 marks', 4, 1], ['paper1_6m', 'Paper 1 · 6 marks', 6, 1], ['paper1_8m', 'Paper 1 · 8 marks', 8, 1], ['paper2_8m_a', 'Paper 2 (a) · 8 marks (levels)', 8, 2], ['paper2_12m_b', 'Paper 2 (b) · 12 marks (levels)', 12, 2]];
+
+  /* Bank lookup for the marker tool page. The compact index maps a hash of the
+     normalised question text to the paper1 section file(s) containing it; the
+     exact text is confirmed in that section before its own scheme is used.
+     Nothing is ever invented: if the bank has no scheme, there is no match. */
+  const normQuestion = s => String(s == null ? '' : s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const questionHash = s => {
+    const text = normQuestion(s);
+    let fnv = 0x811c9dc5, djb = 5381;
+    const bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(text)
+      : Array.from(unescape(encodeURIComponent(text)), c => c.charCodeAt(0));
+    for (let i = 0; i < bytes.length; i++) {
+      const b = bytes[i];
+      fnv = Math.imul(fnv ^ b, 0x01000193) >>> 0;
+      djb = (Math.imul(djb, 33) + b) >>> 0;
+    }
+    return (fnv >>> 0).toString(16).padStart(8, '0') + (djb >>> 0).toString(16).padStart(8, '0');
+  };
+  const schemeHasPoints = ms => isObj(ms) && Object.keys(ms).some(k => {
+    const v = ms[k];
+    return Array.isArray(v) ? v.some(x => String(x || '').trim()) : String(v || '').trim();
+  });
+  let bankIndexPromise = null; const bankSections = {};
+  const bankIndex = () => bankIndexPromise || (bankIndexPromise = getJSON('marker-question-index.json').catch(e => { bankIndexPromise = null; throw e; }));
+  const bankSection = (idx, n) => bankSections[n] || (bankSections[n] = fetch(DATA + (idx.sectionPath || 'paper1.sections/paper1-section-') + n + '.json').then(r => { if (!r.ok) throw new Error('section ' + n + ' did not load'); return r.json(); }).catch(e => { delete bankSections[n]; throw e; }));
+  async function findBankQuestion(qtext) {
+    const norm = normQuestion(qtext);
+    if (!norm) return null;
+    const h = questionHash(norm);
+    let idx;
+    try { idx = await bankIndex(); } catch (e) { return null; }
+    const list = idx && idx.questions && idx.questions[h];
+    if (!Array.isArray(list) || !list.length) return null;
+    for (const n of list) {
+      let sec;
+      try { sec = await bankSection(idx, n); } catch (e) { continue; }
+      if (!Array.isArray(sec)) continue;
+      for (const sc of sec) {
+        for (const q of (sc && sc.questions) || []) {
+          if (normQuestion(q && q.question_text) !== norm) continue;
+          if (!schemeHasPoints(q.mark_scheme)) continue;
+          return { question: q, scenario: sc, section: n };
+        }
+      }
+    }
+    return null;
+  }
   PAGES.marker = ({ body, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f())); let scheme = {};
     const recent = () => S.arr('submissions').filter(s => isObj(s) && String(s.id || '').indexOf('marker-') === 0).slice(0, 8);
@@ -1215,11 +1263,40 @@
       if (b.dataset.bt !== 'mark') return;
       const ans = $b('[data-bt-answer]').value.trim(), st = $b('[data-bt-status]'); if (!ans) { st.textContent = 'Paste an answer first.'; $b('[data-bt-answer]').focus(); return; }
       const t = QTYPES.find(x => x[0] === $b('[data-bt-type]').value) || QTYPES[3], qtext = $b('[data-bt-qtext]').value.trim(), stem = $b('[data-bt-case]').value, model = $b('[data-bt-model]').value, app = $b('[data-bt-app]').value.split(',').map(x => x.trim()).filter(Boolean);
-      const p = { answer: ans, questionId: 'marker', questionType: t[0], paper: t[3], markValue: t[2], mark_value: t[2], questionText: qtext, question_text: qtext, caseStem: stem, caseMainStem: stem, scenario_stem: stem, model_answer: model, modelAnswer: model, mark_scheme: scheme, markScheme: scheme, qwen_marking_keys: { valid_app_words: app }, validAppWords: app };
-      b.disabled = true; st.textContent = aiBusyText();
-      try { const r = await mark(p); $b('[data-bt-result]').innerHTML = resultHtml(r, t[2], model); st.textContent = '';
-        const now = new Date().toISOString(); saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + t[1] + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: t[2], paper: t[3], syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || t[2], percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / t[2] * 100), evaluatedAt: now }), timestamp: now });
-        drawRecent(); $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      b.disabled = true;
+      let pScheme = scheme, pStem = stem, pApp = app, pModel = model, pMarks = t[2], pType = t[0], pPaper = t[3], note = '';
+      try {
+        const pasted = !!model.trim() || schemeHasPoints(scheme);
+        if (!pasted) {
+          st.textContent = 'Looking for this question in the bank…';
+          const found = await findBankQuestion(qtext);
+          if (!found) {
+            $b('[data-bt-result]').innerHTML = resultHtml({ unmarkable: true, reason: "No mark scheme for this question, so it can't be marked" }, t[2], model);
+            st.textContent = '';
+            $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          const bq = found.question, sc = found.scenario;
+          pScheme = bq.mark_scheme; pModel = bq.model_answer || '';
+          pStem = sc.scenario_stem || stem;
+          pApp = ((bq.qwen_marking_keys || {}).valid_app_words || []).slice();
+          pMarks = num(bq.mark_value) || t[2];
+          pType = 'paper1_' + pMarks + 'm'; pPaper = 1;
+          const opt = QTYPES.find(x => x[0] === pType);
+          if (opt) $b('[data-bt-type]').value = pType;
+          scheme = pScheme;
+          note = `Matched a bank question (${pMarks} marks) — marking against its own mark scheme.`;
+        }
+        const p = { answer: ans, questionId: 'marker', questionType: pType, paper: pPaper, markValue: pMarks, mark_value: pMarks, questionText: qtext, question_text: qtext, caseStem: pStem, caseMainStem: pStem, scenario_stem: pStem, model_answer: pModel, modelAnswer: pModel, mark_scheme: pScheme, markScheme: pScheme, qwen_marking_keys: { valid_app_words: pApp }, validAppWords: pApp, requireScheme: true };
+        st.textContent = note || aiBusyText();
+        const r = await mark(p);
+        $b('[data-bt-result]').innerHTML = resultHtml(r, pMarks, pModel); st.textContent = note;
+        if (r && !r.unmarkable) {
+          const now = new Date().toISOString(), label = (QTYPES.find(x => x[0] === pType) || t)[1];
+          saveSubmission({ id: 'marker-' + Date.now(), questionId: 'marker', questionTitle: 'AI marker · ' + label + (qtext ? ' · ' + qtext.slice(0, 80) : ''), questionText: qtext, marks: pMarks, paper: pPaper, syllabus: '0264', unit: '', studentAnswer: ans, wordCount: words(ans), timeSpentSeconds: 0, result: Object.assign({}, r, { maxMarks: r.maxMarks || pMarks, percentage: r.percentage != null ? r.percentage : Math.round(num(r.totalScore) / pMarks * 100), evaluatedAt: now }), timestamp: now });
+          drawRecent();
+        }
+        $b('[data-bt-result]').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } catch (er) { st.textContent = (er && er.message) || 'The answer could not be marked. Try again.'; }
       finally { b.disabled = false; }
     });
