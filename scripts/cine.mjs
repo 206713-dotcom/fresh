@@ -11,6 +11,10 @@ export function words(id) {   // the film without a picture
   for (const f of ['practical/vendor/three.min.js', 'beyond/js/vl-core.js', 'beyond/js/cine-kit.js', 'beyond/js/cine.js', `beyond/cine/${id}.js`]) vm.runInContext(rd(f), ctx, { filename: f });
   const film = ctx.Cine.LIB[id], made = film.make(ctx.CineKit.kit(ctx.THREE, null)); return { film, v: ctx.BVLCore.prepare(ctx.Cine.raw(film, made.scenes)) };
 }
+let lib; const title = id => {   // its name, without building the film
+  if (!lib) { lib = { console, setTimeout, performance, location: { hostname: 'localhost' }, localStorage: { getItem: () => null, setItem() { } }, document: { addEventListener() { } } }; lib.window = lib.self = lib; vm.createContext(lib); for (const f of ['practical/vendor/three.min.js', 'beyond/js/vl-core.js', 'beyond/js/cine-kit.js', 'beyond/js/cine.js']) vm.runInContext(rd(f), lib, { filename: f }); }
+  vm.runInContext(rd(`beyond/cine/${id}.js`), lib, { filename: id }); return lib.Cine.LIB[id].title;
+};
 const PAGE = `<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="katex-core.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="cine.css"><body style="margin:0"><div id="r" class="film-host cine-host"></div><script>window.CINE_DEBUG=[]</script><script src="js/katex.min.js"></script><script src="js/mathexpr.js"></script><script src="js/vl-core.js"></script><script src="js/narration.js"></script><script src="js/cine.js"></script><script>
 window.GC={tex:(s,d)=>katex.renderToString(s,{displayMode:!!d,throwOnError:false}),inline:s=>String(s).replace(/\\$([^$]+)\\$/g,(m,x)=>katex.renderToString(x,{throwOnError:false}))};
 (async()=>{try{const id=location.hash.slice(1);await Cine._need();await Cine._load(id);window.P=Cine._player(document.getElementById('r'),id,Cine.LIB[id]);await document.fonts.ready}catch(e){window.FAIL=String(e.stack)}})()</script>`;
@@ -46,7 +50,7 @@ else if (cmd === 'stills') {
     o.errs.push(...await p.evaluate(() => [...new Set(CINE_DEBUG)].slice(0, 3))); console.log(name + ': ' + out.join(', ')); await p.close();
   } say(o.errs); await o.end();
 } else if (cmd === 'list') {
-  const f = path.join(ROOT, 'beyond/js/cine.js'), s = fs.readFileSync(f, 'utf8'), L = {}; for (const x of fs.readdirSync(path.join(ROOT, 'beyond/cine')).filter(x => /^[a-z0-9]+-\d-\d\.js$/.test(x)).sort()) { const id = x.slice(0, -3); if (fs.existsSync(path.join(ROOT, `beyond/img/cine-${id}.jpg`))) L[id] = words(id).film.title; else console.log(id + ' has no picture yet: left out'); }
+  const f = path.join(ROOT, 'beyond/js/cine.js'), s = fs.readFileSync(f, 'utf8'), L = {}; for (const x of fs.readdirSync(path.join(ROOT, 'beyond/cine')).filter(x => /^[a-z0-9]+-\d+-\d+\.js$/.test(x)).sort()) { const id = x.slice(0, -3); if (fs.existsSync(path.join(ROOT, `beyond/img/cine-${id}.jpg`))) L[id] = title(id); else console.log(id + ' has no picture yet: left out'); }
   const rec = path.join(ROOT, 'beyond/audio/cine'), R = fs.existsSync(rec) ? fs.readdirSync(rec).map(x => x.slice(0, -5)).filter(x => L[x]).sort() : [];
   fs.writeFileSync(f, s.replace(/REC = \[[^\]]*\]/, () => `REC = [${R.map(x => `'${x}'`).join(', ')}]`).replace(/LIST = \{[^}]*\}/, () => `LIST = {\n      ${Object.entries(L).map(([k, t]) => `'${k}': ${JSON.stringify(t)}`).join(', ')}\n    }`)); console.log(Object.keys(L).length + ' films, ' + R.length + ' of them recorded');
 }
