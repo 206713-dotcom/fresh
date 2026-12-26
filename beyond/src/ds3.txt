@@ -70,7 +70,7 @@ N: [2] Expected hull corners for a million points in a square, $\frac83\ln n$? G
 N: [2] Chan's cost $n\log_2 h$ in millions, for $n=10^6$ and $h=40$? Give your answer to 3 significant figures. = 5.32193 ~ 0.006
 N: [2] How many points can lie in the strip rectangle, by the square argument? = 8 ~ 0.032
 N: [2] Distance calculations for the plain closest pair with 2000 points? Give your answer to 3 significant figures. = 1999000.0 ~ 6000.0
-N: [2] Gap between neighbouring doubles near $4\cdot10^{18}$, that is $4\cdot10^{18}\cdot2^{-52}$? Give your answer to 3 significant figures. = 888.178 ~ 0.6
+N: [2] Gap between neighbouring doubles near $4\cdot10^{18}$, which lies between $2^{61}$ and $2^{62}$, so that the gap is $2^{61}\cdot2^{-52}$? = 512 ~ 0.6
 N: [2] Sweep cost $(n+k)\log_2 n$ in thousands, $n=1000$, $k=3000$? Give your answer to 3 significant figures. = 39.8631 ~ 0.06
 N: [2] Radius of the smallest circle round $(0,0),(6,0),(0,8)$? = 5 ~ 0.02
 C: [1] The sign of $D$ tells you | the distance between the points | *which side $c$ lies on | the area only | the order of sorting | Left, right or in a line.
