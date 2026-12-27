@@ -50,6 +50,15 @@
   .bp-case { top: calc(var(--bar, 60px) + 12px); max-height: calc(100vh - var(--bar, 60px) - 24px); }
 }
 
+/* "What each band needs" dropdown — one-line trigger, bands hidden until opened */
+.bm-ladder { display: block; min-width: 0; padding: 0; border: 1px solid var(--line, rgba(19, 44, 39, .13)); border-radius: 10px; background: var(--card, #fff); }
+.bm-ladder-toggle { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 10px; background: none; color: var(--ink, #132c27); font: 600 13px/1.35 var(--display, sans-serif); text-align: left; white-space: nowrap; cursor: pointer; }
+.bm-ladder-toggle:hover { color: var(--hue, #3f8f5f); }
+.bm-ladder-toggle:focus-visible { outline: 2px solid var(--hue, #3f8f5f); outline-offset: -2px; }
+.bm-band-chev { flex: none; width: 7px; height: 7px; margin: -3px 2px 0 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .16s ease; }
+.bm-ladder-toggle[aria-expanded="true"] .bm-band-chev { margin-top: 3px; transform: rotate(-135deg); }
+.bm-ladder-body[hidden] { display: none !important; }
+
 /* ============ Midnight (html.dark) overrides ============ */
 /* Dark surfaces: bg var(--card), text var(--ink), muted var(--muted), borders var(--line),
    pressed/on state var(--green) with light text. html.dark prefix raises specificity above
@@ -80,3 +89,9 @@ html.dark .wq-timer { border-color: var(--line); background: var(--card); }
 html.dark .bp-t-clock { color: var(--ink); }
 html.dark .bp-t-btn { color: var(--muted); }
 html.dark .bp-t-btn:hover { background: var(--line); color: var(--ink); }
+
+/* mark-band dropdown trigger */
+html.dark .bm-ladder { border-color: var(--line); background: var(--card); }
+html.dark .bm-ladder-toggle { color: var(--ink); }
+html.dark .bm-ladder-toggle:hover { color: var(--green); }
+html.dark .bm-ladder-toggle:focus-visible { outline-color: var(--green); }
