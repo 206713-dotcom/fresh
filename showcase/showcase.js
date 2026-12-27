@@ -129,7 +129,7 @@
   async function start() {
     if (!root.classList.contains('sc-film')) return;
     try {
-      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=4'); await Promise.all([`isles.js?v=${V}`, 'film.js?v=4'].map(load));
+      await load('../practical/vendor/three.min.js'); await load('../community/isle.js?v=4'); await Promise.all([`isles.js?v=${V}`, 'film.js?v=5'].map(load));
       film = await FreshFilm({
         v: 4, scenes: SCENES, groups: GROUPS, list: L, view: show, lost: flat, at: () => SCENES.findIndex((v) => v.id === next.scene), pic: (b) => `img/${b.id}.webp?v=1`, ground: (old) => { const s = old ? now : next, b = s.build === undefined ? null : B[s.build]; return b && s.scene === 'sky' ? [b.sky[1], b.sky[2]] : SCENES.find((v) => v.id === s.scene).ground; }, door: () => was && [...document.querySelectorAll('#choose a')].find((a) => a.getAttribute('href') === '#' + was.at),
         step: () => next, go: (h) => { push(h); return -1; }, open: (i) => { if (L[i]) push(L[i] === YOURS ? 'make' : L[i].id); },

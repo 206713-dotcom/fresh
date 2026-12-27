@@ -69,10 +69,11 @@ void main(){vec2 q=abs(vec2(u.x,1.-u.y)*res-box.xy)-box.zw+rad;float d=length(ma
     free.tall = tall; if (tall) { const top = words.bottom - r.top + 6; Object.assign(free, { x: 0, w, y: top, h: Math.max(110, low - top) }); } else { const left = Math.min(Math.max(words.right, list ? list.right : 0) - r.left + 14, w * .62); Object.assign(free, { x: left, w: w - left - Math.max(16, w * .025), y: 68, h: h - 68 - 22 }); }
   }
   const paint = (g) => { WAY.low.value.set(g[0]); WAY.high.value.set(g[1]); }, local = (e) => { if (!e) return null; const a = e.getBoundingClientRect(), b = hero.getBoundingClientRect(); return a.width ? { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height } : null; };
+  const same = (k) => { say.view(); room = ''; made[k].step && made[k].step(); };          // the step changes and its scene is on the screen already, also while the last colour is still going
   /* to the step that say.view() puts on the page, in scene k: out of the element that was tapped, or `back` into the one that leads here. In the same scene the
      picture stays and changes by itself; from further down the page the new screen is there at once when the page jumps up */
   function open(k, o = {}) {
-    hinted = null; if (cut && cut.to === k && cut.v <= 1) { if (cut.shown) { say.view(); room = ''; if (on === k) made[k].step && made[k].step(); } return; } if (!cut && on === k) { say.view(); room = ''; made[k].step && made[k].step(); return; }
+    hinted = null; if (cut && cut.to === k && cut.v <= 1) { if (cut.shown) { say.view(); room = ''; if (on === k) made[k].step && made[k].step(); } return; } if (on === k && (!cut || cut.v > 1)) return same(k);
     build(k); const seen = on >= 0 && hero.getBoundingClientRect().bottom > 120, back = !!o.back && seen; paint(back ? say.ground(true) : say.ground()); hero.classList.add('is-cut');
     if (!seen) { cut = { v: 1, to: k, shown: true, held: 0 }; say.view(); st.fit(); } else if (cut && cut.v <= 1) Object.assign(cut, { to: k, shown: false, wait: 0, back: false }); else cut = { v: 0, to: k, back, rect: back ? null : local(o.from) };
   }
@@ -84,11 +85,11 @@ void main(){vec2 q=abs(vec2(u.x,1.-u.y)*res-box.xy)-box.zw+rad;float d=length(ma
     if (cut) {
       if (cut.v < 1) cut.v = Math.min(1, cut.v + dt / (cut.back ? .18 : .36));
       else if (cut.v === 1) {
-        const k = cut.to; if (!cut.shown) { cut.shown = true; say.view(); }
+        const k = cut.to; if (!cut.shown) { cut.shown = true; if (on === k) same(k); else say.view(); }
         if (!made[k] && !SCENES[k].off) { build(k); if (performance.now() - (cut.wait = cut.wait || performance.now()) > 9000) SCENES[k].off = true; }
         else if (!made[k]) return say.lost();             // it cannot be drawn: the page gets its still picture
         else if (on !== k && made[k].ready && !made[k].ready()) { /* it keeps its plain colour a moment longer */ }
-        else if (on !== k) { swap(k); cut.held = 0; } else if ((cut.held += dt || .01) > .05) { cut.v = 1.0001; if (cut.back) cut.rect = local(say.door()); }
+        else if (on !== k) { swap(k); cut.held = 0; } else if ((cut.held = (cut.held || 0) + (dt || .01)) > .05) { cut.v = 1.0001; if (cut.back) cut.rect = local(say.door()); }
       } else { cut.v += Math.min(dt, .034) / (cut.back ? .46 : .38); if (cut.v > 1.2 && !cut.said) { cut.said = true; hero.classList.remove('is-cut'); } if (cut.v >= 2) cut = null; }
       over.visible = !!cut; if (cut) draw(cut);
     }
