@@ -1,234 +1,68 @@
 <!DOCTYPE html>
+<!-- Written by subjects/course-kit/build.mjs from spanish/site.mjs. Change those, not this file. -->
 <html lang="en" data-v="2" data-site="spanish">
 <head>
 <link rel="stylesheet" href="../../gis-points.css?v=9">
-<script src="../../gis-points.js?v=27"></script>
-<script>if(location.search.includes('from=planner')||/^#(g|t|x|words|mock)/.test(location.hash)){location.replace('course.html'+location.search+location.hash);}</script>
+<script src="../../gis-points.js?v=26"></script>
 <meta charset="utf-8">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6e6cf">
-<meta name="description" content="Cambridge IGCSE Spanish 0530 for exams in 2025, 2026 and 2027: syllabus, four papers, topic areas, and practice for reading, speaking, writing and vocabulary.">
-<title>Spanish 0530 Overview | Fresh</title>
+<meta name="description" content="Fresh Spanish for Cambridge IGCSE 0530: grammar, topic words with sound, role plays, practice papers and flashcards.">
+<title>Spanish | Fresh</title>
 <link rel="stylesheet" href="../chemistry/fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="../course-kit/base.css?v=3">
+<link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="../format.css?v=3">
 <link rel="stylesheet" href="../course-kit/kit.css?v=3">
 <link rel="stylesheet" href="../nav.css?v=1">
 <link rel="stylesheet" href="../wow.css?v=1">
 <link rel="stylesheet" href="look.css?v=2">
-<link rel="stylesheet" href="spanish.css?v=1">
 </head>
 <body>
 <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
-  <a class="fresh-subject-title" href="index.html">Spanish</a>
+  <a class="fresh-subject-title" href="#home">Spanish</a>
 </nav>
+<div class="science-loading" id="science-loading" data-subject="Spanish">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Spanish</h1>
+    <p role="status">Loading the lessons…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Spanish. <a href="../../">Back to Fresh</a></p></noscript>
+<script src="../science-loading.js?v=1"></script>
 <header class="bar" id="bar">
-  <nav class="tabs" id="tabs" aria-label="Spanish sections">
-    <a href="index.html" class="is-on">Overview</a>
-    <a href="listening.html">Listening</a>
-    <a href="reading.html">Reading</a>
-    <a href="speaking.html">Speaking</a>
-    <a href="writing.html">Writing</a>
-    <a href="vocabulary.html">Vocabulary</a>
-  </nav>
+  <nav class="tabs" id="tabs" aria-label="Parts of the course"><a href="#grammar" style="--hue:var(--gram)">Grammar</a><a href="#topics" style="--hue:var(--topi)">Topics</a><a href="#exam" style="--hue:var(--exam)">Exam skills</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 4.500 4.500M11 4.500a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z"/></svg><input id="q" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search Spanish"><div class="results" id="results" hidden></div></div>
+  <a class="tool" href="#tools" title="Trainers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l9-9M14 10l-2-2 5-5 4 4-5 5zM5 19l-1-3 3-3"/></svg><span>Trainers</span></a>
+  <a class="tool" href="#mocks" title="Papers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3.500 3.500v13.500H6zM9 12l2 2 4-4M9 17h6"/></svg><span>Papers</span></a>
+  <a class="tool" href="#flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12v13H8zM5 16V4h11"/></svg><span>Flashcards</span></a>
   <a class="tool" href="../../planner.html" title="Planner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><span>Planner</span></a>
   <button type="button" class="tool menu-btn" id="menuBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Everything in Spanish" hidden>
   <div class="menu-in">
-    <section><h2>Qualification</h2><a href="index.html">Overview</a><a href="vocabulary.html">Vocabulary</a><a href="course.html">Old lesson library</a></section>
-    <section><h2>The four papers</h2><a href="listening.html">Paper 1: Listening</a><a href="reading.html">Paper 2: Reading</a><a href="speaking.html">Paper 3: Speaking</a><a href="writing.html">Paper 4: Writing</a></section>
-    <section><h2>Look up</h2><a href="../key-notes/#spanish">Key notes</a><a href="../../planner.html">Planner</a><a href="../../">All Fresh subjects</a></section>
+    <section><h2>Learn</h2><a href="#course">All lessons</a><a href="#grammar">Grammar and sounds</a><a href="#topics">The five topic areas</a><a href="#exam">The four papers</a></section>
+    <section><h2>Practise</h2><a href="#tools">Trainers</a><a href="#mocks">Practice papers</a><a href="#flashcards">Flashcards</a></section>
+    <section><h2>Look up</h2><a href="../key-notes/#spanish">Key notes</a><a href="#glossary">Word list</a><a href="../../planner.html">Planner</a><a href="#about">About this site</a></section>
     <p><a href="../../">All Fresh subjects</a><button type="button" class="chip" data-close>Close</button></p>
   </div>
 </div>
-<main id="view">
-  <div class="page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Fresh</a><span>Spanish</span></nav>
-    <header class="page-head has-qa"><p class="kicker">Cambridge IGCSE 0530 · 2025, 2026 and 2027</p><h1>Spanish</h1><p>The syllabus, the four papers and the five topic areas, with practice pages for reading, speaking, writing and vocabulary.</p></header>
-
-    <div class="es-nums">
-      <div class="es-num"><b>170 marks</b><span>Across the four papers</span></div>
-      <div class="es-num"><b>4 papers</b><span>All four are compulsory</span></div>
-      <div class="es-num"><b>25% each</b><span>Equal weight in the grade</span></div>
-      <div class="es-num"><b>A*–G</b><span>Available grade range</span></div>
-    </div>
-
-    <section class="es-card" aria-labelledby="qual-title">
-      <h2 id="qual-title">What the qualification is</h2>
-      <p>Cambridge IGCSE Spanish, syllabus code 0530, is graded A* to G. Every candidate takes all four papers; each is worth 25%, giving 170 marks in total. Exams are held in June and November, with a March series for centres in India. This section covers exams in 2025, 2026 and 2027.</p>
-      <p>The level is around CEFR A2 with elements of B1. You are expected to understand and use Spanish in familiar everyday situations, follow clear speech and short texts, and write simple connected pieces.</p>
-      <div class="call warn"><p class="lbl">Syllabus year</p><p>These pages follow the 2025–2027 syllabus (0530), not the newer 2028 syllabus. Check with your centre which syllabus applies to your exam series.</p></div>
-      <div class="call"><p class="lbl">Exam rules</p><p>Dictionaries are not allowed in any paper. All questions requiring written answers must be answered in Spanish.</p></div>
-    </section>
-
-    <section class="es-card" aria-labelledby="papers-title">
-      <h2 id="papers-title">The four papers at a glance</h2>
-      <p>Each paper tests a different skill and carries the same weight. The timings, marks and question structure below are for 0530 in 2025, 2026 and 2027.</p>
-      <div class="es-table-wrap">
-        <table class="es-table">
-          <thead>
-            <tr><th scope="col">Paper</th><th scope="col">Time</th><th scope="col">Marks</th><th scope="col">Question structure</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Paper 1: Listening</th>
-              <td>About 50 minutes, including 6 minutes to transfer answers</td>
-              <td>40</td>
-              <td>37 multiple-choice and matching questions across six groups worth 8 + 6 + 5 + 9 + 6 + 6 marks. Every recording is heard twice; answers are transferred onto a separate sheet at the end.</td>
-            </tr>
-            <tr>
-              <th scope="row">Paper 2: Reading</th>
-              <td>1 hour</td>
-              <td>45</td>
-              <td>Six groups worth 5, 5, 7, 12, 5 and 11 marks: multiple-choice, matching and short-answer questions. 23 of the 45 marks are short answers produced in Spanish.</td>
-            </tr>
-            <tr>
-              <th scope="row">Paper 3: Speaking</th>
-              <td>About 10 minutes, plus 10 minutes of supervised preparation</td>
-              <td>40</td>
-              <td>An unassessed warm-up of about 30 seconds; one role play of five transactional questions (about 2 minutes, 10 marks, 2 marks each); two topic conversations of 4 minutes each (15 marks for Communication and 15 marks for Quality of Language across both). No notes are allowed during preparation. Internally assessed and externally moderated.</td>
-            </tr>
-            <tr>
-              <th scope="row">Paper 4: Writing</th>
-              <td>1 hour</td>
-              <td>45</td>
-              <td>Q1 form filling (5 marks); Q2 directed writing of 80–90 words (12 marks); Q3 a choice of email/letter or article/blog of 130–140 words (28 marks).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="topics-title">
-      <div class="es-card">
-        <h2 id="topics-title">The five topic areas</h2>
-        <p>The syllabus sets five broad topic areas. They provide the contexts for vocabulary, grammar and structures. The sub-topics below are the syllabus's own examples of what teachers may choose to focus on; they are examples only, not a prescribed or exhaustive list.</p>
-      </div>
-      <div class="cards">
-        <article class="es-card">
-          <h3>A. Everyday activities</h3>
-          <ul>
-            <li>Time expressions (e.g. telling the time, days, days of the week, months, seasons)</li>
-            <li>Food and drink (e.g. meals, fruit and vegetables, meat, fish and seafood, snacks, drinks, cutlery and utensils)</li>
-            <li>The human body and health (e.g. parts of the body, health and illness)</li>
-            <li>Travel and transport</li>
-          </ul>
-        </article>
-        <article class="es-card">
-          <h3>B. Personal and social life</h3>
-          <ul>
-            <li>Self, family and friends</li>
-            <li>In the home (e.g. rooms, living room, kitchen, bedroom, bathroom, furniture and furnishings, garden, household appliances)</li>
-            <li>Colours</li>
-            <li>Clothes and accessories</li>
-            <li>Leisure time (e.g. things to do, hobbies, sport)</li>
-          </ul>
-        </article>
-        <article class="es-card">
-          <h3>C. The world around us</h3>
-          <ul>
-            <li>People and places (e.g. continents, countries and nationalities, compass points)</li>
-            <li>The natural world, the environment, the climate and the weather</li>
-            <li>Communications and technology (e.g. the digital world, documents and texts)</li>
-            <li>The built environment (e.g. buildings and services, urban areas, shopping)</li>
-            <li>Measurements (e.g. size, shape)</li>
-            <li>Materials</li>
-          </ul>
-        </article>
-        <article class="es-card">
-          <h3>D. The world of work</h3>
-          <ul>
-            <li>Education (e.g. learning institutions, education and training, the classroom, learning tools, subjects, studying)</li>
-            <li>Work (e.g. jobs and careers, the workplace)</li>
-          </ul>
-        </article>
-        <article class="es-card">
-          <h3>E. The international world</h3>
-          <ul>
-            <li>Countries, nationalities and languages</li>
-            <li>Culture, customs, faiths and celebrations</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section aria-labelledby="skills-title">
-      <h2 id="skills-title">Work through the four papers</h2>
-      <div class="cards">
-        <a class="lcard panel" href="listening.html">
-          <div class="lcard-top"><b>01</b><span class="chip">40 marks</span></div>
-          <h3>Paper 1: Listening</h3>
-          <p>Links out to PapaCambridge past papers and audio only. This page does not host listening questions or answer keys.</p>
-          <ul>
-            <li>37 multiple-choice and matching questions</li>
-            <li>Every recording heard twice</li>
-          </ul>
-          <span class="lcard-foot">About 50 minutes · 6 minutes to transfer</span>
-        </a>
-        <a class="lcard panel" href="reading.html">
-          <div class="lcard-top"><b>02</b><span class="chip">45 marks</span></div>
-          <h3>Paper 2: Reading</h3>
-          <p>Practice with multiple-choice, matching and short answers in Spanish, with model answers and marks so you can check your work.</p>
-          <ul>
-            <li>Six question groups</li>
-            <li>23 marks of short answers in Spanish</li>
-          </ul>
-          <span class="lcard-foot">1 hour · 45 marks</span>
-        </a>
-        <a class="lcard panel" href="speaking.html">
-          <div class="lcard-top"><b>03</b><span class="chip">40 marks</span></div>
-          <h3>Paper 3: Speaking</h3>
-          <p>Practice the role play and two topic conversations, with 4-minute timers for each topic conversation.</p>
-          <ul>
-            <li>Five transactional questions in the role play</li>
-            <li>Two topic conversations of 4 minutes each</li>
-          </ul>
-          <span class="lcard-foot">About 10 minutes plus 10 minutes' preparation</span>
-        </a>
-        <a class="lcard panel" href="writing.html">
-          <div class="lcard-top"><b>04</b><span class="chip">45 marks</span></div>
-          <h3>Paper 4: Writing</h3>
-          <p>Three real tasks with their word counts and a checklist to work through before you finish.</p>
-          <ul>
-            <li>Form filling and 80–90 words of directed writing</li>
-            <li>Email/letter or article/blog, 130–140 words</li>
-          </ul>
-          <span class="lcard-foot">1 hour · 45 marks</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="es-card" aria-labelledby="vocab-title">
-      <h2 id="vocab-title">Vocabulary</h2>
-      <p>Topic vocabulary is grouped by the five syllabus areas so you can revise words in context. The list is a guide, not prescriptive or exhaustive, and the syllabus gives no minimum word count.</p>
-      <p><a class="btn" href="vocabulary.html">Open the vocabulary list</a> <a class="chip" href="course.html">Old lesson library</a></p>
-    </section>
-
-    <nav class="lect-nav" aria-label="Spanish pages">
-      <a href="course.html"><small>Legacy</small><b>Old lesson library</b></a>
-      <a href="listening.html"><small>Next</small><b>Paper 1: Listening</b></a>
-    </nav>
-  </div>
-</main>
-<footer class="foot">
-  <span>Cambridge IGCSE Spanish 0530 for exams in 2025, 2026 and 2027. Fresh is not connected with Cambridge.</span>
-  <a href="../../">Back to Fresh</a> <a href="../../privacy.html">Privacy notice</a>
-</footer>
+<main id="view" tabindex="-1"></main>
+<script defer src="../course-kit/parse.js?v=3"></script>
+<script defer src="../course-kit/kw.js?v=3"></script>
+<script defer src="../course-kit/say.js?v=3"></script>
+<script defer src="../course-kit/draw.js?v=3"></script>
+<script defer src="art.js?v=2"></script>
 <script defer src="../nav.js?v=1"></script>
+<script defer src="../course-kit/app.js?v=3"></script>
 <script defer src="../wow.js?v=1"></script>
-<script>
-(() => {
-  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
-  if (!btn || !menu) return;
-  const close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-  btn.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
-  menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('[data-close], a')) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-})();
-</script>
 </body>
 </html>
