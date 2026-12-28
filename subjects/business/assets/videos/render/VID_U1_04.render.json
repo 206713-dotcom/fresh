@@ -34,7 +34,7 @@
         "Sole trader and partnership",
         "Private Ltd and public Plc",
         "Franchise and joint venture",
-        "Public corporation"
+        "Social enterprise"
       ],
       "elements": [
         {
@@ -57,8 +57,8 @@
         },
         {
           "type": "org_node",
-          "id": "public",
-          "label": "Public corporation",
+          "id": "social",
+          "label": "Social enterprise",
           "color": "#2E8B57"
         }
       ],
@@ -73,12 +73,12 @@
         },
         {
           "at_sec": 16,
-          "directive": "Reveal franchise, joint venture and public corporation nodes"
+          "directive": "Reveal franchise, joint venture and social enterprise nodes"
         }
       ],
       "chart": {},
       "narration": {
-        "text": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a public corporation is state-owned.",
+        "text": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a social enterprise helps people.",
         "words": 67,
         "wpm": 154.6,
         "captions": [
@@ -115,7 +115,7 @@
           {
             "in": 21.343,
             "out": 26,
-            "text": "A joint venture shares a project, and a public corporation is state-owned."
+            "text": "A joint venture shares a project, and a social enterprise helps people."
           }
         ]
       }

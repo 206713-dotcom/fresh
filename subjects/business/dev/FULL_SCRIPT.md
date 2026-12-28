@@ -1402,7 +1402,7 @@ Scene 8 (190-220s): Final check. Northbeam Couriers buys Vertex Van Bodies, whic
 
 ## VID_U1_04 | 1.4 | Visualising Ownership, Liability and Business Structures
 
-Scene 1 (0-26s): There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a public corporation is state-owned.
+Scene 1 (0-26s): There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a social enterprise helps people.
 
 Scene 2 (26-52s): Rillstone Pottery is a sole trader: one owner controls the business and keeps all profit. Decisions are quick. But a sole trader has unlimited liability. The owner can be held responsible for business debts, so personal savings may be at risk. Capital is limited to the owner's own money. Because there is no separate legal identity, therefore limited liability never protects a sole trader.
 
@@ -1784,7 +1784,7 @@ Scene 9 (224-256s): Time to apply this. Imagine interest rates rise and income t
 
 ## VID_U6_02 | 6.2 | Visualising Externalities, Ethics and Pressure Groups
 
-Scene 1 (0-20s): Meet Cocoa Grove Collective, a co operative that runs a cocoa processing plant. Thick arrows spill out of the factory: smoke, waste water and jobs. Some spillovers harm neighbours, others help them. These effects sit outside the firm's own accounts, yet they shape real decisions for everyone nearby.
+Scene 1 (0-20s): Meet Cocoa Grove Collective, a social enterprise that runs a cocoa processing plant. Thick arrows spill out of the factory: smoke, waste water and jobs. Some spillovers harm neighbours, others help them. These effects sit outside the firm's own accounts, yet they shape real decisions for everyone nearby.
 
 Scene 2 (20-48s): External costs are costs imposed on a third party, independent of the original transaction. The plant pays one hundred fifty thousand pounds to treat waste water. Untreated discharge would impose four hundred thousand pounds of cleanup and health costs on the town. Social cost is private cost plus external cost: five hundred fifty thousand pounds. The price of cocoa does not include that damage, so the market overproduces it.
 
@@ -1792,11 +1792,11 @@ Scene 3 (48-72s): External benefits are gains imposed on a third party, independ
 
 Scene 4 (72-100s): Sustainable development means meeting today's needs without damaging tomorrow's. On screen, three pillars hold up a platform: economic profit, social fairness and environmental care. If one pillar shrinks, the platform tilts. Cocoa Grove must earn enough, pay fairly and protect the river, or the whole business becomes unstable. A fair price to farmers keeps the supply chain reliable. Clean water keeps the licence. Both protect long term profit.
 
-Scene 5 (100-132s): Ethical issues create conflicts. Wages here are eight pounds an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand pounds a year. Certified cocoa costs two thousand one hundred pounds a tonne instead of one thousand eight hundred, adding six hundred thousand pounds on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the co operative's reputation.
+Scene 5 (100-132s): Ethical issues create conflicts. Wages here are eight pounds an hour; a fair wage is ten. For one hundred twenty workers on forty hour weeks across fifty working weeks, that adds four hundred eighty thousand pounds a year. Certified cocoa costs two thousand one hundred pounds a tonne instead of one thousand eight hundred, adding six hundred thousand pounds on two thousand tonnes. Cheaper inputs lift short term margin, but they may hide child labour and damage the social enterprise's reputation.
 
 Scene 6 (132-160s): A pressure group is people acting together to force businesses or governments to adopt policies. Campaign waves roll over Cocoa Grove on screen. Twelve thousand subscribers share a boycott call. If eight percent of five million pounds of sales is lost, that is four hundred thousand pounds. Firms can engage, publish transparent reports or change suppliers. Ignoring legitimate concerns can escalate reputational damage and invite legal action.
 
-Scene 7 (160-196s): Two sides, one decision. Being ethical can improve reputation, attract customers and employees, and reduce legal risk. Loyal buyers may accept a higher price. Yet ethical sourcing raises costs, and a price disadvantage can lose price sensitive orders. Paying fair wages may force job cuts instead of fairer jobs. The balance depends on whether customers value the story enough to pay. In a downturn, cost cutting may win the argument; in a boom, brand trust can win it for this co operative and its buyers.
+Scene 7 (160-196s): Two sides, one decision. Being ethical can improve reputation, attract customers and employees, and reduce legal risk. Loyal buyers may accept a higher price. Yet ethical sourcing raises costs, and a price disadvantage can lose price sensitive orders. Paying fair wages may force job cuts instead of fairer jobs. The balance depends on whether customers value the story enough to pay. In a downturn, cost cutting may win the argument; in a boom, brand trust can win it for this social enterprise and its buyers.
 
 Scene 8 (196-228s): Cocoa Grove chooses a middle path. Because untreated waste harms the river, therefore the firm installs treatment and raises prices slightly, so the licence is safe. It keeps certified cocoa for its premium line and cheaper beans for standard bars. That protects margin and reputation at once. Transparent reporting turns the pressure group from an opponent into a critic it can answer. Costs rise, but sales hold and the town keeps its clean water supply for years.
 
