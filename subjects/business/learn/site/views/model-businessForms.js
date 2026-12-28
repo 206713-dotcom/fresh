@@ -2,8 +2,10 @@
  *
  * Seven ownership forms from lesson 1.3. Pick a form and the canvas draws who owns and controls it, how
  * capital is raised and who carries the risk; a second pick compares two forms side by side on liability,
- * capital and control. Every fact is taken from lesson 1.3 (concepts, exam tip and practice); where the
- * lesson does not state a point (for example a franchisee's liability) the model says so on screen.
+ * capital and control. Lesson 1.3 (concepts, exam tip and practice) supplies the core facts; for franchise,
+ * joint venture and social enterprise, where liability depends on the legal structure, the model explains
+ * that dependence explicitly. Where the lesson does not state a point (e.g. a social enterprise's control),
+ * the model says so on screen.
  * Self-contained: registers through Models.register() (models.js), so Models.clear() tears it down and
  * Models.mount() redraws it on resize while the click handler replays the selected seg buttons.
  */
@@ -92,37 +94,37 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     fran: {
       name: 'Franchise', short: 'Franchise',
       owns: 'The franchisor owns the brand and operating system; the franchisee runs an outlet using them.',
-      liability: NS + '.',
+      liability: 'Depends on the legal structure: a franchisee operating through a limited company usually has limited liability, but still carries the business risk, contractual obligations and franchise fee commitments (personal guarantees can remove that protection).',
       capital: 'The franchisee pays fees; the franchisor expands with less capital.',
       control: 'The franchisee follows the franchisor’s rules, which reduces independence.',
       adv: 'The franchisee gets an established brand, a proven operating model and support.',
       watch: 'Reduces the franchisee’s independence and can be expensive; the franchisor must protect its reputation.',
-      liabKind: 'none', liabCanvas: 'Not stated in this lesson',
-      cmpLiab: NS, cmpCap: 'Fees; franchisor expands with less capital', cmpCtrl: 'Franchisee follows rules',
+      liabKind: 'depends', liabCanvas: 'Limited if via a limited company; contract & fee obligations remain',
+      cmpLiab: 'Usually limited if via a limited company; contract & fee risk remains', cmpCap: 'Fees; franchisor expands with less capital', cmpCtrl: 'Franchisee follows rules',
       foot: 'Franchisee pays fees and follows rules; franchisor expands with less capital.'
     },
     jv: {
       name: 'Joint venture', short: 'Joint venture',
       owns: 'Separate businesses sharing a specific project.',
-      liability: NS + '.',
+      liability: 'Depends on the structure: if the venture is a separate limited company, liability is usually limited to the amount invested; if unincorporated, the partners can face joint and several (unlimited) liability.',
       capital: 'Spreads cost and risk between the separate businesses.',
       control: 'The project is shared; the businesses remain separate.',
       adv: 'Spreads cost and risk while each business stays separate.',
       watch: 'It is not a merger: the businesses remain separate while sharing a specific project.',
-      liabKind: 'none', liabCanvas: 'Not stated in this lesson',
-      cmpLiab: NS, cmpCap: 'Spreads cost and risk', cmpCtrl: 'Shared project; businesses stay separate',
+      liabKind: 'depends', liabCanvas: 'Limited if a separate company; joint & several if unincorporated',
+      cmpLiab: 'Limited to investment if incorporated; joint & several if not', cmpCap: 'Spreads cost and risk', cmpCtrl: 'Shared project; businesses stay separate',
       foot: 'Shared project — the businesses remain separate (not a merger).'
     },
     social: {
       name: 'Social enterprise', short: 'Social enterprise',
       owns: 'An organisation that trades to meet a social aim.',
-      liability: NS + '.',
+      liability: 'Depends on its legal form: most are companies limited by guarantee or by shares, so members’ liability is usually limited to their guarantee or share investment.',
       capital: 'Trading covers its costs.',
       control: 'The lesson defines it by purpose: it trades to meet a social aim while covering its costs.',
       adv: 'Meets a social aim while covering its costs through trading.',
       watch: 'It must cover its costs from trading while meeting its social aim.',
-      liabKind: 'none', liabCanvas: 'Not stated in this lesson',
-      cmpLiab: NS, cmpCap: 'Trading covers its costs', cmpCtrl: NS,
+      liabKind: 'depends', liabCanvas: 'Usually limited — depends on legal form (guarantee or shares)',
+      cmpLiab: 'Usually limited (depends on legal form)', cmpCap: 'Trading covers its costs', cmpCtrl: NS,
       foot: 'Trades to meet a social aim while covering its costs.'
     }
   };
@@ -195,7 +197,7 @@ html.dark .bm-cmp .n { color: var(--ink-3, var(--ink-2)); }
     g.font = '700 12px Jost, system-ui, sans-serif'; g.fillStyle = col; g.fillText('LIABILITY', x + ww / 2, y + 13);
     g.font = '600 12px Jost, system-ui, sans-serif';
     const ls = wrap(g, text, ww - 20);
-    g.fillStyle = kind === 'none' ? C.ink2 : col;
+    g.fillStyle = kind === 'none' || kind === 'depends' ? C.ink2 : col;
     ls.forEach((l, i) => g.fillText(l, x + ww / 2, y + 34 + (i - (ls.length - 1) / 2) * 14));
     g.restore();
   }

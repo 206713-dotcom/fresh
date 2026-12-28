@@ -595,7 +595,7 @@
     } catch (e) { }
   })();
   const reviewMap = () => S.obj('mcq_review');
-  function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
+  function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}, ks = LETTERS.filter(k => q.options && q.options[k] != null); m[q.id] = { id: q.id, question: q.question, options: ks.map(k => q.options[k]), correctIndex: ks.indexOf(q.correctOption), correctOption: q.correctOption, optionKeys: ks, chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
   function bossMiss(q, difficulty) { const m = S.obj('boss_wrong_questions'), old = m[q.id] || {}; m[q.id] = { id: q.id, unit: q.section, chapter: q.chapter, difficulty, question: q.question, correctAnswer: q.correctAnswer || q.options[q.correctOption], missCount: num(old.missCount) + 1, lastMissedAt: Date.now() }; S.set('boss_wrong_questions', m); }
   function bossHit(id) { const m = S.obj('boss_wrong_questions'), e = m[id]; if (!e) return; if (num(e.missCount) <= 1) delete m[id]; else e.missCount = num(e.missCount) - 1; S.set('boss_wrong_questions', m); }
   /* one multiple-choice question, drawn the same way everywhere */
@@ -612,6 +612,38 @@
     const st = { tab: 'mistakes', view: 'list', ids: [], idx: 0, sel: null, fb: null, notice: '', active: null };
     const entries = () => { const m = reviewMap(); return Object.keys(m).map(id => { const e = m[id]; if (isObj(e) && !e.id) e.id = id; return e; }).filter(isObj).sort((a, b) => num(b.missedAt) - num(a.missedAt)); };
     const save = m => S.set('mcq_review', m);
+    /* A reviewed question must always show its own options. Older saved entries
+       (or entries written with a different option order) could mix options from
+       other questions; resolve every entry against the MCQ bank by its ID and
+       rebuild the option list in place whenever it does not match. */
+    function repairReviewEntries() {
+      const m = reviewMap(), list = Object.keys(m).map(id => m[id]).filter(isObj);
+      if (!list.length) return;
+      const bySec = {};
+      list.forEach(e => { const s = secOfId(e.id); if (s) (bySec[s] = bySec[s] || []).push(e); });
+      Promise.all(Object.keys(bySec).map(n => mcqSection(n).catch(() => []))).then(parts => {
+        if (!alive()) return;
+        const bank = {};
+        parts.forEach(p => p.forEach(q => { bank[q.id] = q; }));
+        let changed = false;
+        list.forEach(e => {
+          const q = bank[e.id]; if (!q || !q.options) return;
+          const ks = LETTERS.filter(k => q.options[k] != null);
+          const bankOpts = ks.map(k => q.options[k]);
+          const bankIdx = ks.indexOf(q.correctOption);
+          const mine = Array.isArray(e.options) ? e.options : [];
+          const sorted = a => a.slice().sort();
+          const sameSet = mine.length === bankOpts.length && sorted(mine).join('\u0001') === sorted(bankOpts).join('\u0001');
+          const sameKey = num(e.correctIndex) === bankIdx && mine[bankIdx] === bankOpts[bankIdx];
+          if (!sameSet || !sameKey || typeof e.question !== 'string') {
+            e.options = bankOpts; e.correctIndex = bankIdx; e.correctOption = q.correctOption; e.optionKeys = ks;
+            if (q.question) e.question = q.question;
+            changed = true;
+          }
+        });
+        if (changed) { save(m); draw(); }
+      }).catch(() => { });
+    }
     function moveToWrong(id) { const m = reviewMap(); if (!m[id]) return; delete m[id]; save(m); const w = readWrong(); w[id] = { id, correctDates: [], missedAt: Date.now() }; S.set('mcq_wrong', w); st.notice = `Moved to MCQ Wrong Only. Answer it correctly on ${MASTERY_DAYS} different days to clear it.`; }
     const optList = (e, practice) => `<div class="bt-opts">${(Array.isArray(e.options) ? e.options : []).map((o, i) => { const ok = i === num(e.correctIndex), me = st.sel === i; if (!practice) return `<div class="bt-opt${ok ? ' is-right' : ''}"><i>${ok ? TICK : LETTERS[i]}</i><span>${esc(o)}</span></div>`; const cls = st.fb ? (ok ? ' is-right' : me ? ' is-wrong' : ' is-dim') : ''; return `<button type="button" class="bt-opt${cls}" data-bt="ans" data-i="${i}"${st.fb ? ' disabled' : ''}><i>${st.fb && ok ? TICK : st.fb && me ? '✕' : LETTERS[i]}</i><span>${esc(o)}</span></button>`; }).join('')}</div>`;
     function mistakes() {
@@ -665,6 +697,7 @@
       else if (a === 'clear') { if (!confirm('Remove every question from your review list?')) return; save({}); st.notice = ''; draw(); }
     });
     draw();
+    repairReviewEntries();
   };
 
   /* ================================================================ */

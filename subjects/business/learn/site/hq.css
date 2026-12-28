@@ -22,6 +22,12 @@
 .hq-tip { position: absolute; transform: translate(-50%, 0); padding: 7px 16px; border-radius: 999px; background: #14392d; color: #fff; font: 500 17px/1.3 Jost, system-ui, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; } .hq-tip.is-on { opacity: 1; }
 /* under the picture: how far you are, and the key notes */
 .hq-under { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 22px 0 18px; } .hq-under .stage-meta { flex: 1 1 280px; margin: 0; padding: 0; } .hq-under .hm-row { margin: 0; }
+/* Let the primary CTA wrap instead of truncating "Carry on · 1.1 Business activity,…"
+   (hq.js sets an inline max-width for the artwork; allow the label to wrap inside it). */
+#view > .wow .wow-go { white-space: normal; overflow: visible; text-overflow: clip; height: auto; min-height: 48px; }
+#view > .wow .wow-go span { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; min-width: 0; white-space: normal; overflow: visible; text-overflow: clip; }
+#view > .wow .wow-go i { font-style: normal; white-space: normal; overflow: visible; text-overflow: clip; }
+
 @media (max-width: 860px) and (orientation: portrait), (max-width: 620px) { #view > .wow .wow-copy { width: auto; } }
 @media (max-width: 1020px) and (min-width: 621px) { #view > .wow { --wow-top: 180px; } }
 @media (max-width: 620px) { #view > .wow { --wow-top: 160px; } }

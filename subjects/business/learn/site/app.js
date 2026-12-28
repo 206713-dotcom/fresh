@@ -420,7 +420,8 @@
        anything in this visit. Clear it so the first load always shows every
        case; the student can search again if they want. */
     P.q = '';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}${head(paper === 1 ? 'practice' : 'practice/p2', 'Cambridge IGCSE 0264', 'Exam practice', 'Read the case, write your answers, then have them marked here with the Cambridge rules and see how to reach full marks.')}
+    view.innerHTML = `<div class="page pr-paper-${paper}">${crumbs([['#business', 'Business'], ['', paper === 1 ? 'Paper 1 practice' : 'Paper 2 practice']])}${head(paper === 1 ? 'practice' : 'practice/p2', 'Cambridge IGCSE 0264 · Paper ' + paper, paper === 1 ? 'Paper 1: Exam practice' : 'Paper 2: Case study practice', paper === 1 ? 'Short-answer and structured questions on every syllabus topic. Read the case, write your answers, and have them marked here with the Cambridge rules.' : 'Extended case studies with 8- and 12-mark questions across four syllabus sections. Read the inserts, write your answers, and see how to reach full marks.')}
+      <div class="pr-paper-banner" role="note"><b>${paper === 1 ? 'Paper 1 · Structured questions' : 'Paper 2 · Case studies'}</b><span>${paper === 1 ? '2 hours · 50% of the qualification · short and structured answers' : '2 hours · 50% of the qualification · eight questions per case'}</span></div>
       <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2</a></span><span class="quiz-score" id="prCount"></span></div>
@@ -855,7 +856,7 @@
   /* Tab-only scripts a route needs before it mounts. Rooms draws the pictures
      on almost every page; the rest load only for the tab that uses them. */
   function routeLoaders(h) {
-    const jobs = [loadRooms().catch(() => { })];
+    const jobs = [loadRooms().catch(() => { }), loadThemeShop().catch(() => { })];
     if (h === 'models') jobs.push(loadModels().catch(() => { }));
     else if (h === 'business' || h === 'start' || h === 'enter' || h === 'games' || !h) jobs.push(loadHq().catch(() => { }));
     else if (h.startsWith('video/')) jobs.push(loadVPlayer().catch(() => { }));
@@ -871,7 +872,21 @@
     if (h === 'diagrams' || h.startsWith('diagrams/')) jobs.push(loadModels().catch(() => { }), loadDiagramLabelling().catch(() => { }));
     return Promise.all(jobs);
   }
+  /* The shared Fresh Game overlay lives on document.body outside #view, so its
+     own X is the only thing that closes it. Ask it to close on every route change
+     by delivering the Escape key to the dialog inside its shadow root. */
+  function closeGameOverlay() {
+    try {
+      const hosts = document.querySelectorAll('body > div[style*="2147483000"]');
+      for (const h of hosts) {
+        const dlg = h.shadowRoot && h.shadowRoot.querySelector('.fc');
+        if (dlg) dlg.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, composed: true }));
+      }
+    } catch (e) { }
+  }
+
   async function route() {
+    closeGameOverlay();
     if (/^#a-level(\/|$)/.test(location.hash)) { FreshNav.page(); return; }   // the A Level pages draw these (../../a-level/embed.js)
     let h = decodeURIComponent(location.hash.slice(1));
     if (HASH_ALIAS[h]) { h = HASH_ALIAS[h]; replaceHash(h); }

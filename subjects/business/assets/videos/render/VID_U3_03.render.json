@@ -432,7 +432,7 @@
       "labels": [
         "Cost plus: cost plus mark up",
         "Competitive: match rivals",
-        "Dynamic and loss leader"
+        "Dynamic pricing and loss leader (promotional tactic)"
       ],
       "elements": [
         {
@@ -456,7 +456,7 @@
         {
           "type": "tag",
           "id": "leader",
-          "label": "Loss leader tag",
+          "label": "Loss leader (promotional tactic) tag",
           "color": "#D64550"
         }
       ],
@@ -471,7 +471,7 @@
         },
         {
           "at_sec": 22,
-          "directive": "Loss leader tag dips and store traffic rises"
+          "directive": "Loss leader (promotional tactic) tag dips and store traffic rises"
         }
       ],
       "chart": {
@@ -481,7 +481,7 @@
         ]
       },
       "narration": {
-        "text": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader sells one item cheaply to draw shoppers into the range. Revenue direction lines rise or dip with each method, and no formula is needed here.",
+        "text": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader is a promotional tactic, not one of 0264 pricing methods. Revenue direction lines rise or dip with each method, and no formula is needed here.",
         "words": 72,
         "wpm": 144.0,
         "captions": [
@@ -503,7 +503,7 @@
           {
             "in": 144.333,
             "out": 149.75,
-            "text": "A loss leader sells one item cheaply to draw shoppers into the range."
+            "text": "A loss leader is a promotional tactic, not one of 0264 pricing methods."
           },
           {
             "in": 149.75,
@@ -909,7 +909,7 @@
     "options": [
       "Penetration pricing",
       "Price skimming",
-      "Loss leader",
+      "Loss leader (promotional tactic)",
       "Competitive pricing only"
     ],
     "correct_index": 1,

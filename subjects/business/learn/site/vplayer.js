@@ -1964,7 +1964,7 @@
   /* ---------- end-of-video 3 questions: topic filter from the MCQ bank ----------
      Pure functions over a video's chapter_code and its section's bank, so tests
      can check matching and the empty case without a canvas or audio. */
-  function vqCode(q) { return String((q && q.chapter) || "").trim().split(/\s+/)[0]; }
+  function vqCode(q) { return String((q && (q.subtopic || q.chapter)) || "").trim().split(/\s+/)[0]; }
   function videoSection(video) {
     if (!video) return "";
     var cc = String(video.chapter_code || "").trim(), s = String(video.unit_number || cc.split(".")[0] || "");
@@ -2110,8 +2110,8 @@
         (opts.onClose ? '<button type="button" class="bv-btn bv-icon bv-close" aria-label="Close video" title="Close">' + SVG.close + '</button>' : '') + '</div>' +
       '<div class="bv-stage"><canvas class="bv-canvas" aria-hidden="true"></canvas>' +
         '<button type="button" class="bv-big" aria-label="Play" hidden>' + SVG.play + '</button>' +
-        '<div class="bv-msg" role="status">Loading the video…</div></div>' +
-      '<p class="bv-cap" aria-live="off"></p>' +
+        '<div class="bv-msg" role="status">Loading the video…</div>' +
+        '<p class="bv-cap" aria-live="off"></p></div>' +
       '<div class="bv-bar">' +
         '<div class="bv-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">' +
           '<div class="bv-track"><div class="bv-fill"></div></div><div class="bv-marks"></div><div class="bv-thumb"></div><div class="bv-tip" hidden></div></div>' +
