@@ -103,19 +103,20 @@
        progress, the privacy notice and a visible "Report a problem" link to
        the existing feedback form (the same URL feedback-link.js injects). */
     var fb = (window.BizFeedbackLink && window.BizFeedbackLink.URL) || '';
-    return '<p>EcBiz · IGCSE Business · ' +
-      '<a href="#info/about">About</a> · ' +
-      '<a href="#tool/progress">My progress</a> · ' +
+    return '<p><span>EcBiz · IGCSE Business</span>' +
+      '<a href="#info/about">About</a>' +
+      '<a href="#tool/progress">My progress</a>' +
       '<a href="../../../privacy.html">Privacy notice</a>' +
-      (fb ? ' · <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer" data-biz-report>Report a problem</a>' : '') +
+      (fb ? '<a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer" title="Opens an external Google Form in a new tab" data-biz-report>Report a problem</a><small>(opens an external form)</small>' : '') +
       '</p>';
   }
   function injectCss() {
     if (state.css || $('#biz-chrome-css')) { state.css = true; return; }
     var css = [
-      '.biz-chrome-footer{padding:16px 20px;border-top:1px solid var(--line);background:var(--glass);text-align:center;font-size:13px;color:var(--ink-2)}',
-      '.biz-chrome-footer p{margin:0}',
-      '.biz-chrome-footer a{color:var(--accent);text-decoration:underline}',
+      '.biz-chrome-footer{padding:10px 16px;border-top:1px solid var(--line);background:var(--glass);text-align:center;font-size:13px;color:var(--ink-2)}',
+      '.biz-chrome-footer p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}',
+      '.biz-chrome-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--accent);text-decoration:underline}',
+      '.biz-chrome-footer small{font-size:11px;color:var(--muted,var(--ink-3));margin-left:4px}',
       '.biz-chrome-footer strong{color:var(--ink);font-weight:500}'
     ].join('\n');
     var style = document.createElement('style');

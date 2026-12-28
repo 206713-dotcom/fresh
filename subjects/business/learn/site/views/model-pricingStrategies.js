@@ -1,7 +1,7 @@
 /* EcBiz Business — pricing strategies (0264 Price; attached to the lesson that carries the Price sheet).
  *
  * One product on one downward demand line. Picking a strategy sets its starting price from the strategy's rule
- * and explains why; the price, unit cost, markup, competitor (going rate) and promotional discount sliders then
+ * and explains why; the price, unit cost, markup, competitor (going rate) and demand-adjustment sliders then
  * move the figures. Switching strategies keeps the previous strategy's price and profit beside the new ones.
  * All figures are illustrative, not real market data. Registered through Models.register() like the other
  * standalone models, so Models.mount() and Models.clear() treat it the same way. */
@@ -22,8 +22,8 @@
   const CASES = {
     bakery: {
       label: 'Local bakery', biz: 'Hearth & Grain Bakery', otherDesc: 'global electronics manufacturer',
-      defaults: { strategy: 'costPlus', price: 15, cost: 10, markup: 50, comp: 16, disc: 25 },
-      ranges: { price: [2, 45, 0.5], cost: [2, 25, 0.5], markup: [0, 100, 5], comp: [5, 40, 0.5], disc: [5, 50, 5] },
+      defaults: { strategy: 'costPlus', price: 15, cost: 10, markup: 50, comp: 16, demand: 25 },
+      ranges: { price: [2, 45, 0.5], cost: [2, 25, 0.5], markup: [0, 100, 5], comp: [5, 40, 0.5], demand: [-40, 100, 5] },
       demand: { A: 1200, B: 30, QMAX: 1200 },
       keywords: ['bakery', 'local', 'price', 'margin', 'loyalty', 'customers'],
       rubric: [
@@ -35,8 +35,8 @@
     },
     electronics: {
       label: 'Global electronics manufacturer', biz: 'VoltCore Electronics', otherDesc: 'small local bakery',
-      defaults: { strategy: 'costPlus', price: 142.5, cost: 95, markup: 50, comp: 180, disc: 20 },
-      ranges: { price: [40, 400, 0.5], cost: [20, 220, 0.5], markup: [0, 100, 5], comp: [60, 350, 0.5], disc: [5, 50, 5] },
+      defaults: { strategy: 'costPlus', price: 142.5, cost: 95, markup: 50, comp: 180, demand: 20 },
+      ranges: { price: [40, 400, 0.5], cost: [20, 220, 0.5], markup: [0, 100, 5], comp: [60, 350, 0.5], demand: [-40, 100, 5] },
       demand: { A: 90000, B: 200, QMAX: 90000 },
       keywords: ['electronics', 'manufacturer', 'global', 'market share', 'volume', 'skimming'],
       rubric: [
@@ -69,18 +69,16 @@
       price: s => r50(Math.max(s.comp * 1.75, s.cost * 2.5)),
       why: (s, p, start, auto) => `Skimming starts high and falls: start at ${gbp(start)} to capture buyers willing to pay more, then lower the price over time.${auto ? '' : ` The price slider is at ${gbp(p.price)}.`}`
     },
-    promotional: {
-      name: 'Promotional pricing', short: 'Promotional',
-      price: s => r50(s.comp * (1 - s.disc / 100)),
-      why: (s, p, start, auto) => `Promotional pricing is a temporary cut from the going rate: ${s.disc}% off ${gbp(s.comp)}. ${priceNote(s, p, start, auto)}`
+    dynamic: {
+      name: 'Dynamic pricing', short: 'Dynamic',
+      price: s => r50(s.comp * (1 + s.demand / 100)),
+      why: (s, p, start, auto) => `Dynamic pricing moves the price with demand, time and conditions: ${s.demand >= 0 ? '+' : ''}${s.demand}% against the going rate of ${gbp(s.comp)} (common for tickets and travel fares). ${priceNote(s, p, start, auto)}`
     }
   };
-  const ORDER = ['costPlus', 'competitive', 'penetration', 'skimming', 'promotional'];
+  const ORDER = ['costPlus', 'competitive', 'penetration', 'skimming', 'dynamic'];
   function priceNote(s, p, start, auto) {
     return auto ? `That gives a starting price of ${gbp(p.price)}.` : `Starting price ${gbp(start)}; the price slider is set to ${gbp(p.price)}.`;
   }
-  const startPrice = (key, s) => STRAT[key].price(s);
-
   const CSS = `
 .ps-why { margin: -2px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 .ps-reset { min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); font: 500 13.5px var(--display, sans-serif); cursor: pointer; }
@@ -121,6 +119,8 @@
     root.className = 'fig';
     let caseKey = CASES[root.dataset.case] ? root.dataset.case : 'bakery';
     root.dataset.case = caseKey;
+    /* Keep every strategy's starting price inside the case's price slider range so the slider and the figures agree. */
+    const startPrice = (key, s) => { const r = CASES[caseKey].ranges.price; return cl(STRAT[key].price(s), r[0], r[1]); };
     /* Demand line per case: units sold = A − B × price (illustrative), formula unchanged. */
     let A = CASES[caseKey].demand.A, B = CASES[caseKey].demand.B, QMAX = CASES[caseKey].demand.QMAX;
     const unitsAt = p => Math.max(0, Math.round(A - B * p));
@@ -145,7 +145,7 @@
           ${slider('Unit cost', ...r0.cost, S.cost, 'cost')}
           ${slider('Markup percent', ...r0.markup, S.markup, 'markup')}
           ${slider('Competitor price', ...r0.comp, S.comp, 'comp')}
-          ${slider('Promotional discount', ...r0.disc, S.disc, 'disc')}
+          ${slider('Demand adjustment', ...r0.demand, S.demand, 'demand')}
           <button type="button" class="ps-reset" data-ps-reset>Reset</button>
           <div class="read">
             <div class="ps-out">
@@ -178,7 +178,7 @@
           </div>
         </div>
       </div></div>
-      <p class="fig-note" data-ps-note>Illustrative figures, not real market data. One product on a simple downward demand line; total cost = unit cost × units sold, and margin = profit ÷ revenue. Strategy names follow the 0264 syllabus (cost-plus, competitive, penetration, skimming and promotional pricing).</p>`;
+      <p class="fig-note" data-ps-note>Illustrative figures, not real market data. One product on a simple downward demand line; total cost = unit cost × units sold, and margin = profit ÷ revenue. Strategy names follow the 0264 syllabus (cost-plus, competitive, penetration, skimming and dynamic pricing).</p>`;
     root.insertAdjacentHTML('beforeend', MC.answerHTML());
 
     const body = root.querySelector('.fig-body'), split = body.querySelector('.fig-split'), rail = body.querySelector('.ctl');
@@ -266,7 +266,7 @@
       lastQ = `Question for ${cfg.biz} (illustrative): ${STRAT[S.strategy].name} gives a price of ${gbp(p.price)} and ${f0(p.q)} units sold — why is the answer different for this business from a ${cfg.otherDesc}?`;
       MC.setQuestion(root, lastQ);
       body.querySelectorAll('[data-seg]').forEach(grp => { const val = S[grp.dataset.seg]; [...grp.querySelectorAll('button')].forEach(b => b.classList.toggle('is-on', String(b.dataset.v) === String(val))); });
-      out('price', gbp(S.price)); out('cost', gbp(S.cost)); out('markup', S.markup + '%'); out('comp', gbp(S.comp)); out('disc', S.disc + '%');
+      out('price', gbp(S.price)); out('cost', gbp(S.cost)); out('markup', S.markup + '%'); out('comp', gbp(S.comp)); out('demand', (S.demand >= 0 ? '+' : '') + S.demand + '%');
       body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
 
       whyEl.textContent = STRAT[S.strategy].why(S, p, start, auto);

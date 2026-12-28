@@ -47,13 +47,14 @@
 
 /* Midnight: light-surfaced cards keep dark ink so text stays readable on
    the light surface (Daylight is untouched). */
-html[data-theme="midnight"] .kt { color: #132c27; }
+html[data-theme="midnight"] .kt { background: #dfe8b0; color: #132c27; }
 html[data-theme="midnight"] .ble-worddrop,
 html[data-theme="midnight"] .ble-worddrop h3,
 html[data-theme="midnight"] .ble-worddrop .ble-gap,
 html[data-theme="midnight"] .ble-worddrop .ble-word,
 html[data-theme="midnight"] .ble-worddrop .ble-gaps li strong,
 html[data-theme="midnight"] .ble-worddrop li { color: #132c27; }
+html[data-theme="midnight"] .ble-worddrop .hm-note { color: #3d5a4c; }
 /* Flashcards deck picker: readable in Midnight (theme-scoped). */
 html[data-theme="midnight"] .pr-select { background: var(--card); color: var(--ink); border: 1px solid var(--line); }
 html[data-theme="midnight"] .pr-select option { background: var(--card); color: var(--ink); }

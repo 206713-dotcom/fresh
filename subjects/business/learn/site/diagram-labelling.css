@@ -68,10 +68,11 @@ html.dark .dl-slot.is-wrong { border-color: #ef8f84; } html.dark .dl-slot.is-wro
 .dl-feedback { margin: 10px 0 0; padding: 11px 14px; border-left: 3px solid var(--fresh, #2f7a55); border-radius: 8px; background: rgba(47, 122, 85, .08); font-size: 14px; line-height: 1.45; }
 .dl-feedback[hidden] { display: none; }
 
-@media (max-width: 640px) {
+@media (pointer: coarse), (max-width: 640px) {
   .dl-card { padding: 14px 12px; }
   .dl-hint { font-size: 13px; }
-  .dl-label-chip { min-height: 42px; font-size: 13px; padding: 8px 12px; }
+  .dl-picker .chip, .dl-label-chip, .dl-reset, .dl-slot, .dl-stage--cash .dl-slot { min-height: 44px; }
+  .dl-label-chip { font-size: 13px; padding: 8px 12px; }
   .dl-slot { font-size: 11px; padding: 1px 5px; }
   .dl-stage--cash .dl-slot { font-size: 11px; }
 }

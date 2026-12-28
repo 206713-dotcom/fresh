@@ -1,6 +1,12 @@
 /* EcBiz Business — practice UX: stacked/split case layout, question timers and draft hints.
    Mobile first; uses the Fresh palette from base.css and the practice classes in biz.css. */
 
+/* Visible Paper 1 / Paper 2 distinction on the practice route */
+.pr-paper-banner { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin: 0 0 16px; padding: 10px 14px; border-radius: 12px; border-left: 4px solid var(--hue, #2f6b4f); background: var(--tint, #f2f7da); color: var(--ink); }
+.pr-paper-banner b { font: 600 16px/1.3 var(--display, sans-serif); }
+.pr-paper-banner span { font: 400 14px/1.4 var(--body); color: var(--ink-2); }
+.pr-paper-2 .pr-paper-banner { border-left-color: var(--ch3, #2f649e); background: color-mix(in srgb, var(--ch3, #2f649e) 14%, var(--card, #fff)); }
+
 .bp-layout { display: grid; gap: 10px; min-width: 0; }
 .bp-layout [hidden], .wq [hidden] { display: none !important; }
 

@@ -298,9 +298,16 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
       lastQ = `Question for ${cfg.biz} (illustrative): ${cu > 0 ? 'break-even is ' + f0(Math.ceil(be)) + ' units at these settings' : 'it never breaks even at this price'} — why is the answer different for this business from a ${cfg.otherDesc}?`;
       CASE_TOOLS.setQuestion(root, lastQ);
       read.innerHTML = cu <= 0 ? '<span>Break-even output</span><span class="big">Never</span><span>The price does not cover the variable cost of each unit, so every extra sale makes the loss bigger.</span>' : `<span>Break-even output</span><span class="big">${f0(Math.ceil(be))} units</span><span class="eqn">${money(S.fc)} ÷ (£${S.price} − £${S.vc}) = ${f0(Math.ceil(be))}</span><span><b>Contribution per unit:</b> £${cu}</span><span><b>Margin of safety:</b> ${S.q >= be ? f0(S.q - Math.ceil(be)) + ' units' : 'none: expected sales are below break-even'}</span><span><b>${pr >= 0 ? 'Profit' : 'Loss'} at ${f0(S.q)} units:</b> ${money(Math.abs(pr))}</span>`; }
-    const L = loop(c, dt => { const cfg = CASES[caseKey], QMAX = cfg.qMax, MMAX = cfg.mMax; const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, '', '£', { l: 52, r: 24, t: 22, b: 56 }), y = m => m / MMAX, x = q => q / QMAX, base = P.Y(0), T = placer(g, h);
+    const L = loop(c, dt => { const cfg = CASES[caseKey];
+      /* Scale both axes to include the break-even crossing when it exists, so the revenue and total-cost
+         lines always meet on screen (e.g. bakery at £10 price and £2 contribution breaks even at 3,000 units). */
+      const beTarget = S.price > S.vc ? S.fc / (S.price - S.vc) : Infinity;
+      const QMAX = Math.max(cfg.qMax, S.q * 1.1, Number.isFinite(beTarget) ? Math.ceil(beTarget * 1.25 / 500) * 500 : 0);
+      const MMAX = Math.max(cfg.mMax, Math.ceil(Math.max(S.price, S.vc) * QMAX / 10000) * 10000, Math.ceil(S.fc * 1.2 / 10000) * 10000);
+      const mTicks = [0.25, 0.5, 0.75, 1].map(u => MMAX * u);
+      const p = ease(sh, 'p', S.price, dt), v = ease(sh, 'v', S.vc, dt), f = ease(sh, 'f', S.fc, dt), P = plot(g, w, h, '', '£', { l: 52, r: 24, t: 22, b: 56 }), y = m => m / MMAX, x = q => q / QMAX, base = P.Y(0), T = placer(g, h);
       txt(g, 'Output (units)', P.X(1.03), base + 42, C.ink2, 12, 'right', 600);
-      cfg.mTicks.forEach(m => txt(g, axisM(m), P.X(0) - 8, P.Y(y(m)), C.ink3, 12, 'right'));
+      mTicks.forEach(m => txt(g, axisM(m), P.X(0) - 8, P.Y(y(m)), C.ink3, 12, 'right'));
       const tcEnd = Math.min(1, (MMAX - f) / v / QMAX), trEnd = Math.min(1, MMAX / p / QMAX), q = S.q, tr = p * q, tc = f + v * q, be = p > v ? f / (p - v) : Infinity;
       const draw = (x1, y1, x2, y2, ...o) => { T.line(P, x1, y1, x2, y2); ln(g, P, x1, y1, x2, y2, ...o); };
       draw(0, y(f), 1, y(f), C.ink3, 2, [6, 5]); draw(0, y(f), tcEnd, y(f + v * tcEnd * QMAX), C.p); draw(0, 0, trEnd, y(p * trEnd * QMAX), C.g);
@@ -387,7 +394,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
         ],
         modelAnswer: S => {
           const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
-          return `Hearth & Grain Bakery starts with only ${money(S.open)} in the bank and buys a ${money(S.eq)} machine in month ${S.eqM}, so its lowest closing balance is ${money(low.close)} in ${low.m}. With ${S.credit}% of its ${money(S.sales)} monthly sales on credit paid after ${S.coll} month${S.coll === 1 ? '' : 's'}, cash arrives slowly from a small local customer base: even modest equipment spending pushes this small shop overdrawn. VoltCore Electronics faces a much larger cash swing from global credit terms and factory-scale equipment.`;
+          return `Hearth & Grain Bakery starts with only ${money(S.open)} in the bank and ${S.eq > 0 ? `buys a ${money(S.eq)} machine in month ${S.eqM}` : 'makes no machine purchase (machine price £0)'}, so its lowest closing balance is ${money(low.close)} in ${low.m}. With ${S.credit}% of its ${money(S.sales)} monthly sales on credit paid after ${S.coll} month${S.coll === 1 ? '' : 's'}, cash arrives slowly from a small local customer base: even modest equipment spending pushes this small shop overdrawn. VoltCore Electronics faces a much larger cash swing from global credit terms and factory-scale equipment.`;
         },
       },
       electronics: {
@@ -402,7 +409,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
         ],
         modelAnswer: S => {
           const R = cfRows(S), low = R.reduce((a, r) => r.close < a.close ? r : a, R[0]);
-          return `VoltCore Electronics sells ${money(S.sales)} a month, but ${S.credit}% is on credit with customers paying after ${S.coll} months, while ${S.supp === 0 ? 'materials are paid straight away' : `materials are paid after ${S.supp} month${S.supp === 1 ? '' : 's'}`} and a ${money(S.eq)} production-line machine is paid in month ${S.eqM}. Cash out leaves before credit cash arrives, so the lowest closing balance hits ${money(low.close)} in ${low.m} — a temporary overdraft need far bigger than Hearth & Grain Bakery’s, even though later months recover strongly.`;
+          return `VoltCore Electronics sells ${money(S.sales)} a month, but ${S.credit}% is on credit with customers paying after ${S.coll} months, while ${S.supp === 0 ? 'materials are paid straight away' : `materials are paid after ${S.supp} month${S.supp === 1 ? '' : 's'}`} and ${S.eq > 0 ? `a ${money(S.eq)} production-line machine is paid in month ${S.eqM}` : 'no machine is bought (machine price £0)'}. Cash out leaves before credit cash arrives, so the lowest closing balance hits ${money(low.close)} in ${low.m} — a temporary overdraft need far bigger than Hearth & Grain Bakery’s, even though later months recover strongly.`;
         },
       },
     };
@@ -414,7 +421,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
     root.insertAdjacentHTML('beforeend', CASE_TOOLS.answerHTML());
     const initC = CASES[caseKey], r0 = initC.ranges;
     const S = Object.assign({}, initC.state);
-    const machine = () => S.eq > 0 ? `Buy a ${money(S.eq)} machine in month ${S.eqM}` : `Buy the machine in month ${S.eqM}`;
+    const machine = () => S.eq > 0 ? `Buy a ${money(S.eq)} machine in month ${S.eqM}` : `No machine purchase (price £0)`;
     const FLAG = '<i class="cf-flag" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1 11.6 10.9H.4z" fill="currentColor"/><path d="M6 4.4v2.9" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="6" cy="9.1" r=".85" fill="#fff"/></svg></i>';
     const cells = k => CF_LABELS.map((_, i) => `<td data-cell="${k}${i + 1}"></td>`).join('');
     body.innerHTML = `<div class="fig-split"><canvas></canvas><div class="ctl">
@@ -476,7 +483,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
         if (closeTd) closeTd.classList.toggle('is-neg', r.close < 0); });
       /* The number beside each slider is the value a screen reader should hear, not a bare position. */
       body.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k]; const o = i.parentElement.querySelector('b'); if (o) i.setAttribute('aria-valuetext', o.textContent); });
-      read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`;
+      read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers${S.eq > 0 ? ' or lease the machine instead' : ''}.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`;
     }
     const L = loop(c, dt => { const R = cfRows(S); g.clearRect(0, 0, w, h);
       /* the scale follows the figures, and the months and the machine have rows of their own under the lowest bar */
@@ -499,7 +506,7 @@ html.dark .mc-a-model, html[data-theme="midnight"] .mc-a-model { background: rgb
       questionText: lastQ,
       modelAnswer: CASES[caseKey].modelAnswer(S),
       rubric: CASES[caseKey].rubric,
-      caseStem: `${CASES[caseKey].biz} (${CASES[caseKey].label}, illustrative figures): monthly sales ${money(S.sales)}, ${S.credit}% on credit paid after ${S.coll} months, materials ${money(S.mat)} paid after ${S.supp} months, running costs ${money(S.run)} a month, machine ${money(S.eq)} in month ${S.eqM} (${S.kit ? 'buying' : 'not buying'}), opening balance ${money(S.open)}. Lowest closing balance ${money(lowCloseNow())}.`,
+      caseStem: `${CASES[caseKey].biz} (${CASES[caseKey].label}, illustrative figures): monthly sales ${money(S.sales)}, ${S.credit}% on credit paid after ${S.coll} months, materials ${money(S.mat)} paid after ${S.supp} months, running costs ${money(S.run)} a month, ${S.eq > 0 ? `machine ${money(S.eq)} in month ${S.eqM} (${S.kit ? 'buying' : 'not buying'})` : 'no machine purchase (price £0)'}, opening balance ${money(S.open)}. Lowest closing balance ${money(lowCloseNow())}.`,
       keywords: CASES[caseKey].keywords,
     }));
     function lowCloseNow() { const R = cfRows(S); return R.reduce((a, r) => r.close < a.close ? r : a, R[0]).close; }

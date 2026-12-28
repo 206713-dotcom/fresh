@@ -6196,7 +6196,7 @@
       "status": "APPROVED",
       "learning_objectives": [
         "Interpret a product life cycle diagram and recommend extension strategies",
-        "Distinguish cost-plus, competitive, penetration, skimming, dynamic and loss leader pricing",
+        "Distinguish cost-plus, competitive, penetration, skimming and dynamic pricing, and recognise loss leader as a promotional tactic",
         "Explain distribution channels and evaluate a coherent four Ps plan"
       ],
       "scenes": [
@@ -6512,7 +6512,7 @@
           "on_screen_labels": [
             "Cost plus: cost plus mark up",
             "Competitive: match rivals",
-            "Dynamic and loss leader"
+            "Dynamic pricing and loss leader (promotional tactic)"
           ],
           "animation_directives": {
             "layout": "four_price_tag_panels_with_revenue_lines",
@@ -6538,7 +6538,7 @@
               {
                 "type": "tag",
                 "id": "leader",
-                "label": "Loss leader tag",
+                "label": "Loss leader (promotional tactic) tag",
                 "color": "#D64550"
               }
             ],
@@ -6554,19 +6554,19 @@
               },
               {
                 "at_sec": 22,
-                "directive": "Loss leader tag dips and store traffic rises"
+                "directive": "Loss leader (promotional tactic) tag dips and store traffic rises"
               }
             ],
             "split_panels": [
               "cost plus and competitive",
-              "dynamic and loss leader"
+              "dynamic pricing and loss leader (promotional tactic)"
             ],
             "lines": [
               "revenue direction up",
               "revenue direction down"
             ]
           },
-          "voiceover_script": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader sells one item cheaply to draw shoppers into the range. Revenue direction lines rise or dip with each method, and no formula is needed here.",
+          "voiceover_script": "Cost plus pricing is the cost of manufacturing the product plus a profit mark up. Competitive pricing sets the product in line with rivals to protect market share. Dynamic pricing changes the price online as demand shifts; the tag flickers with a demand meter. A loss leader is a promotional tactic, not one of 0264 pricing methods. Revenue direction lines rise or dip with each method, and no formula is needed here.",
           "word_count": 72,
           "syllabus_concepts_tagged": [
             "cost-plus pricing",
@@ -6865,7 +6865,7 @@
         "options": [
           "Penetration pricing",
           "Price skimming",
-          "Loss leader",
+          "Loss leader (promotional tactic)",
           "Competitive pricing only"
         ],
         "correct_index": 1,
@@ -8542,7 +8542,7 @@
                 "tick": 100
               },
               "y": {
-                "label": "Costs and revenue ($)",
+                "label": "Costs and revenue (£)",
                 "min": 0,
                 "max": 6000,
                 "tick": 1000
@@ -12773,11 +12773,11 @@
               },
               {
                 "at_sec": 112,
-                "directive": "Answer card locks at forty point zero zero percent"
+                "directive": "Answer card locks at forty percent"
               }
             ]
           },
-          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty point zero zero percent. That means forty pence of every sales pound remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
+          "voiceover_script": "Third ratio: Gross Profit Margin measures profitability. Formula: gross profit divided by revenue, times one hundred. Substitute eighty thousand over two hundred thousand, times one hundred. Eighty divided by two hundred is zero point four; the Gross Profit Margin is forty percent of sales revenue. That means forty pence of every sales pound remains after direct costs, before overheads. Compare it with the profit margin to see what overheads take.",
           "word_count": 70,
           "syllabus_concepts_tagged": [
             "Gross Profit Margin",
@@ -12841,11 +12841,11 @@
               },
               {
                 "at_sec": 140,
-                "directive": "Answer card reads fifteen point zero zero percent"
+                "directive": "Answer card reads fifteen percent"
               }
             ]
           },
-          "voiceover_script": "Fourth ratio: Profit Margin. Formula: profit divided by revenue, times one hundred. Substitute thirty thousand over two hundred thousand, times one hundred. Thirty divided by two hundred is zero point one five; Profit Margin is fifteen point zero zero percent. Gross Profit Margin was forty percent, so overheads consumed twenty-five percentage points of sales. Because expenses are large, therefore net profit is thin, so rising rent would hurt quickly.",
+          "voiceover_script": "Fourth ratio: Profit Margin. Formula: profit divided by revenue, times one hundred. Substitute thirty thousand over two hundred thousand, times one hundred. Thirty divided by two hundred is zero point one five; the Profit Margin is fifteen percent of sales. Gross Profit Margin was forty percent, so overheads consumed twenty-five percentage points of sales. Because expenses are large, therefore net profit is thin, so rising rent would hurt quickly.",
           "word_count": 69,
           "syllabus_concepts_tagged": [
             "Profit Margin",

@@ -137,7 +137,8 @@
 
     function ui() {
       const res = calc(S), baseS = ST[S.st], effS = ST[res.stageKey], shifted = Math.abs(res.shift) > 1e-9;
-      body.querySelectorAll('[data-seg="st"] button').forEach(b => b.classList.toggle('is-on', b.dataset.v === S.st));
+      /* Highlight the stage actually being shown (after the interest/tax levers shift the cycle position). */
+      body.querySelectorAll('[data-seg="st"] button').forEach(b => b.classList.toggle('is-on', b.dataset.v === res.stageKey));
       body.querySelectorAll('input[data-k]').forEach(i => {
         const k = i.dataset.k; if (+i.value !== S[k]) i.value = S[k];
         const o = body.querySelector(`[data-out="${k}"]`);

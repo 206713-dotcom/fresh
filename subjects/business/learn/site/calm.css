@@ -1,8 +1,16 @@
 /* EcBiz Business in Chemistry's format (asked for by Linze, 23 December 2026: "appealing and simple"). Loaded last, after ../../format.css,
    which gives the layout; this file has the site's colour, its bar and menu, and the few parts only Business has. */
 /* --hue is the colour of small text on a page that belongs to no section; the pictures' ground there is the tone */
-:root { --tone: #dca93c; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 92V66h16v26M54 92V50h16v42M80 92V32h16v60M20 92h84'/%3E%3Cpath d='M154 182h64v40h-64zM174 182v-10h24v10M154 200h64'/%3E%3C/svg%3E"); --hue: #7c5a0e; --bnav-h: 0px; --ink-3: #55685d; --ch0: #2c7049; --ch1: #9a5313; --ch2: #9b3f57; --ch3: #2f649e; --ch4: #7d6009; --ch5: #1d6b5f; } .page:not([style*="--hue"]) :is(.page-head.has-qa, .ps-cta-card) { --hue: var(--tone); }
+:root { --float-clearance: 12px; --tone: #dca93c; --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' stroke='%23fff' stroke-opacity='.5' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 92V66h16v26M54 92V50h16v42M80 92V32h16v60M20 92h84'/%3E%3Cpath d='M154 182h64v40h-64zM174 182v-10h24v10M154 200h64'/%3E%3C/svg%3E"); --hue: #7c5a0e; --bnav-h: 0px; --float-dock-h: 54px; --ink-3: #46584e; --ch0: #2c7049; --ch1: #9a5313; --ch2: #9b3f57; --ch3: #2f649e; --ch4: #7d6009; --ch5: #1d6b5f; } .page:not([style*="--hue"]) :is(.page-head.has-qa, .ps-cta-card) { --hue: var(--tone); }
 html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --tone: #5b9bd0; } html[data-theme="sakura"] { --tone: #e08aa2; }
+/* Reserved dock for the shared floating controls (GIS Points pill, Fresh Game
+   play button, Freshly avatar). They sit inside an opaque strip above the phone
+   bottom nav, and the body gets matching bottom padding, so body copy is never
+   underneath a floating widget on any route or screen width. */
+body { padding-bottom: calc(var(--bnav-h) + var(--float-dock-h) + env(safe-area-inset-bottom)); }
+body::after { content: ""; position: fixed; z-index: 84; left: 0; right: 0; bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom)); height: var(--float-dock-h); background: var(--card, #fff); border-top: 1px solid var(--line); pointer-events: none; }
+.gisp-floating, [data-fresh-float="game"], #freshly-root { bottom: calc(var(--bnav-h) + 10px + env(safe-area-inset-bottom)) !important; }
+
 :where(#view) .kicker, .page-head.has-qa p.kicker { color: color-mix(in srgb, var(--hue) 45%, #06121c); }
 .page-head.has-qa > .qa > svg, .topic-no > .qa > svg, .ps-cta-card > .qa > svg, .lect-head > .qa > svg { display: block; width: 100%; height: 100%; }
 .page-head.has-qa > .qa.is-row > span { flex: 1 1 0; max-width: 33%; height: 100%; } .qa.is-row svg { display: block; width: 100%; height: 100%; }
@@ -32,8 +40,8 @@ html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --t
 /* phones: the course and search on top, five places along the bottom */
 .bnav { display: none; }
 @media (max-width: 620px) {
-  :root { --bnav-h: 58px; } body { padding-bottom: calc(var(--bnav-h) + env(safe-area-inset-bottom)); }
-  .bar { flex-wrap: nowrap; padding: 8px 12px; } .bar > .tool, .bar > .biz-explore { display: none; } .bar .tabs { order: 0; } .bar .tabs a { padding: 6px 12px; } .bar .search { flex: 1 1 0; } .bar .search input { height: 44px; }
+  :root { --bnav-h: 58px; --float-clearance: 12px; } body { padding-bottom: calc(var(--bnav-h) + var(--float-dock-h) + env(safe-area-inset-bottom)); }
+  .bar { flex-wrap: nowrap; padding: 8px 12px; } .bar > .tool, .bar > .biz-explore { display: none; } .bar .tabs { order: 0; overflow-x: auto; scrollbar-width: thin; -webkit-mask-image: linear-gradient(to right, #000 90%, transparent); mask-image: linear-gradient(to right, #000 90%, transparent); } .bar .tabs a { padding: 6px 12px; } .bar .search { flex: 1 1 0; } .bar .search input { height: 44px; }
   .bar .results { position: fixed; left: 12px; right: 12px; top: auto; width: auto; max-height: 56dvh; }
   .bnav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; inset: auto 0 0; z-index: 85; padding: 3px max(4px, env(safe-area-inset-right)) max(3px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left)); background: var(--card, #fff); border-top: 1px solid var(--line); }
   .bnav > a, .bnav .biz-explore-btn { display: grid; justify-items: center; align-content: center; gap: 2px; width: 100%; min-height: 52px; padding: 2px 0; border: 0; background: none; font: 500 12px/1.1 var(--display); color: var(--ink-2); text-decoration: none; -webkit-tap-highlight-color: transparent; }
@@ -42,7 +50,8 @@ html[data-theme="sepia"] { --tone: #b98f4e; } html[data-theme="blueprint"] { --t
   .bnav .biz-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 6px; } .bnav .biz-explore-item { min-height: 44px; }
   .lect-head.has-qa > .qa { height: 130px; } .lect-head.has-qa > .qa > svg { height: 100%; } .wq-top .bfb-bar { margin-left: 0; }
   .pr-top .quiz-score { margin-left: 2px; } .case-nav #prFind { flex: 1 1 100%; } .pr-jump { width: auto; margin: 0; } .pr-jump input { width: 5em; flex: none; }
-  .bm-live > summary { min-height: 40px; } .lect-list a { min-height: 44px; } #view :is(.fcx-r, .bt-sum > a) { min-height: 42px; } #view summary { min-height: 40px; align-content: center; }
+  .bm-live > summary { min-height: 44px; } .lect-list a { min-height: 44px; } #view :is(.fcx-r, .bt-sum > a) { min-height: 44px; } #view summary { min-height: 44px; align-content: center; }
+  .hg-floor h2 a { display: inline-flex; align-items: center; min-height: 44px; }
   .gisp-floating { bottom: calc(var(--bnav-h) + 10px + env(safe-area-inset-bottom)) !important; }
 }
 
@@ -108,6 +117,7 @@ html.dark:root body .sh-card em, html.dark:root body :is(.sh-col, .sheet-v) smal
 html.dark:root body .bf-n, html.dark:root body .bb-filter-chip.is-on { background: #2b3d35; color: #fff; } html.dark:root body :is(.sh-take, .sh-take span, .tok.result small, .thm-coins, .kp i) { color: #e8f0eb; }
 html.dark:root body :is(.bt-dr-wrong, .bt-dr-head, .bt-pg, .bt-cl-rail button, .bt-cmp-sum, .bt-page details > summary, .live-dot) { background: var(--card); color: var(--ink); } html.dark:root body :is(.lbl, .fx-kicker, .fx-grp, .live-dot, .bt-stat a, .bt-sheet a, .notes a, .bb-coins, .bt-pg small, .bt-dr-wrong small, .bt-cl-rail small) { color: var(--ink-2); }
 html.dark .bnav :is(.is-on, .is-open) svg { background: #2b3d35; } html.dark .town-in #town { background: #f4f1e8; }
+html.dark .fc-front b { color: #e4eeb2; } html.dark #view .thm-price.is-poor { color: #f0a977; } html.dark .fx-grp-ratio th { color: #6cbf99; }
 /* progress is green everywhere outside a section; the AI download note on two lines, not five */
 .page:not([style*="--hue"]) .meter i { background: var(--good); } @media (min-width: 761px) { #view .ai-act small { max-width: 420px; } }
 /* reading text in a lesson: 17 px, notes under a figure 16 */
