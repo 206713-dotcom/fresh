@@ -3,7 +3,7 @@
 ## Why
 
 The current fine-tuned ONNX weights (`SemiLunarz/qwen3-0.6b-igcse-0264-onnx`) generate
-gibberish in browser tests (`//'//'…`, `PO.인ato&'…`) with both greedy and sampled decoding,
+gibberish in browser tests (`//'//'…`, `PO.?nato&'…`) with both greedy and sampled decoding,
 while stock Qwen3-0.6B generates coherent text. The app code, prompts, watchdog and
 deterministic caps are fine — the weights are the problem. This pack retrains a fresh
 marker from the syllabus-aligned data already in this repository.

@@ -17,8 +17,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-/* Recorded before the distractor repair and unchanged after it. */
-const BASELINE_HASH = 'a11c7cb6286d9a1c2ad8577e5781e2c8a59d76381a44d723d4bfe1520ee09a4c';
+/* Recorded after the 0264 follow-up: 17 chapter 1.4 questions whose correct
+ * answer was the out-of-syllabus "public corporation" were replaced with 0264
+ * business forms. Pinned again so no later run can move an answer key. */
+const BASELINE_HASH = '63e265e720de1b39ba78e3474abc1ddb6dc83e8441e2ac2074e14e70961931ef';
 
 const SECTIONS = [1, 2, 3, 4, 5, 6];
 const banks = SECTIONS.map(n =>
