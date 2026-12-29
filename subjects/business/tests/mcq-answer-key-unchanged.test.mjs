@@ -17,8 +17,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-/* Recorded before the distractor repair and unchanged after it. */
-const BASELINE_HASH = 'cb64f595bdde19f462de3d077b2935e0982f125d35cf39e7c3059e6ccd4902b0';
+/* Recorded after both follow-ups: the 17 chapter 1.4 questions whose correct
+ * answer was the out-of-syllabus "public corporation" were replaced with 0264
+ * business forms (main), and this branch's 0264 replacements for the debt
+ * factoring questions, filler-tail cleanup and duplicate-text removal are in.
+ * Pinned again so no later run can move an answer key. */
+const BASELINE_HASH = 'f2562349f48a130cdf1b72fe854df8916d1337376ef7ffc3409372cbaedc21ec';
 
 const SECTIONS = [1, 2, 3, 4, 5, 6];
 const banks = SECTIONS.map(n =>

@@ -10,7 +10,7 @@
   "learning_objectives": [
     "Compare sole traders, partnerships, Ltd companies and Plc companies",
     "Distinguish limited from unlimited liability using correct visual logic",
-    "Explain franchises, joint ventures and public corporations"
+    "Explain franchises, joint ventures and social enterprises"
   ],
   "scenes": [
     {
@@ -23,7 +23,7 @@
         "Sole trader and partnership",
         "Private Ltd and public Plc",
         "Franchise and joint venture",
-        "Public corporation"
+        "Social enterprise"
       ],
       "animation_directives": {
         "layout": "org_chart_morphing_through_seven_ownership_nodes",
@@ -48,8 +48,8 @@
           },
           {
             "type": "org_node",
-            "id": "public",
-            "label": "Public corporation",
+            "id": "social",
+            "label": "Social enterprise",
             "color": "#2E8B57"
           }
         ],
@@ -65,11 +65,11 @@
           },
           {
             "at_sec": 16,
-            "directive": "Reveal franchise, joint venture and public corporation nodes"
+            "directive": "Reveal franchise, joint venture and social enterprise nodes"
           }
         ]
       },
-      "voiceover_script": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a public corporation is state-owned.",
+      "voiceover_script": "There are forms of business organisation. A sole trader is owned and controlled by one person. A partnership has two or more joint owners. A private limited company, or Ltd, has shareholders and limited liability. A public limited company, or Plc, can sell shares to the public. A franchise uses another firm's brand and system. A joint venture shares a project, and a social enterprise helps people.",
       "word_count": 67,
       "syllabus_concepts_tagged": [
         "sole trader",
@@ -78,7 +78,7 @@
         "public limited company",
         "franchise",
         "joint venture",
-        "public corporation"
+        "social enterprise"
       ]
     },
     {
