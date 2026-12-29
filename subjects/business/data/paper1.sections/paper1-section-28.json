@@ -431,20 +431,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penharrow Ceramics in deciding whether it should raise its selling price from £5.00 to £5.60.",
-        "model_answer": "Point 1: A higher price raises contribution and lowers break-even output [k]. Penharrow Ceramics is considering £5.60 for tiles that now sell at £5.00, with clay and glaze costing £3.40 [app]. Contribution would rise from £1.60 to £2.20 a tile, so the £240,000 of kiln standing charge, rent and insurance is covered by fewer tiles [an].\n\nPoint 2: A price rise can lose volume, especially against cheaper imports [k]. The £5.00 price is already £0.40 above imported tiles and a bank has offered £180,000 to double kiln capacity [app]. Each lost tile costs £1.60 of contribution, so a fall below 210,000 tiles could offset the higher margin [an].",
+        "question_text": "Explain two reasons why Penharrow Ceramics's average cost per unit may fall if output rises above 210000 units.",
+        "model_answer": "Point 1: Fixed costs of £240,000 are spread over more units [k]. At 210,000 units the fixed cost is about £1.14 a unit [app]; at a higher output the same £240,000 is shared further, so average cost falls [an].\n\nPoint 2: Bulk buying of materials can lower the variable cost [k]. A variable cost below £3.40 raises contribution above £1.60 and lowers the average cost of every tile [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher price raises contribution and lowers break-even",
-            "A price rise risks losing sales to cheaper imports"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The proposed £5.60 is above the current £5.00 price",
-            "The £5.00 price is already £0.40 above imports"
+            "Uses Penharrow Ceramics's figures such as £5.00 or 210,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Contribution rises from £1.60 to £2.20, covering £240,000 sooner",
-            "Each lost tile costs £1.60 of contribution"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -556,20 +556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quillford Optics in deciding whether it should spend £95,000 on an automated inspection unit.",
-        "model_answer": "Point 1: Inspection cuts returns and protects the contribution on each sale [k]. Customers returned 640 lenses last month, wasting the £18.00 spent on glass blanks and polishing at Quillford Optics [app]. Fewer returns protect the £12.00 contribution on 16,000 lenses sold at £30.00 and help cover the £150,000 of factory rent, testing equipment lease and insurance [an].\n\nPoint 2: Inspection finds faults but may not prevent them, and the unit is costly [k]. The £95,000 is more than two years of the £42,000 profit and polishing errors may be the real cause [app]. If returns come from one process, an inspection unit would keep detecting waste without removing it [an].",
+        "question_text": "Explain two benefits to Quillford Optics of improving the quality of its lenss.",
+        "model_answer": "Point 1: Fewer faulty items are returned [k], so replacement costs fall [an]. Each return wastes the £18.00 variable cost already spent on the unit and the £12.00 contribution it should have earned [app].\n\nPoint 2: A reputation for quality supports the £30.00 price [app]. Customers who trust the lens keep buying [k], protecting sales of 16,000 units a year against cheaper imports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection reduces returns and protects contribution",
-            "Inspection may not prevent faults and is costly"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "640 lenses returned last month waste £18.00 each",
-            "Factory rent, testing equipment lease and insurance cost £150,000"
+            "Uses Quillford Optics's figures such as £30.00 or 16,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect £12.00 contribution on 16,000 lenses at £30.00",
-            "Without fixing polishing errors waste continues"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -806,20 +806,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eastmere Kitchens in deciding whether it should install a flow line for standard cabinets at a cost of £260,000.",
-        "model_answer": "Point 1: Flow production raises output and lowers average cost on standard items [k]. The £260,000 flow line would make standard cabinets far faster than the 1,150 fitted kitchens built now at Eastmere Kitchens [app]. Using the £160 contribution per kitchen more efficiently would spread the £144,000 of workshop rent, machine lease and insurance over more units [an].\n\nPoint 2: Flow lines need standard designs and large orders [k]. The £260,000 is large against profit and each kitchen is made to order at a £400 price £30 above a flat-pack rival [app]. Standard cabinets that buyers do not want would leave unsold stock tying up cash [an].",
+        "question_text": "Explain two reasons why Eastmere Kitchens holds stocks of finished cabinets.",
+        "model_answer": "Point 1: Finished stock lets orders be met immediately instead of waiting for a production run [k]. With demand for 1,150 units a year at £400 [app], quick delivery can win repeat orders that a made-to-order rival would lose [an].\n\nPoint 2: Stock protects sales when a machine breaks down [k]. A stoppage would otherwise leave customers waiting and put the £160 contribution per unit at risk until repairs are finished [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow production lowers cost on standard items",
-            "Flow lines need standard designs and firm orders"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £260,000 line targets standard cabinets rather than fitted ones",
-            "Each kitchen is made to order at £400"
+            "Uses Eastmere Kitchens's figures such as £400 or 1,150 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "More units spread £144,000 fixed costs using £160 contribution",
-            "Unsold standard cabinets tie up cash"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -1431,20 +1431,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Velvetleaf Cosmetics in deciding whether it should take the warehouse near the depot at £52,000 more a year.",
-        "model_answer": "Point 1: Faster delivery helps keep a demanding retailer's orders [k]. The £52,000 warehouse would let Velvetleaf Cosmetics meet the retailer's 24-hour demand for its 120,000 jars [app]. Keeping the full order protects the £2.80 contribution per jar and the £84,000 profit against rival brands [an].\n\nPoint 2: Extra rent raises fixed costs without guaranteed sales [k]. The £52,000 pushes fixed costs above the £252,000 for unit rent, insurance and filling machine lease, while the £6.00 price is only £1 above own-brand [app]. If the retailer switches supplier, break-even rises above 90,000 jars and profit falls [an].",
+        "question_text": "Explain two drawbacks for Velvetleaf Cosmetics of moving production to a new region.",
+        "model_answer": "Point 1: Moving interrupts output [k] while the new site is set up. Lost production would cut sales below 120,000 units and leave £252,000 of fixed costs to be covered by fewer units [app][an].\n\nPoint 2: Skilled staff may not move with the business [k]. Training replacements raises costs and can lower quality [an], weakening the £2.80 contribution earned on each jar [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster delivery helps retain orders",
-            "Extra rent raises break-even without guaranteed sales"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £52,000 warehouse serves the retailer's 24-hour requirement",
-            "Unit rent, insurance and filling machine lease cost £252,000"
+            "Uses Velvetleaf Cosmetics's figures such as £6.00 or 120,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Keeping 120,000 jars protects £2.80 contribution and £84,000 profit",
-            "Losing the retailer pushes break-even above 90,000 jars"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -1931,20 +1931,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beckworth Ropes in deciding whether it should buy the second braider for £96,000 to raise output to 90,000 coils.",
-        "model_answer": "Point 1: Extra capacity spreads fixed costs over more units [k]. The £96,000 second braider could lift Beckworth Ropes from 72,000 to 90,000 coils, spreading the £176,000 of factory rent, braiding machine lease and insurance [app]. At a £3.20 contribution, more coils would lower average cost and add to the £54,400 profit [an].\n\nPoint 2: Extra output needs storage and buyers, or stock ties up cash [k]. Storage is already limited and the £8.00 price is only £1 above imported ropes [app]. Unsold coils would tie up cash while the £96,000 loan is repaid [an].",
+        "question_text": "Explain two reasons why Beckworth Ropes's average cost per unit may fall if output rises above 72000 units.",
+        "model_answer": "Point 1: Fixed costs of £176,000 are spread over more units [k]. At 72,000 units the fixed cost is about £2.44 a unit [app]; at a higher output the same £176,000 is shared further, so average cost falls [an].\n\nPoint 2: Bulk buying of materials can lower the variable cost [k]. A variable cost below £4.80 raises contribution above £3.20 and lowers the average cost of every coil [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs over more units",
-            "Extra output needs storage and buyers"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £96,000 braider targets 90,000 coils from 72,000",
-            "Storage space is limited at Beckworth Ropes"
+            "Uses Beckworth Ropes's figures such as £8.00 or 72,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "More coils at £3.20 contribution lower average cost",
-            "Unsold coils tie up cash during loan repayment"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -2307,20 +2307,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Saddlery in deciding whether it should buy the £64,000 cutting and stitching line.",
-        "model_answer": "Point 1: Machinery raises output and lowers average cost at higher volume [k]. The £64,000 line would make standard bags far faster than the 9,600 made by hand at Wrenfield Saddlery [app]. Each extra bag at £50.00 adds £22.00 of contribution, spreading the £165,000 of workshop rent, insurance and sewing machine lease [an].\n\nPoint 2: Handmade finish supports a premium price and machinery needs finance [k]. The £64,000 is large against the £46,200 profit and buyers pay £50.00 for craft finish [app]. If standard bags do not sell out, leather and thread costing £28.00 would be tied up in stock [an].",
+        "question_text": "Explain two reasons why Wrenfield Saddlery holds stocks of finished bags.",
+        "model_answer": "Point 1: Finished stock lets orders be met immediately instead of waiting for a production run [k]. With demand for 9,600 units a year at £50.00 [app], quick delivery can win repeat orders that a made-to-order rival would lose [an].\n\nPoint 2: Stock protects sales when a machine breaks down [k]. A stoppage would otherwise leave customers waiting and put the £22.00 contribution per unit at risk until repairs are finished [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery raises output and lowers average cost",
-            "Handmade finish supports price and machinery needs finance"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £64,000 line targets standard bags beyond 9,600",
-            "Leather and thread cost £28.00 a bag"
+            "Uses Wrenfield Saddlery's figures such as £50.00 or 9,600 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Extra bags add £22.00 contribution and spread £165,000 fixed costs",
-            "Unsold standard bags tie up £28.00 of material"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -3447,20 +3447,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartleigh Footwear in deciding whether it should raise its price from £32.00 to £35.00.",
-        "model_answer": "Point 1: A £3.00 rise lifts contribution from £14.00 to £17.00 a pair of leather boots [k]. On 25,000 pairs this raises profit above £80,000 and cuts the 19,000-pair break-even [app]. Strong brand loyalty would let the £35.00 price hold [an].\n\nPoint 2: The boot already costs £4.00 more than imported boots [k]. A further rise may cut sales, and each lost pair gives up £14.00 of contribution that must cover £266,000 of fixed costs [app]. Volume is important to a firm with such high fixed costs [an].",
+        "question_text": "Explain two reasons why Hartleigh Footwear's average cost per unit may fall if output rises above 25000 units.",
+        "model_answer": "Point 1: Fixed costs of £266,000 are spread over more units [k]. At 25,000 units the fixed cost is about £10.64 a unit [app]; at a higher output the same £266,000 is shared further, so average cost falls [an].\n\nPoint 2: Bulk buying of materials can lower the variable cost [k]. A variable cost below £18.00 raises contribution above £14.00 and lowers the average cost of every pair [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher price raises contribution per pair",
-            "The boot is already above imported rivals"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "£35.00 lifts contribution on 25,000 pairs above £80,000 profit",
-            "£4.00 premium and lost £14.00 against £266,000 fixed costs"
+            "Uses Hartleigh Footwear's figures such as £32.00 or 25,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Higher margin lowers break-even if volume holds",
-            "Lost sales threaten cover of heavy fixed costs"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -3574,20 +3574,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Instruments in deciding whether it should buy the £76,000 automated calibration bench.",
-        "model_answer": "Point 1: Calibrating every gauge would reduce the faulty deliveries that waste £53.00 of variable cost each [k]. That protects the £32.00 contribution on 7,000 gauges and the £85.00 price against the German rival [app]. Better quality also reduces replacement costs and returns [an].\n\nPoint 2: The bench costs £76,000, more than the £48,000 profit, and adds to £176,000 of fixed costs [k]. If the 40 faulty gauges were damaged in handling rather than calibration, the bench will not fix them [app]. Packaging changes could be much cheaper [an].",
+        "question_text": "Explain two benefits to Ashcombe Instruments of improving the quality of its gauges.",
+        "model_answer": "Point 1: Fewer faulty items are returned [k], so replacement costs fall [an]. Each return wastes the £53.00 variable cost already spent on the unit and the £32.00 contribution it should have earned [app].\n\nPoint 2: A reputation for quality supports the £85.00 price [app]. Customers who trust the gauge keep buying [k], protecting sales of 7,000 units a year against cheaper imports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Calibration can remove faulty gauges",
-            "Bench is costly and may not fix handling damage"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "40 faulty gauges waste £53.00 and £32.00 on 7,000 units at £85.00",
-            "£76,000 cost against £48,000 profit and £176,000 fixed costs"
+            "Uses Ashcombe Instruments's figures such as £85.00 or 7,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect price and cut replacement cost",
-            "Handling faults would remain, making the outlay ineffective"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -4464,20 +4464,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Whitlock Marine in deciding whether it should move to the inland site with a dry dock for £260,000.",
-        "model_answer": "Point 1: A dry dock would allow hull work through winter and avoid the flooded access roads [k]. That could lift output above 3,700 hulls and spread the £232,000 fixed costs, protecting the £80 contribution at £200 [app]. Year-round work would stabilise revenue [an].\n\nPoint 2: The inland site is further from the boats that need repair in Nakuru [k]. Towing costs would rise inside the £120 variable cost, threatening the £80 contribution [app]. The £260,000 outlay is large against current profit [an].",
+        "question_text": "Explain two drawbacks for Whitlock Marine of moving production to a new region.",
+        "model_answer": "Point 1: Moving interrupts output [k] while the new site is set up. Lost production would cut sales below 3,700 units and leave £232,000 of fixed costs to be covered by fewer units [app][an].\n\nPoint 2: Skilled staff may not move with the business [k]. Training replacements raises costs and can lower quality [an], weakening the £80.00 contribution earned on each hull [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dry dock allows year-round work",
-            "Inland site raises towing costs"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Flooded roads and 3,700 hulls at £200 with £80 contribution",
-            "£260,000 cost and £120 variable cost in Nakuru"
+            "Uses Whitlock Marine's figures such as £200 or 3,700 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "More winter output spreads £232,000 fixed costs",
-            "Higher transport cost erodes the margin"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -4972,20 +4972,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsmere Mattresses in deciding whether it should buy the second quilting machine for £240,000 to supply a hotel group.",
-        "model_answer": "Point 1: A second quilting machine could raise output towards the 9,000 mattresses the hotel group wants [k]. At £50 contribution each, extra sales would spread the £270,000 fixed costs and lift the £80,000 profit [app]. A large customer could also bring repeat orders [an].\n\nPoint 2: The £240,000 cost is three times the £80,000 profit and the order is not yet signed [k]. If hotel demand fell below the 5,400 break-even, the debt would be hard to service [app]. Expansion ahead of a contract is risky [an].",
+        "question_text": "Explain two reasons why Kingsmere Mattresses's average cost per unit may fall if output rises above 7000 units.",
+        "model_answer": "Point 1: Fixed costs of £270,000 are spread over more units [k]. At 7,000 units the fixed cost is about £38.57 a unit [app]; at a higher output the same £270,000 is shared further, so average cost falls [an].\n\nPoint 2: Bulk buying of materials can lower the variable cost [k]. A variable cost below £70.00 raises contribution above £50.00 and lowers the average cost of every mattress [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Second machine raises capacity for a large order",
-            "Cost is large and the order is unconfirmed"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "9,000 mattresses at £50 contribution against £270,000 costs",
-            "£240,000 against £80,000 profit and 5,400 break-even"
+            "Uses Kingsmere Mattresses's figures such as £120 or 7,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Spreads fixed costs and may win repeat orders",
-            "Demand below break-even makes debt dangerous"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -5099,20 +5099,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexley Chrome in deciding whether it should buy the £63,000 plating bath after 90 taps were returned with rough plating.",
-        "model_answer": "Point 1: A new plating bath could remove the rough finishes that waste £21.00 of variable cost per returned tap [k]. It protects the £15.00 contribution on 14,500 chrome taps and the £36.00 price in Izmir [app]. Better plating also protects the merchant relationship [an].\n\nPoint 2: The bath costs £63,000 against a £52,500 profit and adds to £165,000 of fixed costs [k]. If rough plating comes from poor preparation rather than the bath, the fault will remain [app]. Staff retraining could be cheaper [an].",
+        "question_text": "Explain two benefits to Bexley Chrome of improving the quality of its taps.",
+        "model_answer": "Point 1: Fewer faulty items are returned [k], so replacement costs fall [an]. Each return wastes the £21.00 variable cost already spent on the unit and the £15.00 contribution it should have earned [app].\n\nPoint 2: A reputation for quality supports the £36.00 price [app]. Customers who trust the tap keep buying [k], protecting sales of 14,500 units a year against cheaper imports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better plating reduces returns",
-            "Bath may not fix the real cause"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "90 taps waste £21.00 and £15.00 at £36.00 in Izmir",
-            "£63,000 against £52,500 profit and £165,000 fixed costs"
+            "Uses Bexley Chrome's figures such as £36.00 or 14,500 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "Protects contribution and the merchant account",
-            "Preparation faults would survive a new bath"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -5353,20 +5353,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mardenvale Cheeses in deciding whether it should buy the £120,000 mechanised vat that would double output.",
-        "model_answer": "Point 1: A mechanised vat could double output beyond 42,000 wheels [k]. Each extra cheese earns £4.20 contribution, spreading the £138,600 fixed costs and raising profit [app]. More supply could meet unfulfilled demand in Da Nang [an].\n\nPoint 2: The vat costs £120,000, over three times the £37,800 profit [k]. Mechanised cheese may lose the farmhouse character that supports the £10.50 price [app]. If demand is flat, extra output would not sell [an].\n\nConclusion: The owner should buy the vat only if current demand already outstrips supply. Otherwise raising the price before borrowing is safer.",
+        "question_text": "Explain two reasons why Mardenvale Cheeses holds stocks of finished wheels.",
+        "model_answer": "Point 1: Finished stock lets orders be met immediately instead of waiting for a production run [k]. With demand for 42,000 units a year at £10.50 [app], quick delivery can win repeat orders that a made-to-order rival would lose [an].\n\nPoint 2: Stock protects sales when a machine breaks down [k]. A stoppage would otherwise leave customers waiting and put the £4.20 contribution per unit at risk until repairs are finished [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Vat raises output and spreads fixed costs",
-            "Cost is high and quality image may suffer"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "42,000 wheels at £4.20 and £138,600 fixed costs",
-            "£120,000 against £37,800 profit and £10.50 price"
+            "Uses Mardenvale Cheeses's figures such as £10.50 or 42,000 units",
+            "Applies the point to the product or market"
           ],
           "analysis_max_2": [
-            "More units lower average cost if demand exists",
-            "Loss of farmhouse appeal would cut sales"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -6495,20 +6495,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanhope Components in deciding whether it should spend £340,000 on an automated machining cell.",
-        "model_answer": "Point 1: An automated cell could cut labour and scrap from each machined bracket [k]. Contribution would rise above £5.50, spreading the £220,000 fixed costs over more than 58,000 units [app]. Replacing two old milling machines would also improve consistency [an].\n\nPoint 2: Borrowing £340,000 adds interest while the £12.00 price is £1.50 below the rival [k]. If demand fell towards the 40,000 break-even, the loan would be hard to service [app]. The £99,000 profit could not absorb a downturn [an].",
+        "question_text": "Explain two benefits for Stanhope Components of automating part of its production.",
+        "model_answer": "Point 1: Machines perform repetitive tasks faster and for longer than people [k]. Output can rise above 58,000 units a year [app], spreading the £220,000 of fixed costs over more units [an].\n\nPoint 2: Machines make every item the same way [k], so fewer are rejected [an]. Less waste keeps the variable cost near £6.50 and protects the £5.50 contribution at a £12.00 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers labour and scrap",
-            "Borrowing is risky and price is already low"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "58,000 brackets at £5.50 and £220,000 fixed costs",
-            "£340,000 loan and 40,000 break-even against £99,000 profit"
+            "Uses figures such as £12.00 or 58,000 units from the stem",
+            "Applies the point to Stanhope Components's product or market"
           ],
           "analysis_max_2": [
-            "Consistency and output spread fixed costs",
-            "Weak demand would make debt hard to service"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -6621,20 +6621,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nyala Foods in deciding whether it should spend £95,000 on a bottle-washing line so bottles can be reused.",
-        "model_answer": "Point 1: Reusable bottles would cut the cost of new glass and reduce waste [k]. That lowers the £1.20 variable cost and raises the £2.40 contribution on 52,000 bottles at £3.60 [app]. It also supports the green image after price rises [an].\n\nPoint 2: The £95,000 line is heavy against the £28,800 profit [k]. Collecting empty bottles in Nakuru adds transport and handling cost [app]. If collection is difficult, savings would be small [an].\n\nConclusion: Nyala Foods should invest only where bottles can be collected locally. Otherwise lighter single-use glass gives most of the environmental gain with less risk.",
+        "question_text": "Explain two benefits for Nyala Foods of reducing waste in production.",
+        "model_answer": "Point 1: Less material is thrown away [k], so the variable cost falls below £1.20 [an]. A higher contribution than £2.40 means the £96,000 of fixed costs is recovered from fewer sales [app].\n\nPoint 2: Fewer spoiled batches mean more of the 52,000 units a year reach customers [app]. Extra saleable output adds contribution without extra fixed cost [k], lifting profit above £28,800 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reuse lowers material cost",
-            "Collection adds cost and the outlay is large"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "52,000 bottles at £3.60 and £1.20 variable cost",
-            "£95,000 against £28,800 profit in Nakuru"
+            "Uses figures such as £3.60 or 52,000 units from the stem",
+            "Applies the point to Nyala Foods's product or market"
           ],
           "analysis_max_2": [
-            "Higher contribution and greener image",
-            "Collection costs could erase the saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -6747,20 +6747,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Serrano Furniture in deciding whether it should add a second shift to raise output.",
-        "model_answer": "Point 1: A second shift would spread the £480,000 fixed costs over more than the 61,000 chairs now made [k]. At £12.00 contribution, extra output could raise profit above £252,000 [app]. It could also meet more orders after the rival's price cut [an].\n\nPoint 2: Extra supervision and overtime add to fixed and variable costs [k]. With the £26.00 price under pressure, more output would not help if sales do not grow [app]. Break-even could move above 40,000 units if costs rise [an].",
+        "question_text": "Explain two reasons why Serrano Furniture's break-even output could rise.",
+        "model_answer": "Point 1: A rise in fixed costs lifts the total that contribution must cover [k]. At £12.00 a unit [app], break-even moves above 40,000 units, so more must be sold before profit appears [an].\n\nPoint 2: A higher variable cost cuts contribution below £12.00 [app]. Each sale then covers less overhead [k], pushing break-even higher and delaying the £252,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Second shift spreads fixed costs",
-            "Extra costs may exceed the benefit"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "61,000 chairs at £12.00 against £480,000 and £252,000 profit",
-            "£26.00 price pressure and 40,000 break-even"
+            "Uses figures such as £26.00 or 61,000 units from the stem",
+            "Applies the point to Serrano Furniture's product or market"
           ],
           "analysis_max_2": [
-            "Higher volume lowers average cost",
-            "Unsold chairs and overtime raise break-even"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -6873,20 +6873,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Baltic Precision in deciding whether it should spend £120,000 on a gauging system to check its output.",
-        "model_answer": "Point 1: Gauging every batch would catch the 4% of pump shafts outside tolerance before dispatch [k]. That protects the £5.00 contribution at the £8.10 fixed price and reduces returns [app]. Customers would receive more reliable shafts [an].\n\nPoint 2: The £120,000 outlay is large beside the £125,000 profit [k]. Checking alone does not stop faults being made, and inspection equipment is already part of the £315,000 fixed costs [app]. Operator training may attack the cause more cheaply [an].\n\nConclusion: Baltic Precision should buy the gauges only if customers demand measured proof of accuracy. Otherwise training operators is a cheaper way to improve quality.",
+        "question_text": "Explain two benefits for Baltic Precision of improving the quality of its output.",
+        "model_answer": "Point 1: Fewer faulty pump shafts means less material and labour wasted [k]. The saving keeps the variable cost near £3.10 and protects the £5.00 contribution at £8.10 [app][an].\n\nPoint 2: Reliable quality builds repeat orders [k]. Sales above 88,000 units a year spread the £315,000 of fixed costs and lift profit above £125,000 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Gauging catches faulty shafts",
-            "Checking does not prevent faults"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "4% outside tolerance at £8.10 and £5.00 contribution",
-            "£120,000 versus £125,000 profit and £315,000 fixed costs"
+            "Uses figures such as £8.10 or 88,000 units from the stem",
+            "Applies the point to Baltic Precision's product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect the fixed-price contract",
-            "Training could remove the cause at lower cost"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -6999,20 +6999,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Delta Textiles in deciding whether it should move to a site near Hanoi costing £260,000 to refit.",
-        "model_answer": "Point 1: A site near Hanoi could cut the doubled transport cost to European buyers [k]. That would lower the £2.80 variable cost and raise the £3.60 contribution on 79,000 shirts at £6.40 [app]. Lower handling costs would protect the £86,400 profit [an].\n\nPoint 2: The £260,000 refit is heavy against the £86,400 profit [k]. Moving interrupts output while rent and leases continue, and the new site may not match the main rival's price [app]. The saving is uncertain until freight quotes are known [an].",
+        "question_text": "Explain two location factors Delta Textiles should consider when choosing a site.",
+        "model_answer": "Point 1: Distance from customers affects delivery cost and speed [k]. A site near buyers supports sales at £6.40 and protects the £3.60 contribution per unit [app][an].\n\nPoint 2: The cost of land and buildings differs between sites [k]. Lower rent reduces the £198,000 fixed costs and moves break-even below 55,000 units [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New site could cut shipping costs",
-            "Refit cost is large and moving disrupts output"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "79,000 shirts at £6.40 with £2.80 cost and £86,400 profit",
-            "£260,000 refit near Hanoi"
+            "Uses figures such as £6.40 or 79,000 units from the stem",
+            "Applies the point to Delta Textiles's product or market"
           ],
           "analysis_max_2": [
-            "Lower variable cost raises contribution",
-            "Lost output during the move delays any saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7125,20 +7125,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sakura Bicycle Works in deciding whether it should spend £180,000 on a welding robot.",
-        "model_answer": "Point 1: A welding robot could work faster and more consistently than the present method [k]. Output could rise above 50,000 frames, spreading the £360,000 fixed costs and adding £10.00 contribution per frame [app]. Consistent welds may reduce rejected frames [an].\n\nPoint 2: The £180,000 price is heavy against the £140,000 profit [k]. Orders arrive in small, varied batches, and skilled staff may resist a robot that reduces their work [app]. A robot suits long runs more than bespoke frames [an].",
+        "question_text": "Explain two advantages for Sakura Bicycle Works of moving from job production to flow production.",
+        "model_answer": "Point 1: A flow line moves identical bicycle frames continuously through fixed stations [k], so output can rise well beyond 50,000 units a year [an]. More units spread the £360,000 of fixed costs and cut the average cost that decides profit at a £18.75 price [app].\n\nPoint 2: Conveyors and machines take over repetitive handling [k]. Lower labour cost per unit raises contribution above £10.00 [app], so the break-even output of 36,000 units is reached sooner [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robot raises welding speed and consistency",
-            "Varied orders and staff resistance limit the benefit"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "50,000 frames at £10.00 contribution and £360,000 fixed costs",
-            "£180,000 against £140,000 profit in Osaka"
+            "Uses figures such as £18.75 or 50,000 units from the stem",
+            "Applies the point to Sakura Bicycle Works's product or market"
           ],
           "analysis_max_2": [
-            "More output lowers average cost and may cut rejects",
-            "Small batches would leave the robot underused"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7251,20 +7251,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlas Leather Goods in deciding whether it should spend £130,000 on a computer-controlled cutting table.",
-        "model_answer": "Point 1: Computer-controlled cutting could shorten setting time and cut waste [k]. That protects the £14.40 contribution on each leather bag sold at £27.20 and helps cover the £475,200 fixed costs [app]. More consistent cuts could also improve quality [an].\n\nPoint 2: The £130,000 table plus training would absorb much of the £187,200 profit before benefits appear [k]. Cutting is only one stage, and rising hide prices affect the £12.80 cost regardless [app]. If few new designs are planned, the gain is small [an].",
+        "question_text": "Explain two advantages for Atlas Leather Goods of using computer-aided design.",
+        "model_answer": "Point 1: Designs can be changed and tested on screen before anything is made [k]. Fewer costly prototypes are needed [app], so the £475,200 of fixed costs is not wasted on designs that fail [an].\n\nPoint 2: Accurate designs reduce the material used per leather bag [k]. A variable cost closer to £12.80 raises contribution above £14.40 and shortens the 33,000-unit break-even [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting table reduces waste and setup time",
-            "Cost is high and benefits may be limited"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "£14.40 contribution at £27.20 against £475,200 fixed costs",
-            "£130,000 against £187,200 profit in Fez"
+            "Uses figures such as £27.20 or 46,000 units from the stem",
+            "Applies the point to Atlas Leather Goods's product or market"
           ],
           "analysis_max_2": [
-            "Consistent cuts protect margin and quality",
-            "Hide prices remain outside the table's control"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7377,20 +7377,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchid Print House in deciding whether it should spend £115,000 on a press that reuses offcuts.",
-        "model_answer": "Point 1: A press that reuses offcuts would cut the paper bought per printed poster [k]. That lowers the £3.30 variable cost and raises the £4.50 contribution at the £7.80 price [app]. Less waste also supports a greener image in Chiang Mai [an].\n\nPoint 2: The £115,000 outlay is large beside the £99,000 profit [k]. Reused fibre may reduce print quality, and the break-even of 52,000 posters leaves limited room for error [app]. Customers may reject poorer posters [an].\n\nConclusion: Orchid Print House should trial the press on plain work first. It should use it for premium posters only if quality holds, so the £115,000 is not wasted.",
+        "question_text": "Explain two benefits for Orchid Print House of using recycled materials.",
+        "model_answer": "Point 1: Recycled material can cost less than virgin stock [k]. A lower variable cost raises contribution above £4.50 at the £7.80 price [app], so break-even falls below 52,000 units [an].\n\nPoint 2: Buyers increasingly prefer products made from recycled material [k]. Stronger demand supports sales above 74,000 units [app], spreading the £234,000 of fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reusing offcuts cuts material cost",
-            "Quality risk and high outlay limit the benefit"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "74,000 posters at £7.80 and £3.30 variable cost",
-            "£115,000 against £99,000 profit and 52,000 break-even"
+            "Uses figures such as £7.80 or 74,000 units from the stem",
+            "Applies the point to Orchid Print House's product or market"
           ],
           "analysis_max_2": [
-            "Lower cost raises contribution and green appeal",
-            "Poor print quality would lose customers"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7503,20 +7503,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Andes Copperware in deciding whether it should raise its selling price above £9.25.",
-        "model_answer": "Point 1: A higher price would raise contribution above £5.50, lowering break-even below 64,000 copper pans [k]. That would improve the £154,000 profit in Concepcion without extra output [app]. The copper pan's quality may justify a premium [an].\n\nPoint 2: The price was cut to match a rival, so raising it may lose price-sensitive buyers [k]. Lost volume could cut total contribution even though the margin per pan is better [app]. The £352,000 fixed costs still need 64,000 sales at present prices [an].",
+        "question_text": "Explain two economies of scale that Andes Copperware could gain from producing more.",
+        "model_answer": "Point 1: Buying materials in bulk lowers the variable cost below £3.75 [k]. A higher contribution than £5.50 lets the £352,000 of fixed costs be recovered from fewer units [app][an].\n\nPoint 2: Spreading fixed costs over more output lowers average cost [k]. At 92,000 units a year the £352,000 overhead weighs less on each copper pan [app], improving the margin at £9.25 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher price raises contribution and lowers break-even",
-            "Rivals may make demand price-sensitive"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "£9.25 price and £5.50 contribution against £154,000 profit",
-            "£352,000 fixed costs and 64,000 break-even in Concepcion"
+            "Uses figures such as £9.25 or 92,000 units from the stem",
+            "Applies the point to Andes Copperware's product or market"
           ],
           "analysis_max_2": [
-            "Better margin improves profit at current volume",
-            "Lost sales would reduce total contribution"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7627,20 +7627,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aegean Olive Oils in deciding whether it should spend £70,000 on a quality training programme after a batch of 3,000 bottles was rejected.",
-        "model_answer": "Point 1: Training would help workers get the filling and labelling right first time, so fewer of the 57,000 bottles are wasted [k]. Rejecting the batch of 3,000 bottles at £14.30 each loses the £7.50 contribution, so prevention protects the £120,000 profit [app]. Catching faults early cuts rework and keeps the £6.80 unit cost low [an].\n\nPoint 2: The £70,000 programme is a large extra cost for a firm whose fixed costs are already £307,500 [k]. Staff may leave after training, taking the skill to rivals in Izmir [app]. Benefits may take time, so profit could fall before any saving appears [an].",
+        "question_text": "Explain two differences between quality control and quality assurance for Aegean Olive Oils.",
+        "model_answer": "Point 1: Quality control checks output at the end [k], so faults are found after cost has been incurred [an]. Each rejected bottle of olive oil loses its £7.50 contribution and the material already used [app].\n\nPoint 2: Quality assurance prevents faults by controlling each stage [k]. Fewer rejects keep output near 57,000 units and avoid reworking bottles of olive oil sold at £14.30 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training prevents faults at source and reduces rejected output",
-            "Training is a significant extra cost whose benefits may leak to rivals"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The rejected batch of 3,000 bottles sold at £14.30 each",
-            "The £70,000 programme against £307,500 fixed costs and £120,000 profit"
+            "Uses figures such as £14.30 or 57,000 units from the stem",
+            "Applies the point to Aegean Olive Oils's product or market"
           ],
           "analysis_max_2": [
-            "Fewer rejects protect the £7.50 contribution and keep unit cost near £6.80",
-            "Delayed savings and staff turnover reduce the return on the £70,000"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7749,20 +7749,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashanti Cocoa Processors in deciding whether it should move nearer the port at a cost of £240,000.",
-        "model_answer": "Point 1: A port site would cut the long haulage of cocoa butter, lowering the cost of sending the 54,000 units to buyers [k]. With the price fixed at £15.60 by contract, saving freight raises the £8.40 contribution and the £126,000 profit [app]. Faster export shipments also protect the contract [an].\n\nPoint 2: The £240,000 of works plus higher port rent would raise fixed costs above £327,600 [k]. Break-even would move above 39,000 units, so more must be sold before profit appears [app]. If exports are flat, the extra cost is not recovered [an].",
+        "question_text": "Explain two reasons why good infrastructure matters to Ashanti Cocoa Processors.",
+        "model_answer": "Point 1: Reliable roads and power keep production running [k]. Fewer stoppages mean the 54,000 units a year are reached [app], spreading the £327,600 of fixed costs [an].\n\nPoint 2: Good transport cuts the cost of moving materials and finished blocks of cocoa butter [k][app]. Lower distribution cost improves the margin at £15.60 and supports the £126,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Moving near the port reduces freight and delivery time",
-            "Relocation raises fixed costs and the break-even point"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Haulage of 54,000 units with a contract price of £15.60",
-            "The £240,000 works and £327,600 fixed costs with break-even at 39,000 units"
+            "Uses figures such as £15.60 or 54,000 units from the stem",
+            "Applies the point to Ashanti Cocoa Processors's product or market"
           ],
           "analysis_max_2": [
-            "A higher £8.40 contribution strengthens the £126,000 profit",
-            "A higher break-even leaves output exposed if export demand is flat"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7871,20 +7871,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sierra Glassworks in deciding whether it should spend £420,000 on a second furnace.",
-        "model_answer": "Point 1: A second furnace would remove the two hours a day spent changing bottle sizes, raising output above 64,000 units [k]. With £7.00 contribution per bottle, extra sales would spread the £329,000 fixed costs and grow the £119,000 profit [app]. It would also let the firm accept more orders [an].\n\nPoint 2: The £420,000 cost is far larger than the £119,000 annual profit [k]. A second furnace adds fuel and maintenance to fixed costs, pushing break-even above 47,000 units [app]. If orders stay the same, the money earns nothing [an].",
+        "question_text": "Explain two benefits for Sierra Glassworks of raising productivity.",
+        "model_answer": "Point 1: Higher output per worker means the same workforce makes more than 64,000 units a year [app]. The £329,000 of fixed costs is then spread over more units [k], lowering average cost and raising the margin on each sale at £13.00 [an].\n\nPoint 2: Faster work shortens the gap between orders [k], so capacity is used more fully [an]. With contribution at £7.00 a unit, extra output adds directly to profit once fixed costs are covered [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second furnace increases capacity and reduces changeover loss",
-            "The high cost raises fixed costs if demand does not grow"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Two hours a day of changes and a £7.00 contribution at 64,000 units",
-            "The £420,000 outlay against £119,000 profit and 47,000-unit break-even"
+            "Uses figures such as £13.00 or 64,000 units from the stem",
+            "Applies the point to Sierra Glassworks's product or market"
           ],
           "analysis_max_2": [
-            "More output spreads £329,000 fixed costs and raises profit",
-            "Higher fixed costs leave a larger break-even to cover"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -7993,20 +7993,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carpathian Footwear in deciding whether it should spend £260,000 on computer-controlled cutters.",
-        "model_answer": "Point 1: Computer-controlled cutting would speed up production and cut waste, protecting the £13.00 contribution on boots sold at £24.60 [k]. More consistent cuts raise output above 40,000 units and spread the £364,000 fixed costs [app]. Higher, steadier output helps the firm meet orders [an].\n\nPoint 2: The £260,000 outlay is large against the £156,000 profit and also needs staff training [k]. Boots may lose their hand-made appeal, which supports the £24.60 price above imports [app]. Repayment would take time if only one line is used [an].",
+        "question_text": "Explain two advantages for Carpathian Footwear of using computer-aided manufacturing.",
+        "model_answer": "Point 1: CAM makes machines follow a design exactly [k], so each leather boot matches the specification [an]. Fewer rejects keep material cost near £11.60 and protect the £13.00 contribution at £24.60 [app].\n\nPoint 2: Computer control cuts setting time between batches [k]. More of the 40,000 units a year can be made [app], so the £364,000 of fixed costs is spread further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Computer-controlled cutting speeds production and reduces waste",
-            "The investment and training are costly and may change the product's appeal"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £13.00 contribution at a £24.60 price across 40,000 units",
-            "The £260,000 cost against £156,000 profit"
+            "Uses figures such as £24.60 or 40,000 units from the stem",
+            "Applies the point to Carpathian Footwear's product or market"
           ],
           "analysis_max_2": [
-            "More output lowers average cost by spreading £364,000",
-            "Loss of hand-made appeal could weaken sales at £24.60"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8115,20 +8115,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nile Paper Mills in deciding whether it should spend £480,000 on a plant to recycle its pulp waste.",
-        "model_answer": "Point 1: Recycling would stop waste going into the local river and recover fibre for the 68,000 reams [k]. Lower pulp use would cut the £5.20 variable cost and raise the £6.00 contribution at the £11.20 price [app]. It also reduces the risk of fines [an].\n\nPoint 2: The £480,000 plant would raise fixed costs well above £300,000 [k]. Break-even would move above 50,000 units until savings appear [app]. If import competition keeps prices down, the saving takes a long time to cover the cost [an].",
+        "question_text": "Explain two benefits for Nile Paper Mills of using renewable energy.",
+        "model_answer": "Point 1: Solar or wind power cuts the electricity bill inside fixed costs [k]. Lower fixed costs move break-even below 50,000 units [an], so profit rises at the same £11.20 price [app].\n\nPoint 2: Renewable power shields Nile Paper Mills from rises in imported fuel prices [k][app]. Stable costs make the £6.00 contribution easier to forecast and protect the £108,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling removes pollution and recovers fibre",
-            "The plant adds heavily to fixed costs"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Waste piped into the river with 68,000 reams at £11.20",
-            "The £480,000 cost against £300,000 fixed costs and 50,000-unit break-even"
+            "Uses figures such as £11.20 or 68,000 units from the stem",
+            "Applies the point to Nile Paper Mills's product or market"
           ],
           "analysis_max_2": [
-            "A lower £5.20 cost strengthens the £6.00 contribution and avoids fines",
-            "Higher break-even delays returns while prices are capped by imports"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8237,20 +8237,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Altiplano Knitwear in deciding whether it should accept a large order at a price below £31.00.",
-        "model_answer": "Point 1: Extra volume would spread the £464,000 fixed costs further and add contribution as long as the price stays above £15.00 [k]. With a margin of safety of 12,000 units, more sales reduce risk [app]. It could also bring bulk discounts on wool yarn [an].\n\nPoint 2: A price well below £31.00 cuts the £16.00 contribution on each sweater [k]. Existing customers may expect the same discount, and spare capacity is needed [app]. A low price could make the 18% growth less profitable [an].",
+        "question_text": "Explain two reasons why Altiplano Knitwear's average cost falls as output rises.",
+        "model_answer": "Point 1: The £464,000 of fixed costs is spread over more units [k]. Moving from 29,000 to 41,000 units a year lowers the fixed cost carried by each wool sweater [app][an].\n\nPoint 2: Bulk buying of materials can cut the variable cost below £15.00 [k][app]. A higher contribution than £16.00 improves the margin and reinforces the fall in average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra volume spreads fixed costs and adds contribution",
-            "A lower price reduces contribution and may affect existing customers"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £464,000 costs, £15.00 variable cost and 12,000-unit margin of safety",
-            "A price below £31.00 on sweaters after 18% sales growth"
+            "Uses figures such as £31.00 or 41,000 units from the stem",
+            "Applies the point to Altiplano Knitwear's product or market"
           ],
           "analysis_max_2": [
-            "More units lower average cost and could bring bulk savings",
-            "Price pressure could erode the £16.00 contribution and growth"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8359,20 +8359,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Visayan Rattan Crafts in deciding whether it should spend £85,000 on a continuous improvement programme.",
-        "model_answer": "Point 1: Regular small improvements would cut rattan waste and raise the £5.50 contribution above its present level [k]. More consistent baskets support sales of 85,000 units and the £9.90 price [app]. Involving weavers may also reduce staff turnover [an].\n\nPoint 2: The £85,000 covers training and meeting time with no immediate output [k]. Gains may be too small to notice against £335,500 of fixed costs [app]. Staff may leave before savings appear [an].\n\nConclusion: Start the programme on one production line. Extend it only if savings are measured within the year.",
+        "question_text": "Explain two benefits for Visayan Rattan Crafts of total quality management.",
+        "model_answer": "Point 1: When every worker checks their own work [k], faults are spotted early. Less rework keeps the variable cost close to £4.40 and protects the £5.50 contribution [app][an].\n\nPoint 2: Staff involvement raises motivation and reduces turnover [k]. A stable workforce keeps output near 85,000 units a year and spreads the £335,500 of fixed costs [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Continuous improvement reduces waste over time",
-            "The programme uses resources with delayed and uncertain gains"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £5.50 contribution and 85,000 baskets at £9.90",
-            "The £85,000 cost against £335,500 fixed costs"
+            "Uses figures such as £9.90 or 85,000 units from the stem",
+            "Applies the point to Visayan Rattan Crafts's product or market"
           ],
           "analysis_max_2": [
-            "Cumulative savings raise contribution and may stabilise the workforce",
-            "Small gains can be absorbed by large fixed costs"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8481,20 +8481,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zulu Canning Co in deciding whether it should build a canning site near the farms for £310,000.",
-        "model_answer": "Point 1: A farm site would cut haulage of bulky pineapple, lowering the £0.75 variable cost and raising the £1.80 contribution on tins sold at £2.55 [k]. Fresher fruit also protects quality under the retail contract [app]. Output of 125,000 tins would be cheaper to produce [an].\n\nPoint 2: The £310,000 build raises fixed costs above £162,000 [k]. Skilled maintenance staff may be scarce in a rural area, risking stoppages [app]. If freight is a small share of cost, the saving is limited [an].",
+        "question_text": "Explain two benefits for Zulu Canning Co of receiving a government grant to locate in an area.",
+        "model_answer": "Point 1: A grant reduces the cost of setting up the site [k]. Less borrowing means lower interest payments within the £162,000 fixed costs [app][an].\n\nPoint 2: Grant-aided sites often come with training support [k]. A better-trained workforce raises output towards 125,000 units a year and lowers the variable cost below £0.75 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Locating near farms cuts raw material transport",
-            "A new build raises fixed costs and may lack skilled labour"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Pineapple grown 200 km inland and 125,000 tins at £2.55",
-            "The £310,000 build against £162,000 fixed costs"
+            "Uses figures such as £2.55 or 125,000 units from the stem",
+            "Applies the point to Zulu Canning Co's product or market"
           ],
           "analysis_max_2": [
-            "A lower £0.75 cost raises the £1.80 contribution",
-            "Higher fixed costs and labour shortages can cancel the saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8725,20 +8725,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antioquia Coffee Roasters in deciding whether it should spend £150,000 on computer-controlled roasters.",
-        "model_answer": "Point 1: Computer control would make every batch consistent, cutting rejects and protecting the £3.60 contribution at £6.00 [k]. Output could rise above 66,000 packs, spreading the £172,800 fixed costs [app]. Consistency helps keep buyers [an].\n\nPoint 2: The £150,000 cost is large against the £64,800 profit [k]. Skilled staff are needed to programme and maintain the roasters [app]. Variable batches may not worry existing customers [an].\n\nConclusion: Invest only if buyers demand consistent batches. Otherwise staff training gives most of the gain at far lower cost.",
+        "question_text": "Explain two benefits for Antioquia Coffee Roasters of using robots in production.",
+        "model_answer": "Point 1: Robots work continuously and lift heavy parts without fatigue [k]. Output can rise beyond 66,000 units a year [app], cutting average cost by spreading the £172,800 of fixed costs [an].\n\nPoint 2: Robots repeat the same movement precisely [k]. Consistent quality reduces rework [an], so the £2.40 variable cost is not paid twice on the same pack of roasted coffee [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated roasting improves consistency and output",
-            "High cost and skill needs limit the benefit"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £3.60 contribution at £6.00 across 66,000 packs",
-            "The £150,000 outlay against £64,800 profit"
+            "Uses figures such as £6.00 or 66,000 units from the stem",
+            "Applies the point to Antioquia Coffee Roasters's product or market"
           ],
           "analysis_max_2": [
-            "Fewer rejects and more output lower average cost",
-            "Training needs can absorb the expected saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8847,20 +8847,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Moravian Tooling in deciding whether it should spend £130,000 on a sludge recovery unit.",
-        "model_answer": "Point 1: Recovering sludge would cut weekly landfill charges in the £215,000 fixed costs and allow material to be sold [k]. For 60,000 drill bits, that would improve the £85,000 profit [app]. It also reduces waste sent to landfill [an].\n\nPoint 2: The £130,000 unit is costly beside the £85,000 profit [k]. Recovered material may fetch very little, and break-even is already 43,000 units [app]. Extra energy to run the unit adds cost [an].\n\nConclusion: Buy if landfill charges are rising. The disposal saving alone can recover £130,000 over a few years.",
+        "question_text": "Explain two benefits for Moravian Tooling of cutting the packaging it uses.",
+        "model_answer": "Point 1: Less packaging cuts material cost per drill bit [k]. A variable cost below £3.80 lifts contribution above £5.00 and reduces the 43,000-unit break-even [app][an].\n\nPoint 2: Lighter packs cut transport cost [k]. Lower distribution cost improves the margin on sales at £8.80 and supports the £85,000 profit [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recovery cuts disposal charges and may create saleable material",
-            "The unit is expensive and recovered material may have low value"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Weekly grinding sludge and 60,000 drill bits",
-            "The £130,000 cost against £85,000 profit and 43,000-unit break-even"
+            "Uses figures such as £8.80 or 60,000 units from the stem",
+            "Applies the point to Moravian Tooling's product or market"
           ],
           "analysis_max_2": [
-            "Lower fixed costs raise profit without more sales",
-            "Low resale value and energy use slow the saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -8969,20 +8969,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Puszta Grain Mills in deciding whether it should invest £250,000 in a second milling line to gain economies of scale.",
-        "model_answer": "Point 1: A larger line would spread the £105,000 fixed costs over more kilograms of flour and might lower the £0.24 variable cost [k]. With 60% capacity spare, output could rise towards 240,000 units without extra buildings [app]. A higher contribution would grow the £39,000 profit [an].\n\nPoint 2: The £250,000 outlay raises fixed costs and pushes break-even above 175,000 units [k]. The £0.84 price is set by the millers' agreement, so extra flour cannot be sold at a higher price [app]. If demand is flat, the new line stands idle [an].",
+        "question_text": "Explain two reasons why Puszta Grain Mills's profit might not rise even when output increases.",
+        "model_answer": "Point 1: Extra output may need overtime and less efficient machinery [k]. Variable cost rises above £0.24 [app], so contribution falls below £0.60 [an].\n\nPoint 2: Higher output may require extra fixed costs such as a second shift [k][app]. That pushes break-even above 175,000 units and can leave profit below £39,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion spreads fixed costs and may cut unit costs",
-            "The outlay raises break-even when price is fixed"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Flour at £0.84 with 60% capacity and 240,000 units",
-            "The £250,000 investment against £105,000 fixed costs and 175,000 break-even"
+            "Uses figures such as £0.84 or 240,000 units from the stem",
+            "Applies the point to Puszta Grain Mills's product or market"
           ],
           "analysis_max_2": [
-            "Lower average cost strengthens the £39,000 profit",
-            "A higher break-even is risky without extra demand"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9091,20 +9091,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ceylon Tea Packers in deciding whether it should spend £210,000 on optical sorting machinery.",
-        "model_answer": "Point 1: Optical sorting would remove substandard leaf consistently, cutting complaints and protecting sales of 80,000 packets at £4.50 [k]. The £3.00 contribution would be secured under the supply contract [app]. Better quality could win more contracts [an].\n\nPoint 2: The £210,000 outlay is heavy for a firm earning £66,000 [k]. A machine sorts but does not fix the cause of variation in drying and handling [app]. Running costs would add to the £174,000 fixed costs [an].\n\nConclusion: Invest only if buyers set a strict size standard. Otherwise improve drying and handling at lower cost.",
+        "question_text": "Explain two benefits for Ceylon Tea Packers of introducing kaizen.",
+        "model_answer": "Point 1: Small improvements suggested by workers cost little to test [k]. Each saving lowers cost towards £1.50 without the £210,000 needed for new machinery [app][an].\n\nPoint 2: Regular improvement keeps quality rising over time [k]. Stronger reputation supports sales above 80,000 units and protects the £3.00 contribution at £4.50 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Optical sorting improves consistency and protects sales",
-            "The machine treats symptoms and costs a large outlay"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Complaints about leaf size on 80,000 packets at £4.50",
-            "The £210,000 cost against £66,000 profit and £174,000 fixed costs"
+            "Uses figures such as £4.50 or 80,000 units from the stem",
+            "Applies the point to Ceylon Tea Packers's product or market"
           ],
           "analysis_max_2": [
-            "Higher quality secures the £3.00 contribution and contracts",
-            "Without process changes the problem may remain"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9213,20 +9213,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ganges Garments in deciding whether it should move inland near Dhaka at a cost of £190,000.",
-        "model_answer": "Point 1: An inland site would avoid port congestion and the delays of up to nine days [k]. Orders above 90,000 pairs would be delivered on time at the £3.70 buyer price [app]. A more reliable service may win repeat orders [an].\n\nPoint 2: The £190,000 works are significant against the £57,600 profit [k]. Inland transport of finished trousers adds cost to the £1.30 variable cost [app]. Staff may not want to move [an].\n\nConclusion: Move only if delays are already losing orders. A bonded warehouse near the port could solve congestion more cheaply.",
+        "question_text": "Explain two reasons why the supply of labour could affect Ganges Garments's choice of site.",
+        "model_answer": "Point 1: An area with the right skills avoids long training [k]. Workers reach full output sooner, so the 90,000 units a year are made and the £158,400 of fixed costs is spread [app][an].\n\nPoint 2:Wage rates vary between regions [k]. Lower wages cut the variable cost below £1.30 [app], raising contribution above £2.40 at the £3.70 price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An inland site avoids congestion and protects deliveries",
-            "Relocation is costly and adds inland transport"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Nine-day delays and 90,000 pairs at £3.70",
-            "The £190,000 works, £57,600 profit and £1.30 variable cost"
+            "Uses figures such as £3.70 or 90,000 units from the stem",
+            "Applies the point to Ganges Garments's product or market"
           ],
           "analysis_max_2": [
-            "On-time delivery protects the £2.40 contribution and repeat orders",
-            "Extra freight and moving costs erode the benefit"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9335,20 +9335,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rift Valley Soap Works in deciding whether it should cut its product range to standardise output.",
-        "model_answer": "Point 1: Fewer recipes mean longer runs and less cleaning, so output can rise above 90,000 bars [k]. The £238,000 fixed costs are spread over more units and the £140,000 line could be justified [app]. Efficiency gains lower the £2.25 unit cost [an].\n\nPoint 2: Some customers buy bars for a particular recipe [k]. Losing them could push sales below 68,000 units, the break-even point, and turn the £77,000 profit into a loss [app]. A narrower range may weaken the soap's appeal against imports [an].",
+        "question_text": "Explain two advantages for Rift Valley Soap Works of using just-in-time stock control.",
+        "model_answer": "Point 1: Materials arrive as production needs them [k], so cash is not tied up in stock [an]. That cash could fund the £140,000 investment or reduce borrowing, easing pressure on the £238,000 of fixed costs [app].\n\nPoint 2: Less stock means smaller stores and lower insurance and handling costs [k]. Lower fixed costs move break-even below 68,000 units [app], so profit at 90,000 units a year is higher [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Standardisation raises output and lowers average cost",
-            "Cutting variety can lose customers and sales"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Many recipes with 90,000 bars and £238,000 fixed costs",
-            "The 68,000 break-even and £77,000 profit at risk"
+            "Uses figures such as £5.75 or 90,000 units from the stem",
+            "Applies the point to Rift Valley Soap Works's product or market"
           ],
           "analysis_max_2": [
-            "Longer runs reduce changeover waste and improve margin",
-            "Lost niche buyers could push output below break-even"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9457,20 +9457,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kilimanjaro Bottling in deciding whether it should spend £230,000 on automated filling equipment.",
-        "model_answer": "Point 1: Automated fillers would stop overfilling and raise output above 180,000 bottles [k]. Cutting the £0.55 variable cost protects the £1.20 contribution and the £60,000 profit [app]. Steadier output helps the distribution deal [an].\n\nPoint 2: The £230,000 outlay is heavy against the £60,000 profit [k]. A machine breakdown would halt the whole line, and break-even is already 130,000 units [app]. Skilled maintenance is needed [an].\n\nConclusion: Automate only the filling stage. Spending £230,000 across the plant is not justified by present volumes.",
+        "question_text": "Explain two benefits for Kilimanjaro Bottling of selling through e-commerce.",
+        "model_answer": "Point 1: Selling online reaches buyers far beyond the local market [k]. Higher sales volume spreads the £156,000 of fixed costs and raises total contribution beyond the present £60,000 profit [app][an].\n\nPoint 2: An online shop needs less counter staff and display space [k]. Lower fixed costs move break-even below 130,000 units and improve the margin at £1.75 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation reduces give-away and raises output",
-            "The cost and breakdown risk are high for current volumes"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Overfilled bottles at £0.55 with a £1.75 price",
-            "The £230,000 cost against £60,000 profit and 130,000 break-even"
+            "Uses figures such as £1.75 or 180,000 units from the stem",
+            "Applies the point to Kilimanjaro Bottling's product or market"
           ],
           "analysis_max_2": [
-            "Lower unit cost raises the £1.20 contribution",
-            "Downtime would cut output below the 130,000-unit break-even"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9579,20 +9579,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Victoria Bicycle Frames in deciding whether it should spend £175,000 on a briquetting machine for steel offcuts and waste oil.",
-        "model_answer": "Point 1: Briquetting would turn waste into saleable fuel and cut disposal cost, lowering the £10.50 variable cost [k]. For 52,000 frames sold at £21.00, that raises the £10.50 contribution [app]. It also reduces landfill use [an].\n\nPoint 2: The £175,000 cost is large beside the £157,500 profit [k]. Break-even is already 37,000 units and briquettes need a reliable buyer [app]. Running the machine uses energy [an].\n\nConclusion: Invest only after agreeing a buyer for the briquettes. Without a contract the £175,000 could sit idle.",
+        "question_text": "Explain two problems for Victoria Bicycle Frames of creating pollution.",
+        "model_answer": "Point 1: Discharging waste can lead to fines and clean-up costs [k]. These add to the £388,500 fixed costs and push break-even above 37,000 units [app][an].\n\nPoint 2: A poor environmental record deters buyers [k]. Lost orders would cut sales below 52,000 units and reduce the £10.50 contribution earned at £21.00 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste can be converted into a saleable product",
-            "The investment needs a buyer and is large relative to profit"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Offcuts and waste oil at 52,000 frames with a £21.00 price",
-            "The £175,000 cost against £157,500 profit and 37,000 break-even"
+            "Uses figures such as £21.00 or 52,000 units from the stem",
+            "Applies the point to Victoria Bicycle Frames's product or market"
           ],
           "analysis_max_2": [
-            "Extra revenue and lower disposal raise the £10.50 contribution",
-            "No buyer would leave the machine unused"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9826,20 +9826,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sahel Solar Assemblies in deciding whether it should spend £330,000 on an automated test bench.",
-        "model_answer": "Point 1: Testing every panel would stop faulty units reaching customers, protecting the £24.00 contribution at £45.00 [k]. With about 3% currently failing, fewer returns protect 30,000 units of output [app]. A strong quality record helps win contracts [an].\n\nPoint 2: The £330,000 cost is significant beside the £216,000 profit and adds to £504,000 of fixed costs [k]. An extra testing stage could slow output [app]. Testing detects faults rather than preventing them [an].\n\nConclusion: Install the test bench because a field failure can cost a major contract. The £330,000 is justified by the risk it removes.",
+        "question_text": "Explain two costs to Sahel Solar Assemblies of poor quality.",
+        "model_answer": "Point 1: Faulty solar panels must be reworked or scrapped [k]. Material and labour are paid for twice, pushing the effective variable cost above £21.00 [app][an].\n\nPoint 2: Customers return goods and tell others [k]. Lost sales could pull output below the 21,000-unit break-even and remove the £216,000 profit [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing every unit protects quality and sales",
-            "The test bench is costly and only detects faults"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The 3% failure rate at a £45.00 price and 30,000 units",
-            "The £330,000 cost against £216,000 profit and £504,000 fixed costs"
+            "Uses figures such as £45.00 or 30,000 units from the stem",
+            "Applies the point to Sahel Solar Assemblies's product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect the £24.00 contribution",
-            "Testing adds a stage and does not fix the cause"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -10191,20 +10191,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Red Sea Steel Furniture in deciding whether it should spend £360,000 on a robotic welding cell.",
-        "model_answer": "Point 1: A robot would weld faster and more consistently, raising output above 60,000 desks [k]. With £8.40 contribution, more sales spread the £352,800 fixed costs and grow the £151,200 profit [app]. Consistent welds reduce rework [an].\n\nPoint 2: The £360,000 cost is heavy against the £151,200 profit and needs skilled programmers [k]. Fewer welding jobs may damage morale, and break-even is 42,000 units [app]. Buyers may value hand-built desks [an].\n\nConclusion: Invest only where welding limits output. Buying a cell for the whole plant would overstretch the business.",
+        "question_text": "Explain two drawbacks for Red Sea Steel Furniture of investing in a new information technology system.",
+        "model_answer": "Point 1: New systems need training and cause disruption [k] while staff learn. Output may fall below 60,000 units for weeks [app], so the £352,800 of fixed costs is spread over less output [an].\n\nPoint 2: Software [k], licences and maintenance add to fixed costs. With break-even at 42,000 units [app], a rise in fixed costs pushes break-even higher and delays profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robotic welding raises output and consistency",
-            "The high cost, skill needs and morale effects are risks"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Hand welding at 60,000 desks with an £8.40 contribution",
-            "The £360,000 cost against £151,200 profit and 42,000 break-even"
+            "Uses figures such as £18.00 or 60,000 units from the stem",
+            "Applies the point to Red Sea Steel Furniture's product or market"
           ],
           "analysis_max_2": [
-            "More desks spread £352,800 fixed costs and raise profit",
-            "Loss of skilled jobs and high fixed costs reduce the benefit"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -10313,20 +10313,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sharjah Aluminium Extrusions in deciding whether it should spend £270,000 on equipment to sort and remelt its scrap.",
-        "model_answer": "Point 1: Sorted scrap is worth more than mixed metal, adding revenue and raising the £10.50 contribution [k]. Remelting could cut the £9.00 billet cost across 45,000 frames at £19.50 [app]. It also reduces waste sent for disposal [an].\n\nPoint 2: The £270,000 outlay is heavy against the £136,500 profit [k]. Remelting uses large amounts of energy, and break-even is already 32,000 units [app]. Scrap prices may fall [an].\n\nConclusion: Invest while scrap volumes stay near present levels. The value added should recover £270,000 faster than selling mixed scrap.",
+        "question_text": "Explain two benefits for Sharjah Aluminium Extrusions of improving energy efficiency.",
+        "model_answer": "Point 1: Better insulation and motors use less power for the same output [k]. Lower fixed costs reduce break-even below 32,000 units and raise profit at 45,000 units a year [app][an].\n\nPoint 2: Lower energy use reduces exposure to tariff rises [k]. Stable costs protect the £10.50 contribution and make the £136,500 profit more secure [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sorting and remelting adds value to scrap",
-            "The equipment is costly and energy intensive"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Mixed scrap at 45,000 frames with a £19.50 price",
-            "The £270,000 cost against £136,500 profit and 32,000 break-even"
+            "Uses figures such as £19.50 or 45,000 units from the stem",
+            "Applies the point to Sharjah Aluminium Extrusions's product or market"
           ],
           "analysis_max_2": [
-            "Higher scrap value and lower billet cost raise margin",
-            "Energy use and price risk can reduce the gain"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -10435,20 +10435,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sialkot Sports Balls in deciding whether it should switch to a cheaper supplier of leather.",
-        "model_answer": "Point 1: A lower leather price would cut the £2.10 variable cost and raise the £3.00 contribution [k]. That would lower break-even below 57,000 units and improve the margin on 78,000 stitched footballs [app]. It may also help with doubled order sizes [an].\n\nPoint 2: Cheaper leather may increase defects, so the £5.10 price is hard to hold [k]. Returns would raise costs and could reduce sales below the break-even [app]. Stitching quality matters to buyers [an].\n\nConclusion: Trial the cheaper supplier on one batch. Compare reject rates before switching fully.",
+        "question_text": "Explain two reasons why contribution is important to Sialkot Sports Balls.",
+        "model_answer": "Point 1: Contribution measures what each sale adds towards fixed costs [an]. At £3.00 a unit [k], Sialkot Sports Balls needs enough sales to cover the £171,000 total [app].\n\nPoint 2: Contribution guides pricing and order decisions [k]. Any price above £2.10 adds something [an], but a price below £2.10 would leave part of the £171,000 cost base uncovered [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper materials raise contribution and lower break-even",
-            "Lower quality can raise rejects and damage sales"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Leather at £2.10 with a £5.10 price and 57,000 break-even",
-            "Doubled orders of 78,000 stitched footballs"
+            "Uses figures such as £5.10 or 78,000 units from the stem",
+            "Applies the point to Sialkot Sports Balls's product or market"
           ],
           "analysis_max_2": [
-            "A higher £3.00 contribution improves the margin on all sales",
-            "Extra rejects would cancel the material saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -10557,20 +10557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coimbatore Pumps in deciding whether it should spend £240,000 on a seal testing rig.",
-        "model_answer": "Point 1: Testing seals before dispatch would stop the leaks buyers complain about, cutting returns [k]. That protects the £18.00 contribution on pumps sold at £40.00 [app]. Fewer returns also protect the £252,000 profit [an].\n\nPoint 2: The £240,000 rig is expensive against the £252,000 profit and adds to £540,000 of fixed costs [k]. It checks pumps but does not change the seal design [app]. Faulty units still carry their full material cost [an].\n\nConclusion: Buy the rig only as a short-term check while redesigning the seal. A permanent design fix is better value than testing every pump.",
+        "question_text": "Explain two benefits for Coimbatore Pumps of meeting a recognised quality standard.",
+        "model_answer": "Point 1: Certification proves consistency to large buyers [k]. Access to contracts supports sales above 44,000 units and spreads the £540,000 of fixed costs [app][an].\n\nPoint 2: The checks needed for a standard expose weak stages [k]. Correcting them lowers waste and raises contribution above £18.00 at the £40.00 price [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing prevents faulty goods reaching customers",
-            "Testing does not remove the cause of the fault"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Leaking seals at a £40.00 price with £18.00 contribution",
-            "The £240,000 rig against £252,000 profit and £540,000 fixed costs"
+            "Uses figures such as £40.00 or 44,000 units from the stem",
+            "Applies the point to Coimbatore Pumps's product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect contribution and profit",
-            "Rejected pumps still waste the £22.00 material cost"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -10800,20 +10800,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Angkor Stone Carvings in deciding whether it should spend £60,000 on pneumatic carving tools.",
-        "model_answer": "Point 1: Powered tools would cut hours on each statue, raising output above 31,000 units [k]. The £396,000 fixed costs would be spread further, adding to the £162,000 profit [app]. Faster work helps take more commissions [an].\n\nPoint 2: The £60,000 outlay is large for a sole trader [k]. Buyers paying £34.50 may value the hand-carved finish [app]. Break-even is 22,000 units and commission work is irregular [an].\n\nConclusion: Buy tools only for rough shaping. Keep hand finishing so the £60,000 does not damage what customers pay for.",
+        "question_text": "Explain two problems for Angkor Stone Carvings of operating below full capacity.",
+        "model_answer": "Point 1: Idle equipment still has to be paid for [k]. The £396,000 of fixed costs is spread over fewer than 31,000 units [app], so average cost rises and the £18.00 contribution per unit covers less of the overhead [an].\n\nPoint 2: Workers and machines stand idle between jobs [k]. With break-even at 22,000 units [app], output falling towards that level leaves little cushion, so profit falls quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Powered tools raise output and spread fixed costs",
-            "The cost is high and customers may value hand work"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Carving 31,000 statues at £34.50 with £396,000 fixed costs",
-            "The £60,000 outlay against £162,000 profit and 22,000 break-even"
+            "Uses figures such as £34.50 or 31,000 units from the stem",
+            "Applies the point to Angkor Stone Carvings's product or market"
           ],
           "analysis_max_2": [
-            "More statues lower average cost and raise profit",
-            "Loss of hand finish could weaken the £34.50 price"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -11169,20 +11169,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salto Citrus Packers in deciding whether it should hold its price at £1.15 and cut costs instead of accepting the supermarket order.",
-        "model_answer": "Point 1: Cutting waste and energy would raise the £0.80 contribution while keeping the £1.15 price [k]. With break-even at 150,000 units, a lower £0.35 cost widens the margin of safety of 50,000 units [app]. The £40,000 profit becomes less vulnerable [an].\n\nPoint 2: Deep cuts could reduce fruit quality and cause returns from the export buyer [k]. Savings may be demanded as lower prices, so margin may not improve [app]. Refusing the supermarket order loses extra volume [an].\n\nConclusion: Hold the price and cut waste and energy first. Avoid cuts that change the fruit customers buy.",
+        "question_text": "Explain two diseconomies of scale that Salto Citrus Packers might suffer if it grows much larger.",
+        "model_answer": "Point 1: Larger output can bring coordination problems and slower decisions [k]. Delays raise costs above the £120,000 budget and cut the margin at £1.15 [app][an].\n\nPoint 2: Workers may feel less involved and morale can fall [k]. Lower productivity raises the variable cost above £0.35 and reduces contribution below £0.80 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cost cutting raises contribution without a price fall",
-            "Deep cuts can damage quality and may be passed to buyers"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "The £1.15 price, £0.80 contribution and 150,000 break-even",
-            "The £0.35 cost and 50,000 margin on 200,000 kg"
+            "Uses figures such as £1.15 or 200,000 units from the stem",
+            "Applies the point to Salto Citrus Packers's product or market"
           ],
           "analysis_max_2": [
-            "A wider margin protects the £40,000 profit",
-            "Quality problems or buyer pressure can erase the saving"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -11535,20 +11535,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Santa Cruz Timber Yard in deciding whether it should spend £250,000 on a computer-controlled saw.",
-        "model_answer": "Point 1: Automatic setting would end blade changes for every plank size, raising output above 132,000 units [k]. The £142,500 fixed costs would be spread further, adding to the £55,500 profit [app]. Less blade wear also saves material [an].\n\nPoint 2: The £250,000 outlay is heavy against the £55,500 profit [k]. Skilled staff are needed to programme the saw, and logs at £0.68 may vary [app]. If one size dominates, the saving is small [an].\n\nConclusion: Invest only if several plank sizes are sold. For one standard size the time saved will not repay £250,000.",
+        "question_text": "Explain two drawbacks for Santa Cruz Timber Yard of holding large stocks of materials.",
+        "model_answer": "Point 1: Cash tied up in stock cannot be used elsewhere [k]. With £142,500 of fixed costs to meet [app], the business may need to borrow, adding interest that eats into the £55,500 profit [an].\n\nPoint 2: Stored materials can spoil [k], be damaged or go out of date [an]. Writing off spoiled stock raises the effective variable cost above £0.68 and lowers contribution below £1.50 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automatic setting reduces changeover and raises output",
-            "The cost is high and may not be justified by the product range"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Blade changes at 132,000 planks with a £1.50 contribution",
-            "The £250,000 cost against £55,500 profit and £142,500 fixed costs"
+            "Uses figures such as £2.18 or 132,000 units from the stem",
+            "Applies the point to Santa Cruz Timber Yard's product or market"
           ],
           "analysis_max_2": [
-            "More planks lower average cost and raise profit",
-            "Skilled programming and limited sizes reduce the gain"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -11657,20 +11657,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dalmatian Boat Fittings in deciding whether it should spend £165,000 on polishing robots.",
-        "model_answer": "Point 1: Robots would polish each fitting in minutes rather than hours, cutting labour in the £5.95 cost [k]. Output could rise above 59,000 units, spreading the £330,000 fixed costs and raising the £7.50 contribution [app]. Consistent finish reduces rejects [an].\n\nPoint 2: The £165,000 outlay is large beside the £112,500 profit [k]. Some buyers pay £13.45 for hand-polished fittings [app]. Robots need programming and maintenance [an].\n\nConclusion: Robotise only standard fittings. Keep hand finishing for premium work so the £165,000 is not risked on all output.",
+        "question_text": "Explain two benefits for Dalmatian Boat Fittings of automating its polishing and finishing.",
+        "model_answer": "Point 1: Machines would polish each deck fitting in minutes rather than hours [k]. Faster finishing raises output above 59,000 units a year and spreads the £330,000 of fixed costs [app][an].\n\nPoint 2: Automated finishing gives a consistent surface [k]. Fewer rejected deck fittings keep the variable cost near £5.95 and protect the £7.50 contribution at £13.45 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robots speed polishing and improve consistency",
-            "The outlay is high and hand finish may be valued"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Hours of polishing at 59,000 fittings with a £5.95 cost",
-            "The £165,000 cost against £112,500 profit and a £13.45 price"
+            "Uses figures such as £13.45 or 59,000 units from the stem",
+            "Applies the point to Dalmatian Boat Fittings's product or market"
           ],
           "analysis_max_2": [
-            "More output spreads £330,000 fixed costs and raises contribution",
-            "Loss of hand finish could weaken premium sales"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -11779,20 +11779,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plovdiv Rose Oils in deciding whether it should spend £90,000 on a unit to recover waste from distillation.",
-        "model_answer": "Point 1: Recovery would stop rose water entering the river and capture oil that can be sold [k]. That raises the £15.00 contribution and protects the £180,000 profit at 38,000 bottles [app]. A cleaner record supports the £28.50 price [an].\n\nPoint 2: The £90,000 unit is costly beside the £180,000 profit and adds to £390,000 of fixed costs [k]. Recovered oil may be a lower grade and break-even is 26,000 units [app]. Running costs reduce the gain [an].\n\nConclusion: Install the unit to protect the firm's reputation. Use a grant to reduce the £90,000 cost.",
+        "question_text": "Explain two drawbacks for Plovdiv Rose Oils of investing in recycling equipment.",
+        "model_answer": "Point 1: Collection and sorting equipment is expensive [k]. The £90,000 outlay adds to fixed costs and pushes break-even above 26,000 units [app][an].\n\nPoint 2: Recycled material quality can vary [k]. More rejected bottles of rose oil raise the effective variable cost above £13.50 and cut contribution below £15.00 [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recovery cuts pollution and adds saleable oil",
-            "The unit is costly and recovered oil may be lower grade"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Waste in the river at 38,000 bottles with a £28.50 price",
-            "The £90,000 cost against £180,000 profit and 26,000 break-even"
+            "Uses figures such as £28.50 or 38,000 units from the stem",
+            "Applies the point to Plovdiv Rose Oils's product or market"
           ],
           "analysis_max_2": [
-            "Extra oil and a better reputation protect the £15.00 contribution",
-            "Lower-grade oil and fixed costs delay recovery"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -11901,20 +11901,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Novi Sad Cable Works in deciding whether it should increase output to use its spare capacity.",
-        "model_answer": "Point 1: Using spare capacity would spread the £456,000 fixed costs over more drums and raise profit above £144,000 [k]. With break-even at 38,000 units and a 12,000 margin, extra sales strengthen the position [app]. The £12.00 contribution is added on each drum [an].\n\nPoint 2: Extra drums must be sold, and discounting below £23.00 would cut contribution [k]. Copper prices have already risen, so the £11.00 cost may rise further [app]. Higher output could strain the winding machines [an].",
+        "question_text": "Explain two risks for Novi Sad Cable Works of carrying high fixed costs.",
+        "model_answer": "Point 1: High fixed costs mean a high break-even [an]. With £456,000 to cover [k], Novi Sad Cable Works must sell 38,000 units before any profit appears [app].\n\nPoint 2: A fall in demand hits profit hard [k]. Output falling towards 38,000 units leaves the £144,000 profit exposed [an], as the £12.00 contribution is lost on each unsold unit [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Spare capacity can lower average cost and raise profit",
-            "Extra output must be sold at an acceptable price"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "70% capacity with 50,000 drums and a 12,000 margin",
-            "The £23.00 price, £11.00 cost and £456,000 fixed costs"
+            "Uses figures such as £23.00 or 50,000 units from the stem",
+            "Applies the point to Novi Sad Cable Works's product or market"
           ],
           "analysis_max_2": [
-            "More units spread fixed costs and add £12.00 each",
-            "Discounting and copper costs can erode the gain"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -12023,20 +12023,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaunas Laser Engraving in deciding whether it should spend £105,000 on a second laser to redo rejected work faster.",
-        "model_answer": "Point 1: A second laser would clear rework quickly, so customers get signs on time [k]. The £3.60 contribution at £6.30 is kept and the £64,800 profit protected [app]. It also frees the first laser for new orders [an].\n\nPoint 2: The £105,000 cost adds capacity for mistakes instead of preventing them [k]. Fixed costs would rise above £194,400 with 72,000 signs to cover [app]. Rejected finishes may have another cause [an].\n\nConclusion: Find why finishes are rejected first. Buying capacity to correct errors would lock in waste.",
+        "question_text": "Explain two ways training staff could improve quality at Kaunas Laser Engraving.",
+        "model_answer": "Point 1: Trained workers make fewer mistakes at each stage [k]. Less scrap keeps material use near £2.70 and protects the £3.60 contribution at £6.30 [app][an].\n\nPoint 2: Staff who understand the standard can spot problems early [k]. Fewer rejects keep saleable output near 72,000 units and support the £64,800 profit [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity speeds rework and protects sales",
-            "The spend does not prevent errors and raises fixed costs"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Re-engraving signs at £6.30 with a £3.60 contribution",
-            "The £105,000 cost against £194,400 fixed costs and 72,000 signs"
+            "Uses figures such as £6.30 or 72,000 units from the stem",
+            "Applies the point to Kaunas Laser Engraving's product or market"
           ],
           "analysis_max_2": [
-            "Faster rework keeps the £64,800 profit and delivery promises",
-            "Higher fixed costs remain even if rejects fall"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -12145,20 +12145,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Liepaja Fish Smokehouse in deciding whether it should build a new smokehouse near the harbour for £125,000.",
-        "model_answer": "Point 1: A harbour site cuts the time between landing and smoking, protecting the quality behind the £2.50 price [k]. It lowers the risk of spoilage on the 55,000 packs and supports the £1.60 contribution [app]. Fresher fish helps the £24,000 profit [an].\n\nPoint 2: The £125,000 build raises fixed costs above £64,000 [k]. Break-even would move above 40,000 units, so volumes must stay high [app]. Building may disrupt current production [an].\n\nConclusion: Build only if volumes stay well above 55,000 units. Otherwise a cold store near the harbour is enough.",
+        "question_text": "Explain two advantages for Liepaja Fish Smokehouse of locating close to its raw materials.",
+        "model_answer": "Point 1: Short hauls of bulky material cut inward transport cost [k]. A variable cost below £0.90 lifts contribution above £1.60 and lowers break-even [app][an].\n\nPoint 2: Fresh or heavy materials suffer less waste in transit [k]. Less spoilage keeps usable input near the 55,000 units planned and protects the £24,000 profit [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A harbour site improves freshness and quality",
-            "The build raises fixed costs and break-even"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Fish delivered within six hours at £2.50 per pack",
-            "The £125,000 build against £64,000 fixed costs and 40,000 break-even"
+            "Uses figures such as £2.50 or 55,000 units from the stem",
+            "Applies the point to Liepaja Fish Smokehouse's product or market"
           ],
           "analysis_max_2": [
-            "Less spoilage protects the £1.60 contribution and £24,000 profit",
-            "Higher break-even is risky if demand falls"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -12267,20 +12267,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tartu Electronics in deciding whether it should spend £135,000 on a flow line for its cable assemblies.",
-        "model_answer": "Point 1: A flow line would replace batches of twenty with continuous output, lifting output above 59,000 units [k]. The £270,000 fixed costs would be spread wider, adding to the £84,000 profit [app]. Lower setup time also shortens delivery [an].\n\nPoint 2: The £135,000 outlay is large beside the £84,000 profit [k]. Buyers ordering small, varied batches may not want long runs [app]. Break-even is 45,000 units and demand may not fill the line [an].\n\nConclusion: Keep batch production for varied orders. Add a short flow line only for standard assemblies.",
+        "question_text": "Explain two difficulties for Tartu Electronics of relying on job production.",
+        "model_answer": "Point 1: Every order is different [k], so equipment must be reset and workers wait between jobs [an]. Idle time means fewer than 59,000 units a year are made and the £270,000 of fixed costs is spread over less output [app].\n\nPoint 2: Skilled labour is needed at every stage [k]. That raises wage cost per unit above £4.60 [app], cutting contribution below £6.00 and pushing break-even above 45,000 units [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A flow line raises output and spreads fixed costs",
-            "The outlay is high and may not suit varied orders"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Batches of twenty at 59,000 units with a £6.00 contribution",
-            "The £135,000 cost against £84,000 profit and 45,000 break-even"
+            "Uses figures such as £10.60 or 59,000 units from the stem",
+            "Applies the point to Tartu Electronics's product or market"
           ],
           "analysis_max_2": [
-            "Continuous output lowers average cost and improves delivery",
-            "Unsuitable for varied small orders, leaving capacity idle"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -12389,20 +12389,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ljubljana Optical Works in deciding whether it should spend £220,000 on an optical measuring machine.",
-        "model_answer": "Point 1: Automated measurement would catch faults before dispatch, cutting returns and protecting the £6.50 contribution at £11.40 [k]. Fewer rejects protect 67,000 lenses and the £117,000 profit [app]. Consistent checks support the price above imports [an].\n\nPoint 2: The £220,000 outlay is significant beside the £117,000 profit [k]. The machine needs a skilled operator and adds to £318,500 of fixed costs [app]. Break-even is 49,000 units [an].\n\nConclusion: Buy only if returns cost more each year than the machine. Otherwise extra staff training is cheaper.",
+        "question_text": "Explain two drawbacks for Ljubljana Optical Works of replacing workers with automated machinery.",
+        "model_answer": "Point 1: Automation needs a large initial outlay [k]. The £220,000 spent must be recovered from the £6.50 contribution earned on each optical lens [an], which takes time at 67,000 units a year [app].\n\nPoint 2: Machines cannot adapt to unusual orders [k]. If customers want variety [an], sales may fall below the 49,000-unit break-even and the investment will not earn back its cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated measurement improves fault detection and protects sales",
-            "The machine is costly and needs skilled operation"
+            "Identifies one valid point",
+            "Identifies a second valid point"
           ],
           "application_max_2": [
-            "Eye checks at 67,000 lenses with a £6.50 contribution",
-            "The £220,000 cost against £117,000 profit and 49,000 break-even"
+            "Uses figures such as £11.40 or 67,000 units from the stem",
+            "Applies the point to Ljubljana Optical Works's product or market"
           ],
           "analysis_max_2": [
-            "Fewer returns protect contribution and reputation",
-            "Higher fixed costs require sustained volume"
+            "Explains the effect on cost, contribution or break-even",
+            "Links the point to profit or capacity"
           ]
         },
         "qwen_marking_keys": {

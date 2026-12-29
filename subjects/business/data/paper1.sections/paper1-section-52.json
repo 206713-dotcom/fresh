@@ -2736,20 +2736,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Medellin Coffee Ltd in deciding whether it should accept the supermarket chain's offer of £11 a bag for 8,000 bags.",
-        "model_answer": "Point 1: At £11 a bag the order still covers the £6 variable cost, leaving £5 of contribution on each bag [k]. Since current output of 32,000 bags already exceeds the 25,000-bag break-even, the 8,000 extra bags need no additional fixed cost [app]. The order would therefore add £40,000 to profit [an].\n\nPoint 2: Accepting £11 when normal bags sell for £16 could undercut the specialty brand and annoy other retailers [k]. If the supermarket later demands similar prices, the £250,000 fixed costs would be spread over lower-revenue bags [app]. Existing customers may switch to the cheaper chain, reducing sales of higher-margin bags [an].",
+        "question_text": "Explain two effects of the supermarket order on Medellin Coffee Ltd.",
+        "model_answer": "Point 1: At £11 a bag the order adds £5 contribution over the £6 variable cost [k][app]. On 8,000 bags that is £40,000 towards fixed costs [an].\n\nPoint 2: Current 32,000 bags already exceed the 25,000 break-even [app], so fixed costs are covered [an]. The extra order therefore adds profit rather than just covering costs [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price above variable cost adds positive contribution",
-            "Discount price may damage brand and other retailer relations"
+            "Price above variable cost adds contribution",
+            "Break-even shows fixed costs covered"
           ],
           "application_max_2": [
-            "£11 offer for 8,000 bags vs £6 variable cost and 32,000-bag output",
-            "£16 normal price and £250,000 fixed costs already covered at 25,000 bags"
+            "Uses £11, £6 and 8,000 bags",
+            "Refers to 32,000 and 25,000 bags"
           ],
           "analysis_max_2": [
-            "Adds £40,000 profit with no extra fixed cost",
-            "Could erode higher-margin sales and brand position"
+            "Calculates the £40,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -2865,20 +2865,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tampere Paper Oy in deciding whether it should use quality circles instead of buying the £120,000 glue applicators.",
-        "model_answer": "Point 1: Quality circles cost only £18,000 a year and draw on workers closest to the machines to identify the uneven glue [k]. Weekly meetings can address the 5% returns on 70,000 pads without halting output [app]. Solving the cause at source could remove 3,500 faulty pads a month at low cost [an].\n\nPoint 2: Precision glue applicators bind pads more consistently than manual methods, attacking the defect directly [k]. The £120,000 machines could cut the 3,500 returns quickly across 70,000 pads, whereas circles may take time to find a fix [app]. Faster results could protect shop orders and avoid continued waste [an].",
+        "question_text": "Explain two benefits of quality circles at Tampere Paper Oy.",
+        "model_answer": "Point 1: Workers nearest the machines can find the cause of uneven glue [k], cutting the 5% returns and 3,500 faulty pads [app]. This reduces waste on 70,000 pads [an].\n\nPoint 2: Involving staff in decisions can raise motivation and commitment to quality [k]. Better morale may improve consistency and reduce the need for the £120,000 applicators [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality circles use employee involvement to find defects cheaply",
-            "Precision applicators give consistent binding and faster results"
+            "Workers can find defect causes",
+            "Involvement raises motivation"
           ],
           "application_max_2": [
-            "£18,000 circles targeting 5% returns on 70,000 pads",
-            "£120,000 applicators and 3,500 faulty pads a month"
+            "Uses 5% and 70,000 pads",
+            "Refers to the £120,000 applicators"
           ],
           "analysis_max_2": [
-            "Low-cost source fix may remove 3,500 faulty pads",
-            "Machines cut returns faster, protecting orders"
+            "Explains reduced waste",
+            "Links morale to consistent quality"
           ]
         },
         "qwen_marking_keys": {
@@ -3123,20 +3123,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fez Leatherworks SARL in deciding whether it should change from job production to batch production.",
-        "model_answer": "Point 1: Dividing work into stages lets the 18 artisans specialise on 30-bag batches, raising output above 540 bags [k]. Repetition builds speed, so the growing demand for identical classic bags could be met [app]. Higher output may lower unit costs and increase revenue [an].\n\nPoint 2: Hand-stitched bags made by one artisan carry a unique craft appeal that batch stages would weaken [k]. Customers paying for unique leather bags may switch away if the 540 bags become standardised [app]. Losing the premium image could cut the price buyers will pay [an].",
+        "question_text": "Explain two effects of moving to batch stages at Fez Leatherworks SARL.",
+        "model_answer": "Point 1: Splitting work into stages lets 18 artisans specialise on 30-bag batches [app], raising output above 540 bags [an]. Repetition builds speed [k].\n\nPoint 2: Each worker doing only one task may reduce the hand-stitched craft appeal [k][an]. Customers paying for unique bags may switch away [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation in batches raises output and speed",
-            "Job production preserves unique craft appeal"
+            "Specialisation can raise output",
+            "Repetition may reduce uniqueness"
           ],
           "application_max_2": [
-            "18 artisans and 30-bag batches aiming above 540 bags",
-            "Hand-stitched uniqueness on 540 premium bags"
+            "Uses 18 artisans and 540 bags",
+            "Refers to 30-bag batches"
           ],
           "analysis_max_2": [
-            "Higher output meets demand for identical classic bags",
-            "Standardisation may erode premium prices and customers"
+            "Explains the productivity gain",
+            "Links lost craft appeal to lost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3776,20 +3776,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Durban Paper Mills (Pty) Ltd in deciding whether it should move inland near the forests.",
-        "model_answer": "Point 1: Rent of £150,000 instead of £260,000 saves £110,000 a year on 500 tonnes of newsprint [k]. Being near forests could cut wastepaper costs and improve supply reliability [app]. Lower input costs may make the mill more competitive [an].\n\nPoint 2: Transport of 500 tonnes adds £190,000 a year, more than the £110,000 rent saving [k]. Moving 120 kilometres may lose workers who will not relocate, disrupting output [app]. Recruitment and training would add further cost [an].\n\nConclusion: Durban Paper Mills (Pty) Ltd should stay at the port because transport and staff risks outweigh the saving. It could negotiate cheaper wastepaper from local suppliers instead.",
+        "question_text": "Explain two factors in the location decision for Durban Paper Mills (Pty) Ltd.",
+        "model_answer": "Point 1: The inland site saves £110,000 rent and sits near forests supplying wastepaper [k]. Cheaper raw material could lower costs on 500 tonnes [app][an].\n\nPoint 2: Transport adds £190,000 a year [k], exceeding the rent saving. Workers may not move 120 kilometres [app], disrupting production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper rent and forest proximity cut costs",
-            "Transport cost and staff relocation deter moves"
+            "Rent and raw material are location factors",
+            "Transport and labour affect the choice"
           ],
           "application_max_2": [
-            "£110,000 saving on 500 tonnes near forests",
-            "£190,000 transport and 120 km staff move"
+            "Uses £110,000 and 500 tonnes",
+            "Refers to £190,000 and 120 kilometres"
           ],
           "analysis_max_2": [
-            "Lower inputs may improve competitiveness",
-            "Extra transport and lost workers raise net costs"
+            "Explains cheaper material access",
+            "Links transport and staff loss to risk"
           ]
         },
         "qwen_marking_keys": {
@@ -4163,20 +4163,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ulaanbaatar Wool LLC in deciding whether it should buy the waste machine rather than solar panels.",
-        "model_answer": "Point 1: The £190,000 machine turns 42 tonnes of waste fibre into insulation blocks, adding a new product [k]. It uses waste from the 300 tonnes already handled, creating revenue without new raw material [app]. Avoiding dumping also cuts disposal costs [an].\n\nPoint 2: Solar panels at £260,000 cut the 20% of energy costs used in washing yarn [k]. On 300 tonnes a year, lower gas bills may save more annually than insulation sales [app]. The machine is cheaper but may generate less ongoing saving [an].",
+        "question_text": "Explain two sustainable production benefits available to Ulaanbaatar Wool LLC.",
+        "model_answer": "Point 1: Compressing the 42 tonnes of waste into insulation creates a saleable product [k]. This turns a disposal cost into revenue on 300 tonnes [app][an].\n\nPoint 2: Solar panels would cut the 20% of energy costs used for washing yarn [k][app]. Lower gas use reduces emissions and costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste machine creates a saleable product from 42 tonnes",
-            "Solar panels reduce 20% of energy costs"
+            "Waste can become a saleable product",
+            "Solar cuts energy use"
           ],
           "application_max_2": [
-            "£190,000 machine using 42 tonnes of the 300 tonnes",
-            "£260,000 panels cutting gas for washing"
+            "Uses 42 tonnes and 300 tonnes",
+            "Refers to 20% of energy costs"
           ],
           "analysis_max_2": [
-            "New product adds revenue and avoids disposal cost",
-            "Energy savings may exceed insulation revenue each year"
+            "Explains new revenue from waste",
+            "Links lower gas use to lower cost"
           ]
         },
         "qwen_marking_keys": {
@@ -4421,20 +4421,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cork Seafood Ltd in deciding whether it should buy the £110,000 brining tanks rather than train staff.",
-        "model_answer": "Point 1: Automated tanks directly fix uneven brining, cutting the 4% failures and 640 rejected packs [k]. Reliable quality across 16,000 packs reduces the risk of the retailer delisting the salmon [app]. Consistent flavour helps justify the £110,000 cost [an].\n\nPoint 2: Training 25 production staff costs only £30,000 and may solve handling errors behind the 4% failures [k]. If the cause is staff technique, the cheaper option could remove 640 faults quickly [app]. Spending £110,000 before trying training may be premature [an].",
+        "question_text": "Explain two benefits of automated brining tanks at Cork Seafood Ltd.",
+        "model_answer": "Point 1: Tanks brine evenly [k], cutting the 4% failures and 640 rejected packs [app]. Consistent flavour protects the retailer order for 16,000 packs [an].\n\nPoint 2: Reliable quality avoids delisting and strengthens the brand [k][an]. Fewer failures help justify the £110,000 cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated tanks directly correct brining faults",
-            "Training is cheaper and may fix handling causes"
+            "Even brining reduces failures",
+            "Reliability protects the brand"
           ],
           "application_max_2": [
-            "£110,000 tanks to cut 640 fails on 16,000 packs",
-            "£30,000 course for 25 staff and retailer delisting threat"
+            "Uses 4% and 640 packs",
+            "Refers to £110,000 and 16,000 packs"
           ],
           "analysis_max_2": [
-            "Consistent quality protects the retailer contract",
-            "Cheap training may solve the fault at lower cost"
+            "Explains protecting the retailer order",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -4550,20 +4550,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bratislava Motors s.r.o. in deciding whether it should move to the suburban plant.",
-        "model_answer": "Point 1: Rent would drop from £420,000 to £250,000, saving £170,000 a year on 10,000 scooters [k]. The saving could help fund a £160,000 automation upgrade at the new site [app]. Lower overheads may improve competitiveness [an].\n\nPoint 2: Components would come from a supplier 80 kilometres away, adding transport cost and delay [k]. Moving could lose or disrupt the 70 workers, while staying allows a £160,000 upgrade with no staff moves [app]. Relocation may interrupt scooter output [an].\n\nConclusion: Bratislava Motors s.r.o. should stay in the city and spend £160,000 on automation. Keeping 70 workers near suppliers avoids the risks of moving.",
+        "question_text": "Explain two factors in the location decision for Bratislava Motors s.r.o.",
+        "model_answer": "Point 1: The suburban plant saves £170,000 rent on 10,000 scooters [k][app]. But an 80-kilometre supplier trip may raise transport costs [an].\n\nPoint 2: Staying allows a £160,000 automation upgrade with no staff moves [k][app]. Keeping 70 workers avoids disruption and retraining costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper rent lowers overheads",
-            "Distance from suppliers and staff disruption are risks"
+            "Rent saving is a factor",
+            "Avoiding staff moves is a factor"
           ],
           "application_max_2": [
-            "£170,000 saving on 10,000 scooters at Bratislava",
-            "80-kilometre supplier and 70 workers with £160,000 upgrade"
+            "Uses £170,000 and 10,000 scooters",
+            "Refers to £160,000 and 70 workers"
           ],
           "analysis_max_2": [
-            "Rent saving may fund automation and growth",
-            "Transport and disruption could offset the saving"
+            "Explains supplier distance cost",
+            "Links keeping workers to lower disruption"
           ]
         },
         "qwen_marking_keys": {
@@ -5066,20 +5066,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Debrecen Electronics LLC in deciding whether it should accept the discount chain's offer of £20 for 10,000 chargers.",
-        "model_answer": "Point 1: At £20 the order still exceeds the £16 variable cost, adding £4 contribution per charger [k]. Output of 55,000 already exceeds the 40,000 break-even, so no extra fixed cost is needed [app]. The 10,000 chargers would add £40,000 to profit [an].\n\nPoint 2: A £20 price is below the normal £28 and could annoy existing customers [k]. If other buyers demand the same discount, the £480,000 fixed costs must be covered at lower margins [app]. The discount chain may resell at prices that undermine the brand [an].",
+        "question_text": "Explain two effects of the discount order on Debrecen Electronics LLC.",
+        "model_answer": "Point 1: At £20 each the order adds £4 over the £16 variable cost [k][app]. On 10,000 chargers that is £40,000 towards fixed costs [an].\n\nPoint 2: Output of 55,000 already exceeds the 40,000 break-even [k][app]. The extra order adds profit rather than just covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price above variable cost gives positive contribution",
-            "Discount may upset existing customers and erode price"
+            "Price above variable cost adds contribution",
+            "Break-even shows costs are covered"
           ],
           "application_max_2": [
-            "£20 vs £16 and 55,000 chargers above 40,000 break-even",
-            "£28 normal price and £480,000 fixed costs"
+            "Uses £20, £16 and 10,000 chargers",
+            "Refers to 55,000 and 40,000"
           ],
           "analysis_max_2": [
-            "Adds £40,000 profit at no extra fixed cost",
-            "Could trigger wider discounting and lower margins"
+            "Calculates the £40,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -5195,20 +5195,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Porto Alegre Shoes Ltda in deciding whether it should buy the £200,000 guided stitching machines rather than train staff.",
-        "model_answer": "Point 1: Guided stitching directly fixes the faults behind 2,160 rejected pairs, cutting the £45,000 monthly rework loss [k]. Consistent quality across 24,000 pairs protects the brand [app]. Lower rework may justify the £200,000 over time [an].\n\nPoint 2: Training 40 inspectors for £28,000 a year is far cheaper and may improve detection of stitching faults [k]. If errors are caught earlier, the 9% rejects could fall without a large outlay [app]. Spending £200,000 first may be excessive [an].\n\nConclusion: Porto Alegre Shoes Ltda should train inspectors first and add machines only if 9% faults remain. This spreads the cost and tests the cheaper option first.",
+        "question_text": "Explain two benefits of guided stitching machines at Porto Alegre Shoes Ltda.",
+        "model_answer": "Point 1: Guided stitching cuts the 9% faults and 2,160 rejected pairs [k][app], reducing £45,000 of rework [an]. Quality rises across 24,000 pairs.\n\nPoint 2: Consistent stitching protects the brand and customer trust [k]. Fewer faults help justify the £200,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machines fix stitching faults at source",
-            "Training is cheaper and improves inspection"
+            "Guided machines reduce faults",
+            "Consistency protects the brand"
           ],
           "application_max_2": [
-            "£200,000 machines cutting 2,160 rejects and £45,000 rework",
-            "£28,000 scheme for 40 workers on 24,000 pairs"
+            "Uses 9% and £45,000 rework",
+            "Refers to £200,000 and 24,000 pairs"
           ],
           "analysis_max_2": [
-            "Lower rework supports brand and margins",
-            "Cheap training may reduce faults at lower cost"
+            "Explains lower rework cost",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -6735,20 +6735,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kuching Seafood Sdn Bhd in deciding whether it should buy the £130,000 glazing machines rather than train staff.",
-        "model_answer": "Point 1: Machines directly fix uneven glazing and the 700 rejected boxes [k]. Consistent quality across 14,000 boxes satisfies the Japanese buyer and protects the export contract [app]. Fewer faults help justify the £130,000 [an].\n\nPoint 2: Training 30 workers for £24,000 is cheaper and may solve handling errors behind the 5% rejects [k]. If technique is the cause, the cheaper option could cut 700 rejects quickly [app]. Spending £130,000 first may be excessive [an].\n\nConclusion: Kuching Seafood Sdn Bhd should train staff first given the buyer threat. It should add machines if the 5% rejects continue.",
+        "question_text": "Explain two benefits of automated glazing machines at Kuching Seafood Sdn Bhd.",
+        "model_answer": "Point 1: Machines apply even ice [k], cutting the 5% rejects and 700 wasted boxes [an]. Quality rises across 14,000 boxes [app].\n\nPoint 2: Consistent glazing satisfies the Japanese buyer and protects the export contract [k]. Fewer faults help justify the £130,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machines fix uneven glazing directly",
-            "Training is cheaper and may solve handling errors"
+            "Even glazing reduces rejects",
+            "Consistency protects the buyer contract"
           ],
           "application_max_2": [
-            "£130,000 machines vs 700 rejects on 14,000 boxes",
-            "£24,000 scheme for 30 workers and Japanese buyer threat"
+            "Uses 5% and 14,000 boxes",
+            "Refers to £130,000 and 30 workers"
           ],
           "analysis_max_2": [
-            "Consistent quality protects the export contract",
-            "Cheap training may remove faults at lower cost"
+            "Explains lower waste",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -7509,20 +7509,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Galway Medical Devices Ltd in deciding whether it should buy the £190,000 cameras rather than train staff.",
-        "model_answer": "Point 1: Cameras cut the 3% contamination and 2,700 faulty packs, meeting the hospital group's strict demand [k]. Checks are fast and consistent over 90,000 packs [app]. Reliable quality protects the contract [an].\n\nPoint 2: Training at £26,000 a year may improve the skills behind the 3% failures more cheaply [k]. If hygiene is the cause, the cheaper scheme could cut 2,700 faults [app]. Spending £190,000 first may be excessive [an].\n\nConclusion: Galway Medical Devices Ltd should add cameras since sterile dressings need near-perfect quality. Training should support but not replace automated checks.",
+        "question_text": "Explain two benefits of automated inspection cameras at Galway Medical Devices Ltd.",
+        "model_answer": "Point 1: Cameras detect contamination more reliably [k], cutting the 3% rate and 2,700 faulty packs [app]. Safer dressings protect the hospital contract [an].\n\nPoint 2: Automated checks are fast and consistent over 90,000 packs [k][app]. Near-perfect quality supports the £190,000 cost and brand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cameras deliver reliable near-perfect quality",
-            "Training is cheaper but may not meet strict standards"
+            "Cameras detect faults reliably",
+            "Automated checks are consistent"
           ],
           "application_max_2": [
-            "£190,000 cameras cutting 2,700 faults on 90,000 packs",
-            "£26,000 scheme and hospital group demand"
+            "Uses 3% and 2,700 packs",
+            "Refers to £190,000 and 90,000 packs"
           ],
           "analysis_max_2": [
-            "Consistent checks protect the hospital contract",
-            "Cheap training may be insufficient for sterility"
+            "Explains protecting the contract",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -7891,20 +7891,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dresden Semiconductor GmbH in deciding whether it should buy the £1.5 million polishing controllers.",
-        "model_answer": "Point 1: [k] Automation cuts scrap and waste. [app] Controllers could remove much of the 1,040 scrapped wafers a month and reduce slurry use on 26,000 wafers. [an] Fewer defects raise usable output and lower material costs, improving profit on the 18 polishing lines.\n\nPoint 2: [k] New technology has high setup and training costs. [app] The £1.5 million price, retraining 16 technicians and a dip in output during fitting all add cost. [an] Lost output and training time delay any return on the investment, and the dip could disrupt supply to customers.",
+        "question_text": "Explain two effects of buying polishing controllers at Dresden Semiconductor GmbH.",
+        "model_answer": "Point 1: Controllers reduce surface defects [k], cutting the 4% scrap and 1,040 lost wafers [an]. Less slurry is used on 26,000 wafers [app].\n\nPoint 2: A dip during fitting delays output [k]. Retraining 16 technicians adds to the £1.5 million cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation reduces scrap and material costs",
-            "New technology brings purchase, training and disruption costs"
+            "Controllers reduce scrap",
+            "Output dips during fitting"
           ],
           "application_max_2": [
-            "Saving 1,040 scrapped wafers and slurry on 26,000 units",
-            "£1.5 million cost, retraining 16 technicians and an output dip"
+            "Uses 4% and 26,000 wafers",
+            "Refers to £1.5 million and 16 technicians"
           ],
           "analysis_max_2": [
-            "Higher usable output and lower material costs raise profit",
-            "Training and lost output delay returns and may disrupt customers"
+            "Explains lower slurry and scrap cost",
+            "Links dip and training to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -8018,20 +8018,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Izmir Recycling SA in deciding whether it should buy the £340,000 sorting machine.",
-        "model_answer": "Point 1: [k] On-site sorting recovers waste and avoids transport. [app] The £340,000 machine could recover most of the 21.6 tonnes of residue and avoid the 180-kilometre haul to the cement plant. [an] Recovered aluminium can be sold, and avoiding transport cuts emissions and the £28,000 monthly cost.\n\nPoint 2: [k] Selling waste brings immediate cash without capital cost. [app] The cement plant pays £28,000 a month for the residue, so this route earns cash now without the £340,000 outlay. [an] The monthly income may cover costs sooner than a machine whose return depends on recovered aluminium value.",
+        "question_text": "Explain two benefits of the sorting machine for Izmir Recycling SA.",
+        "model_answer": "Point 1: Sorting recovers the 21.6 tonnes of residue [k], turning landfill waste into saleable aluminium from 240 tonnes [app]. This adds revenue [an].\n\nPoint 2: On-site sorting avoids 180 kilometres of transport to the cement plant [k][app]. This cuts the £28,000 cost and emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "On-site sorting recovers waste and avoids transport",
-            "Selling waste gives immediate cash without capital cost"
+            "Sorting recovers saleable material",
+            "On-site work avoids transport"
           ],
           "application_max_2": [
-            "£340,000 machine recovering 21.6 tonnes, avoiding 180 km transport",
-            "£28,000 a month from the cement plant without upfront cost"
+            "Uses 21.6 tonnes and 240 tonnes",
+            "Refers to £28,000 and 180 kilometres"
           ],
           "analysis_max_2": [
-            "Recovered aluminium and lower transport cut emissions and cost",
-            "Monthly sale income may be less risky than a large investment"
+            "Explains added revenue",
+            "Links less transport to lower cost and emissions"
           ]
         },
         "qwen_marking_keys": {
@@ -8144,20 +8144,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aguascalientes Auto Parts Ltd in deciding whether it should accept the car maker's £21 order for 12,000 pads.",
-        "model_answer": "Point 1: [k] A special order adds contribution if the price exceeds variable cost. [app] At £21 each the 12,000 pads add £6 over the £15 variable cost, giving £72,000 towards fixed costs. [an] With output already above break-even at 62,000 pads, the order adds profit without extra fixed costs.\n\nPoint 2: [k] A lower price can annoy existing customers. [app] The £21 price is below the normal £26, which other car makers might question. [an] If regular buyers demand similar discounts, revenue on the main 62,000-pad business could fall.",
+        "question_text": "Explain two effects of the car maker's order on Aguascalientes Auto Parts Ltd.",
+        "model_answer": "Point 1: At £21 each the order adds £6 over the £15 variable cost [k][app]. On 12,000 pads that is £72,000 towards fixed costs [an].\n\nPoint 2: Output of 62,000 already exceeds the 50,000 break-even [k][app]. The extra order adds profit rather than just covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Special orders add contribution when price exceeds variable cost",
-            "Lower prices can upset existing customers"
+            "Price above variable cost adds contribution",
+            "Break-even shows costs are covered"
           ],
           "application_max_2": [
-            "12,000 pads at £21 add £6 over £15 variable cost = £72,000",
-            "£21 price below the normal £26 on 62,000 pads"
+            "Uses £21, £15 and 12,000 pads",
+            "Refers to 62,000 and 50,000 pads"
           ],
           "analysis_max_2": [
-            "Output above 50,000 break-even means the order adds profit with no extra fixed cost",
-            "Other car makers demanding discounts could reduce main revenue"
+            "Calculates the £72,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8272,20 +8272,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aarhus Dairy A/S in deciding whether it should build the £260,000 climate-controlled rooms rather than train staff.",
-        "model_answer": "Point 1: [k] Equipment fixes the physical cause of defects. [app] The £260,000 rooms directly control the uneven temperatures behind 1,440 failures in 36,000 wheels. [an] Consistent maturity satisfies the complaining supermarket and cuts waste across all 36,000 wheels.\n\nPoint 2: [k] Training is cheaper and can address human error. [app] Training 28 workers for £34,000 is far less than £260,000 and may improve temperature monitoring. [an] If failures come from staff checking temperatures, training solves the root cause at lower cost and risk.\n\nConclusion: Aarhus should train staff first with the £34,000 scheme, then add rooms if the 4% failures persist. This keeps spending low while testing whether monitoring errors cause the problem.",
+        "question_text": "Explain two benefits of climate-controlled rooms at Aarhus Dairy A/S.",
+        "model_answer": "Point 1: Even temperatures cut the 4% failures and 1,440 rejected wheels [k], improving quality across 36,000 wheels [app]. Waste falls. Waste is lower [an], with clear effects on Aarhus Dairy A/S's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Consistent maturity satisfies the complaining supermarket [k]. Fewer failures help justify the £260,000 cost [app]. This links quality to investment recovery [an], which is why it deserves real weight in Aarhus Dairy A/S's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment can fix the physical cause of defects",
-            "Training is cheaper and can address human error"
+            "Even temperatures reduce failures",
+            "Consistency protects the customer"
           ],
           "application_max_2": [
-            "£260,000 rooms control temperatures behind 1,440 failures in 36,000 wheels",
-            "£34,000 training for 28 workers may improve monitoring"
+            "Uses 4% and 36,000 wheels",
+            "Refers to £260,000 and 28 workers"
           ],
           "analysis_max_2": [
-            "Even temperatures satisfy the supermarket and cut waste",
-            "Training targets the root cause at lower cost if staff are to blame"
+            "Explains lower waste",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -8652,20 +8652,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tallinn Robotics OÜ in deciding whether it should install the £960,000 automated test benches.",
-        "model_answer": "Point 1: [k] Automated testing catches faults earlier. [app] Benches could cut the 7% failures and 35 faulty robots, improving quality on 500 robots. [an] Earlier fault detection reduces rework by technicians and lowers after-sales costs, protecting the brand.\n\nPoint 2: [k] Installation and training are costly and disruptive. [app] Three months of lost output and retraining 12 technicians add to the £960,000 cost. [an] Delayed deliveries during fitting could lose customers, and any return on the investment is pushed further away.\n\nConclusion: Tallinn should invest only if the saving on 35 faulty robots repays £960,000. The installation should be planned in a low-demand period so lost output is limited.",
+        "question_text": "Explain two effects of installing test benches at Tallinn Robotics OÜ.",
+        "model_answer": "Point 1: Benches catch faults earlier [k], cutting the 7% failures and 35 faulty robots [an]. Less rework saves technician time on 500 robots [app].\n\nPoint 2: Three months of lost output during fitting delays deliveries [k]. Training 12 technicians adds to the £960,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated testing detects faults earlier and improves quality",
-            "Installation and training are costly and disruptive"
+            "Earlier detection reduces faults",
+            "Installation loses output"
           ],
           "application_max_2": [
-            "Cutting 35 faulty robots among 500 with earlier detection",
-            "£960,000 plus three months lost output and 12 technicians retrained"
+            "Uses 7% and 500 robots",
+            "Refers to £960,000 and 12 technicians"
           ],
           "analysis_max_2": [
-            "Less rework and fewer after-sales claims improve quality and brand",
-            "Delayed deliveries may lose customers and slow returns"
+            "Explains lower rework",
+            "Links lost output and training to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -8778,20 +8778,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kathmandu Woollen Mills Ltd in deciding whether it should install the £480,000 hydro system.",
-        "model_answer": "Point 1: [k] Hydro removes diesel use and its costs. [app] The £480,000 system would replace the 30% diesel power for 60,000 blankets, avoiding the £45,000 tax and £70,000 offsets. [an] Eliminating £115,000 a year of costs and emissions strengthens the green brand and boosts profit over time.\n\nPoint 2: [k] Offsets need no large upfront investment. [app] Buying offsets for £70,000 a year is cheaper initially than £480,000 upfront. [an] A smaller yearly cost preserves cash, and the diesel tax may not be as high as expected, so returns are less certain.",
+        "question_text": "Explain two benefits of the hydro system for Kathmandu Woollen Mills Ltd.",
+        "model_answer": "Point 1: Hydro replaces the 30% diesel power [k], avoiding the £45,000 tax across 60,000 blankets [app]. This cuts emissions [an].\n\nPoint 2: Hydro ends the need for £70,000 offsets [k][app], saving £115,000 a year in total. A green brand can support blanket sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hydro replaces diesel and removes related costs",
-            "Offsets avoid large upfront capital spending"
+            "Hydro replaces diesel power",
+            "Offsets and tax are avoided"
           ],
           "application_max_2": [
-            "£480,000 hydro replacing 30% diesel, avoiding £45,000 tax and £70,000 offsets",
-            "Offsets at £70,000 a year versus £480,000 upfront"
+            "Uses 30% and 60,000 blankets",
+            "Refers to £45,000 and £70,000"
           ],
           "analysis_max_2": [
-            "Saving £115,000 a year and cutting emissions supports profit and green branding",
-            "Lower yearly cash cost and uncertain tax make returns less certain"
+            "Explains lower emissions",
+            "Links savings and green brand to sales"
           ]
         },
         "qwen_marking_keys": {
@@ -8904,20 +8904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chandigarh Bicycle Ltd in deciding whether it should buy the £380,000 die for the new frame process.",
-        "model_answer": "Point 1: [k] Lower variable cost raises contribution and cuts break-even. [app] Cutting variable cost to £42 raises contribution to £78 and lowers break-even from 10,000 to about 9,231 bicycles. [an] More profit per bicycle at 18,000 output can repay the £380,000 die over time.\n\nPoint 2: [k] The die adds to fixed costs and risk. [app] The £380,000 die raises fixed costs unless sales grow beyond 18,000 bicycles. [an] If demand falls, higher fixed costs push break-even up and leave the firm exposed at lower output.",
+        "question_text": "Explain two effects of the new frame process at Chandigarh Bicycle Ltd.",
+        "model_answer": "Point 1: Lower variable cost of £42 raises contribution to £78 a bicycle [k]. Break-even falls to £720,000 / £78 = about 9,231 bicycles [app][an].\n\nPoint 2: The £380,000 die raises fixed costs unless output grows beyond 18,000 bicycles [k][app]. Profit depends on sales volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and lowers break-even",
-            "Investment adds fixed costs and raises risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs need volume"
           ],
           "application_max_2": [
-            "Variable cost £42 gives £78 contribution and about 9,231 break-even from 10,000",
-            "£380,000 die raises fixed costs at 18,000 output"
+            "Uses £42, £78 and 9,231 bicycles",
+            "Refers to £380,000 and 18,000"
           ],
           "analysis_max_2": [
-            "Higher contribution at 18,000 units can repay the die",
-            "Lower demand with higher fixed costs raises break-even and risk"
+            "Calculates the new break-even",
+            "Explains dependence on sales"
           ]
         },
         "qwen_marking_keys": {
@@ -9411,20 +9411,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hsinchu Electronics Co. in deciding whether it should buy the £1.1 million robotic handlers.",
-        "model_answer": "Point 1: [k] Robotic handling improves accuracy and output. [app] Handlers could cut 3,000 errors on 100,000 chips and run the 50 testers longer. [an] Fewer errors cut retesting costs and faster running raises output, so revenue and profit can rise.\n\nPoint 2: [k] Automation has high purchase and training costs. [app] The £1.1 million price, retraining 18 operators and a dip during fitting all add cost. [an] Retraining takes time and the dip may delay chip deliveries, postponing any return on the investment.\n\nConclusion: Hsinchu should buy the handlers if retesting savings on 3,000 chips repay £1.1 million. It should manage the fitting dip so customer deliveries are not disrupted.",
+        "question_text": "Explain two effects of buying robotic handlers at Hsinchu Electronics Co.",
+        "model_answer": "Point 1: Robots handle chips precisely [k], cutting the 3% errors and 3,000 mistakes on 100,000 chips [app]. Less retesting saves time [an].\n\nPoint 2: Handlers can run longer than people [k], raising output [an]. Retraining 18 operators and a dip add to the £1.1 million cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robotic handling improves accuracy and output",
-            "Automation brings high purchase, training and disruption costs"
+            "Robots reduce handling errors",
+            "Machines can run longer hours"
           ],
           "application_max_2": [
-            "Cutting 3,000 errors and running 50 testers longer",
-            "£1.1 million, 18 operators retrained and an output dip"
+            "Uses 3% and 100,000 chips",
+            "Refers to £1.1 million and 18 operators"
           ],
           "analysis_max_2": [
-            "Fewer retests and higher output raise revenue and profit",
-            "Training and the dip delay deliveries and the return on investment"
+            "Explains lower retesting time",
+            "Links training and dip to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -9537,20 +9537,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kisumu Fish Processing Ltd in deciding whether it should buy the £250,000 dryer.",
-        "model_answer": "Point 1: [k] Processing waste creates value and cuts risk. [app] The £250,000 dryer would turn 8.8 tonnes of offcuts into fishmeal and avoid the informal transport and food-safety concerns of local sales. [an] A controlled on-site process protects the export reputation and adds a saleable product from the 80 tonnes handled.\n\nPoint 2: [k] Selling waste earns cash without capital outlay. [app] Local buyers pay £15,000 a month now, so the offcuts already generate income without the £250,000 cost. [an] That regular cash flow may be safer than relying on fishmeal demand to repay the investment.",
+        "question_text": "Explain two benefits of the dryer for Kisumu Fish Processing Ltd.",
+        "model_answer": "Point 1: The dryer turns 8.8 tonnes of offcuts into fishmeal [k], adding a saleable product from 80 tonnes [app]. Waste is reduced [an].\n\nPoint 2: On-site drying avoids informal transport and food-safety concerns of the £15,000 local route [k][app]. Quality and reputation improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing waste into fishmeal adds value and avoids safety risks",
-            "Selling waste gives cash without capital spending"
+            "Offcuts become fishmeal",
+            "On-site processing improves safety"
           ],
           "application_max_2": [
-            "£250,000 dryer using 8.8 tonnes, avoiding informal transport and safety concerns",
-            "£15,000 a month local sales without upfront cost"
+            "Uses 8.8 tonnes and 80 tonnes",
+            "Refers to £15,000 and informal transport"
           ],
           "analysis_max_2": [
-            "On-site processing protects export reputation and adds a product",
-            "Regular monthly cash may be safer than uncertain fishmeal demand"
+            "Explains added saleable output",
+            "Links safer handling to reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -9664,20 +9664,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Leon Electronics Ltd in deciding whether it should accept the distributor's £11 order for 20,000 connectors.",
-        "model_answer": "Point 1: [k] An order above variable cost adds contribution. [app] At £11 each the 20,000 connectors add £3 over the £8 variable cost, giving £60,000 towards fixed costs. [an] Since output of 90,000 already exceeds the 70,000 break-even, the order adds profit without extra fixed costs.\n\nPoint 2: [k] Discount prices can upset existing channels. [app] The £11 price is below the normal £14, which other distributors may notice. [an] If they demand the same price, revenue on the main 90,000-connector business could be squeezed.",
+        "question_text": "Explain two effects of the distributor's order on Leon Electronics Ltd.",
+        "model_answer": "Point 1: At £11 each the order adds £3 over the £8 variable cost [k][app]. On 20,000 connectors that is £60,000 towards fixed costs [an].\n\nPoint 2: Output of 90,000 already exceeds the 70,000 break-even [k][app]. The extra order therefore adds profit rather than merely covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Orders above variable cost add contribution",
-            "Discount prices can upset existing customers"
+            "Price above variable cost adds contribution",
+            "Break-even shows costs are covered"
           ],
           "application_max_2": [
-            "20,000 connectors at £11 add £3 over £8 equals £60,000",
-            "£11 price below £14 on 90,000 connectors"
+            "Uses £11, £8 and 20,000 connectors",
+            "Refers to 90,000 and 70,000"
           ],
           "analysis_max_2": [
-            "Output above 70,000 break-even means the order adds profit",
-            "Other distributors seeking discounts could cut main revenue"
+            "Calculates the £60,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -9792,20 +9792,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Paisley Textiles Ltd in deciding whether it should buy the £170,000 dye mixers rather than train staff.",
-        "model_answer": "Point 1: [k] Equipment fixes the physical cause of uneven dyeing. [app] The £170,000 mixers directly correct the uneven dyeing behind 1,300 failed metres of 26,000. [an] Even shades reduce waste and satisfy the threatened fashion buyer, protecting future orders.\n\nPoint 2: [k] Training is cheaper and can solve mixing errors. [app] Training 22 staff for £28,000 is far cheaper than £170,000 and may fix mixing mistakes at source. [an] If errors are due to staff, training resolves the problem quickly with less capital tied up.",
+        "question_text": "Explain two benefits of automated dye mixers at Paisley Textiles Ltd.",
+        "model_answer": "Point 1: Mixers give even dye [k], cutting the 5% failures and 1,300 metres of cloth [an]. Waste falls across 26,000 metres [app].\n\nPoint 2: Consistent shades satisfy the threatened fashion buyer [k]. Fewer failures help justify the £170,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment fixes the physical cause of uneven dye",
-            "Training is cheaper and can solve mixing errors"
+            "Even dyeing reduces failures",
+            "Consistency protects the buyer"
           ],
           "application_max_2": [
-            "£170,000 mixers address 1,300 failed metres of 26,000",
-            "£28,000 training for 22 staff versus £170,000"
+            "Uses 5% and 26,000 metres",
+            "Refers to £170,000 and 22 staff"
           ],
           "analysis_max_2": [
-            "Even shades cut waste and keep the buyer's orders",
-            "Training may fix errors quickly with less capital at risk"
+            "Explains lower waste",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -10172,20 +10172,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lublin Machinery Sp. z o.o. in deciding whether it should buy the £690,000 computer-controlled casting machines.",
-        "model_answer": "Point 1: [k] Computer-controlled casting cuts defects and speeds changes. [app] New machines could cut the 900 scrapped pumps a month and speed changes on 15,000 pumps. [an] Less wasted metal and quicker changeovers lower costs and help meet varied orders, raising profit.\n\nPoint 2: [k] Investment brings training and disruption costs. [app] The £690,000 cost, an output dip during fitting and retraining 10 operators all add expense. [an] Lost output and training time delay savings and could affect delivery promises to customers.\n\nConclusion: Lublin should buy if savings on 900 scrapped pumps repay £690,000. It should schedule installation in a quiet period to reduce the dip in output.",
+        "question_text": "Explain two effects of buying computer-controlled casting machines at Lublin Machinery Sp. z o.o.",
+        "model_answer": "Point 1: Precise casting cuts the 6% flaws and 900 scrapped pumps [app], saving metal on 15,000 pumps [an]. Faster changes help varied orders [k].\n\nPoint 2: A dip during fitting reduces output [k]. Retraining 10 operators adds to the £690,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Computer-controlled casting reduces scrap and speeds changeovers",
-            "Investment brings training and disruption costs"
+            "Precision reduces scrap",
+            "Output dips during fitting"
           ],
           "application_max_2": [
-            "Cutting 900 scrapped pumps and speeding changes on 15,000 units",
-            "£690,000, 10 operators retrained and an output dip"
+            "Uses 6% and 15,000 pumps",
+            "Refers to £690,000 and 10 operators"
           ],
           "analysis_max_2": [
-            "Less wasted metal and faster changes lower costs and meet orders",
-            "Lost output and training delay savings and deliveries"
+            "Explains metal saving and flexibility",
+            "Links dip and training to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -10299,20 +10299,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thyolo Tea Ltd in deciding whether it should build the £290,000 composting plant.",
-        "model_answer": "Point 1: [k] Composting recycles waste and meets rules. [app] The £290,000 plant would turn 28.6 tonnes of spent leaves into fertiliser and comply with new waste rules. [an] On-site composting avoids informal transport and possible fines, while the fertiliser has value for the 220 tonnes processed.\n\nPoint 2: [k] Selling waste gives cash without investment. [app] The nearby farm pays £20,000 a month now, so the leaves already earn money without the £290,000 cost. [an] This steady income may be more attractive if the fertiliser has little market value or waste rules are weakly enforced.",
+        "question_text": "Explain two benefits of the composting plant for Thyolo Tea Ltd.",
+        "model_answer": "Point 1: Composting turns 28.6 tonnes of spent leaves into fertiliser [k], cutting landfill waste from 220 tonnes [app]. The fertiliser has value [an].\n\nPoint 2: On-site composting avoids informal transport and the £20,000 farm route [k][app]. It also meets new waste rules [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Composting recycles waste and helps meet regulations",
-            "Selling waste gives immediate cash without investment"
+            "Waste becomes fertiliser",
+            "On-site processing avoids transport"
           ],
           "application_max_2": [
-            "£290,000 plant using 28.6 tonnes into fertiliser and meeting waste rules",
-            "Farm pays £20,000 a month without upfront cost"
+            "Uses 28.6 tonnes and 220 tonnes",
+            "Refers to £20,000 and waste rules"
           ],
           "analysis_max_2": [
-            "Avoiding fines and transport while creating fertiliser adds value",
-            "Steady farm income may be safer if fertiliser value is low or rules weak"
+            "Explains reduced landfill and value",
+            "Links compliance to avoided transport"
           ]
         },
         "qwen_marking_keys": {
@@ -10426,20 +10426,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saltillo Auto Ltd in deciding whether it should accept the car maker's £52 order for 8,000 units.",
-        "model_answer": "Point 1: [k] Special orders above variable cost add contribution. [app] At £52 each the 8,000 units add £22 over the £30 variable cost, giving £176,000 towards fixed costs. [an] With 30,000 units already above the 22,000 break-even, the order adds profit with no extra fixed cost.\n\nPoint 2: [k] Lower prices can unsettle other customers. [app] The £52 price is below the normal £70, which other car makers may query. [an] Pressure for similar discounts could reduce revenue on the main 30,000-unit business.\n\nConclusion: Saltillo should accept while spare capacity exists, since £22 a unit raises profit. It should avoid publicising the £52 price to protect its other car-maker sales.",
+        "question_text": "Explain two effects of the car maker's order on Saltillo Auto Ltd.",
+        "model_answer": "Point 1: At £52 each the order adds £22 over the £30 variable cost [k][app]. On 8,000 units that is £176,000 towards fixed costs [an].\n\nPoint 2: Output of 30,000 already exceeds the 22,000 break-even [k][app]. The extra order adds profit rather than just covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Orders above variable cost add contribution",
-            "Lower prices can unsettle existing customers"
+            "Price above variable cost adds contribution",
+            "Break-even shows costs are covered"
           ],
           "application_max_2": [
-            "8,000 units at £52 add £22 over £30 equals £176,000",
-            "£52 price below £70 on 30,000 units"
+            "Uses £52, £30 and 8,000 units",
+            "Refers to 30,000 and 22,000"
           ],
           "analysis_max_2": [
-            "Output above 22,000 break-even means the order adds profit",
-            "Discount demands could reduce main revenue"
+            "Calculates the £176,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10554,20 +10554,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Klaipeda Seafood UAB in deciding whether it should buy the £120,000 smokehouses rather than train staff.",
-        "model_answer": "Point 1: [k] Equipment fixes the physical cause of uneven smoking. [app] The £120,000 smokehouses directly address the uneven smoking behind 480 rejects of 12,000 packs. [an] Consistent flavour cuts waste and satisfies the complaining supermarket, protecting the contract.\n\nPoint 2: [k] Training is cheaper and may fix handling errors. [app] Training 18 workers for £20,000 is far less than £120,000 and could solve handling mistakes. [an] If rejects come from staff handling, training fixes the cause with lower cost and delay.\n\nConclusion: Klaipeda should train staff first given the complaint, then add smokehouses if the 4% rejects persist. The cheaper training can be done quickly while the larger investment waits for evidence.",
+        "question_text": "Explain two benefits of automated smokehouses at Klaipeda Seafood UAB.",
+        "model_answer": "Point 1: Even smoking cuts the 4% rejects and 480 faulty packs [k][app], improving quality on 12,000 packs. Waste falls. Waste is lower [an], so managers at Klaipeda Seafood UAB need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Consistent flavour satisfies the complaining supermarket [k]. Fewer faults help justify the £120,000 cost [app]. This links quality to investment recovery [an], so it affects Klaipeda Seafood UAB's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment fixes the physical cause of uneven smoking",
-            "Training is cheaper and may fix handling errors"
+            "Even smoking reduces rejects",
+            "Consistency protects the customer"
           ],
           "application_max_2": [
-            "£120,000 smokehouses address 480 rejects of 12,000 packs",
-            "£20,000 training for 18 workers versus £120,000"
+            "Uses 4% and 12,000 packs",
+            "Refers to £120,000 and 18 workers"
           ],
           "analysis_max_2": [
-            "Even flavour cuts waste and keeps the supermarket contract",
-            "Training may solve handling errors at lower cost and delay"
+            "Explains lower waste",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -10806,20 +10806,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mwanza Textiles Ltd in deciding whether it should create a dedicated line for the school's 900 uniforms.",
-        "model_answer": "Point 1: [k] A dedicated line focuses machines on one product, cutting changeover time. [app] Reserving 6 of the 18 sewing machines for one fabric could lift output above 7,000 garments and fulfil the 900 uniform order. [an] Fewer changeovers between fabrics save time, so the school order is completed sooner and unit costs may fall.\n\nPoint 2: [k] Reserving machines reduces flexibility to make other fabrics. [app] Tying up 6 of 18 machines for one fabric leaves fewer for Mwanza's other batch runs of 7,000 garments. [an] If demand for other fabrics continues, lost variety and delayed batches could lose customers and revenue.",
+        "question_text": "Explain two effects of a dedicated line at Mwanza Textiles Ltd.",
+        "model_answer": "Point 1: A line for one fabric could raise output above 7,000 garments [k], fulfilling the 900-uniform order [app]. Repetition cuts changeovers [an].\n\nPoint 2: Reserving 6 of 18 machines reduces flexibility for other fabrics [k][app]. Lost variety may lose customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A dedicated line cuts changeover time and raises output",
-            "Reserving machines reduces flexibility for other products"
+            "Dedicated line raises output",
+            "Specialised machines reduce flexibility"
           ],
           "application_max_2": [
-            "6 of 18 machines for one fabric to lift output above 7,000 for 900 uniforms",
-            "Fewer machines left for other fabric batches of 7,000 garments"
+            "Uses 7,000 garments and 900 order",
+            "Refers to 6 of 18 machines"
           ],
           "analysis_max_2": [
-            "Fewer changeovers save time and may lower unit cost on the 900 uniforms",
-            "Lost variety could delay other batches and lose customers"
+            "Explains the changeover saving",
+            "Links lost variety to lost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -10931,20 +10931,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oulu Sensors Oy in deciding whether it should buy the £820,000 calibration rigs.",
-        "model_answer": "Point 1: [k] Automated calibration improves quality and output. [app] Rigs could cut 1,200 failing sensors on 24,000 units and run the 30 stations longer. [an] Fewer failures cut rework and longer running raises output, so costs per sensor fall and profit can rise.\n\nPoint 2: [k] New rigs are costly and disruptive to install. [app] The £820,000 cost, retraining 12 technicians and an output dip during fitting all add expense. [an] Lost output and training delay any return on the investment and may hold up deliveries to customers.",
+        "question_text": "Explain two effects of buying calibration rigs at Oulu Sensors Oy.",
+        "model_answer": "Point 1: Rigs calibrate precisely [k], cutting the 5% failures and 1,200 faulty sensors [app]. Less rework saves time on 24,000 sensors [an].\n\nPoint 2: Rigs can run longer than people [k], raising output [an]. Retraining 12 technicians and a dip add to the £820,000 cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated calibration improves quality and output",
-            "New rigs bring purchase, training and disruption costs"
+            "Rigs reduce calibration failures",
+            "Machines can run longer"
           ],
           "application_max_2": [
-            "Cutting 1,200 failures and running 30 stations longer",
-            "£820,000, 12 technicians retrained and an output dip"
+            "Uses 5% and 24,000 sensors",
+            "Refers to £820,000 and 12 technicians"
           ],
           "analysis_max_2": [
-            "Less rework and higher output reduce unit costs",
-            "Lost output and training delay returns and deliveries"
+            "Explains lower rework time",
+            "Links training and dip to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -11057,20 +11057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eldoret Eco Plastics Ltd in deciding whether it should buy the £280,000 reprocessor.",
-        "model_answer": "Point 1: [k] Reprocessing recovers material and cuts waste. [app] The £280,000 reprocessor would turn 60,000 off-spec bags into pellets for the 600,000-bag line and avoid the 200-kilometre transport. [an] Reusing pellets cuts raw material costs and emissions, supporting both profit and the green brand.\n\nPoint 2: [k] Selling waste needs no capital investment. [app] The recycler pays £30,000 a year for the waste, so this option earns cash now without the £280,000 outlay. [an] The low upfront cost preserves cash, though transport emissions conflict with the recycled-image brand.",
+        "question_text": "Explain two benefits of the reprocessor for Eldoret Eco Plastics Ltd.",
+        "model_answer": "Point 1: The reprocessor turns 60,000 off-spec bags into pellets [k], adding material for the 600,000-bag line [app]. Waste is reduced [an].\n\nPoint 2: On-site reprocessing avoids 200 kilometres of transport to the recycler [k][app]. This cuts the £30,000 cost and emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reprocessing recovers raw material and avoids transport",
-            "Selling waste needs no capital spending"
+            "Waste becomes pellets",
+            "On-site work avoids transport"
           ],
           "application_max_2": [
-            "£280,000 reprocessor using 60,000 bags, avoiding 200 km transport",
-            "£30,000 a year from recycler without upfront cost"
+            "Uses 60,000 and 600,000 bags",
+            "Refers to £30,000 and 200 kilometres"
           ],
           "analysis_max_2": [
-            "Cheaper pellets and lower emissions support profit and green branding",
-            "No capital cost preserves cash but transport emissions hurt the brand"
+            "Explains recovered material",
+            "Links less transport to lower cost and emissions"
           ]
         },
         "qwen_marking_keys": {
@@ -11184,20 +11184,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zacatecas Metals Ltd in deciding whether it should buy the £500,000 die for the new press.",
-        "model_answer": "Point 1: [k] Lower variable cost raises contribution and cuts break-even. [app] Cutting variable cost to £18 raises contribution to £36 and lowers break-even from 30,000 to about 26,667 brackets. [an] At 44,000 brackets the extra £4 each can add profit and help repay the £500,000 die.\n\nPoint 2: [k] The die adds fixed costs and risk. [app] The £500,000 die raises fixed costs unless output grows beyond 44,000 brackets. [an] If sales fall, the higher fixed costs raise break-even and make losses more likely.\n\nConclusion: Zacatecas should buy if it can sustain sales near 44,000 brackets. The extra £4 contribution only strengthens profit while volume stays high enough to cover the die.",
+        "question_text": "Explain two effects of the new press at Zacatecas Metals Ltd.",
+        "model_answer": "Point 1: Lower variable cost of £18 raises contribution to £36 a bracket [k][app]. Break-even falls to £960,000 / £36 = about 26,667 brackets [an].\n\nPoint 2: The £500,000 die raises fixed costs unless output grows beyond 44,000 brackets [k][app]. Profit depends on sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and lowers break-even",
-            "Investment adds fixed costs and risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs need volume"
           ],
           "application_max_2": [
-            "Variable cost £18 gives £36 contribution and about 26,667 break-even from 30,000",
-            "£500,000 die raises fixed costs at 44,000 output"
+            "Uses £18, £36 and 26,667 brackets",
+            "Refers to £500,000 and 44,000"
           ],
           "analysis_max_2": [
-            "Higher contribution at 44,000 units can repay the die",
-            "Lower sales with higher fixed costs raise break-even and loss risk"
+            "Calculates the new break-even",
+            "Explains dependence on sales"
           ]
         },
         "qwen_marking_keys": {
@@ -11312,20 +11312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Limerick Pharmaceuticals Ltd in deciding whether it should buy the £340,000 dosage checkers rather than train staff.",
-        "model_answer": "Point 1: [k] Automation gives reliable, consistent checking. [app] The £340,000 checkers could cut 4,000 errors among 200,000 tablets and answer the regulator's warning. [an] Reliable safety checks protect customers and the brand, reducing the risk of regulatory action.\n\nPoint 2: [k] Training is cheaper and may fix root causes. [app] Training 32 staff for £45,000 is far less than £340,000 and could prevent the 2% errors at source. [an] If staff cause the errors, training removes the problem rather than just detecting it, at lower cost.",
+        "question_text": "Explain two benefits of automated dosage checkers at Limerick Pharmaceuticals Ltd.",
+        "model_answer": "Point 1: Checkers find dosage errors more reliably [k], cutting the 2% rate and 4,000 faulty tablets [app]. Safer tablets address the regulator warning [an].\n\nPoint 2: Automated checks are fast and consistent over 200,000 tablets [k][app]. Reliable quality supports the £340,000 cost and brand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated checking is reliable and consistent",
-            "Training is cheaper and may fix root causes"
+            "Checkers detect errors reliably",
+            "Automated checks are consistent"
           ],
           "application_max_2": [
-            "£340,000 checkers cutting 4,000 errors in 200,000 tablets and meeting the regulator demand",
-            "£45,000 training for 32 staff versus £340,000"
+            "Uses 2% and 4,000 tablets",
+            "Refers to £340,000 and 200,000"
           ],
           "analysis_max_2": [
-            "Reliable checks protect customers, brand and regulatory standing",
-            "Training may prevent errors at source at lower cost"
+            "Explains addressing the regulator",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -11439,8 +11439,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors in Salerno Logistics Srl's decision whether to move its chilled food depot to the outer site.",
-        "model_answer": "Point 1: The outer rent of £220,000 saves £140,000 against £360,000 in the city [k] [app]. But £5 a crate adds £480,000 a year [an].\n\nPoint 2: The city depot gives short routes for 8,000 crates [k] [app]. Fast delivery protects chilled food quality [an].",
+        "question_text": "Explain two factors in the location decision for Salerno Logistics Srl.",
+        "model_answer": "Point 1: The outer rent of £220,000 saves £140,000 against £360,000 in the city [k][app]. But £5 a crate adds £480,000 a year [an].\n\nPoint 2: The city depot gives short routes for 8,000 crates [k][app]. Fast delivery protects chilled food quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rent saving is a factor",
@@ -11692,20 +11692,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vilnius Laser UAB in deciding whether it should buy the £950,000 computer-guided lasers.",
-        "model_answer": "Point 1: [k] Computer guidance reduces misalignment and speeds setup. [app] New lasers could cut the 1,200 scrapped parts a month and speed setup on 30,000 parts. [an] Less scrap saves metal and faster setup raises output, so unit costs fall and profit can grow.\n\nPoint 2: [k] Investment brings training and disruption costs. [app] The £950,000 cost, an output dip during fitting and retraining 14 operators all add expense. [an] Lost output and training delay savings and could disrupt orders.\n\nConclusion: Vilnius should buy if savings on 1,200 scrapped parts repay £950,000. It should plan the installation to keep the dip in output small.",
+        "question_text": "Explain two effects of buying computer-guided lasers at Vilnius Laser UAB.",
+        "model_answer": "Point 1: Guided lasers reduce misalignment [k], cutting the 4% scrap and 1,200 lost parts on 30,000 units [app]. Faster setup helps orders [an].\n\nPoint 2: A dip during fitting reduces output [k]. Retraining 14 operators adds to the £950,000 cost [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Computer guidance reduces scrap and speeds setup",
-            "Investment brings training and disruption costs"
+            "Guided lasers reduce scrap",
+            "Output dips during fitting"
           ],
           "application_max_2": [
-            "Cutting 1,200 scrapped parts and speeding setup on 30,000 units",
-            "£950,000, 14 operators retrained and an output dip"
+            "Uses 4% and 30,000 parts",
+            "Refers to £950,000 and 14 operators"
           ],
           "analysis_max_2": [
-            "Less scrap and faster setup lower unit costs and raise profit",
-            "Lost output and training delay savings and orders"
+            "Explains material saving and flexibility",
+            "Links dip and training to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -11818,20 +11818,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kampala Paper Ltd in deciding whether it should install the £360,000 de-inking line.",
-        "model_answer": "Point 1: [k] De-inking cuts uncertified fibre and long-run costs. [app] The £360,000 line would reduce the 20% virgin fibre in 500,000 notebooks and avoid the £216,000 annual certified-pulp cost. [an] Savings and a greener brand can support notebook sales and repay the investment in under two years.\n\nPoint 2: [k] Certified pulp needs no capital investment. [app] Paying an extra £216,000 a year for certified pulp avoids the £360,000 upfront cost. [an] Spreading cost as a yearly expense preserves cash and is simpler if notebook demand is uncertain.",
+        "question_text": "Explain two benefits of the de-inking line for Kampala Paper Ltd.",
+        "model_answer": "Point 1: De-inking cuts the 20% virgin fibre share [k][app], reducing harm to forests from 500,000 notebooks [an]. More recycled paper is used.\n\nPoint 2: The line avoids the £216,000 annual cost of certified pulp [k][app]. A greener brand can support notebook sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "De-inking cuts virgin fibre and long-run costs",
-            "Certified pulp avoids large upfront investment"
+            "Less virgin fibre protects forests",
+            "Avoiding certified pulp saves cost"
           ],
           "application_max_2": [
-            "£360,000 line cutting 20% virgin fibre and avoiding £216,000 a year",
-            "Extra £216,000 a year for certified pulp with no capital cost"
+            "Uses 20% and 500,000 notebooks",
+            "Refers to £216,000"
           ],
           "analysis_max_2": [
-            "Annual savings and a greener brand repay the line quickly",
-            "Yearly payments preserve cash if demand is uncertain"
+            "Explains lower environmental harm",
+            "Links saving and brand to sales"
           ]
         },
         "qwen_marking_keys": {
@@ -11944,20 +11944,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cordoba Auto Parts SL in deciding whether it should accept the distributor's £50 order for 10,000 clutches.",
-        "model_answer": "Point 1: [k] Orders above variable cost add contribution. [app] At £50 each the 10,000 clutches add £11 over the £39 variable cost, giving £110,000 towards fixed costs. [an] Since 42,000 clutches already exceed the 30,000 break-even, the order adds profit with no extra fixed cost.\n\nPoint 2: [k] Discount prices can annoy existing distributors. [app] The £50 price is below the normal £65, which other distributors may question. [an] If they seek the same deal, revenue on the main 42,000-clutch business could fall.\n\nConclusion: Cordoba should accept while spare capacity exists, since £11 a clutch raises profit. It should keep the £50 price confidential to avoid other distributors demanding discounts.",
+        "question_text": "Explain two effects of the distributor's order on Cordoba Auto Parts SL.",
+        "model_answer": "Point 1: At £50 each the order adds £11 over the £39 variable cost [k][app]. On 10,000 clutches that is £110,000 towards fixed costs [an].\n\nPoint 2: Output of 42,000 already exceeds the 30,000 break-even [k][app]. The extra order adds profit rather than just covering costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Orders above variable cost add contribution",
-            "Discount prices can upset existing customers"
+            "Price above variable cost adds contribution",
+            "Break-even shows costs are covered"
           ],
           "application_max_2": [
-            "10,000 clutches at £50 add £11 over £39 equals £110,000",
-            "£50 price below £65 on 42,000 clutches"
+            "Uses £50, £39 and 10,000 clutches",
+            "Refers to 42,000 and 30,000"
           ],
           "analysis_max_2": [
-            "Output above 30,000 break-even means the order adds profit",
-            "Other distributors seeking discounts could cut main revenue"
+            "Calculates the £110,000 contribution",
+            "Explains the effect on profit"
           ]
         },
         "qwen_marking_keys": {
@@ -12072,20 +12072,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Poznan Furniture Sp. z o.o. in deciding whether it should buy the £200,000 joining machines rather than train staff.",
-        "model_answer": "Point 1: [k] Equipment fixes the physical cause of weak joints. [app] The £200,000 machines directly strengthen the joints behind 630 returns among 9,000 chairs. [an] Consistent assembly cuts £40,000 in monthly credits and protects customer trust.\n\nPoint 2: [k] Training is cheaper and may improve assembly skills. [app] Training 24 staff for £26,000 is far less than £200,000 and could improve how chairs are assembled. [an] If weak joints come from poor technique, training fixes the cause with much less capital at risk.\n\nConclusion: Poznan should train staff first and add machines if the 7% returns remain high. This limits spending while testing whether the cheaper option can cut the £40,000 credit cost.",
+        "question_text": "Explain two benefits of automated joining machines at Poznan Furniture Sp. z o.o.",
+        "model_answer": "Point 1: Machines make stronger joints [k], cutting the 7% returns and 630 faulty chairs [an]. This reduces £40,000 of monthly credits [app].\n\nPoint 2: Consistent quality protects the brand and customer trust [k][an]. Fewer returns help justify the £200,000 cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment fixes the physical cause of weak joints",
-            "Training is cheaper and may improve assembly skills"
+            "Joining machines reduce defects",
+            "Consistency protects the brand"
           ],
           "application_max_2": [
-            "£200,000 machines address 630 returns on 9,000 chairs",
-            "£26,000 training for 24 staff versus £200,000"
+            "Uses 7% and £40,000 credits",
+            "Refers to £200,000 and 9,000 chairs"
           ],
           "analysis_max_2": [
-            "Stronger joints cut £40,000 credits and protect trust",
-            "Better technique may fix the cause at lower capital risk"
+            "Explains lower credit cost",
+            "Links quality to investment recovery"
           ]
         },
         "qwen_marking_keys": {
@@ -12452,20 +12452,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Johor Electronics Sdn Bhd in deciding whether it should buy the £1.2 million automated plating lines.",
-        "model_answer": "Point 1: [k] Automated plating cuts scrap and speeds output. [app] Lines could cut 1,800 wasted connectors on 30,000 units and speed the 44 stations. [an] Less wasted metal and faster output lower unit costs and raise sales, increasing profit.\n\nPoint 2: [k] Automation has high purchase and training costs. [app] The £1.2 million price, retraining 16 operators and a dip during fitting all add cost. [an] Lost output and training delay savings and may disrupt deliveries of connectors.\n\nConclusion: Johor should buy if savings on 1,800 connectors repay £1.2 million. It should schedule the fitting so the dip in output is kept short.",
+        "question_text": "Explain two effects of buying plating lines at Johor Electronics Sdn Bhd.",
+        "model_answer": "Point 1: Even plating cuts the 6% scrap and 1,800 wasted connectors on 30,000 units [k][app]. Less metal is wasted [an].\n\nPoint 2: Lines can run faster than manual stations [k], raising output [an]. Retraining 16 operators and a dip add to the £1.2 million cost [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automated plating reduces scrap and speeds output",
-            "Automation brings purchase, training and disruption costs"
+            "Even plating reduces scrap",
+            "Lines can run faster"
           ],
           "application_max_2": [
-            "Cutting 1,800 scrapped connectors and speeding 44 stations",
-            "£1.2 million, 16 operators retrained and an output dip"
+            "Uses 6% and 30,000 connectors",
+            "Refers to £1.2 million and 16 operators"
           ],
           "analysis_max_2": [
-            "Less metal waste and higher output lower unit costs and raise profit",
-            "Lost output and training delay savings and deliveries"
+            "Explains lower metal waste",
+            "Links training and dip to cost"
           ]
         },
         "qwen_marking_keys": {
@@ -12579,20 +12579,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thika Eco Fibres Ltd in deciding whether it should buy the £240,000 spinning line.",
-        "model_answer": "Point 1: [k] Spinning waste creates value and avoids transport. [app] The £240,000 line would turn 10.8 tonnes of short fibre into twine and avoid the 150-kilometre trip to the mat maker. [an] Selling twine adds revenue from the 120 tonnes processed and cuts emissions, strengthening the green brand.\n\nPoint 2: [k] Selling waste gives cash without capital cost. [app] The mat maker pays £22,000 a month now, so the short fibre already earns income without the £240,000 outlay. [an] This regular cash flow is lower risk if twine demand is uncertain or the line takes time to run.",
+        "question_text": "Explain two benefits of the spinning line for Thika Eco Fibres Ltd.",
+        "model_answer": "Point 1: The line turns 10.8 tonnes of short fibre into twine [k], adding saleable output from 120 tonnes [app][an]. Waste is reduced.\n\nPoint 2: On-site spinning avoids 150 kilometres of transport to the mat maker [k][app]. This cuts the £22,000 cost and emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Spinning waste into twine adds value and avoids transport",
-            "Selling waste gives cash without capital cost"
+            "Short fibre becomes twine",
+            "On-site work avoids transport"
           ],
           "application_max_2": [
-            "£240,000 line using 10.8 tonnes, avoiding 150 km transport",
-            "Mat maker pays £22,000 a month without upfront cost"
+            "Uses 10.8 tonnes and 120 tonnes",
+            "Refers to £22,000 and 150 kilometres"
           ],
           "analysis_max_2": [
-            "Twine revenue and lower emissions strengthen profit and the green brand",
-            "Monthly cash is lower risk if twine demand is uncertain"
+            "Explains added saleable output",
+            "Links less transport to lower cost and emissions"
           ]
         },
         "qwen_marking_keys": {
@@ -12706,20 +12706,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Monterrey Steel Ltd in deciding whether it should buy the £800,000 rolling mill.",
-        "model_answer": "Point 1: [k] Lower variable cost raises contribution and cuts break-even. [app] Cutting variable cost to £40 raises contribution to £56 and lowers break-even from 28,000 to 25,000 pipes. [an] At 36,000 pipes the extra £6 each can add profit and help repay the £800,000 investment.\n\nPoint 2: [k] The mill adds fixed costs and risk. [app] The £800,000 mill raises fixed costs unless output grows beyond 36,000 pipes. [an] If demand falls, the higher fixed costs raise break-even and make losses more likely.\n\nConclusion: Monterrey should buy if it can sustain sales near 36,000 pipes. The extra £6 contribution strengthens profit only while volume stays high enough to justify the £800,000.",
+        "question_text": "Explain two effects of the new rolling mill at Monterrey Steel Ltd.",
+        "model_answer": "Point 1: Lower variable cost of £40 raises contribution to £56 a pipe [k][app]. Break-even falls to £1,400,000 / £56 = 25,000 pipes [an].\n\nPoint 2: The £800,000 mill raises fixed costs unless output grows beyond 36,000 pipes [k][app]. Profit depends on sales volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and lowers break-even",
-            "Investment adds fixed costs and risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs need volume"
           ],
           "application_max_2": [
-            "Variable cost £40 gives £56 contribution and 25,000 break-even from 28,000",
-            "£800,000 mill raises fixed costs at 36,000 output"
+            "Uses £40, £56 and 25,000 pipes",
+            "Refers to £800,000 and 36,000"
           ],
           "analysis_max_2": [
-            "Higher contribution at 36,000 pipes can repay the mill",
-            "Lower sales with higher fixed costs raise break-even and loss risk"
+            "Calculates the new break-even",
+            "Explains dependence on sales"
           ]
         },
         "qwen_marking_keys": {

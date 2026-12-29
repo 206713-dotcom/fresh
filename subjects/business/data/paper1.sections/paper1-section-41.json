@@ -4532,20 +4532,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malmö Energy Ltd in deciding whether it should decentralise part buying to regional teams.",
-        "model_answer": "Point 1: [k] Local decisions speed repairs [app] regional teams buying parts locally would end the four-day wait through five layers [an] so the 11 delayed repairs fall and wind turbines get back online faster.\n\nPoint 2: [k] Decentralised buying can raise costs [app] different regions may pay different prices without head-office deals [an] increasing spending across 140 employees.\n\nConclusion: Decentralise small purchases but keep a central supplier list for costly parts so repairs speed up without overpaying. In this case, Malmö Energy Ltd is a private limited company in Sweden maintaining wind turbines, with 140 employees.",
+        "question_text": "Explain two benefits of decentralising at Malmö Energy Ltd.",
+        "model_answer": "Point 1: Faster repairs [k]. Local teams buy parts without the four-day wait, reducing the 11 delayed repairs [app]. This means turbines are fixed sooner [an], which directly shapes how Malmö Energy Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Less bureaucracy [k]. Decisions bypass five management layers, saving admin time for 140 employees [app]. This saves time [an], with clear effects on Malmö Energy Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local decisions speed repairs",
-            "Decentralised buying can raise costs"
+            "Local decisions speed work",
+            "Fewer layers reduce bureaucracy"
           ],
           "application_max_2": [
-            "Four-day wait and 11 delayed repairs",
-            "140 employees maintaining wind turbines"
+            "Four-day wait and 11 delays",
+            "Five layers and 140 staff"
           ],
           "analysis_max_2": [
-            "Faster repairs and more turbines working",
-            "Different regional prices raise costs"
+            "Turbines fixed sooner",
+            "Time saved"
           ]
         },
         "qwen_marking_keys": {
@@ -6229,20 +6229,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Casablanca Textiles Ltd in deciding whether it should use shift briefings with questions.",
-        "model_answer": "Point 1: Two-way communication improves understanding [k]. Short shift briefings would reach the 98 workers at Casablanca Textiles Ltd and allow questions, so fewer than the 24% who ignore notices would miss label changes [app]. Clearer labels should cut the seven wrongly labelled garments and the 9% rise in complaints [an].\n\nPoint 2: Briefings take time and staff may still not listen [k]. At the Moroccan garment firm a briefing uses production time, and some of the 98 workers may not pay attention [app]. Without a written reminder, the seven labelling mistakes could recur and complaints stay high [an].",
+        "question_text": "Explain two communication problems at Casablanca Textiles Ltd.",
+        "model_answer": "Point 1: Missed messages [k]. About 24 notices are unread [app], so seven garments were labelled wrongly. This means garments are wasted [an], with clear effects on Casablanca Textiles Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Rising complaints [k]. Complaints rose 9% [app], and 98 workers need to ask questions about new labels. This means customer dissatisfaction rises [an], which is why it deserves real weight in Casablanca Textiles Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two-way communication improves understanding",
-            "Briefings take time and may not hold attention"
+            "Notices not read",
+            "No chance to clarify"
           ],
           "application_max_2": [
-            "Briefings would reach 98 workers and cut the 24% unread notices at Casablanca Textiles Ltd",
-            "Without a reminder, seven wrong garments could recur"
+            "24 unread notices",
+            "Seven wrong labels and 9% complaints"
           ],
           "analysis_max_2": [
-            "Clearer labels should reduce seven mistakes and 9% complaints",
-            "Missed details could keep complaint levels high"
+            "Wasted garments",
+            "Customer dissatisfaction"
           ]
         },
         "qwen_marking_keys": {
@@ -6713,20 +6713,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antananarivo Crafts Ltd in deciding whether it should use a daily signed logbook.",
-        "model_answer": "Point 1: A signed record creates accountability [k]. A daily logbook signed by each team leader would confirm that the 84 workers at Antananarivo Crafts Ltd received order changes, cutting the 29% of slips that go missing [app]. Clearer records should stop the six baskets made to old designs and the 6% rise in complaints [an].\n\nPoint 2: Signing can become a routine without real checking [k]. Team leaders at the Madagascar basket firm may sign without reading, so the 29% lost-message problem remains hidden [app]. Extra signing time also slows the 84 weavers and may not stop the six wrong-design baskets [an].",
+        "question_text": "Explain two communication problems at Antananarivo Crafts Ltd.",
+        "model_answer": "Point 1: Messages lost [k]. About 24 slips never reach weavers [app], so six baskets used old designs. This means sales are lost [an], making this more than a short-term issue for Antananarivo Crafts Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Customer complaints [k]. Complaints rose 6% [app], and 84 workers need a reliable record of design changes. This means materials are wasted [an], so managers at Antananarivo Crafts Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A signed record creates accountability",
-            "Signing can become a routine without real checking"
+            "Messages go missing",
+            "Errors upset customers"
           ],
           "application_max_2": [
-            "A logbook would confirm 84 workers got changes and cut 29% lost slips",
-            "Signing without reading may not stop six wrong-design baskets"
+            "24 lost slips",
+            "Six wrong baskets and 6% complaints"
           ],
           "analysis_max_2": [
-            "Clearer records should cut six old-design baskets and 6% complaints",
-            "Routine signing could hide the lost-message problem"
+            "Wasted materials",
+            "Lost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -8652,20 +8652,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Port Vila Tours Ltd in deciding whether it should use a shared booking board.",
-        "model_answer": "Point 1: A shared visual record keeps everyone informed [k]. A booking board at the harbour office would give the 66 workers at Port Vila Tours Ltd one place to check schedule changes, cutting the 28% never seen [app]. Clearer schedules should stop the six missed pickups and the 9% rise in complaints [an].\n\nPoint 2: A fixed board cannot reach staff who are away [k]. Guides on island tours at the Vanuatu firm cannot see the harbour board while out with visitors [app]. They could still miss changes, so the six pickups and complaints may continue [an].",
+        "question_text": "Explain two communication problems at Port Vila Tours Ltd.",
+        "model_answer": "Point 1: Changes unseen [k]. About 18 workers miss texted updates [app], so six pickups were missed. This means tours are ruined [an], so managers at Port Vila Tours Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Unhappy visitors [k]. Complaints rose 9% [app], and 66 workers need a shared record at the harbour. This means bookings are lost [an], so it affects Port Vila Tours Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A shared visual record keeps everyone informed",
-            "A fixed board cannot reach staff who are away"
+            "Messages not received",
+            "Shared record needed"
           ],
           "application_max_2": [
-            "A harbour board would give 66 workers one place to check changes at Port Vila Tours Ltd",
-            "Guides on tours cannot see the board and miss changes"
+            "18 missed changes",
+            "Six missed pickups and 9% complaints"
           ],
           "analysis_max_2": [
-            "Clear schedules should cut six pickups and 9% complaints",
-            "Away guides could keep the problems"
+            "Ruined tours",
+            "Lost bookings"
           ]
         },
         "qwen_marking_keys": {
@@ -9136,20 +9136,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Roseau Bananas Ltd in deciding whether it should hold daily briefings at the packing shed.",
-        "model_answer": "Point 1: Oral briefings allow questions and reach everyone [k]. A daily briefing would reach all 80 workers at Roseau Bananas Ltd, so fewer than the 26% who miss notices would miss market changes [app]. Clearer updates should stop the seven crates sent to wrong markets and the 8% rise in complaints [an].\n\nPoint 2: Verbal news can be forgotten and takes time [k]. At the Dominica banana firm a daily briefing uses packing time and packers may forget verbal details [app]. Without a written list, the seven wrong-market crates could happen again [an].",
+        "question_text": "Explain two communication problems at Roseau Bananas Ltd.",
+        "model_answer": "Point 1: Notices missed [k]. About 21 workers miss market changes [app], so seven crates went to wrong markets. This means fruit is wasted [an], which directly shapes how Roseau Bananas Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Higher complaints [k]. Complaints rose 8% [app], and 80 workers need a reliable daily update. This means buyers are lost [an], with clear effects on Roseau Bananas Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Oral briefings allow questions and reach everyone",
-            "Verbal news can be forgotten and takes time"
+            "Messages not received",
+            "Need reliable updates"
           ],
           "application_max_2": [
-            "A briefing would reach 80 workers and cut 26% missed changes at Roseau Bananas Ltd",
-            "Without a written list, seven wrong crates could recur"
+            "21 missed notices",
+            "Seven wrong crates and 8% complaints"
           ],
           "analysis_max_2": [
-            "Clearer updates should cut seven crates and 8% complaints",
-            "Forgotten details could keep errors"
+            "Wasted fruit",
+            "Lost buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -9620,20 +9620,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing St George's Spice Ltd in deciding whether it should use printed notices at every packing table.",
-        "model_answer": "Point 1: Printed notices are visible to all shifts [k]. Notices at every packing table would reach the 90 workers at St George's Spice Ltd, so fewer than the 24% who never open emails would miss order changes [app]. Clear notices should stop the eight orders using old labels and the 7% rise in complaints [an].\n\nPoint 2: Paper notices can be missed or go out of date [k]. At the Grenada spice firm working two shifts, notices may be ignored or show old information [app]. Without updating, the eight wrong-label orders could continue [an].",
+        "question_text": "Explain two communication problems at St George's Spice Ltd.",
+        "model_answer": "Point 1: Emails unread [k]. About 22 workers miss order changes [app], so eight orders used old labels. This means packs are wasted [an], making this more than a short-term issue for St George's Spice Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Rising complaints. Complaints rose 7% [app], and two shifts need a shared update [k]. This means customers are lost [an], so managers at St George's Spice Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Printed notices are visible to all shifts",
-            "Paper notices can be missed or go out of date"
+            "Messages not opened",
+            "Shifts need shared updates"
           ],
           "application_max_2": [
-            "Notices would reach 90 workers and cut 24% unopened emails at St George's Spice Ltd",
-            "Two shifts may miss or misread old notices"
+            "22 workers and eight wrong labels",
+            "7% complaints"
           ],
           "analysis_max_2": [
-            "Clear notices should cut eight old labels and 7% complaints",
-            "Outdated notices could keep the errors"
+            "Wasted packs",
+            "Lost customers"
           ]
         },
         "qwen_marking_keys": {
@@ -10112,20 +10112,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Addis Ababa Leather Ltd in deciding whether it should replace emails with illustrated notices at each bench.",
-        "model_answer": "Point 1: [k] Visible notices reach staff who do not read emails [app] A notice at each bench at Addis Ababa Leather Ltd would reach all 110 workers, including the 27% who say they never hear style changes [an] Fewer workers would miss updates, so the six pairs sewn to old styles and the 8% rise in complaints could fall.\n\nPoint 2: [k] Notices can be ignored and take up bench space [app] In a shoe workshop with 110 workers, illustrated notices must still be produced and kept current [an] If staff stop looking, errors may continue despite the new channel.",
+        "question_text": "Explain two communication problems at Addis Ababa Leather Ltd.",
+        "model_answer": "Point 1: Messages not heard [k]. About 30 workers miss style changes [app], so six pairs used old designs. This means leather is wasted [an], which is why it deserves real weight in Addis Ababa Leather Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Rising complaints. Complaints rose 8% [app], and 110 workers need a shared visual record [k]. This means customers are lost [an], which directly shapes how Addis Ababa Leather Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Visible notices reach staff who do not read emails",
-            "Notices can be ignored and require space and upkeep"
+            "Messages not delivered",
+            "Need for visual record"
           ],
           "application_max_2": [
-            "Notices at each bench could reach all 110 workers and the 27% who miss style changes",
-            "Old-style errors and an 8% rise in complaints show the current email channel is failing"
+            "30 missed changes",
+            "Six wrong pairs and 8% complaints"
           ],
           "analysis_max_2": [
-            "Full coverage should cut the six wrongly sewn pairs and the rise in complaints",
-            "If notices go unread, mistakes may persist despite the new method"
+            "Wasted leather",
+            "Lost customers"
           ]
         },
         "qwen_marking_keys": {
@@ -11096,20 +11096,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kinshasa Textiles Ltd in deciding whether it should use a daily posted schedule.",
-        "model_answer": "Point 1: [k] A shared visible schedule reaches everyone [app] A posted schedule at Kinshasa Textiles Ltd gives all 96 workers one source, so fewer than 28% miss delivery changes [an] The seven orders cut to old lengths and the 8% rise in complaints should then fall.\n\nPoint 2: [k] Notices can be missed in a busy workplace [app] In a busy sewing room with 96 workers a posted schedule may go unnoticed [an] Missed updates would keep causing wrong-length orders and complaints.\n\nConclusion: Post a daily schedule to give all 96 workers one reliable source Have cutters confirm key changes each morning so fewer than 28% miss updates.",
+        "question_text": "Explain two communication problems at Kinshasa Textiles Ltd.",
+        "model_answer": "Point 1: Messages unread [k]. About 27 workers miss delivery changes [app], so seven orders were cut to old lengths. This means uniforms are wasted [an], with clear effects on Kinshasa Textiles Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Rising complaints. Complaints rose 8% [app], and 96 workers need a reliable schedule [k]. This means customers are lost [an], which is why it deserves real weight in Kinshasa Textiles Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A shared visible schedule reaches everyone",
-            "Notices can be missed in a busy workplace"
+            "Messages not read",
+            "Need reliable schedule"
           ],
           "application_max_2": [
-            "A posted schedule gives all 96 workers one source and cuts the 28% unread rate",
-            "The seven wrong-length orders and 8% rise in complaints show messages are missed"
+            "27 workers and seven wrong cuts",
+            "8% complaints"
           ],
           "analysis_max_2": [
-            "A reliable source should cut wrong-length orders and complaints",
-            "Unnoticed notices would keep causing errors"
+            "Wasted uniforms",
+            "Lost customers"
           ]
         },
         "qwen_marking_keys": {
@@ -11465,20 +11465,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lobamba Dairy Ltd in deciding whether it should use a structured interview with a milk test.",
-        "model_answer": "Point 1: [k] Consistent questions make selection fairer and more reliable [app] At Lobamba Dairy Ltd the same questions for 10 applicants for five posts reduce bias [an] Fairer choices may cut the two failures and the £230 training cost at the dairy that opens early.\n\nPoint 2: [k] Interviews and tests take manager time [app] Interviewing 10 applicants at a dairy that opens early uses scarce time among 68 staff [an] Time spent selecting could reduce attention to cheese output.\n\nConclusion: Use a short structured interview to make fair choices and cut failures Add the milk test so selection is consistent without overburdening the early-opening dairy.",
+        "question_text": "Explain two benefits of a milk test at Lobamba Dairy Ltd.",
+        "model_answer": "Point 1: Fewer failures [k]. A milk test may stop two workers failing, saving £230 each [app]. This saves training money [an], with clear effects on Lobamba Dairy Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Fair choice. With 10 applicants for five posts [app], the test checks cheese-making skill [k], improving output. This means better cheese is produced [an], which is why it deserves real weight in Lobamba Dairy Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consistent questions make selection fairer and more reliable",
-            "Interviews and tests take manager time"
+            "Reduces failures",
+            "Checks relevant skill"
           ],
           "application_max_2": [
-            "The same questions for 10 applicants at Lobamba Dairy Ltd reduce bias",
-            "Interviewing at a dairy that opens early uses scarce time among 68 staff"
+            "Two failures and £230",
+            "10 applicants for five posts"
           ],
           "analysis_max_2": [
-            "Fairer choices may cut the two failures and £230 training cost",
-            "Time spent selecting could reduce attention to cheese output"
+            "Saves training money",
+            "Better cheese"
           ]
         },
         "qwen_marking_keys": {
@@ -11588,20 +11588,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brazzaville Timber Ltd in deciding whether it should use toolbox talks instead of emails.",
-        "model_answer": "Point 1: [k] Face-to-face talks reach all staff and allow questions [app] At Brazzaville Timber Ltd talks would reach 104 workers, including the 26% who miss emailed size changes [an] Clarifying sizes at the start should cut the eight wrong-size orders and the 7% rise in complaints.\n\nPoint 2: [k] Regular talks take time and details can be forgotten [app] Holding morning talks each day for 104 workers uses production time at the sawmill [an] Important sizes may still be misremembered, so errors could persist.\n\nConclusion: Hold short toolbox talks to reach the 26% who miss emails Add a written size list so details are not forgotten and the eight errors fall.",
+        "question_text": "Explain two communication problems at Brazzaville Timber Ltd.",
+        "model_answer": "Point 1: Emails unread [k]. About 27 workers miss size changes [app], so eight orders used old sizes. This means timber is wasted [an], with clear effects on Brazzaville Timber Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Higher complaints [k]. Complaints rose 7% [app], and 104 workers need a shared update. This means customers are lost [an], which is why it deserves real weight in Brazzaville Timber Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Face-to-face talks reach all staff and allow questions",
-            "Regular talks take time and details can be forgotten"
+            "Messages not opened",
+            "Need shared updates"
           ],
           "application_max_2": [
-            "Talks would reach 104 workers and the 26% who miss size changes at Brazzaville Timber Ltd",
-            "Daily talks use production time and details may be forgotten"
+            "27 workers and eight wrong orders",
+            "7% complaints"
           ],
           "analysis_max_2": [
-            "Clarifying sizes should cut the eight wrong orders and complaints",
-            "Forgotten details would keep causing errors"
+            "Wasted timber",
+            "Lost customers"
           ]
         },
         "qwen_marking_keys": {
@@ -11957,20 +11957,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Manzini Ceramics Ltd in deciding whether it should use a glazing test before issuing contracts.",
-        "model_answer": "Point 1: [k] Work-sample tests identify capable applicants [app] A glazing test at Manzini Ceramics Ltd could cut the £480 lost on two failures, at £240 each [an] Better hires would improve tile quality beside the daily kiln with 58 staff.\n\nPoint 2: [k] Extra testing takes time in a busy workplace [app] Testing all 14 applicants beside a daily kiln with 58 staff uses scarce manager time [an] Time spent testing could slow output and delay filling the seven vacancies.\n\nConclusion: Use a glazing test because it targets the £480 lost on two failures Test the shortlisted candidates only to limit time beside the daily kiln.",
+        "question_text": "Explain two benefits of a practical glazing test at Manzini Ceramics Ltd.",
+        "model_answer": "Point 1: Fewer failures [k]. A glazing test may stop two workers failing, saving £240 each [app]. This saves training money [an], making this more than a short-term issue for Manzini Ceramics Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Fair choice. With 14 applicants for seven posts [app], the test checks real tile skill [k], improving quality. This means better tiles are produced [an], so managers at Manzini Ceramics Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Work-sample tests identify capable applicants",
-            "Extra testing takes time in a busy workplace"
+            "Reduces failures",
+            "Checks real skill"
           ],
           "application_max_2": [
-            "A glazing test could cut the £480 lost on two failures at Manzini Ceramics Ltd",
-            "Testing 14 applicants beside a daily kiln with 58 staff uses manager time"
+            "Two failures and £240",
+            "14 applicants for seven posts"
           ],
           "analysis_max_2": [
-            "Better hires would improve tile quality",
-            "Time spent testing could slow output and delay seven vacancies"
+            "Saves training money",
+            "Better tiles"
           ]
         },
         "qwen_marking_keys": {
@@ -12080,20 +12080,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lubumbashi Metals Ltd in deciding whether it should use text alerts with call-backs.",
-        "model_answer": "Point 1: [k] Confirmation channels reach staff who miss notices [app] At Lubumbashi Metals Ltd alerts and call-backs would reach 118 workers, so fewer than 29% miss grade changes [an] The nine orders using old grades and the 8% rise in complaints should then fall.\n\nPoint 2: [k] Call-backs take time and texts can be ignored [app] Calling back many of the 118 workers on a busy shop floor at Lubumbashi Metals Ltd uses time [an] Ignored texts would leave grade errors unresolved despite the new system.",
+        "question_text": "Explain two communication problems at Lubumbashi Metals Ltd.",
+        "model_answer": "Point 1: Notices unread [k]. About 34 workers miss grade changes [app], so nine orders used old grades. This means copper is wasted [an], making this more than a short-term issue for Lubumbashi Metals Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Rising complaints [k]. Complaints rose 8% [app], and 118 workers need confirmation of key updates. This means customers are lost [an], so managers at Lubumbashi Metals Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Confirmation channels reach staff who miss notices",
-            "Call-backs take time and texts can be ignored"
+            "Messages not read",
+            "Need confirmation"
           ],
           "application_max_2": [
-            "Alerts and call-backs could reach 118 workers and the 29% who miss grade changes at Lubumbashi Metals Ltd",
-            "Calling back many workers on a busy shop floor uses time"
+            "34 workers and nine wrong grades",
+            "8% complaints"
           ],
           "analysis_max_2": [
-            "Reliable confirmation should cut the nine wrong-grade orders and complaints",
-            "Ignored texts would leave grade errors unresolved"
+            "Wasted copper",
+            "Lost customers"
           ]
         },
         "qwen_marking_keys": {

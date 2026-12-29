@@ -11492,31 +11492,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Netherby Garments should weigh when choosing between Tarrin and Bramford for its new school uniform factory.",
-        "model_answer": "Point 1: Lower wage costs [k]. Tarrin offers machinists at £4.10 an hour against the £4.80 paid to its 96 sewing machinists [app], so wages for existing staff and 30 new recruits would fall, lowering unit costs and allowing competitive prices for school uniforms [an].\n\nPoint 2: Nearness to the market [k]. Bramford is 45 minutes from the capital by motorway, where 70% of output is dispatched by road to retailers [app], so delivery times and transport costs would fall and orders would reach shops more reliably [an].",
+        "question_text": "Analyse two benefits of choosing Bramford.",
+        "model_answer": "Benefit 1: Bramford has 40 trained machinists seeking work [app], so the factory can fill the 30 planned posts quickly [k], avoiding production delays and idle machines [an]. Benefit 2: Bramford is only 45 minutes from the capital [app], so the 70% of output dispatched to retail chains can arrive same-day [k], reducing transport costs and tightening delivery times [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower wage costs at Tarrin",
-            "Nearness to the market at Bramford"
+            "skilled workforce available locally",
+            "proximity to market/retail chains"
           ],
           "application_max_2": [
-            "£4.10 an hour against £4.80",
-            "45 minutes from the capital and 70% of output by road"
+            "40 trained machinists seeking work",
+            "45 minutes from the capital",
+            "70% of output by road to retail chains"
           ],
           "analysis_max_2": [
-            "Lower wage bill cuts unit costs",
-            "Shorter delivery times and lower transport costs"
+            "avoids production delays/idle machines",
+            "reduces transport costs and tightens delivery times"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4.10 an hour",
-            "£4.80 an hour",
-            "96 sewing machinists",
-            "30 more machinists",
-            "70% of output",
+            "Bramford",
+            "40 trained machinists",
             "45 minutes",
-            "40 trained machinists"
+            "70%",
+            "30 more machinists",
+            "machinists"
           ]
         }
       },

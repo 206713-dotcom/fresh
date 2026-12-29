@@ -4948,20 +4948,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highfield Laundry Ltd in deciding whether it should change to phosphate-free detergent.",
-        "model_answer": "Point 1: Phosphate-free detergent meets the ban and avoids penalties [k]. The hotel chain's audit within six months in Brighton requires proof of greener methods [app]. Keeping the contract protects £4,900,000 of revenue [an].\n\nPoint 2: New detergent may cost more and require new supplies for 140 staff [k]. Treating the 500,000 litres discharged weekly in Brighton raises operating costs [app]. Higher costs squeeze margins on £4,900,000 revenue [an].\n\nConclusion: Change detergent, because losing the hotel contract would cost more than the price difference. Phase the switch in before the six-month audit.",
+        "question_text": "Explain two effects of the phosphate ban on Highfield Laundry Ltd.",
+        "model_answer": "Point 1: Costs rise [k]. Switching detergent in Brighton raises costs, squeezing £4,900,000 revenue [app]. This means margins are squeezed [an], so it affects Highfield Laundry Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Audit pressure [k]. The hotel's six-month demand needs checks of 25,000,000 litres [app], but a good audit protects the contract. This means the contract is protected [an], making this more than a short-term issue for Highfield Laundry Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Phosphate-free detergent complies with the ban",
-            "New detergent and treatment raise costs"
+            "Higher costs"
           ],
           "application_max_2": [
-            "Hotel chain audit within six months in Brighton",
-            "500,000 litres of warm water discharged weekly by 140 staff"
+            "Brighton",
+            "25,000,000 litres"
           ],
           "analysis_max_2": [
-            "Losing the hotel contract cuts £4,900,000 revenue",
-            "Higher detergent and treatment costs squeeze profit margins"
+            "Margins squeezed",
+            "Contract protected"
           ]
         },
         "qwen_marking_keys": {
@@ -5805,20 +5804,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pacific Seafood Ltd in deciding whether it should look for markets outside Australia.",
-        "model_answer": "Point 1: The 9% tariff and Fijian rival threaten £17,300,000 of exports [k]. Pacific Seafood Ltd pays £126,000 on £1,400,000 of frozen fish in Australia [app]. New markets would protect contracts and 230 staff in Auckland [an].\n\nPoint 2: A 5% stronger New Zealand dollar makes all exports dearer [k]. Finding new buyers takes time and money for the business [app]. Diversification may not fully replace lost Australian contracts [an].\n\nConclusion: Diversify, but target currencies where the stronger dollar matters less. Keep serving Australia where the Fijian rival cannot undercut.",
+        "question_text": "Explain two effects of the Fijian competitor on Pacific Seafood Ltd.",
+        "model_answer": "Point 1: Contracts lost [k]. Lower Fijian prices win Australian buyers [app], threatening £17,300,000 exports. This puts exports at risk [an], with clear effects on Pacific Seafood Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Currency hurts [k]. A 5% stronger dollar raises prices further, while the 9% tariff adds £126,000 on £1,400,000 [app]. This means costs are pushed up [an], which is why it deserves real weight in Pacific Seafood Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff and rival threaten current exports",
-            "Stronger currency raises all export prices"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£126,000 tariff on £1,400,000 of fish from Auckland",
-            "5% stronger dollar and Fijian processor"
+            "Fijian rival",
+            "9% tariff"
           ],
           "analysis_max_2": [
-            "New markets protect £17,300,000 exports and jobs",
-            "Stronger dollar and search costs limit gains"
+            "Exports at risk",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -6660,20 +6658,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchardvale Cider Ltd in deciding whether it should launch a lower-sugar drink.",
-        "model_answer": "Point 1: A low-sugar drink avoids the £190,000 tax [k]. It attracts health-conscious buyers in Hereford [app]. New sales support £5,100,000 revenue despite dearer apples [an].\n\nPoint 2: Development at 5.75% interest costs money [k]. With 115 staff and £240,000 extra apple costs, cash is tight [app]. The new drink may not sell well [an].\n\nConclusion: Launch the drink, because the tax saving supports revenue. Test customer demand before a full launch. In this case, Orchardvale Cider Ltd is a private limited company making cider in Hereford, United Kingdom, with 115 staff and revenue of £5,100,000 a year.",
+        "question_text": "Explain two effects of the sugar tax on Orchardvale Cider Ltd.",
+        "model_answer": "Point 1: Costs rise [k]. The £190,000 tax plus £240,000 apple costs squeeze £5,100,000 revenue in Hereford [app]. This means margins are squeezed [an], which directly shapes how Orchardvale Cider Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Product change [k]. A lower-sugar drink avoids the tax, but 5.75% rates make development costly. For Orchardvale Cider Ltd, the relevant case detail is launching a lower-sugar drink for its 115 staff in Hereford instead of raising prices by 6% [app]. This means there is a development cost [an], with clear effects on Orchardvale Cider Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower-sugar drink avoids the tax",
-            "Development costs and demand risk"
+            "Costs rise"
           ],
           "application_max_2": [
-            "£190,000 tax and £240,000 apple rise in Hereford",
-            "115 staff and 5.75% interest"
+            "£190,000",
+            "£240,000"
           ],
           "analysis_max_2": [
-            "Tax saving and new buyers support revenue",
-            "Development spend may not pay off"
+            "Margins squeezed",
+            "Development cost"
           ]
         },
         "qwen_marking_keys": {
@@ -6905,20 +6902,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Caspian Caviar Ltd in deciding whether it should focus on quality to beat the Russian rival.",
-        "model_answer": "Point 1: Premium quality protects £11,200,000 of exports [k]. A 6% weaker manat helps pricing from Baku [app]. Quality justifies a higher price than cheaper Russian caviar [an].\n\nPoint 2: A 9% rise in shipping costs adds £117,000 [k]. CITES permits slow exports for 120 staff [app]. Higher costs squeeze margins on caviar [an].\n\nConclusion: Emphasise quality, since the weaker currency already helps pricing. Watch shipping costs and permits. In this case, Caspian Caviar Ltd is a private limited company farming sturgeon in Baku, Azerbaijan, with 120 staff and exports of £11,200,000 a year.",
+        "question_text": "Explain two effects of the Russian competitor on Caspian Caviar Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Lower Russian prices attract European buyers [app], threatening £11,200,000 exports [an]. This puts exports at risk, which directly shapes how Caspian Caviar Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Currency helps [k]. A 6% weaker manat lowers pound prices [app], offsetting the 9% shipping rise and the permit delay. This means costs are offset [an], with clear effects on Caspian Caviar Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality justifies a premium price",
-            "Shipping and permits raise costs"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£11,200,000 exports and 6% weaker manat in Baku",
-            "9% shipping rise and £117,000 extra cost"
+            "Russian rival",
+            "6% weaker manat"
           ],
           "analysis_max_2": [
-            "Quality offsets cheaper Russian caviar",
-            "Higher freight and delays reduce margins"
+            "Exports at risk",
+            "Costs offset"
           ]
         },
         "qwen_marking_keys": {
@@ -7028,20 +7024,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foxhollow Motors Ltd in deciding whether it should hire security for £300,000.",
-        "model_answer": "Point 1: Security restores evening trade lost to crime [k]. The 15% fall cost £930,000 in Johannesburg [app]. Recovered car repairs protect £6,200,000 of revenue [an].\n\nPoint 2: £300,000 security plus a £140,000 levy is costly [k]. At 8.25% interest, spending is hard for 145 staff [app]. Security may not fully restore lost trade [an].\n\nConclusion: Hire security, since recovering evening business outweighs £300,000. Review the spending after a few months. In this case, Foxhollow Motors Ltd is a private limited company repairing cars in Johannesburg, South Africa, with 145 staff and revenue of £6,200,000 a year.",
+        "question_text": "Explain two effects of rising crime on Foxhollow Motors Ltd.",
+        "model_answer": "Point 1: Trade falls [k]. Customers avoid evening travel in Johannesburg [app], cutting revenue to £5,270,000 [an]. This means revenue is pulled down, so it affects Foxhollow Motors Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Costs rise [k]. Security at £300,000 plus a £140,000 levy hurt [app], while 8.25% rates make borrowing dear. This means costs are pushed up [an], making this more than a short-term issue for Foxhollow Motors Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Security can recover lost trade",
-            "Security and levy add significant costs"
+            "Demand falls"
           ],
           "application_max_2": [
-            "£930,000 lost in Johannesburg",
-            "£300,000 security, £140,000 levy and 8.25% rates"
+            "15% fall",
+            "£300,000 security"
           ],
           "analysis_max_2": [
-            "Recovered repairs protect £6,200,000 revenue",
-            "Spending may not fully restore demand"
+            "Revenue falls",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -7395,20 +7390,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinevalley Paper Ltd in deciding whether it should raise prices by 5%.",
-        "model_answer": "Point 1: A 5% rise covers £680,000 of pulp costs [k]. It helps offset the delayed £1,400,000 order on £13,400,000 revenue [app]. Margins are protected [an].\n\nPoint 2: At 4.3% inflation, customers may cut tissue purchases [k]. With 230 staff and 5.0% rates, the business faces pressure [app]. Higher prices could lose sales [an].\n\nConclusion: Raise prices modestly, but delay the machine purchase first. Review prices after the order returns. In this case, A pulp price rise adds £680,000, and a retail customer has delayed a £1,400,000 order.",
+        "question_text": "Explain two effects of the delayed £1,400,000 order on Pinevalley Paper Ltd.",
+        "model_answer": "Point 1: Cash flow tightens [k]. Losing the £1,400,000 order hits £13,400,000 revenue [app], while £680,000 pulp costs remain [an].\n\nPoint 2: Costs persist [k]. With 230 staff and 4.3% inflation [app], the £1,000,000 machine at £50,000 interest can wait [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rise covers pulp costs",
-            "Inflation may reduce demand"
+            "Cash flow problems"
           ],
           "application_max_2": [
-            "£680,000 pulp rise and £1,400,000 delayed order",
-            "4.3% inflation and 5.0% rates for 230 staff"
+            "£1,400,000",
+            "£680,000"
           ],
           "analysis_max_2": [
-            "Higher prices protect margins",
-            "Dearer tissue may cut sales"
+            "Revenue falls",
+            "Investment delayed"
           ]
         },
         "qwen_marking_keys": {
@@ -8006,20 +8000,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Savannah Spices Ltd in deciding whether it should expand into Kenya.",
-        "model_answer": "Point 1: Removing the 10% tariff saves £62,000 [k]. Savannah Spices Ltd in Kampala gains a nearby Kenyan market [app]. New sales protect £6,400,000 of exports [an].\n\nPoint 2: A Tanzanian packer offers lower prices [k]. Swahili labelling and a 4% weaker shilling add cost for 165 staff [app]. These costs reduce the tariff gain [an].\n\nConclusion: Expand into Kenya, using the £62,000 for labelling and marketing. Watch the Tanzanian rival's prices. In this case, Savannah Spices Ltd is a private limited company packing spices in Kampala, Uganda, with 165 staff and exports of £6,400,000 a year.",
+        "question_text": "Explain two effects of the Tanzanian packer on Savannah Spices Ltd.",
+        "model_answer": "Point 1: Price pressure [k]. Cheaper Tanzanian spices win Kenyan buyers, threatening £6,400,000 exports [app]. This puts exports at risk [an], so managers at Savannah Spices Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Costs rise [k]. Swahili labels and a 4% weaker shilling add expense [app], though the 10% tariff cut saves £62,000. This means there is a tariff saving [an], so it affects Savannah Spices Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff removal opens Kenya",
-            "Cheaper rival and labelling costs"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£62,000 saved near Kampala",
-            "Tanzanian packer, Swahili labels and 4% weaker shilling"
+            "Tanzanian rival",
+            "Swahili labels"
           ],
           "analysis_max_2": [
-            "New market protects £6,400,000 exports",
-            "Labelling costs reduce the benefit"
+            "Exports at risk",
+            "Tariff saving"
           ]
         },
         "qwen_marking_keys": {
@@ -8373,20 +8366,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Mining Ltd in deciding whether it should seek responsible sourcing certification.",
-        "model_answer": "Point 1: Certification meets the new battery rules [k]. It protects £31,500,000 of exports from Lubumbashi [app]. Buyers require proof despite the expanding Australian miner [an].\n\nPoint 2: Audits in Congo cost money [k]. A 3.5% export tax of £70,000 adds cost for 400 staff [app]. Spending reduces the margin on cobalt [an].\n\nConclusion: Certify, since buyers require it. A 6% weaker franc helps offset the costs. In this case, Cobalt Mining Ltd is a private limited company extracting cobalt in Lubumbashi, Democratic Republic of Congo, with 400 staff and exports of £31,500,000 a year.",
+        "question_text": "Explain two effects of the Australian miner on Cobalt Mining Ltd.",
+        "model_answer": "Point 1: Supply increases [k]. More Australian cobalt lowers global prices, threatening £31,500,000 exports [app]. This means prices fall [an], so managers at Cobalt Mining Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Currency helps [k]. A 6% weaker franc offsets the 3.5% tax [app], but responsible sourcing audits in Congo add costs. This means there is an audit cost [an], so it affects Cobalt Mining Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification meets battery rules",
-            "Audits and export tax add costs"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£31,500,000 exports from Lubumbashi",
-            "£70,000 tax and 400 staff in Congo"
+            "Australian miner",
+            "6% weaker franc"
           ],
           "analysis_max_2": [
-            "Buyer requirements protect sales against the Australian rival",
-            "Costs reduce margins"
+            "Prices fall",
+            "Audit costs"
           ]
         },
         "qwen_marking_keys": {
@@ -9106,20 +9098,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rhine Valley Wines Ltd in deciding whether it should expand into Brazil.",
-        "model_answer": "Point 1: The 8% tariff removal saves £80,000 [k]. A 4% weaker pound helps wine from Mainz compete in Brazil [app]. New sales support £10,100,000 of exports [an].\n\nPoint 2: A Chilean winery offers cheaper wine [k]. New labelling rules add cost for 150 staff [app]. Competition limits the gain from the tariff cut [an].\n\nConclusion: Expand into Brazil, using the £80,000 for marketing. Meet origin labels to comply with the rules. In this case, Rhine Valley Wines Ltd is a private limited company bottling wine in Mainz, Germany, with 150 staff and exports of £10,100,000 a year.",
+        "question_text": "Explain two effects of the Chilean winery on Rhine Valley Wines Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Chilean wine attracts customers [app], threatening £10,100,000 exports. This puts exports at risk [an], making this more than a short-term issue for Rhine Valley Wines Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Currency helps [k]. A 4% weaker pound lowers real prices [app], offsetting the Chilean rival and labelling costs. This means costs are offset [an], so managers at Rhine Valley Wines Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff removal opens Brazil",
-            "Cheaper Chilean wine and labelling costs"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£80,000 saved and 4% weaker pound in Mainz",
-            "150 staff and origin labelling rules"
+            "Chilean winery",
+            "4% weaker pound"
           ],
           "analysis_max_2": [
-            "New market protects £10,100,000 exports",
-            "Compliance costs reduce the benefit"
+            "Exports at risk",
+            "Costs offset"
           ]
         },
         "qwen_marking_keys": {
@@ -9229,20 +9220,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonecrest Haulage Ltd in deciding whether it should idle five trucks.",
-        "model_answer": "Point 1: Idling saves fuel and driver costs after the £1,100,000 loss [k]. Stonecrest Haulage Ltd faces £310,000 of diesel duty in Cardiff [app]. Savings protect £7,900,000 of revenue [an].\n\nPoint 2: Fewer trucks cut capacity if construction returns [k]. With 105 drivers and 6.25% interest, work may return slowly [app]. The firm could lose future contracts [an].\n\nConclusion: Raise rates 6% first. Idle trucks only if demand stays weak. In this case, Stonecrest Haulage Ltd is a private limited company moving quarry stone in Cardiff, Wales, with 105 drivers and revenue of £7,900,000 a year.",
+        "question_text": "Explain two effects of the lost £1,100,000 contract on Stonecrest Haulage Ltd.",
+        "model_answer": "Point 1: Revenue falls [k]. Losing quarry work in Cardiff cuts £7,900,000 income, with 105 drivers. For Stonecrest Haulage Ltd, the relevant case detail is the £1,100,000 contract lost after a fall in construction [app], cutting revenue from £7,900,000. This means revenue is pulled down [an], making this more than a short-term issue for Stonecrest Haulage Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Costs persist [k]. Diesel duty of £310,000 and 6.25% interest remain [app], making rate rises necessary. This means rates rise [an], so managers at Stonecrest Haulage Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Idling saves fuel and wages",
-            "Reduced capacity risks future work"
+            "Demand falls"
           ],
           "application_max_2": [
-            "£1,100,000 loss and £310,000 duty in Cardiff",
-            "105 drivers and 6.25% interest"
+            "£1,100,000",
+            "£310,000 duty"
           ],
           "analysis_max_2": [
-            "Savings protect £7,900,000 revenue",
-            "Lost capacity could lose contracts"
+            "Revenue falls",
+            "Rates rise"
           ]
         },
         "qwen_marking_keys": {
@@ -9352,20 +9342,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Greenvale Packaging Ltd in deciding whether it should use more recycled fibre.",
-        "model_answer": "Point 1: More recycled fibre meets the 70% rule [k]. It keeps the retailer and £11,200,000 revenue in Toronto [app]. This answers competitors praised by the environmental group [an].\n\nPoint 2: New processes in Canada cost money for 200 staff [k]. Recycled fibre may cost more than virgin fibre [app]. Margins are squeezed at Greenvale [an].\n\nConclusion: Increase recycled content, since revenue depends on the retailer. Phase it in over three years. In this case, Greenvale Packaging Ltd is a private limited company making cardboard boxes in Toronto, Canada, with 200 staff and revenue of £11,200,000 a year.",
+        "question_text": "Explain two effects of the retailer's demand on Greenvale Packaging Ltd.",
+        "model_answer": "Point 1: Contract at risk [k]. A sustainability report protects the retailer's orders, supporting £11,200,000 revenue. For Greenvale Packaging Ltd, the relevant case detail is the retailer's demand for a sustainability report covering £11,200,000 of cardboard box sales [app]. This means orders are protected [an], making this more than a short-term issue for Greenvale Packaging Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Costs rise [k]. Reaching 70% in three years needs new processes in Toronto [app], while competitors gain praise. This means costs are pushed up [an], so managers at Greenvale Packaging Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycled fibre meets the rule",
-            "New processes add costs"
+            "Revenue at risk"
           ],
           "application_max_2": [
-            "70% rule and £11,200,000 revenue in Toronto",
-            "200 staff and three-year deadline"
+            "70%",
+            "three years"
           ],
           "analysis_max_2": [
-            "Keeping the retailer protects sales",
-            "Higher material costs cut margins"
+            "Orders protected",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -9475,20 +9464,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Savanna Hides Ltd in deciding whether it should expand into South Africa.",
-        "model_answer": "Point 1: The 9% tariff removal saves £67,500 [k]. Savanna Hides Ltd in Nairobi gains a nearby South African market [app]. New sales protect £8,600,000 of exports [an].\n\nPoint 2: An Ethiopian tannery sells cheaper leather [k]. A 3% stronger shilling raises prices for 215 staff [app]. Traceability adds cost at Savanna [an].\n\nConclusion: Expand into South Africa, using the £67,500 for marketing. Watch the shilling's effect on prices. In this case, Savanna Hides Ltd is a private limited company tanning leather in Nairobi, Kenya, with 215 staff and exports of £8,600,000 a year.",
+        "question_text": "Explain two effects of the Ethiopian tannery on Savanna Hides Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Ethiopian leather wins orders [app], threatening £8,600,000 exports. This puts exports at risk [an], making this more than a short-term issue for Savanna Hides Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Currency hurts [k]. A 3% stronger shilling raises prices [app], while traceability adds costs for 215 staff in Nairobi. This means costs are pushed up [an], so managers at Savanna Hides Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff saving opens South Africa",
-            "Cheaper rival and stronger shilling"
+            "Competition increases"
           ],
           "application_max_2": [
-            "£67,500 saved in Nairobi",
-            "Ethiopian tannery and 3% stronger shilling"
+            "Ethiopian rival",
+            "3% stronger shilling"
           ],
           "analysis_max_2": [
-            "New market protects £8,600,000 exports",
-            "Competition and currency limit gains"
+            "Exports at risk",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -9598,20 +9586,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hazelmere Hotels Ltd in deciding whether it should delay the £2,800,000 renovation.",
-        "model_answer": "Point 1: Delaying protects cash after a £3,038,000 revenue fall [k]. A £520,000 tourism levy and 4.6% inflation squeeze Vienna hotels [app]. Cash flow is preserved [an].\n\nPoint 2: Renovation could attract guests once the airport strike ends [k]. With 360 staff and 4.75% interest, timing matters [app]. Refurbishment may recover the 14% of lost bookings [an].\n\nConclusion: Delay renovation until bookings recover. Refurbish rooms once tourists return. In this case, Hazelmere Hotels Ltd is a private limited company running hotels in Vienna, Austria, with 360 staff and revenue of £21,700,000 a year.",
+        "question_text": "Explain two effects of the airport strike on Hazelmere Hotels Ltd.",
+        "model_answer": "Point 1: Bookings fall [k]. The Vienna strike cuts tourists 14% [app], reducing revenue to £18,662,000. This means revenue is pulled down [an], which is why it deserves real weight in Hazelmere Hotels Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Costs persist [k]. A £520,000 levy and 4.6% inflation squeeze margins [app], while 4.75% rates make renovation costly. This means margins are squeezed [an], which directly shapes how Hazelmere Hotels Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying protects cash",
-            "Renovation could win future guests"
+            "Demand falls"
           ],
           "application_max_2": [
-            "£3,038,000 revenue fall and £520,000 levy in Vienna",
-            "360 staff and 4.75% interest"
+            "14% fall",
+            "£520,000 levy"
           ],
           "analysis_max_2": [
-            "Cash flow improves without the spend",
-            "Renovation may restore bookings"
+            "Revenue falls",
+            "Margins squeezed"
           ]
         },
         "qwen_marking_keys": {
@@ -9844,20 +9831,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sierra Leather Ltd in deciding whether it should prove its ethical labour practices to meet the new US rules.",
-        "model_answer": "Point 1: [k] Meeting ethical requirements protects access to a valuable export market. [app] The new US rules require proof of ethical labour, and Sierra Leather Ltd earns £8,200,000 a year from exports including the US. [an] Providing the proof keeps those orders and avoids being shut out of the US market, protecting the 190 staff in Granada.\n\nPoint 2: [k] Auditing and certification add costs and take time. [app] Proving ethical labour for the 190 staff in Nicaragua costs money while a Guatemalan maker is already undercutting prices. [an] Higher costs could raise handbag prices and lose orders to the cheaper Guatemalan rival just as the 5% weaker córdoba helps competitiveness.",
+        "question_text": "Explain two effects of the Guatemalan maker on Sierra Leather Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Guatemalan bags win orders, threatening £8,200,000 exports [app]. This puts exports at risk [an], so it affects Sierra Leather Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Currency helps [k]. A 5% weaker córdoba supports prices [app], but US ethical labour proof adds costs for 190 staff. This means there is an audit cost [an], making this more than a short-term issue for Sierra Leather Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Complying with ethical rules protects access to export markets",
-            "Audits and certification increase costs and use management time"
+            "Competition increases"
           ],
           "application_max_2": [
-            "US rules require proof of ethical labour for £8,200,000 of exports",
-            "190 staff in Granada and a cheaper Guatemalan maker"
+            "Guatemalan maker",
+            "5% weaker córdoba"
           ],
           "analysis_max_2": [
-            "Proof keeps US orders and protects jobs in Granada",
-            "Audit costs could raise prices and hand sales to the Guatemalan rival"
+            "Exports at risk",
+            "Audit costs"
           ]
         },
         "qwen_marking_keys": {
@@ -9968,20 +9954,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverlake Electronics Ltd in deciding whether it should raise prices by 5% rather than seek cheaper components abroad.",
-        "model_answer": "Point 1: [k] A price rise quickly increases revenue per unit. [app] A 5% rise on £14,400,000 revenue adds about £720,000, which could cover the £760,000 chip shortage cost. [an] This protects margins without depending on foreign suppliers, keeping the Cork operation stable for 230 staff.\n\nPoint 2: [k] Raising prices when demand is falling can lose customers. [app] Consumer spending has already cut a £1,900,000 order, and interest rates are 6.0%, so buyers are price-sensitive. [an] A 5% rise could cut volume further, while cheaper components would lower costs without raising prices.",
+        "question_text": "Explain two effects of the falling consumer spending on Silverlake Electronics Ltd.",
+        "model_answer": "Point 1: Orders fall [k]. The £1,900,000 order cut reflects weak spending in Cork [app], hitting £14,400,000 revenue. This means revenue is pulled down [an], so it affects Silverlake Electronics Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Costs rise [k]. A £760,000 chip shortage and 6.0% interest squeeze margins [app], making cheaper components attractive. This means costs are pushed up [an], making this more than a short-term issue for Silverlake Electronics Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can increase revenue per unit to cover costs",
-            "Higher prices can lose customers when demand is weak"
+            "Demand falls"
           ],
           "application_max_2": [
-            "5% on £14,400,000 adds about £720,000 toward the £760,000 chip shortage",
-            "A £1,900,000 order was cut and rates are at 6.0%"
+            "£1,900,000",
+            "£760,000"
           ],
           "analysis_max_2": [
-            "A price rise protects margins and keeps the Cork workforce stable",
-            "A rise could cut volume further while cheaper components cut costs without raising prices"
+            "Revenue falls",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -10216,20 +10201,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlas Cement Ltd in deciding whether it should expand into Senegal.",
-        "model_answer": "Point 1: [k] A trade deal makes entry into a new market cheaper. [app] Removing the 12% tariff saves about £132,000 on £1,100,000 of cement and opens Senegal to Atlas Cement Ltd's £18,900,000 export trade. [an] This lets the Casablanca firm win new West African buyers and keep its 320 staff busy.\n\nPoint 2: [k] Competition and extra costs reduce the gains from expansion. [app] An Egyptian producer sells cheaper cement in West Africa and carbon rules add £640,000. [an] These pressures could absorb the £132,000 saving and squeeze margins on the new Senegal sales.",
+        "question_text": "Explain two effects of the Egyptian producer on Atlas Cement Ltd.",
+        "model_answer": "Point 1: Price pressure [k]. Cheaper Egyptian cement wins West African buyers [app], threatening £18,900,000 exports [an]. This puts exports at risk, so it affects Atlas Cement Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Currency helps [k]. A 4% weaker dirham supports prices [app], but £640,000 carbon rules squeeze 320 staff. This means costs are pushed up [an], making this more than a short-term issue for Atlas Cement Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A trade deal lowers the cost of entering a new market",
-            "Rival competition and regulation reduce expansion gains"
+            "Competition increases"
           ],
           "application_max_2": [
-            "12% tariff removed saves about £132,000, opening Senegal",
-            "Egyptian rival and £640,000 carbon rules squeeze margins"
+            "Egyptian rival",
+            "4% weaker dirham"
           ],
           "analysis_max_2": [
-            "New West African buyers keep 320 staff busy",
-            "Carbon costs and cheaper Egyptian cement absorb the saving"
+            "Exports at risk",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -10589,20 +10573,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Volga Grain Ltd in deciding whether it should use the trade corridor.",
-        "model_answer": "Point 1: [k] The corridor makes exporting easier and supports competitive pricing. [app] It eases exports from Odessa, while an 8% weaker hryvnia lowers pound prices for Volga Grain Ltd's £26,800,000 of wheat. [an] Together these help the 270 staff win contracts against the cheaper Russian exporter.\n\nPoint 2: [k] Rising insurance and rival price cuts add risk. [app] Black Sea insurance has risen 15% and a Russian exporter offers lower prices. [an] The extra insurance cost, about £225,000 on £1,500,000, could offset the currency benefit and squeeze margins.",
+        "question_text": "Explain two effects of the Russian exporter on Volga Grain Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Russian wheat wins contracts, threatening £26,800,000 sales [app]. This puts sales at risk [an], with clear effects on Volga Grain Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Currency helps [k]. An 8% weaker hryvnia lowers pound prices [app], offsetting £225,000 insurance rises for 270 staff. This means costs are offset [an], which is why it deserves real weight in Volga Grain Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Easier export routes and a weaker currency support competitiveness",
-            "Insurance rises and rival price cuts add cost and risk"
+            "Competition increases"
           ],
           "application_max_2": [
-            "Corridor eases Odessa exports with an 8% weaker hryvnia on £26,800,000 wheat",
-            "Insurance up 15% and a cheaper Russian exporter"
+            "Russian exporter",
+            "8% weaker hryvnia"
           ],
           "analysis_max_2": [
-            "The corridor and currency help 270 staff win contracts",
-            "A 15% insurance rise around £225,000 offsets the currency gain"
+            "Sales at risk",
+            "Costs offset"
           ]
         },
         "qwen_marking_keys": {
@@ -10962,20 +10945,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tasman Wool Ltd in deciding whether it should enter the Korean market.",
-        "model_answer": "Point 1: [k] A trade deal lowers the cost of entering a market. [app] Removing the 11% tariff saves about £115,500 on £1,050,000 of wool and opens Korea to the £12,300,000 export business. [an] This gives the 240 staff in Christchurch a new market and helps offset freight rises.\n\nPoint 2: [k] Currency and competition can erode the gains. [app] The pound has strengthened 5%, freight is up 8% and an Australian spinner targets the same buyers. [an] These factors raise prices and costs, so the £115,500 saving may not be enough to win orders.",
+        "question_text": "Explain two effects of the Australian spinner on Tasman Wool Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Australian wool wins orders, threatening £12,300,000 exports [app]. This puts exports at risk [an], so managers at Tasman Wool Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Currency hurts [k]. A 5% stronger pound raises prices [app], while 8% freight costs offset the 11% tariff saving. This means the tariff gain offsets the cost [an], so it affects Tasman Wool Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A tariff removal opens a new market",
-            "Stronger currency, freight and rivals erode gains"
+            "Competition increases"
           ],
           "application_max_2": [
-            "11% tariff removed saves about £115,500, opening Korea",
-            "5% stronger pound, 8% freight and an Australian spinner"
+            "Australian rival",
+            "5% stronger pound"
           ],
           "analysis_max_2": [
-            "New Korean market supports 240 staff and offsets freight",
-            "Higher prices and costs may prevent winning orders"
+            "Exports at risk",
+            "Tariff gain offset"
           ]
         },
         "qwen_marking_keys": {
@@ -11335,20 +11317,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plains Hardware Ltd in deciding whether it should expand into Mexico.",
-        "model_answer": "Point 1: [k] A trade deal makes expansion cheaper. [app] Removing the 9% tariff saves about £76,500 on £850,000 of tools and opens Mexico to Plains Hardware Ltd's £9,700,000 export trade. [an] This helps the Winnipeg firm grow sales and keep its 185 staff busy.\n\nPoint 2: [k] Competition and new paperwork limit gains. [app] A Brazilian toolmaker undercuts prices and new steel rules require origin records. [an] These add costs for the 185 staff and could absorb the £76,500 saving.\n\nConclusion: The tariff saving provides a useful opportunity but gains are not guaranteed. Plains Hardware Ltd should expand into Mexico, using the £76,500 for marketing while managing the steel records.",
+        "question_text": "Explain two effects of the Brazilian toolmaker on Plains Hardware Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian tools win orders [app], threatening £9,700,000 exports [an]. This puts exports at risk, which directly shapes how Plains Hardware Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Currency helps [k]. A 3% weaker dollar supports prices [app], but steel origin records add costs for 185 staff. This means there is an audit cost [an], with clear effects on Plains Hardware Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A tariff removal makes expansion cheaper",
-            "Rivals and regulation limit expansion gains"
+            "Competition increases"
           ],
           "application_max_2": [
-            "9% tariff removed saves about £76,500, opening Mexico",
-            "Brazilian toolmaker and steel origin records add costs"
+            "Brazilian rival",
+            "3% weaker dollar"
           ],
           "analysis_max_2": [
-            "New Mexican sales keep 185 staff busy",
-            "Cheaper rivals and paperwork absorb the saving"
+            "Exports at risk",
+            "Audit costs"
           ]
         },
         "qwen_marking_keys": {
@@ -11708,20 +11689,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Andes Knitwear Ltd in deciding whether it should expand into Colombia.",
-        "model_answer": "Point 1: [k] A trade deal makes expansion cheaper. [app] Removing the 8% tariff saves about £51,200 on £640,000 of sweaters and opens Colombia to the £7,200,000 export business. [an] This helps the Quito firm reach new buyers and keep 205 staff busy against the Peruvian knitter.\n\nPoint 2: [k] Rivals and new rules reduce gains. [app] A Peruvian knitter is gaining buyers and wool labelling rules now require origin details. [an] The labelling costs for the 205 staff could absorb the £51,200 saving.\n\nConclusion: The tariff saving offers a real opportunity despite the costs. Andes Knitwear Ltd should expand into Colombia, using the £51,200 for marketing and meeting the labelling rules.",
+        "question_text": "Explain two effects of the Peruvian knitter on Andes Knitwear Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Peruvian sweaters win orders [app], threatening £7,200,000 exports [an]. This puts exports at risk, which directly shapes how Andes Knitwear Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Currency helps [k]. A 4% weaker sucre supports prices [app], but wool labels add costs for 205 staff in Quito. This means costs are pushed up [an], with clear effects on Andes Knitwear Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A tariff removal makes expansion cheaper",
-            "Rivals and labelling rules reduce gains"
+            "Competition increases"
           ],
           "application_max_2": [
-            "8% tariff removed saves about £51,200, opening Colombia",
-            "Peruvian knitter and wool labelling rules for 205 staff"
+            "Peruvian rival",
+            "4% weaker sucre"
           ],
           "analysis_max_2": [
-            "New buyers keep 205 staff busy in Quito",
-            "Labelling costs could absorb the £51,200 saving"
+            "Exports at risk",
+            "Costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -11833,20 +11813,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verdemeadow Farms Ltd in deciding whether it should invest £900,000 in greenhouses.",
-        "model_answer": "Point 1: [k] Investment can raise output and win back sales. [app] Greenhouses could help Verdemeadow Farms Ltd increase vegetable output and win back the £1,000,000 supermarket order. [an] This would support the £8,400,000 revenue and 175 staff, with borrowing costing only £40,500 a year at 4.5%.\n\nPoint 2: [k] Investment is risky when demand is weak. [app] Fuel is up 12%, a £1,000,000 order was lost and the eurozone slowdown has cut demand. [an] The £900,000 outlay and its interest could strain cash if sales stay low.",
+        "question_text": "Explain two effects of the supermarket order cut on Verdemeadow Farms Ltd.",
+        "model_answer": "Point 1: Revenue falls [k]. Losing the £1,000,000 order cuts £8,400,000 revenue near Amsterdam [app], with 175 staff. This means revenue is pulled down [an], which directly shapes how Verdemeadow Farms Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Costs rise [k]. Fuel up 12% and 4.5% interest squeeze margins [app], making the £900,000 greenhouse risky. This means there is an investment risk [an], with clear effects on Verdemeadow Farms Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment can raise output and recover sales",
-            "Investment is risky when demand is weak"
+            "Demand falls"
           ],
           "application_max_2": [
-            "Greenhouses could win back the £1,000,000 order with £40,500 interest",
-            "Fuel up 12% and eurozone slowdown cut demand"
+            "£1,000,000",
+            "12% fuel"
           ],
           "analysis_max_2": [
-            "More output supports £8,400,000 revenue and 175 staff",
-            "The £900,000 outlay could strain cash if sales stay low"
+            "Revenue falls",
+            "Investment risk"
           ]
         },
         "qwen_marking_keys": {
@@ -12082,20 +12061,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pampas Grain Ltd in deciding whether it should prove its soy is deforestation-free.",
-        "model_answer": "Point 1: [k] Proof of sustainability protects market access. [app] New sustainability rules require proof of no deforestation for the £23,400,000 soy exports, including the new Vietnam deal. [an] Providing proof keeps these markets and protects the 240 staff in Rosario.\n\nPoint 2: [k] Auditing adds costs. [app] Proving no deforestation in Argentina costs money while a Brazilian exporter offers cheaper soy. [an] The cost could raise prices and lose buyers to the Brazilian rival just as the 6% weaker peso helps.\n\nConclusion: Protecting £23,400,000 of market access justifies the proof. Pampas Grain Ltd should provide the proof, using the £87,500 tariff saving to help fund audits.",
+        "question_text": "Explain two effects of the Brazilian exporter on Pampas Grain Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian soy wins contracts [app], threatening £23,400,000 sales [an]. This puts sales at risk, which directly shapes how Pampas Grain Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Currency helps [k]. A 6% weaker peso supports prices [app], but deforestation proof adds costs for 240 staff. This means there is an audit cost [an], with clear effects on Pampas Grain Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainability proof protects access to export markets",
-            "Auditing adds costs"
+            "Competition increases"
           ],
           "application_max_2": [
-            "Rules require no-deforestation proof for £23,400,000 of soy",
-            "Audits in Argentina and a cheaper Brazilian exporter"
+            "Brazilian rival",
+            "6% weaker peso"
           ],
           "analysis_max_2": [
-            "Proof keeps Vietnam and other markets, protecting 240 staff",
-            "Audit costs could lose buyers to the Brazilian rival"
+            "Sales at risk",
+            "Audit costs"
           ]
         },
         "qwen_marking_keys": {

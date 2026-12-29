@@ -55,20 +55,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Calverton Ceramics Ltd in deciding whether it should switch to continuous flow production.",
-        "model_answer": "Point 1: Continuous flow would raise output beyond 40,000 pots and spread the £64,000 of fixed costs over more units, lowering fixed cost per pot [k]. With £2.50 contribution on each £5.00 pot, extra volume would add to the £36,000 profit [app]. Higher output therefore cuts unit costs and raises profit [an].\n\nPoint 2: Flow production suits identical products, but Calverton changes glaze every 500 pots and makes several designs [k]. A dedicated line would add fixed costs well above the current £64,000 [app]. That would be hard to justify on a profit of only £36,000 and would lose design flexibility [an].",
+        "question_text": "Explain two benefits for Calverton Ceramics Ltd of keeping batch production.",
+        "model_answer": "Point 1: Batch production lets Calverton make short runs of different pot designs [k]. Firing 500 pots at a time means the glaze can be changed between loads [app], so varied orders from garden centres can be met without holding large finished stocks [an], which suits output of 40,000 pots a year.\n\nPoint 2: Batch production needs less specialised equipment [k]. The same kilns can fire one design and then another, so Calverton avoids buying a dedicated flow line [an], which matters when annual profit is only £36,000 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Continuous flow spreads fixed costs over more units",
-            "Flow production suits identical standardised products"
+            "Short runs allow a range of products",
+            "Less specialised equipment is needed"
           ],
           "application_max_2": [
-            "£64,000 fixed costs spread over 40,000 pots",
-            "Glaze changed every 500 pots for garden centres"
+            "500 pots per kiln load",
+            "Annual profit of £36,000"
           ],
           "analysis_max_2": [
-            "Extra volume at £2.50 contribution increases the £36,000 profit",
-            "A dedicated line adds fixed costs and removes design flexibility"
+            "Varied orders met without large finished stocks",
+            "Avoids the cost of a dedicated flow line"
           ]
         },
         "qwen_marking_keys": {
@@ -1529,20 +1529,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hathersage Furniture Ltd in deciding whether it should use batch production for standard chairs.",
-        "model_answer": "Point 1: A batch of standard chairs could add output above 70,000, and each £4.00 chair gives £2.00 contribution [k]. With £2.00 contribution per chair, batch runs would raise the £70,000 profit [app]. Spread over more chairs, the £70,000 fixed costs fall per unit [an].\n\nPoint 2: Job production suits custom orders, and standard batches may not sell if shops want unique designs [k]. The £70,000 workshop already covers the present 70,000 chairs [app]. Demand for standard designs is uncertain [an].",
+        "question_text": "Explain two benefits for Hathersage Furniture Ltd of moving some chairs to batch production.",
+        "model_answer": "Point 1: Batch runs of standard chairs would raise output beyond 70,000 and spread the £70,000 of fixed costs [k][app]. Lower fixed cost per chair would add to the £70,000 profit [an].\n\nPoint 2: Buying timber in larger runs would cut the £2.00 unit cost [k]. With the £4.00 price set by shops [app], cheaper material would raise contribution on every chair [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches can raise output and lower unit costs",
-            "Custom orders may not want standard designs"
+            "Batch runs raise output and spread fixed costs",
+            "Bulk buying cuts material cost"
           ],
           "application_max_2": [
-            "£4.00 chairs, £2.00 contribution, 70,000 output",
-            "£70,000 workshop; furniture shops"
+            "70,000 chairs and £70,000 fixed costs",
+            "£2.00 timber cost and £4.00 price"
           ],
           "analysis_max_2": [
-            "More standard chairs raise profit and spread fixed costs",
-            "Unsold standard chairs add no contribution"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -3005,20 +3005,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tetbury Toys Ltd in deciding whether it should use batch production for popular lines.",
-        "model_answer": "Point 1: Batches could lift output above 75,000 toys, and each adds £2.40 contribution [k]. With £2.40 contribution on a £4.80 toy, more sales would raise the £75,000 profit [app]. The £105,000 fixed costs would be spread over more toys [an].\n\nPoint 2: Gift shops may like varied short runs, and the £105,000 workshop already supports 75,000 toys [k]. Batches of one line may leave others unsold [app]. Demand for each line is uncertain [an].\n\nConclusion: Tetbury should batch only the toys with firm orders. The £2.40 contribution needs sales before it helps profit.",
+        "question_text": "Explain two benefits for Tetbury Toys Ltd of batch production.",
+        "model_answer": "Point 1: Making batches of popular lines would raise output beyond 75,000 and spread the £105,000 of fixed costs [k][app]. Lower fixed cost per toy would add to the £75,000 profit [an].\n\nPoint 2: Buying £2.40 timber and paint in batch quantities could cut material cost [k]. With £4.80 toys sold to gift shops [app], a lower unit cost raises contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches can raise output and lower unit costs",
-            "Customers may want varied short runs"
+            "Batch output spreads fixed costs",
+            "Bulk buying can cut material cost"
           ],
           "application_max_2": [
-            "75,000 toys; £2.40 contribution on £4.80",
-            "£105,000 workshop; gift shops"
+            "75,000 toys and £105,000 fixed costs",
+            "£2.40 timber and £4.80 price"
           ],
           "analysis_max_2": [
-            "More sold toys raise the £75,000 profit",
-            "Unsold batches add no contribution"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -4481,20 +4481,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrogate Crafts Ltd in deciding whether it should use batch runs for standard baskets.",
-        "model_answer": "Point 1: Batch runs could lift output above 240,000 baskets, and each adds £0.75 contribution [k]. With £0.75 contribution on a £1.50 basket, more sales would raise the £72,000 profit [app]. The £108,000 fixed costs would be spread wider [an].\n\nPoint 2: Export buyers may value unique designs, and the £108,000 workshops already support current output [k]. Standard batches may not sell if buyers want variety [app]. Demand for standard lines is uncertain [an].\n\nConclusion: Harrogate should batch only designs with firm orders. The £0.75 contribution only becomes profit when baskets sell.",
+        "question_text": "Explain two benefits for Harrogate Crafts Ltd of batch runs.",
+        "model_answer": "Point 1: Batches of standard baskets could raise output beyond 240,000 and spread the £108,000 of fixed costs [k][app]. Lower fixed cost per basket adds to the £72,000 profit [an].\n\nPoint 2: Buying £0.75 rattan in larger quantities could cut material cost [k]. With a £1.50 price charged to buyers [app], cheaper inputs raise contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches can raise output and lower unit costs",
-            "Buyers may value unique designs"
+            "Batch output spreads fixed costs",
+            "Bulk buying cuts material cost"
           ],
           "application_max_2": [
-            "240,000 baskets; £0.75 on £1.50",
-            "£108,000 workshops; export buyers"
+            "240,000 baskets and £108,000 fixed costs",
+            "£0.75 rattan and £1.50 price"
           ],
           "analysis_max_2": [
-            "More sold baskets raise the £72,000 profit",
-            "Unsold standard batches add no contribution"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -5214,20 +5214,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Biarritz Surfboards Ltd in deciding whether it should switch from job production to batch runs.",
-        "model_answer": "Point 1: Batch production could increase output of the most popular shapes. [k] Each extra board above 80,000 adds £2.05 contribution towards the £62,000 profit. [app] Higher output would spread the £102,000 fixed costs, lowering cost per board and allowing cheaper £2.05 foam purchases. [an].\n\nPoint 2: Customers may still value individually shaped boards. [k] Surf shops pay £4.10 per board and may not order more of the same design. [app] If batches do not sell, finished boards become stock and the £102,000 workshop cost is not recovered, so profit could fall. [an].",
+        "question_text": "Explain two benefits of batch runs for Biarritz Surfboards Ltd.",
+        "model_answer": "Point 1: Batches of popular shapes could raise output beyond 80,000 and spread the £102,000 of fixed costs [k][app]. Lower fixed cost per board adds to the £62,000 profit [an].\n\nPoint 2: Buying £2.05 foam in larger quantities could cut material cost [k]. With £4.10 boards sold to shops [app], cheaper inputs raise contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches raise output and spread fixed costs",
-            "Surf shops may prefer custom shapes"
+            "Batch output spreads fixed costs",
+            "Bulk buying cuts material cost"
           ],
           "application_max_2": [
-            "Extra boards add £2.05 above 80,000",
-            "Fixed £4.10 price to surf shops"
+            "80,000 boards and £102,000 fixed costs",
+            "£2.05 foam and £4.10 price"
           ],
           "analysis_max_2": [
-            "Lower unit cost raises £62,000 profit",
-            "Unsold batches leave £102,000 costs unrecovered"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -5819,8 +5819,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Stornoway Fish Ltd should weigh before moving its cod freezing plant nearer the harbour.",
-        "model_answer": "Point 1: Being nearer the harbour would cut the £10.50 fish delivery cost on 9,000 packs [k], as fresher cod lowers input costs [app], protecting the £31,500 profit [an]. Point 2: The new plant's rent affects the £63,000 fixed costs [k], so Stornoway must compare the new rent with transport savings [app], which decides whether profit rises [an].",
+        "question_text": "Explain two factors Stornoway Fish Ltd should weigh before moving.",
+        "model_answer": "Point 1: Being nearer the harbour would cut the £10.50 fish delivery cost on 9,000 packs [k][app]. Fresher cod protects the £31,500 profit [an].\n\nPoint 2: The new plant's rent affects the £63,000 fixed costs [k][app]. Stornoway must compare rent with transport savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Near materials cuts delivery cost",
@@ -8121,20 +8121,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malmesbury Mills Ltd in deciding whether it should run its mills for longer hours.",
-        "model_answer": "Point 1: Longer running would raise flour output. [k] Each sack above 50,000 adds £3.60 contribution to the £60,000 profit. [app] More sacks spread the £120,000 fixed costs and steady milling cuts waste in the £3.60 input cost. [an].\n\nPoint 2: Extra hours add labour cost and need demand. [k] Bakeries may not buy more £7.20 sacks, and extra shifts raise the £120,000 fixed costs. [app] If sacks are unsold, the £3.60 contribution is lost and higher labour costs reduce profit. [an].\n\nConclusion: Malmesbury should run longer only with bakery orders above 50,000 sacks. Going ahead is justified only when extra sales cover the added hours, because £3.60 contribution becomes profit only when a sack is sold..",
+        "question_text": "Explain two benefits of continuous production for Malmesbury Mills Ltd.",
+        "model_answer": "Point 1: Longer running raises output above 50,000 sacks and spreads the £120,000 of fixed costs [k][app]. Lower fixed cost per sack adds to the £60,000 profit [an].\n\nPoint 2: Steady milling uses £3.60 wheat and power more efficiently than repeated stops [k]. With £7.20 sacks sold to bakeries [app], less waste raises contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Longer running raises output and spreads costs",
-            "Extra hours add labour cost and need demand"
+            "Long runs spread fixed costs",
+            "Steady running uses inputs efficiently"
           ],
           "application_max_2": [
-            "£3.60 per sack above 50,000",
-            "Extra shifts raise £120,000 fixed costs"
+            "50,000 sacks and £120,000 fixed costs",
+            "£3.60 wheat and £7.20 price"
           ],
           "analysis_max_2": [
-            "Lower unit cost lifts £60,000 profit",
-            "Unsold sacks reduce profit"
+            "Lower unit cost adds to profit",
+            "Less waste raises contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -9452,8 +9452,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Zamora Textiles Ltd should weigh before moving its cotton yarn mill nearer the cotton farms.",
-        "model_answer": "Point 1: Being near cotton farms would cut the £2.75 cost of moving cotton on 64,000 cones [k] [app]. Lower input cost protects the £88,000 profit [an].\n\nPoint 2: The new mill's power supply affects the £2.75 unit cost [k] [app]. Zamora must weigh reliable power against transport savings [an].",
+        "question_text": "Explain two factors Zamora Textiles Ltd should weigh before moving.",
+        "model_answer": "Point 1: Being near cotton farms would cut the £2.75 cost of moving cotton on 64,000 cones [k][app]. Lower input cost protects the £88,000 profit [an].\n\nPoint 2: The new mill's power supply affects the £2.75 unit cost [k][app]. Zamora must weigh reliable power against transport savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Near materials cuts delivery cost",
@@ -9573,20 +9573,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Arundel Pottery Ltd in deciding whether it should use batch runs for popular designs.",
-        "model_answer": "Point 1: Batch runs could raise output of vases. [k] Each vase above 22,000 adds £9.00 contribution to the £99,000 profit. [app] More vases spread the £99,000 fixed costs and allow cheaper £9.00 clay purchases. [an].\n\nPoint 2: Gift shops may value unique pieces. [k] They pay £18.00 per vase and may not order more of the same design. [app] If batches do not sell, finished vases become stock and the £99,000 cost is not recovered, reducing profit. [an].\n\nConclusion: The owner should batch only designs with firm orders from gift shops. Going ahead is justified only where extra sales cover the change, because £9.00 contribution becomes profit only when a vase sells..",
+        "question_text": "Explain two benefits for Arundel Pottery Ltd of batch runs.",
+        "model_answer": "Point 1: Batches of popular designs could raise output beyond 22,000 and spread the £99,000 of fixed costs [k][app]. Lower fixed cost per vase adds to the £99,000 profit [an].\n\nPoint 2: Buying £9.00 clay in larger quantities could cut material cost [k]. With £18.00 vases charged to shops [app], cheaper inputs raise contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches raise output and spread costs",
-            "Gift shops may prefer unique pieces"
+            "Batch output spreads fixed costs",
+            "Bulk buying cuts material cost"
           ],
           "application_max_2": [
-            "£9.00 per vase above 22,000",
-            "Fixed £18.00 price to gift shops"
+            "22,000 vases and £99,000 fixed costs",
+            "£9.00 clay and £18.00 price"
           ],
           "analysis_max_2": [
-            "Lower unit cost lifts £99,000 profit",
-            "Unsold vases leave costs unrecovered"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -10433,20 +10433,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hitchin Electronics Ltd in deciding whether it should buy more mounting machines.",
-        "model_answer": "Point 1: [k] More mounting machines could raise output above 16,000 sensors and cut waste on £11.25 a unit parts [app] adding to the £90,000 profit [an] as device makers pay £22.50 per sensor.\n\nPoint 2: [k] New machines raise the £90,000 a year of fixed costs [app] and if device makers place flat orders [an] the extra capacity would be idle and the added fixed costs would not be covered.\n\nConclusion: Hitchin Electronics Ltd should buy machines only if extra saleable sensors cover their cost since the £11.25 contribution on each sensor sets the limit.",
+        "question_text": "Explain two benefits for Hitchin Electronics Ltd of surface mounting.",
+        "model_answer": "Point 1: Mounting machines place parts faster [k], raising output above 16,000 sensors [an]. More sensors spread the £90,000 fixed costs [app].\n\nPoint 2: Machines place parts consistently [k], so fewer £11.25 chip sets are wasted [an]. Reliable £22.50 sensors keep device makers and protect the £90,000 profit [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More machines raise output and cut waste",
-            "New machines raise fixed costs and need demand"
+            "Mounting machines work faster",
+            "Part placement is consistent"
           ],
           "application_max_2": [
-            "Cutting waste on £11.25 parts; £22.50 sensors for device makers",
-            "Extra machines raise the £90,000 fixed costs"
+            "16,000 sensors and £90,000 fixed costs",
+            "£11.25 chips and £22.50 price"
           ],
           "analysis_max_2": [
-            "Higher output adds to the £90,000 profit",
-            "Idle capacity leaves extra fixed costs uncovered"
+            "More output spreads fixed costs",
+            "Less waste protects profit"
           ]
         },
         "qwen_marking_keys": {
@@ -11050,20 +11050,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nailsworth Joinery Ltd in deciding whether it should use batch runs for standard doors.",
-        "model_answer": "Point 1: [k] Batch runs could lift output above 14,000 doors [app] with each door adding £13.00 contribution when sold to builders at £26.00 [an] spreading the £91,000 fixed costs and raising the £91,000 profit.\n\nPoint 2: [k] Builders may value the custom doors made by job production [app] and the £91,000 workshops already support 14,000 doors [an] so standard batches that do not sell would not add profit.\n\nConclusion: Nailsworth Joinery Ltd should batch only standard designs with firm orders because the £13.00 contribution becomes profit only when doors are sold.",
+        "question_text": "Explain two benefits for Nailsworth Joinery Ltd of batch runs.",
+        "model_answer": "Point 1: Batches of standard doors could raise output beyond 14,000 and spread the £91,000 of fixed costs [k][app]. Lower fixed cost per door adds to the £91,000 profit [an].\n\nPoint 2: Buying £13.00 timber in larger quantities could cut material cost [k]. With £26.00 doors charged to builders [app], cheaper inputs raise contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch output adds contribution and spreads fixed costs",
-            "Customers may prefer custom job-production doors"
+            "Batch output spreads fixed costs",
+            "Bulk buying cuts material cost"
           ],
           "application_max_2": [
-            "£13.00 contribution on £26.00 doors to builders",
-            "£91,000 workshops supporting 14,000 doors"
+            "14,000 doors and £91,000 fixed costs",
+            "£13.00 timber and £26.00 price"
           ],
           "analysis_max_2": [
-            "More sales spread costs and raise profit",
-            "Unsold standard batches add no profit"
+            "Lower unit cost adds to profit",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -11174,20 +11174,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oswestry Tooling Ltd in deciding whether it should buy more grinding machines.",
-        "model_answer": "Point 1: [k] More grinding machines could raise output above 20,000 tools and cut waste on £9.50 a unit blanks [app] adding to the £95,000 profit [an] as engineering firms pay £19.00 per tool.\n\nPoint 2: [k] New machines raise the £95,000 a year of fixed costs [app] and if engineering firms keep orders flat [an] the extra capacity would be idle and the added fixed costs uncovered.\n\nConclusion: Oswestry Tooling Ltd should buy machines only if extra saleable tools cover their cost since the £9.50 contribution per tool sets the limit.",
+        "question_text": "Explain two benefits for Oswestry Tooling Ltd of automated grinding.",
+        "model_answer": "Point 1: Grinding machines work faster [k], raising output above 20,000 tools [an]. More tools spread the £95,000 fixed costs [app].\n\nPoint 2: Machines grind to consistent shapes [k], so fewer £9.50 steel blanks are wasted [an]. Reliable £19.00 tools keep engineering firms and protect the £95,000 profit [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More machines raise output and cut waste",
-            "New machines raise fixed costs and need demand"
+            "Grinding machines work faster",
+            "Tool shapes are consistent"
           ],
           "application_max_2": [
-            "Cutting waste on £9.50 blanks; £19.00 tools for engineering firms",
-            "Extra machines raise the £95,000 fixed costs"
+            "20,000 tools and £95,000 fixed costs",
+            "£9.50 steel and £19.00 price"
           ],
           "analysis_max_2": [
-            "Higher output adds to the £95,000 profit",
-            "Idle capacity leaves extra fixed costs uncovered"
+            "More output spreads fixed costs",
+            "Less waste protects profit"
           ]
         },
         "qwen_marking_keys": {

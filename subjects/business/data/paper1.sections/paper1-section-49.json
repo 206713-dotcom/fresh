@@ -5029,20 +5029,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penryn Electronics Ltd in deciding whether it should buy the £95,000 automated optical inspection system.",
-        "model_answer": "Point 1: [k] Automated inspection detects calibration faults earlier, reducing the 5% failure rate and rework at £12 each [app] on the 4,000 sensors made monthly at the Cornwall plant [an] so fewer of the 200 failed sensors need reworking, saving cost and protecting the £28 contribution per good sensor.\n\nPoint 2: [k] The £95,000 purchase is a large upfront cost for a private limited company [app] that must be set against rework savings on Penryn Electronics Ltd's 4,000 sensors [an] and it will take time to recover, with no guarantee the medical client's order continues.",
+        "question_text": "Explain two benefits of optical inspection for Penryn Electronics Ltd.",
+        "model_answer": "Point 1: Catching faults earlier could cut the 200 reworked sensors [k][app], saving £2,400 a month. This means fewer reworks save money [an], which is why it deserves real weight in Penryn Electronics Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: A defect rate below 1% meets the medical client's demand [k][app], protecting the £28 contribution and the contract. This means meeting standards protects the contract [an], which directly shapes how Penryn Electronics Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection catches faults earlier and reduces rework costs",
-            "The £95,000 investment is a large upfront cost to recover"
+            "Early detection reduces rework",
+            "Low defects satisfy client standards"
           ],
           "application_max_2": [
-            "Rework savings on the 4,000 sensors at the Cornwall plant",
-            "The £95,000 cost weighed against Penryn Electronics Ltd's rework bill"
+            "200 sensors; £12 each; £2,400",
+            "Below 1%; medical client; £28 contribution"
           ],
           "analysis_max_2": [
-            "Fewer failed sensors lower rework and protect the £28 contribution",
-            "Recovery is slow and depends on the medical client's order continuing"
+            "Fewer reworks save money",
+            "Meeting standards protects the contract"
           ]
         },
         "qwen_marking_keys": {
@@ -5152,8 +5152,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors in Rossmere Haulage Ltd's decision whether to move its distribution centre closer to the port.",
-        "model_answer": "Point 1: Being 155 kilometres closer could cut the £130,000 haulage bill [k], because the port site is only 25 kilometres away [app], lowering cost per pallet [an].\n\nPoint 2: Rent would rise by £170,000 a year [k], which is more than the haulage saving for a firm with 75 drivers and 9,000 pallets [app], so costs may rise overall [an].",
+        "question_text": "Explain two factors in Rossmere Haulage Ltd's location decision.",
+        "model_answer": "Point 1: Being 155 kilometres closer could cut the £130,000 haulage bill [k][app], lowering cost per pallet [an].\n\nPoint 2: Rent would rise by £170,000 a year [k], exceeding the saving for a firm with 75 drivers and 9,000 pallets [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Transport cost influences location",
@@ -5275,20 +5275,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowcraft Furniture Ltd in deciding whether it should introduce the batch range of standard sofas.",
-        "model_answer": "Point 1: [k] Standard sofas earn a £270 contribution each and can be made in batches [app] with a £650 price and £380 variable cost at Stowcraft Furniture Ltd [an] so at that contribution about 259 sofas would cover the £70,000 fixed costs, and output could rise above 90 sofas a year.\n\nPoint 2: [k] Bespoke sofas built to a customer's chosen fabric support a premium reputation [app] and the Suffolk firm relies on its skilled upholsterers [an] so standardisation could weaken the image that justifies its bespoke orders.",
+        "question_text": "Explain two effects of the batch range for Stowcraft Furniture Ltd.",
+        "model_answer": "Point 1: Two standard designs could be made faster than bespoke sofas [k], raising output above 90 sofas a year [app][an].\n\nPoint 2: Bulk fabric buying for batches may reduce the £380 variable cost [k][app], raising the £270 contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch sofas can be produced more quickly and earn contribution",
-            "Bespoke production supports a premium reputation"
+            "Batch runs speed up production",
+            "Bulk buying lowers material cost"
           ],
           "application_max_2": [
-            "The £270 contribution on £650 sofas at Stowcraft Furniture Ltd",
-            "Skilled upholsterers in Suffolk making bespoke sofas"
+            "Two standard sofas; more than 90",
+            "£380 variable cost; £270 contribution"
           ],
           "analysis_max_2": [
-            "About 259 sofas needed to cover £70,000 fixed costs",
-            "Standardisation may weaken the bespoke premium image"
+            "Higher output raises total contribution",
+            "Cheaper fabric improves margin"
           ]
         },
         "qwen_marking_keys": {
@@ -5398,20 +5398,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trowell Mouldings Ltd in deciding whether it should buy the £130,000 computer-controlled chiller.",
-        "model_answer": "Point 1: [k] Cutting scrap and speeding cycles raises contribution and profit [app] saving about 360 cases plus 1,000 extra cycles a month at Trowell Mouldings Ltd [an] at £6 contribution that is roughly £8,160 a month, repaying the £130,000 in about 16 months.\n\nPoint 2: [k] New technology requires investment and staff training [app] the £130,000 chiller in Nottingham must be operated by 20 operators [an] who may need training, and demand must fill the 7,000 cycles for savings to appear.\n\nConclusion: Trowell Mouldings Ltd should invest if orders are secured, because defect reduction and faster cycles justify the £130,000 provided the 20 operators are trained and extra output can be sold.",
+        "question_text": "Explain two benefits of the chiller for Trowell Mouldings Ltd.",
+        "model_answer": "Point 1: Cutting scrap from 8% to 2% saves about 360 cases a month [app], each worth £6 contribution [k], reducing waste [an].\n\nPoint 2: Speeding cycles from 6,000 to 7,000 raises capacity [k][app], allowing more orders to be accepted [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower scrap and faster cycles increase contribution",
-            "New technology brings cost and training needs"
+            "Fewer defects save resources",
+            "Faster cycles raise capacity"
           ],
           "application_max_2": [
-            "Saving about 360 cases and 1,000 cycles at £6 contribution",
-            "Training 20 operators on the £130,000 chiller in Nottingham"
+            "8% to 2%; about 360 cases; £6",
+            "6,000 to 7,000 cycles"
           ],
           "analysis_max_2": [
-            "Around £8,160 extra monthly contribution repays the cost",
-            "Savings depend on demand filling 7,000 cycles"
+            "Fewer scraps raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -5644,20 +5644,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wathern Press Ltd in deciding whether it should buy the faster press.",
-        "model_answer": "Point 1: [k] Higher contribution and capacity increase profit at high output [app] at 42,000 labels the £3.20 contribution gives £134,400 against £90,000 fixed costs for Wathern Press Ltd [an] so profit would be larger than at 30,000 labels with the old press.\n\nPoint 2: [k] Higher fixed costs raise break-even and sales risk [app] break-even rises from 24,000 to about 28,125 labels in Warrington [an] so the firm must sell many more labels to cover costs, leaving it exposed if demand falls.\n\nConclusion: Wathern Press Ltd should invest only with orders for the extra 12,000 labels, because higher fixed costs need dependable volume without that volume the higher break-even makes the press risky.",
+        "question_text": "Explain two effects of the faster press for Wathern Press Ltd.",
+        "model_answer": "Point 1: Variable cost falls from £1 to £0.80 [k][app], raising contribution from £3 to £3.20 per label [an], so profit rises on 42,000 labels.\n\nPoint 2: Fixed costs rise from £72,000 to £90,000 [k][app], lifting break-even to about 28,125 labels and increasing sales risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher contribution raises profit at high output",
-            "Higher fixed costs increase break-even and risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs raise break-even"
           ],
           "application_max_2": [
-            "£3.20 contribution on 42,000 labels vs £90,000 fixed costs",
-            "Break-even rising from 24,000 to about 28,125 labels"
+            "£1 to £0.80; contribution £3 to £3.20",
+            "£72,000 to £90,000; 42,000 labels"
           ],
           "analysis_max_2": [
-            "Greater profit than 30,000 labels on the old press",
-            "More labels needed to cover costs, raising exposure"
+            "More contribution per label lifts profit",
+            "Higher break-even increases risk"
           ]
         },
         "qwen_marking_keys": {
@@ -5767,20 +5767,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yelverton Signage Ltd in deciding whether it should introduce a quality checklist at the printing stage.",
-        "model_answer": "Point 1: [k] Early checks cut remake costs and protect customer orders [app] cutting the 30 returned signs saves £600 a month at Yelverton Signage Ltd [an] and fewer complaints satisfy the high street retailer, protecting the £90 contribution on good signs.\n\nPoint 2: [k] Inspecting every item adds labour cost and may slow dispatch [app] checking all 500 signs in Devon needs extra staff time [an] which could raise costs and delay deliveries if not managed well.\n\nConclusion: Yelverton Signage Ltd should introduce the checklist, because two complaints and recurring £20 remakes show poor quality is already expensive so the savings and protected orders outweigh the added labour.",
+        "question_text": "Explain two benefits of a quality checklist for Yelverton Signage Ltd.",
+        "model_answer": "Point 1: Spotting smudges before dispatch could cut the 30 returned signs [k][app], saving £600 a month in remakes. This means fewer returns save remake cost [an], so managers at Yelverton Signage Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Fewer complaints would satisfy the high street retailer [k], protecting the £90 contribution and repeat orders [app]. This means better quality protects orders [an], so it affects Yelverton Signage Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection reduces remake costs and protects orders",
-            "Checking every item adds labour cost and time"
+            "Early checks reduce returns",
+            "Quality satisfies customers"
           ],
           "application_max_2": [
-            "Cutting 30 returns and saving £600 at Yelverton Signage Ltd",
-            "Extra labour to check 500 signs in Devon"
+            "30 signs; £20 each; £600",
+            "Retailer complaints; £90 contribution"
           ],
           "analysis_max_2": [
-            "Fewer complaints protect the £90 contribution",
-            "Extra labour may raise costs and slow dispatch"
+            "Fewer returns save remake cost",
+            "Better quality protects orders"
           ]
         },
         "qwen_marking_keys": {
@@ -6136,20 +6136,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chirk CNC Ltd in deciding whether it should buy the £175,000 CNC lathe.",
-        "model_answer": "Point 1: [k] Fewer failures and higher output raise contribution [app] saving about 175 failures plus 700 extra parts adds roughly £19,250 a month at Chirk CNC Ltd [an] at £22 contribution, repaying the £175,000 in about nine months if demand exists.\n\nPoint 2: [k] New CNC equipment needs investment and training [app] the £175,000 lathe in north Wales must be run by 16 machinists [an] who may need training, and demand must absorb 4,200 parts before the extra contribution is earned.\n\nConclusion: Chirk CNC Ltd should invest if orders are secured, because reliability and volume justify the £175,000 provided the 16 machinists are trained and extra parts can be sold.",
+        "question_text": "Explain two benefits of the CNC lathe for Chirk CNC Ltd.",
+        "model_answer": "Point 1: Cutting failures from 7% to 2% saves about 175 parts a month [app], each worth £22 contribution [k], reducing waste [an].\n\nPoint 2: Raising output from 3,500 to 4,200 parts increases capacity [k][app], helping meet more orders reliably [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower failures and more parts increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer failures reduce waste",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "About 175 failures plus 700 extra parts at £22",
-            "Training 16 machinists on the £175,000 lathe"
+            "7% to 2%; about 175 parts; £22",
+            "3,500 to 4,200 parts"
           ],
           "analysis_max_2": [
-            "Roughly £19,250 monthly contribution repays cost quickly",
-            "Savings depend on demand for 4,200 parts"
+            "Fewer failures raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -6259,20 +6259,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunblane Recycling Ltd in deciding whether it should buy the £90,000 pre-sorting line.",
-        "model_answer": "Point 1: [k] Less landfilling and cleaner pulp raise returns [app] cutting loss from 25% to 10% saves 60 tonnes and about £3,000 in monthly landfill charges at Dunblane Recycling Ltd [an] and the paper mill's premium adds revenue from the same 400 tonnes.\n\nPoint 2: [k] The line requires a large upfront investment [app] the £90,000 cost in Stirling must be repaid [an] and savings depend on the premium continuing, so the return is not certain.\n\nConclusion: Dunblane Recycling Ltd should invest, because disposal savings and the pulp premium together justify the £90,000 provided the paper mill's premium is reliable.",
+        "question_text": "Explain two benefits of the pre-sorting line for Dunblane Recycling Ltd.",
+        "model_answer": "Point 1: Cutting loss from 25% to 10% saves 60 tonnes a month [app][an], about £3,000 in landfill charges [k].\n\nPoint 2: Cleaner pulp could earn the paper mill's premium price [k], raising revenue from the same 400 tonnes [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less landfill and cleaner pulp increase returns",
-            "Large upfront cost must be recovered"
+            "Less contamination reduces landfill",
+            "Cleaner output can earn more"
           ],
           "application_max_2": [
-            "Saving 60 tonnes and £3,000 monthly charges",
-            "The £90,000 investment in Stirling"
+            "25% to 10%; 60 tonnes; £3,000",
+            "Paper mill premium; 400 tonnes"
           ],
           "analysis_max_2": [
-            "Premium revenue on the same 400 tonnes",
-            "Return uncertain if the premium changes"
+            "Avoided landfill saves money",
+            "Higher pulp quality raises revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -6505,20 +6505,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Frome Biscuits Ltd in deciding whether it should buy the £75,000 gentler packing equipment.",
-        "model_answer": "Point 1: [k] Less breakage and fewer complaints protect revenue [app] saving £160 a day at £0.08 each and keeping the supermarket contract at Frome Biscuits Ltd [an] protects the £0.20 contribution on 40,000 biscuits a day.\n\nPoint 2: [k] The equipment requires a large upfront cost [app] the £75,000 must be repaid by a firm earning £0.20 per biscuit [an] so savings alone take a long time, and the purchase only pays off if the complaint is resolved.\n\nConclusion: Frome Biscuits Ltd should buy it, because losing the supermarket buyer would cost more than the £75,000 investment retaining the contract makes the spend worthwhile despite slow direct savings.",
+        "question_text": "Explain two benefits of gentler packing for Frome Biscuits Ltd.",
+        "model_answer": "Point 1: Reducing breakage below 2,000 biscuits saves £160 a day at £0.08 each [k][app]. This means fewer breakages save cost [an], making this more than a short-term issue for Frome Biscuits Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Fewer broken biscuits answer the supermarket complaint [k], protecting the £0.20 contribution and the contract [app]. This means quality protects the contract [an], so managers at Frome Biscuits Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less breakage protects revenue and the customer",
-            "Large upfront cost takes time to recover"
+            "Less breakage saves materials",
+            "Better quality satisfies customers"
           ],
           "application_max_2": [
-            "Saving £160 a day and keeping the supermarket contract",
-            "The £75,000 cost against £0.20 per biscuit"
+            "2,000 biscuits; £0.08 each; £160",
+            "Supermarket complaint; £0.20 contribution"
           ],
           "analysis_max_2": [
-            "Protects £0.20 contribution on 40,000 biscuits",
-            "Direct savings are slow without the contract"
+            "Fewer breakages save cost",
+            "Quality protects the contract"
           ]
         },
         "qwen_marking_keys": {
@@ -6872,20 +6872,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Immingham Motors Ltd in deciding whether it should buy the £200,000 guided assembly rig.",
-        "model_answer": "Point 1: [k] Fewer returns and higher output raise contribution [app] saving about 15 returns plus 50 extra units adds roughly £11,700 a month at Immingham Motors Ltd [an] at £180 contribution, repaying the £200,000 in about 17 months if demand exists.\n\nPoint 2: [k] New rigs need investment and staff training [app] the £200,000 rig in Lincolnshire must be used by 24 technicians [an] who may need training, and demand must absorb 300 units before savings are realised.\n\nConclusion: Immingham Motors Ltd should invest with training, because fewer errors and higher volume justify the £200,000 provided orders are secured and the 24 technicians are trained.",
+        "question_text": "Explain two benefits of the assembly rig for Immingham Motors Ltd.",
+        "model_answer": "Point 1: Cutting returns from 8% to 2% saves about 15 gearboxes a month [app], each worth £180 contribution [k]. This means fewer returns raise saleable output [an], making this more than a short-term issue for Immingham Motors Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Raising output from 250 to 300 units increases capacity [app], letting 24 technicians handle more work [k]. This means more capacity supports sales [an], so managers at Immingham Motors Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer returns and more units increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer returns reduce rework",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "About 15 returns plus 50 units at £180 contribution",
-            "Training 24 technicians on the £200,000 rig"
+            "8% to 2%; about 15 gearboxes; £180",
+            "250 to 300 units; 24 technicians"
           ],
           "analysis_max_2": [
-            "Roughly £11,700 monthly contribution repays cost",
-            "Savings depend on demand for 300 units"
+            "Fewer returns raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -6995,20 +6995,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jedburgh Biomass Ltd in deciding whether it should buy the £110,000 pelletiser upgrade.",
-        "model_answer": "Point 1: [k] Less dust and lower fuel bills improve returns [app] saving 20 tonnes of sawdust and cutting the £26,000 oil bill at Jedburgh Biomass Ltd [an] turns waste into saleable pellets and reduces emissions, appealing to green customers.\n\nPoint 2: [k] The upgrade is a large upfront cost [app] the £110,000 must be recovered by the Scottish Borders firm [an] and benefits depend on the extra pellets being sold, so returns are uncertain.\n\nConclusion: Jedburgh Biomass Ltd should invest if the extra pellets are sold, because waste reduction and fuel savings justify the £110,000 without sales of the extra output the spend is harder to justify.",
+        "question_text": "Explain two sustainability benefits of the upgrade for Jedburgh Biomass Ltd.",
+        "model_answer": "Point 1: Cutting dust from 15% to 5% saves 20 tonnes of sawdust a month [app], turning waste into saleable pellets [k]. This means recovered sawdust raises output and revenue [an], making this more than a short-term issue for Jedburgh Biomass Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Replacing the £26,000 heating oil bill with pellets cuts fossil-fuel use and emissions [k][app]. This means using pellets cuts carbon footprint [an], so managers at Jedburgh Biomass Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less waste and lower fuel bills improve returns",
-            "Large upfront cost must be recovered"
+            "Less waste means more useful output",
+            "Renewable fuel reduces emissions"
           ],
           "application_max_2": [
-            "Saving 20 tonnes and the £26,000 oil bill",
-            "The £110,000 upgrade in the Scottish Borders"
+            "15% to 5%; 20 tonnes saved",
+            "£26,000 heating oil"
           ],
           "analysis_max_2": [
-            "Waste becomes saleable pellets, cutting emissions",
-            "Returns depend on selling the extra pellets"
+            "Recovered sawdust raises output and revenue",
+            "Using pellets cuts carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -7241,20 +7241,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ludlow Dairy Ltd in deciding whether it should introduce quality circles.",
-        "model_answer": "Point 1: [k] Worker problem-solving cuts waste and protects listings [app] cutting 600 rejects saves £90 a day at Ludlow Dairy Ltd [an] and fewer faulty pots answer the retailer's delist threat, protecting the £0.40 contribution.\n\nPoint 2: [k] Meetings take time and may slow a fast production line [app] holding quality circles on the 15,000-pot line in Shropshire uses staff time [an] which could raise costs or slow output if not well managed.\n\nConclusion: Ludlow Dairy Ltd should introduce them, because the retailer threat and daily waste show quality problems need solving the savings and protected listing outweigh the meeting time.",
+        "question_text": "Explain two benefits of quality circles for Ludlow Dairy Ltd.",
+        "model_answer": "Point 1: Workers could find the sealing fault [k], cutting 600 rejects and saving £90 a day [app]. This means fewer rejects save money [an], making this more than a short-term issue for Ludlow Dairy Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Fewer faulty pots answer the retailer's threat [k], protecting the £0.40 contribution and the listing [app]. This means meeting standards protects sales [an], so managers at Ludlow Dairy Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Worker problem-solving reduces waste and protects sales",
-            "Meetings consume time on a fast line"
+            "Workers can identify process faults",
+            "Quality protects customer relationships"
           ],
           "application_max_2": [
-            "Cutting 600 rejects and saving £90 a day",
-            "Meeting time on the 15,000-pot line in Shropshire"
+            "600 pots; £0.15 each; £90 a day",
+            "Retailer threat; £0.40 contribution"
           ],
           "analysis_max_2": [
-            "Fewer faults protect the £0.40 contribution and listing",
-            "Time costs may raise expenses or slow output"
+            "Fewer rejects save money",
+            "Meeting standards protects sales"
           ]
         },
         "qwen_marking_keys": {
@@ -7610,20 +7610,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Portishead Plastics Ltd in deciding whether it should buy the £145,000 mould.",
-        "model_answer": "Point 1: [k] Lower scrap and higher output raise contribution [app] saving about 450 scraps plus 1,500 extra buckets adds roughly £9,750 a month at Portishead Plastics Ltd [an] at £5 contribution, repaying the £145,000 in about 15 months if demand exists.\n\nPoint 2: [k] New equipment needs investment and training [app] the £145,000 mould in Somerset must be operated by 18 workers [an] who may need training, and demand must absorb 10,500 buckets first.\n\nConclusion: Portishead Plastics Ltd should invest if orders are secured, because quality and volume justify the £145,000 provided the 18 workers are trained and extra buckets can be sold.",
+        "question_text": "Explain two benefits of the new mould for Portishead Plastics Ltd.",
+        "model_answer": "Point 1: Cutting scrap from 7% to 2% saves about 450 buckets a month [app], each worth £5 contribution [k]. This means fewer scraps raise saleable output [an], so it affects Portishead Plastics Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Raising output from 9,000 to 10,500 buckets increases capacity [k][app], letting 18 workers serve more customers. This means more capacity supports sales [an], making this more than a short-term issue for Portishead Plastics Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower scrap and more buckets increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer scraps save resources",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "450 scraps plus 1,500 buckets at £5 contribution",
-            "Training 18 workers on the £145,000 mould"
+            "7% to 2%; about 450 buckets; £5",
+            "9,000 to 10,500 buckets; 18 workers"
           ],
           "analysis_max_2": [
-            "Roughly £9,750 monthly contribution repays cost",
-            "Savings depend on demand for 10,500 buckets"
+            "Fewer scraps raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -7733,20 +7733,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rothesay Tidal Ltd in deciding whether it should install the £98,000 cutting optimisation system.",
-        "model_answer": "Point 1: [k] Less waste and lower energy use improve efficiency [app] saving about 1 tonne of steel a month and the £140 disposal cost at Rothesay Tidal Ltd [an] plus using renewable output to cut the £21,000 grid bill reduces costs and emissions.\n\nPoint 2: [k] The system is costly relative to disposal savings [app] the £98,000 system on the Isle of Bute compares with only about £1,680 annual disposal saving [an] so other savings must be large to justify the spend.\n\nConclusion: Rothesay Tidal Ltd should install it only if steel savings and energy gains together justify £98,000, because disposal savings alone are small the wider benefits must cover the cost.",
+        "question_text": "Explain two benefits of the optimisation system for Rothesay Tidal Ltd.",
+        "model_answer": "Point 1: Halving offcuts from 10% saves about 1 tonne of steel a month [k][app], cutting the £140 disposal cost and material purchases [an].\n\nPoint 2: Using the firm's own renewable output could replace the £21,000 grid bill [k][app], cutting emissions and costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less waste and energy use improve efficiency",
-            "High cost relative to direct disposal savings"
+            "Less waste saves materials",
+            "Renewable power cuts emissions"
           ],
           "application_max_2": [
-            "Saving 1 tonne and £140 disposal at Rothesay Tidal Ltd",
-            "The £98,000 cost vs £1,680 annual disposal saving"
+            "10% to 5%; about 1 tonne; £140",
+            "£21,000 grid electricity"
           ],
           "analysis_max_2": [
-            "Renewable output cuts the £21,000 grid bill",
-            "Direct savings alone are small"
+            "Less steel waste lowers costs",
+            "Own power reduces carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -8349,20 +8349,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Winsford Mouldings Ltd in deciding whether it should buy the £160,000 robotic arm.",
-        "model_answer": "Point 1: [k] Lower scrap and higher output raise contribution [app] saving about 440 scraps plus 1,500 extra trays adds roughly £7,760 a month at Winsford Mouldings Ltd [an] at £4 contribution, repaying the £160,000 in about 21 months if demand exists.\n\nPoint 2: [k] New robotics needs investment and training [app] the £160,000 arm in Cheshire must be operated by 26 workers [an] who may need training, and demand must absorb 12,500 trays first.\n\nConclusion: Winsford Mouldings Ltd should invest if orders are secured, because consistency and volume justify the £160,000 provided the 26 workers are trained and extra trays can be sold.",
+        "question_text": "Explain two benefits of the arm for Winsford Mouldings Ltd.",
+        "model_answer": "Point 1: Cutting scrap from 6% to 2% saves about 440 trays a month [app], each worth £4 contribution [k]. This means fewer scraps raise saleable output [an], with clear effects on Winsford Mouldings Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Raising output from 11,000 to 12,500 trays increases capacity [k][app], helping serve more customers. This means more capacity supports sales [an], which is why it deserves real weight in Winsford Mouldings Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower scrap and more trays increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer scraps save resources",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "440 scraps plus 1,500 trays at £4 contribution",
-            "Training 26 workers on the £160,000 arm"
+            "6% to 2%; about 440 trays; £4",
+            "11,000 to 12,500 trays; 26 workers"
           ],
           "analysis_max_2": [
-            "Roughly £7,760 monthly contribution repays cost",
-            "Savings depend on demand for 12,500 trays"
+            "Fewer scraps raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -8472,20 +8472,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yatton Organics Ltd in deciding whether it should buy the £125,000 digestion upgrade.",
-        "model_answer": "Point 1: [k] Less landfill and lower energy costs improve returns [app] cutting landfill from 18% to 6% saves 30 tonnes and about £1,800 monthly charges at Yatton Organics Ltd [an] and solar panels could cut the £24,000 electricity bill, appealing to local farms wanting low-carbon fertiliser.\n\nPoint 2: [k] The upgrade is a large upfront cost [app] the £125,000 in Somerset must be repaid [an] and benefits depend on local farms paying a premium, so returns are uncertain.\n\nConclusion: Yatton Organics Ltd should invest if local farms pay a premium for low-carbon fertiliser, because savings and sales together justify £125,000 without that premium the spend is harder to justify.",
+        "question_text": "Explain two benefits of the upgrade for Yatton Organics Ltd.",
+        "model_answer": "Point 1: Cutting landfill from 18% to 6% saves 30 tonnes a month [app], about £1,800 in charges [k]. This means avoided landfill saves money [an], with clear effects on Yatton Organics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Solar panels could cut the £24,000 electricity bill [k][app], reducing emissions and appealing to local farms. This means solar power cuts carbon footprint [an], which is why it deserves real weight in Yatton Organics Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less landfill and energy use improve returns",
-            "Large upfront cost must be recovered"
+            "Less waste to landfill",
+            "Renewable power cuts emissions"
           ],
           "application_max_2": [
-            "Saving 30 tonnes and £1,800 monthly charges",
-            "The £125,000 cost against farms' premium in Somerset"
+            "18% to 6%; 30 tonnes; £1,800",
+            "£24,000 electricity; local farms"
           ],
           "analysis_max_2": [
-            "Lower electricity bill and appeal to low-carbon farms",
-            "Returns depend on a premium being paid"
+            "Avoided landfill saves money",
+            "Solar power cuts carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -8718,20 +8718,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brigg Bakeries Ltd in deciding whether it should buy the £35,000 protective packaging.",
-        "model_answer": "Point 1: [k] Less damage and fewer complaints protect revenue [app] saving £1,000 a month and keeping the hotel chain at Brigg Bakeries Ltd [an] protects the £70 contribution on 800 cakes and answers the complaint.\n\nPoint 2: [k] The packaging is an upfront cost [app] the £35,000 must be repaid [an] and direct savings are modest, so the purchase only pays off if the hotel chain's orders are retained.\n\nConclusion: Brigg Bakeries Ltd should buy it, because losing the hotel chain would cost more than £35,000 retaining the customer makes the spend worthwhile despite slow direct savings.",
+        "question_text": "Explain two benefits of better packaging for Brigg Bakeries Ltd.",
+        "model_answer": "Point 1: Cutting damage below 40 cakes saves £1,000 a month at £25 each [k][app]. This means fewer returns save money [an], so managers at Brigg Bakeries Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Fewer damaged cakes answer the hotel chain's complaint [k], protecting the £70 contribution and orders [app]. This means quality protects orders [an], so it affects Brigg Bakeries Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less damage protects revenue and the customer",
-            "Upfront cost must be recovered"
+            "Better packaging reduces damage",
+            "Quality satisfies customers"
           ],
           "application_max_2": [
-            "Saving £1,000 a month and keeping the hotel chain",
-            "The £35,000 cost against £70 per cake"
+            "40 cakes; £25 each; £1,000",
+            "Hotel complaint; £70 contribution"
           ],
           "analysis_max_2": [
-            "Protects £70 contribution on 800 cakes",
-            "Direct savings alone are modest"
+            "Fewer returns save money",
+            "Quality protects orders"
           ]
         },
         "qwen_marking_keys": {
@@ -9087,20 +9087,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ebbw Vale Steel Ltd in deciding whether it should buy the £230,000 testing line.",
-        "model_answer": "Point 1: [k] Fewer failures and higher output raise contribution [app] saving about 325 failures plus 700 extra rods adds roughly £16,400 a month at Ebbw Vale Steel Ltd [an] at £16 contribution, repaying the £230,000 in about 14 months if demand exists.\n\nPoint 2: [k] New technology needs investment and training [app] the £230,000 line in Wales must be operated by 28 workers [an] who may need training, and demand must absorb 7,200 rods first.\n\nConclusion: Ebbw Vale Steel Ltd should invest if orders are secured, because quality and volume justify the £230,000 provided the 28 workers are trained and extra rods can be sold.",
+        "question_text": "Explain two benefits of the testing line for Ebbw Vale Steel Ltd.",
+        "model_answer": "Point 1: Cutting failures from 7% to 2% saves about 325 rods a month [app], each worth £16 contribution [k]. This means fewer failures raise saleable output [an], which directly shapes how Ebbw Vale Steel Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Raising output from 6,500 to 7,200 rods increases capacity [k][app], letting 28 workers serve more customers. This means more capacity supports sales [an], with clear effects on Ebbw Vale Steel Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower failures and more rods increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer failures reduce waste",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "325 failures plus 700 rods at £16 contribution",
-            "Training 28 workers on the £230,000 line"
+            "7% to 2%; about 325 rods; £16",
+            "6,500 to 7,200 rods; 28 workers"
           ],
           "analysis_max_2": [
-            "Roughly £16,400 monthly contribution repays cost",
-            "Savings depend on demand for 7,200 rods"
+            "Fewer failures raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -9210,20 +9210,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fleetwood Fish Ltd in deciding whether it should build the £180,000 by-product plant.",
-        "model_answer": "Point 1: [k] Avoiding disposal and selling fishmeal add revenue [app] avoiding the £2,400 monthly disposal bill and selling meal to the pet-food maker at Fleetwood Fish Ltd [an] cuts waste and adds income from material once thrown away.\n\nPoint 2: [k] The plant is a large upfront cost with price uncertainty [app] the £180,000 in Lancashire must be repaid [an] and meal prices may vary, so returns are not guaranteed.\n\nConclusion: Fleetwood Fish Ltd should build it, because the buyer's offer plus disposal savings justify the £180,000 over time provided fishmeal prices remain steady.",
+        "question_text": "Explain two benefits of the by-product plant for Fleetwood Fish Ltd.",
+        "model_answer": "Point 1: Turning 30 tonnes of waste into fishmeal cuts the £2,400 disposal bill [k][app]. This means avoided disposal saves money [an], which directly shapes how Fleetwood Fish Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Selling meal to the pet-food maker adds revenue from material once thrown away [k], improving returns on each catch [app]. This means new revenue improves profitability [an], with clear effects on Fleetwood Fish Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Avoiding disposal and selling by-products add revenue",
-            "Large upfront cost and uncertain prices"
+            "Recycling reduces disposal",
+            "By-products can earn revenue"
           ],
           "application_max_2": [
-            "Avoiding £2,400 monthly disposal and the pet-food offer",
-            "The £180,000 plant in Lancashire"
+            "30 tonnes; £2,400 disposal; pet-food maker",
+            "20% of catch"
           ],
           "analysis_max_2": [
-            "Waste becomes a source of income",
-            "Returns depend on fishmeal prices holding up"
+            "Avoided disposal saves money",
+            "New revenue improves profitability"
           ]
         },
         "qwen_marking_keys": {
@@ -9456,20 +9456,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartlepool Packaging Ltd in deciding whether it should introduce regular press checks.",
-        "model_answer": "Point 1: [k] Early checks cut waste and protect the customer [app] saving £120 a day and keeping the cosmetics client at Hartlepool Packaging Ltd [an] protects the £0.55 contribution on 10,000 cartons and answers the complaint.\n\nPoint 2: [k] Checking every press run adds annual cost [app] the £48,000 a year checking cost in County Durham must be justified [an] and direct savings may be modest without the contract.\n\nConclusion: Hartlepool Packaging Ltd should introduce checks, because losing the cosmetics client would cost far more than £48,000 retaining the contract makes the cost worthwhile.",
+        "question_text": "Explain two benefits of press checks for Hartlepool Packaging Ltd.",
+        "model_answer": "Point 1: Spotting misalignment early could cut 400 rejects [k], saving £120 a day at £0.30 each [app]. This means fewer rejects save money [an], which directly shapes how Hartlepool Packaging Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Fewer faulty cartons answer the cosmetics client's complaint [k], protecting the £0.55 contribution and the contract [app]. This means compliance protects the contract [an], with clear effects on Hartlepool Packaging Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Checks reduce waste and protect the customer",
-            "Checking adds annual cost"
+            "Early checks reduce rejects",
+            "Quality satisfies customers"
           ],
           "application_max_2": [
-            "Saving £120 a day and keeping the cosmetics client",
-            "The £48,000 annual cost in County Durham"
+            "400 cartons; £0.30 each; £120",
+            "Cosmetics client; £0.55 contribution"
           ],
           "analysis_max_2": [
-            "Protects £0.55 contribution on 10,000 cartons",
-            "Direct savings modest without the contract"
+            "Fewer rejects save money",
+            "Compliance protects the contract"
           ]
         },
         "qwen_marking_keys": {
@@ -9823,20 +9823,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Loughborough Lasers Ltd in deciding whether it should buy the £195,000 laser-guided table.",
-        "model_answer": "Point 1: [k] Fewer errors and higher output raise contribution [app] saving about 240 recuts plus 800 extra sheets adds roughly £26,000 a month at Loughborough Lasers Ltd [an] at £25 contribution, repaying the £195,000 in about eight months if demand exists.\n\nPoint 2: [k] New equipment needs investment and training [app] the £195,000 table in Leicestershire must be operated by 16 workers [an] who may need training, and demand must absorb 4,800 sheets first.\n\nConclusion: Loughborough Lasers Ltd should invest if orders are secured, because accuracy and volume justify the £195,000 provided the 16 workers are trained and extra sheets can be sold.",
+        "question_text": "Explain two benefits of the table for Loughborough Lasers Ltd.",
+        "model_answer": "Point 1: Cutting errors from 8% to 2% saves about 240 sheets a month [app], each worth £25 contribution [k]. This means fewer recuts raise saleable output [an], making this more than a short-term issue for Loughborough Lasers Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Raising output from 4,000 to 4,800 sheets increases capacity [k][app], letting 16 workers take more orders. This means more capacity supports sales [an], so managers at Loughborough Lasers Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer recuts and more sheets increase contribution",
-            "New equipment brings cost and training needs"
+            "Fewer errors reduce recutting",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "240 recuts plus 800 sheets at £25 contribution",
-            "Training 16 workers on the £195,000 table"
+            "8% to 2%; about 240 sheets; £25",
+            "4,000 to 4,800 sheets; 16 workers"
           ],
           "analysis_max_2": [
-            "Roughly £26,000 monthly contribution repays cost quickly",
-            "Savings depend on demand for 4,800 sheets"
+            "Fewer recuts raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -9948,20 +9948,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marske Recycling Ltd in deciding whether it should buy the £100,000 optical sorter before renewing the contract.",
-        "model_answer": "Point 1: [k] Optical sorting removes the ceramic contamination behind the 20% landfill loss [app], so Marske Recycling Ltd could cut that loss to 8% of 350 tonnes a month and save about £2,310 at £55 a tonne [an], while cleaner cullet earns a higher price from the glass manufacturer.\n\nPoint 2: [k] The £100,000 sorter is a large capital outlay for a firm that currently landfills 20% of 350 tonnes [app], so even with a cullet premium it may take a long time to recover the cost [an].",
+        "question_text": "Explain two benefits of the sorter for Marske Recycling Ltd.",
+        "model_answer": "Point 1: Cutting loss from 20% to 8% saves 42 tonnes a month [app][an], about £2,310 in landfill charges [k].\n\nPoint 2: Cleaner cullet earns a higher price from the glass manufacturer [k], raising revenue from the same 350 tonnes [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sorters remove contaminants, reducing the share of glass landfilled",
-            "The sorter requires a large capital outlay of £100,000"
+            "Less contamination reduces landfill",
+            "Cleaner output earns more"
           ],
           "application_max_2": [
-            "Cutting Marske's 20% loss to 8% of 350 tonnes saves about £2,310 a month at £55 a tonne",
-            "Marske landfills 20% of its 350 tonnes at present"
+            "20% to 8%; 42 tonnes; £2,310",
+            "Glass manufacturer premium; 350 tonnes"
           ],
           "analysis_max_2": [
-            "Lower rejection plus a cullet premium raises revenue from the same 350 tonnes",
-            "The £100,000 cost is high relative to Marske's monthly landfill bill"
+            "Avoided landfill saves money",
+            "Higher cullet quality raises revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -10075,20 +10075,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Narberth Creamery Ltd in deciding whether it should buy the new churn.",
-        "model_answer": "Point 1: [k] Lower variable cost raises contribution per pack and profit at high output [app], so at 32,000 packs a £6.50 contribution gives £208,000 against £120,000 fixed costs [an], a larger profit than the present 24,000 packs can earn.\n\nPoint 2: [k] Higher fixed costs increase the break-even output the firm must reach [app], so Narberth's break-even would rise from 16,000 to about 18,462 packs and 32,000 packs must actually be sold [an], leaving more sales at risk.\n\nConclusion: Narberth should invest only with firm orders for the extra 8,000 packs because the £24,000 of added fixed costs needs reliable volume to be recovered.",
+        "question_text": "Explain two effects of the new churn for Narberth Creamery Ltd.",
+        "model_answer": "Point 1: Variable cost falls from £3 to £2.50 [k][app], raising contribution from £6 to £6.50 per pack [an], so profit rises on 32,000 packs.\n\nPoint 2: Fixed costs rise from £96,000 to £120,000 [k][app], lifting break-even to about 18,462 packs and raising sales risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and profit at higher output",
-            "Higher fixed costs raise the break-even output and sales risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs raise break-even"
           ],
           "application_max_2": [
-            "At 32,000 packs a £6.50 contribution gives £208,000 against £120,000 fixed costs",
-            "Break-even rises from 16,000 to about 18,462 packs at Narberth Creamery Ltd"
+            "£3 to £2.50; contribution £6 to £6.50",
+            "£96,000 to £120,000; 32,000 packs"
           ],
           "analysis_max_2": [
-            "Selling more packs with a larger margin increases total profit",
-            "The extra 8,000 packs must be sold or the added fixed costs are not covered"
+            "More contribution per pack lifts profit",
+            "Higher break-even increases risk"
           ]
         },
         "qwen_marking_keys": {
@@ -10202,20 +10202,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ormskirk Bakery Ltd in deciding whether it should buy the £40,000 calibrated scales.",
-        "model_answer": "Point 1: [k] Better weighing cuts rejects and protects revenue from each good loaf [app], so ending the 240 underweight loaves a day would save £120 daily and keep the £0.80 contribution on Ormskirk's 8,000 loaves [an], while answering the trading standards warning protects sales.\n\nPoint 2: [k] New equipment involves a large capital cost [app], so the £40,000 for the scales must be recovered from savings of only £120 a day at Ormskirk Bakery Ltd [an], which would take a long time.",
+        "question_text": "Explain two benefits of calibrated scales for Ormskirk Bakery Ltd.",
+        "model_answer": "Point 1: Accurate weighing could cut the 240 underweight loaves [k], saving £120 a day at £0.50 each [app][an].\n\nPoint 2: Meeting weight rules answers the trading standards warning [k], protecting the £0.80 contribution and the firm's licence to sell [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better quality control reduces rejects and protects sales",
-            "New quality equipment involves a large capital cost"
+            "Checks reduce rejects",
+            "Compliance meets legal standards"
           ],
           "application_max_2": [
-            "240 underweight loaves a day cost £120 at Ormskirk Bakery Ltd",
-            "The £40,000 scales compare with £120 of daily savings"
+            "240 loaves; £0.50 each; £120",
+            "Trading standards; £0.80 contribution"
           ],
           "analysis_max_2": [
-            "Cutting rejects keeps the £0.80 contribution on more of the 8,000 loaves",
-            "Recovering £40,000 from £120 a day takes a long period"
+            "Fewer rejects save money",
+            "Compliance protects sales"
           ]
         },
         "qwen_marking_keys": {
@@ -10707,20 +10707,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silloth Biofuels Ltd in deciding whether it should install the £85,000 filtration upgrade.",
-        "model_answer": "Point 1: [k] Cutting filtration loss reduces disposal cost and keeps more output [app], so moving from 20% to 8% would save 12 tonnes a month and about £720 in charges at Silloth Biofuels Ltd [an], and solar panels could also cut the £19,000 electricity bill.\n\nPoint 2: [k] The upgrade is a large capital cost compared with the saving [app], so £85,000 is high next to annual disposal savings of about £8,640 at Silloth [an], meaning a slow return.\n\nConclusion: Silloth should install the upgrade only if recovered oil and energy gains justify £85,000, because disposal savings alone are too modest to recover the cost quickly.",
+        "question_text": "Explain two benefits of the filtration upgrade for Silloth Biofuels Ltd.",
+        "model_answer": "Point 1: Cutting loss from 20% to 8% saves 12 tonnes a month [app], about £720 in disposal charges [k]. This means recovered oil raises output and cuts disposal [an], which is why it deserves real weight in Silloth Biofuels Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Solar panels could replace the £19,000 electricity bill [k][app], cutting fossil-fuel use and costs. This means solar power reduces carbon footprint [an], which directly shapes how Silloth Biofuels Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reducing filtration loss cuts disposal charges and keeps more output",
-            "The capital cost may be large relative to the savings"
+            "Less waste saves materials",
+            "Renewable power cuts emissions"
           ],
           "application_max_2": [
-            "Silloth Biofuels Ltd could save £720 a month at £60 a tonne",
-            "The £85,000 upgrade compares with about £8,640 of annual disposal saving"
+            "20% to 8%; 12 tonnes; £720",
+            "£19,000 electricity"
           ],
           "analysis_max_2": [
-            "More recovered oil and lower energy bills increase returns over time",
-            "Disposal savings alone are small compared with the outlay"
+            "Recovered oil raises output and cuts disposal",
+            "Solar power reduces carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -10833,20 +10833,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tattenhall Foods Ltd in deciding whether it should buy the new extruder.",
-        "model_answer": "Point 1: [k] A lower variable cost raises contribution and profit at higher volume [app], so at 44,000 packs a £4.20 contribution gives £184,800 against £105,000 fixed costs [an], a much larger profit than at present.\n\nPoint 2: [k] Added fixed costs raise the output needed to break even [app], so Tattenhall's break-even rises from 21,000 to 25,000 packs and 44,000 packs must actually be sold [an], increasing sales risk.\n\nConclusion: Tattenhall should invest only with orders for the extra 12,000 packs because the higher fixed costs need reliable volume to be covered.",
+        "question_text": "Explain two effects of the extruder for Tattenhall Foods Ltd.",
+        "model_answer": "Point 1: Variable cost falls from £1 to £0.80 [k][app], raising contribution from £4 to £4.20 per pack [an], so profit rises on 44,000 packs.\n\nPoint 2: Fixed costs rise from £84,000 to £105,000 [k][app], lifting break-even to 25,000 packs and raising sales risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost increases contribution and profit at high output",
-            "Higher fixed costs raise break-even output and sales risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs raise break-even"
           ],
           "application_max_2": [
-            "At 44,000 packs the £4.20 contribution gives £184,800 against £105,000 fixed costs",
-            "Break-even rises from 21,000 to 25,000 packs at Tattenhall Foods Ltd"
+            "£1 to £0.80; contribution £4 to £4.20",
+            "£84,000 to £105,000; 44,000 packs"
           ],
           "analysis_max_2": [
-            "More packs sold at a higher margin raise total profit",
-            "The extra 12,000 packs must be sold or added fixed costs are not recovered"
+            "More contribution per pack lifts profit",
+            "Higher break-even increases risk"
           ]
         },
         "qwen_marking_keys": {
@@ -11466,20 +11466,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bournemouth Organics Ltd in deciding whether it should buy the £95,000 screening machine.",
-        "model_answer": "Point 1: [k] Less landfill cuts charges and lower energy use cuts costs [app], so cutting the 20% loss to 8% would save about £1,800 a month at £50 a tonne for Bournemouth Organics Ltd [an], and electric equipment could cut the £23,000 diesel bill and appeal to local councils.\n\nPoint 2: [k] The machine is a large capital outlay [app], so £95,000 must be recovered from monthly landfill savings at Bournemouth [an] and may take several years.\n\nConclusion: Bournemouth should invest if councils award more contracts to low-carbon firms, because savings and extra sales together justify £95,000 when disposal savings alone are modest.",
+        "question_text": "Explain two benefits of the screening machine for Bournemouth Organics Ltd.",
+        "model_answer": "Point 1: Cutting landfill from 20% to 8% saves 36 tonnes a month [app], about £1,800 in charges [k]. This means avoided landfill saves money [an], with clear effects on Bournemouth Organics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Replacing the £23,000 diesel bill with electric equipment cuts emissions and appeals to local councils [k][app]. This means electric equipment reduces carbon footprint [an], which is why it deserves real weight in Bournemouth Organics Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less landfill and lower energy use reduce costs",
-            "The screening machine requires a large capital outlay"
+            "Less waste to landfill",
+            "Cleaner equipment cuts emissions"
           ],
           "application_max_2": [
-            "Cutting from 20% to 8% saves about £1,800 a month at £50 a tonne",
-            "Bournemouth Organics Ltd faces a £95,000 cost and a £23,000 diesel bill"
+            "20% to 8%; 36 tonnes; £1,800",
+            "£23,000 diesel; local councils"
           ],
           "analysis_max_2": [
-            "Lower landfill charges and energy costs improve returns",
-            "Extra council contracts could add revenue to the savings"
+            "Avoided landfill saves money",
+            "Electric equipment reduces carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -11593,20 +11593,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chipping Sodbury Mills Ltd in deciding whether it should buy the larger mill.",
-        "model_answer": "Point 1: [k] A lower variable cost raises contribution and profit at higher volume [app], so at 15,000 bags an £8.50 contribution gives £127,500 against £90,000 fixed costs [an], a larger profit than now.\n\nPoint 2: [k] Higher fixed costs raise the break-even output [app], so Chipping Sodbury's break-even rises from 9,000 to about 10,588 bags and 15,000 bags must be sold [an], increasing risk.\n\nConclusion: Chipping Sodbury should invest only with orders for the extra 4,000 bags because the bigger mill's fixed costs need reliable demand to be covered.",
+        "question_text": "Explain two effects of the larger mill for Chipping Sodbury Mills Ltd.",
+        "model_answer": "Point 1: Variable cost falls from £4 to £3.50 [k][app], raising contribution from £8 to £8.50 per bag [an], so profit rises on 15,000 bags.\n\nPoint 2: Fixed costs rise from £72,000 to £90,000 [k][app], lifting break-even to about 10,588 bags and raising sales risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost increases contribution and profit at high volume",
-            "Higher fixed costs raise break-even output and sales risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs raise break-even"
           ],
           "application_max_2": [
-            "At 15,000 bags the £8.50 contribution gives £127,500 against £90,000 fixed costs",
-            "Break-even rises from 9,000 to about 10,588 bags at Chipping Sodbury Mills Ltd"
+            "£4 to £3.50; contribution £8 to £8.50",
+            "£72,000 to £90,000; 15,000 bags"
           ],
           "analysis_max_2": [
-            "More bags at a higher margin raise total profit",
-            "The extra 4,000 bags must be sold to cover added fixed costs"
+            "More contribution per bag lifts profit",
+            "Higher break-even increases risk"
           ]
         },
         "qwen_marking_keys": {
@@ -12098,20 +12098,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grantham Castings Ltd in deciding whether it should buy the £170,000 pourer.",
-        "model_answer": "Point 1: [k] Less scrap and higher output increase contribution [app], so saving about 250 scrapped castings plus 800 extra would add roughly £14,700 a month at £14 each [an], repaying £170,000 in about a year.\n\nPoint 2: [k] New equipment needs training and demand for the extra output [app], so the 26 workers at Grantham may need training and 5,800 castings must be sold [an] before any return is made.\n\nConclusion: Grantham should invest if orders are secured, because quality and volume justify the £170,000 and the gain in saleable output is substantial.",
+        "question_text": "Explain two benefits of the pourer for Grantham Castings Ltd.",
+        "model_answer": "Point 1: Cutting scrap from 7% to 2% saves about 250 castings a month [app], each worth £14 contribution [k]. This means fewer scraps raise saleable output [an], making this more than a short-term issue for Grantham Castings Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Raising output from 5,000 to 5,800 castings increases capacity [k][app], letting 26 workers take more orders. This means more capacity supports sales [an], so managers at Grantham Castings Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less scrap and higher output raise total contribution",
-            "Investment requires training and sufficient demand"
+            "Fewer scraps save resources",
+            "Higher output increases capacity"
           ],
           "application_max_2": [
-            "Saving about 250 scraps plus 800 extra castings adds roughly £14,700 a month at Grantham",
-            "The 26 workers may need training and 5,800 castings must be sold"
+            "7% to 2%; about 250 castings; £14",
+            "5,000 to 5,800 castings; 26 workers"
           ],
           "analysis_max_2": [
-            "More saleable output raises contribution and repays the cost",
-            "Without orders the extra castings are unsold and training adds cost"
+            "Fewer scraps raise saleable output",
+            "More capacity supports sales"
           ]
         },
         "qwen_marking_keys": {
@@ -12225,20 +12225,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hedon Renewables Ltd in deciding whether it should buy the £115,000 briquette press upgrade.",
-        "model_answer": "Point 1: [k] Less dust waste and lower fuel purchases improve returns [app], so saving 12 tonnes of sawdust a month and cutting the £27,000 oil bill would turn waste into saleable briquettes at Hedon Renewables Ltd [an], and councils favour low-carbon suppliers.\n\nPoint 2: [k] The upgrade is a costly capital outlay [app], so £115,000 is high for Hedon and the extra briquettes must be sold before the saving is realised [an].\n\nConclusion: Hedon should invest if the extra briquettes are sold, because waste reduction and fuel savings justify the £115,000 and the low-carbon image may win council work.",
+        "question_text": "Explain two sustainability benefits of the upgrade for Hedon Renewables Ltd.",
+        "model_answer": "Point 1: Cutting dust from 10% to 4% saves 12 tonnes of sawdust a month [app][an], turning waste into saleable briquettes [k].\n\nPoint 2: Burning the firm's own briquettes could replace the £27,000 heating oil bill [k][app], cutting fossil-fuel use [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less waste and lower fuel purchases improve returns",
-            "The upgrade is a large capital outlay requiring sales of extra output"
+            "Less waste means more useful output",
+            "Renewable fuel reduces emissions"
           ],
           "application_max_2": [
-            "Saving 12 tonnes of sawdust a month and the £27,000 heating oil bill at Hedon Renewables Ltd",
-            "The £115,000 upgrade depends on selling the extra briquettes"
+            "10% to 4%; 12 tonnes saved",
+            "£27,000 heating oil"
           ],
           "analysis_max_2": [
-            "Recovered sawdust becomes saleable briquettes, adding revenue",
-            "Unsold briquettes would leave the cost unrecovered"
+            "Recovered sawdust raises output",
+            "Own briquettes cut carbon footprint"
           ]
         },
         "qwen_marking_keys": {
@@ -12351,20 +12351,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ipswich Foods Ltd in deciding whether it should buy the new filler.",
-        "model_answer": "Point 1: [k] A lower variable cost raises contribution and profit at higher output [app], so at 48,000 jars a £3.80 contribution gives £182,400 against £105,000 fixed costs [an], a larger profit than now.\n\nPoint 2: [k] Added fixed costs raise the break-even output [app], so Ipswich's break-even rises from 24,000 to about 27,632 jars and 48,000 jars must be sold [an], increasing sales risk.\n\nConclusion: Ipswich should invest only with orders for the extra 12,000 jars because the higher fixed costs need reliable volume to be recovered.",
+        "question_text": "Explain two effects of the new filler for Ipswich Foods Ltd.",
+        "model_answer": "Point 1: Variable cost falls from £1.50 to £1.20 [k][app], raising contribution from £3.50 to £3.80 per jar [an], so profit rises on 48,000 jars.\n\nPoint 2: Fixed costs rise from £84,000 to £105,000 [k][app], lifting break-even to about 27,632 jars and raising sales risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost increases contribution and profit at high output",
-            "Higher fixed costs raise break-even output and sales risk"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs raise break-even"
           ],
           "application_max_2": [
-            "At 48,000 jars the £3.80 contribution gives £182,400 against £105,000 fixed costs",
-            "Break-even rises from 24,000 to about 27,632 jars at Ipswich Foods Ltd"
+            "£1.50 to £1.20; contribution £3.50 to £3.80",
+            "£84,000 to £105,000; 48,000 jars"
           ],
           "analysis_max_2": [
-            "More jars at a higher margin raise total profit",
-            "The extra 12,000 jars must be sold to cover added fixed costs"
+            "More contribution per jar lifts profit",
+            "Higher break-even increases risk"
           ]
         },
         "qwen_marking_keys": {

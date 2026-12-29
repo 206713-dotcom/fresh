@@ -181,20 +181,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnfield Awning Works Ltd in deciding whether it should remove a layer rather than keep its five layers.",
-        "model_answer": "Point 1: Delayering shortens the chain of command, so decisions reach the workshop faster. [k] Removing one of the five layers at Tarnfield Awning Works Ltd could cut the four-week wait for a Bristol design change. [app] Supervisors with delegated power could then keep the 26 workers making awnings and serve customers sooner. [an]\n\nPoint 2: Wider spans of control can overload supervisors and reduce close checking. [k] A supervisor already directing 26 workers may struggle to spot awning defects if another layer is removed in Bristol. [app] Mistakes could reach customers and the quality that the extra layer catches may be lost. [an]",
+        "question_text": "Explain two ways greater delegation could improve Tarnfield Awning Works Ltd.",
+        "model_answer": "Point 1: Faster decisions [k]. If supervisors approve small design changes [app], the four-week wait falls, so the 26 workers keep making awnings and Bristol customers get orders sooner [an].\n\nPoint 2: Motivation. Delegation gives supervisors real responsibility [k], which can raise commitment among the 180 staff and reduce the owner's workload across five layers [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering shortens the chain of command and speeds decisions",
-            "Wider spans can overload supervisors and weaken control"
+            "Delegation speeds decisions",
+            "Responsibility can motivate middle managers"
           ],
           "application_max_2": [
-            "Four-week design approval across five layers in Bristol",
-            "One supervisor directs 26 workers making awnings"
+            "Refers to the four-week approval delay",
+            "Refers to the 26 workers and 180 staff"
           ],
           "analysis_max_2": [
-            "Supervisors keep 26 workers producing and orders reach customers sooner",
-            "Overloaded supervisors may miss defects, hurting quality"
+            "Quicker decisions keep output flowing",
+            "Responsibility may lift commitment"
           ]
         },
         "qwen_marking_keys": {
@@ -549,20 +549,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Surabaya Spice Mills Ltd in deciding whether it should choose piece-rate pay instead of job enlargement.",
-        "model_answer": "Point 1: Piece-rate pay gives workers a direct financial incentive to pack more packets. [k] The 42 packers at Surabaya Spice Mills Ltd would earn more for every spice packet, so output could rise and absent workers lose earnings. [app] This may lift productivity quickly while 14% absence is a problem. [an]\n\nPoint 2: Paying per packet can encourage rushed weighing and poorer quality. [k] The 14% absence at the Surabaya mill may reflect boredom from repeating one weighing task, which job enlargement with labelling and checks would address. [app] Financial pressure alone may not fix low morale or the two supervisor resignations. [an]",
+        "question_text": "Explain two ways job enlargement could reduce absenteeism at Surabaya Spice Mills Ltd.",
+        "model_answer": "Point 1: Less monotony [k]. Adding labelling and checks to weighing gives the 42 packers more varied shifts [app], which may reduce the boredom driving 14% absence [an].\n\nPoint 2: Wider skills [k]. Workers who can check quality feel more responsible for the spices [app], which can raise pride in the Surabaya plant and improve attendance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Piece-rate pay rewards output and raises productivity",
-            "Job enlargement reduces monotony and can improve quality and morale"
+            "More tasks reduce monotony",
+            "Responsibility can build pride"
           ],
           "application_max_2": [
-            "42 packers paid per packet at Surabaya Spice Mills Ltd",
-            "14% absence and two supervisor resignations in Surabaya"
+            "Refers to 42 packers and 14% absence",
+            "Refers to labelling and quality checks"
           ],
           "analysis_max_2": [
-            "More packets packed, but rushed work risks quality",
-            "Boredom from repetitive weighing is not solved by pay alone"
+            "Variety may cut absence",
+            "Pride may improve attendance"
           ]
         },
         "qwen_marking_keys": {
@@ -920,20 +920,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Porto Tile Works Ltd in deciding whether it should replace noticeboards with a monthly newsletter.",
-        "model_answer": "Point 1: A newsletter can invite feedback from all staff and summarise changes. [k] A monthly newsletter at Porto Tile Works Ltd could gather views from all 210 employees across three factories and explain new tile prices clearly in Porto. [app] This gives managers useful feedback and wider awareness. [an]\n\nPoint 2: A monthly newsletter is too slow for urgent price changes. [k] Price lists that change quickly need immediate noticeboard or email updates, and a printed newsletter may be discarded before a shift reads it. [app] Delayed price information could still cause wrong quotes. [an]",
+        "question_text": "Explain two ways email bulletins could improve communication at Porto Tile Works Ltd.",
+        "model_answer": "Point 1: Reach [k]. Email bulletins deliver price-list changes to all 210 employees across three factories [app], so no shift worker relies on a single Porto noticeboard [an].\n\nPoint 2: Speed and record [app]. Messages arrive instantly and can be saved [k], so sales staff can confirm the latest tile prices and give useful feedback to managers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Newsletters gather feedback and explain changes",
-            "Monthly timing is too slow for urgent updates"
+            "Email reaches dispersed staff",
+            "Messages are quick and storable"
           ],
           "application_max_2": [
-            "210 employees across three factories in Porto",
-            "Urgent price-list changes missed by shift workers"
+            "Refers to three factories and 210 employees",
+            "Refers to price lists and feedback"
           ],
           "analysis_max_2": [
-            "Broader feedback and clearer summaries for staff",
-            "Urgent price changes still reach customers late"
+            "Wider reach reduces missed updates",
+            "Records cut quoting errors"
           ]
         },
         "qwen_marking_keys": {
@@ -1043,20 +1043,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kumasi Cocoa Bags Ltd in deciding whether it should choose performance-related pay rather than empowerment.",
-        "model_answer": "Point 1: Performance-related pay links reward to the number of sacks sewn. [k] The 55 sewers at Kumasi Cocoa Bags Ltd would get an immediate incentive to raise output while turnover is high. [app] Faster output could help meet cocoa export orders in the short term. [an]\n\nPoint 2: Pay does not address the complaint that workers have no say. [k] The 20% turnover in Kumasi stems partly from sewers having no control over the weaving lines, which empowerment over quality targets would fix. [app] Competition for pay could even worsen turnover and team spirit. [an]",
+        "question_text": "Explain two ways empowerment could motivate the 55 sewers at Kumasi Cocoa Bags Ltd.",
+        "model_answer": "Point 1: Ownership [k]. Allowing sewers to set their own quality targets gives them control over the weaving lines [an], addressing the complaint that they have no say [app].\n\nPoint 2: Achievement [k]. Meeting a team target gives visible success, which can raise commitment and help cut the 20% turnover that burdens the Kumasi business [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Performance-related pay incentivises output",
-            "Empowerment addresses lack of say and raises commitment"
+            "Authority gives ownership",
+            "Achievement raises commitment"
           ],
           "application_max_2": [
-            "55 sewers at Kumasi Cocoa Bags Ltd",
-            "20% turnover and no say over weaving lines in Kumasi"
+            "Refers to no say in weaving lines",
+            "Refers to 20% turnover and 55 sewers"
           ],
           "analysis_max_2": [
-            "Short-term output gain for cocoa orders",
-            "Pay ignores the no-say complaint and may harm teamwork"
+            "Ownership may reduce frustration",
+            "Commitment may cut turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -1166,20 +1166,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brno Steel Fasteners Ltd in deciding whether it should cut from six layers to four.",
-        "model_answer": "Point 1: Four layers shorten the reporting chain so faults are fixed faster. [k] Cutting from six to four layers at Brno Steel Fasteners Ltd would reduce the three-day wait and get the 200 workers back to making bolts for car plants. [app] Quicker fixes improve delivery service to customers. [an]\n\nPoint 2: Removing layers widens spans of control and may reduce supervision. [k] With fewer managers in Brno, quality checks on bolts could weaken as team leaders take on more staff. [app] Faster reporting may be achieved at the cost of more defects. [an]",
+        "question_text": "Explain two benefits of wider delegation for Brno Steel Fasteners Ltd.",
+        "model_answer": "Point 1: Faster fixes [an]. If team leaders authorise routine maintenance [k], the three-day wait disappears and the 200 workers keep making bolts for car plants [app].\n\nPoint 2: Development [k]. Delegation gives team leaders experience of decisions [app], preparing them for roles in a Brno structure with only four layers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed up reporting and decisions",
-            "Wider spans can reduce supervision and quality"
+            "Delegation speeds routine decisions",
+            "Builds manager capability"
           ],
           "application_max_2": [
-            "Three-day fault delay across six layers in Brno",
-            "200 workers producing bolts for car plants"
+            "Refers to the three-day delay",
+            "Refers to four layers and 200 workers"
           ],
           "analysis_max_2": [
-            "Faster repairs restore output and deliveries",
-            "Weaker supervision could raise bolt defects"
+            "Quicker fixes protect output",
+            "Skills aid the flatter structure"
           ]
         },
         "qwen_marking_keys": {
@@ -1289,20 +1289,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Mai Paper Lanterns Co in deciding whether it should choose a college course instead of on-the-job training.",
-        "model_answer": "Point 1: A college course gives formal theory and a recognised qualification. [k] The 16 trainees at Chiang Mai Paper Lanterns Co could learn paper-craft theory, improving long-term quality beyond the current 18% rejects. [app] A qualification may help trainees develop broader skills. [an]\n\nPoint 2: College teaching may not cover the firm's folding jigs. [k] Travel to classes in Chiang Mai also interrupts lantern output while the 18% reject rate needs a quick fix. [app] On-the-job training from senior makers targets the exact skill gap. [an]",
+        "question_text": "Explain two benefits of on-the-job training for Chiang Mai Paper Lanterns Co.",
+        "model_answer": "Point 1: Relevant skills [k]. Senior makers show the 16 trainees exactly how to use the folding jigs [app], so the 18% rejects should fall quickly in Chiang Mai [an].\n\nPoint 2: Low cost and continuity [k]. Training happens on real lanterns [app], avoiding college fees and keeping production running [an] while the skills gap closes.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "College gives formal theory and qualifications",
-            "On-the-job training targets the specific skill gap"
+            "Training is job-specific",
+            "Cheaper and keeps output going"
           ],
           "application_max_2": [
-            "16 trainees and 18% rejects at Chiang Mai Paper Lanterns Co",
-            "Folding jigs unused by trainees in Chiang Mai"
+            "Refers to 16 trainees and folding jigs",
+            "Refers to 18% rejects"
           ],
           "analysis_max_2": [
-            "Long-term skills improve but time is lost",
-            "Relevant training cuts rejects faster without travel"
+            "Relevant practice cuts rejects",
+            "No fees reduces cost"
           ]
         },
         "qwen_marking_keys": {
@@ -1535,20 +1535,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alexandria Linen Supply Ltd in deciding whether it should pay equal cash bonuses rather than run a suggestion scheme.",
-        "model_answer": "Point 1: Equal cash bonuses are simple and reach every worker quickly. [k] All 70 laundry workers at Alexandria Linen Supply Ltd would receive a bonus, which may lift morale while output is 9% down. [app] A flat payment is easy to administer and immediately rewards staff. [an]\n\nPoint 2: Flat bonuses do not reward useful ideas or fix the complaint. [k] The workers in Alexandria say their ideas are ignored, and a suggestion scheme would give them a voice and recover the 9% fall. [app] A bonus alone may leave the underlying cause of low morale untouched. [an]",
+        "question_text": "Explain two ways a suggestion scheme could raise morale at Alexandria Linen Supply Ltd.",
+        "model_answer": "Point 1: Recognition [k]. When a laundry worker's idea is adopted [an], they gain credit, which can reverse the feeling that ideas are ignored and lift morale among the 70 staff [app].\n\nPoint 2: Practical gains [k]. Better ideas may recover the 9% output fall [app], showing workers in Alexandria that their contribution matters to hotel customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equal bonuses are simple and reach all workers",
-            "Suggestion schemes give workers a voice and reward ideas"
+            "Recognition improves morale",
+            "Ideas can improve efficiency"
           ],
           "application_max_2": [
-            "70 laundry workers and 9% output fall in Alexandria",
-            "Ideas ignored at Alexandria Linen Supply Ltd"
+            "Refers to ignored ideas and 70 workers",
+            "Refers to the 9% fall"
           ],
           "analysis_max_2": [
-            "Quick morale boost but no recognition of ideas",
-            "Voice addresses the stated cause of low morale"
+            "Recognition may raise effort",
+            "Efficiency may recover output"
           ]
         },
         "qwen_marking_keys": {
@@ -1658,20 +1658,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Leeds Office Chairs Ltd in deciding whether it should adopt democratic leadership rather than keep decisions with directors.",
-        "model_answer": "Point 1: Consulting staff uses their knowledge and can speed decisions. [k] Democratic leadership at Leeds Office Chairs Ltd could bring design, sales and production together, cutting the five-month delay and improving chairs with input from 120 workers. [app] Involvement also builds commitment to changes. [an]\n\nPoint 2: Democratic decisions take longer to debate and can dilute accountability. [k] If a chair design fails, it may be unclear who is responsible at the Leeds firm. [app] Slower debates could delay projects further. [an]\n\nConclusion: Use democratic consultation during chair design, but keep final accountability with directors. Leeds Office Chairs Ltd should balance wider ideas with clear responsibility so projects still finish.",
+        "question_text": "Explain two benefits of cross-functional project teams for Leeds Office Chairs Ltd.",
+        "model_answer": "Point 1: Shared knowledge [k]. Bringing design, sales and production together lets the 120 staff spot chair problems early [app], cutting the five-month approval time in Leeds [an].\n\nPoint 2: Commitment [k]. Team members who help shape a chair are more likely to support it [app], so democratic leadership reduces resistance when the design changes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Democratic leadership uses staff input and builds commitment",
-            "It can slow decisions and blur accountability"
+            "Cross-functional teams share expertise",
+            "Participation builds commitment"
           ],
           "application_max_2": [
-            "Five-month chair approval and 120 staff in Leeds",
-            "Design, sales and production teams at Leeds Office Chairs Ltd"
+            "Refers to three teams and five months",
+            "Refers to 120 staff in Leeds"
           ],
           "analysis_max_2": [
-            "Better ideas and faster approval through involvement",
-            "Debate delays projects and responsibility becomes unclear"
+            "Early input shortens development",
+            "Commitment eases implementation"
           ]
         },
         "qwen_marking_keys": {
@@ -1904,20 +1904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Warsaw WindowFrames Ltd in deciding whether it should rely on a feedback channel instead of formal briefings.",
-        "model_answer": "Point 1: A feedback channel lets workers raise fears directly. [k] A named channel at Warsaw WindowFrames Ltd would let the 90 workers in Warsaw share closure concerns, giving managers early warning. [app] Managers learn what worries staff and can respond. [an]\n\nPoint 2: A feedback channel cannot broadcast verified facts to everyone. [k] Without formal briefings, the grapevine still fills the gap with rumours among the 90 workers. [app] Only a briefing can state the facts about the possible site closure to all staff. [an]",
+        "question_text": "Explain two ways formal briefings could help Warsaw WindowFrames Ltd.",
+        "model_answer": "Point 1: Accurate facts [k]. A regular briefing lets managers address closure rumours directly with all 90 workers in Warsaw [app], reducing fear spread by the grapevine [an].\n\nPoint 2: Two-way feedback [k]. A named channel collects questions from supervisors [app], so managers learn what worries staff and can respond before rumours grow again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Feedback channels surface worker concerns",
-            "Briefings are needed to broadcast accurate facts"
+            "Formal briefings give accurate information",
+            "Feedback channels allow questions"
           ],
           "application_max_2": [
-            "90 workers in Warsaw hearing closure rumours",
-            "Grapevine passing inaccurate news at Warsaw WindowFrames Ltd"
+            "Refers to 90 workers and closure rumours",
+            "Refers to Warsaw supervisors"
           ],
           "analysis_max_2": [
-            "Managers get early warning of concerns",
-            "Without briefings rumours continue to spread"
+            "Facts reduce uncertainty",
+            "Feedback targets concerns"
           ]
         },
         "qwen_marking_keys": {
@@ -2150,20 +2150,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bilbao Paper Converters Ltd in deciding whether it should reduce centralisation.",
-        "model_answer": "Point 1: Delegating routine decisions keeps production moving. [k] Allowing supervisors to fix quality issues and small payments would let the 140 staff in Bilbao keep making packaging without waiting for head office. [app] The finance director could focus on major suppliers across four layers. [an]\n\nPoint 2: Central sign-off controls cash and keeps quality consistent. [k] If supervisors of 35 operators decide independently, spending and quality standards at the Bilbao plant could weaken. [app] Poor local decisions may raise costs or cause inconsistent packaging. [an]",
+        "question_text": "Explain two benefits of delegation for Bilbao Paper Converters Ltd.",
+        "model_answer": "Point 1: Quicker fixes [k]. Allowing supervisors to resolve small quality issues keeps 140 staff producing packaging instead of waiting for Bilbao head office [app][an].\n\nPoint 2: Director focus [k]. Delegating routine payments frees the finance director to plan across four layers [app], improving decisions on major suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Delegation speeds local decisions",
-            "Central control protects cash and consistency"
+            "Frees senior managers for strategy"
           ],
           "application_max_2": [
-            "140 staff and 35-operator supervisors in Bilbao",
-            "All supplier payments need the finance director's signature"
+            "Refers to quality issues and 140 staff",
+            "Refers to four layers and payments"
           ],
           "analysis_max_2": [
-            "Faster fixes and director focus on major suppliers",
-            "Independent decisions risk costs and inconsistent quality"
+            "Fewer delays raise output",
+            "Focus improves planning"
           ]
         },
         "qwen_marking_keys": {
@@ -2396,20 +2396,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tunis Olive Oil Ltd in deciding whether it should use newsletters rather than a website.",
-        "model_answer": "Point 1: Regular English newsletters reach the 18 customers directly and highlight new olive oil ranges. [k] Newsletters from Tunis can inform European grocers in their own language and promote products to all 18 buyers. [app] They are simple to produce and send. [an]\n\nPoint 2: Newsletters are one-way and cannot show live delivery status. [k] A website with order tracking lets the 18 export customers check olive oil deliveries at any time, replacing slow phone calls from Tunis. [app] Buyers get information when they need it. [an]",
+        "question_text": "Explain two benefits of a company website for Tunis Olive Oil Ltd.",
+        "model_answer": "Point 1: Self-service [k]. Order tracking on the website lets all 18 customers check olive oil deliveries in Tunis at any time [app], replacing slow phone calls [an].\n\nPoint 2: Clarity [k]. English-language pages remove language barriers for European grocers [app], reducing complaints about misunderstood delivery dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Newsletters deliver regular updates and promotions",
-            "Websites offer on-demand order tracking"
+            "Websites give constant access",
+            "Language choice aids understanding"
           ],
           "application_max_2": [
-            "18 export customers and late delivery updates at Tunis Olive Oil Ltd",
-            "English-language newsletters for European grocers"
+            "Refers to 18 customers and tracking",
+            "Refers to European grocers"
           ],
           "analysis_max_2": [
-            "Direct communication but no live data",
-            "Self-service tracking gives buyers current information"
+            "Self-service saves staff time",
+            "Clear pages reduce complaints"
           ]
         },
         "qwen_marking_keys": {
@@ -2519,20 +2519,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kampala Mattress Works Ltd in deciding whether it should use job rotation instead of a team-based bonus.",
-        "model_answer": "Point 1: Job rotation reduces repetition and adds skills. [k] Moving the 36 sewers between stitching and packing at Kampala Mattress Works Ltd can tackle the repetition behind the 8% fall and lift motivation beyond a single payment. [app] Variety makes work more satisfying. [an]\n\nPoint 2: A team bonus rewards all 36 workers immediately and needs no training time. [k] A group payment at the Kampala plant could lift output faster after the 8% slip without disrupting production. [app] Rotation may slow work while staff learn packing. [an]",
+        "question_text": "Explain two ways a team-based bonus could motivate the 36 sewers at Kampala Mattress Works Ltd.",
+        "model_answer": "Point 1: Shared goal [k]. A group reward encourages the 36 sewers to help one another recover the 8% output slip instead of working alone [app][an].\n\nPoint 2: Fairness. Every sewer shares the bonus [k], so workers in Kampala see effort recognised equally [app], which may raise motivation and reduce resentment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job rotation reduces repetition and adds skills",
-            "Team bonuses reward output quickly without training"
+            "Team reward promotes cooperation",
+            "Shared rewards can seem fair"
           ],
           "application_max_2": [
-            "36 sewers rotating between stitching and packing in Kampala",
-            "8% output fall at Kampala Mattress Works Ltd"
+            "Refers to 36 sewers and the 8% slip",
+            "Refers to Kampala workforce"
           ],
           "analysis_max_2": [
-            "Variety gives lasting motivation",
-            "Bonus is faster but does not fix repetition"
+            "Cooperation may restore output",
+            "Fairness may lift motivation"
           ]
         },
         "qwen_marking_keys": {
@@ -2642,20 +2642,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sheffield Cutlery Co in deciding whether it should add a supervisory layer rather than train existing supervisors.",
-        "model_answer": "Point 1: An extra layer narrows spans and allows closer checks. [k] Adding a sixth supervisor at Sheffield Cutlery Co would reduce the span of 30 workers, allowing more inspection that could reverse the 7% defects. [app] More oversight could catch blade flaws early. [an]\n\nPoint 2: More managers add cost and slow decisions. [k] Training the five existing supervisors to coach workers builds lasting skill without adding a layer in Sheffield. [app] Coaching can improve blade finishing across the forge at lower cost. [an]\n\nConclusion: Train supervisors first; add a layer only if defects stay high. Sheffield Cutlery Co should use coaching to tackle the 7% rise before spending on more management.",
+        "question_text": "Explain two benefits of training supervisors at Sheffield Cutlery Co.",
+        "model_answer": "Point 1: Better coaching [k]. Trained supervisors can guide the 30 workers on blade finishing [app], helping cut the 7% defect rate without adding layers [an].\n\nPoint 2: Lower cost [k]. Training is cheaper than a sixth supervisor in Sheffield [app], and it builds skills that raise quality across the forge [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra layers narrow spans and improve checking",
-            "Training builds capability without added management cost"
+            "Training improves supervisory skill",
+            "Cheaper than extra management"
           ],
           "application_max_2": [
-            "30 workers per supervisor and 7% defects at Sheffield Cutlery Co",
-            "Five supervisors forging kitchen knives in Sheffield"
+            "Refers to 30 workers and 7% defects",
+            "Refers to Sheffield supervisors"
           ],
           "analysis_max_2": [
-            "Closer inspection catches defects early",
-            "Coaching is cheaper and builds lasting quality"
+            "Coaching may reduce defects",
+            "Avoiding a layer saves cost"
           ]
         },
         "qwen_marking_keys": {
@@ -3010,20 +3010,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Naples Leather Belts Co in deciding whether it should offer a loyalty bonus instead of flexible working.",
-        "model_answer": "Point 1: A two-year loyalty bonus rewards long service. [k] A payment after two years could keep the 52 workers at Naples Leather Belts Co who stay, reducing the cost of 15% turnover. [app] It gives staff a reason to remain. [an]\n\nPoint 2: A bonus does not solve the fixed-shift problem. [k] Parents in Naples may still leave before the two years are up because fixed shifts clash with childcare, which flexible working would fix. [app] The cause of turnover remains. [an]\n\nConclusion: Introduce flexible working first to remove the cause. Naples Leather Belts Co can then add a loyalty bonus to retain the experienced 52 belt makers once shifts are flexible.",
+        "question_text": "Explain two ways flexible working could reduce turnover at Naples Leather Belts Co.",
+        "model_answer": "Point 1: Balance [k]. Allowing shift swaps helps the 52 workers in Naples fit work around childcare [an], addressing the reason behind 15% turnover [app].\n\nPoint 2: Commitment [k]. Workers who control their hours feel trusted [app], which may raise loyalty and cut the cost of replacing belt makers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty bonuses reward long service",
-            "Flexible working addresses the cause of turnover"
+            "Flexibility aids work-life balance",
+            "Trust can raise commitment"
           ],
           "application_max_2": [
-            "52 workers and 15% turnover at Naples Leather Belts Co",
-            "Parents struggling with fixed shifts in Naples"
+            "Refers to 52 workers and 15% turnover",
+            "Refers to parents and shifts"
           ],
           "analysis_max_2": [
-            "Incentive to stay but delayed reward",
-            "Fixed shifts still push parents to leave"
+            "Balance may reduce leaving",
+            "Trust may build loyalty"
           ]
         },
         "qwen_marking_keys": {
@@ -3133,20 +3133,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malmo Window Blinds Ltd in deciding whether it should adopt transformational leadership rather than keep transactional leadership.",
-        "model_answer": "Point 1: A shared vision can lift quality and morale. [k] Transformational leadership at Malmo Window Blinds Ltd could inspire the 96 staff to improve roller blind design beyond mechanical quota chasing in Malmo. [app] Workers may suggest ideas and feel more committed. [an]\n\nPoint 2: Transactional rewards give clear, measurable targets. [k] Quotas suit routine blind production and are easy to monitor at the Malmo plant. [app] A vision alone may not keep daily output on target. [an]\n\nConclusion: Keep quotas for routine output but add transformational elements. Malmo Window Blinds Ltd should use both so the 96 staff meet targets while sharing ideas for better designs.",
+        "question_text": "Explain two benefits of transformational leadership at Malmo Window Blinds Ltd.",
+        "model_answer": "Point 1: Innovation [k]. A shared vision of better blind design encourages the 96 staff to suggest improvements [app], not just meet quotas [an].\n\nPoint 2: Commitment [k]. Inspiring workers in Malmo around product quality can raise morale and reduce the mechanical feel of strict targets [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Transformational leadership inspires innovation and commitment",
-            "Transactional rewards give measurable targets"
+            "Vision encourages innovation",
+            "Inspiration raises commitment"
           ],
           "application_max_2": [
-            "96 staff and roller blind quotas at Malmo Window Blinds Ltd",
-            "Strict quotas in Malmo"
+            "Refers to 96 staff and blind design",
+            "Refers to quotas"
           ],
           "analysis_max_2": [
-            "More ideas and morale but less focus on output",
-            "Clear targets keep routine production steady"
+            "Ideas may improve products",
+            "Morale may rise"
           ]
         },
         "qwen_marking_keys": {
@@ -3256,20 +3256,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Recife Sandals Co in deciding whether it should rely on longer application forms rather than internal recruitment.",
-        "model_answer": "Point 1: Detailed forms help sort 150 applicants and find stitching experience. [k] Longer forms at Recife Sandals Co could reveal candidates with the patience for leather sandal work beyond the current packers in Recife. [app] A wider pool may find stronger stitchers. [an]\n\nPoint 2: Forms cannot show practical skill as well as known workers. [k] Promoting existing packers to the nine stitcher roles uses proven ability and fills posts faster in Recife. [app] Paper evidence may not reflect real dexterity. [an]\n\nConclusion: Use fuller forms for external candidates but fill posts internally first. Recife Sandals Co should promote known packers where possible and keep longer forms for any of the nine roles left open.",
+        "question_text": "Explain two benefits of internal recruitment for Recife Sandals Co.",
+        "model_answer": "Point 1: Known ability [k]. Promoting packers in Recife gives the nine stitcher roles to people whose work is already understood [app], reducing risk [an].\n\nPoint 2: Motivation [k]. Internal recruitment shows the 150 applicants and current staff that promotion is possible [app], which can raise commitment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Detailed forms reveal experience across a wide pool",
-            "Internal promotion uses known ability and is faster"
+            "Known workers reduce risk",
+            "Promotion prospects motivate staff"
           ],
           "application_max_2": [
-            "150 applicants and nine stitcher posts at Recife Sandals Co",
-            "Existing packers in Recife for leather sandals"
+            "Refers to nine stitcher posts",
+            "Refers to packers in Recife"
           ],
           "analysis_max_2": [
-            "Wider pool may find skilled stitchers",
-            "Forms cannot prove practical skill like known workers"
+            "Less uncertainty improves hiring",
+            "Motivation may reduce turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -3379,20 +3379,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cork Dairy Cups Ltd in deciding whether it should use press releases instead of open days.",
-        "model_answer": "Point 1: Press releases reach many Cork readers cheaply. [k] Press releases in Cork newspapers can explain the recycling facts to the whole community at once for Cork Dairy Cups Ltd. [app] They are a low-cost way to publicise the plant's work. [an]\n\nPoint 2: Press releases are one-way and cannot answer concerns. [k] Open days at the Cork plant let schools see the recycling process and raise lorry-noise questions face to face, which printed releases cannot do. [app] Misunderstanding may remain without dialogue. [an]\n\nConclusion: Run open days for dialogue and use press releases to publicise them. Cork Dairy Cups Ltd should combine both so more people in Cork learn about the recycled yogurt pots and concerns are heard.",
+        "question_text": "Explain two benefits of open days for Cork Dairy Cups Ltd.",
+        "model_answer": "Point 1: Transparency [k]. Visiting the Cork plant lets schools see how yogurt pots are recycled [app], replacing complaints with understanding [an].\n\nPoint 2: Dialogue [k]. Open days let the community raise lorry-noise concerns face to face [app], so the firm can explain deliveries and plan changes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Press releases reach many people cheaply",
-            "Open days allow two-way dialogue and transparency"
+            "Visits build transparency",
+            "Face-to-face dialogue is possible"
           ],
           "application_max_2": [
-            "Press releases in Cork newspapers and lorry-noise concerns",
-            "Schools visiting the Cork Dairy Cups Ltd plant"
+            "Refers to schools and recycling",
+            "Refers to lorry noise in Cork"
           ],
           "analysis_max_2": [
-            "Wide reach but no interaction",
-            "Face-to-face visits build understanding and trust"
+            "Understanding may end complaints",
+            "Dialogue helps resolve concerns"
           ]
         },
         "qwen_marking_keys": {
@@ -3502,20 +3502,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fez Leather Slippers Co in deciding whether it should choose piece-rate pay instead of team working.",
-        "model_answer": "Point 1: Pay per pair gives an immediate incentive after the wage freeze. [k] The 44 workers at Fez Leather Slippers Co would earn more for each slipper stitched, which may raise output in Fez. [app] A clear financial reward can lift effort quickly. [an]\n\nPoint 2: Rushing can ruin hand-made slipper quality. [k] Team working addresses low motivation directly by letting the 44 workers choose methods and rotate tasks, reducing boredom after the wage freeze. [app] Quality matters for the traditional slipper reputation. [an]\n\nConclusion: Adopt team working first to restore motivation. Fez Leather Slippers Co can add careful quality-linked pay later rather than pure piece rates that risk the craft reputation.",
+        "question_text": "Explain two ways team working could raise motivation at Fez Leather Slippers Co.",
+        "model_answer": "Point 1: Autonomy [k]. Letting groups choose their own methods gives the 44 workers control [app], which can lift the motivation lost in the wage freeze [an].\n\nPoint 2: Variety [k]. Rotating tasks within teams in Fez reduces boredom from stitching one slipper part [app], encouraging pride in the finished product [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Piece-rate gives a direct output incentive",
-            "Team working restores motivation through autonomy and variety"
+            "Autonomy raises motivation",
+            "Task variety reduces boredom"
           ],
           "application_max_2": [
-            "44 workers and wage freeze at Fez Leather Slippers Co",
-            "Traditional slippers made in Fez"
+            "Refers to 44 workers and wage freeze",
+            "Refers to slipper stitching"
           ],
           "analysis_max_2": [
-            "Higher output but rushing may hurt quality",
-            "Autonomy addresses the cause of low motivation"
+            "Control may improve effort",
+            "Variety may build pride"
           ]
         },
         "qwen_marking_keys": {
@@ -3625,20 +3625,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tallinn Ergonomic Desks Ltd in deciding whether it should widen spans of control to speed decisions.",
-        "model_answer": "Point 1: A wider span keeps the structure at three layers while supervisors approve more orders. [k] Delegating routine specifications at Tallinn Ergonomic Desks Ltd could end the two-week wait and keep the 130 staff busy in Tallinn. [app] More autonomy also develops supervisor judgement. [an]\n\nPoint 2: A span above 26 people may reduce checking. [k] Supervisors already managing 26 people could miss errors in custom desk specifications if their span widens at the Tallinn plant. [app] Mistakes could reach customers. [an]\n\nConclusion: Delegate routine approvals but keep a sensible span. Tallinn Ergonomic Desks Ltd should add checks and only widen gradually so the two-week wait falls without more errors.",
+        "question_text": "Explain two benefits of wider delegation at Tallinn Ergonomic Desks Ltd.",
+        "model_answer": "Point 1: Speed [k]. Supervisors who approve standard specifications cut the two-week wait, keeping the 130 staff busy across three layers in Tallinn [app]. This means faster approvals protect sales [an], which is why it deserves real weight in Tallinn Ergonomic Desks Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Development. Delegation builds supervisor judgement [k], preparing them for decisions once directors step back from routine desk orders. For Tallinn Ergonomic Desks Ltd, the relevant case detail is its 130 staff across three layers [app], where delegation would build supervisors' decision-making. This means skills aid future structure [an], which directly shapes how Tallinn Ergonomic Desks Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Wider spans with delegation speed decisions",
-            "Very wide spans reduce supervision and accuracy"
+            "Delegation speeds decisions",
+            "Builds manager skills"
           ],
           "application_max_2": [
-            "130 staff, three layers and a two-week wait in Tallinn",
-            "Supervisors already managing 26 people"
+            "Refers to two-week wait and 130 staff",
+            "Refers to three layers"
           ],
           "analysis_max_2": [
-            "Faster approvals and developed supervisors",
-            "More errors in custom specifications possible"
+            "Faster approvals protect sales",
+            "Skills aid future structure"
           ]
         },
         "qwen_marking_keys": {
@@ -3871,20 +3871,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thessaloniki Olive Packing Ltd in deciding whether it should use video conferences rather than written summaries.",
-        "model_answer": "Point 1: Video conferences let agents ask questions instantly. [k] The 25 agents in Thessaloniki could resolve confusion about olive order sizes during a call, catching mistakes before dispatch. [app] Immediate discussion clears up quantities quickly. [an]\n\nPoint 2: Without written summaries there is no record. [k] A written summary after each call confirms the exact quantities for the 25 agents and dispatch teams in Thessaloniki, preventing repeat errors. [app] Verbal agreements can be forgotten. [an]\n\nConclusion: Hold video conferences for discussion but always follow with summaries. Thessaloniki Olive Packing Ltd should combine both to confirm the 25 agents' olive orders before dispatch.",
+        "question_text": "Explain two benefits of written summaries for Thessaloniki Olive Packing Ltd.",
+        "model_answer": "Point 1: Accuracy [k]. Written summaries record the exact olive quantities agreed with 25 agents [app], so dispatch teams in Thessaloniki do not guess [an].\n\nPoint 2: Feedback [k]. Agents can check and correct the summary [app], giving feedback that catches errors before goods leave the plant [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Video conferences allow instant clarification",
-            "Written summaries provide an accurate record"
+            "Records improve accuracy",
+            "Allows confirmation by receiver"
           ],
           "application_max_2": [
-            "25 export agents and mixed-up order sizes in Thessaloniki",
-            "Written summaries after calls at Thessaloniki Olive Packing Ltd"
+            "Refers to 25 agents and quantities",
+            "Refers to dispatch in Thessaloniki"
           ],
           "analysis_max_2": [
-            "Immediate questions resolve confusion",
-            "A record prevents the same mistakes recurring"
+            "Records reduce packing errors",
+            "Confirmation prevents disputes"
           ]
         },
         "qwen_marking_keys": {
@@ -4117,20 +4117,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antwerp Diamond Tools Ltd in deciding whether it should replace its functional structure with a matrix structure.",
-        "model_answer": "Point 1: A matrix structure links departments and speeds launches. [k] Project leaders at Antwerp Diamond Tools Ltd could bring design and sales together, cutting the four months needed to launch a cutting blade in Antwerp. [app] Coordination improves and staff can work on different projects as demand changes. [an]\n\nPoint 2: Dual reporting can confuse staff and create conflict. [k] Staff at the Antwerp blade maker would report to both a department head and a project leader, which may cause conflicting instructions. [app] Power struggles could slow decisions rather than speed them. [an]",
+        "question_text": "Explain two benefits of a matrix structure for Antwerp Diamond Tools Ltd.",
+        "model_answer": "Point 1: Coordination [k]. Project leaders bring design and sales staff together [app], cutting the four months needed to launch a blade in Antwerp. This means coordination shortens launches [an], which is why it deserves real weight in Antwerp Diamond Tools Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Flexibility. Staff can work on different projects as demand changes [k], making better use of skilled workers across the functional structure. For Antwerp Diamond Tools Ltd, the relevant case detail is its design [app], production and sales departments, whose skilled staff could move between blade projects. This means flexibility aids resource use [an], which directly shapes how Antwerp Diamond Tools Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matrix structures improve coordination across departments",
-            "Dual reporting can cause confusion and conflict"
+            "Improves cross-department coordination",
+            "Flexible use of staff"
           ],
           "application_max_2": [
-            "Four-month blade launch at Antwerp Diamond Tools Ltd",
-            "Staff reporting to two leaders in Antwerp"
+            "Refers to four-month launch",
+            "Refers to design and sales"
           ],
           "analysis_max_2": [
-            "Faster coordination and flexible use of staff",
-            "Conflicting instructions may slow decisions"
+            "Coordination shortens launches",
+            "Flexibility aids resource use"
           ]
         },
         "qwen_marking_keys": {
@@ -4240,20 +4240,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windhoek Wool Weavers Co in deciding whether it should drop the newspaper and use only social media.",
-        "model_answer": "Point 1: Social media reaches younger workers in Windhoek who could fill the 11 loom posts the newspaper missed. [k] Posts can show photos of loom work, reducing the mismatch that made two hires leave at Windhoek Wool Weavers Co. [app] It may attract a wider, younger audience. [an]\n\nPoint 2: Some experienced weavers still read the newspaper. [k] Dropping the newspaper would exclude those applicants from the pool for the 11 loom operator roles in Namibia. [app] A single channel narrows recruitment. [an]\n\nConclusion: Keep both channels. Windhoek Wool Weavers Co should use the newspaper for experienced applicants and social media for younger ones to fill the 11 posts.",
+        "question_text": "Explain two benefits of social media recruitment for Windhoek Wool Weavers Co.",
+        "model_answer": "Point 1: Reach [k]. Social media can reach younger applicants in Windhoek who never read the newspaper [an], helping fill 11 loom posts [app].\n\nPoint 2: Clarity [k]. Posts can show photos of loom work [app], reducing the mismatch that made two new hires leave quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Social media reaches younger applicants",
-            "Newspaper still reaches experienced weavers"
+            "Wider audience reaches younger people",
+            "Visual detail clarifies the job"
           ],
           "application_max_2": [
-            "11 loom operator posts and two early leavers at Windhoek Wool Weavers Co",
-            "Newspaper advert in Windhoek"
+            "Refers to 11 loom posts and Windhoek",
+            "Refers to two early leavers"
           ],
           "analysis_max_2": [
-            "Wider younger audience reduces mismatch",
-            "Dropping newspaper excludes experienced workers"
+            "Wider reach improves applicant pool",
+            "Clearer adverts reduce mismatch"
           ]
         },
         "qwen_marking_keys": {
@@ -4363,20 +4363,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Incheon Marine Parts Ltd in deciding whether it should use email surveys rather than a mobile app.",
-        "model_answer": "Point 1: Email surveys let all 200 staff give detailed feedback on procedures. [k] Surveys at Incheon Marine Parts Ltd can collect views from every shift across three plants in Incheon without installing new software. [app] Detailed answers help improve procedures. [an]\n\nPoint 2: Emails are easily ignored on busy shifts. [k] A mobile app delivers instant safety alerts directly to the 200 workers where they are, so notices are not missed. [app] Important safety information could be lost in an inbox. [an]\n\nConclusion: Use the app for urgent notices and email surveys for deeper feedback. Incheon Marine Parts Ltd should cover both speed and reflection for its 200 staff across three plants.",
+        "question_text": "Explain two benefits of a mobile app for Incheon Marine Parts Ltd.",
+        "model_answer": "Point 1: Instant delivery [k]. A mobile app pushes safety alerts to all 200 staff [app], so shift workers at three Incheon plants see notices immediately [an].\n\nPoint 2: Confirmation [k]. The app can record who read each notice [app], giving managers feedback and reducing missed information [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email surveys collect detailed feedback",
-            "Mobile apps deliver instant alerts"
+            "App delivers instant alerts",
+            "Read receipts provide feedback"
           ],
           "application_max_2": [
-            "200 staff and three plants at Incheon Marine Parts Ltd",
-            "Safety notices missed by shift workers in Incheon"
+            "Refers to 200 staff and three plants",
+            "Refers to safety notices"
           ],
           "analysis_max_2": [
-            "Detailed views but may be ignored",
-            "Instant alerts reduce missed safety notices"
+            "Faster alerts improve safety",
+            "Tracking reduces missed notices"
           ]
         },
         "qwen_marking_keys": {
@@ -4486,20 +4486,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Krakow Knitwear Ltd in deciding whether it should use an attendance bonus instead of flexitime.",
-        "model_answer": "Point 1: An attendance bonus rewards workers with no absences. [k] A monthly bonus at Krakow Knitwear Ltd could reward the 80 workers who are present and may quickly cut the 10% rate in Krakow. [app] It gives a direct incentive to attend. [an]\n\nPoint 2: It punishes parents with childcare clashes. [k] The fixed early shifts in Krakow cause the 10% absence, which flexitime would fix by letting staff choose start times. [app] A bonus does not change those shifts. [an]\n\nConclusion: Introduce flexitime to remove the cause first. Krakow Knitwear Ltd should use an attendance bonus only if absence remains high after hours become flexible for the 80 workers.",
+        "question_text": "Explain two ways flexitime could reduce absenteeism at Krakow Knitwear Ltd.",
+        "model_answer": "Point 1: Childcare [k]. Allowing later starts helps the 80 workers in Krakow take children to school [app], tackling the cause of the 10% absence. This means a better fit reduces absence [an], so managers at Krakow Knitwear Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Trust [k]. Choosing hours makes staff feel trusted, which can raise commitment and reduce unnecessary days off. For Krakow Knitwear Ltd, the relevant case detail is its 80 workers [app], whose 10% absenteeism includes days off that trust over flexible start times could reduce. This means trust may improve attendance [an], so it affects Krakow Knitwear Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Attendance bonuses incentivise attendance",
-            "Flexitime addresses the underlying cause of absence"
+            "Flexitime fits family needs",
+            "Trust raises commitment"
           ],
           "application_max_2": [
-            "80 workers and 10% absence at Krakow Knitwear Ltd",
-            "Fixed early shifts clashing with childcare in Krakow"
+            "Refers to 80 workers and childcare",
+            "Refers to 10% absence"
           ],
           "analysis_max_2": [
-            "Quick incentive but unfair to parents",
-            "Flexible starts remove the reason for absence"
+            "Better fit reduces absence",
+            "Trust may improve attendance"
           ]
         },
         "qwen_marking_keys": {
@@ -4609,20 +4609,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dublin Artisan Breads Ltd in deciding whether it should replace autocratic leadership with laissez-faire.",
-        "model_answer": "Point 1: Freedom lets experienced bakers use their skills. [k] Laissez-faire leadership at Dublin Artisan Breads Ltd would let the 45 bakers in Dublin set their own methods, answering the no-input complaint and improving sourdough. [app] Trust can raise motivation and retention. [an]\n\nPoint 2: Too little direction can cause inconsistency. [k] Without clear standards, sourdough quality may vary and new staff at the Dublin bakery may lack guidance. [app] Complete freedom can confuse inexperienced bakers. [an]\n\nConclusion: Give experienced bakers freedom but keep clear standards. Dublin Artisan Breads Ltd should combine laissez-faire methods with light direction so the 45 staff stay motivated without inconsistent bread.",
+        "question_text": "Explain two benefits of laissez-faire leadership at Dublin Artisan Breads Ltd.",
+        "model_answer": "Point 1: Expertise [k]. Experienced bakers in Dublin can set their own methods, using the 45 staff's sourdough knowledge to improve bread [app][an].\n\nPoint 2: Motivation [k]. Greater freedom answers the complaint of no input [app], so bakers feel trusted and may stay with the firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Laissez-faire uses expertise and motivates",
-            "Too little direction causes inconsistency"
+            "Uses staff expertise",
+            "Freedom can motivate"
           ],
           "application_max_2": [
-            "45 bakers and no-input complaint at Dublin Artisan Breads Ltd",
-            "Sourdough methods in Dublin"
+            "Refers to 45 bakers and recipes",
+            "Refers to no input complaint"
           ],
           "analysis_max_2": [
-            "Greater ownership and better bread",
-            "Varying quality and confused new staff"
+            "Expertise may improve quality",
+            "Trust may aid retention"
           ]
         },
         "qwen_marking_keys": {
@@ -4732,20 +4732,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sofia Damask Oil Co in deciding whether it should use references rather than aptitude tests.",
-        "model_answer": "Point 1: References reveal past reliability from employers. [k] Written references at Sofia Damask Oil Co could confirm the conduct of candidates for the seven trusted distiller roles in Sofia. [app] Past behaviour helps judge dependability. [an]\n\nPoint 2: References can be flattering and may not show technical skill. [k] Aptitude tests measure the technical understanding needed to distil rose oil across all 90 applicants, which references do not. [app] Tests give objective comparison. [an]\n\nConclusion: Use aptitude tests to shortlist and references to confirm conduct. Sofia Damask Oil Co should combine ability with reliability when filling the seven distiller jobs.",
+        "question_text": "Explain two benefits of aptitude tests for Sofia Damask Oil Co.",
+        "model_answer": "Point 1: Objectivity [k]. Tests score all 90 applicants on the same technical ability [app], helping choose the best seven distillers fairly in Sofia [an].\n\nPoint 2: Prediction [k]. Understanding of distillation shown in tests should reduce mistakes with delicate rose oil [app], protecting quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "References show past reliability",
-            "Aptitude tests measure technical ability objectively"
+            "Standard scoring is objective",
+            "Tests predict job ability"
           ],
           "application_max_2": [
-            "90 applicants for seven distiller roles at Sofia Damask Oil Co",
-            "Rose oil distillation in Sofia"
+            "Refers to 90 applicants and seven posts",
+            "Refers to rose oil distillation"
           ],
           "analysis_max_2": [
-            "Reliability evidence but possible bias",
-            "Objective skill test supports quality"
+            "Fairness improves choice",
+            "Ability reduces errors"
           ]
         },
         "qwen_marking_keys": {
@@ -4855,20 +4855,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Merida Hammocks Co in deciding whether it should rely on customer feedback forms rather than trade fairs.",
-        "model_answer": "Point 1: Customer feedback forms reach every buyer cheaply. [k] Forms packed with each hammock can reveal what tourists want from Merida Hammocks Co and guide designs in Merida. [app] They collect opinions from many shoppers at low cost. [an]\n\nPoint 2: Forms only capture written comments, unlike trade fairs. [k] Trade fairs let the firm meet retailers face to face and show new hammock colours, building relationships with the buyers who place orders. [app] Feedback forms cannot win orders. [an]\n\nConclusion: Use fairs to win retailer orders and feedback forms to guide designs. Merida Hammocks Co should cover both buyers and end users to grow hammock sales in Merida.",
+        "question_text": "Explain two benefits of trade fairs for Merida Hammocks Co.",
+        "model_answer": "Point 1: Direct contact [k]. Trade fairs let the firm show new hammock colours to retailers in Merida and answer questions face to face [app][an].\n\nPoint 2: Market insight [k]. Conversations at fairs reveal what shoppers want [app], guiding which hammocks the business weaves next [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Feedback forms collect many customer opinions cheaply",
-            "Trade fairs build relationships with retailers"
+            "Fairs allow face-to-face contact",
+            "Gather market information"
           ],
           "application_max_2": [
-            "Feedback forms packed with hammocks at Merida Hammocks Co",
-            "Retailers hearing little about new colours in Merida"
+            "Refers to new colours and retailers",
+            "Refers to hammock demand"
           ],
           "analysis_max_2": [
-            "Wide low-cost insight into tourist wants",
-            "Face-to-face contact wins retailer orders"
+            "Contact may win orders",
+            "Insight guides production"
           ]
         },
         "qwen_marking_keys": {
@@ -4978,20 +4978,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Ceramic Tiles Ltd in deciding whether it should choose profit-sharing instead of job security.",
-        "model_answer": "Point 1: [k] Profit-sharing links the 70 workers to company performance and can raise effort without a permanent rise in fixed pay [app] at Ghent Ceramic Tiles Ltd, where repetitive pressing has lowered morale; [an] if profits rise, staff gain a reward tied to the firm's success, which may lift effort on the wall-tile presses.\n\nPoint 2: [k] Job security guarantees no redundancies [app], giving the 70 workers in Ghent lasting peace of mind after repetitive pressing; [an] because profits depend on factors beyond their control, profit-sharing rewards may vary unpredictably and fail to restore morale.",
+        "question_text": "Explain two ways job security could motivate workers at Ghent Ceramic Tiles Ltd.",
+        "model_answer": "Point 1: Reduced fear [k]. Guaranteeing no redundancies lets the 70 workers in Ghent focus on tile quality rather than worrying about jobs [app]. This means less fear aids focus [an], with clear effects on Ghent Ceramic Tiles Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Loyalty. Job security builds commitment [k], so workers may stay longer and develop skills that improve the firm's products. For Ghent Ceramic Tiles Ltd, the relevant case detail is its 70 workers doing repetitive pressing work [app], whose loyalty could grow if their jobs are secure. This means loyalty aids skill growth [an], which is why it deserves real weight in Ghent Ceramic Tiles Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit-sharing links effort to company performance",
-            "Job security guarantees no redundancies"
+            "Security reduces anxiety",
+            "Builds loyalty and commitment"
           ],
           "application_max_2": [
-            "70 workers at Ghent Ceramic Tiles Ltd",
-            "Repetitive pressing work in Ghent"
+            "Refers to 70 workers in Ghent",
+            "Refers to tile quality"
           ],
           "analysis_max_2": [
-            "A profit reward may raise effort on the tile presses",
-            "Uncertain rewards may not restore morale"
+            "Less fear aids focus",
+            "Loyalty aids skill growth"
           ]
         },
         "qwen_marking_keys": {

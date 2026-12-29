@@ -5149,20 +5149,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mossridge Timber in deciding whether it should make finished furniture rather than just boards.",
-        "model_answer": "Point 1: Finished furniture sells for far more than £260 a cubic metre [k], so using more of the 9,000 cubic metres in Tallinn could raise the £840,000 gross profit [app]. More value stays in Estonia [an].\n\nPoint 2: New machinery and skills add costs on top of £1,500,000 [k], and furniture markets may be harder to enter than boards at £260 [app], so the £2,340,000 revenue may not grow [an].\n\nConclusion: Move into furniture if buyers are found; start small to limit the risk to the £840,000 profit.",
+        "question_text": "Explain two benefits of making finished furniture at Mossridge Timber.",
+        "model_answer": "Point 1: Furniture sells for far more than £260 a cubic metre [k][app], so turning more of the 9,000 cubic metres into chairs and tables could raise the £840,000 gross profit [an].\n\nPoint 2: Using its own boards in Tallinn gives a steady supply and keeps more value in Estonia [k][app], reducing reliance on furniture makers [an], which strengthens the firm's independence.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Further processing raises the value of output.",
-            "New machinery and market entry add costs and risk."
+            "Finished goods earn higher prices",
+            "Own supply and local value add security"
           ],
           "application_max_2": [
-            "Mossridge earns £840,000 gross profit on 9,000 cubic metres at £260.",
-            "Felling and sawing cost £1,500,000 in Tallinn."
+            "More than £260 per cubic metre",
+            "Value kept in Estonia"
           ],
           "analysis_max_2": [
-            "Furniture prices could lift revenue beyond £2,340,000.",
-            "Unsold furniture would waste the new investment."
+            "£840,000 profit could grow",
+            "Less reliance on outside buyers"
           ]
         },
         "qwen_marking_keys": {

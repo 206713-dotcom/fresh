@@ -58,20 +58,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kalinga Coffee Growers in deciding whether it should spend £18,000 on a premium packaging line rather than cut its price to £11.",
-        "model_answer": "Point 1: Premium packaging can justify the £14 price against the £9 rivals [k], so it may win back some of the 900 bags lost since January and protect the 3,200 bags still sold to Chennai cafes [app], keeping revenue per bag high [an].\n\nPoint 2: £18,000 is a large cost for a private limited company selling 3,200 bags a month [k], and cafes may care more about the £9 price than the pack [app], so the investment may not recover the lost sales [an].",
+        "question_text": "Explain two ways competition may affect Kalinga Coffee Growers.",
+        "model_answer": "Point 1: Rivals selling at £9 undercut Kalinga's £14 price [k][app], so price-conscious cafes may switch [an]. The 900-bag fall in sales shows this is already happening and monthly revenue is falling.\n\nPoint 2: Competition forces the cooperative to add value instead of fighting on price alone [k]. Premium packaging could defend the remaining 3,200 bags [app], but only if cafes notice the difference [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Premium packaging can justify a higher price",
-            "Large cost may not be recovered"
+            "Rivals can take customers through lower prices",
+            "Businesses may differentiate to compete"
           ],
           "application_max_2": [
-            "£14 price against £9 rivals for Chennai cafes",
-            "£18,000 cost versus 3,200 bags and 900 lost bags"
+            "£9 rival price versus £14",
+            "900-bag drop and 3,200 bags sold"
           ],
           "analysis_max_2": [
-            "Higher price per bag can protect revenue",
-            "Cafes may choose on price so the cost may not pay back"
+            "Lower price makes cafes switch and cuts revenue",
+            "Differentiation protects sales but adds cost"
           ]
         },
         "qwen_marking_keys": {
@@ -2603,20 +2603,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sulawesi Cocoa Farmers in deciding whether it should spend £8,400 on organic certification.",
-        "model_answer": "Point 1: Organic status can differentiate a product and help defend its price [k]; the 2,400 sacks sold to Makassar exporters are losing ground to £24 plantation sacks, and certification could win back some of the 300 lost orders [app]; if exporters value certified beans, the £30 price and revenue per sack are protected [an].\n\nPoint 2: Certification is a large fixed cost that must be recovered from sales [k]; £8,400 is almost the £9,000 lost on 300 sacks, and exporters may still buy the cheaper sack [app]; if the orders do not return, the private limited company faces the £8,400 cost and continued lost revenue [an].",
+        "question_text": "Explain two effects of the plantation group's offer on Sulawesi Cocoa Farmers.",
+        "model_answer": "Point 1: A £24 sack undercuts the £30 price [app], so exporters may switch [an]. The 300-sack fall shows revenue is already dropping [k].\n\nPoint 2: Certification could make the 2,400 sacks stand out [app]. Organic status may justify £30 [k], but £8,400 must first be recovered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Organic certification can differentiate a product and help defend its price.",
-            "Certification involves a large fixed cost that must be recovered from sales."
+            "Lower rival prices attract buyers",
+            "Certification can differentiate a product"
           ],
           "application_max_2": [
-            "£8,400 is almost equal to the £9,000 lost on 300 sacks at £30.",
-            "The 2,400 sacks go to Makassar exporters who can buy plantation sacks at £24."
+            "£24 versus £30 and 300 fewer sacks",
+            "£8,400 certification and 2,400 sacks"
           ],
           "analysis_max_2": [
-            "Winning back the 300 lost orders would protect the £30 price and revenue per sack.",
-            "If orders do not return, the private limited company bears the £8,400 cost plus continued lost revenue."
+            "Price gap reduces orders",
+            "Certification cost must be covered"
           ]
         },
         "qwen_marking_keys": {
@@ -2730,20 +2730,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ljubljana Oxygen Bars in deciding whether it should spend £2,800 on street interviews.",
-        "model_answer": "Point 1: Interviews can reach respondents a survey misses and explain demand more deeply [k]; the 600 students who ignored the app could reveal why only 50 asked for cheaper £16 packages [app]; if those students also want lower prices, the owner can design packages that recover sessions [an].\n\nPoint 2: Research has a cost that must be justified by the size of the business [k]; £2,800 is a large sum for a sole trader selling 350 sessions a month at £16, and a small street sample may still not represent all students [app]; if the 50 requests already point to cheaper packages, further spending may add little [an].",
+        "question_text": "Explain two problems with the survey evidence for Ljubljana Oxygen Bars.",
+        "model_answer": "Point 1: Only 25% of 800 students answered [k], so 600 opinions are absent [an]. Those silent students may differ from the 50 wanting cheaper packages [app].\n\nPoint 2: An app survey reaches only app users [k][an]. Other Ljubljana students buying £16 sessions may be missed [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews can reach people missed by an online survey and give deeper answers.",
-            "Research spending must be justified by the size of the business."
+            "Low response can bias findings",
+            "Online samples can exclude customers"
           ],
           "application_max_2": [
-            "The 600 non-repliers to the app survey could be reached in Ljubljana.",
-            "£2,800 is large for 350 sessions a month at £16."
+            "200 of 800 replied, 50 wanted cheaper packages",
+            "£16 sessions and 350 total"
           ],
           "analysis_max_2": [
-            "If non-repliers also want cheaper packages, new packages could recover sessions.",
-            "If the 50 requests already show the way, extra research adds little value."
+            "Missing students change the result",
+            "App users may not represent all buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -2984,20 +2984,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Buenos Aires Tango Shoes in deciding whether it should spend £5,600 on a dance fair stand.",
-        "model_answer": "Point 1: Letting customers try a product supports a quality-based strategy [k]; the fair would let Buenos Aires studios test the leather shoes and could recover the 35 lost pairs at the £70 price [app]; if quality is noticed, the partners avoid a price war with the £52 imports [an].\n\nPoint 2: A fair stand is costly compared with the business's recent loss [k]; £5,600 is more than double the £2,450 lost on 35 pairs, and studios may still choose the £52 imports [app]; if no extra pairs sell, the partners bear the full cost without benefit [an].",
+        "question_text": "Explain two strategic options for Buenos Aires Tango Shoes.",
+        "model_answer": "Point 1: Lowering price to £60 narrows the gap to the £52 rival and may recover 35 orders [app]. Each pair earns less [k], so volume must compensate [an].\n\nPoint 2: A dance fair stand demonstrates the leather shoes to studios [k]. It may lift sales above 260 pairs [an], but £5,600 must be earned back [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Trying a product supports a quality-based competitive strategy.",
-            "A trade fair stand is costly compared with recent lost revenue."
+            "Price can respond to rivals",
+            "Events can reach target customers"
           ],
           "application_max_2": [
-            "£5,600 is more than double the £2,450 lost on 35 pairs at £70.",
-            "Buenos Aires studios at the fair could test shoes against £52 imports."
+            "£70 to £60 versus £52 and 35 lost pairs",
+            "£5,600 stand and 260 pairs"
           ],
           "analysis_max_2": [
-            "If quality is noticed, the partners avoid matching the £52 price.",
-            "If no extra pairs sell, the full £5,600 cost is unrecovered."
+            "Lower price needs extra volume",
+            "Stand cost requires many sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3111,20 +3111,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Banaue Rice Terraces Tours in deciding whether it should pay £3,600 for a booking website.",
-        "model_answer": "Point 1: Better online access can recover customers lost to a competitor [k]; a website could win back the 30 places lost to the £20 hotel walk and justify the £28 price [app]; if bookings rise, the lost £840 a week can be recovered [an].\n\nPoint 2: A website is a large cost for a small tour business [k]; £3,600 equals about four weeks of the £840 lost each week, and many Banaue visitors may still book in person [app]; if they do, the site adds cost without sales [an].",
+        "question_text": "Explain two effects of the hotel's competition on Banaue Rice Terraces Tours.",
+        "model_answer": "Point 1: A £20 walk undercuts the £28 tour [k][app], so budget visitors may book the hotel. The 30-place drop shows bookings are falling [an].\n\nPoint 2: A website could make the 180 places easier to find [app]. Better booking may defend sales [k], but the £3,600 cost must be weighed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improved online access can recover customers lost to a competitor.",
-            "A website is a large cost for a small business."
+            "Rivals can take customers on price",
+            "Online booking can improve access"
           ],
           "application_max_2": [
-            "£3,600 is about four weeks of the £840 lost weekly on 30 places.",
-            "The 180 walks are sold to visitors in Banaue who may book in person."
+            "£20 versus £28 and 30 fewer places",
+            "£3,600 website and 180 places"
           ],
           "analysis_max_2": [
-            "If the 30 places return, the £840 weekly loss can be recovered.",
-            "If visitors still book in person, the site adds cost without sales."
+            "Price gap reduces bookings",
+            "Website cost needs extra sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3621,20 +3621,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Mai Lantern Makers in deciding whether it should spend £3,900 on a craft market stall.",
-        "model_answer": "Point 1: Direct selling can justify a higher price by showing handcraft [k]; a stall could recover the 150 lost orders by showing Chiang Mai buyers the hand-folding behind the £11 lanterns [app]; if customers value craft, the owner avoids matching the £7 factory [an].\n\nPoint 2: A stall costs more than the recent sales loss [k]; £3,900 is more than twice the £1,650 lost on 150 lanterns, and shoppers may still buy on price [app]; if they do, both the cost and the sales are lost [an].",
+        "question_text": "Explain two effects of factory competition on Chiang Mai Lantern Makers.",
+        "model_answer": "Point 1: Lanterns at £7 undercut the £11 price [app], so shops may switch [an]. The 150-lantern drop shows sales are falling [k].\n\nPoint 2: A craft stall can reach buyers directly [k]. It may lift sales above 1,050 [an], but £3,900 must be earned back [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct selling can justify a higher price by showing product quality.",
-            "A stall can cost more than the recent sales loss."
+            "Lower rival prices attract buyers",
+            "Direct selling can raise sales"
           ],
           "application_max_2": [
-            "£3,900 is over twice the £1,650 lost on 150 lanterns at £11.",
-            "Chiang Mai buyers at the stall could see the hand-folding."
+            "£7 versus £11 and 150 fewer lanterns",
+            "£3,900 stall and 1,050 lanterns"
           ],
           "analysis_max_2": [
-            "Valuing craft would let the owner avoid matching £7.",
-            "If price decides, the stall cost plus sales are lost."
+            "Price gap explains falling orders",
+            "Stall cost needs extra sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3748,20 +3748,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kigali Coffee Roasters in deciding whether it should spend £4,800 on more tastings.",
-        "model_answer": "Point 1: More research can confirm whether a positive reaction is widespread [k]; extra tastings could check the 180 positive ratings across buyers of the 2,600 monthly bags [app]; this reduces the risk of launching a blend that only a minority of 600 drinkers liked [an].\n\nPoint 2: Further research is costly and the panel already gave an answer [k]; £4,800 is large for £19 bags, and 90 drinkers already said they would pay more [app]; delay could let competitors act while money is spent on tests [an].",
+        "question_text": "Explain two issues with the panel evidence for Kigali Coffee Roasters.",
+        "model_answer": "Point 1: Only 30% rated the blend positively [k], so 420 drinkers were not convinced [an]. Launching to all 2,600-bag buyers could waste stock [app].\n\nPoint 2: Just 90 said they would pay more [app], fewer than the 180 who liked it [k]. A higher price for the £19 blend may lose cafes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More research can confirm whether a positive reaction is widespread.",
-            "Further research is costly when a panel has already responded."
+            "Minority approval is risky",
+            "Interest may not become higher sales"
           ],
           "application_max_2": [
-            "The 180 positive ratings came from a panel of 600 drinkers.",
-            "£4,800 is large for bags sold at £19 to Kigali cafes."
+            "180 of 600 and 90 willing to pay, £19",
+            "2,600 bags sold"
           ],
           "analysis_max_2": [
-            "Confirmation reduces the risk of a blend only a minority liked.",
-            "If the 90 already indicate demand, extra tests delay action."
+            "Most panelists were unconvinced",
+            "Price rise may reduce demand"
           ]
         },
         "qwen_marking_keys": {
@@ -4255,20 +4255,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dushanbe Tea House in deciding whether it should spend £1,700 on telephone interviews.",
-        "model_answer": "Point 1: Interviews can clarify what customers want [k]; the owner could learn when the 90 guests want to visit and whether staff can cover longer hours for 540 weekly cups [app]; better timing could lift sales without guesswork [an].\n\nPoint 2: Research is expensive for a small business [k]; £1,700 is high for £6 cups, and a small phone sample may not represent all Dushanbe customers [app]; most of the 300 guests did not request longer hours, so demand is uncertain [an].",
+        "question_text": "Explain two limitations of the questionnaire for Dushanbe Tea House.",
+        "model_answer": "Point 1: Only 30% of 300 guests wanted longer hours [k], so most may be content [an]. Changing hours for 540 cups a week could add cost without demand [app].\n\nPoint 2: The questionnaire did not ask what else guests want [k]. Spending £1,700 on interviews may reveal more useful issues [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews can clarify what customers want.",
-            "Research is expensive for a small business."
+            "Minority views may not justify change",
+            "Narrow questions miss other issues"
           ],
           "application_max_2": [
-            "The 90 guests wanted longer hours at the £6 tea house.",
-            "£1,700 is high for a business selling 540 cups a week."
+            "90 of 300 and 540 cups at £6",
+            "£1,700 interviews"
           ],
           "analysis_max_2": [
-            "Better opening times could lift sales without guesswork.",
-            "If most of 300 guests did not ask, demand remains uncertain."
+            "Most guests may not want change",
+            "Broader research could help"
           ]
         },
         "qwen_marking_keys": {
@@ -4636,20 +4636,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Luanda Fish Smokehouse in deciding whether it should pay £4,400 for a market stall.",
-        "model_answer": "Point 1: A closer outlet can recover lost customers [k]; a stall could win back the 210 packs lost to the £7 freezing plant while keeping the £10 price [app]; if traders value convenience, revenue per pack is protected [an].\n\nPoint 2: A stall costs more than the recent loss [k]; £4,400 is more than double the £2,100 lost on 210 packs, and traders may still buy frozen fish [app]; if they do, the owner loses both the rent and the sales [an].",
+        "question_text": "Explain two effects of the freezing plant on Luanda Fish Smokehouse.",
+        "model_answer": "Point 1: Fish at £7 undercuts the £10 pack [k][app], so traders may switch [an]. The 210-pack fall shows sales are dropping.\n\nPoint 2: A stall puts smoked fish closer to traders [k]. It may lift sales above 1,500 packs [an], but £4,400 must be covered [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A closer outlet can recover lost customers.",
-            "A stall can cost more than the recent sales loss."
+            "Lower prices attract buyers",
+            "Location can defend sales"
           ],
           "application_max_2": [
-            "£4,400 is more than double the £2,100 lost on 210 packs.",
-            "Luanda traders buy fish at £7 from the freezing plant."
+            "£7 versus £10 and 210 fewer packs",
+            "£4,400 stall and 1,500 packs"
           ],
           "analysis_max_2": [
-            "Convenience could protect the £10 price.",
-            "If frozen fish still wins, the stall cost is unrecovered."
+            "Price gap explains lost trade",
+            "Stall cost needs extra sales"
           ]
         },
         "qwen_marking_keys": {
@@ -4763,20 +4763,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sofia Rose Oil in deciding whether it should spend £7,500 on interviews.",
-        "model_answer": "Point 1: Interviews can reach silent respondents and explain lost sales [k]; they could cover the 150 perfumers who did not reply and explain the 70 bottles lost to the £65 lab [app]; this could reveal whether the £90 price is the real issue [an].\n\nPoint 2: Research is costly and a small group may still be unrepresentative [k]; £7,500 is large for 760 bottles at £90, and a handful of interviews may not settle it [app]; the 50 replies may already give enough direction [an].",
+        "question_text": "Explain two weaknesses of the survey for Sofia Rose Oil.",
+        "model_answer": "Point 1: Only 25% of 200 replied [k], so 150 perfumers are silent [an]. Their views may differ from the 50 replies [app], weakening decisions on the £90 oil.\n\nPoint 2: The survey cannot explain why 70 bottles were lost to the £65 lab [k][app]. Interviews could reveal the real reason [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews can reach silent respondents and explain lost sales.",
-            "Research is costly and a small group may be unrepresentative."
+            "Low response may bias results",
+            "Surveys may miss reasons"
           ],
           "application_max_2": [
-            "The 150 of 200 perfumers who did not reply could be interviewed.",
-            "£7,500 is large for 760 bottles sold at £90."
+            "50 of 200 replied, £90 oil and £65 rival",
+            "70 fewer bottles"
           ],
           "analysis_max_2": [
-            "Finding the reason could show whether £90 is the problem.",
-            "If 50 replies already suffice, extra research adds little."
+            "Missing opinions change findings",
+            "Interviews could explain lost orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5017,20 +5017,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Reykjavik Woollen Hats in deciding whether it should pay £6,800 for a tourist-centre kiosk.",
-        "model_answer": "Point 1: A prime location can recover lost sales [k]; a kiosk could win back the 120 hats lost to the £27 import while holding the £38 price [app]; if footfall is high, the private limited company can sell more without discounting [an].\n\nPoint 2: A kiosk is costlier than the recent loss [k]; £6,800 exceeds the £4,560 lost on 120 hats, and tourists may still choose the £27 hat [app]; if footfall is low, the rent is not covered [an].",
+        "question_text": "Explain two strategic options for Reykjavik Woollen Hats.",
+        "model_answer": "Point 1: Reducing price from £38 to £33 narrows the gap to the £27 import and may recover 120 sales [app]. Each hat earns less [k], so volume must rise [an].\n\nPoint 2: A kiosk in the tourist centre puts hats in front of buyers [k]. It may recover the £4,560 loss [an], but £6,800 must be covered [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A prime location can recover lost sales.",
-            "A kiosk can cost more than the recent sales loss."
+            "Price can respond to imports",
+            "Direct location can raise sales"
           ],
           "application_max_2": [
-            "£6,800 exceeds the £4,560 lost on 120 hats at £38.",
-            "Reykjavik tourists can buy the £27 imported hat."
+            "£38 to £33 versus £27 and 120 hats",
+            "£6,800 kiosk and 980 hats"
           ],
           "analysis_max_2": [
-            "High footfall would let the private limited company hold £38.",
-            "If tourists still choose £27, the kiosk cost is unrecovered."
+            "Lower price needs extra volume",
+            "Kiosk cost needs more hats"
           ]
         },
         "qwen_marking_keys": {
@@ -5144,20 +5144,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hanoi Water Puppet Tickets in deciding whether it should spend £3,300 on a street kiosk.",
-        "model_answer": "Point 1: A direct outlet can recover buyers without discounting [k]; a kiosk could win back the 160 tickets lost to the £9 app while keeping the £12 price [app]; if tourists prefer buying in person, revenue per seat is protected [an].\n\nPoint 2: A kiosk costs more than the loss [k]; £3,300 exceeds the £1,920 lost weekly on 160 tickets, and tourists may still book on the app [app]; if they do, the owner cannot recover the cost [an].",
+        "question_text": "Explain two effects of the travel app's price on Hanoi Water Puppet Tickets.",
+        "model_answer": "Point 1: Seats at £9 undercut the £12 ticket [k][app], so tourists may book on the app. The 160-ticket fall shows revenue is already dropping [an].\n\nPoint 2: A street kiosk makes tickets easier to buy directly [k]. It could recover the £1,920 loss [an], but £3,300 must be paid first [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A direct outlet can recover buyers without discounting.",
-            "A kiosk can cost more than the recent sales loss."
+            "Lower rival prices attract buyers",
+            "Direct sales points can help"
           ],
           "application_max_2": [
-            "£3,300 exceeds the £1,920 lost weekly on 160 tickets.",
-            "Tourists in Hanoi can buy the same seats on the £9 app."
+            "£9 versus £12 and 160 fewer tickets",
+            "£1,920 loss and £3,300 kiosk"
           ],
           "analysis_max_2": [
-            "In-person buying would protect the £12 price.",
-            "If the app still wins, the £3,300 is unrecovered."
+            "Price gap explains falling sales",
+            "Kiosk cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -5271,20 +5271,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alexandria Flax Weavers in deciding whether it should spend £4,600 on loom repairs.",
-        "model_answer": "Point 1: Repairs can improve quality and defend a price [k]; better linen could hold £15 against the £11 factory after losing 140 metres [app]; if quality is the cause, the private limited company keeps its premium price [an].\n\nPoint 2: Repairs are costly and may address the wrong problem [k]; £4,600 is large for a private limited company, and the lost orders may be about the £11 price rather than quality [app]; if so, sales will not return [an].",
+        "question_text": "Explain two research issues facing Alexandria Flax Weavers.",
+        "model_answer": "Point 1: Only 25% of 400 tailors answered [k], so 300 views are missing [an]. Their opinions on the £15 linen may differ from the 100 answers [app].\n\nPoint 2: The survey may not explain why 140 metres were lost to the £11 factory [k][app]. Loom repairs address quality, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repairs can improve quality and defend a price.",
-            "Repairs may address the wrong problem if price caused the loss."
+            "Low response may bias results",
+            "Surveys may miss causes"
           ],
           "application_max_2": [
-            "£4,600 is large for the private limited company selling 1,100 metres.",
-            "The 140 metres went to a factory charging £11."
+            "100 of 400 replied, £15 linen and £11 rival",
+            "140 fewer metres"
           ],
           "analysis_max_2": [
-            "Better quality could protect the £15 price.",
-            "If price caused the switch, repairs will not recover sales."
+            "Missing tailors change the result",
+            "Repairs may not solve a price problem"
           ]
         },
         "qwen_marking_keys": {
@@ -5652,20 +5652,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pokhara Paragliding Club in deciding whether it should spend £5,800 on new harnesses.",
-        "model_answer": "Point 1: Better safety gear can justify a premium price [k]; harnesses could support the £95 price and win back tourists lost to the £75 rival [app]; if safety matters, the 25 flights can return without discounting [an].\n\nPoint 2: Harnesses cost more than twice the loss [k]; £5,800 exceeds the £2,375 lost weekly on 25 flights, and price may matter more than gear [app]; if tourists still choose £75, the partners bear the cost [an].\n\nConclusion: The partners should try £84 for a month first; they should buy harnesses only if tourists say safety is why they chose the rival.",
+        "question_text": "Explain two effects of the rival's price on Pokhara Paragliding Club.",
+        "model_answer": "Point 1: Flights at £75 undercut the £95 price [app], so tourists may switch [an]. The 25-flight drop shows bookings falling [k].\n\nPoint 2: New harnesses could support a safety claim for £95 [k]. They cost £5,800 [an], more than the £2,375 loss [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better safety gear can justify a premium price.",
-            "New equipment can cost more than twice the sales lost."
+            "Lower prices attract customers",
+            "Equipment can add value"
           ],
           "application_max_2": [
-            "£5,800 is more than twice the £2,375 lost on 25 flights.",
-            "Tourists in Pokhara chose the £75 rival."
+            "£75 versus £95 and 25 fewer flights",
+            "£5,800 harnesses and £2,375 loss"
           ],
           "analysis_max_2": [
-            "Valued safety would recover flights at £95.",
-            "If price decides, the £5,800 is unrecovered."
+            "Price gap reduces bookings",
+            "Harness cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -5779,20 +5779,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dar es Salaam Spice Stalls in deciding whether it should pay £4,700 for signage.",
-        "model_answer": "Point 1: Clear signs can attract buyers and protect sales [k]; signage could recover some of the 320 packs lost to the £5 wholesaler without cutting the £8 price [app]; if buyers notice the stall, sales may rise [an].\n\nPoint 2: Signage is costly and may miss the real cause [k]; £4,700 is large for a private limited company, and the £5 wholesaler may keep winning on price [app]; only 125 of 500 buyers replied, so evidence is weak [an].",
+        "question_text": "Explain two limitations of the stall survey.",
+        "model_answer": "Point 1: Only 25% of 500 buyers replied [k], so 375 views are missing [an]. The £8 spice packs may be judged differently by those silent buyers [app].\n\nPoint 2: The survey may not explain the 320 packs lost to the £5 wholesaler [k][app]. Signage addresses visibility, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clear signs can attract buyers and protect sales.",
-            "Signage may not fix a problem caused by price."
+            "Low response may bias results",
+            "Survey may miss the cause"
           ],
           "application_max_2": [
-            "£4,700 is large for the private limited company selling 2,300 packs at £8.",
-            "The 320 lost packs went to a £5 wholesaler."
+            "125 of 500 replied, £8 packs and £5 rival",
+            "320 fewer packs"
           ],
           "analysis_max_2": [
-            "Noticing the stall could recover lost packs at £8.",
-            "If price is the cause, signage will not help."
+            "Missing buyers change findings",
+            "Signage may not fix a price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -6160,20 +6160,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kakheti Wine Cellars in deciding whether it should spend £5,600 on cellar tours.",
-        "model_answer": "Point 1: Tours can build awareness and protect sales [k]; they could recover the 150 bottles lost to the £16 rival and hold the £22 price [app]; if buyers learn about the wine, shops may reorder [an].\n\nPoint 2: Tours cost more than the recent loss [k]; £5,600 exceeds the £3,300 lost on 150 bottles, so many extra sales are needed [app]; if shops still choose £16, the cost is not recovered [an].\n\nConclusion: The directors should try £19 for a month first; tours should open only if shops say customers lack awareness.",
+        "question_text": "Explain two effects of competition on Kakheti Wine Cellars.",
+        "model_answer": "Point 1: Wine at £16 undercuts the £22 bottle [k][app], so shops may switch [an]. The 150-bottle drop shows revenue falling.\n\nPoint 2: Cellar tours can build interest in the £22 wine [k]. They cost £5,600 [an], more than the £3,300 loss [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tours can build awareness and protect sales.",
-            "Tours can cost more than the sales lost."
+            "Rivals can take customers on price",
+            "Experiences can promote a product"
           ],
           "application_max_2": [
-            "£5,600 exceeds the £3,300 lost on 150 bottles at £22.",
-            "Shops in Tbilisi can buy the £16 rival's wine."
+            "£16 versus £22 and 150 bottles",
+            "£5,600 tours and £3,300 loss"
           ],
           "analysis_max_2": [
-            "Greater awareness could recover the 150 bottles.",
-            "If price decides, the £5,600 is unrecovered."
+            "Price gap reduces orders",
+            "Tour cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -6287,20 +6287,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yerevan Apricot Brandy in deciding whether it should spend £4,900 on new casks.",
-        "model_answer": "Point 1: Better casks can improve the product and defend a price [k]; improvements could help hold £48 against the £36 rival after 65 bottles were lost [app]; if taste improves, the brandy can compete without discounting [an].\n\nPoint 2: Casks are costly for a small business [k]; £4,900 is large for 620 bottles a year, and the 65 lost orders may be about the £36 price [app]; if so, better taste will not recover them [an].\n\nConclusion: The owner should try £42 first; casks should be bought only if the 90 replies say taste is the problem.",
+        "question_text": "Explain two weaknesses of the online poll for Yerevan Apricot Brandy.",
+        "model_answer": "Point 1: Only 30% of 300 replied [k], so 210 opinions are absent [an]. Their views on the £48 brandy may differ [app].\n\nPoint 2: The poll may not explain 65 lost bottles to the £36 rival [k][app]. New casks address taste, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better casks can improve a product and defend its price.",
-            "Casks are costly for a small business."
+            "Low response may bias results",
+            "Poll misses the cause of lost sales"
           ],
           "application_max_2": [
-            "£4,900 is large for 620 bottles sold at £48 a year.",
-            "The 65 bottles went to a rival charging £36."
+            "90 of 300 replied, £48 and £36 brands",
+            "65 fewer bottles"
           ],
           "analysis_max_2": [
-            "Improved taste could protect the £48 price.",
-            "If price caused the loss, casks will not recover sales."
+            "Missing drinkers change findings",
+            "Casks may not solve a price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -6668,20 +6668,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ulaanbaatar Felt Crafts in deciding whether it should spend £4,300 on a workshop.",
-        "model_answer": "Point 1: Showing handcraft can defend a higher price [k]; a workshop could recover the 95 items lost to the £17 factory by showing tourists the making of felt [app]; if tourists value craft, the £24 price can be held [an].\n\nPoint 2: A workshop is costly relative to the loss [k]; £4,300 is nearly double the £2,280 lost on 95 items, and tourists may still buy on price [app]; if they do, the private limited company cannot recover the cost [an].",
+        "question_text": "Explain two effects of factory competition on Ulaanbaatar Felt Crafts.",
+        "model_answer": "Point 1: Goods at £17 undercut the £24 price [app], so tourists may switch [an]. The 95-item drop shows sales falling [k].\n\nPoint 2: A workshop could show making felt by hand [k]. It may recover the £2,280 loss [an], but £4,300 must be covered [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Showing handcraft can defend a higher price.",
-            "A workshop can cost nearly double the sales lost."
+            "Lower prices attract buyers",
+            "Craft demonstration can add value"
           ],
           "application_max_2": [
-            "£4,300 is nearly double the £2,280 lost on 95 items.",
-            "Tourists in Ulaanbaatar can buy £17 factory goods."
+            "£17 versus £24 and 95 fewer items",
+            "£4,300 workshop and £2,280 loss"
           ],
           "analysis_max_2": [
-            "Valued craft would protect the £24 price.",
-            "If price decides, the £4,300 is unrecovered."
+            "Price gap explains lost sales",
+            "Workshop cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -6795,20 +6795,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vientiane Sticky Rice in deciding whether it should spend £1,800 on a delivery bike.",
-        "model_answer": "Point 1: Delivery can win back customers through convenience [k]; a bike could recover the 130 boxes lost to the £4 cart among Vientiane office workers [app]; if convenience matters, the £5 price can be held [an].\n\nPoint 2: Few customers asked for it and the bike is costly [k]; only 25% of 200 comments requested delivery, and £1,800 is high for £5 boxes [app]; if price caused the switch, delivery will not recover sales [an].\n\nConclusion: The owner should try £4.50 first; the bike should be bought only if a one-week delivery trial adds enough orders.",
+        "question_text": "Explain two issues with the feedback evidence for Vientiane Sticky Rice.",
+        "model_answer": "Point 1: Only 25% of 200 comments asked for delivery [k], so most did not [an]. Buying a £1,800 bike for a minority might not recover the 130 lost boxes [app].\n\nPoint 2: The book may not say why buyers chose the £4 cart [k]. A £5 box could lose on price even with delivery [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delivery can win back customers through convenience.",
-            "Few customers requested delivery and the bike is costly."
+            "Minority requests are risky",
+            "Feedback may miss the cause"
           ],
           "application_max_2": [
-            "Only 25% of 200 comments asked for delivery.",
-            "The 130 lost boxes went to a £4 cart."
+            "50 of 200, 130 boxes and £1,800 bike",
+            "£5 box versus £4 cart"
           ],
           "analysis_max_2": [
-            "Convenience could protect the £5 price.",
-            "If price caused the switch, delivery will not help."
+            "Most did not request delivery",
+            "Price may still drive the loss"
           ]
         },
         "qwen_marking_keys": {
@@ -7176,20 +7176,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Male Coral Souvenirs in deciding whether it should pay £3,800 for a jetty stall.",
-        "model_answer": "Point 1: A stall at the arrival point can recover lost sales [k]; it could win back the 100 souvenirs lost to the £13 shop without matching that price [app]; if passing trade is high, the £18 price can be held [an].\n\nPoint 2: A stall costs more than double the loss [k]; £3,800 is more than double the £1,800 lost on 100 items, and tourists may still choose the cheaper shop [app]; if they do, the rent is unrecovered [an].",
+        "question_text": "Explain two effects of the shop's competition on Male Coral Souvenirs.",
+        "model_answer": "Point 1: Items at £13 undercut the £18 price [k][app], so tourists may switch. The 100-item fall shows sales dropping [an].\n\nPoint 2: A jetty stall puts carvings where tourists land [k]. It may recover the £1,800 loss [an], but £3,800 is needed [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A stall at the arrival point can recover lost sales.",
-            "A stall can cost more than double the sales lost."
+            "Lower rival prices attract buyers",
+            "Location can defend sales"
           ],
           "application_max_2": [
-            "£3,800 is more than double the £1,800 lost on 100 items.",
-            "Tourists in Male can buy £13 souvenirs at the shop."
+            "£13 versus £18 and 100 fewer items",
+            "£1,800 loss and £3,800 stall"
           ],
           "analysis_max_2": [
-            "High passing trade would protect the £18 price.",
-            "If price decides, the £3,800 is unrecovered."
+            "Price gap explains falling sales",
+            "Stall cost exceeds loss"
           ]
         },
         "qwen_marking_keys": {
@@ -7303,20 +7303,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Colombo Ceylon Tea in deciding whether it should pay £7,200 for a tasting room.",
-        "model_answer": "Point 1: Letting shoppers try tea can recover sales [k]; a tasting room could help win back the 360 tins lost to the £10 blend by letting more shoppers try the £14 tea [app]; if trials persuade buyers, sales can rise without discounting [an].\n\nPoint 2: Evidence for the new flavour is weak and the room is costly [k]; only 60 of 800 preferred it, and £7,200 is large against £14 tins [app]; the 200 opinions may not explain the loss, which could be due to price [an].",
+        "question_text": "Explain two issues with the tasting evidence for Colombo Ceylon Tea.",
+        "model_answer": "Point 1: Only 7.5% of 800 preferred the new flavour [k], so most did not [an]. A tasting room for £7,200 may not lift sales of the £14 tins [app].\n\nPoint 2: The 200 opinions may not explain the 360 tins lost to the £10 blend [k][app]. Price could be the real issue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Letting shoppers try a product can recover sales.",
-            "Weak evidence and high cost caution against a tasting room."
+            "Small minority preference is weak",
+            "Opinions may miss price issues"
           ],
           "application_max_2": [
-            "Only 60 of 800 shoppers preferred the new flavour.",
-            "360 tins were lost to a blend selling at £10."
+            "60 of 800, £7,200 room and £14 tins",
+            "360 tins and £10 blend"
           ],
           "analysis_max_2": [
-            "Trials could lift sales of the £14 tea without discounting.",
-            "If price caused the loss, a tasting room will not fix it."
+            "Few buyers want the flavour",
+            "Price may explain lost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -9160,20 +9160,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sucre Chocolate Makers in deciding whether it should spend £4,700 on a roaster.",
-        "model_answer": "Point 1: [k] Investing in a roaster could help Sucre Chocolate Makers compete with the rival rather than rely on price alone. [app] It sells 1,900 bars a month at £10 to customers in Sucre, while the rival charges £7 and 220 fewer bars were bought. [an] A stronger offer could justify the £10 price, win back some lost sales and protect the £2,200 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 220 fewer bars represent £2,200 of lost revenue a month, and spending £4,700 on a roaster is a large sum for Sucre Chocolate Makers. [an] A cut to £8 would be a cheaper first step and could recover sales sooner, whereas £4,700 would need many extra bars to pay for itself.",
+        "question_text": "Explain two effects of the rival's price on Sucre Chocolate Makers.",
+        "model_answer": "Point 1: Bars at £7 undercut £10 [k][app], so shops may switch. The 220-bar drop shows sales falling [an].\n\nPoint 2: A roaster could improve the taste of 1,900 bars [k][app]. It costs £4,700 [an], more than the monthly loss.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Lower prices attract buyers",
+            "Equipment can improve quality"
           ],
           "application_max_2": [
-            "Sucre Chocolate Makers sells 1,900 bars a month at £10 against the rival's £7, having lost 220 bars",
-            "The 220 fewer bars cost £2,200 a month, while spending £4,700 on a roaster is large"
+            "£7 versus £10 and 220 fewer bars",
+            "£4,700 roaster and 1,900 bars"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £10 and recover 220 bars, protecting £2,200",
-            "Cutting to £8 is cheaper and faster, but £4,700 needs many extra bars to be repaid"
+            "Price gap explains lost sales",
+            "Roaster cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -10635,20 +10635,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Agra Marble Inlay in deciding whether it should spend £5,200 on finer tools.",
-        "model_answer": "Point 1: [k] Investing in finer tools could help Agra Marble Inlay compete with the workshop rather than rely on price alone. [app] It sells 720 tiles a month at £36 to customers in Agra, while the workshop charges £27 and 85 fewer tiles were bought. [an] A stronger offer could justify the £36 price, win back some lost sales and protect the £3,060 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 85 fewer tiles represent £3,060 of lost revenue a month, and spending £5,200 on finer tools is a large sum for Agra Marble Inlay. [an] A cut to £31 would be a cheaper first step and could recover sales sooner, whereas £5,200 would need many extra tiles to pay for itself.",
+        "question_text": "Explain two effects of the workshop's price on Agra Marble Inlay.",
+        "model_answer": "Point 1: Tiles at £27 undercut £36 [k][app], so hotels may switch. The 85-tile drop shows sales falling. This means the price gap explains lost orders [an], which directly shapes how Agra Marble Inlay can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Finer tools may improve detail and justify £36 [k]. They cost £5,200 [app], above the monthly loss. This means the tool cost is high [an], with clear effects on Agra Marble Inlay's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Lower prices attract buyers",
+            "Tools can improve quality"
           ],
           "application_max_2": [
-            "Agra Marble Inlay sells 720 tiles a month at £36 against the workshop's £27, having lost 85 tiles",
-            "The 85 fewer tiles cost £3,060 a month, while spending £5,200 on finer tools is large"
+            "£27 versus £36 and 85 fewer tiles",
+            "£5,200 tools and 720 tiles"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £36 and recover 85 tiles, protecting £3,060",
-            "Cutting to £31 is cheaper and faster, but £5,200 needs many extra tiles to be repaid"
+            "Price gap explains lost orders",
+            "Tool cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -10758,20 +10758,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jaipur Block Prints in deciding whether it should spend £4,600 on new blocks.",
-        "model_answer": "Point 1: [k] Investing in new blocks could help Jaipur Block Prints compete with the factory rather than rely on price alone. [app] It sells 1,750 metres a month at £14 to customers in Jaipur, while the factory charges £10 and 200 fewer metres were bought. [an] A stronger offer could justify the £14 price, win back some lost sales and protect the £2,800 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 200 fewer metres represent £2,800 of lost revenue a month, and spending £4,600 on new blocks is a large sum for Jaipur Block Prints. [an] A cut to £12 would be a cheaper first step and could recover sales sooner, whereas £4,600 would need many extra metres to pay for itself.",
+        "question_text": "Explain two issues with the survey for Jaipur Block Prints.",
+        "model_answer": "Point 1: Only 25% of 500 replied [k], so 375 views are missing [an]. Their views on the £14 cotton may differ [app].\n\nPoint 2: The survey may not explain 200 metres lost to the £10 factory [k][app]. New blocks may not solve price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Low response may bias results",
+            "Survey may miss cause"
           ],
           "application_max_2": [
-            "Jaipur Block Prints sells 1,750 metres a month at £14 against the factory's £10, having lost 200 metres",
-            "The 200 fewer metres cost £2,800 a month, while spending £4,600 on new blocks is large"
+            "125 of 500, £14 cotton and £10 factory",
+            "200 fewer metres"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £14 and recover 200 metres, protecting £2,800",
-            "Cutting to £12 is cheaper and faster, but £4,600 needs many extra metres to be repaid"
+            "Missing buyers change findings",
+            "Blocks may not fix price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -11742,20 +11742,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windhoek Karakul Sheep in deciding whether it should spend £7,400 on fencing.",
-        "model_answer": "Point 1: [k] Investing in fencing could help Windhoek Karakul Sheep compete with the rival rather than rely on price alone. [app] It sells 1,100 pelts a month at £55 to customers in Windhoek, while the rival charges £44 and 120 fewer pelts were bought. [an] A stronger offer could justify the £55 price, win back some lost sales and protect the £6,600 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 120 fewer pelts represent £6,600 of lost revenue a month, and spending £7,400 on fencing is a large sum for Windhoek Karakul Sheep. [an] A cut to £49 would be a cheaper first step and could recover sales sooner, whereas £7,400 would need many extra pelts to pay for itself.",
+        "question_text": "Explain two issues with the survey for Windhoek Karakul Sheep.",
+        "model_answer": "Point 1: Only 25% of 400 replied [k], so 300 views are missing [an]. Their views on £55 pelts may differ [app].\n\nPoint 2: The survey may not explain 120 pelts lost to the £44 rival [k][app]. Fencing may not solve price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Low response may bias results",
+            "Survey may miss cause"
           ],
           "application_max_2": [
-            "Windhoek Karakul Sheep sells 1,100 pelts a month at £55 against the rival's £44, having lost 120 pelts",
-            "The 120 fewer pelts cost £6,600 a month, while spending £7,400 on fencing is large"
+            "100 of 400, £55 pelts and £44 rival",
+            "120 fewer pelts"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £55 and recover 120 pelts, protecting £6,600",
-            "Cutting to £49 is cheaper and faster, but £7,400 needs many extra pelts to be repaid"
+            "Missing buyers change findings",
+            "Fencing may not fix price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -12111,20 +12111,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Roseau Bay Rum in deciding whether it should spend £3,400 on new casks.",
-        "model_answer": "Point 1: [k] Investing in new casks could help Roseau Bay Rum compete with the rival rather than rely on price alone. [app] It sells 580 bottles a year at £32 to customers in Roseau, while the rival charges £24 and 65 fewer bottles were bought. [an] A stronger offer could justify the £32 price, win back some lost sales and protect the £2,080 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 65 fewer bottles represent £2,080 of lost revenue a year, and spending £3,400 on new casks is a large sum for Roseau Bay Rum. [an] A cut to £28 would be a cheaper first step and could recover sales sooner, whereas £3,400 would need many extra bottles to pay for itself.",
+        "question_text": "Explain two issues with the survey for Roseau Bay Rum.",
+        "model_answer": "Point 1: Only 25% of 300 replied [k], so 225 views are missing [an]. Their views on £32 rum may differ [app].\n\nPoint 2: The survey may not explain 65 bottles lost to the £24 rival [k][app]. New casks address taste, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Low response may bias results",
+            "Survey may miss cause"
           ],
           "application_max_2": [
-            "Roseau Bay Rum sells 580 bottles a year at £32 against the rival's £24, having lost 65 bottles",
-            "The 65 fewer bottles cost £2,080 a year, while spending £3,400 on new casks is large"
+            "75 of 300, £32 rum and £24 rival",
+            "65 fewer bottles"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £32 and recover 65 bottles, protecting £2,080",
-            "Cutting to £28 is cheaper and faster, but £3,400 needs many extra bottles to be repaid"
+            "Missing buyers change findings",
+            "Casks may not fix a price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -12234,20 +12234,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingston Blue Mountain Coffee in deciding whether it should spend £7,800 on a roaster.",
-        "model_answer": "Point 1: [k] Investing in a roaster could help Kingston Blue Mountain Coffee compete with the rival rather than rely on price alone. [app] It sells 2,100 bags a month at £26 to customers in Kingston, while the rival charges £20 and 240 fewer bags were bought. [an] A stronger offer could justify the £26 price, win back some lost sales and protect the £6,240 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 240 fewer bags represent £6,240 of lost revenue a month, and spending £7,800 on a roaster is a large sum for Kingston Blue Mountain Coffee. [an] A cut to £23 would be a cheaper first step and could recover sales sooner, whereas £7,800 would need many extra bags to pay for itself.",
+        "question_text": "Explain two problems with the panel evidence for Kingston Blue Mountain Coffee.",
+        "model_answer": "Point 1: Only 25% of 600 gave ratings [k], so 450 views are missing [an]. Silent drinkers may judge the £26 coffee differently [app].\n\nPoint 2: The panel may not explain 240 bags lost to the £20 rival [k][app]. A roaster addresses quality, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Low response may bias results",
+            "Panel may miss cause"
           ],
           "application_max_2": [
-            "Kingston Blue Mountain Coffee sells 2,100 bags a month at £26 against the rival's £20, having lost 240 bags",
-            "The 240 fewer bags cost £6,240 a month, while spending £7,800 on a roaster is large"
+            "150 of 600, £26 coffee and £20 rival",
+            "240 fewer bags"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £26 and recover 240 bags, protecting £6,240",
-            "Cutting to £23 is cheaper and faster, but £7,800 needs many extra bags to be repaid"
+            "Missing views change findings",
+            "Roaster may not fix price issue"
           ]
         },
         "qwen_marking_keys": {
@@ -12357,20 +12357,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Port of Spain Steel Pans in deciding whether it should spend £8,400 on tuning tools.",
-        "model_answer": "Point 1: [k] Investing in tuning tools could help Port of Spain Steel Pans compete with the workshop rather than rely on price alone. [app] It sells 340 pans a year at £180 to customers in Port of Spain, while the workshop charges £140 and 40 fewer pans were bought. [an] A stronger offer could justify the £180 price, win back some lost sales and protect the £7,200 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 40 fewer pans represent £7,200 of lost revenue a year, and spending £8,400 on tuning tools is a large sum for Port of Spain Steel Pans. [an] A cut to £160 would be a cheaper first step and could recover sales sooner, whereas £8,400 would need many extra pans to pay for itself.",
+        "question_text": "Explain two marketing mix decisions for Port of Spain Steel Pans.",
+        "model_answer": "Point 1: Cutting price from £180 to £160 narrows the gap to the £140 workshop [app]. It may recover 40 sales [an], but each earns less [k].\n\nPoint 2: Tuning tools can improve sound quality [k]. They cost £8,400 [app], above the annual loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Price can meet rival offers",
+            "Tools can improve quality"
           ],
           "application_max_2": [
-            "Port of Spain Steel Pans sells 340 pans a year at £180 against the workshop's £140, having lost 40 pans",
-            "The 40 fewer pans cost £7,200 a year, while spending £8,400 on tuning tools is large"
+            "£180 to £160 versus £140 and 40 pans",
+            "£8,400 tools and 340 pans"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £180 and recover 40 pans, protecting £7,200",
-            "Cutting to £160 is cheaper and faster, but £8,400 needs many extra pans to be repaid"
+            "Lower price needs volume",
+            "Tool cost is high"
           ]
         },
         "qwen_marking_keys": {

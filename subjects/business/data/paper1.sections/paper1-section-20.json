@@ -305,20 +305,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Paulista Bakehouse Ltd in deciding whether it should introduce job descriptions and advertise externally rather than rely on word of mouth.",
-        "model_answer": "Point 1: Written criteria improve the match of recruits [k]. At Paulista Bakehouse Ltd seven counter assistant posts cost £1,850 each and turnover is 34%, so structured interviews can reduce failed hires [app]. Clear duties also make the five-minute chat more useful [an].\n\nPoint 2: Word of mouth is free and fast and uses trusted recommendations [k]. The nine bakeries of Paulista Bakehouse Ltd employ only 90 staff and seven posts are empty, so adverts and paperwork could delay hiring [app], and suggested friends often stay because they know the workplace [an].",
+        "question_text": "Explain two reasons why the lack of job descriptions may make recruitment harder for Paulista Bakehouse Ltd.",
+        "model_answer": "Point 1: Without a job description the owner cannot state clear duties [k], so applicants do not know what the counter assistant role involves and suitable candidates may not apply [an], leaving the 7 posts vacant for longer [app] while existing staff cover extra shifts.\n\nPoint 2: A job description provides the basis for a person specification and interview questions [k], so the five-minute chat tests nothing specific and weak selection lets unsuitable people through [an], which helps explain why turnover is 34% and each failed hire costs part of the £12,950 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written criteria improve the match of recruits",
-            "Word of mouth is free, fast and uses trusted recommendations"
+            "Job descriptions define duties so applicants can self-assess",
+            "They provide the basis for a person specification and selection"
           ],
           "application_max_2": [
-            "Seven vacancies at £1,850 each and 34% turnover",
-            "Nine bakeries with 90 staff cannot wait weeks for replies"
+            "No written duties for the 7 counter assistant posts",
+            "Five-minute interview with no set criteria"
           ],
           "analysis_max_2": [
-            "Structured interviews could cut failed hires and costs",
-            "Advertising may delay filling seven empty posts"
+            "Unclear roles deter suitable applicants so vacancies last longer",
+            "Weak selection raises unsuitable hires and turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -929,20 +929,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Deccan Auto Components Ltd in deciding whether it should translate every notice and add picture symbols rather than rely on supervisors.",
-        "model_answer": "Point 1: Visual and translated messages reach all workers, including new starters [k]. At Deccan Auto Components Ltd 91 workers cannot read the local language and 22 machine operator posts are vacant [app], so a picture warning at the press removes the misunderstanding that caused two accidents last month [an].\n\nPoint 2: Translating into five languages is slow and symbols can be ambiguous [k]. Managers at Deccan Auto Components Ltd must cover five languages among 260 workers with 17% turnover [app], while supervisors can explain unusual hazards face to face and check that workers understand [an].",
+        "question_text": "Explain two ways language differences may cause communication problems at Deccan Auto Components Ltd.",
+        "model_answer": "Point 1: Written notices in one language cannot be read by 91 of the 260 workers [k][app], so a warning sign beside a press may be ignored and the misunderstanding that caused two accidents last month will repeat [an], raising the risk of injury and of a safety inspection closing the line.\n\nPoint 2: Five spoken languages on the shop floor make verbal instructions unreliable [k], because a supervisor's explanation may be translated differently by each team, so machine settings are wrong [an], parts are scrapped and the 22 vacant operator posts are filled by people who need even more explanation [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Visuals and translations reach all workers",
-            "Translation is slow and symbols can be unclear"
+            "Written messages are useless to those who cannot read the language",
+            "Translation between languages distorts meaning"
           ],
           "application_max_2": [
-            "91 workers cannot read notices and 22 operator posts are vacant",
-            "Five languages among 260 workers at Deccan Auto Components"
+            "91 workers cannot read the local language",
+            "Two accidents blamed on a misunderstood warning sign"
           ],
           "analysis_max_2": [
-            "A picture warning prevents a repeat of two accidents",
-            "Supervisors can check understanding face to face"
+            "Ignored warnings raise accident and shutdown risk",
+            "Misunderstood settings cause scrap and slow training"
           ]
         },
         "qwen_marking_keys": {
@@ -2174,20 +2174,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Leipzig Tooling Ltd in deciding whether it should centralise sales and purchasing.",
-        "model_answer": "Point 1: Centralisation cuts duplication and gives consistent prices [k]. At Leipzig Tooling Ltd three departments pay £72,000 a year for duplicate software and departments quote customers separately [app], so one team could save money and free the 190 staff to fill seven toolmaker posts [an].\n\nPoint 2: Centralisation can be slow and less responsive to local needs [k]. The five departments at Leipzig Tooling Ltd have different customers for metal dies [app], so a central office may delay urgent special steel and lose the flexibility of small-batch work [an].",
+        "question_text": "Explain two problems caused by each department buying materials and quoting separately at Leipzig Tooling Ltd.",
+        "model_answer": "Point 1: Separate buying means the five departments cannot combine orders [k], so each pays list price and three even pay £72,000 for duplicate software [app], raising costs that must be recovered in die prices and making the firm less competitive [an].\n\nPoint 2: Independent quoting lets two departments give a customer different prices for the same die [k], which confuses buyers and damages the firm's reputation, while the 190 staff waste time correcting quotes and the 7 vacant toolmaker posts are filled more slowly [app][an] because purchasing keeps changing suppliers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Centralisation removes duplication and gives consistent prices",
-            "Centralisation can be slow and less responsive"
+            "Separate purchasing loses bulk-buying discounts",
+            "Independent quotations create inconsistent prices"
           ],
           "application_max_2": [
-            "Three departments pay £72,000 for duplicate software",
-            "Five departments and 190 staff making metal dies in Leipzig"
+            "Three departments pay £24,000 each for duplicate software",
+            "Five departments quote customers separately"
           ],
           "analysis_max_2": [
-            "Savings help cover seven vacant toolmaker posts",
-            "Urgent materials may be delayed for small batches"
+            "Higher costs weaken competitiveness",
+            "Conflicting prices confuse customers and waste staff time"
           ]
         },
         "qwen_marking_keys": {
@@ -2671,20 +2671,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Douro Furniture Ltd in deciding whether it should remove three layers of management and give team leaders authority over daily production.",
-        "model_answer": "Point 1: Removing three of the six layers shortens the chain of command, so instructions reach the Porto workshop faster [k]; with nine junior managers at £44,000 each, the firm could save £396,000 a year and let team leaders approve tools for the 8 vacant cabinetmaker posts [app], which should speed production and reduce delays [an].\n\nPoint 2: Team leaders may lack the experience to plan work for 170 staff, and removing experienced managers leaves gaps in scheduling and quality control [k]; the £396,000 saving could be quickly lost through poor decisions on oak table quality [app], so output and morale could suffer [an].",
+        "question_text": "Explain two problems caused by having six layers of management at Douro Furniture Ltd.",
+        "model_answer": "Point 1: Each extra layer slows down instructions [k], so a change to a table design passes through six levels before reaching the workshop [an], and the 8 vacant cabinetmaker posts are filled more slowly [app] because approval for new tools takes weeks.\n\nPoint 2: Layers add salary cost and distance managers from the work [k], and with nine junior managers earning £44,000 the firm spends £396,000 a year on supervision rather than on the workshop [app], so nobody feels responsible for quality and faults are discovered only at final assembly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer management layers shorten the chain of command and cut salary costs.",
-            "Removing experienced managers can create gaps in skills and control."
+            "More layers slow communication",
+            "Extra layers add cost and reduce direct contact with work"
           ],
           "application_max_2": [
-            "Douro Furniture Ltd has six layers and nine junior managers earning £44,000 each.",
-            "8 cabinetmaker posts are vacant among 170 staff in Porto."
+            "Six layers between owner and workshop",
+            "Nine junior managers costing £396,000 a year"
           ],
           "analysis_max_2": [
-            "Decisions on tools and designs should be faster, helping fill the 8 vacancies.",
-            "Inexperienced team leaders may make costly scheduling and quality mistakes."
+            "Design changes and recruitment are delayed",
+            "Costly supervision with unclear responsibility for quality"
           ]
         },
         "qwen_marking_keys": {
@@ -2922,20 +2922,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cordoba Solar Ltd installs rooftop panels from an office in Cordoba, Argentina, with 105 staff. Labour turnover in deciding whether Cordoba Solar Ltd should replace WhatsApp with formal emails and daily briefings.",
-        "model_answer": "Point 1: Emails create a written record and a daily briefing lets installers ask questions, so urgent roof-loading instructions in Cordoba are separated from social chat [k]; with 21 of 84 messages arriving outside working hours, the 105 staff would get clear, timely information [app], which should reduce errors and help lower the 22% turnover [an].\n\nPoint 2: WhatsApp is instant and reaches installers on rooftops where email is slow to check [k]; the real problem at Cordoba Solar Ltd is unclear rules about message types and working hours [app], so formal emails may delay urgent warnings without solving the underlying issue [an].",
+        "question_text": "Explain two communication problems caused by using WhatsApp groups for official instructions at Cordoba Solar Ltd.",
+        "model_answer": "Point 1: Chat messages are mixed with social talk [k], so an urgent safety instruction can be buried among jokes and missed [an], and with 25% arriving outside working hours the 105 staff either switch off or feel they can never escape work [app], which lowers morale and feeds the 22% turnover.\n\nPoint 2: Group messages are informal and leave no clear record of who has read them [k], so the 10 vacant installer posts are covered by new staff who never saw the roof-loading rule [app], raising the risk of unsafe installation and costly call-backs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written communication provides a permanent record and can be checked later.",
-            "Instant messaging is fast but informal and can mix urgent and trivial messages."
+            "Informal chat buries important messages",
+            "Group messaging gives no reliable record of receipt"
           ],
           "application_max_2": [
-            "21 of 84 last week's messages at Cordoba Solar Ltd arrived outside working hours.",
-            "105 staff and 10 vacant installer posts in Cordoba."
+            "Seven WhatsApp groups used for official instructions",
+            "25% of messages outside working hours"
           ],
           "analysis_max_2": [
-            "Emails and briefings should cut confusion and may reduce 22% turnover.",
-            "Replacing the app entirely could slow urgent rooftop warnings."
+            "Staff miss safety instructions or feel always on call",
+            "New installers miss rules, causing unsafe work"
           ]
         },
         "qwen_marking_keys": {
@@ -3170,20 +3170,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Buriganga Fabrics Ltd in deciding whether it should appoint two more supervisors at £18,000 each.",
-        "model_answer": "Point 1: Cutting the span from 60 to 40 workers means each supervisor can check more looms and reach the night shift [k]; the two appointments cost £36,000 a year but could reduce faulty cloth and train workers for the 26 vacant machine operator posts [app], so the 30% turnover and 11.5% absence may fall [an].\n\nPoint 2: Supervision alone may not solve low pay or poor conditions, and the £36,000 could instead raise wages for the 240 production workers [k]; extra managers also add cost without guaranteeing better instruction on the night shift at Buriganga Fabrics Ltd [app], so the saving may never appear [an].",
+        "question_text": "Explain two problems caused by each supervisor controlling 60 workers at Buriganga Fabrics Ltd.",
+        "model_answer": "Point 1: With 60 workers to watch [app], a supervisor cannot check each loom [k], so a broken thread runs for hours before anyone notices, producing faulty cloth that must be sold cheaply and reducing the value of output [an].\n\nPoint 2: A wide span leaves no time to pass instructions to the night shift or train new operators [k], so the 26 vacant machine operator posts are filled by people who learn by watching [app], and mistakes repeat because nobody corrects them, which helps explain the 30% turnover and 11.5% absence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A smaller span of control improves supervision and training.",
-            "Higher pay may address causes of turnover that supervision cannot fix."
+            "Wide spans mean less supervision of each worker",
+            "Wide spans leave no time for training and communication"
           ],
           "application_max_2": [
-            "240 workers, four supervisors with 60 each; two more at £18,000 = £36,000.",
-            "26 machine operator posts vacant; absence 11.5% in Dhaka."
+            "60 workers per supervisor",
+            "26 vacant machine operator posts"
           ],
           "analysis_max_2": [
-            "Faults should be found earlier and night-shift instructions improved.",
-            "Spending on wages may retain more staff than extra supervisors."
+            "Faults run unnoticed and reduce output value",
+            "Untrained staff repeat mistakes and leave"
           ]
         },
         "qwen_marking_keys": {
@@ -3670,20 +3670,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashanti Cocoa Processing Ltd in deciding whether it should let supervisors approve orders below £2,000.",
-        "model_answer": "Point 1: Delegating the 45 small orders each month removes the three-week wait for parts and frees the owner to plan [k]; supervisors at the Kumasi plant could keep machines running and cover the 15 vacant maintenance posts more effectively [app], so output and morale among the 200 staff should improve [an].\n\nPoint 2: Supervisors may not understand the cash position and 45 orders a month still add up to a large sum [k]; scattering purchasing at Ashanti Cocoa Processing Ltd could lose control of supplier quality and overspending [app], so the £2,000 limit may need tighter checks [an].",
+        "question_text": "Explain two problems caused by the owner signing every purchase order at Ashanti Cocoa Processing Ltd.",
+        "model_answer": "Point 1: Every order waits for one person, so supervisors wait up to three weeks for parts [app], and machines stand idle [k] while the 15 maintenance posts remain unfilled because tools and spares arrive late, reducing output and delaying customer deliveries [an].\n\nPoint 2: The owner spends time on 60 routine orders a month instead of planning and selling [app], and supervisors feel they are not trusted [k], which lowers morale among the 200 staff, so absence rises to 8.5% and some of the 18% who leave blame slow decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds routine purchasing and frees senior managers.",
-            "Without controls, delegated spending can lead to overspending and poor suppliers."
+            "Centralised approval creates delays and idle equipment",
+            "Senior managers waste time on routine work and staff feel distrusted"
           ],
           "application_max_2": [
-            "45 of 60 monthly orders are below £2,000; waits of three weeks in Kumasi.",
-            "15 maintenance posts vacant among 200 staff."
+            "Supervisors wait up to three weeks for parts",
+            "60 orders a month need the owner's signature"
           ],
           "analysis_max_2": [
-            "Faster parts should raise output and morale.",
-            "Loose controls risk higher costs and inconsistent quality."
+            "Machines stand idle and output falls",
+            "Low trust raises absence and resignation"
           ]
         },
         "qwen_marking_keys": {
@@ -3917,20 +3917,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Torrens Valley Orchards Ltd in deciding whether it should switch to mobile phone alerts rather than letters.",
-        "model_answer": "Point 1: Alerts reach workers wherever they are staying and can be sent the same day [k]; the 36 staff with no fixed address would receive spray and start-time instructions, and 7 packing posts are vacant [app], so missed shifts and wasted apples should fall [an].\n\nPoint 2: Some seasonal workers may not own a smartphone or have credit, and alerts can be ignored [k]; the £1,296 spent on postage could fund a phone tree through crew leaders at Torrens Valley Orchards Ltd [app], which may be more reliable than text alone [an].",
+        "question_text": "Explain two communication problems caused by sending instructions by letter to orchard workers at Torrens Valley Orchards Ltd.",
+        "model_answer": "Point 1: Letters go to home addresses [k], but 36 of the 90 staff have no fixed address and move between farms [app], so instructions about spray safety or start times never arrive and workers turn up unprepared [an].\n\nPoint 2: A letter is slow and one-way [k], giving no chance to ask questions before the next day's picking, and with 7 packing posts vacant the supervisor must repeat everything verbally [app], so the £1,296 postage buys little and mistakes waste fruit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mobile messages reach a dispersed workforce quickly.",
-            "Not all workers have access to or read electronic messages."
+            "The channel does not reach workers without fixed addresses",
+            "Letters are slow and allow no immediate feedback"
           ],
           "application_max_2": [
-            "36 of 90 staff have no fixed address; 7 packing posts vacant.",
-            "Postage costs £1,296 over 12 weeks for 90 letters at £1.20."
+            "36 of 90 staff have no fixed address",
+            "£1,296 spent on postage over 12 weeks"
           ],
           "analysis_max_2": [
-            "Fewer missed instructions should reduce wasted fruit.",
-            "A backup may be needed for workers without smartphones."
+            "Instructions arrive late or not at all",
+            "Supervisors repeat messages and fruit is wasted"
           ]
         },
         "qwen_marking_keys": {
@@ -4165,20 +4165,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bologna Packaging Ltd in deciding whether it should appoint a third production manager for nights rather than set up a joint committee.",
-        "model_answer": "Point 1: A third manager gives the night shift one line of authority, so conflicting orders end and the 6 vacant print operator posts can be trained consistently [k]; the 150 staff in Bologna would have one person responsible for carton quality [app], so waste and 5.3% absence should fall [an].\n\nPoint 2: A third manager adds a salary and narrows each span from 75 to 50 workers, which may slow decisions [k]; a committee of the two existing managers could cover nights without extra cost at Bologna Packaging Ltd [app], although shared responsibility often delays action [an].",
+        "question_text": "Explain two problems caused by unclear authority over the night shift at Bologna Packaging Ltd.",
+        "model_answer": "Point 1: When two managers both give orders [app], night staff cannot tell which to follow [k], so a print run may be set up with the wrong ink and cartons are wasted, adding cost and delaying customer orders [an].\n\nPoint 2: Unclear authority means nobody is accountable when something goes wrong [k], so the 6 vacant print operator posts are filled without proper induction and mistakes are blamed on the shift rather than fixed [app], lowering morale among the 150 staff and keeping absence at 5.3% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Unity of command makes one manager accountable for a shift.",
-            "A committee shares authority but can be slow to decide."
+            "Conflicting instructions mean staff cannot know which order is valid",
+            "Unclear authority removes accountability"
           ],
           "application_max_2": [
-            "Two managers each control 75 of 150 staff; 6 print operator posts vacant.",
-            "Night shift receives conflicting instructions in Bologna."
+            "Two managers each controlling 75 workers",
+            "Neither in charge of the night shift"
           ],
           "analysis_max_2": [
-            "One manager should cut waste and improve training.",
-            "A committee avoids cost but may fail to decide."
+            "Wrong set-ups waste materials and delay orders",
+            "Mistakes repeat and morale falls"
           ]
         },
         "qwen_marking_keys": {
@@ -4411,20 +4411,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Waikato Dairy Co-op Ltd in deciding whether it should rotate meeting times and circulate written minutes.",
-        "model_answer": "Point 1: Rotating the meeting lets each shift attend in turn and minutes give the 39 night-shift workers the same information [k]; all 130 staff in Hamilton would then understand milk-collection decisions [app], so mistakes and second-hand rumours should fall [an].\n\nPoint 2: Repeated meetings take managers' time and minutes may go unread by tired drivers [k]; a short briefing at each shift handover at Waikato Dairy Co-op Ltd could reach the 6 new tanker drivers more directly [app], so formal minutes may add paperwork without improving understanding [an].",
+        "question_text": "Explain two communication problems caused by holding the only staff meeting at 9am at Waikato Dairy Co-op Ltd.",
+        "model_answer": "Point 1: The 39 night-shift workers are finishing work at 9am and cannot attend [app], so they learn about changes second-hand, and a wrong version of a milk-collection instruction may be passed on [k], causing spoiled loads and customer complaints [an].\n\nPoint 2: One meeting for 130 staff is overcrowded and gives little chance to speak [k], so drivers on the 6 vacant tanker posts feel unheard and rely on informal talk [app], which weakens trust in management and could raise absence above the current 4.1% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rotating meetings includes staff on different shifts.",
-            "Brief handover talks can be more effective than written minutes alone."
+            "One meeting time excludes staff on other shifts",
+            "A single large meeting limits participation"
           ],
           "application_max_2": [
-            "39 night-shift staff miss the 9am meeting; 130 staff total in Hamilton.",
-            "6 tanker driver posts vacant at Waikato Dairy Co-op Ltd."
+            "39 of 130 staff finish the night shift at 9am",
+            "Decisions reach those workers second-hand"
           ],
           "analysis_max_2": [
-            "Inclusion should reduce mistakes in milk collection.",
-            "Long minutes may be ignored by drivers."
+            "Rumour distorts instructions and spoils loads",
+            "Unheard staff lose trust and attendance suffers"
           ]
         },
         "qwen_marking_keys": {
@@ -4534,20 +4534,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Debrecen Medical Devices Ltd in deciding whether it should introduce a quality bonus and team tasks rather than increase the output bonus.",
-        "model_answer": "Point 1: A quality bonus gives workers a reason to check syringes, so the 680 faulty units a week should fall [k]; team tasks encourage operators to report faults, which matters for the 170 staff making medical components in Debrecen [app], so hospital customers get safer products [an].\n\nPoint 2: Quality checks may slow the line and reduce the 50 units each worker currently produces [k]; a team bonus lets weak workers share rewards earned by stronger ones at Debrecen Medical Devices Ltd [app], which may demotivate the best operators [an].",
+        "question_text": "Explain two reasons why an output-only bonus may reduce quality at Debrecen Medical Devices Ltd.",
+        "model_answer": "Point 1: The bonus rewards speed rather than care [k], so workers push 50 units through and skip checks to earn more, which helps explain why inspectors reject 8% of weekly output [app], or 680 units, wasting materials and delaying hospital orders [an].\n\nPoint 2: Individual bonuses discourage cooperation [k], so an operator who spots a fault in a colleague's syringe has no reason to report it, and with 14 machine operator posts vacant the pressure to keep the line moving overrides quality [app], damaging the firm's reputation with medical buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rewarding quality improves product standards.",
-            "Team rewards can reduce individual effort incentives."
+            "Bonuses based on output encourage speed over care",
+            "Individual rewards discourage cooperation and reporting"
           ],
           "application_max_2": [
-            "680 faulty units a week from 8,500 units; 14 operator posts vacant.",
-            "170 staff in Debrecen each make 50 units weekly."
+            "8% of units rejected, 680 a week",
+            "14 vacant machine operator posts"
           ],
           "analysis_max_2": [
-            "Fewer rejects should satisfy medical customers.",
-            "Slower output and free-riding may reduce total pay."
+            "Skipped checks waste materials and delay orders",
+            "Faults go unreported and reputation suffers"
           ]
         },
         "qwen_marking_keys": {
@@ -4657,20 +4657,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cuenca Hat Company Ltd in deciding whether it should publish an organisation chart with clear job roles.",
-        "model_answer": "Point 1: A chart shows each of the 80 staff who their supervisor is, ending overlapping duties in the four departments [k]; in Cuenca this should stop duplicate decisions and free time to train people for the 5 vacant blocking posts [app], so quality and 6.7% absence may improve [an].\n\nPoint 2: A chart describes posts on paper but cannot capture the flexibility of a small hat workshop [k]; rigid roles at Cuenca Hat Company Ltd may make weavers refuse work outside their box [app], slowing production of Panama hats [an].",
+        "question_text": "Explain two problems caused by having no organisation chart at Cuenca Hat Company Ltd.",
+        "model_answer": "Point 1: Without a chart [k], workers do not know which supervisor decides [app], so they ask two people and receive different answers, which delays a simple decision about hat blocking and wastes the time of 80 staff [an].\n\nPoint 2: Overlapping roles mean tasks fall between departments or are done twice [k], so the 5 vacant blocking posts are covered by whoever is free rather than a trained person [app], lowering quality and making responsibility impossible to trace when a hat is faulty [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Charts clarify authority and reduce overlapping roles.",
-            "Too much rigidity can reduce flexibility in small firms."
+            "No chart leaves staff unsure who has authority",
+            "Overlapping roles create duplication and gaps"
           ],
           "application_max_2": [
-            "80 staff, four departments, 5 vacant blocking posts in Cuenca.",
-            "Workers ask two supervisors for the same decision."
+            "Workers ask two supervisors for the same decision",
+            "5 vacant blocking posts"
           ],
           "analysis_max_2": [
-            "Clearer roles should cut delays and train blockers.",
-            "Rigid roles could cause staff to refuse extra tasks."
+            "Decisions are delayed and time is wasted",
+            "Quality falls and responsibility cannot be traced"
           ]
         },
         "qwen_marking_keys": {
@@ -4780,20 +4780,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Faisalabad Knitwear Ltd in deciding whether it should recruit directly through the job centre rather than use the labour contractor.",
-        "model_answer": "Point 1: Direct recruitment saves £3,500 across the 28 posts and lets the firm explain pay, hours and safety before hiring [k]; in Faisalabad this should reduce first-month quits among the 220 staff [app], easing 35% turnover and the 28 vacancies [an].\n\nPoint 2: The contractor can supply 28 workers quickly, whereas the job centre may be slow and find few applicants for night shifts [k]; paying £220 avoids paperwork at Faisalabad Knitwear Ltd [app], so production may keep running without delay [an].",
+        "question_text": "Explain two problems caused by recruiting through a labour contractor at Faisalabad Knitwear Ltd.",
+        "model_answer": "Point 1: The contractor is paid £220 a worker whether or not the person suits the job [k][app], so the firm has no say in who is sent, and unsuitable workers leave within a month, helping explain 35% turnover and the 28 posts reopening [an].\n\nPoint 2: Workers recruited this way may feel loyal to the contractor rather than the firm and receive little explanation of pay or safety [k], so absence reaches 12.4% and supervisors spend time retraining replacements instead of raising output [app][an], while the £6,160 fee is wasted.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct hiring cuts costs and allows better screening.",
-            "Agencies can supply staff faster than job centres."
+            "The business cannot control who the contractor sends",
+            "Contract workers may lack loyalty and proper information"
           ],
           "application_max_2": [
-            "£3,500 saved on 28 posts; £220 contractor vs £95 direct.",
-            "220 staff in Faisalabad, 35% turnover, 12.4% absence."
+            "£220 paid per worker",
+            "35% turnover and 12.4% absence"
           ],
           "analysis_max_2": [
-            "Better information should reduce early leaving.",
-            "Slower hiring may leave machines idle."
+            "Unsuitable workers leave and posts reopen",
+            "Supervisors waste time retraining and fees are lost"
           ]
         },
         "qwen_marking_keys": {
@@ -4904,20 +4904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aarhus Wind Components Ltd in deciding whether it should install digital terminals rather than keep printing weekly packs.",
-        "model_answer": "Point 1: Terminals show the latest drawing the moment it changes, so welders never use old dimensions [k]; this ends the waste caused by 168 printed pages a week at the Aarhus plant and helps train the 9 new welders [app], so steel scrap should fall [an].\n\nPoint 2: Terminals cost money to buy and maintain, and welders may find a large paper drawing easier to read at the bench [k]; a simple colour-coded version system for the 12 drawings at Aarhus Wind Components Ltd could solve confusion more cheaply [app], so full digitisation may not be needed [an].",
+        "question_text": "Explain two problems caused by working from printed drawing packs at Aarhus Wind Components Ltd.",
+        "model_answer": "Point 1: Printed packs cannot be updated once distributed [k], so when a drawing changes the 160 staff may still weld to the old dimensions [an], producing housings that do not fit and turning steel into scrap [app].\n\nPoint 2: Printing 12 drawings 14 times a week creates 168 pages that must be sorted and delivered to each workstation [k], so time is wasted and old and new versions get mixed up [an], while the 9 vacant welder posts are filled by people who cannot tell which sheet is current [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Real-time digital information prevents use of outdated drawings.",
-            "Paper systems are cheap but risk version confusion."
+            "Printed copies become out of date when drawings change",
+            "Distributing and sorting paper copies wastes time and mixes versions"
           ],
           "application_max_2": [
-            "12 drawings printed 14 times weekly = 168 pages; 9 welder posts vacant.",
-            "160 staff making turbine housings in Aarhus."
+            "12 drawings printed 14 times a week, 168 pages",
+            "9 vacant welder posts"
           ],
           "analysis_max_2": [
-            "Less scrap and faster training should follow.",
-            "A colour-coded paper system could be a cheaper fix."
+            "Welding to old dimensions creates scrap",
+            "Version confusion slows new welders"
           ]
         },
         "qwen_marking_keys": {
@@ -5152,20 +5152,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Brewery Ltd in deciding whether it should appoint an operations manager at £86,000.",
-        "model_answer": "Point 1: An operations manager would coordinate the three teams and end duplicated maintenance [k]; the extra £86,000 should be recovered through fewer stoppages and help organise the 4 vacant delivery posts in Ghent [app], so output becomes smoother [an].\n\nPoint 2: The salary bill would rise to £242,000 a year and add a layer between owner and brewery [k]; the owner could chair a weekly planning meeting with the three supervisors at almost no cost at Ghent Brewery Ltd [app], so the appointment may not be necessary [an].",
+        "question_text": "Explain two problems caused by the owner doing no planning or coordination at Ghent Brewery Ltd.",
+        "model_answer": "Point 1: Without coordination [k], the three supervisors order maintenance separately [app], so the same pump is serviced twice while another is neglected, wasting money and risking a stoppage during a brew [an].\n\nPoint 2: Clashing production targets mean one team brews a batch [k] while another plans a clean-down of the same vessel, so output is lost and workers are unsure which instruction to follow [an], while the 4 vacant delivery posts are filled without a clear schedule [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Coordination can save costs from duplicated work.",
-            "A weekly meeting is a cheaper alternative to a new manager."
+            "No coordination duplicates work and wastes resources",
+            "Clashing targets leave staff unsure which instruction to follow"
           ],
           "application_max_2": [
-            "£86,000 manager on top of three £52,000 supervisors = £242,000.",
-            "110 staff in Ghent, 4 delivery posts vacant, owner does no planning."
+            "Three supervisors run teams independently",
+            "4 vacant delivery posts"
           ],
           "analysis_max_2": [
-            "Fewer stoppages should recover the salary.",
-            "A meeting may achieve coordination at little cost."
+            "Duplicated maintenance costs money and risks stoppages",
+            "Conflicting plans lose output and confuse staff"
           ]
         },
         "qwen_marking_keys": {
@@ -5398,20 +5398,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tampere Machine Vision Ltd in deciding whether it should buy a single shared communication system.",
-        "model_answer": "Point 1: One system lets a complaint logged on the factory floor appear immediately for design engineers [k]; the 170,000 emails a year could become searchable records, helping the 6 new engineers find past solutions in Tampere [app], so faults are fixed once [an].\n\nPoint 2: A shared system costs money to license and train staff, and some factory workers prefer paper forms at the machine [k]; cleaning up the existing process at Tampere Machine Vision Ltd might be cheaper than new software [app], so the investment may not be needed [an].",
+        "question_text": "Explain two communication problems caused by engineers and the factory floor using different systems at Tampere Machine Vision Ltd.",
+        "model_answer": "Point 1: A complaint recorded on a paper form never reaches the design team's email inbox [k][app], so the fault is not fixed and the customer complains again, which wastes the time of 85 staff and damages the firm's reputation for reliable inspection cameras [an].\n\nPoint 2: Two systems mean the same issue is recorded twice or not at all [k], and nobody knows which version is current, so the 6 vacant engineer posts are filled by people who cannot find past solutions [app][an], slowing every project and raising the risk of repeating a known fault.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Integrated systems reduce lost information across departments.",
-            "Software licences and training add cost."
+            "Separate systems prevent information from reaching the right team",
+            "Duplicate or missing records create confusion"
           ],
           "application_max_2": [
-            "170,000 internal emails a year; 6 engineer posts vacant in Tampere.",
-            "85 staff split between email and paper forms."
+            "Engineers use email, factory floor uses paper forms",
+            "6 vacant engineer posts"
           ],
           "analysis_max_2": [
-            "Faster fault fixing should improve customer satisfaction.",
-            "Cheaper process changes may achieve similar results."
+            "Unresolved complaints damage reputation",
+            "New engineers cannot find past solutions"
           ]
         },
         "qwen_marking_keys": {
@@ -5769,20 +5769,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mekong Garment Ltd in deciding whether it should introduce a formal recruitment pack with job descriptions and contracts.",
-        "model_answer": "Point 1: A job description and contract set out pay, hours and duties before a worker starts [k], so fewer of the 152 annual leavers quit in the first weeks [app], easing the 45 vacant machinist posts and 38% turnover at Mekong Garment Ltd [an].\n\nPoint 2: Producing packs takes time while 45 posts are empty and production is urgent [k]; many applicants may not read them at the gate in Phnom Penh [app], so a five-minute spoken explanation could work as well [an].",
+        "question_text": "Explain two problems caused by recruiting with only a sign at the gate at Mekong Garment Ltd.",
+        "model_answer": "Point 1: A gate sign gives no information about pay [k], hours or duties, so applicants arrive with wrong expectations and leave after discovering the wage [an], which helps explain 152 leavers a year and the 45 vacant machinist posts [app].\n\nPoint 2: Without a job description the firm cannot check whether applicants can use an industrial machine [k], so untrained people are hired and supervisors spend time teaching basics [an], while absence reaches 13.2% as workers who dislike the job simply stay away [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clear written terms reduce expectation mismatches.",
-            "Verbal explanations can reach low-literacy applicants quickly."
+            "A gate sign gives too little information about the job",
+            "No job description means skills cannot be checked"
           ],
           "application_max_2": [
-            "152 leavers a year; 45 machinist posts vacant in Phnom Penh.",
-            "400 staff, 38% turnover, 13.2% absence."
+            "152 employees leave each year",
+            "45 vacant machinist posts"
           ],
           "analysis_max_2": [
-            "Realistic information should cut early quitting.",
-            "Packs alone may be ignored without explanation."
+            "Wrong expectations cause early leaving",
+            "Untrained hires absorb supervisor time"
           ]
         },
         "qwen_marking_keys": {
@@ -5892,20 +5892,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antigua Textiles Ltd in deciding whether it should install visual alarms and train supervisors in sign language.",
-        "model_answer": "Point 1: Visual alarms warn the 12 deaf weavers directly and sign language lets supervisors explain safety without an interpreter [k]; with 9 new loom operators to train at Antigua Textiles Ltd, evacuation and instruction become clearer [app], so safety risks fall [an].\n\nPoint 2: Visual alarms and training cost money and supervisors may take months to become fluent [k]; moving deaf weavers near colleagues who can warn them costs nothing [app], although it still depends on someone noticing an alarm [an].",
+        "question_text": "Explain two communication problems caused by sound-only alarms at Antigua Textiles Ltd.",
+        "model_answer": "Point 1: The 12 deaf weavers cannot hear a fire alarm [k][app], so they depend on a colleague noticing and telling them, which delays evacuation and puts lives at risk if nobody is nearby [an].\n\nPoint 2: Machine warnings are also sound-only [k], so a deaf weaver may keep feeding a jammed loom [an], damaging cloth and the machine, and because the 9 vacant loom posts are filled by untrained staff the reliance on colleagues grows [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inclusive communication improves safety for deaf staff.",
-            "Reliance on colleagues to relay warnings is unreliable."
+            "Sound-only warnings exclude deaf employees",
+            "Reliance on colleagues delays response to danger"
           ],
           "application_max_2": [
-            "12 deaf weavers among 100 staff; 9 loom posts vacant in Antigua.",
-            "All fire and machine alarms are sound-only."
+            "12 deaf weavers",
+            "9 vacant loom posts"
           ],
           "analysis_max_2": [
-            "Direct warnings should speed evacuation and training.",
-            "Cheaper alternatives still leave staff dependent."
+            "Evacuation is delayed and lives are at risk",
+            "Jammed machines damage cloth and equipment"
           ]
         },
         "qwen_marking_keys": {
@@ -6015,20 +6015,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sousse Olive Oil Ltd in deciding whether it should introduce the harvest bonus rather than give teams responsibility for planning and quality.",
-        "model_answer": "Point 1: A bonus of £6 a tonne gives an immediate reason to press more olives, and £108 a week is visible during the harvest [k]; at Sousse this should raise output and help fill the 15 vacant press operator posts [app], so earnings and morale rise [an].\n\nPoint 2: A bonus rewards quantity, so workers may rush and leave oil in the paste, lowering quality [k]; team responsibility gives the 125 staff at Sousse Olive Oil Ltd control and lasting motivation [app], which a temporary payment may not provide [an].",
+        "question_text": "Explain two ways a harvest bonus of £6 a tonne may motivate press operators at Sousse Olive Oil Ltd.",
+        "model_answer": "Point 1: Taylor argued that pay tied to output raises effort [k], and at £6 a tonne a worker pressing 18 tonnes earns £108 extra a week [app], so there is a clear reason to keep the press running and waste less fruit [an].\n\nPoint 2: A bonus recognises effort during the harvest [k], which supports Maslow's esteem needs, so the 125 staff feel their extra work is noticed and are less likely to leave [an], helping fill the 15 vacant press operator posts [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Output bonuses raise short-term effort.",
-            "Job responsibility can provide lasting motivation."
+            "Taylor: output-linked pay raises effort",
+            "Bonus provides recognition and meets esteem needs"
           ],
           "application_max_2": [
-            "£6 per tonne, 18 tonnes weekly = £108; 15 press posts vacant in Sousse.",
-            "125 staff, turnover 22%, absence 8.1%."
+            "£108 a week from 18 tonnes",
+            "15 vacant press operator posts"
           ],
           "analysis_max_2": [
-            "More pressing should raise earnings and recruitment.",
-            "Rushing could reduce oil quality."
+            "Clear reward for extra output reduces waste",
+            "Recognition improves retention"
           ]
         },
         "qwen_marking_keys": {
@@ -6139,20 +6139,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Montevideo Software Ltd in deciding whether it should replace laissez-faire leadership with a democratic leader who sets clear milestones.",
-        "model_answer": "Point 1: A democratic leader would agree milestones with each team, so deadlines are coordinated and the 84 developers know what to deliver first [k]; this should stop late payroll apps in Montevideo and make the 11 vacant posts attractive to programmers [app], so client complaints fall [an].\n\nPoint 2: Laissez-faire suits creative software work, and a leader who sets milestones may stifle initiative [k]; the owner could simply hold a fortnightly review at Montevideo Software Ltd [app], so a new leader may add cost without solving the problem [an].",
+        "question_text": "Explain two problems caused by laissez-faire leadership at Montevideo Software Ltd.",
+        "model_answer": "Point 1: Each team sets its own deadline [k][app], so releases are not coordinated and clients receive late or incomplete payroll apps, which damages the firm's reputation and may lose contracts [an].\n\nPoint 2: With no direction [k], junior developers do not know which tasks have priority and work is duplicated, so the 84 developers in post waste time and the 11 vacant developer posts are hard to fill [app] because new staff receive no clear brief [an], while turnover stays at 16%.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Democratic leadership with agreed goals can coordinate teams.",
-            "Too much control may reduce creativity in software work."
+            "No coordination means deadlines and releases slip",
+            "Junior staff lack direction and priorities"
           ],
           "application_max_2": [
-            "95 staff, 11 developer posts vacant, 84 developers in post in Montevideo.",
-            "Releases slip and clients complain."
+            "Each project team sets its own deadlines",
+            "11 vacant developer posts"
           ],
           "analysis_max_2": [
-            "Coordinated deadlines should satisfy clients.",
-            "A new leader may reduce developer autonomy."
+            "Late software damages reputation and loses contracts",
+            "New staff receive no clear brief"
           ]
         },
         "qwen_marking_keys": {

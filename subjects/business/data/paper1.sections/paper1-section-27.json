@@ -299,20 +299,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sallowfen Dairy in deciding whether it should buy the £18,000 drying unit.",
-        "model_answer": "Point 1: The unit removes an existing annual cost [k]. It ends the £9,000 whey disposal charge, so the £18,000 is recovered in two years and after that adds to the £40,000 profit [app]. A credible waste-to-feed story may also protect the £14 price with delicatessens [an].\n\nPoint 2: The outlay is large relative to profit and has running costs [k]. £18,000 is 45% of the £40,000 profit, and energy and servicing could cut the net saving below £9,000 [app]. If cheese output fell below 17,000 wheels, whey would shrink while the capital is already spent, making the 12,000-wheel break-even harder to justify [an].",
+        "question_text": "Explain two benefits to Sallowfen Dairy of reducing the whey it sends for disposal.",
+        "model_answer": "Point 1: Disposal currently costs £9,000 a year [k][app]. If the whey is dried and sold or fed to livestock, that payment falls and the money can cover part of the £96,000 of fixed costs, so the break-even output of 12,000 wheels is easier to reach from the current 17,000 [an].\n\nPoint 2: Delicatessens increasingly ask suppliers about environmental practice [k]. A dairy that turns waste into feed can advertise this on packs and in buyer meetings [app], which may protect the £14 price and win listings against cheaper competitors [an], although the directors must be able to prove the claim to keep trust.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the unit removes an existing disposal cost",
-            "energy and servicing reduce the net saving"
+            "Lower waste disposal costs",
+            "Stronger environmental reputation with buyers"
           ],
           "application_max_2": [
-            "£9,000 disposal charge at Sallowfen Dairy",
-            "£18,000 outlay against £40,000 profit and 17,000 wheels"
+            "£9,000 a year disposal cost",
+            "17,000 wheels and 12,000 break-even output"
           ],
           "analysis_max_2": [
-            "a waste-to-feed story protects the £14 price with delicatessens",
-            "falling output would reduce whey while the capital remains spent"
+            "Saved cost reduces the fixed-cost burden",
+            "Environmental proof supports price and listings"
           ]
         },
         "qwen_marking_keys": {
@@ -543,20 +543,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrymoor Optics in deciding whether it should spend £45,000 a year on a quality assurance programme.",
-        "model_answer": "Point 1: Poor quality risks valuable contracts [k]. One lost drone-maker contract would cost far more than the £4,536 rework, and preventing faults protects the £52 price [app]. Better quality may also avoid free replacements and keep the 8,400-lens output steady [an].\n\nPoint 2: The cost is high against measurable savings [k]. £45,000 is 62.5% of the £72,000 profit while rework is only £4,536, and the 6% fault rate might be cut by cheaper training or sharper inspection [app]. Spending ten times the rework cost is hard to defend without evidence of lost orders [an].",
+        "question_text": "Explain two benefits to Quarrymoor Optics of introducing quality assurance instead of relying only on quality control.",
+        "model_answer": "Point 1: Quality assurance checks work at each stage [k], so faults are found before a lens is finished. That should cut the 504 faulty lenses and the £4,536 of rework [app], and it protects the £52 price [an] because drone makers receive lenses that fit first time.\n\nPoint 2: Staff who own quality at their own workstation are more careful and suggest improvements [k]. Fewer returns protect Quarrymoor's reputation with drone makers [an], which matters more than the small rework bill because losing one large customer would cut output well below 8,400 lenses and leave the £180,000 of fixed costs spread over fewer units [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "poor quality can lose valuable contracts",
-            "the programme costs far more than measured rework"
+            "Faults are prevented at each stage of production",
+            "Staff take responsibility for quality in their own work"
           ],
           "application_max_2": [
-            "£4,536 rework and 504 faulty lenses at Quarrymoor",
-            "£45,000 programme against £72,000 profit"
+            "504 faulty lenses and £4,536 rework cost",
+            "8,400 lenses at a £52 selling price"
           ],
           "analysis_max_2": [
-            "one lost drone-maker contract would outweigh the rework cost",
-            "cheaper training could attack a 6% fault rate"
+            "Fewer returns protect price and delivery reliability",
+            "Reputation with drone makers protects sales volume"
           ]
         },
         "qwen_marking_keys": {
@@ -787,20 +787,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Minsterley Toffee in deciding whether it should install the £80,000 flow-production line for the supermarket order.",
-        "model_answer": "Point 1: The order adds useful volume [k]. 10,000 boxes at £3.50 contribution earn £35,000 a year, covering the £80,000 line in about two and a third years [app]. Output well above the 20,000 break-even spreads the £70,000 fixed costs and gives a national listing [an].\n\nPoint 2: It is a large bet on one buyer [k]. £80,000 is heavy when profit is £28,000, and supermarkets press for lower prices, so the £3.50 margin may shrink [app]. An inflexible line could damage the farm-shop trade at £6 a box, and if the chain delists the partners carry the costs alone [an].",
+        "question_text": "Explain two drawbacks for Minsterley Toffee of switching from batch production to flow production.",
+        "model_answer": "Point 1: The flow line costs £80,000 [app], which is nearly three times the current £28,000 profit. The partners would need a loan and higher fixed costs [k], so break-even rises from 20,000 boxes and the business is more exposed if supermarket orders fall [an].\n\nPoint 2: Flow production is inflexible and suits identical boxes [k]. Farm shops buy small batches of different flavours at £6 a box [app], and a line set for one recipe makes changing flavour slow and costly; a breakdown also stops the whole line, whereas batch pans can keep working, so the premium farm-shop trade may be lost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the order adds volume and contribution",
-            "the line is expensive and tied to one buyer"
+            "High capital cost and higher fixed costs",
+            "Inflexibility when flavours or pack sizes change"
           ],
           "application_max_2": [
-            "10,000 boxes earn £35,000 against the £80,000 line",
-            "£28,000 profit and £6 farm-shop boxes at Minsterley"
+            "£80,000 against £28,000 profit",
+            "Break-even rises from 20,000 boxes"
           ],
           "analysis_max_2": [
-            "higher output spreads the £70,000 fixed costs",
-            "a delisting would leave the partners with the costs"
+            "Higher fixed costs increase risk if orders fall",
+            "Loss of small batch flexibility endangers farm-shop sales"
           ]
         },
         "qwen_marking_keys": {
@@ -909,20 +909,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartsgrove Furniture in deciding whether it should invest £150,000 in the computer-aided manufacturing equipment.",
-        "model_answer": "Point 1: Accurate cutting lowers variable cost [k]. A £5 fall in the £27 variable cost saves 13,000 chairs x £5 = £65,000 a year, recovering £150,000 in about two and a third years [app]. It also makes custom hotel orders practical, supporting the £45 price [an].\n\nPoint 2: The outlay is high and may be idle [k]. £150,000 is more than two years of the £72,000 profit, and servicing and software push break-even above 9,000 chairs [app]. Hotels order in small numbers, so the equipment may stand unused while fixed costs continue [an].",
+        "question_text": "Explain two ways CAD could improve Hartsgrove Furniture's production.",
+        "model_answer": "Point 1: CAD lets designers try custom shapes on screen before any oak is cut [app]. Hotels want individual designs [k], so the company can show a drawing, alter it quickly and avoid expensive mistakes in solid wood, which reduces waste and protects the £18 contribution on each of 13,000 chairs [an].\n\nPoint 2: Designs can pass directly from CAD to the manufacturing equipment [k]. That shortens the time between a hotel's order and the first chair, so Hartsgrove can quote for smaller custom orders without losing the efficiency of its normal runs [an], although staff need training and the software carries a licence cost that adds to the £162,000 of fixed costs [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "accurate machinery can cut variable cost per chair",
-            "new equipment raises fixed costs"
+            "Designs are tested on screen before materials are cut",
+            "Design files link directly to manufacturing equipment"
           ],
           "application_max_2": [
-            "£65,000 saved on 13,000 chairs at Hartsgrove",
-            "£150,000 outlay against £72,000 profit and 9,000 break-even"
+            "Custom chair shapes for hotels",
+            "£18 contribution and £162,000 fixed costs"
           ],
           "analysis_max_2": [
-            "custom orders protect the £45 selling price",
-            "small hotel orders could leave the machine idle"
+            "Fewer costly mistakes reduce waste",
+            "Quicker quotes win small custom orders but add licence costs"
           ]
         },
         "qwen_marking_keys": {
@@ -1885,20 +1885,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonebury Marble in deciding whether it should accept the developer's offer of 1,300 extra worktops at £740 each.",
-        "model_answer": "Point 1: The gain is large [k]. At £120 contribution each, 1,300 worktops add £156,000, and after the £70,000 shift cost about £86,000 remains, more than the £75,600 profit [app]. It uses existing skills and premises to grow the business [an].\n\nPoint 2: The price and staffing create risk [k]. £740 is £60 below the normal £800 and may set a precedent the developer expects again [app]. Two partners stretched by a second shift may pay more than £620 for scarce stonemasons or see quality slip, threatening the 1,320 worktops sold at £800 [an].",
+        "question_text": "Explain two reasons why Stonebury Marble's average cost per worktop might rise if it doubles its output.",
+        "model_answer": "Point 1: Managing 2,620 worktops needs more supervisors and paperwork [k]. The two partners cannot watch every cut and polish, so mistakes and rework grow [an], and the cost of coordinating the extra shift is spread over units that may already carry the £162,000 of fixed costs without a matching gain in efficiency [app].\n\nPoint 2: Skilled stonemasons are scarce [k], so a second shift may need higher pay or agency staff. If the variable cost rises above £620 [app], the £180 contribution falls, and the partnership may also pay overtime and storage costs for extra slabs, both of which push average cost up rather than down [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a special order can greatly increase contribution",
-            "a lower price and second shift create risks"
+            "More supervision and coordination are needed",
+            "Scarce skilled labour commands higher pay"
           ],
           "application_max_2": [
-            "£156,000 contribution less £70,000 at Stonebury",
-            "£740 against £800 and £75,600 profit"
+            "2,620 worktops and £162,000 fixed costs",
+            "£620 variable cost and £180 contribution"
           ],
           "analysis_max_2": [
-            "the remaining gain exceeds current profit",
-            "scarce labour or falling quality could damage existing sales"
+            "Coordination problems raise rework and overhead",
+            "Higher wages and storage lift average cost"
           ]
         },
         "qwen_marking_keys": {
@@ -2617,20 +2617,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerryford Nets in deciding whether it should buy the £40,000 van instead of using the courier.",
-        "model_answer": "Point 1: The van could save money and improve service [k]. Replacing the £9,000 courier could pay back the £40,000 in about four and a half years if running costs were ignored [app]. The owner could deliver at short notice and carry extra nets to boat owners [an].\n\nPoint 2: Running costs eat the saving [k]. Insurance, servicing, fuel and depreciation are included in the courier price, so real recovery could stretch past six years [app]. £40,000 is a large sum for a sole trader and a breakdown would leave customers without their 6,000 nets [an].",
+        "question_text": "Explain two reasons why Skerryford Nets' fixed cost per net falls as output rises.",
+        "model_answer": "Point 1: The £92,400 of fixed costs is shared across more nets [k]. At 6,000 nets the fixed cost is £15.40 a net [app], but at 8,000 it falls to £11.55, so the owner keeps more of the £22 contribution on each extra net even though total fixed costs have not changed [an].\n\nPoint 2: The workshop [k], tools and insurance are already paid for, so extra nets use capacity that would otherwise be idle [an]. Rising output therefore lowers average total cost and makes the £53 price more profitable [app], but only until the workshop becomes crowded and the owner must rent more space or work longer hours.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "own transport can replace an expensive courier",
-            "running costs reduce the apparent saving"
+            "Fixed costs are spread over more units",
+            "Existing capacity is used more fully"
           ],
           "application_max_2": [
-            "£40,000 van versus £9,000 courier at Skerryford",
-            "6,000 nets and £92,400 fixed costs"
+            "£15.40 at 6,000 nets versus £11.55 at 8,000",
+            "£22 contribution per net"
           ],
           "analysis_max_2": [
-            "short-notice deliveries may win more orders",
-            "a breakdown would interrupt supplies to boat owners"
+            "Average fixed cost falls as output grows",
+            "Gains stop when capacity is exhausted"
           ]
         },
         "qwen_marking_keys": {
@@ -3105,20 +3105,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Caldbourne Instruments in deciding whether it should spend £85,000 on the three-dimensional printer.",
-        "model_answer": "Point 1: Faster jigs can win orders [k]. New designs reach production sooner, pushing output beyond 4,600 gauges and spreading the £208,000 of fixed costs [app]. If jig costs fall by £25,000 a year, the printer is recovered in under four years [an].\n\nPoint 2: Usage may be too low [k]. £85,000 is almost the £91,000 profit and new designs are only occasional, so the printer may stand idle [app]. Materials and skilled operators add cost, and a printed jig may wear faster, producing inaccurate gauges for chemical plants [an].",
+        "question_text": "Explain two benefits to Caldbourne Instruments of using a three-dimensional printer for jigs.",
+        "model_answer": "Point 1: A jig that takes three weeks to make by hand could be printed in days [app]. Faster jigs let Caldbourne quote for new gauge designs sooner [k], so it can win chemical plant orders without a long wait [an], and each extra gauge earns £65 towards the £208,000 of fixed costs.\n\nPoint 2: Printing allows complex shapes that are difficult to machine and can be changed by editing the design file [k]. That reduces wasted metal and rework, lowering the £85 variable cost [an], although the printer needs skilled operators and its material costs must be watched [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "rapid jigs can shorten time to market",
-            "low utilisation would waste the investment"
+            "Jigs are produced much faster",
+            "Complex shapes can be made and changed easily"
           ],
           "application_max_2": [
-            "£85,000 outlay against £91,000 profit at Caldbourne",
-            "4,600 gauges and £208,000 fixed costs"
+            "Three weeks saved on each jig",
+            "£65 contribution and £208,000 fixed costs"
           ],
           "analysis_max_2": [
-            "new designs could raise output and spread fixed costs",
-            "worn jigs risk inaccurate gauges for chemical plants"
+            "Quicker jigs win new gauge orders",
+            "Less wasted metal lowers the £85 variable cost"
           ]
         },
         "qwen_marking_keys": {
@@ -3471,20 +3471,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashwell Pumps in deciding whether it should switch to the better seal.",
-        "model_answer": "Point 1: Warranty costs would fall sharply [k]. Failures drop from 256 to about 60, saving roughly £18,620 and protecting the reputation with farmers [app]. More reliable pumps reduce the risk of losing orders worth £40 of contribution each [an].\n\nPoint 2: The seal costs slightly more than it saves [k]. Adding £3 to 6,400 pumps costs £19,200, about £580 more than the warranty saving [app]. A new seal may need testing before farmers trust it, and testing costs are not included in the £95 figure [an].",
+        "question_text": "Explain two reasons why seal failures could damage Ashwell Pumps.",
+        "model_answer": "Point 1: A failed pump can leave a farm without water at a critical time [k]. Farmers depend on reliable equipment, so they may switch to a rival brand; losing even 400 pumps of sales would remove 400 x £40 = £16,000 of contribution and leave the £180,000 of fixed costs spread over fewer units [app][an].\n\nPoint 2: Each warranty replacement costs £95 [k], and the 256 failures already absorb £24,320 [app]. Repeated claims also push up insurance and may lead distributors to demand discounts or extra stock, which weakens the £135 price and the company's reputation for dependable machinery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a better seal can reduce warranty failures",
-            "the extra unit cost slightly exceeds the saving"
+            "Farmers lose confidence and switch brands",
+            "Warranty and insurance costs rise"
           ],
           "application_max_2": [
-            "£19,200 seal cost versus £18,620 saving at Ashwell",
-            "256 failures and 6,400 pumps at £135"
+            "256 failures and £24,320 cost",
+            "£40 contribution and £180,000 fixed costs"
           ],
           "analysis_max_2": [
-            "fewer failures protect farmer goodwill",
-            "reliability could prevent lost £40-contribution orders"
+            "Lost sales reduce contribution and spread fixed costs less well",
+            "Claims raise costs and weaken the £135 price"
           ]
         },
         "qwen_marking_keys": {
@@ -4812,20 +4812,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Swalehurst Windows in deciding whether it should accept the contractor's order at £820 a window.",
-        "model_answer": "Point 1: The contribution is valuable [k]. 300 windows at £820 earn £54,000, 45% of the £119,600 profit, using capacity that would otherwise stand idle [app]. It may lead to further contractor work and helps spread the £286,000 of fixed costs [an].\n\nPoint 2: Capacity and precedent are risks [k]. Only 240 windows of capacity are free, so 60 need overtime that pushes variable cost above £640 [app]. £820 is £80 below the normal £900, and rushed fitting could damage relationships with housing associations [an].",
+        "question_text": "Explain two ways accepting the contractor's order might affect Swalehurst Windows' profit.",
+        "model_answer": "Point 1: The order adds £820 - £640 = £180 of contribution on each of 300 windows [app], or £54,000 in total [k]. That would raise profit above the current £119,600 because the £286,000 of fixed costs does not change [an], provided the work can be fitted into capacity.\n\nPoint 2: Capacity is only 1,800 windows and current output is 1,560 [app], so 300 extra windows exceed spare capacity by 60 [an]. The company would need overtime or a temporary shift [k], raising the variable cost above £640; if that cost reached £820, the order would add nothing, and rushed work could also create faults that reduce profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the order adds substantial contribution using spare capacity",
-            "capacity limits and a low price create risks"
+            "Extra contribution raises profit if capacity allows",
+            "Overtime above capacity raises variable cost"
           ],
           "application_max_2": [
-            "£54,000 contribution from 300 windows at Swalehurst",
-            "£820 versus £900 and only 240 spare capacity"
+            "£180 contribution x 300 = £54,000",
+            "Spare capacity of 240 against an order of 300"
           ],
           "analysis_max_2": [
-            "idle capacity can be used without new fixed costs",
-            "overtime and rushing could harm housing-association work"
+            "Fixed costs unchanged so contribution adds to profit",
+            "60 windows beyond capacity require costly overtime"
           ]
         },
         "qwen_marking_keys": {
@@ -4933,20 +4933,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Byrehaugh Knitwear in deciding whether it should buy the £19,000 testing unit.",
-        "model_answer": "Point 1: [k] A testing unit can identify whether shrinkage is caused by yarn quality or knitting tension, so the fault can be corrected [app] with 230 sweaters a year replaced free at a variable cost of £24 each, Byrehaugh Knitwear loses about £5,520 a year [an] removing the cause would cut that loss and protect the reputation of its wool sweaters with clothing shops, helping keep orders at 11,500 and the price at £40.\n\nPoint 2: [k] Buying the unit adds a capital cost that must be earned back from the savings made [app] the £19,000 is about 34% of the partnership's £56,000 profit, yet the annual saving is only about £5,520 [an] if the shrinkage comes from an outside yarn supplier rather than the partnership's own knitting, the unit would not stop the 230 replacements, and extra testing could slow deliveries to shops.",
+        "question_text": "Explain two ways shrinkage complaints could affect Byrehaugh Knitwear.",
+        "model_answer": "Point 1: Each replacement costs £24 of wool and labour [k], so the 230 complaints absorb £5,520 a year [app]. That money has to be earned again through sales at £40, and replacements use knitting time that could make sweaters for new customers, so the £128,000 of fixed costs is spread over fewer saleable units [an].\n\nPoint 2: Clothing shops judge a supplier by the complaints their customers bring back [k]. If shoppers return shrunken sweaters, shops may reduce orders or ask for a lower price than £40 [app][an], and the partnership's reputation for wool quality may take seasons to rebuild.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing identifies the cause of shrinkage so it can be fixed",
-            "The purchase adds a capital cost to be recovered from savings"
+            "Replacement cost and lost production time",
+            "Retailer confidence and reputation are damaged"
           ],
           "application_max_2": [
-            "£19,000 is about 34% of £56,000 profit",
-            "230 replacements cost about £5,520 at £24 each"
+            "230 replacements and £5,520 cost",
+            "£40 price and £128,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Fixing the cause protects reputation and the £40 price on 11,500 sweaters",
-            "An outside yarn fault would leave the 230 replacements unchanged and slow deliveries"
+            "Replacements reduce profit and saleable output",
+            "Shops may cut orders or demand a lower price"
           ]
         },
         "qwen_marking_keys": {
@@ -5177,20 +5177,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hobsbridge Tools in deciding whether it should close the finished-goods warehouse and make tools only to order.",
-        "model_answer": "Point 1: [k] Removing a warehouse cuts a fixed cost and releases cash tied up in stock [app] closing the store saves £7,000 a year and frees the money in 3,000 finished tools at Hobsbridge Tools [an] making only what hardware shops order would cut unsold stock and let the company change designs faster, which could lift profit above the current £44,000.\n\nPoint 2: [k] Without stock the firm depends on fast production to meet orders on time [app] the £7,000 saving is only about 16% of the £44,000 profit, and a delay on a large order for the 13,500 hand tools could lose a hardware shop [an] losing even a few customers at a £11 contribution would wipe out the saving, and order-only production may raise unit costs by losing batch economies.",
+        "question_text": "Explain two benefits to Hobsbridge Tools of holding less finished stock.",
+        "model_answer": "Point 1: The warehouse costs £7,000 a year and the 3,000 tools tie up money that could be used elsewhere [app]. Closing or shrinking the store saves rent and releases cash [k], which effectively raises the return on each of the 13,500 tools sold at a £11 contribution [an].\n\nPoint 2: Tools held for a long time can be damaged or become out of date [k]. Making only what shops order reduces the risk of unsold stock and lets the company change designs quickly [an], although it must then rely on fast production and reliable deliveries to avoid letting hardware shops down [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closing the store saves rent and releases cash",
-            "No stock means orders depend on fast production"
+            "Lower storage costs and freed-up cash",
+            "Less risk of damage or obsolete stock"
           ],
           "application_max_2": [
-            "£7,000 is about 16% of £44,000 profit",
-            "3,000 finished tools and 13,500 hand tools at £27"
+            "£7,000 warehouse cost and 3,000 tools",
+            "£11 contribution on 13,500 tools"
           ],
           "analysis_max_2": [
-            "Less unsold stock and faster design changes may raise profit",
-            "Lost orders at £11 contribution could exceed the saving"
+            "Saved rent and cash improve returns",
+            "Reliance on fast delivery is the trade-off"
           ]
         },
         "qwen_marking_keys": {
@@ -5665,20 +5665,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pipersgate Gloves in deciding whether it should spend £21,000 on new sewing machines.",
-        "model_answer": "Point 1: [k] Improved machines can remove the cause of split thumbs and cut replacement costs [app] if failures fall from 680 to 80 pairs, Pipersgate Gloves saves 600 x £9.50 = £5,700 a year [an] ending the 680 free replacements would also protect the £16 price with builders' merchants and free sewing time for the 17,000 pairs.\n\nPoint 2: [k] Capital spending must be repaid from the savings and may not fix other causes [app] £21,000 is about 65% of the £32,500 profit and the £5,700 saving takes nearly four years to recover [an] if the split comes from poor leather or operator technique rather than the machines, the 680 faults would continue and the partnership in Laos would have spent £21,000 for nothing.",
+        "question_text": "Explain two consequences for Pipersgate Gloves of the gloves splitting at the thumb.",
+        "model_answer": "Point 1: Each replacement costs £9.50 of leather and labour, so 680 failures cost £6,460 a year [app]. The partnership must also use sewing time on free replacements [k], which reduces the number of gloves available to sell and spreads the £78,000 of fixed costs over fewer units [an].\n\nPoint 2: Builders judge gloves by whether they last a shift [k]. A split thumb is dangerous and annoying, so merchants may return stock or switch to a rival brand [an], damaging Pipersgate's reputation and making it harder to charge the £16 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better machines can remove the fault and save replacement cost",
-            "Capital cost may not fix other causes of defects"
+            "Cost of free replacements and lost production time",
+            "Reputation and merchant relationships are damaged"
           ],
           "application_max_2": [
-            "600 x £9.50 = £5,700 saved",
-            "£21,000 is 65% of £32,500 profit"
+            "680 replacements and £6,460 cost",
+            "£16 price and £78,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Fewer replacements protect the £16 price and free sewing time",
-            "Wrong diagnosis leaves 680 faults and wasted spending"
+            "Replacements reduce saleable output and profit",
+            "Merchants may switch brands and resist the price"
           ]
         },
         "qwen_marking_keys": {
@@ -6031,20 +6031,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Magnets in deciding whether it should buy the £240,000 winding machine.",
-        "model_answer": "Point 1: [k] The machine cuts variable cost and improves consistency [app] saving £45 on 2,300 assemblies gives £103,500 less £32,000 extra fixed costs, a net gain of £71,500 a year at Wrenfield Magnets [an] recovering £240,000 in about three and a third years would lift profit above £91,000, and even winding helps meet motor makers' quality requirements.\n\nPoint 2: [k] A large capital outlay is risky if demand changes and adds fixed costs [app] £240,000 is 2.6 times the £91,000 profit, and motor makers order in changing volumes so the machine may stand idle while £32,000 of extra fixed costs continues [an] a breakdown would halt 2,300 assemblies once manual winding skills fade, and maintenance contracts add cost.",
+        "question_text": "Explain two benefits to Wrenfield Magnets of using the winding machine.",
+        "model_answer": "Point 1: The machine winds each assembly the same way [k], so fewer magnets are rejected for uneven coils. A fall of £45 in the variable cost saves £103,500 a year [app], and even after £32,000 of extra fixed costs the company is £71,500 better off, which is a large gain against a £91,000 profit [an].\n\nPoint 2: Machine winding is faster and can run for longer shifts [k]. Wrenfield could raise output above 2,300 assemblies to meet motor makers' orders and spread the £208,000 of fixed costs [app], but it must train staff to set and maintain the equipment and keep spares available [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machine cuts variable cost and improves consistency",
-            "Large outlay is risky and adds fixed costs"
+            "Consistent winding reduces rejects",
+            "Faster production allows higher output"
           ],
           "application_max_2": [
-            "£71,500 net gain from £103,500 less £32,000",
-            "£240,000 is 2.6 times £91,000 profit"
+            "£45 saving and £103,500 a year",
+            "£32,000 extra fixed costs and £91,000 profit"
           ],
           "analysis_max_2": [
-            "Profit could rise above £91,000 with even winding",
-            "Idle machine and breakdowns would halt 2,300 assemblies"
+            "Net gain of £71,500 is large relative to profit",
+            "Higher output spreads fixed costs but needs trained staff"
           ]
         },
         "qwen_marking_keys": {
@@ -6155,20 +6155,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornwell Ceramics in deciding whether it should spend £96,000 on the new equipment.",
-        "model_answer": "Point 1: [k] Extra capacity can raise output and profit [app] the £96,000 equipment could lift output beyond 112,000 mugs, and each extra mug sold at £6.40 adds £4.00 of contribution at Thornwell Ceramics [an] with the £280,000 fixed costs already covered, more units would push profit above £168,000 and help supply the two garden centres.\n\nPoint 2: [k] The purchase uses cash that may be needed elsewhere [app] £96,000 is below one year's profit of £168,000 but would absorb most of the firm's cash in Veltria, leaving little reserve [an] if the garden centres do not order more than 112,000 mugs, the extra output would be unsold and the £2.40 material cost per mug would not be recovered.",
+        "question_text": "Explain two reasons why Thornwell Ceramics should switch from batch production to flow production.",
+        "model_answer": "Point 1: Flow production raises output per hour [k]. A line could make far more than 112,000 units a year from the same floor space [app], so the £280,000 of fixed costs is spread over more units and average cost falls [an].\n\nPoint 2: Flow production gives a consistent product [k]. Every mug would be identical, cutting the waste of materials costing £2.40 a unit and protecting the contracts behind the £6.40 price [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity raises output and contribution",
-            "Purchase absorbs cash needed elsewhere"
+            "Flow production raises output per hour",
+            "Flow production gives a consistent product"
           ],
           "application_max_2": [
-            "£4.00 contribution on mugs above 112,000",
-            "£96,000 against £168,000 profit in Veltria"
+            "Thornwell Ceramics with output of 112,000 units a year",
+            "Fixed costs £280,000, variable cost £2.40"
           ],
           "analysis_max_2": [
-            "Profit could exceed £168,000 if centres order more",
-            "Unsold mugs would waste £2.40 of materials per unit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £168,000"
           ]
         },
         "qwen_marking_keys": {
@@ -6277,20 +6277,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brantmoor Furniture in deciding whether it should spend £180,000 on the automated system.",
-        "model_answer": "Point 1: [k] Automation can lower unit costs and raise output [app] replacing manual assembly could cut the £18.00 variable cost on 26,000 oak dining chairs and spread the £360,000 of fixed costs further at Brantmoor Furniture [an] annual contracts fix the price at £38.00, so lower costs would lift the £20.00 contribution and profit above £160,000.\n\nPoint 2: [k] The investment needs funding even if sales fall [app] £180,000 is about 1.1 times the present profit of £160,000, so a loan would be needed and interest paid whether or not 26,000 chairs sell [an] automated equipment may not handle the variety of chairs in annual contracts, and a breakdown in Marovia could stop deliveries.",
+        "question_text": "Explain two reasons why Brantmoor Furniture should introduce computer-aided design.",
+        "model_answer": "Point 1: Computer-aided design tests products on screen [k]. Designers can try changes to the oak dining chairs without building prototypes, saving materials that cost £18.00 a unit and shortening the time to launch [app][an].\n\nPoint 2: Computer-aided design reduces errors [k]. Faults are spotted before production [app], so fewer faulty chairs are made and the £20.00 contribution on each sale is not lost to rework [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs and raises output",
-            "Investment needs funding if sales fall"
+            "Computer-aided design tests products on screen",
+            "Computer-aided design reduces errors"
           ],
           "application_max_2": [
-            "£18.00 cost on 26,000 chairs and £360,000 fixed costs",
-            "£180,000 is 1.1 times £160,000 profit"
+            "Brantmoor Furniture with output of 26,000 units a year",
+            "Fixed costs £360,000, variable cost £18.00"
           ],
           "analysis_max_2": [
-            "Lower costs lift £20.00 contribution and profit",
-            "Loan interest and breakdowns threaten contract deliveries"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £160,000"
           ]
         },
         "qwen_marking_keys": {
@@ -6399,20 +6399,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halverston Foods in deciding whether it should spend £240,000 on the sustainable production programme.",
-        "model_answer": "Point 1: [k] Greener production can lower unit costs and win contracts [app] lower energy and material use would cut the £1.10 variable cost and lift contribution above £1.50 on pies sold at £2.60 at Halverston Foods [an] with a margin of safety of 80,000 units, a greener reputation could help the supermarket buyer grow orders beyond 210,000 pies.\n\nPoint 2: [k] The outlay is large compared with current profit and must be financed [app] £240,000 is about 2.0 times the £120,000 profit, so a loan and interest would be needed even if sales of 210,000 pies fall [an] savings may be small and slow, so the recovery of the investment is uncertain and could strain a private limited company in Kestria.",
+        "question_text": "Explain two reasons why Halverston Foods should make its production more sustainable.",
+        "model_answer": "Point 1: Sustainable methods cut waste and energy use [k]. Using less power and material lowers the £1.10 variable cost per pie [app], which raises the £1.50 contribution on each sale at £2.60 [an].\n\nPoint 2: Sustainable production improves reputation [k]. Buyers and councils increasingly prefer suppliers that limit waste [app], so contracts could grow beyond the present 210,000 units a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainable methods can cut unit costs and win contracts",
-            "Large outlay must be financed and repaid"
+            "Sustainable methods cut waste and energy use",
+            "Sustainable production improves reputation"
           ],
           "application_max_2": [
-            "£1.10 cost and £1.50 contribution on 210,000 pies",
-            "£240,000 is 2.0 times £120,000 profit"
+            "Halverston Foods with output of 210,000 units a year",
+            "Fixed costs £195,000, variable cost £1.10"
           ],
           "analysis_max_2": [
-            "80,000 margin of safety gives room to grow orders",
-            "Small slow savings and interest strain the firm"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £120,000"
           ]
         },
         "qwen_marking_keys": {
@@ -6644,20 +6644,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marsden Dairy in deciding whether it should spend £150,000 on the quality programme.",
-        "model_answer": "Point 1: [k] Fewer faults save materials and protect the price [app] with 7% of 132,000 truckles returned as faulty, better checks could save material costing £2.80 a unit and protect the £5.80 price at Marsden Dairy [an] retaining those sales would help maintain profit of £132,000 and keep the three wholesalers.\n\nPoint 2: [k] The programme is costly compared with present profit and needs finance [app] £150,000 is about 1.1 times the £132,000 profit, so a loan would be needed in Marovia even if sales of 132,000 fall [an] training and inspection may not cut the 7% fault rate enough to repay £150,000, and the money could be spent elsewhere.",
+        "question_text": "Explain two reasons why Marsden Dairy should introduce quality assurance.",
+        "model_answer": "Point 1: Quality assurance prevents faults at each stage [k]. Checking work as it moves along the line stops faulty truckles being finished, so less material costing £2.80 a unit is wasted [app][an].\n\nPoint 2: Fewer faults protect reputation [k]. Reliable quality keeps the buyers who pay £5.80 a truckle and avoids the cost of replacements [app], protecting profit of £132,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults save materials and protect price",
-            "Programme is costly and needs finance"
+            "Quality assurance prevents faults at each stage",
+            "Fewer faults protect reputation"
           ],
           "application_max_2": [
-            "7% of 132,000 truckles returned faulty",
-            "£150,000 is 1.1 times £132,000 profit"
+            "Marsden Dairy with output of 132,000 units a year",
+            "Fixed costs £264,000, variable cost £2.80"
           ],
           "analysis_max_2": [
-            "Retaining sales protects £132,000 profit and wholesalers",
-            "May not cut faults enough to repay the cost"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £132,000"
           ]
         },
         "qwen_marking_keys": {
@@ -6766,20 +6766,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmbridge Printing in deciding whether it should spend £200,000 on new premises nearer its customers.",
-        "model_answer": "Point 1: [k] A closer site can cut delivery costs and raise sales [app] moving nearer the two agencies could push the £1.60 delivery cost lower and add £3.00 contribution on sales above 96,000 brochures at Elmbridge Printing [an] faster service to agencies in Kestria could win more of the £4.60 business and lift profit above £72,000.\n\nPoint 2: [k] New premises are a large fixed cost that must be recovered [app] £200,000 is about 2.8 times the £72,000 profit, so a loan and interest would be needed even if 96,000 brochures still sell [an] if delivery savings are small, the move would not repay the outlay and could distract from the printing business.",
+        "question_text": "Explain two reasons why Elmbridge Printing should relocate to a site nearer its main customers.",
+        "model_answer": "Point 1: A site near customers cuts transport cost [k]. Relocating closer to buyers would shorten journeys, cut delivery cost per brochure and lift contribution above £3.00 at £4.60 [app][an].\n\nPoint 2: Faster delivery improves service [k]. Orders reach buyers sooner, which matters for bound brochures [an], and could lift sales above 96,000 units a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer site cuts delivery cost and may raise sales",
-            "Premises are a large fixed cost to recover"
+            "A site near customers cuts transport cost",
+            "Faster delivery improves service"
           ],
           "application_max_2": [
-            "£1.60 cost and £3.00 contribution on 96,000 brochures",
-            "£200,000 is 2.8 times £72,000 profit"
+            "Elmbridge Printing with output of 96,000 units a year",
+            "Fixed costs £216,000, variable cost £1.60"
           ],
           "analysis_max_2": [
-            "Faster service to agencies could lift profit above £72,000",
-            "Small savings leave the outlay unrecovered"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £72,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7132,20 +7132,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelbrook Plastics in deciding whether it should spend £190,000 on the sustainable production programme.",
-        "model_answer": "Point 1: [k] Lower energy and material costs raise contribution [app] cutting the £1.80 variable cost would lift contribution above £2.50 on 140,000 casings sold at £4.30 at Kelbrook Plastics [an] greener production could help win contracts beyond the one buyer and reduce the £225,000 fixed costs, improving profit above £125,000.\n\nPoint 2: [k] The outlay is large relative to profit and must be financed [app] £190,000 is about 1.5 times the £125,000 profit, needing a loan in Kestria even if 140,000 casings still sell [an] energy savings may be gradual, so interest could reduce the benefit and the single buyer may not pay more for greener casings.",
+        "question_text": "Explain two reasons why Kelbrook Plastics should install solar panels and recycle its waste.",
+        "model_answer": "Point 1: Renewable energy reduces running costs [k]. Solar panels would cut the electricity inside the £225,000 fixed costs [app], lowering break-even below 90,000 units a year [an].\n\nPoint 2: Recycling turns waste into a usable input [k]. Waste materials can be reprocessed instead of bought again [an], reducing the £1.80 material cost per casing and easing pressure on the £4.30 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower costs raise contribution and green image wins contracts",
-            "Large outlay needs financing and savings may be slow"
+            "Renewable energy reduces running costs",
+            "Recycling turns waste into a usable input"
           ],
           "application_max_2": [
-            "£1.80 cost and £2.50+ contribution on 140,000 casings",
-            "£190,000 is 1.5 times £125,000 profit"
+            "Kelbrook Plastics with output of 140,000 units a year",
+            "Fixed costs £225,000, variable cost £1.80"
           ],
           "analysis_max_2": [
-            "One-buyer sales could grow with greener output",
-            "Interest and slow savings reduce the benefit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £125,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7376,20 +7376,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanhope Cycles in deciding whether it should spend £320,000 on the quality programme.",
-        "model_answer": "Point 1: [k] Fewer faults save materials and protect the price [app] cutting rejects would save steel tubing and paint costing £22.00 a unit and protect the £42.00 price on 31,000 frames at Stanhope Cycles [an] retaining dealer contracts in Marovia could maintain profit of £180,000 and reduce the cost of returns.\n\nPoint 2: [k] The programme is expensive and needs finance [app] £320,000 is about 1.8 times the £180,000 profit, so a loan would be needed even if 31,000 frames still sell [an] training and inspection may not cut defects enough to repay £320,000, and dealer demand might not rise as a result.",
+        "question_text": "Explain two reasons why Stanhope Cycles should tighten its quality control checks.",
+        "model_answer": "Point 1: Quality control removes faulty output [k]. Sampling finished output against a standard stops poor items reaching customers and limits expensive returns. For Stanhope Cycles, the relevant case detail is its 31,000 touring frames a year [app], which inspection under the proposed £320,000 programme would check before sale. This links the change to profit of £180,000 [an], which is why it deserves real weight in Stanhope Cycles's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Consistent quality supports the price [k]. Fewer rejects means the £20.00 contribution is earned on more of the 31,000 units made [app], instead of being lost to rework. Average cost and contribution are affected [an], which directly shapes how Stanhope Cycles can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults save materials and protect price",
-            "Programme is costly and needs finance"
+            "Quality control removes faulty output",
+            "Consistent quality supports the price"
           ],
           "application_max_2": [
-            "£22.00 materials on 31,000 frames at £42.00",
-            "£320,000 is 1.8 times £180,000 profit"
+            "Stanhope Cycles with output of 31,000 units a year",
+            "Fixed costs £440,000, variable cost £22.00"
           ],
           "analysis_max_2": [
-            "Dealer contracts protect £180,000 profit",
-            "May not repay cost if defects stay high"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £180,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7498,20 +7498,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Toys in deciding whether it should spend £140,000 on new premises close to customers.",
-        "model_answer": "Point 1: [k] Closer premises can cut delivery costs and raise sales [app] moving near the two gift shops could push the £4.50 delivery cost lower and add £4.50 contribution on sales above 78,000 toys at Wrenfield Toys [an] better infrastructure in Kestria could also support higher output, spreading the £252,000 fixed costs and lifting profit above £99,000.\n\nPoint 2: [k] New premises are a large cost needing finance [app] £140,000 is about 1.4 times the £99,000 profit, so a loan would be needed even if 78,000 toys still sell [an] if delivery savings are small, the outlay would not be recovered and the sole trader would carry the risk alone.",
+        "question_text": "Explain two reasons why Wrenfield Toys should move to a site with better infrastructure.",
+        "model_answer": "Point 1: Good infrastructure lowers logistics costs [k]. Reliable roads and power cut delays and waste, reducing the cost of getting each toy to buyers paying £9.00 [app][an].\n\nPoint 2: Better infrastructure allows larger scale [k]. A site with space and transport links could make more than 78,000 units a year and spread the £252,000 of fixed costs [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer site cuts delivery cost and may raise sales",
-            "Premises are a large cost needing finance"
+            "Good infrastructure lowers logistics costs",
+            "Better infrastructure allows larger scale"
           ],
           "application_max_2": [
-            "£4.50 cost and contribution on 78,000 toys",
-            "£140,000 is 1.4 times £99,000 profit"
+            "Wrenfield Toys with output of 78,000 units a year",
+            "Fixed costs £252,000, variable cost £4.50"
           ],
           "analysis_max_2": [
-            "Better infrastructure spreads £252,000 and lifts profit",
-            "Small savings leave the outlay unrecovered"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £99,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7743,20 +7743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobbley Brewing in deciding whether it should spend £165,000 on the automated system.",
-        "model_answer": "Point 1: [k] Automation can cut unit costs and raise output [app] new technology could reduce the £0.80 variable cost per bottle and lift output beyond 235,000, spreading the £204,000 of fixed costs at Cobbley Brewing [an] with the pub chain paying £2.00, a higher contribution would raise profit above £78,000 and improve consistency.\n\nPoint 2: [k] The system is a large cost needing finance [app] £165,000 is about 2.1 times the £78,000 profit, so a loan would be needed in Marovia even if 235,000 bottles still sell [an] ale recipes may need flexibility that the system cannot give, and a breakdown could halt supplies to the pub chain.",
+        "question_text": "Explain two reasons why Cobbley Brewing should use computer-aided manufacture.",
+        "model_answer": "Point 1: Computer-aided manufacture follows a precise program [k]. Cutting and shaping become more accurate [an], so less material costing £0.80 a unit is wasted and output per shift rises above 235,000 units a year [app].\n\nPoint 2: Computer-aided manufacture allows quick design changes [k]. New instructions load in minutes, so small orders can be made without long set-up delays [an], improving service to buyers at £2.00 a unit [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation cuts unit costs and raises output",
-            "Large cost needs finance"
+            "Computer-aided manufacture follows a precise program",
+            "Computer-aided manufacture allows quick design changes"
           ],
           "application_max_2": [
-            "£0.80 cost and £204,000 fixed costs on 235,000 bottles",
-            "£165,000 is 2.1 times £78,000 profit"
+            "Cobbley Brewing with output of 235,000 units a year",
+            "Fixed costs £204,000, variable cost £0.80"
           ],
           "analysis_max_2": [
-            "£2.00 price lifts contribution and profit",
-            "Rigid recipes and breakdowns risk pub chain supply"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £78,000"
           ]
         },
         "qwen_marking_keys": {
@@ -8109,20 +8109,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bellerby Hardware in deciding whether it should spend £125,000 on testing equipment and training.",
-        "model_answer": "Point 1: [k] Better quality saves materials and protects the price [app] fewer rejects would save steel and handles costing £3.20 a unit and protect the £7.20 price on 82,000 tools at Bellerby Hardware [an] more saleable output would spread the £240,000 fixed costs and lift profit above £88,000 for the sole trader in Marovia.\n\nPoint 2: [k] The programme is costly relative to profit and needs finance [app] £125,000 is about 1.4 times the £88,000 profit, so a loan would be needed even if 82,000 tools still sell [an] training may not cut defects enough to repay the cost, and the trade counter may not pay more for better tools.",
+        "question_text": "Explain two reasons why Bellerby Hardware should train staff in its quality standards.",
+        "model_answer": "Point 1: Trained staff make fewer mistakes [k]. Workers who know the standard produce fewer rejects [an], cutting waste of materials at £3.20 a unit [app].\n\nPoint 2: Training builds responsibility for quality [k]. Staff who check their own work catch faults early, so saleable output rises towards 82,000 units a year and profit improves on the £7.20 price [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better quality saves materials and protects price",
-            "Programme is costly and needs finance"
+            "Trained staff make fewer mistakes",
+            "Training builds responsibility for quality"
           ],
           "application_max_2": [
-            "£3.20 waste on 82,000 tools at £7.20",
-            "£125,000 is 1.4 times £88,000 profit"
+            "Bellerby Hardware with output of 82,000 units a year",
+            "Fixed costs £240,000, variable cost £3.20"
           ],
           "analysis_max_2": [
-            "More saleable output spreads £240,000 and lifts profit",
-            "Training may not repay cost or raise price"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £88,000"
           ]
         },
         "qwen_marking_keys": {
@@ -8597,20 +8597,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhurst Interiors in deciding whether it should spend £305,000 on solar panels and a closed-loop water system.",
-        "model_answer": "Point 1: [k] Greener production can cut unit costs and win contracts [app] lower energy and material use would cut the £25.00 variable cost and lift contribution above £20.00 on 29,000 blinds sold at £45.00 at Oakhurst Interiors [an] buyers and councils in Kestria may favour suppliers that limit waste, helping orders grow beyond 29,000 units and profit above £180,000.\n\nPoint 2: [k] The outlay is large relative to profit and needs finance [app] £305,000 is about 1.7 times the £180,000 profit, so a loan would be needed even if 29,000 blinds still sell [an] made-to-measure orders vary, so savings may be slow and interest could reduce the benefit to the partnership.",
+        "question_text": "Explain two reasons why Oakhurst Interiors should make its production more sustainable.",
+        "model_answer": "Point 1: Sustainable methods cut waste and energy use [k]. Using less power and material lowers the £25.00 variable cost per blind [app], which raises the £20.00 contribution on each sale at £45.00 [an].\n\nPoint 2: Sustainable production improves reputation [k]. Buyers and councils increasingly prefer suppliers that limit waste [an], so contracts could grow beyond the present 29,000 units a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Greener methods cut costs and win contracts",
-            "Outlay needs finance and savings may be slow"
+            "Sustainable methods cut waste and energy use",
+            "Sustainable production improves reputation"
           ],
           "application_max_2": [
-            "£25.00 cost and £20.00 contribution on 29,000 blinds",
-            "£305,000 is 1.7 times £180,000 profit"
+            "Oakhurst Interiors with output of 29,000 units a year",
+            "Fixed costs £400,000, variable cost £25.00"
           ],
           "analysis_max_2": [
-            "Councils and buyers may grow orders beyond 29,000",
-            "Variable orders and interest reduce the benefit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £180,000"
           ]
         },
         "qwen_marking_keys": {
@@ -8963,20 +8963,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Loxley Sports in deciding whether it should spend £185,000 on premises nearer its customers.",
-        "model_answer": "Point 1: [k] A closer site can cut delivery costs and raise sales [app] moving near sports shops could push the £9.00 delivery cost lower and add £12.00 contribution on sales above 35,000 rackets at Loxley Sports [an] faster service in Kestria could win more of the £21.00 business and lift profit above £108,000.\n\nPoint 2: [k] New premises are a large cost needing finance [app] £185,000 is about 1.7 times the £108,000 profit, so a loan would be needed even if 35,000 rackets still sell [an] if delivery savings are small, the outlay would not be recovered and the sole trader would carry the risk alone.",
+        "question_text": "Explain two reasons why Loxley Sports should relocate to a site nearer its main customers.",
+        "model_answer": "Point 1: A site near customers cuts transport cost [k]. Relocating closer to buyers would shorten journeys, cut delivery cost per racket and lift contribution above £12.00 at £21.00 [app][an].\n\nPoint 2: Faster delivery improves service [k]. Orders reach buyers sooner, which matters for carbon rackets [an], and could lift sales above 35,000 units a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer site cuts delivery cost and may raise sales",
-            "Premises are a large cost needing finance"
+            "A site near customers cuts transport cost",
+            "Faster delivery improves service"
           ],
           "application_max_2": [
-            "£9.00 cost and £12.00 contribution on 35,000 rackets",
-            "£185,000 is 1.7 times £108,000 profit"
+            "Loxley Sports with output of 35,000 units a year",
+            "Fixed costs £312,000, variable cost £9.00"
           ],
           "analysis_max_2": [
-            "Faster service could lift profit above £108,000",
-            "Small savings leave the outlay unrecovered"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £108,000"
           ]
         },
         "qwen_marking_keys": {
@@ -9329,20 +9329,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinegarth Nurseries in deciding whether it should spend £95,000 on the sustainable production programme.",
-        "model_answer": "Point 1: [k] Lower energy and material costs raise contribution [app] cutting the £1.20 variable cost would lift contribution above £2.00 on 145,000 plants sold at £3.20 at Pinegarth Nurseries [an] greener production could help win more garden centre orders in Kestria and reduce the £200,000 fixed costs, lifting profit above £90,000.\n\nPoint 2: [k] The outlay is large relative to profit and needs finance [app] £95,000 is about 1.1 times the £90,000 profit, needing a loan in Kestria even if 145,000 plants still sell [an] savings may be small and seasonal, so interest could reduce the benefit for a sole trader.",
+        "question_text": "Explain two reasons why Pinegarth Nurseries should install solar panels and recycle its waste.",
+        "model_answer": "Point 1: Renewable energy reduces running costs [k]. Solar panels would cut the electricity inside the £200,000 fixed costs [app], lowering break-even below 100,000 units a year [an].\n\nPoint 2: Recycling turns waste into a usable input [k]. Waste materials can be reprocessed instead of bought again [an], reducing the £1.20 material cost per plant and easing pressure on the £3.20 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower costs raise contribution and green image wins orders",
-            "Outlay needs finance and savings may be slow"
+            "Renewable energy reduces running costs",
+            "Recycling turns waste into a usable input"
           ],
           "application_max_2": [
-            "£1.20 cost and £2.00+ contribution on 145,000 plants",
-            "£95,000 is 1.1 times £90,000 profit"
+            "Pinegarth Nurseries with output of 145,000 units a year",
+            "Fixed costs £200,000, variable cost £1.20"
           ],
           "analysis_max_2": [
-            "Garden centre orders and lower fixed costs lift profit",
-            "Seasonal savings and interest reduce benefit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £90,000"
           ]
         },
         "qwen_marking_keys": {
@@ -9573,20 +9573,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverwell Fisheries in deciding whether it should spend £170,000 on the quality programme.",
-        "model_answer": "Point 1: [k] Fewer faults save materials and protect the price [app] cutting rejects would save fish and wood chips costing £3.60 a unit and protect the £7.10 price on 96,000 fillets at Silverwell Fisheries [an] retaining the two delis and the £3.50 contribution could maintain profit of £91,000 in Marovia.\n\nPoint 2: [k] The programme is costly relative to profit and needs finance [app] £170,000 is about 1.9 times the £91,000 profit, so a loan would be needed even if 96,000 fillets still sell [an] inspection and training may not cut defects enough to repay £170,000, and delis may not pay more for quality.",
+        "question_text": "Explain two reasons why Silverwell Fisheries should tighten its quality control checks.",
+        "model_answer": "Point 1: Quality control removes faulty output [k]. Sampling finished output against a standard stops poor items reaching customers and limits expensive returns. For Silverwell Fisheries, the relevant case detail is its 96,000 smoked fillets a year [app], which sampling under the proposed £170,000 programme would check before sale. This links the change to profit of £91,000 [an], which is why it deserves real weight in Silverwell Fisheries's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Consistent quality supports the price [k]. Fewer rejects means the £3.50 contribution is earned on more of the 96,000 units made [app], instead of being lost to rework. Average cost and contribution are affected [an], which directly shapes how Silverwell Fisheries can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults save materials and protect price",
-            "Programme is costly and needs finance"
+            "Quality control removes faulty output",
+            "Consistent quality supports the price"
           ],
           "application_max_2": [
-            "£3.60 cost on 96,000 fillets at £7.10",
-            "£170,000 is 1.9 times £91,000 profit"
+            "Silverwell Fisheries with output of 96,000 units a year",
+            "Fixed costs £245,000, variable cost £3.60"
           ],
           "analysis_max_2": [
-            "Two delis and £3.50 contribution protect £91,000 profit",
-            "May not repay cost or raise price"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £91,000"
           ]
         },
         "qwen_marking_keys": {
@@ -9817,20 +9817,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westbourne Water in deciding whether it should buy the £520,000 of machinery to cut manual work.",
-        "model_answer": "Point 1: Capital-intensive equipment raises output per worker and lowers unit labour cost [k]. The £520,000 machinery would cut manual work on the line producing 330,000 units a year at Westbourne Water [app]. Each extra cubic metre sold at the regulator-set £1.60 adds £1.20 of contribution, so profit could rise above the present level [an].\n\nPoint 2: A large capital outlay must be financed and creates interest before extra output is sold [k]. The £520,000 is about five times annual profit and the £288,000 fixed costs for plant rent and licences remain [app]. If demand stays at 330,000 units, borrowing for the equipment would reduce profit rather than raise it [an].",
+        "question_text": "Explain two reasons why Westbourne Water should become more capital-intensive.",
+        "model_answer": "Point 1: Capital-intensive production raises output and cuts unit labour cost [k]. Replacing manual work with machinery would let Westbourne Water make more than 330,000 units a year and spread the £288,000 of fixed costs further [app][an].\n\nPoint 2: Machines give consistent quality and run continuously [k]. Automated stages waste less material costing £0.40 a unit and can run overnight [app], so output rises without a larger wage bill [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Capital-intensive machinery cuts unit labour cost and raises output",
-            "Large capital spending needs finance and adds interest costs"
+            "Capital-intensive production raises output and cuts unit labour cost",
+            "Machines give consistent quality and run continuously"
           ],
           "application_max_2": [
-            "The £520,000 equipment cuts manual work on the 330,000-unit line",
-            "The £288,000 fixed costs cover plant rent and licences"
+            "Westbourne Water with output of 330,000 units a year",
+            "Fixed costs £288,000, variable cost £0.40"
           ],
           "analysis_max_2": [
-            "Extra units at £1.60 add £1.20 contribution and lift profit",
-            "If demand stays at 330,000 units interest lowers profit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £108,000"
           ]
         },
         "qwen_marking_keys": {
@@ -9940,20 +9940,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zennor Solar in deciding whether it should spend £450,000 on new technology for the production line.",
-        "model_answer": "Point 1: Automation lowers unit costs and raises capacity [k]. The £450,000 of new technology would cut the £180.00 variable cost per panel and lift output beyond 7,600 units [app]. With installer contracts fixing the price at £280.00, each panel earns more than the £100.00 contribution and spreads the £540,000 fixed costs [an].\n\nPoint 2: High capital spending must be financed and interest paid regardless of sales [k]. The £450,000 is about twice annual profit and factory rent and test rigs still cost £540,000 a year [app]. If installer orders stay at 7,600 units, interest would absorb much of the gain from lower variable costs [an].",
+        "question_text": "Explain two reasons why Zennor Solar should introduce computer-aided design.",
+        "model_answer": "Point 1: Computer-aided design tests products on screen [k]. Designers can try changes to the solar panels without building prototypes [app], saving materials that cost £180.00 a unit and shortening the time to launch [an].\n\nPoint 2: Computer-aided design reduces errors [k]. Faults are spotted before production [app], so fewer faulty panels are made and the £100.00 contribution on each sale is not lost to rework [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs and raises capacity",
-            "Capital spending requires finance and fixed interest payments"
+            "Computer-aided design tests products on screen",
+            "Computer-aided design reduces errors"
           ],
           "application_max_2": [
-            "The £450,000 technology cuts the £180.00 variable cost per panel",
-            "Factory rent and test rigs cost £540,000 a year at Zennor Solar"
+            "Zennor Solar with output of 7,600 units a year",
+            "Fixed costs £540,000, variable cost £180.00"
           ],
           "analysis_max_2": [
-            "A price fixed at £280.00 means more than £100.00 contribution per panel",
-            "At 7,600 panels interest would absorb the saving on variable costs"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £220,000"
           ]
         },
         "qwen_marking_keys": {
@@ -10064,20 +10064,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beckworth Recycling in deciding whether it should spend £335,000 on the sustainable production programme.",
-        "model_answer": "Point 1: Greener production can cut material and energy costs and help win contracts [k]. The £335,000 programme would cut waste and water use at Beckworth Recycling, where the £9.00 variable cost covers collection and power [app]. A lower variable cost raises contribution above £10.00 a tonne and a greener record helps retain the two councils agreeing the £19.00 price [an].\n\nPoint 2: Large environmental investment needs finance and leaves less cash for other costs [k]. The £335,000 is about 2.6 times annual profit while site rent and permits costing £340,000 a year must still be paid [app]. If sales stay at 47,000 tonnes, borrowing would reduce cash before the cost savings build up [an].",
+        "question_text": "Explain two reasons why Beckworth Recycling should reduce packaging and water use.",
+        "model_answer": "Point 1: Less packaging lowers material cost [k]. Using thinner cartons cuts the £9.00 variable cost a unit [app], so contribution rises above £10.00 without raising the £19.00 price [an].\n\nPoint 2: Lower water use avoids charges and fines [k]. Cutting waste water reduces bills and the risk of penalties [app], which protects the profit of £130,000 a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainable methods can cut material and energy costs and win contracts",
-            "Environmental investment needs finance and uses scarce cash"
+            "Less packaging lowers material cost",
+            "Lower water use avoids charges and fines"
           ],
           "application_max_2": [
-            "The £335,000 programme targets waste and water at Beckworth Recycling",
-            "Site rent and permits cost £340,000 a year"
+            "Beckworth Recycling with output of 47,000 units a year",
+            "Fixed costs £340,000, variable cost £9.00"
           ],
           "analysis_max_2": [
-            "Contribution above £10.00 a tonne follows a lower variable cost",
-            "At 47,000 tonnes borrowing delays the cash benefit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £130,000"
           ]
         },
         "qwen_marking_keys": {
@@ -10312,20 +10312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmoor Motors in deciding whether it should spend £365,000 on new testing equipment and staff training.",
-        "model_answer": "Point 1: Better quality control cuts rejects and protects customer goodwill [k]. Dunmoor Motors sells 30,000 engine parts at a £48.00 price set by two car makers, and testing would save castings and oil costing £28.00 a unit [app]. Fewer rejected parts mean more saleable output, so the £460,000 of factory rent and machines is covered by more units [an].\n\nPoint 2: Quality programmes are costly and the benefit depends on how many faults they prevent [k]. The £365,000 is about 2.6 times annual profit and the two car makers already fix the £48.00 price [app]. If rejects are already low, the spending adds cost without raising sales of 30,000 parts [an].",
+        "question_text": "Explain two reasons why Dunmoor Motors should train staff in its quality standards.",
+        "model_answer": "Point 1: Trained staff make fewer mistakes [k]. Workers who know the standard produce fewer rejects [an], cutting waste of materials at £28.00 a unit [app].\n\nPoint 2: Training builds responsibility for quality [k]. Staff who check their own work catch faults early, so saleable output rises towards 30,000 units a year and profit improves on the £48.00 price [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality control reduces rejects and protects reputation",
-            "Quality spending is costly and depends on the fault rate"
+            "Trained staff make fewer mistakes",
+            "Training builds responsibility for quality"
           ],
           "application_max_2": [
-            "Castings and oil cost £28.00 a unit at Dunmoor Motors",
-            "Two car makers set the £48.00 price"
+            "Dunmoor Motors with output of 30,000 units a year",
+            "Fixed costs £460,000, variable cost £28.00"
           ],
           "analysis_max_2": [
-            "Fewer rejects spread the £460,000 fixed costs over more saleable parts",
-            "If rejects are low the spending adds cost without extra sales"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £140,000"
           ]
         },
         "qwen_marking_keys": {
@@ -10563,20 +10563,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernhill Catering in deciding whether it should spend £145,000 on equipment that would raise output by a quarter.",
-        "model_answer": "Point 1: Capital equipment raises capacity and lowers unit labour cost [k]. Fernhill Catering has been quoted £145,000 for equipment that would raise its 56,000 meals a year by a quarter [app]. Each extra meal at the council-contracted £10.20 adds £6.00 of contribution, so the £246,000 of kitchen rent and vans is spread over more meals [an].\n\nPoint 2: New equipment needs finance and interest is paid even if orders do not grow [k]. The £145,000 is about 1.6 times partnership profit and the £10.20 price is fixed in council contracts [app]. If schools keep ordering 56,000 meals, the extra capacity would be idle while interest reduces profit [an].",
+        "question_text": "Explain two reasons why Fernhill Catering should switch from batch production to flow production.",
+        "model_answer": "Point 1: Flow production raises output per hour [k]. A line could make far more than 56,000 units a year from the same floor space [app], so the £246,000 of fixed costs is spread over more units and average cost falls [an].\n\nPoint 2: Flow production gives a consistent product [k]. Every meal would be identical, cutting the waste of materials costing £4.20 a unit and protecting the contracts behind the £10.20 price [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment raises capacity and cuts unit labour cost",
-            "Financing equipment creates interest costs if demand is flat"
+            "Flow production raises output per hour",
+            "Flow production gives a consistent product"
           ],
           "application_max_2": [
-            "The £145,000 equipment would lift output by a quarter from 56,000 meals",
-            "The £10.20 price is fixed in council contracts"
+            "Fernhill Catering with output of 56,000 units a year",
+            "Fixed costs £246,000, variable cost £4.20"
           ],
           "analysis_max_2": [
-            "Extra meals add £6.00 contribution and spread £246,000 fixed costs",
-            "At 56,000 meals the new capacity is idle while interest is paid"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £90,000"
           ]
         },
         "qwen_marking_keys": {
@@ -10810,20 +10810,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Holmbush Studios in deciding whether it should spend £110,000 on solar panels and a closed-loop water system.",
-        "model_answer": "Point 1: Sustainable equipment can lower energy and water costs and improve reputation [k]. The £110,000 plan would cut power and water use at Holmbush Studios, where tape and power cost £11.00 a session [app]. A lower variable cost raises the £15.00 contribution on sessions priced at £26.00, and green credentials may attract more clients [an].\n\nPoint 2: Green investment uses cash that a small partnership may need elsewhere [k]. The £110,000 is close to a full year's profit while studio rent and equipment cost £330,000 a year [app]. If client bookings stay at 30,000 sessions, the saving on £11.00 a session would take time to repay the outlay [an].",
+        "question_text": "Explain two reasons why Holmbush Studios should make its production more sustainable.",
+        "model_answer": "Point 1: Sustainable methods cut waste and energy use [k]. Using less power and material lowers the £11.00 variable cost per session [app], which raises the £15.00 contribution on each sale at £26.00 [an].\n\nPoint 2: Sustainable production improves reputation [k]. Buyers and councils increasingly prefer suppliers that limit waste [an], so contracts could grow beyond the present 30,000 units a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainable equipment can cut energy costs and improve reputation",
-            "Green investment uses cash needed for other costs"
+            "Sustainable methods cut waste and energy use",
+            "Sustainable production improves reputation"
           ],
           "application_max_2": [
-            "The £110,000 plan targets power and water in the £11.00 session cost",
-            "Studio rent and equipment cost £330,000 a year"
+            "Holmbush Studios with output of 30,000 units a year",
+            "Fixed costs £330,000, variable cost £11.00"
           ],
           "analysis_max_2": [
-            "Lower variable cost raises £15.00 contribution at the £26.00 price",
-            "At 30,000 sessions repayment of £110,000 is slow"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £120,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11057,20 +11057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jadehurst Games in deciding whether it should spend £128,000 on a quality programme after 7% of output was returned.",
-        "model_answer": "Point 1: Quality programmes cut rejects and protect customer goodwill [k]. Jadehurst Games had 7% of its 55,000 board games returned, wasting card and plastic costing £7.00 a unit [app]. Fewer returns protect the £15.00 price set by toy retailers and let the £336,000 of unit rent and tools be spread over more saleable games [an].\n\nPoint 2: Quality spending is expensive and may not remove the cause of faults [k]. The £128,000 is about 1.2 times annual profit and the £15.00 price is fixed by toy retailers [app]. If returns fall only slightly, the outlay would add cost without restoring sales of 55,000 games [an].",
+        "question_text": "Explain two reasons why Jadehurst Games should introduce quality assurance.",
+        "model_answer": "Point 1: Quality assurance prevents faults at each stage [k]. Checking work as it moves along the line stops faulty games being finished [app], so less material costing £7.00 a unit is wasted [an].\n\nPoint 2: Fewer faults protect reputation [k]. Reliable quality keeps the buyers who pay £15.00 a game and avoids the cost of replacements [app], protecting profit of £104,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality programmes reduce rejects and protect goodwill",
-            "Quality spending is costly and may not fix the root cause"
+            "Quality assurance prevents faults at each stage",
+            "Fewer faults protect reputation"
           ],
           "application_max_2": [
-            "7% of 55,000 games were returned, wasting £7.00 a unit",
-            "Toy retailers set the £15.00 price"
+            "Jadehurst Games with output of 55,000 units a year",
+            "Fixed costs £336,000, variable cost £7.00"
           ],
           "analysis_max_2": [
-            "Fewer returns spread £336,000 fixed costs over more saleable games",
-            "A small drop in defects would not repay £128,000"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £104,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11181,20 +11181,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Knapdale Clinics in deciding whether it should spend £230,000 on premises nearer its main customers.",
-        "model_answer": "Point 1: A site nearer customers cuts travel costs and can raise sales [k]. The £230,000 premises would bring Knapdale Clinics closer to the people booking its 32,000 dental appointments [app]. With the £23.00 price fixed by insurance tariffs, lower travel cost would lift contribution above £15.00 and help fill more appointments [an].\n\nPoint 2: Moving premises requires capital and interrupts appointments [k]. The £230,000 is about 1.7 times annual profit and clinic rent and equipment already cost £345,000 a year [app]. If appointment numbers stay at 32,000, the move adds cost without raising the £135,000 profit [an].",
+        "question_text": "Explain two reasons why Knapdale Clinics should relocate to a site nearer its main customers.",
+        "model_answer": "Point 1: A site near customers cuts transport cost [k]. Relocating closer to buyers would shorten journeys, cut delivery cost per appointment and lift contribution above £15.00 at £23.00 [app][an].\n\nPoint 2: Faster delivery improves service [k]. Orders reach buyers sooner, which matters for dental appointments [an], and could lift sales above 32,000 units a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Nearer premises cut travel cost and may raise sales",
-            "Relocation needs capital and disrupts service"
+            "A site near customers cuts transport cost",
+            "Faster delivery improves service"
           ],
           "application_max_2": [
-            "The £230,000 premises are nearer customers of 32,000 appointments",
-            "Clinic rent and equipment cost £345,000 a year"
+            "Knapdale Clinics with output of 32,000 units a year",
+            "Fixed costs £345,000, variable cost £8.00"
           ],
           "analysis_max_2": [
-            "Lower travel cost raises contribution above £15.00 at the fixed £23.00 price",
-            "Flat appointments leave £230,000 unrecovered"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £135,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11551,20 +11551,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Couriers in deciding whether it should spend £278,000 on equipment to cut energy use and recycle offcuts.",
-        "model_answer": "Point 1: Green equipment can cut energy and material costs and protect contracts [k]. The £278,000 would cut energy use and recycle offcuts at Netherby Couriers, where fuel and packaging cost £1.40 a parcel [app]. A lower variable cost lifts the £3.00 contribution on parcels sold at £4.40 and greener operations help keep the two retailers [an].\n\nPoint 2: The equipment is expensive and savings depend on continued volume [k]. The £278,000 is about 2.5 times annual profit while depot rent and vans cost £285,000 a year [app]. If the two retailers cut orders below 132,000 parcels, the savings would not cover the outlay [an].",
+        "question_text": "Explain two reasons why Netherby Couriers should install solar panels and recycle its waste.",
+        "model_answer": "Point 1: Renewable energy reduces running costs [k]. Solar panels would cut the electricity inside the £285,000 fixed costs [app], lowering break-even below 95,000 units a year [an].\n\nPoint 2: Recycling turns waste into a usable input [k]. Waste materials can be reprocessed instead of bought again [an], reducing the £1.40 material cost per parcel and easing pressure on the £4.40 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Green equipment can cut energy and material costs",
-            "Savings depend on maintaining parcel volume"
+            "Renewable energy reduces running costs",
+            "Recycling turns waste into a usable input"
           ],
           "application_max_2": [
-            "The £278,000 equipment targets energy and offcuts in the £1.40 cost",
-            "Depot rent and vans cost £285,000 a year"
+            "Netherby Couriers with output of 132,000 units a year",
+            "Fixed costs £285,000, variable cost £1.40"
           ],
           "analysis_max_2": [
-            "Lower variable cost raises £3.00 contribution at the £4.40 price",
-            "Fewer than 132,000 parcels would not repay the outlay"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £111,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11675,20 +11675,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchidvale Tours in deciding whether it should spend £390,000 of bank funding on larger premises and more equipment.",
-        "model_answer": "Point 1: Extra capacity spreads fixed costs and allows more sales [k]. The £390,000 bank funding would enlarge the premises behind Orchidvale Tours' 4,400 guided tour places [app]. Each extra place at £310.00 adds £150.00 of contribution, spreading the £465,000 of office rent and vehicles over more tours [an].\n\nPoint 2: Bank funding requires interest and repayment even if demand is flat [k]. The £390,000 is about twice annual profit and guides and entry fees already cost £160.00 a place [app]. If agents still sell only 4,400 places, interest would reduce the £195,000 profit [an].",
+        "question_text": "Explain two reasons why Orchidvale Tours should cut its fixed costs.",
+        "model_answer": "Point 1: Lower fixed costs reduce break-even output [k]. If the £465,000 of fixed costs fell [an], break-even would drop below 3,100 units, so the margin of safety above 4,400 units would widen [app].\n\nPoint 2: Lower fixed costs raise profit at any output [k][app]. Every pound saved on overheads adds directly to profit, which is £195,000 at the present output of 4,400 units [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and permits more sales",
-            "Bank funding creates interest and repayment obligations"
+            "Lower fixed costs reduce break-even output",
+            "Lower fixed costs raise profit at any output"
           ],
           "application_max_2": [
-            "The £390,000 would enlarge premises for 4,400 tour places",
-            "Guides and entry fees cost £160.00 a place"
+            "Orchidvale Tours with output of 4,400 units a year",
+            "Fixed costs £465,000, variable cost £160.00"
           ],
           "analysis_max_2": [
-            "Extra places add £150.00 contribution and spread £465,000 fixed costs",
-            "Flat orders leave interest reducing £195,000 profit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £195,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11799,20 +11799,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Portleven Boatyard in deciding whether it should spend £850,000 on staff training and inspection.",
-        "model_answer": "Point 1: Better quality control cuts waste and protects the price a business can charge [k]. Portleven Boatyard spends £900.00 on resin and fittings for each of 1,150 sailing hulls, and inspection would stop faulty work being finished [app]. Fewer rejects protect the £800.00 contribution on each hull quoted at £1,700.00 and spread the £640,000 of yard rent and cranes over more saleable hulls [an].\n\nPoint 2: A large quality programme must be financed and may not fix the cause of faults [k]. The £850,000 is about three times annual profit and the price is only quoted per hull with no guarantee of more orders [app]. If sales stay at 1,150 hulls, interest would reduce profit without raising revenue [an].",
+        "question_text": "Explain two reasons why Portleven Boatyard should tighten its quality control checks.",
+        "model_answer": "Point 1: Quality control removes faulty output [k]. Sampling finished output against a standard stops poor items reaching customers and limits expensive returns. For Portleven Boatyard, the relevant case detail is its 1,150 sailing hulls a year [app], which inspection under the proposed £850,000 programme would check before sale. This links the change to profit of £280,000 [an], so it affects Portleven Boatyard's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Consistent quality supports the price [k]. Fewer rejects means the £800.00 contribution is earned on more of the 1,150 units made [app], instead of being lost to rework. Average cost and contribution are affected [an], making this more than a short-term issue for Portleven Boatyard and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality control cuts waste and protects the price",
-            "Large quality programmes need finance and may miss the cause"
+            "Quality control removes faulty output",
+            "Consistent quality supports the price"
           ],
           "application_max_2": [
-            "Resin and fittings cost £900.00 a hull across 1,150 units",
-            "Yard rent and cranes cost £640,000 a year"
+            "Portleven Boatyard with output of 1,150 units a year",
+            "Fixed costs £640,000, variable cost £900.00"
           ],
           "analysis_max_2": [
-            "Fewer rejects protect £800.00 contribution at the £1,700.00 price",
-            "At 1,150 hulls interest cuts profit without extra sales"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £280,000"
           ]
         },
         "qwen_marking_keys": {
@@ -11923,20 +11923,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Reedham Textiles in deciding whether it should spend £220,000 on premises close to its main customers.",
-        "model_answer": "Point 1: A customer-facing site cuts transport cost and strengthens service [k]. The £220,000 premises would put Reedham Textiles nearer the hotels buying its 88,000 metres of cotton sheeting [app]. With the £6.60 price fixed by hotel contracts, lower transport cost would lift contribution above £4.00 and protect the £92,000 profit [an].\n\nPoint 2: New premises require capital and moving interrupts production [k]. The £220,000 is about 2.4 times annual profit while mill rent and looms cost £260,000 a year [app]. If hotels keep ordering 88,000 metres, the move adds cost without raising revenue [an].",
+        "question_text": "Explain two reasons why Reedham Textiles should move to a site with better infrastructure.",
+        "model_answer": "Point 1: Good infrastructure lowers logistics costs [k]. Reliable roads and power cut delays and waste, reducing the cost of getting each metre to buyers paying £6.60 [app][an].\n\nPoint 2: Better infrastructure allows larger scale [k]. A site with space and transport links could make more than 88,000 units a year and spread the £260,000 of fixed costs [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Nearer premises cut transport cost and improve service",
-            "Relocation costs capital and interrupts output"
+            "Good infrastructure lowers logistics costs",
+            "Better infrastructure allows larger scale"
           ],
           "application_max_2": [
-            "The £220,000 premises are near hotels buying 88,000 metres",
-            "Mill rent and looms cost £260,000 a year"
+            "Reedham Textiles with output of 88,000 units a year",
+            "Fixed costs £260,000, variable cost £2.60"
           ],
           "analysis_max_2": [
-            "Lower transport cost raises contribution above £4.00 at the fixed £6.60 price",
-            "Flat orders leave £220,000 unrecovered"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £92,000"
           ]
         },
         "qwen_marking_keys": {
@@ -12046,20 +12046,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vineholt Vineyards in deciding whether it should spend £318,000 on machinery to cut manual work.",
-        "model_answer": "Point 1: Capital-intensive machinery raises output and cuts unit labour cost [k]. The £318,000 equipment would cut manual work at Vineholt Vineyards, which makes 86,000 bottles of white wine [app]. Each extra bottle sold at £6.20 adds £4.00 of contribution, so profit could rise above £88,000 while the £256,000 of winery rent and tanks is spread further [an].\n\nPoint 2: Machinery needs finance and interest is due even if importers order no more [k]. The £318,000 is about 3.6 times annual profit and the £6.20 price is agreed with two importers [app]. If sales stay at 86,000 bottles, interest would reduce profit rather than cut the £2.20 cost [an].",
+        "question_text": "Explain two reasons why Vineholt Vineyards should become more capital-intensive.",
+        "model_answer": "Point 1: Capital-intensive production raises output and cuts unit labour cost [k]. Replacing manual work with machinery would let Vineholt Vineyards make more than 86,000 units a year and spread the £256,000 of fixed costs further [app][an].\n\nPoint 2: Machines give consistent quality and run continuously [k]. Automated stages waste less material costing £2.20 a unit and can run overnight [app], so output rises without a larger wage bill [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery raises output and cuts unit labour cost",
-            "Equipment needs finance even if orders stay flat"
+            "Capital-intensive production raises output and cuts unit labour cost",
+            "Machines give consistent quality and run continuously"
           ],
           "application_max_2": [
-            "The £318,000 machinery cuts manual work on 86,000 bottles",
-            "The £6.20 price is agreed with two importers"
+            "Vineholt Vineyards with output of 86,000 units a year",
+            "Fixed costs £256,000, variable cost £2.20"
           ],
           "analysis_max_2": [
-            "Extra bottles add £4.00 contribution and spread £256,000 fixed costs",
-            "At 86,000 bottles interest reduces profit"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £88,000"
           ]
         },
         "qwen_marking_keys": {
@@ -12169,20 +12169,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexcombe Haulage in deciding whether it should spend £495,000 on route-planning software and vehicle tracking.",
-        "model_answer": "Point 1: Route planning can cut fuel cost and tracking improves customer service [k]. The £495,000 software would plan shorter routes for Wexcombe Haulage's 14,000 freight loads, cutting the £48.00 fuel and maintenance cost [app]. With the £90.00 price fixed in haulage contracts, a lower variable cost raises the £42.00 contribution and protects the £462,000 of depot rent and licences [an].\n\nPoint 2: The software is expensive and savings depend on how much fuel is actually saved [k]. The £495,000 is about 3.9 times annual profit and the £90.00 price is fixed in contracts [app]. If loads stay at 14,000, the interest would absorb the fuel saving [an].",
+        "question_text": "Explain two reasons why Wexcombe Haulage should introduce route-planning software and vehicle tracking.",
+        "model_answer": "Point 1: Route planning cuts fuel and delivery cost [k]. Software plans shorter routes, lowering the £48.00 variable cost per load and raising contribution above £42.00 at £90.00 [app][an].\n\nPoint 2: Tracking improves reliability for customers [k]. Live tracking lets Wexcombe Haulage warn buyers of delays [app], protecting contracts for 14,000 units a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Route planning cuts fuel cost and tracking improves service",
-            "Software is expensive and savings must be proven"
+            "Route planning cuts fuel and delivery cost",
+            "Tracking improves reliability for customers"
           ],
           "application_max_2": [
-            "The £495,000 software targets the £48.00 fuel cost on 14,000 loads",
-            "The £90.00 price is fixed in haulage contracts"
+            "Wexcombe Haulage with output of 14,000 units a year",
+            "Fixed costs £462,000, variable cost £48.00"
           ],
           "analysis_max_2": [
-            "Lower variable cost raises £42.00 contribution and covers £462,000 fixed costs",
-            "At 14,000 loads interest absorbs the fuel saving"
+            "Explains the effect on average cost and contribution",
+            "Links the change to profit of £126,000"
           ]
         },
         "qwen_marking_keys": {

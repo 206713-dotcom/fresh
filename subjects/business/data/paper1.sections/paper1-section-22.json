@@ -58,20 +58,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ferncombe Coffee Roasters in deciding whether it should cut its price to £8.20 or spend £6,500 on a loyalty app.",
-        "model_answer": "Point 1: A price of £8.20 narrows the gap with Beanhaus's £7.80 to £0.60 and may win back the 300 customers who left [k]. Keeping volume matters because 4,800 bags a month at £9.50 generate £45,600 to cover roastery costs [app]. Regaining those buyers could restore sales lost to the rival's offer [an].\n\nPoint 2: Cutting from £9.50 to £8.20 gives away £1.30 a bag, about £6,240 a month at 4,800 bags [k]. Beanhaus could simply cut again or extend its buy-one-get-one-half-price offer, so the gain may be temporary [app]. A £6,500 loyalty app rewards the 12% market-share base without lowering price for everyone [an].",
+        "question_text": "Explain two ways competition from Beanhaus may affect Ferncombe.",
+        "model_answer": "Point 1: A lower rival price can pull price-sensitive buyers away [k]. Beanhaus now charges £7.80 against Ferncombe's £9.50 for a bag of beans [app], which shrinks the volume that covers the roastery's fixed costs [an].\n\nPoint 2: Competition can force a business to spend more on promotion [k]. The rival's buy-one-get-one-half-price offer makes everyday shoppers compare deals [app], which raises marketing costs and lowers the profit earned on each of the 4,800 bags [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices can recover lost customers and volume",
-            "Price cuts reduce revenue and may trigger retaliation"
+            "A lower rival price can pull price-sensitive buyers away",
+            "Competition can force a business to spend more on promotion"
           ],
           "application_max_2": [
-            "£8.20 versus £7.80 and 300 lost customers",
-            "£1.30 less per bag on 4,800 bags and £6,500 app"
+            "Beanhaus now charges £7.80 against Ferncombe's £9.50 for a bag of beans",
+            "the rival's buy-one-get-one-half-price offer makes everyday shoppers compare deals"
           ],
           "analysis_max_2": [
-            "Regaining volume helps cover roastery fixed costs",
-            "Rival can undercut again, making the cut short-lived"
+            "shrinks the volume that covers the roastery's fixed costs",
+            "raises marketing costs and lowers the profit earned on each of the 4,800 bags"
           ]
         },
         "qwen_marking_keys": {
@@ -437,20 +437,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northgate Garden Centre in deciding whether it should spend £12,000 on a social media campaign aimed at younger households or match Greenacre's voucher.",
-        "model_answer": "Point 1: The campaign targets new customers rather than giving £10 to every buyer who already spends £50 [k]. The £12,000 can build a younger customer base for furniture and tools from the one large site selling about 900 plants a week at £12 [app]. Younger households may stay loyal beyond the plant season, adding sales outside the £10,800 weekly plant revenue [an].\n\nPoint 2: A £12,000 campaign is a large fixed cost with uncertain effect on plant sales [k]. Greenacre's voucher at £9.50 plants gives shoppers an immediate reason to visit and may win the 15% local share [app]. Matching the voucher would protect current sales with a clear, measurable offer [an].",
+        "question_text": "Explain two benefits of targeting younger households with a social media campaign for Northgate Garden Centre.",
+        "model_answer": "Point 1: Social media can reach a segment that does not read traditional garden advertising [k]. Short videos of small-space planting can be shown to younger households on their phones [app], which builds awareness among buyers who may later spend on furniture and tools [an].\n\nPoint 2: Targeted posts can be measured and adjusted quickly [k]. Northgate can compare responses to different posts during the £12,000 campaign [app], which allows the budget to move towards the messages that produce enquiries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Campaigns can win new customers for related products",
-            "Matching a voucher gives an immediate sales incentive"
+            "Social media can reach a segment that does not read traditional garden advertising",
+            "Targeted posts can be measured and adjusted quickly"
           ],
           "application_max_2": [
-            "£12,000 campaign and 900 plants at £12 versus £10-off voucher",
-            "15% local share and Greenacre's £9.50 prices"
+            "short videos of small-space planting can be shown to younger households on their phones",
+            "Northgate can compare responses to different posts during the £12,000 campaign"
           ],
           "analysis_max_2": [
-            "Younger buyers may add future furniture sales",
-            "Uncertain campaign return versus certain voucher appeal"
+            "builds awareness among buyers who may later spend on furniture and tools",
+            "allows the budget to move towards the messages that produce enquiries"
           ]
         },
         "qwen_marking_keys": {
@@ -2719,20 +2719,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinegrove Care Homes in deciding how Pinegrove Care Homes should spend its £5,000 research budget.",
-        "model_answer": "Point 1: A questionnaire covers far more people than interviews [k]. Sending it to 1,000 families can measure demand across the county for Pinegrove's two homes and test reactions to the £1,250 weekly fee [app]. Fair selection reduces the risk that a few views dominate the decision [an].\n\nPoint 2: Postal questionnaires often have a low response rate [k]. With only £5,000, a poor return would leave little evidence, while 40 interviews could explain why families prefer Elmhaven Care's £1,080 fee and 20% discount [app]. Interviews reveal reasons a tick-box reply cannot [an].",
+        "question_text": "Explain two benefits of secondary research before opening a new care home.",
+        "model_answer": "Point 1: Secondary data is often cheaper and quicker to obtain [k]. Council reports on the county's older population may already exist [app], which frees the £5,000 budget for other planning work [an].\n\nPoint 2: Secondary data can cover a wide area and long time period [k]. Official figures can show demand across the whole county [app], not just Pinegrove's current families, which helps the company choose a location with growing need [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Questionnaires reach a large sample",
-            "Questionnaires may suffer low response rates"
+            "Secondary data is often cheaper and quicker to obtain",
+            "Secondary data can cover a wide area and long time period"
           ],
           "application_max_2": [
-            "Questionnaire to 1,000 families tests the £1,250 weekly fee",
-            "40 interviews explain the pull of Elmhaven Care's £1,080 and 20% discount"
+            "council reports on the county's older population may already exist",
+            "official figures can show demand across the whole county, not just Pinegrove's current families"
           ],
           "analysis_max_2": [
-            "Wide replies reduce the influence of a few outspoken families",
-            "Interviews uncover reasons behind a rival's lower price"
+            "frees the £5,000 budget for other planning work",
+            "helps the company choose a location with growing need"
           ]
         },
         "qwen_marking_keys": {
@@ -2969,20 +2969,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sandalwood Travel in deciding how Sandalwood Travel should spend its £15,000 promotion budget.",
-        "model_answer": "Point 1: Influencer videos show the tailor-made holidays in use [k]. They can reach travellers beyond Kenya who are planning trips to Asia and Africa and may pay £2,400, which local adverts cannot do [app]. Shared videos also extend reach without paying for each view [an].\n\nPoint 2: Influencers may attract viewers who cannot afford a £2,400 booking [k]. Holiday Hub charges £1,950 with a free airport transfer, so viewers may compare on price [app]. Local newspaper adverts can reach readers in the area directly, making the £15,000 easier to measure [an].",
+        "question_text": "Explain two benefits of social media marketing for Sandalwood Travel.",
+        "model_answer": "Point 1: Social media can reach a wide audience at low cost per view [k]. Short destination videos can be seen by thousands of potential travellers [app], which builds awareness beyond the 180 bookings made each month [an].\n\nPoint 2: Posts can be shared by customers [k], extending reach. A traveller's video may be forwarded to friends planning a trip [app], which produces recommendations that feel more credible than an advert [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Influencer marketing can demonstrate a product to a wide audience",
-            "Reach does not guarantee buyers able to afford the price"
+            "Social media can reach a wide audience at low cost per view",
+            "Posts can be shared by customers, extending reach"
           ],
           "application_max_2": [
-            "Videos promote £2,400 trips to Asia and Africa against Holiday Hub's £1,950",
-            "£15,000 budget versus 180 bookings a month"
+            "short destination videos can be seen by thousands of potential travellers",
+            "a traveller's video may be forwarded to friends planning a trip"
           ],
           "analysis_max_2": [
-            "Shared videos extend reach beyond paid adverts",
-            "Viewers may be price-sensitive given the rival's free transfer"
+            "builds awareness beyond the 180 bookings made each month",
+            "produces recommendations that feel more credible than an advert"
           ]
         },
         "qwen_marking_keys": {
@@ -3592,20 +3592,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrel Audio in deciding whether it should sponsor a technology podcast for £10,000.",
-        "model_answer": "Point 1: Podcast listeners are likely buyers of audio equipment [k]. A sponsorship can reach technology buyers for the 3,900 pairs sold monthly and explain the features behind the £74 price [app]. It avoids reducing revenue on every pair already sold [an].\n\nPoint 2: Listeners may skip adverts and £10,000 is a large share of monthly revenue [k]. SonicWave charges £59 with a free carry case, so a £66 price would give an immediate reason to switch [app]. A price cut is easier to measure than brand awareness [an].",
+        "question_text": "Explain two benefits of selling headphones in a mass market for Kestrel Audio.",
+        "model_answer": "Point 1: Large sales volume can lower unit costs [k]. 3,900 pairs a month spread design and marketing costs over many units [app], which allows a competitive price [an] while keeping a margin.\n\nPoint 2: A mass market offers room to grow [k]. Even a small share of a large market can mean many sales [app], which reduces dependence on a narrow group of buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Podcast audiences can match the target market",
-            "Advertising reach may not convert into sales"
+            "Large sales volume can lower unit costs",
+            "A mass market offers room to grow"
           ],
           "application_max_2": [
-            "£10,000 sponsorship versus a cut to £66; SonicWave at £59",
-            "3,900 pairs a month at £74"
+            "3,900 pairs a month spread design and marketing costs over many units",
+            "even a small share of a large market can mean many sales"
           ],
           "analysis_max_2": [
-            "Protects margin on existing sales",
-            "A price cut produces a direct, measurable response"
+            "allows a competitive price while keeping a margin",
+            "reduces dependence on a narrow group of buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -3716,20 +3716,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornbury Opticians in deciding how Thornbury Opticians should spend its £3,200 research budget.",
-        "model_answer": "Point 1: Focus groups explain why patients leave for ClearSight's £25 test [k]. Discussion of the free second pair can reveal which service changes would win them back, which a phone survey cannot show [app]. Ideas from 760 monthly eye tests can be tested in depth [an].\n\nPoint 2: A few vocal patients may dominate a focus group [k]. With £3,200, 400 telephone interviews can measure how widespread dissatisfaction is across both shops [app]. A broader sample is more reliable for a pricing decision [an].",
+        "question_text": "Explain two advantages of using a focus group for Thornbury.",
+        "model_answer": "Point 1: A focus group allows detailed discussion [k]. Patients can explain their reactions to ClearSight's £25 test and free second pair [app], which reveals reasons behind customer choices that a survey might miss [an].\n\nPoint 2: Group discussion can generate new ideas [k]. One patient's comment may prompt others to mention waiting times or frame choice [app], which helps Thornbury design a better service and promotion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Focus groups reveal reasons behind choices",
-            "Focus groups can be dominated by a few people"
+            "A focus group allows detailed discussion",
+            "Group discussion can generate new ideas"
           ],
           "application_max_2": [
-            "ClearSight's £25 test and free second pair",
-            "£3,200 versus 400 telephone interviews across two shops"
+            "patients can explain their reactions to ClearSight's £25 test and free second pair",
+            "one patient's comment may prompt others to mention waiting times or frame choice"
           ],
           "analysis_max_2": [
-            "Detailed discussion suggests service improvements",
-            "A wider sample checks how common the views are"
+            "reveals reasons behind customer choices that a survey might miss",
+            "helps Thornbury design a better service and promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -3840,20 +3840,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glenmoor Whisky in deciding whether it should launch a 200ml miniature at £14.",
-        "model_answer": "Point 1: The £14 miniature makes trial affordable [k]. It can reach hotels and gift shops that will not stock a £46 bottle, adding to 6,800 bottles a month [app]. New tasters may later buy full-size bottles [an].\n\nPoint 2: Miniatures cost more to bottle per litre [k]. Highland Peak already gives a free tasting glass to encourage trial, and a £14 option may replace sales of the higher-priced 700ml bottle [app]. Extra packaging raises unit costs [an].\n\nConclusion: Overall, Glenmoor should launch the miniature in gift packs and hotels first. It should track whether new buyers appear rather than assuming the £14 size adds sales.",
+        "question_text": "Explain two benefits of launching a 200ml miniature for Glenmoor.",
+        "model_answer": "Point 1: A miniature lets new customers try the product at low cost [k]. A £14 bottle is easier to try than the £46 700ml bottle [app], which encourages trials and may lead to full-size purchases [an].\n\nPoint 2: Miniatures can be sold in more places [k]. Hotels, gift shops and event bars can stock the small bottle [app], which widens distribution beyond specialist shops [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Small sizes encourage trial",
-            "Miniatures can have higher unit costs and cannibalise sales"
+            "A miniature lets new customers try the product at low cost",
+            "Miniatures can be sold in more places"
           ],
           "application_max_2": [
-            "£14 miniature versus £46 bottle and 6,800 bottles a month",
-            "Highland Peak's £39 price and free tasting glass"
+            "a £14 bottle is easier to try than the £46 700ml bottle",
+            "hotels, gift shops and event bars can stock the small bottle"
           ],
           "analysis_max_2": [
-            "Trial may lead to full-size repeat purchases",
-            "Lower-priced size may displace the premium bottle"
+            "encourages trials and may lead to full-size purchases",
+            "widens distribution beyond specialist shops"
           ]
         },
         "qwen_marking_keys": {
@@ -4215,20 +4215,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexley Home Care in deciding how Bexley Home Care should spend its £2,600 research budget.",
-        "model_answer": "Point 1: Random telephone interviews reach 200 clients cheaply [k]. A fair sample from 4,200 monthly visits can measure reactions to the £24 fee and CareBridge's £19 offer [app]. Results can be used across the whole service [an].\n\nPoint 2: Telephone surveys may miss clients without landlines or too frail to talk [k]. Twenty diaries could record daily experiences of home help and meal visits in detail [app]. Excluding the oldest clients would bias the £2,600 findings [an].\n\nConclusion: Overall, Bexley should use the 200 interviews plus a few face-to-face talks. Breadth from the sample and depth from diaries together protect decisions about the £24 fee.",
+        "question_text": "Explain two ways bias could affect Bexley's research.",
+        "model_answer": "Point 1: The sample may exclude important groups [k]. Telephone interviews may miss older clients who prefer face-to-face contact [app], which produces findings that do not represent all 4,200 monthly visits [an].\n\nPoint 2: The wording of questions can lead respondents [k]. Asking why CareBridge is cheaper may push clients to focus only on price [app], which distorts the reasons behind customer choices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Telephone interviews give broad, low-cost coverage",
-            "Some clients may be excluded by telephone methods"
+            "The sample may exclude important groups",
+            "The wording of questions can lead respondents"
           ],
           "application_max_2": [
-            "200 interviews across 4,200 visits at £24",
-            "20 diaries of home help and meal visits"
+            "telephone interviews may miss older clients who prefer face-to-face contact",
+            "asking why CareBridge is cheaper may push clients to focus only on price"
           ],
           "analysis_max_2": [
-            "Random results apply to the wider service",
-            "Missing frail clients distorts the picture"
+            "produces findings that do not represent all 4,200 monthly visits",
+            "distorts the reasons behind customer choices"
           ]
         },
         "qwen_marking_keys": {
@@ -4340,20 +4340,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pendlebury Bikes in deciding whether it should buy a mobile repair van for £12,000.",
-        "model_answer": "Point 1: A van reaches riders who cannot bring a broken bike to the workshop [k]. It can add jobs at £28 while CycleFix offers a free safety check, using mechanics' quiet hours [app]. Home visits may build loyalty among 980 monthly customers [an].\n\nPoint 2: £12,000 costs more than a £7,500 second workshop [k]. Travel between jobs reduces the number of repairs a mechanic can finish each day [app]. A second workshop gives more capacity per pound [an].\n\nConclusion: Overall, Pendlebury should buy the van only with regular workplace or club requests. Otherwise the £7,500 workshop adds more repair capacity for the same staff.",
+        "question_text": "Explain two benefits of a mobile repair service for Pendlebury.",
+        "model_answer": "Point 1: A mobile service reaches customers where they are [k]. Cyclists whose bikes cannot be ridden can be repaired at home or work [app], which adds jobs without relying on the workshop's location [an].\n\nPoint 2: Mobile repairs can use quiet periods productively [k]. Mechanics can visit customers between workshop bookings [app], which raises revenue from the same staff and tools [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mobile service reaches customers unable to travel",
-            "Travel time reduces daily capacity"
+            "A mobile service reaches customers where they are",
+            "Mobile repairs can use quiet periods productively"
           ],
           "application_max_2": [
-            "£12,000 van versus £7,500 workshop; 980 repairs at £28",
-            "CycleFix's £22 price and free safety check"
+            "cyclists whose bikes cannot be ridden can be repaired at home or work",
+            "mechanics can visit customers between workshop bookings"
           ],
           "analysis_max_2": [
-            "Quiet periods can be used for extra jobs",
-            "A workshop offers more billable hours"
+            "adds jobs without relying on the workshop's location",
+            "raises revenue from the same staff and tools"
           ]
         },
         "qwen_marking_keys": {
@@ -4465,20 +4465,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cranfield Mobility in deciding how Cranfield Mobility should spend its £20,000 promotion budget.",
-        "model_answer": "Point 1: A show puts Cranfield face to face with retirees who can examine a stairlift [k]. It can demonstrate walk-in baths and scooters that a radio advert cannot show against LiftCare's £2,650 offer [app]. Face-to-face contact can book follow-up surveys [an].\n\nPoint 2: £20,000 is large against 85 installations a month [k]. Many visitors may only take brochures, while radio reaches more listeners at lower cost each [app]. Show costs are concentrated in one event [an].\n\nConclusion: Overall, Cranfield should book the show only with follow-up surveys arranged. If it cannot track conversions, radio gives broader reach for the same £20,000.",
+        "question_text": "Explain two benefits of targeting recent retirees for Cranfield.",
+        "model_answer": "Point 1: A clear target makes promotion more efficient [k]. Adverts can focus on homeowners planning to stay in their houses [app], which avoids spending the £20,000 on people unlikely to buy [an].\n\nPoint 2: Retirees may have savings and time to consider a stairlift [k]. They can compare LiftCare's £2,650 offer with Cranfield's service [app], which supports a considered purchase rather than a rushed price decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Face-to-face promotion allows demonstration",
-            "Exhibitions are costly and may yield few leads"
+            "A clear target makes promotion more efficient",
+            "Retirees may have savings and time to consider a stairlift"
           ],
           "application_max_2": [
-            "£3,200 stairlifts versus LiftCare's £2,650 and free survey",
-            "£20,000 budget and 85 monthly installations"
+            "adverts can focus on homeowners planning to stay in their houses",
+            "they can compare LiftCare's £2,650 offer with Cranfield's service"
           ],
           "analysis_max_2": [
-            "Demonstrations support a considered purchase",
-            "Radio offers wider reach per pound"
+            "avoids spending the £20,000 on people unlikely to buy",
+            "supports a considered purchase rather than a rushed price decision"
           ]
         },
         "qwen_marking_keys": {
@@ -4965,20 +4965,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Loxley Language School in deciding how Loxley Language School should invest its £8,000.",
-        "model_answer": "Point 1: Online courses reach learners who cannot attend evening classes [k]. Recorded lessons can be sold repeatedly to the 480 students and new learners without extra classrooms [app]. This adds revenue from the same teaching materials [an].\n\nPoint 2: £8,000 may not cover a reliable platform and content [k]. Fluentia charges £240 with a free trial, making £310 hard to charge online [app]. Advertising evening classes fills seats the school already has [an].\n\nConclusion: Overall, Loxley should pilot one online course with existing students. A proven platform matters more than a large launch of all courses with £8,000.",
+        "question_text": "Explain two benefits of selling language courses online for Loxley.",
+        "model_answer": "Point 1: Online courses reach students beyond the city [k]. Learners who cannot attend evening classes can study from home [app], which adds revenue without renting more classrooms [an].\n\nPoint 2: Online delivery can run alongside existing classes [k]. Recorded lessons can be sold to the 480 students and new learners [app], which increases the return on teaching materials already prepared [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online courses can reach more learners",
-            "Platform costs and rival prices limit online revenue"
+            "Online courses reach students beyond the city",
+            "Online delivery can run alongside existing classes"
           ],
           "application_max_2": [
-            "£8,000 investment versus Fluentia's £240 and free trial",
-            "480 students paying £310 for evening classes"
+            "learners who cannot attend evening classes can study from home",
+            "recorded lessons can be sold to the 480 students and new learners"
           ],
           "analysis_max_2": [
-            "Recorded lessons can be sold repeatedly",
-            "Local advertising uses existing capacity"
+            "adds revenue without renting more classrooms",
+            "increases the return on teaching materials already prepared"
           ]
         },
         "qwen_marking_keys": {
@@ -5090,20 +5090,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexley Print & Copy in deciding whether it should buy a £25,000 digital press.",
-        "model_answer": "Point 1: A press gives control over turnaround and quality [k]. Wexley could print leaflets and business cards in-house, protecting 5,600 jobs at £18 against PrintHaus at £14 with free delivery [app]. It avoids relying on another printer for overflow [an].\n\nPoint 2: £25,000 is a large fixed cost [k]. Demand of 5,600 jobs a month may not keep the press busy, and outsourcing overflow keeps cash flexible [app]. PrintHaus already has a price advantage [an].\n\nConclusion: Overall, Wexley should buy the press only with a reliable volume forecast. Without enough work, outsourcing is safer for a business earning £100,800 a month.",
+        "question_text": "Explain two benefits of high customer satisfaction for Wexley.",
+        "model_answer": "Point 1: Satisfied customers return [k]. Local firms placing 5,600 jobs a month may come back for repeat orders [app], which provides steady revenue against PrintHaus's £14 offer [an].\n\nPoint 2: Satisfied customers recommend the business [k]. Happy customers may refer other local firms without paid advertising [app], which lowers the cost of winning new orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Own equipment gives control of quality and turnaround",
-            "A press adds high fixed costs"
+            "Satisfied customers return",
+            "Satisfied customers recommend the business"
           ],
           "application_max_2": [
-            "£25,000 press versus 5,600 jobs at £18; PrintHaus at £14",
-            "Free delivery offered by PrintHaus"
+            "local firms placing 5,600 jobs a month may come back for repeat orders",
+            "happy customers may refer other local firms without paid advertising"
           ],
           "analysis_max_2": [
-            "In-house printing avoids dependence on rivals",
-            "Idle capacity raises average cost"
+            "provides steady revenue against PrintHaus's £14 offer",
+            "lowers the cost of winning new orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5215,20 +5215,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alderley Bookshop in deciding how Alderley Bookshop should test a new book subscription.",
-        "model_answer": "Point 1: A questionnaire gives answers to Alderley's exact question [k]. Questioning 150 random customers can test willingness to pay above PageTurner's £9.99 before the £1,200 is spent [app]. It limits the risk of a full launch to 2,900 monthly buyers [an].\n\nPoint 2: Online reviews are free and reflect real opinions [k]. They may reveal what shoppers dislike about £12.50 books without spending £1,200 [app]. A 150-person test may not represent the whole market while PageTurner's three-for-two continues [an].",
+        "question_text": "Explain two benefits of test marketing a new book subscription for Alderley Bookshop.",
+        "model_answer": "Point 1: Test marketing limits the risk of a full launch [k]. A subscription can be tried with 150 customers before it is offered to all 2,900 monthly buyers [app], which avoids spending on stock and systems that customers do not want [an].\n\nPoint 2: Test marketing gives real customer feedback [k]. The trial reveals which genres and delivery times subscribers prefer [app], which allows the service to be adjusted before PageTurner responds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary questionnaires answer a specific question",
-            "Free reviews avoid research spending"
+            "Test marketing limits the risk of a full launch",
+            "Test marketing gives real customer feedback"
           ],
           "application_max_2": [
-            "150 customers versus PageTurner's £9.99 and three-for-two",
-            "2,900 books a month at £12.50"
+            "a subscription can be tried with 150 customers before it is offered to all 2,900 monthly buyers",
+            "the trial reveals which genres and delivery times subscribers prefer"
           ],
           "analysis_max_2": [
-            "A small trial limits launch risk",
-            "Reviews may not answer the subscription question"
+            "avoids spending on stock and systems that customers do not want",
+            "allows the service to be adjusted before PageTurner responds"
           ]
         },
         "qwen_marking_keys": {
@@ -5340,20 +5340,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenwood Garden Furniture in deciding whether it should offer free assembly instead of cutting price to £490.",
-        "model_answer": "Point 1: Free assembly matches PatioLine's offer and protects the £540 price [k]. Customers see a complete table and chairs rather than flat packs, which is hard to compare on price alone [app]. It may reduce complaints and returns on 320 sets [an].\n\nPoint 2: Assembly costs staff time, which may exceed a £50 cut to £490 [k]. PatioLine is still £110 cheaper before assembly, so price-sensitive buyers may not be won [app]. A service is less visible than a lower price [an].",
+        "question_text": "Explain two benefits of offering free assembly for Brackenwood.",
+        "model_answer": "Point 1: Free assembly adds value without cutting the price [k]. Customers receive a finished table and chairs rather than flat packs [app], which differentiates Brackenwood from PatioLine's £430 price [an].\n\nPoint 2: Assembly can reduce customer complaints and returns [k]. Staff can check the furniture is built correctly [app], which lowers the cost of replacing damaged items [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Service can protect a premium price",
-            "Service delivery costs staff time"
+            "Free assembly adds value without cutting the price",
+            "Assembly can reduce customer complaints and returns"
           ],
           "application_max_2": [
-            "£540 price with free assembly versus PatioLine's £430",
-            "320 sets a month and a £50 price cut to £490"
+            "customers receive a finished table and chairs rather than flat packs",
+            "staff can check the furniture is built correctly"
           ],
           "analysis_max_2": [
-            "Less price comparison and fewer returns",
-            "Assembly may cost more than the price cut"
+            "differentiates Brackenwood from PatioLine's £430 price",
+            "lowers the cost of replacing damaged items"
           ]
         },
         "qwen_marking_keys": {
@@ -5964,20 +5964,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Training in deciding how Cobalt Training should spend its £12,000.",
-        "model_answer": "Point 1: An expo gathers employers in one place [k]. Cobalt can demonstrate courses and justify £420 against SkillForge's £340 with a free exam retake [app]. Face-to-face talks generate qualified leads for 340 monthly places [an].\n\nPoint 2: £12,000 is a large share of £142,800 monthly revenue [k]. Many visitors may not control training budgets, while network adverts can target decision-makers precisely [app]. One event concentrates the risk [an].\n\nConclusion: Overall, Cobalt should book the expo only with pre-arranged meetings. Without a follow-up plan, targeted network adverts give better value for £12,000.",
+        "question_text": "Explain two benefits of exhibiting at a business expo for Cobalt.",
+        "model_answer": "Point 1: An expo puts Cobalt in front of decision-makers [k]. Employers can meet trainers and discuss course needs face to face [app], which generates qualified leads rather than general awareness [an].\n\nPoint 2: A stand can demonstrate Cobalt's courses [k]. Visitors can see the software and materials used on the £420 courses [app], which helps justify the price against SkillForge's £340 offer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expos generate face-to-face leads",
-            "Expos are costly and may attract non-buyers"
+            "An expo puts Cobalt in front of decision-makers",
+            "A stand can demonstrate Cobalt's courses"
           ],
           "application_max_2": [
-            "£420 courses versus SkillForge's £340 and free retake",
-            "£12,000 budget against 340 places at £420"
+            "employers can meet trainers and discuss course needs face to face",
+            "visitors can see the software and materials used on the £420 courses"
           ],
           "analysis_max_2": [
-            "Demonstrations support a higher price",
-            "Targeted adverts can be more precise"
+            "generates qualified leads rather than general awareness",
+            "helps justify the price against SkillForge's £340 offer"
           ]
         },
         "qwen_marking_keys": {
@@ -6213,20 +6213,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollowbrook Adventure Park in deciding how Hollowbrook Adventure Park should spend its £4,000 research budget.",
-        "model_answer": "Point 1: Online surveys reach many visitors cheaply [k]. Four hundred replies can test reactions to WildTrail's £15 price and free child entry across the 18,000 monthly visitors [app]. Results can be collected quickly before a new attraction is built [an].\n\nPoint 2: Online replies may come from younger, digitally active visitors [k]. Families buying on the day may be missed, so the £19 price and climbing facilities could be misjudged [app]. Thirty interviews give richer family views [an].\n\nConclusion: Overall, Hollowbrook should use the online survey for breadth and add on-site interviews. Combining both makes the £4,000 more reliable before committing to a new attraction.",
+        "question_text": "Explain two benefits of market research before Hollowbrook opens a new attraction.",
+        "model_answer": "Point 1: Research reduces the risk of investing in the wrong attraction [k]. Visitors can be asked whether they would pay more for a new climbing wall [app], which avoids spending on a facility that WildTrail's free-child offer already satisfies [an].\n\nPoint 2: Research shows how customers compare Hollowbrook with rivals [k]. Questions can test reactions to WildTrail's £15 entry [app], which helps set a price and promotion that protect visitor numbers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online surveys give broad, cheap coverage",
-            "Online samples may exclude some visitors"
+            "Research reduces the risk of investing in the wrong attraction",
+            "Research shows how customers compare Hollowbrook with rivals"
           ],
           "application_max_2": [
-            "400 surveys versus 30 interviews for 18,000 visitors at £19",
-            "WildTrail's £15 entry with children free"
+            "visitors can be asked whether they would pay more for a new climbing wall",
+            "questions can test reactions to WildTrail's £15 entry"
           ],
           "analysis_max_2": [
-            "Fast results inform the investment decision",
-            "Families' reasons are missed online"
+            "avoids spending on a facility that WildTrail's free-child offer already satisfies",
+            "helps set a price and promotion that protect visitor numbers"
           ]
         },
         "qwen_marking_keys": {
