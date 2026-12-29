@@ -131,3 +131,7 @@ body:is(.sq-on,[data-page=home],[data-page=live],[data-page=join],[data-page=sol
 .lobby-pips:not(.is-many) button{width:138px;font-size:18px}.lobby-pips:not(.is-many) .pip{width:104px}
 @media(max-width:640px){.lobby-pips:not(.is-many) button{width:98px;font-size:15px}.lobby-pips:not(.is-many) .pip{width:66px}}
 .found{margin-top:20px!important}
+/* the name stands beside its juice, so it never covers the Pip */
+.race li{grid-template-columns:44px clamp(140px,20vw,250px) 1fr auto}.race-track{grid-column:3}.race-name{grid-column:2;margin:0;padding:0;background:none;line-height:1.15;overflow-wrap:anywhere}.race-score{grid-column:4}
+@media(max-width:640px){.race li{grid-template-columns:22px 92px 1fr auto}.race-name{font-size:14.5px}}
+.is-boss .race li{grid-template-columns:30px minmax(90px,150px) 1fr auto}.is-boss .race-score{min-width:84px;font-size:20px}
