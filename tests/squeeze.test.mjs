@@ -1,4 +1,4 @@
-// Fresh Squeeze (squeeze/): the quiz sets, the rules of the four games, the QR code and the page. Run: node --test tests/squeeze.test.mjs
+// Fresh Squeeze (squeeze/): the quiz sets, the rules of the games, the QR code and the page. Run: node --test tests/squeeze.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -48,6 +48,24 @@ test('three right answers load one shot, the host decides which, and it can be c
 });
 test('Juice Stand: coins only go up, and machines get dearer', () => {
   const { h, ps } = table('stand', 1); h.start(); ps[0].op('coin', 50); ps[0].op('coin', 20); assert.equal(h.players.get('p0').score, 50); assert.ok(G.price(0, 1) > G.price(0, 0)); assert.equal(G.rate([2, 1]), 6);
+});
+test('Treetop: right answers climb, a slip stops at the last branch, and the top one helps the lowest', () => {
+  const { h, ps } = table('climb', 2), a = h.players.get('p0'), b = h.players.get('p1'); h.start(); ps[0].op('ans', 0, 0); assert.ok(a.score >= 10 && a.score <= 20); ps[1].op('ans', 0, 1); assert.equal(b.score, 0); a.score = 53; ps[0].op('ans', 1, 1); assert.equal(a.score, 50);
+  a.score = h.snap().top - 1; ps[0].op('ans', 2, 0); assert.equal(a.score, h.snap().top); const was = b.score; ps[0].op('ans', 3, 0); assert.ok(b.score > was, 'the lowest is pulled up'); assert.equal(a.score, h.snap().top);
+});
+test('Fruit Salad: the answers are shared out, the right one is always held by one player', () => {
+  for (const n of [1, 2, 3, 4, 5]) for (const len of [3, 4]) { const ids = Array.from({ length: n }, (_, i) => 'p' + i), got = Array.from({ length: 40 }, (_, k) => G.split(ids, len, 'g' + k)); for (const g of got) { const all = (Array.isArray(g) ? g : Object.values(g)).flat(); for (let i = 0; i < len; i++) assert.ok(all.includes(i), `answer ${i} of ${len} with ${n}`); } }
+  assert.equal(G.MODES.team.need, 2);
+});
+test('Last Pip Standing: hearts go, two right in a row bring a Pip back, and nobody is ever out of questions', () => {
+  const { h, ps, wait } = table('last', 3, { count: 8 }); h.start(); const p1 = h.players.get('p1'); let k = 0; const round = f => { wait(1600); while (h.phase !== 'ask' && k++ < 60) wait(300); const i = h.q.i; ps.forEach((p, j) => p.op('ans', i, f(j))); wait(100); h.next(); }; assert.equal(h.snap().phase !== 'end', true);
+  for (let i = 0; i < 3; i++) round(j => j === 1 ? 1 : 0); assert.equal(p1.hearts, 0); round(() => 0); round(() => 0); assert.ok(p1.hearts >= 1, 'back on the raft');
+});
+test('typed answers: small slips count, other words do not', () => {
+  const q = ['Powerhouse of the cell?', ['Mitochondrion', 'Nucleus', 'Ribosome', 'Vacuole'], 'w']; assert.ok(G.typable(q)); assert.ok(G.typedRight(q, ' mitochondrion ')); assert.ok(!G.typedRight(q, 'nucleus')); assert.ok(!G.typedRight(q, ''));
+});
+test('every game has five shots, drawn and in 3D', () => {
+  const things = read('squeeze/things.js'), film = read('squeeze/film-things.js'); for (const m of Object.keys(G.MODES)) { assert.equal(G.SHOTS[m].length, 5, m); assert.ok(read(`squeeze/scene-${m}.js`).includes(`).${m} =`)); assert.ok(read(`squeeze/film-${m}.js`).includes(`).${m} =`)); for (const t of [things, film]) assert.match(t, new RegExp(`${m}: \\[`)); }
 });
 test('a game kept in the browser carries on, and someone removed stays out', () => {
   const { h, ps } = table('cups'); h.start(); ps[0].op('cup', 'add', 50); const again = new G.Host(h.o, JSON.parse(JSON.stringify(h.save()))); assert.equal(again.players.get('p0').score, 50); assert.equal(again.phase, 'play'); again.kick('p1'); again.got({ id: 'p1', ops: [[1, 'join', 'Kid', 'lemon']] }); assert.equal(again.players.has('p1'), false);
