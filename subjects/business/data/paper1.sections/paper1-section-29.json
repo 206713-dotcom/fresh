@@ -10446,28 +10446,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brandreth Marine Ltd in deciding whether it should borrow £200,000 to buy the travel lift.",
-        "model_answer": "Point 1: Borrowing pays when the asset earns more than its interest cost [k]. The £200,000 travel lift adds £24,000 of operating profit [app], a 12% return, while 7% interest costs about £14,000, leaving a net gain of roughly £10,000 a year [an].\n\nPoint 2: A seasonal asset earns nothing in the quiet months [k]. The yard is busy from April to September [app], so the lift stands idle from October to March while interest continues, and ROCE would fall below 14.0% as capital employed rises to £950,000 [an].",
+        "question_text": "Explain two effects of higher long-term debt on Brandreth Marine Ltd's financial position.",
+        "model_answer": "Taking on additional long-term loans increases financial gearing because a larger proportion of capital comes from borrowed money [k]. Brandreth Marine Ltd already carries a £300,000 bank loan charging 7% interest within £750,000 of capital employed and is considering borrowing a further £200,000 [app]. A bigger debt burden obliges the company to meet lender interest charges and scheduled capital repayments ahead of rewarding its owners, restricting how freely directors can allocate future profits to other yacht yard improvements or equipment upgrades [an].\n\nLoan interest payments must still be met in full during months when a seasonal business is trading quietly [k]. Brandreth Marine's yacht yard is busy only from April to September, yet finance charges accrue across all twelve months against 2025 operating profit of £105,000 [app]. Throughout the quieter October to March period, customer income from yacht work falls away, so servicing higher debt requires careful drawdown of cash reserves accumulated during the summer months or greater reliance on short-term overdraft borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing is justified if the asset's return exceeds the interest rate",
-            "A seasonal asset earns nothing in the quiet months"
+            "Higher borrowing raises gearing and fixed finance obligations",
+            "Interest payments are due throughout the year regardless of trading season"
           ],
           "application_max_2": [
-            "£200,000 lift adds £24,000 profit (12%) versus 7% interest of £14,000",
-            "Lift idle October to March; capital employed rises to £950,000 and ROCE below 14.0%"
+            "£300,000 existing loan at 7% within £750,000 capital employed and £200,000 extra",
+            "Busy April to September season against £105,000 operating profit"
           ],
           "analysis_max_2": [
-            "A net gain of about £10,000 a year remains after interest",
-            "Idle winter months and higher capital employed pull ROCE below 14.0%"
+            "Debt service claims cash before owner rewards or other yard spending",
+            "Winter interest bills must be met from summer cash build-up or reserves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£200,000",
+            "Brandreth Marine",
+            "£300,000",
+            "7%",
             "£750,000",
-            "£24,000",
-            "14.0%"
+            "£200,000",
+            "April to September",
+            "£105,000"
           ]
         }
       },
@@ -10939,28 +10942,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensmoor Clinics Ltd in deciding whether it should open the £400,000 clinic in the shopping centre.",
-        "model_answer": "Point 1: Growing demand can support a new location [k]. Patient numbers grew 15% last year [app] and equity of £775,000 can back a £400,000 project, so a shopping centre site could reach new patients [an].\n\nPoint 2: Higher borrowing and rent increase financial risk [k]. Liabilities are already £465,000 including a £300,000 loan [app], and a shopping centre clinic has higher rent than current sites, so much of the extra income could be absorbed by rent [an].\n\nConclusion: Open the clinic, but part-fund it with shares. Demand is rising, but adding too much debt to £465,000 of liabilities would increase the risk.",
+        "question_text": "Explain two features of Ravensmoor Clinics Ltd's liabilities that affect its financial flexibility.",
+        "model_answer": "Liabilities that fall due many years ahead give a business more financial breathing space than debts requiring near-term repayment [k]. Of Ravensmoor Clinics Ltd's £465,000 of total liabilities, £300,000 is a bank loan that does not have to be repaid until 2031, while £165,000 represents current liabilities [app]. Having such a large portion of borrowing dated as far ahead as 2031 means the clinics are not forced to raise that principal sum out of next year's trading cash, leaving more room to fund day-to-day medical operations [an].\n\nShort-term obligations still have to be settled on schedule even when a statement of financial position looks well capitalised [k]. Ravensmoor holds total assets of £1,240,000, giving equity of £775,000 after subtracting liabilities, yet it still owes £165,000 in current liabilities [app]. Clinic premises and medical equipment inside that £1,240,000 asset total cannot be sold quickly without shutting down patient services, so paying off the £165,000 of near-term bills depends on reliable cash collections from patients and insurers rather than on the overall asset figure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growing demand can support a new location",
-            "Higher borrowing and rent increase financial risk"
+            "Long-dated borrowing reduces immediate principal repayment pressure",
+            "Current liabilities require liquid funds rather than non-current asset values"
           ],
           "application_max_2": [
-            "Patient numbers up 15% and equity of £775,000 against a £400,000 clinic",
-            "Liabilities of £465,000 include a £300,000 loan; shopping centre rent is high"
+            "£465,000 liabilities split into £300,000 loan due 2031 and £165,000 current liabilities",
+            "Total assets of £1,240,000 leaving equity of £775,000"
           ],
           "analysis_max_2": [
-            "A shopping centre site could attract more patients than existing clinics",
-            "Higher rent could absorb the profit from the new clinic"
+            "Loan capital does not have to be found from near-term income",
+            "Clinic assets cannot easily fund short-term bills without harming care"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£400,000",
+            "Ravensmoor Clinics",
+            "£465,000",
             "£300,000",
-            "£775,000",
-            "15%"
+            "2031",
+            "£165,000",
+            "£1,240,000",
+            "current liabilities"
           ]
         }
       },
@@ -11185,29 +11191,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowgate Physiotherapy Clinic in deciding whether the partners should borrow £90,000 to open a second clinic now or wait until retained profit has built up.",
-        "model_answer": "Point 1: A second clinic can increase capacity and profit [k]. Forecast revenue of £260,000 [app] and profit of £34,000 suggest demand, and the £18,000 annual instalment looks affordable, so a second site could lift profit well above £34,000 [an].\n\nPoint 2: Unlimited liability makes the borrowing personally risky [k]. With all three partners liable [app], a £90,000 debt plus £5,850 of first-year interest puts their homes at risk for a return that is only forecast [an].\n\nConclusion: Borrow only after the first clinic has shown £34,000 of profit for a full year. The £260,000 of revenue must be reliable before the partners pledge personal assets.",
+        "question_text": "Explain two challenges for Harrowgate Physiotherapy Clinic's partnership in running two clinics.",
+        "model_answer": "Partnerships pool management responsibilities among the owners, but opening another site stretches their combined working time [k]. Harrowgate Physiotherapy Clinic is a partnership of three qualified physiotherapists, and each partner is also a practising clinician treating patients [app]. If one partner spends several days each week setting up equipment and supervising operations at the second clinic, fewer appointments can be delivered personally by that experienced physiotherapist, and regular patients who value seeing one familiar physiotherapist may have to be reassigned to another clinician [an].\n\nShared decision-making can become slower and more strained when partners disagree over how the second site should operate [k]. Harrowgate forecasts first-year revenue of £260,000 and profit of £34,000 while borrowing £90,000 to be repaid over five years [app]. Choices over hiring extra physiotherapists, setting treatment fees or buying new therapy machines at the second site all affect the £34,000 profit shared among the three owners, so unresolved disagreements could delay everyday management decisions and create friction within the partnership [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second clinic can increase capacity and profit",
-            "Unlimited liability makes borrowing personally risky"
+            "Partners' management duties compete with their own clinical work",
+            "Shared ownership requires agreement among partners on business decisions"
           ],
           "application_max_2": [
-            "Forecast £260,000 revenue and £34,000 profit support the £18,000 instalment",
-            "£90,000 loan plus £5,850 interest puts the partners' homes at risk"
+            "Three qualified physiotherapists forming the partnership",
+            "First-year forecast revenue of £260,000, profit of £34,000 and £90,000 loan"
           ],
           "analysis_max_2": [
-            "Extra patients could lift profit well beyond £34,000",
-            "A failed clinic would force personal repayment of the loan"
+            "Supervising a second site reduces partners' own treatment capacity",
+            "Profit-sharing among three partners makes unresolved disagreements costly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£90,000",
-            "£23,850",
-            "£34,000",
+            "Harrowgate Physiotherapy Clinic",
+            "three qualified physiotherapists",
+            "partnership",
             "£260,000",
-            "unlimited liability"
+            "£34,000",
+            "£90,000",
+            "second clinic"
           ]
         }
       },
@@ -11431,28 +11439,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Care Homes Ltd in deciding whether it should keep all £84,000 of profit as retained profit by paying no dividend.",
-        "model_answer": "Point 1: More retained profit reduces borrowing and interest [k]. Keeping all £84,000 would raise retained profit from £54,000 to £84,000 [app] and cut the amount borrowed for the £120,000 refurbishment [an].\n\nPoint 2: Shareholders expect dividends and may sell if none are paid [k]. Cancelling the £30,000 dividend could make it harder to raise share capital later if the company needs more than £120,000 [app] [an].\n\nConclusion: Pay a smaller dividend rather than none. The refurbishment needs funding, but shareholders who receive nothing may sell their shares.",
+        "question_text": "Explain two effects on residents and staff of refurbishing Wrenfield Care Homes Ltd's smallest home.",
+        "model_answer": "Carrying out building work inside a building where vulnerable people live disrupts their everyday comfort and routines [k]. All three of Wrenfield Care Homes Ltd's residential care homes are currently full, and the smallest home is scheduled for a £120,000 refurbishment next year [app]. Elderly residents living through dust, noise and contractors moving through corridors may lose access to their usual communal lounges or dining areas, which can cause considerable anxiety and restlessness for people who rely on calm, familiar surroundings [an].\n\nCare staff must maintain round-the-clock personal support while working around construction teams [k]. Because every room in the three-home group is already occupied, Wrenfield Care Homes cannot simply decant all residents of the smallest home into empty beds elsewhere [app]. Carers have to move residents' personal belongings between temporary rooms, escort residents safely away from dusty work zones and reassure visiting relatives about ongoing disruption, adding heavy physical and emotional strain to already demanding shifts and leaving less time for calm one-to-one care [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More retained profit reduces borrowing and interest",
-            "Shareholders expect dividends and may sell if none are paid"
+            "Construction noise and restricted access unsettle vulnerable residents",
+            "Staff must maintain care standards in a disrupted environment"
           ],
           "application_max_2": [
-            "Keeping the £30,000 raises retained profit from £54,000 to £84,000",
-            "Three full homes provide the income that supports a dividend"
+            "All three care homes currently full",
+            "£120,000 refurbishment planned at the smallest home next year"
           ],
           "analysis_max_2": [
-            "A larger reserve cuts the loan needed for the £120,000 work",
-            "No dividend could prevent a future share issue"
+            "Loss of familiar rooms causes anxiety among elderly residents",
+            "Moving residents around work zones adds physical and emotional workload for carers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£54,000",
+            "Wrenfield Care Homes",
+            "three residential care homes",
+            "smallest home",
             "£120,000",
-            "£84,000",
-            "£30,000"
+            "refurbishing",
+            "currently full"
           ]
         }
       },

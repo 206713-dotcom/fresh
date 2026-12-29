@@ -5984,28 +5984,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lima Finance Ltd in deciding whether it should give team leaders authority to approve small loan variations.",
-        "model_answer": "Point 1: Delegation speeds up decisions and service [k]. Approving small variations locally would end the four-day wait through five management layers at Lima Finance Ltd and answer the client complaints about delays [app]. Team leaders know the files, so fewer than six files would be mishandled among 145 employees [an].\n\nPoint 2: Delegation can weaken control and accuracy [k]. Without five management layers reviewing loans, risk checks on variations could be missed at the Peru finance firm [app]. More errors would mean more than six mishandled files and more dissatisfied clients [an].",
+        "question_text": "Analyse how multi-layer loan approvals affect accountability for errors at Lima Finance Ltd.",
+        "model_answer": "When a document passes through several hands, responsibility for checking its accuracy can become blurred [k]. At Lima Finance Ltd in Peru, approving a loan variation takes four days through five management layers among a workforce of 145 employees [app]. Each manager reviewing a file may assume that colleagues above or below them in the chain have already spotted any discrepancy, so small errors slip through untouched because every reviewer treats detailed verification as someone else's primary job within a very busy credit team [an].\n\nWeakly defined ownership of a task makes investigating mistakes slower and less effective [k]. Six files were mishandled at Lima Finance last month, prompting client complaints about delays [app]. When an error surfaces in a client file that has travelled across five layers, management has to reconstruct which of the many reviewers introduced or missed the mistake, consuming supervisory time on internal blame rather than fixing customer problems and leaving the firm less certain about how to prevent the same mishandling recurring [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds up decisions and service",
-            "Delegation can weaken control and accuracy"
+            "Shared multi-stage checking diffuses individual responsibility",
+            "Unclear task ownership complicates root-cause investigation"
           ],
           "application_max_2": [
-            "Local approval would end the four-day wait and client complaints at Lima Finance Ltd",
-            "Without five layers, risk checks on loans could be missed"
+            "Four-day approval across five management layers with 145 employees",
+            "Six files mishandled last month and client delay complaints"
           ],
           "analysis_max_2": [
-            "Team leaders know files, so fewer than six are mishandled",
-            "Weaker checks could raise mishandled files and complaints"
+            "Reviewers rely on others to have checked details, letting errors pass",
+            "Tracing responsibility across layers diverts management time from resolving client issues"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Lima Finance",
             "five management layers",
             "four days",
-            "six files",
-            "team leaders"
+            "6 files",
+            "145 employees",
+            "loan variation",
+            "mishandled"
           ]
         }
       },
@@ -8041,28 +8044,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belmopan Foods Ltd in deciding whether it should use on-the-job trials.",
-        "model_answer": "Point 1: A trial tests real ability and fits candidates [k]. An on-the-job trial at Belmopan Foods Ltd could stop the two workers who failed last year and save £200 each [app]. With the cannery opening at dawn and 48 staff, applicants who see the real shift are less likely to quit early [an].\n\nPoint 2: Trials can put applicants off [k]. Unpaid trials at the Belize cannery may discourage the 12 applicants for six posts, and the dawn shift limits who can attend [app]. Fewer candidates could leave vacancies open and waste the £200 saved on failures [an].",
+        "question_text": "Explain why induction training matters for new packing recruits at Belmopan Foods Ltd.",
+        "model_answer": "Induction training introduces new employees to the workplace rules, safety procedures and routines they must follow from day one [k]. Belmopan Foods Ltd cans fruit in Belize with 48 existing staff and six packing vacancies to fill, and the cannery opens at dawn [app]. New packers joining a food-processing site need to learn hygiene rules for handling fruit and packaging materials, safe operation of sealing equipment and the practical timing of a shift that starts at dawn, with clear guidance on whom to ask when unsure [an].\n\nWell-planned induction reduces early confusion and helps newcomers settle into established work teams [k]. With 48 current staff working fixed early shifts, six new packers must fit into existing production routines without slowing the line or ignoring sanitation standards [app]. Taking time to walk recruits through their work area, introduce supervisors and explain hygiene expectations lowers the chance of avoidable mistakes in the first weeks, protecting product cleanliness and helping new employees feel competent enough to stay rather than leave quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A trial tests real ability and fit",
-            "Trials can discourage applicants"
+            "Induction covers workplace safety, hygiene rules and job routines",
+            "Early support helps recruits integrate and settle into teams"
           ],
           "application_max_2": [
-            "A trial could stop two failures and save £200 each at Belmopan Foods Ltd",
-            "The dawn shift limits attendance among 12 applicants"
+            "Six packing vacancies and 48 existing staff at a fruit cannery",
+            "Cannery opening at dawn"
           ],
           "analysis_max_2": [
-            "Realistic view reduces early quitting among 48 staff",
-            "Fewer applicants could leave the six posts open"
+            "Hygiene and machinery routines must be learned before independent packing",
+            "Clear orientation reduces early errors and supports retention"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12",
+            "Belmopan Foods",
+            "induction training",
+            "packing",
             "six packing vacancies",
-            "two",
-            "on-the-job trial"
+            "48 staff",
+            "cannery opens at dawn",
+            "fruit"
           ]
         }
       },

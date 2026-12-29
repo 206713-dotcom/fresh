@@ -439,29 +439,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trastevere Gelato in deciding whether it should pay £1,200 a month for a delivery app rather than use free loyalty cards.",
-        "model_answer": "Point 1: Delivery can reach buyers beyond the single Rome cafe [k], which could raise the current 5% share above 2,100 cups a week while keeping the £5 price above the £4 rival [app], opening a wider market [an].\n\nPoint 2: £1,200 a month needs roughly 240 extra cups at £5 just to break even [k], and gelato may melt during delivery [app], so the app could add cost without many extra sales [an].\n\nConclusion: Use the app only if a short trial brings more than 240 extra cups a month, otherwise free loyalty cards are a cheaper way to grow the 5% share.",
+        "question_text": "Explain how changes in the size of the overall gelato market affect Trastevere Gelato's market share.",
+        "model_answer": "Market share measures a firm's sales as a proportion of total market sales, so share can change even if its own sales stay flat [k]. Trastevere Gelato sells 2,100 cups a week from one cafe in Rome within a district market of 42,000 cups a week [app]. Its share depends on the ratio between its own weekly cups and the whole district's volume, meaning movements in either number alter its relative position against other sellers. Focusing only on internal sales figures therefore gives an incomplete view of competitive standing [an].\n\nSeasonal weather and tourist flows cause the overall gelato market size in Rome to expand and contract [k]. In warmer holiday months, more visitors and outdoor shoppers buy gelato across the district, lifting total weekly sales well above the cooler months' baseline around the 42,000-cup level [app]. If Trastevere Gelato keeps its regular customers buying 2,100 cups a week during a seasonal slump in overall district demand, its slice of a smaller total pie grows automatically, whereas failing to grow during a tourist surge can leave its share shrinking despite steady sales. Understanding market dynamics prevents owners mistaking seasonal market swings for success or failure of their own £5 cup pricing against £4 rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delivery opens a wider market",
-            "Monthly fee must be covered by extra sales"
+            "Market share depends on both firm sales and total market size",
+            "External market growth or contraction changes relative share at constant firm sales"
           ],
           "application_max_2": [
-            "Reach beyond the Rome cafe at £5 versus the £4 rival",
-            "£1,200 needs about 240 extra cups; gelato may melt"
+            "2,100 cups sold weekly in a 42,000-cup Rome district market",
+            "£5 cup price against nearby rival at £4"
           ],
           "analysis_max_2": [
-            "A wider market can lift the 5% share",
-            "Melting gelato and break-even volume limit gains"
+            "Holding steady sales in a shrinking market raises share",
+            "Steady sales during market booms can mean losing relative position"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Trastevere Gelato",
+            "market share",
             "2,100 cups",
-            "42,000 cups",
+            "42,000",
+            "Rome",
             "£5",
-            "£4",
-            "£1,200"
+            "gelato"
           ]
         }
       },
@@ -1455,29 +1457,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ipanema Beachwear in deciding whether it should open the £12,000 pop-up store rather than spend £4,000 on social media campaigns.",
-        "model_answer": "Point 1: A store lets customers see the swimwear directly [k], so it may raise the current 2% share quickly before summer from a base of 5,000 in Rio de Janeiro [app], building immediate sales [an].\n\nPoint 2: £12,000 needs more than 428 extra swimsuits at £28 to cover the cost [k], while £4,000 of campaigns might reach far more buyers across Brazil [app], so the cheaper option could grow share more widely [an].\n\nConclusion: Run the cheaper social campaign first and measure new orders, only add the store if demand in Rio justifies it.",
+        "question_text": "Analyse how seasonality and changing tastes affect demand for Ipanema Beachwear's swimwear.",
+        "model_answer": "Seasonality causes demand to concentrate heavily in particular months of the year [k]. Ipanema Beachwear in Brazil stitches swimwear and sells 5,000 swimsuits a month at £28 to boutiques in Rio de Janeiro [app]. Swimwear buying peaks ahead of and during hot summer weeks as holidaymakers and beachgoers stock up, then drops sharply in cooler months when fewer people plan beach trips, leaving monthly demand uneven around the national market of 250,000 swimsuits.  Demand surges must be matched by accurate stock planning to capture peak-season sales [an]\n\nFashion sensitivity means demand shifts not just with the weather but with changing consumer tastes [k]. Styles, colours, cuts and prints favoured by beach shoppers change from one season to the next, so a swimsuit design popular last summer may look dated to trend-conscious Rio shoppers the following year [app]. Boutiques buying at £28 are reluctant to over-order styles that could go out of fashion before the summer selling window closes. Missing the seasonal peak with the wrong designs or late deliveries leaves stock unsold until next summer when it may already be out of style, creating heavy discounting risk for producers like Ipanema Beachwear [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct store can raise share quickly",
-            "Cheaper campaigns may reach more buyers"
+            "Seasonality concentrates demand into narrow peak periods",
+            "Fashion trends shorten product relevance and increase obsolescence risk"
           ],
           "application_max_2": [
-            "£28 swimsuits and 2% share in Rio before summer",
-            "£12,000 needs 428 extra units; £4,000 campaigns reach Brazil"
+            "5,000 swimsuits a month sold at £28 to Rio de Janeiro boutiques",
+            "National swimwear market of about 250,000 swimsuits a month"
           ],
           "analysis_max_2": [
-            "Direct viewing builds immediate sales",
-            "Wider reach from cheaper campaigns grows share"
+            "Summer demand surge leaves cold-weather months with lower volumes",
+            "Out-of-trend designs fail to sell full price after season ends"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£28",
+            "Ipanema Beachwear",
+            "swimwear",
+            "swimsuits",
             "5,000",
-            "250,000",
-            "£12,000",
-            "£4,000"
+            "£28",
+            "Rio de Janeiro",
+            "250,000"
           ]
         }
       },
@@ -1963,29 +1967,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Casablanca Olive Oil in deciding whether it should attend the £6,500 exporter fair rather than spend £2,200 on local newspaper adverts.",
-        "model_answer": "Point 1: Export buyers could take far more than the 2,800 bottles sold locally [k], so the fair could lift the 2% share of the 140,000-bottle market through new orders [app], opening a wider market [an].\n\nPoint 2: The £6,500 stand needs about 591 extra bottles at £11 to cover cost [k], while £2,200 of local adverts is cheaper and easier to track [app], so the cheaper option may grow share more efficiently [an].\n\nConclusion: Spend on local adverts first, attend the fair only if shops report strong interest from overseas buyers.",
+        "question_text": "Explain why firms exporting food products such as Casablanca Olive Oil must adapt to foreign market conditions.",
+        "model_answer": "International markets differ in consumer tastes, eating habits and product expectations [k]. Casablanca Olive Oil presses olive oil in Morocco, selling 2,800 bottles a month at £11 to shops in Casablanca [app]. Shoppers in foreign countries may already have strong loyalties to familiar regional olive oils and expect particular flavour profiles, bottle sizes or label information that differ from Moroccan domestic preferences. An unchanged product presentation that succeeds locally can therefore look unfamiliar or poor value abroad. Both local tastes and legal requirements abroad shape whether overseas buyers repeat orders for olive oil [an].\n\nExporting food also exposes a business to foreign regulatory and labelling requirements [k]. A bottle priced at £11 in local Moroccan shops may need translated ingredient, origin and storage labels plus compliance certificates before overseas retailers can stock it [app]. Food-safety standards and packaging rules vary between countries, and overseas buyers expect reliable supply documentation and clear producer information. Meeting these different cultural and regulatory demands adds complexity beyond simply adding extra bottles to existing production, which is why entering new overseas markets demands tailored preparation rather than assuming domestic appeal travels automatically [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Export fair opens a wider market",
-            "Cheaper adverts are easier to measure"
+            "International markets differ in tastes, culture and buyer habits",
+            "Exporting food requires meeting destination labelling and safety regulations"
           ],
           "application_max_2": [
-            "£11 bottles and 2% share in 140,000-bottle market",
-            "£6,500 needs 591 bottles; £2,200 ads are cheaper"
+            "2,800 bottles sold a month at £11 in Casablanca",
+            "Olive oil producer in Morocco considering overseas buyers"
           ],
           "analysis_max_2": [
-            "New orders can raise share beyond local sales",
-            "Lower cost grows share more efficiently"
+            "Foreign brand loyalties and tastes resist unchanged domestic offers",
+            "Translation and food-standard compliance add barriers to export entry"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£11",
+            "Casablanca Olive Oil",
+            "Morocco",
+            "olive oil",
+            "export",
             "2,800",
-            "140,000",
-            "£6,500",
-            "£2,200"
+            "£11",
+            "foreign"
           ]
         }
       },
@@ -3486,29 +3492,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Accra Shea Butter Co in deciding whether it should pay £5,400 for market demonstrations.",
-        "model_answer": "Point 1: Demonstrations can show product quality and justify a price [k]; they could recover the 240 lost tubs by showing Accra buyers the quality of local butter against the £9 cream [app]; if buyers understand the product, the £14 price can be held [an].\n\nPoint 2: Demonstrations are costly compared with the sales lost [k]; £5,400 exceeds the £3,360 lost on 240 tubs, so many extra tubs must sell [app]; if buyers still prefer the £9 cream, the cost is not recovered [an].",
+        "question_text": "Explain how adapting packaging and product presentation could help Accra Shea Butter Co compete in Accra's markets.",
+        "model_answer": "Packaging protects the product while also communicating hygiene, quality and value to shoppers at the point of sale [k]. Accra Shea Butter Co sells whipped shea butter in 1,900 tubs a month at £14 in Accra, Ghana, against an imported cream priced at £9 [app]. Personal-care products applied to skin depend heavily on buyer trust in cleanliness and ingredient purity, so well-sealed tubs with clear ingredient labels reassure shoppers comparing local butter with a factory-sealed imported rival. Presentation choices that build trust at the stall can narrow the gap with imported rivals without discounting [an].\n\nProduct range presentation can also widen accessibility without forcing across-the-board price cuts [k]. Offering smaller trial tubs alongside standard £14 tubs lets price-conscious shoppers in Accra sample local shea butter at a lower entry outlay [app]. Smaller packs reduce the perceived risk for a first-time buyer considering spending £14 on an unfamiliar local brand, encouraging trial that can later convert into repeat purchases of full-size tubs. Thoughtful size ranges and clear visual presentation make the product's natural local appeal tangible on busy market stalls without permanently narrowing the unit margin on every tub sold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Demonstrations can show product quality and justify a price.",
-            "Demonstrations are costly relative to sales lost."
+            "Packaging signals hygiene, quality and brand value at point of sale",
+            "Range size options widen accessibility without cutting main line prices"
           ],
           "application_max_2": [
-            "£5,400 exceeds the £3,360 lost on 240 tubs at £14.",
-            "Accra buyers could compare local butter with the £9 cream."
+            "1,900 tubs sold monthly at £14 in Accra against £9 imported cream",
+            "Locally whipped shea butter in tubs"
           ],
           "analysis_max_2": [
-            "Understanding the product could protect the £14 price.",
-            "If the £9 cream still wins, the £5,400 is unrecovered."
+            "Sealed clear-labelled tubs reassure shoppers over purity and safety",
+            "Lower entry-size prices reduce trial barriers and build repeat sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Accra Shea Butter",
+            "tubs",
+            "1,900",
             "£14",
-            "£11",
             "£9",
-            "£5,400",
-            "£3,360"
+            "Accra",
+            "packaging"
           ]
         }
       },
@@ -8289,29 +8297,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dakar Mango Orchards in deciding whether it should spend £9,300 on cold storage.",
-        "model_answer": "Point 1: [k] Investing in cold storage could help Dakar Mango Orchards compete with the wholesaler rather than rely on price alone. [app] It sells 4,200 crates a month at £20 to customers in Dakar, while the wholesaler charges £15 and 450 fewer crates were bought. [an] A stronger offer could justify the £20 price, win back some lost sales and protect the £9,000 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 450 fewer crates represent £9,000 of lost revenue a month, and spending £9,300 on cold storage is a large sum for Dakar Mango Orchards. [an] A cut to £17 would be a cheaper first step and could recover sales sooner, whereas £9,300 would need many extra crates to pay for itself.",
+        "question_text": "Explain how secondary market research can help Dakar Mango Orchards understand its market in Dakar.",
+        "model_answer": "Secondary market research uses information already collected by external organisations rather than gathering fresh data directly [k]. Dakar Mango Orchards sells 4,200 crates of mangoes a month at £20 to buyers in Dakar, Senegal [app]. Government agricultural reports, trade statistics and published wholesale price bulletins provide ready-made data on mango harvest volumes, import supply and general price movements across the city market. Accessing these existing sources costs far less and takes less time than running a fresh field survey of 600 buyers [an].\n\nExternal benchmarks help distinguish firm-specific problems from market-wide trends [k]. At Dakar Mango Orchards, 450 fewer crates were bought in a month when a wholesaler offered mangoes at £15 [app]. Checking published wholesale price reports and market-wide trade figures shows whether competing sellers across Dakar are all dropping prices after a bumper local harvest or whether the £15 offer is unusual aggressive pricing from one rival. Independent external data give partners objective context for interpreting customer behaviour, though published figures may cover different crate sizes or quality grades so must be read alongside the firm's own sales records [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Secondary research uses existing data gathered by others",
+            "External benchmarks contextualise firm sales and competitor prices"
           ],
           "application_max_2": [
-            "Dakar Mango Orchards sells 4,200 crates a month at £20 against the wholesaler's £15, having lost 450 crates",
-            "The 450 fewer crates cost £9,000 a month, while spending £9,300 on cold storage is large"
+            "4,200 mango crates a month sold at £20 in Dakar",
+            "Wholesaler offering £15 and 450 fewer crates bought"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £20 and recover 450 crates, protecting £9,000",
-            "Cutting to £17 is cheaper and faster, but £9,300 needs many extra crates to be repaid"
+            "Published price and harvest data explain whether price pressure is industry-wide",
+            "External figures are cheap to obtain though less tailored to exact products"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
-            "600 buyers",
-            "450",
+            "Dakar Mango Orchards",
+            "market research",
+            "secondary",
+            "wholesaler",
+            "£15",
             "£20",
-            "£15"
+            "Dakar"
           ]
         }
       },

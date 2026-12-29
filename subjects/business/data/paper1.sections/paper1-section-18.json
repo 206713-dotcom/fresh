@@ -7451,29 +7451,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tidewater Foods Ltd in deciding whether it should remove one layer of management.",
-        "model_answer": "Point 1: Removing the 6 production managers would shorten the route from line leaders to director [k]. A safety complaint took 11 days to reach the top [app]. Faster escalation and one less salary layer could improve safety and cut costs [an].\n\nPoint 2: The director would then supervise 24 line leaders directly [k]. Each line leader already oversees 12.5 staff in a frozen-food factory [app]. Control and safety checks would weaken with too wide a span [an].\n\nConclusion: Do not remove the layer. Create a direct safety escalation route instead, because speed can improve without destroying span of control.",
+        "question_text": "Explain two ways Tidewater Foods Ltd's line leaders could handle safety hazards more promptly.",
+        "model_answer": "Supervisors working closest to production are best placed to spot and contain immediate physical dangers on a factory floor [k]. Tidewater Foods Ltd in the Netherlands employs 24 line leaders supervising 300 factory staff who process frozen vegetables, with 6 production managers sitting between them and the managing director [app]. Giving line leaders clear authority to pause a conveyor line briefly and log a safety hazard immediately means a dangerous fault can be isolated on the spot rather than waiting 11 days to reach senior management [an].\n\nWorkers on the production line also need to trust that reporting hazards will bring visible action rather than blame [k]. A safety complaint at Tidewater Foods took 11 days to travel up the chain of command to reach the managing director [app]. Line leaders who hold brief end-of-shift checks with their teams and report back to the 300 factory staff on what happened to raised concerns create a dependable feedback loop that encourages workers to flag faulty machinery early, lowering the risk of injuries on frozen-food lines [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed up information and save salary cost",
-            "Removing a layer can create an unmanageable span"
+            "Frontline supervisors can act quickly on local hazards with delegated authority",
+            "Feedback to staff on reported issues builds trust in safety procedures"
           ],
           "application_max_2": [
-            "11-day safety complaint with 6 managers and 24 line leaders",
-            "12.5 staff per line leader across 300 factory staff"
+            "24 line leaders supervising 300 factory staff beneath 6 production managers",
+            "Safety complaint taking 11 days to reach managing director"
           ],
           "analysis_max_2": [
-            "Direct escalation could resolve hazards sooner",
-            "A 24-person span would weaken safety checks"
+            "Immediate line stoppage avoids delays caused by long reporting routes",
+            "Closing feedback loop encourages earlier reporting of machinery faults"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6",
+            "Tidewater Foods",
+            "line leaders",
             "24",
-            "4",
-            "11",
-            "staff"
+            "300 factory staff",
+            "6 production managers",
+            "11 days",
+            "safety complaint"
           ]
         }
       },

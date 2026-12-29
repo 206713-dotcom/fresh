@@ -12343,29 +12343,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Greyfriars Bookshop in deciding whether the owner of Greyfriars Bookshop should spend £8,000 on a second-hand book section rather than on 20 author evenings.",
-        "model_answer": "Point 1: Second-hand books are already selling well while new titles fall, so £8,000 on shelves and signs backs proven demand [k]. Second-hand stock is usually cheaper to buy and can carry a higher margin across the 42,000 books sold at an average £11.50 [app]. Clearer display can raise sales without relying on events that need planning [an].\n\nPoint 2: A new section attracts browsers but not the publicity of 20 author evenings at £400 each [k]. Events bring readers into the shop who may also buy new titles, which could reverse the falling sales of new books [app]. Shelves also occupy space that could show better-selling stock [an].",
+        "question_text": "Explain two operational differences Greyfriars Bookshop would face when selling more second-hand books.",
+        "model_answer": "Second-hand stock consists of individual used copies in varying physical condition rather than uniform stacks of new editions [k]. Greyfriars Bookshop in New Zealand already sells 42,000 books a year at an average price of £11.50, and its second-hand titles are currently selling well while new title sales decline [app]. Pricing and shelving used books therefore demands closer individual inspection because each creased spine, torn dust jacket or marked page must be graded and labelled separately, which absorbs more of the sole trader's limited time than unpacking identical new releases [an].\n\nAttractive new shelves and signs improve how stock looks but cannot guarantee a steady supply of sought-after used titles [k]. The proposed £8,000 second-hand section would create better display space inside a bookshop already generating £483,000 of annual revenue [app]. Visitors drawn in by the smarter presentation may still leave empty-handed if the specific second-hand titles they wanted have sold out and have not been replaced, so building a loyal browsing habit depends on continually refreshing stock rather than relying on the £8,000 fittings alone [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Backing a proven line reduces risk",
-            "Events generate publicity and support wider sales"
+            "Used books vary individually in condition and edition",
+            "Display improves presentation but stock availability depends on replenishment"
           ],
           "application_max_2": [
-            "£8,000 second-hand section against 42,000 books at £11.50",
-            "20 author evenings at £400 each"
+            "42,000 books a year at £11.50 average; second-hand selling well",
+            "£8,000 shelves and signs inside £483,000-revenue shop"
           ],
           "analysis_max_2": [
-            "Higher-margin used stock can lift revenue with less planning",
-            "Events may revive new-title sales and bring new readers in"
+            "Individual inspection of used copies consumes owner time",
+            "Sold-out popular used titles leave browsers disappointed despite new shelves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "author evenings",
-            "20",
-            "second-hand books",
-            "greyfriars",
-            "£11.50"
+            "Greyfriars Bookshop",
+            "second-hand",
+            "42,000 books",
+            "£11.50",
+            "£483,000",
+            "£8,000",
+            "new shelves and signs"
           ]
         }
       },

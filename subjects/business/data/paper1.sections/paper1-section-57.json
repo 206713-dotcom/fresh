@@ -2497,28 +2497,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Caldera Shipping Ltd in deciding whether it should buy low-sulphur fuel.",
-        "model_answer": "Point 1: It complies with Pacific rules and avoids fines that could exceed £1,200,000 [k]. The £21,500,000 revenue from cargo vessels is protected [app]. Compliance protects the 320 crew's contracts [an].\n\nPoint 2: Fuel costs rise 30% while a Peruvian rival undercuts freight rates [k]. Fruit exports down 16% mean less cargo to transport [app]. Higher fuel cost cannot easily be passed on in a trade war [an].\n\nConclusion: Buy it to stay legal, then seek efficiency savings from the 320 crew. Compliance is unavoidable, so focus on cutting other costs.",
+        "question_text": "Explain how trade wars and derived demand affect a cargo shipping company like Caldera Shipping Ltd.",
+        "model_answer": "Derived demand means demand for one product or service depends on demand for another good [k]. Caldera Shipping Ltd runs cargo vessels from Valparaíso, Chile, earning £21,500,000 a year moving cargo, and a trade war has cut fruit exports by 16% [app]. Businesses buy sea transport to move goods to overseas buyers, so when tariffs and trade restrictions shrink fruit exports, fewer shipments need to be carried by cargo ships even if the ships themselves have not changed [an].  This link between world trade policy and freight demand shapes the whole shipping industry.\n\nWeaker demand for traded goods squeezes shipping volumes and intensifies rivalry between carriers [k]. While fruit exports leaving Chile have fallen by 16%, a Peruvian shipping line is winning contracts by offering lower freight rates [app]. With fewer export consignments available on Pacific routes, shipping lines compete harder to fill container and cargo space on their sailings because vessels and crew still incur heavy costs whether full or half empty. For Caldera Shipping, losing volume or matching lower freight rates cuts revenue from its £21,500,000 base, illustrating how trade-policy conflict between countries can hurt transport firms far removed from the original tariff dispute [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Compliance avoids fines",
-            "Fuel cost rises"
+            "Demand for shipping services is derived from demand for traded goods",
+            "Trade barriers reduce cargo volumes and sharpen competition among carriers"
           ],
           "application_max_2": [
-            "Avoid fines over £1,200,000 protecting £21,500,000",
-            "30% fuel rise with Peruvian rival and 16% export drop"
+            "Fruit exports cut by 16% in a trade war",
+            "Cargo vessels from Valparaíso earning £21,500,000 facing a Peruvian line cutting freight rates"
           ],
           "analysis_max_2": [
-            "Protects crew contracts",
-            "Costs hard to pass on in trade war"
+            "Tariffs on goods reduce shipments requiring sea freight",
+            "Fewer available consignments push carriers towards price competition to fill vessels"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Caldera Shipping",
+            "trade war",
+            "derived demand",
+            "16%",
+            "fruit exports",
             "Peruvian",
             "£21,500,000",
-            "30%",
-            "16%"
+            "Valparaíso"
           ]
         }
       },

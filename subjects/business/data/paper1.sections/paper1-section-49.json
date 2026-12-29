@@ -181,30 +181,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bentham Robotics Ltd in deciding whether it should install the £240,000 CNC machine.",
-        "model_answer": "Point 1: [k] With a £7 contribution on each bracket, extra volume can build towards the £240,000 cost [app], and consistent precision could help win the large new contract [an].\n\nPoint 2: [k] Automation may create redundancy fears among the 20 workers [app], and demand must stay high enough to keep the machine fully used [an].\n\nConclusion: Bentham should proceed only if the new contract is signed, so the machine is justified by guaranteed volume rather than hope. In this case, It currently employs 20 workers on manual presses producing 8,000 brackets a month, but is considering installing a CNC machine costing £240,000.",
+        "question_text": "Explain why car-plant customers place demanding quality and delivery standards on Bentham Robotics.",
+        "model_answer": "Car manufacturers rely on tightly coordinated supply chains where parts from outside suppliers arrive ready for assembly [k]. Bentham Robotics Ltd supplies metal brackets to car plants from Sheffield, producing 8,000 brackets a month on manual presses [app]. An automobile assembly line brings together thousands of components in a precise sequence, so a shipment of brackets that arrives late or fails dimensional checks can disrupt fitting operations and hold up vehicle production [an].  Tight coordination between buyer and supplier is central to efficient car manufacturing.\n\nStrict buyer standards exist because defects and late deliveries create very high costs downstream [k]. Each bracket sells for £12 with a variable cost of £5, yet its value to a car plant lies in fitting smoothly into the vehicle build [app]. Out-of-tolerance brackets that cannot be bolted on must be rejected, sorted and returned, and car-plant buyers often monitor supplier defect rates closely when allocating future orders. A supplier that repeatedly misses delivery windows or ships faulty batches risks losing its place on approved supplier lists, which threatens future order volumes far beyond the immediate value of any one shipment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher contribution and volume can cover investment",
-            "Workforce resistance and demand risk can undermine automation"
+            "Automotive assembly lines depend on reliable just-in-time component supply",
+            "Suppliers face strict defect tolerances and approved-list consequences"
           ],
           "application_max_2": [
-            "£7 contribution and the £240,000 machine cost",
-            "20 workers and the large new contract"
+            "Metal brackets supplied to car plants producing 8,000 units a month",
+            "Bracket selling price of £12 and variable cost of £5"
           ],
           "analysis_max_2": [
-            "Guaranteed orders generate contribution to repay the cost",
-            "Resistance or idle capacity would waste the investment"
+            "Late or faulty bracket shipments disrupt vehicle production lines",
+            "Rejected batches and poor delivery records jeopardise future contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8,000 brackets",
-            "CNC machine",
-            "£7",
-            "defects",
-            "Bentham Robotics Ltd",
-            "£240,000"
+            "Bentham Robotics",
+            "car plants",
+            "metal brackets",
+            "8,000",
+            "£12",
+            "£5",
+            "Sheffield"
           ]
         }
       },
@@ -7978,30 +7979,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Telford Fasteners Ltd in deciding whether it should buy the £105,000 optical sorting system.",
-        "model_answer": "Point 1: [k] Fewer faults and a secured contract protect revenue [app] saving £150 a day and keeping the aerospace client at Telford Fasteners Ltd [an] protects the £0.45 contribution on 25,000 bolts and meets near-perfect quality demands.\n\nPoint 2: [k] The sorter is a large upfront cost [app] the £105,000 must be repaid [an] and direct savings are modest, so the purchase only pays off if the aerospace contract is retained.\n\nConclusion: Telford Fasteners Ltd should buy it, because losing the aerospace client would cost more than the £105,000 investment securing the contract makes the spend worthwhile.",
+        "question_text": "Explain how employee involvement in quality management could benefit Telford Fasteners Ltd.",
+        "model_answer": "Total quality management involves every employee taking responsibility for quality throughout production rather than leaving inspection to specialists [k]. Telford Fasteners Ltd produces 25,000 steel bolts a day in Shropshire with 3% failing thread checks [app]. Machine operators running thread-cutting equipment are closest to daily settings and early signs of tool wear, so involving them in checking output and flagging small drifts encourages problems to be noticed sooner. A culture in which workers report faults openly rather than hiding them helps build consistent habits across shifts [an].\n\nInvolvement also draws on practical shop-floor ideas for preventing defects before bolts reach final checks [k]. Workers making 25,000 bolts daily know which machines vibrate, jam or produce uneven threads at particular speeds [app]. Suggestion schemes or short quality-circle discussions allow those operators to propose adjustments to handling and setup routines that managers away from the presses might never think of, using insights built from handling 3% defect batches directly. Over time, stronger worker ownership of thread quality supports near-perfect standards expected by demanding industrial buyers and reduces reliance on scrapping bolts at £0.20 each [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults protect revenue and the customer",
-            "Large upfront cost must be recovered"
+            "Total quality management embeds responsibility for quality in all staff",
+            "Shop-floor involvement taps workers' practical knowledge of faults"
           ],
           "application_max_2": [
-            "Saving £150 a day and keeping the aerospace client",
-            "The £105,000 cost against £0.45 per bolt"
+            "25,000 steel bolts a day with 3% failing thread checks",
+            "Thread-cutting operations and scrapping at £0.20 per bolt"
           ],
           "analysis_max_2": [
-            "Protects £0.45 contribution on 25,000 bolts",
-            "Direct savings alone are modest"
+            "Early detection by operators prevents faults spreading through batches",
+            "Worker suggestions reduce recurring setup and handling errors"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "750",
-            "£150",
-            "£0.45",
-            "aerospace client",
+            "Telford Fasteners",
             "25,000",
-            "Telford Fasteners Ltd"
+            "steel bolts",
+            "3%",
+            "thread checks",
+            "Shropshire",
+            "quality"
           ]
         }
       },

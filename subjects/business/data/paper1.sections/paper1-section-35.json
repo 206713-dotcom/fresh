@@ -1784,30 +1784,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramblewick Toys plc in deciding whether it should invest £5,200,000 in automation rather than cut prices.",
-        "model_answer": "Point 1: Automation attacks the cost gap at its source [k]. Bramblewick Toys plc could move towards the rival's £4.08 price without sacrificing margin on 3,600,000 toys, and a 7% leu fall makes machines cheaper [app]. Lower unit costs last longer than a temporary discount [an].\n\nPoint 2: A price cut keeps shelf space immediately [k]. Retailers compare the £4.80 price with the multinational's £4.08, and the rival has deeper resources for a price war [app]. A £5,200,000 investment is risky if prices keep falling [an].",
+        "question_text": "Explain how a multinational company can sustain prices below a local rival like Bramblewick Toys plc.",
+        "model_answer": "Multinational companies operate on a global scale, which allows them to spread overheads and negotiate lower input costs [k]. Bramblewick Toys plc produces 3,600,000 plastic toys a year in Romania at £4.80 each for European retailers, facing a multinational rival pricing 15% lower [app]. A multinational moulding toys in several countries can buy plastic resin and moulding equipment in bulk across its worldwide operations and spread design and management overheads over a far larger total output than one Romanian factory alone [an].\n\nMultinationals can also support prices in one country using financial strength from other markets [k]. The rival has opened a new plant close to Bramblewick Toys plc and is competing for the same European retailers [app]. Profits earned in established foreign markets give a multinational parent company cash resources to absorb lower margins while building local shelf space, or to fund distribution and marketing support for retailers, making its 15% price advantage harder for a single-market Romanian producer to match sustainably [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs",
-            "A price cut wins immediate shelf space"
+            "Global scale economies lower unit production costs",
+            "Cross-border profits allow financial cross-subsidy of market entry"
           ],
           "application_max_2": [
-            "Closing the gap to £4.08 on 3,600,000 toys",
-            "A £5,200,000 outlay with the leu down 7%"
+            "Multinational rival undercutting by 15% near a Romanian plant producing 3,600,000 toys",
+            "£4.80 selling price for European retailers"
           ],
           "analysis_max_2": [
-            "Lower costs are a durable advantage over discounts",
-            "A price war favours the larger rival"
+            "Bulk purchasing and wider output base reduce unit costs",
+            "Profits from other countries cushion lower local margins during expansion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4.08",
-            "£4.80",
+            "multinational",
+            "Bramblewick Toys",
             "15%",
-            "7%",
+            "£4.80",
             "3,600,000",
-            "Bramblewick Toys plc"
+            "Romania",
+            "European retailers"
           ]
         }
       },
@@ -4631,29 +4632,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowfield Tea Ltd in deciding whether it should seek fair-trade certification rather than expand onto woodland.",
-        "model_answer": "Point 1: The premium repays the certification cost [k]. Yarrowfield Tea Ltd could earn £287 more on each of 8,200 tonnes against a £260,000 cost, while complying with the forest law [app]. Certification also protects the hillside soil the tea needs [an].\n\nPoint 2: The buyer may not take the whole crop [k]. Paying £260,000 is risky for a business producing 8,200 tonnes at £2,050 if only part of the tea is certified [app]. Income could fall if the premium applies to few tonnes [an].",
+        "question_text": "Explain why protecting hillside woodland matters to Yarrowfield Tea's environmental responsibilities.",
+        "model_answer": "Woodland on hillsides plays a vital role in holding soil together and protecting local water systems [k]. Yarrowfield Tea grows tea on 1,400 hectares in Rwanda and produces 8,200 tonnes of tea a year [app]. Clearing hillside trees to plant more tea removes root systems that bind topsoil, allowing heavy rain to wash soil downhill into streams and off the estate, which degrades land that could otherwise stay productive and leaves ugly scars across the hillside landscape that take decades of natural forest growth to repair [an].\n\nEnvironmental damage caused by business expansion often imposes costs on others that are not paid for in market prices [k]. Tea at Yarrowfield sells for £2,050 a tonne, and a new forest law has banned clearing hillside woodland [app]. Silt washing off cleared slopes can pollute rivers and harm farming or water access for neighbouring communities downstream, while long-term erosion reduces the fertility of the tea estate itself — negative externalities that explain why society restricts woodland clearing beyond purely private profit considerations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification earns a premium per tonne",
-            "The buyer may not purchase all certified tea"
+            "Hillside woodland prevents soil erosion and protects watersheds",
+            "Negative externalities impose unpriced costs on third parties and future land productivity"
           ],
           "application_max_2": [
-            "£287 on 8,200 tonnes against £260,000",
-            "Tea sold at £2,050 a tonne"
+            "Tea grown on 1,400 hectares producing 8,200 tonnes a year in Rwanda",
+            "Forest law banning hillside woodland clearing and £2,050 per tonne price"
           ],
           "analysis_max_2": [
-            "The premium quickly repays the cost",
-            "Unsold certified leaf reduces the benefit"
+            "Tree roots lost during clearing allow rain to wash away topsoil",
+            "Downstream pollution harms communities and erosion reduces long-run tea land fertility"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Yarrowfield Tea",
+            "forest law",
+            "woodland",
             "1,400 hectares",
             "8,200 tonnes",
-            "£287",
-            "£260,000",
-            "Yarrowfield Tea Ltd"
+            "£2,050",
+            "Rwanda"
           ]
         }
       },
@@ -6394,29 +6397,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halvorsen Fjord Salmon in deciding whether it should buy the £1,600,000 electric barge.",
-        "model_answer": "Point 1: The barge saves the £76,800 annual carbon tax on 3,200 tonnes at £24 [k]. The 15% subsidy cuts the price from £1,600,000 to £1,360,000 [app]. Lower costs and greener credentials make the partnership more credible with buyers of its 2,400 tonnes of salmon [an].\n\nPoint 2: £1,360,000 is a large commitment for a partnership with only 95 staff [k]. At £76,800 a year the saving recovers only a small share of the cost [app]. Diesel prices and carbon tax rules may change, so the saving is uncertain [an].",
+        "question_text": "Explain two operational adjustments Halvorsen Fjord Salmon would need when changing its feed-barge energy source.",
+        "model_answer": "Changing propulsion or power technology on working vessels alters daily operating routines and support requirements [k]. Halvorsen Fjord Salmon farms 2,400 tonnes of salmon a year in Norway using diesel feed barges and is considering an electric barge [app]. Unlike diesel barges refuelled from established fuel supplies, an electric vessel requires reliable charging schedules and shore-side charging infrastructure near fjord feeding sites so the barge is fully charged for planned feeding rounds. Missed charging windows or longer charging times could disrupt the timing of fish-feeding deliveries [an].\n\nWorkforce training is needed when crews move from familiar diesel machinery to unfamiliar electric systems [k]. The partnership employs 95 staff to look after salmon farming and vessel operations [app]. Crews used to diesel engines must learn battery management, electric motor controls, safety isolation procedures and fault diagnosis for high-voltage equipment, which requires structured training before staff work independently on the new vessel. Without confident technical handling, minor electrical faults at sea could take longer to resolve or leave a feed barge out of service, risking disruption to salmon care and pushing back work across the farm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Removing a carbon tax saves cash annually and improves environmental standing.",
-            "A large capital purchase can strain a small partnership's finances."
+            "New vessel energy sources require adapted refuelling or charging logistics",
+            "Technical transitions demand specific staff training and maintenance skills"
           ],
           "application_max_2": [
-            "The 15% subsidy reduces Halvorsen's £1,600,000 barge to £1,360,000 against £76,800 saved.",
-            "Halvorsen has 95 staff and £21,000,000 revenue farming 2,400 tonnes of salmon."
+            "2,400 tonnes of farmed salmon served by diesel feed barges in Norway",
+            "95 staff working on a proposed electric barge operation"
           ],
           "analysis_max_2": [
-            "Lower emissions help sell salmon to Norwegian retailers wanting low-carbon fish.",
-            "A small annual saving leaves the partnership exposed if tax rules change."
+            "Unmanaged charging schedules threaten timely feed deliveries to fish",
+            "Unfamiliar high-voltage faults take longer to resolve without crew training"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£76,800",
-            "£1,600,000",
-            "£240,000",
-            "£1,360,000",
-            "Halvorsen Fjord Salmon"
+            "Halvorsen Fjord Salmon",
+            "electric barge",
+            "diesel feed barges",
+            "95 staff",
+            "2,400 tonnes",
+            "Norway"
           ]
         }
       },
@@ -8898,28 +8902,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Palembang Pulp in deciding whether it should spend £6,000,000 automating the finishing line.",
-        "model_answer": "Point 1: Automation offsets the £2,142,000 wage increase and protects margins as paper prices fall 3% [k]. It raises output consistency across 300,000 tonnes [app]. Higher efficiency helps absorb 4.9% inflation [an].\n\nPoint 2: £6,000,000 is nearly three times the annual wage rise [k]. Cutting labour in a weak market may damage relations and local demand among 2,100 staff [app]. Redundancy costs and criticism could outweigh the saving [an].\n\nConclusion: Automate only if the line saves more than £2,142,000 a year. Otherwise raise prices modestly and retrain staff rather than cut 2,100 jobs.",
+        "question_text": "Analyse the effects of minimum wage and inflation changes on employee purchasing power at Palembang Pulp.",
+        "model_answer": "A minimum wage sets a legal floor below which employers cannot pay workers, protecting earnings at the bottom of the pay scale [k]. Palembang Pulp employs 2,100 staff in Indonesia and faces an 8.5% minimum wage increase at a time when inflation is running at 4.9% [app]. Because the 8.5% statutory increase is larger than the 4.9% rise in general living costs, workers whose pay was previously tied to the minimum wage should find their weekly pay packet buys more food, transport and household goods than before. Higher real pay can also reduce money worries and improve morale among the lowest-paid employees [an].\n\nPay differences across a workforce can create tension when statutory rises only apply to the lowest band [k]. At Palembang Pulp, general inflation of 4.9% lifts living costs for all 2,100 staff, including those earning slightly above the minimum wage [app]. Supervisors, skilled operators or long-serving workers who previously earned a premium over minimum pay may see that gap narrow sharply if their own pay awards do not keep pace with the 8.5% rise. Employees higher up the pay scale who feel their extra responsibility has been devalued may become dissatisfied, pressing managers for parallel pay adjustments and adding further wage pressure to the firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation can offset rising wages and improve consistency and efficiency.",
-            "A large outlay plus job losses can harm staff relations and local demand."
+            "Minimum wage legislation protects basic pay floors and real earnings when above inflation",
+            "Wage compression creates relative-pay dissatisfaction among higher-paid staff"
           ],
           "application_max_2": [
-            "The £6,000,000 line compares with a £2,142,000 wage rise on £120,000,000 revenue.",
-            "Palembang has 2,100 staff producing 300,000 tonnes with paper prices down 3%."
+            "Minimum wage rising by 8.5% against 4.9% inflation",
+            "Workforce of 2,100 employees at Palembang Pulp"
           ],
           "analysis_max_2": [
-            "Consistent output helps protect margin as paper prices fall 3%.",
-            "Redundancy and poor relations could erase the wage saving."
+            "Real purchasing power improves for minimum-wage earners reducing financial stress",
+            "Narrowing pay differentials prompt dissatisfaction and further wage claims"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,142,000",
-            "£25,200,000",
+            "Palembang Pulp",
+            "minimum wage",
             "8.5%",
-            "Palembang Pulp"
+            "4.9%",
+            "inflation",
+            "2,100 staff",
+            "Indonesia"
           ]
         }
       },

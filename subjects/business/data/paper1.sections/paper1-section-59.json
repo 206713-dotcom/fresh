@@ -4556,28 +4556,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mumbai Cotton Textiles Ltd in deciding whether it should install the £280,000 recycling plant.",
-        "model_answer": "Point 1: Recycling can cut water use and the associated tax [k]. Cutting use 30% would save £108,000 of the £360,000 tax and ease farmers' concerns at Mumbai Cotton Textiles Ltd [app]. Lower use reduces the tax and eases community tension [an].\n\nPoint 2: A large investment may be hard to fund early [k]. The £280,000 plant may be hard to fund before the tax is even introduced [app]. Funding that sum before the tax starts could strain cash [an].",
+        "question_text": "Explain how Mumbai Cotton Textiles Ltd's water use creates external costs for other water users and the environment.",
+        "model_answer": "External costs are uncompensated harms suffered by third parties because of production activities [k]. Mumbai Cotton Textiles Ltd dyes fabric in India using 900 million litres of water a year, and local farmers complain that the river is running low [app]. Water extracted from a river for industrial dyeing reduces the volume left flowing downstream for people who rely on that same river for other purposes. These uncompensated costs explain why water extraction disputes quickly become community and political issues [an].\n\nFarmers and ecosystems bear spillover costs that do not appear in the textile mill's own accounts [k]. When river levels run low, local farmers face greater uncertainty over irrigating crops, risking smaller harvests and income losses without receiving compensation from the factory [app]. Reduced river flow also concentrates pollutants naturally and shrinks freshwater habitats for fish and riverbank wildlife, degrading ecosystems shared by whole communities. Because these damages are spread across many farmers and future water users rather than billed to the textile producer per litre drawn, the private price of water understates the true social cost of heavy industrial extraction [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling can cut water use and the associated tax",
-            "A large investment may be hard to fund early"
+            "Negative externalities impose costs on third parties outside market price",
+            "Depletion of common water resources shifts harm to farmers and ecosystems"
           ],
           "application_max_2": [
-            "A 30% cut in 900 million litres saving £108,000 of a £360,000 tax at Mumbai Cotton Textiles Ltd",
-            "A £280,000 recycling plant and complaints from local farmers"
+            "Water consumption of 900 million litres a year for fabric dyeing",
+            "River running low and complaints from local farmers"
           ],
           "analysis_max_2": [
-            "Lower use reduces the tax and eases community tension",
-            "Funding £280,000 before the tax starts could strain cash"
+            "Lower river flow reduces irrigation water security and crop yields",
+            "Smaller flows stress aquatic habitats and concentrate pollutants"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£360,000",
+            "Mumbai Cotton Textiles",
+            "water",
+            "900 million litres",
+            "river",
             "farmers",
-            "£280,000",
-            "30%"
+            "external costs"
           ]
         }
       },
@@ -9689,28 +9691,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing N'Djamena Solar Lamps Ltd in deciding whether it should fund the £60,000 collection scheme.",
-        "model_answer": "Point 1: The scheme recovers 16,000 batteries and avoids most of the £32,000 fine [k]. It would raise collection from 4,000 to 16,000 batteries a year [app]. Safe disposal protects the firm's reputation for solar lights [an].\n\nPoint 2: The £60,000 cost is more than the £32,000 annual fine [k]. The firm still may not collect every battery, so some fine remains [app]. Cheaper collection partners could reduce the cost [an].\n\nConclusion: Do not fund the full scheme yet; seek a cheaper partner while improving collection of the 16,000 batteries. Reconsider if the fine rises or a partner shares the cost.",
+        "question_text": "Analyse the consequences of low battery collection for N'Djamena Solar Lamps and its community.",
+        "model_answer": "Producer responsibility for post-consumer waste means a manufacturer retains obligations for products after sale [k]. N'Djamena Solar Lamps uses 20,000 batteries a year in its solar lights, yet only 4,000 are collected for safe disposal, leaving 16,000 outside formal recovery channels [app]. Discarded cells that are never returned through collection points frequently end up in household rubbish or open dumping sites where metal casings corrode. Over time, uncollected batteries can leach harmful substances into local soil and water supplies, creating health risks for residents and undermining the environmental purpose of selling clean solar lighting [an].\n\nRegulatory penalties are designed to internalise pollution costs that businesses would otherwise pass on to society [k]. The new £2 fine on each uncollected battery directly penalises N'Djamena Solar Lamps for the gap between its 20,000-battery usage and its current return performance [app]. Because collection volumes respond slowly when drop-off arrangements remain inconvenient, a recurring annual penalty adds an avoidable drain on company cash. Persistent failure to narrow this gap could also weaken relationships with local authorities and environmentally conscious buyers, making future operating conditions tougher [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The scheme avoids most of the fine",
-            "The cost exceeds the current annual fine"
+            "Producer responsibility means firms bear obligations for post-consumer product waste.",
+            "Pollution fines internalise external environmental costs."
           ],
           "application_max_2": [
-            "£60,000 vs a £32,000 fine on 16,000 batteries",
-            "Collection of 4,000 of 20,000 today"
+            "16,000 of 20,000 batteries currently uncollected at N'Djamena Solar Lamps.",
+            "£2 fine applies to each uncollected battery."
           ],
           "analysis_max_2": [
-            "Improves disposal and reputation",
-            "A fine may remain and cheaper options exist"
+            "Leaching from dumped batteries damages soil and water and harms community health.",
+            "Recurring fines drain cash and strain regulatory and buyer relationships."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "20,000",
+            "4,000",
+            "16,000",
             "£2",
             "£60,000",
-            "16,000",
-            "collection scheme"
+            "batteries",
+            "solar lamps",
+            "Chad",
+            "fine",
+            "uncollected"
           ]
         }
       },
@@ -10536,28 +10544,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chittagong Jute Exports Ltd in deciding whether it should seek new markets in Africa rather than cut output after the jute price fell.",
-        "model_answer": "Point 1: [k] Finding new markets can keep output and sales high when existing prices fall [app], so African buyers could help Chittagong Jute Exports Ltd keep selling its 6,000 tonnes and maintain the £360,000 profit instead of losing sales [an], spreading fixed costs over the same volume.\n\nPoint 2: [k] Cutting output can limit losses when the price barely covers costs [app], and with the world price down 9% to £700 and an Indian rival 5% cheaper, Chittagong Jute Exports Ltd may make only £60 per tonne [an], so reducing output could avoid selling at a thin margin.",
+        "question_text": "Analyse price-taking pressures in global commodity markets for Chittagong Jute Exports.",
+        "model_answer": "Firms selling homogeneous commodities in global markets are largely price takers because no single seller controls the world price [k]. Chittagong Jute Exports ships 6,000 tonnes of jute a year from Bangladesh, and its export revenue depends on a world price that has fallen 9% to £700 a tonne [app]. Buyers of raw jute can source supplies from producers in several countries and treat fibre grades as close substitutes, so one Bangladeshi exporter has little power to hold prices above the international level. Attempting to raise its own asking price unilaterally would therefore drive buyers toward competing suppliers [an].\n\nAggressive pricing by low-cost international rivals intensifies the pressure on a commodity exporter's margins [k]. With an Indian rival already cutting prices by 5% and production costs at Chittagong standing at £640 a tonne, the gap above cost has narrowed sharply [app]. Competing through deeper price reductions risks selling large volumes for minimal return over input costs, while holding prices steady risks losing price-sensitive overseas buyers. Longer term, competing on fibre consistency, grading reliability and dependable shipment schedules offers a more durable defence than matching every rival price cut [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New markets can maintain sales volume and spread fixed costs",
-            "Cutting output can avoid selling at a thin margin"
+            "Price takers cannot individually influence the market-determined price of a homogeneous good.",
+            "International competition limits pricing freedom when products are close substitutes."
           ],
           "application_max_2": [
-            "African buyers could replace the £360,000 profit on 6,000 tonnes",
-            "The price is £700 against £640 costs with a 5% cheaper Indian rival"
+            "6,000 tonnes exported; world price down 9% to £700 with £640 costs.",
+            "Indian rival cut prices by 5%."
           ],
           "analysis_max_2": [
-            "Keeping volume sold covers fixed costs",
-            "A 9% price fall leaves little margin per tonne"
+            "Unilateral price rises push buyers to rival countries' suppliers.",
+            "Matching price cuts erodes thin margins, requiring non-price reliability advantages."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Chittagong",
+            "6,000",
             "9%",
+            "£700",
+            "£640",
             "5%",
             "India",
-            "Africa"
+            "jute",
+            "world price"
           ]
         }
       },

@@ -6270,28 +6270,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Peach Orchard Packing in deciding whether it should buy the £50,000 optical grader.",
-        "model_answer": "Point 1: Better grading could cut waste on 90,000 trays [k], raising the £280,000 value added and protecting the £360,000 revenue for the sole trader in Bright, Australia [app], so more saleable peaches reach customers [an].\n\nPoint 2: The £50,000 grader is a large cost for a sole trader [k], and its return depends on how much waste is actually reduced [app], so if savings are small the packing line's profit would fall [an].\n\nConclusion: Jill should buy the grader only if waste records show savings above £50,000 over a few seasons, because the investment helps only when the reduction is measurable.",
+        "question_text": "Explain how place utility and distribution timing add value at Peach Orchard Packing.",
+        "model_answer": "Added value rises when a business changes a product's location so it is available where buyers want it [k]. Peach Orchard Packing grades and boxes 90,000 trays of peaches a year in Bright, Australia, owned by sole trader Jill Foster [app]. Fruit growing on orchard trees has little use to urban retailers until it is physically brought closer to wholesale markets and shops, and organised packing and onward handling bridges that geographical gap. Place utility is the worth created by making goods available at a convenient location [an].\n\nCoordinating packing and dispatch around peak harvest also creates value through timing and reliability [k]. Peaches are seasonal fruit that ripen in concentrated bursts, and cartons and labels costing £80,000 help prepare trays for buyers expecting scheduled deliveries [app]. Sorting and packing trays promptly as crops come off the orchard and dispatching them to match wholesale delivery slots prevents fresh produce from sitting idle at farm gates during the busiest weeks. Reliable timed deliveries let customers plan stock and shelf replenishment, supporting the £4 tray price rather than forcing distressed clearance sales when fruit floods the local area all at once [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better grading reduces waste and raises value added",
-            "The cost is large and returns depend on actual waste reduction"
+            "Place utility adds value by locating goods where buyers need them",
+            "Timely dispatch matches seasonal perishable supply to customer schedules"
           ],
           "application_max_2": [
-            "90,000 trays, £280,000 value added and £360,000 revenue in Bright, Australia",
-            "£50,000 grader cost for the sole trader"
+            "Grading and boxing 90,000 peach trays a year in Bright at £4 each",
+            "Cartons and labels costing £80,000"
           ],
           "analysis_max_2": [
-            "Less waste means more saleable peaches",
-            "Small savings would reduce profit"
+            "Bringing fruit closer to urban buyers saves retail sourcing effort",
+            "Coordinated dispatch avoids harvest gluts forcing cheap clearance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Peach Orchard Packing",
+            "place utility",
+            "Bright",
+            "90,000",
+            "peaches",
             "£4",
-            "Bright, Australia",
-            "£80,000",
-            "90,000 trays"
+            "value added"
           ]
         }
       },

@@ -4757,29 +4757,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vintner Reach Vineyards Ltd in deciding whether it should pay £450,000 for sustainability certification.",
-        "model_answer": "Point 1: Certification costs 2.0% of revenue and keeps supermarket listings worth £22,500,000 [k]. With television advertising banned, a visible sustainability mark gives shoppers a reason to choose the brand on the shelf [app]. It replaces lost awareness [an].\n\nPoint 2: £450,000 is a large fixed cost when a 2% price cut might defend sales for less [k]. Shoppers facing a cost-of-living squeeze may care more about price than certification [app]. A price cut could be more effective [an].\n\nConclusion: Pay for certification. Losing supermarket listings would cost far more than £450,000, and the mark replaces some awareness lost from the advertising ban.",
+        "question_text": "Explain two ongoing management commitments behind Vintner Reach Vineyards Ltd's sustainability certification.",
+        "model_answer": "A sustainability certificate has to be earned and maintained through daily working practices rather than bought as a one-off badge [k]. Vintner Reach Vineyards Ltd in Ireland is considering a £450,000 outlay to retain sustainability certification, on a business selling £22,500,000 worth of wine a year [app]. Staff across the vineyards and bottling operations would need to follow agreed environmental procedures and maintain accurate records showing that certification standards are continuously met, adding training and supervision duties alongside normal harvest and sales work [an].\n\nPaying the initial certification cost does not permanently protect supermarket listings if standards slip later on [k]. Supermarkets value the certification label because it gives them a verified sustainability claim for Vintner Reach's wine at a time when television alcohol advertising is banned [app]. If subsequent inspections find that vineyard management or packaging practices no longer meet the standard, the company risks losing the certified status it paid £450,000 for, leaving its supermarket listings exposed again while having spent management time and money on an assurance that failed to last [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects valuable supermarket listings",
-            "A price cut may be a cheaper way to defend sales"
+            "Certification requires continuing compliance and record-keeping",
+            "Loss of certified status after fee payment fails to protect listings"
           ],
           "application_max_2": [
-            "£450,000 = 2.0% of £22,500,000; advertising ban",
-            "2% price cut; cost-conscious shoppers in Ireland"
+            "£450,000 certification cost to keep supermarket listings",
+            "£22,500,000 annual wine sales and television alcohol advertising ban"
           ],
           "analysis_max_2": [
-            "The mark replaces lost TV-driven awareness",
-            "Price-focused shoppers may respond better to a cut"
+            "Staff training and supervision add ongoing management burden",
+            "Standards slipping later would waste the fee and still risk delisting"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Vintner Reach Vineyards",
+            "£450,000",
+            "supermarket listings",
             "£22,500,000",
             "television",
-            "supermarket",
-            "Vintner Reach Vineyards Ltd",
-            "Ireland"
+            "sustainability certification"
           ]
         }
       },
@@ -6008,29 +6009,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Clearview Optics Ltd in deciding whether it should build a plant in Brazil for £12,000,000.",
-        "model_answer": "Point 1: Producing inside a market avoids import tariffs [k]. A Brazilian plant would avoid the 14% tariff on 12,000 lenses exported from Uruguay [app], shortening delivery and protecting sales from future tariff rises [an].\n\nPoint 2: A large capital outlay is risky for a small exporter [k]. The £12,000,000 cost is huge for a firm selling 12,000 lenses, and the 7% weaker peso already helps absorb the tariff [app], while running a foreign factory adds cost and risk [an].",
+        "question_text": "Analyse two reasons why Brazil's government might raise import tariffs on spectacle lenses.",
+        "model_answer": "Governments frequently use import tariffs to protect domestic manufacturers from lower-priced foreign competition [k]. Brazil has raised its import tariff on spectacle lenses to 14%, affecting shipments from Uruguayan producer Clearview Optics Ltd, which exports 12,000 lenses a year at £480 each [app]. Increasing the landed cost of imported lenses makes locally manufactured Brazilian lenses look more competitive by comparison for opticians choosing suppliers, which helps Brazilian factories defend their market share and sustain employment for local lens-making workers [an].\n\nA national government can also introduce higher import duties in order to collect tax revenue and influence trade balances [k]. Imported batches of spectacle lenses entering Brazil at around £480 per lens now attract duty payments for the Brazilian treasury [app]. Collecting extra duty revenue brings money into state finances that can help fund public spending, although the policy also creates friction with foreign exporters like Clearview Optics and carries the risk of Uruguay responding with its own trade barriers against Brazilian goods [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production avoids import tariffs.",
-            "Large capital investment is risky for a small exporter."
+            "Tariffs protect domestic industries from cheaper imports",
+            "Tariffs generate government tax revenue and can shape trade relations"
           ],
           "application_max_2": [
-            "Avoiding the 14% tariff on 12,000 lenses exported to Brazil.",
-            "The 7% weaker peso already helps absorb the £67.20 tariff."
+            "Brazil's tariff raised to 14% on lenses from Uruguay",
+            "12,000 lenses exported a year at £480 each"
           ],
           "analysis_max_2": [
-            "A plant shortens delivery and protects against tariff rises.",
-            "Running a foreign factory adds management cost and risk."
+            "Higher landed prices shift optician purchases towards Brazilian lens makers",
+            "Duty revenue gains sit alongside risk of retaliatory trade barriers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Clearview Optics",
+            "Brazil",
             "14%",
+            "12,000",
             "£480",
-            "£547.20",
-            "12,000 units",
-            "7%"
+            "tariff",
+            "Uruguay"
           ]
         }
       },
@@ -7122,28 +7125,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosemark Builders Ltd in deciding whether it should pause construction of 40 houses.",
-        "model_answer": "Point 1: Stopping work can protect cash when demand is weak [k]. Enquiries are down 30% and 12 houses are unsold, while the overdraft costs £120,000 more [app], so building 40 more risks tying up cash during 38% inflation [an].\n\nPoint 2: Pausing work leaves fixed costs and idle labour [k]. Skilled site workers would be idle while a 10% price cut on finished stock in Turkey could sell houses faster [app], protecting revenue and recovering cash [an].\n\nConclusion: Pause the 40 houses only after discounting finished stock. Clearing 12 unsold houses restores cash without abandoning the build programme.",
+        "question_text": "Explain two effects of high inflation on Rosemark Builders Ltd's construction planning.",
+        "model_answer": "Rapid general inflation makes future building costs extremely difficult to predict accurately when agreeing house prices [k]. Turkey's inflation rate stands at 38%, and timber costs for Rosemark Builders Ltd have already climbed by 24% while the company builds 140 houses a year [app]. A selling price negotiated with a property buyer months before a house is completed can be badly undermined by further rounds of material, transport and subcontractor price rises before construction work on the house has even finished [an].\n\nHigh inflation also erodes the real purchasing power of money tied up in completed homes that have not yet found buyers [k]. Rosemark currently has 12 finished houses sitting unsold and carries a £2,400,000 overdraft to support its operations [app]. Holding unsold housing stock through months of inflation running at 38% a year means that the eventual sale proceeds will buy fewer building materials and labour inputs than expected when construction began, steadily squeezing the builder's overall cash cushion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stopping work can protect cash when demand is weak.",
-            "Pausing leaves fixed costs and idle labour to pay."
+            "High inflation creates cost uncertainty between quoting and completing builds",
+            "Inflation reduces the real value of cash tied up in slow-moving stock"
           ],
           "application_max_2": [
-            "Enquiries down 30%, 12 unsold houses and £120,000 extra overdraft interest.",
-            "A 10% price cut could sell finished houses in Turkey."
+            "38% inflation, timber costs up 24% and 140 houses built a year",
+            "12 unsold finished houses and £2,400,000 overdraft"
           ],
           "analysis_max_2": [
-            "Pausing protects liquidity while inflation is 38%.",
-            "Idle workers and fixed costs raise unit costs and delay revenue."
+            "Material price jumps between quote and completion squeeze house margins",
+            "Delayed house sales lose real purchasing power during high inflation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,400,000",
-            "£120,000",
-            "30%",
+            "Rosemark Builders",
+            "38%",
+            "24%",
+            "timber",
             "12 finished houses",
+            "£2,400,000",
+            "overdraft",
             "140 houses"
           ]
         }
@@ -7246,28 +7252,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelmoor Timber Ltd in deciding whether it should buy 4,000 hectares of certified forest for £7,800,000.",
-        "model_answer": "Point 1: Owning certified forest can secure supply and buyer confidence [k]. Buying 4,000 hectares for £7,800,000 would support 260,000 cubic metres of output in Finland [app], answering protesters and keeping builders who demand certified timber [an].\n\nPoint 2: A large purchase may be unaffordable for a mid-sized firm [k]. Cutting output by 15% still meets the 20% replanting rule at far lower cash cost [app], avoiding strain on cash flow while deliveries are disrupted [an].\n\nConclusion: Buy the forest only if it can be financed without straining cash flow. Certification is becoming a condition of trade rather than a luxury.",
+        "question_text": "Explain two regulatory pressures on Kestrelmoor Timber Ltd's future forestry operations.",
+        "model_answer": "Higher government licence fees directly increase the cost of every unit of timber that may be legally harvested [k]. Kestrelmoor Timber Ltd fells 260,000 cubic metres of timber a year from forests in Finland, and the authorities have increased the felling licence fee by 35% [app]. Paying substantially more just to obtain legal cutting permission lifts forestry operating overheads per cubic metre before felling crews, equipment or transport costs are even counted, narrowing the financial return on each cubic metre harvested [an].\n\nMandatory replanting rules also reshape how much forest land remains available for near-term commercial felling [k]. The regulations require 20% of every harvested area to be replanted within two years on forest holdings such as Kestrelmoor's 650 hectares [app]. Land replanted with young tree saplings is taken out of the mature timber supply pool for many years, so forestry managers must map longer rotation cycles and new planting schedules carefully now or risk breaching licence terms and having future felling volumes restricted [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certified forest can secure supply and buyer confidence.",
-            "A large purchase may be unaffordable."
+            "Licence fees raise unit cost of legal harvesting",
+            "Replanting obligations tie up land and lengthen harvesting rotations"
           ],
           "application_max_2": [
-            "4,000 hectares for £7,800,000 supports 260,000 cubic metres in Finland.",
-            "Cutting output 15% still meets the 20% replanting rule."
+            "Felling licence fee raised by 35% on 260,000 cubic metres a year",
+            "20% of harvested area replanted within two years on 650 hectares"
           ],
           "analysis_max_2": [
-            "Certification answers protesters and keeps builders.",
-            "A big outlay could strain cash while deliveries are disrupted."
+            "Higher permit costs squeeze returns before operating expenses",
+            "Land under young saplings unavailable for near-term felling, forcing longer-cycle planning"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "nine days",
+            "Kestrelmoor Timber",
+            "35%",
+            "20%",
+            "two years",
             "260,000 cubic metres",
             "650 hectares",
-            "Kestrelmoor Timber Ltd"
+            "felling licence"
           ]
         }
       },
@@ -9476,28 +9485,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bedrock Aggregates Ltd in deciding whether it should install the £4,300,000 dust suppression equipment.",
-        "model_answer": "Point 1: Reducing nuisance can prevent restrictions on production [k]. Installing equipment addresses the 38 complaints and protects 2,400,000 tonnes against a £14,400,000 levy [app], keeping haulage jobs and output [an].\n\nPoint 2: Moving site can remove the source of complaints [k]. The £4,300,000 may not satisfy a group wanting closure, while moving 15 kilometres away ends the nuisance [app], though it delays production [an].\n\nConclusion: Install the equipment. Relocation is slower and costlier, and the levy would continue wherever it operates.",
+        "question_text": "Explain how pressure groups could escalate pressure on Bedrock Aggregates beyond formal complaints.",
+        "model_answer": "Pressure groups can lobby elected councillors and planning officials to impose stricter operating conditions [k]. Bedrock Aggregates in South Africa produces 2,400,000 tonnes of crushed stone a year, and 38 complaints from nearby residents have already led the local council to impose a £6 per tonne levy [app]. Building on that levy, campaigners could press councillors at public meetings for tighter rules on blasting hours, dust levels or lorry movements, putting political pressure on local representatives who depend on residents' votes [an].\n\nPublic awareness campaigns can also mobilise wider community opinion and customers against a quarry [k]. A pressure group already wants the quarry closed, showing that its ultimate objective goes beyond modest operational adjustments [app]. By using local media or public demonstrations to link dust and blasting noise to neighbourhood health, the group can make stone buyers or haulage contractors reluctant to be associated with Bedrock Aggregates, threatening demand or supply arrangements even if formal council limits on the 2,400,000-tonne output have not yet changed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reducing nuisance can prevent production restrictions.",
-            "Moving site can remove complaints entirely."
+            "Pressure groups lobby elected officials for tighter regulations",
+            "Public campaigns mobilise wider opinion and commercial partners"
           ],
           "application_max_2": [
-            "£14,400,000 levy and 38 complaints threaten 2,400,000 tonnes in South Africa.",
-            "Relocating 15 kilometres would remove the nuisance."
+            "2,400,000 tonnes output and £6 per tonne council levy",
+            "38 resident complaints and a pressure group demanding closure"
           ],
           "analysis_max_2": [
-            "Equipment reduces the chance of blasting restrictions.",
-            "Relocation is slower and delays output."
+            "Electoral pressure pushes councillors towards stricter quarry rules",
+            "Reputational campaigns deter buyers and hauliers independently of new laws"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6",
+            "Bedrock Aggregates",
             "2,400,000 tonnes",
-            "£14,400,000",
-            "38 complaints"
+            "38 complaints",
+            "£6 per tonne",
+            "pressure group",
+            "closed",
+            "council"
           ]
         }
       },

@@ -1535,28 +1535,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Torvane Tools Ltd in deciding whether it should cut the price to £10 to win the large contract.",
-        "model_answer": "Point 1: A large contract could lift sales above the 40,000 hammers sold last year [k], and the extra volume would cover the £75,000 of operating expenses and use spare capacity at Sheffield [app], raising total profit [an].\n\nPoint 2: Each hammer would earn £2 less [k], so the £180,000 gross profit would need many extra sales to recover [app], and rivals supplying builders may also cut prices [an].\n\nConclusion: The directors should accept only if the contract guarantees enough extra volume. If the order is small, they should keep the £12 price.",
+        "question_text": "Explain how controlling cost of sales can improve profitability for Torvane Tools Ltd independently of selling prices.",
+        "model_answer": "Gross profit depends on the gap between sales revenue and the direct cost of making or buying goods [k]. Torvane Tools Ltd produces hand tools in Sheffield and sold 40,000 hammers at £12 last year at a cost of sales of £300,000 [app]. Raising selling price is not the only way to widen gross margin, because lowering the material and production cost per hammer also improves profit on each unit sold. Steady control of workshop waste protects margins on every hammer sold across builder supply orders [an].\n\nBetter material yield and workshop efficiency reduce unit costs without changing customer price [k]. Forging and finishing 40,000 steel hammers involves steel stock, handles, heating and machining inputs that make up the £300,000 cost of sales [app]. Cutting scrap metal offcuts, reducing tools broken during machining and scheduling batches to use machine heating time efficiently all lower input consumed per saleable hammer. Because operating expenses of £75,000 also compete for that gross profit, reducing unit cost of sales lifts operating profit on existing £12 hammer sales while preserving customer value perception rather than relying on volume gains from a discount [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra volume can raise total profit",
-            "Lower margin needs far more sales to compensate"
+            "Gross profit rises when unit cost of sales falls at unchanged price",
+            "Material waste reduction and process efficiency lower unit production costs"
           ],
           "application_max_2": [
-            "40,000 hammers at £12 last year",
-            "£2 less per hammer against £180,000 gross profit"
+            "40,000 hammers sold at £12 with cost of sales of £300,000",
+            "Operating expenses of £75,000 in Sheffield"
           ],
           "analysis_max_2": [
-            "Spare capacity makes extra sales profitable",
-            "Price competition with rivals could erase the gain"
+            "Less metal scrap and tooling waste reduces cost per hammer",
+            "Lower cost of sales boosts gross and operating profit without discounts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10",
-            "£12",
+            "Torvane Tools",
+            "cost of sales",
+            "£300,000",
+            "hammers",
             "40,000",
-            "£75,000"
+            "£12",
+            "profit"
           ]
         }
       },
@@ -3636,28 +3639,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmcrest Glassworks Ltd in deciding whether it should raise prices rather than reduce waste.",
-        "model_answer": "Point 1: Higher prices would lift the £240,000 of gross profit [k], increasing the 30% margin on decorative glassware and funding investment [app], so more profit is earned per sale [an].\n\nPoint 2: Raising prices may cut sales of decorative glassware in Florence [k], so the £800,000 of revenue could fall [app], and total profit might drop [an].\n\nConclusion: The finance director should reduce waste first, since the margin has already improved to 30%. Prices should only rise if demand for glassware remains strong.",
+        "question_text": "Explain how return on capital employed complements gross profit margin analysis at Elmcrest Glassworks Ltd.",
+        "model_answer": "Return on capital employed compares operating profit with the long-term capital invested in the business [k]. Elmcrest Glassworks Ltd in Florence, Italy, makes decorative glassware and reports gross profit of £240,000 on revenue of £800,000 [app]. Glassware production requires heavy workshop equipment such as kilns and forming tools, so a business can earn an attractive profit margin on each item sold while still tying up very large sums of owner and loan capital. Margin percentages alone ignore how much money was needed to generate those sales [an].\n\nROCE measures efficiency of investment by linking profit to the size of that capital base [k]. If the glassworks expands its plant and increases capital employed, gross profit margin may stay steady while return on the extra capital falls [app]. Comparing operating profit against capital employed shows shareholders and finance directors whether money invested in machinery and workshops is working hard relative to alternative uses of that capital. Used together with gross profit margins, ROCE reveals whether sales profitability is translating into strong overall returns on the assets tied up in glassmaking [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices raise gross profit per sale",
-            "Higher prices may reduce sales volume"
+            "ROCE relates operating profit to total long-term capital invested",
+            "Margins on sales ignore capital intensity of production equipment"
           ],
           "application_max_2": [
-            "30% margin on £800,000 glassware revenue",
-            "Risk to £240,000 gross profit"
+            "Gross profit of £240,000 on revenue of £800,000",
+            "Decorative glassware making with workshop kilns and equipment in Florence"
           ],
           "analysis_max_2": [
-            "More profit from each item",
-            "Lost volume can offset the gain"
+            "High unit margins can coexist with poor returns on heavy plant investment",
+            "Tracking ROCE tests whether extra capital invested generates proportional profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "28%",
+            "Elmcrest Glassworks",
+            "return on capital employed",
+            "ROCE",
+            "gross profit",
+            "£240,000",
             "£800,000",
-            "gross profit margin"
+            "capital"
           ]
         }
       },
@@ -11548,28 +11554,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elstree Engineering Ltd in deciding whether it should borrow £120,000 to buy a new grinder.",
-        "model_answer": "Point 1: A loan funds the £120,000 grinder now [k], and the £620,000 asset base at the Hertfordshire gear maker supports secured borrowing [app], raising precision-gear capacity [an].\n\nPoint 2: Working capital is only £20,000 with £28,000 of cash [k], so new repayments would strain liquidity against £158,000 of current liabilities [app], risking cash shortages [an].\n\nConclusion: The board should borrow only if long-term orders justify the grinder, since the asset base helps but the thin £20,000 cushion makes debt risky.",
+        "question_text": "Explain why book values of non-current assets can differ from what those assets could realise in cash for Elstree Engineering Ltd.",
+        "model_answer": "Non-current assets on a statement of financial position are shown at historic cost less accumulated depreciation [k]. Elstree Engineering Ltd reports non-current assets of £620,000 on its balance sheet in Hertfordshire, UK [app]. This £620,000 figure reflects accounting rules spreading original equipment costs over useful lives, rather than an independent valuation of what another buyer would pay for those machines today. Market prices for used engineering machinery can move differently from accounting depreciation rates. Analysing balance sheet asset values carefully prevents overstating the buffer available in financial stress [an].\n\nSpecialist production equipment also has a narrow pool of second-hand buyers [k]. Making precision gears involves highly specific machines and tooling whose resale market is limited to other engineering firms needing that exact capability [app]. If assets had to be sold quickly, buyers would bargain down prices knowing the seller needs cash, and costs of dismantling and reinstalling heavy plant reduce net cash realised. The £620,000 carrying figure therefore cannot be treated as ready money that could rapidly be converted into cash without losses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan funds the grinder using asset security",
-            "Thin working capital raises repayment risk"
+            "Balance sheet fixed assets use cost less depreciation rather than current market value",
+            "Specialised machinery has a narrow resale market and liquidation discounts"
           ],
           "application_max_2": [
-            "£620,000 assets back the £120,000 loan",
-            "£20,000 working capital and £28,000 cash"
+            "Non-current assets of £620,000 for a precision gear manufacturer",
+            "Manufacturing operations in Hertfordshire"
           ],
           "analysis_max_2": [
-            "Greater gear-making capacity",
-            "Repayments could cause cash shortages"
+            "Accounting depreciation schedules diverge from used equipment market prices",
+            "Forced quick sales of specialist plant fetch below book value"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
-            "£120,000",
+            "Elstree Engineering",
+            "non-current assets",
             "£620,000",
-            "working capital"
+            "book value",
+            "depreciation",
+            "precision gears"
           ]
         }
       },

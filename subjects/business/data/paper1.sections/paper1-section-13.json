@@ -3470,29 +3470,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenholt Cameras in deciding whether it should retain £150,000 or pay all £240,000 as dividends.",
-        "model_answer": "Point 1: [k] Reinvestment raises future share value [app] a fifth shop could lift revenue beyond £1,900,000 and £150,000 of internal finance avoids interest [an] benefiting all shareholders through a higher share value later.\n\nPoint 2: [k] Withholding income can upset shareholders [app] the holder of 5,000 shares would get only £37,500 under the plan [an] and keeping profit back may push investors to sell, making future share issues harder.\n\nConclusion: Retain the £150,000 one new shop is likely to create more long-term value than a one-off extra dividend of £12.50 per share.",
+        "question_text": "Explain two features of voting power among Brackenholt Cameras' three shareholders.",
+        "model_answer": "Voting influence in a private limited company usually follows the number of shares held rather than equal say for each owner [k]. Brackenholt Cameras has three shareholders holding 12,000 shares between them, and one of those shareholders holds 5,000 shares while opposing the directors' profit payout plans [app]. Because no single holder owns all 12,000 shares, proposals backed by two or more shareholders together can outvote the 5,000-share holder, leaving that shareholder with enough voting weight to press its case strongly yet still unable to dictate policy on its own [an].\n\nShares in a private limited company cannot simply be sold to any buyer through a public stock exchange [k]. The shareholder who disagrees with the directors holds 5,000 of the 12,000 shares in a business earning £1,900,000 of revenue from four camera shops [app]. If this disagreement over business policy becomes bitter and personal, that shareholder cannot easily exit by selling shares quickly to the public and may instead stay on as a persistent critic at shareholder meetings, forcing directors to explain and defend their plans repeatedly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reinvestment raises future share value",
-            "Withholding income can upset shareholders"
+            "Voting rights depend on shareholding rather than one vote per owner",
+            "Private limited company shares are not freely traded on a public stock exchange"
           ],
           "application_max_2": [
-            "A fifth shop and £1,900,000 revenue",
-            "The 5,000-share holder gets £37,500"
+            "12,000 shares held by three shareholders, one holding 5,000 shares",
+            "Four camera shops and £1,900,000 revenue"
           ],
           "analysis_max_2": [
-            "No interest and higher future value",
-            "Investors may sell, hindering future issues"
+            "5,000-share holder can influence but cannot outvote others alone",
+            "Difficulty of exit keeps dissenting shareholder engaged in internal disputes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brackenholt Cameras",
-            "£150,000",
+            "12,000 shares",
+            "5,000 shares",
+            "three shareholders",
             "£1,900,000",
-            "fifth shop",
-            "12,000 shares"
+            "four camera shops",
+            "private limited"
           ]
         }
       },
@@ -4324,29 +4326,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oxholme Mining in deciding whether the board should buy the automated excavator.",
-        "model_answer": "Point 1: [k] Automation increases output and revenue [app] output would rise 15% from 1.2 million to 1.38 million tonnes [an] adding about £8,100,000 of revenue at £45 a tonne, which covers the £2,400,000 cost quickly.\n\nPoint 2: [k] Job losses risk industrial action [app] replacing 40 of the 260 miners may trigger action and damage morale [an] and the union's request to delay suggests disruption that could halt production.\n\nConclusion: Buy the excavator, because the revenue gain is large but phase out the 40 roles through retirement and retraining rather than immediate cuts.",
+        "question_text": "Explain two ways automation at Oxholme Mining would change the skills required of its miners.",
+        "model_answer": "Automated machinery shifts manual labour roles towards machine-monitoring, control and technical maintenance tasks [k]. Oxholme Mining currently employs 260 miners operating six excavators costing £900,000 each, whereas the proposed automated excavator would directly replace 40 of those mining roles [app]. Miners who remain at the South African iron ore pit would spend far less time on physical digging and much more time checking automated control screens, inspecting moving parts and spotting technical faults before the whole extraction line grinds to a halt [an].\n\nMoving workers into more technical roles requires structured training that traditional open-cast mining jobs did not need in the same depth [k]. The new automated excavator alone costs £2,400,000, which is far more than the £900,000 price of the older machines currently used at the mine [app]. Workers who cannot quickly learn the software, sensors and diagnostic procedures risk running or servicing a costly machine incorrectly, so output of 1.2 million tonnes of iron ore sold at £45 a tonne becomes heavily dependent on a small pool of technically competent operators [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation increases output and revenue",
-            "Job losses risk industrial action"
+            "Automation shifts labour from manual tasks towards monitoring and maintenance",
+            "Operating advanced machinery demands specialist technical training"
           ],
           "application_max_2": [
-            "1.2 million to 1.38 million tonnes at £45",
-            "40 of 260 miners and a union delay request"
+            "260 miners and six £900,000 excavators versus automated machine replacing 40 roles",
+            "Automated excavator costing £2,400,000 and 1.2 million tonnes at £45 a tonne"
           ],
           "analysis_max_2": [
-            "£8,100,000 of extra revenue covers the cost",
-            "Disruption may stop production"
+            "Remaining workers must learn machine supervision rather than manual digging",
+            "Reliance on technically skilled staff to keep expensive automated machine working"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Oxholme Mining",
+            "automation",
             "260 miners",
+            "40 miners",
+            "six excavators",
             "£900,000",
-            "1.2 million tonnes",
-            "£54,000,000"
+            "£2,400,000",
+            "£45"
           ]
         }
       },
@@ -4568,29 +4573,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eveninghill Pottery in deciding whether the partners should double output to 6,000 mugs a month.",
-        "model_answer": "Point 1: [k] Higher volume can raise total contribution [app] at £12 against £7.10, contribution per mug is still £4.90 [an] so total contribution would rise from £16,800 to £29,400 a month despite the higher average cost.\n\nPoint 2: [k] Diseconomies and fixed costs add risk [app] the workshop is crowded and quality may fall at 6,000 mugs [an] while the second kiln and 12 staff add costs that remain if demand drops back to 3,000.\n\nConclusion: Double output only after moving to larger premises the extra contribution is worthwhile but diseconomies would worsen in the present workshop.",
+        "question_text": "Analyse how workshop crowding at Eveninghill Pottery could affect quality and staff morale.",
+        "model_answer": "Skilled handcraft work depends on having enough physical space to handle delicate pieces safely and carefully [k]. Eveninghill Pottery's mugs are hand-thrown by craftspeople in Thailand, and adding a second kiln plus 12 more staff into the same workshop is expected to create crowding [app]. Potters carrying wet clay mugs past colleagues or between hot kilns in cramped aisles have far less room to manoeuvre or set pieces down safely, increasing the chance of knocked rims and distorted handles that ruin a mug before firing [an].\n\nFrustrating working conditions and constant physical congestion can also erode pride in craftsmanship and reduce motivation [k]. The partnership's average cost per mug is projected to rise from £6.40 to £7.10 when monthly output expands from 3,000 to 6,000 mugs [app]. When potters find themselves queuing for kiln space or bumping into extra colleagues during every shift, irritation builds up and experienced makers may start rushing their throwing to get through workloads faster, weakening the careful finish that buyers expect when paying £12 for each mug [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher volume can raise total contribution",
-            "Diseconomies and fixed costs increase risk"
+            "Physical space matters for safe handling in handcraft production",
+            "Cramped conditions and delays harm worker morale and care over detail"
           ],
           "application_max_2": [
-            "£4.90 contribution and £29,400 total",
-            "Average cost £6.40 to £7.10 and 12 staff"
+            "Hand-thrown mugs, second kiln and 12 more staff in same workshop",
+            "Average cost rising from £6.40 to £7.10 as output goes from 3,000 to 6,000"
           ],
           "analysis_max_2": [
-            "Total contribution rises despite higher cost",
-            "Quality and costs worsen if demand falls"
+            "Crowded handling raises breakage and distortion of unfired mugs",
+            "Frustration leads to rushing work and threatens finish quality at £12 price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Eveninghill Pottery",
+            "hand-thrown",
+            "second kiln",
+            "12 more staff",
+            "crowded",
             "£6.40",
             "£7.10",
-            "12 more staff",
-            "second kiln"
+            "£12"
           ]
         }
       },
@@ -4812,29 +4820,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowbank Publishing in deciding whether it should print the free revision guides.",
-        "model_answer": "Point 1: [k] Goodwill can lead to future contracts [app] free guides for poorer pupils build trust with teachers and the government [an] which may win future contracts worth more than the cost from the £170,000 profit.\n\nPoint 2: [k] Extra cost reduces profit and may replace sales [app] printing the guides adds cost while the 12% paper rise already squeezes profit [an] leaving less for shareholders, and free books may replace sales to the 300 schools.\n\nConclusion: Print a limited number of free guides the goodwill is valuable but a full programme would undermine the profit that keeps the business running.",
+        "question_text": "Analyse why non-shareholder stakeholders matter to Yarrowbank Publishing's long-term position.",
+        "model_answer": "Businesses depend on groups other than their shareholders for demand, legitimacy and everyday operating conditions [k]. Yarrowbank Publishing in Finland prints textbooks for 300 schools and counts teachers and the government among its interested parties, while shareholders focus on protecting £170,000 of annual profit from the textbook business [app]. Teachers help decide which textbooks schools adopt and recommend titles to colleagues in other schools, so strong support from teaching staff for Yarrowbank's approach can translate into durable curriculum adoption and repeat orders [an].\n\nGovernment influence extends well beyond any single policy request because public authorities shape both school purchasing and supplier relationships [k]. The government wants free revision guides for poorer pupils, and Yarrowbank already buys paper from a state-owned mill that has raised prices by 12% [app]. A private publisher whose relationship with public authorities sours risks friction over education contracts and procurement approvals, whereas constructive engagement with teachers and officials can protect its standing across a business generating £3,400,000 in revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Goodwill can lead to future contracts",
-            "Extra cost reduces profit and may replace sales"
+            "Non-shareholder stakeholders influence demand and operating conditions",
+            "Government shapes education policy and has links to state-owned suppliers"
           ],
           "application_max_2": [
-            "Teachers and government support and £170,000 profit",
-            "A 12% paper rise and 300 schools"
+            "300 schools, £170,000 profit and teachers supporting free guides",
+            "Government request and state-owned paper mill raising prices by 12%"
           ],
           "analysis_max_2": [
-            "Goodwill may exceed the cost",
-            "Profit falls and sales could be displaced"
+            "Teacher recommendations drive repeat textbook adoption in schools",
+            "Relations with public authorities affect future contracts and trading conditions"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Yarrowbank Publishing",
-            "£170,000",
+            "300 schools",
+            "teachers",
+            "government",
+            "state-owned mill",
             "12%",
-            "£3,400,000",
-            "300 schools"
+            "£170,000",
+            "£3,400,000"
           ]
         }
       },

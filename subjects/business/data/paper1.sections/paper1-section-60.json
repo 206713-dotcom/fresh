@@ -2268,29 +2268,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harvestvale Grain Ltd in deciding whether it should sell its wheat now or hold stock hoping for a further 6% price rise.",
-        "model_answer": "Point 1: [k] Holding stock can earn extra revenue if prices rise further [app], so a further 6% rise would add £498,000 to Harvestvale Grain Ltd's £8.3 million revenue after the 11% gain already made [an], increasing profit if the price materialises.\n\nPoint 2: [k] Storage costs and higher transport are certain while a future price rise is uncertain [app], so the £260,000 transport increase is a real cost now, while the hoped-for 6% rise in Canadian markets may never happen [an], tying up cash in stock.",
+        "question_text": "Analyse the economic role of grain storage for Harvestvale Grain and the wider food market.",
+        "model_answer": "Storage bridges the gap between seasonal agricultural harvests and continuous year-round consumer demand [k]. Harvestvale Grain stores and sells wheat in Saskatoon, Canada, earning revenue of £8,300,000 from handling grain across the farming calendar [app]. Wheat is harvested over a relatively short period, yet flour mills, bakeries and food manufacturers require a steady supply of raw grain throughout the year. Warehousing grain smooths market availability and prevents all output flooding onto the market immediately after harvest, which would otherwise depress farm-gate prices [an].\n\nHolding physical grain inventories exposes a merchant to carrying costs and quality risks [k]. At Harvestvale Grain, storage facilities must keep wheat dry, ventilated and protected from pests while transport costs have already climbed by £260,000 [app]. Energy for ventilation, facility maintenance and capital tied up in unsold stock all add to operating expenses regardless of whether grain prices move favourably later. Effective inventory management therefore requires balancing the service benefit of reliable supply against the real cost of financing and safeguarding large volumes of stored wheat [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Holding stock can profit from further price rises",
-            "Certain costs outweigh uncertain future price gains"
+            "Storage balances seasonal supply with continuous demand and stabilises prices.",
+            "Inventory holding involves financing, handling and spoilage costs."
           ],
           "application_max_2": [
-            "A 6% rise could add £498,000 to £8.3 million revenue",
-            "A certain £260,000 transport rise at Harvestvale Grain Ltd"
+            "Saskatoon wheat storage firm with £8,300,000 revenue.",
+            "Grain prices rose 11% while transport costs rose £260,000."
           ],
           "analysis_max_2": [
-            "Waiting could boost profit if prices rise again",
-            "Storage and transport costs reduce cash while waiting"
+            "Avoiding harvest-time gluts protects producer returns and steadies mill supply.",
+            "Ventilation, pest control and tied-up capital raise carrying costs on stock."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Harvestvale",
+            "Saskatoon",
+            "£8,300,000",
             "11%",
             "£260,000",
-            "£8,300,000",
-            "Saskatoon",
-            "Harvestvale Grain Ltd"
+            "wheat",
+            "grain",
+            "storage"
           ]
         }
       },
@@ -6080,29 +6083,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Copper Coast Mining Ltd in deciding whether it should fit the £1,250,000 scrubbers.",
-        "model_answer": "Point 1: Scrubbers cut 2,100 tonnes of sulphur dioxide and end the £115,500 levy [k], improving air quality in Lusaka [app]; reducing the smell answers residents and protects the mine's licence [an].\n\nPoint 2: £1,250,000 exceeds many years of levy payments [k], and the £7,200,000 revenue may need investment elsewhere [app]; the levy alone would take over ten years to match the cost [an].\n\nConclusion: Fit scrubbers in stages; the £55 per tonne levy will persist, so cleaner operations protect the licence and long-term costs.",
+        "question_text": "Analyse the external costs of smelting emissions on communities and the environment around Lusaka.",
+        "model_answer": "External costs are harms imposed on third parties by production that are not fully borne by the producing firm [k]. Copper Coast Mining's smelter in Lusaka emits 2,100 tonnes of sulphur dioxide annually into the atmosphere, and nearby residents have already complained about the smell [app]. Sulphur dioxide irritates the lungs and airways, worsening respiratory conditions among people living close to industrial sites, including children and elderly residents. These health burdens fall on households and public health services rather than appearing automatically in the mining company's own cost accounts [an].\n\nAirborne pollutants also damage ecosystems and buildings beyond the immediate factory boundary [k]. When sulphur dioxide from Copper Coast Mining's 2,100 tonnes of annual emissions mixes with atmospheric moisture, it contributes to acid deposition that acidifies soils, harms crops and damages freshwater habitats around Lusaka [app]. Farmers experiencing weaker harvests or communities facing corroded roofs bear economic losses unrelated to their own consumption choices. Because these uncompensated damages reduce social welfare, pressure grows on authorities to tighten environmental standards or raise the cost of emitting [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Scrubbers cut emissions and the levy",
-            "The cost exceeds years of levy payments"
+            "External costs are uncompensated third-party harms arising from production.",
+            "Industrial emissions create social and environmental costs beyond factory gates."
           ],
           "application_max_2": [
-            "Ends £115,500 levy on 2,100 tonnes",
-            "£1,250,000 against £7,200,000 revenue"
+            "2,100 tonnes of sulphur dioxide emitted yearly by Copper Coast Mining in Lusaka.",
+            "£55 per tonne pollution levy introduced and £7,200,000 company revenue."
           ],
           "analysis_max_2": [
-            "Cleaner air protects the licence",
-            "Levy could run for over ten years"
+            "Respiratory illness imposes health costs on residents and public health services.",
+            "Acid deposition damages soils, crops, water habitats and local buildings."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£115,500",
-            "£7,200,000",
-            "£55",
+            "Copper Coast",
             "Lusaka",
-            "Copper Coast Mining Ltd"
+            "2,100",
+            "sulphur dioxide",
+            "£55",
+            "£1,250,000",
+            "£7,200,000",
+            "pollution levy"
           ]
         }
       },
@@ -7562,29 +7568,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fez Leather Works Ltd in deciding whether it should install the £360,000 filtration plant or keep discharging effluent into local drains.",
-        "model_answer": "Point 1: [k] Treating effluent avoids pollution and the complaints it causes. [app] The plant would stop the 8,400 litres of chemical waste entering Fez drains each week and answer the residents' petition. [an] Cleaner drains reduce the risk of closure or fines, protecting the £2,140,000 tannery business.\n\nPoint 2: [k] Pollution control equipment is expensive relative to current sales. [app] £360,000 is a large share of the £2,140,000 revenue, and no fine has yet been issued to the tannery. [an] Spending it now could strain cash that the Moroccan business needs for hides and wages.",
+        "question_text": "Analyse how resident pressure groups and petitions influence Fez Leather Works Ltd.",
+        "model_answer": "Pressure groups seek to change business behaviour by mobilising collective opinion and publicising organisational impacts [k]. Residents near Fez Leather Works in Morocco have organised a petition against the tannery's weekly discharge of 8,400 litres of chemical effluent into local drains [app]. A petition transforms individual complaints into a visible, documented demand for action that local media, municipal officials and prospective business partners can all see. Public campaigning raises reputational stakes because continued contamination is then associated not with isolated incidents but with an organised community challenge [an].\n\nPressure group campaigning can influence regulatory scrutiny and customer purchasing decisions beyond the local neighbourhood [k]. With annual sales of £2,140,000 at stake, Fez Leather Works faces reputational risks if campaigners publicise water pollution findings to leather buyers, wholesalers or brands concerned about ethical supply chains [app]. Environmental or labour pressure groups outside Morocco often support local petitions by drawing international attention to industrial effluent standards. The combined threat of official inspections, tighter enforcement and buyer concern gives management a strong incentive to engage constructively with residents [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Treating effluent avoids pollution, complaints and fines",
-            "Equipment cost can be high relative to current sales"
+            "Pressure groups influence firms by raising public awareness and mobilising stakeholders.",
+            "Public campaigns attract media, government and customer scrutiny of business conduct."
           ],
           "application_max_2": [
-            "Plant stops 8,400 litres of chemical effluent in Fez and answers the petition",
-            "£360,000 is large against £2,140,000 sales and no fine yet"
+            "Residents' petition against 8,400 litres of weekly effluent in Fez.",
+            "Tannery sales of £2,140,000 in Morocco."
           ],
           "analysis_max_2": [
-            "Lower closure risk protects £2,140,000 tannery",
-            "Large outlay strains cash for hides and wages in Morocco"
+            "Documented petitions convert private complaints into public pressure on local authorities.",
+            "Campaign visibility can deter buyers and invite tighter official inspection."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8,400 litres",
+            "Fez Leather",
+            "8,400",
+            "£360,000",
             "£2,140,000",
-            "8,400 litres",
-            "Fez",
-            "Fez Leather Works Ltd"
+            "petition",
+            "residents",
+            "pressure group",
+            "effluent",
+            "Morocco"
           ]
         }
       },

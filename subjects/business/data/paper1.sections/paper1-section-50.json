@@ -1440,29 +1440,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cassiar Timber Ltd in deciding whether it should relocate to Monterrey.",
-        "model_answer": "Point 1: [k] Cheaper labour lowers unit costs and lifts profit above break-even [app], so lower costs could lift profit above the 2,750-board break-even (£132,000 divided by £48) [an] on the 3,600 boards sold.\n\nPoint 2: [k] Extra freight and distance from forests raise costs [app], so 900 km of freight plus distance from forests increase variable costs for Cassiar Timber Ltd [an], and local mills may serve builders more slowly.\n\nConclusion: Stay in Vancouver, because nearness to timber matters more than wage savings for bulky cedar boards and the freight would erode the gain.",
+        "question_text": "Explain how cross-border regulations and infrastructure can influence a sawmill location such as Monterrey for Cassiar Timber Ltd.",
+        "model_answer": "Cross-border movement of goods involves customs procedures and trade rules in addition to physical transport distances [k]. Cassiar Timber Ltd mills cedar decking in Vancouver for home builders, and a rival site in Monterrey, Mexico, would ship boards 900 km extra to west-coast customers [app]. Moving timber products from Canada to Mexico and back towards North American customers crosses international borders, so export declarations, customs inspections and possible import duties or border fees add steps that domestic shipping from Vancouver avoids. Unexpected border delays can hold up lorry loads even when the driving distance itself is known [an].\n\nReliable physical and regulatory infrastructure underpins efficient sawmill operations at any location [k]. Cassiar Timber has fixed costs of £132,000 a year and mills 3,600 boards annually at a variable cost of £28 and selling price of £76 [app]. Consistent road quality for heavy timber lorries, dependable electricity supply for saws and clear timber-processing permits all affect how smoothly a mill can run at its planned volume. If paperwork bottlenecks or poor transport links interrupt board deliveries, high fixed costs still mount up while customer orders sit delayed, putting margins on £76 boards under pressure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper labour lowers unit costs and raises profit above break-even",
-            "Greater freight distance and distance from forests raise costs"
+            "International trade adds customs procedures and potential duties beyond transport costs",
+            "Local infrastructure and permits affect production efficiency"
           ],
           "application_max_2": [
-            "Cassiar Timber Ltd has a 2,750-board break-even on 3,600 boards",
-            "A move to Monterrey adds 900 km and removes proximity to forests"
+            "Move from Vancouver to Monterrey shipping boards 900 km extra to west-coast customers",
+            "Fixed costs of £132,000, £28 variable cost, £76 price and 3,600 boards"
           ],
           "analysis_max_2": [
-            "Lower wages improve the margin on each board",
-            "Freight and slower service could cancel the wage saving"
+            "Border checks and duties add cost and unpredictability to timber shipments",
+            "Poor transport or permit friction interrupts deliveries while fixed costs continue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25% lower",
-            "£28 variable cost",
-            "£48 contribution",
+            "Cassiar Timber",
+            "Monterrey",
+            "Vancouver",
             "900 km",
-            "£132,000"
+            "Mexico",
+            "cedar decking",
+            "£28"
           ]
         }
       },
@@ -1566,29 +1568,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beechfield Kitchens Ltd in deciding whether it should switch to standard modules.",
-        "model_answer": "Point 1: [k] Faster output lifts sales past break-even and profit [app], so modules could push sales past the 1,260-unit break-even (£504,000 divided by £400) [an], cutting the six-week delay and raising profit on more than 1,800 units.\n\nPoint 2: [k] Made-to-measure units earn a premium that modules may lose [app], so developers who pay for fitted kitchens may reject standard modules at Beechfield Kitchens Ltd [an], losing the £700 price.\n\nConclusion: Offer modules for one apartment chain while keeping bespoke joinery, because the 540-unit margin of safety is small and the premium must be protected.",
+        "question_text": "Analyse the production risks of bespoke measuring and building at Beechfield Kitchens Ltd.",
+        "model_answer": "Bespoke job production carries a higher risk of costly rework when individual measurements or specifications are recorded inaccurately [k]. Beechfield Kitchens Ltd builds fitted kitchen units measured and constructed by one of 26 joiners in Krakow for apartment developers [app]. Each kitchen is made to fit a particular apartment's walls and alcoves, so an error of even a small margin in measuring can make a completed unit physically impossible to install in its intended space. A bespoke unit rejected on site cannot be placed into general stock for another customer, leading to remakes that consume more materials and joiner hours [an].\n\nHeavy reliance on individual skilled craftspeople also exposes bespoke schedules to absence and uneven workloads [k]. With output of 1,800 units a year and a six-week delivery delay already reported, workflow through the 26 joiners is delicate [app]. Each order passes through specific hands for measuring, cutting and assembly, so sickness or overload affecting even a few experienced joiners holds up orders linked to them rather than being absorbed instantly elsewhere. At a selling price of £700 and variable cost of £300 per unit, repeated remakes or further delays squeeze profitability and damage relationships with apartment developers expecting completed kitchens [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster output raises sales above break-even and profit",
-            "Standard modules may lose the premium of made-to-measure units"
+            "Custom-made products create scrap and rework costs when specifications go wrong",
+            "Job production depends on availability of specialised individual workers"
           ],
           "application_max_2": [
-            "Beechfield Kitchens Ltd has a 1,260-unit break-even on 1,800 units",
-            "Developers pay £700 for fitted, made-to-measure units"
+            "26 joiners building bespoke fitted kitchens for apartment developers",
+            "Output of 1,800 units, six-week delay, £300 variable cost and £700 price"
           ],
           "analysis_max_2": [
-            "Higher output cuts the delay and increases profit",
-            "Losing the premium would reduce revenue per unit"
+            "Mis-measured units cannot easily be sold elsewhere forcing costly remakes",
+            "Key-worker absence worsens existing six-week delivery delays"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "26 joiners",
-            "six-week delay",
-            "£504,000",
-            "£300",
-            "£400"
+            "Beechfield Kitchens",
+            "joiners",
+            "26",
+            "apartment developers",
+            "1,800",
+            "six-week",
+            "bespoke",
+            "kitchen units"
           ]
         }
       },
@@ -6347,29 +6352,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riverside Paperboard Ltd in deciding whether it should buy the £105,000 recovery screen.",
-        "model_answer": "Point 1: A recovery screen would cut the 22% fibre loss [k]. At Riverside Paperboard Ltd that lowers the £95 variable cost and raises the £145 contribution on 3,200 bundles [app]. Savings lift profit above the 2,300-bundle break-even (£333,500 ÷ £145) [an].\n\nPoint 2: The screen costs £105,000 [k]. Recovered fibre may be weaker for cardboard packaging [app]. With a 900-bundle margin of safety, quality problems could lose customers [an].\n\nConclusion: Install the screen if strength tests pass. The 900-bundle margin of safety is modest, so do not let quality suffer.",
+        "question_text": "Explain why energy sourcing matters for the sustainability of Riverside Paperboard Ltd's production.",
+        "model_answer": "Sustainable production evaluates energy inputs as well as raw material use when measuring environmental impact [k]. Riverside Paperboard Ltd in Skopje makes recycled cardboard packaging and buys its power from the electricity grid while outputting 3,200 bundles a year [app]. Even though recycled cardboard reuses paper fibre, running milling and processing machinery consumes electricity whose carbon footprint depends on how that grid power is generated. Heavy reliance on fossil-fuel-based grid generation creates indirect emissions on top of any fibre-waste impacts [an].\n\nImproving energy efficiency reduces both emissions and resource waste per unit of packaging produced [k]. At Riverside Paperboard, variable costs are £95 per bundle against a selling price of £240, with annual fixed costs of £333,500 [app]. Cutting avoidable electricity consumption through well-maintained equipment, switching off idle machinery between production runs and reducing heat or power waste in workshop processes lowers the environmental load attached to every bundle produced. Addressing energy alongside the 22% fibre loss gives a more complete and honest account of environmental performance than celebrating recycled content alone [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fibre recovery cuts material cost",
-            "Recovered fibre may reduce product quality"
+            "Energy consumption contributes indirect environmental impacts and emissions",
+            "Energy efficiency lowers resource waste per unit of output"
           ],
           "application_max_2": [
-            "Cutting 22% fibre loss raises the £145 contribution on 3,200 bundles",
-            "Weaker fibre affects cardboard packaging at Riverside Paperboard Ltd"
+            "Recycled cardboard mill buying grid power producing 3,200 bundles",
+            "22% pulp fibre loss alongside £95 variable cost and £240 price"
           ],
           "analysis_max_2": [
-            "Profit rises past the 2,300-bundle break-even",
-            "Poorer quality could lose packaging customers"
+            "Grid power from fossil sources adds carbon footprint despite recycled materials",
+            "Lower energy waste cuts emissions and operating outlay per bundle"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22% fibre lost",
-            "£95",
-            "£145",
-            "£333,500",
-            "fibre recovery screen"
+            "Riverside Paperboard",
+            "grid power",
+            "energy",
+            "sustainability",
+            "recycled cardboard",
+            "3,200",
+            "Skopje"
           ]
         }
       },
@@ -6473,29 +6480,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldenham Publications Ltd in deciding whether it should bid for the large college order.",
-        "model_answer": "Point 1: Extra volume spreads the £264,000 fixed costs [k]. With textbooks at £350 the £220 contribution would lift profit beyond the 1,200-book break-even [app]. A large college order lowers average cost and widens the 500-book margin of safety [an].\n\nPoint 2: A low bid may set a price that barely covers the £130 variable cost [k]. At Aldenham Publications Ltd a cheap order would erode contribution on 1,700 books [app]. Winning on price could set a benchmark for future orders [an].",
+        "question_text": "Explain the assumptions and limitations of break-even analysis when applied at Aldenham Publications Ltd.",
+        "model_answer": "Break-even analysis assumes constant selling prices and unit variable costs and that all output produced is sold [k]. At Aldenham Publications Ltd, university textbooks sell at £350 with a variable cost of £130 and fixed costs of £264,000 against output of 1,700 books a year [app]. If a large order forces a discount below the standard £350 price, or extra printing runs raise paper and binding variable costs above £130 per book, the simple contribution per unit underlying the model stops holding true [an].\n\nBreak-even calculations also assume fixed costs stay constant across the relevant output range [k]. The printing press and workshop overheads behind £264,000 of annual fixed costs cannot expand indefinitely without limit at a book manufacturer in Oxford [app]. Once machine hours or floor space are fully stretched by a big order, overtime premiums or hiring extra print capacity can push fixed costs to a higher step, moving the break-even point upward. Treating break-even figures as a planning guide while testing how sensitive profit is to price and cost changes gives managers a more realistic picture than relying on one static number.  Volume changes also alter fixed costs per unit independently of any price decision [an]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra volume spreads fixed costs",
-            "A low price may not cover variable cost"
+            "Break-even assumes constant price, constant variable cost and output equalling sales",
+            "Fixed costs only stay constant within a relevant capacity range"
           ],
           "application_max_2": [
-            "A college order could beat the 1,200-book break-even",
-            "A bid below £350 barely covers the £130 variable cost"
+            "£350 selling price and £130 variable cost per textbook",
+            "£264,000 fixed costs on 1,700 books printed per year"
           ],
           "analysis_max_2": [
-            "Higher volume lowers average cost and raises profit",
-            "A cheap order sets a low price benchmark"
+            "Bulk order discounts reduce contribution assumed in break-even formula",
+            "Stepped fixed costs from extra capacity push break-even point higher"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£220 contribution",
-            "1,700 books",
-            "1,200-book break-even",
+            "Aldenham Publications",
+            "break-even",
+            "fixed costs",
             "£264,000",
-            "college order"
+            "£130",
+            "£350",
+            "1,700",
+            "variable cost"
           ]
         }
       },
@@ -9962,29 +9972,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Utrecht Hygiene Ltd in deciding whether it should buy the £85,000 capping machine.",
-        "model_answer": "Point 1: Fewer leaks would lift sales past the 2,500-box break-even (£300,000 ÷ £120) [k] [app], so the 700-box margin of safety would add profit on 3,200 boxes [an].\n\nPoint 2: The £85,000 cost is high, and clinics need sterile checks too [k] [app], so the machine alone may not deliver saleable boxes [an].\n\nConclusion: buy if leak rates stay at 6%, because the 700-box margin of safety is modest but the outlay must be covered by fewer rejects. Retain sterile checks for clinics.",
+        "question_text": "Analyse the operational risks that mechanisation brings to a production line such as Utrecht Hygiene Ltd's packing process.",
+        "model_answer": "Mechanised production concentrates output flow onto specialised equipment that must keep functioning reliably [k]. Utrecht Hygiene Ltd makes test tube boxes for clinics at an annual output of 3,200 boxes [app]. Once a manual capping stage is replaced by an automated machine, stoppages caused by jammed caps, worn parts or electrical faults halt the entire capping stage simultaneously rather than slowing just one worker's bench. Output becomes more dependent on maintenance speed than on flexible individual labour. Managers introducing mechanisation must plan maintenance cover alongside expected output gains to keep supply dependable [an].\n\nSpecialised machinery also reduces flexibility when product formats change [k]. A capping machine costing £85,000 is engineered to fit specific cap and box dimensions for clinic supplies [app]. Changing to a differently sized test tube box requires tooling adjustments, recalibration and trial runs before regular production resumes, adding downtime between orders for different clients. If maintenance expertise or spare parts are not readily available locally in Utrecht, a single mechanical breakdown could hold up deliveries across production originally worth £300,000 of fixed costs and £80 per box in variable inputs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer leaks raise sales past break-even",
-            "High cost and need for sterile checks"
+            "Mechanised lines concentrate breakdown risk on shared machinery",
+            "Specialised equipment can be inflexible to product format changes"
           ],
           "application_max_2": [
-            "2,500-box break-even on 3,200 boxes",
-            "£85,000 cost and clinics in Utrecht"
+            "Test tube box capping for clinics at 3,200 boxes output a year",
+            "£85,000 capping machine replacing manual capping"
           ],
           "analysis_max_2": [
-            "More good boxes increase profit",
-            "Machine alone may not make boxes saleable"
+            "Machine stoppages halt whole capping flow at once",
+            "Size changeovers require downtime and specialist adjustment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% leaking boxes",
-            "£80",
-            "£120",
-            "3,200 boxes",
-            "£300,000"
+            "Utrecht Hygiene",
+            "capping machine",
+            "mechanisation",
+            "£85,000",
+            "test tube boxes",
+            "clinics"
           ]
         }
       },
@@ -11821,29 +11832,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelso Feeds Ltd in deciding whether it should add X-ray detection to the packing line.",
-        "model_answer": "Point 1: Fewer rejects would push sales past the 3,600-sack break-even (£356,400 ÷ £99) [k] [app], so the 900-sack margin of safety would add profit on 4,500 sacks [an].\n\nPoint 2: The equipment costs money, and farms pay only a modest premium [k] [app], so the investment may take time to recover [an].\n\nConclusion: add detection, because the 900-sack margin of safety is healthy and contaminated feed risks farmer trust. The cost is worth protecting the two complaining farms. In this case, Fixed costs are £356,400 a year, variable cost is £66 a sack and the selling price is £165, with output of 4,500 sacks a year.",
+        "question_text": "Explain why preventing contamination at source matters alongside end-of-line checks for Kelso Feeds Ltd.",
+        "model_answer": "Quality assurance prevents defects during production rather than relying solely on detecting faulty goods at the end [k]. Kelso Feeds Ltd makes animal feed pellets in Kelso where about 7% of batches fail a contamination test [app]. Contamination can originate with raw ingredients arriving at the mill, pests in stored grain bins or residue left in mixing machinery between batches. End-of-line equipment positioned at packing sees the finished pellets only and cannot remove contaminants absorbed into the feed mix itself [an].\n\nSource prevention protects animal health and customer trust more reliably than detection alone [k]. Two farms have already complained about feed quality to Kelso Feeds this year [app]. Strict incoming-material checks on bought-in ingredients, sealed and regularly cleaned storage silos and sanitised mixing equipment stop contaminated inputs entering production in the first place. Combining preventive hygiene routines with final checks reduces the chance that entire contaminated batches reach farm troughs, safeguarding livestock welfare and avoiding repeated failures among the 4,500 sacks produced annually [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "Equipment cost and modest premiums"
+            "Quality assurance builds quality into processes upstream",
+            "Some chemical or biological contamination cannot be removed by end screening"
           ],
           "application_max_2": [
-            "3,600-sack break-even on 4,500 sacks",
-            "Two farms and £165 price in Kelso"
+            "7% of batches failing contamination tests at Kelso animal feed maker",
+            "Two farm complaints and 4,500 sacks annual output"
           ],
           "analysis_max_2": [
-            "More good sacks increase profit",
-            "Investment recovered slowly given modest premiums"
+            "Raw material and silo hygiene stops contaminants entering pellet mix",
+            "Source prevention protects farm livestock and cuts failed batches"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7% failed batches",
-            "two farms",
-            "£66",
-            "£99",
-            "£356,400"
+            "Kelso Feeds",
+            "contamination",
+            "7%",
+            "animal feed",
+            "pellets",
+            "4,500 sacks",
+            "two farms"
           ]
         }
       },

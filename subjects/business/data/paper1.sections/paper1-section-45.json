@@ -934,29 +934,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zephyrine Activewear in deciding whether it should expand into Australia rather than build the loyalty app.",
-        "model_answer": "Point 1: Australian gyms open a new market [k], which could lift the stalled £240,000 sales beyond what current buyers can deliver [app]; new studios give the leggings wider distribution [an].\n\nPoint 2: The £15,000 budget is limited [k], and a loyalty app deepens the existing Auckland customer base without a costly foreign launch [app]; expanding risks stretching the brand too thinly [an].\n\nConclusion: The loyalty app is better now, because with stalled sales and only £15,000 the firm should win more from buyers it knows before stretching the brand.",
+        "question_text": "Explain two challenges of selling yoga leggings online for Zephyrine Activewear.",
+        "model_answer": "Clothing bought online cannot be tried on before purchase, which makes sizing and fit a persistent source of friction [k]. Zephyrine Activewear sells yoga leggings online from Auckland, New Zealand, with sales currently at £240,000 [app]. Yoga leggings are form-fitting garments expected to stretch and stay in place during exercise, so a customer choosing a size purely from an online chart may receive leggings that are too tight, too loose or the wrong length for their body. Returned items must then be received, inspected and refunded or exchanged, absorbing postage and handling costs that eat into sales revenue [an].\n\nOnline retail depends heavily on product images, descriptions and customer reviews to build purchase confidence [k]. Shoppers browsing an activewear website without seeing the fabric in person rely on photos and feedback from previous buyers before committing money [app]. If customers find that leggings appear a different shade, fabric thickness or level of support online than they expected on arrival, disappointed reviews and higher return rates can accumulate on the store. Negative word of mouth discourages future visitors from buying and makes it harder for the founder to restart growth from the stalled £240,000 sales level [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new market can increase sales beyond current customers",
-            "A loyalty app can raise repeat sales at lower cost"
+            "Online apparel purchases carry higher sizing mismatch and product return rates",
+            "Online shoppers rely heavily on images and peer reviews to assess fit and quality"
           ],
           "application_max_2": [
-            "Australian gyms versus the stalled £240,000 sales",
-            "The £15,000 budget and the fear of stretching the Auckland brand"
+            "Yoga leggings sold online from Auckland with £240,000 sales",
+            "Customers buying stretch activewear remotely without trying on"
           ],
           "analysis_max_2": [
-            "New studios widen distribution and sales potential",
-            "A foreign launch could consume limited cash and dilute focus"
+            "Wrong sizing triggers costly returns and exchanges",
+            "Negative fit or fabric reviews deter future online customers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Auckland",
+            "Zephyrine Activewear",
+            "yoga leggings",
+            "online",
             "£240,000",
-            "£15,000",
-            "loyalty app",
-            "Australia"
+            "Auckland",
+            "reviews",
+            "size"
           ]
         }
       },
@@ -1440,29 +1442,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nysa Home Fragrance in deciding whether it should expand into the Czech Republic rather than run the loyalty scheme.",
-        "model_answer": "Point 1: Czech shops offer new buyers [k], which could push the flat £150,000 sales up faster than repeat orders alone [app]; new outlets widen distribution for the £20 candles [an].\n\nPoint 2: The £9,000 budget is tight [k], and a loyalty scheme builds on Warsaw buyers who already know the £20 candles [app], so it is lower risk [an].\n\nConclusion: The loyalty scheme is wiser first, because a small brand with limited cash should deepen known demand before funding foreign shops.",
+        "question_text": "Explain how product differentiation can build competitive advantage for Nysa Home Fragrance.",
+        "model_answer": "Product differentiation makes an offering distinct in ways customers value, reducing the extent to which they compare purely on price [k]. Nysa Home Fragrance makes soy candles priced at £20 and achieves steady annual sales of £150,000 from Warsaw, Poland [app]. Using soy wax and presenting distinctive scents or styling allows a smaller maker to position its candles as a premium home-fragrance choice rather than competing head-on with cheap mass-produced candles on supermarket shelves [an].  That distinctiveness is central to standing out in a crowded candle market.\n\nConsistent quality builds brand recognition that helps defend a price premium over time [k]. Buyers paying £20 for a candle expect a pleasing scent throw, clean burn and attractive appearance every time they light or display it [app]. When Nysa delivers the same reliable experience across its £150,000 worth of yearly sales, satisfied customers develop trust in the brand and return for familiar or new scents without needing a discount to tempt them back. Strong perceived quality creates a buffer against cheaper imitators and supports long-term competitive advantage in the home-fragrance market [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New market outlets can grow sales",
-            "Loyalty schemes deepen demand among known customers"
+            "Differentiation reduces direct price comparability by offering valued distinctiveness",
+            "Brand trust and repeat satisfaction underpin sustainable price premiums"
           ],
           "application_max_2": [
-            "Czech shops versus the flat £150,000 sales",
-            "The £9,000 budget and Warsaw buyers of £20 candles"
+            "Soy candles priced at £20 made in Warsaw",
+            "Steady annual sales of £150,000"
           ],
           "analysis_max_2": [
-            "Wider distribution could lift sales faster",
-            "Building on known buyers lowers risk with tight cash"
+            "Distinct ingredients and styling shift competition away from lowest price",
+            "Reliable scent and burn quality build repeat purchase habits resistant to discounting"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Warsaw",
+            "Nysa Home Fragrance",
+            "soy candles",
             "£20",
             "£150,000",
-            "£9,000",
-            "loyalty"
+            "Warsaw",
+            "differentiation"
           ]
         }
       },
@@ -3971,29 +3974,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Iverley Gardens in deciding whether it should open the Seattle stall rather than launch the subscription box.",
-        "model_answer": "Point 1: Seattle brings new customers [k], which could lift the flat £175,000 beyond current buyers [app]; a weekend stall gives the herbs exposure to a new city [an].\n\nPoint 2: The £8,000 budget is small [k], and a subscription box builds steady orders from Vancouver gardeners [app], so it is less distracting [an].\n\nConclusion: The subscription box is better, because a small firm with flat sales should secure repeat demand before splitting attention across two cities. In this case, Sales are flat at £175,000.",
+        "question_text": "Explain two operational challenges Iverley Gardens faces when selling potted herbs online.",
+        "model_answer": "Live plants are delicate and perishable cargo that need light, moisture and careful handling during transit [k]. Iverley Gardens in Vancouver, Canada, sells potted herbs online with annual sales of £175,000 [app]. If packed potted herbs sit in sealed boxes inside warm delivery vehicles or depot corners for days, leaves wilt and stems break before reaching the customer, and damaged plants often have to be replaced at the seller's expense. Disappointed buyers receiving wilted herbs leave poor online reviews or demand refunds, which erodes margins and discourages future customers from ordering live plants online [an].\n\nDemand for live herbs also follows seasonal growing cycles that complicate stock and staffing plans [k]. Home gardeners buy potted herbs most eagerly during spring and summer planting months and far less in cold winter weather, with Iverley Gardens working within a £8,000 budget [app]. Busy planting-season weeks bring sharp surges in orders that packing staff must fulfil quickly to keep plants fresh, whereas quieter off-season months leave packing capacity underused. Managing these uneven swings in weekly volume without overstaffing quiet periods or failing customers during peak weeks is a constant operational balancing act for a small business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new stall can attract new customers",
-            "Subscriptions build steady repeat orders"
+            "Live plants deteriorate rapidly in unsuitable packaging or delivery delays",
+            "Replacement costs and seasonality affect operational planning"
           ],
           "application_max_2": [
-            "A Seattle stall versus the flat £175,000 sales",
-            "The £8,000 budget and repeat orders from Vancouver gardeners"
+            "Potted herbs sold online from Vancouver with £175,000 sales",
+            "Live plants shipped to home gardeners"
           ],
           "analysis_max_2": [
-            "New-city exposure may grow sales",
-            "Avoiding divided attention protects the small firm"
+            "Damaged plant arrivals trigger refunds, replacements and poor reviews",
+            "Seasonal order surges strain packing capacity while winter demand drops"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Vancouver",
+            "Iverley Gardens",
+            "potted herbs",
+            "online",
             "£175,000",
-            "£8,000",
-            "subscription",
-            "Seattle"
+            "Vancouver",
+            "gardeners"
           ]
         }
       },
@@ -4477,29 +4481,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrow & Finch in deciding whether it should sell boards in London rather than extend the brand into sauces.",
-        "model_answer": "Point 1: London shops add new customers [k], which could lift the £150,000 sales beyond current buyers [app]; new outlets widen distribution for the charcuterie boards [an].\n\nPoint 2: The £10,000 budget is modest [k], and sauces use the trusted Brighton butcher name [app], so extension is less risky than a new city [an].\n\nConclusion: Sauces are the better step, because a firm should use its trusted name before spending to enter a distant market. In this case, Annual sales are £150,000.",
+        "question_text": "Explain two roles of packaging and presentation for Marrow & Finch's artisan charcuterie boards.",
+        "model_answer": "Packaging protects a physical product from damage during handling, storage and delivery to customers [k]. Marrow & Finch produces fine artisan charcuterie boards in Brighton, United Kingdom, with annual sales of £150,000 [app]. Wooden boards with natural finishes can be scratched, dented or stained if carted around without protective wrapping, and rough knocks in delivery vehicles may chip corners that spoil the crafted appearance buyers pay a premium for. Effective protective materials reduce the number of damaged boards returned or discounted before reaching shop counters [an].\n\nPackaging and presentation also communicate brand quality and tell the product's story at the point of sale [k]. The partners at Marrow & Finch are protective of their trusted butcher image on an artisan food-related product [app]. Carefully designed labels explaining the wood grain, craftsmanship and care instructions signal authenticity and attention to detail before a shopper even touches the board, helping justify its artisan positioning against mass-produced kitchenware. Strong shelf presentation attracts attention in busy shops and reinforces gift appeal, supporting repeat orders and word-of-mouth recommendations that keep annual sales moving beyond £150,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New shops can increase sales",
-            "Brand extension uses existing customer trust"
+            "Packaging protects products from physical damage in transit and storage",
+            "Presentation communicates brand values and aids point-of-sale appeal"
           ],
           "application_max_2": [
-            "London shops versus the £150,000 sales",
-            "The £10,000 budget and the trusted Brighton butcher name for sauces"
+            "Artisan charcuterie boards produced in Brighton with £150,000 sales",
+            "Partners' concern for their trusted butcher image"
           ],
           "analysis_max_2": [
-            "Wider distribution could grow sales",
-            "Lower risk by building on the trusted name"
+            "Protection cuts damage-related returns and discounting",
+            "Storytelling labels and gift presentation strengthen premium positioning"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Marrow & Finch",
+            "charcuterie boards",
+            "packaging",
+            "presentation",
             "Brighton",
-            "£150,000",
-            "£10,000",
-            "sauces",
-            "London"
+            "£150,000"
           ]
         }
       },
@@ -12174,29 +12179,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elm & Ember in deciding whether it should target architects with the £30 hand-painted tile rather than cut its price to £16.",
-        "model_answer": "Point 1: A hand-painted tile at £30 earns more per sale [k], so the 8% cheaper rival matters less to architects in Sintra who value design [app], and the higher price can lift revenue from a targeted niche [an].\n\nPoint 2: Cutting to £16 would narrow the 8% price gap [k], which could keep the 480 monthly tile buyers in Sintra [app], but few architects may want the £30 tile, so sales could be too low [an].\n\nConclusion: Targeting architects is the better choice, because a small maker cannot win a price war but can charge for design that a specific group values.",
+        "question_text": "Explain how distribution channel choice affects sales of a tile maker such as Elm & Ember.",
+        "model_answer": "Distribution channels are the routes through which products reach final buyers [k]. Elm & Ember is a sole trader in Sintra, Portugal, making ceramic tiles sold at £18 with 480 tiles shifted a month [app]. A maker selling only from its own premises reaches only shoppers who already know where to find it, whereas placing tiles with building merchants or tile specialists puts products in front of renovators already shopping for home materials. Wider physical availability increases the number of purchase opportunities each month [an].\n\nChannel intermediaries also bring display space, local trade relationships and customer advice that an individual maker alone cannot always supply [k]. Facing a rival whose price is 8% cheaper, a small producer relying on one outlet limits its ability to reach different buyer groups across Sintra [app]. Specialist tile shops or builders' merchants often stock coordinated ranges and advise customers on quantities and layouts, helping ceramic tiles compete on convenience and service rather than lowest price alone. Poor channel coverage, by contrast, leaves attractive tiles unseen by potential buyers, capping monthly volume at around 480 tiles even when product quality is strong [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Design-led differentiation earns a higher price",
-            "Lower price can retain buyers"
+            "Distribution channels connect producers to buyers through direct or intermediary routes",
+            "Channel coverage and point-of-sale service influence demand"
           ],
           "application_max_2": [
-            "£30 hand-painted tile for Sintra architects",
-            "Cutting to £16 could keep 480 monthly buyers"
+            "Ceramic tiles sold at £18 shifting 480 a month from Sintra",
+            "Rival competing at a price 8% lower"
           ],
           "analysis_max_2": [
-            "Higher price from a niche can raise revenue",
-            "Few architects may buy so volume could be low"
+            "Wider merchant presence reaches customers already shopping for building supplies",
+            "Limited outlets restrict customer reach regardless of product appeal"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sintra",
+            "Elm & Ember",
+            "ceramic tiles",
             "£18",
-            "480 tiles",
+            "480",
+            "Sintra",
             "8%",
-            "£30"
+            "distribution"
           ]
         }
       },

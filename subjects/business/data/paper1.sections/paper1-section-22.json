@@ -1453,29 +1453,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brookvale Farm Shop in deciding whether it should spend £7,500 on its own delivery service or on farmers' market stalls.",
-        "model_answer": "Point 1: Delivery meets FreshCart's free-delivery offer and uses produce Brookvale already sells [k]. The £7,500 could win orders from households that rarely visit the roadside shop, adding to 1,100 customers a week spending an average £28 [app]. Local, fresh produce can differentiate the service from FreshCart's £22 basket [an].\n\nPoint 2: £7,500 buys a van, insurance and staff time, and FreshCart already delivers free over £40 [k]. Brookvale may win only small orders that do not cover the cost, while its 12% share comes from a shop customers already visit [app]. Market stalls could reach buyers cheaply without vehicles [an].",
+        "question_text": "Explain two freshness risks Brookvale Farm Shop could face when fulfilling home deliveries.",
+        "model_answer": "Fresh food naturally loses quality during the time that passes between harvesting or baking and reaching the consumer [k]. Brookvale Farm Shop in Italy sells local vegetables, cheese and bread from a roadside shop, and its 1,100 weekly customers spend an average basket of £28 [app]. Packing produce into crates and driving delivery vans along scattered routes adds hours between an item leaving the shelf and being put into a customer's fridge, so leafy vegetables can wilt and fresh bread can lose its crispness on the journey [an].\n\nPreparing stock in advance for uncertain delivery demand also increases the chance of fresh goods being left unsold [k]. A partnership moving into home delivery would need to set aside cheese, bread and vegetables ahead of planned rounds rather than waiting for customers to pick them over the counter [app]. If fewer households than expected book delivery slots on a particular day, fresh produce set aside for van loads cannot always be returned to prime display condition on the roadside shelf the next morning, forcing price reductions or throwing stock away [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delivery can add sales from non-visiting households",
-            "Vehicle and staffing costs can exceed small-order revenue"
+            "Perishable foods deteriorate during packing and transport time",
+            "Unsold prepared fresh stock risks waste when demand falls short"
           ],
           "application_max_2": [
-            "£7,500 delivery against FreshCart's £22 basket free over £40",
-            "1,100 weekly customers at £28 and 12% share"
+            "Local vegetables, cheese and bread for 1,100 weekly customers",
+            "Average weekly basket spend of £28"
           ],
           "analysis_max_2": [
-            "Local produce differentiates the delivery offer",
-            "Small orders may not cover van and staff costs"
+            "Longer delivery journeys reduce produce quality on arrival",
+            "Unbooked delivery slots leave fresh stock unsold, causing markdowns or waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brookvale Farm Shop",
-            "12%",
-            "£28",
+            "local vegetables, cheese and bread",
             "1,100 customers",
-            "FreshCart"
+            "£28",
+            "delivery",
+            "fresh"
           ]
         }
       },
@@ -8188,29 +8189,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerrymore Adventure Park in deciding how Skerrymore Adventure Park should spend its £85,000 marketing budget.",
-        "model_answer": "Point 1: School trips solve the problem of empty weekdays in May [k]. A campaign aimed at teachers can fill those days at £24 a head and may become an annual booking, using walls and staff that would otherwise stand idle [app]. Repeat bookings make the £85,000 spend work beyond one season [an].\n\nPoint 2: Families already provide most of the 62,000 visitors and spend on food and extras [k]. Marketing day passes could raise spending in the busy July and August season, while schools buy slowly through committees and may ask for discounts [app]. The park is already full at peak times, so extra family marketing may add little [an].",
+        "question_text": "Explain two constraints that the family segment places on Skerrymore Adventure Park's marketing plans.",
+        "model_answer": "Families with school-age children are tied to school term dates and holiday calendars when choosing leisure visit times [k]. Skerrymore Adventure Park in Pellonia charges £24 per visitor and already attracts most of its 62,000 annual visitors during July and August, whereas May weekdays stay quiet [app]. Even a persuasive advertising campaign promoting family day passes cannot easily persuade parents to visit on a May weekday when children are required to be in lessons, which limits how much genuine off-peak volume that segment can supply [an].\n\nPromoting peak-time family visits even harder can overload shared attractions rather than generate valuable extra demand [k]. The climbing walls and activity staff at Skerrymore Adventure Park must be shared between every type of visitor, and admission is already priced at £24 [app]. Because families already flock to the park in July and August, extra promotional pull at those times pushes visitor numbers closer to comfortable supervision limits, and longer queues for popular climbing sessions can spoil a family's day out and weaken recommendations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "School trips use spare weekday capacity",
-            "Families are the existing main source of visitors"
+            "School term dates restrict family leisure timing",
+            "Shared attractions have finite capacity and queuing limits"
           ],
           "application_max_2": [
-            "Quiet weekdays in May at £24 per head",
-            "62,000 visitors, mostly in July and August"
+            "62,000 visitors mostly in July and August; quiet May weekdays",
+            "£24 visitor price and shared climbing walls and staff"
           ],
           "analysis_max_2": [
-            "Repeat school bookings smooth demand across the year",
-            "Extra family marketing may add little at peak times"
+            "Family demand cannot easily shift into term-time May weekdays",
+            "Extra peak crowds cause queues and poorer family experiences"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Skerrymore Adventure Park",
-            "school activity trips",
-            "weekdays in May",
+            "62,000 visitors",
             "£24",
-            "62,000 visitors"
+            "July and August",
+            "May",
+            "families",
+            "climbing walls"
           ]
         }
       },
@@ -9652,29 +9655,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fossgate Language School in deciding how Fossgate Language School should reach its 20% growth target.",
-        "model_answer": "Point 1: Online adverts reach large audiences in three neighbouring countries at a controlled cost [k]. The school can target people searching for courses and measure clicks, building the Fossgate name directly rather than through an agent [app]. Campaigns can be adjusted as they run [an].\n\nPoint 2: Agents bring students who are already committed and are paid only when they enrol [k]. Commission avoids spending £40,000 with no students, and personal advice matters to families arranging study abroad [app]. Agents can recruit from several countries at once [an].",
+        "question_text": "Explain two factors beyond promotion that could limit enrolment growth at Fossgate Language School.",
+        "model_answer": "A language school needs enough physical classrooms and qualified teachers to turn new enquiries into effective lessons [k]. Fossgate Language School teaches 540 students a year at an average course fee of £1,900 in Brantia and wants 20% more potential students [app]. If rising enrolments push class sizes above a level where every learner receives regular speaking practice with the teacher, the interactive quality of the language tuition drops and newly enrolled students may become dissatisfied and spread poor opinions of the school to other families [an].\n\nStudying away from home involves practical personal commitments that promotional campaigns alone cannot remove [k]. Potential students considering travelling from three neighbouring countries to study at Fossgate must arrange travel, living arrangements and time away from work or family before starting a £1,900 course [app]. Even where interest in learning a language is strong among families abroad, the disruption and personal expense of relocating for the duration of lessons can prevent interested applicants from converting into paying enrolments, holding real student growth below expectations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online adverts offer reach and control",
-            "Agents are paid only for results"
+            "Classroom and teacher capacity constrain quality-preserving enrolment growth",
+            "Practical relocation barriers affect conversion of interest into enrolment"
           ],
           "application_max_2": [
-            "£40,000 for ads in three countries versus commission",
-            "Aim of 108 extra students on 540 at £1,900"
+            "540 students a year at £1,900 average fee in Brantia",
+            "Target of 20% more potential students from neighbouring countries"
           ],
           "analysis_max_2": [
-            "Ads build brand but spend before enrolment",
-            "Commission shares the risk of recruitment"
+            "Overfilled classes reduce speaking practice and course satisfaction",
+            "Travel and personal disruption stop interested prospects completing enrolment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Fossgate Language School",
-            "education agents",
-            "£40,000",
+            "540 students",
             "£1,900",
-            "540 students"
+            "Brantia",
+            "20%",
+            "neighbouring countries"
           ]
         }
       },
