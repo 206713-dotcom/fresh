@@ -88,6 +88,13 @@ test('the QR code has its three corners, and names and pips are ready-made', () 
   const M = QR.matrix('https://gisfresh.me/squeeze/#ABC234'); assert.equal(M.length, 29); for (const [r, c] of [[0, 0], [0, 22], [22, 0]]) assert.equal(M[r].slice(c, c + 7).join(''), '1111111');
   for (let i = 0; i < 50; i++) assert.ok(P.okName(P.name())); assert.ok(!P.okName('Bad Word')); assert.equal(P.IDS.length, 20);
 });
+test('pausing stops every clock, and it goes on from where it was', () => {
+  const { h, wait, sync } = table('steal', 2); h.start(); h.players.get('p0').guard = h.now() + 10000; wait(1000); const left = h.left; h.pause(true); assert.equal(sync().pz, 1); wait(9 * 60000); assert.equal(h.phase, 'play'); assert.equal(h.left, left); assert.equal(sync().left, left); const kept = new G.Host(h.o, JSON.parse(JSON.stringify(h.save()))); assert.equal(kept.left, left); h.pause(false); assert.equal(h.left, left); assert.equal(sync().pz, undefined); assert.ok(h.safe(h.players.get('p0')), 'the guard dog waited too'); wait(9500); assert.ok(!h.safe(h.players.get('p0'))); wait(5 * 60000); assert.equal(h.phase, 'end');
+  const q = table('quick', 2); q.h.start(); q.wait(1600); q.h.pause(true); q.wait(60000); assert.equal(q.h.phase, 'q'); q.h.pause(false); q.wait(1000); assert.equal(q.h.phase, 'q'); q.wait(21000); assert.equal(q.h.phase, 'show');
+});
+test('one screen, no phones: the host says who was right, and nothing moves on by itself', () => {
+  const { h, wait } = table('quick', 3, { board: 1, count: 5 }); h.start(); wait(10 * 60000); assert.equal(h.phase, 'q'); assert.equal(h.q.k, 0); for (let i = 0; i < 3; i++) h.award(['p0', 'nobody']); assert.equal(h.show3.filter(e => e.k === 'fire' && e.id === 'p0').length, 1); assert.equal(h.q.k, 3); assert.equal(h.players.get('p0').right, 3); assert.equal(h.players.get('p1').score, 0); h.award(['p1']); h.award([]); assert.equal(h.phase, 'end'); assert.equal(h.hard()[0].wrong, 0);
+});
 test('the page and the homepage are joined up', () => {
   const page = read('squeeze/index.html'), home = read('index.html'); assert.match(page, /href="\.\.\/"[^>]*aria-label="Back to the Fresh homepage"/); for (const m of page.matchAll(/(?:src|href)="([^"#:]+?)(?:\?[^"]*)?"/g)) assert.ok(existsSync(new URL(m[1], new URL('squeeze/', root))), m[1]);
   assert.match(home, /id="squeeze"/); assert.match(home, /href="squeeze\/#host"/); assert.match(read('privacy.html'), /Fresh Squeeze/);

@@ -61,9 +61,16 @@
     /** opts: mode, set {sub, id, t, n, q (questions), own}, mins, secs, count, names 'fun' | 'own', now() */
     constructor(opts, saved) {
       this.o = opts; this.now = opts.now || Date.now; this.players = new Map(); this.ban = []; this.news = []; this.phase = 'lobby'; this.gid = Math.random().toString(36).slice(2, 7); this.log = {}; this.dirty = true; this.show3 = []; this.evN = 0;
-      if (saved) { Object.assign(this, saved, { players: new Map(saved.players) }); if (this.end) this.end = this.now() + saved.left; if (this.tm) for (const T of this.tm) { T.deck = Object.assign(new Deck(1, ''), T.deck); if (T.until) T.until = this.now() + 2500; } }
+      if (saved) { const { left, ...was } = saved; Object.assign(this, was, { players: new Map(saved.players) }); if (this.end) this.end = this.now() + left; if (this.tm) for (const T of this.tm) { T.deck = Object.assign(new Deck(1, ''), T.deck); if (T.until) T.until = this.now() + 2500; } }
     }
-    save() { const { o, players, ban, news, phase, gid, log, end, boss, q, order, won, down, top, tm, goal } = this; return { players: [...players], ban, news, phase, gid, log, end, boss, q, order, won, down, top, tm, goal, left: end ? Math.max(0, end - this.now()) : 0, o: { ...o, now: undefined } }; }
+    save() { const { o, players, ban, news, phase, gid, log, end, boss, q, order, won, down, top, tm, goal } = this; return { players: [...players], ban, news, phase, gid, log, end, boss, q, order, won, down, top, tm, goal, left: this.left, o: { ...o, now: undefined } }; }
+    /** milliseconds on the clock, which stands still while the host has paused the game */
+    get left() { return this.end ? Math.max(0, this.end - (this.paused || this.now())) : 0; }
+    /** the teacher wants everyone's eyes: every clock stops, and afterwards goes on from where it was */
+    pause(on) {
+      if (!!on === !!this.paused || (on && !/^(q|play)$/.test(this.phase))) return; const t = this.now(); this.dirty = true; if (on) { this.paused = t; return; }
+      const d = t - this.paused, by = (o, k) => { if (o?.[k]) o[k] += d; }; this.paused = 0; by(this, 'end'); by(this, 'down'); by(this.q, 'at'); by(this.boss, 'up'); for (const T of this.tm || []) by(T, 'until'); for (const p of this.list) { by(p, 'guard'); by(p, 'rest'); by(p.sack, 'at'); }
+    }
     get list() { return [...this.players.values()]; }
     get ranked() { const last = this.o.mode === 'last', up = p => last ? (p.hearts || 0) : p.topAt ? 1e15 - p.topAt : 0; return this.list.sort((a, b) => (last && this.phase !== 'lobby' ? (up(b) > 0) - (up(a) > 0) || up(b) - up(a) : 0) || b.score - a.score || up(b) - up(a) || b.right - a.right || a.at - b.at); }
     /** a team's players who are here now, always in the same order */
@@ -180,6 +187,7 @@
       if (k === 'x' && had >= 50) this.say(`${p.name} ${n === 3 ? 'tripled' : 'doubled'} up`);
     }
     start() {
+      this.paused = 0;
       for (const p of this.list) Object.assign(p, { score: 0, right: 0, total: 0, streak: 0, best: 0, done: -1, gain: 0, hurt: null, load: 0, fired: 0, hearts: HEARTS, ring: 0, wet: 0, back: 0, lost: 0, topAt: 0, helped: 0, team: null, sack: null, may: 0, guard: 0, rest: 0, stole: 0, caught: 0 }); if (this.o.mode === 'steal') for (const p of this.list) p.score = JARS; this.tm = null; this.log = {}; this.show3 = []; this.down = 0; this.news = []; this.won = null; this.gid = Math.random().toString(36).slice(2, 7); const n = this.o.set.q.length;
       if (sync(this.o.mode)) { this.order = mix(n, this.gid).slice(0, this.o.count || n); this.q = { k: -1 }; this.end = 0; this.next(); }
       else { this.phase = 'play'; this.end = this.now() + this.o.mins * 60000; if (this.o.mode === 'boss') { const hp = Math.max(1, this.list.length) * Math.round(this.o.mins * 95); this.boss = { hp, max: hp, up: 0 }; } this.top = this.o.mins * 80; if (this.o.mode === 'team') this.mixTeams(n); }
@@ -192,13 +200,20 @@
     /** Last Pip Standing is over when one is left, or when somebody playing alone has fallen */
     get settled() { if (this.o.mode !== 'last' || this.q.k < 0) return false; const up = this.list.filter(p => p.hearts).length; return this.players.size > 1 ? up < 2 : !up; }
     next() { const k = this.q.k + 1; if (k >= this.order.length || this.settled) { this.finish(); return; } this.q = { k, i: this.order[k], at: this.now() + 1500 }; this.phase = 'q'; this.end = this.q.at + this.o.secs * 1000; this.dirty = true; }
+    /** the no-phones game (board.js): the host says which teams were right; three in a row or not, every third right answer fires a shot */
+    award(ids) {
+      if (this.phase !== 'q') return; const L = this.log[this.q.i] ||= [0, 0, 0, 0], last = this.q.k + 1 >= this.order.length;
+      for (const p of this.list) { const ok = ids.includes(p.id); p.done = this.q.k; p.pick = ok ? 0 : 1; p.total++; L[p.pick]++; if (ok) { p.right++; p.streak++; p.best = Math.max(p.best, p.streak); p.load = Math.min(LOAD, (p.load || 0) + 1); p.gain = 500 + Math.min(4, p.streak - 1) * 50; } }
+      this.show(); if (!last) for (const p of this.list) if (p.load >= LOAD) this.fire(p, 0); this.next();
+    }
     show() { if (this.phase !== 'q') return; this.phase = 'show'; this.end = 0; for (const p of this.list) { if (p.done !== this.q.k) { p.gain = 0; p.streak = 0; } if (this.o.mode === 'quick') p.score += p.gain; } if (this.o.mode === 'last') this.judge(); this.dirty = true; }
-    finish(won) { if (this.phase === 'end') return; for (const p of this.list) if (p.sack) this.back(p, 'drop'); this.phase = 'end'; this.end = 0; if (this.o.mode === 'boss') this.won = !!won || this.boss.hp <= 0; this.dirty = true; }
+    finish(won) { if (this.phase === 'end') return; this.paused = 0; for (const p of this.list) if (p.sack) this.back(p, 'drop'); this.phase = 'end'; this.end = 0; if (this.o.mode === 'boss') this.won = !!won || this.boss.hp <= 0; this.dirty = true; }
     kick(id) { const p = this.players.get(id); if (p) this.gone(p); this.ban = [...this.ban, id].slice(-50); this.dirty = true; }
-    lobby(opts) { Object.assign(this.o, opts || {}); this.phase = 'lobby'; this.end = 0; this.news = []; for (const p of this.list) { p.score = 0; } this.dirty = true; }
+    lobby(opts) { this.paused = 0; Object.assign(this.o, opts || {}); this.phase = 'lobby'; this.end = 0; this.news = []; for (const p of this.list) { p.score = 0; } this.dirty = true; }
     /** called a few times a second: ends the question or the game when its time is up */
     tick() {
       const t = this.now(); for (const p of this.list) if (!p.bot && !p.away && t - p.seen > 16000) { p.away = 1; this.dirty = true; }
+      if (this.paused || this.o.board) return;
       if (this.phase === 'q') { const here = this.list.filter(p => !p.away); if (t >= this.end + 400 || (here.length && t > this.q.at && here.every(p => p.done === this.q.k))) this.show(); }
       if (this.phase === 'play' && this.tm) this.stir(); if (this.phase === 'play' && this.o.mode === 'steal') for (const p of this.list) if (p.sack && t - p.sack.at > 60000) { this.back(p, 'drop'); this.dirty = true; }   // a thief who has put their phone down
       if (this.phase === 'play' && this.down) { if (t >= this.down) this.finish(true); }
@@ -206,14 +221,14 @@
     }
     /** what every player's device is sent, over and over: small, and whole each time */
     snap() {
-      const { o, phase, q } = this, set = o.set, t = this.now(), all = this.ranked, jam = o.mode === 'steal';
-      return { t: 's', ph: phase, g: this.gid, m: o.mode, names: o.names, set: [set.sub, set.id, set.t, set.q.length, set.own ? 1 : 0], left: this.end ? Math.max(0, this.end - t) : 0, secs: o.secs, ban: this.ban.length ? this.ban : undefined, news: this.news[0],
+      const { o, phase, q } = this, set = o.set, t = this.paused || this.now(), all = this.ranked, jam = o.mode === 'steal';
+      return { t: 's', ph: phase, g: this.gid, m: o.mode, names: o.names, set: [set.sub, set.id, set.t, set.q.length, set.own ? 1 : 0], left: this.left, pz: this.paused ? 1 : undefined, secs: o.secs, ban: this.ban.length ? this.ban : undefined, news: this.news[0],
         pl: all.map(p => [p.id, p.name, p.pip, p.score, p.ack, p.right, p.total, p.away || 0, p.hurt || 0, p.gain || 0, p.streak, o.mode === 'last' ? p.hearts || 0 : o.mode === 'team' ? p.team ?? 0 : jam ? p.sack?.n || 0 : p.topAt ? 1 : 0, jam ? +this.safe(p) : p.ring || 0, jam ? (p.sack ? all.findIndex(q => q.id === p.sack.from) + 1 : 0) : p.wet || 0, jam ? Math.ceil(Math.max(0, (p.guard || 0) - t) / 1000) : p.lost || 0, p.back || 0]),   // Sticky Fingers: jars in the sack, can't be robbed now, whose they are (place in this list, from 1), seconds of guard dog
         top: o.mode === 'climb' ? this.top : undefined, goal: this.tm ? this.goal : undefined, tm: this.tm && o.mode === 'team' ? this.tm.map(T => [T.n, T.pip, T.score, T.st, T.k, T.q, T.c ?? -1, T.by || '', T.load, T.sh ?? 0, T.taps.length, T.until ? Math.max(0, T.until - t) : 0]) : undefined,
         q: phase === 'q' || phase === 'show' ? { k: q.k, i: q.i, of: this.order.length, wait: Math.max(0, q.at - t) } : undefined, boss: this.boss && o.mode === 'boss' ? [this.boss.hp, this.boss.max, Math.max(0, this.boss.up - t)] : undefined, won: this.won ?? undefined };
     }
     /** questions the group found hardest: [index, share right, the wrong answer most often picked] */
-    hard(n = 5) { return Object.entries(this.log).map(([i, L]) => { const all = L.reduce((a, b) => a + b, 0), w = L.slice(1), top = Math.max(...w); return { i: +i, all, share: L[0] / all, wrong: top ? w.indexOf(top) + 1 : 0, times: top }; }).filter(x => x.share < 1).sort((a, b) => a.share - b.share || b.all - a.all).slice(0, n); }
+    hard(n = 5) { return Object.entries(this.log).map(([i, L]) => { const all = L.reduce((a, b) => a + b, 0), w = L.slice(1), top = Math.max(...w); return { i: +i, all, share: L[0] / all, wrong: top && !this.o.board ? w.indexOf(top) + 1 : 0, times: top }; }).filter(x => x.share < 1).sort((a, b) => a.share - b.share || b.all - a.all).slice(0, n); }
   }
 
   /** a player's own end: the list of moves not yet confirmed, and which question comes next */
