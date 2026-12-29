@@ -108,9 +108,13 @@ test('no model answer uses "described in the case", a bare token or a bare list 
         assert.ok(TRADE_CASE.test(text), `${c.scenario_id} ${q.number}: trade question on a case that never mentions trade`);
       }
       const scheme = Object.entries(q.mark_scheme || {});
-      const sum = scheme.reduce((t, [k]) => t + Number((/_max_(\d+)$/.exec(k) || [])[1] || 0), 0);
-      assert.equal(sum, q.mark_value, `${c.scenario_id} ${q.number}: mark scheme allocations sum to ${q.mark_value}`);
-      assert.ok(scheme.length >= 2, `${c.scenario_id} ${q.number}: at least two allocations`);
+      if (Number(q.mark_value) === 12) {
+        assert.deepEqual(scheme.map(([k]) => k).sort(), ['level_1_1_to_4', 'level_2_5_to_8', 'level_3_9_to_12'], `${c.scenario_id} ${q.number}: 12-mark scheme uses the three official level bands`);
+      } else {
+        const sum = scheme.reduce((t, [k]) => t + Number((/_max_(\d+)$/.exec(k) || [])[1] || 0), 0);
+        assert.equal(sum, q.mark_value, `${c.scenario_id} ${q.number}: mark scheme allocations sum to ${q.mark_value}`);
+        assert.ok(scheme.length >= 2, `${c.scenario_id} ${q.number}: at least two allocations`);
+      }
     }
   }
   assert.ok(calc >= 50, `the bank has ${calc} calculate questions, each with working`);

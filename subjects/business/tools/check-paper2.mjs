@@ -179,18 +179,46 @@ function checkOneCase(c, errs, warns) {
     if (!ms || typeof ms !== 'object' || Array.isArray(ms) || !Object.keys(ms).length) {
       errs.push(`${id} ${q.number}: mark_scheme missing`);
     } else {
-      let sum = 0, allocCount = 0;
-      for (const [k, v] of Object.entries(ms)) {
-        const m = /^([a-z][a-z0-9_]*)_max_(\d+)$/i.exec(k);
-        if (!m) { errs.push(`${id} ${q.number}: mark_scheme key "${k}" is not an allocation ending _max_N`); continue; }
-        const n = Number(m[2]);
-        const arr = Array.isArray(v) ? v : [v];
-        if (!arr.length || arr.some(x => !String(x == null ? '' : x).trim())) errs.push(`${id} ${q.number}: mark_scheme ${k} is empty`);
-        sum += n; allocCount++;
+      const keys = Object.keys(ms);
+      const lvKeys = keys.filter(k => /^level_\d+_\d+_to_\d+$/.test(k));
+      if (lvKeys.length) {
+        /* Level-of-response bands: level_<n>_<lo>_to_<hi>, each with a descriptor,
+           contiguous from 1 to the question's mark value. 12-mark questions use the
+           three official 0264 levels (1-4, 5-8, 9-12). */
+        if (lvKeys.length !== keys.length) errs.push(`${id} ${q.number}: mark_scheme mixes level bands with other allocations`);
+        const bands = [];
+        for (const k of lvKeys) {
+          const m = /^level_(\d+)_(\d+)_to_(\d+)$/.exec(k);
+          const arr = Array.isArray(ms[k]) ? ms[k] : [ms[k]];
+          if (!arr.length || arr.some(x => !String(x == null ? '' : x).trim())) errs.push(`${id} ${q.number}: mark_scheme ${k} is empty`);
+          bands.push({ lo: Number(m[2]), hi: Number(m[3]) });
+        }
+        bands.sort((a, b) => a.lo - b.lo);
+        let expect = 1;
+        for (const b of bands) {
+          if (b.lo !== expect) errs.push(`${id} ${q.number}: level bands leave a gap or overlap at mark ${expect}`);
+          expect = b.hi + 1;
+        }
+        if (expect - 1 !== Number(q.mark_value)) errs.push(`${id} ${q.number}: level bands cover 1-${expect - 1}, not 1-${q.mark_value}`);
+        if (Number(q.mark_value) === 12 && bands.length !== 3) errs.push(`${id} ${q.number}: a 12-mark scheme needs the three official levels`);
+        if (/\bcalculate\b/i.test(qt) && !Object.values(ms).some(v => /=/.test(Array.isArray(v) ? v.join(' ') : String(v || '')))) {
+          errs.push(`${id} ${q.number}: calculate question needs the calculation working in its band descriptors`);
+        }
+      } else {
+        let sum = 0, allocCount = 0;
+        for (const [k, v] of Object.entries(ms)) {
+          const m = /^([a-z][a-z0-9_]*)_max_(\d+)$/i.exec(k);
+          if (!m) { errs.push(`${id} ${q.number}: mark_scheme key "${k}" is not an allocation ending _max_N`); continue; }
+          const n = Number(m[2]);
+          const arr = Array.isArray(v) ? v : [v];
+          if (!arr.length || arr.some(x => !String(x == null ? '' : x).trim())) errs.push(`${id} ${q.number}: mark_scheme ${k} is empty`);
+          sum += n; allocCount++;
+        }
+        if (allocCount < 2) errs.push(`${id} ${q.number}: mark_scheme needs at least two allocations`);
+        if (sum !== Number(q.mark_value)) errs.push(`${id} ${q.number}: mark_scheme allocations sum to ${sum}, not ${q.mark_value}`);
+        if (Number(q.mark_value) === 12) errs.push(`${id} ${q.number}: 12-mark scheme must be level-of-response bands (level_1_1_to_4, level_2_5_to_8, level_3_9_to_12)`);
+        if (/\bcalculate\b/i.test(qt) && !Object.keys(ms).some(k => /^working_/i.test(k))) errs.push(`${id} ${q.number}: calculate question needs a working_max_N allocation in the mark scheme`);
       }
-      if (allocCount < 2) errs.push(`${id} ${q.number}: mark_scheme needs at least two allocations`);
-      if (sum !== Number(q.mark_value)) errs.push(`${id} ${q.number}: mark_scheme allocations sum to ${sum}, not ${q.mark_value}`);
-      if (/\bcalculate\b/i.test(qt) && !Object.keys(ms).some(k => /^working_/i.test(k))) errs.push(`${id} ${q.number}: calculate question needs a working_max_N allocation in the mark scheme`);
     }
     if (/\bcalculate\b/i.test(qt)) {
       if (!hasArithmetic(ma)) errs.push(`${id} ${q.number}: calculate question model answer has no arithmetic`);
