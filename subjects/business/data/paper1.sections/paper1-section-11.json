@@ -11493,7 +11493,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Analyse two benefits of choosing Bramford.",
-        "model_answer": "Benefit 1: Bramford has 40 trained machinists seeking work [app], so the factory can fill the 30 planned posts quickly [k], avoiding production delays and idle machines [an]. Benefit 2: Bramford is only 45 minutes from the capital [app], so the 70% of output dispatched to retail chains can arrive same-day [k], reducing transport costs and tightening delivery times [an].",
+        "model_answer": "Benefit 1: Bramford has 40 trained machinists seeking work [k], so the factory can fill the 30 planned posts quickly [app], avoiding production delays and idle machines [an].\n\nBenefit 2: Bramford is only 45 minutes from the capital [k], so the 70% of output dispatched to retail chains can arrive same-day [app], reducing transport costs and tightening delivery times [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "skilled workforce available locally",
