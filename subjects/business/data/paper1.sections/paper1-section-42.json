@@ -1057,29 +1057,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lakeview Foods in deciding whether it should offer a productivity bonus rather than introduce team working.",
-        "model_answer": "Point 1: [k] Financial incentives give an immediate reason to raise effort [app] A productivity bonus at Lakeview Foods could recover the £576,000 of lost sales from the 8% fall [an] Quickly raising effort would restore output on the packing line.\n\nPoint 2: [k] Individual bonuses can create rivalry and miss root causes [app] Among 95 workers at Lakeview Foods, a bonus may cause rivalry and does not fix the monotony blamed for the 8% decline [an] Motivation would stay low and output could fall again.",
+        "question_text": "Analyse the effect of an 8% fall in output per worker on Lakeview Foods' unit labour costs.",
+        "model_answer": "Labour productivity measures output per worker, and unit labour cost depends on how much each worker produces relative to their pay [k]. Lakeview Foods employs 95 production workers in Vancouver making frozen ready meals, and output per worker has fallen by 8% [app]. If wages per worker stay the same while each worker produces 8% less output, the labour cost embedded in every frozen meal rises [an].\n\nHigher unit labour costs squeeze margins or force price increases in a competitive food market [k]. Lakeview Foods generates £7.2 million in annual sales, and food buyers compare ready-meal prices closely on supermarket shelves [app]. Spreading wage costs across fewer meals made by the 95 workers on the packing line raises the cost of each unit sold, so Lakeview either absorbs the extra cost from its profit margin on £7.2 million sales or risks losing price-sensitive shoppers through higher retail prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Financial incentives give an immediate reason to raise effort",
-            "Individual bonuses can create rivalry and miss root causes"
+            "Lower productivity raises unit labour cost",
+            "Unit cost pressure squeezes margins or prices"
           ],
           "application_max_2": [
-            "A productivity bonus could recover £576,000 of lost sales at Lakeview Foods",
-            "Among 95 workers a bonus does not fix the monotony behind the 8% decline"
+            "Output per worker down 8% among 95 workers",
+            "£7.2 million annual sales in frozen ready meals"
           ],
           "analysis_max_2": [
-            "Higher effort would restore packing-line output",
-            "Unresolved monotony could make output fall again"
+            "Same wages spread over fewer meals",
+            "Higher shelf prices or thinner profit margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lakeview Foods",
-            "£7.2 million",
             "8%",
-            "team working",
-            "productivity bonus"
+            "95 production workers",
+            "£7.2 million",
+            "unit labour cost"
           ]
         }
       },
@@ -2182,29 +2181,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valemont Digital in deciding whether it should adopt democratic rather than transformational leadership.",
-        "model_answer": "Point 1: [k] Shared decisions give staff a voice and ownership [app] Democratic leadership at Valemont Digital would let the 44 designers contribute, tackling the ignored ideas and two resignations [an] Involvement should improve retention of the skills behind £5.3 million of billings.\n\nPoint 2: [k] Visionary leadership can inspire innovation [app] Transformational leadership at Valemont Digital could inspire the 44 creatives with a shared vision for website design [an] Fresh ideas could win more clients and drive the £5.3 million billings higher.\n\nConclusion: Begin with democratic decision-making to stop talent leaving after two resignations Add transformational vision once designers trust the founder, combining both styles to protect £5.3 million of billings.",
+        "question_text": "Explain two ways the founder's approach to creative decisions could affect designers' motivation at Valemont Digital.",
+        "model_answer": "Creative professionals value having a say in the work they produce because involvement meets their esteem and self-fulfilment needs [k]. When the founder makes every creative decision alone, the 44 designers in Amsterdam have little ownership over website designs and may feel their skills are undervalued [app]. Feeling ignored can reduce intrinsic motivation, so designers do the minimum required rather than bringing fresh ideas to client projects [an].\n\nA lack of voice in decisions can also weaken loyalty to the employer [k]. If designers repeatedly see their ideas dismissed, they have less emotional attachment to Valemont Digital and become more open to offers from rival agencies [app]. Losing experienced creatives adds to the two resignations already seen and puts £5.3 million of annual billings at risk if client relationships walk out of the door [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shared decisions give staff a voice and ownership",
-            "Visionary leadership can inspire innovation"
+            "Involvement supports esteem and self-actualisation needs.",
+            "Low autonomy weakens organisational commitment."
           ],
           "application_max_2": [
-            "Democratic leadership would let 44 designers at Valemont Digital contribute after two resignations",
-            "Transformational leadership could inspire creatives behind £5.3 million of billings"
+            "44 designers in Amsterdam seeing the founder make all creative calls.",
+            "Existing two resignations threatening £5.3 million of billings."
           ],
           "analysis_max_2": [
-            "Involvement should improve retention of design skills",
-            "Fresh website designs could win more clients"
+            "Reduced ownership dampens discretionary creative effort.",
+            "Lower loyalty raises turnover risk among client-facing designers."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Valemont Digital",
-            "£5.3 million",
+            "44 designers",
+            "creative decisions",
             "two resignations",
-            "democratic style",
-            "ideas"
+            "£5.3 million"
           ]
         }
       },
@@ -6369,29 +6367,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oundle Instruments in deciding whether it should use a weekly email digest rather than an online booking form.",
-        "model_answer": "Point 1: [k] A digest keeps clients informed about repair progress cheaply. [app] At Oundle Instruments it could update many customers about their instruments. [an] Regular updates may improve customer confidence.\n\nPoint 2: [k] A booking form captures new requests reliably. [app] Handwritten notes at Oundle Instruments get lost, leaving seven customers waiting weeks. [an] A form solves the root cause that a digest does not address.\n\nConclusion: The online booking form is the better first choice because requests are being lost. Oundle Instruments should install the form to capture repairs, then use the digest to update clients, protecting £3.2 million of sales with both tools.",
+        "question_text": "Explain two effects on Oundle Instruments' customer relationships of clients waiting weeks for repairs.",
+        "model_answer": "Long repair delays frustrate customers who depend on their instruments for playing and performing [k]. Seven customers at Oundle Instruments have already waited weeks because handwritten repair requests were lost, so they were given no clear date for getting their property back [app]. Musicians who cannot rely on a repairer in Peterborough are likely to take their next repair elsewhere, reducing repeat business [an].\n\nUnhappy customers also share poor experiences through word of mouth [k]. A buyer who hands over a valuable instrument and then hears nothing for weeks may tell fellow musicians or music teachers about the treatment [app]. That negative reputation can spread beyond the seven affected customers and put pressure on £3.2 million of annual sales, undermining the skilled work of the 44 craftsmen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digest keeps clients informed cheaply",
-            "Booking form captures new requests reliably"
+            "Delays reduce customer satisfaction and repeat purchases.",
+            "Dissatisfied customers generate negative word of mouth."
           ],
           "application_max_2": [
-            "Updating customers about instruments",
-            "Seven customers waiting weeks from lost notes at Oundle Instruments"
+            "Seven customers waiting weeks after handwritten notes went missing.",
+            "£3.2 million annual sales supported by 44 craftsmen in Peterborough."
           ],
           "analysis_max_2": [
-            "Regular updates improve confidence",
-            "Form solves root cause of lost requests"
+            "Lost confidence pushes repeat repair business to competitors.",
+            "Word-of-mouth damage deters new customers beyond those directly affected."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Oundle Instruments",
-            "£3.2 million",
-            "handwritten notes",
-            "online booking form",
-            "email digest"
+            "seven customers",
+            "weeks",
+            "handwritten",
+            "£3.2 million"
           ]
         }
       },
@@ -10477,29 +10474,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nettlebed Couriers in deciding whether it should use team working instead of a praise bonus.",
-        "model_answer": "Point 1: [k] Team working gives staff social support and shared goals [app] the 85 drivers at Nettlebed Couriers could support each other on delivery rounds [an] teamwork can reduce isolation cheaply and improve cooperation.\n\nPoint 2: [k] Team working does not directly recognise individual good service [app] surveys cite no recognition for good service and three drivers left [an] a praise bonus rewards effort directly, which teamwork alone does not.\n\nConclusion: The survey identifies lack of recognition as the key issue Nettlebed Couriers should introduce a praise bonus first, then organise drivers into teams for support, protecting £7.9 million of contracts.",
+        "question_text": "Explain two effects on Nettlebed Couriers of drivers receiving no recognition for good service.",
+        "model_answer": "Workers who feel their effort goes unnoticed can become demotivated because non-financial rewards such as recognition shape attitudes to work [k]. Surveys at Nettlebed Couriers show drivers receive no recognition for good service, and three drivers left last month out of 85 [app]. If careful driving and polite delivery earn no praise, drivers have little reason to go beyond the basic delivery target [an].\n\nPoor morale and departures eventually feed through into service quality and contract losses [k]. Replacing drivers who leave adds recruitment and training costs, while new or disengaged drivers may handle parcels less carefully or provide ruder customer interactions [app]. For a firm holding £7.9 million of annual delivery contracts in Reading, declining service standards give contract customers grounds to move their business to another courier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team working provides social support and shared goals",
-            "Teamwork does not directly reward individual service"
+            "Non-financial recognition influences motivation and retention.",
+            "High turnover harms service consistency and raises replacement costs."
           ],
           "application_max_2": [
-            "The 85 drivers could support each other on rounds",
-            "Surveys cite no recognition and three departures"
+            "Survey evidence of no recognition and three drivers leaving last month.",
+            "85 drivers delivering under £7.9 million of contracts."
           ],
           "analysis_max_2": [
-            "Teamwork reduces isolation cheaply",
-            "A praise bonus rewards effort that teamwork does not"
+            "Unrecognised drivers limit effort to basic delivery volume.",
+            "Turnover and service slips put major customer contracts at risk."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nettlebed Couriers",
-            "£7.9 million",
-            "three left last month",
-            "customer praise bonus",
-            "team working"
+            "85 drivers",
+            "recognition",
+            "three drivers",
+            "£7.9 million"
           ]
         }
       },
@@ -11602,29 +11598,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosebury Nurseries in deciding whether it should retain tight control rather than delegate scheduling.",
-        "model_answer": "Point 1: [k] Tight control keeps delivery standards consistent [app] the owner could protect standards across £3.4 million of garden plant sales [an] one decision-maker avoids conflicting schedules and mistakes.\n\nPoint 2: [k] Retaining all decisions leaves supervisors without responsibility [app] two supervisors left for lack of responsibility and 44 workers need faster scheduling [an] delegation motivates staff and lets deliveries be adjusted quickly on the ground.\n\nConclusion: Losing supervisors shows tight control has costs that outweigh consistency Rosebury Nurseries should delegate routine scheduling while the owner sets standards, gaining motivation without losing control.",
+        "question_text": "Explain two ways unclear responsibility for delivery scheduling can disrupt work for staff at Rosebury Nurseries.",
+        "model_answer": "When authority is unclear, employees are unsure who has the power to change a delivery plan [k]. At Rosebury Nurseries, the owner decides every schedule while two supervisors have left complaining of no real responsibility, so remaining staff may hesitate to adjust orders themselves [app]. Garden plants that need timely delivery can sit waiting while workers chase a decision from the top [an].\n\nUnclear responsibility also breeds duplication and missed tasks between staff [k]. Among 44 workers in Kent, two people may ring the same customer about a delivery or neither may update a van route when an order changes [app]. Mistakes like these waste time and risk delivering poor service on garden plant orders, putting pressure on £3.4 million of annual sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tight control keeps standards consistent",
-            "Keeping all decisions leaves supervisors without responsibility"
+            "Ambiguity over authority slows decision-making.",
+            "Lack of clear accountability causes duplication or gaps in work."
           ],
           "application_max_2": [
-            "The owner protects standards across £3.4 million of sales",
-            "Two supervisors left and 44 workers need faster scheduling"
+            "Owner alone sets schedules and two supervisors have left.",
+            "44 workers delivering perishable garden plants for £3.4 million of sales."
           ],
           "analysis_max_2": [
-            "One decision-maker avoids conflicting schedules",
-            "Delegation motivates and speeds local decisions"
+            "Delays in authorising schedule changes risk late delivery of live plants.",
+            "Overlapping or missed customer calls reduce service reliability."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Rosebury Nurseries",
-            "£3.4 million",
-            "two supervisors left",
-            "delegating scheduling",
-            "tight control"
+            "44 workers",
+            "delivery schedules",
+            "two supervisors",
+            "garden plants"
           ]
         }
       },

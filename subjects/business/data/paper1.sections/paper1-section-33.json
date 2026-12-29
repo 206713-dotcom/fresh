@@ -3108,29 +3108,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bracken Games Ltd in deciding whether it should borrow £800,000 for the new title.",
-        "model_answer": "Point 1: Borrowing preserves reserves that cover salaries for 60 developers if a launch fails [k]. At £62,000 a year the interest is modest against £4,800,000 of revenue, and a successful title could repay the loan quickly [app]. Cash is kept for operations [an].\n\nPoint 2: Mobile games are hit-driven, and a failed title leaves debt with no matching income [k]. With GDP growth at 1.2% and rates at 7.75%, players may spend less, making reserves safer [app]. A flop would add a fixed charge [an].",
+        "question_text": "Analyse how low GDP growth and 3.6% inflation affect the mobile games market Bracken Games Ltd sells into.",
+        "model_answer": "GDP growth measures the rate at which an economy's total output of goods and services is expanding [k]. GDP growth has slowed to 1.2%, while inflation is running at 3.6% [app]. When prices are rising faster than overall economic output, household incomes do not stretch as far in real terms, so consumers in Peru and abroad cut back on non-essential spending such as in-game purchases on mobile games [an].\n\nRising general price levels also push up the cost of employing creative and technical staff [k]. Bracken Games Ltd employs 60 developers and earned £4,800,000 in revenue, so wages for game development staff are a major operating cost alongside inflation of 3.6% [app]. If inflation at 3.6% pushes developer wage expectations upwards at the same time as weak 1.2% GDP growth holds back consumer spending, the firm faces higher labour costs per title on softer demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing keeps cash reserves for salaries",
-            "A failed game leaves debt without income"
+            "Inflation outpacing growth erodes real spending power",
+            "Inflation raises labour cost expectations"
           ],
           "application_max_2": [
-            "60 developers' salaries; £62,000 interest vs £4,800,000 revenue",
-            "GDP growth 1.2%; 7.75% rate; in-game spending"
+            "GDP growth of 1.2% and inflation of 3.6%",
+            "60 developers and £4,800,000 revenue"
           ],
           "analysis_max_2": [
-            "Reserves remain available if a launch fails",
-            "Fixed interest would burden a flop in a weak market"
+            "Less discretionary spending on in-game items",
+            "Higher developer wage costs squeeze margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7.75%",
-            "£800,000",
-            "£62,000",
+            "1.2%",
+            "3.6%",
             "60 developers",
-            "1.2%"
+            "£4,800,000"
           ]
         }
       },
@@ -3743,29 +3742,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redmarley Quarrying Ltd in deciding whether it should cut its euro price by 5%.",
-        "model_answer": "Point 1: A 5% cut takes the price from EUR 14 to EUR 13.30 a tonne and answers the German builders' demand, protecting 900,000 tonnes of volume [k]. Keeping quarries busy spreads fixed costs and retains the contracts [app]. Volume protects the cost base [an].\n\nPoint 2: The cut gives up EUR 630,000 of revenue on 900,000 tonnes while the koruna is already 8% stronger [k]. If German buyers still cut volumes, Redmarley loses both price and tonnage [app]. Revenue falls on two fronts [an].",
+        "question_text": "Analyse why demand for Redmarley Quarrying Ltd's exports is highly sensitive to price and buyer pressure.",
+        "model_answer": "Homogeneous products with few distinguishing features compete largely on price because buyers can switch suppliers easily [k]. Redmarley Quarrying Ltd exports 900,000 tonnes of aggregate a year from Czechia to Germany, where builders buy aggregate for construction rather than for brand image [app]. Builders compare delivered prices across Czech, German and Polish quarries, so even a small difference in price per tonne can shift large orders to a rival [an].\n\nConcentrating export sales in one foreign industry also exposes a quarry to changes in that sector's fortunes [k]. Redmarley sells to German builders and earned EUR 14 a tonne before its 8% koruna appreciation against the euro [app]. Now that German builders are demanding a 5% price reduction, Redmarley has limited leverage if its quarry output is standard and easily substituted, because refusing the demand risks losing volume across its 900,000-tonne annual trade [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cut protects volume and spreads fixed costs",
-            "A cut sacrifices revenue after the currency appreciation"
+            "Homogeneous goods face high price sensitivity",
+            "Single-industry export reliance exposes firm to buyer conditions"
           ],
           "application_max_2": [
-            "EUR 14 to EUR 13.30; 900,000 tonnes of aggregate",
-            "EUR 630,000 revenue lost; koruna up 8% to 22.08"
+            "900,000 tonnes of aggregate exported to Germany at EUR 14",
+            "5% price reduction demand after 8% appreciation"
           ],
           "analysis_max_2": [
-            "Keeping quarries busy lowers unit fixed costs",
-            "A lower price plus lower volume compounds the revenue loss"
+            "Buyers can switch between quarries over price",
+            "Weak buyer leverage risks lost tonnage"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "24.00",
-            "22.08",
-            "278,208,000 koruna",
-            "900,000 tonnes"
+            "900,000 tonnes",
+            "EUR 14",
+            "Germany",
+            "5%"
           ]
         }
       },
@@ -8611,29 +8609,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vantage Ridge Software Ltd in deciding whether it should cut its annual fee to £450.",
-        "model_answer": "Point 1: A lower price can retain customers in a weak market [k]. A 17% cut may stop cancellations as failures rise 14% [app], and £810,000 would still be earned rather than lost while software has low marginal cost [an].\n\nPoint 2: A price cut loses revenue from those who would pay full price [k]. Cutting £540 to £450 risks £810,000 across 9,000 firms while inflation is 6.8% [app], raising wage costs [an].\n\nConclusion: Keep £540 and add the free payroll module. Extra value retains customers without a permanent cut in the core price.",
+        "question_text": "Explain two effects on Vantage Ridge Software Ltd of rising small business failures among its customers.",
+        "model_answer": "A rise in customer business failures shrinks the pool of firms paying annual subscriptions [k]. Small business failures have risen by 14% while Vantage Ridge Software Ltd sells accounting software to 9,000 small firms at £540 a year, so firms that close stop renewing their licences [app]. Unlike a one-off product, subscription revenue disappears from future years once those firms leave the market [an].\n\nWeak surviving firms are also more cautious about committing to annual renewals [k]. Two large clients delaying renewals worth £1,400,000 show that even surviving customers postpone software commitments when confidence is low [app]. Because software carries low marginal cost, lost or delayed subscriptions flow heavily into lost contribution, making a 6.8% inflation squeeze on wages harder to absorb [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price can retain customers in a weak market.",
-            "A price cut loses revenue from full-price customers."
+            "Customer failures reduce the subscriber base permanently.",
+            "Weak confidence delays discretionary business spending."
           ],
           "application_max_2": [
-            "£810,000 at stake across 9,000 firms if the fee falls to £450.",
-            "Two clients delayed £1,400,000 of renewals; inflation is 6.8%."
+            "14% rise in failures among a market of 9,000 small firms at £540.",
+            "£1,400,000 of delayed renewals from two large clients and 6.8% inflation."
           ],
           "analysis_max_2": [
-            "A 17% cut may stop cancellations as failures rise 14%.",
-            "Adding a module retains customers without losing price."
+            "Closed firms stop paying future annual licence fees.",
+            "Delayed renewals cut high-contribution software revenue during inflation."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3.5%",
-            "5.75%",
-            "6.8%",
             "14%",
-            "9,000"
+            "9,000 small firms",
+            "£540",
+            "£1,400,000"
           ]
         }
       },

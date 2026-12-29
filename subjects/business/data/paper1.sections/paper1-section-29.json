@@ -12171,28 +12171,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Priorsfield Vineyard Ltd in deciding whether it should repay the £70,000 overdraft before the November sales.",
-        "model_answer": "Point 1: Early repayment improves working capital and satisfies the bank [k]. Clearing £70,000 would turn working capital of -£30,000 into a positive figure [app] and remove the bank's pressure [an].\n\nPoint 2: Seasonal businesses need cash for their next production cycle [k]. Sales are concentrated in November [app] and December while harvest costs are paid in September and October, so early repayment would leave the vineyard short [an].\n\nConclusion: Wait until after the December sales. The overdraft can be cleared from seasonal income while -£30,000 of working capital means there is no spare cash now.",
+        "question_text": "Analyse the mismatch between Priorsfield Vineyard Ltd's long-term assets and its short-term liabilities.",
+        "model_answer": "Non-current assets are held for long-term use in the business and cannot easily be turned into cash quickly [k]. Priorsfield Vineyard Ltd holds £980,000 in non-current assets such as its vineyard and winemaking equipment, yet its current liabilities total £150,000 [app]. Funding long-lived vineyard assets with debts due within twelve months creates a maturity mismatch, because the assets generate returns over many years while creditors expect payment far sooner [an].\n\nA heavy reliance on short-term credit leaves a seasonal producer exposed to creditor pressure [k]. Current liabilities at Priorsfield include a £70,000 bank overdraft that the bank wants repaid within six months, against current assets of only £120,000 [app]. If the bank refuses to extend overdraft terms, Priorsfield cannot sell a small slice of its £980,000 non-current vineyard assets quickly enough to raise cash, leaving its day-to-day solvency dependent on external refinancing or seasonal wine sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early repayment improves working capital and satisfies the bank",
-            "Seasonal businesses need cash for their next production cycle"
+            "Non-current assets are illiquid long-term holdings",
+            "Maturity mismatch arises when short-term debt funds long-term assets"
           ],
           "application_max_2": [
-            "A £70,000 repayment would turn -£30,000 working capital positive",
-            "Sales in November and December fund harvest costs in September and October"
+            "£980,000 non-current assets versus £150,000 current liabilities",
+            "£70,000 overdraft due within six months and £120,000 current assets"
           ],
           "analysis_max_2": [
-            "Repaying removes the overdraft and the bank's deadline",
-            "Paying early leaves no cash for next year's harvest"
+            "Asset payback stretches over years beyond debt due dates",
+            "Bank pressure cannot be met by selling fixed assets quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£980,000",
             "£150,000",
-            "£120,000",
             "£70,000",
-            "£980,000"
+            "£120,000"
           ]
         }
       },

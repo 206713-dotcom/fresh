@@ -304,29 +304,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hanoi Bamboo Boards Co in deciding whether it should favour internal promotion over newspaper advertising.",
-        "model_answer": "Point 1: Promoting existing workers avoids the risk of newcomers leaving and rewards staff who know the work. [k] At Hanoi Bamboo Boards Co current employees already understand export-quality bamboo chopping boards, so the 12 machinist posts can be filled with less risk than the three-month dropout. [app] This should cut repeated recruitment and steady output. [an]\n\nPoint 2: Internal promotion leaves other vacancies and brings in no fresh skills. [k] The one local newspaper, though limited, could still attract experienced machinists from beyond Hanoi. [app] Relying only on current staff may limit ideas and simply move the staffing gap elsewhere. [an]",
+        "question_text": "Analyse the consequences for Hanoi Bamboo Boards Co of half of its new starters leaving within three months.",
+        "model_answer": "Early leaver rates measure how quickly recruits leave after joining, and high rates disrupt a firm's ability to build a stable skilled team [k]. At Hanoi Bamboo Boards Co half of new starters leave within three months while the firm is trying to fill 12 machinist posts in Hanoi [app]. That means for every two machinists hired and trained on the bamboo board machines, one is likely to leave before completing three months of productive service [an].\n\nRepeated early exits also prevent the business from building deep operating experience on its export lines [k]. Hanoi Bamboo Boards Co manufactures bamboo chopping boards for export, where machining accuracy and finish affect buyer acceptance [app]. With new starters departing after only weeks on the job, supervisors spend time helping beginners rather than developing fully competent machinists, and output quality stays uneven across the 12 machinist roles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal promotion uses known workers and avoids newcomer dropout",
-            "External advertising brings fresh skills but fills other gaps"
+            "High early leaver rates undermine team stability",
+            "Constant beginner turnover limits skill depth"
           ],
           "application_max_2": [
-            "Three-month dropout among starters at Hanoi Bamboo Boards Co",
-            "12 machinist posts; one local newspaper in Hanoi"
+            "Half of new starters leave within three months for 12 posts",
+            "Export-quality bamboo chopping boards machined in Hanoi"
           ],
           "analysis_max_2": [
-            "Lower recruitment repetition and steadier board output",
-            "Other vacancies created and fewer new ideas from outside"
+            "Half of training and hiring effort is wasted",
+            "Inexperienced operators weaken export finish quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Hanoi Bamboo Boards Co",
-            "Hanoi",
+            "half",
+            "three months",
             "12 machinists",
-            "structured interviews",
-            "internal promotion"
+            "export"
           ]
         }
       },
@@ -2887,29 +2886,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosario Soybeans Ltd in deciding whether it should rely on email updates rather than a supplier portal.",
-        "model_answer": "Point 1: Email updates are cheap and reach all 120 customers at once. [k] Rosario Soybeans Ltd can alert the 120 retail buyers in Rosario quickly when soybean prices change without building a new system. [app] Simple alerts help buyers plan orders. [an]\n\nPoint 2: Emails can be missed or deleted, unlike a portal. [k] A shared portal gives buyers continuous access to current soybean prices and grower information, replacing conflicting phone messages. [app] Important price changes could be lost in a busy inbox. [an]\n\nConclusion: Use email for alerts and the portal for detailed data. Rosario Soybeans Ltd should combine both so the 120 customers get prompt and reliable price information.",
+        "question_text": "Explain two benefits for Rosario Soybeans Ltd of keeping written records of price and order communications.",
+        "model_answer": "Written records provide clear evidence of the price and quantity agreed between buyer and seller [k]. When Rosario Soybeans Ltd confirms a soybean order in writing to its 120 retail customers, both sides can check the exact terms later instead of relying on memory of a phone call [app]. This reduces arguments over invoices and cuts down disputes that damage relationships with food makers [an].\n\nWritten records also make it easier to pass consistent information between staff and buyers [k]. A record of quoted prices and order dates can be shared across Rosario Soybeans Ltd so that one employee does not contradict another's message [app]. Over time, fewer misunderstandings save staff from re-checking orders and help the business look more professional and reliable to its retail buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email is cheap and reaches many customers",
-            "Portals give continuous, reliable information"
+            "Written communication creates verifiable evidence of agreements.",
+            "Shared written records support consistency across staff and departments."
           ],
           "application_max_2": [
-            "120 retail customers and soybean price changes in Rosario",
-            "Missing supplier portal at Rosario Soybeans Ltd"
+            "Confirming soybean prices and quantities to 120 retail customers.",
+            "Avoiding conflicting messages from different staff members."
           ],
           "analysis_max_2": [
-            "Quick alerts help order planning",
-            "Emails may be missed leaving buyers misinformed"
+            "Clear proof of agreed terms reduces invoice disputes with buyers.",
+            "Consistent quotes prevent customer confusion and save re-checking time."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Rosario Soybeans Ltd",
-            "Rosario",
             "120 retail customers",
-            "supplier portal",
-            "email updates"
+            "written records",
+            "soybean prices",
+            "orders"
           ]
         }
       },
@@ -7930,29 +7928,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kandy Tea Bags Ltd in deciding whether it should use cash incentives instead of a wellness programme.",
-        "model_answer": "Point 1: [k] Cash incentives reward regular attendance [app], so the 62 workers at Kandy Tea Bags Ltd who attend every shift gain, which may quickly cut 14% absence; [an] a visible reward can motivate staff to turn up.\n\nPoint 2: [k] Cash does not fix humid conditions or fatigue [app], which cause the 14% absence among the 62 workers in Kandy; [an] sick workers may still be absent despite incentives.\n\nConclusion: Introduce wellness measures first to improve health; then add attendance incentives if absence stays high at Kandy Tea Bags Ltd.",
+        "question_text": "Explain two effects of 14% worker absence on Kandy Tea Bags Ltd's daily operations.",
+        "model_answer": "High absence disrupts production line staffing and reduces output per shift [k]. With absence at 14% among 62 workers in Kandy, the tea-packing lines regularly start the day short-handed during the humid season [app]. Managers must either leave machines under-manned, slowing the packing of tea bags, or pull staff away from other tasks to cover gaps [an].\n\nCovering for absent colleagues increases pressure and fatigue among those who attend [k]. Staff present on a humid day have to pack a larger share of tea bags to keep orders moving, which can tire them out and raise mistakes on the line [app]. Higher error rates and worker tiredness can push absence or poor quality even further, creating a cycle that harms delivery reliability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cash rewards attendance",
-            "Cash does not fix health causes"
+            "High absenteeism reduces effective labour input on production lines.",
+            "Covering absences increases workload and fatigue for attending staff."
           ],
           "application_max_2": [
-            "62 workers in Kandy",
-            "14% absence in humid conditions"
+            "14% absence among 62 packing workers during the humid season in Kandy.",
+            "Short-staffed tea-bag packing lines and slower throughput."
           ],
           "analysis_max_2": [
-            "Visible reward may cut absence",
-            "Sick workers remain absent"
+            "Under-manned shifts cut daily packing capacity and delay orders.",
+            "Fatigued staff make more packing mistakes and face further burnout."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kandy Tea Bags Ltd",
-            "62 workers",
             "14%",
-            "wellness programme",
-            "cash incentives"
+            "62 workers",
+            "humid season",
+            "tea bags"
           ]
         }
       },
@@ -9037,29 +9034,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Turin Auto Parts Ltd in deciding whether it should keep its product structure rather than adopt a functional structure.",
-        "model_answer": "Point 1: [k] Product groups focus on each brake line [app], so teams in Turin can respond quickly to specific customer needs; [an] close focus supports tailored brake components.\n\nPoint 2: [k] Product groups duplicate design work [app], wasting skilled time at Turin Auto Parts Ltd; [an] a functional structure concentrates expertise and cuts repeated design.\n\nConclusion: Keep product teams for customer focus; but create a shared design department at Turin Auto Parts Ltd to stop duplication. In this case, Turin Auto Parts Ltd is a private limited company in Turin, Italy that makes brake components.",
+        "question_text": "Explain two reasons why coordination between designers and production staff matters when making brake components.",
+        "model_answer": "Design specifications only improve quality if the people operating machinery understand and apply them accurately [k]. When designers at Turin Auto Parts Ltd draw a brake component, the factory staff making it must know the exact tolerances and materials intended [app]. Poor communication between the drawing office and the shop floor leads to parts being made to slightly different specifications than the engineer designed [an].\n\nProduction staff also spot practical manufacturing problems that designers may overlook on paper [k]. Workers operating machines for brake components every day see where a design causes awkward machining, slow assembly or excess scrap [app]. Passing that feedback back to designers helps Turin Auto Parts Ltd refine designs so they are easier to make reliably and safely [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Product structure gives customer focus",
-            "Functional structure cuts duplication"
+            "Communication links product design to accurate shop-floor execution.",
+            "Two-way feedback from production improves design practicality."
           ],
           "application_max_2": [
-            "Product groups in Turin",
-            "Duplicated brake design work"
+            "Designers and machine operators working on brake components at Turin Auto Parts Ltd.",
+            "Safety-critical tolerances and materials used on the factory floor."
           ],
           "analysis_max_2": [
-            "Focus supports tailored brakes",
-            "Duplication wastes skilled time"
+            "Misunderstood specifications result in components made inaccurately.",
+            "Shop-floor input prevents designs that cause difficult machining or waste."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Turin Auto Parts Ltd",
-            "product structure",
-            "functional structure",
-            "Turin",
-            "design"
+            "brake components",
+            "designers",
+            "production staff",
+            "tolerances"
           ]
         }
       },
@@ -11252,29 +11248,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belgrade Metal Works Ltd in deciding whether it should send progress reports instead of holding site meetings.",
-        "model_answer": "Point 1: Written progress reports reach all 60 clients in Belgrade consistently and give a record of steel frame delivery dates [k]. Reports give every client the same update even if they cannot attend a meeting [app]. A written schedule reduces disputes about what was agreed [an].\n\nPoint 2: Reports cannot answer client questions on site, whereas meetings resolve scheduling issues immediately [k]. At Belgrade Metal Works Ltd, clients can raise problems before deadlines are missed [app]. Without dialogue, misunderstandings about delivery dates may continue [an].",
+        "question_text": "Explain two effects on Belgrade Metal Works Ltd's customers of schedules changing without notice.",
+        "model_answer": "Construction projects depend on trades arriving in the right order, so late steel frames hold up other workers on site [k]. When Belgrade Metal Works Ltd changes delivery dates for steel frames without warning its 60 construction clients, builders may already have lifting equipment and labour booked [app]. Paying for idle site workers and rescheduling subcontractors raises project costs for clients who are left frustrated [an].\n\nUnpredictable schedules also make buyers reluctant to trust delivery promises in future contracts [k]. Clients complain they hear little about delivery dates and then see dates shift without notice in Belgrade, so they cannot plan foundations and follow-on trades confidently [app]. Over time, dissatisfied construction firms may award their next steel frame orders to a rival supplier that keeps buyers reliably informed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Progress reports give consistent written records",
-            "Meetings allow immediate two-way discussion"
+            "Late materials delay dependent activities on a project.",
+            "Unreliability reduces buyer confidence and future contract retention."
           ],
           "application_max_2": [
-            "Reports reaching 60 clients in Belgrade with steel frame dates",
-            "Clients raising scheduling issues at Belgrade Metal Works Ltd"
+            "Schedules changing without notice for 60 construction clients.",
+            "Steel frame deliveries affecting lifting equipment and subcontractor timing in Belgrade."
           ],
           "analysis_max_2": [
-            "Written updates reduce disputes over dates",
-            "Dialogue prevents missed deadlines and confusion"
+            "Idle labour and rescheduling impose extra costs on building sites.",
+            "Lost trust pushes construction buyers towards more dependable rivals."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Belgrade Metal Works Ltd",
             "60 construction clients",
-            "site meetings",
-            "progress reports",
-            "Belgrade"
+            "steel frames",
+            "delivery dates",
+            "schedules"
           ]
         }
       },
@@ -11621,29 +11616,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mandalay Lacquerware Co in deciding whether it should use art college modules rather than master craftsman training.",
-        "model_answer": "Point 1: Art college modules give the 7 lacquer artists design theory and a qualification in Mandalay [k]. College teaching offers structured knowledge and a recognised certificate [app]. Design ideas can improve the range of lacquer bowls offered [an].\n\nPoint 2: College teaching may miss the hands-on lacquer techniques a master demonstrates on real bowls [k]. Few young people in Mandalay learn the craft, so ready-trained artists are scarce [app]. Without workshop training, the seven posts may stay empty and bowl orders are delayed [an].",
+        "question_text": "Analyse the challenges Mandalay Lacquerware Co faces because lacquerware skills are scarce in Mandalay.",
+        "model_answer": "When a required craft skill is rare in a local labour market, employers face a small supply of qualified workers [k]. Mandalay Lacquerware Co needs 7 lacquer artists in Mandalay, but few young people in the city learn the craft [app]. A shortage of trained artisans means the firm cannot simply advertise and fill all 7 posts quickly with experienced staff, slowing the expansion or replacement of bowl-making capacity [an].\n\nScarcity of specialist labour also increases dependence on the skilled workers the company already employs [k]. Lacquer bowls made in Mandalay rely on traditional hand techniques that take time and dexterity to perform [app]. Because ready-trained artists are hard to find, losing even one skilled lacquer worker to a rival workshop or to retirement can hold up orders and put pressure on remaining artisans to keep bowl production running on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "College modules provide theory and a qualification",
-            "College may not teach hands-on lacquer techniques"
+            "Skill shortages restrict supply of qualified recruits",
+            "Rare craft skills increase reliance on incumbent workers"
           ],
           "application_max_2": [
-            "Design theory for 7 lacquer artists in Mandalay",
-            "Master demonstrating techniques on real lacquer bowls"
+            "7 lacquer artists needed in Mandalay",
+            "Few young people learning lacquer techniques locally"
           ],
           "analysis_max_2": [
-            "Design knowledge can widen the bowl range",
-            "Skill scarcity delays orders without workshop training"
+            "Posts cannot be filled quickly from outside",
+            "Losing one artisan disrupts bowl production schedules"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Mandalay Lacquerware Co",
             "7 lacquer artists",
-            "master craftsman",
-            "art college",
-            "Mandalay"
+            "Mandalay",
+            "scarce",
+            "craft"
           ]
         }
       },

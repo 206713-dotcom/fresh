@@ -5137,28 +5137,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Accra Glass Ltd in deciding whether it should use an aptitude test before offering furnace jobs.",
-        "model_answer": "Point 1: A selection test can predict job performance [k]. An aptitude test for furnace work at Accra Glass Ltd could prevent the three operators who failed last year from being hired, saving the £220 training cost for each [app]. With only 15 applicants for five posts, testing would choose the ablest candidates and keep the furnace running 24 hours a day [an].\n\nPoint 2: A test may not measure practical skill on the job [k]. A written aptitude test could miss the hands-on ability needed for a 24-hour furnace, so a capable applicant might be rejected [app]. With only 15 applicants for five posts, rejecting good candidates could leave vacancies unfilled and lose the £220 training investment anyway [an].",
+        "question_text": "Analyse the recruitment difficulties Accra Glass Ltd faces in filling five furnace operator posts from only 15 applicants.",
+        "model_answer": "A small field of candidates limits an employer's ability to pick applicants whose skills closely match the job [k]. Accra Glass Ltd wants five furnace operators and has attracted just 15 applicants from the labour market around its workforce of 66 staff [app]. That gives only three applicants per post before anyone is screened, so turning down doubtful candidates risks leaving posts empty while hiring them risks repeating the three operator failures seen last year [an].\n\nPoor hiring choices in a continuous production setting waste training money and disrupt output [k]. Accra Glass Ltd's furnace runs 24 hours a day, and training each new operator costs £220 [app]. If an operator hired from the limited pool of 15 fails to master the job, the £220 training outlay is lost and bottle production on the continuous line suffers while a replacement has to be found [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A selection test can predict how well a candidate will perform",
-            "Tests may fail to measure practical job skills"
+            "Small applicant fields limit selectivity",
+            "Poor selection wastes training spend and disrupts continuous lines"
           ],
           "application_max_2": [
-            "An aptitude test could prevent three operator failures and save £220 each at Accra Glass Ltd",
-            "With 15 applicants for five posts, a written test may miss practical furnace skill"
+            "15 applicants for five posts among 66 staff",
+            "24-hour furnace and £220 training per operator"
           ],
           "analysis_max_2": [
-            "Testing picks ablest candidates and keeps the furnace running 24 hours a day",
-            "Rejecting capable applicants could leave the five posts unfilled"
+            "Trade-off between vacancies and weak hires",
+            "Repeat failures cost £220 and halt output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "15",
-            "five furnace operators",
-            "three",
-            "aptitude test"
+            "five",
+            "£220",
+            "24 hours"
           ]
         }
       },
@@ -10598,20 +10598,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yerevan Jewellery Ltd in deciding whether it should use daily design sheets instead of emails.",
-        "model_answer": "Point 1: [k] Visible sheets reach staff who miss emails [app] A design sheet at each bench at Yerevan Jewellery Ltd would reach all 86 workers, including the 25% who say they never see changes [an] Fewer missed messages should cut the seven rings engraved with old designs and the 9% rise in complaints.\n\nPoint 2: [k] Printed sheets can be ignored or go out of date [app] A daily sheet for 86 workers in a busy silver-ring workshop must be updated every day [an] If it is missed or stale, engraving errors may still occur.",
+        "question_text": "Analyse how communication gaps between engravers and polishers affect quality and costs at Yerevan Jewellery Ltd.",
+        "model_answer": "Effective internal communication requires messages to pass accurately between linked stages of a production process [k]. At Yerevan Jewellery Ltd in Armenia, design changes are emailed to engravers while polishers report that 25% of them never see those changes, out of a workforce of 86 workers [app]. Engraving and polishing are sequential stages in making silver rings, so workers downstream of engraving can finish rings based on an outdated design version [an].\n\nErrors discovered after a ring has been engraved and polished waste skilled labour and precious material [k]. Last week seven rings were engraved with old designs at Yerevan Jewellery and customer complaints rose by 9% [app]. Silver rings that have already had detailed design work cut into them cannot be reworked without discarding hours of engraving effort, so communication failures between stages raise scrap costs and threaten the jeweller's standing with customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Visible sheets reach staff who miss emails",
-            "Printed sheets can be ignored or become out of date"
+            "Production stages depend on shared accurate information",
+            "Late discovery of errors multiplies wasted work"
           ],
           "application_max_2": [
-            "A sheet at each bench could reach all 86 workers and the 25% who miss design emails",
-            "The seven wrongly engraved rings and 9% rise in complaints show the need for a reliable source"
+            "Polishers' 25% missing emails among 86 workers",
+            "Seven rings in old designs and 9% rise in complaints"
           ],
           "analysis_max_2": [
-            "Better coverage should cut wrong engravings and complaints",
-            "Ignored or stale sheets would fail to fix the errors"
+            "Outdated versions pass down the line",
+            "Scrapped engraving wastes silver and skilled time"
           ]
         },
         "qwen_marking_keys": {
@@ -10619,7 +10619,7 @@
             "25%",
             "seven rings",
             "9%",
-            "design sheet"
+            "engravers"
           ]
         }
       },

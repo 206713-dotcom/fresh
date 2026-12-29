@@ -178,30 +178,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quillhaven Paper Ltd in deciding whether it should spend £3,600,000 converting its dryers to electric heat.",
-        "model_answer": "Point 1: Removing the levy saves a recurring annual cost [k]. Quillhaven Paper Ltd pays £46 on each of 42,000 tonnes, or £1,932,000 a year, and sells paper at £780 a tonne [app]. That saving covers much of the £3,600,000 conversion within two years and protects the business if Norway raises carbon taxes [an].\n\nPoint 2: The conversion needs a large upfront outlay and creates a new dependency [k]. Quillhaven must find £3,600,000 while earning £780 a tonne, and the £18 a tonne collection scheme is small beside it [app]. If electricity prices rise or Norway cuts the levy, the expected saving shrinks and cash is tied up [an].",
+        "question_text": "Analyse the different incentives created for Quillhaven Paper Ltd by the carbon levy and the paper collection scheme.",
+        "model_answer": "A carbon levy raises the private cost of polluting production methods in order to discourage emissions [k]. Quillhaven Paper Ltd faces a carbon levy of £46 for every tonne of paper produced using its gas dryers, on annual output of 42,000 tonnes [app]. Because the £46 cost applies per tonne regardless of how the paper is sold at £780 a tonne, the firm saves money whenever it reduces emissions per tonne, creating a direct financial reason to look at cleaner heating [an].\n\nA payment scheme for collected material works through a reward rather than a penalty [k]. A European scheme pays Quillhaven Paper Ltd £18 a tonne for paper collected, giving the company a positive income stream tied to recycling volumes [app]. Unlike the carbon levy, which penalises emissions from gas drying, the collection payment encourages the firm to handle paper material efficiently after use, so both policies push behaviour towards lower environmental impact through opposite financial directions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Removing the levy saves a recurring £1,932,000 a year",
-            "Conversion requires a large £3,600,000 outlay and new energy dependency"
+            "Pollution taxes raise private costs to deter emissions",
+            "Environmental subsidies reward desired behaviour"
           ],
           "application_max_2": [
-            "A £46 levy on 42,000 tonnes costs Quillhaven £1,932,000",
-            "The £18 a tonne collection scheme partly offsets the £3,600,000 cost"
+            "£46 levy on 42,000 tonnes from gas dryers",
+            "£18 per tonne collection payment and £780 paper price"
           ],
           "analysis_max_2": [
-            "The annual levy saving repays much of the conversion within two years",
-            "Higher electricity prices or a lower levy reduce the net benefit"
+            "Saving per tonne incentivises cleaner drying",
+            "Positive reward encourages recycling-linked collection"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£46",
-            "£1,932,000",
-            "£780",
             "£18",
-            "£3,600,000",
-            "Quillhaven Paper Ltd"
+            "42,000 tonnes",
+            "gas dryers"
           ]
         }
       },
@@ -1542,30 +1540,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Chemicals plc in deciding whether it should fund the £14,000,000 expansion from retained profit rather than a bank loan.",
-        "model_answer": "Point 1: Using reserves avoids an annual interest charge [k]. Ashcombe Chemicals plc would save the £630,000 a year due on a £14,000,000 loan at 4.5%, leaving more profit after the 25% tax rise [app]. It also keeps debt low if interest rates increase [an].\n\nPoint 2: Spending £14,000,000 of reserves leaves little cushion [k]. The chemicals business faces £21,000,000 of energy costs on £118,000,000 revenue, which are exposed to price shocks [app]. Emptying reserves leaves no buffer if energy costs jump [an].",
+        "question_text": "Explain two effects on Ashcombe Chemicals plc of interest rates being raised to 4.5%.",
+        "model_answer": "Higher interest rates increase the cost of borrowing money for industrial investment [k]. On a £14,000,000 bank loan, an interest rate of 4.5% represents a substantial annual financing charge for Ashcombe Chemicals plc on top of its £21,000,000 of energy costs [app]. A higher interest bill reduces net profit unless the expansion earns a return comfortably above that borrowing cost [an].\n\nHigher interest rates also raise borrowing costs across the firm's customers [k]. Industrial customers buying solvents borrow to fund working capital and plant, so at 4.5% some may delay expansion or cut inventories [app]. Softer customer demand would put pressure on Ashcombe Chemicals plc's £118,000,000 revenue, making it harder to cover fixed factory and energy bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reserves avoid the £630,000 interest charge",
-            "Reserves are needed as a buffer against energy shocks"
+            "Higher interest rates raise debt servicing costs.",
+            "Higher interest rates depress business investment by customers."
           ],
           "application_max_2": [
-            "Avoiding 4.5% interest on £14,000,000 helps after 25% tax",
-            "£21,000,000 of energy costs on £118,000,000 revenue"
+            "4.5% rate applied to a £14,000,000 loan proposal.",
+            "£118,000,000 revenue and £21,000,000 energy costs in industrial solvents."
           ],
           "analysis_max_2": [
-            "Lower debt protects profit if rates rise",
-            "Low reserves leave no cover for energy price shocks"
+            "Annual interest charges reduce net profit unless offset by expansion returns.",
+            "Customers cutting back on investment reduce demand for solvents."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
-            "22%",
-            "£14,000,000",
             "4.5%",
-            "£630,000",
-            "Ashcombe Chemicals plc"
+            "£14,000,000",
+            "£21,000,000",
+            "industrial solvents"
           ]
         }
       },
@@ -4390,30 +4386,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brindlemoor Pumps plc in deciding whether it should license its design to the Indian firm.",
-        "model_answer": "Point 1: Licensing avoids the tariff [k]. Brindlemoor Pumps plc would escape the £281.60 duty on pumps sold to India and gain a share of a market where a local rival is 30% cheaper [app]. No Indian factory is needed [an].\n\nPoint 2: Licensing hands over technology [k]. The Indian firm may become a global competitor, and the fee would be far below the £1,280 sale price on 38% of 96,000 pumps [app]. Quality control would be lost [an].\n\nConclusion: License only for a fixed term. The 22% tariff and a 30% cheaper rival make exporting hard, but a time-limited licence protects the design.",
+        "question_text": "Explain two risks to Brindlemoor Pumps plc of selling 38% of its production in one overseas market.",
+        "model_answer": "Heavy reliance on one export market exposes a company to policy changes in that country [k]. India takes 38% of Brindlemoor Pumps plc's 96,000 annual pumps, and raising the tariff to 22% immediately makes Swedish exports more expensive for Indian buyers [app]. Future import rules or local sourcing requirements in India could squeeze that 38% share even further [an].\n\nConcentration also leaves the business vulnerable to strong local competition in that single market [k]. A local manufacturer now offers pumps 30% cheaper, so Indian buyers can switch to domestic suppliers without paying import tariffs or facing long delivery routes [app]. Because a large slice of revenue on pumps priced at £1,280 comes from India, losing buyers there would be difficult to replace quickly in other countries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Licensing avoids the tariff and investment",
-            "Licensing risks technology and quality control"
+            "Geographic concentration creates exposure to foreign trade policy.",
+            "Dependence on one market increases impact of local competition."
           ],
           "application_max_2": [
-            "£281.60 duty avoided on Indian pumps",
-            "A fee replaces the £1,280 price on 38% of output"
+            "38% of 96,000 pumps sold in India facing a 22% tariff.",
+            "Local Indian rival offering pumps 30% cheaper at £1,280 price point."
           ],
           "analysis_max_2": [
-            "Local production keeps the market accessible",
-            "The licensee could become a competitor"
+            "Sudden tariff rises erode competitiveness across a major revenue stream.",
+            "Switching to cheaper local rivals drains volume hard to replace elsewhere."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22%",
-            "£281.60",
-            "£1,280",
             "38%",
-            "30%",
-            "Brindlemoor Pumps plc"
+            "India",
+            "22%",
+            "30% cheaper"
           ]
         }
       },
@@ -7403,28 +7397,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zebulon Dairy in deciding whether it should borrow £14,000,000 for the bottling plant.",
-        "model_answer": "Point 1: Interest of £1,225,000 at 8.75% is £675,000 below the £1,900,000 lease [k]. Owning the plant gives control over quality and output for 90,000,000 litres [app]. The saving can fund marketing or staff on £108,000,000 of revenue [an].\n\nPoint 2: The £1,225,000 is fixed for years while profit of £9,000,000 is taxed at 23% [k]. Rising rates could make refinancing expensive for the 340-staff business [app]. A dip in milk sales would leave less retained earnings to cover the interest [an].",
+        "question_text": "Explain two effects of the 23% corporate tax rate on Zebulon Dairy's finances.",
+        "model_answer": "Corporate tax reduces the share of profit a business can keep for reinvestment or distribution [k]. On Zebulon Dairy's profit of £9,000,000 a year, a 23% corporate tax rate takes a substantial payment to the government before shareholders or expansion plans see any money [app]. That reduces internally generated funds available to improve milk production or upgrade equipment without external borrowing [an].\n\nA tax charge also reduces the profit cushion available after financing commitments are met [k]. Zebulon Dairy produces 90,000,000 litres of milk on £108,000,000 revenue and employs 340 staff, all with ongoing costs that must be paid before profit is taxed [app]. Because the tax bill still applies in good years while fixed commitments continue regardless, retaining enough post-tax profit helps protect Zebulon Dairy if milk demand weakens [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing can be cheaper than leasing and gives ownership of the asset.",
-            "Fixed interest and taxation reduce the profit available to absorb a downturn."
+            "Corporation tax reduces post-tax retained profit.",
+            "Tax liabilities affect residual profit after operating and financing costs."
           ],
           "application_max_2": [
-            "The £1,225,000 interest at 8.75% is £675,000 less than Zebulon's £1,900,000 lease.",
-            "Zebulon's £9,000,000 profit faces 23% tax with 340 staff."
+            "23% corporate tax rate on £9,000,000 profit.",
+            "£108,000,000 revenue from 90,000,000 litres and 340 staff."
           ],
           "analysis_max_2": [
-            "Owning the plant improves control of 90,000,000 litres and frees cash for marketing.",
-            "A fixed bill plus 23% tax leaves little buffer if milk demand falls."
+            "Tax payments reduce internal finance available for dairy investment.",
+            "After-tax cushions are thinner for absorbing downturns in milk demand."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8.75%",
-            "£1,225,000",
-            "£1,900,000",
-            "Zebulon Dairy"
+            "23%",
+            "corporate tax",
+            "£9,000,000",
+            "profit"
           ]
         }
       },

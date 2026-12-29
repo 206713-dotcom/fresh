@@ -10853,28 +10853,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kexby Coffee Roasters Ltd buys 260,000 kg of coffee beans a year in Colombia and pays £4.10 a kg. The Fairtrade price in deciding whether Kexby Coffee Roasters Ltd should pay the extra £130,000 for Fairtrade beans.",
-        "model_answer": "Point 1: Fairtrade secures supply and access to the ethical segment, where a premium can recover £130,000 [k]. With inflation at 3.2%, a differentiated bean protects margins on 260,000 kg [app]. Demand for ethical coffee is growing [an].\n\nPoint 2: The extra cost is 12% on every kilogram of beans [k]. Some customers still buy on price and supermarket own-brand may squeeze independents [app]. Kexby could face higher costs without more sales [an].\n\nConclusion: Buy Fairtrade for one premium blend first. It tests whether the price premium covers the £130,000 before committing all supply.",
+        "question_text": "Analyse the threat that supermarkets launching ethical own-brand coffee poses to Kexby Coffee Roasters Ltd.",
+        "model_answer": "Own-label products allow supermarkets to compete directly with established roasters using their own retail shelf space [k]. Supermarkets are launching ethical own-brand coffee, and Kexby Coffee Roasters Ltd buys 260,000 kg of beans a year in Colombia while inflation runs at 3.2% [app]. A supermarket can place its own ethical packs at eye level and price them aggressively to attract shoppers who would otherwise pick an independent roaster's brand [an].\n\nOwning the retail outlet gives supermarkets a powerful cost advantage in distribution and promotion [k]. Kexby has to pay for beans, roasting and marketing to get its coffee in front of customers, whereas a supermarket already controls shelf placement and checkout visibility for its own-label ethical range [app]. If shoppers see own-brand ethical coffee as just as trustworthy on Fairtrade standards, Kexby risks losing volume on its 260,000 kg of annual bean purchases, making it harder to absorb rising costs under 3.2% inflation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fairtrade opens ethical demand and secures supply",
-            "The extra cost may not translate into higher sales"
+            "Own-label brands compete on price and shelf placement",
+            "Retailers have distribution advantages over manufacturers"
           ],
           "application_max_2": [
-            "£4.60 versus £4.10 a kg costs £130,000 on 260,000 kg with 3.2% inflation",
-            "Supermarket own-brand ethical coffee competes with independent roasters"
+            "Supermarket ethical own-brand launch",
+            "260,000 kg of Colombian beans and 3.2% inflation"
           ],
           "analysis_max_2": [
-            "Differentiation protects margin as ethical demand grows",
-            "Price-sensitive buyers may leave Kexby with higher costs"
+            "Eye-level placement steals brand visibility",
+            "Trust parity lets supermarkets pull volume away"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4.60",
-            "£130,000",
+            "own-brand",
             "260,000 kg",
-            "Kexby Coffee Roasters Ltd"
+            "3.2%",
+            "supermarkets"
           ]
         }
       },

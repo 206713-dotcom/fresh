@@ -1154,29 +1154,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mirevale Garden Centre in deciding whether Mirevale should extend its opening hours now or spend £1,900 on a survey of 300 customers first.",
-        "model_answer": "Point 1: The random sample already shows 65% support, a clear majority, and extending costs £2,400 a month, which can be reviewed after one month [k]. Waiting for another survey delays a decision that could win sales from rivals who close at 6pm [app]. A four-week trial gives real takings quickly [an].\n\nPoint 2: Saying they would shop after 7pm is not the same as doing it, and 80 replies leave uncertainty about basket size [k]. A survey of 300 costing £1,900 could ask about spending and preferred days, making the decision safer for 1,200 card holders [app]. That reduces the risk of losing £2,400 a month [an].",
+        "question_text": "Explain two limitations of Mirevale Garden Centre's sample of 80 customers for predicting late-night demand.",
+        "model_answer": "A sample of 80 shoppers out of 1,200 loyalty-card customers is too small to represent every type of customer [k]. Having 52 respondents say they would visit after 7pm gives a rough indication of interest, but a handful of different replies would shift the percentage sharply [app]. Building a permanent change in hours on such a narrow response group risks overestimating genuine late-evening footfall at Mirevale Garden Centre [an].\n\nLoyalty-card holders also form only part of a garden centre's potential evening market [k]. Card holders already shop regularly at Mirevale, whereas people who visit other garden centres or pass after work may behave quite differently and are missing from the 80 selected customers [app]. Their absence means the sample tells the manager little about winning brand-new evening buyers who could help pay the £2,400 monthly cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A clear majority in a random sample can support action",
-            "Stated intentions may not lead to actual purchases"
+            "Small samples have a higher margin of error.",
+            "Sampling only loyalty-card holders excludes non-card customers."
           ],
           "application_max_2": [
-            "65% of 80 customers and £2,400 monthly cost",
-            "A £1,900 survey of 300 from 1,200 card holders"
+            "80 selected out of 1,200 loyalty-card customers and 52 positive replies.",
+            "Regular card holders rather than new passers-by after work."
           ],
           "analysis_max_2": [
-            "A one-month review limits the risk of the extension",
-            "Asking about basket size tests whether sales cover costs"
+            "Small shifts in replies can strongly alter conclusions about late demand.",
+            "Missing new buyer groups makes evening revenue harder to predict against £2,400 cost."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "80",
-            "1,200",
-            "65%",
-            "7pm",
-            "random"
+            "80 customers",
+            "1,200 loyalty-card",
+            "52",
+            "after 7pm"
           ]
         }
       },
@@ -1398,29 +1397,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmhallow Interiors in deciding whether Elmhallow should open the studio in Brenna.",
-        "model_answer": "Point 1: Brenna projects pay £4,000 against £3,200 at home, so 20 projects would add £80,000 at a better rate [k]. Entering early could establish Elmhallow before local designers copy its style, and the £18,000 report is already paid for [app], so the opportunity cost of acting now is low [an].\n\nPoint 2: The partners have no contacts in Brenna, and a forecast is not a contract [k]. Splitting a team that already handles 45 projects risks the reliable £3,200 work, while rent, travel and unfamiliar rules could absorb the extra £80,000 [app]. Existing clients in Marland may suffer delays [an].",
+        "question_text": "Analyse the strain on Elmhallow Interiors' existing work of splitting staff time between Marland and Brenna.",
+        "model_answer": "Dividing a workforce between two markets reduces the time and attention devoted to each one [k]. Elmhallow Interiors completes 45 office design projects a year at £3,200 each in Marland, and staff would have to split their time with Brenna [app]. Designers travelling between Marland and Brenna spend fewer uninterrupted days on site visits and client revisions at home, which risks late delivery on the 45 projects that currently bring in reliable income [an].\n\nOperating in a market where a firm has no established network takes far more staff effort to generate paid work [k]. The partners have no contacts in Brenna and are relying on an £18,000 research report that forecasts 20 projects a year at £4,000 [app]. Turning a report forecast into actual signed contracts means spending partner hours meeting unfamiliar clients and building trust from zero, hours that cannot also be billed to Marland clients paying £3,200 a project [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new market may offer higher rates and early advantage",
-            "Lack of contacts and a forecast create uncertainty"
+            "Splitting staff dilutes capacity per market",
+            "New market entry consumes non-billable relationship time"
           ],
           "application_max_2": [
-            "20 projects at £4,000 adding £80,000 against 45 at £3,200",
-            "No contacts in Brenna and an £18,000 report"
+            "45 projects a year at £3,200 in Marland",
+            "No contacts in Brenna and £4,000 forecast rate"
           ],
           "analysis_max_2": [
-            "Early entry may build reputation before rivals copy the style",
-            "Split staff could delay core Marland work"
+            "Travel and split focus delay home projects",
+            "Prospecting hours reduce effective earnings per project"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "20 projects",
-            "£4,000",
-            "45 projects",
-            "£3,200"
+            "45",
+            "£3,200",
+            "Brenna",
+            "£4,000"
           ]
         }
       },
@@ -1520,29 +1518,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunsterly Home Bakery in deciding whether Dunsterly should introduce the £3,600 loyalty card or cut the loaf price to £2.50.",
-        "model_answer": "Point 1: A loyalty card rewards the regulars who already buy, costs £3,600 a year and protects the £2.90 price [k]. Cutting to £2.50 would reduce revenue on all 620 loaves, effectively paying every customer, including those who would never switch [app]. Ten years of loyalty makes the card a natural defence [an].\n\nPoint 2: A 40-pence price cut is immediate and visible to shoppers comparing the two shops, while a loyalty card may take months to change habits [k]. At £2.50 the bakery still earns a margin and keeps volume, whereas £3,600 is a fixed cost whatever sales do [app]. A rival 300 metres away may act before the card works [an].",
+        "question_text": "Analyse the threat posed by the nearby rival bakery to Dunsterly Home Bakery's weekly revenue.",
+        "model_answer": "New competitors entering a neighbourhood market can win regular customers when switching between shops costs buyers almost nothing [k]. A rival bakery has opened 300 metres away from Dunsterly Home Bakery, which sells 620 loaves a week at £2.90 from its single shop [app]. Even though many regulars have bought there for over ten years, a bakery just 300 metres away is easy to try on a normal shopping trip, giving existing customers a convenient alternative [an].\n\nA drop in sales volume cuts revenue even when the selling price per loaf is kept unchanged [k]. The sole trader expects weekly sales of 620 loaves to fall by 15% unless she responds to the rival [app]. Weekly revenue is currently £1,798 from selling 620 loaves at £2.90, and losing 15% of those sales would cut income by roughly £270 a week while rent on her shop and other fixed costs stay the same [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty schemes reward existing customers without cutting price",
-            "A visible price cut can respond quickly to a nearby rival"
+            "Low switching costs help new entrants win custom",
+            "Lower sales volume reduces revenue at a constant price"
           ],
           "application_max_2": [
-            "£3,600 card against £2.50 on 620 loaves at £2.90",
-            "A new rival 300 metres away and ten-year regulars"
+            "Rival 300 metres away selling against 620 loaves at £2.90",
+            "Expected 15% sales fall on £1,798 weekly revenue"
           ],
           "analysis_max_2": [
-            "A card targets buyers likely to stay, protecting margin",
-            "A price cut acts faster but costs revenue on every loaf"
+            "Ten-year regulars can easily sample rival",
+            "Fixed shop costs make lost revenue cut into profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "620 loaves",
             "300 metres",
-            "ten years",
-            "93 loaves",
-            "£2.90"
+            "620",
+            "£2.90",
+            "15%"
           ]
         }
       },
@@ -5304,29 +5301,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brimscombe Bikes in deciding whether it should spend £55,000 on the e-commerce upgrade.",
-        "model_answer": "Point 1: The existing site already sells 168 bikes a year worth £107,520, so demand exists and a stronger site could add riders from neighbouring counties without another shop [k]. Reviews and stock information cut the hesitation around a £640 purchase [app]. Targeted adverts can be tracked and adjusted [an].\n\nPoint 2: Bikes often need fitting and servicing, which a website cannot provide, and returns of a £640 item are costly [k]. The £55,000 might earn more if spent on a second shop or on servicing equipment that keeps local customers loyal [app]. The shop has no space for more stock [an].",
+        "question_text": "Analyse how Brimscombe Bikes' lack of shop storage space constrains its sales and stock management.",
+        "model_answer": "Retail storage space determines how many models and sizes a shop can hold ready for immediate purchase [k]. Brimscombe Bikes sells 2,100 bikes a year at £640 from a single shop that has no space to hold more stock [app]. Customers wanting a size or model not currently on the floor cannot ride away on the day, and some buyers who are ready to spend £640 will go elsewhere rather than wait [an].\n\nLimited stock capacity also creates friction between physical display and orders arriving through online channels [k]. Brimscombe Bikes' basic website already accounts for 8% of its sales, yet online buyers at £640 a bike still expect their chosen model to be available [app]. Without extra room to hold reserve bikes separately from display models, staff risk promising bikes online that have already been sold in the shop, which causes order cancellations and disappointing service for riders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Existing online demand shows the site can grow",
-            "Bikes need fitting and servicing that a website cannot give"
+            "Storage space limits stock availability",
+            "Multi-channel sales compete for the same stock"
           ],
           "application_max_2": [
-            "168 bikes at £640 worth £107,520 and £55,000 cost",
-            "One shop with no space for more stock"
+            "2,100 bikes at £640 with no extra storage room",
+            "Basic website taking 8% of sales"
           ],
           "analysis_max_2": [
-            "A stronger site adds reach but returns are costly",
-            "Click and collect keeps the local service advantage"
+            "Missing sizes lose immediate £640 sales",
+            "Stock conflicts lead to cancelled web orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£55,000",
+            "no space",
             "2,100",
-            "8%",
             "£640",
-            "£107,520"
+            "8%"
           ]
         }
       },
@@ -10495,27 +10491,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wadebridge Water Co in deciding whether it should accept the national retailer's contract.",
-        "model_answer": "Point 1: The contract adds 500,000 litres and £155,000 of contribution at £0.31 a litre [k]. It spreads fixed costs over 1.9 million litres, lowering unit cost for the 60 shops too [app]. A high-volume customer gives stable demand [an].\n\nPoint 2: £0.62 is £0.28 below the £0.90 paid by independent shops [k]. Dependence on one retailer may lead to deeper discount demands [app]. Own-label supply could hide the brand from the 60 shops [an].\n\nConclusion: Overall, Wadebridge should accept the contract. The £155,000 and lower unit cost outweigh the lower price, with a separate branded range for shops.",
+        "question_text": "Analyse the difference in revenue earned per litre between Wadebridge Water Co's shop sales and the national retailer's offer.",
+        "model_answer": "Selling the same product at two different prices produces different revenue yields on each litre sold [k]. Wadebridge Water Co supplies spring water at £0.90 a litre to 60 independent shops, whereas the national retailer has offered £0.62 a litre for 500,000 litres [app]. Every litre sold on the retailer's terms brings in £0.28 less than a litre sold to an independent shop, so average revenue per litre depends on how much of output goes through each channel [an].\n\nProfit on a litre is what remains after direct bottling and delivery costs are deducted from its selling price [k]. Bottling and delivering spring water costs Wadebridge Water Co £0.31 a litre on production of 1.4 million litres a year [app]. At £0.62 the offered price still sits comfortably above the £0.31 direct cost, leaving a positive contribution on each of the 500,000 litres, although the margin per litre is narrower than on shop sales at £0.90 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The contract adds 500,000 litres of contribution",
-            "The £0.62 price is below £0.90"
+            "Different channel prices yield different unit revenues",
+            "Unit contribution subtracts direct cost from selling price"
           ],
           "application_max_2": [
-            "1.9 million litres and 60 independent shops",
-            "£0.31 cost per litre"
+            "£0.90 to 60 shops against £0.62 offer (£0.28 gap)",
+            "£0.31 unit cost and 1.4 million litres output"
           ],
           "analysis_max_2": [
-            "Lower unit cost benefits all sales",
-            "Dependence and lost brand visibility are risks"
+            "Channel mix changes average revenue",
+            "Positive contribution per litre but narrower margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60 independent shops",
             "£0.90",
             "£0.62",
+            "£0.31",
             "500,000"
           ]
         }

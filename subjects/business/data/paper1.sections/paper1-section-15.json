@@ -6281,28 +6281,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellow Clay Pit in deciding whether it should close its packing shed to concentrate on extraction.",
-        "model_answer": "Point 1: [k] Closing a small operation can cut costs and focus resources [app], as refining earns only £192,000 of the £714,000 revenue and uses 4 of the 26 workers, so closure cuts wage and shed costs and concentrates on 9,000 tonnes of raw clay at £58 [an], and the partners could put effort into higher-volume extraction which simplifies management.\n\nPoint 2: [k] Closing processing gives up added value and customers [app], as refined clay earns £96 a tonne against £58, so closure loses £38 on each of 2,000 tonnes or £76,000 a year and weakens links with potters [an], and losing the higher-priced outlet cuts total revenue below £714,000 while the lost value may exceed the wages saved from 4 workers.",
+        "question_text": "Analyse Pellow Clay Pit's reliance on unrefined clay sales to its brickwork customers.",
+        "model_answer": "Revenue concentration occurs when a business depends heavily on one product line or group of customers for most of its income [k]. Pellow Clay Pit sells 9,000 tonnes of raw clay a year at £58 a tonne to brickworks, generating £522,000, while 2,000 tonnes of refined clay at £96 brings in £192,000 [app]. Raw clay shipped straight from extraction therefore dominates the partnership's income, which ties the fortunes of the business to building activity that uses local brickworks [an].\n\nDepending mainly on a lower-priced primary product leaves less room to offset swings in demand with higher-value lines [k]. The refined line earns £96 a tonne against £58 for raw clay, but only 4 of the pit's 26 workers are in the packing shed and volume is just 2,000 tonnes [app]. If brickworks cut orders for the 9,000-tonne raw line, the small refined trade cannot absorb the lost income, putting pressure on wages across the wider workforce of 26 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closing a unit can save costs and focus the business",
-            "Dropping processing loses added value and customers"
+            "Revenue concentration creates customer or product dependence",
+            "Primary products sell at lower prices per unit than processed goods"
           ],
           "application_max_2": [
-            "Refining is £192,000 of £714,000 using 4 of 26 workers",
-            "Losing £38 on 2,000 tonnes (£76,000) and potters' custom"
+            "9,000 tonnes at £58 giving £522,000",
+            "2,000 tonnes at £96 and 4 of 26 workers"
           ],
           "analysis_max_2": [
-            "Focus on 9,000 tonnes of raw clay simplifies operations",
-            "Revenue falls below £714,000 and £76,000 may exceed wage savings"
+            "Income exposed to brickworks demand",
+            "Small refined line cannot offset lost raw sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Pellow Clay Pit",
+            "9,000 tonnes",
             "£58",
-            "£96",
-            "packing shed"
+            "brickworks",
+            "26 workers"
           ]
         }
       },

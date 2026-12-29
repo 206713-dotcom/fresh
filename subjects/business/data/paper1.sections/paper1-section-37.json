@@ -425,28 +425,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oaxaca Tamales in deciding whether the cook should form a partnership with the fellow cook.",
-        "model_answer": "Point 1: [k] A partner shares work and brings extra capital. [app] The £2,800 could keep the 18 market stalls supplied when the cook is ill. [an] Continuity protects the £26,000 income and could fund more equipment.\n\nPoint 2: [k] Profits and liability are shared in a partnership. [app] She would split the £26,000 income and still face unlimited liability with the new partner. [an] Disputes over the 18 stalls could slow decisions.\n\nConclusion: Form the partnership if covering the stalls when ill protects income. Stay sole trader if the extra £2,800 and help do not outweigh sharing profits and liability.",
+        "question_text": "Analyse the effect of the fellow cook's £2,800 offer on the capital base and asset capacity of Oaxaca Tamales.",
+        "model_answer": "Injecting fresh capital into a small business increases the funds available to buy or upgrade productive equipment [k]. Oaxaca Tamales currently rests on the cook's £2,200 investment in a steamer, whereas the fellow cook is offering a further £2,800 [app]. Combining the two contributions would take total invested capital to £5,000, more than double what is presently tied up in the steamer used to supply market food [an].\n\nA larger capital base also raises the scale of resources committed to the business's day-to-day operation [k]. The current £2,200 investment already supports supplies to 18 market stalls a week and earnings of £26,000 a year for Oaxaca Tamales [app]. With £5,000 of capital at work rather than £2,200, more equipment can be dedicated to food preparation, but a major equipment breakdown or drop in stall income would affect a larger pool of invested money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Partnership shares workload and adds capital",
-            "Partnership shares profit and keeps unlimited liability"
+            "Capital injections fund more equipment",
+            "Larger capital increases assets committed to trading"
           ],
           "application_max_2": [
-            "£2,800 partner covering 18 market stalls when ill",
-            "Splitting £26,000 income with unlimited liability"
+            "£2,200 steamer plus £2,800 offer totals £5,000",
+            "18 market stalls and £26,000 annual earnings"
           ],
           "analysis_max_2": [
-            "Continuity protects income and funds equipment",
-            "Disagreement over stalls may slow decisions"
+            "More than doubles invested funds",
+            "Breakdowns expose a larger combined investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18",
-            "£2,800",
             "£2,200",
-            "partnership"
+            "£2,800",
+            "£5,000",
+            "18 market stalls"
           ]
         }
       },
@@ -671,28 +671,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Braga Ceramics Ltd in deciding whether it should improve kiln controls rather than train workers.",
-        "model_answer": "Point 1: [k] Better controls address faults at the production source. [app] Improved kiln controls could cut the 410 cracked tiles out of 5,600 a week. [an] Fewer cracks add value before tiles ship to builders in northern Portugal.\n\nPoint 2: [k] Skilled workers are needed to operate kilns well. [app] If the 40 workers rush, cracks may persist despite new controls. [an] Training may solve the 7.3% crack rate more cheaply than new equipment.\n\nConclusion: Train the 40 workers first if cracks are caused by handling. Install better kiln controls if faults continue after training.",
+        "question_text": "Analyse how the cracked tiles affect the added value Braga Ceramics Ltd creates from its weekly output.",
+        "model_answer": "Added value is the difference between the price received for finished output and the cost of the materials bought in to make it [k]. Braga Ceramics Ltd produces 5,600 tiles a week in four kilns, but 410 of last week's tiles were cracked before being shipped to builders [app]. Clay, kiln fuel and worker time have already been spent on those 410 tiles, yet builders in northern Portugal will not pay full tile prices for cracked stock, so that input spending earns no matching sales revenue [an].\n\nHigh defect rates also raise the effective unit cost of every sound tile that leaves the factory [k]. With 40 workers operating the four kilns to turn out 5,600 tiles a week, wages and operating costs are incurred on both good and rejected output [app]. Spreading those costs across fewer saleable tiles increases the cost built into each delivered order, narrowing Braga Ceramics Ltd's profit margin on its building supplies and reducing money available to maintain its four kilns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Kiln controls reduce faults at source",
-            "Worker skill affects tile quality"
+            "Added value compares selling price with bought-in cost",
+            "Defects raise unit costs of saleable output"
           ],
           "application_max_2": [
-            "410 cracked tiles out of 5,600 weekly output",
-            "40 workers whose handling may cause cracks"
+            "410 cracked out of 5,600 tiles a week",
+            "40 workers on four kilns supplying builders"
           ],
           "analysis_max_2": [
-            "Fewer cracks add value for builders in northern Portugal",
-            "Training may fix the 7.3% crack rate cheaply"
+            "Inputs spent on rejects earn nothing",
+            "Higher unit costs narrow profit margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "410",
-            "40 workers",
+            "5,600",
             "four kilns",
-            "builders"
+            "40 workers"
           ]
         }
       },
@@ -2762,28 +2762,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Luanda Boat Builders in deciding whether it should accept the rival's takeover.",
-        "model_answer": "Point 1: [k] A takeover brings money and markets. [app] The rival could sell boats beyond four fishing companies in Angola. [an] Sales could grow faster than £1.8m with outside resources.\n\nPoint 2: [k] Family control is lost. [app] The 66 workers who grew the firm from 8 may face changes under new owners. [an] Boat quality and jobs could suffer.\n\nConclusion: Buy the second shed with £130,000 to keep family control. Accept only if the buyer guarantees jobs and quality. In this case, The owner prefers buying a second moulding shed with £130,000 of profit.",
+        "question_text": "Analyse two management problems Luanda Boat Builders faces from growing from 8 to 66 workers in a family-run firm.",
+        "model_answer": "Growing a workforce rapidly stretches the owner's span of control beyond what informal supervision can handle [k]. Luanda Boat Builders has expanded from 8 workers to 66 workers in Angola while remaining a family-run firm where the owner oversees boat production directly [app]. Watching the quality of fibreglass moulding and finishing across 66 staff is far harder than across 8, so instructions on hull specifications are more easily missed or misunderstood [an].\n\nFast hiring also weakens the shared routines and trust that hold a small family firm together [k]. Luanda Boat Builders now generates £1.8m a year from four fishing companies, with the owner holding £130,000 of profit and planning expansion rather than building a corporate management layer [app]. New recruits outside the original family circle may not follow established working practices, and uneven boat quality risks damaging relationships with four buyers who between them represent all of that £1.8m revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Takeover provides funds and market access",
-            "Takeover ends family control"
+            "Rapid growth widens the owner's span of control",
+            "Fast hiring erodes informal family working culture"
           ],
           "application_max_2": [
-            "Rival's markets beyond four fishing companies",
-            "66 workers grown from 8 with £1.8m sales"
+            "Growth from 8 to 66 workers in Angola",
+            "£1.8m annual sales to four fishing companies"
           ],
           "analysis_max_2": [
-            "Faster sales growth",
-            "Jobs and quality may be at risk"
+            "Hull specification errors slip through",
+            "Uneven quality risks losing concentrated buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£130,000",
-            "66 workers",
-            "four fishing companies",
-            "second moulding shed"
+            "8 to 66",
+            "family",
+            "£1.8m",
+            "four fishing companies"
           ]
         }
       },
@@ -10923,28 +10923,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antalya Holiday Tours Ltd in deciding whether it should keep growth as its main objective.",
-        "model_answer": "Point 1: [k] Growth can increase revenue and jobs. [app] Three more guides helped serve 6,200 tourists at Antalya Holiday Tours Ltd. [an] More tourists grow the firm and can support more staff.\n\nPoint 2: [k] Growth funded by debt squeezes other stakeholders. [app] The £60,000 loan and only £33,000 profit leave little for 36 staff or hotels. [an] Unpaid hotels and underpaid staff may damage service.\n\nConclusion: Keep growth but pause borrowing until the loan is repaid. Staff and hotels should be paid fairly before further expansion.",
+        "question_text": "Analyse the pressure that the £60,000 loan places on Antalya Holiday Tours Ltd's ability to meet its payment commitments.",
+        "model_answer": "A bank loan creates fixed capital and interest repayments that must be paid regardless of how much profit the business earns [k]. Antalya Holiday Tours Ltd borrowed £60,000 to add three guides, but its annual profit is only £33,000 [app]. The sum borrowed is therefore close to twice a full year's profit, so repayments have to come out of cash collected from the 6,200 tourists the company serves each year rather than from spare profit [an].\n\nLoan repayments also compete directly with cash owed to staff and suppliers in the same trading months [k]. Antalya Holiday Tours Ltd has 36 staff wanting fair pay and hotels wanting prompt payment for the rooms their guests use [app]. Money directed to the lender cannot also settle hotel invoices on time, and if holiday bookings slow the £33,000 profit margin gives only a thin cushion, leaving the business vulnerable to strained hotel relationships and unhappy staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growth can increase revenue and jobs",
-            "Debt-funded growth squeezes stakeholders"
+            "Loans require fixed repayments regardless of profit",
+            "Debt service competes with operating payments"
           ],
           "application_max_2": [
-            "Three guides serving 6,200 tourists",
-            "£60,000 loan and £33,000 profit at Antalya Holiday Tours Ltd"
+            "£60,000 loan against £33,000 profit",
+            "36 staff pay claims and hotel bills from 6,200 tourists"
           ],
           "analysis_max_2": [
-            "More tourists support more staff",
-            "Unpaid stakeholders may damage service"
+            "Repayment depends on steady tourist cash",
+            "Late hotel payments and pay pressure harm operations"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£60,000",
+            "£33,000",
             "36 staff",
-            "hotels",
-            "£33,000"
+            "hotels"
           ]
         }
       },

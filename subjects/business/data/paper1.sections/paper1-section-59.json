@@ -2243,28 +2243,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tashkent Cotton Products Co in deciding whether it should raise towel prices.",
-        "model_answer": "Point 1: A price rise can recover higher energy costs [k]. It would recover the £13,200 quarterly increase and rebuild the 12% margin on £8 towels at Tashkent Cotton Products Co [app]. A higher price restores margin on each towel sold [an].\n\nPoint 2: Price-sensitive shoppers may buy less if prices rise [k]. Shoppers are resisting higher prices after the 22% energy rise, so dearer towels could cut sales [app]. A big rise could shrink sales and leave total profit lower [an].",
+        "question_text": "Explain two ways higher quarterly gas bills affect Tashkent Cotton Products Co's cash management.",
+        "model_answer": "Utility bills fall due on fixed dates and must be settled in cash regardless of how many towels have sold [k]. The gas bill at Tashkent Cotton Products Co has risen by £13,200 from £60,000 to £73,200 every quarter [app]. That £13,200 extra cash leaves the bank account on billing day, ahead of cash receipts from towel sales at £8 a piece [an].\n\nExtra utility cash outflows reduce the cash available for raw materials and maintenance [k]. With shoppers resisting higher prices and towel prices held at £8, the business cannot rely on extra customer receipts to fund the £13,200 gas increase [app]. Over four quarters that cash drain adds up, squeezing what is left to buy cotton or keep weaving machinery maintained in Uzbekistan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can recover higher energy costs",
-            "Price-sensitive shoppers may buy less if prices rise"
+            "Fixed-date utility payments create inflexible cash outflows.",
+            "Unrecovered cost rises deplete operating cash reserves."
           ],
           "application_max_2": [
-            "£13,200 quarterly increase from £60,000 to £73,200 and a 12% margin at Tashkent Cotton Products Co",
-            "Towel price held at £8 while shoppers resist higher prices"
+            "Quarterly gas bill rising from £60,000 to £73,200 (£13,200 extra).",
+            "Towel selling price held at £8 because shoppers resist higher prices."
           ],
           "analysis_max_2": [
-            "A higher price restores margin on each towel sold",
-            "A big rise could shrink sales and leave total profit lower"
+            "Cash leaves before matching revenue is received from towel buyers.",
+            "Repeated quarterly increases eat into cash for cotton stock and maintenance."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22%",
-            "20%",
-            "12%",
-            "£8"
+            "gas bills",
+            "£73,200",
+            "quarter",
+            "cash"
           ]
         }
       },
@@ -11141,27 +11141,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saint-Louis Solar Farms Ltd in deciding whether it should return 20 hectares of land to local herders.",
-        "model_answer": "Point 1: [k] Returning land can secure the community consent that a project legally needs [app], so giving back 20 hectares would address herders' complaints over the 30 hectares lost from the 120-hectare site [an], reducing the risk of conflict or a halt to the solar farm.\n\nPoint 2: [k] Compensation is a significant cost that lowers the project's return [app], because 20 hectares at £8,000 each costs Saint-Louis Solar Farms Ltd £160,000 [an], money that could otherwise be spent on running the farm.",
+        "question_text": "Analyse how Saint-Louis Solar Farms Ltd's use of land creates both external costs and social benefits.",
+        "model_answer": "An external cost is a negative side effect of production or consumption suffered by third parties who are not part of the market transaction [k]. Building solar panels across 120 hectares in Senegal has imposed an external cost on local herders, who say 30 hectares of grazing land have been lost [app]. The herders lose pasture for their livestock without directly receiving the revenue from selling solar electricity, so their livelihoods suffer a cost that does not appear on the company's energy sales account [an].\n\nAgainst those local costs stand potential social benefits that extend beyond the private firm and its shareholders [k]. Renewable solar generation on 120 hectares in Senegal supplies cleaner electricity than fossil-fuel power for the wider economy, even though 30 hectares of grazing land are in dispute [app]. Because the new environmental rule requires community consent, Saint-Louis Solar Farms Ltd must recognise that external costs to herders are part of its legal and commercial environment rather than ignoring them in pursuit of project returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Returning land secures required community consent",
-            "Compensation reduces the project's financial return"
+            "External costs fall on third parties outside the transaction",
+            "Social benefits extend to the wider community"
           ],
           "application_max_2": [
-            "Giving back 20 hectares addresses the loss of 30 of 120 hectares",
-            "The £160,000 cost of returning 20 hectares at £8,000 each"
+            "120-hectare solar farm and 30 hectares of grazing lost",
+            "Community consent required by the new rule"
           ],
           "analysis_max_2": [
-            "Consent reduces the risk of conflict or a project halt",
-            "The £160,000 could otherwise fund the solar farm"
+            "Herders bear pasture loss without solar revenue",
+            "Wider clean energy gains and legal consent requirement"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8,000",
-            "20 hectares",
+            "120 hectares",
             "30 hectares",
+            "herders",
             "community consent"
           ]
         }

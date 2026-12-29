@@ -693,29 +693,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rift Valley Dairy in deciding whether it should use the bank loan rather than asking members for £75,000 of share capital.",
-        "model_answer": "Point 1: The loan provides the full £75,000 at once [k], so the pasteuriser can be bought in Nakuru without waiting for members [app], and £6,750 of annual interest is predictable [an].\n\nPoint 2: £33,750 of total interest is a real cost [k], while member contributions bring £75,000 with no interest [app], although raising it may be slow and risky in a seasonal business [an].\n\nConclusion: Member capital is cheaper if it can be raised reliably, so the loan should be a fallback rather than the first choice.",
+        "question_text": "Explain two reasons why a pasteuriser matters for Rift Valley Dairy's operations and customer trust.",
+        "model_answer": "Pasteurisation heats milk to kill harmful bacteria before it reaches consumers [k]. Rift Valley Dairy supplies milk to schools in Nakuru, where children are a particularly vulnerable group, so safe milk depends on having reliable heat-treatment equipment [app]. A pasteuriser costing £75,000 reduces the risk of contaminated milk making pupils ill and protects the dairy's standing with school buyers [an].\n\nHeat treatment also extends the shelf life of milk, which helps a seasonal business plan its supply [k]. Fresh milk spoils quickly in Kenya's climate, whereas pasteurised milk lasts longer during transport to schools and while awaiting orders [app]. Longer shelf life cuts spoilage losses on milk the dairy has collected, making it easier to match deliveries to the seasonal pattern of school demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan gives the full amount quickly",
-            "Member capital avoids interest"
+            "Pasteurisation eliminates pathogenic bacteria in milk.",
+            "Shelf-life extension reduces spoilage and eases distribution timing."
           ],
           "application_max_2": [
-            "£75,000 loan for the Nakuru pasteuriser",
-            "£33,750 interest versus member contributions"
+            "Supplying milk to schools with vulnerable child consumers in Nakuru.",
+            "£75,000 pasteuriser supporting a seasonal dairy operation."
           ],
           "analysis_max_2": [
-            "Predictable interest but no delay",
-            "Membership funding is cheaper but slower"
+            "Safer milk prevents illness outbreaks that would destroy school contracts.",
+            "Less milk wasted in storage improves sellable volume for the dairy."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£75,000",
-            "Nakuru",
-            "£33,750",
-            "share capital",
-            "cooperative"
+            "pasteuriser",
+            "schools",
+            "milk",
+            "£75,000"
           ]
         }
       },

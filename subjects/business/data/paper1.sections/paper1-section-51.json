@@ -3251,28 +3251,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wem Vineyards Ltd in deciding whether it should switch to lighter bottles.",
-        "model_answer": "Point 1: Lighter bottles would lower the £1.80 cost on 100,000 units and raise the £90,000 profit [k]. With £1.80 contribution per £3.60 bottle, lower material cost raises profit [app]. Reduced weight also cuts transport emissions [an].\n\nPoint 2: Merchants may prefer heavy glass, and changing bottles may need new cellar equipment [k]. The £3.60 price is already agreed, so savings must cover the change [app]. Sales could fall if merchants dislike the change [an].\n\nConclusion: Wem should trial lighter bottles with merchants first. Lower costs only help if sales of £3.60 wine continue.",
+        "question_text": "Explain two pressures on Wem Vineyards Ltd's margin when selling wine at £3.60 to merchants.",
+        "model_answer": "Selling to intermediaries rather than direct to drinkers exposes a vineyard to buyer bargaining power [k]. Wine merchants buying Wem Vineyards Ltd's red wine at £3.60 a bottle buy in volume and can compare prices from other Argentine producers [app]. That makes it hard for the vineyard to push up the £3.60 price quickly when its £1.80 cost of bottles and corks rises [an].\n\nSpreading fixed cellar and press costs over a set annual output also squeezes profit if volume stalls [k]. Fixed costs are £90,000 a year across two bottling lines and output is 100,000 bottles, leaving £1.80 contribution per bottle at current costs [app]. If wine merchants order less in a weak vintage or sales year, Wem Vineyards Ltd still owes £90,000 for the cellar and presses while fewer bottles carry that burden [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lighter bottles lower costs and emissions",
-            "Customers may resist packaging changes"
+            "Intermediaries exercise bargaining power over producer prices.",
+            "Unit margins cover fixed costs before generating profit."
           ],
           "application_max_2": [
-            "£1.80 cost on 100,000 bottles",
-            "£3.60 price; £90,000 cellar resources"
+            "£3.60 merchant price versus £1.80 bottles-and-corks variable cost.",
+            "£90,000 fixed cellar and press costs across 100,000 bottles on two lines."
           ],
           "analysis_max_2": [
-            "Lower material cost raises the £90,000 profit",
-            "Resistance could reduce sales"
+            "Merchant resistance to price rises forces vineyard to absorb input cost increases.",
+            "Lower merchant orders leave fixed bottling costs spread over fewer sold bottles."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wem",
-            "lighter bottles",
+            "wine merchants",
+            "£3.60",
             "£1.80",
-            "100,000"
+            "£90,000"
           ]
         }
       },
@@ -3374,28 +3374,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yoxford Castings Ltd in deciding whether it should expand output beyond 45,000 castings.",
-        "model_answer": "Point 1: Every casting above 22,500 adds £4.20, so more than 45,000 units could lift the £94,500 profit [k]. With £4.20 contribution on an £8.40 casting, extra sales raise profit [app]. Fixed costs are already covered [an].\n\nPoint 2: Machinery makers may not order more at £8.40, and the two foundry lines use £4.20 of iron per unit [k]. Extra capacity would raise the £94,500 fixed costs [app]. Unsold castings would tie up cash [an].\n\nConclusion: Yoxford should expand only with firm orders above 45,000 castings. The £4.20 contribution only becomes profit when sold.",
+        "question_text": "Explain two effects on Yoxford Castings Ltd of rising energy costs in its foundry.",
+        "model_answer": "Melting iron for castings uses heavy furnace energy, so energy price rises push up variable costs [k]. At Yoxford Castings Ltd in Glasgow, the £4.20 variable cost covers both iron and energy on castings sold at an agreed £8.40 price [app]. Higher energy tariffs increase that £4.20 cost on each of the 45,000 castings without automatically increasing the agreed £8.40 selling price [an].\n\nSqueezed contribution on each casting makes it harder to cover the foundry's fixed costs [k]. Fixed costs for the foundry and furnaces are £94,500 a year and buyers have agreed to pay £8.40 per unit [app]. If energy rises persistently, Yoxford Castings Ltd earns less per casting towards that £94,500 bill, reducing annual profit or pushing the firm towards a difficult negotiation to raise its selling price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Output above break-even earns contribution",
-            "Expansion may need extra capacity and orders"
+            "Energy is a variable production input in foundry work.",
+            "Fixed selling prices mean cost inflation reduces unit contribution."
           ],
           "application_max_2": [
-            "Break-even 22,500; £4.20 on £8.40",
-            "£94,500 fixed costs; machinery makers"
+            "£4.20 variable cost covering iron and energy on an £8.40 casting.",
+            "£94,500 foundry and furnace fixed costs on 45,000 units a year."
           ],
           "analysis_max_2": [
-            "More sold castings raise the £94,500 profit",
-            "New capacity and unsold stock add cost"
+            "Higher energy bills lift unit variable costs without raising unit revenue.",
+            "Reduced contribution per casting weakens coverage of the £94,500 fixed bill."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Yoxford",
-            "22,500",
-            "£94,500",
-            "£4.20"
+            "energy costs",
+            "foundry",
+            "£4.20",
+            "£8.40"
           ]
         }
       },
@@ -4235,28 +4235,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fakenham Bakeries Ltd in deciding whether it should spend more on oven checks.",
-        "model_answer": "Point 1: Better checks would cut £2.10 of waste and protect the £94,500 profit on 90,000 loaves [k]. With £2.10 contribution per £4.20 loaf, fewer rejects protect revenue [app]. Consistent quality keeps supermarket orders [an].\n\nPoint 2: Checks add labour to the £94,500 fixed costs, and supermarkets pay a fixed £4.20 [k]. If faults are rare, savings may be small [app]. Extra checks may cost more than they save [an].\n\nConclusion: Fakenham should measure how many loaves fail first, then spend only if the waste threatens the £94,500 profit. Spending should match the problem.",
+        "question_text": "Explain two consequences for Fakenham Bakeries Ltd of delivering underbaked loaves to supermarkets.",
+        "model_answer": "Underbaked bread is damp inside, tastes poor and goes stale or mouldy sooner on shop shelves [k]. Supermarkets pay £4.20 per loaf expecting Fakenham Bakeries Ltd's rye bread to last through its normal selling period in Vienna [app]. If customers return loaves or throw away stale bread early, supermarkets complain and demand credits or refunds from the bakery [an].\n\nPersistent baking faults put supermarket listings and contracts at risk [k]. Producing 90,000 loaves a year across three ovens on two shifts depends on keeping the supermarket customers that pay £4.20 each [app]. Losing a supermarket order because of recurring underbaked batches leaves fixed costs of £94,500 less well covered and wastes the £2.10 flour and fuel already spent on rejected loaves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Checks reduce waste and rejects",
-            "Checks add labour cost"
+            "Quality faults reduce product shelf life and customer satisfaction.",
+            "Retail buyers penalise or delist unreliable food suppliers."
           ],
           "application_max_2": [
-            "£2.10 waste on 90,000 loaves",
-            "£94,500 fixed costs; £4.20 supermarket price"
+            "£4.20 supermarket price for rye loaves and £2.10 flour and fuel variable cost.",
+            "90,000 loaves baked a year in three ovens on two shifts against £94,500 fixed costs."
           ],
           "analysis_max_2": [
-            "Fewer rejects protect the £94,500 profit",
-            "Rare faults make checks poor value"
+            "Refunds and credits cut revenue while ingredients are wasted.",
+            "Loss of supermarket contracts strands capacity needed to absorb fixed overheads."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fakenham",
-            "90,000",
-            "£2.10",
-            "£94,500"
+            "underbaked loaves",
+            "supermarkets",
+            "£4.20",
+            "£2.10"
           ]
         }
       },
@@ -6061,28 +6061,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Uttoxeter Controls Ltd in deciding whether it should buy more wiring machines.",
-        "model_answer": "Point 1: Extra machines could raise output and cut waste. [k] Output above 60,000 panels and less £3.30 waste would add to the £99,000 profit. [app] More panels spread the £99,000 fixed costs, and reliable £6.60 panels keep factory orders. [an].\n\nPoint 2: More machines increase fixed costs. [k] They raise the £99,000 fixed costs while factories still pay £6.60 per panel. [app] If orders are flat, extra capacity may be idle and the additional fixed cost would reduce profit. [an].\n\nConclusion: The directors should confirm factory demand for more panels first. They should buy only if extra saleable panels and saved parts cover the cost, because £3.30 contribution per panel sets the limit..",
+        "question_text": "Explain two consequences for Uttoxeter Controls Ltd of factories paying £6.60 per control panel.",
+        "model_answer": "An agreed selling price to industrial buyers limits how much revenue each extra unit can bring in [k]. Factories pay £6.60 per control panel and variable cost for switches and cable is £3.30, leaving £3.30 contribution on every unit [app]. Out of that £3.30, Uttoxeter Controls Ltd must cover £99,000 of fixed plant and technician costs on its 60,000-panel output [an].\n\nIndustrial buyers compare supplier prices and can threaten to switch to a rival manufacturer [k]. Because factories buy control panels in volume for their own production lines, they have an incentive to negotiate hard on the £6.60 rate [app]. For Uttoxeter Controls Ltd to keep earning £6.60 from its three lines, it must deliver dependable wiring quality on time rather than relying on raising prices whenever its costs rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra machines raise output and cut waste",
-            "Machines increase fixed costs"
+            "Unit contribution equals selling price minus variable cost.",
+            "Business buyers bargain on price and compare alternative suppliers."
           ],
           "application_max_2": [
-            "Output above 60,000 with less £3.30 waste",
-            "Higher fixed costs against £6.60 price"
+            "£6.60 panel price and £3.30 switches-and-cable variable cost.",
+            "£99,000 fixed costs and 60,000 units on three lines in Frankfurt."
           ],
           "analysis_max_2": [
-            "Spreads fixed costs and keeps orders",
-            "Idle capacity would reduce profit"
+            "£3.30 contribution per unit must absorb the £99,000 annual fixed bill.",
+            "Quality and reliability, rather than price hikes, secure factory contracts."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Uttoxeter",
-            "60,000",
+            "£6.60",
             "£3.30",
-            "£99,000"
+            "factories",
+            "control panels"
           ]
         }
       },
@@ -7997,28 +7997,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Lowestoft Freight Ltd should weigh before moving its terminal nearer the airport it serves.",
-        "model_answer": "Point 1: A terminal nearer the airport would cut the £0.95 handling cost on 280,000 consignments [k] [app]. Faster freight protects the £133,000 profit [an].\n\nPoint 2: The new terminal's rent affects the £133,000 fixed costs [k] [app]. Lowestoft must compare rent with handling savings [an].",
+        "question_text": "Explain two pressures on Lowestoft Freight Ltd from charging exporters £1.90 per consignment.",
+        "model_answer": "An agreed unit price fixes the revenue per item while costs can still move against the handler [k]. Exporters pay £1.90 per consignment and variable handling and document cost is £0.95, giving £0.95 contribution on 280,000 consignments [app]. Because that £1.90 rate is agreed with customers, Lowestoft Freight Ltd cannot easily raise it to cover cost increases without renegotiating [an].\n\nIndustrial customers paying per consignment judge a freight handler on reliability as much as price [k]. Technology exporters ship valuable goods by air and expect paperwork and handling to be completed without delays [app]. If service slips while the firm is tied to the £1.90 price, exporters can take their 280,000-consignment traffic to rival handlers and leave £133,000 of fixed costs uncovered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer airport cuts handling cost",
-            "Rent affects fixed costs"
+            "Agreed prices prevent automatic pass-through of cost inflation.",
+            "Business-to-business service contracts compete on reliability and price."
           ],
           "application_max_2": [
-            "£0.95 cost on 280,000 consignments",
-            "£133,000 fixed costs"
+            "£1.90 agreed consignment price against £0.95 variable cost.",
+            "280,000 consignments a year for technology exporters and £133,000 fixed costs."
           ],
           "analysis_max_2": [
-            "Faster freight protects profit",
-            "Rent compared with savings"
+            "£0.95 unit contribution must cover fixed overheads without easy price rises.",
+            "Service failures cost high-value exporter traffic even at a competitive price."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lowestoft",
+            "£1.90",
+            "exporters",
             "£0.95",
-            "£133,000",
-            "280,000"
+            "280,000 consignments"
           ]
         }
       },
@@ -8723,28 +8723,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sedgefield Packaging Ltd in deciding whether it should move nearer the paper mill.",
-        "model_answer": "Point 1: A mill-side site would lower board transport costs. [k] Cutting part of the £3.50 cost on 52,000 cartons would raise the £91,000 profit. [app] Lower input costs make the £7.00 cartons more competitive with food-firm clients. [an].\n\nPoint 2: Moving raises fixed costs and may lengthen delivery to clients. [k] Rent near the mill could exceed the current £91,000, and clients agree only £7.00 per carton. [app] If extra rent exceeds the board saving, the £3.50 contribution per carton would not cover the move. [an].",
+        "question_text": "Explain two reasons why reliability of delivery matters to Sedgefield Packaging Ltd's food-firm clients.",
+        "model_answer": "Food factories cannot pack their products for sale without a continuous supply of cartons [k]. Sedgefield Packaging Ltd supplies cardboard cartons to food firms at £7.00 per carton, and a missing delivery stops an automated packing line [app]. Halting production costs food clients lost output and spoiled ingredients, so buyers value a carton supplier that never leaves them short [an].\n\nCartons are bulky relative to their price, which makes emergency replacement expensive and awkward [k]. A food firm buying 52,000 units' worth of supply over the year keeps limited floor space for cardboard stock [app]. Reliable deliveries from Sedgefield let clients run leaner inventories safely, strengthening buyer loyalty and protecting the firm's position at £7.00 against rival carton makers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mill-side site lowers board cost",
-            "New rent and longer delivery may raise costs"
+            "Packaging shortages halt downstream production lines.",
+            "Reliable supply allows customers to hold lower buffer inventories."
           ],
           "application_max_2": [
-            "Saving £3.50 on 52,000 cartons",
-            "Higher rent against £91,000 fixed costs"
+            "Cardboard cartons supplied at £7.00 to food firms in Krakow.",
+            "52,000 cartons a year produced in one plant for packing operations."
           ],
           "analysis_max_2": [
-            "Lower costs help £7.00 cartons",
-            "Higher rent erodes £3.50 contribution"
+            "Late cartons cause costly line stoppages and wasted food batches.",
+            "Dependable deliveries lock in repeat contracts at the agreed price."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sedgefield",
-            "£3.50",
-            "£91,000",
-            "52,000"
+            "food firms",
+            "delivery",
+            "cartons",
+            "£7.00"
           ]
         }
       },
@@ -10180,28 +10180,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Frome Logistics Ltd should weigh before moving its warehouse nearer the motorway.",
-        "model_answer": "Point 1: A site near the motorway would cut delivery costs [k], as the £1.80 delivery cost on 95,000 consignments would fall [app], protecting the £85,500 profit [an].\n\nPoint 2: The new warehouse rent affects fixed costs [k], which are £85,500 a year now [app], so Frome must compare the rent with the delivery savings [an].",
+        "question_text": "Explain two consequences for Frome Logistics Ltd of charging clients £3.60 per consignment.",
+        "model_answer": "A fixed per-consignment price means revenue rises only when the business handles more volume [k]. Clients pay £3.60 per consignment against £1.80 variable cost for packing and delivery, leaving £1.80 contribution per consignment [app]. Across 95,000 consignments handled from one warehouse, that contribution must cover £85,500 of annual warehouse and staff costs [an].\n\nBecause the rate is agreed with retail clients, efficiency inside the £1.80 variable cost drives profitability [k]. Frome Logistics Ltd earns the same £3.60 whether packing a consignment uses a little cardboard and time or a lot [app]. Keeping packing and delivery time disciplined at its Hamburg warehouse therefore protects the margin between £1.80 cost and £3.60 revenue without asking clients for more money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer routes cut delivery cost",
-            "Rent affects fixed costs"
+            "Agreed unit prices tie revenue growth to volume growth.",
+            "Profit margin depends on controlling variable cost per unit."
           ],
           "application_max_2": [
-            "£1.80 delivery on 95,000 consignments",
-            "£85,500 fixed costs"
+            "£3.60 price against £1.80 variable cost on 95,000 consignments.",
+            "£85,500 fixed warehouse and staff costs in Hamburg."
           ],
           "analysis_max_2": [
-            "Shorter trips protect profit",
-            "Rent set against savings"
+            "£1.80 unit contribution must absorb fixed costs on volume handled.",
+            "Tight control of packing and delivery costs preserves profit at £3.60."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Frome",
+            "£3.60",
             "£1.80",
-            "£85,500",
-            "95,000"
+            "consignments",
+            "clients"
           ]
         }
       },

@@ -2864,28 +2864,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pampas Leather Ltd in deciding whether it should expand into Chile.",
-        "model_answer": "Point 1: The new agreement with Chile opens a market for 195 staff and £8,900,000 exports [k]. The 22% devaluation makes Argentine leather cheaper abroad [app]. Cheaper Brazilian hides support competitive pricing [an].\n\nPoint 2: A 22% devaluation and European rules already create uncertainty [k]. The Brazilian tannery may also target Chile with lower prices [app]. Entering Chile needs marketing while margins are tight [an].\n\nConclusion: Enter Chile gradually, using cheaper Brazilian hides to price competitively. Test the market before committing the 195 staff fully.",
+        "question_text": "Explain two effects on Pampas Leather Ltd of Europe tightening rules on imported leather.",
+        "model_answer": "Stricter import standards in a destination market raise compliance costs for overseas tanneries [k]. Europe's tighter rules on imported leather may demand stricter chemical, traceability or environmental standards from Pampas Leather Ltd, which tans hides in Buenos Aires and exports £8,900,000 a year [app]. Meeting those rules could require new testing or cleaner tanning processes, raising costs on leather sold into European markets [an].\n\nTougher rules also threaten to shut out exporters who cannot prove compliance [k]. If Pampas Leather Ltd cannot supply the paperwork or standards European buyers now require, importers will turn to tanneries that already meet them [app]. Losing access to part of its European customer base would cut into £8,900,000 of annual exports and threaten orders for the company's 195 staff, even with a 22% peso devaluation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Chile agreement opens market",
-            "Devaluation and rules create uncertainty"
+            "Non-tariff barriers such as product standards raise exporter costs.",
+            "Failure to meet import rules can exclude a firm from a market."
           ],
           "application_max_2": [
-            "195 staff and £8,900,000 exports; 22% devaluation",
-            "European rules and Brazilian tannery in Chile"
+            "Europe tightening import rules on leather exported from Buenos Aires.",
+            "£8,900,000 of exports and 195 staff, against a 22% peso devaluation."
           ],
           "analysis_max_2": [
-            "Cheaper hides support pricing",
-            "Brazilian rival may target Chile"
+            "Testing and cleaner tanning processes add expense to each exported hide batch.",
+            "Loss of market access hurts export earnings and factory employment."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Brazilian",
-            "Buenos Aires",
-            "22%",
-            "Europe"
+            "Europe",
+            "imported leather",
+            "£8,900,000",
+            "195 staff"
           ]
         }
       },
@@ -5556,28 +5556,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinecrest Dairy Ltd in deciding whether it should launch the £600,000 advertising campaign.",
-        "model_answer": "Point 1: Advertising may recover the £900,000 of cancelled orders [k]. Milk prices have fallen 8%, improving margins for cheese made in Wisconsin [app]. Regained sales protect £14,200,000 of revenue [an].\n\nPoint 2: Falling consumer confidence may make the campaign ineffective [k]. At 5.25% interest, spending £600,000 is costly for 185 staff [app]. The spend could add costs without restoring sales [an].\n\nConclusion: Delay the campaign until confidence improves. Use cheaper milk to lower cheese prices instead of spending £600,000.",
+        "question_text": "Explain two effects on Pinecrest Dairy Ltd of milk prices falling by 8% while interest rates stand at 5.25%.",
+        "model_answer": "Milk is the core raw material in making cheese, so cheaper milk lowers one of the firm's main production costs [k]. Milk prices falling by 8% reduces input costs per cheese batch for Pinecrest Dairy Ltd in Wisconsin, even while a retailer has cancelled £900,000 of orders [app]. If cheese selling prices hold up on the remaining £14,200,000 of revenue, the drop in milk cost gives the business some relief on its unit margins [an].\n\nHigher interest rates raise the cost of financing day-to-day operations through borrowed money [k]. At 5.25% interest, borrowing to cover a temporary cash gap caused by £900,000 of cancelled orders becomes more expensive [app]. That means the benefit Pinecrest Dairy Ltd gains from cheaper milk can be partly eaten away by dearer finance costs, especially if weaker consumer confidence slows cheese sales further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can restore lost demand",
-            "Weak confidence and borrowing limit the spend"
+            "Lower raw material prices reduce unit production costs.",
+            "Higher interest rates raise debt financing costs."
           ],
           "application_max_2": [
-            "£900,000 orders cancelled in Wisconsin",
-            "8% cheaper milk, 5.25% interest and £600,000 campaign"
+            "Milk prices down 8% for a Wisconsin cheese maker.",
+            "Interest rates at 5.25% and £900,000 of cancelled orders on £14,200,000 revenue."
           ],
           "analysis_max_2": [
-            "Recovered sales protect £14,200,000 revenue",
-            "The campaign may fail and add costs"
+            "Cheaper milk cushions margins if cheese prices hold.",
+            "Costlier working-capital borrowing can absorb part of the input cost saving."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£900,000",
-            "£14,200,000",
+            "8%",
             "5.25%",
-            "Wisconsin"
+            "milk prices",
+            "£900,000"
           ]
         }
       },

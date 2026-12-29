@@ -5374,28 +5374,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kilnwood Paper Ltd in deciding whether it should repay the £100,000 loan early or buy the pulping machine.",
-        "model_answer": "Point 1: [k] New equipment can cut production costs and raise profit. [app] A pulping machine would add to the £940,000 of non-current assets and could be funded using the £110,000 of receivables and £40,000 of cash. [an] Higher profit from recycled paper would strengthen the £720,000 of equity more than interest saved.\n\nPoint 2: [k] Repaying debt reduces liabilities and interest. [app] Paying off £100,000 would cut the £530,000 owed and ease the £180,000 of current liabilities. [an] That improves the statement of financial position and leaves the business less exposed to lenders.",
+        "question_text": "Explain two features of Kilnwood Paper Ltd's working capital position.",
+        "model_answer": "Most of the company's current assets are tied up in stock rather than immediately spendable cash [k]. Kilnwood Paper Ltd holds £160,000 of stock out of £310,000 of current assets, alongside £110,000 of receivables and only £40,000 of cash [app]. Because recycled paper stock has to be sold before it turns into cash, the headline current asset total overstates how quickly the business can pay bills [an].\n\nCash on hand covers only a modest fraction of short-term liabilities [k]. Current liabilities stand at £180,000 while cash is £40,000, so settling those bills promptly depends on collecting receivables or converting stock into sales [app]. If customers delay paying their £110,000 of invoices, the finance director has very little cash flexibility left to meet £180,000 of current liabilities [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery can raise profit and strengthen equity",
-            "Repaying debt reduces liabilities and interest"
+            "Stock is less liquid than cash or receivables.",
+            "Working capital adequacy depends on liquidity composition, not just totals."
           ],
           "application_max_2": [
-            "£940,000 of non-current assets and £720,000 of equity",
-            "£530,000 of total liabilities"
+            "£160,000 stock within £310,000 current assets alongside £40,000 cash.",
+            "£40,000 cash against £180,000 current liabilities and £110,000 receivables."
           ],
           "analysis_max_2": [
-            "Higher profit strengthens equity more than interest saved",
-            "Lower liabilities reduce pressure from the £180,000 due within a year"
+            "Paper stock cannot be turned into cash instantly to pay bills.",
+            "Late customer payments create difficulty meeting short-term liabilities."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kilnwood",
-            "£530,000",
-            "£180,000",
-            "£40,000"
+            "£160,000",
+            "stock",
+            "£40,000 cash",
+            "£180,000"
           ]
         }
       },
@@ -5620,28 +5620,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobblefen Cycle Works Ltd in deciding which lender Cobblefen Cycle Works Ltd should use for the £75,000.",
-        "model_answer": "Point 1: [k] A lower interest rate reduces the cost of finance. [app] At 7% the bank loan costs £5,250 in year one, saving £3,750 against microfinance on £75,000. [an] That saving adds directly to profit on £640,000 of electric bicycle sales.\n\nPoint 2: [k] Avoiding a personal guarantee protects the owners' assets. [app] The microfinance lender may approve the £75,000 without requiring the directors' homes as security. [an] A young business with no collateral may have no other way to fund the battery-testing equipment.\n\nConclusion: Use the bank at 7% if the directors can accept the guarantee. If they cannot risk personal assets, the dearer microfinance loan is the only practical option.",
+        "question_text": "Explain two ways investing £75,000 in battery-testing equipment could benefit Cobblefen Cycle Works Ltd.",
+        "model_answer": "Testing batteries before bicycles leave the factory catches faulty cells and connections early [k]. Because Cobblefen Cycle Works Ltd assembles electric bicycles, a battery that fails after delivery can damage the customer's trust in the whole bicycle, whereas testing equipment identifies weak units in the factory [app]. Fewer faulty batteries reaching buyers protects the reputation behind £640,000 of revenue in Ghana [an].\n\nReliable testing can also reduce warranty and replacement costs [k]. Replacing a battery or taking back an electric bicycle for repair costs far more than checking it once during assembly [app]. Over time, lower after-sales costs help protect the firm's profit margin and free cash that could otherwise be swallowed by repairing returned bicycles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower rate of interest reduces borrowing costs",
-            "Avoiding a personal guarantee protects personal assets"
+            "Quality testing detects defects before goods reach customers.",
+            "Preventing faults lowers warranty and replacement costs."
           ],
           "application_max_2": [
-            "7% costing £5,250 against 12% costing £9,000",
-            "A £3,750 first-year saving on £75,000"
+            "£75,000 battery-testing equipment for electric bicycle assembly.",
+            "Protection of £640,000 revenue and reputation in Ghana."
           ],
           "analysis_max_2": [
-            "The interest saving adds directly to profit",
-            "Without collateral, microfinance may be the only source of funds"
+            "Fewer defective batteries reaching buyers preserves customer trust.",
+            "Lower after-sales repair bills improve net profitability."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cobblefen",
+            "battery-testing equipment",
             "£75,000",
-            "guarantee",
-            "12%"
+            "electric bicycles",
+            "£640,000"
           ]
         }
       },
@@ -7958,28 +7958,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pittwater Seafood Ltd in deciding whether it should cut prices to win back the two restaurants.",
-        "model_answer": "Point 1: [k] Spare capacity makes extra volume valuable. [app] 15% of refrigerated space is empty, so winning back the restaurants would spread the £336,000 of operating expenses. [an] Extra deliveries could raise profit even at a lower price.\n\nPoint 2: [k] The margin is already thin. [app] At 9%, a price cut would reduce the £144,000 of operating profit while fuel is up 18%. [an] The restaurants may also have left for reasons a discount will not fix.\n\nConclusion: Offer a limited, temporary discount. Filling spare capacity helps, but a permanent cut on a 9% margin would leave too little profit.",
+        "question_text": "Explain two effects on Pittwater Seafood Ltd's return on capital employed of losing restaurant customers.",
+        "model_answer": "Return on capital employed compares operating profit with the long-term money invested in the business [k]. Pittwater Seafood Ltd currently earns £144,000 operating profit on £900,000 of capital employed, a return of 16%, and losing restaurant orders reduces that profit [app]. If the two restaurants that switched suppliers are not replaced, operating profit falls while capital employed stays near £900,000, pushing the return down [an].\n\nLosing buyers also leaves expensive refrigerated assets underused [k]. The business now has 15% spare refrigerated capacity on vehicles and storage that were bought to serve £1,600,000 of revenue [app]. Idle chilled space still needs cooling, insurance and maintenance paid for through £336,000 of operating expenses, so the same asset base generates less income and weakens capital efficiency [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Spare capacity makes extra volume valuable",
-            "A thin margin limits price cuts"
+            "ROCE equals operating profit divided by capital employed.",
+            "Asset utilisation affects profitability from a fixed asset base."
           ],
           "application_max_2": [
-            "15% spare refrigerated capacity",
-            "£336,000 of operating expenses"
+            "£144,000 operating profit on £900,000 capital employed (16%).",
+            "15% spare refrigerated capacity after two restaurants left £1,600,000 sales."
           ],
           "analysis_max_2": [
-            "Extra volume spreads fixed costs",
-            "A price cut reduces the £144,000 of operating profit"
+            "Falling profit on unchanged capital employed depresses return on investment.",
+            "Cooling and maintaining underused capacity costs money without adding revenue."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
-            "£336,000",
-            "15%",
-            "£1,600,000"
+            "return on capital employed",
+            "£900,000",
+            "15% spare",
+            "two restaurants"
           ]
         }
       },
@@ -8204,28 +8204,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnside Fishmongers in deciding whether the owner should arrange an overdraft before the summer season.",
-        "model_answer": "Point 1: [k] Timing gaps can cause missed payments. [app] The £6,000 tax bill and £17,000 supplier debt fall due before September's £51,000 inflow arrives. [an] A short overdraft would keep the shop paying on time despite the £12,000 quarterly surplus.\n\nPoint 2: [k] Borrowing has a cost. [app] An overdraft charges interest and the opening balance is already £9,000, with £144,000 of inflows arriving over the quarter. [an] Careful timing of supplier payments might avoid borrowing altogether.\n\nConclusion: Arrange a small overdraft as a precaution. The August timing gap could otherwise force missed payments, even though the quarter shows a surplus.",
+        "question_text": "Explain two problems caused by the timing of cash flows for Tarnside Fishmongers during the summer quarter.",
+        "model_answer": "Total inflows over a quarter can look comfortable while individual months still fall short of cash needed [k]. Although July, August and September inflows are budgeted at £45,000, £48,000 and £51,000 against £132,000 of quarterly outflows, the money arriving in July and August may not match the bills falling due in those months [app]. A business can therefore show a healthy quarterly surplus yet run out of cash part-way through the season [an].\n\nLarge payments clustering in one month intensify that timing squeeze [k]. August has to absorb the £6,000 tax bill alongside summer trading costs, on top of settling the £17,000 owed to the supplier, while opening cash on 1 July is only £9,000 [app]. If August outflows land before peak September inflows of £51,000 arrive, Tarnside Fishmongers could miss supplier or tax payment dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Timing gaps can cause missed payments",
-            "Overdrafts charge interest"
+            "Cash surpluses over a period hide monthly timing gaps.",
+            "Clustering of large payments creates short-term liquidity pressure."
           ],
           "application_max_2": [
-            "£6,000 tax in August and £17,000 owed to a supplier",
-            "September inflows of £51,000"
+            "Monthly inflows of £45,000, £48,000 and £51,000 versus £132,000 outflows.",
+            "August £6,000 tax, £17,000 supplier debt and £9,000 opening cash."
           ],
           "analysis_max_2": [
-            "Payments can be made on time with short-term finance",
-            "Better timing might avoid interest charges"
+            "A quarterly surplus can coexist with a monthly cash shortage.",
+            "August bills may fall due before September's £51,000 peak inflow."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£17,000",
+            "August",
             "£6,000",
-            "£132,000",
-            "August"
+            "£17,000",
+            "£9,000"
           ]
         }
       },

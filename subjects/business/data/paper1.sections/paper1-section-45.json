@@ -809,29 +809,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dulcet Chocolates in deciding whether it should spend £1 a box on gift packaging rather than £600 on social media ads.",
-        "model_answer": "Point 1: Gift packaging lifts the product's appeal [k], so matching the rival protects the 900 boxes sold at £14 [app]; a premium look gives buyers a reason to choose Dulcet at the same price [an].\n\nPoint 2: Packaging costs £900 a month on 900 boxes, more than the £600 ad budget [k], and ads could reach new buyers beyond Quito [app]; promotion may grow sales faster than a packaging change [an].\n\nConclusion: Social media ads are better, because £600 reaches more customers than a £900 packaging bill, though a small packaging update would still help.",
+        "question_text": "Explain two risks to Dulcet Chocolates of competing only on price at £14 a box.",
+        "model_answer": "Matching a rival's price removes price as a reason for customers to prefer one truffle box over another [k]. Because the rival already sells gift packaging at £14, a buyer comparing shelves in Quito can switch to the rival without paying a penny more, leaving Dulcet Chocolates to defend its 900 monthly boxes on presentation alone [app]. Competing on an identical price therefore gives the sole trader little protection when a rival offers a more attractive box [an].\n\nHolding the £14 price fixed also limits room to cover rising costs [k]. Cocoa, ingredients and plain boxes all have to be paid for out of the selling price, and the owner cannot simply add a pound to the ticket without breaking price parity with the rival [app]. If costs creep up while the price stays matched, each of the 900 boxes shipped contributes less towards the business's other expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Packaging can improve appeal and match competitors",
-            "Advertising can reach new customers"
+            "Price matching makes non-price factors decisive.",
+            "Fixed prices squeeze margins when costs rise."
           ],
           "application_max_2": [
-            "Spending £1 a box on 900 boxes versus £600 of ads at £14 per box",
-            "Ads reaching buyers beyond Quito"
+            "Rival already offers gift packaging at the same £14 price.",
+            "900 boxes shipped monthly by a sole trader facing cocoa and box costs."
           ],
           "analysis_max_2": [
-            "A premium look defends 900 boxes at £14",
-            "A £900 monthly packaging cost may be less effective than reaching new buyers"
+            "Buyers can switch to a better-presented rival at no extra cost.",
+            "Rising unit costs reduce profit earned on each box sold."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Quito",
             "£14",
             "900 boxes",
-            "£1",
-            "£600"
+            "Quito",
+            "gift packaging"
           ]
         }
       },
@@ -2200,29 +2199,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dovetail Toys in deciding whether it should spend £600 on a focus group rather than £250 on an online poll.",
-        "model_answer": "Point 1: A focus group gives detailed design ideas [k], so £600 buys insight from 24 parents that 14 survey replies lack [app]; discussion can generate themes for the new puzzle before stock is made [an].\n\nPoint 2: The £250 poll reaches many more parents for less [k], and with a 6% slip the firm needs breadth [app]; a poll may identify wider trends faster [an].\n\nConclusion: The focus group is better, because a new puzzle benefits from rich ideas before stock is produced and £25 a parent is fair value.",
+        "question_text": "Explain two risks of designing a new wooden puzzle from feedback given by a very small group of parents.",
+        "model_answer": "A small group may have tastes and budgets that differ sharply from the wider market of puzzle buyers [k]. With only 14 survey replies so far, or even a group of 24 parents, personal preferences for puzzle themes or difficulty can dominate the feedback [app]. Designing a puzzle around those few opinions risks producing stock that appeals to a handful of parents rather than enough buyers in Copenhagen [an].\n\nSmall samples give weak evidence about why sales are already slipping [k]. Sales at Dovetail Toys fell by 6% last year, which could be caused by price, rival products or changes in distribution rather than puzzle design alone [app]. If a new design solves a problem that few buyers actually have, producing stock based on that small group's views could fail to reverse the 6% decline [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Focus groups provide rich, detailed ideas",
-            "Online polls reach many people cheaply"
+            "Small non-representative groups skew design conclusions.",
+            "Feedback samples do not isolate the root cause of sales decline."
           ],
           "application_max_2": [
-            "A £600 focus group with 24 parents versus 14 survey replies",
-            "The £250 poll and the 6% sales slip"
+            "14 survey replies and a proposed group of 24 parents in Copenhagen.",
+            "Wooden puzzle sales down 6% last year."
           ],
           "analysis_max_2": [
-            "Group ideas guide puzzle design before stock is produced",
-            "Breadth may spot wider trends after a sales slip"
+            "Unrepresentative tastes lead to niche themes that struggle to sell widely.",
+            "Redesigning puzzles misses non-design causes of falling sales."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Copenhagen",
-            "14 survey",
+            "14 survey replies",
+            "24 parents",
             "6%",
-            "£600",
-            "24 parents"
+            "wooden puzzles"
           ]
         }
       },
@@ -5610,29 +5608,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zorn Leather Goods in deciding whether it should target executives with the £80 monogrammed wallet rather than cut the price to £48.",
-        "model_answer": "Point 1: A £80 monogrammed wallet earns more per sale [k], so the 12% cheaper rival matters less to status-seeking executives in Cordoba [app]. A higher margin per wallet could raise profit even if fewer are sold [an].\n\nPoint 2: Cutting to £48 could keep the 220 monthly buyers who pay £55 [k], but executives in Cordoba are a small group [app]. A premium wallet may sell too few to cover the lost volume from a niche segment [an].\n\nConclusion: Target executives with the monogrammed £80 wallet. A sole trader cannot win a price war against a 12% cheaper rival, but can charge more for a personalised product.",
+        "question_text": "Analyse the pressure on Zorn Leather Goods of competing against a rival that is 12% cheaper.",
+        "model_answer": "Price becomes the deciding factor for buyers when products appear similar in design and quality [k]. Zorn Leather Goods makes leather wallets in Cordoba that sell for £55 and currently sells 220 wallets a month, while a rival sells at a price 12% cheaper [app]. Shoppers looking for an everyday leather wallet can save money immediately by choosing the cheaper rival rather than Zorn's £55 version [an].\n\nSmall-scale sole traders rarely have the cost base to win a prolonged price-cutting battle [k]. Zorn produces and sells 220 wallets a month as a sole trader in Cordoba, Argentina, so fixed costs such as workshop rent and tools are spread over a modest volume [app]. Matching a 12% cheaper rival by cutting the price on all 220 monthly sales would shrink revenue on wallets it already sells successfully, reducing income available to cover its own leather and workshop costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Personalisation can earn a higher price per unit",
-            "A price cut can retain existing volume"
+            "Price dominates in homogeneous product markets",
+            "Small firms lack cost scale for price wars"
           ],
           "application_max_2": [
-            "£80 monogrammed wallet for Cordoba executives",
-            "220 monthly buyers paying £55 vs a £48 cut"
+            "£55 wallets and 220 sold monthly",
+            "Rival 12% cheaper in Cordoba"
           ],
           "analysis_max_2": [
-            "Higher margin may profit even with fewer sales",
-            "A small executive niche may not cover lost volume"
+            "Immediate savings lure buyers to cheaper wallet",
+            "Across-the-board cut erodes existing margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cordoba",
+            "12% cheaper",
             "£55",
             "220 wallets",
-            "12%",
-            "£80"
+            "Cordoba"
           ]
         }
       },
@@ -6490,29 +6487,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Glenmark Toys should weigh before the educational line or the Kyoto shops.",
-        "model_answer": "Point 1: An educational line targets existing buyers [k], so part of the £12,000 can lift the £165,000 sales on the trusted Osaka name [app], with low risk [an].\n\nPoint 2: Kyoto shops bring new customers [k], which grows sales of blocks [app], but the educational line may not appeal to all buyers [an].",
+        "question_text": "Explain two reasons why Glenmark Toys' educational block line might attract fewer buyers than expected.",
+        "model_answer": "A product designed around learning may appeal to a narrower group of buyers than general wooden toys [k]. Some parents buying blocks for imaginative play may not want an explicitly educational set, which is the founder's stated worry about the new line [app]. If the range attracts only a slice of current buyers, Glenmark Toys could struggle to lift annual sales far beyond £165,000 [an].\n\nNew products also require buyers to notice and understand what makes them different [k]. Within a limited £12,000 budget, the company cannot fund both product development and heavy promotion, so many Osaka parents may never hear why the educational blocks justify their price [app]. Weak awareness at launch would leave stock sitting unsold and reduce the cash available for the rest of the £12,000 plan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "educational line targets existing buyers",
-            "shops bring new customers"
+            "Niche positioning narrows the customer base.",
+            "New products face customer awareness barriers."
           ],
           "application_max_2": [
-            "£12,000 lifts £165,000 on Osaka name",
-            "Kyoto grows block sales"
+            "Founder worries educational line will not appeal to all block buyers.",
+            "£12,000 budget split between product and promotion in Osaka."
           ],
           "analysis_max_2": [
-            "low risk with known buyers",
-            "educational line may not appeal"
+            "Sales growth on £165,000 turnover may fall short.",
+            "Unsold stock ties up scarce cash from the £12,000 budget."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Osaka",
-            "£165,000",
+            "educational block line",
             "£12,000",
-            "educational",
-            "Kyoto"
+            "£165,000",
+            "Osaka"
           ]
         }
       },
@@ -9898,29 +9894,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Linden Print in deciding whether it should spend £1.75 a print on wooden frames rather than £380 on local advertising.",
-        "model_answer": "Point 1: Frames add value to all 440 prints [k], so the £28 price resists the rival's framed print in Leipzig [app]. A framed print may justify the price and support repeat buyers [an].\n\nPoint 2: Frames cost £770 a month, more than £380 once [k], and ads can reach new Leipzig buyers [app]. New customers may grow sales faster than framing existing prints [an].\n\nConclusion: Spend £380 on advertising. The ads reach new customers, while £770 of frames mainly changes existing prints.",
+        "question_text": "Explain two reasons why customer perception of quality matters for Linden Print's £28 art prints.",
+        "model_answer": "Perceived quality allows a business to charge a premium price instead of competing only on cost [k]. Art buyers are buying decoration for their homes or workplaces, so how exclusive and well-made a print feels helps justify Linden Print's £28 price in Leipzig [app]. If buyers see the prints as special pieces of art rather than generic posters, they are less tempted by a rival offering a different presentation [an].\n\nStrong quality perceptions also support repeat purchases and word-of-mouth recommendations [k]. Selling 440 prints a month as a sole trader depends on customers trusting that each print will look good on their wall and match what they expected [app]. Once that trust is built, Linden Print can keep the £28 price firm without needing to discount heavily whenever a competitor changes its offer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Framing can defend the price of existing units",
-            "Advertising can reach new customers"
+            "Perceived quality supports premium pricing.",
+            "Quality reputation drives repeat buying and recommendations."
           ],
           "application_max_2": [
-            "£1.75 frame on 440 prints (£770 a month)",
-            "£380 advertising reaching new Leipzig buyers"
+            "High-quality art prints sold at £28 in Leipzig against a rival's framed print.",
+            "440 prints a month sold by a sole trader."
           ],
           "analysis_max_2": [
-            "A framed print may justify price and win repeat custom",
-            "New buyers may grow sales faster"
+            "Buyers who see artistic value resist rival offers without a price cut.",
+            "Customer trust protects repeat sales volume and keeps discounting unnecessary."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Leipzig",
             "£28",
+            "art prints",
             "440 prints",
-            "£1.75",
-            "£380"
+            "Leipzig"
           ]
         }
       },
@@ -10024,29 +10019,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Merrivale Foods should weigh before the protein bar or the Melbourne shops.",
-        "model_answer": "Point 1: A protein bar targets known gym buyers [k], so part of the £13,500 can lift the £185,000 sales in Brisbane [app], using the trusted snack brand [an].\n\nPoint 2: Melbourne shops open new customers [k], which grows bar sales [app], but a protein line may narrow the customer base [an].",
+        "question_text": "Explain two risks for Merrivale Foods of targeting its snack bars mainly at gym customers in Brisbane.",
+        "model_answer": "Concentrating on one customer group makes sales vulnerable to changes in that group's tastes or habits [k]. Gym-goers in Brisbane are a defined niche, and if they move on to a rival protein snack or change their fitness routines, Merrivale Foods has few other buyers to fall back on [app]. That narrow demand base could leave annual sales stuck below or falling from the current £185,000 [an].\n\nSpecialising in a protein line also limits how far the founder can diversify within the £13,500 budget [k]. Money spent developing and marketing a protein bar specifically for gyms cannot easily be turned into a product aimed at wider family snack buyers [app]. Because the founder is already concerned the protein line may narrow the customer base, tying scarce capital to one segment increases the cost of guessing its demand wrongly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "protein targets known buyers",
-            "shops open new customers"
+            "Segment concentration exposes sales to niche preference shifts.",
+            "Targeted product development reduces flexibility of limited capital."
           ],
           "application_max_2": [
-            "£13,500 lifts £185,000 in Brisbane",
-            "Melbourne grows bar sales"
+            "Protein bar aimed at local gyms in Brisbane and £185,000 steady sales.",
+            "£13,500 investment budget and founder's worry about a narrower base."
           ],
           "analysis_max_2": [
-            "uses trusted snack brand",
-            "protein may narrow buyers"
+            "Loss of gym demand leaves few alternative buyers to sustain turnover.",
+            "Scarce £13,500 capital is committed to a segment whose demand may be misjudged."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "gym customers",
             "Brisbane",
-            "£185,000",
             "£13,500",
-            "protein",
-            "Melbourne"
+            "£185,000"
           ]
         }
       },
@@ -11039,29 +11033,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Uplands Dairy should weigh before the organic powder or the Nairobi shops.",
-        "model_answer": "Point 1: An organic powder targets known buyers [k], so part of the £9,000 can lift the £140,000 sales in Kampala [app], using the trusted dairy name [an].\n\nPoint 2: Nairobi shops open new customers [k], which grows powder sales [app], but the organic line may not suit all buyers [an].",
+        "question_text": "Explain two ways a limited £9,000 investment budget shapes financial planning at Uplands Dairy.",
+        "model_answer": "A small capital budget means a large share of funds is tied up in any single project [k]. With £9,000 available against steady annual sales of £140,000 in Kampala, Uplands Dairy cannot absorb big cost overruns on new projects without dipping into cash needed for everyday milk powder production [app]. Financial planning must therefore leave a buffer for unexpected expenses rather than spending all £9,000 at once [an].\n\nTight capital also forces the founder to weigh how quickly money comes back in [k]. Cash spent on equipment, packaging or stock leaves the bank before sales receipts return, and £9,000 invested poorly could take a long time to recover [app]. Prioritising spending that brings cash back quickly protects Uplands Dairy's ability to keep its spray-dried milk powder line running smoothly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "organic targets known buyers",
-            "shops open new customers"
+            "Limited capital reduces capacity to absorb project cost overruns.",
+            "Capital budgets require prioritising returns and liquidity."
           ],
           "application_max_2": [
-            "£9,000 lifts £140,000 in Kampala",
-            "Nairobi grows powder sales"
+            "£9,000 available budget against £140,000 steady annual sales.",
+            "Need to maintain day-to-day spray-dried milk powder production in Kampala."
           ],
           "analysis_max_2": [
-            "uses trusted dairy name",
-            "organic may not suit buyers"
+            "Spending the full budget leaves no reserve for unexpected expenses.",
+            "Slow payback locks cash away from operating needs."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kampala",
-            "£140,000",
             "£9,000",
-            "organic",
-            "Nairobi"
+            "£140,000",
+            "budget",
+            "milk powder"
           ]
         }
       },
@@ -11801,29 +11794,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brookvale Teas in deciding whether it should pay £640 for a panel of 32 tasters rather than £240 for an online poll.",
-        "model_answer": "Point 1: A panel gives detailed taste views on the new masala blend [k], so 32 tasters in Munnar could guide the hill tea better than 20 feedback cards [app], helping to choose a flavour that lifts flat sales [an].\n\nPoint 2: The £240 poll reaches more buyers and costs less [k], so with flat sales the partnership can find wider tastes for the masala blend without paying £640 [app], spreading the risk across more opinions [an].\n\nConclusion: The online poll is better value, because a partnership with flat hill tea sales should gather broad data cheaply before paying £640 for only 32 tasters.",
+        "question_text": "Explain two reasons why only 20 feedback card replies give weak guidance for Brookvale Teas' new masala blend.",
+        "model_answer": "People who fill in feedback cards are not a cross-section of all buyers [k]. Only 20 replies came back to Brookvale Teas in Munnar, likely from existing customers with especially strong opinions about their usual hill tea [app]. Basing a brand-new masala blend on such a self-selected group risks choosing spice levels or aromas that ordinary tea buyers in wider markets do not enjoy [an].\n\nGeneral feedback cards also do not directly test a specific new recipe [k]. A card telling the partners that buyers like the current hill tea says little about how much cardamom, ginger or clove a masala blend should carry [app]. Without tasting responses to actual blend samples, Brookvale Teas could invest in a masala recipe that 20 polite card writers praise but too few customers buy to lift flat sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Panels give detailed taste feedback",
-            "Polls are cheaper and wider"
+            "Voluntary feedback suffers from self-selection bias.",
+            "General feedback does not substitute for product-specific testing."
           ],
           "application_max_2": [
-            "32 tasters in Munnar versus 20 feedback cards",
-            "£240 poll versus £640 panel with flat sales"
+            "20 feedback card replies received by the Munnar tea partnership.",
+            "New masala blend being developed to lift flat hill tea sales."
           ],
           "analysis_max_2": [
-            "Detailed views can choose a flavour to lift sales",
-            "Wider cheap data reduces risk with flat sales"
+            "Strong-opinion regulars mislead recipe choices for mainstream buyers.",
+            "Untested spice proportions risk producing a blend few people repurchase."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Munnar",
             "20 replies",
-            "£640",
-            "32 tasters",
-            "£240"
+            "feedback cards",
+            "masala blend",
+            "hill tea"
           ]
         }
       },
@@ -12563,29 +12555,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Harbour Lights should weigh before the premium print or the Gozo shops.",
-        "model_answer": "Point 1: A premium print targets known buyers [k], so part of the £14,000 can lift the £195,000 sales in Valletta [app], using the trusted print brand [an].\n\nPoint 2: Gozo shops open new customers [k], which grows print sales [app], but a premium line may narrow the customer base [an].",
+        "question_text": "Explain two ways Mariner & Co's steady £195,000 sales affect its approach to investing £14,000.",
+        "model_answer": "Predictable existing revenue gives a small business a stable base while it commits capital [k]. Because Mariner & Co sells framed maritime prints steadily in Valletta for £195,000 a year, the business has ongoing income to cover current overheads while £14,000 is put to work [app]. The founder can afford to judge an investment over a sensible period rather than needing immediate payback to keep the shop running [an].\n\nHowever, turnover is not spare cash and the £14,000 must still be protected [k]. Mariner & Co is a private limited company with ongoing framing, rent and staffing costs, so money taken from reserves or borrowed for the £14,000 project leaves a smaller cushion if sales dip [app]. Keeping some financial breathing room instead of committing every available penny reduces the chance of a cash squeeze on the £195,000 print business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "premium targets known buyers",
-            "shops open new customers"
+            "Stable sales provide cash flow cover during investment.",
+            "Investment outlays reduce financial reserves and liquidity buffers."
           ],
           "application_max_2": [
-            "£14,000 lifts £195,000 in Valletta",
-            "Gozo grows print sales"
+            "Steady £195,000 annual sales of framed maritime prints in Valletta.",
+            "£14,000 capital budget for a small private limited company."
           ],
           "analysis_max_2": [
-            "uses trusted print brand",
-            "premium may narrow buyers"
+            "Reliable turnover lets the founder wait for a project to build sales.",
+            "Over-committing cash leaves the £195,000 business exposed if demand softens."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Valletta",
             "£195,000",
             "£14,000",
-            "premium",
-            "Gozo"
+            "framed maritime prints",
+            "Valletta"
           ]
         }
       },

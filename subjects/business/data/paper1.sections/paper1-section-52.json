@@ -1586,30 +1586,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Isfahan Carpet Co. in deciding whether it should introduce the flow line.",
-        "model_answer": "Point 1: [k] Flow production could lift output beyond 1,200 carpets a month [app] and serve the hotel chain's standing order efficiently [an] lowering the time per rug and meeting demand.\n\nPoint 2: [k] Rebuilding 15 of the 40 looms is costly [app] and leaves the firm less able to make varied designs [an] reducing flexibility if the hotel order ends.\n\nConclusion: Isfahan Carpet Co. should add a small flow line only if the hotel order is long-term keeping other looms flexible for patterned carpets. In this case, It has 40 looms and makes 1,200 carpets a month, each rug taking a team several days.",
+        "question_text": "Explain two effects of specialised repetitive work on the weaving teams at Isfahan Carpet Co.",
+        "model_answer": "Specialising on a narrow set of tasks can speed up learning of a particular skill but reduce variety at work [k]. Weavers at Isfahan Carpet Co. currently work on patterned carpets taking a team several days on each rug across 40 looms [app]. Repeating one identical pattern all week allows hands to become very fast at that motif, yet weavers lose the mental variety of switching between different designs [an].\n\nRepetition can lower job satisfaction and weaken craft pride over time [k]. Skilled carpet weaving is a craft where workers take pride in producing varied, intricate patterns rather than duplicating one design endlessly [app]. If teams become bored or feel their broader craft skills are unused, motivation could drop, increasing absenteeism or turnover and risking inconsistency on the 1,200 carpets woven each month [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow line raises output on hotel designs",
-            "Rebuilding looms is costly and reduces flexibility"
+            "Task specialisation speeds narrow skills but reduces variety.",
+            "Boredom in repetitive work reduces motivation and job satisfaction."
           ],
           "application_max_2": [
-            "Output above 1,200 carpets with 40 looms",
-            "15 looms rebuilt for the hotel chain order"
+            "Teams taking several days on varied patterned rugs across 40 looms.",
+            "1,200 carpets woven monthly by skilled craft teams in Isfahan."
           ],
           "analysis_max_2": [
-            "Faster output meets the standing order",
-            "Lost flexibility hurts varied carpet sales"
+            "Faster motif repetition comes at the cost of broader craft variety.",
+            "Boredom or lost craft pride can lower care and consistency in weaving."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "isfahan",
-            "iran",
-            "40",
-            "1,200",
-            "15",
-            "flow line"
+            "weaving teams",
+            "40 looms",
+            "patterned carpets",
+            "repetitive"
           ]
         }
       },
@@ -5961,30 +5959,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Espoo Medical Devices Oy in deciding whether it should buy the £260,000 testers rather than fund staff development.",
-        "model_answer": "Point 1: Optical testers cut the 2% failures and 2,400 faulty gloves, meeting the hospital's near-perfect demand [k]. Automated checks are fast and consistent across 120,000 gloves [app]. Reliable quality protects the contract [an].\n\nPoint 2: Staff development at £40,000 a year may improve the skills behind the 2% failures more cheaply [k]. If the cause is handling, training could cut 2,400 faults without £260,000 [app]. The cheaper option could be tried first [an].\n\nConclusion: Espoo Medical Devices Oy should add testers because surgical gloves need near-perfect quality. Training can support them but may not deliver the required standard alone.",
+        "question_text": "Explain two consequences of pinhole failures for Espoo Medical Devices Oy and its hospital customer.",
+        "model_answer": "A pinhole in a sterile surgical glove breaks the protective barrier between patient and surgeon [k]. Even though Espoo Medical Devices Oy tests batches, a 2% pinhole failure rate out of 120,000 gloves a month puts small numbers of defective gloves into circulation [app]. If a failed glove reaches an operating theatre, it can expose a patient to infection risk and expose the maker to serious liability claims [an].\n\nFor a hospital buyer requiring near-perfect quality, receiving faulty batches undermines confidence in the supplier [k]. A hospital cannot inspect every glove on its own ward easily, so it depends on Espoo Medical Devices Oy to screen out pinholes before delivery [app]. Continued failures at 2% risk the hospital rejecting shipments or ending its supply arrangement altogether, threatening a large share of the firm's monthly output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testers deliver reliable near-perfect quality",
-            "Training is cheaper but may not meet strict standards"
+            "Defects in sterile medical goods create health and legal risks.",
+            "Buyers rely on supplier quality control and can terminate unreliable contracts."
           ],
           "application_max_2": [
-            "£260,000 testers cutting 2,400 faults on 120,000 gloves",
-            "£40,000 scheme and hospital demand"
+            "2% pinhole failure rate on 120,000 gloves produced monthly.",
+            "Hospital customer demanding near-perfect quality in Espoo."
           ],
           "analysis_max_2": [
-            "Consistent checks protect the hospital contract",
-            "Cheaper training may be insufficient for sterility"
+            "Surgical glove failures risk patient infection and compensation claims.",
+            "Rejected orders from a major hospital customer cut factory throughput and revenue."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "espoo",
-            "finland",
-            "£260,000",
-            "£40,000",
+            "pinholes",
             "2%",
-            "optical"
+            "120,000",
+            "hospital"
           ]
         }
       },
@@ -6348,30 +6344,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaohsiung Precision Co. in deciding whether it should buy the £880,000 tool changers.",
-        "model_answer": "Point 1: Tool changers could cut 2,400 scrapped housings and speed setup on 48,000 units [k]. Material savings and faster changes may win varied orders [app]. Savings on scrap could repay the £880,000 over time [an].\n\nPoint 2: The £880,000 cost is high, with 12 senior operators needing retraining [k]. An output dip during fitting may delay deliveries of 48,000 housings [app]. Lost output reduces immediate returns [an].\n\nConclusion: Kaohsiung Precision Co. should invest if scrap savings on 2,400 housings repay £880,000. It should manage the output dip during fitting.",
+        "question_text": "Explain two consequences for Kaohsiung Precision of 5% of its aluminium housings being scrapped.",
+        "model_answer": "Scrapped housings waste all the material and machine time already put into machining them [k]. When 5% of 48,000 aluminium housings are scrapped for tool wear at Kaohsiung Precision, 2,400 units a month are rejected after metal, cutting tools and operator hours have been spent on them [app]. Across 32 machines running every month, that waste uses up capacity that could have produced saleable housings [an].\n\nHigh scrap rates put pressure on customer delivery schedules and production planning [k]. Buyers ordering aluminium housings expect steady monthly quantities, yet 2,400 defective units have to be remade or replaced from remaining capacity [app]. Remaking scrapped parts crowds out machine time for good orders, so the 5% scrap problem can cause late deliveries and strained relationships with customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Changers reduce scrap and setup time",
-            "High cost and retraining with output dip"
+            "Scrap wastes materials and productive machine hours.",
+            "Defective output reduces effective capacity for fulfilling customer orders."
           ],
           "application_max_2": [
-            "2,400 scrapped housings on 48,000 output at Kaohsiung",
-            "£880,000 and 12 operators retrained"
+            "5% scrapped for tool wear on 48,000 housings across 32 machines.",
+            "2,400 wasted housings each month at Kaohsiung Precision."
           ],
           "analysis_max_2": [
-            "Material savings may recover the cost",
-            "Output dip delays deliveries and returns"
+            "Already-machined aluminium and labour are lost with every scrapped part.",
+            "Replacement runs consume capacity needed for on-time deliveries to buyers."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "kaohsiung",
-            "taiwan",
-            "£880,000",
-            "48,000",
             "5%",
-            "tool changers"
+            "scrapped",
+            "aluminium housings",
+            "48,000"
           ]
         }
       },
@@ -6477,30 +6471,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Galle Coconut Fibres Ltd in deciding whether it should install the £210,000 filtration system.",
-        "model_answer": "Point 1: The £210,000 system reuses soaking water, cutting the 30% of water used in the chemical bath on 150 tonnes of husks [k]. Staying local avoids 400 kilometres of transport and its emissions [app]. Lower water use and greener mats may retain buyers [an].\n\nPoint 2: The cheaper supplier saves £35,000 a month, or £420,000 a year, which is large [k]. The £210,000 filtration system does not generate that cash saving on 150 tonnes [app]. Buyers may not pay more for lower emissions [an].",
+        "question_text": "Explain two reasons why water management matters for a coir-mat producer such as Galle Coconut Fibres Ltd.",
+        "model_answer": "Soaking coconut husks in a chemical bath produces wastewater that can harm local surroundings if released untreated [k]. Galle Coconut Fibres Ltd uses 30% of its water in that chemical soaking bath to process 150 tonnes of husks a month [app]. Poor control of that soaking water risks polluting drains and watercourses around Galle, harming aquatic life and the neighbourhood [an].\n\nHeavy freshwater demand can also bring a factory into tension with local communities and regulators [k]. Drawing large volumes of clean water for soaking while other users in Sri Lanka need water puts pressure on shared supplies [app]. Managing water responsibly protects the goodwill of people living near the plant and reduces the chance of tighter limits or enforcement action disrupting mat production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filtration cuts water use and transport emissions",
-            "Cheaper supplier gives large monthly saving"
+            "Industrial chemical wastewater pollutes local watercourses if discharged untreated.",
+            "High water extraction can conflict with community needs and regulations."
           ],
           "application_max_2": [
-            "30% soaking water and 150 tonnes vs 400 km transport at Galle",
-            "£35,000 a month and £210,000 filtration cost"
+            "30% of water used in a chemical soaking bath in Galle.",
+            "150 tonnes of coconut husks processed monthly for coir mats."
           ],
           "analysis_max_2": [
-            "Green mats may retain eco-conscious buyers",
-            "Cost saving may matter more than emissions"
+            "Contaminated runoff damages aquatic ecosystems near the factory.",
+            "Community and regulatory pressure can lead to restrictions on plant operation."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "galle",
-            "sri lanka",
-            "£210,000",
-            "£35,000",
+            "water management",
+            "soaking bath",
             "30%",
-            "filtration"
+            "150 tonnes"
           ]
         }
       },
@@ -6606,30 +6598,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lodz Textile Sp. z o.o. in deciding whether it should accept the clothing brand's order at £19 a metre.",
-        "model_answer": "Point 1: At £19 a metre the order still exceeds the £14 variable cost, adding £5 contribution [k]. Output of 80,000 metres already exceeds the 60,000 break-even, so no extra fixed cost is needed [app]. The 15,000 metres would add £75,000 to profit [an].\n\nPoint 2: A price of £19 is below the normal £24 and could undercut other clothing brands [k]. If other buyers demand the same price, the £600,000 fixed costs must be covered at lower margins [app]. The brand may gain power to push prices down further [an].",
+        "question_text": "Explain two effects on Lodz Textile's break-even position of changes in fixed factory costs.",
+        "model_answer": "Break-even output rises when fixed costs increase because each unit contributes only a fixed amount towards them [k]. Denim sells at £24 with a £14 variable cost, giving £10 contribution towards £600,000 of fixed costs on current output of 80,000 metres [app]. If annual fixed bills climb above £600,000, Lodz Textile needs to sell more metres before total contribution matches total fixed costs [an].\n\nHigher fixed costs narrow the margin of safety when capacity and output stay unchanged [k]. With output at 80,000 metres rather than rising on demand, every extra pound of fixed rent or loom maintenance eats into the buffer above break-even [app]. A fixed-cost increase therefore turns a comfortable profit cushion into a thinner one unless the £24 price or the £14 variable cost improves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price above variable cost gives positive contribution",
-            "Lower price may undercut other customers"
+            "Break-even volume is fixed costs divided by unit contribution.",
+            "Higher fixed costs reduce margin of safety at unchanged output."
           ],
           "application_max_2": [
-            "£19 vs £14 and 80,000 metres above 60,000 break-even",
-            "£24 normal price and £600,000 fixed costs"
+            "£24 price, £14 variable cost and £10 contribution on denim.",
+            "£600,000 fixed costs against 80,000 metres of output."
           ],
           "analysis_max_2": [
-            "Adds £75,000 profit with no extra fixed cost",
-            "Could trigger wider discounting"
+            "Rising fixed bills require more metre sales to break even.",
+            "A smaller buffer above break-even raises loss risk if demand dips."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lodz",
-            "poland",
-            "£24",
-            "£14",
+            "fixed costs",
             "£600,000",
-            "£19"
+            "break-even",
+            "£24"
           ]
         }
       },

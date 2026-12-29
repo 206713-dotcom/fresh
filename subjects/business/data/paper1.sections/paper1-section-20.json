@@ -2424,28 +2424,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bayan Lepas Circuits Ltd in deciding whether it should introduce daily shift handover meetings rather than rely on the noticeboard.",
-        "model_answer": "Point 1: Handover meetings pass information directly and allow questions [k]. At Bayan Lepas Circuits Ltd 150 of 250 staff do not read the noticeboard and the night shift misses changes to circuit boards [app], so daily discussion helps the 11 technician posts share expertise across three shifts [an].\n\nPoint 2: Daily meetings take time and can be rushed at shift change [k]. The 250 staff at Bayan Lepas Circuits Ltd work three shifts in Penang [app], and area noticeboards plus digital updates could reach everyone without stopping work [an].",
+        "question_text": "Analyse the barriers to effective communication on the shop floor at Bayan Lepas Circuits Ltd.",
+        "model_answer": "Communication fails when the channel used by management does not reach the people expected to act on the message [k]. Bayan Lepas Circuits Ltd relies on one noticeboard in the main office in Penang, and only 40% of its 250 staff read it each week [app]. With 250 workers split across three shifts, a majority never see posted changes to instructions on time, so circuit board operators on the night shift continue using old procedures [an].\n\nPoor feedback between shifts compounds the problem when skilled cover is thin on the ground [k]. Handover problems at Bayan Lepas Circuits Ltd arise alongside 11 vacant technician posts, a 14% labour turnover rate and 4.6% absence [app]. When technician cover is already stretched by vacancies and absence, fewer experienced staff are available at shift change to clarify missed noticeboard instructions, allowing wiring or assembly faults to carry over from one shift to the next [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Handovers pass information directly and allow questions",
-            "Daily meetings take time and may be rushed"
+            "Communication fails if the channel misses the audience",
+            "Weak feedback across shifts lets errors pass downstream"
           ],
           "application_max_2": [
-            "150 of 250 staff ignore the noticeboard in Penang",
-            "11 technician posts vacant across three shifts"
+            "One noticeboard read by 40% of 250 staff",
+            "11 vacant technician posts, 14% turnover and 4.6% absence"
           ],
           "analysis_max_2": [
-            "Changes reach the night shift and expertise is shared",
-            "Area boards and digital updates may work without lost time"
+            "Night shift works from outdated instructions",
+            "Thin technician cover lets board faults carry over"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "150",
-            "250 workers",
-            "night shift",
-            "11 technician posts"
+            "40%",
+            "250",
+            "noticeboard",
+            "11"
           ]
         }
       },
@@ -3292,28 +3292,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aburra Flowers Ltd in deciding whether it should spend £48,000 on an induction programme rather than on a pay rise.",
-        "model_answer": "Point 1: Induction addresses the chemical accidents directly, and £48,000 is only slightly above the £21,600 already lost through 24 accidents [k]; at the Medellin greenhouses new staff on the 18 vacant posts would learn safe handling before starting [app], so injuries should fall and the 24% turnover may ease [an].\n\nPoint 2: A pay rise would be felt by all 160 staff immediately and might reduce the 9.8% absence caused by low morale [k]; induction also takes experienced pickers away from the greenhouses to train newcomers at Aburra Flowers Ltd [app], so output could suffer during the export season [an].",
+        "question_text": "Analyse how high labour turnover and absence affect production at Aburra Flowers Ltd's greenhouses.",
+        "model_answer": "High labour turnover removes experienced workers faster than replacements can learn the job, disrupting planned output [k]. Aburra Flowers Ltd reports 24% labour turnover and 18 vacant greenhouse posts among its 160 staff growing chrysanthemums for export near Medellin [app]. Constantly losing and replacing pickers leaves experienced hands covering larger sections of the greenhouses, so flower cutting falls behind schedule and supervision becomes stretched [an].\n\nAbsenteeism deepens a staffing shortage because it reduces the workforce on duty from day to day [k]. With absence running at 9.8% alongside 18 unfilled posts, the number of staff actually picking in the greenhouses on a typical day is well below the 160 listed on the payroll [app]. Chrysanthemums cut late or left standing in the heat lose freshness and shelf life, which weakens the quality of export consignments sent to overseas buyers and can cost repeat orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training can remove safety risks that a pay rise cannot address.",
-            "A pay rise can improve morale across the whole workforce quickly."
+            "Turnover depletes experienced labour",
+            "Absence reduces daily staffing unpredictably"
           ],
           "application_max_2": [
-            "£48,000 induction versus £21,600 lost to 24 chemical accidents.",
-            "160 staff, 18 vacant greenhouse posts and 9.8% absence near Medellin."
+            "24% turnover and 18 vacancies among 160 staff",
+            "9.8% absence in chrysanthemum greenhouses"
           ],
           "analysis_max_2": [
-            "Safer staff should have fewer accidents and may stay longer.",
-            "Training time may reduce output and a pay rise may better lift morale."
+            "Slower picking stretches remaining staff",
+            "Loss of freshness damages export orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "24 accidents",
-            "£21,600",
-            "18 vacant greenhouse posts",
-            "24% turnover"
+            "24%",
+            "9.8%",
+            "18",
+            "chrysanthemums"
           ]
         }
       },
@@ -5639,28 +5639,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cork Harbour Seafood Ltd in deciding whether it should give the five team leaders budgets and authority to stop unsafe work.",
-        "model_answer": "Point 1: Empowerment removes the wait for the owner, so ice is ordered and unsafe lines stop at once [k]; the £17,500 monthly budget is small against spoiled mussels and trusted leaders can help fill the 7 factory posts in Cork [app], so freshness and morale should improve [an].\n\nPoint 2: Five leaders spending £3,500 each could overspend or buy inconsistently [k]; stopping a line without the owner may cause unnecessary delays at Cork Harbour Seafood Ltd [app], so the owner could lose control of cash in a low-margin business [an].",
+        "question_text": "Analyse how centralised decision-making affects day-to-day factory operations at Cork Harbour Seafood Ltd.",
+        "model_answer": "Centralisation concentrates decision-making authority at the top of the hierarchy rather than delegating it to junior managers [k]. At Cork Harbour Seafood Ltd five team leaders must ask the owner before ordering ice, stopping a line or changing a shift, and decisions wait until he returns [app]. A business processing fresh mussels therefore has operational choices that cannot be taken at the point where the problem actually appears on the factory floor [an].\n\nDelays caused by a single decision bottleneck grow worse when staffing is already stretched [k]. Cork Harbour Seafood Ltd has 135 staff with a 5.0% absence rate, 14% labour turnover and 7 factory posts vacant [app]. When a line needs stopping for safety or ice needs ordering quickly, team leaders covering absent workers cannot act until the owner is present, which increases spoilage risks on fresh seafood and frustrates supervisors trying to manage their teams [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Empowerment speeds responses and motivates staff.",
-            "Too much autonomy risks inconsistent spending and delays."
+            "Centralisation delays operational decisions at lower levels",
+            "Bottlenecks worsen under staffing pressure"
           ],
           "application_max_2": [
-            "Five leaders × £3,500 = £17,500 a month; 7 factory posts vacant in Cork.",
-            "135 staff processing mussels; owner approves all decisions."
+            "Five team leaders must ask owner about ice, lines and shifts",
+            "135 staff, 7 vacancies and 5.0% absence"
           ],
           "analysis_max_2": [
-            "Faster ice orders should cut spoilage.",
-            "Weak controls could waste money."
+            "Decisions stall until owner returns",
+            "Delays raise spoilage risk and frustrate team leaders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "five team leaders",
-            "order ice",
-            "7 factory posts",
-            "£3,500"
+            "ordering ice",
+            "135 staff",
+            "owner"
           ]
         }
       },

@@ -8270,28 +8270,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Barrowden Bakeries in deciding whether it should rotate staff between mixing, baking and packing every two hours.",
-        "model_answer": "Point 1: Variety addresses the boredom behind 36% turnover and 11.4% absence [k], and at Barrowden Bakeries multi-skilled staff make the 16 packing vacancies easier to cover [app], so continuity improves [an].\n\nPoint 2: Rotating every two hours interrupts output of 22,000 loaves a day [k], and with 110 staff needing retraining, quality may fall if no one becomes expert at a task [app], so efficiency could drop [an].\n\nConclusion: Rotation should be introduced less often than every two hours, because replacing staff costs more than occasional task changes.",
+        "question_text": "Analyse how low motivation among packing staff affects costs and output at Barrowden Bakeries.",
+        "model_answer": "Unmotivated employees are more likely to be absent, which raises cover and overtime costs for employers [k]. Packing staff at Barrowden Bakeries repeat the same task for eight hours a day and absence has reached 11.4% among its 110 staff in Bangladesh [app]. With more than a tenth of the workforce away on an average day, remaining employees have to work faster or take on extra packing shifts to keep 22,000 loaves a day moving out to supermarkets [an].\n\nLow morale also shows up in high labour turnover, which adds recruitment and training expense [k]. Barrowden Bakeries is carrying 36% labour turnover and 16 open packing vacancies right now [app]. Continually hiring and training new packers for those 16 posts adds indirect costs and puts inexperienced workers onto packing lines, where slower speeds and mistakes threaten the on-time delivery of 22,000 loaves a day to supermarket buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Variety reduces boredom and absence",
-            "Frequent rotation disrupts production and quality"
+            "Low motivation drives up absenteeism",
+            "Turnover increases recruitment and training expense"
           ],
           "application_max_2": [
-            "36% turnover and 16 packing vacancies at Barrowden Bakeries",
-            "22,000 loaves a day with 110 staff"
+            "11.4% absence on eight-hour shifts among 110 staff",
+            "36% turnover and 16 packing vacancies"
           ],
           "analysis_max_2": [
-            "Multi-skilling helps cover vacancies",
-            "Retraining may lower daily output and quality"
+            "Cover demands raise daily packing costs",
+            "Inexperienced packers threaten 22,000 daily loaves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Barrowden Bakeries",
             "11.4%",
-            "16 packing vacancies",
-            "36%"
+            "36%",
+            "16",
+            "22,000 loaves"
           ]
         }
       },
@@ -10484,28 +10484,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coldharbour Textiles in deciding whether it should dismiss the three late workers as well as making the 48 redundancies.",
-        "model_answer": "Point 1: Repeated lateness is a conduct issue separate from redundancy [k]. With two weaving lines closing, six vacancies frozen and 260 workers left at Coldharbour Textiles, reliable attendance is important, so dismissing the three persistent latecomers protects standards [app]. This shows other workers that behaviour still matters even while 48 jobs are cut [an].\n\nPoint 2: Dismissing staff while 48 lose their jobs for demand reasons can look harsh and damage trust [k]. At Coldharbour Textiles demand has fallen 30% and turnover is 9% with 5.0% absence [app], so harsh handling may raise turnover further and make the remaining workers less private limited company during the redundancies [an].",
+        "question_text": "Analyse the impact of falling demand and closing two weaving lines on the remaining workforce at Coldharbour Textiles.",
+        "model_answer": "A fall in product demand forces firms to scale back capacity, reducing the number of roles available to existing staff [k]. Coldharbour Textiles faces a 30% fall in demand and is closing two weaving lines, putting 48 jobs at risk out of a workforce of 260 that previously made 1,300,000 metres of cloth a year [app]. Employees whose positions survive the line closures work in a smaller organisation and see colleagues lose their jobs, which generates insecurity about further cutbacks [an].\n\nReducing capacity also strips away the buffer of spare staff needed to cover everyday absence [k]. Coldharbour Textiles has 6 vacancies frozen, labour turnover of 9% and an absence rate of 5.0% [app]. With recruitment frozen and leavers not replaced, remaining weavers on the surviving lines have to pick up extra shifts and cover absent colleagues, which increases fatigue and can drive turnover and absence even higher than 9% and 5.0% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lateness is a conduct issue separate from redundancy",
-            "Dismissals during redundancies can damage trust and morale"
+            "Falling demand forces capacity reduction",
+            "Smaller staffing buffers worsen absence cover"
           ],
           "application_max_2": [
-            "Two weaving lines close and six vacancies are frozen for 260 workers",
-            "Demand fell 30% with 9% turnover and 5.0% absence"
+            "30% demand fall and 48 affected jobs among 260 workers",
+            "6 frozen vacancies, 9% turnover and 5.0% absence"
           ],
           "analysis_max_2": [
-            "Fewer late arrivals protect standards among remaining staff",
-            "Harsh handling may raise turnover during the 48 redundancies"
+            "Job insecurity rises among survivors",
+            "Heavier workloads push turnover and absence higher"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Coldharbour Textiles",
-            "48 jobs",
-            "three workers",
-            "30%"
+            "30%",
+            "two weaving lines",
+            "48",
+            "5.0%"
           ]
         }
       },

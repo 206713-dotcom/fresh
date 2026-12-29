@@ -1823,30 +1823,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Calderon Foods Ltd in deciding whether it should spend £540,000 on branding rather than cut its price to £2.95.",
-        "model_answer": "Point 1: [k] Branding defends price without cutting revenue. [app] Branding protects the £3.20 price against a 12% cheaper Brazilian rival without slashing the £3,520,000 revenue. [an] This builds lasting loyalty for the 1,100,000-packet business in Colombia.\n\nPoint 2: [k] A price cut can win share quickly. [app] A 6% stronger peso lowers packaging costs, so £2.95 might be affordable and win buyers in Bogota. [an] A cut could respond faster to the Brazilian threat than branding.\n\nConclusion: A price cut against a lower-cost import is hard to reverse. Calderon Foods Ltd should invest in £540,000 of branding to build lasting loyalty in Colombia.",
+        "question_text": "Explain two reasons why a 12% price gap can cause coffee shoppers to switch brands quickly.",
+        "model_answer": "Coffee packets are a familiar repeat purchase that shoppers compare easily on supermarket shelves [k]. When Calderon Foods Ltd charges £3.20 while a Brazilian brand is 12% cheaper, buyers in Bogota can spot the saving immediately on their weekly shop [app]. Because the product looks similar in size and use, many price-conscious shoppers switch without needing weeks to think about it [an].\n\nSwitching from one coffee packet to another costs the buyer nothing extra and involves little risk [k]. A shopper does not have to sign a contract or buy equipment to try a rival coffee, so changing brand costs only the packet price itself [app]. That low barrier to switching makes Calderon Foods Ltd's 1,100,000 home-market packets vulnerable to further losses whenever a cheaper import is placed beside its own £3.20 packet [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Branding defends price and builds loyalty",
-            "A price cut can win share quickly"
+            "Transparent pricing on repeat goods speeds up comparison.",
+            "Low switching costs encourage brand switching."
           ],
           "application_max_2": [
-            "£540,000 branding protects £3.20 and £3,520,000 revenue",
-            "6% stronger peso makes £2.95 affordable in Bogota"
+            "Calderon's £3.20 packet against a 12% cheaper Brazilian coffee.",
+            "1,100,000 packets sold annually in the Bogota home market."
           ],
           "analysis_max_2": [
-            "Branding builds lasting loyalty for 1,100,000 packets",
-            "A cut responds faster to the 12% cheaper rival"
+            "Shoppers spot and act on price gaps during routine shopping trips.",
+            "Easy trial of rival brands lets small price advantages turn into quick volume losses."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20%",
-            "5%",
             "12%",
-            "6%",
-            "£540,000",
-            "Bogota"
+            "£3.20",
+            "coffee",
+            "1,100,000 packets"
           ]
         }
       },
@@ -2830,29 +2828,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrel Coffee Ltd in deciding whether it should certify all its beans rather than just commission the £150,000 audit.",
-        "model_answer": "Point 1: Full certification removes the child labour risk and protects the grocery listing for 780,000 kilograms of beans [k]; the £514,800 cost is an investment in the brand sold in Seattle [app]; losing three cafes and a grocery listing would cost more than £514,800 in lost sales [an].\n\nPoint 2: The £514,800 bill is high compared with a £150,000 audit [k]; the estate may be cleared by the audit, making certification unnecessary [app]; spending £514,800 before the facts are known could waste cash that protects the 780,000 kg business [an].",
+        "question_text": "Analyse the reputational damage Kestrel Coffee Ltd risks if allegations about uncertified beans are confirmed.",
+        "model_answer": "Brand reputation in ethically sensitive consumer markets depends on whether a firm's practices match its public claims [k]. Only 40% of Kestrel Coffee Ltd's beans are fair-trade certified, and a campaign group has linked uncertified beans from one estate to child labour [app]. Roasting 780,000 kilograms a year for customers in Seattle and beyond, Kestrel risks having its brand name associated in the public mind with child exploitation if the allegation proves true [an].\n\nReputational harm in food and drink tends to spread from consumer groups to retail buyers rapidly [k]. Three cafes have already threatened to drop Kestrel Coffee Ltd's brand, and the company has a major grocery listing still to be decided [app]. Cafes and grocery buyers fear backlash from their own customers, so losing confidence among three cafe clients and putting the grocery listing in doubt could remove important sales channels far beyond the volume bought from the disputed estate [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification removes ethical risk and protects reputation",
-            "An audit is a cheaper first step that may clear the supplier"
+            "Ethical claims create reputational exposure when unverified",
+            "Business buyers avoid brands linked to consumer controversy"
           ],
           "application_max_2": [
-            "£514,800 certification of 780,000 kg versus a £150,000 audit in Seattle",
-            "Three cafes threaten to drop the brand over child labour claims"
+            "Only 40% certified among 780,000 kg roasted",
+            "Three cafes threaten to leave and grocery listing undecided"
           ],
           "analysis_max_2": [
-            "Losing the grocery listing would cost more than certification",
-            "Certifying before audit results risks wasting £514,800"
+            "Child labour link damages consumer trust",
+            "Cafes and grocers cut listings to protect themselves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "three cafes",
-            "£514,800",
-            "£150,000",
             "40%",
-            "Seattle"
+            "780,000 kilograms",
+            "three cafes",
+            "child labour"
           ]
         }
       },
@@ -3459,29 +3456,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redcliff Mining Ltd in deciding whether it should buy the £6,000,000 crusher rather than pay a dividend.",
-        "model_answer": "Point 1: A 9% unit cost cut from the crusher helps absorb the £1,120,000 tax rise on £28,000,000 revenue [k]; the 380,000 tonnes of iron ore in Perth become cheaper to extract [app]; lower unit costs support dividends in future years rather than just now [an].\n\nPoint 2: Shareholders want a dividend now, and a 4% weaker pound already lifts export receipts without spending £6,000,000 [k]; paying out cash avoids tying up £6,000,000 in a crusher [app]; if ore prices fall, the investment cannot be recovered quickly [an].",
+        "question_text": "Explain two effects on Redcliff Mining Ltd of currency movements affecting its export receipts.",
+        "model_answer": "Exchange rate movements change the value of overseas sales when converted back into a miner's home currency [k]. The pound has fallen by 4%, which boosts export receipts earned on the 380,000 tonnes of iron ore Redcliff Mining Ltd extracts in Perth [app]. Receiving more value on each tonne exported gives the company stronger revenue before local mining and wage bills are paid [an].\n\nCurrency values can move back again, making export income harder to predict [k]. Redcliff Mining Ltd books £28,000,000 of annual revenue partly shaped by exchange rates, while a 7% resources tax now applies to revenue [app]. If the currency swings the other way, sterling earnings on exports can drop just as quickly, so managers cannot treat the 4% exchange gain as a permanent part of future revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Efficiency investment can absorb a tax increase",
-            "Shareholders may prefer current dividends to capital spending"
+            "Exchange rates alter the home-currency value of export earnings.",
+            "Currency volatility creates revenue uncertainty over time."
           ],
           "application_max_2": [
-            "9% cost cut and £1,120,000 tax rise on £28,000,000 revenue in Perth",
-            "4% weaker pound boosts receipts versus £6,000,000 crusher cost"
+            "4% weaker pound boosting export receipts for Perth iron ore sales.",
+            "£28,000,000 revenue on 380,000 tonnes alongside a 7% revenue tax."
           ],
           "analysis_max_2": [
-            "Lower costs allow sustained dividends after the investment",
-            "Spending now delays returns to shareholders"
+            "A weaker currency lifts converted returns on exported ore.",
+            "Reversible exchange gains make future export income and tax flows less predictable."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,120,000",
-            "£28,000,000",
+            "currency movements",
             "4%",
-            "£6,000,000",
-            "Perth"
+            "export receipts",
+            "£28,000,000"
           ]
         }
       },
@@ -5097,29 +5093,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverdale Brewery Ltd in deciding whether it should fund the £520,000 solar roof rather than the £90,000 audit.",
-        "model_answer": "Point 1: Cutting 589 tonnes, or 19%, gives investors a credible plan for the 3,100-tonne footprint [k]; the £520,000 roof makes a large visible cut in Prague [app]; disclosure rules reward a substantial, lasting reduction [an].\n\nPoint 2: The £90,000 audit is far cheaper and may find 6% savings without heavy spending [k]; a small cut may still look weak next to rivals [app]; spending £520,000 before the audit could waste money [an].\n\nConclusion: Commission the audit first, then fund the solar roof if savings are modest; disclosure requires visible and lasting cuts in Prague.",
+        "question_text": "Explain two consequences for Silverdale Brewery Ltd of public carbon reporting under the new disclosure rules.",
+        "model_answer": "Public disclosure makes a firm's environmental performance visible to investors and the wider public [k]. From next year Silverdale Brewery Ltd must publish its carbon footprint, which is currently 3,100 tonnes on output of 6,800,000 litres of beer in Prague [app]. Because figures become public, vague promises are no longer enough and investors can compare the brewery's reported progress directly against its published baseline [an].\n\nPublishing a high footprint without a credible plan can damage stakeholder confidence [k]. Investors have already said they want a credible plan, and a report showing 3,100 tonnes with only modest reductions risks signalling that management is slow on environmental issues [app]. That perception could weaken investor support when Silverdale Brewery Ltd next seeks finance, whereas a falling reported figure would support its reputation in Prague [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Large emission cuts strengthen credibility with investors",
-            "A cheap audit may deliver adequate savings"
+            "Disclosure increases transparency and comparability for stakeholders.",
+            "Public reporting links environmental performance to reputation and finance access."
           ],
           "application_max_2": [
-            "589 tonnes saved from 3,100 tonnes in Prague versus a £90,000 audit",
-            "£520,000 solar roof and 6% possible audit savings on 6,800,000 litres"
+            "3,100-tonne footprint and 6,800,000 litres brewed in Prague.",
+            "Investors demanding a credible plan before the first report next year."
           ],
           "analysis_max_2": [
-            "A big cut satisfies disclosure expectations",
-            "An audit-first approach avoids premature spending"
+            "Reported data let investors track progress against a fixed baseline.",
+            "A weak report can undermine investor support for future finance."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3,100",
-            "589",
-            "£520,000",
-            "£90,000",
-            "Prague"
+            "3,100 tonnes",
+            "disclosure rules",
+            "investors",
+            "6,800,000 litres"
           ]
         }
       },
@@ -9885,29 +9880,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernbank Retail Ltd in deciding whether it should invest £900,000 in the discount format rather than close three stores.",
-        "model_answer": "Point 1: [k] A discount offer can win cost-conscious shoppers. [app] The £900,000 format suits an area with 6.4% unemployment and could protect £14,000,000 of revenue in Glasgow. [an] It retains 780 staff and reach across 26 stores instead of cutting capacity.\n\nPoint 2: [k] Closing stores saves costs quickly. [app] Shutting three stores cuts overheads when spending may fall 5%, while £900,000 is risky with a 4% price-cut alternative. [an] A discount format may fail if customers simply have less to spend.\n\nConclusion: Invest in the format, because closures cut revenue permanently while a budget offer can win customers. Monitor the 5% spending fall and close stores only if the format fails.",
+        "question_text": "Explain two effects on Fernbank Retail Ltd's costs and profit if local consumer spending falls by 5%.",
+        "model_answer": "A fall in consumer spending reduces retail revenue even when shop running costs stay fixed [k]. Local spending may fall by 5% after benefit changes, on a business earning £14,000,000 across 26 stores in Glasgow [app]. If Fernbank Retail Ltd's sales fall by a similar proportion, lost sales income is not matched by an equal fall in shop costs [an].\n\nPayroll for store staff represents a large commitment that cannot be switched off quickly [k]. Fernbank employs 780 staff across its 26 stores, and those wages still have to be paid when shoppers spend less in each shop [app]. With less gross profit coming through the tills and fixed staff and store costs continuing, overall company profit falls by more in proportion than the initial 5% dip in spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discount formats attract budget shoppers and protect revenue",
-            "Store closures cut costs but reduce reach"
+            "Operating leverage magnifies revenue drops into larger profit drops.",
+            "Retail staffing costs are sticky in the short run."
           ],
           "application_max_2": [
-            "£900,000 format with 6.4% unemployment in Glasgow",
-            "Three closures vs £900,000 risk after 5% spending fall"
+            "5% possible fall in local spending against £14,000,000 revenue.",
+            "26 Glasgow stores and 780 staff on the payroll."
           ],
           "analysis_max_2": [
-            "Format keeps 26 stores and 780 staff",
-            "Discount may fail if incomes keep falling"
+            "Fixed shop costs continue to be incurred against lower sales income.",
+            "Wage bills across 780 staff squeeze remaining margins sharply."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6.4%",
-            "£700,000",
-            "£900,000",
-            "4%",
-            "Glasgow"
+            "5%",
+            "spending",
+            "£14,000,000",
+            "780 staff"
           ]
         }
       },
@@ -12405,29 +12399,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelvin Steel Ltd in deciding whether it should support the 22% duty rather than cut £1,400,000 of costs.",
-        "model_answer": "Point 1: [k] Duties restore fair competition. [app] A 22% duty lifts the Chinese £610 price and protects Kelvin's £93,600,000 pipe business in South Africa. [an] It shields the 120,000-tonne operation from unfair pricing without cutting output.\n\nPoint 2: [k] Duties may be slow and uncertain. [app] Regulators may delay, while £1,400,000 of cost cuts and a 3% weaker rand help immediately in Port Elizabeth. [an] Waiting for a duty leaves the firm exposed to £610 pipe in the meantime.\n\nConclusion: Cut costs now and support the duty too, because self-help is certain while regulators may take time. The combination protects the £93,600,000 business both now and later.",
+        "question_text": "Explain two effects on Kelvin Steel Ltd of the rand weakening by 3%.",
+        "model_answer": "A weaker home currency lowers the price foreign buyers pay in their own currency for exported goods [k]. With the rand down 3%, steel pipe made by Kelvin Steel Ltd in Port Elizabeth becomes cheaper for overseas buyers paying in dollars or pounds [app]. That currency help makes it easier for Kelvin to sell some of its 120,000 tonnes of annual pipe abroad to buyers outside South Africa [an].\n\nA weaker rand also raises the local currency cost of imported equipment, parts and inputs [k]. If Kelvin Steel Ltd imports machinery spares or specialist mill components priced in foreign currency, a 3% depreciation increases what it must pay in rand [app]. Those extra costs push up spending inside the business just as it faces Chinese pipe at £610 against its own £780 price, narrowing room to cut costs without margin losses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Duties protect firms from unfair low-priced imports",
-            "Cost cuts and currency moves help immediately"
+            "Currency depreciation boosts export price competitiveness.",
+            "Currency depreciation raises the domestic cost of imported inputs."
           ],
           "application_max_2": [
-            "22% duty raises £610 price on £93,600,000 pipe",
-            "£1,400,000 savings and 3% weaker rand in Port Elizabeth"
+            "3% weaker rand for a South African pipe producer selling 120,000 tonnes.",
+            "£780 selling price versus £610 dumped Chinese pipe in Port Elizabeth."
           ],
           "analysis_max_2": [
-            "Duties shield output without cutting production",
-            "Regulatory delay leaves the firm exposed"
+            "Cheaper foreign-currency prices open doors to more overseas buyers.",
+            "Dearer imported parts add cost pressure while competing with £610 pipe."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£610",
-            "£780",
-            "22%",
+            "rand",
             "3%",
-            "Port Elizabeth"
+            "Port Elizabeth",
+            "£780"
           ]
         }
       },

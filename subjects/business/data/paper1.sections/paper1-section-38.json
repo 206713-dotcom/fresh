@@ -794,28 +794,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riverbend Freight Ltd in deciding whether it should buy eight new trucks.",
-        "model_answer": "Point 1: [k] Own trucks improve reliability. [app] Eight new trucks should satisfy European retailers and support £1.2 million revenue. [an] Better service can win more garment contracts.\n\nPoint 2: [k] Buying vehicles needs capital and upkeep. [app] The 15 office staff still depend on 30 drivers, and maintenance adds cost. [an] Idle trucks in quiet months would waste money.\n\nConclusion: Buy only if demand keeps eight trucks busy. Otherwise subcontractors keep costs flexible. In this case, It earned £1.2 million last year and employs 30 drivers plus 15 office staff.",
+        "question_text": "Analyse the pressures European retailers' delivery demands place on Riverbend Freight Ltd's workforce and operations.",
+        "model_answer": "Service businesses depend on delivering the right service reliably within agreed timescales [k]. Riverbend Freight Ltd transports garments from factories in Dhaka to ports, earning £1.2 million last year with 30 drivers and 15 office staff [app]. When European retailers now demand faster delivery, both the drivers on the road and the 15 office staff scheduling routes have to compress loading, driving and paperwork times without losing track of cargo [an].\n\nFaster delivery targets can clash with vehicle capacity and driver availability [k]. Riverbend already employs 30 drivers to move garment loads from factories to ports, and traffic or port congestion around Dhaka is outside the company's control [app]. Pressed to meet tighter turnaround times for the same £1.2 million business, drivers face longer working days and office staff must coordinate dispatches more precisely, otherwise late arrivals at the port risk penalties or lost garment contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Own trucks improve reliability",
-            "Buying vehicles needs capital and upkeep"
+            "Tertiary services sell reliability and timeliness",
+            "External congestion limits speed improvements"
           ],
           "application_max_2": [
-            "Eight trucks and £1.2 million revenue at Riverbend Freight Ltd",
-            "30 drivers and 15 office staff in Dhaka"
+            "30 drivers and 15 office staff moving garments to ports",
+            "£1.2 million revenue and faster European delivery demands"
           ],
           "analysis_max_2": [
-            "Better service wins garment contracts",
-            "Idle trucks waste money in quiet months"
+            "Tighter schedules stretch coordination and drivers",
+            "Port delays threaten retailer contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "eight",
-            "£1.2 million",
             "30 drivers",
-            "Dhaka"
+            "15 office staff",
+            "£1.2 million",
+            "faster delivery"
           ]
         }
       },
@@ -9080,28 +9080,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Sunset Cruises Ltd over whether to discount catamaran trips or limit sailings.",
-        "model_answer": "Point 1: Crew vs cost [k]. Forty crew want secure hours [app], but more sailings raise costs against the £310,000 profit [an].\n\nPoint 2: Tourists vs revenue [k]. Tourists want lower prices in Barbados [app], but discounts reduce the £1.55 million revenue [an].",
+        "question_text": "Analyse two effects on Sunset Cruises Ltd's 40 crew of pursuing its survival objective during the slow season.",
+        "model_answer": "A survival objective prioritises keeping the business trading through difficult periods above expanding capacity or maximising profit [k]. Sunset Cruises Ltd earns a profit of £310,000 on £1.55 million revenue after a slow season, with its 40 crew in Bridgetown relying on the catamaran tours for secure hours [app]. Keeping sailings focused on covering costs protects the viability of the company itself, which gives those 40 workers a much stronger prospect of keeping their jobs once the slow season passes [an].\n\nFalling revenue during a quiet season often forces managers to adjust capacity and working hours before making staff redundant [k]. Limiting catamaran sailings in Bridgetown would reduce fuel and port outgoings, but it also cuts the number of shifts available to the crew whose secure hours depend on regular departures [app]. Even if the £310,000 profit base is defended, unpredictable shift patterns and smaller weekly pay packets could push experienced crew to seek steadier maritime work elsewhere in Barbados [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Secure hours conflict with cost",
-            "Lower prices conflict with revenue"
+            "Survival prioritises business continuity",
+            "Capacity cuts reduce available staff hours"
           ],
           "application_max_2": [
-            "Forty crew",
-            "Tourists in Barbados"
+            "£310,000 profit on £1.55 million revenue",
+            "Limiting sailings reduces crew shifts in Bridgetown"
           ],
           "analysis_max_2": [
-            "Raises costs",
-            "Reduces £1.55 million"
+            "Protects jobs for the 40 crew",
+            "Unpredictable pay encourages crew to leave"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Forty crew",
-            "lower prices",
             "£310,000",
-            "Barbados"
+            "£1.55 million",
+            "40",
+            "Bridgetown"
           ]
         }
       },

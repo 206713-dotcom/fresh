@@ -794,29 +794,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Moorhen Dairy Ltd in deciding whether it should raise milk prices by 8% or reduce herd size to protect cash flow.",
-        "model_answer": "Point 1: [k] An 8% price rise brings in extra monthly revenue that can cover higher feed costs [app], so on £940,000 a month Moorhen Dairy Ltd would gain £75,200, roughly covering the £75,000 feed increase [an], protecting cash flow while keeping the herd intact.\n\nPoint 2: [k] Cutting the herd lowers feed costs but reduces future milk output [app], and with inflation at 8.1%, Kampala households may cut milk purchases anyway [an], so an 8% rise could shrink litres sold and leave revenue lower.",
+        "question_text": "Explain two features of selling fresh milk that make cash flow especially important to Moorhen Dairy Ltd.",
+        "model_answer": "Fresh milk is highly perishable and loses its value if it cannot be sold quickly [k]. Moorhen Dairy Ltd sells fresh milk in Kampala for £940,000 a month, so income depends on a rapid daily turnover of milk from farm to customer [app]. Milk that is not sold and chilled in time is wasted, turning the cost of producing it into lost cash rather than delayed revenue [an].\n\nDairy cash outflows happen regularly and suppliers expect prompt settlement [k]. Feed for the herd is a continuing expense and its cost has climbed by £75,000 a month, while cows still need feeding every day [app]. Because cash is leaving for feed on an ongoing basis, Moorhen Dairy Ltd must collect milk payments promptly or risk running short of money to pay feed suppliers on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can cover higher input costs and protect cash flow",
-            "Higher prices during inflation may reduce sales volume"
+            "Perishability restricts the ability to hold stock for later sale.",
+            "Ongoing farm input purchases demand continuous working capital."
           ],
           "application_max_2": [
-            "An 8% rise yields £75,200 against a £75,000 feed increase",
-            "8.1% inflation in Kampala may cut milk purchases"
+            "Fresh milk sold for £940,000 a month in Kampala.",
+            "Animal feed costs rising by £75,000 a month for the dairy herd."
           ],
           "analysis_max_2": [
-            "The price rise covers feed costs and keeps the herd",
-            "Lost litres could reduce total revenue"
+            "Unsold milk spoils and cash invested in its production is lost.",
+            "Prompt cash receipts are needed to fund unavoidable feed payments."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8.1%",
-            "£75,000",
+            "fresh milk",
+            "cash flow",
             "£940,000",
-            "Kampala",
-            "Moorhen Dairy Ltd"
+            "£75,000"
           ]
         }
       },
@@ -1409,29 +1408,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tuareg Leather Ltd in deciding whether it should open a Paris warehouse or keep shipping directly from Agadez.",
-        "model_answer": "Point 1: [k] A local warehouse meets buyers' delivery demands and protects sales [app], so a Paris depot would let Tuareg Leather Ltd serve French buyers faster and protect its £1.95 million of leather exports [an], while the 7% stronger pound adds about £136,500 that could help fund it.\n\nPoint 2: [k] Running a warehouse abroad adds costs that can absorb the currency gain [app], and for a small Niger tannery the expense of a Paris depot could exceed the £136,500 gained from the 7% pound rise [an], reducing profit.",
+        "question_text": "Explain two reasons why delivery speed matters to Tuareg Leather Ltd's French buyers.",
+        "model_answer": "Manufacturers using leather work to tight production calendars for seasonal clothing and bag ranges [k]. French buyers purchasing £1,950,000 of goat leather from Tuareg Leather Ltd cannot run their workshops efficiently if hides arrive late from Agadez [app]. A missed shipping date holds up cutting and stitching lines in France, costing buyers far more than the transport charge on a batch [an].\n\nFast delivery reduces the amount of safety stock buyers have to keep on hand [k]. If shipping from Niger takes a long and uncertain time, French tannery customers must store extra leather to guard against delays [app]. Buyers wanting quicker, more dependable supply may prefer a rival exporter that can promise shorter lead times, putting Tuareg Leather Ltd's annual export revenue at risk even with a 7% stronger pound [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A local warehouse meets delivery demands and protects sales",
-            "Running a foreign warehouse adds costs that can absorb gains"
+            "Input delivery delays disrupt downstream manufacturing schedules.",
+            "Lead time affects customer inventory holding and supplier choice."
           ],
           "application_max_2": [
-            "Faster delivery protects £1.95 million of leather exports to France",
-            "The 7% pound gain of about £136,500 at Tuareg Leather Ltd"
+            "French buyers demanding faster delivery of goat leather from Agadez.",
+            "£1,950,000 annual leather exports to France despite 7% currency shift."
           ],
           "analysis_max_2": [
-            "Meeting delivery needs secures French orders",
-            "Warehouse costs could exceed the £136,500 gain"
+            "Late hides stall production lines for French bag and clothing makers.",
+            "Unreliable transit times push buyers to nearer or faster rivals."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7%",
-            "£136,500",
+            "delivery speed",
+            "French buyers",
             "£1,950,000",
-            "Agadez",
-            "pound"
+            "Agadez"
           ]
         }
       },
@@ -3869,29 +3867,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tamarind Oils Ltd in deciding whether it should install the £410,000 separator.",
-        "model_answer": "Point 1: The separator stops 390,000 litres of oily waste a year and the £78,000 fine [k], protecting the £4,150,000 business in Chennai [app]; cleaner drains also reduce the risk of closure [an].\n\nPoint 2: £410,000 is high compared with one fine [k], and the cash could fund more refining capacity [app]; neighbouring firms are also under warning, so enforcement is uncertain [an].\n\nConclusion: Install the separator; repeated £78,000 fines and blocked drains in Chennai would cost more than £410,000 over time.",
+        "question_text": "Explain two effects of discharging oily effluent into local drains on Tamarind Oils Ltd's stakeholders.",
+        "model_answer": "Releasing oily effluent into shared drains imposes costs on neighbouring businesses and the local community [k]. Tamarind Oils Ltd releases 7,500 litres of oily effluent weekly into Chennai drains, and neighbouring businesses have also been warned about their discharge [app]. Blocked or polluted drains can disrupt nearby firms and damage local water quality, turning the community against Tamarind Oils Ltd [an].\n\nFor regulators and owners, continued discharge threatens the business's ability to operate smoothly [k]. The authorities have already warned of a £78,000 fine on a firm with sales of £4,150,000, and tougher enforcement could follow if discharge continues [app]. Persistent pollution therefore risks legal penalties, forced cleanup costs and reputational harm that affect employees' job security and shareholders' returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The separator stops waste and fines",
-            "The cost is high versus a single fine"
+            "Externalities impose spillover costs on third parties.",
+            "Pollution breaches create regulatory and legal sanctions for owners."
           ],
           "application_max_2": [
-            "Stops 390,000 litres yearly in Chennai",
-            "Cash could fund extra refining capacity"
+            "7,500 litres of oily effluent weekly into local drains near warned neighbours.",
+            "£78,000 fine warning against £4,150,000 of sales."
           ],
           "analysis_max_2": [
-            "Cleaner drains reduce closure risk",
-            "Enforcement may be uneven among neighbours"
+            "Drain blockages and water damage sour community and neighbour relations.",
+            "Escalating penalties and cleanup costs reduce profits and job security."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£78,000",
-            "£4,150,000",
-            "7,500 litres",
-            "Chennai",
-            "Tamarind Oils Ltd"
+            "oily effluent",
+            "local drains",
+            "neighbouring businesses",
+            "£78,000"
           ]
         }
       },
@@ -9724,29 +9721,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lakeside Bakeries Ltd in deciding whether it should buy the £340,000 oven or raise pastry prices by 5%.",
-        "model_answer": "Point 1: [k] The oven cuts labour dependence and raises output. [app] With 4.6% unemployment and £120,000 higher wages in Geneva, the £340,000 oven would reduce labour hours. [an] Lower labour costs and more pastries would support the £2,720,000 sales.\n\nPoint 2: [k] A price rise is quicker and cheaper than buying equipment. [app] £340,000 is large against £2,720,000 sales, while a 5% rise gives £136,000 immediately. [an] The £136,000 already covers the £120,000 wage rise without a big outlay.\n\nConclusion: Raise prices first because Geneva customers will pay more. Use the 5% rise to cover wages now and delay the £340,000 oven until demand grows.",
+        "question_text": "Explain two effects of low unemployment on Lakeside Bakeries Ltd's ability to recruit and keep skilled staff.",
+        "model_answer": "Low unemployment means there are fewer skilled workers available to fill vacancies [k]. With unemployment at 4.6% in Geneva, Lakeside Bakeries Ltd has a smaller pool of trained bakers to draw from when replacing leavers [app]. Rival bakeries, hotels and restaurants are competing for the same small group of workers, which helps push wage costs up by £120,000 [an].\n\nWorkers in a tight labour market have stronger bargaining power to look for better offers [k]. Experienced bakers in Geneva can move easily to employers offering higher pay, making retention harder for Lakeside Bakeries Ltd [app]. Losing skilled staff disrupts the careful preparation behind fresh pastries that bring in £2,720,000 of sales and puts further upward pressure on pay for those who stay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment cuts labour costs and raises output",
-            "Price rises are quicker than large investment"
+            "Low unemployment tightens labour supply and raises recruitment difficulty.",
+            "Strong external job opportunities increase labour turnover risk."
           ],
           "application_max_2": [
-            "4.6% unemployment and £120,000 wages in Geneva favour the oven",
-            "5% gives £136,000 against £340,000 outlay"
+            "4.6% unemployment in Geneva's bakery and hospitality labour market.",
+            "£120,000 rise in wage costs and £2,720,000 pastry sales."
           ],
           "analysis_max_2": [
-            "More pastries and lower labour costs support sales",
-            "£136,000 covers wages without a big outlay"
+            "Competition for scarce bakers drives up recruitment pay and wage bills.",
+            "Poaching of experienced staff disrupts fresh pastry production."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "4.6%",
-            "£120,000",
-            "£2,720,000",
+            "unemployment",
             "Geneva",
-            "Lakeside Bakeries Ltd"
+            "wage costs"
           ]
         }
       },

@@ -1818,29 +1818,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zephyrwind Paper Ltd in deciding whether it should buy the £95,000 press.",
-        "model_answer": "Point 1: [k] Less landfill and cheaper pulp cut costs and raise profit [app], so lower costs could lift profit beyond the 1,800-ream break-even (£324,000 divided by £180) [an] on the 2,600 reams made.\n\nPoint 2: [k] The outlay takes time to recover and fibre prices can rise [app], so £95,000 may take years to repay at Zephyrwind Paper Ltd and recovered fibre costs could increase [an].\n\nConclusion: Buy the press if a recycling grant reduces the cost, because an 800-ream margin of safety is useful but not generous and the payback depends on lower input prices.",
+        "question_text": "Explain two benefits for Zephyrwind Paper Ltd's reputation of increasing recovered fibre from 40% to 70%.",
+        "model_answer": "Higher recycled content strengthens a paper maker's environmental credentials in the eyes of office buyers [k]. Raising recovered fibre from 40% to 70% in Zephyrwind Paper Ltd's office paper lets businesses in Ghent buy a product that relies more heavily on reused material and less on virgin pulp [app]. Office managers looking for greener stationery suppliers are more likely to place repeat orders at the £290 price [an].\n\nA stronger recycling record also reduces criticism over waste sent to landfill [k]. The mill currently sends 12% of its sludge to landfill, which environmental groups and local stakeholders may see as weak for a firm marketing recycled paper [app]. Demonstrating visible progress in recycled content and lower landfill waste helps protect Zephyrwind Paper Ltd's public image across its 2,600-ream annual output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less landfill and cheaper pulp reduce costs and raise profit",
-            "The outlay takes years to recover and input prices can rise"
+            "Environmental credentials differentiate recycled products.",
+            "Reducing landfill waste improves public and stakeholder standing."
           ],
           "application_max_2": [
-            "Zephyrwind Paper Ltd has a 1,800-ream break-even on 2,600 reams",
-            "The £95,000 press targets the 12% sludge sent to landfill"
+            "Recovered fibre rising from 40% to 70% in Ghent office paper.",
+            "12% sludge to landfill and £290 selling price on 2,600 reams."
           ],
           "analysis_max_2": [
-            "Lower pulp and disposal costs increase profit above break-even",
-            "Rising recovered fibre prices could erode the saving"
+            "Greener stationery credentials help attract and keep office customers.",
+            "Lower landfill reliance reduces criticism from environmental stakeholders."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40% to 70%",
-            "£110",
-            "£180",
-            "12% sent to landfill",
-            "£95,000"
+            "40%",
+            "70%",
+            "recovered fibre",
+            "12% sludge"
           ]
         }
       },
@@ -1944,29 +1943,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Granthorpe Bakeries Ltd in deciding whether it should add a second oven.",
-        "model_answer": "Point 1: [k] Extra capacity allows more sales above break-even [app], so a second oven could win the supermarket deal and lift sales well above the 2,000-loaf break-even [an], raising profit beyond the 700-loaf margin of safety.\n\nPoint 2: [k] Higher fixed costs raise break-even and risk [app], so a second oven pushes fixed costs above £240,000 for Granthorpe Bakeries Ltd [an] and the margin of safety could shrink if the deal fails.\n\nConclusion: Add the oven only with a signed supermarket order, because extra capacity is risky without demand and current orders are near the 2,700-loaf limit.",
+        "question_text": "Explain two consequences for Granthorpe Bakeries Ltd of running close to its 2,700-loaf oven limit.",
+        "model_answer": "Running a bakery close to full oven capacity leaves almost no room for extra or urgent orders [k]. Granthorpe Bakeries Ltd's ovens turn out at most 2,700 loaves a year and current orders from cafes are already close to that limit [app]. When a regular cafe customer asks for an extra batch for a busy weekend, the bakery may have to turn the order down, leaving money on the table [an].\n\nOperating near maximum capacity also reduces flexibility when breakdowns or delays happen [k]. With sourdough loaves selling at £185 against £65 variable cost, there is little slack in the baking schedule to make up lost production [app]. A breakdown or a delayed flour delivery could push output short of cafe commitments, disappointing buyers who rely on dependable deliveries from Granthorpe Bakeries Ltd [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity allows more sales above break-even",
-            "Higher fixed costs raise break-even and increase risk"
+            "Capacity constraints prevent taking on incremental orders.",
+            "Low capacity slack reduces resilience to breakdowns and delays."
           ],
           "application_max_2": [
-            "Granthorpe Bakeries Ltd has a 2,000-loaf break-even and a 700-loaf margin of safety",
-            "Present orders are close to the 2,700-loaf oven limit"
+            "2,700-loaf annual oven limit with orders close to it.",
+            "Cafes buying sourdough loaves at £185 against £65 variable cost."
           ],
           "analysis_max_2": [
-            "A supermarket deal would raise sales and profit",
-            "Extra fixed costs raise break-even if the deal fails"
+            "Turning away extra cafe orders forfeits contribution on sales that could have been made.",
+            "Lost baking slots from stoppages risk letting down regular cafe buyers."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£65 variable cost",
-            "£120 contribution",
-            "2,000-loaf break-even",
-            "£240,000",
-            "2,700 loaves"
+            "2,700 loaves",
+            "oven limit",
+            "cafes",
+            "orders"
           ]
         }
       },
@@ -2825,29 +2823,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rathmore Dairy Ltd in deciding whether it should introduce a documented quality system.",
-        "model_answer": "Point 1: A documented system with checks would cut the 5% of wheels that fail the taste panel [k]. At Rathmore Dairy Ltd that protects the £130 variable cost and the £170 contribution on 2,100 wheels [app]. Fewer rejects push sales past the 1,500-wheel break-even (£255,000 ÷ £170) and raise profit [an].\n\nPoint 2: Documentation and training add costs [k]. The two retailers' complaints concern rind consistency that forms may not fully capture [app]. Skill in maturing farmhouse cheese may matter more than paperwork, so costs could rise without better cheese [an].",
+        "question_text": "Explain two reasons why inconsistent cheese quality threatens Rathmore Dairy Ltd's sales to delicatessens.",
+        "model_answer": "Delicatessens sell speciality food to customers who pay a premium for a dependable taste and appearance [k]. When two retailers complain about inconsistent rind quality on Rathmore Dairy Ltd's farmhouse cheese, those shops risk disappointing their own regular shoppers with an unpredictable £300 wheel [app]. If complaints continue, the retailers may cut back orders or drop a supplier that makes their shelves look unreliable [an].\n\nA damaged reputation among specialist buyers travels quickly through a small trade network [k]. Rathmore Dairy Ltd sells 2,100 wheels a year and relies on its standing with delicatessens around Kilkenny to keep that volume moving [app]. Once buyers hear that a batch failed the taste panel, which currently happens to about 5% of wheels, winning back confidence takes far longer than replacing lost stock worth £130 variable cost each [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality checks reduce rejects and protect contribution",
-            "Documentation and training add costs"
+            "Speciality food buyers demand consistent sensory quality.",
+            "Reputational damage spreads quickly within niche retail networks."
           ],
           "application_max_2": [
-            "Cutting the 5% failed wheels protects the £170 contribution on 2,100 wheels",
-            "Training costs at Rathmore Dairy Ltd must address the two retailers' rind complaints"
+            "Two retailers complaining about inconsistent rind quality and wheels sold at £300.",
+            "5% taste-panel failures on 2,100 wheels a year near Kilkenny."
           ],
           "analysis_max_2": [
-            "Fewer rejects push sales past the 1,500-wheel break-even",
-            "Forms may not capture maturing skill, so costs rise with no quality gain"
+            "Unhappy delicatessens cut orders to protect their own customer trust.",
+            "Negative word of mouth among buyers makes regaining lost accounts slow and costly."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% failed wheels",
             "two retailers",
-            "£130",
-            "£170",
-            "documented quality system"
+            "rind quality",
+            "delicatessens",
+            "5%"
           ]
         }
       },
@@ -3959,29 +3956,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westhaven Plastics Ltd in deciding whether it should buy the £110,000 robotic arm.",
-        "model_answer": "Point 1: Consistent removal would cut the 4% warped casings [k]. At Westhaven Plastics Ltd that protects the £110 contribution on 3,500 casings and helps beat the 2,600-casing break-even (£286,000 ÷ £110) [app]. Fewer rejects and longer running raise profit [an].\n\nPoint 2: The arm costs £110,000 [k]. A breakdown could stop all moulding for electronics brands [app]. With a 900-casing margin of safety, downtime could be expensive [an].\n\nConclusion: Buy once a service plan is in place. With rising labour costs the arm pays off, but protect against downtime at Westhaven Plastics Ltd.",
+        "question_text": "Explain two consequences for Westhaven Plastics Ltd of supplying warped casings to electronics brands.",
+        "model_answer": "A casing that is warped may not fit an electronic component properly on an assembly line [k]. Westhaven Plastics Ltd supplies electronics brands with moulded casings, and 4% of output is currently left warped by manual unloading [app]. Buyers discovering faulty casings in their assembly plants will reject deliveries, complain and demand credits, costing Westhaven Plastics Ltd money and time [an].\n\nRepeated defects weaken a supplier's position with demanding brand customers [k]. With a £180 selling price against £70 variable cost, the business has a healthy margin per good casing, but high reject rates can still cost it contracts with electronics brands [app]. If buyers switch to a rival moulder that supplies straighter casings, Westhaven Plastics Ltd loses volume on its 3,500-casing annual output and leaves more of its £286,000 fixed costs uncovered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robots reduce defects and can run continuously",
-            "Capital equipment carries breakdown risk"
+            "Component defects disrupt downstream assembly processes.",
+            "Persistent quality failures lead to lost customer accounts."
           ],
           "application_max_2": [
-            "Cutting 4% warped casings protects the £110 contribution",
-            "A breakdown would halt 3,500 casings for electronics brands"
+            "4% of casings warped during manual unloading for electronics brands.",
+            "£180 price, £70 variable cost, 3,500 output and £286,000 fixed costs."
           ],
           "analysis_max_2": [
-            "Higher output lifts profit past the 2,600-casing break-even",
-            "Downtime would erase savings on the £110,000 arm"
+            "Rejected deliveries generate credits and replacement costs.",
+            "Losing electronics buyers cuts volume over which factory overheads are spread."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4% warped casings",
-            "£70",
-            "£110",
-            "3,500 casings",
-            "£286,000"
+            "warped casings",
+            "4%",
+            "electronics brands",
+            "£180"
           ]
         }
       },
@@ -5974,29 +5970,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldermere Logistics Ltd in deciding whether it should move to Duisburg.",
-        "model_answer": "Point 1: Being closer to factories in Duisburg could cut the £45 variable cost [k]. On 2,800 pallets at £150 the £105 contribution would lift profit past the 2,000-pallet break-even (£210,000 ÷ £105) [app]. Lower inbound costs widen the 800-pallet margin of safety [an].\n\nPoint 2: The largest customer is in Paris, 500 km from Duisburg [k]. The motorway beside the Dover depot keeps deliveries quick [app]. Longer delivery times could lose the Paris customer and cancel the inbound saving [an].",
+        "question_text": "Explain two consequences for Aldermere Logistics Ltd of its pallet costs and selling price.",
+        "model_answer": "The gap between pallet price and handling cost sets the contribution available to pay warehouse overheads [k]. At a selling price of £150 per pallet and £45 variable cost, Aldermere Logistics Ltd earns £105 contribution on each of the 2,800 pallets it handles [app]. That £105 has to cover £210,000 of fixed costs before the warehouse business in Dover makes any profit [an].\n\nHandling only 2,800 pallets a year means fixed costs represent a heavy burden per unit [k]. Dividing warehouse running costs across a modest throughput raises the importance of keeping the depot busy with regular contracts [app]. If pallet volume drops below 2,800, fewer £105 contributions come in while the £210,000 fixed bill stays the same, putting warehouse profit under strain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer factories lower inbound cost",
-            "Distance from the largest customer raises delivery time"
+            "Unit contribution covers fixed costs before profit is earned.",
+            "Fixed costs per unit depend on warehouse throughput volume."
           ],
           "application_max_2": [
-            "Duisburg cuts the £45 cost on 2,800 pallets",
-            "Paris is 500 km from Duisburg but served by the Dover motorway"
+            "£150 selling price less £45 variable cost giving £105 contribution.",
+            "2,800 pallets a year against £210,000 fixed costs in Dover."
           ],
           "analysis_max_2": [
-            "Profit rises above the 2,000-pallet break-even",
-            "Slower Paris deliveries could lose the biggest customer"
+            "£105 per pallet must absorb a large fixed overhead bill.",
+            "Falling pallet volume raises fixed-cost pressure per consignment handled."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "closer to factories",
-            "£45 variable cost",
-            "£105 contribution",
-            "500 km",
-            "motorway"
+            "£150",
+            "£45",
+            "pallets",
+            "£210,000"
           ]
         }
       },
@@ -10587,29 +10582,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kettering Foam Ltd in deciding whether it should switch to batch production.",
-        "model_answer": "Point 1: Higher output would push sales past the 3,200-pad break-even (£304,000 ÷ £95) [k] [app], so the 800-pad margin of safety would lift profit on 4,000 pads [an].\n\nPoint 2: The 14 workers may find template work repetitive, and custom orders for furniture firms would suffer [k] [app], so flexibility could be lost [an].\n\nConclusion: use batches for the hotel order but keep custom cutting, because the 800-pad margin of safety is modest. A mixed method keeps both volume and custom work.",
+        "question_text": "Explain two risks to Kettering Foam Ltd of relying heavily on one hotel chain for foam seat pads.",
+        "model_answer": "A single large buyer gains strong bargaining power over price [k]. Because the hotel chain wants 4,000 identical foam seat pads at once, it can press Kettering Foam Ltd to lower the £150 price or improve terms by threatening to place the order elsewhere [app]. Cutting the price on thousands of pads reduces the contribution above the £55 variable cost that covers £304,000 of fixed costs [an].\n\nCommitting most capacity to one customer risks sidelining established furniture buyers [k]. Kettering Foam Ltd currently supplies furniture firms with pads cut by 14 workers, and switching attention heavily towards one hotel chain could drive those smaller customers away [app]. If the hotel chain later reduces its order after its refurbishment is finished, Kettering Foam Ltd is left without the regular furniture-firm orders it previously relied on [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output raises profit past break-even",
-            "Repetitive work and loss of custom orders"
+            "Large single buyers exert downward price pressure.",
+            "Customer concentration risk arises when existing accounts are neglected."
           ],
           "application_max_2": [
-            "3,200-pad break-even on 4,000 pads",
-            "14 workers and furniture firms in Kettering"
+            "Hotel chain order for 4,000 identical pads at £150 against £55 variable cost.",
+            "Existing furniture-firm customers and 14 workers facing £304,000 fixed costs."
           ],
           "analysis_max_2": [
-            "More pads beyond break-even create profit",
-            "Custom flexibility could be lost"
+            "Bulk discount demands erode unit contribution across a big order.",
+            "Alienated furniture buyers leave no sales fallback if hotel demand stops."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14 workers",
-            "4,000 pads",
-            "£304,000",
-            "£55",
-            "£95"
+            "hotel chain",
+            "4,000",
+            "£150",
+            "furniture firms"
           ]
         }
       },

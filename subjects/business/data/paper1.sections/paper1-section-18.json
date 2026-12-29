@@ -1807,28 +1807,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brambleton Cider in deciding whether it should move all 85 staff onto part-time contracts.",
-        "model_answer": "Point 1: Part-time contracts match labour to seasonal demand and reduce fixed wage costs [k]. With 3 days' absence and 4 permanent posts vacant, flexible hours might attract more applicants in a rural area [app]. Cash flow improves outside harvest [an].\n\nPoint 2: Cider pressing needs experienced staff who understand fermentation and hygiene [k]. Part-time work weakens continuity and quality, and cutting hours for 85 staff could lower loyalty with turnover already at 15% [app]. Harvest coordination with 12 packers gets harder [an].",
+        "question_text": "Analyse the recruitment costs Brambleton Cider incurs from its seasonal intake and permanent staff turnover.",
+        "model_answer": "Recruitment costs cover advertising, selection and onboarding every time a business fills a job [k]. Brambleton Cider recruits 12 seasonal packers each autumn in Spain at an average cost of £780 per person, which totals £9,360 a year just for the seasonal intake [app]. Paying that sum annually before any wages are earned adds a repeating overhead to the autumn apple harvest, so money goes on replacing seasonal hands rather than on pressing equipment [an].\n\nTurnover among permanent staff adds a second layer of hiring expense on top of the seasonal bill [k]. Labour turnover at Brambleton Cider is 15% of its 85 staff, and 4 permanent posts are vacant at the same time [app]. Replacing leavers among the permanent workforce again incurs recruitment expense and pulls managers away from supervising the pressing line into interviews, delaying the filling of skilled roles while turnover continues to generate fresh vacancies [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "part-time matches seasonal demand",
-            "permanent staff provide continuity"
+            "Recruitment creates a cost for every hire",
+            "Labour turnover repeats replacement costs"
           ],
           "application_max_2": [
-            "85 staff and 4 vacancies vs 12 seasonal packers",
-            "fermentation and hygiene skills in cider"
+            "12 packers at £780 each costing £9,360",
+            "15% turnover among 85 staff and 4 vacancies"
           ],
           "analysis_max_2": [
-            "cash flow and recruitment benefits",
-            "quality and loyalty risks"
+            "Annual seasonal overhead diverts capital",
+            "Permanent churn distracts managers from pressing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Brambleton Cider",
-            "12 seasonal packers",
-            "£9,360",
-            "4 permanent posts"
+            "12",
+            "£780",
+            "15%",
+            "85 staff"
           ]
         }
       },
@@ -5682,28 +5682,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairweather Frames in deciding whether it should appoint a site manager at £46,000 a year.",
-        "model_answer": "Point 1: A site manager gives each of the 2 sites clear leadership [k]. The owner, operations manager and 3 supervisors currently pass messages [app]. Faster decisions on frame specifications could cut errors and help fill 4 vacancies [an].\n\nPoint 2: Another layer increases distance between owner and 54 staff [k]. The 3 supervisors already manage 18 each with 5 days' absence [app]. £46,000 could raise supervisor pay or fund training instead [an].\n\nConclusion: Promote one existing supervisor only if the 2 sites need separate leadership. Otherwise strengthen the current supervisors rather than add cost.",
+        "question_text": "Analyse the effect of Fairweather Frames' supervisory span of control on its three supervisors.",
+        "model_answer": "Span of control is the number of employees who report directly to a particular supervisor [k]. Fairweather Frames employs 54 staff across 2 sites in Latvia with just 3 supervisors, giving an average span of 18 workers for each supervisor [app]. Monitoring frame quality, output and punctuality for 18 people at once absorbs most of a supervisor's attention, leaving little room to give close individual guidance on detailed picture-frame work [an].\n\nA wide supervisory span becomes harder to sustain when absence and vacancies thin out the team [k]. Absence averages 5 days per employee at Fairweather Frames, labour turnover is 17% and 4 posts are vacant on top of the 54 existing staff [app]. Supervisors must spend time rearranging cover across the 2 sites or stepping in on the production floor themselves, which pulls their attention away from coaching and makes frame defects more likely to go unnoticed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A site manager can shorten communication routes",
-            "An extra layer adds cost and distance"
+            "Span of control defines direct reports per manager",
+            "Wide spans reduce time available for supervision"
           ],
           "application_max_2": [
-            "2 sites with 3 supervisors reporting through an operations manager",
-            "£46,000 salary with 4 vacancies and 17% turnover"
+            "54 staff across 2 sites with 3 supervisors",
+            "5 days absence, 17% turnover and 4 vacancies"
           ],
           "analysis_max_2": [
-            "Quicker local decisions could reduce frame errors",
-            "Training supervisors may solve the problem more cheaply"
+            "Limited individual feedback on frame quality",
+            "Cover duties distract supervisors and raise defects"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fairweather Frames",
+            "3 supervisors",
             "54 staff",
-            "18 staff",
-            "2 sites"
+            "2 sites",
+            "18"
           ]
         }
       },

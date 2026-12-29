@@ -5900,28 +5900,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cinnamon Circle Catering in deciding whether it should borrow £60,000 for a second kitchen.",
-        "model_answer": "Point 1: More capacity could lift revenue beyond £240,000 [k], raising revenue per employee above the current £30,000 for the sole trader in Colombo, Sri Lanka [app], so profits from extra office and wedding contracts would grow [an].\n\nPoint 2: Repaying a £60,000 loan with only 8 staff is risky if bookings fall [k], and wedding demand in Colombo, Sri Lanka may be seasonal [app], leaving the second kitchen idle while debt payments continue [an].\n\nConclusion: Shani should borrow only after securing regular office contracts, because the second kitchen pays off with steady demand but becomes a burden if bookings are unpredictable.",
+        "question_text": "Analyse the operational challenges Shani Fernando faces from serving both offices and weddings at Cinnamon Circle Catering.",
+        "model_answer": "Different customer groups often place orders on different timescales, which complicates production scheduling for a small firm [k]. Cinnamon Circle Catering supplies meals for both offices and weddings in Colombo using 8 staff, with office orders following regular weekday patterns and weddings booked for fixed dates [app]. Because a wedding date cannot simply be moved to another week when the kitchen is busy, Shani Fernando has to juggle rigid event deadlines against her routine office orders [an].\n\nLimited spare capacity makes it hard to absorb sudden peaks from large one-off events [k]. The business earned £240,000 revenue last year with 8 staff handling food preparation and service for both types of customer [app]. A large wedding on a particular day demands far more labour and oven space than an ordinary office order, so any shortfall in food quality or timing on that date risks damaging word-of-mouth and future booking enquiries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity raises revenue and profit",
-            "Loan repayment is risky if demand is seasonal"
+            "Varied customer segments create scheduling conflicts",
+            "Event peaks strain limited fixed capacity"
           ],
           "application_max_2": [
-            "£240,000 revenue and £30,000 per employee in Colombo, Sri Lanka",
-            "£60,000 loan with 8 staff and seasonal weddings"
+            "Offices and weddings served with 8 staff in Colombo",
+            "£240,000 revenue from a single kitchen operation"
           ],
           "analysis_max_2": [
-            "More contracts lift revenue per employee",
-            "Idle capacity with debt strains the sole trader"
+            "Fixed wedding dates clash with routine office orders",
+            "Peak-day overload risks reputation for future events"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£60,000",
+            "offices and weddings",
+            "8 staff",
             "£240,000",
-            "Colombo, Sri Lanka",
-            "sole trader"
+            "Colombo"
           ]
         }
       },
@@ -6641,28 +6641,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cocoa Coast Chocolates in deciding whether it should become a private limited company.",
-        "model_answer": "Point 1: Limited liability protects the partners and the investors' £120,000 funds the moulding line [k], so the £900,000 revenue in Kumasi, Ghana could grow with safer personal assets [app], allowing expansion of the premium chocolate business [an].\n\nPoint 2: Two new shareholders in Kumasi, Ghana would share the £180,000 profit [k], and decisions in a company are slower than in the current partnership [app], so Kwame and Ama could lose control of the chocolate recipes [an].\n\nConclusion: Kwame and Ama should convert if the £120,000 line is needed for growth, because liability protection is valuable provided they agree terms that keep control of the recipes.",
+        "question_text": "Analyse the cost and profit structure of Cocoa Coast Chocolates' premium chocolate business.",
+        "model_answer": "Profit is what remains from sales revenue after all operating costs have been deducted [k]. Cocoa Coast Chocolates earned revenue of £900,000 and made profit of £180,000 last year in Kumasi, Ghana, which implies total costs of £720,000 [app]. Costs of production therefore absorb four-fifths of every pound of sales income, leaving one-fifth as profit for the business and its partners [an].\n\nA cost base that consumes most of revenue makes profit sensitive to increases in ingredient or labour prices [k]. Cocoa Coast Chocolates makes premium chocolate, which depends on quality cocoa and careful production methods, and currently generates £180,000 profit on £900,000 sales [app]. If cocoa or production costs in Kumasi rise without an equivalent rise in the £900,000 revenue figure, the £720,000 cost bill expands and cuts directly into the £180,000 profit available for partners' income or future reinvestment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability and new capital support growth",
-            "New shareholders share profits and slow decisions"
+            "Profit equals revenue minus total costs",
+            "High cost ratios amplify margin sensitivity"
           ],
           "application_max_2": [
-            "£120,000 investors' funds and £900,000 revenue in Kumasi, Ghana",
-            "Two shareholders sharing the £180,000 profit"
+            "£900,000 revenue and £180,000 profit imply £720,000 costs",
+            "Premium chocolate made in Kumasi"
           ],
           "analysis_max_2": [
-            "Safer assets allow the chocolate business to expand",
-            "Shared control could slow decisions over recipes"
+            "Four-fifths of sales consumed by costs",
+            "Ingredient cost rises erode £180,000 profit pool"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£90,000",
+            "£900,000",
             "£180,000",
-            "Kumasi, Ghana",
-            "unlimited liability"
+            "Kumasi",
+            "premium chocolate"
           ]
         }
       },
@@ -6765,28 +6765,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northern Lights Nursery in deciding whether it should open a second nursery.",
-        "model_answer": "Point 1: More places would serve the council's aim and raise the £280,000 revenue [k], letting the private limited company in Tromsø, Norway reach more families [app], so the 15% margin could generate higher total profit [an].\n\nPoint 2: A second site with only 10 staff could lower care quality [k], and parents' fee concerns plus the 15% margin limit available funds in Tromsø, Norway [app], so expansion could strain the £42,000 profit [an].\n\nConclusion: Sigrid should expand slowly with trained staff, because the social benefit of more places is valuable but quality and the £42,000 profit must be protected.",
+        "question_text": "Explain two ways changes in staffing levels could affect Northern Lights Nursery's costs and quality of care.",
+        "model_answer": "Adding staff raises wage costs, which are the largest recurring expense for a childcare provider [k]. With 60 children cared for by 10 staff in Tromsø, each extra member of staff reduces the adult-to-child ratio but adds to outgoings that must come out of £280,000 of revenue [app]. Because Northern Lights Nursery earns £42,000 of profit, a 15% margin, a heavy wage bill increase could quickly eat into that surplus [an].\n\nCutting staff to save money has the opposite effect on care and supervision [k]. Reducing numbers below 10 staff for 60 children would stretch each adult's attention and make it harder to meet individual children's needs or keep parents reassured [app]. Poorer care could push parents to withdraw children, which would lower revenue by more than the wages saved and further squeeze profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion raises revenue and serves the council",
-            "Quality and limited profit constrain expansion"
+            "Staff wages are a major cost for service businesses.",
+            "Lower staffing ratios can impair service quality."
           ],
           "application_max_2": [
-            "£280,000 revenue and 15% margin in Tromsø, Norway",
-            "Only 10 staff and £42,000 profit available for a second site"
+            "60 children and 10 staff generating £280,000 revenue.",
+            "£42,000 profit representing a 15% margin in Tromsø."
           ],
           "analysis_max_2": [
-            "More families increase total profit",
-            "Stretched staff and fees could harm quality and profit"
+            "Extra hires directly reduce a 15% profit margin.",
+            "Falling care standards risk losing fee-paying families and revenue."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£42,000",
             "10 staff",
-            "Tromsø, Norway",
-            "60 children"
+            "60 children",
+            "£42,000",
+            "15% margin"
           ]
         }
       },
@@ -7507,28 +7507,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mango Mats in deciding whether it should buy the £32,000 dyeing unit.",
-        "model_answer": "Point 1: Coloured mats at £8 instead of £6 could add £48,000 on 24,000 mats [k], raising the £90,000 value added for the sole trader in Dhaka, Bangladesh [app], so revenue from the workshop would grow [an].\n\nPoint 2: The £32,000 unit in Dhaka, Bangladesh needs new dyeing skills [k], and buyers may not pay the higher price [app], so the £144,000 revenue could stay flat while costs rise [an].\n\nConclusion: Rahim should test coloured mats with a small batch first, because the £48,000 gain assumes demand that has not yet been proven.",
+        "question_text": "Analyse the vulnerability of Mango Mats to increases in the price of raw jute fibre.",
+        "model_answer": "When bought-in raw materials take up a large share of sales revenue, a rise in their price squeezes profit quickly [k]. Mango Mats buys jute fibre worth £54,000 to weave 24,000 mats a year that sell for £6 each, bringing in revenue of £144,000 in Dhaka [app]. That fibre bill therefore absorbs a big portion of the £144,000 coming into Rahim Chowdhury's workshop before labour or tool costs are even counted [an].\n\nSmall sole traders with simple hand-made products often find it hard to pass higher input costs straight on to buyers [k]. Each mat from Mango Mats currently sells for £6, a price customers compare with other woven floor coverings in Bangladesh [app]. If the £54,000 jute bill rises but Rahim has to keep selling 24,000 mats at or near £6 to protect orders, the gap between what customers pay and what fibre costs narrows, cutting the value added left in his sole-trader business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher price raises value added",
-            "New skills and uncertain demand create risk"
+            "High material share of revenue creates cost-push margin risk",
+            "Small firms struggle to pass on input price rises"
           ],
           "application_max_2": [
-            "24,000 mats at £8 and £90,000 value added in Dhaka, Bangladesh",
-            "£32,000 dyeing unit and the £144,000 current revenue"
+            "£54,000 fibre bill against £144,000 revenue from 24,000 mats",
+            "£6 selling price in Dhaka"
           ],
           "analysis_max_2": [
-            "Coloured mats increase revenue",
-            "Unproven demand could leave costs higher"
+            "Fibre absorbs big share of incoming cash",
+            "Capped £6 price leaves margin squeezed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6",
-            "Dhaka, Bangladesh",
             "£54,000",
-            "24,000 jute mats"
+            "24,000",
+            "£6",
+            "£144,000"
           ]
         }
       },
@@ -9489,28 +9489,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pitcher Plants Nursery in deciding whether it should sell plants online.",
-        "model_answer": "Point 1: Online sales could reach more buyers [k], raising the £600,000 revenue beyond current garden-centre orders in Singapore [app], so the private limited company could grow without new premises [an].\n\nPoint 2: Shipping live plants risks damage [k], and the nursery would need packing skills and a website [app], so complaints could harm the £12 plant brand [an].\n\nConclusion: Mei should try online sales locally first, because extra demand is useful but fragile plants need careful delivery before wider expansion.",
+        "question_text": "Explain two risks to Pitcher Plants Nursery of selling mainly through garden centres and hotels.",
+        "model_answer": "Selling to a small set of retail and hospitality buyers puts the nursery at the mercy of their ordering decisions [k]. Pitcher Plants Nursery grows 50,000 potted plants a year for £600,000 revenue, and garden centres and hotels can cut or postpone orders when their own customer traffic slows [app]. Because potted plants keep growing and need space and care, unsold stock cannot simply be stored cheaply like non-perishable goods [an].\n\nWholesale buyers can also push for lower unit prices, squeezing the margin behind the £12 retail value [k]. A hotel group ordering large batches knows it can source plants from rival growers if the nursery's terms disappoint [app]. Giving in on price reduces what Pitcher Plants Nursery earns per plant while seeds and compost costs still have to be paid, weakening profit on its Singapore operation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online sales expand the customer reach",
-            "Shipping live plants risks damage and needs new skills"
+            "Concentrated wholesale channels create demand vulnerability.",
+            "Large buyers exert downward pressure on supplier prices."
           ],
           "application_max_2": [
-            "£600,000 revenue and 50,000 plants in Singapore",
-            "Garden-centre orders and the £12 plant brand"
+            "50,000 plants a year and £600,000 revenue via garden centres and hotels.",
+            "£12 plant value against ongoing seeds and compost costs."
           ],
           "analysis_max_2": [
-            "More buyers raise revenue without new premises",
-            "Damaged plants could hurt the brand"
+            "Live stock loses value and incurs care costs while unsold.",
+            "Price concessions reduce unit margins that fund input bills."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£600,000",
-            "50,000 potted plants",
-            "Singapore",
-            "garden centres"
+            "garden centres",
+            "hotels",
+            "50,000",
+            "£12"
           ]
         }
       },

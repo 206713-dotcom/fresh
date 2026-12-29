@@ -2471,29 +2471,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kathmandu Trekking Gear in deciding whether it should spend £9,500 on a shop refit rather than £3,000 on online adverts.",
-        "model_answer": "Point 1: A smart shop may impress trekking agencies [k], so it could grow the current 5% share above 850 jackets before the busy season in Kathmandu [app], winning more agency orders [an].\n\nPoint 2: £9,500 needs more than 111 extra jackets at £85 to cover cost [k], while £3,000 of online adverts could reach more buyers beyond Kathmandu [app], so the cheaper option may grow share more widely [an].\n\nConclusion: Run online adverts first and measure agency orders, refit only if walk-in demand is clearly being lost.",
+        "question_text": "Analyse the importance of trekking agencies to Kathmandu Trekking Gear's monthly sales.",
+        "model_answer": "Wholesalers and business buyers act as intermediaries that give a manufacturer access to large groups of end users [k]. Kathmandu Trekking Gear sews insulated jackets in Nepal and sells 850 a month at £85 to trekking agencies in Kathmandu rather than directly to trekkers [app]. Because agencies place orders for many hikers at once, losing just a couple of accounts could remove a large slice of those 850 monthly sales, which matters for a business holding around 5% of the 17,000-jacket regional market [an].\n\nRelying on intermediaries also separates a maker from the people who actually use its products [k]. Kathmandu Trekking Gear's customer is the trekking agency in Kathmandu, not the trekker wearing the jacket on the mountain [app]. Feedback on warmth, sizing or stitching has to travel back through agencies rather than straight from wearers, so the partnership may spot product problems late while monthly sales of 850 jackets start to slip [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A refit can win more agency orders",
-            "Cheaper adverts may reach more buyers"
+            "Intermediaries bring bulk orders from end markets",
+            "Indirect distribution weakens direct customer feedback"
           ],
           "application_max_2": [
-            "£85 jackets and 5% share in Kathmandu before the season",
-            "£9,500 needs 111 units; £3,000 ads reach beyond Kathmandu"
+            "850 jackets a month at £85 to trekking agencies",
+            "5% share of 17,000-jacket market"
           ],
           "analysis_max_2": [
-            "Impressing agencies can lift sales before peak season",
-            "Wider reach from cheaper ads grows share"
+            "Losing a few agencies cuts a big volume block",
+            "Slow wearer feedback delays jacket improvements"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£85",
             "850",
-            "17,000",
-            "£9,500",
-            "£3,000"
+            "£85",
+            "trekking agencies",
+            "17,000"
           ]
         }
       },
@@ -4122,29 +4121,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Samarkand Paper Makers in deciding whether it should spend £5,800 on a press.",
-        "model_answer": "Point 1: Better quality can justify a premium price [k]; a press could improve consistency and win back calligraphers drawn by the £8 mill's 190 lost orders [app]; if quality improves, the £12 price can be defended [an].\n\nPoint 2: The press is much costlier than the recent loss [k]; £5,800 exceeds the £2,280 lost on 190 sheets, and buyers may still choose cheaper paper [app]; if they do, the private limited company cannot recover the outlay [an].\n\nConclusion: The committee should test £10 first; it should buy the press only if calligraphers say quality, not price, is the issue.",
+        "question_text": "Explain two reasons why calligraphers might still pay £12 for Samarkand Paper Makers' paper despite cheaper alternatives.",
+        "model_answer": "Handmade paper offers qualities that a cheaper machine-made sheet may not match for skilled writing [k]. Calligraphers in Samarkand use ink and broad nibs that respond to surface texture and absorbency, so the feel of handmade sheets can matter more than saving a few pounds per sheet [app]. That specialist need helps explain why 1,300 sheets a month could be sold at £12 before the rival mill appeared [an].\n\nBrand reputation and familiarity also reduce the perceived risk of switching paper [k]. Experienced calligraphers know how Samarkand Paper Makers' sheets behave with their ink, whereas a £8 mill paper may feather or bleed even at a lower price [app]. Keeping those loyal buyers depends on the paper remaining consistent, because if quality slips buyers will judge it on price alone and the 190-sheet monthly drop could widen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better quality can justify a premium price.",
-            "New equipment can cost far more than recent lost revenue."
+            "Differentiation through product quality reduces price sensitivity.",
+            "Brand familiarity lowers buyers' perceived switching risk."
           ],
           "application_max_2": [
-            "£5,800 is much more than the £2,280 lost on 190 sheets.",
-            "Calligraphers in Samarkand were drawn by the mill's £8 paper."
+            "Calligraphers using ink on handmade paper versus a £8 mill sheet.",
+            "1,300 sheets a month sold at £12 before losing 190 orders."
           ],
           "analysis_max_2": [
-            "Improved consistency could defend the £12 price.",
-            "If price decides, the £5,800 is unrecovered."
+            "Specialist users accept a premium for reliable ink performance.",
+            "Inconsistent quality would expose the paper to pure price comparison."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8",
+            "calligraphers",
             "£12",
-            "190",
-            "£5,800",
-            "1,300"
+            "handmade paper",
+            "£8"
           ]
         }
       },
@@ -9275,29 +9273,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Asuncion Lace Workshops in deciding whether it should spend £2,800 on a showroom.",
-        "model_answer": "Point 1: [k] Investing in a showroom could help Asuncion Lace Workshops compete with the import firm rather than rely on price alone. [app] It sells 740 pieces a month at £22 to customers in Asuncion, while the import firm charges £16 and 85 fewer pieces were bought. [an] A stronger offer could justify the £22 price, win back some lost sales and protect the £1,870 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 85 fewer pieces represent £1,870 of lost revenue a month, and spending £2,800 on a showroom is a large sum for Asuncion Lace Workshops. [an] A cut to £19 would be a cheaper first step and could recover sales sooner, whereas £2,800 would need many extra pieces to pay for itself.",
+        "question_text": "Explain two limitations of a survey that receives only 75 replies from 300 buyers.",
+        "model_answer": "Non-response bias arises when people who ignore a survey differ systematically from those who answer [k]. Only 75 replies came back from 300 buyers at Asuncion Lace Workshops, leaving 225 buyers unheard from [app]. The shops that did not bother replying may be precisely those buying more from the £16 importer, so the 75 answers paint an overly loyal picture [an].\n\nA reply rate of only a quarter of those contacted weakens the basis for large spending decisions [k]. With 85 fewer pieces bought from the usual 740 pieces a month, the committee already knows demand is shifting for some customers [app]. Making a £2,800 commitment or cutting the £22 price to £19 on evidence from just 75 respondents risks misjudging whether non-responders left over price or over changing tastes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Non-response bias distorts sample representativeness.",
+            "Low response rates reduce statistical reliability for major commitments."
           ],
           "application_max_2": [
-            "Asuncion Lace Workshops sells 740 pieces a month at £22 against the import firm's £16, having lost 85 pieces",
-            "The 85 fewer pieces cost £1,870 a month, while spending £2,800 on a showroom is large"
+            "75 replies from 300 buyers leaving 225 unanswered.",
+            "85 fewer pieces bought and £16 importer undercutting £22 price."
           ],
           "analysis_max_2": [
-            "An improved offer could defend £22 and recover 85 pieces, protecting £1,870",
-            "Cutting to £19 is cheaper and faster, but £2,800 needs many extra pieces to be repaid"
+            "Silent non-responders may be lost or defecting buyers skewing conclusions.",
+            "Basing a £2,800 or £19 decision on 75 views risks backing the wrong response."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
+            "75 replies",
             "300 buyers",
-            "85",
-            "£22",
-            "£16"
+            "survey",
+            "non-response"
           ]
         }
       },

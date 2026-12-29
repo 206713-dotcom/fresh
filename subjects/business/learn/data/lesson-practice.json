@@ -1477,28 +1477,28 @@
         {
           "part": "c",
           "mark_value": 6,
-          "question_text": "Explain two stakeholder conflicts at Sunset Cruises Ltd.",
-          "model_answer": "Point 1: Crew vs cost [k]. Forty crew want secure hours [app], but more sailings raise costs against the £310,000 profit [an].\n\nPoint 2: Tourists vs revenue [k]. Tourists want lower prices in Barbados [app], but discounts reduce the £1.55 million revenue [an].",
+          "question_text": "Analyse two effects on Sunset Cruises Ltd's 40 crew of pursuing its survival objective during the slow season.",
+          "model_answer": "A survival objective prioritises keeping the business trading through difficult periods above expanding capacity or maximising profit [k]. Sunset Cruises Ltd earns a profit of £310,000 on £1.55 million revenue after a slow season, with its 40 crew in Bridgetown relying on the catamaran tours for secure hours [app]. Keeping sailings focused on covering costs protects the viability of the company itself, which gives those 40 workers a much stronger prospect of keeping their jobs once the slow season passes [an].\n\nFalling revenue during a quiet season often forces managers to adjust capacity and working hours before making staff redundant [k]. Limiting catamaran sailings in Bridgetown would reduce fuel and port outgoings, but it also cuts the number of shifts available to the crew whose secure hours depend on regular departures [app]. Even if the £310,000 profit base is defended, unpredictable shift patterns and smaller weekly pay packets could push experienced crew to seek steadier maritime work elsewhere in Barbados [an].",
           "mark_scheme": {
             "knowledge_max_2": [
-              "Secure hours conflict with cost",
-              "Lower prices conflict with revenue"
+              "Survival prioritises business continuity",
+              "Capacity cuts reduce available staff hours"
             ],
             "application_max_2": [
-              "Forty crew",
-              "Tourists in Barbados"
+              "£310,000 profit on £1.55 million revenue",
+              "Limiting sailings reduces crew shifts in Bridgetown"
             ],
             "analysis_max_2": [
-              "Raises costs",
-              "Reduces £1.55 million"
+              "Protects jobs for the 40 crew",
+              "Unpredictable pay encourages crew to leave"
             ]
           },
           "qwen_marking_keys": {
             "valid_app_words": [
-              "Forty crew",
-              "lower prices",
               "£310,000",
-              "Barbados"
+              "£1.55 million",
+              "40",
+              "Bridgetown"
             ]
           }
         },
@@ -5277,28 +5277,28 @@
         {
           "part": "c",
           "mark_value": 6,
-          "question_text": "Explain two effects of automated looms on Wexley Textiles Ltd's costs.",
-          "model_answer": "Point 1: Fewer operators per loom cuts the wage bill, which sits inside fixed costs of £520,000, so average cost falls as 16,800 units are produced [app/an].\n\nPoint 2: Automated looms stop less often and waste less yarn, lowering the £55 variable cost and raising the £40 contribution per roll [app/an].",
+          "question_text": "Analyse how Wexley Textiles Ltd's cost structure affects its operating risk when demand from upholstery firms changes.",
+          "model_answer": "Operating leverage is high when fixed costs account for a large proportion of a business's total costs [k]. Wexley Textiles Ltd carries £520,000 of fixed costs a year, while each unit sells for £95 against a variable cost of £55, leaving £40 of contribution per unit across its 18 looms [app]. Above the break-even level, producing and selling units towards the current 16,800 units a year adds £40 each to profit once fixed costs are covered [an].\n\nHigh fixed costs also magnify the damage from a downturn in orders because they cannot be cut alongside output [k]. If upholstery firms reduce their fabric orders below 16,800 units, the £55 variable cost per roll falls with production but the £520,000 annual bill still has to be paid [app]. Every lost sale therefore removes £40 of contribution from fixed-cost recovery, so profit falls much faster than sales volume and the Lancashire weaver can slide into losses if demand stays weak [an].",
           "mark_scheme": {
             "knowledge_max_2": [
-              "Lower labour cost per loom",
-              "Less yarn wasted"
+              "Operating leverage rises with fixed-cost share",
+              "Fixed costs do not fall when output falls"
             ],
             "application_max_2": [
-              "Fixed costs £520,000; 16,800 units a year",
-              "Variable cost £55; contribution £40"
+              "£520,000 fixed costs and £40 contribution on £95 price",
+              "£55 variable cost and 16,800 units output"
             ],
             "analysis_max_2": [
-              "Wage savings lower average cost",
-              "Less waste raises contribution"
+              "Volume above break-even lifts profit",
+              "Lost orders erode contribution and create losses"
             ]
           },
           "qwen_marking_keys": {
             "valid_app_words": [
-              "Wexley Textiles Ltd",
               "£520,000",
               "£95",
-              "16,800 units"
+              "£55",
+              "16,800"
             ]
           }
         },
@@ -6276,31 +6276,28 @@
         {
           "part": "c",
           "mark_value": 6,
-          "question_text": "Explain two factors the directors should weigh before using retained profit for the store refit.",
-          "model_answer": "Factor 1: Amount required [k]; the £350,000 refit would absorb all £260,000 of retained profit and still leave £90,000 to find [app], so the December stock purchase could lose its planned funding source [an]. Factor 2: Control [k]; using retained profit keeps ownership fully with the existing shareholders [app], whereas outside long-term finance could dilute control or add conditions [an].",
+          "question_text": "Analyse the pressure on Redwood Retail Group's cash flow of funding both the store refit and the December stock within 18 months.",
+          "model_answer": "Committing cash to two large outlays in the same period reduces the internal reserves available to absorb trading shocks [k]. Redwood Retail Group plans a £350,000 refit over 18 months and needs £80,000 of December stock, yet retained profit is £260,000 against profit after tax of £420,000 [app]. Using all retained profit on the refit alone still leaves a £90,000 shortfall before a penny of the December stock is bought, forcing the group to raise outside cash [an].\n\nExternal borrowing closes an internal funding gap but creates fixed repayment commitments that outlast the immediate purchase [k]. Redwood's suppliers offer 60 days' trade credit and refit bank loans cost 8% over 6 years for a project spread across its discount estate of 11 stores [app]. If December sales across the 11 stores come in below expectations, the group still has to service 6-year loan instalments while trying to replenish stock, squeezing cash available for normal supplier payments [an].",
           "mark_scheme": {
             "knowledge_max_2": [
-              "amount of finance required vs amount available",
-              "control — retained profit avoids dilution or conditions"
+              "Large simultaneous outlays drain cash reserves",
+              "External loans create long-term repayment duties"
             ],
             "application_max_2": [
-              "£350,000 refit exceeds £260,000 retained profit leaving £90,000 to find",
-              "retained profit avoids dilution or conditions from outside lenders"
+              "£350,000 refit against £260,000 retained profit",
+              "£80,000 stock, 60 days' credit and 8% six-year loans"
             ],
             "analysis_max_2": [
-              "December stock could lose retained-profit funding",
-              "outside finance risks control, ownership or lender conditions"
+              "Forces reliance on external borrowing",
+              "Weak seasonal sales squeeze supplier payment cash"
             ]
           },
           "qwen_marking_keys": {
             "valid_app_words": [
               "£350,000",
               "£260,000",
-              "retained profit",
-              "largest store",
-              "December stock",
-              "Redwood Retail Group",
-              "£420,000"
+              "60 days",
+              "8%"
             ]
           }
         },

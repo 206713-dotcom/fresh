@@ -4267,29 +4267,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alexandria Labs Ltd tests in deciding whether Alexandria Labs Ltd should use two interviewers at £120 each.",
-        "model_answer": "Point 1: Two interviewers scoring behavioural answers should reduce the 4 of 6 early leavers [k]. Asking about past work reveals real lab skills for the 5 analyst posts [app]. Better choices improve the quality of hires at the lab [an].\n\nPoint 2: Each panel costs £120, and several panels for 5 posts add up [k]. Two interviewers take more time than the single 'Do you like science?' question [app]. The extra cost may not guarantee better staff [an].\n\nConclusion: Two interviewers are justified if improved choices keep even one extra analyst. Replacing the 4 early leavers costs far more than the £120 panel fees.",
+        "question_text": "Explain two effects on Alexandria Labs Ltd of four of its last six hires leaving within a year.",
+        "model_answer": "Early leavers waste the money and management time invested in recruiting and training them [k]. At a medicines-testing laboratory, analysts need time to learn laboratory procedures and quality standards before working independently, so replacing staff on the five posts repeats that onboarding cost [app]. Alexandria Labs Ltd ends up paying twice to fill the same laboratory desks while still paying £120 for each interview panel to find replacements [an].\n\nFrequent turnover disrupts the remaining laboratory team and test reliability [k]. When four of six recruits leave, experienced colleagues have to cover unfinished testing work and supervise each new intake of analysts [app]. Heavier workloads and interrupted routines raise the chance of errors in medicine testing, which could delay results for clients and harm the laboratory's reputation in Alexandria [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two interviewers improve selection quality",
-            "Panels add cost and time"
+            "High labour turnover increases recruitment and training costs.",
+            "Turnover disrupts teams and increases workload on remaining staff."
           ],
           "application_max_2": [
-            "Two interviewers target the 4 of 6 early leavers for 5 posts",
-            "Each panel costs £120"
+            "Four of six hires leaving at a medicines-testing laboratory with five posts to fill.",
+            "£120 interview panels and time needed to learn testing procedures."
           ],
           "analysis_max_2": [
-            "Past-work answers reveal real lab skills",
-            "More interviewers take extra time"
+            "Repeated hiring and onboarding double spend per retained analyst.",
+            "Covered workloads and inexperienced staff raise testing error risk."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Alexandria Labs",
-            "5",
-            "4",
-            "6",
-            "2"
+            "four of six hires",
+            "medicine testing",
+            "five posts",
+            "£120"
           ]
         }
       },
@@ -7636,29 +7635,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stockholm Play Ltd develops games in Stockholm, Sweden, with 90 designers in flat teams of 9. There in deciding whether Stockholm Play Ltd should appoint a team leader for each of its teams.",
-        "model_answer": "Point 1: A leader with £1,000 authority would cut the 5-day agreement wait and speed the late release for the 90 designers [k]. Decisions no longer require all 9 members to agree, so work can continue [app]. Faster decisions can get the late release back on schedule and protect sales [an].\n\nPoint 2: Adding leaders creates hierarchy that may reduce the creative freedom of the 90 staff [k]. Designers chose flat teams, so a leader could lower motivation and ideas [app]. Losing creativity could harm the quality of the games [an].",
+        "question_text": "Explain two reasons why creative freedom matters to game designers in flat teams.",
+        "model_answer": "Autonomy over creative work satisfies higher-order motivational needs and encourages original ideas [k]. Game design at Stockholm Play Ltd depends on designers inventing new characters, mechanics and storylines rather than following a strict production script [app]. In teams of 9 without a single boss approving every detail, designers can test unconventional ideas that might make the games stand out in Stockholm's competitive games market [an].\n\nCreative freedom also explains why designers chose and value working in flat teams [k]. The 90 designers already work without team leaders, and some fear that new hierarchy will reduce that independence [app]. If rules are tightened in a way designers see as taking away their creative control, the business risks demoralising talented staff and weakening the inventiveness behind their games [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A £1,000-authority leader cuts the 5-day decision wait",
-            "Leaders add hierarchy that may reduce creative freedom"
+            "Autonomy supports intrinsic motivation and creative output.",
+            "Person-organisation fit influences employee satisfaction and retention."
           ],
           "application_max_2": [
-            "90 designers in teams of 9 and the late release",
-            "90 staff who value flat teams and creative freedom"
+            "90 game designers working in flat teams of 9 in Stockholm.",
+            "Existing lack of team leaders and designers' fear of unwanted hierarchy."
           ],
           "analysis_max_2": [
-            "Faster decisions get the late release back on schedule",
-            "Loss of creative freedom could lower motivation and game quality"
+            "Independent experimentation leads to more original game features.",
+            "Removing valued freedom can demotivate designers or prompt departures."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stockholm Play",
-            "90",
-            "9",
-            "5",
-            "£1,000"
+            "90 designers",
+            "flat teams",
+            "creative freedom",
+            "games"
           ]
         }
       },
@@ -8005,29 +8003,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Basel Diagnostics Ltd in deciding whether it should pay the £40 bonus as well as introducing job rotation.",
-        "model_answer": "Point 1: The £40 bonus rewards skill growth and may cut the 7 staff who left last quarter [k]. With 150 lab staff, bonus payments encourage more workers to master two stages [app]. Multi-skilled staff can then cover the new testing line [an].\n\nPoint 2: Rotation itself reduces the 35% boredom, so the bonus may be an unnecessary cost [k]. Paying £40 each week to many of the 150 staff could be expensive [app]. Workers may rotate only to gain the bonus rather than real skill [an].",
+        "question_text": "Explain two risks to Basel Diagnostics Ltd of boredom among laboratory staff.",
+        "model_answer": "Monotonous work increases the chance of lapses in concentration and mistakes [k]. At Basel Diagnostics Ltd each member of the lab staff works on one stage of testing, and 35% report boredom with the routine [app]. In medical testing, a moment of inattention such as misreading a sample label or skipping a step can spoil test results and require samples to be run again [an].\n\nBored staff are also more likely to leave, draining the laboratory of experience [k]. Seven staff left Basel Diagnostics Ltd last quarter, and high boredom among the 150 employees helps explain why people look for more stimulating jobs elsewhere [app]. Replacing experienced testers while preparing a new testing line puts extra training pressure on the remaining team and risks staff shortages on key testing stages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The £40 bonus rewards skill growth and may cut leavers",
-            "Rotation already reduces boredom, so the bonus may be unnecessary"
+            "Repetitive work reduces attention and raises error rates.",
+            "Boredom drives voluntary labour turnover."
           ],
           "application_max_2": [
-            "7 leavers and 150 lab staff mastering two stages",
-            "35% boredom and the £40 weekly cost across 150 staff"
+            "35% of 150 lab staff reporting boredom on single testing stages.",
+            "Seven staff leaving last quarter ahead of a new testing line."
           ],
           "analysis_max_2": [
-            "Multi-skilled staff can cover the new testing line",
-            "Workers may chase the bonus without real skill gain"
+            "Errors in diagnostic tests force re-testing and risk inaccurate results.",
+            "Departures strip experience from the team and disrupt coverage on the new line."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Basel Diagnostics",
-            "150",
-            "4",
+            "boredom",
             "35%",
-            "£40"
+            "medical tests",
+            "seven staff"
           ]
         }
       },
@@ -8376,29 +8373,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gdansk Repairs Ltd maintains ships in Gdansk, Poland, with 175 engineers and 10 foremen. Safety changes in deciding whether Gdansk Repairs Ltd should send an email bulletin to 25 shipping companies.",
-        "model_answer": "Point 1: An email bulletin gives 25 shipping companies consistent service standards quickly [k]. It reaches all 25 clients without the cost of printed letters [app]. Regular updates build client confidence in the ship repairs [an].\n\nPoint 2: Clients may prefer personal contact and emails can be missed among daily messages [k]. With only 25 companies, a personal call may be more reliable [app]. Missed standards could cause complaints [an].\n\nConclusion: The bulletin is justified for routine standards. Personal contact should be kept for major clients among the 25 shipping companies.",
+        "question_text": "Explain two limitations of relying only on noticeboards to communicate safety changes at Gdansk Repairs Ltd.",
+        "model_answer": "Noticeboards are a one-way channel that gives managers no proof a message has been read [k]. At Gdansk Repairs Ltd, safety changes posted on boards left 20 engineers missing a new welding rule last month out of 175 engineers [app]. Because nobody checks who has stopped and read the board, a worker can go straight onto the ship deck believing they know the old procedure [an].\n\nA static notice cannot explain details or answer a worker's question on the spot [k]. Welding safety rules on a ship being repaired can involve special cases where an engineer is unsure how the new rule applies to a particular repair [app]. If workers cannot ask a supervisor directly at the noticeboard, misunderstandings go unspotted and unsafe habits persist, putting the firm's safety record with clients at risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An email bulletin gives consistent standards quickly",
-            "Clients may prefer personal contact and emails may be missed"
+            "One-way communication lacks feedback confirming receipt.",
+            "Written notices cannot resolve individual queries interactively."
           ],
           "application_max_2": [
-            "25 shipping companies receive service standards",
-            "Only 25 clients where calls may be more reliable"
+            "20 of 175 engineers missing the new welding rule last month.",
+            "Welding procedures on ship maintenance sites in Gdansk."
           ],
           "analysis_max_2": [
-            "Regular updates build client confidence",
-            "Missed emails could cause complaints"
+            "Unread or skipped boards leave staff working under outdated rules.",
+            "Unanswered questions allow unsafe interpretations to continue unchecked."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Gdansk Repairs",
-            "175",
-            "10",
-            "20",
-            "25"
+            "noticeboards",
+            "20 engineers",
+            "welding rule",
+            "175 engineers"
           ]
         }
       },

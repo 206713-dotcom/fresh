@@ -3715,29 +3715,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coppicegate Joinery in deciding whether it should spend £28,000 on lean-production training and reorganisation.",
-        "model_answer": "Point 1: The waste is worth attacking [k]. Removing even half of the £34,000 waste saves £17,000 a year and recovers £28,000 in under two years [app]. Tidier work also improves delivery times and quality where builders can choose another joiner [an].\n\nPoint 2: Savings depend on habits and cheaper fixes exist [k]. £28,000 is 44% of the £63,000 profit and needs the owner to keep new routines while making 1,000 frames [app]. Labelled racks and a cutting plan might cost only a few thousand pounds [an].",
+        "question_text": "Explain two consequences for Coppicegate Joinery of its cost structure when builders press for lower prices.",
+        "model_answer": "Fixed costs such as workshop premises have to be paid whatever number of frames is sold [k]. At £147,000 a year on 1,000 window frames, a large slice of each frame's income is already committed before timber is even bought [app]. If a builder talks the owner down from the £800 selling price, that discount comes straight out of contribution rather than out of the £147,000 fixed bill [an].\n\nA variable cost of £590 a unit puts a floor under how far the price can fall without losing money on each frame [k]. Offcuts and rework costing about £34,000 a year push real material use above the planned £590 and eat into the £210 contribution at the full price [app]. Giving a builder a lower price while waste stays high could leave Coppicegate Joinery earning too little to cover its annual fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "lean methods can remove significant waste",
-            "savings depend on sustained behaviour change"
+            "Fixed costs are incurred regardless of output volume.",
+            "Variable cost per unit sets a floor under profitable pricing."
           ],
           "application_max_2": [
-            "£17,000 saved from £34,000 waste at Coppicegate",
-            "£28,000 outlay against £63,000 profit"
+            "£147,000 fixed costs spread over 1,000 frames at £800.",
+            "£590 variable cost plus £34,000 waste narrows the £210 contribution."
           ],
           "analysis_max_2": [
-            "better delivery protects builder relationships",
-            "simple low-cost reorganisation may capture much of the gain"
+            "Price discounts reduce contribution pound for pound.",
+            "High waste combined with discounting threatens coverage of fixed costs."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£34,000",
-            "1,000 frames",
-            "£210",
+            "£147,000",
+            "£590",
             "£800",
-            "coppicegate"
+            "£34,000"
           ]
         }
       },
@@ -5057,29 +5056,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsdale Signs in deciding whether it should move to the industrial unit.",
-        "model_answer": "Point 1: [k] Moving to a cheaper site cuts fixed costs and may give more room to work [app] rent falls from £42,000 to £21,000 at the industrial unit, saving £21,000 a year for Grimsdale Signs [an] extra space could let the sole trader make larger signs for local retailers and improve van access, which may win back some of the lost trade through advertising or a website.\n\nPoint 2: [k] Losing visible passing trade cuts sales and contribution [app] about 300 signs a year, worth 300 x £95 = £28,500 of contribution at £250 less £155, would disappear from the high-street workshop [an] the £21,000 rent saving is smaller than that loss, giving a net fall of £7,500, and a sole trader in Myanmar may not afford marketing to replace the walk-in customers.",
+        "question_text": "Explain two risks for Grimsdale Signs of depending on local retailers for 2,250 shop signs a year.",
+        "model_answer": "Local retailers buying signs for their shops can switch to rival sign makers if service or price disappoints them [k]. Grimsdale Signs sells at £250 a unit against a £155 variable cost, so retailers comparing quotes can use rival prices to press the sole trader for discounts [app]. Even a modest price reduction cuts contribution towards the £152,000 of annual fixed costs on 2,250 signs [an].\n\nRelying on nearby business demand ties orders to the fortunes of the local high street [k]. If local retailers close down or reduce spending on new signage in Myanmar, Grimsdale Signs loses orders that are hard to replace quickly [app]. With fixed costs of £152,000 spread over 2,250 units a year, losing even a slice of local orders leaves workshop costs uncovered and cuts the sole trader's profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cheaper site reduces fixed costs and can offer more space",
-            "Loss of passing trade reduces sales and contribution"
+            "Business customers have choice among competing suppliers.",
+            "Local demand concentration exposes sales to regional downturns."
           ],
           "application_max_2": [
-            "Rent saving £21,000 versus £28,500 contribution lost",
-            "300 signs at £250 less £155 variable cost"
+            "£250 price and £155 variable cost for local retailers' shop signs.",
+            "2,250 signs a year and £152,000 fixed costs."
           ],
           "analysis_max_2": [
-            "More space and van access may win replacement orders",
-            "Net effect is a £7,500 loss that marketing must overcome"
+            "Retailer pressure on price reduces contribution to fixed costs.",
+            "Falling local high-street demand leaves workshop overheads uncovered."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "300 signs",
-            "£28,500",
-            "£21,000",
             "2,250",
-            "grimsdale"
+            "local retailers",
+            "£250",
+            "£152,000"
           ]
         }
       },
@@ -7012,28 +7010,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Footwear in deciding whether it should spend £300,000 on the automated system.",
-        "model_answer": "Point 1: [k] Automation can cut unit costs and raise output [app] robots could reduce the £16.00 variable cost per pair and lift output beyond 44,000 boots, spreading the £384,000 of fixed costs at Draycott Footwear [an] with the retailer paying £28.00, a higher contribution would raise profit above £144,000 and improve consistency.\n\nPoint 2: [k] The system is a large capital cost needing finance [app] £300,000 is about 2.1 times the £144,000 profit, so a loan would be needed in Marovia even if 44,000 pairs still sell [an] robots may not handle different boot styles, and a breakdown could stop the line and lose retailer orders.",
+        "question_text": "Explain two difficulties Draycott Footwear faces when its selling price of £28 is set by the retailer.",
+        "model_answer": "When a retailer sets the price paid to a manufacturer, the maker cannot pass cost increases on to buyers [k]. Draycott Footwear receives £28 per pair against a variable cost of £16, leaving £12 contribution towards the £384,000 fixed costs on 44,000 pairs [app]. If leather or sole prices rise, the partnership has to absorb the extra cost rather than asking the retailer to pay more than £28 [an].\n\nHaving the price fixed externally also reduces the reward from producing higher volumes [k]. Extra pairs of boots still bring in only £28 each, and Draycott Footwear cannot raise revenue per unit even if demand from the retailer's shops is strong [app]. That limits the cash available to service or pay off equipment investments and leaves profit growth dependent on tight cost control [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation cuts unit costs and raises output",
-            "Large capital cost needs finance"
+            "Externally set prices prevent manufacturers passing on cost inflation.",
+            "Fixed unit revenue limits earnings growth per extra unit."
           ],
           "application_max_2": [
-            "£16.00 cost and £384,000 fixed costs on 44,000 pairs",
-            "£300,000 is 2.1 times £144,000 profit"
+            "£28 price set by retailer against £16 variable cost and £384,000 fixed costs.",
+            "44,000 pairs of leather boots produced each year."
           ],
           "analysis_max_2": [
-            "£28.00 price gives higher contribution and profit",
-            "Style changes and breakdowns risk retailer orders"
+            "Rising leather and sole costs squeeze the £12 unit contribution.",
+            "Extra output brings £28 per pair regardless of production efficiency."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Draycott Footwear",
-            "robots",
-            "44,000 units",
-            "44,000 units"
+            "£28",
+            "retailer",
+            "£16",
+            "44,000 pairs"
           ]
         }
       },
@@ -7867,28 +7865,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inglewood Kitchens in deciding whether it should spend £480,000 on the sustainable production programme.",
-        "model_answer": "Point 1: [k] Greener production can cut unit costs and win contracts [app] lower waste and water use would cut the £140.00 variable cost and lift contribution above £120.00 on 7,400 cabinets at Inglewood Kitchens [an] a better environmental record could help win more kitchen contracts in Kestria and protect profit of £288,000.\n\nPoint 2: [k] The outlay is large relative to profit and needs finance [app] £480,000 is about 1.7 times the £288,000 profit, so a loan would be needed even if 7,400 cabinets still sell [an] savings on board and hinges may be small and slow, so interest could outweigh the benefit of greener production.",
+        "question_text": "Explain two ways environmental performance could influence kitchen contract buyers choosing Inglewood Kitchens.",
+        "model_answer": "Buyers placing kitchen contracts increasingly look at the environmental record of their suppliers as part of purchasing decisions [k]. A cabinet maker that cuts water use and material waste at its Kestria site gives contract buyers a greener supply chain story they can pass on to their own customers [app]. For Inglewood Kitchens, that reputation can become a reason to be shortlisted for contracts beyond competing purely on the £260 selling price [an].\n\nDemonstrating lower environmental impact also reduces the risk of a buyer facing criticism over its suppliers [k]. With fixed costs of £600,000 a year to cover, winning and keeping kitchen contracts matters far more than individual spot sales [app]. If environmental standards become a condition of larger contracts, the improvements behind Inglewood Kitchens' waste and water cuts help protect the volume of 7,400 cabinets a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Greener methods cut costs and win contracts",
-            "Large outlay needs finance and savings may be slow"
+            "Environmental reputation can differentiate a supplier.",
+            "Buyers seek suppliers whose practices protect their own standing."
           ],
           "application_max_2": [
-            "£140.00 cost and £120.00+ contribution on 7,400 cabinets",
-            "£480,000 is 1.7 times £288,000 profit"
+            "Reduced water use and waste at the Kestria cabinet site.",
+            "£600,000 fixed costs dependent on winning kitchen contracts."
           ],
           "analysis_max_2": [
-            "Contracts in Kestria and £288,000 profit could grow",
-            "Interest may exceed small savings"
+            "Greener credentials support non-price competition at £260 per cabinet.",
+            "Meeting buyer expectations helps sustain 7,400-cabinet volumes."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Inglewood Kitchens",
-            "packaging",
-            "£288,000",
-            "7,400 units"
+            "water use",
+            "7,400 cabinets",
+            "£260",
+            "kitchen contracts"
           ]
         }
       },
@@ -7989,28 +7987,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Lighting in deciding whether it should spend £260,000 on extra capacity beyond present demand.",
-        "model_answer": "Point 1: [k] Extra capacity spreads fixed costs and can raise profit [app] expansion would spread the £315,000 of fixed costs over more than 47,000 lamps and bulk buying could cut the £8.50 variable cost at Ashcombe Lighting [an] if new customers are found, each lamp at £17.50 adds £9.00 contribution and profit could rise above £108,000.\n\nPoint 2: [k] Expansion assumes demand that may not exist [app] £260,000 is about 2.4 times the £108,000 profit, so a loan and interest would be needed even if 47,000 lamps still sell in Veltria [an] with the price unchanged for eighteen months, extra output might be unsold, leaving idle equipment and lower profit.",
+        "question_text": "Explain two effects on Ashcombe Lighting of holding its selling price at £17.50 for eighteen months.",
+        "model_answer": "Keeping a price unchanged for a long period gives buyers predictability but prevents margins adjusting to cost changes [k]. Over eighteen months the cost of metal and LED units can shift, yet the £8.50 variable cost and £17.50 price currently leave £9 contribution on each desk lamp [app]. If input costs inside that £8.50 creep upwards while the ticket price stays fixed, Ashcombe Lighting absorbs the squeeze out of its contribution [an].\n\nA stable price can also strengthen relationships with regular buyers in Veltria [k]. Shops stocking desk lamps can plan their own retail prices knowing the supplier's £17.50 price will not jump from order to order, supporting steady demand for the 47,000 units [app]. That stability helps spread the £315,000 of annual fixed costs over a reliable sales volume rather than seeing orders swing with price changes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and may raise profit",
-            "Expansion assumes demand and needs finance"
+            "Fixed selling prices leave margins exposed to rising unit costs.",
+            "Price stability supports buyer planning and loyalty."
           ],
           "application_max_2": [
-            "£315,000 fixed costs over 47,000 lamps",
-            "£260,000 is 2.4 times £108,000 profit"
+            "£17.50 price and £8.50 variable cost held for eighteen months.",
+            "47,000 lamps sold in Veltria against £315,000 fixed costs."
           ],
           "analysis_max_2": [
-            "£9.00 contribution on new sales lifts profit",
-            "Unsold output and interest hurt profit"
+            "Cost increases inside the £8.50 erode the £9 unit contribution.",
+            "Steady order volumes help cover annual fixed costs reliably."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ashcombe Lighting",
-            "selling price",
-            "£9.00",
-            "47,000 units"
+            "£17.50",
+            "£8.50",
+            "eighteen months",
+            "47,000"
           ]
         }
       },
@@ -8843,28 +8841,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kirkstone Electronics in deciding whether it should spend £430,000 on the quality programme.",
-        "model_answer": "Point 1: [k] Fewer faults save materials and protect the price [app] with 7% of 39,000 modules returned as faulty, better checks could save £18.00 a unit and protect the £34.00 price at Kirkstone Electronics [an] retaining the two buyers would help maintain profit of £144,000 and reduce replacement costs in Marovia.\n\nPoint 2: [k] The programme is very costly relative to profit and needs finance [app] £430,000 is about 3.0 times the £144,000 profit, so a loan would be needed even if 39,000 modules still sell [an] inspection may not cut the 7% faults enough to repay the cost, and the £480,000 fixed costs already include test rigs.",
+        "question_text": "Explain two risks to Kirkstone Electronics of relying on only two buyers for its sensor modules.",
+        "model_answer": "Concentrating sales in two buyers gives each customer strong bargaining power over price [k]. Because the £34 price per module is agreed with just two buyers, either buyer can press for a lower price at renewal knowing Kirkstone Electronics cannot easily replace 39,000 units of demand overnight [app]. Conceding a price cut across such a large share of output would cut revenue sharply while £480,000 of fixed costs stay unchanged [an].\n\nLosing even one of the two buyers would leave a large gap in orders [k]. With two buyers sharing the market for 39,000 sensor modules, the departure of one could halve the customer base for that product, and the 7% faulty return rate gives a buyer a ready excuse to walk away [app]. Finding a replacement buyer quickly is hard in a specialised component market, leaving factory test rigs and cleanroom space underused [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults save materials and protect price",
-            "Programme is very costly and needs finance"
+            "Few buyers increase buyer bargaining power.",
+            "Customer concentration creates high exposure to losing one account."
           ],
           "application_max_2": [
-            "7% of 39,000 modules faulty at £18.00 each",
-            "£430,000 is 3.0 times £144,000 profit"
+            "£34 price agreed with two buyers on 39,000 modules.",
+            "7% return rate gives buyers leverage to complain or leave."
           ],
           "analysis_max_2": [
-            "Retaining buyers protects £144,000 profit",
-            "Test rigs already exist and faults may persist"
+            "Price concessions cut revenue while £480,000 fixed costs persist.",
+            "Losing one account could idle cleanroom capacity and test rigs."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kirkstone Electronics",
-            "quality assurance",
-            "£34.00",
-            "39,000 units"
+            "two buyers",
+            "£34",
+            "39,000",
+            "7%"
           ]
         }
       },

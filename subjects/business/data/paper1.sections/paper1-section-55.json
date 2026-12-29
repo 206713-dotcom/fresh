@@ -9677,28 +9677,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gledhow Tiles Ltd in deciding whether it should borrow £110,000 for the press.",
-        "model_answer": "Point 1: Borrowing funds investment immediately [k], and the £500,000 asset base supports a £110,000 loan [app], raising capacity for ceramic wall tiles in Leeds [an].\n\nPoint 2: Low working capital makes repayments risky [k], with only £20,000 of working capital and £28,000 cash against £168,000 of current liabilities [app], so repayments may strain cash [an].\n\nConclusion: Borrow if long-term orders justify the press, and spread repayments over a long term to protect liquidity. In this case, Its statement of financial position shows non-current assets of £500,000, inventories of £96,000, trade receivables of £64,000, cash of £28,000 and current liabilities of £168,000.",
+        "question_text": "Explain how inventories and trade receivables shape Gledhow Tiles Ltd's short-term finances.",
+        "model_answer": "Inventories tie up cash in stock that must be sold before money comes back to the business [k]. Gledhow Tiles Ltd holds £96,000 of ceramic wall tiles and materials in inventory against £168,000 of current liabilities in Leeds [app]. Until those tiles are sold and paid for, their value on the balance sheet cannot settle supplier or wage bills due this month [an].\n\nTrade receivables provide near-term cash only if customers pay within their agreed credit period [k]. Customers owe £64,000 for wall tiles already supplied, alongside just £28,000 of cash in the bank [app]. Slow collection of that £64,000 leaves Gledhow Tiles Ltd short of liquid funds even though current assets on paper look substantial [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing funds investment immediately",
-            "Low working capital makes repayments risky"
+            "Inventories convert to cash only through sales and subsequent collection.",
+            "Receivables convert to cash according to debtor payment behaviour."
           ],
           "application_max_2": [
-            "The £110,000 press and £500,000 non-current assets",
-            "The £20,000 surplus and £28,000 cash against £168,000 of liabilities"
+            "£96,000 inventories of ceramic wall tiles and £168,000 current liabilities.",
+            "£64,000 trade receivables against £28,000 cash."
           ],
           "analysis_max_2": [
-            "A new press could raise tile output in Leeds",
-            "Repayments could reduce cash for current bills"
+            "Stock value cannot be used directly to pay short-term creditor bills.",
+            "Slow customer settlements delay cash reaching the bank account."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
-            "£110,000",
-            "£28,000",
-            "working capital"
+            "£96,000",
+            "inventories",
+            "£64,000",
+            "trade receivables"
           ]
         }
       },
@@ -11298,28 +11298,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarborough Foods Ltd in deciding whether it should use an overdraft rather than chase the two wholesalers for £13,000.",
-        "model_answer": "Point 1: An overdraft gives immediate cash for the £20,000 flour bill [k], keeping the Hull pie factory supplied from its £25,000 balance [app], so output is maintained [an].\n\nPoint 2: Chasing the £13,000 is free [k], while overdraft interest adds cost to an already negative net cash flow [app], so recovering the debt is cheaper than borrowing [an].\n\nConclusion: The finance manager should chase the wholesalers first and keep the overdraft as backup, because free recovery covers much of the flour bill without interest.",
+        "question_text": "Explain two risks for Yarborough Foods Ltd of relying on wholesalers paying on time.",
+        "model_answer": "Trade credit given to wholesalers can turn into a cash gap when buyers take longer to pay than agreed [k]. Two wholesalers have already delayed £13,000 owed to Yarborough Foods Ltd, while September inflows of £96,000 fall short of £102,000 of outflows [app]. If those wholesalers continue to pay late, the company has less cash on hand to pay its own suppliers and staff [an].\n\nUncertain receipts also make forward planning for large stock purchases unreliable [k]. A £20,000 flour bill falls due in October, only a month after the September shortfall, and other wholesale accounts might copy the slow payers [app]. Without dependable collection of debts, Yarborough Foods Ltd cannot be confident that frozen pie sales will generate cash in time to pay the flour supplier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft gives immediate funds",
-            "Chasing debts avoids interest cost"
+            "Debtor late payment creates working capital shortfalls.",
+            "Uncertain customer collections undermine cash forecasting for future bills."
           ],
           "application_max_2": [
-            "£20,000 flour bill from a £25,000 balance",
-            "£13,000 owed with a £6,000 net outflow"
+            "£13,000 delayed by two wholesalers against £96,000 inflows and £102,000 outflows.",
+            "£20,000 October flour bill for frozen pie production."
           ],
           "analysis_max_2": [
-            "Avoids lost production at Hull",
-            "Free recovery beats interest-bearing borrowing"
+            "Continued wholesale delays leave less cash for supplier and wage payments.",
+            "Further late payers threaten ability to pay the £20,000 flour invoice on time."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£13,000",
-            "£20,000",
-            "£25,000",
-            "overdraft"
+            "two wholesalers",
+            "late payment",
+            "£20,000 flour"
           ]
         }
       },
@@ -11423,28 +11423,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashburton Composites Ltd in deciding whether it should spend £45,000 on automation rather than raise prices by 4%.",
-        "model_answer": "Point 1: Automation adds long-term capacity for the 7% extra orders [k], so the Torbay firm can raise the £150,000 operating profit without losing customers [app], supporting growth [an].\n\nPoint 2: A 4% price rise needs no £45,000 outlay [k] and would lift revenue on £760,000 of sales immediately [app], though price-sensitive buyers may switch away [an].\n\nConclusion: The directors should automate if the 7% order growth is durable, since capacity supports lasting profit, with price rises as a short-term alternative.",
+        "question_text": "Explain two effects on Ashburton Composites Ltd's profit margins of a 7% rise in orders.",
+        "model_answer": "Higher order volumes can spread fixed operating expenses over more units sold [k]. Last year Ashburton Composites Ltd made £150,000 operating profit after £230,000 of operating expenses on £760,000 revenue, so if orders grow by 7% without the same proportionate jump in overheads, operating margin can widen [app]. Selling more carbon-fibre panels on existing factory capacity uses overheads more efficiently [an].\n\nGrowing output also absorbs more working capital into materials and labour [k]. Cost of sales already stood at £380,000 last year, and producing 7% more carbon-fibre panels requires extra fibre, resin and factory hours [app]. If costs rise slightly faster than revenue during the ramp-up, the gross margin narrows even though total sales revenue increases [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation builds capacity for growth",
-            "A price rise needs no capital outlay"
+            "Operating leverage spreads fixed overheads over higher sales.",
+            "Higher volume increases cost of sales and working capital needs."
           ],
           "application_max_2": [
-            "7% extra orders at Torbay",
-            "4% rise on £760,000 revenue"
+            "7% expected rise in orders and £230,000 operating expenses.",
+            "£380,000 cost of sales on £760,000 revenue for carbon-fibre panels."
           ],
           "analysis_max_2": [
-            "Lasting profit without losing customers",
-            "Quick revenue but risk of lost sales"
+            "Operating profit can grow faster than revenue when fixed overheads stay steady.",
+            "Ramp-up input costs may rise faster than sales and compress gross margin."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£45,000",
             "7%",
-            "4%",
-            "£760,000"
+            "orders",
+            "operating margin",
+            "£380,000"
           ]
         }
       },
@@ -12297,28 +12297,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ledbury Fine Foods Ltd in deciding whether it should invest £95,000 in a new packing line rather than focus on cost control.",
-        "model_answer": "Point 1: ROCE has risen from 14% to 15% [k], and a packing line could lift the £78,000 operating profit at the Hereford food firm [app], earning a return on the new capital [an].\n\nPoint 2: The £95,000 outlay raises capital employed [k], which may lower ROCE if profit lags [app], whereas cost control could raise profit without adding to capital [an].\n\nConclusion: The directors should invest only if extra food sales are likely, because the improved 15% ROCE must be protected against a larger capital base.",
+        "question_text": "Explain two ways Ledbury Fine Foods Ltd could improve its return on capital employed without increasing its capital base.",
+        "model_answer": "Raising operating profit on the same capital employed lifts ROCE directly [k]. This year's operating profit is £78,000 on capital employed of £520,000, which is a return of 15% compared with last year's 14% [app]. Cutting waste in delicatessen production or pricing speciality products better could add to that £78,000 without needing extra factory or machinery capital in Hereford [an].\n\nUsing existing assets and working capital more efficiently also improves the return generated from them [k]. Making fuller use of current packing capacity rather than letting it stand idle allows sales and profit to rise on the £520,000 already invested [app]. Because capital employed does not grow with that extra output, Ledbury Fine Foods Ltd can push ROCE higher than both this year's 15% and last year's 14% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rising ROCE supports investment",
-            "Extra capital can dilute ROCE"
+            "ROCE improves when operating profit rises relative to capital employed.",
+            "Better utilisation of existing capital raises efficiency ratios."
           ],
           "application_max_2": [
-            "14% to 15% with £78,000 profit",
-            "£95,000 packing line increases capital"
+            "£78,000 operating profit on £520,000 capital employed giving 15% ROCE.",
+            "Comparison with last year's 14% ROCE for delicatessen products in Hereford."
           ],
           "analysis_max_2": [
-            "Packing line could lift profit",
-            "Cost control improves profit without capital"
+            "Higher profit from existing assets raises ROCE without fresh capital outlay.",
+            "Fuller asset usage generates more sales and profit per pound of capital employed."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
-            "14%",
-            "£95,000",
-            "ROCE"
+            "return on capital employed",
+            "£78,000",
+            "£520,000",
+            "15%"
           ]
         }
       },

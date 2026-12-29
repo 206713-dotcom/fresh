@@ -10065,29 +10065,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aqaba Mineral Water in deciding whether it should spend £155,000 on a new conveyor to stop bottle jams.",
-        "model_answer": "Point 1: A smoother conveyor would cut stoppages, so more of the 104,000 bottles are filled [k]. The £136,800 fixed costs would be spread over more output, protecting the £50,400 profit [app]. Higher output adds £1.80 per bottle [an].\n\nPoint 2: The £155,000 cost is significant beside the £50,400 profit [k]. If jams come from faulty bottle quality, a new conveyor will not solve them [app]. Installation may also stop production briefly [an].\n\nConclusion: Check the cause of the jams first. Buy the conveyor only if it is the real source of stoppages.",
+        "question_text": "Explain two consequences for Aqaba Mineral Water of pricing its bottles at £2.65 to match the main rival.",
+        "model_answer": "Matching the main rival's price removes price cutting as a way to win market share [k]. Because the £2.65 selling price is identical to the rival's bottle price, Aqaba Mineral Water must compete on availability, taste and shelf presence rather than offering cheaper water [app]. That makes keeping the filling line running and shelves stocked more important than promotional price cuts [an].\n\nA fixed £2.65 price leaves only £1.80 contribution after the £0.85 variable cost [k]. Out of that £1.80 on each of the 104,000 bottles, Aqaba Mineral Water must pay £136,800 of fixed costs for plant rent and the filler lease [app]. If production stoppages push output below plan, the shortfall in contribution directly reduces the firm's ability to cover those fixed bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new conveyor can reduce stoppages and raise output",
-            "The investment is costly and may not address the true cause"
+            "Price matching removes price as a competitive weapon.",
+            "Contribution per unit funds fixed costs before profit."
           ],
           "application_max_2": [
-            "Jams at 104,000 bottles with a £1.80 contribution",
-            "The £155,000 cost against £50,400 profit and £136,800 fixed costs"
+            "£2.65 price equal to main rival's price and £0.85 variable cost.",
+            "104,000 bottles output target and £136,800 fixed costs."
           ],
           "analysis_max_2": [
-            "More output lowers average cost and raises profit",
-            "Faulty bottles would keep jamming even with a new conveyor"
+            "Competition shifts onto availability and product quality.",
+            "Lower filled volume cuts the £1.80 contribution available for fixed bills."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Aqaba Mineral Water",
             "£2.65",
             "£0.85",
-            "£136,800",
-            "104,000 units"
+            "104,000",
+            "£136,800"
           ]
         }
       },
@@ -10675,29 +10674,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Himalaya Woolens in deciding whether it should move nearer the wool market at a cost of £145,000.",
-        "model_answer": "Point 1: Shorter hauls of wool would cut inward transport on the 500 km journey [k]. That could lower the £7.50 variable cost and raise contribution on shawls sold at £15.00 [app]. Cheaper inputs support the £120,900 profit [an].\n\nPoint 2: The £145,000 move takes the private limited company away from skilled weavers [k]. Recruiting replacements raises training costs and may push output below 62,000 units [app]. Break-even would be harder to reach [an].\n\nConclusion: Move only if the transport saving outweighs the loss of skilled labour. Otherwise a storage depot nearer the market is enough.",
+        "question_text": "Explain two risks to Himalaya Woolens from relying on wool trucked 500 km from the lowlands.",
+        "model_answer": "Long road hauls expose raw material deliveries to weather and transport delays [k]. Wool for Himalaya Woolens has to be trucked 500 km from the lowlands up to Pokhara, so blocked mountain roads or vehicle breakdowns can leave looms idle waiting for yarn [app]. Idle looms still incur a share of £345,000 in annual fixed costs while output slips below the planned 62,000 shawls [an].\n\nTransporting wool over that distance also adds volatile costs to each unit [k]. Fuel, haulage charges and handling across 500 km feed into the cost of getting wool to the workshop alongside the £7.50 variable cost for yarn and dyes [app]. With the £15 selling price already raised once this year, further inward transport rises are hard to pass on to buyers and squeeze the firm's margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Moving nearer the wool market cuts transport cost",
-            "Relocation risks losing skilled labour and raising costs"
+            "Long supply chains carry delivery reliability risks.",
+            "Inbound freight costs add to unit variable costs."
           ],
           "application_max_2": [
-            "Wool trucked 500 km with a £7.50 cost at 62,000 shawls",
-            "The £145,000 move and £345,000 fixed costs"
+            "Wool trucked 500 km from lowlands to Pokhara.",
+            "£7.50 variable cost, £15 price already raised once, and £345,000 fixed costs."
           ],
           "analysis_max_2": [
-            "Lower input cost raises the £7.50 contribution",
-            "Lost weavers reduce output and raise training costs"
+            "Delivery delays idle looms and cut output below 62,000 shawls.",
+            "Higher freight charges narrow margins that cannot easily be offset by another price rise."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Himalaya Woolens",
-            "£15.00",
+            "500 km",
+            "wool",
             "£7.50",
-            "£345,000",
-            "62,000 units"
+            "62,000"
           ]
         }
       },

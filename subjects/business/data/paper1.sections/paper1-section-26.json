@@ -9752,29 +9752,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Kingsmere Textiles Ltd should consider when choosing a modern unit near the motorway for its cotton cloth.",
-        "model_answer": "Point 1: The cost of the site itself affects fixed costs and break-even [k]. Higher rent at a new site would raise the £20,880 fixed costs [app] and push break-even above 5,800 units [an].\n\nPoint 2: Labour availability affects output and quality [k]. A site with suitable labour for cloth rolls [app] would help Kingsmere Textiles Ltd reach 8,700 units a year without long training delays [an].",
+        "question_text": "Explain two reasons why Kingsmere Textiles Ltd's margin per unit is narrow at its present output.",
+        "model_answer": "A selling price of £7.20 against a variable cost of £3.60 leaves only £3.60 on each roll of cloth to contribute towards fixed costs [k]. That contribution has to cover lease payments, insurance and supervisors' pay before any profit remains at the mill [app]. Out of £7.20 income, half is absorbed by the variable cost of making the unit, which limits how much cash is left for repairs or improvements [an].\n\nSpreading £20,880 of fixed costs over 8,700 units also adds a meaningful fixed burden to every unit sold [k]. Lease and supervision bills do not fall when output dips, so each unsold or delayed batch of cloth leaves more of the £20,880 uncovered [app]. In an old mill where damp can spoil cloth and hold back output, that fixed-cost load makes it harder for Kingsmere Textiles Ltd to build a comfortable profit cushion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The cost of the site itself affects fixed costs and break-even",
-            "Labour availability affects output and quality"
+            "Unit contribution is selling price minus variable cost.",
+            "Fixed costs per unit rise when output falls."
           ],
           "application_max_2": [
-            "Uses 8,700 units a year and fixed costs of £20,880",
-            "Refers to the £7.20 selling price and £3.60 variable cost"
+            "£7.20 price less £3.60 variable cost gives £3.60 contribution.",
+            "£20,880 fixed costs spread across 8,700 units in a damp mill."
           ],
           "analysis_max_2": [
-            "Explains how the point changes costs or sales for this business",
-            "Links the change to contribution, break-even or profit"
+            "Half of each unit's income is consumed by variable costs.",
+            "Damp-related output losses leave more of the £20,880 uncovered."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,880",
-            "8,700 units",
             "£7.20",
-            "kingsmere",
-            "private limited company"
+            "£3.60",
+            "£20,880",
+            "8,700 units"
           ]
         }
       },

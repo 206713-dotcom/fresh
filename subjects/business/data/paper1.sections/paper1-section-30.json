@@ -56,29 +56,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramblewick Ceramics Ltd in deciding whether it should borrow £35,000 at 8% to buy the second kiln.",
-        "model_answer": "Point 1: New equipment can raise output and win more orders [k]. Extra handmade tiles could win contracts with builders' merchants [app], and interest of £2,800 a year is modest beside the £60,000 investment [an].\n\nPoint 2: Fixed interest must be paid even if sales are seasonal [k]. If tile sales do not rise [app], the £35,000 debt plus the need for £12,000 of working capital could force the directors to cut staff or delay bills [an].\n\nConclusion: Borrow only if confirmed orders cover the interest and repayments. Otherwise delay the kiln and save more retained profit first.",
+        "question_text": "Explain two reasons why the £12,000 of extra working capital matters alongside the second kiln at Bramblewick Ceramics Ltd.",
+        "model_answer": "A kiln produces tiles only when materials, fuel and labour are paid for as output rises [k]. The £48,000 kiln is a non-current asset, whereas the £12,000 working capital covers day-to-day inputs and wages until handmade wall tiles are sold and paid for [app]. Without that £12,000 cushion, a kiln running at higher capacity could leave Bramblewick Ceramics Ltd short of cash to keep it running [an].\n\nHolding working capital also protects the company against the timing gap between paying suppliers and receiving customer money [k]. Tile buyers may pay weeks after delivery, and using all £25,000 of retained profit on equipment would strip out cash reserves before the second kiln earns anything [app]. Keeping £12,000 specifically for working capital reduces the chance of late supplier payments or missed wage runs while sales catch up with the extra kiln capacity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can raise output and win more orders",
-            "Fixed interest must be paid even if sales are seasonal"
+            "Working capital finances day-to-day operating inputs.",
+            "Working capital bridges the gap between supplier and customer payment dates."
           ],
           "application_max_2": [
-            "The £48,000 kiln with £2,800 interest can supply builder contracts",
-            "£35,000 of debt alongside £12,000 of extra working capital need"
+            "£12,000 working capital beside the £48,000 kiln in the £60,000 need.",
+            "£25,000 retained profit and handmade wall tile sales."
           ],
           "analysis_max_2": [
-            "Extra tiles spread fixed costs and raise profit",
-            "A sales shortfall would leave the debt unpaid from cash flow"
+            "A larger kiln without input finance cannot run at full capacity.",
+            "Cash reserves protect timely payment of wages and supplier bills."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£35,000",
-            "8%",
-            "£25,000",
-            "kiln",
-            "loan"
+            "£12,000",
+            "working capital",
+            "second kiln",
+            "£25,000"
           ]
         }
       },
@@ -2164,29 +2163,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vinegate Cafes Ltd in deciding whether it should open a fourth shop costing £75,000.",
-        "model_answer": "Point 1: A proven format supports expansion [k]. Three existing cafes show the model works [app], and with £10,500 of cash and a £3,000 monthly surplus the company can service a loan while a new site could raise sales [an].\n\nPoint 2: A large loan for a small cash balance is risky [k]. The £10,500 is far below the £75,000 cost [app], so almost all must be borrowed, and fixed rent and wages would rise before the new shop attracts customers in a downturn [an].",
+        "question_text": "Analyse the liquidity position Vinegate Cafes Ltd holds in September before any new capital spending.",
+        "model_answer": "Net monthly cash flow is the difference between cash inflows and cash outflows over a given period [k]. Vinegate Cafes Ltd expects £88,000 of inflows from food and drink sales and £85,000 of outflows for ingredients, wages, rent and equipment repairs in September [app]. That leaves a net inflow of just £3,000 across its three coffee shops, adding only modestly to its £7,500 opening cash balance [an].\n\nA healthy cash surplus on paper can still leave a business with a thin buffer relative to its monthly running costs [k]. Closing cash of £10,500 is a small sum beside monthly outflows of £85,000 at Vinegate Cafes Ltd [app]. If an unexpected repair bill or weaker daily takings reduce inflows below £88,000, the company has very little spare cash above its £85,000 commitment level before facing difficulty paying suppliers and staff on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A proven format supports expansion",
-            "A large loan for a small cash balance is risky"
+            "Net cash flow equals inflows minus outflows",
+            "Cash buffer should be judged against regular outflows"
           ],
           "application_max_2": [
-            "£10,500 of cash and a £3,000 monthly surplus against a £75,000 shop",
-            "Three existing cafes already generate sales"
+            "£88,000 inflows minus £85,000 outflows gives £3,000",
+            "Closing cash of £10,500 from £7,500 opening"
           ],
           "analysis_max_2": [
-            "A fourth site could add sales and profit",
-            "Fixed costs rise before the new shop matures"
+            "Modest monthly surplus builds cash slowly",
+            "Small buffer exposed if sales dip or repairs rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£85,000",
             "£88,000",
-            "£10,500",
-            "profit",
-            "closing cash balance"
+            "£85,000",
+            "£7,500",
+            "three coffee shops"
           ]
         }
       },
@@ -3412,29 +3410,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistlewood Furniture Ltd in deciding whether it should switch to a cheaper timber supplier to protect its 40.0% gross profit margin.",
-        "model_answer": "Point 1: A cheaper supplier would reduce the £300,000 cost of sales, so the 40.0% margin could be held even with revenue at £500,000 and no price rise [k]. That protects profit on oak tables without asking customers to pay more during the 8% timber price rise [app]. The margin would be defended without losing sales volume [an].\n\nPoint 2: Cheaper timber may be less dry or less durable, causing warping and complaints about the oak tables [k]. Returns would raise costs above the £300,000 figure and damage the company's reputation for quality [app]. Lost customers would push revenue below £500,000 [an].",
+        "question_text": "Analyse how the expected rise in timber prices affects Thistlewood Furniture Ltd's profit after operating expenses.",
+        "model_answer": "Gross profit is sales revenue minus cost of sales, whereas operating profit also deducts operating expenses such as wages, rent and delivery [k]. Thistlewood Furniture Ltd earns £500,000 in revenue, pays £300,000 for timber, varnish and fittings and £150,000 in operating expenses [app]. Before any timber price rise, the business makes £200,000 of gross profit and £50,000 after the £150,000 operating expenses [an].\n\nA rise in a single raw material price can wipe out a disproportionate share of operating profit [k]. Timber prices are expected to rise by 8% next year, which adds £24,000 to Thistlewood's material bill if cost of sales of £300,000 moves up on the timber component alone [app]. Because its operating margin after £150,000 of expenses is already only £50,000 on £500,000 of revenue, even a partial £24,000 increase in timber costs consumes a large slice of final profit unless selling prices or other expenses change [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper timber reduces cost of sales and protects margin",
-            "Lower quality timber can cause returns and complaints"
+            "Operating profit deducts expenses from gross profit",
+            "Cost rises compress final profit beyond their size relative to sales"
           ],
           "application_max_2": [
-            "The £300,000 cost of sales and £500,000 revenue of Thistlewood Furniture Ltd",
-            "Oak tables facing an 8% rise in timber prices"
+            "£500,000 revenue less £300,000 and £150,000 leaves £50,000",
+            "8% timber price rise adding £24,000 on £300,000"
           ],
           "analysis_max_2": [
-            "Margin is held without raising selling prices",
-            "Returns and lost customers damage revenue and reputation"
+            "Thin operating profit buffer above cost line",
+            "Higher material costs eat heavily into final profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£300,000",
-            "40.0%",
             "£500,000",
-            "timber"
+            "£300,000",
+            "£150,000",
+            "8%"
           ]
         }
       },
@@ -5045,29 +5042,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kippford Ceramics Ltd in deciding whether the bank should lend to Kippford Ceramics Ltd on the basis of its current ratio.",
-        "model_answer": "Point 1: A current ratio of 1.67 : 1 means current assets of £125,000 cover the £75,000 of current liabilities [k]. Kippford Ceramics Ltd also holds £15,000 of cash, so it can meet interest on an overdraft for the new kiln [app]. The bank would see a business able to pay its short-term debts [an].\n\nPoint 2: The ratio relies heavily on £62,000 of inventories of garden pots, which may sell slowly out of season [k]. The company is already borrowing to fund the kiln, and the £48,000 of receivables may be slow to collect [app]. A weak sales period could leave the bank exposed [an].",
+        "question_text": "Explain two limitations of using the current ratio to judge Kippford Ceramics Ltd's financial health.",
+        "model_answer": "The current ratio treats all current assets as equally able to pay bills, which overvalues stock [k]. Kippford Ceramics Ltd has £62,000 of inventories out of £125,000 total current assets, and garden pots can sell slowly outside planting seasons [app]. Because stock cannot pay suppliers as directly as cash, a ratio of 1.67 : 1 may make short-term liquidity look safer than it really is [an].\n\nThe ratio also ignores when money owed will actually arrive in the bank [k]. Trade receivables of £48,000 count in full even if customers take weeks to pay, while £75,000 of current liabilities have fixed payment dates and cash is only £15,000 [app]. For Kippford Ceramics Ltd, a timing mismatch between customer payments and creditor deadlines can cause cash difficulties despite a ratio above 1 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A current ratio above 1 shows current assets cover current liabilities",
-            "Current assets may include slow-selling stock"
+            "Current ratios include slow-moving inventories at book value.",
+            "Current ratios ignore timing of cash inflows versus outflows."
           ],
           "application_max_2": [
-            "The 1.67 : 1 ratio, £125,000 of assets and £75,000 of liabilities",
-            "The £62,000 of garden pot inventories and £15,000 cash"
+            "£62,000 of garden pot inventories inside current assets.",
+            "£48,000 receivables and £15,000 cash against £75,000 current liabilities."
           ],
           "analysis_max_2": [
-            "Cash can service interest on the kiln overdraft",
-            "Slow sales of pots could leave the bank exposed"
+            "Seasonal stock depresses real cash-conversion speed relative to 1.67 : 1.",
+            "Delayed customer payments create cash gaps before creditors must be paid."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£48,000",
-            "£75,000",
-            "£15,000",
+            "£62,000",
+            "inventories",
             "1.67",
-            "current ratio"
+            "£48,000"
           ]
         }
       },

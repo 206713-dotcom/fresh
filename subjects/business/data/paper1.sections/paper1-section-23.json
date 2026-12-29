@@ -12017,29 +12017,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zorran Tech Accessories in deciding whether it should invest £74,000 in marketplace listings to raise sales by 20%.",
-        "model_answer": "Point 1: The forecast 20% increase is worth about £610,000 of extra revenue, well above the £74,000 cost [k]. The channel reaches buyers who do not use current outlets, so braided charging cables at £14.20 can be sold without cutting price against the rival at £10.79 [app]. If the margin on extra sales exceeds the outlay, profit and the 21.5% share both improve [an].\n\nPoint 2: The forecast is uncertain and the £74,000 is committed first [k]. Setting up the channel may require staff training and extra stock, and the rival at £10.79 may respond with its own offer [app]. If sales rise by less than 20%, the cost outweighs the gain and cash is tied up in a venture outside Zorran Tech Accessories' experience [an].",
+        "question_text": "Explain two effects on Zorran Tech Accessories of pricing braided cables at £14.20 when a rival charges £10.79.",
+        "model_answer": "A price noticeably above a close rival can make a product look poor value to price-sensitive buyers [k]. Shoppers comparing listings see Zorran Tech Accessories' braided cable at £14.20 beside an alternative at £10.79, so some buyers will pick the cheaper option unless quality differences are obvious [app]. That gap helps explain why a 21.5% market share is not guaranteed to hold without strong promotion or brand trust [an].\n\nA higher price also gives each sale a wider margin cushion if customers are persuaded of quality [k]. Braided cables positioned as tougher and longer lasting can appeal to buyers who have replaced cheap cables before, and the existing £3,050,000 revenue shows many buyers already accept the premium [app]. Keeping customers convinced of durability matters more than matching £10.79, because cutting price would shrink the earnings on every cable already sold at the higher rate [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 20% rise adds about £610,000 of revenue",
-            "The £74,000 is committed before the increase is known"
+            "Price premiums deter price-sensitive buyers.",
+            "Higher prices provide wider unit margins when value is accepted."
           ],
           "application_max_2": [
-            "£610,000 extra revenue on £3,050,000 against £74,000",
-            "Marketplace listings sell £14.20 cables without cutting price against £10.79"
+            "£14.20 cable compared with rival's £10.79 listing.",
+            "21.5% market share and £3,050,000 revenue from braided cables."
           ],
           "analysis_max_2": [
-            "If margin exceeds £74,000, profit and 21.5% share improve",
-            "Training, stock and a rival offer could keep sales below 20%"
+            "Market share can erode if quality differences are unclear.",
+            "Cutting price would reduce earnings on existing unit sales."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Zorran Tech Accessories",
-            "marketplace listings",
             "£14.20",
-            "£74,000",
-            "£3,050,000"
+            "£10.79",
+            "21.5%",
+            "braided cables"
           ]
         }
       },

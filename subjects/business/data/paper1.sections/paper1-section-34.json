@@ -8427,29 +8427,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Solmara Solar Ltd in deciding whether it should buy the Spanish cells costing 12% more.",
-        "model_answer": "Point 1: Buying Spanish cells avoids the £135,000 duty [k]. Shorter delivery helps Solmara Solar Ltd fit rooftop systems faster in the sunny season, and local supply appeals to Spanish customers buying green energy [app]. A nearby supplier also reduces the risk of shipping delays [an].\n\nPoint 2: The Spanish price is about £180,000 more, roughly £45,000 worse than paying the duty [k]. One Spanish supplier may struggle with demand for photovoltaic cells, while Asian imports are proven and plentiful [app]. Switching raises unit costs on every installation [an].",
+        "question_text": "Explain two effects of importing photovoltaic cells from Asia on Solmara Solar Ltd's cash flow and stock management.",
+        "model_answer": "Long international shipping routes mean cells ordered from Asia take time to arrive, forcing the importer to hold stock [k]. Solmara Solar Ltd brings in £1,500,000 of photovoltaic cells a year and cannot install rooftop systems until those cells clear transport and customs [app]. Cash is therefore tied up in stock sitting in transit or stored before installation, which can strain working capital [an].\n\nPaying overseas suppliers ahead of fitting roofs creates a timing gap before customer payments come in [k]. Customers pay for completed rooftop installations, whereas Asian suppliers and freight firms expect payment according to shipping terms [app]. Any shipping delay lengthens that gap, leaving Solmara Solar Ltd funding stock and installation crews before it can bill customers, which adds pressure on borrowing and cash balances [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local cells avoid the import duty",
-            "Higher local price and supply capacity concerns"
+            "Imported stock ties up working capital in transit.",
+            "Supplier payment terms often precede customer receipts."
           ],
           "application_max_2": [
-            "£135,000 duty versus about £180,000 premium",
-            "Spanish supplier of photovoltaic cells for rooftop solar"
+            "£1,500,000 of photovoltaic cells imported annually from Asia.",
+            "Rooftop installations paid for on completion in Spain."
           ],
           "analysis_max_2": [
-            "Faster delivery wins installations during the sunny season",
-            "A single supplier may not meet demand, raising unit costs"
+            "Buffer stock and transit time lock cash away from daily bills.",
+            "Shipping delays widen the gap between supplier payments and customer receipts."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
-            "£135,000",
+            "Asia",
             "£1,500,000",
-            "12%",
-            "Spain"
+            "rooftop installations",
+            "working capital"
           ]
         }
       },

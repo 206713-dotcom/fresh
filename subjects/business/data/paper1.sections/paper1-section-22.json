@@ -1961,29 +1961,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Otterburn Music School in deciding whether it should spend £3,600 on sponsored social media adverts aimed at adult beginners rather than a weekend open day.",
-        "model_answer": "Point 1: Social adverts can be aimed precisely at adults near the three rented rooms, and the £3,600 can be paused if bookings do not rise [k]. Targeting beginner lessons at £34 could fill quiet evening slots among the 310 lessons a month delivered [app]. Clear targeting wastes less of the budget than a general open day [an].\n\nPoint 2: Harmony Hub already offers a first lesson free at £25, so a free trial may be hard to beat [k]. Online adverts may reach people who never act, whereas an open day lets adults try an instrument and meet teachers [app]. Personal contact suits a service sold on trust [an].",
+        "question_text": "Analyse the impact of Harmony Hub's lower lesson price on Otterburn Music School's position in the local market.",
+        "model_answer": "A cheaper direct competitor can pull price-sensitive customers away from established providers [k]. Otterburn Music School charges £34 per lesson in Austria, whereas Harmony Hub charges £25, which is £9 less on every single lesson [app]. Over a term of weekly lessons that £9 gap adds up to a meaningful saving for families, giving learners a clear financial reason to choose Harmony Hub over Otterburn and eroding Otterburn's 9% share of the town's tuition market [an].\n\nFree trial offers reduce the risk for customers of switching to an unfamiliar teacher [k]. Harmony Hub combines its £25 rate with a free first lesson, while Otterburn Music School has to cover costs on three rented rooms from 310 lessons a month [app]. Beginners in piano, guitar or singing can test Harmony Hub at no cost before committing any money, so some of the pupils who might otherwise fill Otterburn's three rooms choose the free trial instead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Targeted adverts can be controlled and measured",
-            "A free rival trial and hands-on events are strong alternatives"
+            "Lower prices draw away price-sensitive buyers",
+            "Free trials lower switching barriers"
           ],
           "application_max_2": [
-            "£3,600 social adverts and 310 lessons at £34",
-            "Harmony Hub at £25 with a free first lesson and an open day"
+            "£34 against £25 leaving a £9 gap and 9% share",
+            "Free first lesson versus three rented rooms and 310 lessons"
           ],
           "analysis_max_2": [
-            "Precision targeting may fill quiet evening slots",
-            "Adverts may not convert without personal contact"
+            "Term savings push learners to Harmony Hub",
+            "Free trials win beginners before Otterburn"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Otterburn Music School",
-            "9%",
             "£34",
-            "310 lessons",
-            "Harmony Hub"
+            "£25",
+            "free first lesson",
+            "9%"
           ]
         }
       },
@@ -2215,29 +2214,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tanglewood Soft Play in deciding whether it should spend £2,400 on observation research rather than 300 online questionnaires.",
-        "model_answer": "Point 1: Observation shows what families really do, helping Tanglewood see why Bounce Park's £6.50 price and half-price second child attract visitors [k]. Watching 7,200 visits a month at £8.50 reveals which play zones are used and how families react to price [app]. This is more reliable than what parents claim in a form [an].\n\nPoint 2: £2,400 buys staff time to watch a small number of sessions, and a researcher's presence may change behaviour [k]. Three hundred online questionnaires could reach more families for the same budget and ask directly about price [app]. With a 16% local share, wider feedback may be more useful [an].",
+        "question_text": "Explain two limitations of observation research for Tanglewood Soft Play.",
+        "model_answer": "Observation records what families do rather than why they choose one centre over another [k]. A researcher watching play zones cannot tell from behaviour alone whether a parent paid £8.50 because they value the facilities or simply had no alternative that day, even though Bounce Park charges £6.50 nearby [app]. Without spoken reasons, Tanglewood Soft Play may misread why families visit and spend part of its £2,400 budget chasing the wrong explanation [an].\n\nWatching sessions involves only a small slice of the 7,200 visits a month and people may act differently when watched [k]. Staff time and researcher cover eat into the budget, so a few weekend observations might miss weekday patterns or the families drawn to a half-price second child offer [app]. Conclusions drawn from that narrow sample could push the centre to change prices or space in ways that do not suit most of its visitors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Observation gives reliable behavioural evidence",
-            "Researcher presence and small scope limit observation"
+            "Observation shows behaviour, not underlying motives.",
+            "Small samples and observer effects limit reliability."
           ],
           "application_max_2": [
-            "£2,400 observation of 7,200 visits at £8.50",
-            "300 questionnaires versus Bounce Park at £6.50 and 16% share"
+            "Cannot tell why parents pay £8.50 against Bounce Park's £6.50.",
+            "Observed sessions are a fraction of 7,200 monthly visits and half-price second-child appeal."
           ],
           "analysis_max_2": [
-            "Real behaviour guides layout and pricing decisions",
-            "Small watched sample and observer effect reduce reliability"
+            "Misreading motives can misdirect part of the £2,400 budget.",
+            "Unrepresentative findings can lead to poor price or layout changes."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tanglewood Soft Play",
-            "16%",
             "£8.50",
+            "Bounce Park",
             "7,200 visits",
-            "Bounce Park"
+            "£2,400"
           ]
         }
       },
@@ -2342,29 +2340,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Barrowfield Sofas in deciding whether it should launch a £650 armchair or keep making only sofas.",
-        "model_answer": "Point 1: The £650 armchair gives Barrowfield an entry product against SofaSmart's £899 sofa [k]. It uses workshop capacity between the 140 sofas a month at £1,150 and needs little extra marketing, so new buyers can be introduced to the brand [app]. Buyers may later return for a higher-value sofa [an].\n\nPoint 2: A cheaper armchair may pull buyers away from higher-margin sofas [k]. SofaSmart's interest-free credit may matter more than price, so the £650 item may not win those customers and could delay profitable orders [app]. Production time is limited [an].",
+        "question_text": "Analyse the competitive pressure Barrowfield Sofas faces from SofaSmart on its core sofa sales.",
+        "model_answer": "Price competition threatens higher-priced makers when buyers see competing products as close substitutes [k]. Barrowfield Sofas charges £1,150 for a made-to-order sofa in Sweden, while rival SofaSmart charges £899, leaving a £251 price difference on every sofa [app]. Shoppers comparing prices in the regional furniture market can save £251 per purchase by going to SofaSmart, which puts pressure on the 140 sofas a month Barrowfield currently sells [an].\n\nNon-price incentives strengthen a rival's offer by lowering the immediate financial burden on buyers [k]. SofaSmart adds interest-free credit on top of its £899 price, whereas Barrowfield holds only 8% of the regional furniture market [app]. Buyers who care about spreading monthly payments may prefer interest-free credit even if they liked Barrowfield's made-to-order workshop style, so Barrowfield risks losing market share from an already modest 8% position [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An entry product can attract new buyers",
-            "A new line can distract from higher-margin products"
+            "Price gaps shift buyers to cheaper rivals",
+            "Credit terms lower the barrier to large purchases"
           ],
           "application_max_2": [
-            "£650 armchair against 140 sofas at £1,150 and £161,000 revenue",
-            "SofaSmart at £899 with interest-free credit"
+            "£1,150 versus £899 price (£251 gap)",
+            "Interest-free credit, 140 sofas and 8% market share"
           ],
           "analysis_max_2": [
-            "New buyers may trade up to sofas later",
-            "Limited workshop time could delay better-selling sofas"
+            "Lower volume threatens core sofa output",
+            "Credit offer pulls share from an 8% position"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Barrowfield Sofas",
-            "8%",
             "£1,150",
-            "140 sofas",
-            "SofaSmart"
+            "£899",
+            "interest-free credit",
+            "140 sofas"
           ]
         }
       },
@@ -11120,28 +11117,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sedgeford Bike Hire in deciding how Sedgeford Bike Hire should spend its £15,000 to grow off-season revenue.",
-        "model_answer": "Point 1: Commuters ride in every season, which is where Sedgeford is weak [k]. A £120 subscription brings revenue outside summer and keeps the 90 bicycles in use [app]. Committed riders also give a predictable base for planning staff and repairs [an].\n\nPoint 2: Tourists already provide most of the 4,300 hires and pay £18 a day [k]. A week-long package raises the value of each booking and builds on proven summer demand [app], while commuters may prefer their own bikes or public transport [an].",
+        "question_text": "Analyse the impact of Sedgeford Bike Hire's reliance on summer tourists on the use of its 90 bicycles.",
+        "model_answer": "Firms that sell mostly to one seasonal customer segment experience sharp swings in asset utilisation across the year [k]. Sedgeford Bike Hire completes 4,300 hires a year at £18 a day, and most of those hires come from summer tourists visiting Nystadt [app]. Once the holiday season in Nystadt finishes, demand from those tourists drops away, so large numbers of its 90 bicycles spend quiet months standing unused instead of earning hire fees [an].\n\nIdle assets still require maintenance and storage even when they are not generating revenue [k]. Sedgeford Bike Hire must keep its 90 bicycles and workshop in working order all year round, whether bicycles are out on £18-a-day hires or sitting in the rack [app]. Carrying workshop upkeep costs through months when few of the 4,300 annual hires are taking place makes off-season cash flow much weaker than the peak summer figures suggest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Commuters provide off-season demand",
-            "Tourists are the proven summer market"
+            "Seasonal segments cause swings in capacity use",
+            "Fixed upkeep costs continue on idle assets"
           ],
           "application_max_2": [
-            "£120 subscription and 90 bicycles",
-            "4,300 hires at £18 a day from summer tourists"
+            "4,300 hires a year at £18 a day, mostly summer tourists",
+            "90 bicycles and workshop used across the year"
           ],
           "analysis_max_2": [
-            "Subscriptions smooth cash flow across the year",
-            "A package relies on existing peak demand"
+            "Fleet underused outside peak season",
+            "Year-round workshop costs squeeze off-season cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sedgeford Bike Hire",
-            "commuters",
-            "£120",
-            "4,300 hires",
+            "4,300",
+            "£18",
+            "summer tourists",
             "90 bicycles"
           ]
         }

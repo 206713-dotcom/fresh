@@ -2186,29 +2186,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mombasa Aquarium Supplies in deciding whether it should switch to a cheaper supplier rather than raise prices.",
-        "model_answer": "Point 1: A cheaper supplier would cut the £79,200 cost of sales [k], protecting the £52,800 gross profit without risking customers [app], which suits a competitive market [an].\n\nPoint 2: Poor-quality fish could damage reputation [k], reducing the £132,000 revenue [app] and the £22,800 operating profit [an].\n\nConclusion: Switch only after testing samples, because saving on the £79,200 is worthless if the £22,800 profit falls through lost sales. In this case, Last year revenue was £132,000, cost of sales £79,200 and operating expenses £30,000.",
+        "question_text": "Explain two effects of rising shipping costs on Mombasa Aquarium Supplies' overall profitability.",
+        "model_answer": "Shipping costs for imported fish and tank equipment feed directly into the cost of bringing stock to Mombasa [k]. Last year cost of sales was £79,200 against £132,000 revenue, leaving £52,800 of gross profit, and higher freight charges push cost of sales up unless selling prices or supplier terms change [app]. A bigger cost of sales therefore compresses the gross profit margin even when the same volume of equipment and fish is sold [an].\n\nLower gross profit leaves less room to absorb fixed operating expenses [k]. Operating expenses already take £30,000 a year, so after that bill only £22,800 of operating profit remains from £52,800 of gross profit [app]. If shipping rises and the company cannot pass it on without losing aquarium customers, that £22,800 buffer shrinks quickly and could turn into a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper supplies protect margin without raising prices",
-            "Lower quality can harm reputation and sales"
+            "Higher freight raises cost of sales and reduces gross margin.",
+            "Fixed operating expenses magnify the fall in operating profit."
           ],
           "application_max_2": [
-            "Cutting the £79,200 cost of sales on imported fish",
-            "Poor-quality tropical fish could reduce the £132,000 revenue"
+            "£132,000 revenue and £79,200 cost of sales giving £52,800 gross profit.",
+            "£30,000 operating expenses leaving £22,800 operating profit."
           ],
           "analysis_max_2": [
-            "Lower costs protect gross profit in a competitive market",
-            "Lost sales would reduce the £22,800 operating profit"
+            "Shipping increases squeeze gross profit without volume growth.",
+            "£22,800 operating profit cushion erodes if price rises deter customers."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£132,000",
+            "shipping costs",
             "£79,200",
-            "£52,800",
-            "Mombasa Aquarium Supplies",
-            "shipping"
+            "£30,000",
+            "£22,800"
           ]
         }
       },

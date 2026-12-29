@@ -1836,29 +1836,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bilbao Steel Fabrications Ltd in deciding whether the bank should view Bilbao Steel Fabrications Ltd as a low-risk borrower.",
-        "model_answer": "Point 1: Liquidity and profit support debt service [k]. A 2.0:1 current ratio and £240,000 operating profit show the firm can cover short-term obligations [app], making it a seemingly safe borrower [an].\n\nPoint 2: Falling margins reduce repayment capacity [k]. Gross margin dropped from 28% to 25% on £2,400,000 revenue [app], which could cut the cash available for interest if the trend continues [an].\n\nConclusion: View the company as broadly low risk because liquidity has improved to 2.0:1 and profit is £240,000. Monitor the falling margin closely, since a continued fall from 28% to 25% could weaken debt servicing later.",
+        "question_text": "Explain two features of Bilbao Steel Fabrications Ltd's current assets that affect how its liquidity should be interpreted.",
+        "model_answer": "A large part of current assets is tied up in unsold steel beams and materials [k]. Out of £500,000 of current assets, inventories account for £200,000, leaving £300,000 in faster-moving forms [app]. Metal beams depend on construction orders to sell, so stock may take months to convert into cash if builders delay projects [an].\n\nThe remaining current assets give only a modest buffer above short-term liabilities [k]. Excluding the £200,000 of inventories leaves £300,000 against £250,000 of current liabilities, a gap of just £50,000 before collections are even tested [app]. That means Bilbao Steel Fabrications Ltd depends heavily on customers paying on time rather than having a deep pool of spare cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong liquidity and profit lower lending risk",
-            "Falling margins threaten future cash flow"
+            "Inventory liquidity depends on demand for finished goods.",
+            "Acid-test style analysis strips out inventories to test near-cash cover."
           ],
           "application_max_2": [
-            "2.0:1 ratio and £240,000 operating profit",
-            "28% to 25% margin on £2,400,000 revenue"
+            "£200,000 inventories within £500,000 current assets for metal beams.",
+            "£300,000 non-inventory current assets against £250,000 current liabilities."
           ],
           "analysis_max_2": [
-            "Debt can be serviced comfortably now",
-            "Continued margin fall could reduce cash"
+            "Slow construction demand could delay converting steel stock into cash.",
+            "Only £50,000 of net quick cover leaves little margin for late debtor payments."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.0:1",
-            "1.7:1",
-            "25%",
-            "28%",
-            "£600,000"
+            "£200,000",
+            "inventories",
+            "current assets",
+            "steel beams"
           ]
         }
       },
@@ -3604,29 +3603,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Poznan Furniture Ltd in deciding whether it should borrow £150,000 for a warehouse.",
-        "model_answer": "Point 1: Long-term debt suits a long-life asset [k]. A £150,000 loan would add to the £1,400,000 of assets and improve storage and delivery [app]. Better distribution could support sales growth that covers the interest [an].\n\nPoint 2: Extra debt raises interest costs [k]. With working capital of £120,000 and current liabilities already at £340,000, another £150,000 of borrowing adds risk [app]. If sales do not grow, interest will reduce profit without benefit [an].\n\nConclusion: Overall the warehouse is sensible if it raises sales enough to cover interest. Long-term borrowing fits the asset, but the £120,000 of working capital needs protecting.",
+        "question_text": "Explain two implications of Poznan Furniture Ltd holding £1,400,000 of non-current assets.",
+        "model_answer": "Non-current assets such as factory machinery and workshop premises are bought for long-term use rather than quick resale [k]. Poznan Furniture Ltd holds £1,400,000 in non-current assets to make wooden chairs in Poznan, compared with £900,000 of equity [app]. Because this value is locked into production facilities, the business cannot easily turn it into cash to pay short-term debts [an].\n\nFinancing non-current assets appropriately matters for long-term stability [k]. Assets that last many years are best funded by long-term sources such as owners' equity or long-term loans rather than short-term liabilities of £340,000 [app]. For Poznan Furniture Ltd, matching long-life workshop assets to stable funding reduces the risk of having to repay borrowing before the assets have earned their cost back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Long-term debt is suited to long-life assets",
-            "More borrowing increases interest costs and risk"
+            "Non-current assets are illiquid and held for long-term use.",
+            "Long-life assets should be financed with long-term capital."
           ],
           "application_max_2": [
-            "£150,000 loan adds to £1,400,000 assets for a warehouse",
-            "£120,000 working capital and £340,000 existing current liabilities"
+            "£1,400,000 of non-current assets used for wooden chair manufacture.",
+            "£900,000 equity and £340,000 current liabilities."
           ],
           "analysis_max_2": [
-            "Better storage and delivery can drive sales to cover interest",
-            "Weak sales would leave interest as a burden on profit"
+            "Factory assets cannot readily be sold to meet short-term bills.",
+            "Matching funding periods reduces refinancing pressure before assets pay off."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£460,000",
-            "£340,000",
-            "£120,000",
+            "£1,400,000",
+            "non-current assets",
             "£900,000",
-            "£1,400,000"
+            "wooden chairs"
           ]
         }
       },
@@ -5246,29 +5244,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gorakhpur Fertiliser Ltd in deciding whether it should arrange an overdraft before March.",
-        "model_answer": "Point 1: An overdraft guards against a cash shortfall [k]. With £8,000 of tax due and £6,000 delayed, the balance could reach -£2,700 with no overdraft available [app]. A facility would let the firm pay the tax on time and avoid disruption [an].\n\nPoint 2: Borrowing carries a cost [k]. The £6,000 is only 20 days late, so April inflows may restore cash without borrowing [app]. An unused overdraft would still incur arrangement fees [an].\n\nConclusion: Overall a small overdraft is worthwhile insurance against the March shortfall. The firm should arrange it but keep borrowing minimal because the delay is short.",
+        "question_text": "Explain two ways the timing of dealer payments affects Gorakhpur Fertiliser Ltd's ability to meet March bills.",
+        "model_answer": "Cash flow depends on when customers actually pay, not only on how much they have bought [k]. The dealer's delayed £6,000 payment is due 20 days late, so that money is missing from March's available cash during the weeks when bills must be settled [app]. A business can have strong sales on paper yet lack the liquid funds in its account on the day tax or supplier payments are due [an].\n\nRepeated delays from trade debtors reduce confidence in the cash flow forecast [k]. The March forecast assumes £47,000 of inflows against £44,500 of outflows from an opening balance of £2,800, leaving very little margin if further dealer payments slip [app]. If other dealers also pay late alongside the £6,000 already delayed, Gorakhpur Fertiliser Ltd could miss obligations without an overdraft to bridge the gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft provides a safety net for cash shortfalls",
-            "Borrowing carries interest and arrangement costs"
+            "Liquidity depends on payment timing rather than invoiced sales.",
+            "Debtor delays erode the accuracy and safety margin of cash forecasts."
           ],
           "application_max_2": [
-            "£8,000 tax and £6,000 delay could give -£2,700 with no overdraft",
-            "The £6,000 is delayed only 20 days"
+            "£6,000 payment delayed by 20 days and £8,000 March tax bill.",
+            "£2,800 opening cash and £47,000 forecast inflows against £44,500 outflows."
           ],
           "analysis_max_2": [
-            "A facility avoids disruption and late tax payment",
-            "A short delay may remove the need to borrow"
+            "Late receipts leave the bank account short on bill payment dates.",
+            "Further slippage exhausts the thin forecast buffer and creates unpaid bills."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8,000",
             "£6,000",
-            "£5,300",
-            "-£2,700",
-            "20 days"
+            "20 days",
+            "dealer",
+            "March"
           ]
         }
       },
@@ -5752,29 +5749,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tlemcen Leatherworks in deciding whether it should lease rather than borrow at 8%.",
-        "model_answer": "Point 1: Leasing preserves cash and gives ownership [k]. No £28,000 upfront is needed and £30,000 in total buys the machines, affordable from £38,000 of profit [app]. Steady demand means the machines can generate the cash for each annual payment [an].\n\nPoint 2: A loan may cost less overall [k]. Interest at 8% over three years could be cheaper than £30,000 of lease payments [app]. With steady demand, borrowing might leave more cash than leasing [an].\n\nConclusion: Overall leasing is attractive because it preserves cash and includes ownership. The owner should choose it provided the £30,000 total is acceptable against the loan cost.",
+        "question_text": "Explain two factors affecting Tlemcen Leatherworks' ability to afford annual machine payments.",
+        "model_answer": "Reported profit is not the same as cash left for loan or lease instalments [k]. Tlemcen Leatherworks earns £38,000 of annual profit, but as a sole trader the owner also draws money for personal living costs out of the business [app]. If personal drawings are high, there may be much less than £38,000 of cash in the bank when a £10,000 yearly machine payment falls due [an].\n\nRunning and maintaining new machines adds ongoing costs beyond the purchase payments [k]. Stitching machines for leather bags need servicing, spare needles and repairs over three years, and leather material stocks still have to be bought [app]. Even with steady demand in Tlemcen, these running bills eat into the £38,000 profit and could squeeze cash at payment dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing preserves cash and can give ownership",
-            "A loan may have a lower total cost than leasing"
+            "Sole trader profit is reduced by personal drawings for financing purposes.",
+            "Equipment ownership brings ongoing running and maintenance costs."
           ],
           "application_max_2": [
-            "No £28,000 outlay and £30,000 total against £38,000 profit",
-            "8% interest over three years versus £30,000 of lease payments"
+            "£38,000 annual profit and £10,000 yearly machine instalments.",
+            "Leather bag stitching in Tlemcen with material stock to buy."
           ],
           "analysis_max_2": [
-            "Steady demand funds the annual lease payments",
-            "Borrowing might be cheaper with steady demand"
+            "Heavy owner drawings reduce cash available for the £10,000 payment.",
+            "Maintenance and input bills reduce spare cash from the £38,000 profit."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£28,000",
-            "£38,000",
+            "£38,000 profit",
             "£10,000",
-            "three annual payments",
-            "8%"
+            "sole trader",
+            "stitching machines"
           ]
         }
       },
@@ -9157,29 +9153,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mwanza Grain Mills Ltd in deciding whether it should close the animal-feed line.",
-        "model_answer": "Point 1: The line loses £12,000 [k]. With £70,000 revenue against £82,000 costs [app], closing it lifts the £152,000 operating profit and frees machines for maize milling [an].\n\nPoint 2: Some costs may remain [k]. If part of the £82,000 is fixed [app], those costs will continue after closure, and feed buyers may also purchase the maize [an].\n\nConclusion: Close the line if the £12,000 is genuinely saved. Check which costs are avoidable first so that profit really rises. In this case, Last year revenue was £880,000, gross profit £352,000 and operating expenses £200,000.",
+        "question_text": "Explain two reasons why Mwanza Grain Mills Ltd must examine the nature of its costs before judging the animal-feed line.",
+        "model_answer": "Not all costs recorded against a product line disappear if that line is closed [k]. Some of the £82,000 of costs may be fixed overheads such as factory rent or shared supervision that would still have to be paid even with feed production stopped [app]. Comparing £70,000 revenue against the full £82,000 therefore risks overstating how much money Mwanza Grain Mills Ltd would actually save [an].\n\nVariable and avoidable costs give a clearer picture of the line's real contribution [k]. Only the costs that truly cease on closure offset the £70,000 income that the animal-feed business brings in each year [app]. If avoidable costs exceed £70,000, the line makes a negative contribution and drains profit, but if they are lower it is helping cover part of the firm's wider fixed expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closure removes a loss-making line",
-            "Fixed costs may continue after a product is dropped"
+            "Allocated fixed overheads often continue after closure.",
+            "Avoidable costs determine a line's true contribution to overheads."
           ],
           "application_max_2": [
-            "£70,000 revenue versus £82,000 costs gives a £12,000 loss",
-            "Part of the £82,000 may be fixed and remain"
+            "£70,000 feed revenue compared with £82,000 reported costs.",
+            "Maize milling business with £880,000 revenue sharing factory overheads."
           ],
           "analysis_max_2": [
-            "Operating profit of £152,000 rises and resources go to maize",
-            "Continued costs and lost cross-sales reduce the benefit"
+            "Treating unavoidable overheads as savings exaggerates closure benefits.",
+            "Negative net contribution after avoidable costs shows a line genuinely loses cash."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£82,000",
             "£70,000",
-            "£12,000",
-            "£152,000",
-            "£352,000"
+            "fixed costs",
+            "avoidable costs"
           ]
         }
       },

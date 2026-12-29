@@ -3929,29 +3929,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kitehill Kites Ltd in deciding whether it should add LED lights to refresh the product.",
-        "model_answer": "Point 1: [k] A fresh feature can extend the product life cycle [app] a £50 kite earns £6 more margin than the £38 version and could restart sales of the 7,000-unit range in Wellington [an] the higher price more than covers the £6 cost.\n\nPoint 2: [k] The feature may not appeal to existing buyers [app] stunt-kite customers in Wellington may ignore lights [an] batteries could cause complaints that damage the brand and shorten the life cycle.\n\nConclusion: Make a limited LED batch and track sales against the original kite expand only if the £50 version lifts total volume.",
+        "question_text": "Analyse the effect of the LED light proposal on Kitehill Kites Ltd's unit costs and selling price.",
+        "model_answer": "Adding extra components to a product increases its variable cost per unit [k]. Kitehill Kites Ltd makes stunt kites in Wellington and sells 7,000 a year at £38 each, and fitting LED lights would add £6 to unit cost [app]. Higher unit costs reduce the profit made on each kite sold unless the business either raises its selling price or absorbs the cost out of its existing margin [an].\n\nA price increase only improves unit revenue if customers are willing to pay the higher figure [k]. Tane Ropata's plan for Kitehill Kites Ltd would raise the price by £12 from £38 to £50 against that £6 rise in unit cost [app]. On paper the £12 price rise is double the £6 extra cost, widening the gap between price and unit cost on each kite, but whether total earnings rise depends on how many of the current 7,000 annual buyers still order at £50 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new feature can extend the product life cycle",
-            "The feature may not appeal to core customers"
+            "Extra components raise variable unit cost",
+            "Price rises depend on customer acceptance"
           ],
           "application_max_2": [
-            "£50 kite earns more than the £38 version on 7,000 units",
-            "Stunt-kite buyers in Wellington may reject lights"
+            "£6 added cost on £38 kites selling 7,000 a year",
+            "£12 price rise taking price to £50"
           ],
           "analysis_max_2": [
-            "Higher price covers cost and can revive sales",
-            "Battery complaints could damage the brand"
+            "Unrecovered cost squeezes unit profit",
+            "Higher unit margin may not offset lost volume"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7,000",
-            "£50",
             "£6",
-            "Wellington",
-            "Kitehill Kites"
+            "£38",
+            "£12",
+            "7,000"
           ]
         }
       },
@@ -4682,29 +4681,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrybank Tools Ltd in deciding whether it should rely on its own 1,200 claims rather than the industry report.",
-        "model_answer": "Point 1: [k] Internal data is specific and current [app] 1,200 claims on 60,000 tools give a 2% rate reflecting Sheffield production directly [an] this is more relevant than a general 4% figure.\n\nPoint 2: [k] External data offers a comparison [app] warranty claims miss unreported faults, while the 4% industry rate puts the 2% in context [an] relying on one source could hide a real rise in defects.\n\nConclusion: Use both and treat 2% as a minimum investigate the gap to 4% before deciding whether defects are rising.",
+        "question_text": "Explain two reasons why last year's figure of 1,200 claims alone cannot show whether defects are rising.",
+        "model_answer": "Identifying a trend requires data points from several periods rather than one year's total [k]. Quarrybank Tools Ltd knows it received 1,200 warranty claims last year on 60,000 tools, but a single snapshot has nothing to be compared against from earlier years [app]. Without last year before and the year before that, Ben Cooper cannot tell whether 1,200 is an increase or a fall [an].\n\nClaim numbers also depend on what customers bother to report under warranty terms [k]. A year with more promotional sales or clearer warranty instructions can raise claims even if factory quality at Sheffield has not changed [app]. Treating 1,200 claims as a pure defect count without knowing warranty coverage and customer reporting habits could lead Ben Cooper to misread the true rate behind the 4% industry figure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal data is specific and recent",
-            "External benchmarks add perspective"
+            "Trend analysis needs a time series across multiple periods.",
+            "Claims data measure reported and honoured claims, not all defects."
           ],
           "application_max_2": [
-            "2% from 1,200 claims on 60,000 Sheffield tools",
-            "4% industry rate offers an outside comparison"
+            "1,200 claims in one year on 60,000 hand tools from Sheffield.",
+            "Comparison being sought against a 4% industry defect report."
           ],
           "analysis_max_2": [
-            "Own data directly reflects production",
-            "Claims miss faults; one source could hide problems"
+            "One year cannot establish direction without earlier figures to compare with.",
+            "Changes in claims behaviour can mimic changes in factory quality."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2%",
-            "4%",
-            "60,000",
-            "Sheffield",
-            "Quarrybank Tools"
+            "1,200 claims",
+            "trend",
+            "warranty",
+            "secondary data"
           ]
         }
       },

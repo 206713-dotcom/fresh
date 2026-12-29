@@ -6493,29 +6493,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairhaven Travel Ltd in deciding whether it should fund a loyalty scheme rather than advertise.",
-        "model_answer": "Point 1: Customer retention addresses losing buyers to competitors [k] a 25% loss of 4,000 customers to rivals in Vilnius suggests current buyers need a reason to stay [app] a loyalty scheme targets those existing customers directly and can reduce the 1,000 lost [an].\n\nPoint 2: Advertising attracts new customers as well as defending share [k] two new agencies are competing for attention in Vilnius [app] advertising may be needed to bring in fresh bookings while a loyalty scheme only rewards existing buyers [an].",
+        "question_text": "Explain two effects of new agencies entering the market on Fairhaven Travel Ltd's position in Vilnius.",
+        "model_answer": "New entrants compete for existing customers by offering fresh packages and introductory deals [k]. Two agencies have recently opened in Vilnius selling city breaks, and Fairhaven Travel Ltd has already seen 1,000 customers choose a rival last year [app]. Shoppers tempted by opening offers may book with a newcomer instead of returning to Fairhaven, putting its base of 4,000 customers under pressure [an].\n\nExtra competition reduces customer loyalty by widening the range of easily compared options [k]. People looking for short breaks from Vilnius now have more brochures, websites and storefronts to compare before booking [app]. With more choice available, Fairhaven Travel Ltd has to work harder to remind travellers why its service is worth picking, and its market position is harder to defend than when fewer agencies competed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Retention addresses losing buyers to competitors",
-            "Advertising attracts new customers and defends share"
+            "Market entry intensifies competition for existing customers.",
+            "Greater consumer choice reduces habitual loyalty to incumbents."
           ],
           "application_max_2": [
-            "25% of 4,000 customers lost to rivals in Vilnius",
-            "Two new agencies competing in Vilnius"
+            "Two new agencies opened in Vilnius selling city breaks.",
+            "1,000 customers already chose a rival out of Fairhaven's 4,000."
           ],
           "analysis_max_2": [
-            "Loyalty scheme targets existing buyers and could reduce the 1,000 lost",
-            "Advertising may be needed for fresh bookings against new agencies"
+            "Attractive launch offers pull travellers away from an established base.",
+            "Wider comparison across agencies forces higher marketing effort to retain share."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fairhaven Travel Ltd",
+            "two new agencies",
             "Vilnius",
-            "4,000",
-            "1,000",
-            "loyalty scheme"
+            "city breaks",
+            "4,000 customers"
           ]
         }
       },
@@ -8868,29 +8867,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunbeam Lighting Ltd in deciding whether it should move money from advertising to displays.",
-        "model_answer": "Point 1: Displays cost less and reach buyers at purchase [k] displays cost £5,000 against £12,000 for adverts and reach Malmo buyers choosing a lamp [app] shifting funds could raise sales at the point of sale for less money [an].\n\nPoint 2: Advertising builds wide awareness that displays cannot [k] the £7,000 gap reflects the wider reach of the £12,000 campaign in Malmo [app] cutting adverts may reduce awareness and future demand for the lamps [an].\n\nConclusion: Keep both but shift a small amount to displays test the point-of-sale channel before replacing the £12,000 campaign.",
+        "question_text": "Explain two drawbacks of relying mainly on advertising to promote desk lamps in Malmo.",
+        "model_answer": "Advertising builds awareness from a distance but does not put the product in front of a shopper at the moment of decision [k]. Sunbeam Lighting Ltd spent £12,000 on adverts last year, yet a buyer standing in a Malmo shop comparing desk lamps makes the final choice without seeing an advert [app]. Relying mainly on adverts risks creating interest that never converts into purchases at the shelf [an].\n\nAdvertising can also be expensive to repeat and easy for audiences to ignore [k]. Campaigns compete with many other adverts, and once a £12,000 campaign ends its impact fades unless shoppers are reminded of the brand in stores [app]. For Ingrid Holm, pouring further money into advertising without in-store reinforcement risks a low return on promotion spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Displays cost less and reach buyers at purchase",
-            "Advertising builds wide awareness"
+            "Advertising raises awareness but may not influence point-of-sale choice.",
+            "Advertising reach decays after a campaign and audiences tune it out."
           ],
           "application_max_2": [
-            "Displays £5,000 vs £12,000 adverts reaching Malmo buyers",
-            "£7,000 gap reflects wider £12,000 campaign reach"
+            "£12,000 advertising spend by Sunbeam Lighting Ltd in Malmo.",
+            "Shoppers comparing desk lamps in shops where no advert is visible."
           ],
           "analysis_max_2": [
-            "Shifting funds could raise point-of-sale sales cheaply",
-            "Cutting adverts may reduce awareness and demand"
+            "Strong awareness without shop-floor presence fails to convert into sales.",
+            "Continued ad spend delivers diminishing impact once campaigns stop."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sunbeam Lighting Ltd",
-            "Malmo",
             "£12,000",
-            "£5,000",
-            "displays"
+            "advertising",
+            "desk lamps",
+            "Malmo"
           ]
         }
       },
@@ -9618,29 +9616,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meadowvale Toys Ltd in deciding whether it should launch a pre-school range rather than target older children.",
-        "model_answer": "Point 1: A growing segment suggests future demand [k] 1,500 of 6,000 Warsaw sets went to under-fives where birth rates are rising [app] a pre-school range could capture that growth early [an].\n\nPoint 2: The larger base should not be ignored [k] older children account for 4,500 sets in Warsaw [app] a new range needs design and safety testing that could be spent on the bigger market [an].\n\nConclusion: Add a small pre-school range alongside the main line expand only if the 1,500 sets grow enough to justify extra costs.",
+        "question_text": "Explain two reasons why product safety matters especially for Meadowvale Toys Ltd's wooden blocks.",
+        "model_answer": "Toys used by young children carry choking and injury risks if parts are too small or poorly made [k]. Out of 6,000 sets sold last year by Meadowvale Toys Ltd, 1,500 went to children under five, an age group that still puts objects in their mouths [app]. Blocks for this segment must be sized and finished carefully so they do not splinter or cause choking in Warsaw homes [an].\n\nStrong safety standards protect the company's brand and retail listings [k]. Parents and toy shops in Warsaw buying from Tomasz Kowalski expect wooden blocks to be non-toxic, smooth and durable, and a single safety recall would damage trust across the whole 6,000-set business [app]. Meeting safety rules therefore helps keep Meadowvale Toys Ltd stocked in shops and recommended by parents [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A growing segment suggests future demand",
-            "The larger customer base should not be ignored"
+            "Young children face choking and injury hazards from small toy parts.",
+            "Product recalls damage brand reputation and retailer relationships."
           ],
           "application_max_2": [
-            "1,500 of 6,000 Warsaw sets to under-fives with rising birth rates",
-            "Older children accounting for 4,500 sets"
+            "1,500 of 6,000 wooden block sets went to children under five.",
+            "Warsaw parents and shops buying non-toxic, well-finished blocks."
           ],
           "analysis_max_2": [
-            "A pre-school range could capture segment growth",
-            "New range costs could go to the bigger market"
+            "Unsuitable block sizes can cause serious harm and liability.",
+            "A safety failure across the range would jeopardise existing listings and trust."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Meadowvale Toys Ltd",
-            "Warsaw",
-            "6,000",
             "1,500",
-            "pre-school"
+            "under five",
+            "wooden blocks",
+            "6,000 sets"
           ]
         }
       },

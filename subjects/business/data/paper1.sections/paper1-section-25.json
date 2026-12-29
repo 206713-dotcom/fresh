@@ -4682,28 +4682,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexley Textiles Ltd in deciding whether it should buy the automated looms or keep the existing looms and train operators.",
-        "model_answer": "Point 1: Automated looms cut labour per roll [k] and raise output beyond the 13,000-unit break-even, with the £40 contribution on each extra roll helping repay £340,000 [app]; fewer thread breaks also reduce waste [an].\n\nPoint 2: £340,000 adds to fixed costs of £520,000 [k], redundancy payments are costly and 36 operators may resist the change [app]; training keeps costs variable and suits short runs for upholstery firms [an].\n\nConclusion: Wexley should automate gradually, replacing one bank of looms first, so the savings can be proven before more capital is committed.",
+        "question_text": "Analyse how Wexley Textiles Ltd's cost structure affects its operating risk when demand from upholstery firms changes.",
+        "model_answer": "Operating leverage is high when fixed costs account for a large proportion of a business's total costs [k]. Wexley Textiles Ltd carries £520,000 of fixed costs a year, while each unit sells for £95 against a variable cost of £55, leaving £40 of contribution per unit across its 18 looms [app]. Above the break-even level, producing and selling units towards the current 16,800 units a year adds £40 each to profit once fixed costs are covered [an].\n\nHigh fixed costs also magnify the damage from a downturn in orders because they cannot be cut alongside output [k]. If upholstery firms reduce their fabric orders below 16,800 units, the £55 variable cost per roll falls with production but the £520,000 annual bill still has to be paid [app]. Every lost sale therefore removes £40 of contribution from fixed-cost recovery, so profit falls much faster than sales volume and the Lancashire weaver can slide into losses if demand stays weak [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers labour cost per roll",
-            "High capital cost and redundancies; training keeps flexibility"
+            "Operating leverage rises with fixed-cost share",
+            "Fixed costs do not fall when output falls"
           ],
           "application_max_2": [
-            "£40 contribution per roll beyond 13,000 break-even repays £340,000",
-            "£340,000 adds to £520,000 fixed costs; 36 operators in Lancashire"
+            "£520,000 fixed costs and £40 contribution on £95 price",
+            "£55 variable cost and 16,800 units output"
           ],
           "analysis_max_2": [
-            "Fewer breaks reduce waste",
-            "Resistance and redundancy costs; flexibility for short runs"
+            "Volume above break-even lifts profit",
+            "Lost orders erode contribution and create losses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wexley Textiles Ltd",
             "£520,000",
             "£95",
-            "16,800 units"
+            "£55",
+            "16,800"
           ]
         }
       },
@@ -6054,27 +6054,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Kitchens Ltd in deciding whether it should add a standard range sold from stock.",
-        "model_answer": "Point 1: A standard range would smooth workflow in quiet weeks and lift output above the 600-unit break-even [k], spreading the £1,020,000 fixed costs over more than the current 780 kitchens [app], so unit costs fall in Yorkshire [an].\n\nPoint 2: Holding stock ties up cash and may weaken the custom-made image behind the £4,800 price [k], while standard kitchens compete with large rivals that already have scale [app], so margin could be squeezed [an].\n\nConclusion: Overall, Netherby Kitchens Ltd should offer a small standard range for customers who will not wait, while keeping bespoke fitted kitchens as its main product.",
+        "question_text": "Analyse how Netherby Kitchens Ltd's production method and cost structure shape its break-even position.",
+        "model_answer": "A business using job production builds each order to a specific customer's requirements, which keeps unit costs high relative to mass production [k]. Netherby Kitchens Ltd builds fitted kitchens to order in Yorkshire at a variable cost of £3,100 and a selling price of £4,800, leaving contribution on each kitchen towards fixed overheads [app]. Because fixed costs are £1,020,000 a year, the company needs a large flow of custom orders before it covers its workshop bill and starts earning profit [an].\n\nSmall shifts in volume matter a great deal when fixed overheads are this heavy [k]. At 780 units a year, total contribution stands above the fixed bill only if homeowners keep paying £4,800 for bespoke kitchens rather than switching to cheaper mass-produced alternatives [app]. If long waiting times push prospective buyers away, fewer kitchens are made and the £1,020,000 fixed bill is spread across fewer orders, squeezing profit in Yorkshire [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Standard stock can raise output and spread fixed costs",
-            "Stock uses cash and can dilute a bespoke image"
+            "Job production carries higher unit costs",
+            "High fixed costs make profit sensitive to volume"
           ],
           "application_max_2": [
-            "Output above the 600 break-even helps cover £1,020,000 fixed costs",
-            "The £4,800 bespoke price faces large scaled rivals"
+            "£4,800 price and £3,100 variable cost",
+            "£1,020,000 fixed costs and 780 units output"
           ],
           "analysis_max_2": [
-            "Smoother workflow lowers average cost per kitchen",
-            "Cash tied in stock and lost premium image reduce benefit"
+            "Contribution covers fixed bill once volume is high",
+            "Lost orders spread fixed overheads over fewer kitchens"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Netherby Kitchens Ltd",
-            "£1,020,000",
             "£4,800",
+            "£3,100",
+            "£1,020,000",
             "780 units"
           ]
         }
@@ -6556,29 +6556,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Greenhollow Packaging Ltd in deciding whether it should invest £180,000 to reach 70% recycled content.",
-        "model_answer": "Point 1: Reaching 70% keeps the supermarket contract [k], and at £6 contribution the 126,000 trays are worth £756,000 a year [app], so losing the listing would cost far more than £180,000 [an].\n\nPoint 2: Recycled pulp costs more to process and pushes up the £3 variable cost [k], while £180,000 adds to £630,000 of fixed costs in Vietnam [app], raising break-even above 105,000 trays [an].\n\nConclusion: Overall, Greenhollow Packaging Ltd should invest, because the 70% rule is a condition of continued sales and the £126,000 profit base can carry the cost.",
+        "question_text": "Analyse the commercial risks Greenhollow Packaging Ltd faces from the supermarket's 70% recycled-material condition.",
+        "model_answer": "Losing access to a major retail channel can remove a large and concentrated source of demand for a manufacturer [k]. A supermarket has warned Greenhollow Packaging Ltd that its moulded pulp trays will be delisted unless 70% of material is recycled, a condition bearing directly on output of 126,000 trays a year [app]. Because the firm cannot keep selling non-compliant trays on that supermarket's shelves, failing to meet the 70% threshold would cut off an established sales outlet and leave spare factory capacity unsold [an].\n\nDependence on a retail listing also limits how freely a supplier can absorb higher input costs through its selling price [k]. Greenhollow currently sells at £9 a tray with a variable cost of £3, leaving a margin that supports £630,000 of annual fixed costs [app]. If recycled pulp raises processing costs or the supermarket refuses to pay a higher shelf price, the Vietnamese firm has to carry the squeeze itself across all 126,000 units [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meeting recycled-content rules protects the supermarket listing",
-            "The investment raises variable and fixed costs"
+            "Delisting cuts off a concentrated retail outlet",
+            "Buyer power limits price increases to cover cost rises"
           ],
           "application_max_2": [
-            "126,000 trays at £6 contribution against a £180,000 cost",
-            "£180,000 added to £630,000 fixed costs in Vietnam"
+            "70% rule threatens 126,000 trays a year",
+            "£9 selling price, £3 variable cost and £630,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Losing the contract would destroy £756,000 of contribution",
-            "Higher costs push break-even above 105,000 trays"
+            "Failure to comply cuts major supermarket volume",
+            "Higher pulp costs squeeze manufacturer margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Greenhollow Packaging Ltd",
             "70%",
-            "12%",
             "126,000",
-            "landfill"
+            "£9",
+            "£630,000"
           ]
         }
       },
@@ -6682,29 +6681,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmere Castings Ltd in deciding whether it should spend £450,000 on a second furnace.",
-        "model_answer": "Point 1: The furnace doubles capacity and spreads the £700,000 fixed costs [k], and with £50 contribution on each extra housing the Polish foundry could add profit quickly [app], since running at 17,000 of 18,000 units shows demand exists [an].\n\nPoint 2: Capacity is nearly full, so £450,000 adds fixed costs just as buyers demand 2% price cuts [k], and a lower price shrinks the £50 contribution in Poland [app], making the outlay harder to recover [an].\n\nConclusion: Overall, Dunmere Castings Ltd should buy the furnace, because it runs at 17,000 of 18,000 units and £50 per extra housing can cover £450,000 if demand holds.",
+        "question_text": "Analyse the pressure on Dunmere Castings Ltd's margins if its current plant stays close to full capacity.",
+        "model_answer": "Capacity utilisation shows how much of a firm's maximum output is actually being produced [k]. Dunmere Castings Ltd is already producing 17,000 pump housings out of an 18,000-unit capacity in Poland [app]. Running so close to maximum leaves little room to accept extra orders at short notice, so buyers needing larger deliveries may turn to rival foundries instead [an].\n\nOperating near full capacity also raises strain on existing equipment and workforce scheduling [k]. When a foundry turns out 17,000 units a year from one furnace, maintenance windows and shift breaks are harder to fit in without losing production [app]. At the same time buyers are demanding 2% price cuts on a product currently sold at £95 with a £45 variable cost, so any unplanned downtime cuts into a £50 unit contribution while demand is already pressing against capacity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and adds contribution",
-            "Price cuts reduce contribution while costs rise"
+            "High capacity utilisation limits spare order capacity",
+            "Running near full capacity leaves little downtime slack"
           ],
           "application_max_2": [
-            "£50 contribution on extra housings at 17,000 of 18,000 units in Poland",
-            "£450,000 added as buyers seek 2% price cuts"
+            "17,000 units produced against 18,000 capacity",
+            "2% price cut demand on £95 price and £45 variable cost"
           ],
           "analysis_max_2": [
-            "More output lowers average fixed cost and lifts profit",
-            "A 2% price cut erodes the contribution needed to repay the furnace"
+            "Lost overflow orders go to rival foundries",
+            "Downtime cuts £50 contribution per housing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Dunmere Castings Ltd",
-            "£700,000",
             "17,000",
-            "£45",
-            "fixed costs"
+            "18,000",
+            "2%",
+            "£95"
           ]
         }
       },
@@ -6808,29 +6806,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Welborne Instruments Ltd in deciding whether it should buy the £120,000 test rig.",
-        "model_answer": "Point 1: A test rig would catch faults before delivery and meet the zero-defect demand [k], and with £46 contribution on 11,000 gauges the gas contract is too valuable to lose [app], so £120,000 is recovered from a few saved orders [an].\n\nPoint 2: Testing every gauge adds time and cost to 11,000 units [k], and £120,000 adds to £423,200 of fixed costs in Morocco [app], while faults may begin in production rather than at final inspection [an].\n\nConclusion: Overall, Welborne Instruments Ltd should buy the rig, because 3 faults in 500 is a serious safety record and £46 contribution on 11,000 gauges justifies £120,000.",
+        "question_text": "Analyse the consequences for Welborne Instruments Ltd of the gas customer's zero-defects demand.",
+        "model_answer": "Safety-critical products carry reputational and commercial risks far beyond the price of an individual faulty unit [k]. Welborne Instruments Ltd makes pressure gauges in Morocco, and a gas customer found 3 faulty gauges in a 500-unit delivery [app]. Pressure gauges that fail can put gas systems and lives at risk, so the customer now insisting on zero defects is responding to a genuine safety concern rather than a minor cosmetic complaint [an].\n\nMeeting a zero-defects standard changes the relationship between a supplier and its industrial buyer [k]. The Moroccan firm produces 11,000 gauges a year, so a demand for zero defects applies across every future delivery and not just the batch containing the 500 units [app]. If Welborne Instruments Ltd continues to send imperfect gauges it risks losing a valuable customer whose orders help spread £423,200 of fixed costs and £34 of variable cost per gauge [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A test rig improves detection of faulty gauges",
-            "Testing raises cost and may miss production causes"
+            "Safety faults create disproportionate reputational risk",
+            "Zero-defect demands raise expectations across all orders"
           ],
           "application_max_2": [
-            "£46 contribution on 11,000 gauges for the gas customer",
-            "£120,000 added to £423,200 fixed costs in Morocco"
+            "3 faulty gauges found in a 500-unit delivery",
+            "11,000 gauges a year and £423,200 fixed costs"
           ],
           "analysis_max_2": [
-            "Avoided faults protect a valuable safety-critical contract",
-            "Final testing may not remove the source of defects"
+            "Customer reaction stems from gas safety risk",
+            "Repeat defects threaten contracts that absorb overheads"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Welborne Instruments Ltd",
-            "3 of 500",
-            "£46",
-            "£34",
-            "£120,000"
+            "3",
+            "500-unit",
+            "11,000",
+            "zero defects"
           ]
         }
       },
@@ -6934,29 +6931,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penhaven Fish Smokery Ltd in deciding whether it should move to the inland unit.",
-        "model_answer": "Point 1: The inland unit cuts rent by £30,000, more than the £18,000 added transport cost [k], adding £12,000 a year to profit in Peru [app], and offers room to expand beyond 9,200 packs [an].\n\nPoint 2: Moving from the harbour risks freshness and the £6 variable cost [k], and the firm's reputation rests on daily landings of salmon [app], while £70,200 of fixed costs leaves little margin for error [an].\n\nConclusion: Overall, Penhaven Fish Smokery Ltd should stay at the harbour, because the £12,000 saving is small against the freshness advantage that supports the £15 price.",
+        "question_text": "Analyse why Penhaven Fish Smokery Ltd's fixed and variable costs matter when assessing its harbour site.",
+        "model_answer": "Contribution per unit is what remains from the selling price after variable costs are deducted, and it goes towards paying fixed costs [k]. Penhaven Fish Smokery Ltd sells smoked salmon packs at £15 each against a variable cost of £6 in Peru, leaving £9 on each pack towards annual fixed costs of £70,200 [app]. Only after enough packs are sold to cover that £70,200 fixed bill does the smokery begin to earn net profit on its seafood [an].\n\nFixed costs tied to a single location must be paid even in weeks when landings or orders are slower [k]. Penhaven's harbour smokery has fixed costs of £70,200 a year on an output of 9,200 packs, an average fixed burden of over £7 per pack [app]. Because the site has no room to expand output, the business cannot easily spread that fixed burden over a much larger number of £15 packs, keeping profit sensitive to small shifts in sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An inland move can lower rent more than extra transport",
-            "Moving away from the harbour risks freshness and cost"
+            "Unit contribution covers fixed costs",
+            "Fixed costs must be paid even at lower output"
           ],
           "application_max_2": [
-            "£30,000 rent saving versus £18,000 transport on 9,200 packs in Peru",
-            "£70,200 fixed costs and reliance on daily landings"
+            "£15 price and £6 variable cost leave £9",
+            "£70,200 fixed costs on 9,200 packs"
           ],
           "analysis_max_2": [
-            "The net £12,000 gain could fund expansion",
-            "Lost freshness would damage the reputation behind the £15 price"
+            "Break-even volume must be reached first",
+            "No expansion room limits fixed-cost spreading"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Penhaven Fish Smokery Ltd",
-            "9,200 packs",
+            "£15",
             "£6",
-            "harbour",
-            "£30,000"
+            "£70,200",
+            "9,200"
           ]
         }
       },
@@ -7186,29 +7182,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tamsin Croft CNC Ltd in deciding whether it should spend £180,000 on the CAM upgrade.",
-        "model_answer": "Point 1: CAM would hold the 0.01 mm tolerance and cut the 4% return rate [k], and at £9 contribution on 46,000 parts the firm cannot afford to lose the customer [app], so £180,000 protects around £72,000 of annual profit [an].\n\nPoint 2: The upgrade adds £180,000 to fixed costs when break-even is already 38,000 of 46,000 units [k], leaving only 8,000 units of safety in Ghana [app], and staff need retraining before precision improves [an].\n\nConclusion: Overall, Tamsin Croft CNC Ltd should buy the CAM system, because a 4% return rate threatens the whole contract and £180,000 is affordable against current profit.",
+        "question_text": "Explain two consequences of a 4% return rate for Tamsin Croft CNC Ltd's relationship with its precision-parts customer.",
+        "model_answer": "A customer needing parts held to 0.01 mm relies on the supplier to deliver components that fit straight into its own production line [k]. When 4% of deliveries come back, the customer's assembly work is disrupted and it starts questioning whether Tamsin Croft CNC Ltd can be trusted as a regular supplier [app]. Continued failures could lead the customer to place future orders elsewhere rather than keep a supplier that misses tight tolerances [an].\n\nReturned parts also damage the commercial terms the supplier can offer on future contracts [k]. Each rejected module represents output that consumed £6 of variable cost yet earned no reliable income from the £15 price, and replacing returns adds further cost [app]. Over 46,000 units a year that friction weakens the firm's bargaining position when the customer renegotiates prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "CAM protects precision and customer contracts",
-            "The upgrade raises fixed costs and needs retraining"
+            "Quality failures reduce customer trust in reliability.",
+            "Rejects raise unit costs and weaken contract bargaining power."
           ],
           "application_max_2": [
-            "£9 contribution on 46,000 parts and a 4% return rate",
-            "£180,000 added with break-even at 38,000 in Ghana"
+            "4% returns against a 0.01 mm tolerance requirement.",
+            "£6 variable cost and £15 price across 46,000 units of output."
           ],
           "analysis_max_2": [
-            "Fewer returns safeguard the customer and profit",
-            "Higher break-even leaves only 8,000 units of safety"
+            "Customer may move future orders to a rival supplier.",
+            "Rework and replacement costs squeeze margins when prices are renegotiated."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tamsin Croft CNC Ltd",
-            "0.01 mm",
             "4%",
-            "CAM",
-            "£342,000"
+            "0.01 mm",
+            "46,000 units",
+            "£15"
           ]
         }
       },

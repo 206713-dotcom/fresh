@@ -1177,30 +1177,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inverness Weavers Ltd in deciding whether it should buy the larger loom.",
-        "model_answer": "Point 1: [k] At 11,000 scarves the £18 contribution gives £198,000 against £105,000 fixed costs [app], showing greater scale than the current 8,000 [an].\n\nPoint 2: [k] Break-even rises from 5,000 to about 5,833 scarves [app], and selling 11,000 depends on demand growing [an].\n\nConclusion: Inverness should buy the loom only with firm orders for 11,000, because the higher fixed costs need guaranteed volume. In this case, A larger loom would raise fixed costs to £105,000 but cut variable cost to £8, allowing 11,000 scarves to be made.",
+        "question_text": "Explain two risks to Inverness Weavers Ltd of higher fixed costs when demand for scarves is uncertain.",
+        "model_answer": "Higher fixed costs must be paid even when customers buy fewer scarves than hoped [k]. A commitment that lifts fixed costs from £75,000 to £105,000 adds £30,000 of annual bills that do not shrink if demand weakens [app]. For Inverness Weavers Ltd, a cold spring or falling tourist spending in Inverness would leave a larger fixed bill to cover out of fewer £26 sales [an].\n\nRaising fixed commitments narrows the safety margin between comfortable output and loss-making output [k]. Although a cheaper £8 variable cost improves contribution on each scarf sold, the business currently makes 8,000 scarves and new capacity allows 11,000 [app]. Unless extra buyers are found above current demand, the owner carries higher fixed charges without the extra volume needed to pay them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher volume with more contribution raises profit",
-            "Higher break-even and demand risk"
+            "Fixed costs remain payable during demand downturns.",
+            "Operating leverage increases risk when sales volumes are uncertain."
           ],
           "application_max_2": [
-            "11,000 scarves at £18 contribution",
-            "Break-even rising from 5,000 to 5,833"
+            "Fixed costs rising from £75,000 to £105,000 while scarves sell at £26.",
+            "Current 8,000 scarves versus 11,000 potential output."
           ],
           "analysis_max_2": [
-            "Greater profit than at 8,000 scarves",
-            "Unsold output leaves fixed costs uncovered"
+            "£30,000 extra annual fixed commitment cuts profit if demand stalls.",
+            "Extra capacity earns nothing until additional buyers are found."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£75,000",
             "£105,000",
-            "£8",
-            "£18",
-            "11,000",
-            "5,000",
-            "Inverness Weavers Ltd"
+            "8,000",
+            "11,000"
           ]
         }
       },
@@ -1301,30 +1299,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jarrow Foods Ltd in deciding whether it should introduce quality assurance checks.",
-        "model_answer": "Point 1: [k] Preventing 600 bad labels saves £2,400 a week [app] and protects the retailer contract from delisting [an].\n\nPoint 2: [k] Extra checks need staff and may slow the 20,000-meal line [app], reducing weekly output temporarily [an].\n\nConclusion: Jarrow should introduce the checks, because losing the retailer would cost far more than inspection. In this case, It makes 20,000 meals a week, but a recent check found 3% had incorrect labelling and had to be withdrawn. In this case, Each withdrawal costs £4 a meal in handling.",
+        "question_text": "Explain two wider consequences for Jarrow Foods Ltd of selling mislabelled frozen meals to a retailer.",
+        "model_answer": "Incorrect labelling on food packaging creates legal and food-safety risks because consumers rely on label information [k]. Allergy warnings, ingredients and storage instructions must match what is inside the frozen meal, which is why 3% of the 20,000 weekly meals had to be withdrawn [app]. Beyond handling charges of £4 a meal, serious mislabelling could expose Jarrow Foods Ltd to regulatory action or claims from harmed consumers [an].\n\nWithdrawals also erode consumer confidence in the brand itself, not just in one batch [k]. Shoppers in Newcastle and elsewhere who see their favourite ready meal recalled or missing from shelves may switch permanently to another brand [app]. Over time that reputational damage makes it harder for Jarrow Foods Ltd to win back a strong position even with another retailer if current supply arrangements end [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Preventing faults saves handling costs and keeps contracts",
-            "Checks use labour and can slow output"
+            "Food labels carry legal and health responsibilities.",
+            "Product withdrawals damage long-term brand trust."
           ],
           "application_max_2": [
-            "600 bad labels and £2,400 a week",
-            "20,000-meal line and the retailer"
+            "3% of 20,000 weekly frozen meals withdrawn over wrong labels.",
+            "£4 handling cost per withdrawn meal and regulatory exposure."
           ],
           "analysis_max_2": [
-            "Savings and retained contract boost profit",
-            "Slower line reduces short-term sales"
+            "Mislabelled allergens or ingredients can trigger legal penalties.",
+            "Consumer distrust persists even after faults are corrected."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "600",
-            "£4",
-            "£2,400",
-            "20,000",
-            "retailer",
-            "Jarrow Foods Ltd"
+            "3%",
+            "20,000 meals",
+            "labelling",
+            "£4"
           ]
         }
       },
@@ -1799,30 +1795,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nantwich Biogas Ltd in deciding whether it should install the £70,000 gas-capture system.",
-        "model_answer": "Point 1: [k] Saved gas can be sold to local businesses and cut the £28,000 energy bill [app], improving returns from 500 tonnes of waste [an].\n\nPoint 2: [k] The £70,000 cost must be recovered [app], and buyers for the captured gas are not yet confirmed [an].\n\nConclusion: Nantwich should install it if a buyer is found, because capture turns wasted gas into revenue and cuts costs. In this case, It processes 500 tonnes of waste a month and produces 60,000 cubic metres of biogas, but releases 15% of the gas during cleanup.",
+        "question_text": "Explain two ways turning food waste into biogas benefits the wider community in Cheshire.",
+        "model_answer": "Processing food waste into fuel keeps organic rubbish out of landfill or general disposal streams [k]. Nantwich Biogas Ltd handles 500 tonnes of food waste a month in Cheshire, converting material that would otherwise decompose and create disposal problems into a usable energy product [app]. Local households and food suppliers benefit because waste they discard is given a productive use rather than simply being buried [an].\n\nA local renewable gas supply can also serve businesses near the plant [k]. Local businesses have already asked to buy the captured gas as a renewable fuel, and using it reduces reliance on conventionally sourced gas [app]. Supplying part of their energy needs from a Cheshire source supports the local economy and gives firms a greener fuel option for heating or operations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Capture creates revenue and cuts energy bills",
-            "Investment cost and uncertain buyers are risks"
+            "Converting waste to energy reduces landfill volume and disposal harm.",
+            "Local renewable fuel supplies reduce dependence on conventional sources."
           ],
           "application_max_2": [
-            "£28,000 bill and local business buyers",
-            "£70,000 cost and 500 tonnes of waste"
+            "500 tonnes of food waste processed monthly in Cheshire.",
+            "Local businesses wanting to buy the captured gas as renewable fuel."
           ],
           "analysis_max_2": [
-            "Extra revenue raises returns on waste",
-            "No buyer delays repayment"
+            "Diverting organic rubbish eases pressure on local waste disposal.",
+            "Nearby firms gain access to a greener, locally produced energy supply."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9,000 cubic metres",
-            "£28,000",
-            "local businesses",
             "500 tonnes",
-            "Nantwich Biogas Ltd",
-            "£70,000"
+            "food waste",
+            "Cheshire",
+            "local businesses"
           ]
         }
       },
@@ -3169,30 +3163,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashford Tooling Ltd in deciding whether it should buy the £180,000 grinder.",
-        "model_answer": "Point 1: [k] Saving about 250 rejects plus 1,000 extra blades adds roughly £17,500 contribution a month [app], repaying the £180,000 in about ten months [an].\n\nPoint 2: [k] The 22 machinists need retraining before the defence contract [app], and demand must absorb 6,000 blades [an].\n\nConclusion: Ashford should invest if the contract is secured, because precision and volume justify the £180,000. In this case, A computer-controlled grinder costing £180,000 would cut rejects to 2% and raise output to 6,000 blades. In this case, A computer-controlled grinder costing £180,000 would cut rejects to 2% and raise output to 6,000 blades.",
+        "question_text": "Explain two risks to Ashford Tooling Ltd of poor blade tolerance ahead of the defence contract.",
+        "model_answer": "Precision cutter blades used in defence work must meet exact dimensions, because a blade that is slightly out of tolerance can ruin the equipment it goes into [k]. At present 7% of the 5,000 blades a month produced in Sheffield are rejected for poor tolerance, showing a persistent accuracy problem [app]. Supplying parts to a defence customer with that level of inconsistency risks rejected batches and penalties before the new contract is properly established [an].\n\nA reputation for variable accuracy can cost Ashford Tooling Ltd future orders from demanding buyers [k]. Defence buyers audit their suppliers and expect dependable precision from the first delivery, whereas 7% rejects suggest the current process is not fully under control [app]. Losing trust on an initial defence contract would damage Ashford Tooling Ltd's standing in a specialist market where each blade already earns £14 contribution and future orders depend on proven reliability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra contribution can recover the cost",
-            "Retraining and uncertain demand are risks"
+            "Precision manufacturing requires tight dimensional tolerances.",
+            "Quality failures damage reputation with high-value contract buyers."
           ],
           "application_max_2": [
-            "£17,500 monthly contribution and £180,000 cost",
-            "22 machinists and the defence contract"
+            "7% rejects out of 5,000 blades a month made in Sheffield.",
+            "Defence contract about to start with blades earning £14 contribution."
           ],
           "analysis_max_2": [
-            "Rapid repayment then adds profit",
-            "Idle capacity would waste the investment"
+            "Out-of-tolerance parts risk rejected batches and contract penalties.",
+            "Failed quality audits can block future defence orders."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "7%",
-            "2%",
-            "6,000 blades",
-            "£14",
+            "tolerance",
             "defence contract",
-            "Ashford Tooling Ltd"
+            "5,000 blades"
           ]
         }
       },
@@ -6635,30 +6627,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors in Guildford Garages Ltd's decision whether to move its workshop 20 kilometres closer to the motorway.",
-        "model_answer": "Point 1: Being 20 kilometres closer [app] could cut the £40,000 travel cost [k], letting 30 technicians reach more roadside jobs [an].\n\nPoint 2: Rent would rise by £65,000 a year [k] [app], exceeding the travel saving unless more jobs are won [an].",
+        "question_text": "Explain two ways location affects the service Guildford Garages Ltd provides to different groups of customers.",
+        "model_answer": "Roadside customers judge a garage on how fast a technician can reach their broken-down vehicle [k]. Guildford Garages Ltd is currently 25 kilometres from the motorway and spends £40,000 a year on technician travel, so response times depend heavily on how close vans can get to main roads [app]. Being near motorway junctions helps roadside assistance customers get back on the road sooner [an].\n\nCustomers bringing cars to the workshop itself care about how easy the premises are to reach [k]. A town-centre garage serves local drivers in Surrey who drop off vehicles for repair without wanting a long detour, and its 30 technicians depend on both types of work [app]. A location chosen purely for motorway access could therefore suit roadside jobs well while making workshop visits less convenient for some existing local customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Transport access cuts costs",
-            "Rent is a major fixed cost"
+            "Location shapes proximity to target customer segments.",
+            "Service accessibility differs for on-site and call-out customers."
           ],
           "application_max_2": [
-            "25 to 5 kilometres; £40,000 travel",
-            "£65,000 extra rent; 30 technicians"
+            "Town-centre workshop 25 km from the motorway with £40,000 travel costs.",
+            "30 technicians serving roadside jobs and local workshop customers."
           ],
           "analysis_max_2": [
-            "Closer motorway lowers travel time and cost",
-            "Higher rent needs extra jobs to justify"
+            "Closer motorway junctions shorten technician response times to breakdowns.",
+            "A purely roadside-focused site may inconvenience customers dropping cars off locally."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20 kilometres",
-            "£40,000",
-            "£65,000",
-            "30 technicians",
-            "Surrey",
-            "Guildford Garages Ltd"
+            "25 kilometres",
+            "roadside jobs",
+            "town-centre",
+            "30 technicians"
           ]
         }
       },
@@ -9710,30 +9700,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kirkham Textiles Ltd in deciding whether it should adopt batch production for the branded line.",
-        "model_answer": "Point 1: [k] Branded batches can win new orders and revenue [app] meeting the hotel's logo could raise sales and the £5 contribution earned at Kirkham Textiles Ltd [an] lifting output above 60,000 towels.\n\nPoint 2: [k] Changeovers raise costs and can cut output [app] logo changes may raise the £4 variable cost and disrupt the 60,000 towels made by 32 workers in Lancashire [an] narrowing the £5 contribution per towel.\n\nConclusion: Kirkham Textiles Ltd should add a small branded batch line while keeping mass production for standard towels where unit cost matters most, limiting the risk of changeovers.",
+        "question_text": "Explain two ways supplying branded towels to hotel customers could affect Kirkham Textiles Ltd's customer relationships.",
+        "model_answer": "Hotel clients can become dependable repeat buyers because hotels reorder towels regularly as linen wears out [k]. A hotel ordering towels carrying its own logo from Kirkham Textiles Ltd in Lancashire values a supplier that understands its exact colours and quality standards [app]. Building trust on a branded line can turn a one-off hotel order into a long-term supply relationship above standard 60,000-towel volume [an].\n\nServing hotels also raises expectations around quality and reliability [k]. Hotel managers inspect embroidered logos and fabric feel before placing towels in rooms, and a batch with poor logo placement will be rejected or refused payment [app]. Losing a hotel's confidence over quality could cost Kirkham Textiles Ltd not only future towel orders at £9 each but also reputation with other local hotel buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches can win orders and increase revenue",
-            "Changeovers raise costs and disrupt output"
+            "Business customers offer repeat contract potential.",
+            "Business buyers impose strict specification standards and can switch suppliers."
           ],
           "application_max_2": [
-            "Hotel order raising sales and the £5 contribution",
-            "Changeovers raising the £4 cost with 32 workers"
+            "Hotel wanting its own logo on towels priced at £9.",
+            "Lancashire manufacturer currently producing 60,000 towels a year for standard designs."
           ],
           "analysis_max_2": [
-            "Higher output above 60,000 towels",
-            "Higher variable cost narrows contribution"
+            "Meeting hotel specifications builds loyalty and predictable reorders.",
+            "Poor logo quality leads to rejected orders and lost hospitality referrals."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60,000 towels",
-            "32 workers",
-            "£4",
-            "£5",
-            "branded line",
-            "Kirkham Textiles Ltd"
+            "hotel",
+            "logo",
+            "£9",
+            "towels"
           ]
         }
       },
