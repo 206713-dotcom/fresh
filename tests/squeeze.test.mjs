@@ -67,6 +67,17 @@ test('typed answers: small slips count, other words do not', () => {
 test('every game has five shots, drawn and in 3D', () => {
   const things = read('squeeze/things.js'), film = read('squeeze/film-things.js'); for (const m of Object.keys(G.MODES)) { assert.equal(G.SHOTS[m].length, 5, m); assert.ok(read(`squeeze/scene-${m}.js`).includes(`).${m} =`)); assert.ok(read(`squeeze/film-${m}.js`).includes(`).${m} =`)); for (const t of [things, film]) assert.match(t, new RegExp(`${m}: \\[`)); }
 });
+test('Sticky Fingers: stolen jars are kept by the next right answer, dropped by a miss, and never made or lost', () => {
+  const { h, ps, sync, wait } = table('steal', 3), [a, b, c] = ['p0', 'p1', 'p2'].map(x => h.players.get(x)), sum = () => h.list.reduce((n, p) => n + p.score + (p.sack?.n || 0), 0); h.start(); assert.equal(sum(), 3 * G.JARS);
+  ps[0].op('grab', 'p1'); assert.equal(a.sack, null, 'only after a right answer'); ps[0].op('ans', 0, 0); ps[0].op('grab', 'p1'); assert.ok(a.sack.n > 0); assert.equal(sum(), 150); assert.equal(b.score, 50 - a.sack.n); sync(); const s = ps[1].s; assert.equal(s.pl[s.pl.find(p => p[0] === 'p0')[13] - 1][0], 'p1'); assert.equal(ps[1].me.hurt[3], 5);
+  ps[2].op('ans', 0, 0); ps[2].op('grab', 'p1'); assert.equal(c.sack, null, 'one thief at a time'); assert.equal(c.score, 60); ps[1].op('ans', 0, 0); assert.equal(a.sack, null); assert.equal(b.score, 50); assert.equal(b.caught, 1); ps[1].op('pick'); ps[1].op('pick'); assert.equal(b.score, 60);
+  wait(9000); ps[0].op('ans', 1, 0); ps[0].op('grab', 'p2'); const n = a.sack.n; ps[0].op('ans', 2, 1); assert.equal(c.score, 60); wait(9000); ps[0].op('ans', 1, 0); ps[0].op('grab', 'p2'); ps[0].op('ans', 2, 0); assert.equal(a.score, 50 + n); assert.equal(a.stole, n); assert.equal(sum(), 170);
+  wait(9000); ps[0].op('grab', 'p1'); assert.ok(a.sack); ps[0].op('leave'); assert.equal(b.score, 60); ps[1].op('ans', 0, 0); ps[1].op('grab', 'p2'); assert.ok(b.sack); h.finish(); assert.equal(b.sack, null); assert.equal(sum(), 60 + c.score);
+});
+test('Sticky Fingers: tricks take only from shelves with no guard dog', () => {
+  const { h } = table('steal', 7), l = h.list; h.start(); l.forEach((p, i) => { p.score = 100 + i * 50; }); const sum = () => l.reduce((n, p) => n + p.score, 0), was = sum(), x = i => { const o = {}; h.trick(l[0], i, o); return o; }; let o = x(0); assert.deepEqual(o.from, [['p6', 40]]); o = x(2); assert.equal(o.from.length, 5); o = x(3); assert.equal(o.from[0][0], 'p6'); assert.equal(sum(), was);
+  h.trick(l[6], 1, {}); assert.ok(h.safe(l[6])); l[6].score = 999; assert.notEqual(x(3).from[0][0], 'p6'); l.forEach(p => { p.guard = h.now() + 1e4; }); assert.equal(x(3).d, 60);
+});
 test('a game kept in the browser carries on, and someone removed stays out', () => {
   const { h, ps } = table('cups'); h.start(); ps[0].op('cup', 'add', 50); const again = new G.Host(h.o, JSON.parse(JSON.stringify(h.save()))); assert.equal(again.players.get('p0').score, 50); assert.equal(again.phase, 'play'); again.kick('p1'); again.got({ id: 'p1', ops: [[1, 'join', 'Kid', 'lemon']] }); assert.equal(again.players.has('p1'), false);
 });
