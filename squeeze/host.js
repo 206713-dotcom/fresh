@@ -10,7 +10,7 @@
   class HostView {
     /** opts: what SqueezeGame.Host takes, or null to carry on with the game kept in this tab */
     constructor(el, opts, playing) {
-      const old = opts ? null : saved(); this.el = el; this.code = old?.code || N.newCode(); this.playing = old ? old.playing : playing; this.pid = old?.pid || 'h' + Math.random().toString(36).slice(2, 9);
+      this.acts = new Acts(() => this.h); const old = opts ? null : saved(); this.el = el; this.code = old?.code || N.newCode(); this.playing = old ? old.playing : playing; this.pid = old?.pid || 'h' + Math.random().toString(36).slice(2, 9);
       this.h = new G.Host(old ? old.save.o : opts, old?.save); this.up = 0; this.t0 = Date.now(); this.key = ''; this.rows = new Map();
       N.open(this.code, 'host', m => this.msg(m), n => { this.up = n; this.net1(); this.h.dirty = true; }).then(n => { if (this.dead) n.close(); else this.net = n; });
       this.timer = setInterval(() => this.tick(), 120); this.click = e => this.onClick(e); el.addEventListener('click', this.click); this.keys = e => { if (e.key === 'Enter' && !e.target.closest('button, a, input')) $('[data-main]', el)?.click(); }; addEventListener('keydown', this.keys);
@@ -18,7 +18,7 @@
       if (this.playing) this.joinIn(); this.draw();
     }
     async wake() { try { this.lock = await navigator.wakeLock?.request('screen'); } catch { /* not allowed here */ } }
-    close(end) { this.dead = true; clearInterval(this.timer); this.net?.close(); this.play?.close(); this.el.removeEventListener('click', this.click); removeEventListener('keydown', this.keys); document.removeEventListener('visibilitychange', this.vis); this.lock?.release?.().catch?.(() => {}); if (end) sessionStorage.removeItem(KEEP); else this.keep(); }
+    close(end) { this.dead = true; clearInterval(this.timer); this.acts.close(); this.net?.close(); this.play?.close(); this.el.removeEventListener('click', this.click); removeEventListener('keydown', this.keys); document.removeEventListener('visibilitychange', this.vis); this.lock?.release?.().catch?.(() => {}); if (end) sessionStorage.removeItem(KEEP); else this.keep(); }
     keep() { try { sessionStorage.setItem(KEEP, JSON.stringify({ code: this.code, at: Date.now(), playing: this.playing, pid: this.pid, save: this.h.save() })); } catch { /* full */ } }
     msg(m) {
       if (m.t === 'need') { const q = this.h.o.set.q; if (!this.h.o.set.own || Date.now() - (this.gave || 0) < 900) return; this.gave = Date.now(); for (let i = 0; i < q.length; i += 15) this.net.send({ t: 'set', k: this.h.o.set.id, n: q.length, from: i, q: q.slice(i, i + 15) }); return; }
@@ -30,7 +30,7 @@
     }
     feed() { this.play?.got(JSON.parse(JSON.stringify(this.h.snap()))); }
     tick() {
-      const h = this.h, t = Date.now(); h.tick(); const quick = h.phase === 'q' || h.phase === 'show', gap = this.sentPh !== h.phase + h.gid + (h.q?.k ?? '') ? 0 : quick ? 250 : 500;
+      const h = this.h, t = Date.now(); h.tick(); this.acts.read(this.playing ? this.pid : null, this.canvas); const quick = h.phase === 'q' || h.phase === 'show', gap = this.sentPh !== h.phase + h.gid + (h.q?.k ?? '') ? 0 : quick ? 250 : 500;
       if ((h.dirty && t - (this.sent || 0) >= gap) || t - (this.sent || 0) > (h.phase === 'lobby' ? 2200 : 1500)) { const ch = h.dirty; h.dirty = false; this.sent = t; this.sentPh = h.phase + h.gid + (h.q?.k ?? ''); this.net?.send(h.snap()); this.feed(); if (ch) { this.draw(); this.keep(); } }
       const c = $('[data-clock]', this.el); if (c) { const s = clock(h.end - t); if (c.textContent !== s) { c.textContent = s; c.classList.toggle('is-low', h.end - t < 30500); } }
       if (t - (this.netAt || 0) > 1000) { this.netAt = t; this.net1(); }
@@ -38,7 +38,7 @@
     net1() { const n = $('#live-note'); if (!n || this.dead) return; const bad = !this.up && Date.now() - this.t0 > 9000; n.hidden = !bad; if (bad && !n.dataset.on) { n.dataset.on = 1; n.innerHTML = 'Can’t reach the live service, so phones can’t join yet. Some school Wi-Fi blocks it. Try another Wi-Fi or a phone’s hotspot.'; } if (!bad) delete n.dataset.on; }
 
     // ---------- drawing ----------
-    show(key, html) { if (this.key === key) return false; this.key = key; this.el.innerHTML = html; this.rows.clear(); scrollTo(0, 0); return true; }
+    show(key, html) { if (this.key === key) return false; this.key = key; this.canvas = null; if (!key.startsWith('play') && !this.playing) this.acts.end(key.startsWith('end') || key === 'lobby'); this.el.innerHTML = html; this.rows.clear(); scrollTo(0, 0); return true; }
     draw() {
       const h = this.h, ph = h.phase; document.body.classList.toggle('sq-on', ph !== 'end'); if (this.dead) return;
       if (ph === 'lobby') this.drawLobby(); else if (ph === 'end') this.drawEnd(); else if (this.playing) this.drawPlaying(); else if (ph === 'play') this.drawPlay(); else this.drawQuick();
@@ -52,10 +52,10 @@
       const ul = $('.lobby-pips', this.el), have = new Set($$('li', ul).map(l => l.dataset.id)); ul.classList.toggle('is-many', n > 18);
       ul.innerHTML = h.list.map(p => `<li data-id="${esc(p.id)}" class="${have.has(p.id) ? '' : 'is-new'}${p.away ? ' is-away' : ''}"><button type="button" data-kick="${esc(p.id)}" aria-label="Remove ${esc(p.name)}"${p.id === this.pid ? ' disabled' : ''}>${P.pip(p.pip, p.away ? 'zz' : '')}<b>${esc(p.name)}</b><span>Remove</span></button></li>`).join('') || '<li class="lobby-none">Pips appear here as people join. Tap one to remove it.</li>';
     }
-    strip(extra = '') { const h = this.h, o = h.o; return `<header class="live-top"><p class="live-code"><small>Join with</small> <b>${this.code}</b></p><h1>${G.MODES[o.mode].name}<small>${esc(o.set.t)}</small></h1>${h.phase === 'play' ? '<b class="live-clock" data-clock></b>' : ''}${extra}<button type="button" class="link" data-do="finish">End game</button></header>`; }
+    strip(extra = '') { const h = this.h, o = h.o; return `<header class="live-top"><p class="live-code"><small>Join with</small> <b>${this.code}</b></p><h1>${G.MODES[o.mode].name}<small>${esc(o.set.t)}</small></h1>${h.phase === 'play' ? '<b class="live-clock" data-clock></b>' : ''}${extra}<button type="button" class="link" data-do="sound">${root.SQ.read().sound ? 'Sound on' : 'Sound off'}</button><button type="button" class="link" data-do="finish">End game</button></header>`; }
     drawPlay() {
       const h = this.h, boss = h.o.mode === 'boss', list = h.ranked;
-      if (this.show('play' + h.gid, `<section class="live ${boss ? 'is-boss' : ''}">${this.strip()}${boss ? '<div class="live-boss"><div class="live-boss-pic"></div><div class="hp"><i></i></div><p class="live-hp"></p></div>' : ''}<div class="live-main"><ol class="race" aria-label="Leaders"></ol><p class="live-news" aria-live="polite"></p><p class="live-sum"></p></div></section>`)) this.newsN = 0;
+      if (this.show('play' + h.gid, `<section class="live ${boss ? 'is-boss' : ''}">${this.strip()}${still() ? '' : '<canvas class="stage" aria-hidden="true"></canvas>'}${boss ? '<div class="live-boss"><div class="live-boss-pic"></div><div class="hp"><i></i></div><p class="live-hp"></p></div>' : ''}<div class="live-main"><ol class="race" aria-label="Leaders"></ol><p class="live-news" aria-live="polite"></p><p class="live-sum"></p></div></section>`)) { this.newsN = 0; this.canvas = $('.stage', this.el); if (this.canvas) this.acts.on(this.canvas, () => { this.canvas?.parentElement?.classList.add('is-show'); }); }
       const max = Math.max(1, list[0]?.score || 0), unit = G.MODES[h.o.mode].unit, ol = $('.race', this.el), top = list.slice(0, boss ? 5 : TOP); ol.style.setProperty('--n', top.length);
       top.forEach((p, i) => { let r = this.rows.get(p.id); if (!r) { r = document.createElement('li'); r.innerHTML = `<b class="race-n"></b><span class="race-track"><i style="--c:${P.col(p.pip)}"><span class="race-pip">${P.pip(p.pip)}</span></i></span><span class="race-name"></span><span class="race-score"></span>`; ol.append(r); this.rows.set(p.id, r); } r.style.transform = `translateY(${i * 100}%)`; $('.race-n', r).textContent = i + 1; $('.race-name', r).textContent = p.name; $('.race-score', r).textContent = `${num(p.score)} ${unit}`; $('.race-track i', r).style.transform = `translateX(${(-90 + 90 * p.score / max).toFixed(1)}%)`; r.classList.toggle('is-first', !i && p.score > 0); });
       for (const [id, r] of this.rows) if (!top.some(p => p.id === id)) { r.remove(); this.rows.delete(id); }
@@ -90,16 +90,41 @@
       const b = e.target.closest('button'); if (!b || b.disabled || b.closest('.host-me')) return; const h = this.h, d = b.dataset;
       if (d.kick) { const li = b.closest('li'); if (li.classList.contains('is-sure')) h.kick(d.kick); else { $$('.is-sure', this.el).forEach(x => x.classList.remove('is-sure')); li.classList.add('is-sure'); } }
       else if (d.do === 'start') { h.start(); sound('win'); } else if (d.do === 'next' && h.phase === 'show') h.next(); else if (d.do === 'replay') h.lobby();
+      else if (d.do === 'sound') { $('.bar-sound').click(); b.textContent = $('.bar-sound').textContent; }
       else if (d.do === 'finish') { if (b.dataset.sure) h.finish(); else { b.dataset.sure = 1; b.textContent = 'Tap again to end it'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'End game'; }, 3000); } }
       else if (d.do === 'another') { this.keep(); root.SqueezeSwap = true; location.hash = '#host'; } else if (d.do === 'end') { this.close(true); location.hash = '#host'; }
       else if (d.do === 'copy') navigator.clipboard?.writeText(site() + '#' + this.code).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy the link'; }, 1800); }, () => {});
     }
   }
 
+  // ---------- the show: the host's game says what happened (`show3`), and a canvas acts it out ----------
+  // On the big screen it is the page itself (cups, stand, boss) or flies over the question (quick). Someone playing on this
+  // device sees their own shot, and the Blender's end, as a short scene over the page instead: a tap skips it.
+  class Acts {
+    constructor(h) { this.h = h; }
+    get state() { const h = this.h(); return { players: h.ranked, all: h.players.size, boss: h.boss }; }
+    async on(canvas, ready) { const mode = this.h().o.mode; try { const S = await root.SQ.stage(mode); await document.fonts?.load?.('40px Anton').catch(() => {}); if (!canvas.isConnected || this.dead) return; ready(); this.st?.close(); this.st = new S.Stage(canvas, mode); this.st.set(this.state); } catch { /* the plain page stays */ } }
+    async fly() { if (this.air || this.airing) return; this.airing = 1; try { const S = await root.SQ.stage('quick'); await document.fonts?.load?.('40px Anton').catch(() => {}); if (this.dead) return; const c = document.createElement('canvas'); c.className = 'fly'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); this.air = new S.Stage(c, 'quick', { clear: true }); for (const e of this.held || []) this.air.event(e); this.held = 0; } catch { /* no flying today */ } this.airing = 0; }
+    async cut(evs) {
+      if (this.cutting) { this.cutting.push(...evs); return; } const q = this.cutting = [...evs], mode = this.h().o.mode; try {
+        const S = await root.SQ.stage(mode); await document.fonts?.load?.('40px Anton').catch(() => {}); if (this.dead) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'cut'; b.setAttribute('aria-label', 'Skip'); b.innerHTML = '<canvas></canvas><span>Tap to skip</span>'; document.body.append(b); const st = new S.Stage(b.firstChild, mode), t0 = Date.now(); let quiet = 0; st.gap = .35;
+        const stop = () => { clearInterval(timer); b.classList.add('is-out'); this.cutEnd = null; this.cutting = null; setTimeout(() => { st.close(); b.remove(); }, 260); }, timer = setInterval(() => { st.set(this.state); for (const e of q.splice(0)) st.event(e); quiet = st.busy || (this.h().down && this.h().phase === 'play' && !(st.scene.end > 4.4)) ? 0 : quiet + 1; if (quiet > 3 || Date.now() - t0 > 12000) stop(); }, 100); b.onclick = stop; this.cutEnd = stop; st.set(this.state); for (const e of q.splice(0)) st.event(e);
+      } catch { this.cutting = null; }
+    }
+    /** a few times a second. `me`: the player on this device, if any; `canvas`: the big screen's own */
+    read(me, canvas) {
+      const h = this.h(), evs = h.show3.splice(0), quick = h.o.mode === 'quick'; if (still()) return; if (quick && (h.phase === 'q' || h.phase === 'show') && !this.air) this.fly(); if (quick) { for (const e of evs) if (e.k === 'fire') { if (this.air) this.air.event(e); else (this.held ||= []).push(e); } return; }
+      if (me) { const x = evs.filter(e => e.k === 'fire' && e.id === me); if (h.down && h.phase === 'play' && this.downAt !== h.down) { this.downAt = h.down; if (!x.length && !this.cutting) x.push(...evs.filter(e => e.k === 'hit').slice(-1)); this.cut(x); } else if (x.length) this.cut(x); return; }
+      if (canvas && this.st) { this.st.set(this.state); for (const e of evs) this.st.event(e); }
+    }
+    end(all) { this.st?.close(); this.st = null; if (all && this.air) { const a = this.air; this.air = null; setTimeout(() => { a.close(); a.c.remove(); }, 1200); } }
+    close() { this.dead = true; this.cutEnd?.(); this.st?.close(); if (this.air) { this.air.close(); this.air.c.remove(); } }
+  }
+
   /** one person, no network. In Mystery Cups three practice bots play too, and say so. */
   class Solo {
     constructor(el, opts, onAgain) {
-      this.h = new G.Host({ ...opts, names: 'fun' }); const id = 'me', pip = root.SqueezeOpen().includes(root.SQ.read().pip) ? root.SQ.read().pip : 'orange';
+      this.h = new G.Host({ ...opts, names: 'fun' }); this.acts = new Acts(() => this.h); const id = 'me', pip = root.SqueezeOpen().includes(root.SQ.read().pip) ? root.SQ.read().pip : 'orange';
       this.play = new root.SqueezePlay(el, { id, solo: 1, send: m => { this.h.got(JSON.parse(JSON.stringify(m))); this.soon(); }, load: async () => opts.set, onAgain }); this.play.onNext = () => { this.h.next(); this.soon(); }; this.play.onStop = () => { this.h.finish(); this.soon(); };
       this.h.got({ id, ops: [[1, 'join', 'You', pip]] }); if (opts.mode === 'cups') ['lemon', 'mango', 'kiwi'].forEach((x, i) => { this.h.got({ id: 'b' + i, ops: [[1, 'join', 'Bot ' + P.title(P.IDS.includes(x) ? x : P.IDS[i + 1]), P.IDS.includes(x) ? x : P.IDS[i + 1]]] }); const p = this.h.players.get('b' + i); p.bot = 1; p.go = Date.now() + 6000 + i * 2500; });
       this.h.start(); this.feed(); this.timer = setInterval(() => this.tick(), 200);
@@ -107,10 +132,10 @@
     soon() { if (!this.q) { this.q = 1; setTimeout(() => { this.q = 0; if (!this.dead) this.feed(); }, 0); } }
     feed() { this.h.dirty = false; this.play.got(JSON.parse(JSON.stringify(this.h.snap()))); }
     tick() {
-      const h = this.h, t = Date.now(); h.tick(); if (h.phase === 'play') for (const p of h.list) if (p.bot && t > p.go) { p.go = t + 7000 + Math.random() * 8000; if (Math.random() < .62) { const c = G.cups(false, p.score)[0], o = h.ranked.filter(x => x !== p && x.score > 0); h.act(p, 'cup', [c[0], c[1], o[Math.floor(Math.random() * o.length)]?.id]); } h.dirty = true; }
+      const h = this.h, t = Date.now(); h.tick(); this.acts.read('me'); if (h.phase === 'play') for (const p of h.list) if (p.bot && t > p.go) { p.go = t + 7000 + Math.random() * 8000; if (Math.random() < .62) { const c = G.cups(false, p.score)[0], o = h.ranked.filter(x => x !== p && x.score > 0); h.act(p, 'cup', [c[0], c[1], o[Math.floor(Math.random() * o.length)]?.id]); } h.dirty = true; }
       if (h.dirty) this.feed();
     }
-    close() { this.dead = true; clearInterval(this.timer); this.play.close(); }
+    close() { this.dead = true; clearInterval(this.timer); this.acts.close(); this.play.close(); }
   }
   root.SqueezeHost = { HostView, Solo, saved, site };
 })(window);
