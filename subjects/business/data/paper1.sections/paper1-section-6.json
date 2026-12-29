@@ -3868,30 +3868,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of using the acid test ratio when deciding whether to accept the supermarket contract on 60-day terms.",
-        "model_answer": "Limitation 1: the acid test ratio treats all receivables as equally collectable [k]; the national supermarket chain is almost certainly a reliable payer, so discounting its £130,000 from quick assets may understate Farlow's true liquidity under the new 60-day terms [app][an]. Limitation 2: the acid test ratio is a snapshot and ignores the timing and profit impact of the contract [k]; the £400,000 contract earns about £68,000 of annual gross profit at 17% and cash would arrive within 60 to 90 days, so the ratio alone cannot capture whether the deal strengthens the business [app][an].",
+        "question_text": "Explain two reasons why Farlow Wholesale Foods Ltd's level of inventories matters for its liquidity.",
+        "model_answer": "Inventories make up the bulk of Farlow Wholesale Foods Ltd's current assets, so ratios that include them can flatter liquidity [k]. Out of £1,250,000 of current assets at 30 June, £980,000 is inventories while cash is only £90,000 [app]. Including chilled food stock in the current ratio therefore makes the firm look far better able to meet its £260,000 of current liabilities than its bank balance suggests [an].\n\nInventories of chilled food carry a risk of spoiling or falling in value before sale [k]. Perishable stock cannot sit in a warehouse indefinitely, and a wholesaler supplying shops may have to discount or write off lines that approach their use-by dates [app]. If part of the £980,000 of inventories cannot be sold at full value, relying on it to cover current liabilities exposes Farlow Wholesale Foods Ltd to a sudden cash shortfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Acid test ratio treats all receivables as equal, ignoring creditworthiness",
-            "Acid test ratio is a snapshot ignoring timing and profit effects"
+            "Inventories can inflate current ratios relative to liquid resources.",
+            "Perishable inventory risks obsolescence and write-downs."
           ],
           "application_max_2": [
-            "Applies the £130,000 new supermarket debtors against the reliable-payer assumption",
-            "Applies the £400,000 contract at 17% gross profit margin (about £68,000) and 60 to 90 day collection"
+            "£980,000 inventories inside £1,250,000 current assets with £90,000 cash.",
+            "Chilled foods supplied to shops against £260,000 current liabilities."
           ],
           "analysis_max_2": [
-            "Explains reliable supermarket debts make the ratio understate true liquidity",
-            "Explains the snapshot cannot weigh the profit and timing benefits of the contract"
+            "Headline current assets overstate immediate bill-paying capacity.",
+            "Stock write-offs reduce resources available to pay suppliers."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£130,000",
-            "£400,000",
-            "17%",
-            "60-day",
             "£980,000",
-            "1.6:1"
+            "inventories",
+            "chilled food",
+            "£260,000"
           ]
         }
       },

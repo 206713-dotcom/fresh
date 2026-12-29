@@ -6281,28 +6281,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons why closing the packing shed might reduce the added value created by Pellow Clay Pit.",
-        "model_answer": "Point 1: Packing turns a £58 tonne of raw clay into a £96 tonne of refined clay [k], which is a gain of £38 a tonne [app], so closing the shed gives up that extra value on 2,000 tonnes, or £76,000 a year [an].\n\nPoint 2: Refined clay sold to potters builds closer customer relationships [k], because potters need consistent grading and return each season [app], so the business would lose a steadier, higher-priced outlet [an].",
+        "question_text": "Analyse Pellow Clay Pit's reliance on unrefined clay sales to its brickwork customers.",
+        "model_answer": "Revenue concentration occurs when a business depends heavily on one product line or group of customers for most of its income [k]. Pellow Clay Pit sells 9,000 tonnes of raw clay a year at £58 a tonne to brickworks, generating £522,000, while 2,000 tonnes of refined clay at £96 brings in £192,000 [app]. Raw clay shipped straight from extraction therefore dominates the partnership's income, which ties the fortunes of the business to building activity that uses local brickworks [an].\n\nDepending mainly on a lower-priced primary product leaves less room to offset swings in demand with higher-value lines [k]. The refined line earns £96 a tonne against £58 for raw clay, but only 4 of the pit's 26 workers are in the packing shed and volume is just 2,000 tonnes [app]. If brickworks cut orders for the 9,000-tonne raw line, the small refined trade cannot absorb the lost income, putting pressure on wages across the wider workforce of 26 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing raises the price per tonne",
-            "Refined sales build repeat customers"
+            "Revenue concentration creates customer or product dependence",
+            "Primary products sell at lower prices per unit than processed goods"
           ],
           "application_max_2": [
-            "£58 raw clay against £96 refined clay",
-            "2,000 tonnes packed for potters"
+            "9,000 tonnes at £58 giving £522,000",
+            "2,000 tonnes at £96 and 4 of 26 workers"
           ],
           "analysis_max_2": [
-            "Foregone added value is £38 a tonne",
-            "Losing potters reduces steady demand"
+            "Income exposed to brickworks demand",
+            "Small refined line cannot offset lost raw sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Pellow Clay Pit",
+            "9,000 tonnes",
             "£58",
-            "£96",
-            "packing shed"
+            "brickworks",
+            "26 workers"
           ]
         }
       },
@@ -6531,20 +6531,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages to Harbottle & Finch of becoming a private limited company.",
-        "model_answer": "Point 1: Limited liability protects the partners' personal assets [k], so if the new kitchen fails the bank can claim only the company's assets, not the chefs' homes [app], which encourages them to take on the £120,000 loan [an].\n\nPoint 2: Shares can be sold to the third investor [k], raising capital without relying only on a loan [app], so interest payments stay lower and more of the £64,000 profit is kept [an].",
+        "question_text": "Analyse the trade-offs facing Harbottle & Finch in deciding whether it should become a private limited company.",
+        "model_answer": "Point 1: [k] Incorporation brings limited liability and access to capital [app], as a company could issue shares to the third investor for the £120,000 kitchen and the bank's loan requires limited liability, with £64,000 profit to support modest dividends [an], and protecting personal assets plus gaining the kitchen fund secures the 60-seat restaurant's future.\n\nPoint 2: [k] Companies face more rules and shared control [app], as accounts must be published and the two chefs would share decisions with a third investor holding a stake in the £480,000-revenue restaurant [an], so the partners lose privacy and dividends reduce profit retained for the business.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability protects owners' personal assets",
-            "Shares can be issued to raise capital"
+            "Limited liability and share capital aid expansion",
+            "Companies have more regulation and diluted control"
           ],
           "application_max_2": [
-            "Bank loan of £120,000 for the kitchen",
-            "A third investor would buy shares"
+            "Shares and a loan for the £120,000 kitchen backed by £64,000 profit",
+            "Published accounts and a third investor in the £480,000 restaurant"
           ],
           "analysis_max_2": [
-            "Risk of failure no longer threatens homes",
-            "Less borrowing means lower interest costs"
+            "Protects assets and funds growth of the 60-seat restaurant",
+            "Less privacy and dividends cut retained profit"
           ]
         },
         "qwen_marking_keys": {
@@ -6781,20 +6781,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors of production that Netherby Sign Studio uses to complete its orders.",
-        "model_answer": "Point 1: Capital, meaning the laser cutter and sign-fitting equipment [k], is needed to cut and finish 640 orders a year [app], and better capital allows more detailed work at a higher price [an].\n\nPoint 2: Labour, in the form of the part-time assistant [k], adds capacity when orders peak [app], so the owner can accept work without delaying customers [an].",
+        "question_text": "Analyse the trade-offs facing Netherby Sign Studio in deciding whether the owner of Netherby Sign Studio should use the £30,000 savings to buy the laser cutter.",
+        "model_answer": "Point 1: [k] Better capital can raise quality and output [app], as the cutter would speed work on 640 orders and allow detailed signs priced above the current £330 average, increasing revenue for the sole trader [an], and higher-value work could win more shop sign orders and repay the £30,000 spent.\n\nPoint 2: [k] Spending savings gives up other benefits [app], as the £30,000 earns £1,200 a year at 4% and using all of it leaves no cash buffer for quiet months or the part-time assistant [an], and if demand stays at 640 orders the owner loses the interest and has no reserve.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Capital equipment such as cutters and tools",
-            "Labour from the assistant adds capacity"
+            "Improved capital equipment can raise output and quality",
+            "Spending savings forgoes interest and liquidity"
           ],
           "application_max_2": [
-            "640 orders at £330 each",
-            "One part-time assistant"
+            "Cutter speeding 640 orders at £330 for detailed signs",
+            "£30,000 at 4% earns £1,200 with no cash buffer"
           ],
           "analysis_max_2": [
-            "Better equipment supports higher prices",
-            "Extra labour reduces waiting time"
+            "Higher-value signs could repay the £30,000",
+            "Flat demand leaves lost interest and no reserve"
           ]
         },
         "qwen_marking_keys": {
@@ -7531,20 +7531,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Grimsdale depends on other sectors of the economy.",
-        "model_answer": "Point 1: It depends on the primary sector for clay [k], because the pit owned by another firm supplies the raw material for all 18 million bricks [app], so a pit closure would halt production [an].\n\nPoint 2: It depends on the tertiary sector for transport and selling [k], as bricks must be delivered to the house builders who buy 70 per cent of output [app], so higher haulage costs would squeeze its margin [an].",
+        "question_text": "Analyse the trade-offs facing Grimsdale Brickworks plc in deciding whether Grimsdale should buy the clay pit that supplies it.",
+        "model_answer": "Point 1: [k] Owning a supplier secures inputs and removes margins [app], so buying the nearby pit would secure clay for 18 million bricks and remove the supplier's profit, which matters after energy costs rose 22 per cent and with 4.5 million bricks exported [an], and secure clay reduces disruption risk and could lower unit costs per brick.\n\nPoint 2: [k] Buying a pit ties up capital and adds costs [app], as a pit is expensive to buy and run, using funds that could upgrade the gas kiln or support 96 workers [an], and if brick demand falls capital stuck in extraction cannot easily be recovered.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary sector supplies clay",
-            "Tertiary transport and retail distribute bricks"
+            "Owning suppliers secures materials and cuts costs",
+            "Acquiring a pit consumes capital and adds operating costs"
           ],
           "application_max_2": [
-            "Clay comes from a nearby pit",
-            "70 per cent of bricks go to house builders"
+            "Clay for 18 million bricks and 4.5 million exports after a 22 per cent energy rise",
+            "Pit purchase funds competing with the kiln and 96 workers"
           ],
           "analysis_max_2": [
-            "Raw material failure stops output",
-            "Distribution costs affect price competitiveness"
+            "Less supply risk and lower unit costs",
+            "Capital trapped in extraction if brick demand falls"
           ]
         },
         "qwen_marking_keys": {
@@ -7656,20 +7656,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons why small firms like Nook & Cranny survive in United Kingdom.",
-        "model_answer": "Point 1: Personal service builds loyalty [k], because 240 regular customers know the owner and trust him in their homes [app], so they keep calling rather than use a larger firm [an].\n\nPoint 2: Low overheads allow competitive pricing [k], since he works alone from a van without shop rent or 3 staff to pay [app], so he can charge £55 an hour and still profit [an].",
+        "question_text": "Analyse the trade-offs facing Nook & Cranny Repairs in deciding whether the owner should accept the property agency maintenance contract.",
+        "model_answer": "Point 1: [k] Contracts provide guaranteed work and growth [app], as £6,800 a month is £81,600 a year of assured work and hiring 3 staff and a van would let him serve more than the 240 regular customers [an], and steady income reduces the risk of quiet weeks in his current 34-hour schedule.\n\nPoint 2: [k] Expansion adds costs and reduces independence [app], as his present 34 hours at £55 earn about £97,240 a year, more than £81,600, while 3 staff and a van add costs to manage [an], and taking the contract could lower income and replace personal service with managed staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Personal service creates customer loyalty",
-            "Low overheads keep prices competitive"
+            "Contracts give guaranteed income and enable growth",
+            "Expansion adds costs and can reduce independence"
           ],
           "application_max_2": [
-            "240 regular customers",
-            "Works 34 hours a week at £55"
+            "£81,600 a year with 3 staff and a van vs 240 customers",
+            "34 hours at £55 earns about £97,240"
           ],
           "analysis_max_2": [
-            "Loyalty gives steady repeat work",
-            "No rent or wages to cover"
+            "Steady work reduces quiet weeks",
+            "Extra staff costs may cut income and harm personal service"
           ]
         },
         "qwen_marking_keys": {
@@ -9156,20 +9156,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Bexington could increase its market share.",
-        "model_answer": "Point 1: Advertising could attract new customers [k], so a £400,000 campaign might lift sales above 46,000 handsets [app], taking share from the 920,000-unit market [an].\n\nPoint 2: Opening more shops raises availability [k], because 14 shops cannot cover every town [app], so more customers can see and buy the contracts [an].",
+        "question_text": "Analyse the trade-offs facing Bexington Mobile Phones Ltd in deciding whether Bexington's board should spend £400,000 on advertising to reach 8 per cent market share.",
+        "model_answer": "Point 1: [k] Advertising can drive the sales needed for a share target [app], as 8 per cent of 920,000 is 73,600 handsets so only 27,600 more sales are needed from 46,000 to hit the target and grow revenue beyond £13.8 million [an], and a campaign across 14 shops could win those customers from rivals.\n\nPoint 2: [k] Advertising is costly and may not work [app], as £400,000 is 58% of the £690,000 profit and customers may not switch rival contracts despite the campaign [an], and if sales stay near 46,000 the spend cuts profit sharply and the 8% target is missed.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising builds awareness",
-            "More outlets improve access"
+            "Advertising can boost sales toward a share target",
+            "Large campaigns may not deliver and cut profit"
           ],
           "application_max_2": [
-            "£400,000 campaign budget",
-            "14 shops serving the market"
+            "8 per cent of 920,000 is 73,600, needing 27,600 extra from 46,000",
+            "£400,000 is 58% of £690,000 profit"
           ],
           "analysis_max_2": [
-            "Extra sales raise share of 920,000",
-            "Convenience wins customers from rivals"
+            "Campaign across 14 shops could win 27,600 sales",
+            "Failed campaign cuts profit and misses 8%"
           ]
         },
         "qwen_marking_keys": {
@@ -9406,20 +9406,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons why a government might keep rail maintenance in the private sector.",
-        "model_answer": "Point 1: Competition between contractors can lower costs [k], so the state railway can compare bids instead of funding 4 depots and 210 employees itself [app], which protects taxpayers' money [an].\n\nPoint 2: Private firms can hire and redeploy specialist staff quickly [k], because maintenance demand varies with the timetable [app], so the railway avoids carrying idle labour [an].",
+        "question_text": "Analyse the trade-offs facing Marlbrook Rail Maintenance Ltd in deciding whether the state railway should bring rail maintenance in-house.",
+        "model_answer": "Point 1: [k] In-house work can save money and give control [app], as doing the work itself would save £1.6 million a year, 11.3% of Marlbrook's £14.2 million revenue, and give direct control of safety across 4 depots [an], and the savings could be spent on trains or fares rather than a contractor's profit.\n\nPoint 2: [k] Taking work in-house creates management burdens [app], as the railway would take on 210 employees and 4 depots and may lose the cost discipline of the five-year contract [an], and running depots directly could cost more than the £1.6 million saved and leave idle labour.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Competition can reduce costs",
-            "Private firms adjust labour flexibly"
+            "In-house provision can save money and aid control",
+            "Direct provision adds management and labour costs"
           ],
           "application_max_2": [
-            "210 employees across 4 depots",
-            "Contract worth £14.2 million"
+            "£1.6m saving is 11.3% of £14.2m across 4 depots",
+            "Taking on 210 staff from a five-year contract"
           ],
           "analysis_max_2": [
-            "Taxpayers get better value",
-            "Lower fixed labour costs"
+            "Savings could fund trains or lower fares",
+            "Running depots may exceed £1.6m and leave idle labour"
           ]
         },
         "qwen_marking_keys": {
@@ -9656,20 +9656,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Havenport's social objectives might affect its business decisions.",
-        "model_answer": "Point 1: It keeps the price low at £8 a repair [k], because low-income families could not pay a commercial rate [app], so revenue stays at only £11,200 a year [an].\n\nPoint 2: It relies on 30 volunteers rather than paid staff [k], because money saved can be spent on parts and training [app], so the service reaches more of the 1,400 customers [an].",
+        "question_text": "Analyse the trade-offs facing Havenport Repair Cafe in deciding whether Havenport's board should spend £24,000 on the volunteer training programme.",
+        "model_answer": "Point 1: [k] Training can increase service and social impact [app], as trained volunteers could repair more appliances for more than the 1,400 customers, strengthening the social purpose of this social enterprise in Scotland [an], and better skills may let the 5 paid staff focus on complex repairs.\n\nPoint 2: [k] The cost dwarfs trading income [app], as £24,000 is more than twice the £11,200 annual revenue so the programme depends entirely on the grant and cannot be funded from £8 repairs [an], and if the grant ends the cafe cannot maintain the training.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Low pricing serves the social aim",
-            "Volunteers replace paid labour"
+            "Training improves service and social impact",
+            "Cost exceeds self-generated income"
           ],
           "application_max_2": [
-            "£8 a repair for 1,400 customers",
-            "30 volunteers and 5 paid staff"
+            "More than 1,400 customers served by trained volunteers in Scotland",
+            "£24,000 is over twice £11,200 from £8 repairs"
           ],
           "analysis_max_2": [
-            "Revenue is too low for commercial pricing",
-            "Savings fund more repairs"
+            "Better repairs strengthen the social purpose",
+            "Grant dependence leaves costs uncovered if funding ends"
           ]
         },
         "qwen_marking_keys": {

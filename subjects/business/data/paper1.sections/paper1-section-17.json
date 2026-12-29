@@ -902,20 +902,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a formal written route sheet could improve communication at Dunhollow Bakery Ltd.",
-        "model_answer": "Point 1: It gives every driver the same accurate instructions [k]. A written sheet lists each of the 140 shops in order, so a driver cannot mishear a change passed on by phone [app], reducing the 6.4% of deliveries sent to the wrong shop [an].\n\nPoint 2: It creates a record that can be checked [k]. Managers can confirm that the allergy rule was included and drivers can refer back during a shift [app], making it easier to correct mistakes and train new drivers [an].",
+        "question_text": "Analyse the trade-offs facing Dunhollow Bakery Ltd in deciding whether it should introduce a ten-minute morning handover as well as a written route sheet.",
+        "model_answer": "Point 1: A handover lets the 22 drivers ask questions about allergy rules and unusual orders, which a written sheet alone cannot answer [k]. At Dunhollow Bakery Ltd two drivers missed a new allergy rule and 9 of 140 deliveries went to the wrong shop, costing £1,260, so a chance to clarify could cut these errors [app]. Newer drivers would also gain confidence before a 4am start [an].\n\nPoint 2: Twenty-two drivers spending ten minutes each in a daily handover uses about 220 minutes of paid time, and the earliest of the 140 deliveries could be delayed [k]. A clear written route sheet may remove most errors at no daily cost, and handovers can become one-way talks if drivers are tired [app]. Bread is time-sensitive, so delays reduce freshness [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written instructions are consistent for all drivers",
-            "A record exists that can be checked later"
+            "Face-to-face handovers allow questions and clarification",
+            "Daily handovers use paid time and can delay deliveries"
           ],
           "application_max_2": [
-            "Route sheet covers all 140 shops",
-            "Allergy rule can be printed and confirmed"
+            "22 drivers starting at 4am delivering to 140 shops",
+            "Two drivers missing the allergy rule and 9 wrong deliveries costing £1,260"
           ],
           "analysis_max_2": [
-            "Fewer wrong deliveries cut waste costing £1,260",
-            "Records support correction and training"
+            "Clarifying changes could reduce errors and £1,260 waste",
+            "Delays from handovers can reduce bread freshness"
           ]
         },
         "qwen_marking_keys": {
@@ -1265,20 +1265,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of promoting an internal candidate to round supervisor at Merricombe Dairy Ltd.",
-        "model_answer": "Point 1: The candidate already knows the 18 milk rounds and their customers [k]. An existing employee understands routes, delivery times and regular orders [app], so they can advise drivers from the first week and fewer deliveries go wrong [an].\n\nPoint 2: Internal promotion motivates other staff [k]. With 11 staff interested in the post, seeing a colleague promoted shows that experience is rewarded [app], which encourages the remaining drivers to work harder and stay with the firm [an].",
+        "question_text": "Analyse the trade-offs facing Merricombe Dairy Ltd in deciding whether it should promote an internal candidate rather than advertise externally.",
+        "model_answer": "Point 1: Internal promotion costs nothing against £1,650 for an external advertisement, and the candidate already knows the 18 milk rounds and customers [k]. At Merricombe Dairy Ltd 11 staff have asked about the post, so promotion would reward their interest and motivate the 46 staff, while avoiding a long settling-in period [app]. Continuity on the rounds protects delivery service [an].\n\nPoint 2: Managers believe outside recruits bring fresh ideas, and an internal driver may lack the confidence or administrative skill to supervise former colleagues [k]. Last time external advertising attracted 11 applicants, giving a wider choice, whereas internal promotion limits the field to staff who asked [app]. A weak supervisor could disrupt all 18 milk rounds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal candidates know the business and its customers",
-            "Promotion rewards and motivates existing employees"
+            "Internal promotion saves cost and uses existing knowledge",
+            "External recruitment brings fresh ideas and a wider choice"
           ],
           "application_max_2": [
-            "18 milk rounds with regular delivery routes",
-            "11 staff have asked about the post"
+            "£1,650 advertising versus free internal promotion across 18 milk rounds",
+            "11 staff interested and 11 external applicants last time"
           ],
           "analysis_max_2": [
-            "Familiarity means quicker, more reliable supervision",
-            "Visible promotion raises effort and retention"
+            "Internal promotion motivates staff but limits choice",
+            "A weak supervisor could disrupt delivery on 18 rounds"
           ]
         },
         "qwen_marking_keys": {
@@ -3080,20 +3080,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by Brimscombe Cycles Ltd's long chain of command.",
-        "model_answer": "Point 1: Decisions are slow [k]. A design change must pass through five layers, from team leader to managing director [app], so approval took 11 weeks while rivals launched models in six [an].\n\nPoint 2: Messages can be distorted [k]. Each layer may reinterpret the design request before passing it on [app], so the final e-bike may differ from what the customer asked for and rework costs rise [an].",
+        "question_text": "Analyse the trade-offs facing Brimscombe Cycles Ltd in deciding whether it should remove two management layers.",
+        "model_answer": "Point 1: Cutting two of the five layers would shorten approval towards the six weeks rivals achieve and give six section managers direct access to the managing director [k]. At Brimscombe Cycles Ltd a design change currently takes 11 weeks because it passes through team leader, section manager, operations manager, technical director and managing director [app]. Faster decisions would help the firm launch e-bikes sooner and reduce management salary costs [an].\n\nPoint 2: Each section manager would supervise far more of the 180 staff, weakening technical checking on e-bike safety [k]. Removing layers means redundancies and lost expertise, and lower morale among employees who valued promotion routes [app]. A rushed change could damage safety and reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Instructions pass through many layers, causing delay",
-            "Messages may change as they pass along the chain"
+            "Fewer layers speed decisions and cut costs",
+            "Wider spans can weaken technical control and morale"
           ],
           "application_max_2": [
-            "Five management layers and 11 weeks for approval",
-            "Rivals launch models in six weeks"
+            "11-week approvals through five layers versus six weeks for rivals",
+            "180 employees and six section managers after removal"
           ],
           "analysis_max_2": [
-            "Slow approval loses sales to faster rivals",
-            "Distorted instructions cause errors and rework"
+            "Faster launches help compete with rivals",
+            "Lost expertise could harm e-bike safety checks"
           ]
         },
         "qwen_marking_keys": {
@@ -3564,20 +3564,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by Copsehill Removals Ltd's laissez-faire leadership.",
-        "model_answer": "Point 1: Prices are inconsistent [k]. Each crew leader sets charges for small jobs without guidance [app], so similar customers are quoted different prices and the firm's reputation for fairness suffers [an].\n\nPoint 2: Work is poorly coordinated [k]. Crews plan independently, so nobody checks the four vans as a whole [app], which led to two vans being double-booked and complaints rising despite £840,000 of revenue [an].",
+        "question_text": "Analyse the trade-offs facing Copsehill Removals Ltd in deciding whether it should appoint two operations supervisors.",
+        "model_answer": "Point 1: Two supervisors, each managing 13 of the 26 drivers and porters, could standardise prices and coordinate the four vans [k]. At Copsehill Removals Ltd similar customers are quoted different prices and two vans were double-booked last week, so closer control should cut complaints [app]. Crew leaders would still have some freedom over routes [an].\n\nPoint 2: Two extra salaries add fixed costs to a firm with £840,000 of revenue, and closer supervision may destroy the independence crew leaders value [k]. A shared booking sheet might prevent double bookings and price lists could standardise quotes without hiring supervisors [app]. The laissez-faire style may have helped staff motivation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lack of guidance produces inconsistent decisions",
-            "Independent crews are not coordinated"
+            "Supervisors can standardise decisions and coordinate work",
+            "Extra supervisors add fixed costs and may reduce independence"
           ],
           "application_max_2": [
-            "Crew leaders price small jobs themselves",
-            "Two of four vans were double-booked"
+            "Two supervisors for 26 staff versus £840,000 revenue and two double-bookings",
+            "Crew leaders currently setting their own prices"
           ],
           "analysis_max_2": [
-            "Inconsistent pricing damages fairness and reputation",
-            "Poor coordination wastes capacity and raises complaints"
+            "Coordination should reduce complaints and inconsistent quotes",
+            "Simpler booking systems may solve errors more cheaply"
           ]
         },
         "qwen_marking_keys": {
@@ -3685,20 +3685,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of using part-time contracts for Gildermoor Toys Ltd's seasonal packing.",
-        "model_answer": "Point 1: Labour costs fall [k]. Part-time packers cost £12.50 an hour instead of the agency's £16 [app], so the wage bill for the 60 extra packers is lower during the ten-week peak [an].\n\nPoint 2: The workforce matches demand [k]. Three-month contracts end when demand falls after December [app], so the firm does not carry 60 surplus staff through the quiet spring and summer months [an].",
+        "question_text": "Analyse the trade-offs facing Gildermoor Toys Ltd in deciding whether it should recruit 60 part-time packers rather than use the agency again.",
+        "model_answer": "Point 1: Direct recruitment saves £3.50 an hour per packer, and two days of training could cut the 7% error rate agency staff produced last year [k]. At Gildermoor Toys Ltd the firm also controls who it hires for the ten-week peak before December [app]. The saving across 60 packers is substantial [an].\n\nPoint 2: Recruiting and training 60 people takes HR time and money, and some may leave before the ten weeks end [k]. The agency supplies staff instantly and carries the risk of absence, whereas direct hires add to the 110 permanent staff during the peak [app]. Training two days for 60 workers is a large task [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Part-time staff cost less per hour than agency staff",
-            "Fixed-term contracts match labour to seasonal demand"
+            "Direct part-time recruitment saves wages and allows training",
+            "Recruiting many workers takes time and risk"
           ],
           "application_max_2": [
-            "£12.50 against £16 an hour",
-            "60 extra packers needed for ten weeks"
+            "£3.50 hourly saving for 60 packers and a 7% agency error rate",
+            "Ten-week peak before December for a firm with 110 staff"
           ],
           "analysis_max_2": [
-            "Lower hourly cost reduces seasonal wage bill",
-            "Contracts end without ongoing surplus labour costs"
+            "Savings and training can reduce packing errors",
+            "HR time and no-shows can erode the saving"
           ]
         },
         "qwen_marking_keys": {
@@ -4290,20 +4290,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks of using personal mobile phones for communication at Penhale Fishing Ltd.",
-        "model_answer": "Point 1: Coverage is unreliable at sea [k]. Phones fail beyond 15 kilometres from the coast [app], so the four trawlers cannot always report catches or receive weather warnings [an].\n\nPoint 2: Safety messages may be missed [k]. A call to a skipper busy hauling nets can go unanswered [app], which is how a crew missed a storm alert and lost nets worth £27,000 [an].",
+        "question_text": "Analyse the trade-offs facing Penhale Fishing Ltd in deciding whether it should install the satellite system at £40,000.",
+        "model_answer": "Point 1: Reliable satellite contact would let the four trawlers receive storm warnings and report catches beyond 15 kilometres [k]. At Penhale Fishing Ltd one avoided net loss of £27,000 covers much of the £40,000 installation, and the system would protect the 28 crew [app]. Better communication also supports safer operations at sea [an].\n\nPoint 2: The system costs £46,000 in the first year and £6,000 every year after, which is heavy for a firm with 28 crew [k]. A cheaper coastal radio service or better weather planning might reduce the risk of another £27,000 loss [app]. Equipment can fail, so crews still need training and backups [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Signal coverage is limited away from the coast",
-            "Calls can be missed during physical work"
+            "Satellite communication is reliable at sea and improves safety",
+            "The system is costly to install and run each year"
           ],
           "application_max_2": [
-            "Coverage fails beyond 15 kilometres",
-            "A missed storm alert damaged nets worth £27,000"
+            "£40,000 install plus £6,000 a year versus £27,000 net damage",
+            "Four trawlers with 28 crew beyond 15 km coverage"
           ],
           "analysis_max_2": [
-            "Unreliable contact prevents catch reporting",
-            "Missed warnings endanger crew and equipment"
+            "One avoided net loss covers much of the installation cost",
+            "Annual running costs persist for a small crew"
           ]
         },
         "qwen_marking_keys": {
@@ -4411,20 +4411,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways profit sharing could motivate Stanbrook Confectionery Ltd's staff.",
-        "model_answer": "Point 1: It links pay to the firm's results [k]. If the 130 staff reduce waste and raise output, profit rises and their 8% share grows [app], so effort is rewarded directly and the 5% fall in output could be reversed [an].\n\nPoint 2: It creates a sense of belonging [k]. Sharing success makes employees feel part of the business rather than hired hands [app], which supports teamwork and may reduce the 19 staff who left last year [an].",
+        "question_text": "Analyse the trade-offs facing Stanbrook Confectionery Ltd in deciding whether it should introduce profit sharing rather than the £1,200 annual bonus.",
+        "model_answer": "Point 1: Profit sharing would cost £72,800, well below the £156,000 a £1,200 bonus for 130 staff would cost [k]. At Stanbrook Confectionery Ltd 64% of staff said they would value a share of success, and linking pay to the £910,000 profit could raise effort after output fell 5% [app]. It may also reduce the 19 departures [an].\n\nPoint 2: Profit sharing pays nothing in a loss-making year, so it is less secure than a fixed bonus, and supervisors prefer the predictable £1,200 [k]. Staff may distrust a scheme they cannot control, and a complicated payout may not motivate every employee [app]. A fixed bonus is simpler to understand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rewards are linked to business performance",
-            "Shared success builds teamwork and belonging"
+            "Profit sharing is cheaper and links pay to performance",
+            "Profit sharing offers less security and may be distrusted"
           ],
           "application_max_2": [
-            "8% of £910,000 profit shared among 130 staff",
-            "Output fell 5% and 19 staff left"
+            "£72,800 profit share versus £156,000 bonus for 130 staff",
+            "64% valuing a share of success after output fell 5%"
           ],
           "analysis_max_2": [
-            "Effort raises profit and therefore personal reward",
-            "Belonging improves retention and cooperation"
+            "Affordable scheme may raise effort and cut the 19 leavers",
+            "Variable payouts may not motivate all staff"
           ]
         },
         "qwen_marking_keys": {
@@ -4653,20 +4653,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks for Underhill Delicatessen of relying on on-the-job training.",
-        "model_answer": "Point 1: Bad habits are copied [k]. A new assistant learns by watching the owner during one Saturday shift [app], so any careless till practice is repeated and a customer was overcharged £14 [an].\n\nPoint 2: Training is rushed during busy trading [k]. The owner serves customers while showing a recruit how to slice ham [app], so explanations are incomplete and a cheese order was recorded wrongly [an].",
+        "question_text": "Analyse the trade-offs facing Underhill Delicatessen in deciding whether it should send its assistants on the college course.",
+        "model_answer": "Point 1: Proper food hygiene and customer service training would address the overcharging and order errors, and a certificate reassures customers buying cooked meats [k]. At Underhill Delicatessen £1,040 for four assistants is modest against the goodwill lost when a customer was overcharged £14 [app]. A structured course also covers skills the owner may not explain well while serving [an].\n\nPoint 2: The course takes all four part-time assistants away, leaving the sole trader to cover the shop alone [k]. College teaching may be general rather than suited to a small deli, and two days off the job is a lot for four part-time staff [app]. The £1,040 could be spent on better in-store systems instead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Existing mistakes are passed on to new staff",
-            "Training competes with serving customers"
+            "Off-the-job courses give proper training and certification",
+            "Courses remove staff from work and may be too general"
           ],
           "application_max_2": [
-            "New assistants learn during a single Saturday shift",
-            "Customer overcharged £14 and an order recorded wrongly"
+            "£1,040 for four assistants after a £14 overcharging error",
+            "A sole trader covering the deli alone during a two-day course"
           ],
           "analysis_max_2": [
-            "Poor habits cause repeated errors and lost goodwill",
-            "Rushed explanations leave gaps in knowledge"
+            "Certification can rebuild customer trust in cooked meats",
+            "Losing all four assistants may disrupt the shop"
           ]
         },
         "qwen_marking_keys": {
@@ -6003,20 +6003,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of appointing shift supervisors at Bromleigh Timber Ltd.",
-        "model_answer": "Point 1: Safety checks are less likely to be missed [k]. Each sawmill manager currently handles orders, safety and maintenance for 31 workers [app], but supervisors would take daily checks, so inspections are completed on time [an].\n\nPoint 2: Workers get quicker answers [k]. With a span of about 15, a supervisor can visit each work area regularly [app], which addresses the complaint that managers are rarely seen and may reduce the three resignations [an].",
+        "question_text": "Analyse the trade-offs facing Bromleigh Timber Ltd in deciding whether the operations director should appoint two shift supervisors at each sawmill.",
+        "model_answer": "Point 1: [k] Smaller spans improve safety and support. [app] Four supervisors with about 15 workers each would replace the current load of 31 per manager across two sawmills, so the two missed inspections are less likely to recur. [an] Visible supervisors could answer workers' questions and may reduce the three resignations.\n\nPoint 2: [k] Extra managers add permanent cost. [app] Four new salaries for a firm with 64 workers would raise overheads at a time when timber is sold to builders' merchants. [an] An extra layer could slow instructions, and better scheduling by the two managers might fix missed checks without new staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Narrower spans allow routine checks to be completed",
-            "Closer supervision gives workers quicker support"
+            "Smaller spans improve safety and worker support",
+            "More supervisors increase fixed costs and can add layers"
           ],
           "application_max_2": [
-            "Managers supervise 31 workers and handle several tasks",
-            "Two safety inspections were missed"
+            "31 workers per manager and two missed inspections at Bromleigh Timber Ltd",
+            "64 workers across two sawmills and three resignations"
           ],
           "analysis_max_2": [
-            "Safety compliance improves with dedicated supervisors",
-            "Visible supervision raises morale and retention"
+            "Daily checks and visible supervisors may cut accidents and turnover",
+            "Four salaries or extra layers may offset the safety gain"
           ]
         },
         "qwen_marking_keys": {
@@ -6379,20 +6379,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits for Larkspur Soft Furnishings of promoting the senior machinist.",
-        "model_answer": "Point 1: The appointment would be cheaper and quicker [k], because the £3,300 external route is avoided and only £750 of training is needed, so the June retirement leaves no gap in supervision [app]. Production of curtains and cushions continues without lost orders [an].\n\nPoint 2: The machinist already knows the workshop [k], having spent 6 years there, so she understands the machines, quality standards and the other 45 employees [app]. That shortens settling-in time and shows the 34 applicants and current staff that promotion is possible [an].",
+        "question_text": "Analyse the trade-offs facing Larkspur Soft Furnishings in deciding whether it should promote the senior machinist or recruit a supervisor externally.",
+        "model_answer": "Point 1: [k] Internal promotion is certain and low cost. [app] The £750 training bill compares with £3,300 for an advert and agency, and a six-year machinist already knows the curtain and cushion work of all 46 employees. [an] A smooth June handover keeps orders on time and shows the other staff a career path.\n\nPoint 2: [k] Outside experience may be needed. [app] With 34 applicants, an external supervisor could bring proven experience of managing a workshop rather than moving a machinist into her first supervisory role. [an] A new leader may set higher standards, though she will take time to learn the firm's machines and may upset former peers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "internal promotion is cheaper and faster",
-            "the candidate already understands the business and its people"
+            "Promotion is cheaper and uses known performance",
+            "External hiring can bring proven supervisory experience"
           ],
           "application_max_2": [
-            "£750 training instead of £3,300 external cost",
-            "6 years' service and knowledge of the workshop"
+            "£750 training versus £900 + £2,400 external cost; six years' service",
+            "34 applicants and 46 employees making curtains and cushions"
           ],
           "analysis_max_2": [
-            "supervision continues without disrupting production",
-            "shorter induction and a motivating signal to other employees"
+            "Smooth handover keeps orders on time and motivates staff",
+            "Outsider brings fresh standards but needs time to fit in"
           ]
         },
         "qwen_marking_keys": {
@@ -6878,20 +6878,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a structured induction programme for Saffron Yard Delicatessen.",
-        "model_answer": "Point 1: New staff learn hygiene rules properly [k], because a planned induction covers food-hygiene standards and till procedures before anyone serves a customer [app]. With 7 of 12 recent hires leaving within 8 weeks, that early confidence should stop the same confusion arising [an].\n\nPoint 2: Induction makes newcomers feel welcome [k], since they meet colleagues and learn the layout of all 3 counters during their first days [app]. Feeling supported raises the chance they stay, which lowers the 41% turnover and the cost of replacing them [an].",
+        "question_text": "Analyse the trade-offs facing Saffron Yard Delicatessen in deciding whether the owners should fund a 2-day off-the-job induction at £260 each or a buddy shift at £90 each.",
+        "model_answer": "Point 1: [k] Classroom induction gives complete, consistent training. [app] Two days at £260 per employee can cover food-hygiene rules and till work away from the busy deli counters, answering why 7 of 12 new hires felt unprepared. [an] Better preparation should cut the 41% turnover and protect food safety at all 3 counters.\n\nPoint 2: [k] A buddy scheme is cheaper and practical. [app] At £90 per employee it saves £170 each and lets a newcomer learn beside an experienced colleague on a real counter. [an] One shift may be too short for hygiene rules, and a busy buddy could pass on bad habits to the 18 staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "induction teaches essential rules and procedures",
-            "induction helps newcomers settle and feel supported"
+            "Off-the-job induction gives thorough, consistent training",
+            "Buddying is cheaper but may be rushed or inconsistent"
           ],
           "application_max_2": [
-            "food-hygiene rules and till work before serving customers",
-            "7 of 12 hires left within 8 weeks and turnover is 41%"
+            "£260 versus £90 per employee; 7 of 12 hires left within 8 weeks",
+            "41% turnover across 3 deli counters and 18 employees"
           ],
           "analysis_max_2": [
-            "fewer early mistakes and hygiene risks",
-            "better retention cuts recruitment and training costs"
+            "Full training should cut early leaving and hygiene errors",
+            "One shift may not cover rules and may spread bad habits"
           ]
         },
         "qwen_marking_keys": {
@@ -7255,20 +7255,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems that delayering may cause at Holmwood Roofing Ltd.",
-        "model_answer": "Point 1: Managers become overloaded [k], because each site manager would supervise 6 teams instead of 4 across 88 roofers, leaving less time to check work on site [app]. Roofing quality and safety may suffer, raising the risk of accidents and rework [an].\n\nPoint 2: Removed managers may resist and morale may fall [k], since staff who hoped for promotion see fewer levels to move into, and those dismissed feel insecure [app]. Losing experienced supervisors also removes knowledge of clients built up over years [an].",
+        "question_text": "Analyse the trade-offs facing Holmwood Roofing Ltd in deciding whether the board should remove one management layer at Holmwood Roofing Ltd.",
+        "model_answer": "Point 1: [k] Fewer layers speed decisions and cut costs. [app] Removing a layer saves £68,000 a year and shortens the chain from site to contracts director, so the 8-day wait for materials should fall. [an] Faster orders could have kept the contract lost after a 3-week delay among the 88 roofers.\n\nPoint 2: [k] Safety supervision would weaken. [app] Each of the 6 site managers would cover 6 teams instead of 4 among 88 roofers, so checks on scaffolding and working at height become rushed. [an] One serious accident could cost far more than the £68,000 saved, and removed managers take client knowledge with them.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "wider span of control increases managerial workload",
-            "fewer promotion opportunities and fear of redundancy lower morale"
+            "Delayering speeds decisions and saves money",
+            "Wider spans can weaken safety supervision"
           ],
           "application_max_2": [
-            "span rises from 4 to 6 teams per site manager",
-            "88 roofers and 5 layers reduced by one"
+            "£68,000 saving and 8-day decisions at Holmwood Roofing Ltd",
+            "Six managers move from 4 to 6 teams among 88 roofers"
           ],
           "analysis_max_2": [
-            "weaker supervision threatens safety and quality",
-            "lost experience and promotion prospects damage motivation"
+            "Quick materials orders may prevent lost contracts",
+            "A serious accident could cost more than the saving"
           ]
         },
         "qwen_marking_keys": {
@@ -7380,20 +7380,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways an out-of-date job description could cause recruitment problems at Millrace Bindery.",
-        "model_answer": "Point 1: The wrong people apply [k], because the description still lists hand-sewing duties rather than the finishing machine work, so many of the 47 applicants expect a job that no longer exists [app]. They withdraw or leave quickly, which helps explain 5 leavers within 6 months [an].\n\nPoint 2: Interviews are unfocused [k], since without an accurate description the 9 interviewed candidates cannot be judged against the real duties and the person specification becomes meaningless [app]. Poor matches are appointed, raising repeat recruitment costs and disrupting book production [an].",
+        "question_text": "Analyse the trade-offs facing Millrace Bindery in deciding whether the manager should rewrite the job description and person specification rather than pay an agency £3,200 per hire.",
+        "model_answer": "Point 1: [k] Accurate documents address the cause. [app] Rewriting the description to show finishing machine work would tell the 47 applicants what the job involves, and the £3,200 agency cost per hire is avoided. [an] Better matches should reduce the 5-in-6-months leaving pattern and steady production of hardback books for the 31 staff.\n\nPoint 2: [k] An agency can screen applicants. [app] For £3,200 per hire a specialist agency could find operators who have used finishing machines, saving management time on 47 applications. [an] But an agency cannot correct a misleading description, so unsuitable candidates may still be sent.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "an inaccurate description attracts unsuitable applicants",
-            "selection cannot be matched to the real job requirements"
+            "Accurate job documents attract and select the right people",
+            "Agencies provide screening but cannot fix a wrong description"
           ],
           "application_max_2": [
-            "hand-sewing duties instead of finishing machine work",
-            "47 applicants, 9 interviewed and 5 leaving within 6 months"
+            "47 applicants and 5 leavers at Millrace Bindery; £450 advert versus £3,200 agency",
+            "Job description lists hand-sewing after 4 years"
           ],
           "analysis_max_2": [
-            "mismatched expectations cause early resignations",
-            "weak selection leads to repeat recruitment and lost output"
+            "Better matches cut early leaving and stabilise book production",
+            "Agency screening saves time but still works from a false job description"
           ]
         },
         "qwen_marking_keys": {
@@ -7877,20 +7877,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of off-the-job training for Aldercombe Kitchens.",
-        "model_answer": "Point 1: Fitters learn correct techniques without distraction [k], because a 3-day course away from building sites lets them practise door alignment properly [app]. With errors affecting 14% of jobs and 21 complaints last quarter, better technique should cut both [an].\n\nPoint 2: Training is consistent for all 26 fitters [k], since everyone receives the same standard from qualified trainers rather than copying a colleague's habits [app]. That makes quality easier to check and supports the partnership's reputation for fitted kitchens [an].",
+        "question_text": "Analyse the trade-offs facing Aldercombe Kitchens in deciding whether the partners should send all 26 fitters on a 3-day course at £480 each or use two senior fitters as mentors.",
+        "model_answer": "Point 1: [k] A course gives a known standard. [app] At £480 per fitter, or £12,480 for all 26, a 3-day course teaches alignment that directly targets the 14% error rate and 21 complaints. [an] Consistent technique protects the partnership's reputation when fitting kitchens in customers' homes.\n\nPoint 2: [k] Mentoring is cheaper and job-specific. [app] Two senior fitters coaching on real installations cost £7,800 in lost time, less than £12,480, and show the exact cabinets the 26 fitters meet. [an] Mentoring can spread bad habits, however, and removes the best fitters from paid work.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "focused learning away from workplace distractions",
-            "consistent standard training for all staff"
+            "Formal courses give consistent, correct technique",
+            "Mentoring is cheaper but may spread existing habits"
           ],
           "application_max_2": [
-            "3-day course at £480 per fitter",
-            "14% of jobs with errors and 21 complaints"
+            "£480 x 26 fitters = £12,480 versus £7,800 mentoring",
+            "14% error rate and 21 complaints at Aldercombe Kitchens"
           ],
           "analysis_max_2": [
-            "better technique reduces errors and complaints",
-            "consistent standards improve quality control and reputation"
+            "Standard method cuts alignment errors and protects reputation",
+            "Mentoring saves money but uses the best fitters' time"
           ]
         },
         "qwen_marking_keys": {
@@ -8501,20 +8501,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by passing event details on paper sheets at Winterbourne Catering.",
-        "model_answer": "Point 1: Handwriting causes errors [k], because kitchen assistants cannot always read the sales team's notes, so dietary needs can be misread [app]. Three of the last 40 events had wrong dietary information, which is dangerous for guests with allergies and damages reputation [an].\n\nPoint 2: Paper has no single reliable record [k], since sheets are passed between sales, kitchens and 44 staff and can be lost, altered or left behind at a venue [app]. Managers cannot check who changed an order, so mistakes repeat at weddings for up to 600 guests [an].",
+        "question_text": "Analyse the trade-offs facing Winterbourne Catering in deciding whether managers should buy a cloud event-management app for £4,200 a year instead of a £900 spreadsheet.",
+        "model_answer": "Point 1: [k] A shared record removes handwriting errors. [app] The app at £4,200 a year lets sales update dietary notes that kitchens see at once, so the 3 errors in 40 events for up to 600 guests should fall. [an] All 44 staff work from one version, reducing the legal and reputational risk of a wrong allergy note.\n\nPoint 2: [k] The spreadsheet is much cheaper. [app] At £900 it gives a shared record for a fraction of £4,200, leaving budget to train the 44 staff. [an] Staff may ignore a new app, and a cloud system still depends on someone entering the correct dietary information.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "handwritten details are misread",
-            "paper records are easily lost and cannot be updated centrally"
+            "Shared digital records cut miscommunication",
+            "A cheap spreadsheet may be enough if used properly"
           ],
           "application_max_2": [
-            "3 of the last 40 events had wrong dietary information",
-            "44 staff and events for up to 600 guests"
+            "3 of 40 events wrong; £4,200 app versus £900 spreadsheet",
+            "44 staff and weddings for up to 600 guests"
           ],
           "analysis_max_2": [
-            "dietary errors endanger guests and reputation",
-            "no audit trail means errors are repeated"
+            "Instant updates protect guests with allergies and reputation",
+            "Low uptake or wrong entry would waste the £4,200"
           ]
         },
         "qwen_marking_keys": {
@@ -8876,20 +8876,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of staff appraisal for Trelawney Bakery.",
-        "model_answer": "Point 1: Training can be targeted [k], because an appraisal records each baker's strengths and gaps, so the partners finally learn who needs help with the proving ovens [app]. Money is spent where it improves bread quality rather than on general courses [an].\n\nPoint 2: Staff see a route to progress [k], since the two bakers who asked about progression can discuss targets and promotion in a planned meeting [app]. That sense of direction should reduce the 31% turnover and keep experienced bakers through the Christmas orders [an].",
+        "question_text": "Analyse the trade-offs facing Trelawney Bakery in deciding whether the partners should run appraisals themselves for £1,600 or pay an HR consultant £3,900 to design the system.",
+        "model_answer": "Point 1: [k] Consultants bring expertise and fairness. [app] At £3,900 an HR specialist could design consistent forms for 24 staff across 3 shops and train the partners, who currently do not know who needs proving-oven training. [an] Fair ratings may be trusted more, which matters with 31% turnover and two bakers asking about progression.\n\nPoint 2: [k] Internal appraisals are cheaper. [app] Forty hours of manager time worth £1,600 saves £2,300, and the partners know the bakers and the 18 wholesale customers better than an outsider. [an] Staff may speak more honestly to a familiar manager, though partners may avoid difficult conversations.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "appraisal identifies individual training needs",
-            "appraisal gives employees clear development targets"
+            "Consultants design fair, consistent appraisal systems",
+            "Internal appraisals are cheaper and use local knowledge"
           ],
           "application_max_2": [
-            "unknown training needs on the new proving ovens",
-            "two bakers asking about progression and 31% turnover"
+            "£3,900 consultant versus £1,600 internal time for 24 staff",
+            "Two bakers ask about progression and turnover is 31%"
           ],
           "analysis_max_2": [
-            "targeted training improves product quality and value for money",
-            "career discussion improves retention of skilled bakers"
+            "Consistent ratings may be trusted and reduce leaving",
+            "Partners may avoid tough talks despite knowing the bakers"
           ]
         },
         "qwen_marking_keys": {
@@ -9249,20 +9249,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by each supervisor controlling 31 operators at Stannary Print.",
-        "model_answer": "Point 1: Problems go unnoticed [k], because one supervisor cannot watch 31 operators across 6 presses, so small faults grow into long stoppages [app]. Downtime averages 9 hours a week and defect rates have reached 6.8% [an].\n\nPoint 2: Operators wait for decisions [k], since every query joins a queue for a busy supervisor, and staff say problems wait hours for an answer [app]. Idle presses waste wages and late catalogues damage relationships with customers [an].",
+        "question_text": "Analyse the trade-offs facing Stannary Print in deciding whether the directors should appoint a third supervisor for £34,000 a year or train 6 team leaders for £8,200.",
+        "model_answer": "Point 1: [k] A third supervisor narrows the span. [app] The load falls from 31 operators to about 21 each across 6 presses, so queries are answered faster and the 9 hours of weekly downtime should fall. [an] At £34,000 a year it is a permanent fix for the 74 staff, with clear authority to act.\n\nPoint 2: [k] Training is cheaper and uses existing staff. [app] At £8,200 six senior operators could solve first-line problems on their presses, leaving supervisors for bigger issues. [an] Trained team leaders still run machines and may be ignored without formal authority, so the 6.8% defect rate may persist.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a wide span of control limits supervision",
-            "operators cannot get quick decisions"
+            "More supervisors reduce spans and speed decisions",
+            "Team leader training is cheaper but may lack authority"
           ],
           "application_max_2": [
-            "31 operators per supervisor across 6 presses",
-            "9 hours of weekly downtime and 6.8% defects"
+            "31 operators per supervisor; 6.8% defects and 9 hours downtime",
+            "£34,000 supervisor versus £8,200 training at Stannary Print"
           ],
           "analysis_max_2": [
-            "unnoticed faults increase defects and stoppages",
-            "waiting time wastes capacity and delays customers"
+            "Faster answers cut downtime across 6 presses",
+            "Unauthorised team leaders may not reduce defects"
           ]
         },
         "qwen_marking_keys": {

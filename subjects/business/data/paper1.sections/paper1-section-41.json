@@ -4532,20 +4532,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of decentralising at Malmö Energy Ltd.",
-        "model_answer": "Point 1: Faster repairs [k]. Local teams buy parts without the four-day wait [app], reducing the 11 delayed repairs [an].\n\nPoint 2: Less bureaucracy [k]. Decisions bypass five management layers [app], saving admin time for 140 employees [an].",
+        "question_text": "Analyse the trade-offs facing Malmö Energy Ltd in deciding whether it should decentralise part buying to regional teams.",
+        "model_answer": "Point 1: [k] Local decisions speed repairs [app] regional teams buying parts locally would end the four-day wait through five layers [an] so the 11 delayed repairs fall and wind turbines get back online faster.\n\nPoint 2: [k] Decentralised buying can raise costs [app] different regions may pay different prices without head-office deals [an] increasing spending across 140 employees.\n\nConclusion: Decentralise small purchases but keep a central supplier list for costly parts so repairs speed up without overpaying. In this case, Malmö Energy Ltd is a private limited company in Sweden maintaining wind turbines, with 140 employees.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local decisions speed work",
-            "Fewer layers reduce bureaucracy"
+            "Local decisions speed repairs",
+            "Decentralised buying can raise costs"
           ],
           "application_max_2": [
-            "Four-day wait and 11 delays",
-            "Five layers and 140 staff"
+            "Four-day wait and 11 delayed repairs",
+            "140 employees maintaining wind turbines"
           ],
           "analysis_max_2": [
-            "Turbines fixed sooner",
-            "Time saved"
+            "Faster repairs and more turbines working",
+            "Different regional prices raise costs"
           ]
         },
         "qwen_marking_keys": {
@@ -5137,28 +5137,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of an aptitude test at Accra Glass Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A test of furnace work may stop three operators failing [app], saving the £660 training cost [an].\n\nPoint 2: Better choice [k]. With 15 applicants for five posts, testing identifies the ablest candidates [app], reducing waste on the 24-hour line [an].",
+        "question_text": "Analyse the recruitment difficulties Accra Glass Ltd faces in filling five furnace operator posts from only 15 applicants.",
+        "model_answer": "A small field of candidates limits an employer's ability to pick applicants whose skills closely match the job [k]. Accra Glass Ltd wants five furnace operators and has attracted just 15 applicants from the labour market around its workforce of 66 staff [app]. That gives only three applicants per post before anyone is screened, so turning down doubtful candidates risks leaving posts empty while hiring them risks repeating the three operator failures seen last year [an].\n\nPoor hiring choices in a continuous production setting waste training money and disrupt output [k]. Accra Glass Ltd's furnace runs 24 hours a day, and training each new operator costs £220 [app]. If an operator hired from the limited pool of 15 fails to master the job, the £220 training outlay is lost and bottle production on the continuous line suffers while a replacement has to be found [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces hiring mistakes",
-            "Identifies ability"
+            "Small applicant fields limit selectivity",
+            "Poor selection wastes training spend and disrupts continuous lines"
           ],
           "application_max_2": [
-            "Three failures and £660",
-            "15 applicants for five posts"
+            "15 applicants for five posts among 66 staff",
+            "24-hour furnace and £220 training per operator"
           ],
           "analysis_max_2": [
-            "Saves training money",
-            "Better furnace operation"
+            "Trade-off between vacancies and weak hires",
+            "Repeat failures cost £220 and halt output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "15",
-            "five furnace operators",
-            "three",
-            "aptitude test"
+            "five",
+            "£220",
+            "24 hours"
           ]
         }
       },
@@ -5379,20 +5379,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways team targets could motivate workers at Hanoi Crafts Ltd.",
-        "model_answer": "Point 1: Shared goal [k]. A weekly waste target gives 92 workers a common purpose [app], which may cut the 6% waste [an].\n\nPoint 2: More ideas [k]. Only two ideas arrived last year [app], so teams competing for a bonus may suggest better lacquering methods [an].",
+        "question_text": "Analyse the trade-offs facing Hanoi Crafts Ltd in deciding whether it should link a bonus to reducing waste.",
+        "model_answer": "Point 1: A financial reward tied to a target can raise effort [k]. A bonus for the team that cuts waste most would give the 92 workers at Hanoi Crafts Ltd a reason to reduce the current 6% waste of materials [app]. With only two improvement ideas last year, the bonus could also encourage staff to suggest better lacquering methods, saving materials further [an].\n\nPoint 2: A bonus based only on waste can harm quality [k]. Teams at the Vietnam lacquerware firm might skimp on materials or rush, lowering the quality of the 6% waste target's output [app]. A few fast teams could win every week, which may demotivate the other workers and reduce the 92 workers' overall effort [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Common goal motivates",
-            "Competition sparks ideas"
+            "A reward tied to a target can raise effort",
+            "A single measure can encourage poor quality and demotivate others"
           ],
           "application_max_2": [
-            "6% waste and 92 workers",
-            "Only two ideas last year"
+            "A waste bonus would give 92 workers at Hanoi Crafts Ltd a reason to cut 6% waste",
+            "Teams might skimp on materials and lower lacquerware quality"
           ],
           "analysis_max_2": [
-            "Less waste",
-            "More improvement ideas"
+            "The bonus could generate more ideas and save materials",
+            "Rushing to win could reduce quality and demotivate other workers"
           ]
         },
         "qwen_marking_keys": {
@@ -5500,20 +5500,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of removing three management layers at Manila Paper Ltd.",
-        "model_answer": "Point 1: Quicker repairs [k]. Supervisors call engineers directly, ending the six-day wait [app], so fewer than 17 orders are delayed [an].\n\nPoint 2: Lower costs [k]. Removing layers cuts managers' salaries among 260 employees [app], releasing cash for spare parts [an].",
+        "question_text": "Analyse the trade-offs facing Manila Paper Ltd in deciding whether it should let supervisors call engineers directly.",
+        "model_answer": "Point 1: Delegating authority removes delays [k]. Direct calls to engineers would end the six-day repair wait at Manila Paper Ltd, so fewer than 17 orders would be delayed and requests would not be lost between offices [app]. Quicker repairs keep the 260 employees working and get recycled paper orders out on time [an].\n\nPoint 2: Delegation without control wastes specialist time [k]. Engineers could be called for minor faults across 260 employees, taking them from urgent jobs [app]. With requests no longer filtered, the six-day wait might simply become an overloaded engineering team and still delay the 17 orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed repairs",
-            "Lower salary costs"
+            "Delegating authority can remove decision delays",
+            "Delegation without control can waste specialist time"
           ],
           "application_max_2": [
-            "Six-day wait and 17 delays",
-            "260 employees"
+            "Direct calls would end the six-day wait and lost requests at Manila Paper Ltd",
+            "Engineers could be called for minor faults across 260 employees"
           ],
           "analysis_max_2": [
-            "Fewer delays",
-            "Savings fund parts"
+            "Faster repairs keep 260 employees productive and cut 17 delays",
+            "Unfiltered calls could overload engineers and still delay orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5863,20 +5863,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways shift swaps could motivate workers at Kandy Rubber Ltd.",
-        "model_answer": "Point 1: Flexibility [k]. Swapping shifts helps 118 workers fit work around personal needs [app], which may cut the 11% absence [an].\n\nPoint 2: Voice [k]. Only three ideas came last year [app], so involving staff in schedules may encourage more suggestions [an].",
+        "question_text": "Analyse the trade-offs facing Kandy Rubber Ltd in deciding whether it should introduce a punctuality bonus.",
+        "model_answer": "Point 1: A punctuality bonus rewards good attendance [k]. At Kandy Rubber Ltd it could cut the 11% absence among the 118 workers on fixed shifts and raise output from the £9 hourly wage [app]. More reliable staffing would keep rubber sheet processing steady and improve productivity [an].\n\nPoint 2: A punctuality bonus can reward the wrong behaviour [k]. Workers at the Sri Lankan rubber firm might arrive on time but work less carefully, affecting the quality of rubber sheets [app]. Staff may also come to work while ill simply to keep the bonus, which can lower effort and cause problems later [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flexibility aids staff",
-            "Involvement encourages ideas"
+            "A punctuality bonus rewards good attendance",
+            "A punctuality bonus can reward the wrong behaviour"
           ],
           "application_max_2": [
-            "118 workers and 11% absence",
-            "Only three ideas"
+            "A bonus could cut 11% absence among 118 workers on £9 an hour",
+            "Workers may attend but lower rubber sheet quality"
           ],
           "analysis_max_2": [
-            "Lower absence",
-            "More suggestions"
+            "Reliable staffing raises output and productivity",
+            "Working while ill or rushing can reduce quality"
           ]
         },
         "qwen_marking_keys": {
@@ -5984,20 +5984,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of giving team leaders approval authority at Lima Finance Ltd.",
-        "model_answer": "Point 1: Faster service [k]. Local approval ends the four-day wait [app], reducing client complaints and delays [an].\n\nPoint 2: Fewer errors [k]. Team leaders know the files [app], so fewer than six files may be mishandled across 145 employees [an].",
+        "question_text": "Analyse the trade-offs facing Lima Finance Ltd in deciding whether it should give team leaders authority to approve small loan variations.",
+        "model_answer": "Point 1: Delegation speeds up decisions and service [k]. Approving small variations locally would end the four-day wait through five management layers at Lima Finance Ltd and answer the client complaints about delays [app]. Team leaders know the files, so fewer than six files would be mishandled among 145 employees [an].\n\nPoint 2: Delegation can weaken control and accuracy [k]. Without five management layers reviewing loans, risk checks on variations could be missed at the Peru finance firm [app]. More errors would mean more than six mishandled files and more dissatisfied clients [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local approval speeds service",
-            "Knowledge reduces errors"
+            "Delegation speeds up decisions and service",
+            "Delegation can weaken control and accuracy"
           ],
           "application_max_2": [
-            "Four-day wait and complaints",
-            "Six mishandled files"
+            "Local approval would end the four-day wait and client complaints at Lima Finance Ltd",
+            "Without five layers, risk checks on loans could be missed"
           ],
           "analysis_max_2": [
-            "Clients served sooner",
-            "Fewer mistakes"
+            "Team leaders know files, so fewer than six are mishandled",
+            "Weaker checks could raise mishandled files and complaints"
           ]
         },
         "qwen_marking_keys": {
@@ -6105,20 +6105,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a woodworking test at Harare Timber Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. Testing woodwork may stop two joiners failing [app], saving £210 per recruit [an].\n\nPoint 2: Fair choice [k]. With 11 applicants for six posts, the test picks skill over interview confidence [app], improving furniture quality [an].",
+        "question_text": "Analyse the trade-offs facing Harare Timber Ltd in deciding whether it should use a two-day induction before hiring joiners.",
+        "model_answer": "Point 1: Induction teaches new staff workplace rules and safety [k]. A two-day induction at Harare Timber Ltd would teach the six new joiners the workshop rules for its twelve machines and may cut the two failures [app]. Better-prepared joiners should produce higher-quality furniture and use the twelve machines safely [an].\n\nPoint 2: Induction costs paid time before any work is done [k]. Two paid days for the six joiners delay use of the twelve machines and add cost at the Zimbabwe furniture firm [app]. Long induction may also put off applicants when only 11 applied for six posts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tests relevant skill",
-            "Fair selection method"
+            "Induction teaches workplace rules and safety",
+            "Induction costs paid time before work begins"
           ],
           "application_max_2": [
-            "Two failures costing £210",
-            "11 applicants for six posts"
+            "Two days would teach six joiners workshop rules for twelve machines at Harare Timber Ltd",
+            "Two paid days delay use of the twelve machines with only 11 applicants"
           ],
           "analysis_max_2": [
-            "Less wasted training",
-            "Better furniture"
+            "Prepared joiners improve furniture quality and safety",
+            "Delays and costs may deter the limited applicants"
           ]
         },
         "qwen_marking_keys": {
@@ -6226,20 +6226,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Casablanca Textiles Ltd as 24% of noticeboard label changes go unread.",
-        "model_answer": "Point 1: Missed messages [k]. About 24 notices are unread [app], so seven garments were labelled wrongly [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 9% [app], and 98 workers need to ask questions about new labels [an].",
+        "question_text": "Analyse the trade-offs facing Casablanca Textiles Ltd in deciding whether it should use shift briefings with questions.",
+        "model_answer": "Point 1: Two-way communication improves understanding [k]. Short shift briefings would reach the 98 workers at Casablanca Textiles Ltd and allow questions, so fewer than the 24% who ignore notices would miss label changes [app]. Clearer labels should cut the seven wrongly labelled garments and the 9% rise in complaints [an].\n\nPoint 2: Briefings take time and staff may still not listen [k]. At the Moroccan garment firm a briefing uses production time, and some of the 98 workers may not pay attention [app]. Without a written reminder, the seven labelling mistakes could recur and complaints stay high [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Notices not read",
-            "No chance to clarify"
+            "Two-way communication improves understanding",
+            "Briefings take time and may not hold attention"
           ],
           "application_max_2": [
-            "24 unread notices",
-            "Seven wrong labels and 9% complaints"
+            "Briefings would reach 98 workers and cut the 24% unread notices at Casablanca Textiles Ltd",
+            "Without a reminder, seven wrong garments could recur"
           ],
           "analysis_max_2": [
-            "Wasted garments",
-            "Customer dissatisfaction"
+            "Clearer labels should reduce seven mistakes and 9% complaints",
+            "Missed details could keep complaint levels high"
           ]
         },
         "qwen_marking_keys": {
@@ -6347,20 +6347,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a monthly thank-you letter and team gift could motivate the 96 workers at Zomba Tea Ltd.",
-        "model_answer": "Point 1: Praise [k]. A thank-you letter rewards good work [app], which may cut the 8% absence [an].\n\nPoint 2: Team spirit [k]. Only four ideas were suggested last year [app], so a team gift could encourage more input from 96 workers [an].",
+        "question_text": "Analyse the trade-offs facing Zomba Tea Ltd in deciding whether it should use thank-you letters instead of cash rewards.",
+        "model_answer": "Point 1: Recognition can motivate without large cost [k]. A monthly thank-you letter at Zomba Tea Ltd gives praise that supervisors rarely offer and can lift morale among the 96 workers [app]. A small gift for the most helpful team could also raise the four ideas suggested last year [an].\n\nPoint 2: Cash may be valued more on low pay [k]. On a £7 hourly wage, workers at the Malawi tea firm may prefer cash to a letter, so recognition alone may not cut the 8% absence [app]. Non-cash rewards can also feel unfair if only one team is chosen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Praise motivates",
-            "Team reward encourages input"
+            "Recognition can motivate at low cost",
+            "Cash may be valued more on low wages"
           ],
           "application_max_2": [
-            "8% absence",
-            "Four ideas and no praise"
+            "A thank-you letter gives praise rarely offered at Zomba Tea Ltd",
+            "On £7 an hour, workers may prefer cash over a letter"
           ],
           "analysis_max_2": [
-            "Lower absence",
-            "More suggestions"
+            "Letters and gifts can lift morale and raise the four ideas",
+            "Recognition alone may not cut 8% absence"
           ]
         },
         "qwen_marking_keys": {
@@ -6468,20 +6468,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a flatter structure at Maseru Wool Ltd to reduce the 10 wrongly packed blanket orders.",
-        "model_answer": "Point 1: Fewer mistakes [k]. Coordinators amend orders quickly [app], so fewer than 10 orders are packed wrongly [an].\n\nPoint 2: Lower cost [k]. Cutting management layers saves salaries among 132 employees [app], funding better looms [an].",
+        "question_text": "Analyse the trade-offs facing Maseru Wool Ltd in deciding whether it should let shift coordinators amend orders.",
+        "model_answer": "Point 1: Delegation speeds up decisions [k]. Shift coordinators at Maseru Wool Ltd could end the four-day wait for an order change and cut the 10 orders packed wrongly last month [app]. Quicker changes keep the 132 employees producing blankets that match customer orders [an].\n\nPoint 2: Delegation without checks can miss errors [k]. A quick change made after only a team check could miss faults that five management layers once caught at the Lesotho blanket firm [app]. More wrong packs would raise the 10 orders packed wrongly and waste materials [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster changes reduce errors",
-            "Fewer managers cut costs"
+            "Delegation speeds up decisions",
+            "Delegation without checks can miss errors"
           ],
           "application_max_2": [
-            "Ten wrong packs and four-day wait",
-            "132 employees"
+            "Coordinators could end the four-day wait and cut 10 wrong packs at Maseru Wool Ltd",
+            "Changes may miss faults caught by five management layers"
           ],
           "analysis_max_2": [
-            "Fewer errors",
-            "Savings fund equipment"
+            "Faster changes keep 132 employees aligned to orders",
+            "Missed faults could increase wrong packs and waste"
           ]
         },
         "qwen_marking_keys": {
@@ -6589,20 +6589,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a realistic job preview at Maputo Seafood Ltd.",
-        "model_answer": "Point 1: Fewer exits [k]. Knowing the cold packing work may stop three hires leaving [app], saving the £720 training cost [an].\n\nPoint 2: Better fit [k]. With 20 applicants for eight posts, a preview selects those ready for the work [app], improving packing speed [an].",
+        "question_text": "Analyse the trade-offs facing Maputo Seafood Ltd in deciding whether it should use structured interviews.",
+        "model_answer": "Point 1: A structured interview asks every candidate the same questions [k]. Used with the realistic job preview, it would give fair comparison of the 20 applicants for eight packing posts at Maputo Seafood Ltd and may stop the three hires who left in training [app]. Better choices save the £240 training cost for each failed hire [an].\n\nPoint 2: Structured interviews use manager time [k]. Questioning 20 applicants among only 62 staff at the Mozambique seafood firm takes time away from freezing prawns [app]. Rigid questions may also miss practical packing ability, so the three training exits could continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Honest preview reduces exits",
-            "Improves candidate fit"
+            "A structured interview asks all candidates the same questions",
+            "Structured interviews use manager time"
           ],
           "application_max_2": [
-            "Three hires left and £720",
-            "20 applicants for eight posts"
+            "Fair comparison of 20 applicants for eight posts at Maputo Seafood Ltd",
+            "Interviewing takes manager time among 62 staff freezing prawns"
           ],
           "analysis_max_2": [
-            "Saves training money",
-            "Better packing"
+            "Better choices save £240 per failed hire",
+            "Rigid questions may miss practical ability and repeat the three exits"
           ]
         },
         "qwen_marking_keys": {
@@ -6710,20 +6710,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Antananarivo Crafts Ltd where order changes are sent to weavers by notice slips.",
-        "model_answer": "Point 1: Messages lost [k]. About 24 slips never reach weavers [app], so six baskets used old designs [an].\n\nPoint 2: Customer complaints [k]. Complaints rose 6% [app], and 84 workers need a reliable record of design changes [an].",
+        "question_text": "Analyse the trade-offs facing Antananarivo Crafts Ltd in deciding whether it should use a daily signed logbook.",
+        "model_answer": "Point 1: A signed record creates accountability [k]. A daily logbook signed by each team leader would confirm that the 84 workers at Antananarivo Crafts Ltd received order changes, cutting the 29% of slips that go missing [app]. Clearer records should stop the six baskets made to old designs and the 6% rise in complaints [an].\n\nPoint 2: Signing can become a routine without real checking [k]. Team leaders at the Madagascar basket firm may sign without reading, so the 29% lost-message problem remains hidden [app]. Extra signing time also slows the 84 weavers and may not stop the six wrong-design baskets [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages go missing",
-            "Errors upset customers"
+            "A signed record creates accountability",
+            "Signing can become a routine without real checking"
           ],
           "application_max_2": [
-            "24 lost slips",
-            "Six wrong baskets and 6% complaints"
+            "A logbook would confirm 84 workers got changes and cut 29% lost slips",
+            "Signing without reading may not stop six wrong-design baskets"
           ],
           "analysis_max_2": [
-            "Wasted materials",
-            "Lost sales"
+            "Clearer records should cut six old-design baskets and 6% complaints",
+            "Routine signing could hide the lost-message problem"
           ]
         },
         "qwen_marking_keys": {
@@ -6831,20 +6831,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways profit sharing could motivate workers at Quito Flowers Ltd.",
-        "model_answer": "Point 1: Shared success [k]. A share of export profits rewards 110 workers [app], which may cut the 10% absence [an].\n\nPoint 2: More ideas [k]. Only five ideas came last year [app], so staff may suggest fixes after two delivery delays [an].",
+        "question_text": "Analyse the trade-offs facing Quito Flowers Ltd in deciding whether it should introduce profit sharing.",
+        "model_answer": "Point 1: Profit sharing gives staff a stake in success [k]. Linking the £8 wage to export profits would motivate the 110 workers at Quito Flowers Ltd and may reduce the 10% absence [app]. With only five ideas last year, staff may also suggest fixes after the two delivery delays to protect their share [an].\n\nPoint 2: Profit sharing pay is variable and uncertain [k]. Flower export profits at the Ecuador firm change with seasons, so extra pay may be small and unpredictable for workers on £8 an hour [app]. Unpredictable rewards may not change behaviour and the 10% absence could remain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sharing profits motivates",
-            "Encourages ideas"
+            "Profit sharing gives staff a stake in success",
+            "Profit-related pay is variable and uncertain"
           ],
           "application_max_2": [
-            "110 workers and 10% absence",
-            "Five ideas and two delays"
+            "Linking the £8 wage to exports would motivate 110 workers at Quito Flowers Ltd",
+            "Seasonal profits make rewards small for workers on £8 an hour"
           ],
           "analysis_max_2": [
-            "Lower absence",
-            "Fewer delivery delays"
+            "A stake may cut 10% absence and prompt ideas after two delays",
+            "Unpredictable pay may fail to change behaviour"
           ]
         },
         "qwen_marking_keys": {
@@ -6952,20 +6952,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of giving depot staff rescheduling authority at Tirana Cement Ltd.",
-        "model_answer": "Point 1: Faster delivery [k]. Local rescheduling ends the five-day wait [app], so fewer than 14 loads are late [an].\n\nPoint 2: Driver input [k]. Consulting drivers uses their road knowledge [app], reducing gate waits across 180 employees [an].",
+        "question_text": "Analyse the trade-offs facing Tirana Cement Ltd in deciding whether it should let depot staff reschedule deliveries.",
+        "model_answer": "Point 1: Delegation brings decisions closer to the problem [k]. Depot staff at Tirana Cement Ltd could end the five-day wait for a delivery change and cut the 14 loads sent late last month [app]. Consulting drivers uses their road knowledge, so gate waits for the 180 employees could also fall [an].\n\nPoint 2: Local decisions can ignore the wider plan [k]. Rescheduling without central planning at the Albanian cement firm could send trucks on inefficient routes [app]. That could raise fuel costs and still leave the 14 late loads if depot staff lack the full picture [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local decisions speed work",
-            "Driver knowledge helps"
+            "Delegation brings decisions closer to the problem",
+            "Local decisions can ignore the wider plan"
           ],
           "application_max_2": [
-            "Five-day wait and 14 late loads",
-            "Drivers waiting at the gate"
+            "Depot staff could end the five-day wait and cut 14 late loads at Tirana Cement Ltd",
+            "Without central planning, trucks may take inefficient routes"
           ],
           "analysis_max_2": [
-            "More on-time loads",
-            "Less wasted driver time"
+            "Driver knowledge could cut gate waits among 180 employees",
+            "Poor routes could raise costs and keep 14 late loads"
           ]
         },
         "qwen_marking_keys": {
@@ -7073,20 +7073,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a two-stage selection at Sucre Chocolate Ltd.",
-        "model_answer": "Point 1: Skill check [k]. A tasting task tests ability for chocolate work [app], so fewer than two workers may fail [an].\n\nPoint 2: Better choice [k]. With 16 applicants for seven posts, two stages narrow the field fairly [app], saving the £460 training loss [an].",
+        "question_text": "Analyse the trade-offs facing Sucre Chocolate Ltd in deciding whether it should use a practical tasting task.",
+        "model_answer": "Point 1: A practical task tests job-relevant skill [k]. A tasting task at Sucre Chocolate Ltd reveals a feel for chocolate that interviews miss and could reduce the two workers who failed last year [app]. With 16 applicants for seven posts, it also helps pick suitable candidates and saves the £230 training cost per failure [an].\n\nPoint 2: Practical tasks take time and resources [k]. Tasting 16 applicants at the Bolivian chocolate firm uses manager time among just 50 staff [app]. A tasting task may also favour confident tasters rather than reliable production workers, so the two failures could still happen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tests job ability",
-            "Narrows candidates fairly"
+            "A practical task tests job-relevant skill",
+            "Practical tasks take time and resources"
           ],
           "application_max_2": [
-            "Two failures and £460",
-            "16 applicants for seven posts"
+            "Tasting reveals chocolate skills and may cut two failures at Sucre Chocolate Ltd",
+            "Tasting 16 applicants takes manager time among 50 staff"
           ],
           "analysis_max_2": [
-            "Fewer bad hires",
-            "Lower training waste"
+            "Better picks save £230 per failed worker",
+            "Time cost and bias may still allow two failures"
           ]
         },
         "qwen_marking_keys": {
@@ -7557,20 +7557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a practical engine test at Nassau Marine Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. An engine test may stop three mechanics failing [app], saving £260 per recruit [an].\n\nPoint 2: Fair choice [k]. With 18 applicants for nine posts, the test picks real skill [app], improving boat servicing [an].",
+        "question_text": "Analyse the trade-offs facing Nassau Marine Ltd in deciding whether it should use a one-week induction.",
+        "model_answer": "Point 1: Induction teaches new staff safety and procedures [k]. A week of induction would teach the nine new mechanics the marina safety rules and may cut the three failures, saving £260 per recruit [app]. With the marina busy in winter, well-prepared mechanics can service boats sooner [an].\n\nPoint 2: A long induction costs working time [k]. A whole week loses mechanic time at the Bahamas marina when it is busy in winter and 56 staff are needed on boats [app]. Time in induction may also delay the nine mechanics' contribution and fail to prevent the three failures [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tests practical skill",
-            "Fair selection"
+            "Induction teaches safety and procedures",
+            "A long induction costs working time"
           ],
           "application_max_2": [
-            "Three failures and £260",
-            "18 applicants for nine posts"
+            "A week would teach nine mechanics marina rules and may save £260 per recruit",
+            "The busy winter marina loses mechanic time among 56 staff"
           ],
           "analysis_max_2": [
-            "Less wasted training",
-            "Better servicing"
+            "Prepared mechanics service boats sooner in winter",
+            "Lost time may not prevent the three failures"
           ]
         },
         "qwen_marking_keys": {
@@ -8041,20 +8041,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of an on-the-job trial at Belmopan Foods Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A trial at the cannery may stop two workers failing [app], saving £200 each [an].\n\nPoint 2: Realistic view [k]. With 12 applicants for six posts, candidates see the dawn shift [app], so fewer quit early [an].",
+        "question_text": "Analyse the trade-offs facing Belmopan Foods Ltd in deciding whether it should use on-the-job trials.",
+        "model_answer": "Point 1: A trial tests real ability and fits candidates [k]. An on-the-job trial at Belmopan Foods Ltd could stop the two workers who failed last year and save £200 each [app]. With the cannery opening at dawn and 48 staff, applicants who see the real shift are less likely to quit early [an].\n\nPoint 2: Trials can put applicants off [k]. Unpaid trials at the Belize cannery may discourage the 12 applicants for six posts, and the dawn shift limits who can attend [app]. Fewer candidates could leave vacancies open and waste the £200 saved on failures [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces hiring failures",
-            "Gives realistic view"
+            "A trial tests real ability and fit",
+            "Trials can discourage applicants"
           ],
           "application_max_2": [
-            "Two failures and £200",
-            "12 applicants for six posts"
+            "A trial could stop two failures and save £200 each at Belmopan Foods Ltd",
+            "The dawn shift limits attendance among 12 applicants"
           ],
           "analysis_max_2": [
-            "Saves training money",
-            "Lower early turnover"
+            "Realistic view reduces early quitting among 48 staff",
+            "Fewer applicants could leave the six posts open"
           ]
         },
         "qwen_marking_keys": {
@@ -8404,20 +8404,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of fewer management layers at Tashkent Textiles Ltd.",
-        "model_answer": "Point 1: Faster changes [k]. Operators adjust settings without the three-day wait [app], so fewer than nine orders are delayed [an].\n\nPoint 2: Lower costs [k]. Removing layers cuts managers' salaries among 190 employees [app], funding new spindles [an].",
+        "question_text": "Analyse the trade-offs facing Tashkent Textiles Ltd in deciding whether it should let operators adjust machine settings.",
+        "model_answer": "Point 1: Delegation uses the knowledge of those closest to the work [k]. Operators at Tashkent Textiles Ltd know the machines best, so local adjustments within guidelines would end the three-day wait and cut the nine delayed orders [app]. Faster changes keep the 190 employees spinning cotton without stopping [an].\n\nPoint 2: Uncontrolled changes can damage equipment [k]. Adjustments outside guidelines at the Uzbek cotton firm could ruin cotton or damage machines [app]. Repairs and waste could then delay more than nine orders and offset any saving from fewer layers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed changes",
-            "Lower salary costs"
+            "Delegation uses the knowledge of those closest to the work",
+            "Uncontrolled changes can damage equipment"
           ],
           "application_max_2": [
-            "Three-day wait and nine delays",
-            "190 employees"
+            "Operators know machines and could end the three-day wait and nine delays at Tashkent Textiles Ltd",
+            "Changes outside guidelines could ruin cotton among 190 employees"
           ],
           "analysis_max_2": [
-            "Fewer delays",
-            "Savings fund spindles"
+            "Faster changes keep 190 employees spinning",
+            "Damage and waste could raise delays beyond nine orders"
           ]
         },
         "qwen_marking_keys": {
@@ -8525,20 +8525,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a practical milling test at Georgetown Rice Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A milling test may stop two workers failing [app], saving £190 per recruit [an].\n\nPoint 2: Fair selection [k]. With 14 applicants for eight posts, the test checks real mill skill [app], improving rice quality [an].",
+        "question_text": "Analyse the trade-offs facing Georgetown Rice Ltd in deciding whether it should use a milling test instead of interviews alone.",
+        "model_answer": "Point 1: A practical test checks skills interviews miss [k]. A milling test at Georgetown Rice Ltd could cut the two workers who failed last year and save £190 each [app]. With 14 applicants for eight posts on a two-shift mill, testing milling skill should improve rice quality [an].\n\nPoint 2: Testing takes time and resources [k]. Running a milling test for 14 applicants uses manager time across two shifts at the Guyana rice firm [app]. It may also favour practice over reliability, so the two failures could still occur [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces hiring failures",
-            "Checks real skill"
+            "A practical test checks skills interviews miss",
+            "Testing takes time and resources"
           ],
           "application_max_2": [
-            "Two failures and £190",
-            "14 applicants for eight posts"
+            "A milling test could cut two failures and save £190 each at Georgetown Rice Ltd",
+            "Testing 14 applicants uses manager time across two shifts"
           ],
           "analysis_max_2": [
-            "Less wasted training",
-            "Better rice output"
+            "Better skill checks should improve rice quality",
+            "Time cost and bias may still allow failures"
           ]
         },
         "qwen_marking_keys": {
@@ -8646,20 +8646,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Port Vila Tours Ltd as guides miss 28% of texted schedule changes.",
-        "model_answer": "Point 1: Changes unseen [k]. About 18 workers miss texted updates [app], so six pickups were missed [an].\n\nPoint 2: Unhappy visitors [k]. Complaints rose 9% [app], and 66 workers need a shared record at the harbour [an].",
+        "question_text": "Analyse the trade-offs facing Port Vila Tours Ltd in deciding whether it should use a shared booking board.",
+        "model_answer": "Point 1: A shared visual record keeps everyone informed [k]. A booking board at the harbour office would give the 66 workers at Port Vila Tours Ltd one place to check schedule changes, cutting the 28% never seen [app]. Clearer schedules should stop the six missed pickups and the 9% rise in complaints [an].\n\nPoint 2: A fixed board cannot reach staff who are away [k]. Guides on island tours at the Vanuatu firm cannot see the harbour board while out with visitors [app]. They could still miss changes, so the six pickups and complaints may continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not received",
-            "Shared record needed"
+            "A shared visual record keeps everyone informed",
+            "A fixed board cannot reach staff who are away"
           ],
           "application_max_2": [
-            "18 missed changes",
-            "Six missed pickups and 9% complaints"
+            "A harbour board would give 66 workers one place to check changes at Port Vila Tours Ltd",
+            "Guides on tours cannot see the board and miss changes"
           ],
           "analysis_max_2": [
-            "Ruined tours",
-            "Lost bookings"
+            "Clear schedules should cut six pickups and 9% complaints",
+            "Away guides could keep the problems"
           ]
         },
         "qwen_marking_keys": {
@@ -8767,20 +8767,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways whole-order responsibility could motivate workers at Kuching Hardwoods Ltd.",
-        "model_answer": "Point 1: Ownership [k]. A saw team following an order to dispatch sees the finished timber [app], making the £9 work more meaningful [an].\n\nPoint 2: More ideas [k]. Only three ideas came last year [app], so ownership may prompt suggestions that stop the two late orders [an].",
+        "question_text": "Analyse the trade-offs facing Kuching Hardwoods Ltd in deciding whether it should give saw teams whole orders.",
+        "model_answer": "Point 1: Job ownership can raise motivation and quality [k]. A saw team following an order from cutting to dispatch would give the 124 workers at Kuching Hardwoods Ltd more meaning in their £9 work and may cut the 7% absence [app]. Teams seeing the whole order may also suggest fixes for the two orders shipped late [an].\n\nPoint 2: Wider responsibility needs training and can slow work [k]. Saw teams at the Malaysian hardwood firm would need dispatch training, which may slow sawing at first [app]. With only three ideas last year, extra duties could add confusion and worsen the two late orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ownership gives meaning",
-            "Involvement sparks ideas"
+            "Job ownership can raise motivation and quality",
+            "Wider responsibility needs training and can slow work"
           ],
           "application_max_2": [
-            "Three ideas and two late orders",
-            "124 workers"
+            "A whole order would give 124 workers more meaningful £9 work at Kuching Hardwoods Ltd",
+            "Teams need dispatch training and may slow sawing at first"
           ],
           "analysis_max_2": [
-            "More meaningful work",
-            "Fewer late orders"
+            "Ownership may cut 7% absence and fix two late orders",
+            "Extra duties could add confusion and lateness"
           ]
         },
         "qwen_marking_keys": {
@@ -8888,20 +8888,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of removing two management layers at Bucharest Metals Ltd after 11 orders were delayed last month.",
-        "model_answer": "Point 1: Faster changes [k]. Supervisors act without the four-day wait [app], so fewer than 11 orders are delayed [an].\n\nPoint 2: Lower costs [k]. Two fewer layers cut managers' salaries among 200 employees [app], funding new patterns [an].",
+        "question_text": "Analyse the trade-offs facing Bucharest Metals Ltd in deciding whether it should let supervisors approve pattern changes.",
+        "model_answer": "Point 1: Delegation speeds up decisions [k]. Supervisors at Bucharest Metals Ltd could end the four-day wait for a pattern change and cut the 11 orders delayed last month [app]. Consulting the design team keeps expert input while 200 employees keep casting steel parts [an].\n\nPoint 2: Local approval can cause technical errors [k]. Changes made without all six management layers reviewing may create casting faults at the Romanian steel firm [app]. Faulty parts would waste materials and could delay more than 11 orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed changes",
-            "Lower salary costs"
+            "Delegation speeds up decisions",
+            "Local approval can cause technical errors"
           ],
           "application_max_2": [
-            "Four-day wait and 11 delays",
-            "200 employees"
+            "Supervisors could end the four-day wait and cut 11 delays at Bucharest Metals Ltd",
+            "Skipping six layers may cause casting faults"
           ],
           "analysis_max_2": [
-            "Fewer delayed orders",
-            "Savings fund patterns"
+            "Design input keeps 200 employees casting",
+            "Faults could waste materials and raise delays"
           ]
         },
         "qwen_marking_keys": {
@@ -9009,20 +9009,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a practical sieve test at Paramaribo Rice Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A sieve test may stop two workers failing [app], saving £210 each [an].\n\nPoint 2: Fair choice [k]. With 11 applicants for five posts, the test checks night-shift skill [app], improving rice quality [an].",
+        "question_text": "Analyse the trade-offs facing Paramaribo Rice Ltd in deciding whether it should use a structured interview.",
+        "model_answer": "Point 1: A structured interview asks the same questions of everyone [k]. With the practical sieve test, it would give fair comparison of the 11 applicants for five posts and may cut the two failures, saving £210 each [app]. Consistent questions suit a night plant with 58 staff [an].\n\nPoint 2: Interviews take manager time [k]. Questioning 11 applicants at the Suriname rice plant uses time at night when 58 staff are polishing rice [app]. Fixed questions may miss night-shift practical skill, so the two failures could still happen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces failures",
-            "Checks relevant skill"
+            "A structured interview asks the same questions of everyone",
+            "Interviews take manager time"
           ],
           "application_max_2": [
-            "Two failures and £210",
-            "11 applicants for five posts"
+            "Fair comparison of 11 applicants for five posts with the sieve test at Paramaribo Rice Ltd",
+            "Interviewing takes manager time at a night plant with 58 staff"
           ],
           "analysis_max_2": [
-            "Saves training cost",
-            "Better rice"
+            "Consistent questions may save £210 per failed recruit",
+            "Fixed questions may miss night-shift skill"
           ]
         },
         "qwen_marking_keys": {
@@ -9130,20 +9130,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Roseau Bananas Ltd after seven crates went to the wrong markets.",
-        "model_answer": "Point 1: Notices missed [k]. About 21 workers miss market changes [app], so seven crates went to wrong markets [an].\n\nPoint 2: Higher complaints [k]. Complaints rose 8% [app], and 80 workers need a reliable daily update [an].",
+        "question_text": "Analyse the trade-offs facing Roseau Bananas Ltd in deciding whether it should hold daily briefings at the packing shed.",
+        "model_answer": "Point 1: Oral briefings allow questions and reach everyone [k]. A daily briefing would reach all 80 workers at Roseau Bananas Ltd, so fewer than the 26% who miss notices would miss market changes [app]. Clearer updates should stop the seven crates sent to wrong markets and the 8% rise in complaints [an].\n\nPoint 2: Verbal news can be forgotten and takes time [k]. At the Dominica banana firm a daily briefing uses packing time and packers may forget verbal details [app]. Without a written list, the seven wrong-market crates could happen again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not received",
-            "Need reliable updates"
+            "Oral briefings allow questions and reach everyone",
+            "Verbal news can be forgotten and takes time"
           ],
           "application_max_2": [
-            "21 missed notices",
-            "Seven wrong crates and 8% complaints"
+            "A briefing would reach 80 workers and cut 26% missed changes at Roseau Bananas Ltd",
+            "Without a written list, seven wrong crates could recur"
           ],
           "analysis_max_2": [
-            "Wasted fruit",
-            "Lost buyers"
+            "Clearer updates should cut seven crates and 8% complaints",
+            "Forgotten details could keep errors"
           ]
         },
         "qwen_marking_keys": {
@@ -9251,20 +9251,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways flexible start times could motivate workers at Kingston Rum Ltd.",
-        "model_answer": "Point 1: Autonomy [k]. Choosing starts helps 132 workers fit duties [app], which may cut the 11% absence [an].\n\nPoint 2: More care [k]. Only four ideas came last year and two casks were lost [app], so trusted staff may suggest better checks [an].",
+        "question_text": "Analyse the trade-offs facing Kingston Rum Ltd in deciding whether it should introduce an attendance bonus.",
+        "model_answer": "Point 1: An attendance bonus rewards reliable attendance [k]. At Kingston Rum Ltd it could cut the 11% absence among 132 workers on £10 an hour and protect output [app]. Combined with flexible start times, it could raise effort and help stop the two casks lost last month [an].\n\nPoint 2: An attendance bonus can reward the wrong behaviour [k]. Staff may attend while ill or rush on fixed early shifts, risking the two cask losses at the Jamaica rum firm [app]. Paying for attendance alone may not improve the four ideas suggested last year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Autonomy motivates",
-            "Trust encourages ideas"
+            "An attendance bonus rewards reliable attendance",
+            "It can reward the wrong behaviour"
           ],
           "application_max_2": [
-            "11% absence and fixed shifts",
-            "Four ideas and two lost casks"
+            "A bonus could cut 11% absence among 132 workers on £10 an hour at Kingston Rum Ltd",
+            "Rushing may risk the two lost casks"
           ],
           "analysis_max_2": [
-            "Lower absence",
-            "Fewer losses"
+            "It could raise effort and protect output",
+            "Attending while ill may not improve four ideas"
           ]
         },
         "qwen_marking_keys": {
@@ -9372,20 +9372,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of fewer management layers at Minsk Machinery Ltd.",
-        "model_answer": "Point 1: Faster replies [k]. Section heads approve edits without the five-day wait [app], so fewer than 13 orders are delayed [an].\n\nPoint 2: Lower costs [k]. Removing layers cuts management salaries among 175 employees [app], funding new equipment [an].",
+        "question_text": "Analyse the trade-offs facing Minsk Machinery Ltd in deciding whether it should let section heads approve design edits.",
+        "model_answer": "Point 1: Delegation speeds up replies [k]. Section heads at Minsk Machinery Ltd could end the five-day wait for a design request and cut the 13 delayed orders, answering client demands for faster replies [app]. Quick local approvals keep the 175 employees making farm equipment [an].\n\nPoint 2: Local edits can create unsafe products [k]. Approving design changes without all seven management layers may produce unsafe farm equipment at the Belarus firm [app]. Faulty edits could delay more than 13 orders and harm clients [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed replies",
-            "Lower salary costs"
+            "Delegation speeds up replies",
+            "Local edits can create unsafe products"
           ],
           "application_max_2": [
-            "Five-day wait and 13 delays",
-            "175 employees"
+            "Section heads could end the five-day wait and cut 13 delays at Minsk Machinery Ltd",
+            "Skipping seven layers may create unsafe equipment"
           ],
           "analysis_max_2": [
-            "Clients served sooner",
-            "Savings fund equipment"
+            "Faster approvals keep 175 employees productive",
+            "Faulty edits could raise delays and harm clients"
           ]
         },
         "qwen_marking_keys": {
@@ -9493,20 +9493,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a structured interview at Bridgetown Sugar Ltd.",
-        "model_answer": "Point 1: Consistency [k]. All 15 applicants face the same questions [app], so the two failures may be avoided [an].\n\nPoint 2: Better choice [k]. With seven posts before harvest, testing suitability saves the £220 training cost [app], protecting output [an].",
+        "question_text": "Analyse the trade-offs facing Bridgetown Sugar Ltd in deciding whether it should use one-day inductions.",
+        "model_answer": "Point 1: Induction prepares new staff before work begins [k]. A one-day induction would prepare the seven new staff at Bridgetown Sugar Ltd for refinery work before the January harvest [app]. Better preparation may stop the two workers who failed last year and save the £220 training cost for each [an].\n\nPoint 2: One day may be too short for refinery safety [k]. Among 64 staff at the Barbados sugar firm, a single day may not cover all safety rules [app]. Rushing seven staff into harvest work could repeat the two failures and waste £220 each [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Same questions are consistent",
-            "Better hiring saves money"
+            "Induction prepares new staff before work",
+            "One day may be too short for refinery safety"
           ],
           "application_max_2": [
-            "15 applicants and two failures",
-            "Seven vacancies and £220"
+            "One-day induction prepares seven new staff before January harvest at Bridgetown Sugar Ltd",
+            "A single day may miss safety rules among 64 staff"
           ],
           "analysis_max_2": [
-            "Fewer bad hires",
-            "Money saved"
+            "Preparation may cut two failures and save £220 each",
+            "Rushing into harvest could repeat failures"
           ]
         },
         "qwen_marking_keys": {
@@ -9614,20 +9614,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at St George's Spice Ltd where order changes are sent by email to 90 workers.",
-        "model_answer": "Point 1: Emails unread [k]. About 22 workers miss order changes [app], so eight orders used old labels [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 7% [app], and two shifts need a shared update [an].",
+        "question_text": "Analyse the trade-offs facing St George's Spice Ltd in deciding whether it should use printed notices at every packing table.",
+        "model_answer": "Point 1: Printed notices are visible to all shifts [k]. Notices at every packing table would reach the 90 workers at St George's Spice Ltd, so fewer than the 24% who never open emails would miss order changes [app]. Clear notices should stop the eight orders using old labels and the 7% rise in complaints [an].\n\nPoint 2: Paper notices can be missed or go out of date [k]. At the Grenada spice firm working two shifts, notices may be ignored or show old information [app]. Without updating, the eight wrong-label orders could continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not opened",
-            "Shifts need shared updates"
+            "Printed notices are visible to all shifts",
+            "Paper notices can be missed or go out of date"
           ],
           "application_max_2": [
-            "22 workers and eight wrong labels",
-            "7% complaints"
+            "Notices would reach 90 workers and cut 24% unopened emails at St George's Spice Ltd",
+            "Two shifts may miss or misread old notices"
           ],
           "analysis_max_2": [
-            "Wasted packs",
-            "Lost customers"
+            "Clear notices should cut eight old labels and 7% complaints",
+            "Outdated notices could keep the errors"
           ]
         },
         "qwen_marking_keys": {
@@ -9860,20 +9860,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits for N'Djamena Leather Ltd of removing two of its six management layers.",
-        "model_answer": "Point 1: Faster orders [k]. Supervisors order chemicals without the five-day wait [app], so fewer than 12 batches are delayed [an].\n\nPoint 2: Lower costs [k]. Two fewer layers cut managers' salaries among 150 employees [app], saving money for hides [an].",
+        "question_text": "Analyse the trade-offs facing N'Djamena Leather Ltd in deciding whether it should let supervisors order chemicals within a set budget.",
+        "model_answer": "Point 1: [k] Delegation pushes decisions closer to the people doing the work [app] At N'Djamena Leather Ltd supervisors ordering directly would end the five-day wait for chemicals [an] Tanners would no longer wait at the gate and fewer than 12 batches would be delayed, speeding the tanning of hides.\n\nPoint 2: [k] Delegated decisions can lead to overspending if limits are unclear [app] Orders placed outside the set budget could raise chemical costs for the 150 employees [an] Higher costs would reduce the money available for hides and cut profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed orders",
-            "Lower salary costs"
+            "Delegation pushes decisions closer to the people doing the work",
+            "Delegated decisions can overspend if spending limits are unclear"
           ],
           "application_max_2": [
-            "Five-day wait and 12 delays",
-            "150 employees"
+            "Supervisors at N'Djamena Leather Ltd could end the five-day chemical wait and 12 delayed batches",
+            "Orders outside the set budget could raise chemical costs for the 150 employees"
           ],
           "analysis_max_2": [
-            "Fewer delays",
-            "Savings fund hides"
+            "Faster chemical orders mean tanners do not wait at the gate and fewer batches are delayed",
+            "Overspending on chemicals reduces funds for hides and lowers profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10106,20 +10106,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Addis Ababa Leather Ltd caused by style-change emails that 27% of stitchers never hear.",
-        "model_answer": "Point 1: Messages not heard [k]. About 30 workers miss style changes [app], so six pairs used old designs [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 8% [app], and 110 workers need a shared visual record [an].",
+        "question_text": "Analyse the trade-offs facing Addis Ababa Leather Ltd in deciding whether it should replace emails with illustrated notices at each bench.",
+        "model_answer": "Point 1: [k] Visible notices reach staff who do not read emails [app] A notice at each bench at Addis Ababa Leather Ltd would reach all 110 workers, including the 27% who say they never hear style changes [an] Fewer workers would miss updates, so the six pairs sewn to old styles and the 8% rise in complaints could fall.\n\nPoint 2: [k] Notices can be ignored and take up bench space [app] In a shoe workshop with 110 workers, illustrated notices must still be produced and kept current [an] If staff stop looking, errors may continue despite the new channel.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not delivered",
-            "Need for visual record"
+            "Visible notices reach staff who do not read emails",
+            "Notices can be ignored and require space and upkeep"
           ],
           "application_max_2": [
-            "30 missed changes",
-            "Six wrong pairs and 8% complaints"
+            "Notices at each bench could reach all 110 workers and the 27% who miss style changes",
+            "Old-style errors and an 8% rise in complaints show the current email channel is failing"
           ],
           "analysis_max_2": [
-            "Wasted leather",
-            "Lost customers"
+            "Full coverage should cut the six wrongly sewn pairs and the rise in complaints",
+            "If notices go unread, mistakes may persist despite the new method"
           ]
         },
         "qwen_marking_keys": {
@@ -10598,20 +10598,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Yerevan Jewellery Ltd after seven silver rings were engraved with old designs.",
-        "model_answer": "Point 1: Changes unseen [k]. About 22 workers miss design emails [app], so seven rings were engraved wrongly [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 9% [app], and 86 workers need one reliable design source [an].",
+        "question_text": "Analyse how communication gaps between engravers and polishers affect quality and costs at Yerevan Jewellery Ltd.",
+        "model_answer": "Effective internal communication requires messages to pass accurately between linked stages of a production process [k]. At Yerevan Jewellery Ltd in Armenia, design changes are emailed to engravers while polishers report that 25% of them never see those changes, out of a workforce of 86 workers [app]. Engraving and polishing are sequential stages in making silver rings, so workers downstream of engraving can finish rings based on an outdated design version [an].\n\nErrors discovered after a ring has been engraved and polished waste skilled labour and precious material [k]. Last week seven rings were engraved with old designs at Yerevan Jewellery and customer complaints rose by 9% [app]. Silver rings that have already had detailed design work cut into them cannot be reworked without discarding hours of engraving effort, so communication failures between stages raise scrap costs and threaten the jeweller's standing with customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not seen",
-            "Need reliable source"
+            "Production stages depend on shared accurate information",
+            "Late discovery of errors multiplies wasted work"
           ],
           "application_max_2": [
-            "22 workers and seven wrong rings",
-            "9% complaints"
+            "Polishers' 25% missing emails among 86 workers",
+            "Seven rings in old designs and 9% rise in complaints"
           ],
           "analysis_max_2": [
-            "Wasted silver",
-            "Lost customers"
+            "Outdated versions pass down the line",
+            "Scrapped engraving wastes silver and skilled time"
           ]
         },
         "qwen_marking_keys": {
@@ -10619,7 +10619,7 @@
             "25%",
             "seven rings",
             "9%",
-            "design sheet"
+            "engravers"
           ]
         }
       },
@@ -10721,20 +10721,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the weekly bonus could motivate workers at Dili Coffee Ltd.",
-        "model_answer": "Point 1: Clear goal [k]. Keeping waste below 5% gives 80 workers a target [app], which may cut the two late shipments [an].\n\nPoint 2: Reward for effort [k]. Only four ideas came last year [app], so a bonus may prompt suggestions and reduce 12% absence [an].",
+        "question_text": "Analyse the trade-offs facing Dili Coffee Ltd in deciding whether it should link the bonus to waste and punctuality.",
+        "model_answer": "Point 1: [k] Targets tied to pay focus workers on key goals [app] A bonus for keeping waste below 5% at Dili Coffee Ltd gives the 80 workers a clear aim [an] This may cut the two late shipments and the 12% absence, protecting output on £7 wages.\n\nPoint 2: [k] Tight targets can encourage harmful shortcuts [app] Teams at Dili Coffee Ltd might skip quality checks to cut waste below 5% [an] Poor bean quality could then rise, hurting the coffee and losing customers despite the bonus.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clear target motivates",
-            "Reward encourages ideas"
+            "Targets tied to pay focus workers on key goals",
+            "Tight targets can encourage harmful shortcuts"
           ],
           "application_max_2": [
-            "5% waste and 80 workers",
-            "Four ideas and two late shipments"
+            "A bonus for waste below 5% gives the 80 workers at Dili Coffee Ltd a clear aim",
+            "Teams might skip quality checks to cut waste, hurting coffee quality"
           ],
           "analysis_max_2": [
-            "Fewer late shipments",
-            "Lower absence"
+            "The bonus may cut the two late shipments and 12% absence",
+            "Skipping checks could raise poor quality and lose customers"
           ]
         },
         "qwen_marking_keys": {
@@ -11090,20 +11090,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Kinshasa Textiles Ltd that led to seven uniform orders being cut to old lengths.",
-        "model_answer": "Point 1: Messages unread [k]. About 27 workers miss delivery changes [app], so seven orders were cut to old lengths [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 8% [app], and 96 workers need a reliable schedule [an].",
+        "question_text": "Analyse the trade-offs facing Kinshasa Textiles Ltd in deciding whether it should use a daily posted schedule.",
+        "model_answer": "Point 1: [k] A shared visible schedule reaches everyone [app] A posted schedule at Kinshasa Textiles Ltd gives all 96 workers one source, so fewer than 28% miss delivery changes [an] The seven orders cut to old lengths and the 8% rise in complaints should then fall.\n\nPoint 2: [k] Notices can be missed in a busy workplace [app] In a busy sewing room with 96 workers a posted schedule may go unnoticed [an] Missed updates would keep causing wrong-length orders and complaints.\n\nConclusion: Post a daily schedule to give all 96 workers one reliable source Have cutters confirm key changes each morning so fewer than 28% miss updates.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not read",
-            "Need reliable schedule"
+            "A shared visible schedule reaches everyone",
+            "Notices can be missed in a busy workplace"
           ],
           "application_max_2": [
-            "27 workers and seven wrong cuts",
-            "8% complaints"
+            "A posted schedule gives all 96 workers one source and cuts the 28% unread rate",
+            "The seven wrong-length orders and 8% rise in complaints show messages are missed"
           ],
           "analysis_max_2": [
-            "Wasted uniforms",
-            "Lost customers"
+            "A reliable source should cut wrong-length orders and complaints",
+            "Unnoticed notices would keep causing errors"
           ]
         },
         "qwen_marking_keys": {
@@ -11459,20 +11459,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a milk test at Lobamba Dairy Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A milk test may stop two workers failing [app], saving £230 each [an].\n\nPoint 2: Fair choice [k]. With 10 applicants for five posts, the test checks cheese-making skill [app], improving output [an].",
+        "question_text": "Analyse the trade-offs facing Lobamba Dairy Ltd in deciding whether it should use a structured interview with a milk test.",
+        "model_answer": "Point 1: [k] Consistent questions make selection fairer and more reliable [app] At Lobamba Dairy Ltd the same questions for 10 applicants for five posts reduce bias [an] Fairer choices may cut the two failures and the £230 training cost at the dairy that opens early.\n\nPoint 2: [k] Interviews and tests take manager time [app] Interviewing 10 applicants at a dairy that opens early uses scarce time among 68 staff [an] Time spent selecting could reduce attention to cheese output.\n\nConclusion: Use a short structured interview to make fair choices and cut failures Add the milk test so selection is consistent without overburdening the early-opening dairy.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces failures",
-            "Checks relevant skill"
+            "Consistent questions make selection fairer and more reliable",
+            "Interviews and tests take manager time"
           ],
           "application_max_2": [
-            "Two failures and £230",
-            "10 applicants for five posts"
+            "The same questions for 10 applicants at Lobamba Dairy Ltd reduce bias",
+            "Interviewing at a dairy that opens early uses scarce time among 68 staff"
           ],
           "analysis_max_2": [
-            "Saves training money",
-            "Better cheese"
+            "Fairer choices may cut the two failures and £230 training cost",
+            "Time spent selecting could reduce attention to cheese output"
           ]
         },
         "qwen_marking_keys": {
@@ -11582,20 +11582,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Brazzaville Timber Ltd after eight orders used old sizes last week.",
-        "model_answer": "Point 1: Emails unread [k]. About 27 workers miss size changes [app], so eight orders used old sizes [an].\n\nPoint 2: Higher complaints [k]. Complaints rose 7% [app], and 104 workers need a shared update [an].",
+        "question_text": "Analyse the trade-offs facing Brazzaville Timber Ltd in deciding whether it should use toolbox talks instead of emails.",
+        "model_answer": "Point 1: [k] Face-to-face talks reach all staff and allow questions [app] At Brazzaville Timber Ltd talks would reach 104 workers, including the 26% who miss emailed size changes [an] Clarifying sizes at the start should cut the eight wrong-size orders and the 7% rise in complaints.\n\nPoint 2: [k] Regular talks take time and details can be forgotten [app] Holding morning talks each day for 104 workers uses production time at the sawmill [an] Important sizes may still be misremembered, so errors could persist.\n\nConclusion: Hold short toolbox talks to reach the 26% who miss emails Add a written size list so details are not forgotten and the eight errors fall.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not opened",
-            "Need shared updates"
+            "Face-to-face talks reach all staff and allow questions",
+            "Regular talks take time and details can be forgotten"
           ],
           "application_max_2": [
-            "27 workers and eight wrong orders",
-            "7% complaints"
+            "Talks would reach 104 workers and the 26% who miss size changes at Brazzaville Timber Ltd",
+            "Daily talks use production time and details may be forgotten"
           ],
           "analysis_max_2": [
-            "Wasted timber",
-            "Lost customers"
+            "Clarifying sizes should cut the eight wrong orders and complaints",
+            "Forgotten details would keep causing errors"
           ]
         },
         "qwen_marking_keys": {
@@ -11828,20 +11828,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of removing three management layers at Dodoma Hardware Ltd.",
-        "model_answer": "Point 1: Faster changes [k]. Supervisors approve tools without the six-day wait [app], so fewer than 13 orders are delayed [an].\n\nPoint 2: Lower costs [k]. Three fewer layers cut salaries among 170 employees [app], funding new machines [an].",
+        "question_text": "Analyse the trade-offs facing Dodoma Hardware Ltd in deciding whether it should let supervisors approve tool changes after a quick check.",
+        "model_answer": "Point 1: [k] Delegation speeds decisions nearer production [app] At Dodoma Hardware Ltd supervisors approving tools would end the six-day wait and cut the 13 delayed orders [an] Customers needing faster delivery would be served sooner among the 170 employees.\n\nPoint 2: [k] Rushed approvals can cause quality problems [app] Tool changes checked only by supervisors at Dodoma Hardware Ltd may produce faulty tools [an] Faulty tools would cause rework and more delays, hurting the 13 orders.\n\nConclusion: Let supervisors approve small tool changes after a recorded quick check Keep the check so the six-day wait falls without producing faulty tools.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers speed changes",
-            "Lower salary costs"
+            "Delegation speeds decisions nearer production",
+            "Rushed approvals can cause quality problems"
           ],
           "application_max_2": [
-            "Six-day wait and 13 delays",
-            "170 employees"
+            "Supervisors could end the six-day wait and 13 delayed orders at Dodoma Hardware Ltd",
+            "Checks by supervisors only may allow faulty tools among 170 employees"
           ],
           "analysis_max_2": [
-            "Quicker delivery",
-            "Savings fund machines"
+            "Faster tool changes would serve customers needing quicker delivery",
+            "Faulty tools would cause rework and more delays"
           ]
         },
         "qwen_marking_keys": {
@@ -11951,20 +11951,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a practical glazing test at Manzini Ceramics Ltd.",
-        "model_answer": "Point 1: Fewer failures [k]. A glazing test may stop two workers failing [app], saving £240 each [an].\n\nPoint 2: Fair choice [k]. With 14 applicants for seven posts, the test checks real tile skill [app], improving quality [an].",
+        "question_text": "Analyse the trade-offs facing Manzini Ceramics Ltd in deciding whether it should use a glazing test before issuing contracts.",
+        "model_answer": "Point 1: [k] Work-sample tests identify capable applicants [app] A glazing test at Manzini Ceramics Ltd could cut the £480 lost on two failures, at £240 each [an] Better hires would improve tile quality beside the daily kiln with 58 staff.\n\nPoint 2: [k] Extra testing takes time in a busy workplace [app] Testing all 14 applicants beside a daily kiln with 58 staff uses scarce manager time [an] Time spent testing could slow output and delay filling the seven vacancies.\n\nConclusion: Use a glazing test because it targets the £480 lost on two failures Test the shortlisted candidates only to limit time beside the daily kiln.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces failures",
-            "Checks real skill"
+            "Work-sample tests identify capable applicants",
+            "Extra testing takes time in a busy workplace"
           ],
           "application_max_2": [
-            "Two failures and £240",
-            "14 applicants for seven posts"
+            "A glazing test could cut the £480 lost on two failures at Manzini Ceramics Ltd",
+            "Testing 14 applicants beside a daily kiln with 58 staff uses manager time"
           ],
           "analysis_max_2": [
-            "Saves training money",
-            "Better tiles"
+            "Better hires would improve tile quality",
+            "Time spent testing could slow output and delay seven vacancies"
           ]
         },
         "qwen_marking_keys": {
@@ -12074,20 +12074,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two communication problems at Lubumbashi Metals Ltd where grade changes are posted on a board for 118 workers.",
-        "model_answer": "Point 1: Notices unread [k]. About 34 workers miss grade changes [app], so nine orders used old grades [an].\n\nPoint 2: Rising complaints [k]. Complaints rose 8% [app], and 118 workers need confirmation of key updates [an].",
+        "question_text": "Analyse the trade-offs facing Lubumbashi Metals Ltd in deciding whether it should use text alerts with call-backs.",
+        "model_answer": "Point 1: [k] Confirmation channels reach staff who miss notices [app] At Lubumbashi Metals Ltd alerts and call-backs would reach 118 workers, so fewer than 29% miss grade changes [an] The nine orders using old grades and the 8% rise in complaints should then fall.\n\nPoint 2: [k] Call-backs take time and texts can be ignored [app] Calling back many of the 118 workers on a busy shop floor at Lubumbashi Metals Ltd uses time [an] Ignored texts would leave grade errors unresolved despite the new system.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Messages not read",
-            "Need confirmation"
+            "Confirmation channels reach staff who miss notices",
+            "Call-backs take time and texts can be ignored"
           ],
           "application_max_2": [
-            "34 workers and nine wrong grades",
-            "8% complaints"
+            "Alerts and call-backs could reach 118 workers and the 29% who miss grade changes at Lubumbashi Metals Ltd",
+            "Calling back many workers on a busy shop floor uses time"
           ],
           "analysis_max_2": [
-            "Wasted copper",
-            "Lost customers"
+            "Reliable confirmation should cut the nine wrong-grade orders and complaints",
+            "Ignored texts would leave grade errors unresolved"
           ]
         },
         "qwen_marking_keys": {

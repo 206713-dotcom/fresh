@@ -4824,20 +4824,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits to Stanmore Precision of its apprenticeship scheme.",
-        "model_answer": "Point 1: Apprentices learn the precise skills needed for aircraft parts [k], so the company trains eight school leavers in its own methods [app], and 90% stay to become skilled staff [an].\n\nPoint 2: The scheme builds loyalty and covers future retirements [k], because apprentices grow with the 130-person workforce [app], so Stanmore Precision avoids expensive external recruitment for specialist roles [an].",
+        "question_text": "Analyse the trade-offs facing Stanmore Precision in deciding continuing to spend £180,000 a year on eight apprentices.",
+        "model_answer": "Point 1: The scheme produces skilled staff who understand aircraft parts [k], and 90% stay, so each retained apprentice at £22,500 is cheaper than external recruitment [app], giving a pipeline for the 130-person workforce [an].\n\nPoint 2: £180,000 is a large annual sum [k], and only 40% of staff completed the separate £46,000 courses, suggesting training is not always valued at Stanmore Precision [app], so the money might be better spent on pay [an].\n\nConclusion: The apprenticeship should continue because 90% retention is strong evidence of value; Stanmore Precision should review the £46,000 courses where completion is only 40%.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training matches the firm's exact needs",
-            "Scheme builds a loyal future workforce"
+            "Apprenticeships produce loyal skilled staff",
+            "Other training spending shows poor completion"
           ],
           "application_max_2": [
-            "Eight school leavers trained each year",
-            "90% of apprentices stay"
+            "£180,000 for eight apprentices at Stanmore Precision",
+            "90% stay while only 40% completed £46,000 courses"
           ],
           "analysis_max_2": [
-            "Skilled staff raise quality of aircraft parts",
-            "Internal supply reduces future recruitment cost"
+            "Retained apprentices avoid repeated recruitment",
+            "Low completion suggests some training is wasted"
           ]
         },
         "qwen_marking_keys": {
@@ -6302,20 +6302,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the low pay and lack of praise may demotivate care assistants at Brackenmoor Care Home.",
-        "model_answer": "Point 1: Low pay fails to meet physiological needs [k], because paying the lowest wage in the district leaves assistants struggling to cover rent and food [app], so they concentrate on survival rather than care quality and look for better-paid work, which keeps turnover at 25% [an].\n\nPoint 2: No praise leaves esteem needs unmet [k], as effort with 60 elderly residents goes unnoticed [app], so assistants feel undervalued and stop suggesting improvements while 9 care assistant posts stay vacant and overload those who remain [an].",
+        "question_text": "Analyse the trade-offs facing Brackenmoor Care Home in deciding whether it should spend the £36,000 on higher pay rather than on training and recognition.",
+        "model_answer": "Point 1: Maslow argues that basic needs must be met first [k], and £36,000 split among 80 staff gives only £450 each, a small rise that may still leave pay near the district minimum [app], so it may not reduce 25% turnover [an].\n\nPoint 2: Herzberg treats pay as a hygiene factor, while training and recognition are motivators [k], and with nine vacancies staff need to feel valued to care for 60 residents [app], so recognition may cut turnover more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Maslow: pay meets physiological needs",
-            "Maslow: praise meets esteem needs"
+            "Maslow: basic needs must be met before higher needs",
+            "Herzberg: pay prevents dissatisfaction but motivators drive effort"
           ],
           "application_max_2": [
-            "Paying the lowest wage in the district",
-            "9 care assistant posts vacant"
+            "£36,000 across 80 staff is about £450 each",
+            "Nine vacancies and 60 elderly residents at Brackenmoor Care Home"
           ],
           "analysis_max_2": [
-            "Unmet needs cause dissatisfaction and job search",
-            "Unvalued staff reduce effort and care quality"
+            "A small rise may leave turnover at 25%",
+            "Recognition may better address the causes of leaving"
           ]
         },
         "qwen_marking_keys": {
@@ -6425,20 +6425,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible effects of widening the span of control at Tolliver Precision Ltd.",
-        "model_answer": "Point 1: Supervision becomes thinner [k], because each supervisor now oversees 24 workers instead of 16 [app], so machining errors may go unnoticed and rework rates rise [an].\n\nPoint 2: Supervisors have less time to coach [k], and with turnover at 18% and 6 skilled vacancies unfilled [app], new staff may be poorly trained, which increases costly mistakes and pushes more workers to leave [an].",
+        "question_text": "Analyse the trade-offs facing Tolliver Precision Ltd in deciding whether it should remove two supervisor posts so four supervisors each manage 24 workers.",
+        "model_answer": "Point 1: Removing layers cuts management cost and speeds decisions [k]; two posts at £42,000 each save £84,000 a year [app], which could fund training while decisions reach the 96 production workers faster [an].\n\nPoint 2: A wider span weakens supervision and coaching [k], and with the rise from 16 to 24 workers alongside six skilled vacancies and 18% turnover [app], errors and resignations could cost more than the saving [an].\n\nConclusion: The posts should be kept for now, because £84,000 is small against the risk at a span of 24.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A wider span means less direct supervision",
-            "Less time for training and support"
+            "Fewer layers cut costs and speed decisions",
+            "A wider span weakens supervision and coaching"
           ],
           "application_max_2": [
-            "24 workers per supervisor instead of 16",
-            "6 skilled vacancies unfilled"
+            "Two posts at £42,000 each save £84,000 a year",
+            "Span rises to 24 with 18% turnover at Tolliver Precision Ltd"
           ],
           "analysis_max_2": [
-            "Errors go unnoticed and rework rises",
-            "Poor training increases turnover"
+            "Savings can fund training and faster decisions",
+            "Errors and leavers may cost more than the saving"
           ]
         },
         "qwen_marking_keys": {
@@ -6917,20 +6917,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of delegating purchasing decisions at Corranth Engineering.",
-        "model_answer": "Point 1: Decisions become faster [k], because managers could approve orders up to £5,000 without waiting [app], so turbine component production is not delayed and the 8 vacancies cause less disruption [an].\n\nPoint 2: Managers develop judgement [k], as the 12 managers gain experience of spending decisions and feel trusted [app], which may reduce the 15% turnover and prepare people to cover senior posts [an].",
+        "question_text": "Analyse the trade-offs facing Corranth Engineering in deciding whether it should let managers approve spending up to £5,000.",
+        "model_answer": "Point 1: Delegation frees 144 hours a year of the director's time [k], and with 12 managers waiting days for approval at Corranth Engineering [app], turbine component orders would move at the pace of production [an].\n\nPoint 2: Managers may overspend or duplicate orders [k], and with 260 employees the director loses a clear view of cash when 15% turnover already raises risk [app], so control may matter more than speed [an].\n\nConclusion: Approval up to £5,000 should be delegated, provided managers send a monthly spending report.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster decisions closer to the work",
-            "Develops managers and increases trust"
+            "Delegation saves senior time and speeds work",
+            "Delegation reduces central control of spending"
           ],
           "application_max_2": [
-            "Orders up to £5,000 approved locally",
-            "12 managers gain experience"
+            "144 hours a year on approvals and 12 managers waiting",
+            "260 employees and 15% turnover at Corranth Engineering"
           ],
           "analysis_max_2": [
-            "Production is not delayed by approvals",
-            "Trust lowers 15% turnover"
+            "Faster orders keep wind turbine production on schedule",
+            "Overspending and weak cash control may result"
           ]
         },
         "qwen_marking_keys": {
@@ -7040,20 +7040,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the induction programme could reduce early leaving at Marlowe Reach Distribution.",
-        "model_answer": "Point 1: Induction sets realistic expectations and teaches safety [k], so new pickers learn the warehouse layout and targets in their first two days [app], which helps them feel competent rather than lost and cuts the 28% who leave within three months [an].\n\nPoint 2: It builds social contact [k], because new staff meet supervisors and teammates [app], creating a sense of belonging in three large warehouses where shifts are long, which may reduce the 38% turnover [an].",
+        "question_text": "Analyse the trade-offs facing Marlowe Reach Distribution in deciding whether it should fund the two-day induction programme at £18,600 a year.",
+        "model_answer": "Point 1: Induction gives new staff skills and a sense of belonging [k], and at £310 each for 60 new employees the scheme costs £18,600 a year [app], so keeping even a few of the 28% early leavers should repay it [an].\n\nPoint 2: Pay and shifts may cause the 38% turnover and 10.2% absence [k], so induction alone may not help [app], and two days off the floor reduce picking while 22 vacancies are unfilled [an].\n\nConclusion: The programme is worth funding, because £18,600 is modest against constant replacement, but it should be paired with better shift patterns.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Realistic expectations reduce early leaving",
-            "Social contact builds belonging"
+            "Induction gives skills and a sense of belonging",
+            "Induction may not fix pay-related causes of turnover"
           ],
           "application_max_2": [
-            "Warehouse layout and targets taught in two days",
-            "New staff meet supervisors and teammates"
+            "£310 each for 60 new employees, or £18,600 a year",
+            "38% turnover and 22 unfilled vacancies"
           ],
           "analysis_max_2": [
-            "Confidence reduces the 28% early leavers",
-            "Belonging lowers 38% turnover"
+            "Retaining early leavers saves replacement costs",
+            "Shifts may be the real cause and capacity is lost"
           ]
         },
         "qwen_marking_keys": {
@@ -7163,20 +7163,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by relying on informal communication at Skellwater Advertising.",
-        "model_answer": "Point 1: There is no record of decisions [k], because corridor chats and the group chat are never written down [app], so staff and clients later disagree about what was agreed and campaigns for the 26 clients are reworked [an].\n\nPoint 2: Information is uneven [k], as only those in the conversation know the instruction [app], so the 4 new account handlers miss key details and client trust falls, which adds to the 19% turnover [an].",
+        "question_text": "Analyse the trade-offs facing Skellwater Advertising in deciding whether the partners should require one written status report per client each week at Skellwater Advertising.",
+        "model_answer": "Point 1: Written reports create a record and confirm decisions [k], so 104 reports a month would settle disputes for the 26 clients [app], protecting fee income [an].\n\nPoint 2: Writing reports takes 38 staff away from creative work [k], and creatives may see them as bureaucracy that stifles the idea-sharing that wins pitches [app], so campaign quality could fall [an].\n\nConclusion: Weekly reports should be required, provided a short standard template limits the time cost. In this case, Labour turnover is 19%, absence is 3.9% and 4 account handler vacancies are open.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "No written record of decisions",
-            "Information reaches only some staff"
+            "Written reports provide a record of decisions",
+            "Reporting adds bureaucracy and time costs"
           ],
           "application_max_2": [
-            "Corridor chats and group chat",
-            "4 account handler vacancies"
+            "104 reports a month for 26 clients at Skellwater Advertising",
+            "38 staff writing instead of creating campaigns"
           ],
           "analysis_max_2": [
-            "Disagreement causes reworked campaigns",
-            "Missed details lower trust and raise turnover"
+            "Disputes are settled faster, protecting income",
+            "Creativity and pitch quality may suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -7286,20 +7286,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the lack of responsibility and promotion could demotivate dentists at Denholm Dental Clinic, using Herzberg's theory.",
-        "model_answer": "Point 1: No responsibility blocks motivators [k], because dentists cannot influence equipment purchases [app], so they feel like technicians rather than professionals and the 24% turnover continues [an].\n\nPoint 2: No promotion route removes advancement [k], as 46 employees across two practices see no clear career step [app], so ambitious dentists move to rivals and the 5 hygienist vacancies stay open [an].",
+        "question_text": "Analyse the trade-offs facing Denholm Dental Clinic in deciding whether the owner should introduce monthly team meetings and a promotion ladder instead of raising pay at Denholm Dental Clinic.",
+        "model_answer": "Point 1: Herzberg argues that pay above the local average only prevents dissatisfaction, while responsibility and advancement motivate [k], so giving dentists a say over equipment for 690 patients and a promotion ladder should reduce 24% turnover [app], helping to fill five hygienist vacancies [an].\n\nPoint 2: Meetings take clinical time away from patients and a ladder raises expectations two practices may not meet [k], with rivals able to pull dentists away with higher pay [app], so the plan may not stop resignations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Responsibility is a motivator",
-            "Advancement is a motivator"
+            "Pay is a hygiene factor; responsibility and advancement are motivators",
+            "Meetings take time and promotion promises may not be kept"
           ],
           "application_max_2": [
-            "No say in equipment purchases",
-            "No clear promotion route across two practices"
+            "Pay above local average and 690 patients a week",
+            "Two practices and 24% turnover at Denholm Dental Clinic"
           ],
           "analysis_max_2": [
-            "Feeling like a technician sustains 24% turnover",
-            "No career step drives dentists to rivals"
+            "Greater say and progression should improve retention",
+            "Lost clinical time and unmet promises may reduce the benefit"
           ]
         },
         "qwen_marking_keys": {
@@ -7778,20 +7778,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways teamwork could meet social needs at Pellowby Toys.",
-        "model_answer": "Point 1: Teams create belonging [k], because a group of 15 shares a work area and breaks [app], so staff form friendships and feel part of the 75 strong workforce rather than working alone [an].\n\nPoint 2: Team leaders can give group recognition [k], as praise for completing orders for 30 retailers is shared [app], which raises esteem and may lower the 27% turnover [an].",
+        "question_text": "Analyse the trade-offs facing Pellowby Toys in deciding whether it should reorganise the workshop into five teams of 15 with a team leader.",
+        "model_answer": "Point 1: Teams of 15 meet social needs and give leaders a way to recognise effort [k], and with 27% turnover and seven painting vacancies at Pellowby Toys, isolated working is costly [app], so belonging may reduce leavers [an].\n\nPoint 2: Benches may be laid out for individual work [k], so regrouping 75 staff could disrupt output for 30 retailers while team leaders need training [app], and 8.2% absence may continue [an].\n\nConclusion: The workshop should be reorganised into teams, because social needs are cheap to meet and 27% turnover shows the current layout is failing.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Teams provide friendship and belonging",
-            "Team recognition raises esteem"
+            "Teamwork meets social and esteem needs",
+            "Reorganisation can disrupt established work"
           ],
           "application_max_2": [
-            "Groups of 15 share work area and breaks",
-            "Orders for 30 retailers recognised"
+            "27% turnover and seven painting vacancies at Pellowby Toys",
+            "75 staff making toys for 30 retailers"
           ],
           "analysis_max_2": [
-            "Belonging reduces isolation",
-            "Recognition lowers 27% turnover"
+            "Belonging may cut costly turnover",
+            "Disruption and training may reduce output"
           ]
         },
         "qwen_marking_keys": {
@@ -8024,20 +8024,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of external recruitment for Quilland Publishing.",
-        "model_answer": "Point 1: It brings new skills [k], because outside candidates can offer digital experience that no internal candidate has [app], so the 14 magazine titles can be modernised for online readers [an].\n\nPoint 2: It widens the pool of ideas [k], as 96 existing staff may not contain a suitable editor [app], and fresh thinking can change how titles are run, helping to keep turnover at 12% rather than rising [an].",
+        "question_text": "Analyse the trade-offs facing Quilland Publishing in deciding whether it should advertise the six editor posts externally at £4,200 each.",
+        "model_answer": "Point 1: No internal candidate has digital experience [k], so spending £25,200 buys skills the company lacks for its 14 magazine titles [app], which could refresh titles for online readers [an].\n\nPoint 2: External hires cost £4,200 per post and months to learn the titles [k], and staff passed over may leave at Quilland Publishing with 12% turnover [app], so morale and costs may suffer [an].\n\nConclusion: External advertising is justified where digital skills are needed, while remaining posts can be filled internally to protect morale.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Brings skills not available internally",
-            "Wider pool of candidates and ideas"
+            "External hires bring missing skills",
+            "External hiring can demotivate internal staff"
           ],
           "application_max_2": [
-            "No internal candidate has digital experience",
-            "96 staff and 14 magazine titles"
+            "£25,200 for six posts at Quilland Publishing",
+            "14 magazine titles and 12% turnover"
           ],
           "analysis_max_2": [
-            "Titles modernised for online readers",
-            "Fresh thinking supports retention"
+            "Digital skills modernise the magazines",
+            "Learning time and passed-over staff add costs"
           ]
         },
         "qwen_marking_keys": {
@@ -8270,28 +8270,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways job rotation might reduce boredom at Barrowden Bakeries.",
-        "model_answer": "Point 1: It adds variety [k], because moving from packing to mixing changes both task and pace [app], so the eight-hour shift feels less repetitive and absence may fall below 11.4% [an].\n\nPoint 2: It builds new skills and a sense of value [k], as staff learn baking tasks and can cover the 16 packing vacancies [app], which raises their worth to the business and may cut the 36% turnover [an].",
+        "question_text": "Analyse how low motivation among packing staff affects costs and output at Barrowden Bakeries.",
+        "model_answer": "Unmotivated employees are more likely to be absent, which raises cover and overtime costs for employers [k]. Packing staff at Barrowden Bakeries repeat the same task for eight hours a day and absence has reached 11.4% among its 110 staff in Bangladesh [app]. With more than a tenth of the workforce away on an average day, remaining employees have to work faster or take on extra packing shifts to keep 22,000 loaves a day moving out to supermarkets [an].\n\nLow morale also shows up in high labour turnover, which adds recruitment and training expense [k]. Barrowden Bakeries is carrying 36% labour turnover and 16 open packing vacancies right now [app]. Continually hiring and training new packers for those 16 posts adds indirect costs and puts inexperienced workers onto packing lines, where slower speeds and mistakes threaten the on-time delivery of 22,000 loaves a day to supermarket buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Variety reduces monotony",
-            "Extra skills increase value to the business"
+            "Low motivation drives up absenteeism",
+            "Turnover increases recruitment and training expense"
           ],
           "application_max_2": [
-            "Moving between mixing, baking and packing",
-            "16 packing vacancies"
+            "11.4% absence on eight-hour shifts among 110 staff",
+            "36% turnover and 16 packing vacancies"
           ],
           "analysis_max_2": [
-            "Less repetitive shifts lower absence",
-            "Multi-skilled staff fill vacancies"
+            "Cover demands raise daily packing costs",
+            "Inexperienced packers threaten 22,000 daily loaves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Barrowden Bakeries",
             "11.4%",
-            "16 packing vacancies",
-            "36%"
+            "36%",
+            "16",
+            "22,000 loaves"
           ]
         }
       },
@@ -8516,20 +8516,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of off-the-job training for Thackley Care Trust.",
-        "model_answer": "Point 1: Expert teaching without interruption [k], because a college course covers leadership theory away from the nine homes [app], so team leaders learn properly without being called back to residents [an].\n\nPoint 2: Shared learning and a qualification [k], as 24 leaders from different homes meet peers and gain a recognised award [app], which supports promotion and may reduce the 25% turnover [an].",
+        "question_text": "Analyse the trade-offs facing Thackley Care Trust in deciding whether trustees should fund the £45,600 course for 24 team leaders.",
+        "model_answer": "Point 1: £45,600 develops leaders responsible for 340 care staff and 480 residents [k], and at Thackley Care Trust better leadership may cut 25% turnover and help fill 31 vacancies [app], raising care quality [an].\n\nPoint 2: Removing 24 leaders for two weeks strains rotas across nine homes [k], and trained leaders may leave for better-paid rivals [app], wasting the £1,900 per person [an].\n\nConclusion: The course should be funded, provided leaders agree to stay for a set period after training.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialist teaching away from distractions",
-            "Shared learning and recognised qualifications"
+            "Leadership training raises quality and retention",
+            "Training removes staff and may be wasted if they leave"
           ],
           "application_max_2": [
-            "Course away from nine homes",
-            "24 team leaders meet peers from other homes"
+            "£45,600 for 24 team leaders at Thackley Care Trust",
+            "Nine homes and 31 care vacancies"
           ],
           "analysis_max_2": [
-            "Uninterrupted learning improves leadership",
-            "Qualification supports promotion and retention"
+            "Better leaders may reduce turnover and improve care",
+            "Rota strain and leavers reduce the return"
           ]
         },
         "qwen_marking_keys": {
@@ -8885,20 +8885,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of democratic leadership at Wrenfield Digital.",
-        "model_answer": "Point 1: Decisions improve [k], because team leaders know the 34 brands and their audiences [app], so targets are realistic and each campaign suits its client [an].\n\nPoint 2: Motivation and retention rise [k], as staff who are consulted feel trusted [app], which may cut the 13% turnover and help fill the 10 vacancies [an].",
+        "question_text": "Analyse the trade-offs facing Wrenfield Digital in deciding whether the board should let each of eight teams set its own campaign targets within an agreed budget.",
+        "model_answer": "Point 1: Teams of 11 working with 34 brands can set sharper targets [k], and at Wrenfield Digital they could decide faster than the current two weeks [app], while trust may lower 13% turnover [an].\n\nPoint 2: Eight teams may set inconsistent standards for one brand voice [k], and budgets could be exceeded without central checks [app], so client work may become uneven [an].\n\nConclusion: Teams should set targets within an agreed budget, because faster decisions and motivation outweigh the consistency risk.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consultation improves decision quality",
-            "Involvement motivates staff"
+            "Team decisions are quicker and better informed",
+            "Team autonomy may reduce consistency"
           ],
           "application_max_2": [
-            "Team leaders know 34 brands",
-            "10 vacancies to fill"
+            "88 staff in eight teams and 34 brands at Wrenfield Digital",
+            "Two-week decisions and 13% turnover"
           ],
           "analysis_max_2": [
-            "Realistic targets suit each client",
-            "Trust lowers 13% turnover"
+            "Faster, tailored targets help clients and retention",
+            "Inconsistent standards may confuse clients"
           ]
         },
         "qwen_marking_keys": {
@@ -9254,20 +9254,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways unsafe conditions may demotivate workers at Ravensdale Quarry, using Maslow's hierarchy.",
-        "model_answer": "Point 1: Safety needs are unmet [k], because old equipment and four accidents make the site feel dangerous [app], so workers worry about injury, lose concentration and absence rises to 12.3% [an].\n\nPoint 2: No fixed rest breaks deny basic comfort [k], as quarry work is physical and there is nowhere clean to rest [app], so staff feel the business does not care, which feeds the 30% turnover and 13 vacancies [an].",
+        "question_text": "Analyse the trade-offs facing Ravensdale Quarry in deciding whether it should spend £210,000 on new guarding and a staff rest room.",
+        "model_answer": "Point 1: Safety needs sit near the base of Maslow's hierarchy [k], so no pay rise can motivate workers who fear injury, and £42,000 a year over five years may cut 30% turnover [app], reducing disruption [an].\n\nPoint 2: With 96 workers the cost is about £2,188 each [k], and money may not solve turnover if pay and shifts stay poor [app], so the investment may have little effect [an].\n\nConclusion: The investment is justified, because four accidents and 12.3% absence show a safety problem that costs more than £42,000 a year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Safety needs must be met before higher needs",
-            "Poor conditions signal that staff are not valued"
+            "Safety is a basic need that must be met first",
+            "Safety spending may not fix other causes of turnover"
           ],
           "application_max_2": [
-            "Old equipment and four accidents",
-            "No fixed rest breaks"
+            "£210,000 over five years is £42,000 a year",
+            "Four accidents and 12.3% absence at Ravensdale Quarry"
           ],
           "analysis_max_2": [
-            "Anxiety raises absence to 12.3%",
-            "Feeling uncared for raises 30% turnover"
+            "Safer conditions should reduce fear and absence",
+            "Pay and shifts may still drive 30% turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -9377,20 +9377,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems of a tall structure at Ashcombe Legal.",
-        "model_answer": "Point 1: Decisions are slow [k], because five layers pass even stationery orders to the partners [app], so legal work on 252 cases waits and clients become frustrated [an].\n\nPoint 2: Communication is distorted [k], as instructions travel through several managers before reaching assistants [app], so mistakes recur and 7 legal assistant vacancies become harder to fill [an].",
+        "question_text": "Analyse the trade-offs facing Ashcombe Legal in deciding whether the partners should create three department heads with budgets of £20,000 each at Ashcombe Legal.",
+        "model_answer": "Point 1: Department heads would remove two layers and control £60,000 of spending [k], so at Ashcombe Legal stationery and case decisions no longer wait for six partners [app], speeding work on 252 cases [an].\n\nPoint 2: Three new posts add management cost and may simply create another layer [k], while partners lose direct control and seven vacancies already stretch the firm [app], so savings may not appear [an].\n\nConclusion: Department heads should be appointed, because £60,000 is small against the cost of delaying 252 cases and losing assistants.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tall structures slow decision-making",
-            "Messages distort across many layers"
+            "Fewer layers speed decisions and devolve budgets",
+            "New posts add cost and reduce partner control"
           ],
           "application_max_2": [
-            "Stationery orders reach the partners",
-            "7 legal assistant vacancies"
+            "Three heads with £20,000 budgets at Ashcombe Legal",
+            "252 cases and seven legal assistant vacancies"
           ],
           "analysis_max_2": [
-            "252 cases are delayed",
-            "Distortion causes repeated mistakes"
+            "Faster decisions improve case handling",
+            "Added layers and lost control may offset gains"
           ]
         },
         "qwen_marking_keys": {
@@ -9500,20 +9500,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of internal recruitment for Blyford Retail.",
-        "model_answer": "Point 1: It is cheaper and faster [k], because deputies already know the 22 stores and need short induction [app], so £1,200 replaces £6,800 and the 15 vacancies are filled quickly [an].\n\nPoint 2: It motivates existing staff [k], as deputies see a clear route to manager [app], which may reduce the 32% turnover and the 9.3% absence [an].",
+        "question_text": "Analyse the trade-offs facing Blyford Retail in deciding whether it should promote deputies internally to fill all 15 store manager posts.",
+        "model_answer": "Point 1: Promotion saves £5,600 a post, or £84,000 across 15 posts [k], and at Blyford Retail deputies understand discount store routines [app], so 32% turnover may fall as staff see promotion prospects [an].\n\nPoint 2: Promoting all 15 leaves 15 deputy gaps and brings no fresh ideas [k], and 22 stores may need managers with experience of other retailers [app], so service and innovation may suffer [an].\n\nConclusion: Most posts should be filled internally to save £84,000, but two or three should go to external candidates for new ideas.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower cost and shorter induction",
-            "Promotion motivates existing staff"
+            "Internal promotion saves money and motivates staff",
+            "Internal promotion leaves gaps and limits new ideas"
           ],
           "application_max_2": [
-            "Deputies know the 22 stores",
-            "£1,200 instead of £6,800"
+            "£84,000 saved across 15 posts at Blyford Retail",
+            "22 discount stores and 32% turnover"
           ],
           "analysis_max_2": [
-            "15 vacancies filled quickly",
-            "Career route lowers 32% turnover"
+            "Savings and better prospects may cut turnover",
+            "Deputy gaps and no fresh thinking may hurt service"
           ]
         },
         "qwen_marking_keys": {
@@ -9623,20 +9623,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of poor internal communication at Penrhys Foodbank.",
-        "model_answer": "Point 1: Volunteers are unaware of changes [k], because word of mouth does not reach all 44 volunteers [app], so two distribution days were cancelled without notice and 900 households went without food [an].\n\nPoint 2: Volunteers feel unvalued [k], as they hear news last or not at all [app], which helps explain 40% volunteer turnover and the 11 vacant places [an].",
+        "question_text": "Analyse the trade-offs facing Penrhys Foodbank in deciding whether trustees should hold a monthly all-staff meeting at Penrhys Foodbank.",
+        "model_answer": "Point 1: A regular meeting gives all 44 volunteers the same information [k], so at Penrhys Foodbank cancellations are explained and 900 households are not left without food [app], which may reduce 40% turnover [an].\n\nPoint 2: Volunteers give spare time and may not attend evening meetings [k], so the people most in need of news could still miss it [app], and a written summary may be cheaper [an].\n\nConclusion: The meeting should be held, with a written summary for anyone who cannot attend.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Word of mouth does not reach everyone",
-            "Being left uninformed lowers commitment"
+            "Regular meetings share information equally",
+            "Volunteers may not attend scheduled meetings"
           ],
           "application_max_2": [
-            "Two distribution days cancelled without notice",
-            "11 volunteer places vacant"
+            "44 volunteers and 900 households at Penrhys Foodbank",
+            "Two cancelled distribution days and 40% turnover"
           ],
           "analysis_max_2": [
-            "900 households missed food",
-            "Uninformed volunteers leave, giving 40% turnover"
+            "Fewer cancellations and better informed volunteers",
+            "Some volunteers may still be missed"
           ]
         },
         "qwen_marking_keys": {
@@ -9746,20 +9746,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways giving technicians control over test schedules could motivate them at Sturbridge Chemicals.",
-        "model_answer": "Point 1: Responsibility is a motivator [k], because technicians decide how tests are run for 60 industrial buyers [app], so they take ownership of results and work harder to avoid failed batches [an].\n\nPoint 2: Achievement and recognition follow [k], as technicians can show savings they chose themselves [app], which raises satisfaction and may cut the 16% turnover and 12 vacancies [an].",
+        "question_text": "Analyse the trade-offs facing Sturbridge Chemicals in deciding whether managers should give technicians control over test schedules at Sturbridge Chemicals.",
+        "model_answer": "Point 1: Pay and safety are already good, so more spending repeats hygiene factors [k], while control gives responsibility, the missing motivator for 210 staff [app], which should cut 16% turnover and the £54,000 cost of 12 vacancies [an].\n\nPoint 2: Technicians may choose schedules that suit themselves rather than buyers [k], and consistency of results for 60 industrial buyers could suffer [app], so quality may fall [an].\n\nConclusion: Control should be given within agreed testing standards, because responsibility is the missing motivator and £54,000 of recruitment costs outweighs the risk.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Responsibility motivates",
-            "Achievement and recognition motivate"
+            "Responsibility motivates where hygiene factors are met",
+            "Technician-led schedules may reduce consistency"
           ],
           "application_max_2": [
-            "Technicians choose test schedules",
-            "Credit for savings made"
+            "210 staff and £54,000 for 12 vacancies at Sturbridge Chemicals",
+            "60 industrial buyers relying on test results"
           ],
           "analysis_max_2": [
-            "Ownership improves test quality",
-            "Recognition lowers 16% turnover"
+            "Ownership should reduce costly turnover",
+            "Varied schedules may harm test consistency"
           ]
         },
         "qwen_marking_keys": {
@@ -9869,20 +9869,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of laissez-faire leadership at Kittow Games.",
-        "model_answer": "Point 1: Deadlines slip [k], because each squad sets its own hours and milestones [app], so three of 12 projects missed launch dates and publishers lose confidence [an].\n\nPoint 2: Effort is uneven [k], as some developers work without direction while others carry the load [app], which causes friction and leaves 14 vacancies hard to fill in a stretched team [an].",
+        "question_text": "Analyse the trade-offs facing Kittow Games in deciding whether the board should appoint project managers to set weekly milestones at Kittow Games.",
+        "model_answer": "Point 1: Three of 12 projects missing launch shows the current freedom is not working [k], and weekly milestones would give 58 developers clear targets [app], protecting relationships with 12 publishers [an].\n\nPoint 2: The 11% turnover is low because developers value autonomy [k], so managers may destroy the culture that keeps them, and 14 vacancies mean supervision is thin [app], so morale could fall [an].\n\nConclusion: Project managers should be appointed, provided milestones are agreed with squads so creativity survives.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Freedom leads to missed deadlines",
-            "Uneven effort and unclear responsibility"
+            "Clear milestones improve delivery and accountability",
+            "Autonomy supports motivation in creative teams"
           ],
           "application_max_2": [
-            "Squads set their own deadlines",
-            "3 of 12 projects missed launch"
+            "Three of 12 missed launches at Kittow Games",
+            "11% turnover and 14 developer vacancies"
           ],
           "analysis_max_2": [
-            "Publishers lose confidence",
-            "Friction makes 14 vacancies harder to fill"
+            "Milestones should protect publisher relationships",
+            "Added control may damage the culture and morale"
           ]
         },
         "qwen_marking_keys": {
@@ -10484,28 +10484,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two differences between dismissal and redundancy at Coldharbour Textiles.",
-        "model_answer": "Point 1: The reason differs [k], because the three late workers are dismissed for their behaviour [app], while the 48 jobs go because demand fell 30%, so those workers did nothing wrong [an].\n\nPoint 2: Fairness and pay differ [k], as redundancy follows a fair selection process and usually brings a payment [app], whereas dismissal for lateness may bring no payment and can be challenged, affecting morale among 260 workers [an].",
+        "question_text": "Analyse the impact of falling demand and closing two weaving lines on the remaining workforce at Coldharbour Textiles.",
+        "model_answer": "A fall in product demand forces firms to scale back capacity, reducing the number of roles available to existing staff [k]. Coldharbour Textiles faces a 30% fall in demand and is closing two weaving lines, putting 48 jobs at risk out of a workforce of 260 that previously made 1,300,000 metres of cloth a year [app]. Employees whose positions survive the line closures work in a smaller organisation and see colleagues lose their jobs, which generates insecurity about further cutbacks [an].\n\nReducing capacity also strips away the buffer of spare staff needed to cover everyday absence [k]. Coldharbour Textiles has 6 vacancies frozen, labour turnover of 9% and an absence rate of 5.0% [app]. With recruitment frozen and leavers not replaced, remaining weavers on the surviving lines have to pick up extra shifts and cover absent colleagues, which increases fatigue and can drive turnover and absence even higher than 9% and 5.0% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dismissal is for conduct or capability",
-            "Redundancy is because the job is no longer needed"
+            "Falling demand forces capacity reduction",
+            "Smaller staffing buffers worsen absence cover"
           ],
           "application_max_2": [
-            "Three workers dismissed for lateness",
-            "48 jobs lost as demand fell 30%"
+            "30% demand fall and 48 affected jobs among 260 workers",
+            "6 frozen vacancies, 9% turnover and 5.0% absence"
           ],
           "analysis_max_2": [
-            "Redundant workers did nothing wrong",
-            "Dismissal may be challenged and damage morale"
+            "Job insecurity rises among survivors",
+            "Heavier workloads push turnover and absence higher"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Coldharbour Textiles",
-            "48 jobs",
-            "three workers",
-            "30%"
+            "30%",
+            "two weaving lines",
+            "48",
+            "5.0%"
           ]
         }
       },
@@ -11350,20 +11350,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of empowering head nurses at Thornleigh Vets.",
-        "model_answer": "Point 1: Supplies are ordered faster [k], because head nurses can act without a vet approving every item [app], so clinics stop running out of dressings while treating 5,600 animals a month [an].\n\nPoint 2: Nurses feel trusted [k], as authority up to £1,500 a month gives them responsibility [app], which raises motivation and may reduce the 20% turnover and 7 vacancies [an].",
+        "question_text": "Analyse the trade-offs facing Thornleigh Vets in deciding whether it should let head nurses order supplies up to £1,500 a month per clinic.",
+        "model_answer": "Point 1: Delegation speeds up decisions and gives nurses responsibility [k]. Across eight clinics at Thornleigh Vets the total authority would be £12,000 a month, while at present every order waits for one of five vets [app], so the 5,600 animals a month get dressings on time and the 20% turnover may fall [an].\n\nPoint 2: Delegation risks poor spending choices and loss of control [k]. The five partners would no longer see each order at Thornleigh Vets [app], and with seven nurse vacancies and 6.6% absence the remaining staff may order the wrong items or overspend the £12,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster decisions at the point of need",
-            "Responsibility motivates staff"
+            "Delegation speeds decisions and motivates staff",
+            "Delegation risks poor spending and loss of control"
           ],
           "application_max_2": [
-            "No vet approval needed for supplies",
-            "5,600 animals treated a month"
+            "Eight clinics with £1,500 each and five vets approving orders",
+            "Seven nurse vacancies and 6.6% absence at Thornleigh Vets"
           ],
           "analysis_max_2": [
-            "Clinics avoid running out of dressings",
-            "Trust lowers 20% turnover"
+            "Animals get dressings sooner and 20% turnover may fall",
+            "Wrong orders or overspending may waste the £12,000"
           ]
         },
         "qwen_marking_keys": {

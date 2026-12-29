@@ -11068,30 +11068,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of using the current ratio alone when deciding whether to take the 90-day bank loan to pay the supplier early.",
-        "model_answer": "Limitation 1: the current ratio treats all current assets as equally quick to convert into cash [k]; Halvern holds £150,000 of inventories, the slowest asset, so excluding them (the acid test ratio) gives a more cautious picture of (£286,000 minus £150,000) divided by £104,000, about 1.31:1 [app][an]. Limitation 2: the current ratio is a single snapshot at 30 June and ignores timing [k]; if £96,000 of trade receivables pay slowly, Halvern may not have the £60,000 in cash even though the 2.75:1 ratio looks strong, so cash-flow timing must also be checked [app][an].",
+        "question_text": "Analyse what the composition of Halvern Castings Ltd's current assets reveals about its real liquidity.",
+        "model_answer": "Current ratio figures can overstate liquidity when a large share of current assets is tied up in stock rather than cash [k]. Halvern Castings Ltd reports £286,000 of current assets, of which £150,000 is inventories, while cash is only £40,000 [app]. Inventories of iron brackets have to be sold and, where sold on credit, converted through trade receivables before they become cash that can pay suppliers [an].\n\nReliance on debtors and stock makes liquidity sensitive to how fast customers and stock move [k]. Trade receivables at Halvern stand at £96,000 against £104,000 of current liabilities, and steel is normally bought on 60-day terms [app]. If farm-machinery buyers take longer than 60 days to pay their bills, much of the apparent asset cover above current liabilities stays locked in unpaid invoices rather than arriving in the £40,000 cash balance in time to pay the steel supplier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Current ratio assumes all current assets convert to cash equally fast",
-            "Current ratio is a static snapshot and ignores cash-flow timing"
+            "Inventories are less liquid than cash",
+            "Asset cover depends on speed of stock and debtor conversion"
           ],
           "application_max_2": [
-            "Applies the £150,000 inventories exclusion giving an acid test of about 1.31:1",
-            "Applies the £96,000 trade receivables timing and the 2.75:1 snapshot"
+            "£150,000 stock and £40,000 cash inside £286,000",
+            "£96,000 receivables and 60-day supplier terms"
           ],
           "analysis_max_2": [
-            "Explains inventories are the slowest asset so the current ratio overstates true liquidity",
-            "Explains that a strong snapshot figure can still hide a cash-timing shortfall in the 90 days"
+            "Headline asset value masks low cash on hand",
+            "Late customer payments delay cash for steel bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£286,000",
             "£150,000",
-            "£104,000",
             "£96,000",
-            "inventories",
-            "£60,000"
+            "£40,000"
           ]
         }
       },

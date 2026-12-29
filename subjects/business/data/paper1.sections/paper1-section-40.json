@@ -58,20 +58,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways in which Kestrel Willow Crafts creates added value for its customers.",
-        "model_answer": "Point 1: Turning raw willow rods into finished baskets [k] raises the worth of the material, so the £4,200 of rods becomes baskets sold for £25,200 [app]; this transformation is the source of its £21,000 added value [an].\n\nPoint 2: Weaving by hand in Ghent gives a unique, local product [k], which florists value more than mass-produced containers [app], allowing a £28 price for each basket and a stronger reputation [an].",
+        "question_text": "Analyse the trade-offs facing Kestrel Willow Crafts in deciding whether it should hire an assistant for £12,000 a year.",
+        "model_answer": "Point 1: An assistant would raise output and revenue [k], so doubling from 900 baskets could add about £25,200 of revenue, far more than the £12,000 wage [app], leaving more profit after the £9,600 rent and tools [an].\n\nPoint 2: Demand from local florists in Ghent may be limited [k], so the extra baskets might go unsold [app], leaving the owner with a £12,000 bill and no extra sales to cover it [an].\n\nConclusion: She should hire the assistant only if florists confirm they will buy the additional output, because the £12,000 is a fixed commitment that is risky without guaranteed sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Production process increases worth of inputs",
-            "Unique features make output more valuable"
+            "More labour can raise output and revenue",
+            "Demand may be limited"
           ],
           "application_max_2": [
-            "£4,200 of rods becomes £25,200 of baskets",
-            "Hand weaving in Ghent supports a £28 price"
+            "900 baskets and about £25,200 extra revenue against a £12,000 wage",
+            "Local florists in Ghent and the £9,600 fixed costs"
           ],
           "analysis_max_2": [
-            "Transformation explains the £21,000 added value",
-            "Uniqueness helps justify the price and reputation"
+            "Profit could rise after fixed costs",
+            "Unsold baskets leave the wage uncovered"
           ]
         },
         "qwen_marking_keys": {
@@ -5148,20 +5148,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of making finished furniture at Mossridge Timber.",
-        "model_answer": "Point 1: Furniture sells for far more than £260 a cubic metre [k], so turning more of the 9,000 cubic metres into chairs and tables could raise the £840,000 gross profit [an].\n\nPoint 2: Using its own boards in Tallinn gives a steady supply and keeps more value in Estonia [k], reducing reliance on furniture makers [app], which strengthens the firm's independence [an].",
+        "question_text": "Analyse the trade-offs facing Mossridge Timber in deciding whether it should make finished furniture rather than just boards.",
+        "model_answer": "Point 1: Finished furniture sells for far more than £260 a cubic metre [k], so using more of the 9,000 cubic metres in Tallinn could raise the £840,000 gross profit [app]. More value stays in Estonia [an].\n\nPoint 2: New machinery and skills add costs on top of £1,500,000 [k], and furniture markets may be harder to enter than boards at £260 [app], so the £2,340,000 revenue may not grow [an].\n\nConclusion: Move into furniture if buyers are found; start small to limit the risk to the £840,000 profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Finished goods earn higher prices",
-            "Own supply and local value add security"
+            "Further processing raises the value of output.",
+            "New machinery and market entry add costs and risk."
           ],
           "application_max_2": [
-            "More than £260 per cubic metre",
-            "Value kept in Estonia"
+            "Mossridge earns £840,000 gross profit on 9,000 cubic metres at £260.",
+            "Felling and sawing cost £1,500,000 in Tallinn."
           ],
           "analysis_max_2": [
-            "£840,000 profit could grow",
-            "Less reliance on outside buyers"
+            "Furniture prices could lift revenue beyond £2,340,000.",
+            "Unsold furniture would waste the new investment."
           ]
         },
         "qwen_marking_keys": {
@@ -8055,20 +8055,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible benefits of a merger for Fairwind Yachts Ltd.",
-        "model_answer": "Point 1: Sharing a shipyard could reduce the £2,500,000 cost base in Auckland [k], raising the £1,420,000 gross profit [app], as two firms use one site [an].\n\nPoint 2: A larger firm could build more than 140 yachts at £28,000 [k], winning bigger orders [app], so the £3,920,000 revenue can grow [an].",
+        "question_text": "Analyse the trade-offs facing Fairwind Yachts Ltd in deciding whether it should merge with the rival.",
+        "model_answer": "Point 1: A merger [k] would let the two firms share a shipyard and cut the £2,500,000 cost base in Auckland [app], lifting the £1,420,000 gross profit [an] as overheads are spread.\n\nPoint 2: Merging [k] could bring job cuts and loss of design control over the 140 yachts sold at £28,000 [app], and a weaker design could damage the brand behind £3,920,000 of sales [an].\n\nConclusion: The merger is worthwhile only if design independence is protected, because the brand's reputation supports the £28,000 price; job losses should also be managed carefully.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Merger can lower costs",
-            "Merger can increase capacity"
+            "Sharing facilities after a merger reduces costs",
+            "A merger can bring job cuts and loss of control"
           ],
           "application_max_2": [
-            "Shared shipyard in Auckland",
-            "More than 140 yachts"
+            "Shared shipyard cutting £2,500,000 costs in Auckland",
+            "Job cuts and design control over 140 yachts at £28,000"
           ],
           "analysis_max_2": [
-            "Gross profit can rise",
-            "Revenue can grow"
+            "Lower overheads raise the £1,420,000 gross profit",
+            "Loss of design control could damage the £3,920,000 brand"
           ]
         },
         "qwen_marking_keys": {
@@ -8179,20 +8179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Hearthside Meals over the £16 meal price and the council's request for more deliveries.",
-        "model_answer": "Point 1: Workers want higher pay, but the £500,000 wage and food bill uses most of the £640,000 revenue [k]; pay rises would cut the £140,000 surplus [app], leaving less for meals in Dublin [an].\n\nPoint 2: Clients want meals below £16 while the council wants more than 40,000 deliveries [k]; lower prices reduce income [app], making extra meals harder to fund [an].",
+        "question_text": "Analyse the trade-offs facing Hearthside Meals in deciding whether it should keep meal prices at £16.",
+        "model_answer": "Point 1: Holding prices at £16 [k] keeps meals affordable for the 40,000 older residents in Dublin [app], supporting the social goal of the enterprise [an] and keeping meals within reach of clients.\n\nPoint 2: With only a £140,000 surplus [k], low prices limit pay rises and the extra deliveries the council wants [app], frustrating workers and the council [an] who depend on that surplus.\n\nConclusion: Prices should stay at £16 only if other funding is found, because affordability without funds would weaken the £640,000 service; the enterprise must balance all three stakeholders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Workers seek higher pay",
-            "Clients want low prices and council wants meals"
+            "Low prices support the social aim of affordability",
+            "A limited surplus restricts pay and extra output"
           ],
           "application_max_2": [
-            "£500,000 costs and £140,000 surplus",
-            "Meals at £16 and 40,000 deliveries"
+            "Meals at £16 for 40,000 older residents in Dublin",
+            "Only a £140,000 surplus from £640,000 revenue"
           ],
           "analysis_max_2": [
-            "Pay rises reduce funds for meals",
-            "Lower prices limit expansion"
+            "Affordability keeps meals within reach of clients",
+            "Low surplus frustrates workers and the council"
           ]
         },
         "qwen_marking_keys": {
@@ -8425,20 +8425,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of government subsidies for household solar in Adelaide.",
-        "model_answer": "Point 1: Subsidies could cut the cost of more panels [k], raising output beyond 4,000 megawatt-hours at £110 [app], so the £270,000 surplus can grow [an].\n\nPoint 2: Subsidies may attract private competitors to Adelaide [k], challenging the cooperative's £440,000 revenue [app], but competition could lower prices for residents [an].",
+        "question_text": "Analyse the trade-offs facing Sunbeam Solar Private limited company in deciding whether it should expand using the government subsidies.",
+        "model_answer": "Point 1: Government subsidies [k] could cut the cost of more panels and raise output beyond 4,000 megawatt-hours at £110 [app], increasing the £270,000 surplus [an] and supplying more power to Adelaide residents.\n\nPoint 2: Subsidies [k] may attract private competitors into Adelaide [app], who could cut prices below £110 and reduce the private limited company's £440,000 revenue [an].\n\nConclusion: Expansion is worthwhile if the private limited company gives good service, because subsidies lower costs; it should also prepare for stronger competition from private firms.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Subsidies lower expansion costs",
-            "Subsidies may attract competitors"
+            "Subsidies make expansion cheaper",
+            "Subsidies can bring in lower-priced private competition"
           ],
           "application_max_2": [
-            "Beyond 4,000 megawatt-hours",
-            "Competition in Adelaide"
+            "More panels beyond 4,000 megawatt-hours at £110 in Adelaide",
+            "Private rivals threatening £440,000 revenue and the £110 price"
           ],
           "analysis_max_2": [
-            "£270,000 surplus can grow",
-            "Lower prices benefit residents"
+            "A bigger surplus funds more supply to residents",
+            "Price competition could cut the private limited company's revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -8671,20 +8671,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits and drawbacks of a franchise for Pinehill Hotels Ltd.",
-        "model_answer": "Point 1: A franchisee could fund a third hotel in Interlaken [k], expanding beyond 26,000 room-nights at £220 [app], without the owners buying the property [an].\n\nPoint 2: Franchise fees reduce the £1,620,000 gross profit [k], and weaker service could harm the brand [app], risking the standards that justify £220 a night [an].",
+        "question_text": "Analyse the trade-offs facing Pinehill Hotels Ltd in deciding whether it should use a franchise for the third hotel.",
+        "model_answer": "Point 1: A franchise [k] could add revenue beyond the £5,720,000 current total [app], growing the brand in Interlaken without a large capital outlay [an] from the owners.\n\nPoint 2: Franchise fees [k] would cut the £1,620,000 gross profit [app], and weaker service in a third hotel could damage the 26,000 room-nights at £220 reputation [an].\n\nConclusion: A franchise is worthwhile only with strict service standards, because the £220 price depends on the reputation a poor franchisee could damage; fees must be weighed against the added revenue.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchisee funds expansion",
-            "Fees and quality control are drawbacks"
+            "Franchising expands the brand with less capital",
+            "Franchise fees and weaker service are drawbacks"
           ],
           "application_max_2": [
-            "Third hotel in Interlaken",
-            "Fees reduce £1,620,000 profit"
+            "Revenue beyond £5,720,000 in Interlaken",
+            "Fees cutting £1,620,000 gross profit and risking 26,000 room-nights at £220"
           ],
           "analysis_max_2": [
-            "More room-nights can be sold",
-            "Brand damage risks the £220 price"
+            "Growth without large capital outlay benefits owners",
+            "Poor standards could damage the £220 reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -8795,20 +8795,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Orchard Park Retirement as staff seek higher pay and 90 residents want better activities.",
-        "model_answer": "Point 1: Staff want higher pay, but the £3,500,000 care bill already uses most of the £4,320,000 revenue [k]; wage rises would cut the £820,000 gross profit [app], limiting activities for 90 residents [an].\n\nPoint 2: Residents want better activities while owners want the £820,000 profit to grow [k]; more spending on activities reduces profit [app], creating tension over fees of £4,000 [an].",
+        "question_text": "Analyse the trade-offs facing Orchard Park Retirement in deciding whether it should prioritise owner profit over residents' activities.",
+        "model_answer": "Point 1: Prioritising profit [k] from the £4,320,000 revenue could fund improvements [app], benefiting owners and the care home's future in Toronto [an] as the £820,000 profit grows.\n\nPoint 2: Cutting activities for 90 residents [k] may reduce their satisfaction [app], hurting the reputation that supports the £4,000 monthly fee [an] and the £820,000 profit.\n\nConclusion: Residents' needs should come first because their satisfaction sustains the £820,000 profit; a good reputation protects both occupancy and income in Toronto. In this case, Last year it earned £4,320,000 revenue and spent £3,500,000 on care and facilities.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Staff want higher pay",
-            "Residents want activities and owners want profit"
+            "Higher profit can fund improvements and owners' returns",
+            "Cutting resident activities can damage satisfaction"
           ],
           "application_max_2": [
-            "£3,500,000 costs and £820,000 profit",
-            "90 residents at £4,000"
+            "£4,320,000 revenue and £820,000 profit in Toronto",
+            "Activities for 90 residents and the £4,000 monthly fee"
           ],
           "analysis_max_2": [
-            "Wages limit activity funds",
-            "Activities reduce profit"
+            "Profit growth secures the home's future",
+            "Lower satisfaction threatens fees and reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -9291,20 +9291,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of becoming a public limited company for Summit Print Ltd.",
-        "model_answer": "Point 1: Selling shares could raise capital for the new press in Oslo [k], beyond the £300,000 gross profit [app], allowing the firm to print more than 180,000 brochures [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win larger contracts [app], which grows the £720,000 revenue [an].",
+        "question_text": "Analyse the trade-offs facing Summit Print Ltd in deciding whether it should become a public limited company.",
+        "model_answer": "Point 1: Becoming a plc [k] could raise share capital to fund a new press in Oslo [app], growing output beyond 180,000 brochures at £4 and the £720,000 revenue [an] while keeping limited liability.\n\nPoint 2: Outside shareholders [k] would dilute the owners' control and expect dividends [app], which may not suit a firm earning only £300,000 gross profit [an] from £720,000 revenue.\n\nConclusion: Listing is justified only if the new press needs capital the owners cannot raise privately, because control would otherwise be lost; staying private keeps profit and decision-making.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Plcs can raise share capital",
-            "Plc status can raise profile"
+            "Plc status raises capital for investment",
+            "Outside shareholders dilute control and want dividends"
           ],
           "application_max_2": [
-            "Capital for a press in Oslo",
-            "More than 180,000 brochures"
+            "Share capital for a press beyond 180,000 brochures at £4 in Oslo",
+            "Dividends on only £300,000 gross profit from £720,000 revenue"
           ],
           "analysis_max_2": [
-            "£300,000 profit can be exceeded",
-            "Revenue can grow"
+            "A new press grows output and keeps limited liability",
+            "Dividend demands may strain the firm's profit"
           ]
         },
         "qwen_marking_keys": {
@@ -9415,20 +9415,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Goldcrest Farms over buying more machinery and the £320 a tonne wheat price.",
-        "model_answer": "Point 1: The family wants to grow the £860,000 profit [k], perhaps by buying more machinery near Winnipeg [app], but neighbours want less noise [an].\n\nPoint 2: Buyers want wheat below £320 a tonne while the family wants higher profit [k]; a lower price reduces the £2,560,000 revenue [app], limiting profit growth [an].",
+        "question_text": "Analyse the trade-offs facing Goldcrest Farms in deciding whether it should make profit maximisation its only objective.",
+        "model_answer": "Point 1: Maximising the £860,000 profit [k] could fund better seed and machinery [app], securing the 8,000 tonnes of wheat and jobs near Winnipeg [an] for the family business.\n\nPoint 2: Ignoring neighbours and buyers [k] could cause noise disputes and lost sales at £320 a tonne [app], threatening the £2,560,000 revenue [an] the farm depends on.\n\nConclusion: A single profit objective is too narrow, because good relations with neighbours and buyers protect the revenue that sustains the farm; the board should balance several objectives.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owners seek profit",
-            "Neighbours want quiet, buyers want low prices"
+            "Profit maximisation funds reinvestment and jobs",
+            "Ignoring stakeholders can cause disputes and lost sales"
           ],
           "application_max_2": [
-            "£860,000 profit and machinery near Winnipeg",
-            "Price below £320"
+            "£860,000 profit funding machinery for 8,000 tonnes near Winnipeg",
+            "Noise disputes and lost sales at £320 a tonne against £2,560,000 revenue"
           ],
           "analysis_max_2": [
-            "Growth conflicts with neighbours",
-            "Lower price cuts revenue"
+            "Reinvestment secures output and employment",
+            "Lost sales and disputes threaten revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -9664,20 +9664,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two issues in handing postal routes to Metrocycle Couriers.",
-        "model_answer": "Point 1: A private firm earning £450,000 gross profit may deliver 200,000 parcels more cheaply [k], saving the state money in Bratislava [app], but jobs could be lost [an].\n\nPoint 2: A public service reaches remote areas at a fixed £9 price [k], which a profit-driven firm might avoid [app], leaving some residents underserved [an].",
+        "question_text": "Analyse the trade-offs facing Metrocycle Couriers in deciding whether the state should hand postal routes to Metrocycle Couriers.",
+        "model_answer": "Point 1: The contract [k] would let Metrocycle use its £450,000 gross profit and efficient 200,000-parcel operation [app] to cut the state's losses in Bratislava [an], saving public money.\n\nPoint 2: Remote deliveries at £9 [k] might be dropped by a profit-focused firm [app], and postal jobs could be lost [an], leaving some residents without service.\n\nConclusion: A transfer is sensible only if the contract requires service to all areas, because efficiency should not leave remote residents without deliveries; job losses must also be considered.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Private firms may be more efficient",
-            "Public services may reach remote areas"
+            "Private efficiency can reduce state losses",
+            "Remote routes and jobs may be lost under private delivery"
           ],
           "application_max_2": [
-            "£450,000 profit in Bratislava",
-            "Fixed £9 price"
+            "£450,000 gross profit on 200,000 parcels in Bratislava",
+            "Remote £9 deliveries and postal jobs at risk"
           ],
           "analysis_max_2": [
-            "Efficiency saves money but risks jobs",
-            "Profit motive may leave gaps"
+            "Lower costs save public money",
+            "Dropped routes and job losses harm residents"
           ]
         },
         "qwen_marking_keys": {
@@ -9788,20 +9788,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible benefits of a larger evaporator for Maple Grove Syrup.",
-        "model_answer": "Point 1: A bigger evaporator could boil more than 9,000 bottles at £24 [k], raising the £156,000 added value [app], so the £216,000 revenue can grow [an].\n\nPoint 2: Faster boiling in Montreal makes better use of the short sap season [k], capturing more sap before it spoils [app], which raises output [an].",
+        "question_text": "Analyse the trade-offs facing Maple Grove Syrup in deciding whether it should buy the larger evaporator.",
+        "model_answer": "Point 1: A larger evaporator [k] could raise the £216,000 revenue and £156,000 added value [app], using more of the short sap season in Montreal [an] to boil more than 9,000 bottles.\n\nPoint 2: The machine [k] would be idle outside the short season [app], and the £14,000 of savings may be needed for other costs [an] of the sole trader business.\n\nConclusion: The purchase is worthwhile only if extra bottles cover the idle months, because seasonal equipment can be a poor use of savings; she should keep a cash reserve.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More equipment raises output",
-            "Faster processing suits a short season"
+            "More capacity increases output in the season",
+            "Idle equipment and savings are tied up"
           ],
           "application_max_2": [
-            "More than 9,000 bottles at £24",
-            "Short sap season in Montreal"
+            "Revenue beyond £216,000 and £156,000 added value in Montreal",
+            "£14,000 savings and idle months outside the sap season"
           ],
           "analysis_max_2": [
-            "£156,000 added value can rise",
-            "More sap is used productively"
+            "More bottles raise seasonal output and added value",
+            "Idle months waste the machine and savings"
           ]
         },
         "qwen_marking_keys": {
@@ -9911,20 +9911,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a partnership with the German firm for Marlow Engineering Ltd.",
-        "model_answer": "Point 1: Shared technology could improve the 80,000 gears at £25 [k], raising the £700,000 gross profit [app], as better designs attract more factory orders [an].\n\nPoint 2: A partner opens new markets in Germany [k], growing the £2,000,000 revenue [app], which helps the Birmingham firm expand [an].",
+        "question_text": "Analyse the trade-offs facing Marlow Engineering Ltd in deciding whether it should form the partnership with the German firm.",
+        "model_answer": "Point 1: The partnership [k] could bring shared technology and German markets [app], growing the £2,000,000 revenue [an] and improving the 80,000 gears sold at £25 for the Birmingham firm.\n\nPoint 2: Sharing control of designs [k] could lose valuable expertise [app], reducing the £700,000 gross profit if factory orders shift to the partner [an].\n\nConclusion: The partnership is worthwhile only if design rights are protected, because the £25 gears depend on the firm's own technology; the benefits of new markets should be weighed against this risk.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shared technology improves products",
-            "Partner opens new markets"
+            "Partnerships share technology and market access",
+            "Sharing designs risks losing control and orders"
           ],
           "application_max_2": [
-            "80,000 gears at £25",
-            "Markets in Germany"
+            "German markets and technology growing £2,000,000 revenue",
+            "Design control and £700,000 gross profit at risk"
           ],
           "analysis_max_2": [
-            "£700,000 profit can rise",
-            "Revenue can grow beyond £2,000,000"
+            "New markets and better gears raise revenue",
+            "Loss of designs could cut the £700,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10035,20 +10035,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Rosevale Care over pay and activities for its 60 residents paying £5,000 a month.",
-        "model_answer": "Point 1: Workers want higher pay, but the £2,900,000 staff bill uses most of the £3,600,000 revenue [k]; pay rises would cut the £700,000 gross profit [app], limiting activities for 60 residents [an].\n\nPoint 2: Residents want better activities while owners want the £700,000 profit to grow [k]; extra spending reduces profit [app], creating tension over fees of £5,000 [an].",
+        "question_text": "Analyse how prioritising owner profit over residents' activities could affect Rosevale Care.",
+        "model_answer": "Point 1: Higher profit could give owners more return [k]. Rosevale Care earns £3,600,000 in revenue and £700,000 profit, so protecting that profit would satisfy owners who want it to grow [app], but residents would see less spent on the activities they want [an].\n\nPoint 2: Cutting activities could damage the home's reputation [k]. The 60 residents pay £5,000 a month each and may become less satisfied if activities are reduced [app], which could weaken the reputation that supports those fees and threaten future income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Workers want higher pay",
-            "Residents want activities and owners want profit"
+            "Higher profit can fund improvements for owners",
+            "Cutting resident activities can damage satisfaction"
           ],
           "application_max_2": [
-            "£2,900,000 costs and £700,000 profit",
-            "60 residents at £5,000"
+            "£3,600,000 revenue and £700,000 profit in Hamilton",
+            "Activities for 60 residents and the £5,000 monthly fee"
           ],
           "analysis_max_2": [
-            "Wages limit activity funds",
-            "Activities reduce profit"
+            "Profit growth helps the home's future",
+            "Lower satisfaction threatens fees and reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -10282,20 +10282,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two issues in the debate about public versus private trains in Stockholm.",
-        "model_answer": "Point 1: Public operation could add carriages to ease crowding for 1,400,000 passengers in Stockholm [k], prioritising service over the £4,200,000 profit [app], but may be less efficient [an].\n\nPoint 2: The private contract gives a clear £19,600,000 cost [k], which helps the government budget [app], but a state operator may face fewer incentives to improve [an].",
+        "question_text": "Analyse the trade-offs facing Brightline Rail in deciding whether Stockholm should take train services into public hands.",
+        "model_answer": "Point 1: Public control [k] could add trains for the 1,400,000 passengers [app], easing crowding in Stockholm [an] and putting service ahead of the £4,200,000 profit.\n\nPoint 2: Brightline Rail [k] earns £4,200,000 on £19,600,000 of work [app], and public operation may be less efficient [an] at running the £14 service.\n\nConclusion: The contract should stay private with tougher crowding targets, because changing ownership alone does not guarantee more carriages; the government should set clear service standards. In this case, It carried 1,400,000 passengers at £14 each last year, giving £19,600,000 revenue, with staff and trains costing £15,400,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public services may improve capacity",
-            "Private contracts give cost clarity"
+            "Public control can ease crowding",
+            "The private firm has an efficient cost record"
           ],
           "application_max_2": [
-            "1,400,000 passengers in Stockholm",
-            "Cost of £19,600,000"
+            "1,400,000 passengers and £4,200,000 profit in Stockholm",
+            "£19,600,000 of work and the £14 fare"
           ],
           "analysis_max_2": [
-            "Service may improve",
-            "Efficiency incentives may weaken"
+            "More trains would reduce crowding",
+            "Public operation may raise costs"
           ]
         },
         "qwen_marking_keys": {
@@ -10406,20 +10406,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible benefits of hiring assistants at Petals & Co.",
-        "model_answer": "Point 1: Assistants could take on more than 900 events at £600 [k], raising the £310,000 added value [app], so the £540,000 revenue can grow [an].\n\nPoint 2: Extra help in Durban reduces the owner's workload [k], allowing time to design better arrangements [app], which protects the quality behind £600 events [an].",
+        "question_text": "Analyse the trade-offs facing Petals & Co in deciding whether it should hire two assistants.",
+        "model_answer": "Point 1: Two assistants [k] could raise the £540,000 revenue from 900 events at £600 [app], growing the wedding business in Durban [an] and the £310,000 added value.\n\nPoint 2: Two fixed wages [k] add to the £230,000 costs [app], and quality may fall if the owner loses personal control of arrangements [an], risking the £600 reputation.\n\nConclusion: Hiring is justified if bookings are confirmed, because wages must be paid in quiet months when 900 events are not guaranteed; quality should be monitored closely.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More staff increase capacity",
-            "Help frees time for design"
+            "Assistants can increase bookings and revenue",
+            "Fixed wages and quality risks are drawbacks"
           ],
           "application_max_2": [
-            "More than 900 events at £600",
-            "Less workload in Durban"
+            "Revenue from 900 events at £600 in Durban",
+            "Two wages added to £230,000 costs and quality at stake"
           ],
           "analysis_max_2": [
-            "£310,000 added value can rise",
-            "Quality supports the price"
+            "More bookings grow the business and added value",
+            "Lost control of quality could hurt the brand"
           ]
         },
         "qwen_marking_keys": {
@@ -10531,20 +10531,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a fourth partner for Hollins Print Partnership.",
-        "model_answer": "Point 1: The £15,000 could fund a digital press [k], helping print more than 500,000 cards at £0.40 [app], which would grow the £90,000 gross profit [an].\n\nPoint 2: Another partner shares work and decisions in Glasgow [k], reducing the load on three printers [app], which helps the firm meet more orders [an].",
+        "question_text": "Analyse the trade-offs facing Hollins Print Partnership in deciding whether it should accept the fourth partner.",
+        "model_answer": "Point 1: The £15,000 [k] could buy a digital press and grow the £90,000 gross profit [app], helping the Glasgow firm print more than 500,000 cards at £0.40 [an].\n\nPoint 2: Profits would be split four ways [k], and disagreements over sharing could slow decisions [app] in a firm earning only £200,000 revenue [an].\n\nConclusion: The partner should join only if the £15,000 clearly expands the £200,000 business and profit-sharing is agreed, because capital alone is not enough; a clear agreement protects all partners.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New partner adds capital",
-            "Partner shares work"
+            "A new partner adds capital to grow the business",
+            "Profits are shared and decisions may be slower"
           ],
           "application_max_2": [
-            "£15,000 for a digital press",
-            "Work shared in Glasgow"
+            "£15,000 press lifting £90,000 gross profit and 500,000 cards in Glasgow",
+            "Four-way profit split on £200,000 revenue"
           ],
           "analysis_max_2": [
-            "£90,000 profit can rise",
-            "More orders can be met"
+            "New equipment expands output and profit",
+            "Disputes can slow decisions and harm the firm"
           ]
         },
         "qwen_marking_keys": {
@@ -10655,20 +10655,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Azure Coast Hotels over £260 room-nights and the £2,200,000 gross profit.",
-        "model_answer": "Point 1: Shareholders want the £2,200,000 gross profit to grow [k], perhaps with more rooms in Nice [app], but residents want less traffic [an].\n\nPoint 2: Guests want room-nights below £260 while shareholders want higher returns [k]; cutting prices reduces the £7,800,000 revenue [app], limiting profit [an].",
+        "question_text": "Analyse the trade-offs facing Azure Coast Hotels in deciding whether it should prioritise shareholder profit over residents' concerns.",
+        "model_answer": "Point 1: Prioritising profit [k] from 30,000 room-nights at £260 benefits shareholders and local jobs [app], supporting Nice's economy [an] and the £2,200,000 gross profit.\n\nPoint 2: More traffic [k] could disturb residents in Nice [app], creating opposition that threatens the £7,800,000 revenue [an] from the seaside hotels.\n\nConclusion: Residents' concerns should be addressed because conflict can harm the hotels, and long-term profit depends on good relations in Nice; the manager should balance both groups. In this case, It sold 30,000 room-nights at £260 last year, giving £7,800,000 revenue, with staff and upkeep costing £5,600,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owners seek profit growth",
-            "Residents want less traffic, guests want low prices"
+            "Higher profit benefits shareholders and jobs",
+            "Local opposition can damage the business"
           ],
           "application_max_2": [
-            "£2,200,000 profit and rooms in Nice",
-            "Prices below £260"
+            "30,000 room-nights at £260 supporting Nice's economy",
+            "Traffic disturbing residents and the £7,800,000 revenue"
           ],
           "analysis_max_2": [
-            "Expansion conflicts with residents",
-            "Lower prices cut revenue"
+            "Profit supports jobs and the local economy",
+            "Resident opposition threatens revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -11151,20 +11151,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits and drawbacks of a franchise for Ashgrove Medical Ltd.",
-        "model_answer": "Point 1: A franchisee could fund a new clinic in Nottingham [k], treating more than 16,000 patients at £95 [app], without the owners paying for premises [an].\n\nPoint 2: Fees reduce the £470,000 gross profit [k], and weaker clinical standards could harm the brand [app], risking patient trust in Nottingham [an].",
+        "question_text": "Analyse the trade-offs facing Ashgrove Medical Ltd in deciding whether it should use a franchise for the new clinic.",
+        "model_answer": "Point 1: A franchise [k] could add revenue beyond £1,520,000 [app], expanding care in Nottingham without large capital [an] from the owners.\n\nPoint 2: Franchise fees [k] would cut the £470,000 gross profit [app], and poor clinical standards could damage the trust of 16,000 patients at £95 [an].\n\nConclusion: A franchise is worthwhile only with strict clinical oversight, because the £95 service depends on a reputation a poor franchisee could harm; fees must be weighed against the added revenue. In this case, It treated 16,000 patients at £95 each last year, giving £1,520,000 revenue, with therapist pay and rooms costing £1,050,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchisee funds expansion",
-            "Fees and quality control are drawbacks"
+            "Franchising expands care with less capital",
+            "Fees and clinical standards are risks"
           ],
           "application_max_2": [
-            "New clinic in Nottingham",
-            "Fees reduce £470,000 profit"
+            "Revenue beyond £1,520,000 in Nottingham",
+            "Fees cutting £470,000 gross profit and 16,000 patients at £95"
           ],
           "analysis_max_2": [
-            "More patients can be treated",
-            "Brand damage risks trust"
+            "More clinics expand care without capital",
+            "Poor standards could undermine patient trust"
           ]
         },
         "qwen_marking_keys": {
@@ -11275,20 +11275,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Hillcrest Foods after a rival cut prices on maize flour in Kampala.",
-        "model_answer": "Point 1: The family wants to raise the £600,000 profit [k], perhaps by cutting the £1,200,000 costs in Kampala [app], but workers fear job losses [an].\n\nPoint 2: Customers want bags below £20 after the rival's price cut [k], but lower prices reduce the £1,800,000 revenue [app], limiting profit and jobs [an].",
+        "question_text": "Analyse the trade-offs facing Hillcrest Foods in deciding whether it should make profit maximisation its only objective.",
+        "model_answer": "Point 1: Maximising the £600,000 profit [k] could fund new mills [app], securing the 90,000 bags of flour and jobs in Kampala [an] for the family firm.\n\nPoint 2: Ignoring customer prices [k] may lose 90,000 bags to the rival [app], and cutting the £1,200,000 costs would harm workers' job security [an].\n\nConclusion: A single profit objective is too narrow, because the firm must balance price and jobs to protect the £1,800,000 revenue that sustains it; the board should set several objectives. In this case, It sold 90,000 bags at £20 each last year, giving £1,800,000 revenue, with maize and milling costing £1,200,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owners seek profit",
-            "Workers want security and customers want low prices"
+            "Profit maximisation funds reinvestment and jobs",
+            "Ignoring customers and workers risks sales and jobs"
           ],
           "application_max_2": [
-            "£600,000 profit and £1,200,000 costs",
-            "Price below £20 in Kampala"
+            "£600,000 profit funding new mills for 90,000 bags in Kampala",
+            "Rival price cuts and £1,200,000 cost cuts threatening jobs"
           ],
           "analysis_max_2": [
-            "Cost cuts threaten jobs",
-            "Price cuts reduce revenue"
+            "Reinvestment secures output and employment",
+            "Lost sales and job cuts harm the business"
           ]
         },
         "qwen_marking_keys": {
@@ -11399,20 +11399,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of packaged flour for Millstone Grain Ltd.",
-        "model_answer": "Point 1: Packaged flour sells for more than £500 a tonne [k], so converting some of the 20,000 tonnes could raise the £3,000,000 gross profit [app], adding value in Saskatoon [an].\n\nPoint 2: Selling to supermarkets diversifies customers [k], reducing reliance on bakeries [app], which strengthens the firm's position [an].",
+        "question_text": "Analyse the trade-offs facing Millstone Grain Ltd in deciding whether it should buy machinery for packaged flour.",
+        "model_answer": "Point 1: New machinery [k] could turn some of the 20,000 tonnes into packaged flour [app], raising the £3,000,000 gross profit [an] and opening supermarket sales in Saskatoon.\n\nPoint 2: The machinery [k] costs capital and supermarkets may demand prices near £500 a tonne [app], so the £7,000,000 milling cost base may not earn a premium [an].\n\nConclusion: The machinery is worthwhile if supermarkets pay a premium, because extra value would lift profit; a trial with one chain would reduce the risk. In this case, It produced 20,000 tonnes of flour at £500 a tonne last year, giving £10,000,000 revenue, with wheat and milling costing £7,000,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Finished products earn higher prices",
-            "Diversification reduces reliance"
+            "New machinery can create a higher-value product",
+            "Equipment costs and supermarket price pressure are risks"
           ],
           "application_max_2": [
-            "More than £500 a tonne",
-            "Value added in Saskatoon"
+            "Turning 20,000 tonnes into packaged flour lifting £3,000,000 gross profit in Saskatoon",
+            "Supermarket prices near £500 against £7,000,000 costs"
           ],
           "analysis_max_2": [
-            "£3,000,000 profit can rise",
-            "Customer base is broader"
+            "Premium packaged flour raises profit",
+            "Price pressure could reduce the expected gain"
           ]
         },
         "qwen_marking_keys": {
@@ -11522,20 +11522,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two arguments about public versus private ferry services in Waterford.",
-        "model_answer": "Point 1: A public service could cut fares below £22 for 180,000 passengers in Waterford [k], helping island residents [app], but may lose the £1,060,000 efficiency of the private firm [an].\n\nPoint 2: The private firm gives a clear £3,960,000 cost [k], which aids planning [app], while public operation may be slower to improve [an].",
+        "question_text": "Analyse the trade-offs facing Coastline Ferries in deciding whether the government should replace Coastline Ferries with a public service.",
+        "model_answer": "Point 1: Public ferries [k] could lower fares below £22 for 180,000 passengers [app], helping island communities in Waterford [an] and improving access.\n\nPoint 2: Coastline Ferries [k] earns £1,060,000 on £3,960,000 of work [app], and state provision may be inefficient at running the £22 service [an].\n\nConclusion: A regulated private service is preferable if fares are controlled, because public ownership alone does not guarantee lower prices or better reliability; the government should set fare and reliability targets. In this case, It carried 180,000 passengers at £22 each last year, giving £3,960,000 revenue, with fuel and crews costing £2,900,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public services may lower fares",
-            "Private contracts give cost clarity"
+            "Public ferries can cut fares for islanders",
+            "The private firm is efficient and state provision may cost more"
           ],
           "application_max_2": [
-            "Fares below £22 in Waterford",
-            "Cost of £3,960,000"
+            "Fares below £22 for 180,000 passengers in Waterford",
+            "£1,060,000 on £3,960,000 of work"
           ],
           "analysis_max_2": [
-            "Lower fares help residents",
-            "Public operation may be slow"
+            "Lower fares improve island access",
+            "Public operation may raise costs"
           ]
         },
         "qwen_marking_keys": {
@@ -11646,20 +11646,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible benefits of hiring a helper and opening a shop.",
-        "model_answer": "Point 1: A helper could make more than 22,000 bars at £15 [k], raising the £235,000 added value [app], so the £330,000 revenue can grow [an].\n\nPoint 2: A shop in Marseille gives direct customer contact [k], helping sell bars at full price without gift-shop margins [app], which raises revenue [an].",
+        "question_text": "Analyse the trade-offs facing Lavender Lane Soaps in deciding whether it should hire a helper and open a shop.",
+        "model_answer": "Point 1: A helper and shop [k] could raise the £330,000 revenue and £235,000 added value [app], growing the soap brand in Marseille [an] above 22,000 bars at £15.\n\nPoint 2: Wages and rent [k] are fixed costs [app], and 22,000 bars at £15 may not rise enough to cover them [an] in a sole trader business.\n\nConclusion: Expansion is justified if local demand is proven, because fixed costs must be met even when bar sales are slow; she should test the shop's sales first.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra staff raise output",
-            "Direct sales improve margin"
+            "A helper and shop can grow sales",
+            "Wages and rent are fixed costs to cover"
           ],
           "application_max_2": [
-            "More than 22,000 bars at £15",
-            "Shop in Marseille"
+            "£330,000 revenue and £235,000 added value in Marseille",
+            "Fixed wages and rent against 22,000 bars at £15"
           ],
           "analysis_max_2": [
-            "£235,000 added value can rise",
-            "Direct sales raise revenue"
+            "More capacity and direct sales grow the brand",
+            "Slow sales would leave fixed costs uncovered"
           ]
         },
         "qwen_marking_keys": {
@@ -11769,20 +11769,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of becoming a public limited company for Lakeside Print Ltd.",
-        "model_answer": "Point 1: Selling shares could raise capital for a new press in Lausanne [k], beyond the £500,000 gross profit [app], allowing more than 240,000 brochures [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win tourist contracts [app], which grows the £1,200,000 revenue [an].",
+        "question_text": "Analyse what Lakeside Print Ltd could lose by becoming a public limited company.",
+        "model_answer": "Point 1: New outside investors would take some of the owners' authority [k]. Lakeside Print Ltd makes £500,000 gross profit on £1,200,000 revenue, and shareholders could want a voice in how that money and the new press are managed [app], making decisions slower for the present owners [an].\n\nPoint 2: The company could face calls to distribute profit [k]. Investors may want dividends from the £500,000 gross profit instead of seeing it retained for expansion [app], so a listing might fund the press while leaving less money inside Lakeside Print Ltd [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Plcs can raise share capital",
-            "Plc status can raise profile"
+            "Plc status raises capital for investment",
+            "Outside shareholders dilute control and want dividends"
           ],
           "application_max_2": [
-            "Capital for a press in Lausanne",
-            "More than 240,000 brochures"
+            "Share capital for a press beyond 240,000 brochures at £5 in Lausanne",
+            "Dividends on £500,000 gross profit from £1,200,000 revenue"
           ],
           "analysis_max_2": [
-            "£500,000 profit can be exceeded",
-            "Revenue can grow"
+            "A new press grows output and retains limited liability",
+            "Dividend demands may strain the firm's profit"
           ]
         },
         "qwen_marking_keys": {
@@ -11892,20 +11892,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Marina Bay Charters over £85 sailing tickets, harbour noise and shareholder profit.",
-        "model_answer": "Point 1: Shareholders want the £410,000 gross profit to grow [k], perhaps with more trips in Valletta [app], but residents complain about harbour noise [an].\n\nPoint 2: Tourists want tickets below £85 while shareholders want higher returns [k]; lower prices reduce the £1,360,000 revenue [app], limiting profit growth [an].",
+        "question_text": "Analyse the trade-offs facing Marina Bay Charters in deciding whether it should prioritise shareholder profit over residents' concerns.",
+        "model_answer": "Point 1: Prioritising profit [k] from 16,000 tickets at £85 benefits shareholders and local jobs [app], supporting Valletta's economy [an] and the £410,000 gross profit.\n\nPoint 2: More noisy trips [k] could turn residents against the charters in Valletta [app], threatening the £1,360,000 revenue [an] from tourists.\n\nConclusion: Profit should not come at any cost; quieter boats and set sailing times can protect both income and community support; the manager should balance the two groups. In this case, It sold 16,000 tickets at £85 last year, giving £1,360,000 revenue, with boats and crew costing £950,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owners seek profit growth",
-            "Residents want quiet and tourists want low prices"
+            "Higher profit benefits shareholders and jobs",
+            "Noise can turn residents against the business"
           ],
           "application_max_2": [
-            "£410,000 profit and more trips",
-            "Prices below £85"
+            "16,000 tickets at £85 supporting Valletta's economy",
+            "Harbour noise threatening £1,360,000 revenue"
           ],
           "analysis_max_2": [
-            "More trips conflict with residents",
-            "Lower prices cut revenue"
+            "Profit supports jobs and the local economy",
+            "Resident opposition threatens tourist revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -12016,20 +12016,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of making garden stone at Marlstone Quarry Ltd.",
-        "model_answer": "Point 1: Garden stone can sell above £26 a tonne [k], so converting some of the 140,000 tonnes could raise the £1,140,000 gross profit [app], adding value in Bath [an].\n\nPoint 2: A premium product reduces reliance on construction demand [k], steadying sales [app], which makes the firm more resilient [an].",
+        "question_text": "Analyse the trade-offs facing Marlstone Quarry Ltd in deciding whether it should buy cutting equipment for garden stone.",
+        "model_answer": "Point 1: Cutting equipment [k] could turn some of the 140,000 tonnes into garden stone [app], raising the £1,140,000 gross profit [an] and creating a new line in Bath.\n\nPoint 2: The equipment [k] costs capital and buyers may pay little above £26 a tonne [app], so the £2,500,000 quarrying business may gain little [an].\n\nConclusion: The equipment is worthwhile if a premium price is achievable, because extra value would lift profit; a small trial would limit the risk. In this case, It sold 140,000 tonnes at £26 a tonne last year, giving £3,640,000 revenue, with quarrying and transport costing £2,500,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Premium products earn more",
-            "Diversification steadies sales"
+            "New equipment can create a higher-value product",
+            "Equipment costs and weak premium demand are risks"
           ],
           "application_max_2": [
-            "More than £26 a tonne",
-            "Value added in Bath"
+            "Turning 140,000 tonnes into garden stone lifting £1,140,000 gross profit in Bath",
+            "Buyers paying little above £26 against £2,500,000 costs"
           ],
           "analysis_max_2": [
-            "£1,140,000 profit can rise",
-            "Resilience improves"
+            "Premium stone raises profit and adds a new line",
+            "Weak demand would leave the equipment unused"
           ]
         },
         "qwen_marking_keys": {
@@ -12140,20 +12140,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two issues in the debate about public ownership of the electricity grid.",
-        "model_answer": "Point 1: Public ownership could invest in resilience for 300,000 customers in Helsinki [k], reducing storm outages [app], rather than focusing on the £16,000,000 profit [an].\n\nPoint 2: The private firm has a clear £20 charge and £72,000,000 revenue [k], giving predictable costs [app], but a state operator may be less efficient [an].",
+        "question_text": "Analyse the trade-offs facing Aurora Grid Co in deciding whether Finland should take the electricity grid into public ownership.",
+        "model_answer": "Point 1: Public ownership [k] could cut outages for 300,000 customers in Helsinki [app], improving service after storms [an] rather than prioritising the £16,000,000 profit.\n\nPoint 2: Aurora Grid Co [k] earns £16,000,000 on £72,000,000 of work [app], and state provision may be less efficient at the £20 service [an].\n\nConclusion: The firm should stay private with stronger investment targets, because changing ownership alone does not guarantee fewer outages; the government should set clear resilience standards. In this case, It served 300,000 customers at £20 a month last year, giving £72,000,000 revenue, with crews and equipment costing £56,000,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public ownership may prioritise service",
-            "Private contracts give cost clarity"
+            "Public ownership can improve service after storms",
+            "The private firm has a clear efficiency and cost record"
           ],
           "application_max_2": [
-            "300,000 customers in Helsinki",
-            "Charge of £20"
+            "300,000 customers and fewer outages in Helsinki",
+            "£16,000,000 on £72,000,000 of work and the £20 charge"
           ],
           "analysis_max_2": [
-            "Resilience may improve",
-            "Efficiency may be lost"
+            "Investment in resilience improves service",
+            "State provision may raise costs"
           ]
         },
         "qwen_marking_keys": {
@@ -12264,20 +12264,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two possible benefits of hiring weavers and a larger workshop.",
-        "model_answer": "Point 1: Two weavers could make more than 8,500 baskets at £36 [k], raising the £216,000 added value [app], so the £306,000 revenue can grow [an].\n\nPoint 2: A larger workshop in Gdansk allows more workstations [k], improving efficiency [app], which helps the firm meet more home-decorator orders [an].",
+        "question_text": "Analyse the trade-offs facing Wickerwell Baskets in deciding whether it should hire weavers and rent a larger workshop.",
+        "model_answer": "Point 1: Extra weavers and space [k] could raise the £306,000 revenue and £216,000 added value [app], growing the basket business in Gdansk [an] beyond 8,500 baskets at £36.\n\nPoint 2: Wages and rent [k] are fixed costs [app], and 8,500 baskets at £36 may not rise enough to cover them [an] in a sole trader business.\n\nConclusion: Expansion is justified if orders are secure, because fixed costs must be paid even when basket sales are slow; she should confirm orders before committing. In this case, She sold 8,500 baskets at £36 each last year, giving £306,000 revenue, with willow and dyes costing £90,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More workers raise output",
-            "More space improves efficiency"
+            "Extra labour and space can grow sales",
+            "Wages and rent are fixed costs to cover"
           ],
           "application_max_2": [
-            "More than 8,500 baskets at £36",
-            "More workstations in Gdansk"
+            "£306,000 revenue and £216,000 added value in Gdansk",
+            "Fixed wages and rent against 8,500 baskets at £36"
           ],
           "analysis_max_2": [
-            "£216,000 added value can rise",
-            "More orders can be met"
+            "More weavers and space raise output and added value",
+            "Slow sales would leave fixed costs uncovered"
           ]
         },
         "qwen_marking_keys": {
@@ -12387,20 +12387,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of becoming a public limited company for Oakmont Printers Ltd.",
-        "model_answer": "Point 1: Selling shares could raise capital for a new press in Dresden [k], beyond the £70,000 gross profit [app], allowing more than 320,000 leaflets [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win larger contracts [app], which grows the £160,000 revenue [an].",
+        "question_text": "Analyse the risks to Oakmont Printers Ltd of becoming a public limited company.",
+        "model_answer": "Point 1: New shareholders would reduce the owners' control [k]. Oakmont Printers Ltd earns £70,000 gross profit from £160,000 revenue, and outside investors could demand influence over how the new press is funded and used [app], slowing decisions for the present owners [an].\n\nPoint 2: Dividend expectations could absorb profit [k]. Shareholders may expect part of the £70,000 gross profit as dividends rather than retaining it for the business [app], so the listing could raise funds for the new press while leaving less profit inside Oakmont Printers Ltd [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Plcs can raise share capital",
-            "Plc status can raise profile"
+            "Plc status raises capital for investment",
+            "Outside shareholders dilute control and want dividends"
           ],
           "application_max_2": [
-            "Capital for a press in Dresden",
-            "More than 320,000 leaflets"
+            "Share capital for a press beyond 320,000 leaflets at £0.50 in Dresden",
+            "Dividends on £70,000 gross profit from £160,000 revenue"
           ],
           "analysis_max_2": [
-            "£70,000 profit can be exceeded",
-            "Revenue can grow"
+            "A new press grows output and retains limited liability",
+            "Dividend demands may strain the firm's profit"
           ]
         },
         "qwen_marking_keys": {
@@ -12511,20 +12511,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Ashleigh Care as workers seek higher pay and 45 residents want better activities.",
-        "model_answer": "Point 1: Workers want higher pay, but the £2,000,000 staff bill uses most of the £2,592,000 revenue [k]; wage rises would cut the £592,000 gross profit [app], limiting activities for 45 residents in Limerick [an].\n\nPoint 2: Residents want better activities while owners want the £592,000 profit to grow [k]; extra spending reduces profit [app], creating tension over fees of £4,800 [an].",
+        "question_text": "Analyse what could happen at Ashleigh Care if the manager puts owner profit ahead of residents' activities.",
+        "model_answer": "Point 1: Owners would gain from stronger profit [k]. Ashleigh Care receives £2,592,000 in revenue and earns £592,000, so protecting that return would please owners who want growth [app], while residents would find less money going into the activities they value [an].\n\nPoint 2: Cutting activities may hurt the home's standing [k]. Its 45 residents each pay £4,800 every month and could grow unhappy if leisure provision shrinks [app], damaging the good name that keeps those fees coming in and protects future income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Workers want higher pay",
-            "Residents want activities and owners want profit"
+            "Higher profit can fund improvements for owners",
+            "Cutting resident activities can damage satisfaction"
           ],
           "application_max_2": [
-            "£2,000,000 costs and £592,000 profit",
-            "45 residents at £4,800"
+            "£2,592,000 revenue and £592,000 profit in Limerick",
+            "Activities for 45 residents and the £4,800 monthly fee"
           ],
           "analysis_max_2": [
-            "Wages limit activity funds",
-            "Activities reduce profit"
+            "Profit growth helps the home's future",
+            "Lower satisfaction threatens fees and reputation"
           ]
         },
         "qwen_marking_keys": {

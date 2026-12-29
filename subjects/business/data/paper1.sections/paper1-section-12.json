@@ -1243,7 +1243,7 @@
         "part": "b",
         "mark_value": 4,
         "question_text": "Explain two benefits to Lena of buying a MoccaVille franchise.",
-        "model_answer": "Benefit 1: An established, recognisable brand [k], so customers who already know MoccaVille would visit the second outlet from day one, building on Lena's 340 weekly customers [app]. Benefit 2: Training and supplier support [k], because the franchisor provides manuals, marketing and cheaper bulk supplies [app], reducing Lena's risk and start-up learning curve [an].",
+        "model_answer": "Benefit 1: An established, recognisable brand [k], so customers who already know MoccaVille would visit the second outlet from day one, building on Lena's 340 weekly customers [app]. Benefit 2: Training and supplier support [k], because the franchisor provides manuals, marketing and cheaper bulk supplies [app], reducing Lena's risk and start-up learning curve .",
         "mark_scheme": {
           "knowledge_max_2": [
             "established brand attracts customers immediately",
@@ -3007,31 +3007,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of relying on the secondary research report when deciding whether to buy it instead of running the in-store quota sample.",
-        "model_answer": "Limitation 1: The report is national, not local [k], so its findings on 2,000 consumers may not reflect the customers of Harbour & Circuit's 3 stores [app], making the recommendation less relevant to the trade-in scheme's prospects [an]. Limitation 2: The report is already a year old [k], so it may miss this year's Christmas trading patterns in a market where the quarter brings 30% of sales [app], meaning the data could be out of date when Rowan makes the decision [an].",
+        "question_text": "Analyse why a representative sample matters for Harbour & Circuit Electronics Ltd's trade-in study.",
+        "model_answer": "A representative sample mirrors the views and characteristics of the wider target population a business wants to serve [k]. Harbour & Circuit Electronics Ltd is considering a trade-in scheme across its 3 stores and has a choice of evidence from 350 shoppers in a quota sample or 2,000 consumers in a national report [app]. If the shoppers questioned do not resemble the people who actually buy from its 3 stores, their answers on trading in old electronics will not reliably predict scheme uptake [an].\n\nSample bias can lead to poor conclusions even when the headline number of respondents is large [k]. The national report covers 2,000 consumers, whereas Harbour & Circuit Electronics Ltd earns £1.8 million in revenue from its own particular customer base and has to spend £2,400 for that report or £600 for the 350-shopper study [app]. Differences in local spending power and device preferences mean national findings can overstate interest at its 3 stores, leading the board to plan for trade-in demand that local shoppers do not have [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "secondary research may not match the business's specific local context",
-            "secondary research can be out of date"
+            "Representative samples reflect the target population",
+            "Large sample size alone cannot prevent bias"
           ],
           "application_max_2": [
-            "national report on 2,000 consumers versus 3 local stores",
-            "published last year, before this Christmas quarter (30% of sales)"
+            "350 shoppers against 2,000 national consumers",
+            "3 stores, £1.8 million revenue and £2,400 report cost"
           ],
           "analysis_max_2": [
-            "national findings may not predict performance in the 3 stores",
-            "out-of-date data could mislead the trade-in decision"
+            "Unmatched respondents give weak predictions",
+            "National averages mislead local demand estimates"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3 stores",
+            "350",
             "2,000",
-            "30%",
-            "£2,400",
-            "published last year",
-            "trade-in scheme",
-            "Christmas quarter"
+            "3 stores",
+            "£1.8 million"
           ]
         }
       },

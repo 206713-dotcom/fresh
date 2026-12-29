@@ -432,20 +432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Berea Skincare should consider when choosing between the men's range and the Uganda expansion.",
-        "model_answer": "Point 1: Product development for existing customers uses known buyers [k], so a men's range can be tested on the current Nairobi base behind the £180,000 sales [app], lowering research risk [an].\n\nPoint 2: Market development into Uganda needs new stores [k], which costs more but reaches fresh buyers beyond Kenya [app], so it could lift sales faster than a niche men's range [an].",
+        "question_text": "Analyse the trade-offs facing Berea Skincare in deciding whether it should enter Uganda rather than launch the men's range.",
+        "model_answer": "Point 1: Uganda offers new customers for the existing shea butter cream [k], which could lift the flat £180,000 sales more than a small men's niche in Nairobi [app]; new stores open a wider market for the current product [an].\n\nPoint 2: New stores in Uganda bring setup costs and unknown local tastes [k], while the men's range targets buyers the firm already understands behind £180,000 of sales [app]; focusing on known customers is safer [an].\n\nConclusion: The men's range is the better first step, because a firm with flat sales should build on customers it knows before funding an uncertain foreign expansion.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "product development uses known customers",
-            "market development needs new channels"
+            "Entering a new market can increase sales",
+            "New markets bring costs and unfamiliar customer tastes"
           ],
           "application_max_2": [
-            "men's range tested on Nairobi base",
-            "new stores in Uganda"
+            "Uganda stores versus the men's range for the £180,000 Nairobi base",
+            "Known shea butter cream buyers in Nairobi versus unknown Ugandan tastes"
           ],
           "analysis_max_2": [
-            "lower research risk with existing buyers",
-            "fresh buyers could grow sales faster"
+            "A wider market could lift flat sales faster than a niche range",
+            "Unknown tastes and store costs make expansion risky"
           ]
         },
         "qwen_marking_keys": {
@@ -558,20 +558,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of targeting office workers for Fennel & Rye.",
-        "model_answer": "Point 1: A defined target market focuses marketing [k], so a £12 lunch box can be promoted to office workers near the Melbourne shop [app], rather than spreading effort thinly after the 15% loss [an].\n\nPoint 2: Targeting a new group reduces reliance on the 400 daily scrolls [k], because delivered boxes create a second sales stream [app], so a rival cafe taking lunchtime trade hurts less [an].",
+        "question_text": "Analyse the trade-offs facing Fennel & Rye in deciding whether it should target office workers with the £12 lunch box rather than cut the scroll price to £5.",
+        "model_answer": "Point 1: A £12 box adds a higher-value product [k], so losing 15% of lunchtime scroll buyers matters less if office workers order boxes [app]; it reduces dependence on the 400 daily scrolls [an].\n\nPoint 2: Cutting to £5 could quickly win back the lunchtime trade [k], and office deliveries need packaging and time a sole trader may lack [app]; the £12 box may fail to attract enough orders [an].\n\nConclusion: The lunch box is better, because a cut from £6 to £5 lowers revenue per scroll, while a new segment grows the business beyond 400 scrolls a day.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "defined target market focuses marketing",
-            "new group reduces reliance"
+            "A higher-priced new product can raise sales value",
+            "A price cut can win back lost customers quickly"
           ],
           "application_max_2": [
-            "£12 lunch box to Melbourne office workers",
-            "second stream beyond 400 scrolls"
+            "A £12 box offsetting the loss of 15% of lunchtime scroll buyers",
+            "Cutting to £5 from £6 on 400 daily scrolls"
           ],
           "analysis_max_2": [
-            "focused effort after 15% loss",
-            "rival cafe hurts less"
+            "Less reliance on the 400 daily scrolls",
+            "Delivery demands may make the £12 box hard for a sole trader"
           ]
         },
         "qwen_marking_keys": {
@@ -684,20 +684,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons Quillow Stationery might use the £400 industry report rather than more interviews.",
-        "model_answer": "Point 1: Secondary data is cheaper [k], so the £400 report costs less than £800 of interviews and suits a firm with only 20 survey replies [app], freeing cash for the recycled-paper launch [an].\n\nPoint 2: A report gives wide market context [k], covering paper trends across Poland that 40 Kraków students cannot show [app], so it reveals demand beyond one city [an].",
+        "question_text": "Analyse the trade-offs facing Quillow Stationery in deciding whether it should spend £800 on student interviews rather than £400 on the industry report.",
+        "model_answer": "Point 1: Interviews give first-hand student views [k], so 40 students can react directly to the recycled-paper idea, something a report cannot do [app]; real reactions reduce the risk of launching a product students dislike [an].\n\nPoint 2: The £400 report covers broader paper trends [k], and with only 20 mail replies the firm lacks a reliable base [app]; wider data may guide the launch better than 40 local opinions [an].\n\nConclusion: Interviews are better, because a recycled-paper line needs genuine customer reactions and £20 a student is good value for primary insight.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "secondary data is cheaper",
-            "reports give wide market context"
+            "Interviews provide first-hand customer reactions",
+            "Secondary reports cover wider market trends"
           ],
           "application_max_2": [
-            "£400 versus £800",
-            "trends across Poland beyond 40 students"
+            "40 students reacting to the recycled-paper idea versus a £400 report",
+            "Only 20 mail survey replies as a weak evidence base"
           ],
           "analysis_max_2": [
-            "frees cash for the recycled-paper launch",
-            "reveals demand beyond one city"
+            "Direct reactions lower the risk of a failed launch",
+            "Broader trends may be more useful than 40 local views"
           ]
         },
         "qwen_marking_keys": {
@@ -809,29 +809,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways packaging could help Dulcet Chocolates compete with the rival in Quito.",
-        "model_answer": "Point 1: Attractive packaging differentiates a product [k], so gift boxes make the £14 truffles look premium beside the rival's parcel [app], giving buyers a reason to pick Dulcet [an].\n\nPoint 2: Packaging protects the product [k], so sturdier boxes reduce broken truffles in the 900 boxes shipped monthly [app], cutting waste and complaints [an].",
+        "question_text": "Explain two risks to Dulcet Chocolates of competing only on price at £14 a box.",
+        "model_answer": "Matching a rival's price removes price as a reason for customers to prefer one truffle box over another [k]. Because the rival already sells gift packaging at £14, a buyer comparing shelves in Quito can switch to the rival without paying a penny more, leaving Dulcet Chocolates to defend its 900 monthly boxes on presentation alone [app]. Competing on an identical price therefore gives the sole trader little protection when a rival offers a more attractive box [an].\n\nHolding the £14 price fixed also limits room to cover rising costs [k]. Cocoa, ingredients and plain boxes all have to be paid for out of the selling price, and the owner cannot simply add a pound to the ticket without breaking price parity with the rival [app]. If costs creep up while the price stays matched, each of the 900 boxes shipped contributes less towards the business's other expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging differentiates a product",
-            "packaging protects the product"
+            "Price matching makes non-price factors decisive.",
+            "Fixed prices squeeze margins when costs rise."
           ],
           "application_max_2": [
-            "gift boxes make £14 truffles look premium",
-            "protect 900 shipped boxes"
+            "Rival already offers gift packaging at the same £14 price.",
+            "900 boxes shipped monthly by a sole trader facing cocoa and box costs."
           ],
           "analysis_max_2": [
-            "gives buyers a reason to pick Dulcet",
-            "less breakage cuts waste"
+            "Buyers can switch to a better-presented rival at no extra cost.",
+            "Rising unit costs reduce profit earned on each box sold."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Quito",
             "£14",
             "900 boxes",
-            "£1",
-            "£600"
+            "Quito",
+            "gift packaging"
           ]
         }
       },
@@ -935,20 +934,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors that affect Zephyrine Activewear's choice between the loyalty app and the Australia expansion.",
-        "model_answer": "Point 1: A loyalty app targets existing buyers [k], so it can lift repeat purchases behind the stalled £240,000 sales [app], using part of the £15,000 cheaply [an].\n\nPoint 2: Entering gyms in Australia is a new channel [k], which stretches the brand and may need more than £15,000 [app], so it risks the focus that keeps the Auckland brand strong [an].",
+        "question_text": "Analyse the trade-offs facing Zephyrine Activewear in deciding whether it should expand into Australia rather than build the loyalty app.",
+        "model_answer": "Point 1: Australian gyms open a new market [k], which could lift the stalled £240,000 sales beyond what current buyers can deliver [app]; new studios give the leggings wider distribution [an].\n\nPoint 2: The £15,000 budget is limited [k], and a loyalty app deepens the existing Auckland customer base without a costly foreign launch [app]; expanding risks stretching the brand too thinly [an].\n\nConclusion: The loyalty app is better now, because with stalled sales and only £15,000 the firm should win more from buyers it knows before stretching the brand.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "loyalty app targets existing buyers",
-            "new channel stretches the brand"
+            "A new market can increase sales beyond current customers",
+            "A loyalty app can raise repeat sales at lower cost"
           ],
           "application_max_2": [
-            "repeat purchases behind £240,000",
-            "Australia may need more than £15,000"
+            "Australian gyms versus the stalled £240,000 sales",
+            "The £15,000 budget and the fear of stretching the Auckland brand"
           ],
           "analysis_max_2": [
-            "cheap use of funds",
-            "risks brand focus built in Auckland"
+            "New studios widen distribution and sales potential",
+            "A foreign launch could consume limited cash and dilute focus"
           ]
         },
         "qwen_marking_keys": {
@@ -1061,20 +1060,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons why targeting wedding planners could help Marlowe Press deal with the rival's 10% price cut.",
-        "model_answer": "Point 1: Differentiation creates a distinct product [k], so deluxe cards at £7 appeal to wedding planners wanting something special [app], avoiding the rival's 10% cut [an].\n\nPoint 2: A clear customer focus guides marketing [k], so effort goes to 1,500-plus local buyers rather than fighting on price [app], protecting the £4 core range [an].",
+        "question_text": "Analyse the trade-offs facing Marlowe Press in deciding whether it should target wedding planners with £7 cards rather than cut to £3.50.",
+        "model_answer": "Point 1: Deluxe cards at £7 add value [k], so income per card rises above the £4 norm even if fewer sell [app]; this avoids the rival's 10% price cut [an].\n\nPoint 2: A fall to £3.50 could keep the 1,500-card volume [k], while wedding planners are a narrow Dublin niche [app]; the new line may sell too few cards [an].\n\nConclusion: Targeting weddings is better, because matching a 10% cut squeezes a sole trader while a premium niche rewards differentiation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "differentiation creates a distinct product",
-            "clear customer focus guides marketing"
+            "A premium product can raise revenue per sale",
+            "Cutting price can preserve sales volume"
           ],
           "application_max_2": [
-            "deluxe cards at £7 for wedding planners",
-            "effort on local buyers not price"
+            "£7 deluxe cards versus the £4 core price and the 10% rival cut",
+            "1,500 cards sold last month and a narrow Dublin wedding niche"
           ],
           "analysis_max_2": [
-            "avoids the rival's 10% cut",
-            "protects the £4 core range"
+            "Higher margin per card even at lower volume",
+            "A small niche may not replace the 1,500-card volume"
           ]
         },
         "qwen_marking_keys": {
@@ -1188,20 +1187,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons Halcyon Herbal Teas might prefer the £300 online survey tool over interviews.",
-        "model_answer": "Point 1: Online tools reach more people cheaply [k], so the £300 tool can gather far more than the 25 mail replies [app], giving a broader view of the ginger blend's appeal [an].\n\nPoint 2: Results are quick to analyse [k], which helps explain the 7% sales dip faster than 35 interviews [app], so the owner can react before more sales are lost [an].",
+        "question_text": "Analyse the trade-offs facing Halcyon Herbal Teas in deciding whether it should spend £700 on interviews rather than £300 on an online survey tool.",
+        "model_answer": "Point 1: Interviews let the owner probe why shoppers like ginger [k], giving depth that 25 thin mail replies lack [app]; the 35 shoppers can explain reactions to the new blend in detail [an].\n\nPoint 2: The £300 tool gathers more data for less money [k], and with a 7% dip speed matters more than depth from 35 people [app]; broader data may help the owner react sooner [an].\n\nConclusion: The online tool is better value, because a small Chiang Mai blender needs breadth quickly before paying £700 for a small interview sample.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "online tools reach more people cheaply",
-            "results quick to analyse"
+            "Interviews allow probing for detailed reasons",
+            "Online surveys give broad data quickly and cheaply"
           ],
           "application_max_2": [
-            "more than 25 mail replies",
-            "explain the 7% sales dip"
+            "35 shoppers probed on ginger versus 25 mail replies",
+            "The £300 tool and the 7% sales dip"
           ],
           "analysis_max_2": [
-            "broader view of ginger blend appeal",
-            "react before more sales lost"
+            "Depth helps explain reactions to the ginger blend",
+            "Breadth and speed help respond to falling sales"
           ]
         },
         "qwen_marking_keys": {
@@ -1315,20 +1314,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the marketing mix could help Corvallis Cycles answer the £280 rival.",
-        "model_answer": "Point 1: Product decisions add integrated lights [k], so the £320 bike offers safety the £280 rival lacks [app], which can justify the higher price to Portland commuters [an].\n\nPoint 2: Price can move to £295 [k], narrowing the gap while protecting revenue from 500 bikes [app], so the brand need not abandon its quality image [an].",
+        "question_text": "Analyse the trade-offs facing Corvallis Cycles in deciding whether it should add integrated lights and keep £320 rather than cut to £295.",
+        "model_answer": "Point 1: Lights give a safety edge [k], so keeping £320 sustains £160,000 revenue from 500 bikes [app]; a distinct safety feature justifies the higher price to Portland commuters [an].\n\nPoint 2: A £295 price is closer to the £280 rival [k], and price-focused buyers may choose it without added lights [app]; keeping £320 could cost some of the 500-bike volume [an].\n\nConclusion: Adding lights is better, because competing on features preserves margin while a cut to £295 only narrows a gap with a cheaper bike.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "product decisions add features",
-            "price can be adjusted"
+            "Added features can justify a premium price",
+            "A lower price attracts price-sensitive buyers"
           ],
           "application_max_2": [
-            "lights on the £320 bike",
-            "price cut to £295"
+            "Lights sustaining £160,000 on 500 bikes at £320",
+            "A £295 price closer to the £280 rival"
           ],
           "analysis_max_2": [
-            "safety justifies price over £280",
-            "protects revenue from 500 bikes"
+            "A safety edge gives commuters a reason to pay more",
+            "Keeping £320 may lose price-focused buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -1441,20 +1440,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Nysa Home Fragrance should weigh before choosing between the loyalty scheme and Czech expansion.",
-        "model_answer": "Point 1: A loyalty scheme rewards known buyers [k], so repeat orders can lift the steady £150,000 sales using part of the £9,000 [app], with little brand risk [an].\n\nPoint 2: New Czech shops reach fresh customers [k], which grows the market for £20 candles [app], but may dilute the Warsaw brand and need more than £9,000 [an].",
+        "question_text": "Analyse the trade-offs facing Nysa Home Fragrance in deciding whether it should expand into the Czech Republic rather than run the loyalty scheme.",
+        "model_answer": "Point 1: Czech shops offer new buyers [k], which could push the flat £150,000 sales up faster than repeat orders alone [app]; new outlets widen distribution for the £20 candles [an].\n\nPoint 2: The £9,000 budget is tight [k], and a loyalty scheme builds on Warsaw buyers who already know the £20 candles [app], so it is lower risk [an].\n\nConclusion: The loyalty scheme is wiser first, because a small brand with limited cash should deepen known demand before funding foreign shops.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "loyalty rewards known buyers",
-            "new shops reach fresh customers"
+            "New market outlets can grow sales",
+            "Loyalty schemes deepen demand among known customers"
           ],
           "application_max_2": [
-            "lift £150,000 with £9,000",
-            "grow market for £20 candles"
+            "Czech shops versus the flat £150,000 sales",
+            "The £9,000 budget and Warsaw buyers of £20 candles"
           ],
           "analysis_max_2": [
-            "little brand risk",
-            "may dilute brand and exceed budget"
+            "Wider distribution could lift sales faster",
+            "Building on known buyers lowers risk with tight cash"
           ]
         },
         "qwen_marking_keys": {
@@ -1567,20 +1566,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways understanding customer needs could help Brackenfield Honey face the supermarket honey.",
-        "model_answer": "Point 1: Knowing needs reveals a gift market [k], so a £14 artisanal jar suits buyers wanting local raw honey [app], which the supermarket's cheap jar does not offer [an].\n\nPoint 2: Needs shows why regulars buy the £9 jar [k], so the owner can stress raw local quality to keep the 600 monthly buyers [app], rather than competing on price alone [an].",
+        "question_text": "Analyse the trade-offs facing Brackenfield Honey in deciding whether it should target gift buyers with the £14 jar rather than cut to £8.",
+        "model_answer": "Point 1: A £14 gift jar serves buyers seeking quality [k], so revenue per jar rises above £9 and avoids the supermarket price war [app]; local raw honey gives the jar a story cheap honey lacks [an].\n\nPoint 2: Cutting to £8 could keep the 600 regulars [k], but a gift niche in Galway is small [app], so the artisanal jar may not sell enough to replace lost regulars [an].\n\nConclusion: The gift jar is better, because a small producer cannot undercut a supermarket and a quality niche protects the raw honey brand.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "needs reveal a gift market",
-            "needs explain why regulars buy"
+            "A quality niche can command a higher price",
+            "Cutting price can retain existing customers"
           ],
           "application_max_2": [
-            "£14 artisanal jar for local buyers",
-            "keep 600 buyers at £9"
+            "A £14 jar versus £9 and the supermarket's cheap honey",
+            "600 regulars and a small Galway gift niche"
           ],
           "analysis_max_2": [
-            "cheap supermarket jar cannot match",
-            "stress quality rather than price"
+            "Avoiding a price war while raising revenue per jar",
+            "A small niche may not replace 600 regular buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -1694,20 +1693,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits interviews could bring to Sabine Silk Scarves compared with the £500 trend report.",
-        "model_answer": "Point 1: Interviews give first-hand detail [k], so 30 Lyon shoppers can react to printed scarf designs that a £500 report cannot show [app], reducing launch risk [an].\n\nPoint 2: Researchers can ask why buyers like a pattern [k], which throws light on the flat £95,000 sales [app], so the firm learns what is missing from its range [an].",
+        "question_text": "Analyse the trade-offs facing Sabine Silk Scarves in deciding whether it should spend £900 on interviews rather than £500 on a trend report.",
+        "model_answer": "Point 1: Interviews reveal real reactions to printed scarves [k], so £900 buys insight that only 18 email replies cannot give [app]; direct feedback lowers the risk of a failed printed line [an].\n\nPoint 2: The £500 report covers wider fashion trends [k], and with flat £95,000 sales breadth may matter more than 30 local opinions [app]; wider evidence could guide design better [an].\n\nConclusion: Interviews are worth it, because a printed line needs customer feedback and £30 a shopper is reasonable evidence before investing.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "interviews give first-hand detail",
-            "can ask why buyers like a pattern"
+            "Interviews reveal real customer reactions",
+            "Trend reports cover wider market information"
           ],
           "application_max_2": [
-            "30 shoppers react to printed designs",
-            "light on flat £95,000 sales"
+            "£900 interviews with 30 shoppers versus only 18 email replies",
+            "The £500 report and flat £95,000 sales"
           ],
           "analysis_max_2": [
-            "reduces launch risk",
-            "learn what is missing from the range"
+            "Direct feedback reduces launch risk",
+            "Wider trends may guide design when sales are flat"
           ]
         },
         "qwen_marking_keys": {
@@ -1821,20 +1820,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a new label could help Isla Verde Juices compete with the rival bottle.",
-        "model_answer": "Point 1: A label builds brand recognition [k], so a brighter design makes the £3 juice stand out beside the rival on shelves [app], encouraging repeat buys [an].\n\nPoint 2: Packaging conveys quality [k], so a fresh label signals a premium local drink [app], which can protect the 2,000 bottles sold weekly in Bogotá [an].",
+        "question_text": "Analyse the trade-offs facing Isla Verde Juices in deciding whether it should spend £0.20 a bottle on the new label rather than £500 on radio ads.",
+        "model_answer": "Point 1: A new label strengthens the brand on every one of 2,000 bottles [k], so the £3 juice competes visually with the rival's brighter bottle [app]; repeated on-shelf exposure builds recognition week after week [an].\n\nPoint 2: Labelling costs £400 a week on 2,000 bottles [k], while a one-off £500 radio campaign can reach new Bogotá buyers [app]; ads may add more customers than a label change [an].\n\nConclusion: The label is better, because a repeated message across 2,000 bottles builds lasting brand recall that a single ad burst may not.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "label builds brand recognition",
-            "packaging conveys quality"
+            "A label builds brand recognition on every bottle",
+            "Radio advertising can reach new customers"
           ],
           "application_max_2": [
-            "stand out beside the rival at £3",
-            "protect 2,000 weekly bottles"
+            "£0.20 on 2,000 bottles versus the rival's brighter bottle",
+            "£400 a week labelling versus a one-off £500 radio campaign in Bogotá"
           ],
           "analysis_max_2": [
-            "encourages repeat buys",
-            "signals a premium local drink"
+            "Repeated shelf exposure builds recognition",
+            "A single campaign may add more buyers than a packaging change"
           ]
         },
         "qwen_marking_keys": {
@@ -1947,20 +1946,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Vantageea Coffee should consider before choosing the decaf range or the Canadian brand.",
-        "model_answer": "Point 1: Product development serves known Seattle buyers [k], so decaf can lift the static £300,000 sales with the £12,000 budget [app], using the existing reputation [an].\n\nPoint 2: A Canadian brand enters a new market [k], which adds customers but may confuse buyers familiar with Vantageea [app], so it risks diluting the current brand [an].",
+        "question_text": "Analyse the trade-offs facing Vantageea Coffee in deciding whether it should launch the Canadian brand rather than the decaf range.",
+        "model_answer": "Point 1: Canada opens new customers [k], which could grow the flat £300,000 beyond the reach of current buyers [app]; a second brand gives access to markets the Seattle name may not reach [an].\n\nPoint 2: The £12,000 budget is modest [k], and decaf uses the trusted Seattle name [app], so it is a cheaper way to lift sales without confusing buyers [an].\n\nConclusion: The decaf range is better now, because with static sales the firm should extend its trusted product before risking a new brand abroad.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "product development serves known buyers",
-            "new market may confuse buyers"
+            "A new brand can reach new customers",
+            "Extending an existing range uses an established reputation"
           ],
           "application_max_2": [
-            "decaf lifts £300,000 using £12,000",
-            "Canadian brand risks dilution"
+            "Canada versus the flat £300,000 sales",
+            "The £12,000 budget and the trusted Seattle name for decaf"
           ],
           "analysis_max_2": [
-            "uses existing reputation",
-            "new market adds customers but risks focus"
+            "New market access beyond current buyers",
+            "Avoiding confusion and cost by using the existing name"
           ]
         },
         "qwen_marking_keys": {
@@ -2073,20 +2072,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons targeting corporate clients could help Thistle & Bloom face the rival's 12% price cut.",
-        "model_answer": "Point 1: A new segment brings regular orders [k], so £40 weekly office arrangements add steady demand beyond the 200 walk-in bouquets [app], offsetting the 12% cut [an].\n\nPoint 2: Corporate buyers value service over price [k], so the florist avoids competing with the cheaper rival [app], protecting the £25 bouquet margin [an].",
+        "question_text": "Analyse the trade-offs facing Thistle & Bloom in deciding whether it should target corporate clients at £40 rather than cut bouquets to £22.",
+        "model_answer": "Point 1: Corporate contracts at £40 raise spending per order [k], so the 12% rival cut matters less if offices buy weekly [app]; regular contracts smooth demand beyond the 200 walk-in bouquets [an].\n\nPoint 2: A £22 bouquet could hold the 200 weekly buyers [k], while Edinburgh offices may prefer cheaper suppliers [app], so the £40 idea may win few clients [an].\n\nConclusion: Corporate targeting is better, because cutting £25 to £22 erodes revenue while a steady contract diversifies a sole trader's sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "new segment brings regular orders",
-            "corporate buyers value service"
+            "Contracts can raise spending per order and bring regular demand",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "£40 office arrangements beyond 200 bouquets",
-            "avoid cheaper rival"
+            "£40 weekly office arrangements versus the rival's 12% cut",
+            "200 bouquets a week at £25 and a possible cut to £22"
           ],
           "analysis_max_2": [
-            "offsets the 12% cut",
-            "protects £25 margin"
+            "Regular orders reduce reliance on walk-in buyers",
+            "Offices may choose cheaper suppliers, leaving £40 orders few"
           ]
         },
         "qwen_marking_keys": {
@@ -2200,29 +2199,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages a focus group offers Dovetail Toys over its 14 survey replies.",
-        "model_answer": "Point 1: Group discussion sparks ideas [k], so 24 parents can suggest puzzle themes that 14 survey replies cannot [app], guiding the new design [an].\n\nPoint 2: The researcher can probe reactions instantly [k], which may explain the 6% sales slip [app], so the firm learns why past puzzles did not sell [an].",
+        "question_text": "Explain two risks of designing a new wooden puzzle from feedback given by a very small group of parents.",
+        "model_answer": "A small group may have tastes and budgets that differ sharply from the wider market of puzzle buyers [k]. With only 14 survey replies so far, or even a group of 24 parents, personal preferences for puzzle themes or difficulty can dominate the feedback [app]. Designing a puzzle around those few opinions risks producing stock that appeals to a handful of parents rather than enough buyers in Copenhagen [an].\n\nSmall samples give weak evidence about why sales are already slipping [k]. Sales at Dovetail Toys fell by 6% last year, which could be caused by price, rival products or changes in distribution rather than puzzle design alone [app]. If a new design solves a problem that few buyers actually have, producing stock based on that small group's views could fail to reverse the 6% decline [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "group discussion sparks ideas",
-            "researcher probes reactions"
+            "Small non-representative groups skew design conclusions.",
+            "Feedback samples do not isolate the root cause of sales decline."
           ],
           "application_max_2": [
-            "24 parents suggest themes beyond 14 replies",
-            "explain the 6% slip"
+            "14 survey replies and a proposed group of 24 parents in Copenhagen.",
+            "Wooden puzzle sales down 6% last year."
           ],
           "analysis_max_2": [
-            "guides new design",
-            "learn why past puzzles did not sell"
+            "Unrepresentative tastes lead to niche themes that struggle to sell widely.",
+            "Redesigning puzzles misses non-design causes of falling sales."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Copenhagen",
-            "14 survey",
+            "14 survey replies",
+            "24 parents",
             "6%",
-            "£600",
-            "24 parents"
+            "wooden puzzles"
           ]
         }
       },
@@ -2327,20 +2325,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways promotion could help Cinnabar Ceramics match the rival influencer campaign.",
-        "model_answer": "Point 1: Influencers raise awareness [k], so £400 on social media can show the £30 plates to new Mexico City buyers [app], growing the 400-plate base [an].\n\nPoint 2: Promotion can build brand image [k], so hand-painted pieces look desirable beside the rival [app], letting Cinnabar keep £30 rather than falling to £26 [an].",
+        "question_text": "Analyse the trade-offs facing Cinnabar Ceramics in deciding whether it should spend £400 on influencers rather than cut the price to £26.",
+        "model_answer": "Point 1: Influencers reach new buyers [k], so £400 could raise demand for the £30 plates and protect the £12,000 revenue [app]; awareness can grow the 400-plate base without lowering price [an].\n\nPoint 2: A £26 price would instantly undercut the rival [k], and £400 is a gamble if posts fail to convert [app]; a cut may reliably keep 400 plates sold [an].\n\nConclusion: Influencers are better, because a £26 cut reduces margin on all 400 plates while promotion can grow demand without lowering the price.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "influencers raise awareness",
-            "promotion builds brand image"
+            "Influencer promotion can grow demand",
+            "A price cut can win sales through a lower price"
           ],
           "application_max_2": [
-            "£400 reaches new buyers for £30 plates",
-            "keep £30 not £26"
+            "£400 influencers protecting £12,000 revenue on £30 plates",
+            "A £26 cut risking margin on 400 plates"
           ],
           "analysis_max_2": [
-            "grows the 400-plate base",
-            "desirable beside the rival"
+            "Awareness may expand the 400-plate base",
+            "Uncertain conversions make £400 a gamble"
           ]
         },
         "qwen_marking_keys": {
@@ -2454,20 +2452,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Dunlin Outdoor Gear should weigh before repositioning or entering Swedish shops.",
-        "model_answer": "Point 1: Premium repositioning can raise margin on the £180 jacket [k], so part of the £14,000 can build a quality image [app], lifting the flat £210,000 sales per unit [an].\n\nPoint 2: Swedish shops bring new customers [k], but a premium image may put off the hikers who currently buy [app], so the brand could lose its core while chasing growth [an].",
+        "question_text": "Analyse the trade-offs facing Dunlin Outdoor Gear in deciding whether it should enter Swedish shops rather than reposition as premium.",
+        "model_answer": "Point 1: Swedish shops add customers [k], which could raise the flat £210,000 sales without changing the £180 jacket hikers like [app]; new outlets widen distribution without altering the product [an].\n\nPoint 2: The £14,000 budget is limited [k], and moving upmarket could earn more per jacket [app]; repositioning may be more profitable than entering a new market [an].\n\nConclusion: Swedish shops are safer, because keeping the trusted £180 product while adding customers avoids alienating the Bergen hikers who already buy.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "repositioning can raise margin",
-            "new shops bring customers"
+            "New outlets can grow sales",
+            "A premium image can increase profit per unit"
           ],
           "application_max_2": [
-            "£14,000 on a quality image for £180 jackets",
-            "premium may put off current hikers"
+            "Swedish shops versus the flat £210,000 sales and £180 jacket",
+            "The £14,000 budget and the risk of moving upmarket"
           ],
           "analysis_max_2": [
-            "lift sales per unit",
-            "risk losing core buyers"
+            "New customers without changing the trusted product",
+            "Higher margin from repositioning may be more profitable"
           ]
         },
         "qwen_marking_keys": {
@@ -2580,20 +2578,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of segmenting the market for Pippinrow Preserves.",
-        "model_answer": "Point 1: Segmentation identifies distinct groups [k], so farmers' market shoppers wanting organic jam at £10 are a clear target [app], avoiding the supermarket's £4 price [an].\n\nPoint 2: Segmentation guides the marketing mix [k], so the owner can promote quality to the 350 buyers who value local jam [app], protecting the £7 core product [an].",
+        "question_text": "Analyse the trade-offs facing Pippinrow Preserves in deciding whether it should target organic buyers with the £10 jar rather than cut to £6.",
+        "model_answer": "Point 1: Organic jam at £10 earns more per jar [k], so the £4 supermarket undercut matters less to buyers seeking quality [app]; a distinct organic jar gives the 350-buyer base a reason to stay loyal [an].\n\nPoint 2: Cutting to £6 could hold the 350 weekly buyers [k], while organic shoppers in Norwich are a small niche [app], so the new jar may sell too few [an].\n\nConclusion: The organic jar is better, because a sole trader cannot beat a supermarket on price but can win a quality niche.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "identifies distinct groups",
-            "guides the marketing mix"
+            "A premium niche can earn more per sale",
+            "A price cut can retain existing buyers"
           ],
           "application_max_2": [
-            "organic jam at £10 for farmers' market shoppers",
-            "promote quality to 350 buyers"
+            "A £10 organic jar versus the supermarket's £4 price",
+            "350 weekly buyers and a small Norwich organic niche"
           ],
           "analysis_max_2": [
-            "avoids the £4 supermarket price",
-            "protects the £7 core product"
+            "Quality gives buyers a reason not to switch to cheap jam",
+            "A small niche may not replace 350 weekly jar sales"
           ]
         },
         "qwen_marking_keys": {
@@ -2706,20 +2704,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons Ferrand Wines might prefer the £450 survey over the focus group.",
-        "model_answer": "Point 1: A survey reaches more people [k], so 200 buyers beat the 22 tasting replies and the 40 focus-group tasters [app], giving a wider view of label preferences [an].\n\nPoint 2: The £450 survey is cheaper than £1,000 [k], which matters when sales grew only 3% [app], leaving more cash for making the wine [an].",
+        "question_text": "Analyse the trade-offs facing Ferrand Wines in deciding whether it should spend £1,000 on a focus group rather than £450 on a survey.",
+        "model_answer": "Point 1: A focus group explains why buyers like a label [k], giving depth that 22 survey replies cannot [app]; 40 tasters can discuss Malbec labels in detail [an].\n\nPoint 2: The £450 survey covers 200 buyers [k], and with sales up only 3% a wider sample may find trends faster [app]; breadth is more useful for slow growth [an].\n\nConclusion: The survey is better value, because a Mendoza winery with slow growth needs broad data cheaply before spending £1,000 on 40 opinions.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "surveys reach more people",
-            "surveys can be cheaper"
+            "Focus groups explain reasons behind preferences",
+            "Surveys provide broad data from many buyers"
           ],
           "application_max_2": [
-            "200 buyers versus 22 or 40",
-            "£450 versus £1,000 with 3% growth"
+            "40 tasters versus 22 survey replies on Malbec labels",
+            "A £450 survey of 200 buyers with sales up 3%"
           ],
           "analysis_max_2": [
-            "wider view of label preferences",
-            "more cash for production"
+            "Depth helps understand which labels appeal and why",
+            "Breadth may identify trends faster for slow growth"
           ]
         },
         "qwen_marking_keys": {
@@ -2833,20 +2831,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the marketing mix could help Umbra Sunscreens answer the cheaper rival spray.",
-        "model_answer": "Point 1: Product decisions add a recyclable tube [k], so the £16 sunscreen offers an eco benefit the spray lacks [app], justifying the price to beachgoers [an].\n\nPoint 2: Price can fall to £14 [k], narrowing the gap with the rival while keeping many of the 750 bottles sold [app], so demand is protected [an].",
+        "question_text": "Analyse the trade-offs facing Umbra Sunscreens in deciding whether it should use recyclable tubes at £0.50 each rather than cut to £14.",
+        "model_answer": "Point 1: A recyclable tube reinforces reef-safe branding [k], so keeping £16 sustains revenue on 750 bottles [app]; an eco feature gives beachgoers a reason to choose Umbra over the spray [an].\n\nPoint 2: The £375 tube cost reduces profit [k], and a £14 price would match the rival spray immediately [app]; cutting price may defend volume faster [an].\n\nConclusion: The tube is better, because competing on price against a cheaper spray erodes margin while an eco feature supports the premium brand.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "product decisions add features",
-            "price can be lowered"
+            "Eco packaging can reinforce a brand's positioning",
+            "A lower price can match a cheaper rival"
           ],
           "application_max_2": [
-            "recyclable tube on the £16 sunscreen",
-            "price cut to £14"
+            "A recyclable tube at £0.50 on 750 bottles keeping £16",
+            "The £375 tube cost versus cutting to £14"
           ],
           "analysis_max_2": [
-            "eco benefit justifies price",
-            "protect 750-bottle demand"
+            "An eco feature justifies the price to beachgoers",
+            "A price cut may defend volume sooner but lowers margin"
           ]
         },
         "qwen_marking_keys": {
@@ -2960,20 +2958,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Wrenfield Bakers should consider before choosing the loyalty card or the Montreal cafes.",
-        "model_answer": "Point 1: A loyalty card builds repeat custom [k], so it can lift the £260,000 sales from Toronto buyers using little of the £11,000 [app], with little operating strain [an].\n\nPoint 2: Supplying Montreal cafes opens a new market [k], which grows sales of the £5 loaf [app], but a second city may stretch delivery and baking capacity [an].",
+        "question_text": "Analyse the trade-offs facing Wrenfield Bakers in deciding whether it should supply Montreal cafes rather than run a loyalty card.",
+        "model_answer": "Point 1: Montreal cafes bring new customers [k], which could grow the £260,000 sales beyond what local repeat buyers can [app]; new outlets widen distribution for the £5 loaf [an].\n\nPoint 2: The £11,000 budget is limited [k], and a loyalty card deepens Toronto demand for the £5 loaf [app], so it is safer and simpler [an].\n\nConclusion: The loyalty card is better first, because a partnership should secure local demand before stretching baking and delivery into another city. In this case, Annual sales are £260,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "loyalty builds repeat custom",
-            "new market opens sales"
+            "New outlets can bring in new customers",
+            "A loyalty card deepens demand among existing buyers"
           ],
           "application_max_2": [
-            "lift £260,000 with little £11,000",
-            "grow £5 loaf sales in Montreal"
+            "Montreal cafes versus the £260,000 sales",
+            "The £11,000 budget and Toronto demand for the £5 loaf"
           ],
           "analysis_max_2": [
-            "little operating strain",
-            "second city stretches capacity"
+            "Wider distribution could lift sales faster",
+            "Avoiding the strain of a second city lowers risk"
           ]
         },
         "qwen_marking_keys": {
@@ -3086,20 +3084,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways understanding competition could help Zafferano Sauces face the £5 discount sauce.",
-        "model_answer": "Point 1: Knowing rivals reveals a gap [k], so a basil jar at £11 can serve home cooks wanting authentic Naples sauce [app], which the £5 chain jar misses [an].\n\nPoint 2: Competition shows why regulars buy the £8 jar [k], so the owner can stress local recipe quality to keep 500 buyers [app], avoiding a price war [an].",
+        "question_text": "Analyse the trade-offs facing Zafferano Sauces in deciding whether it should target home cooks with the £11 jar rather than cut to £7.",
+        "model_answer": "Point 1: A £11 basil jar earns more per jar [k], so the £5 discount chain matters less to quality-seeking home cooks [app]; authentic Naples sauce gives the jar a point of difference [an].\n\nPoint 2: Cutting to £7 could hold the 500 regulars [k], while a premium niche in Naples is small [app], so the basil jar may not sell enough [an].\n\nConclusion: The basil jar is better, because a small producer cannot undercut a discount chain but can win a loyal quality segment.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "rivals reveal a gap",
-            "competition shows why regulars buy"
+            "A premium product can earn more per sale",
+            "A price cut can retain existing customers"
           ],
           "application_max_2": [
-            "£11 basil jar for authentic sauce",
-            "keep 500 buyers at £8"
+            "A £11 basil jar versus the £5 discount chain",
+            "500 regular buyers and a small Naples premium niche"
           ],
           "analysis_max_2": [
-            "£5 chain jar misses quality",
-            "avoid a price war"
+            "Authentic quality reduces the threat of cheap sauce",
+            "A small niche may not replace 500 regular jars"
           ]
         },
         "qwen_marking_keys": {
@@ -3213,20 +3211,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of using existing online reviews rather than new interviews for Bellweather Rainwear.",
-        "model_answer": "Point 1: Online reviews are cheap [k], so the £300 review costs less than £850 of interviews [app], useful with sales flat at £140,000 [an].\n\nPoint 2: Reviews cover many customers [k], far more than 19 postal replies or 34 commuters [app], so they show wider opinions of the lightweight jacket idea [an].",
+        "question_text": "Analyse the trade-offs facing Bellweather Rainwear in deciding whether it should spend £850 on interviews rather than £300 on reviewing online feedback.",
+        "model_answer": "Point 1: Interviews target commuters directly [k], so 34 people can comment on a lightweight jacket that old reviews cannot [app]; fresh views suit a new product idea [an].\n\nPoint 2: The £300 review uses real customer opinions already available [k], and with flat £140,000 sales spending £850 is risky [app]; existing feedback is efficient [an].\n\nConclusion: Reviewing feedback is better, because a flat business should use cheap data before paying £850 for a small sample. In this case, The firm plans a lightweight jacket and must choose between £850 for interviews with 34 commuters and a £300 review of online customer reviews.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "reviews are cheap",
-            "reviews cover many customers"
+            "Interviews give fresh, targeted views",
+            "Existing reviews are cheap and already available"
           ],
           "application_max_2": [
-            "£300 versus £850 with flat £140,000",
-            "more than 19 or 34 people"
+            "34 commuters commenting on a lightweight jacket",
+            "The £300 review versus £850 with sales flat at £140,000"
           ],
           "analysis_max_2": [
-            "saves cash for a flat business",
-            "shows wider opinions"
+            "A new product needs current commuter opinions",
+            "Cheap existing data limits risk when sales are flat"
           ]
         },
         "qwen_marking_keys": {
@@ -3340,20 +3338,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a gift tin could help Claymore Candles rival the competitor.",
-        "model_answer": "Point 1: Packaging differentiates the product [k], so a tin makes the £24 candle look like a gift [app], appealing to buyers the rival already attracts [an].\n\nPoint 2: A tin protects the candle in transit [k], so fewer of the 480 monthly candles arrive damaged [app], cutting waste and complaints [an].",
+        "question_text": "Analyse the trade-offs facing Claymore Candles in deciding whether it should spend £1.50 a candle on tins rather than £700 on market stalls.",
+        "model_answer": "Point 1: Tins lift the product's gift appeal on all 480 candles [k], so the £24 price is easier to defend against the rival [app]; a premium look may attract gift buyers [an].\n\nPoint 2: Tins cost £720 a month, more than the £700 stall budget [k], and stalls meet new Perth buyers [app]; promotion may grow sales faster [an].\n\nConclusion: Market stalls are better, because £700 reaches new customers while a £720 tin bill mainly changes existing packaging. In this case, The owner is choosing between £1.50 a candle for a tin and £700 on local market stalls, while keeping the £24 price and the same wax formula.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging differentiates the product",
-            "packaging protects in transit"
+            "Gift packaging can strengthen appeal",
+            "Market stalls can reach new customers"
           ],
           "application_max_2": [
-            "£24 candle looks like a gift",
-            "fewer of 480 candles damaged"
+            "A £1.50 tin on 480 candles defending the £24 price",
+            "The £720 monthly tin cost versus £700 stalls in Perth"
           ],
           "analysis_max_2": [
-            "appeals to gift buyers",
-            "cuts waste and complaints"
+            "A premium look attracts gift buyers",
+            "New buyer contacts may grow sales faster than packaging"
           ]
         },
         "qwen_marking_keys": {
@@ -3467,20 +3465,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Ebonrow Bathware should weigh before choosing the bamboo mat or the German retailers.",
-        "model_answer": "Point 1: A bamboo mat targets existing eco buyers [k], so part of the £10,000 can lift the £120,000 sales without a new audience [app], using the trusted Helsinki brand [an].\n\nPoint 2: German retailers open new customers [k], which grows sales of wooden mats [app], but a premium bamboo line may confuse eco buyers who know the original [an].",
+        "question_text": "Analyse the trade-offs facing Ebonrow Bathware in deciding whether it should enter Germany rather than design the bamboo mat.",
+        "model_answer": "Point 1: German retailers add new buyers [k], which could lift the £120,000 sales beyond current eco customers [app]; new outlets widen distribution for the wooden mats [an].\n\nPoint 2: The £10,000 budget is tight [k], and a bamboo mat builds on buyers who already trust the Helsinki brand [app], so it is lower risk [an].\n\nConclusion: The bamboo mat is better now, because with limited cash the firm should extend its trusted range before learning a foreign market. In this case, Sales stand at £120,000 a year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "new product for existing buyers",
-            "new retailers open customers"
+            "New retailers can grow sales",
+            "Extending a trusted range uses known customers"
           ],
           "application_max_2": [
-            "£10,000 lifts £120,000 on trusted brand",
-            "Germany grows wooden mat sales"
+            "German retailers versus the £120,000 sales",
+            "The £10,000 budget and the trusted Helsinki brand"
           ],
           "analysis_max_2": [
-            "uses trusted Helsinki brand",
-            "premium line may confuse eco buyers"
+            "Wider distribution beyond current eco buyers",
+            "Lower risk by building on customers who know the brand"
           ]
         },
         "qwen_marking_keys": {
@@ -3593,20 +3591,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways targeting boutique hotels could help Flaxmere Linens face the £6 supplier.",
-        "model_answer": "Point 1: A niche focuses on special needs [k], so an embroidered napkin at £13 suits boutique hotels wanting elegance [app], which the £6 supplier cannot offer [an].\n\nPoint 2: Niche marketing avoids a price war [k], so the owner can keep the £9 core line for 600 buyers [app], earning more per embroidered sale [an].",
+        "question_text": "Analyse the trade-offs facing Flaxmere Linens in deciding whether it should target boutique hotels with the £13 napkin rather than match £6.",
+        "model_answer": "Point 1: Embroidery at £13 earns more per napkin [k], so the £6 undercut matters less to hotels seeking style [app]; a distinct product gives boutique hotels a reason to choose Flaxmere [an].\n\nPoint 2: Matching £6 could keep the 600 monthly buyers [k], while boutique hotels in Porto are few [app], so the new line may sell too few [an].\n\nConclusion: The niche is better, because a small weaver cannot win a price war but can add value for a specialist segment.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "niche focuses on special needs",
-            "avoids a price war"
+            "A niche product can earn more per sale",
+            "Matching a lower price can retain volume"
           ],
           "application_max_2": [
-            "£13 embroidered napkin for boutique hotels",
-            "keep £9 core for 600 buyers"
+            "A £13 embroidered napkin versus the £6 supplier",
+            "600 monthly buyers and few boutique hotels in Porto"
           ],
           "analysis_max_2": [
-            "£6 supplier lacks elegance",
-            "earn more per embroidered sale"
+            "Style-focused hotels value the distinct product",
+            "A small niche may not replace 600 monthly sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3719,20 +3717,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages a tasting panel offers Gorse & Grain over the 17 feedback cards.",
-        "model_answer": "Point 1: A panel gives direct reactions [k], so 30 regulars can taste the gluten-free loaf that 17 cards cannot judge [app], guiding the recipe [an].\n\nPoint 2: Researchers can ask follow-up questions [k], which may explain the 5% sales fall [app], so the partners learn what customers really want [an].",
+        "question_text": "Analyse the trade-offs facing Gorse & Grain in deciding whether it should spend £750 on a tasting panel rather than £280 on an online poll.",
+        "model_answer": "Point 1: Tasting gives real feedback on the new loaf [k], so £750 beats 17 cards for recipe decisions [app]; 30 regulars can judge the gluten-free loaf before baking [an].\n\nPoint 2: The £280 poll reaches far more than 30 people [k], and with a 5% fall breadth may spot wider trends [app]; a poll could be more useful [an].\n\nConclusion: The panel is worth it, because a new food product needs taste reactions and £25 a regular is fair value before baking.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives direct reactions",
-            "can ask follow-up questions"
+            "Tasting panels provide real product feedback",
+            "Online polls reach more people cheaply"
           ],
           "application_max_2": [
-            "30 regulars taste gluten-free loaf",
-            "explain the 5% fall"
+            "A £750 panel of 30 regulars versus 17 feedback cards on the gluten-free loaf",
+            "The £280 poll and the 5% sales fall"
           ],
           "analysis_max_2": [
-            "guides the recipe",
-            "learn what customers want"
+            "Taste reactions guide the recipe before production",
+            "Breadth may identify wider causes of falling sales"
           ]
         },
         "qwen_marking_keys": {
@@ -3846,20 +3844,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a buy-two-get-one offer could help Heatherbrae Preserves answer the rival's loyalty card.",
-        "model_answer": "Point 1: Sales promotion encourages bulk buying [k], so buy-two-get-one shifts more of the 320 jars quickly [app], matching the rival's incentive [an].\n\nPoint 2: A special offer attracts new customers [k], who may then buy the £11 jar at full price [app], building a base the loyalty card competes for [an].",
+        "question_text": "Analyse the trade-offs facing Heatherbrae Preserves in deciding whether it should use the buy-two-get-one offer rather than spend £0.30 a jar on a new label.",
+        "model_answer": "Point 1: A bulk offer moves 320 jars faster [k], so it directly answers the rival's loyalty card [app]; a promotion can lift short-term sales of the £11 jam [an].\n\nPoint 2: The offer cuts revenue per jar from £11 [k], while a £0.30 label builds a lasting brand for the Adelaide jam [app]; constant discounting may erode margin [an].\n\nConclusion: The label is better, because repeated discounting erodes margin while a small £96 label spend strengthens the product's appeal.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "promotion encourages bulk buying",
-            "offers attract new customers"
+            "Sales promotions can boost short-term sales",
+            "Labelling can build a lasting brand"
           ],
           "application_max_2": [
-            "shift more of 320 jars",
-            "new buyers of the £11 jar"
+            "Buy-two-get-one moving 320 jars versus the rival's loyalty card",
+            "A £0.30 label and the £96 monthly cost for Adelaide jam"
           ],
           "analysis_max_2": [
-            "matches rival's incentive",
-            "builds a base to rival the loyalty card"
+            "Faster sales but lower revenue per jar",
+            "A stronger brand may pay off beyond the promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -3973,20 +3971,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Iverley Gardens should consider before choosing the subscription box or the Seattle stall.",
-        "model_answer": "Point 1: A subscription box creates repeat income [k], so it can lift the flat £175,000 sales from gardeners the firm knows [app], using little of the £8,000 [an].\n\nPoint 2: A Seattle stall reaches new buyers [k], which grows the herb business [app], but a second city splits the founder's attention [an].",
+        "question_text": "Analyse the trade-offs facing Iverley Gardens in deciding whether it should open the Seattle stall rather than launch the subscription box.",
+        "model_answer": "Point 1: Seattle brings new customers [k], which could lift the flat £175,000 beyond current buyers [app]; a weekend stall gives the herbs exposure to a new city [an].\n\nPoint 2: The £8,000 budget is small [k], and a subscription box builds steady orders from Vancouver gardeners [app], so it is less distracting [an].\n\nConclusion: The subscription box is better, because a small firm with flat sales should secure repeat demand before splitting attention across two cities. In this case, Sales are flat at £175,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "subscription creates repeat income",
-            "stall reaches new buyers"
+            "A new stall can attract new customers",
+            "Subscriptions build steady repeat orders"
           ],
           "application_max_2": [
-            "lift £175,000 from known gardeners",
-            "Seattle grows herb sales"
+            "A Seattle stall versus the flat £175,000 sales",
+            "The £8,000 budget and repeat orders from Vancouver gardeners"
           ],
           "analysis_max_2": [
-            "little of £8,000 needed",
-            "second city splits attention"
+            "New-city exposure may grow sales",
+            "Avoiding divided attention protects the small firm"
           ]
         },
         "qwen_marking_keys": {
@@ -4099,20 +4097,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons targeting interior designers could help Junipero Lamps face the rival's 10% price cut.",
-        "model_answer": "Point 1: A distinct segment values design [k], so a premium lamp at £60 appeals to interior designers in Valencia [app], avoiding the rival's 10% cut [an].\n\nPoint 2: Focused marketing builds loyalty [k], so the 300 monthly buyers can be offered styling advice the cheaper rival lacks [app], protecting the £40 lamp [an].",
+        "question_text": "Analyse the trade-offs facing Junipero Lamps in deciding whether it should target interior designers with the £60 lamp rather than cut to £36.",
+        "model_answer": "Point 1: A £60 design lamp earns more per sale [k], so the 10% rival cut matters less to style-conscious buyers [app]; a distinctive design justifies the higher price [an].\n\nPoint 2: Cutting to £36 could keep the 300 monthly buyers [k], while designers in Valencia are few [app], so the premium lamp may sell too few [an].\n\nConclusion: The designer niche is better, because a sole trader cannot win a price war but can charge more for distinctive design.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "segment values design",
-            "focused marketing builds loyalty"
+            "A design-led product can command a premium price",
+            "A price cut can hold onto existing buyers"
           ],
           "application_max_2": [
-            "£60 lamp for Valencia designers",
-            "styling advice for 300 buyers"
+            "A £60 lamp versus the rival's 10% cut from £40",
+            "300 monthly buyers and few designers in Valencia"
           ],
           "analysis_max_2": [
-            "avoids rival's 10% cut",
-            "protects the £40 lamp"
+            "Style-conscious buyers accept the premium",
+            "A narrow niche may not replace 300 monthly sales"
           ]
         },
         "qwen_marking_keys": {
@@ -4226,20 +4224,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits the £250 ceramic report offers Kelso Stoneware over more interviews.",
-        "model_answer": "Point 1: A report costs less [k], so £250 leaves more cash than £600 of interviews for a partnership in a slow sales year [app], funding the new glaze [an].\n\nPoint 2: Reports cover wider trends [k], beyond 20 postal replies and 30 Dunedin potters [app], so the partners see demand across the ceramics market [an].",
+        "question_text": "Analyse the trade-offs facing Kelso Stoneware in deciding whether it should spend £600 on interviews rather than £250 on the ceramic report.",
+        "model_answer": "Point 1: Interviews reveal potters' views on the new glaze [k], depth that 20 survey replies cannot provide [app]; 30 local potters can react to the glaze directly [an].\n\nPoint 2: The £250 report gives wider trends [k], and with slow sales a small partnership cannot spare £600 [app], so existing data is more practical [an].\n\nConclusion: The report is better value, because a small firm in a slow year should use cheap broad data before paying for 30 interviews.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "reports cost less",
-            "reports cover wider trends"
+            "Interviews provide detailed reactions to a product",
+            "Reports give broad, low-cost market data"
           ],
           "application_max_2": [
-            "£250 versus £600 in a slow year",
-            "beyond 20 replies and 30 potters"
+            "30 potters' views on the new glaze versus 20 survey replies",
+            "The £250 report versus £600 with slow sales in Dunedin"
           ],
           "analysis_max_2": [
-            "funds the new glaze",
-            "shows wider market demand"
+            "Direct glaze reactions reduce launch risk",
+            "Broad data is more practical when cash is tight"
           ]
         },
         "qwen_marking_keys": {
@@ -4352,20 +4350,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways premium packaging could help Lundy Gemstones answer the rival's new pendant range.",
-        "model_answer": "Point 1: Packaging differentiates a product [k], so a £90 pendant in a fine box looks special beside the rival [app], justifying the price [an].\n\nPoint 2: Packaging protects jewellery [k], so fewer of the 200 monthly pendants get scratched [app], reducing returns and complaints [an].",
+        "question_text": "Analyse the trade-offs facing Lundy Gemstones in deciding whether it should spend £8 a pendant on packaging rather than £500 on magazine adverts.",
+        "model_answer": "Point 1: Fine packaging adds gift appeal to all 200 pendants [k], so the £90 price stays justified beside the rival [app]; a premium box supports the product's premium image [an].\n\nPoint 2: Packaging costs £1,600 a month, more than £500 once [k], and adverts reach new Cape Town buyers [app]; promotion may grow sales faster [an].\n\nConclusion: Magazine adverts are better, because £500 reaches new customers while £1,600 of boxes mainly changes how existing buyers see the pendant. In this case, The owner is choosing between £8 a pendant on premium packaging and £500 on local magazine adverts, keeping the £90 price.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging differentiates a product",
-            "packaging protects jewellery"
+            "Premium packaging supports a gift or premium image",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£90 pendant in a fine box",
-            "fewer of 200 pendants scratched"
+            "£8 a pendant on 200 pendants versus £500 magazine adverts",
+            "The £1,600 monthly packaging cost in Cape Town"
           ],
           "analysis_max_2": [
-            "justifies price beside rival",
-            "reduces returns"
+            "A fine box justifies the £90 price",
+            "New buyers may grow sales faster than packaging changes"
           ]
         },
         "qwen_marking_keys": {
@@ -4479,20 +4477,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Marrow & Finch should weigh before launching sauces or selling in London shops.",
-        "model_answer": "Point 1: Brand extension uses known buyers [k], so sauces can lift the £150,000 sales using the trusted Brighton name [app], with part of the £10,000 [an].\n\nPoint 2: London shops bring new customers [k], which grows sales of charcuterie [app], but a new city and product may dilute the butcher image [an].",
+        "question_text": "Analyse the trade-offs facing Marrow & Finch in deciding whether it should sell boards in London rather than extend the brand into sauces.",
+        "model_answer": "Point 1: London shops add new customers [k], which could lift the £150,000 sales beyond current buyers [app]; new outlets widen distribution for the charcuterie boards [an].\n\nPoint 2: The £10,000 budget is modest [k], and sauces use the trusted Brighton butcher name [app], so extension is less risky than a new city [an].\n\nConclusion: Sauces are the better step, because a firm should use its trusted name before spending to enter a distant market. In this case, Annual sales are £150,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "brand extension uses known buyers",
-            "new shops bring customers"
+            "New shops can increase sales",
+            "Brand extension uses existing customer trust"
           ],
           "application_max_2": [
-            "sauces lift £150,000 on trusted name",
-            "London grows charcuterie sales"
+            "London shops versus the £150,000 sales",
+            "The £10,000 budget and the trusted Brighton butcher name for sauces"
           ],
           "analysis_max_2": [
-            "trusted Brighton name lowers risk",
-            "may dilute the butcher image"
+            "Wider distribution could grow sales",
+            "Lower risk by building on the trusted name"
           ]
         },
         "qwen_marking_keys": {
@@ -4605,20 +4603,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways understanding customer behaviour could help Nambucca Sandals face the cheaper rival.",
-        "model_answer": "Point 1: Behaviour shows what surfers value [k], so a grippy sole at £30 meets a real need the cheap sandal misses [app], justifying the price [an].\n\nPoint 2: Behaviour shows why buyers choose the £22 sandal [k], so the owner can promote local leather quality to keep 800 pairs sold [app], avoiding a price war [an].",
+        "question_text": "Analyse the trade-offs facing Nambucca Sandals in deciding whether it should target surfers with the £30 sole rather than cut to £19.",
+        "model_answer": "Point 1: A grippy sole at £30 earns more per pair [k], so the cheaper rival matters less to surfers wanting grip [app]; a specific need gives the sandal a clear advantage [an].\n\nPoint 2: Cutting to £19 could keep the 800 monthly buyers [k], while surfers in Denpasar are a narrow group [app], so the new sole may sell too few [an].\n\nConclusion: The surfer niche is better, because a small maker cannot win a price war but can serve a specific need.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "behaviour shows what buyers value",
-            "behaviour shows why buyers choose"
+            "A specialised product can earn more per sale",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "grippy sole at £30 for surfers",
-            "keep 800 pairs at £22"
+            "A £30 grippy sole versus cheaper rival sandals",
+            "800 monthly buyers and a narrow surfer group in Denpasar"
           ],
           "analysis_max_2": [
-            "cheap sandal misses the need",
-            "avoid a price war"
+            "Grip meets a need price-focused rivals miss",
+            "A narrow niche may not replace 800 monthly pairs"
           ]
         },
         "qwen_marking_keys": {
@@ -4731,20 +4729,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of the £320 online poll over the tasting panel for Caroni Cocoa.",
-        "model_answer": "Point 1: A poll reaches more people [k], so it can gather views from far more than 16 replies or 28 tasters [app], widening evidence for the salted bar [an].\n\nPoint 2: The £320 poll costs less than £700 [k], which matters when sales growth is slow [app], leaving cash for making the new bar [an].",
+        "question_text": "Analyse the trade-offs facing Caroni Cocoa in deciding whether it should spend £700 on a tasting panel rather than £320 on an online poll.",
+        "model_answer": "Point 1: A panel gives real taste reactions to the salted bar [k], depth that 16 replies cannot match [app]; 28 tasters can comment on flavour in detail [an].\n\nPoint 2: The £320 poll reaches more buyers for less [k], and with slow growth breadth may guide the recipe better [app], so it is more efficient [an].\n\nConclusion: The poll is better value, because a slow-growth firm needs wide cheap feedback before paying £700 for 28 opinions. In this case, The manager must choose between £700 for a panel of 28 tasters and a £320 online poll to guide a new salted bar, as sales growth has been slow.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "polls reach more people",
-            "polls cost less"
+            "Tasting panels give detailed product reactions",
+            "Online polls provide broad, cheap feedback"
           ],
           "application_max_2": [
-            "more than 16 or 28 people",
-            "£320 versus £700 with slow growth"
+            "28 tasters' reactions to the salted bar versus 16 replies",
+            "The £320 poll versus £700 with slow growth in Caracas"
           ],
           "analysis_max_2": [
-            "wider evidence for the salted bar",
-            "cash saved for production"
+            "Flavour detail helps develop the new bar",
+            "Breadth may guide the recipe more efficiently"
           ]
         },
         "qwen_marking_keys": {
@@ -4857,20 +4855,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways trade shows could help Quillon Tools respond to the rival's discount.",
-        "model_answer": "Point 1: Trade shows allow personal selling [k], so staff can demonstrate why the £28 tool beats a discounted rival [app], winning trade buyers [an].\n\nPoint 2: Shows raise brand awareness [k], reaching buyers beyond the 450 monthly tools sold [app], so demand can grow without cutting price [an].",
+        "question_text": "Analyse the trade-offs facing Quillon Tools in deciding whether it should spend £400 on trade shows rather than £0.80 a tool on a stronger finish.",
+        "model_answer": "Point 1: Shows reach new Sheffield buyers [k], so £400 can grow demand for the £28 tool despite the rival's discount [app]; demonstrations can win trade buyers [an].\n\nPoint 2: A stronger finish improves all 450 tools for £360 [k], making the £28 price easier to defend [app]; product quality may work better than promotion [an].\n\nConclusion: Trade shows are better, because reaching new customers grows sales while a finish mainly improves existing tools. In this case, The manager is choosing between £0.80 a tool for a stronger finish and £400 on local trade shows, keeping the £28 price.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "shows allow personal selling",
-            "shows raise awareness"
+            "Trade shows can generate new sales leads",
+            "A better finish can strengthen the product"
           ],
           "application_max_2": [
-            "demonstrate £28 tool against rival",
-            "beyond 450 monthly tools"
+            "£400 shows reaching buyers beyond 450 tools at £28",
+            "A £360 finish on 450 tools versus the rival's discount"
           ],
           "analysis_max_2": [
-            "wins trade buyers",
-            "grows demand without price cut"
+            "New buyers can offset the rival's discount",
+            "Improved quality helps defend the current price"
           ]
         },
         "qwen_marking_keys": {
@@ -4983,20 +4981,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Redbourn Cider should weigh before building a premium brand or selling in Wales.",
-        "model_answer": "Point 1: A premium brand can raise margin per bottle [k], so part of the £13,000 can lift value from the £190,000 sales [app], using the Hereford reputation [an].\n\nPoint 2: Selling in Wales opens new customers [k], which grows sales of dry cider [app], but a premium image might put off price-sensitive drinkers [an].",
+        "question_text": "Analyse the trade-offs facing Redbourn Cider in deciding whether it should sell in Wales rather than build a premium brand.",
+        "model_answer": "Point 1: Wales brings new drinkers [k], which could grow the £190,000 sales beyond current customers [app]; new outlets widen distribution for the dry cider [an].\n\nPoint 2: The £13,000 budget is limited [k], and a premium brand earns more per bottle [app], so it may be more profitable with less risk [an].\n\nConclusion: Selling in Wales is better, because new customers grow volume without narrowing the appeal of the trusted Hereford cider. In this case, Annual sales are £190,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "premium raises margin",
-            "new market opens customers"
+            "New markets can grow sales",
+            "Premium branding can raise profit per bottle"
           ],
           "application_max_2": [
-            "£13,000 lifts value from £190,000",
-            "Wales grows dry cider sales"
+            "Welsh drinkers versus the £190,000 sales",
+            "The £13,000 budget and the trusted Hereford cider"
           ],
           "analysis_max_2": [
-            "uses Hereford reputation",
-            "premium may put off buyers"
+            "Wider distribution increases sales volume",
+            "Higher margin may be more profitable with lower risk"
           ]
         },
         "qwen_marking_keys": {
@@ -5234,20 +5232,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a chef panel could improve data validity for Tarragon Foods.",
-        "model_answer": "Point 1: Experts give informed answers [k], so 26 chefs can judge a herb blend better than 18 email replies [app], improving validity [an].\n\nPoint 2: The researcher can clarify questions live [k], reducing misunderstanding [app], so the £650 panel produces clearer data than a £290 questionnaire [an].",
+        "question_text": "Analyse the trade-offs facing Tarragon Foods in deciding whether it should spend £650 on a panel of 26 chefs rather than £290 on a questionnaire.",
+        "model_answer": "Point 1: Chef expertise improves the accuracy of feedback on a herb blend [k], so the £650 buys reliable expert views from 26 local chefs in Montpellier [app]. With sales flat, detailed expert guidance may help create a blend that sells [an].\n\nPoint 2: The £290 questionnaire can reach far more people than 26 chefs [k], and with flat sales a wider sample may be more valid than a small expert panel [app]. Breadth may reveal what ordinary buyers want from the new blend [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "experts give informed answers",
-            "clarify questions live"
+            "Expert opinion can improve accuracy of research",
+            "A larger sample gives broader, more representative data"
           ],
           "application_max_2": [
-            "26 chefs judge the blend",
-            "£650 versus £290 questionnaire"
+            "£650 panel of 26 local chefs in Montpellier",
+            "£290 questionnaire reaching more buyers"
           ],
           "analysis_max_2": [
-            "improves validity",
-            "clearer data"
+            "Expert detail may help design a blend that reverses flat sales",
+            "A wider sample may better reflect what ordinary buyers want"
           ]
         },
         "qwen_marking_keys": {
@@ -5360,20 +5358,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a resealable pouch could help Vellore Spice Traders match the rival's new pack.",
-        "model_answer": "Point 1: Packaging adds convenience [k], so a resealable pouch keeps spices fresh [app], giving the £12 pack an edge over the rival [an].\n\nPoint 2: Packaging differentiates the product [k], so the new pouch makes Vellore's spices stand out in Kochi shops [app], protecting the 1,000 monthly packs [an].",
+        "question_text": "Analyse the trade-offs facing Vellore Spice Traders in deciding whether it should spend £0.40 a pack on resealable pouches rather than £450 on local radio advertising.",
+        "model_answer": "Point 1: A pouch improves every one of the 1,000 packs [k], so the £12 price stays competitive with the rival's new pouch in Kochi [app]. Keeping spices fresh may win repeat buyers and protect monthly sales [an].\n\nPoint 2: Pouches cost £400 a month, close to the one-off £450 radio budget [k], and radio advertising can reach new Kochi buyers [app]. New customers could grow sales beyond the current 1,000 packs, which a packaging change cannot do [an].\n\nConclusion: Spend £450 on radio advertising. The £400 spent on pouches only changes existing packs, while advertising can bring in new customers and grow demand.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging adds convenience",
-            "packaging differentiates"
+            "Packaging improvement benefits existing units",
+            "Advertising can attract new customers"
           ],
           "application_max_2": [
-            "keeps £12 spices fresh",
-            "stand out in Kochi shops"
+            "£0.40 pouch on 1,000 packs (£400 a month)",
+            "£450 radio advertising reaching new Kochi buyers"
           ],
           "analysis_max_2": [
-            "edge over rival",
-            "protect 1,000 packs"
+            "Fresher spices may win repeat purchases",
+            "New customers can grow sales beyond current packs"
           ]
         },
         "qwen_marking_keys": {
@@ -5610,29 +5608,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of targeting executives for Zorn Leather Goods.",
-        "model_answer": "Point 1: Targeting focuses effort [k], so a £80 monogrammed wallet can be promoted to Cordoba executives [app], avoiding the 12% cheaper rival [an].\n\nPoint 2: A specific group has shared needs [k], so the owner can design a wallet executives value [app], earning more from the 220 monthly buyers [an].",
+        "question_text": "Analyse the pressure on Zorn Leather Goods of competing against a rival that is 12% cheaper.",
+        "model_answer": "Price becomes the deciding factor for buyers when products appear similar in design and quality [k]. Zorn Leather Goods makes leather wallets in Cordoba that sell for £55 and currently sells 220 wallets a month, while a rival sells at a price 12% cheaper [app]. Shoppers looking for an everyday leather wallet can save money immediately by choosing the cheaper rival rather than Zorn's £55 version [an].\n\nSmall-scale sole traders rarely have the cost base to win a prolonged price-cutting battle [k]. Zorn produces and sells 220 wallets a month as a sole trader in Cordoba, Argentina, so fixed costs such as workshop rent and tools are spread over a modest volume [app]. Matching a 12% cheaper rival by cutting the price on all 220 monthly sales would shrink revenue on wallets it already sells successfully, reducing income available to cover its own leather and workshop costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "targeting focuses effort",
-            "specific group has shared needs"
+            "Price dominates in homogeneous product markets",
+            "Small firms lack cost scale for price wars"
           ],
           "application_max_2": [
-            "£80 monogrammed wallet for executives",
-            "design for the 220 buyers"
+            "£55 wallets and 220 sold monthly",
+            "Rival 12% cheaper in Cordoba"
           ],
           "analysis_max_2": [
-            "avoids the 12% cheaper rival",
-            "earns more per wallet"
+            "Immediate savings lure buyers to cheaper wallet",
+            "Across-the-board cut erodes existing margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cordoba",
+            "12% cheaper",
             "£55",
             "220 wallets",
-            "12%",
-            "£80"
+            "Cordoba"
           ]
         }
       },
@@ -5736,20 +5733,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons the £260 online poll might suit Ashgrove Dairy better than interviews.",
-        "model_answer": "Point 1: A poll is cheaper [k], so £260 saves cash for a partnership whose sales have barely moved [app], leaving more for the flavoured cheese [an].\n\nPoint 2: Polls reach more people [k], far beyond 21 replies or 30 Wellington shoppers [app], so the partners see wider tastes [an].",
+        "question_text": "Analyse the trade-offs facing Ashgrove Dairy in deciding whether it should spend £720 on interviews with 30 shoppers rather than £260 on an online poll.",
+        "model_answer": "Point 1: Interviews explore why shoppers like certain flavours [k], giving depth that 21 postal replies cannot provide for the new flavoured cheese [app]. Understanding reasons may help the partners design a cheese that lifts sales [an].\n\nPoint 2: The £260 poll reaches more buyers [k], and with sales barely moving a small partnership needs breadth cheaply [app]. Wider responses may guide the cheese better than 30 Wellington opinions [an].\n\nConclusion: Choose the £260 online poll. With flat sales, a small firm should gather wide data cheaply before paying £720 for 30 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "polls are cheaper",
-            "polls reach more people"
+            "Interviews give depth and explanation",
+            "Online polls give breadth at low cost"
           ],
           "application_max_2": [
-            "£260 saves cash with flat sales",
-            "beyond 21 or 30 people"
+            "£720 interviews with 30 Wellington shoppers",
+            "£260 poll reaching more buyers"
           ],
           "analysis_max_2": [
-            "more cash for the cheese",
-            "wider view of tastes"
+            "Deeper reasons may help design a cheese that lifts sales",
+            "Wider responses may guide the flavour better"
           ]
         },
         "qwen_marking_keys": {
@@ -5861,20 +5858,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a glass pump could help Belmere Cosmetics answer the rival's packaging.",
-        "model_answer": "Point 1: Packaging supports brand positioning [k], so a glass pump makes the £38 serum look premium in Seoul [app], matching the rival's packaging [an].\n\nPoint 2: A pump improves hygiene [k], so users of the 650 monthly bottles get cleaner application [app], adding a functional benefit [an].",
+        "question_text": "Analyse the trade-offs facing Belmere Cosmetics in deciding whether it should spend £1.20 a bottle on glass pumps rather than £500 on local influencer posts.",
+        "model_answer": "Point 1: A glass pump lifts the serum's premium image [k], so the £38 price stays strong against the rival's new packaging in Seoul [app]. A better-looking bottle can justify the price and encourage repeat purchases [an].\n\nPoint 2: Pumps cost £780 a month, more than a one-off £500 on influencers [k], and influencer posts can reach new Seoul buyers [app]. Reaching new customers may grow sales faster than changing the bottles of existing buyers [an].\n\nConclusion: Spend £500 on influencer posts. The £500 reaches new customers, while £780 of pumps mainly changes existing bottles.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging supports positioning",
-            "pump improves hygiene"
+            "Packaging can support a premium image",
+            "Promotion can reach new customers"
           ],
           "application_max_2": [
-            "premium look for £38 serum",
-            "650 bottles cleaner use"
+            "£1.20 glass pump on 650 bottles (£780 a month)",
+            "£500 influencer posts reaching new Seoul buyers"
           ],
           "analysis_max_2": [
-            "matches rival's packaging",
-            "adds functional benefit"
+            "Premium look can justify price and win repeat purchases",
+            "New customers may grow sales faster than a packaging change"
           ]
         },
         "qwen_marking_keys": {
@@ -6112,20 +6109,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways understanding buyer behaviour could help Drayton Grain face the rival's 8% price cut.",
-        "model_answer": "Point 1: Behaviour reveals health concerns [k], so a £9 granola box serves Winnipeg buyers wanting nutrition [app], which the cheaper cereal misses [an].\n\nPoint 2: Behaviour shows why 1,400 boxes sell [k], so the owner can stress taste and value [app], keeping buyers without matching the 8% cut [an].",
+        "question_text": "Analyse the trade-offs facing Drayton Grain in deciding whether it should target health buyers with the £9 granola box rather than cut the price to £5.50.",
+        "model_answer": "Point 1: Granola at £9 earns more per box [k], so the rival's 8% cut matters less to health-focused buyers in Winnipeg [app]. A distinct nutrition benefit can build loyalty among buyers the rival does not serve [an].\n\nPoint 2: A cut to £5.50 could keep the 1,400 monthly boxes [k], while health buyers in Winnipeg are a small niche [app]. Cutting price protects the £8,400 monthly revenue in a market where the rival is already cheaper [an].\n\nConclusion: Target health buyers with the £9 granola box. A cereal maker cannot win a price war, but it can serve a distinct need and earn more per sale.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "behaviour reveals health concerns",
-            "behaviour shows why boxes sell"
+            "A differentiated product can earn more per unit",
+            "A price cut can protect existing sales volume"
           ],
           "application_max_2": [
-            "£9 granola for health buyers",
-            "keep 1,400 boxes sold"
+            "£9 granola box for health buyers in Winnipeg",
+            "1,400 monthly boxes and £8,400 revenue vs a £5.50 cut"
           ],
           "analysis_max_2": [
-            "cheaper cereal misses nutrition",
-            "avoid matching 8% cut"
+            "A nutrition benefit can build a loyal niche",
+            "A price cut protects revenue against a cheaper rival"
           ]
         },
         "qwen_marking_keys": {
@@ -6238,20 +6235,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a larger sample could improve research for Everly Skincare.",
-        "model_answer": "Point 1: A bigger sample improves reliability [k], so 25 local women give fuller views than 15 replies [app], guiding the night cream better [an].\n\nPoint 2: More respondents reduce the effect of odd opinions [k], which matters when sales have stalled over a year [app], so results are more trustworthy [an].",
+        "question_text": "Analyse the trade-offs facing Everly Skincare in deciding whether it should spend £625 on a panel of 25 women rather than £240 on a questionnaire.",
+        "model_answer": "Point 1: A panel can probe opinions in depth [k], so 25 local women give richer input than 15 short survey replies [app]. Depth may reveal why sales have stalled and guide the new night cream [an].\n\nPoint 2: The £240 questionnaire can reach many more people [k], and with stalled sales breadth may be more reliable [app]. Wider responses could identify demand the small panel misses [an].\n\nConclusion: Choose the £240 questionnaire. A small firm should seek a wide sample cheaply before paying £625 for just 25 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "bigger sample improves reliability",
-            "more respondents reduce odd opinions"
+            "Panels provide depth of opinion",
+            "Questionnaires give breadth at lower cost"
           ],
           "application_max_2": [
-            "25 women versus 15 replies",
-            "stalled sales over a year"
+            "£625 panel of 25 women in Ljubljana",
+            "£240 questionnaire reaching more buyers"
           ],
           "analysis_max_2": [
-            "guides the night cream",
-            "more trustworthy results"
+            "Depth may explain stalled sales and guide the cream",
+            "Wider responses may reveal demand a small panel misses"
           ]
         },
         "qwen_marking_keys": {
@@ -6364,20 +6361,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a gift box could help Falstone Bakery answer the rival's discount.",
-        "model_answer": "Point 1: Packaging adds perceived value [k], so a £14 cake in a gift box looks worth the price despite the rival's discount [app][an].\n\nPoint 2: A box protects the cake [k], so fewer of the 380 monthly cakes are damaged [app], cutting waste [an].",
+        "question_text": "Analyse the trade-offs facing Falstone Bakery in deciding whether it should spend £0.90 a cake on gift boxes rather than £400 on local advertising.",
+        "model_answer": "Point 1: Gift boxes lift appeal on all 380 cakes [k], so the £14 price resists the rival's discount in Belfast [app]. Better presentation can support repeat custom among existing buyers [an].\n\nPoint 2: Boxes cost £342 a month, close to £400 once [k], and adverts can reach new Belfast buyers [app]. New customers could grow sales faster than improving the packaging of existing cakes [an].\n\nConclusion: Spend £400 on advertising. Advertising reaches new customers, while £342 of boxes mainly changes the existing 380 cakes.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging adds perceived value",
-            "packaging protects the cake"
+            "Packaging can defend the price of existing units",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£14 cake looks worth the price",
-            "fewer of 380 cakes damaged"
+            "£0.90 gift box on 380 cakes (£342 a month)",
+            "£400 advertising reaching new Belfast buyers"
           ],
           "analysis_max_2": [
-            "answers the rival's discount",
-            "cuts waste"
+            "Better presentation can support repeat custom",
+            "New customers may grow sales faster"
           ]
         },
         "qwen_marking_keys": {
@@ -6490,29 +6487,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Glenmark Toys should weigh before the educational line or the Kyoto shops.",
-        "model_answer": "Point 1: An educational line targets existing buyers [k], so part of the £12,000 can lift the £165,000 sales on the trusted Osaka name [app], with low risk [an].\n\nPoint 2: Kyoto shops bring new customers [k], which grows sales of blocks [app], but the educational line may not appeal to all buyers [an].",
+        "question_text": "Explain two reasons why Glenmark Toys' educational block line might attract fewer buyers than expected.",
+        "model_answer": "A product designed around learning may appeal to a narrower group of buyers than general wooden toys [k]. Some parents buying blocks for imaginative play may not want an explicitly educational set, which is the founder's stated worry about the new line [app]. If the range attracts only a slice of current buyers, Glenmark Toys could struggle to lift annual sales far beyond £165,000 [an].\n\nNew products also require buyers to notice and understand what makes them different [k]. Within a limited £12,000 budget, the company cannot fund both product development and heavy promotion, so many Osaka parents may never hear why the educational blocks justify their price [app]. Weak awareness at launch would leave stock sitting unsold and reduce the cash available for the rest of the £12,000 plan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "educational line targets existing buyers",
-            "shops bring new customers"
+            "Niche positioning narrows the customer base.",
+            "New products face customer awareness barriers."
           ],
           "application_max_2": [
-            "£12,000 lifts £165,000 on Osaka name",
-            "Kyoto grows block sales"
+            "Founder worries educational line will not appeal to all block buyers.",
+            "£12,000 budget split between product and promotion in Osaka."
           ],
           "analysis_max_2": [
-            "low risk with known buyers",
-            "educational line may not appeal"
+            "Sales growth on £165,000 turnover may fall short.",
+            "Unsold stock ties up scarce cash from the £12,000 budget."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Osaka",
-            "£165,000",
+            "educational block line",
             "£12,000",
-            "educational",
-            "Kyoto"
+            "£165,000",
+            "Osaka"
           ]
         }
       },
@@ -6616,20 +6612,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of segmenting tourists for Inchfield Coffee.",
-        "model_answer": "Point 1: Segmentation finds a distinct group [k], so a £30 gift pack suits tourists wanting a souvenir [app], avoiding the 10% cheaper rival [an].\n\nPoint 2: Segmentation guides the product [k], so packaging can be designed for travellers in Addis Ababa [app], earning more from the 900 monthly buyers [an].",
+        "question_text": "Analyse the trade-offs facing Inchfield Coffee in deciding whether it should target tourists with the £30 gift pack rather than cut the price to £18.",
+        "model_answer": "Point 1: A £30 gift pack earns more per sale [k], so the 10% cheaper rival matters less to souvenir buyers in Addis Ababa [app]. Tourists seeking a local gift may pay more for convenient packaging [an].\n\nPoint 2: Cutting to £18 could keep the 900 monthly buyers [k], but tourists in Addis Ababa are seasonal [app]. A gift pack may be unreliable when tourist numbers fall, while a price cut protects year-round volume [an].\n\nConclusion: Target tourists with the £30 gift pack. A small roaster cannot win a price war, but can charge more for a local gift.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "segmentation finds a distinct group",
-            "segmentation guides the product"
+            "A gift pack can earn a higher price",
+            "Tourist demand can be seasonal and unreliable"
           ],
           "application_max_2": [
-            "£30 gift pack for tourists",
-            "packaging for travellers"
+            "£30 gift pack for tourists in Addis Ababa",
+            "900 monthly buyers paying £20 vs an £18 cut"
           ],
           "analysis_max_2": [
-            "avoids the 10% cheaper rival",
-            "earn more per sale"
+            "Souvenir buyers may pay a premium for convenience",
+            "Seasonal tourists make the gift pack less reliable than a price cut"
           ]
         },
         "qwen_marking_keys": {
@@ -6743,20 +6739,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a panel could reduce research bias for Jade & Loom.",
-        "model_answer": "Point 1: A panel can ask neutral questions [k], reducing leading prompts that 19 feedback replies might contain [app], so views are truer [an].\n\nPoint 2: Researchers can include varied local buyers [k], avoiding a narrow sample [app], which matters when sales are flat this year [an].",
+        "question_text": "Analyse the trade-offs facing Jade & Loom in deciding whether it should spend £600 on a panel of 24 local buyers rather than £230 on an online poll.",
+        "model_answer": "Point 1: A panel gives controlled, less biased feedback [k], so 24 local buyers can judge the new cushion pattern better than 19 thin replies [app]. Structured views may guide a pattern that reverses flat sales [an].\n\nPoint 2: The £230 poll reaches more people [k], and with flat sales a wider sample may reduce bias better [app]. Broader responses could show what a larger market wants from the cushion [an].\n\nConclusion: Choose the £230 online poll. A small partnership should gather broad views cheaply before paying £600 for 24 people.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel asks neutral questions",
-            "panel includes varied buyers"
+            "Panels give controlled, less biased feedback",
+            "A wider sample can also reduce bias"
           ],
           "application_max_2": [
-            "beyond 19 feedback replies",
-            "varied buyers with flat sales"
+            "£600 panel of 24 local buyers in Tirana",
+            "£230 poll reaching more buyers"
           ],
           "analysis_max_2": [
-            "truer views",
-            "avoids a narrow sample"
+            "Structured views may guide a pattern that lifts flat sales",
+            "Broader responses may show wider market tastes"
           ]
         },
         "qwen_marking_keys": {
@@ -6869,20 +6865,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways social media ads could help Knapton Activewear answer the rival's new colour.",
-        "model_answer": "Point 1: Social media is a wide medium [k], so £450 can show the £26 shorts to new Bangkok gym-goers [app], answering the rival's launch [an].\n\nPoint 2: Ads can highlight the logo [k], giving the 700 monthly shorts a distinct look [app], so buyers see a reason to choose Knapton [an].",
+        "question_text": "Analyse the trade-offs facing Knapton Activewear in deciding whether it should spend £450 on social media ads rather than £0.70 a short on printed logos.",
+        "model_answer": "Point 1: Ads can reach new customers [k], so £450 can grow demand for the £26 shorts in Bangkok [app]. Reaching new gym-goers may grow sales beyond the current 700 monthly shorts [an].\n\nPoint 2: Logos cost £490 a month, more than £450 once [k], but they mark all 700 shorts [app]. A visible logo can build a lasting brand among existing buyers that a short ad campaign cannot [an].\n\nConclusion: Spend £450 on social media ads. The ads reach new buyers, while £490 of printing mainly changes existing stock.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "social media is a wide medium",
-            "ads highlight the logo"
+            "Advertising can attract new customers",
+            "A logo can build a lasting brand on existing stock"
           ],
           "application_max_2": [
-            "£450 reaches new Bangkok buyers",
-            "distinct look for 700 shorts"
+            "£450 social media ads reaching new Bangkok buyers",
+            "£0.70 logo on 700 shorts (£490 a month)"
           ],
           "analysis_max_2": [
-            "answers the rival's launch",
-            "gives buyers a reason"
+            "New gym-goers may grow sales beyond 700 shorts",
+            "A visible logo may build brand loyalty over time"
           ]
         },
         "qwen_marking_keys": {
@@ -6995,20 +6991,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Larkspur Preserves should weigh before the gift box line or selling in Auckland.",
-        "model_answer": "Point 1: A gift box line uses known buyers [k], so part of the £7,500 can lift the £110,000 sales on the trusted Christchurch name [app], with low risk [an].\n\nPoint 2: Auckland opens new customers [k], which grows jam sales [app], but a second city may stretch the small team too far [an].",
+        "question_text": "Analyse the trade-offs facing Larkspur Preserves in deciding whether it should sell in Auckland rather than add a premium gift box line.",
+        "model_answer": "Point 1: Auckland brings new customers [k], which could lift the £110,000 sales beyond local Christchurch buyers [app]. A second city can grow jam sales if the brand appeals there [an].\n\nPoint 2: The £7,500 budget is small [k], and a gift box line uses the trusted Christchurch jams [app]. A second city may stretch the small team too far, risking the existing business [an].\n\nConclusion: Add the gift box line first. A small team should deepen local demand before stretching into another city.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "gift boxes use known buyers",
-            "Auckland opens new customers"
+            "A new city can bring new customers",
+            "A new line for local buyers is less risky"
           ],
           "application_max_2": [
-            "£7,500 lifts £110,000 on trusted name",
-            "Auckland grows jam sales"
+            "Auckland reaching new buyers beyond £110,000 sales",
+            "£7,500 budget and Christchurch gift box line"
           ],
           "analysis_max_2": [
-            "low risk with local buyers",
-            "second city stretches the team"
+            "A second city may grow sales if the brand travels",
+            "Stretching the small team could risk existing demand"
           ]
         },
         "qwen_marking_keys": {
@@ -7121,20 +7117,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competitor analysis could help Mossbank Pottery face the 10% cheaper rival.",
-        "model_answer": "Point 1: Analysis reveals a gap [k], so a £24 hand-painted mug can serve gift buyers the cheaper rival ignores [app], justifying the price [an].\n\nPoint 2: Analysis shows the rival's strength on price [k], so the owner can promote Aveiro craft to keep 340 buyers [app], avoiding a price war [an].",
+        "question_text": "Analyse the trade-offs facing Mossbank Pottery in deciding whether it should target gift buyers with the £24 hand-painted mug rather than cut the price to £14.",
+        "model_answer": "Point 1: A £24 hand-painted mug earns more per sale [k], so the 10% cheaper rival matters less to gift buyers in Aveiro [app]. Unique craft can justify a higher price and build a loyal niche [an].\n\nPoint 2: Cutting to £14 could keep the 340 monthly buyers [k], but gift buyers in Aveiro are a small niche [app]. A new mug may sell too few to replace the volume from the existing 340 buyers [an].\n\nConclusion: Target gift buyers with the £24 mug. A small potter cannot win a price war, but can charge for craft.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "analysis reveals a gap",
-            "analysis shows rival strengths"
+            "A differentiated product can earn a higher price",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "£24 hand-painted mug for gifts",
-            "promote Aveiro craft to 340 buyers"
+            "£24 hand-painted mug for gift buyers in Aveiro",
+            "340 monthly buyers paying £16 vs a £14 cut"
           ],
           "analysis_max_2": [
-            "serve ignored buyers",
-            "avoid a price war"
+            "Unique craft can justify price and build loyalty",
+            "A small niche may not replace existing sales volume"
           ]
         },
         "qwen_marking_keys": {
@@ -7247,20 +7243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits the £270 online poll offers Osterley Mills over interviews.",
-        "model_answer": "Point 1: The poll is cheaper [k], so £270 saves cash for a partnership in a slow sales year [app], leaving more for the new towel [an].\n\nPoint 2: Online polls reach more people [k], beyond 23 replies and 32 Leeds shoppers [app], so the partners see wider towel preferences [an].",
+        "question_text": "Analyse the trade-offs facing Osterley Mills in deciding whether it should spend £640 on interviews with 32 shoppers rather than £270 on an online poll.",
+        "model_answer": "Point 1: Interviews can probe towel weight preferences [k], giving depth that 23 survey replies lack for the new towel [app]. Understanding why buyers like a weight may guide a better product [an].\n\nPoint 2: The £270 poll reaches more buyers [k], and with a slow sales year breadth is cheaper [app]. Wider responses may show what most buyers want from the towel [an].\n\nConclusion: Choose the £270 online poll. A small partnership should gather wide data cheaply before paying £640 for 32 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "poll is cheaper",
-            "polls reach more people"
+            "Interviews give detailed, exploratory feedback",
+            "Online polls give breadth at lower cost"
           ],
           "application_max_2": [
-            "£270 saves cash in a slow year",
-            "beyond 23 replies and 32 shoppers"
+            "£640 interviews with 32 Leeds shoppers",
+            "£270 poll reaching more buyers"
           ],
           "analysis_max_2": [
-            "more cash for the towel",
-            "wider preferences"
+            "Deeper reasons may guide a better towel",
+            "Wider responses may show what most buyers want"
           ]
         },
         "qwen_marking_keys": {
@@ -7373,20 +7369,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways advertising could help Pine & Pillar answer the rival's new design.",
-        "model_answer": "Point 1: Advertising raises awareness [k], so £500 can show Milan buyers why the £65 shelf is well made [app], answering the rival [an].\n\nPoint 2: Ads can stress durability from the varnish [k], giving the 280 monthly shelves a selling point [app], so buyers choose Pine & Pillar [an].",
+        "question_text": "Analyse the trade-offs facing Pine & Pillar in deciding whether it should spend £500 on advertising rather than £2 a shelf on stronger varnish.",
+        "model_answer": "Point 1: Ads reach new Milan buyers [k], so £500 can grow demand for the £65 shelf [app]. New customers may raise sales beyond the current 280 monthly shelves [an].\n\nPoint 2: Varnish costs £560 a month, more than £500 once [k], but it improves all 280 shelves [app]. A more durable shelf makes the £65 price easier to defend against the rival's new design [an].\n\nConclusion: Spend £500 on advertising. The ads reach new customers, while £560 of varnish mainly changes existing shelves.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "advertising raises awareness",
-            "ads stress durability"
+            "Advertising can attract new customers",
+            "Product improvement can defend an existing price"
           ],
           "application_max_2": [
-            "£500 shows quality of £65 shelf",
-            "280 shelves gain a selling point"
+            "£500 advertising reaching new Milan buyers",
+            "£2 varnish on 280 shelves (£560 a month)"
           ],
           "analysis_max_2": [
-            "answers the rival's design",
-            "buyers choose Pine & Pillar"
+            "New buyers may raise sales beyond 280 shelves",
+            "Durability can defend the £65 price against the rival"
           ]
         },
         "qwen_marking_keys": {
@@ -7624,20 +7620,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of building a student customer profile for Stanhope Books.",
-        "model_answer": "Point 1: A profile identifies shared needs [k], so a £20 three-book bundle can suit Oxford students on a budget [app], avoiding the 8% cheaper rival [an].\n\nPoint 2: A profile guides marketing [k], so the owner can promote to the 700 monthly buyers directly [app], raising spend per visit [an].",
+        "question_text": "Analyse the trade-offs facing Stanhope Books in deciding whether it should target students with the £20 three-book bundle rather than cut the price to £10.",
+        "model_answer": "Point 1: A £20 bundle raises spend per sale [k], so the 8% cheaper rival matters less to students seeking value packs in Oxford [app]. Bundling can increase revenue from the same 700 monthly buyers [an].\n\nPoint 2: A cut to £10 could keep the 700 monthly buyers [k], but students are price-sensitive [app]. A £20 bundle may not sell if students switch to the cheaper rival [an].\n\nConclusion: Target students with the £20 bundle. A cut to £10 halves revenue per sale, while a bundle serves a known group at a higher value.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "profile identifies shared needs",
-            "profile guides marketing"
+            "Bundling can raise spend per sale",
+            "Price-sensitive buyers may respond better to a cut"
           ],
           "application_max_2": [
-            "£20 bundle for Oxford students",
-            "promote to 700 buyers"
+            "£20 three-book bundle for Oxford students",
+            "700 monthly buyers paying £12 vs a £10 cut"
           ],
           "analysis_max_2": [
-            "avoids 8% cheaper rival",
-            "raises spend per visit"
+            "A bundle can raise revenue from existing buyers",
+            "Students may switch to the 8% cheaper rival"
           ]
         },
         "qwen_marking_keys": {
@@ -7751,20 +7747,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages a panel offers Thornefield Bakery over its 17 feedback replies.",
-        "model_answer": "Point 1: A panel gives structured tasting [k], so 28 local people can judge the spicy filling that 17 forms cannot [app], guiding the recipe [an].\n\nPoint 2: Researchers can ask why buyers like a flavour [k], which may explain flat sales this year [app], so the partners learn what is missing [an].",
+        "question_text": "Analyse the trade-offs facing Thornefield Bakery in deciding whether it should spend £560 on a panel of 28 local people rather than a £220 survey.",
+        "model_answer": "Point 1: A panel can taste the new filling [k], so £560 buys structured feedback that beats 17 thin forms for a food launch [app]. Tasting gives direct reactions that guide the spicy empanada recipe [an].\n\nPoint 2: The £220 survey reaches more people [k], and with flat sales breadth may reveal wider tastes [app]. More responses could identify demand a small panel misses [an].\n\nConclusion: Choose the £560 panel. A new empanada needs real taste feedback, and £20 per person is fair value for guiding the recipe.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives structured tasting",
-            "can ask why buyers like a flavour"
+            "Panels give direct product tasting",
+            "Surveys can reach a wider audience"
           ],
           "application_max_2": [
-            "28 people judge spicy filling",
-            "explain flat sales"
+            "£560 panel of 28 local people in Buenos Aires",
+            "£220 survey reaching more buyers"
           ],
           "analysis_max_2": [
-            "guides the recipe",
-            "learn what is missing"
+            "Tasting reactions guide the filling recipe",
+            "More responses may reveal wider tastes"
           ]
         },
         "qwen_marking_keys": {
@@ -7878,20 +7874,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a sturdier box could help Underwood Games answer the rival's new box.",
-        "model_answer": "Point 1: Packaging protects the product [k], so a sturdier box keeps game pieces safe [app], matching the rival's new box [an].\n\nPoint 2: Packaging differentiates the game [k], so the £35 box looks better on Montreal shelves [app], supporting the 420 monthly games [an].",
+        "question_text": "Analyse the trade-offs facing Underwood Games in deciding whether it should spend £1.50 a game on sturdier boxes rather than £400 on local radio ads.",
+        "model_answer": "Point 1: A sturdier box improves all 420 games [k], so the £35 price is easier to defend against the rival's new box [app]. Better protection may reduce damage and returns, keeping buyers satisfied [an].\n\nPoint 2: Boxes cost £630 a month, more than £400 once [k], and radio reaches new Montreal buyers [app]. New customers could grow sales beyond the current 420 games, which a box change cannot [an].\n\nConclusion: Spend £400 on radio advertising. The ads reach new customers, while £630 of boxes only changes existing games.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "packaging protects the product",
-            "packaging differentiates"
+            "A packaging change improves existing units",
+            "Radio advertising can reach new customers"
           ],
           "application_max_2": [
-            "keeps game pieces safe",
-            "£35 box better on Montreal shelves"
+            "£1.50 sturdier box on 420 games (£630 a month)",
+            "£400 radio ads reaching new Montreal buyers"
           ],
           "analysis_max_2": [
-            "matches rival's box",
-            "support 420 games"
+            "Better protection may reduce damage and returns",
+            "New buyers may grow sales beyond 420 games"
           ]
         },
         "qwen_marking_keys": {
@@ -8130,20 +8126,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons targeting foodie buyers could help Westbrook Cheeses face the 12% cheaper rival.",
-        "model_answer": "Point 1: Foodies demand quality [k], so an aged cheese at £28 serves Waterford buyers the cheap rival misses [app], justifying the price [an].\n\nPoint 2: A clear segment guides production [k], so the owner can focus the 450 monthly packs on taste [app], keeping demand despite the 12% cut [an].",
+        "question_text": "Analyse the trade-offs facing Westbrook Cheeses in deciding whether it should target foodies with the £28 aged cheese rather than cut the price to £16.",
+        "model_answer": "Point 1: Aged cheese at £28 earns more per pack [k], so the 12% cheaper rival matters less to quality buyers in Waterford [app]. Foodies seeking quality may pay more for an aged product [an].\n\nPoint 2: Cutting to £16 could keep the 450 monthly packs [k], but foodies in Waterford are few [app]. An aged line may sell too few to replace the volume from existing buyers [an].\n\nConclusion: Target foodies with the £28 cheese. A small maker cannot win a price war, but can charge for quality.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "foodies demand quality",
-            "clear segment guides production"
+            "A premium product can earn more per unit",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "£28 aged cheese for Waterford",
-            "focus 450 packs on taste"
+            "£28 aged cheese for Waterford foodies",
+            "450 monthly packs paying £18 vs a £16 cut"
           ],
           "analysis_max_2": [
-            "cheap rival misses quality",
-            "keep demand despite 12% cut"
+            "Quality buyers may pay a premium for aged cheese",
+            "A small foodie niche may not replace lost volume"
           ]
         },
         "qwen_marking_keys": {
@@ -8257,20 +8253,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits the £250 online poll offers Yewbank Oils over the tasting panel.",
-        "model_answer": "Point 1: A poll reaches more people [k], so it can gather views from more than 20 replies or 28 tasters [app], widening evidence for the new oil [an].\n\nPoint 2: The £250 poll costs less than £700 [k], which matters with slow sales growth [app], saving cash for production [an].",
+        "question_text": "Analyse the trade-offs facing Yewbank Oils in deciding whether it should spend £700 on a tasting panel rather than £250 on an online poll.",
+        "model_answer": "Point 1: A panel gives real taste reactions [k], so 28 tasters can judge the new oil better than 20 tasting forms [app]. Direct tasting can guide a blend that suits buyers [an].\n\nPoint 2: The £250 poll reaches more buyers [k], and with slow growth breadth may guide the oil better [app]. Wider responses may reveal demand a small panel misses [an].\n\nConclusion: Choose the £250 online poll. A slow-growth firm needs wide, cheap feedback before paying £700 for just 28 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "poll reaches more people",
-            "poll costs less"
+            "Panels give direct taste feedback",
+            "Online polls give breadth at lower cost"
           ],
           "application_max_2": [
-            "more than 20 or 28 people",
-            "£250 versus £700 with slow growth"
+            "£700 panel of 28 tasters in Split",
+            "£250 poll reaching more buyers"
           ],
           "analysis_max_2": [
-            "wider evidence for the oil",
-            "saves cash"
+            "Tasting reactions may guide a better oil",
+            "Wider responses may reveal demand a small panel misses"
           ]
         },
         "qwen_marking_keys": {
@@ -8383,20 +8379,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways social media advertising could help Zelten Bags answer the rival's new colour.",
-        "model_answer": "Point 1: Social media reaches many buyers [k], so £380 can show Gdansk customers the £22 bag [app], answering the rival's launch [an].\n\nPoint 2: Ads can show the embroidery [k], giving the 600 monthly bags a distinct look [app], so buyers see a reason to choose Zelten [an].",
+        "question_text": "Analyse the trade-offs facing Zelten Bags in deciding whether it should spend £380 on social media ads rather than £0.90 a bag on embroidery.",
+        "model_answer": "Point 1: Ads can reach new customers [k], so £380 can grow demand for the £22 bag in Gdansk [app]. New buyers may raise sales beyond the current 600 monthly bags [an].\n\nPoint 2: Embroidery costs £540 a month, more than £380 once [k], but it marks all 600 bags [app]. A distinct design can build a brand among existing buyers [an].\n\nConclusion: Spend £380 on social media ads. The ads reach new buyers, while £540 of embroidery mainly changes existing stock.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "social media reaches many buyers",
-            "ads show the embroidery"
+            "Advertising can attract new customers",
+            "Embroidery can build a brand on existing stock"
           ],
           "application_max_2": [
-            "£380 reaches Gdansk buyers for £22 bag",
-            "distinct look for 600 bags"
+            "£380 social media ads reaching new Gdansk buyers",
+            "£0.90 embroidery on 600 bags (£540 a month)"
           ],
           "analysis_max_2": [
-            "answers the rival's colour",
-            "buyers choose Zelten"
+            "New buyers may grow sales beyond 600 bags",
+            "A distinct design may build buyer loyalty"
           ]
         },
         "qwen_marking_keys": {
@@ -8635,20 +8631,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways customer insight could help Birch & Bough face the 10% cheaper rival.",
-        "model_answer": "Point 1: Insight reveals style preferences [k], so a £45 designer cover can suit Oslo bloggers the cheap rival misses [app], justifying the price [an].\n\nPoint 2: Insight shows why 320 covers sell [k], so the owner can stress handmade quality [app], keeping buyers without matching the 10% cut [an].",
+        "question_text": "Analyse the trade-offs facing Birch & Bough in deciding whether it should target interior bloggers with the £45 designer cover rather than cut the price to £27.",
+        "model_answer": "Point 1: A £45 designer cover earns more per sale [k], so the 10% cheaper rival matters less to style buyers in Oslo [app]. Bloggers seeking design may pay a premium for a distinctive cover [an].\n\nPoint 2: Cutting to £27 could keep the 320 monthly buyers [k], but bloggers in Oslo are a small niche [app]. A designer cover may sell too few to replace the volume from existing buyers [an].\n\nConclusion: Target interior bloggers with the £45 cover. A small maker cannot win a price war, but can charge for design.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "insight reveals preferences",
-            "insight shows why covers sell"
+            "A designer product can earn a higher price",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
             "£45 designer cover for Oslo bloggers",
-            "stress handmade quality"
+            "320 monthly buyers paying £30 vs a £27 cut"
           ],
           "analysis_max_2": [
-            "cheap rival misses style",
-            "avoid matching 10% cut"
+            "Style buyers may pay a premium for design",
+            "A small blogger niche may not replace lost volume"
           ]
         },
         "qwen_marking_keys": {
@@ -8762,20 +8758,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways careful questionnaire design could help Cedarvale Teas with its research.",
-        "model_answer": "Point 1: Clear questions get honest answers [k], so a panel of 30 can judge the spice blend better than 18 cards [app], giving reliable guidance [an].\n\nPoint 2: Unbiased wording avoids distortion [k], so the £240 poll can be trusted to show tastes [app], useful when sales are flat [an].",
+        "question_text": "Analyse the trade-offs facing Cedarvale Teas in deciding whether it should spend £660 on a panel of 30 people rather than £240 on an online poll.",
+        "model_answer": "Point 1: A panel gives detailed taste views [k], so 30 people can guide the spice blend better than 18 feedback cards [app]. Detailed reactions may help create a blend that lifts flat sales [an].\n\nPoint 2: The £240 poll can reach more buyers [k], and with flat sales breadth is cheaper [app]. Wider responses may identify tastes the small panel misses [an].\n\nConclusion: Choose the £240 online poll. A partnership with flat sales should gather broad data cheaply before paying £660 for 30 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "clear questions get honest answers",
-            "unbiased wording avoids distortion"
+            "Panels give detailed taste feedback",
+            "Online polls give breadth at lower cost"
           ],
           "application_max_2": [
-            "30 judge the blend over 18 cards",
-            "trust the £240 poll"
+            "£660 panel of 30 people in Colombo",
+            "£240 poll reaching more buyers"
           ],
           "analysis_max_2": [
-            "reliable guidance",
-            "useful with flat sales"
+            "Detailed reactions may guide a blend that lifts sales",
+            "Wider responses may reveal tastes a small panel misses"
           ]
         },
         "qwen_marking_keys": {
@@ -8889,20 +8885,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways advertising could build brand awareness for Dunmore Sports.",
-        "model_answer": "Point 1: Ads repeat the brand name [k], so £350 can show Durban buyers the £18 bottle [app], raising recognition against the rival [an].\n\nPoint 2: Advertising can show the grip sleeve [k], giving the 550 monthly bottles a distinct look [app], so buyers remember Dunmore [an].",
+        "question_text": "Analyse the trade-offs facing Dunmore Sports in deciding whether it should spend £350 on advertising rather than £0.60 a bottle on grip sleeves.",
+        "model_answer": "Point 1: Ads build brand awareness [k], so £350 can grow demand for the £18 bottle in Durban [app]. More buyers recognising the brand may raise sales beyond 550 bottles [an].\n\nPoint 2: Sleeves cost £330 a month, close to £350 once [k], but they improve all 550 bottles [app]. A grip sleeve gives a functional edge that advertising alone cannot provide [an].\n\nConclusion: Spend £350 on advertising. Advertising reaches new buyers, while £330 of sleeves mainly changes existing stock.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "ads repeat the brand name",
-            "ads show the product feature"
+            "Advertising can build brand awareness",
+            "A product feature can give a functional edge"
           ],
           "application_max_2": [
-            "£350 reaches Durban buyers for £18 bottle",
-            "distinct look for 550 bottles"
+            "£350 advertising reaching new Durban buyers",
+            "£0.60 sleeve on 550 bottles (£330 a month)"
           ],
           "analysis_max_2": [
-            "raises recognition against rival",
-            "buyers remember Dunmore"
+            "Greater awareness may grow sales beyond 550 bottles",
+            "A grip sleeve offers a functional benefit to buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -9014,20 +9010,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors that shape Elmcrest Dairy's strategic choice.",
-        "model_answer": "Point 1: An organic yoghurt targets known buyers [k], so part of the £11,500 can lift the £155,000 sales in Aarhus [app], using the trusted dairy name [an].\n\nPoint 2: Shops in Sweden open new customers [k], which grows yoghurt sales [app], but an organic line may narrow the current customer base [an].",
+        "question_text": "Analyse the trade-offs facing Elmcrest Dairy in deciding whether it should enter Sweden rather than launch an organic yoghurt.",
+        "model_answer": "Point 1: Shops in Sweden bring new customers [k], which could raise the £155,000 sales beyond local Aarhus buyers [app]. A new market can grow yoghurt sales if the brand appeals there [an].\n\nPoint 2: The £11,500 budget is limited [k], and an organic yoghurt builds on trusted Aarhus buyers [app]. An organic line may narrow the customer base, but it is lower risk than funding foreign shops [an].\n\nConclusion: Launch the organic yoghurt first. A firm should deepen trusted demand before funding foreign shops.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "organic targets known buyers",
-            "shops open new customers"
+            "A new market can bring new customers",
+            "A new line for trusted buyers is lower risk"
           ],
           "application_max_2": [
-            "£11,500 lifts £155,000 in Aarhus",
-            "Sweden grows yoghurt sales"
+            "Sweden shops reaching new buyers beyond £155,000 sales",
+            "£11,500 budget and organic yoghurt on the Aarhus brand"
           ],
           "analysis_max_2": [
-            "uses trusted dairy name",
-            "organic may narrow buyers"
+            "A new market may grow sales if the brand appeals",
+            "Trusted local demand is safer than funding foreign shops"
           ]
         },
         "qwen_marking_keys": {
@@ -9140,20 +9136,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways focusing on product benefits could help Foxglove Crafts face the 8% cheaper rival.",
-        "model_answer": "Point 1: Benefits show warmth [k], so a £48 merino scarf serves Boulder hikers the cheap rival misses [app], justifying the price [an].\n\nPoint 2: Benefits explain why 280 scarves sell [k], so the owner can promote comfort [app], keeping buyers without matching the 8% cut [an].",
+        "question_text": "Analyse the trade-offs facing Foxglove Crafts in deciding whether it should target hikers with the £48 merino scarf rather than cut the price to £30.",
+        "model_answer": "Point 1: Merino at £48 earns more per scarf [k], so the 8% cheaper rival matters less to hikers seeking warmth in Boulder [app]. Hikers value a real benefit and may pay more for merino [an].\n\nPoint 2: Cutting to £30 could keep the 280 monthly buyers [k], but hikers in Boulder are a limited group [app]. A merino scarf may sell too few to replace the volume from existing buyers [an].\n\nConclusion: Target hikers with the £48 scarf. A small knitter cannot win a price war, but can charge for a real benefit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "benefits show warmth",
-            "benefits explain why scarves sell"
+            "A benefit-led product can earn a higher price",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "£48 merino scarf for hikers",
-            "promote comfort to 280 buyers"
+            "£48 merino scarf for Boulder hikers",
+            "280 monthly buyers paying £34 vs a £30 cut"
           ],
           "analysis_max_2": [
-            "cheap rival misses warmth",
-            "avoid matching 8% cut"
+            "Hikers may pay a premium for warmth",
+            "A limited hiker niche may not replace lost volume"
           ]
         },
         "qwen_marking_keys": {
@@ -9267,20 +9263,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits a panel offers Granite & Glass over its 16 short-form replies.",
-        "model_answer": "Point 1: A panel gives detailed views [k], so 25 local people can react to the new tumbler that 16 forms cannot [app], guiding the design [an].\n\nPoint 2: Researchers can clarify questions [k], which helps when sales have barely moved [app], so the partners learn what buyers really want [an].",
+        "question_text": "Analyse the trade-offs facing Granite & Glass in deciding whether it should spend £600 on a panel of 25 local people rather than £220 on an online survey.",
+        "model_answer": "Point 1: A panel gives rich reactions [k], so £600 buys detailed feedback that beats 16 forms for a new glassware design [app]. Direct reactions can guide a tumbler that lifts flat sales [an].\n\nPoint 2: The £220 survey reaches more people [k], and with flat sales a wider sample may help [app]. More responses may show what most buyers want from the tumbler [an].\n\nConclusion: Choose the £220 online survey. A small firm should gather broad feedback cheaply before paying £600 for 25 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives detailed views",
-            "researchers clarify questions"
+            "Panels give rich product feedback",
+            "Surveys reach a wider audience"
           ],
           "application_max_2": [
-            "25 react to new tumbler",
-            "sales barely moved"
+            "£600 panel of 25 local people in Tampere",
+            "£220 survey reaching more buyers"
           ],
           "analysis_max_2": [
-            "guides the design",
-            "learn what buyers want"
+            "Direct reactions may guide a tumbler that lifts sales",
+            "More responses may show what most buyers want"
           ]
         },
         "qwen_marking_keys": {
@@ -9393,20 +9389,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways engraving could strengthen Harbour & Hill's brand identity.",
-        "model_answer": "Point 1: A printed mark is part of identity [k], so engraving the £24 mug makes Queenstown buyers recognise it [app], matching the rival's design [an].\n\nPoint 2: Personalisation adds meaning [k], so the 500 monthly mugs become keepsakes [app], building loyalty to Harbour & Hill [an].",
+        "question_text": "Analyse the trade-offs facing Harbour & Hill in deciding whether it should spend £1.20 a mug on engraving rather than £420 on social media ads.",
+        "model_answer": "Point 1: Engraving strengthens identity on all 500 mugs [k], so the £24 price stays distinctive against the rival's new design [app]. Personalised mugs may build loyalty and repeat purchases [an].\n\nPoint 2: Engraving costs £600 a month, more than £420 once [k], and ads can reach new Queenstown buyers [app]. New customers may grow sales faster than changing existing mugs [an].\n\nConclusion: Spend £420 on social media ads. The ads reach new customers, while £600 of engraving mainly changes existing mugs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mark is part of identity",
-            "personalisation adds meaning"
+            "Engraving can strengthen brand identity",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "engraved £24 mug in Queenstown",
-            "500 mugs as keepsakes"
+            "£1.20 engraving on 500 mugs (£600 a month)",
+            "£420 social media ads reaching new Queenstown buyers"
           ],
           "analysis_max_2": [
-            "matches rival's design",
-            "builds loyalty"
+            "Personalised mugs may build loyalty",
+            "New buyers may grow sales faster"
           ]
         },
         "qwen_marking_keys": {
@@ -9519,20 +9515,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Ivory Lane should weigh before the silk scarf or the Chennai shops.",
-        "model_answer": "Point 1: A silk scarf targets known buyers [k], so part of the £8,000 can lift the £125,000 sales in Bangalore [app], using the trusted brand [an].\n\nPoint 2: Chennai shops open new customers [k], which grows scarf sales [app], but a silk line may not suit the existing cotton brand [an].",
+        "question_text": "Analyse the trade-offs facing Ivory Lane in deciding whether it should open Chennai shops rather than launch a silk scarf.",
+        "model_answer": "Point 1: Chennai brings new customers [k], which could lift the £125,000 sales beyond local Bangalore buyers [app]. New shops can grow scarf sales if the brand appeals there [an].\n\nPoint 2: The £8,000 budget is modest [k], and a silk scarf builds on trusted Bangalore buyers [app]. A silk line may not suit the existing cotton brand, but it is less risky than funding new shops [an].\n\nConclusion: Launch the silk scarf first. A firm should stay true to its brand before funding new shops.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "silk targets known buyers",
-            "shops open new customers"
+            "A new city can bring new customers",
+            "A new line for trusted buyers is less risky"
           ],
           "application_max_2": [
-            "£8,000 lifts £125,000 in Bangalore",
-            "Chennai grows scarf sales"
+            "Chennai shops reaching new buyers beyond £125,000 sales",
+            "£8,000 budget and a silk scarf on the Bangalore brand"
           ],
           "analysis_max_2": [
-            "uses trusted brand",
-            "silk may not suit the brand"
+            "A new city may grow sales if the brand appeals",
+            "Funding new shops is riskier than a new line"
           ]
         },
         "qwen_marking_keys": {
@@ -9645,20 +9641,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways targeting restaurants could help Juniper & Co face the 10% cheaper rival.",
-        "model_answer": "Point 1: A buyer segment has shared needs [k], so a £38 heavy-duty apron suits Salzburg restaurants [app], avoiding the 10% cheaper rival [an].\n\nPoint 2: Segmenting guides design [k], so the owner can make aprons restaurants want [app], earning more than the 360 monthly buyers at £26 [an].",
+        "question_text": "Analyse the trade-offs facing Juniper & Co in deciding whether it should target restaurants with the £38 heavy-duty apron rather than cut the price to £23.",
+        "model_answer": "Point 1: A £38 heavy-duty apron earns more per sale [k], so the 10% cheaper rival matters less to restaurants in Salzburg [app]. Restaurants value durability and may pay a premium for heavy-duty aprons [an].\n\nPoint 2: Cutting to £23 could keep the 360 monthly buyers [k], but restaurants in Salzburg are few [app]. A heavy-duty apron may sell too few to replace the volume from existing buyers [an].\n\nConclusion: Target restaurants with the £38 apron. A small maker cannot win a price war, but can charge for durability.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "segment has shared needs",
-            "segmenting guides design"
+            "A durable product can earn a higher price",
+            "A price cut can retain existing volume"
           ],
           "application_max_2": [
-            "£38 heavy-duty apron for restaurants",
-            "design for 360 buyers"
+            "£38 heavy-duty apron for Salzburg restaurants",
+            "360 monthly buyers paying £26 vs a £23 cut"
           ],
           "analysis_max_2": [
-            "avoids 10% cheaper rival",
-            "earn more per apron"
+            "Restaurants may pay a premium for durability",
+            "A small restaurant niche may not replace lost volume"
           ]
         },
         "qwen_marking_keys": {
@@ -9772,20 +9768,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits a panel offers Kilbride Clothing over 21 short survey replies.",
-        "model_answer": "Point 1: A panel gives visual reactions [k], so 32 local people can judge the new print that 21 replies cannot [app], guiding the design [an].\n\nPoint 2: Researchers can ask follow-ups [k], which helps explain flat sales [app], so the firm learns what designs buyers want [an].",
+        "question_text": "Analyse the trade-offs facing Kilbride Clothing in deciding whether it should spend £640 on a panel of 32 local people rather than £250 on a questionnaire.",
+        "model_answer": "Point 1: A panel shows reactions to the print [k], so £640 buys visual feedback that beats 21 replies for a design decision [app]. Direct reactions can guide a print that lifts flat sales [an].\n\nPoint 2: The £250 questionnaire can reach more buyers [k], and with flat sales breadth may be more useful [app]. Wider responses may show which designs sell best [an].\n\nConclusion: Choose the £250 questionnaire. A firm with flat sales needs wide feedback before paying £640 for 32 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives visual reactions",
-            "researchers ask follow-ups"
+            "Panels give direct visual feedback",
+            "Questionnaires give breadth at lower cost"
           ],
           "application_max_2": [
-            "32 judge the new print",
-            "explain flat sales"
+            "£640 panel of 32 local people in Derry",
+            "£250 questionnaire reaching more buyers"
           ],
           "analysis_max_2": [
-            "guides the design",
-            "learn desired designs"
+            "Visual reactions may guide a print that lifts sales",
+            "Wider responses may reveal the best-selling design"
           ]
         },
         "qwen_marking_keys": {
@@ -9898,29 +9894,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a wooden frame could help Linden Print answer the rival's framed print.",
-        "model_answer": "Point 1: A frame adds value [k], so the £28 print with a wooden frame matches the rival in Leipzig [app], justifying the price [an].\n\nPoint 2: Framing protects the print [k], so fewer of the 440 monthly prints get damaged [app], reducing returns [an].",
+        "question_text": "Explain two reasons why customer perception of quality matters for Linden Print's £28 art prints.",
+        "model_answer": "Perceived quality allows a business to charge a premium price instead of competing only on cost [k]. Art buyers are buying decoration for their homes or workplaces, so how exclusive and well-made a print feels helps justify Linden Print's £28 price in Leipzig [app]. If buyers see the prints as special pieces of art rather than generic posters, they are less tempted by a rival offering a different presentation [an].\n\nStrong quality perceptions also support repeat purchases and word-of-mouth recommendations [k]. Selling 440 prints a month as a sole trader depends on customers trusting that each print will look good on their wall and match what they expected [app]. Once that trust is built, Linden Print can keep the £28 price firm without needing to discount heavily whenever a competitor changes its offer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "frame adds value",
-            "frame protects the print"
+            "Perceived quality supports premium pricing.",
+            "Quality reputation drives repeat buying and recommendations."
           ],
           "application_max_2": [
-            "£28 framed print in Leipzig",
-            "fewer of 440 damaged"
+            "High-quality art prints sold at £28 in Leipzig against a rival's framed print.",
+            "440 prints a month sold by a sole trader."
           ],
           "analysis_max_2": [
-            "matches rival",
-            "reduces returns"
+            "Buyers who see artistic value resist rival offers without a price cut.",
+            "Customer trust protects repeat sales volume and keeps discounting unnecessary."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Leipzig",
             "£28",
+            "art prints",
             "440 prints",
-            "£1.75",
-            "£380"
+            "Leipzig"
           ]
         }
       },
@@ -10024,29 +10019,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Merrivale Foods should weigh before the protein bar or the Melbourne shops.",
-        "model_answer": "Point 1: A protein bar targets known gym buyers [k], so part of the £13,500 can lift the £185,000 sales in Brisbane [app], using the trusted snack brand [an].\n\nPoint 2: Melbourne shops open new customers [k], which grows bar sales [app], but a protein line may narrow the customer base [an].",
+        "question_text": "Explain two risks for Merrivale Foods of targeting its snack bars mainly at gym customers in Brisbane.",
+        "model_answer": "Concentrating on one customer group makes sales vulnerable to changes in that group's tastes or habits [k]. Gym-goers in Brisbane are a defined niche, and if they move on to a rival protein snack or change their fitness routines, Merrivale Foods has few other buyers to fall back on [app]. That narrow demand base could leave annual sales stuck below or falling from the current £185,000 [an].\n\nSpecialising in a protein line also limits how far the founder can diversify within the £13,500 budget [k]. Money spent developing and marketing a protein bar specifically for gyms cannot easily be turned into a product aimed at wider family snack buyers [app]. Because the founder is already concerned the protein line may narrow the customer base, tying scarce capital to one segment increases the cost of guessing its demand wrongly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "protein targets known buyers",
-            "shops open new customers"
+            "Segment concentration exposes sales to niche preference shifts.",
+            "Targeted product development reduces flexibility of limited capital."
           ],
           "application_max_2": [
-            "£13,500 lifts £185,000 in Brisbane",
-            "Melbourne grows bar sales"
+            "Protein bar aimed at local gyms in Brisbane and £185,000 steady sales.",
+            "£13,500 investment budget and founder's worry about a narrower base."
           ],
           "analysis_max_2": [
-            "uses trusted snack brand",
-            "protein may narrow buyers"
+            "Loss of gym demand leaves few alternative buyers to sustain turnover.",
+            "Scarce £13,500 capital is committed to a segment whose demand may be misjudged."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "gym customers",
             "Brisbane",
-            "£185,000",
             "£13,500",
-            "protein",
-            "Melbourne"
+            "£185,000"
           ]
         }
       },
@@ -10404,20 +10398,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a paper wrapper could help Pebble & Pine answer the rival's new soap.",
-        "model_answer": "Point 1: A wrapper improves presentation [k], so the £11 soap looks natural in Victoria shops [app], matching the rival's launch [an].\n\nPoint 2: Packaging protects the bar [k], so fewer of the 620 monthly soaps get dirty [app], reducing waste [an].",
+        "question_text": "Analyse the trade-offs facing Pebble & Pine in deciding whether it should spend £0.55 per bar on paper wrappers rather than £350 on local advertising.",
+        "model_answer": "Point 1: Wrappers improve all 620 bars sold each month [k], so the £11 soap is easier to sell in Victoria shops facing the rival's new soap [app], and better presentation could support sales without cutting the price [an].\n\nPoint 2: Wrappers cost £341 a month across 620 bars, close to the £350 advertising budget [k], while £350 of local ads could reach new Victoria buyers who have not tried the soap [app], so promotion may grow sales faster than a pack change [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "wrapper improves presentation",
-            "packaging protects the bar"
+            "Wrappers improve every unit sold",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£11 soap looks natural in Victoria",
-            "fewer of 620 soaps dirty"
+            "Wrappers improve all 620 bars at £11 in Victoria",
+            "£350 local advertising reaches new Victoria buyers"
           ],
           "analysis_max_2": [
-            "matches rival's launch",
-            "reduces waste"
+            "Better presentation supports sales without a price cut",
+            "Reaching new buyers can grow sales faster than repackaging"
           ]
         },
         "qwen_marking_keys": {
@@ -10785,20 +10779,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages the £230 survey offers Sable & Stone over the panel.",
-        "model_answer": "Point 1: The survey is cheaper [k], so £230 saves cash for a firm with flat sales [app], leaving more for the pendant [an].\n\nPoint 2: A survey reaches more people [k], beyond 17 replies and 31 panel members [app], so design preferences are wider [an].",
+        "question_text": "Analyse the trade-offs facing Sable & Stone in deciding whether it should pay £620 for a panel of 31 people rather than £230 for a survey.",
+        "model_answer": "Point 1: A panel gives detailed reactions to the new pendant [k], so 31 people in Lima could judge the silver jewellery more thoroughly than the 17 feedback forms [app], leading to a better-designed pendant for flat sales [an].\n\nPoint 2: The £230 survey is much cheaper and can reach more buyers [k], so with flat sales the company can gather wider design views for less than £620 [app], reducing the cost of research [an].\n\nConclusion: The survey is better value, because a firm with flat silver jewellery sales should gather broad data cheaply before paying £620 for just 31 panel views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "survey is cheaper",
-            "survey reaches more people"
+            "Panels give detailed feedback",
+            "Surveys are cheaper and wider"
           ],
           "application_max_2": [
-            "£230 saves cash with flat sales",
-            "beyond 17 and 31 people"
+            "31 panel members in Lima versus 17 feedback forms",
+            "£230 survey versus £620 panel with flat sales"
           ],
           "analysis_max_2": [
-            "more cash for the pendant",
-            "wider preferences"
+            "Detailed reactions improve the pendant design",
+            "Broad cheap data lowers research cost with flat sales"
           ]
         },
         "qwen_marking_keys": {
@@ -11039,29 +11033,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Uplands Dairy should weigh before the organic powder or the Nairobi shops.",
-        "model_answer": "Point 1: An organic powder targets known buyers [k], so part of the £9,000 can lift the £140,000 sales in Kampala [app], using the trusted dairy name [an].\n\nPoint 2: Nairobi shops open new customers [k], which grows powder sales [app], but the organic line may not suit all buyers [an].",
+        "question_text": "Explain two ways a limited £9,000 investment budget shapes financial planning at Uplands Dairy.",
+        "model_answer": "A small capital budget means a large share of funds is tied up in any single project [k]. With £9,000 available against steady annual sales of £140,000 in Kampala, Uplands Dairy cannot absorb big cost overruns on new projects without dipping into cash needed for everyday milk powder production [app]. Financial planning must therefore leave a buffer for unexpected expenses rather than spending all £9,000 at once [an].\n\nTight capital also forces the founder to weigh how quickly money comes back in [k]. Cash spent on equipment, packaging or stock leaves the bank before sales receipts return, and £9,000 invested poorly could take a long time to recover [app]. Prioritising spending that brings cash back quickly protects Uplands Dairy's ability to keep its spray-dried milk powder line running smoothly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "organic targets known buyers",
-            "shops open new customers"
+            "Limited capital reduces capacity to absorb project cost overruns.",
+            "Capital budgets require prioritising returns and liquidity."
           ],
           "application_max_2": [
-            "£9,000 lifts £140,000 in Kampala",
-            "Nairobi grows powder sales"
+            "£9,000 available budget against £140,000 steady annual sales.",
+            "Need to maintain day-to-day spray-dried milk powder production in Kampala."
           ],
           "analysis_max_2": [
-            "uses trusted dairy name",
-            "organic may not suit buyers"
+            "Spending the full budget leaves no reserve for unexpected expenses.",
+            "Slow payback locks cash away from operating needs."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kampala",
-            "£140,000",
             "£9,000",
-            "organic",
-            "Nairobi"
+            "£140,000",
+            "budget",
+            "milk powder"
           ]
         }
       },
@@ -11293,20 +11286,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits a panel offers Waverley Mills over 22 short survey replies.",
-        "model_answer": "Point 1: A panel gives detailed opinions [k], so 28 local weavers can judge a new pattern that 22 replies cannot [app], guiding design [an].\n\nPoint 2: Researchers can probe preferences [k], which helps when sales are flat [app], so the firm learns what patterns buyers want [an].",
+        "question_text": "Analyse the trade-offs facing Waverley Mills in deciding whether it should pay £700 for a panel of 28 local weavers rather than £250 for an online poll.",
+        "model_answer": "Point 1: A panel gives rich feedback on a new blanket pattern [k], so £700 for 28 local weavers in Napier beats 22 short replies for judging the design [app], which may guide a pattern that lifts flat sales [an].\n\nPoint 2: The £250 poll can reach many more buyers cheaply [k], so with flat sales a wider sample of opinion is more efficient than paying £700 for 28 people [app], lowering the cost per view [an].\n\nConclusion: The online poll is better value, because a partnership with flat blanket sales should gather broad views cheaply before paying £700 for only 28 weavers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives detailed opinions",
-            "researchers probe preferences"
+            "Panels give rich design feedback",
+            "Polls reach more buyers cheaply"
           ],
           "application_max_2": [
-            "28 weavers judge the pattern",
-            "sales are flat"
+            "£700 panel of 28 local weavers in Napier",
+            "£250 poll reaches more buyers with flat sales"
           ],
           "analysis_max_2": [
-            "guides design",
-            "learn desired patterns"
+            "Rich feedback can guide a pattern to lift flat sales",
+            "Wider cheap sample lowers cost per opinion"
           ]
         },
         "qwen_marking_keys": {
@@ -11420,20 +11413,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a bright wrapper could help Yarra Valley Foods answer the rival's new pack.",
-        "model_answer": "Point 1: A wrapper aids recognition [k], so the bright pack makes the £5 bar stand out in Sydney shops [app], matching the rival [an].\n\nPoint 2: Design protects the bar [k], so fewer of the 1,200 monthly bars break [app], reducing waste [an].",
+        "question_text": "Analyse the trade-offs facing Yarra Valley Foods in deciding whether it should spend £0.15 per bar on bright wrappers rather than £450 on local advertising.",
+        "model_answer": "Point 1: Wrappers improve all 1,200 fruit bars sold each month [k], so the £5 bar stays noticeable in Sydney shops facing the rival's new pack [app], which could defend sales without changing the price [an].\n\nPoint 2: Wrappers cost only £180 a month across 1,200 bars, less than £450 [k], but £450 of local advertising could reach new Sydney buyers [app], so promotion may grow sales faster than a new wrapper [an].\n\nConclusion: Local advertising is the better choice, because £450 can attract new customers while £180 of wrappers mainly changes the look of existing fruit bars.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "wrapper aids recognition",
-            "design protects the bar"
+            "Wrappers improve every unit sold",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£5 bar stands out in Sydney",
-            "fewer of 1,200 break"
+            "Wrappers improve all 1,200 bars at £5 in Sydney",
+            "£450 local advertising reaches new Sydney buyers"
           ],
           "analysis_max_2": [
-            "matches rival's new pack",
-            "reduces waste"
+            "Recognition can defend sales without a price change",
+            "Reaching new buyers can grow sales faster than repackaging"
           ]
         },
         "qwen_marking_keys": {
@@ -11674,20 +11667,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of targeting hotels for Alder & Ash.",
-        "model_answer": "Point 1: A target audience has shared needs [k], so a £42 serving tray suits Bergamo hotels the cheap rival misses [app], justifying the price [an].\n\nPoint 2: Targeting guides product design [k], so the owner can make trays hotels want [app], earning more than the 340 buyers at £28 [an].",
+        "question_text": "Analyse the trade-offs facing Alder & Ash in deciding whether it should target hotels with the £42 serving tray rather than cut its price to £25.",
+        "model_answer": "Point 1: A £42 serving tray earns more per sale [k], so the 10% cheaper rival matters less to Bergamo hotels that want a purpose-built tray [app], and the higher price can lift revenue [an].\n\nPoint 2: Cutting to £25 would narrow the 10% price gap [k], which could keep the 340 monthly tray buyers in Bergamo [app], but few hotels may buy the £42 tray, so sales could be too low [an].\n\nConclusion: Targeting hotels is the better choice, because a small maker cannot win a price war but can charge for a product built for a customer group.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "audience has shared needs",
-            "targeting guides product design"
+            "Premium product earns more per sale",
+            "Lower price can retain buyers"
           ],
           "application_max_2": [
-            "£42 serving tray for hotels",
-            "design for 340 buyers"
+            "£42 serving tray for Bergamo hotels",
+            "Cutting to £25 could keep 340 monthly buyers"
           ],
           "analysis_max_2": [
-            "cheap rival misses hotels",
-            "earn more per tray"
+            "Higher price can raise revenue",
+            "Few hotels may buy so volume could be low"
           ]
         },
         "qwen_marking_keys": {
@@ -11801,29 +11794,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons Brookvale Teas might prefer the £240 poll over the tasting panel.",
-        "model_answer": "Point 1: The poll is cheaper [k], so £240 leaves cash for a partnership with flat sales [app], funding the masala blend [an].\n\nPoint 2: Polls reach more people [k], beyond 20 cards and 32 tasters [app], so tastes across India are seen [an].",
+        "question_text": "Explain two reasons why only 20 feedback card replies give weak guidance for Brookvale Teas' new masala blend.",
+        "model_answer": "People who fill in feedback cards are not a cross-section of all buyers [k]. Only 20 replies came back to Brookvale Teas in Munnar, likely from existing customers with especially strong opinions about their usual hill tea [app]. Basing a brand-new masala blend on such a self-selected group risks choosing spice levels or aromas that ordinary tea buyers in wider markets do not enjoy [an].\n\nGeneral feedback cards also do not directly test a specific new recipe [k]. A card telling the partners that buyers like the current hill tea says little about how much cardamom, ginger or clove a masala blend should carry [app]. Without tasting responses to actual blend samples, Brookvale Teas could invest in a masala recipe that 20 polite card writers praise but too few customers buy to lift flat sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "poll is cheaper",
-            "polls reach more people"
+            "Voluntary feedback suffers from self-selection bias.",
+            "General feedback does not substitute for product-specific testing."
           ],
           "application_max_2": [
-            "£240 leaves cash with flat sales",
-            "beyond 20 and 32 people"
+            "20 feedback card replies received by the Munnar tea partnership.",
+            "New masala blend being developed to lift flat hill tea sales."
           ],
           "analysis_max_2": [
-            "funds the masala blend",
-            "wider tastes"
+            "Strong-opinion regulars mislead recipe choices for mainstream buyers.",
+            "Untested spice proportions risk producing a blend few people repurchase."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Munnar",
             "20 replies",
-            "£640",
-            "32 tasters",
-            "£240"
+            "feedback cards",
+            "masala blend",
+            "hill tea"
           ]
         }
       },
@@ -11928,20 +11920,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways engraving could help Crest & Coin answer the rival's new keyring.",
-        "model_answer": "Point 1: Engraving personalises the product [k], so the £20 keyring suits Geneva buyers wanting a gift [app], matching the rival [an].\n\nPoint 2: A printed mark builds identity [k], so the 520 monthly keyrings become distinctive [app], giving buyers a reason to choose Crest & Coin [an].",
+        "question_text": "Analyse the trade-offs facing Crest & Coin in deciding whether it should spend £0.80 per keyring on engraving rather than £360 on window advertising.",
+        "model_answer": "Point 1: Engraving adds value to all 520 keyrings sold each month [k], so the £20 keyring stays distinctive in Geneva against the rival [app], which could support sales without a price cut [an].\n\nPoint 2: Engraving costs £416 a month across 520 keyrings, more than £360 [k], while £360 of window ads could reach new Geneva buyers [app], so promotion may grow sales faster than a personalised finish [an].\n\nConclusion: Window advertising is the better choice, because £360 can attract new customers while £416 of engraving mainly changes existing keyrings.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "engraving personalises the product",
-            "mark builds identity"
+            "Engraving adds value to every unit",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£20 keyring as a gift in Geneva",
-            "520 distinctive keyrings"
+            "Engraving improves all 520 keyrings at £20 in Geneva",
+            "£360 window advertising reaches new Geneva buyers"
           ],
           "analysis_max_2": [
-            "matches the rival",
-            "buyers choose Crest & Coin"
+            "Distinctiveness can defend sales without a price cut",
+            "Reaching new buyers can grow sales faster than engraving"
           ]
         },
         "qwen_marking_keys": {
@@ -12055,20 +12047,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Dovecote Interiors should weigh before the premium cushion or the Dundalk shops.",
-        "model_answer": "Point 1: A premium cushion targets known buyers [k], so part of the £8,500 can lift the £130,000 sales in Kilkenny [app], using the trusted stitch brand [an].\n\nPoint 2: Dundalk shops open new customers [k], which grows cushion sales [app], but a premium line may narrow the customer base [an].",
+        "question_text": "Analyse the trade-offs facing Dovecote Interiors in deciding whether it should open shops in Dundalk rather than launch a premium cushion.",
+        "model_answer": "Point 1: Dundalk shops would bring new customers for the linen cushions [k], which could lift the steady £130,000 annual sales beyond Kilkenny buyers [app], widening the firm's market [an].\n\nPoint 2: The £8,500 budget is limited [k], and a premium cushion builds on trusted Kilkenny buyers [app], so it is lower risk than funding shops in Dundalk [an].\n\nConclusion: The premium cushion is the better first step, because Dovecote Interiors should deepen trusted local demand before spending scarce funds on shops in Dundalk.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "premium targets known buyers",
-            "shops open new customers"
+            "Market development reaches new customers",
+            "Limited funds favour a lower-risk product"
           ],
           "application_max_2": [
-            "£8,500 lifts £130,000 in Kilkenny",
-            "Dundalk grows cushion sales"
+            "Dundalk shops could raise sales beyond £130,000",
+            "£8,500 budget and trusted Kilkenny buyers for a premium cushion"
           ],
           "analysis_max_2": [
-            "uses trusted stitch brand",
-            "premium may narrow buyers"
+            "A wider market grows sales beyond Kilkenny",
+            "Deepening trusted demand is safer than new shops"
           ]
         },
         "qwen_marking_keys": {
@@ -12182,20 +12174,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways understanding buying motives could help Elm & Ember face the 8% cheaper rival.",
-        "model_answer": "Point 1: Architects buy on design [k], so a £30 hand-painted tile serves Sintra projects the cheap rival misses [app], justifying the price [an].\n\nPoint 2: Motives explain why 480 tiles sell [k], so the owner can stress craft [app], keeping buyers without matching the 8% cut [an].",
+        "question_text": "Analyse the trade-offs facing Elm & Ember in deciding whether it should target architects with the £30 hand-painted tile rather than cut its price to £16.",
+        "model_answer": "Point 1: A hand-painted tile at £30 earns more per sale [k], so the 8% cheaper rival matters less to architects in Sintra who value design [app], and the higher price can lift revenue from a targeted niche [an].\n\nPoint 2: Cutting to £16 would narrow the 8% price gap [k], which could keep the 480 monthly tile buyers in Sintra [app], but few architects may want the £30 tile, so sales could be too low [an].\n\nConclusion: Targeting architects is the better choice, because a small maker cannot win a price war but can charge for design that a specific group values.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "architects buy on design",
-            "motives explain why tiles sell"
+            "Design-led differentiation earns a higher price",
+            "Lower price can retain buyers"
           ],
           "application_max_2": [
-            "£30 hand-painted tile for Sintra",
-            "stress craft to 480 buyers"
+            "£30 hand-painted tile for Sintra architects",
+            "Cutting to £16 could keep 480 monthly buyers"
           ],
           "analysis_max_2": [
-            "cheap rival misses design",
-            "avoid matching 8% cut"
+            "Higher price from a niche can raise revenue",
+            "Few architects may buy so volume could be low"
           ]
         },
         "qwen_marking_keys": {
@@ -12309,20 +12301,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages a panel offers Fernhill Preserves over 16 feedback forms.",
-        "model_answer": "Point 1: A panel gives structured tasting [k], so 28 local people can judge the new recipe that 16 forms cannot [app], guiding production [an].\n\nPoint 2: Researchers can ask follow-ups [k], which may explain flat sales in Hobart [app], so the partners learn what buyers want [an].",
+        "question_text": "Analyse the trade-offs facing Fernhill Preserves in deciding whether it should pay £560 for a panel of 28 local people rather than £220 for a survey.",
+        "model_answer": "Point 1: A panel can taste the new jam recipe directly [k], so £560 for 28 local people in Hobart beats 16 forms for a food launch [app], giving clearer evidence before changing the recipe [an].\n\nPoint 2: The £220 survey can reach more people cheaply [k], so with flat sales in Hobart a wider sample may reveal more tastes for the berry jam than a small panel [app], at a third of the cost [an].\n\nConclusion: The panel is worth paying for, because a new berry jam needs real taste feedback and £20 per person is fair value for 28 local people.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "panel gives structured tasting",
-            "researchers ask follow-ups"
+            "Panels provide direct taste feedback",
+            "Surveys are cheaper and wider"
           ],
           "application_max_2": [
-            "28 judge the new recipe",
-            "flat sales in Hobart"
+            "£560 panel of 28 local people in Hobart",
+            "£220 survey reaches more people with flat sales"
           ],
           "analysis_max_2": [
-            "guides production",
-            "learn what buyers want"
+            "Direct tasting gives clearer evidence before a launch",
+            "Wider cheap sample reveals more tastes at lower cost"
           ]
         },
         "qwen_marking_keys": {
@@ -12436,20 +12428,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a sealed box could help Glen & Grain answer the rival's new pack.",
-        "model_answer": "Point 1: A box improves point-of-sale appeal [k], so the £4 oatcakes stand out in Ayr shops [app], matching the rival's pack [an].\n\nPoint 2: Sealed packaging keeps oatcakes fresh [k], so fewer of the 1,500 monthly oatcakes go stale [app], cutting waste [an].",
+        "question_text": "Analyse the trade-offs facing Glen & Grain in deciding whether it should spend £0.12 per oatcake on sealed boxes rather than £400 on shop advertising.",
+        "model_answer": "Point 1: Boxes improve all 1,500 oatcakes sold each month [k], so the £4 price stays competitive in Ayr shops facing the rival's new box [app], which could help keep sales [an].\n\nPoint 2: Boxes cost only £180 a month across 1,500 oatcakes, less than £400 [k], but £400 of local advertising could reach new Ayr buyers [app], so promotion may grow sales faster than a new box [an].\n\nConclusion: Local advertising is the better choice, because £400 can attract new customers while £180 of boxes mainly changes the look of existing oatcakes.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "box improves shelf appeal",
-            "sealed packaging keeps fresh"
+            "Boxes improve every unit sold",
+            "Advertising can reach new customers"
           ],
           "application_max_2": [
-            "£4 oatcakes stand out in Ayr",
-            "fewer of 1,500 go stale"
+            "Boxes improve all 1,500 oatcakes at £4 in Ayr",
+            "£400 shop advertising reaches new Ayr buyers"
           ],
           "analysis_max_2": [
-            "matches rival's pack",
-            "cuts waste"
+            "Competitive presentation can defend sales",
+            "Reaching new buyers can grow sales faster than repackaging"
           ]
         },
         "qwen_marking_keys": {
@@ -12563,29 +12555,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Harbour Lights should weigh before the premium print or the Gozo shops.",
-        "model_answer": "Point 1: A premium print targets known buyers [k], so part of the £14,000 can lift the £195,000 sales in Valletta [app], using the trusted print brand [an].\n\nPoint 2: Gozo shops open new customers [k], which grows print sales [app], but a premium line may narrow the customer base [an].",
+        "question_text": "Explain two ways Mariner & Co's steady £195,000 sales affect its approach to investing £14,000.",
+        "model_answer": "Predictable existing revenue gives a small business a stable base while it commits capital [k]. Because Mariner & Co sells framed maritime prints steadily in Valletta for £195,000 a year, the business has ongoing income to cover current overheads while £14,000 is put to work [app]. The founder can afford to judge an investment over a sensible period rather than needing immediate payback to keep the shop running [an].\n\nHowever, turnover is not spare cash and the £14,000 must still be protected [k]. Mariner & Co is a private limited company with ongoing framing, rent and staffing costs, so money taken from reserves or borrowed for the £14,000 project leaves a smaller cushion if sales dip [app]. Keeping some financial breathing room instead of committing every available penny reduces the chance of a cash squeeze on the £195,000 print business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "premium targets known buyers",
-            "shops open new customers"
+            "Stable sales provide cash flow cover during investment.",
+            "Investment outlays reduce financial reserves and liquidity buffers."
           ],
           "application_max_2": [
-            "£14,000 lifts £195,000 in Valletta",
-            "Gozo grows print sales"
+            "Steady £195,000 annual sales of framed maritime prints in Valletta.",
+            "£14,000 capital budget for a small private limited company."
           ],
           "analysis_max_2": [
-            "uses trusted print brand",
-            "premium may narrow buyers"
+            "Reliable turnover lets the founder wait for a project to build sales.",
+            "Over-committing cash leaves the £195,000 business exposed if demand softens."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Valletta",
             "£195,000",
             "£14,000",
-            "premium",
-            "Gozo"
+            "framed maritime prints",
+            "Valletta"
           ]
         }
       },

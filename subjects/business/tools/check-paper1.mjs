@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 const data = f => fileURLToPath(new URL('../data/' + f, import.meta.url));
 const bank = JSON.parse(readFileSync(data('paper1.json'), 'utf8'));
 const NEW = JSON.parse(readFileSync(data('new-cases-p1.json'), 'utf8')).cases;
+const INDEX_LEFT_OUT = new Set((JSON.parse(readFileSync(data('paper1-index.json'), 'utf8')).left_out || []).map(Number));
 const LEAVE_OUT = ['repeat', 'thin', 'copy', 'sums', 'unstated', 'currency', 'revenue', 'marks'];
 const WHAT = {
   repeat: 'parts (b) and (c) ask for the same thing, so the same answer is wanted twice',
@@ -22,7 +23,8 @@ const WHAT = {
   revenue: 'the quantity and price in the case do not give the revenue it states',
   marks: 'the four parts, their marks or their mark schemes are not complete',
   labels: 'the 6-mark model answer does not label all six marks (the site then shows it without labels)',
-  wording: 'American spelling, a sentence with no capital, a doubled word, or a/an'
+  wording: 'American spelling, a sentence with no capital, a doubled word, or a/an',
+  decision: 'a visible case\'s part (c) turns on the (d) decision (fails the check; left_out cases are not checked)'
 };
 /* Flagged by the two number checks, then looked at one by one: the figure follows from the case in more steps than the
    check tries, or the answer offers it as a "what if". */
@@ -94,13 +96,83 @@ function pairs(base) {
 const US = /\b(labor|centers?|colors?|favorite|catalog|defense|neighbor\w*|behavior\w*|fulfill|enroll|labeled|gray|(?:organ|special|real|util|maxim|minim|priorit|optim|recogn|emphas|standard|modern|computer|custom|final|summar|author|penal)i?z(?:e|ed|es|ing|ation|ations)|analyz\w*)\b/i;
 const FILLER = new Set('explain outline identify state describe analyse define consider whether do you think should justify your answer the a an of for to in on by at and or two ways way in which could might may how that its it with from this business reasons reason why faces face'.split(' '));
 
+/* ---- (c) turning on the (d) decision (visible cases only; fails, never hides) ---- */
+const DEC_STOP = new Set(('the a an of for to in on by at and or it they he she this that its their his her should would could may might must do does is are be been ' +
+  'better option way options whether deciding decide trade-offs trade off offs facing consider think overall manager board directors owners firm company business we you i just ' +
+  'go ahead accept agree approve reject adopt in decision justify answer do you').split(' '));
+const DEC_FRAME = /\btrade-offs\b|\bin deciding whether\b|\bwhether (?:it|they|he|she|we|the business|the partners|the owner|the board)\s+should\b|\bwhether to\b|\bpros and cons\b|\bweigh(?:ing)?\b|\bchoosing between\b|\bbetter (?:option|choice|method|way|strategy)\b|\bshould .*?\s+or\s+/i;
+const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function caseBizName(c) {
+  const stem = String(c.scenario_stem || '').replace(/^(?:The|The owners of)\s+/, '');
+  const m = /^([A-Z][A-Za-z0-9&'’]{1,20}(?:\s+[A-Z][A-Za-z0-9&'’]{1,20}){0,4}(?:\s+(?:Ltd|Limited|PLC|Plc))?)/.exec(stem);
+  return m ? m[1] : '';
+}
+function decisionWords(c, text) {
+  let t = String(text || '');
+  let m = /deciding whether\s+(.+?)(?:\?|\.(?=\s|$)|$)/i.exec(t) ||
+    /deciding\s+(?:continuing\s+)?(?:to\s+)?(.+?)(?:\?|\.(?=\s|$)|$)/i.exec(t) ||
+    /(?:consider whether|whether)\s+(.+?)(?:\?|\.(?=\s|$)|$)/i.exec(t);
+  if (m) t = m[1];
+  else {
+    m = /\bshould\s+(.+?)(?:\?|\.|\bDo you think\b|$)/i.exec(t);
+    if (m) t = m[1];
+    else {
+      m = /Do you think\s+(.+?)\s+(?:is|are)\s+(?:a\s+|an\s+)?better/i.exec(t);
+      if (m) t = m[1];
+    }
+  }
+  const bn = caseBizName(c);
+  if (bn) t = t.replace(new RegExp(escRe(bn), 'gi'), ' ');
+  const stem = w => {
+    if (w.length <= 4) return w;
+    if (w.endsWith('ies')) return w.slice(0, -3) + 'y';
+    if (w.endsWith('ing')) return w.slice(0, -3);
+    if (w.endsWith('es') && /(?:s|x|z|ch|sh)es$/.test(w)) return w.slice(0, -2);
+    if (w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+    return w;
+  };
+  return [...new Set(t.toLowerCase().replace(/£?\d[\d,.]*(?:\s?(?:million|m|k|%))?/g, ' ').replace(/[^a-z%\s-]/g, ' ').replace(/-/g, ' ')
+    .split(/\s+/).filter(w => w.length > 2 && !DEC_STOP.has(w)).map(stem).filter(w => w.length > 2 && !DEC_STOP.has(w)))];
+}
+const normSent = s => plain(s).toLowerCase().replace(/^\s*(?:point|reason|benefit|drawback|advantage|disadvantage)\s*\d+\s*[:.-]\s*/i, '').replace(/[^a-z0-9%£$€\s]/g, ' ').replace(/\s+/g, ' ').trim();
+function sharedSentenceShare(mc, md) {
+  const sc = plain(mc).split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 12);
+  const sd = plain(md).split(/(?<=[.!?])\s+|\n+/).map(x => x.trim()).filter(x => x.length > 12);
+  if (!sc.length || !sd.length) return 0;
+  const bw = sd.map(s => new Set(normSent(s).split(' ').filter(Boolean)));
+  let shared = 0;
+  for (const s of sc) {
+    const ws = new Set(normSent(s).split(' ').filter(Boolean));
+    for (const w2 of bw) {
+      let n = 0; for (const w of ws) if (w2.has(w)) n++;
+      if (n / (ws.size + w2.size - n || 1) >= 0.75) { shared++; break; }
+    }
+  }
+  return shared / Math.min(sc.length, sd.length);
+}
+function sameDecision(c) {
+  const qc = c.questions[2].question_text, qd = c.questions[3].question_text;
+  const a = decisionWords(c, qc), b = decisionWords(c, qd);
+  let hit = 0; for (const w of a) if (b.includes(w)) hit++;
+  const ov = hit / (Math.min(a.length, b.length) || 1);
+  const qDup = (DEC_FRAME.test(qc) && ov >= 0.65) ||
+    (/analyse the trade-offs facing/i.test(qc) && ov >= 0.5) ||
+    (hit >= 3 && ov >= 0.8 && /\b(?:should|whether|weigh|choosing)\b/i.test(qc) && /\b(?:should|whether)\b/i.test(qd) &&
+      !/^(?:Explain two (?:benefits|advantages|drawbacks|disadvantages|reasons why|ways))/i.test(qc));
+  return qDup || sharedSentenceShare(c.questions[2].model_answer, c.questions[3].model_answer) > 0.5;
+}
+
 /* ---- each case ---- */
-function check(c) {
+function check(c, visible = true) {
   const [a, b, d, e] = c.questions, all = JSON.stringify(c.questions);
   const want = { a: 2, b: 4, c: 6, d: 8 };
   if (c.questions.length !== 4 || c.questions.some(q => want[q.part] !== q.mark_value || !String(q.question_text).trim() || !String(q.model_answer).trim() || !Object.values(q.mark_scheme || {}).length || Object.values(q.mark_scheme).some(v => ![].concat(v).join('').trim()))) add('marks', c, 'parts');
   const label = (q, t) => q.model_answer.split('[' + t + ']').length - 1;
   if (['k', 'app', 'an'].some(t => label(d, t) !== 2)) add('labels', c, ['k', 'app', 'an'].map(t => t + label(d, t)).join(' '));
+  for (const q of c.questions) {
+    const labels = (q.model_answer.match(/\[(?:k|app|an|eval)\]/g) || []).length;
+    if (labels > q.mark_value) add('labels', c, `${q.part} has ${labels} mark labels for ${q.mark_value} marks`);
+  }
   if (count(d.model_answer) < 40) add('thin', c, count(d.model_answer) + ' words');
   for (const q of c.questions) { sums(c, q.model_answer); sums(c, Object.values(q.mark_scheme || {}).flat().join(' ; ')); }
   figures(c);
@@ -118,7 +190,10 @@ function check(c) {
   /* "Outline two ways X could do it" and then "Explain two reasons why X should", or ways to reduce the risks and then the
      risks, share their words but want different answers, as long as the model answers are different too */
   const twoThings = answers < .3 && ((/\bways\b.*\bcould\b/i.test(b.question_text) && /\breasons why\b.*\b(?:should|might respond)\b/i.test(d.question_text)) || (/\breduce the risks\b/i.test(b.question_text) && !/\breduc/i.test(d.question_text)));
+  const command = q => (String(q.question_text).trim().match(/^[A-Za-z]+/) || [''])[0].toLowerCase();
   if ((asks >= .75 && side(b.question_text) === side(d.question_text) && !twoThings) || answers >= .5) add('repeat', c, `(b) ${b.question_text} / (c) ${d.question_text}`);
+  if (command(b) === command(d) && side(b.question_text) === side(d.question_text) && asks >= .7) add('repeat', c, `same command "${command(d)}" and topic: (b) ${b.question_text} / (c) ${d.question_text}`);
+  if (visible && sameDecision(c)) add('decision', c, `(c) ${d.question_text.slice(0, 90)} / (d) ${e.question_text.slice(0, 90)}`);
 
   const text = [c.scenario_stem, ...c.questions.flatMap(q => [q.question_text, plain(q.model_answer)])].join('\n');
   const w = US.exec(text) || /(?:^|(?<!\b(?:Co|o)\.)(?<=[.!?]) )[a-z]\w+ \w+/.exec(c.scenario_stem) || /\b(?:in in|the the|of of|to to|a a|is is|free free)\b/.exec(text) || /\ban (?:tidy|new|small|large)\b|\ba (?:established|appointment|agency|Egyptian|Indian|Italian|American|Australian)\b/i.exec(text);
@@ -136,20 +211,24 @@ function copies() {
   });
 }
 
-bank.forEach(check); copies();
-const inBank = found; const out = new Set(LEAVE_OUT.flatMap(k => (inBank[k] || []).map(x => x[0])));
+bank.forEach((c, i) => check(c, !INDEX_LEFT_OUT.has(i + 1))); copies();
+const inBank = found;
+const idAt = new Map(bank.map((c, i) => [i + 1, c.scenario_id]));
+const out = new Set([...LEAVE_OUT.flatMap(k => (inBank[k] || []).map(x => x[0])), ...[...INDEX_LEFT_OUT].map(p => idAt.get(p)).filter(Boolean)]);
 const only = process.argv.includes('--all') && process.argv[process.argv.indexOf('--all') + 1];
 console.log(`${bank.length} cases checked. ${out.size} are left out of the site's sections, mocks and lessons.\n`);
 for (const k of Object.keys(WHAT)) {
   if (only && only !== k) continue;
-  const l = inBank[k] || []; console.log(`${String(l.length).padStart(5)}  ${k}: ${WHAT[k]}${LEAVE_OUT.includes(k) ? '' : ' (kept)'}`);
+  const l = inBank[k] || []; console.log(`${String(l.length).padStart(5)}  ${k}: ${WHAT[k]}${LEAVE_OUT.includes(k) ? '' : k === 'decision' ? ' (fails)' : ' (kept)'}`);
   for (const x of only ? l : l.slice(0, 2)) console.log(`         ${x[0]}  ${x[1]}`);
 }
 /* the new cases must have none of these faults, whatever the kind */
-const was = Object.values(found).flat().length; NEW.forEach(check);
+NEW.forEach(c => check(c, true));
 const bad = Object.entries(found).flatMap(([k, l]) => l.filter(x => NEW.some(c => c.scenario_id === x[0])).map(x => `${k}: ${x.join(' ')}`));
 console.log(`\n${NEW.length} new cases (data/new-cases-p1.json): ${bad.length ? '\n  ' + bad.join('\n  ') : 'no faults found.'}`);
-if (bad.length) process.exitCode = 1;
+const decFails = (inBank.decision || []).filter(x => !NEW.some(c => c.scenario_id === x[0])).length;
+if (decFails) console.log(`\nFailed: ${decFails} visible cases have a (c) that turns on its (d) decision.`);
+if (bad.length || decFails) process.exitCode = 1;
 if (process.argv.includes('--write')) {
   const pos = bank.flatMap((c, i) => out.has(c.scenario_id) ? [i + 1] : []);
   const f = data('paper1-index.json'), raw = readFileSync(f, 'utf8');
