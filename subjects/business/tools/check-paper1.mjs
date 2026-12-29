@@ -101,6 +101,10 @@ function check(c) {
   if (c.questions.length !== 4 || c.questions.some(q => want[q.part] !== q.mark_value || !String(q.question_text).trim() || !String(q.model_answer).trim() || !Object.values(q.mark_scheme || {}).length || Object.values(q.mark_scheme).some(v => ![].concat(v).join('').trim()))) add('marks', c, 'parts');
   const label = (q, t) => q.model_answer.split('[' + t + ']').length - 1;
   if (['k', 'app', 'an'].some(t => label(d, t) !== 2)) add('labels', c, ['k', 'app', 'an'].map(t => t + label(d, t)).join(' '));
+  for (const q of c.questions) {
+    const labels = (q.model_answer.match(/\[(?:k|app|an|eval)\]/g) || []).length;
+    if (labels > q.mark_value) add('labels', c, `${q.part} has ${labels} mark labels for ${q.mark_value} marks`);
+  }
   if (count(d.model_answer) < 40) add('thin', c, count(d.model_answer) + ' words');
   for (const q of c.questions) { sums(c, q.model_answer); sums(c, Object.values(q.mark_scheme || {}).flat().join(' ; ')); }
   figures(c);
@@ -118,7 +122,9 @@ function check(c) {
   /* "Outline two ways X could do it" and then "Explain two reasons why X should", or ways to reduce the risks and then the
      risks, share their words but want different answers, as long as the model answers are different too */
   const twoThings = answers < .3 && ((/\bways\b.*\bcould\b/i.test(b.question_text) && /\breasons why\b.*\b(?:should|might respond)\b/i.test(d.question_text)) || (/\breduce the risks\b/i.test(b.question_text) && !/\breduc/i.test(d.question_text)));
+  const command = q => (String(q.question_text).trim().match(/^[A-Za-z]+/) || [''])[0].toLowerCase();
   if ((asks >= .75 && side(b.question_text) === side(d.question_text) && !twoThings) || answers >= .5) add('repeat', c, `(b) ${b.question_text} / (c) ${d.question_text}`);
+  if (command(b) === command(d) && side(b.question_text) === side(d.question_text) && asks >= .7) add('repeat', c, `same command "${command(d)}" and topic: (b) ${b.question_text} / (c) ${d.question_text}`);
 
   const text = [c.scenario_stem, ...c.questions.flatMap(q => [q.question_text, plain(q.model_answer)])].join('\n');
   const w = US.exec(text) || /(?:^|(?<!\b(?:Co|o)\.)(?<=[.!?]) )[a-z]\w+ \w+/.exec(c.scenario_stem) || /\b(?:in in|the the|of of|to to|a a|is is|free free)\b/.exec(text) || /\ban (?:tidy|new|small|large)\b|\ba (?:established|appointment|agency|Egyptian|Indian|Italian|American|Australian)\b/i.exec(text);

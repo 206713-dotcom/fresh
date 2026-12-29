@@ -816,20 +816,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Harbourmint Jewellery Ltd could extend the life of its charm range.",
-        "model_answer": "Point 1: Refresh the packaging [k]. New boxes can make the bracelets feel contemporary in Lisbon shops [app], which may reverse the 12% fall from 5,000 units [an].\n\nPoint 2: Add new designs to the range [k]. Fresh charms give existing buyers a reason to return [app], but design and packaging changes cost money that may not be recovered if sales keep dropping [an].",
+        "question_text": "Analyse the trade-offs facing Harbourmint Jewellery Ltd in deciding whether it should refresh the packaging rather than withdraw the charm line.",
+        "model_answer": "Point 1: Sales of 4,400 charms still show real demand for the bracelets [k]. The 12% fall from 5,000 may reflect dated packaging rather than changing tastes in Lisbon [app]. A one-off refresh is cheaper than developing an entirely new jewellery line [an].\n\nPoint 2: A 12% decline may signal the product is reaching the end of its life cycle [k]. Carla Esteves could spend on new boxes in Lisbon only to delay withdrawal while tying up cash [app]. Continuing a declining range distracts from products customers now want [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repackaging can refresh a mature product",
-            "New variants can stimulate demand"
+            "Remaining sales show demand still exists",
+            "A sustained decline may signal the end of the life cycle"
           ],
           "application_max_2": [
-            "Lisbon shops and 12% fall",
-            "New charms for repeat buyers"
+            "4,400 charms still sold after a 12% fall from 5,000",
+            "Packaging spend in Lisbon on a possibly declining range"
           ],
           "analysis_max_2": [
-            "Possible reversal of decline",
-            "Cost may exceed benefit"
+            "A cheap refresh may reverse a packaging-related fall",
+            "Spending may only delay an inevitable withdrawal"
           ]
         },
         "qwen_marking_keys": {
@@ -4231,20 +4231,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of quantitative data for Beacon Hill Analytics Ltd.",
-        "model_answer": "Point 1: Easy comparison [k]. The 2,000 Wellington responses can be tabulated quickly for clients [app], making the 25% comment share simple to report [an].\n\nPoint 2: Less bias in interpretation [k]. Numbers are clearer than personal judgement [app], though they cannot explain why respondents gave each answer [an].",
+        "question_text": "Analyse the trade-offs facing Beacon Hill Analytics Ltd in deciding whether it should report numbers before the written comments.",
+        "model_answer": "Point 1: Counts from 2,000 responses give Wellington clients a quick, clear picture [k]. Beacon Hill Analytics Ltd can communicate the 25% comment share easily [app]. A numerical summary suits a client wanting results this quarter [an].\n\nPoint 2: The 500 written comments may explain consumer motives numbers cannot [k]. Aroha Ngata risks losing valuable insight if comments are reported last [app]. Written answers can reveal reasons behind the 2,000 responses [an].\n\nConclusion: Present numbers first as a summary, then use the 500 comments to explain them, since both forms work better together.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Numbers are easy to compare",
-            "Less subjective than written views"
+            "Numbers give a quick, clear summary",
+            "Written comments reveal motives and reasons"
           ],
           "application_max_2": [
-            "2,000 responses in Wellington",
-            "25% detailed-comment share"
+            "2,000 Wellington responses and a 25% comment share",
+            "The 500 detailed written answers"
           ],
           "analysis_max_2": [
-            "Fast reporting to clients",
-            "No explanation of reasons"
+            "A numerical summary fits a short reporting deadline",
+            "Insight may be lost if comments come last"
           ]
         },
         "qwen_marking_keys": {
@@ -4358,20 +4358,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of sponsorship for Cobalt River Sports Ltd.",
-        "model_answer": "Point 1: Raises visibility [k]. Linking kits to a Belgrade club exposed the brand to fans [app], helping sales rise 20% from 4,000 [an].\n\nPoint 2: Builds a positive image [k]. Supporting local sport earns goodwill in Serbia [app], though the £9,000 cost must produce enough extra kits to be worthwhile [an].",
+        "question_text": "Analyse the trade-offs facing Cobalt River Sports Ltd in deciding whether it should renew the £9,000 sponsorship.",
+        "model_answer": "Point 1: A 20% rise from 4,000 to 4,800 kits suggests the club link works [k]. Cobalt River Sports Ltd can build on that goodwill in Belgrade [app]. Renewal keeps visibility among fans who bought the extra 800 kits [an].\n\nPoint 2: Other factors may have lifted sales, not just the sponsorship [k]. Marko Petrovic knows £9,000 is large if the 800 extra kits carry a small margin [app]. The money could fund direct promotion with clearer results [an].\n\nConclusion: Renew only if the profit on the extra 800 kits covers the £9,000, otherwise redirect the money to direct promotion.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sponsorship raises brand visibility",
-            "Can create favourable associations"
+            "Sponsorship can drive measurable sales growth",
+            "Other factors and low margins can weaken the case"
           ],
           "application_max_2": [
-            "Belgrade club and 20% sales rise",
-            "£9,000 cost"
+            "Sales up 20% from 4,000 to 4,800 kits",
+            "The £9,000 cost against 800 extra kits"
           ],
           "analysis_max_2": [
-            "More fans reached",
-            "Cost must be covered by extra sales"
+            "Goodwill and visibility may keep sales high",
+            "The spend may not be justified by margin"
           ]
         },
         "qwen_marking_keys": {
@@ -4612,20 +4612,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of focusing on quality for Quartzvale Toys Ltd.",
-        "model_answer": "Point 1: Fewer returns [k]. Fixing missing pieces in Monterrey could cut the 1,200 returns and the 20% rate [app], saving replacement costs [an].\n\nPoint 2: Better reputation [k]. Reliable puzzles earn good word of mouth [app], which may lift sales of the 6,000 sets [an]; but attention to quality can slow the launch of new designs.",
+        "question_text": "Analyse the trade-offs facing Quartzvale Toys Ltd in deciding whether it should spend on quality rather than new designs.",
+        "model_answer": "Point 1: A 20% return rate from 6,000 sets loses money in Monterrey [k]. Quartzvale Toys Ltd should fix missing pieces before adding new products [app]. Fewer returns protect revenue and reputation [an].\n\nPoint 2: New designs could open fresh demand and offset returns [k]. Rosa Alvarez may find quality spending only fixes a problem buyers have already noticed [app]. Design innovation could attract the 4,800 satisfied customers again [an].\n\nConclusion: Fix quality first because the 1,200 returns are measurable, then fund one new design once returns fall.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality reduces faults and returns",
-            "Reliability builds a good reputation"
+            "High returns directly lose revenue",
+            "New designs can create fresh demand"
           ],
           "application_max_2": [
-            "1,200 returns in Monterrey",
-            "20% return rate and 6,000 sets"
+            "1,200 returns from 6,000 sets in Monterrey",
+            "Missing pieces versus spending on new designs"
           ],
           "analysis_max_2": [
-            "Lower replacement cost",
-            "Slower new-design launch"
+            "Fewer returns protect profit and reputation",
+            "Innovation may matter more to satisfied buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -4739,20 +4739,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of closed questions for Peppercorn Research Ltd.",
-        "model_answer": "Point 1: Fast analysis [k]. Fixed answers from 100 Accra respondents can be counted quickly [app], letting Kwame Mensah report the 25% response promptly [an].\n\nPoint 2: Consistent answers [k]. Everyone chooses from the same options [app], making comparisons easy; but the format cannot explain why users prefer a network [an].",
+        "question_text": "Analyse the trade-offs facing Peppercorn Research Ltd in deciding whether it should use mostly closed questions.",
+        "model_answer": "Point 1: With 100 replies from 400 invitations, quick counting helps deliver results [k]. Peppercorn Research Ltd can analyse consistent options with fewer errors in Accra [app]. Closed questions keep the survey cheap and simple to report [an].\n\nPoint 2: Closed questions cannot reveal why a quarter of users chose a network [k]. Kwame Mensah worries the format may hide reasons in Accra [app]. The 25% response already limits depth, so closed answers add little insight [an].\n\nConclusion: Use closed questions for the main counts, but add one open question to capture reasons without slowing analysis.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closed questions are quick to analyse",
-            "Standard answers allow comparison"
+            "Closed questions are quick and consistent",
+            "They cannot explain reasons for answers"
           ],
           "application_max_2": [
-            "100 Accra respondents and 25% rate",
-            "Mobile phone users"
+            "100 replies from 400 invitations in Accra",
+            "Hiding why users chose a network"
           ],
           "analysis_max_2": [
-            "Prompt reporting",
-            "No reasons behind preferences"
+            "Simple analysis suits fast reporting",
+            "The 25% response leaves little depth anyway"
           ]
         },
         "qwen_marking_keys": {
@@ -4865,20 +4865,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of improved packaging for Thistlewood Tea Ltd.",
-        "model_answer": "Point 1: Keeps tea fresh [k]. The resealable pouch protects leaves in Colombo's climate [app], which may raise the 25% share as buyers notice quality [an].\n\nPoint 2: Attracts attention [k]. A distinct pouch stands out on shelves [app], though the higher pack cost could push the price above rivals [an].",
+        "question_text": "Analyse the trade-offs facing Thistlewood Tea Ltd in deciding whether it should switch all packets to the new pouch.",
+        "model_answer": "Point 1: Freshness in Colombo could win repeat buyers for the tea [k]. Thistlewood Tea Ltd already uses a workable design for 2,000 packets [app]. A uniform pouch could strengthen the brand across all 8,000 packets [an].\n\nPoint 2: A 25% uptake does not prove all 8,000 buyers will pay for a costlier pack [k]. Nimal Perera may shrink margins if the extra cost cannot be passed on [app]. Existing buyers of the 6,000 standard packets may resist the change [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Packaging protects the product",
-            "Distinct packs attract buyers"
+            "Improved freshness can win repeat custom",
+            "A costlier pack may not be accepted by all buyers"
           ],
           "application_max_2": [
-            "Resealable pouch in Colombo",
-            "25% of 8,000 packets"
+            "Freshness in Colombo's climate and 2,000 pouches",
+            "8,000 monthly packets and the cost of switching"
           ],
           "analysis_max_2": [
-            "Fresher tea may lift sales",
-            "Higher cost risks higher price"
+            "One pack could build a consistent brand",
+            "Extra cost may reduce margins or deter buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -5368,20 +5368,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of price skimming for Lumenwave Audio Ltd.",
-        "model_answer": "Point 1: Recovers costs quickly [k]. At £180 with a £110 contribution, each Seoul sale funds development fast [app], even if volumes are small [an].\n\nPoint 2: Signals quality [k]. A price above the £120 rival suggests premium sound [app], though buyers may reject it if they cannot see the difference [an].",
+        "question_text": "Analyse the trade-offs facing Lumenwave Audio Ltd in deciding whether it should keep its £180 launch price or cut to the £120 rival.",
+        "model_answer": "Point 1: Cutting price can attract price-sensitive buyers and still leave a contribution [k] even at the rival's £120, Lumenwave Audio Ltd's £70 cost leaves £50 per pair in Seoul [app] more buyers could raise total contribution despite the lower unit margin [an].\n\nPoint 2: A high price supports a premium image and a bigger margin per sale [k] the £180 price earns £110 per pair of the firm's wireless headphones [app] an early cut could make the product look ordinary and lose the quality signal Ji-woo Park wants [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "High margin recovers development cost",
-            "High price can signal quality"
+            "Lower prices attract price-sensitive buyers",
+            "A high price supports a premium image and margin"
           ],
           "application_max_2": [
-            "£180 price and £110 contribution",
-            "£120 rival in Seoul"
+            "At £120 the £70 cost still leaves £50 per pair in Seoul",
+            "At £180 Lumenwave earns £110 per pair of wireless headphones"
           ],
           "analysis_max_2": [
-            "Fast cost recovery",
-            "Quality signal may not convince buyers"
+            "More buyers could raise total contribution despite a lower margin",
+            "An early cut could lose the premium quality signal"
           ]
         },
         "qwen_marking_keys": {
@@ -5743,20 +5743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of combining surveys and interviews for Harvestline Research Ltd.",
-        "model_answer": "Point 1: Cross-checking [k]. The 300 survey answers and 100 interviews can confirm coffee preferences in Kampala [app], lowering the risk of a wrong launch [an].\n\nPoint 2: Depth plus breadth [k]. Numbers show patterns while interviews explain why [app], though 25% of views from interviews adds cost [an].",
+        "question_text": "Analyse the trade-offs facing Harvestline Research Ltd in deciding whether the extra interviews were worth the cost for Harvestline Research Ltd.",
+        "model_answer": "Point 1: Interviews reveal motives that surveys cannot capture [k] the 100 interviews explain why Kampala respondents prefer certain coffee, which the 300 survey answers cannot [app] confirming preferences before the launch reduces the risk of a costly wrong product [an].\n\nPoint 2: Interviews add cost and are a small share of total responses [k] the 100 interviews are only 25% of the 400 views gathered in Kampala [app] if the survey already gave a clear answer, the extra spending may not be justified [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Methods can confirm each other",
-            "Combines breadth with explanation"
+            "Interviews reveal motives surveys cannot capture",
+            "Interviews add cost relative to the responses gathered"
           ],
           "application_max_2": [
-            "300 survey answers and 100 interviews",
-            "Kampala coffee launch"
+            "100 interviews explaining coffee preferences behind 300 survey answers in Kampala",
+            "Interviews are 25% of the 400 views"
           ],
           "analysis_max_2": [
-            "Lower risk of a wrong decision",
-            "Interview cost from 25% share"
+            "Confirming preferences reduces risk of a costly wrong launch",
+            "If the survey sufficed, extra spending may not be justified"
           ]
         },
         "qwen_marking_keys": {
@@ -5868,20 +5868,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of personal selling for Granite Peak Equipment Ltd.",
-        "model_answer": "Point 1: Tailored advice [k]. Denver climbers can ask questions and get answers immediately [app], helping 12 sellers close 240 orders [an].\n\nPoint 2: Builds relationships [k]. A salesperson can follow up with each buyer [app], though a catalogue might reach far more people than 20 orders per seller [an].",
+        "question_text": "Analyse the trade-offs facing Granite Peak Equipment Ltd in deciding whether it should expand its sales team rather than fund a catalogue.",
+        "model_answer": "Point 1: A proven sales method can be scaled up to raise total sales [k] the 12 salespeople closed 240 orders in Denver, 20 each [app] adding more sellers could lift those 240 orders further and speed growth [an].\n\nPoint 2: A catalogue reaches many buyers at a fixed cost [k] a catalogue could reach far more Denver climbers than 20 orders per seller [app] extra salespeople also bring salary and training costs that a catalogue avoids [an].\n\nConclusion: Fund a catalogue first to generate leads in Denver add sellers only if the 240 orders rise enough to pay for their costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct answers suit complex products",
-            "Relationships encourage repeat sales"
+            "A proven selling method can be expanded",
+            "A catalogue reaches many buyers at a fixed cost"
           ],
           "application_max_2": [
-            "Denver climbers and 240 orders",
-            "20 orders per salesperson"
+            "12 salespeople closed 240 orders in Denver at 20 each",
+            "A catalogue reaching more climbers than 20 orders per seller"
           ],
           "analysis_max_2": [
-            "Immediate advice closes sales",
-            "Catalogue could reach more buyers"
+            "More sellers could lift the 240 orders and speed growth",
+            "Extra sellers bring salary and training costs a catalogue avoids"
           ]
         },
         "qwen_marking_keys": {
@@ -6243,20 +6243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems caused by the replies to Willowmere Surveys Ltd.",
-        "model_answer": "Point 1: Local bias [k]. Many of the 1,000 replies came from one Liverpool neighbourhood [app], so the 20% response may reflect one area's views [an].\n\nPoint 2: Low response [k]. Four fifths of the 5,000 invited did not answer [app], so silent shoppers may differ from those who replied [an].",
+        "question_text": "Analyse the trade-offs facing Willowmere Surveys Ltd in deciding whether it should change its approach before advising clients.",
+        "model_answer": "Point 1: A biased sample weakens the reliability of advice [k] with 1,000 replies clustered in one Liverpool neighbourhood, the 20% rate hides local bias [app] a new approach that reaches other areas would give fairer advice to clients [an].\n\nPoint 2: Re-surveying costs time and money [k] re-contacting all 5,000 Liverpool shoppers would add cost for Willowmere [app] the existing replies still show how one area feels, which may be useful on its own [an].\n\nConclusion: Keep the 1,000 replies but supplement them with interviews in other Liverpool areas this fixes the bias without discarding useful data.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clustered replies distort findings",
-            "Low response can misrepresent the population"
+            "A biased sample weakens advice reliability",
+            "Re-surveying costs time and money"
           ],
           "application_max_2": [
-            "One Liverpool neighbourhood",
-            "1,000 of 5,000 replies"
+            "1,000 replies clustered in one Liverpool neighbourhood with a 20% rate",
+            "Re-contacting all 5,000 Liverpool shoppers adds cost"
           ],
           "analysis_max_2": [
-            "One area's views dominate",
-            "Non-respondents may differ"
+            "Reaching other areas would give fairer client advice",
+            "Existing replies still show one area's views"
           ]
         },
         "qwen_marking_keys": {
@@ -6368,20 +6368,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of cost-plus pricing for Foundry Lane Hardware Ltd.",
-        "model_answer": "Point 1: Ensures a margin [k]. Adding 25% to the £40 cost guarantees each Sheffield doorstop covers costs [app], giving a £50 price [an].\n\nPoint 2: Simple to apply [k]. David Naylor can set prices quickly without complex research [app], though the method ignores what buyers will actually pay [an].",
+        "question_text": "Analyse the trade-offs facing Foundry Lane Hardware Ltd in deciding whether it should lower its markup to compete with imports.",
+        "model_answer": "Point 1: A lower price can help a local product compete against imports [k] a smaller markup would cut the £50 price of Foundry Lane's Sheffield doorstops [app] more Sheffield buyers might choose the local doorstop, raising volume [an].\n\nPoint 2: Reducing the markup shrinks the margin earned on each unit [k] cutting the 25% markup reduces the £10 margin per doorstop [app] extra sales may not replace the income lost on each sale [an].\n\nConclusion: Hold the 25% markup and stress local quality cut price only if imports are clearly taking the £50 doorstop sales in Sheffield.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Guarantees costs are covered",
-            "Simple and quick to calculate"
+            "A lower price helps compete against imports",
+            "A smaller markup reduces the per-unit margin"
           ],
           "application_max_2": [
-            "£40 cost and 25% markup in Sheffield",
-            "£50 selling price"
+            "A smaller markup cutting the £50 Sheffield doorstop price",
+            "Cutting 25% reduces the £10 margin per doorstop"
           ],
           "analysis_max_2": [
-            "Assured margin per unit",
-            "Ignores customer willingness to pay"
+            "More buyers may choose the local doorstop, raising volume",
+            "Extra sales may not replace lost income per unit"
           ]
         },
         "qwen_marking_keys": {
@@ -6493,20 +6493,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a loyalty scheme for Fairhaven Travel Ltd.",
-        "model_answer": "Point 1: Reduces switching [k]. Rewards give 4,000 Vilnius customers a reason to return [app], addressing the 1,000 who left [an].\n\nPoint 2: Lower cost than advertising [k]. Keeping buyers may be cheaper than winning new ones in a rival-filled city [app], though rewards cut revenue per booking [an].",
+        "question_text": "Analyse the trade-offs facing Fairhaven Travel Ltd in deciding whether it should fund a loyalty scheme rather than advertise.",
+        "model_answer": "Point 1: Customer retention addresses losing buyers to competitors [k] a 25% loss of 4,000 customers to rivals in Vilnius suggests current buyers need a reason to stay [app] a loyalty scheme targets those existing customers directly and can reduce the 1,000 lost [an].\n\nPoint 2: Advertising attracts new customers as well as defending share [k] two new agencies are competing for attention in Vilnius [app] advertising may be needed to bring in fresh bookings while a loyalty scheme only rewards existing buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty schemes discourage switching",
-            "Retention is often cheaper than acquisition"
+            "Retention addresses losing buyers to competitors",
+            "Advertising attracts new customers and defends share"
           ],
           "application_max_2": [
-            "4,000 customers in Vilnius and 1,000 lost",
-            "New agencies in the city"
+            "25% of 4,000 customers lost to rivals in Vilnius",
+            "Two new agencies competing in Vilnius"
           ],
           "analysis_max_2": [
-            "Fewer defections",
-            "Reward cost per booking"
+            "Loyalty scheme targets existing buyers and could reduce the 1,000 lost",
+            "Advertising may be needed for fresh bookings against new agencies"
           ]
         },
         "qwen_marking_keys": {
@@ -6743,20 +6743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a larger sample for Cobaltfield Research Ltd.",
-        "model_answer": "Point 1: More reliable [k]. A 1,000-person Recife sample is less likely to reflect one odd group than the 200-person one [app], giving firmer advice on hours [an].\n\nPoint 2: Greater coverage [k]. More shoppers include varied neighbourhoods [app], though the 20% smaller sample is cheaper and faster [an].",
+        "question_text": "Analyse the trade-offs facing Cobaltfield Research Ltd in deciding whether it should trust the 1,000-person sample over the 200-person one.",
+        "model_answer": "Point 1: A larger sample reduces random error and improves reliability [k] the 1,000-person Recife sample covers more shoppers than the 200-person one [app] a safer recommendation on supermarket hours follows for the client [an].\n\nPoint 2: A smaller sample is much cheaper and can be adequate [k] the 200-person sample is 20% of the size of the 1,000-person one in Recife [app] if well chosen, it may be sufficient and save cost for the client [an].\n\nConclusion: Use the 1,000-person results where the two Recife surveys conflict reliability matters more than saving cost for the client's decision.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Larger samples reduce chance effects",
-            "Broader range of views"
+            "A larger sample reduces random error",
+            "A smaller sample is cheaper and can be adequate"
           ],
           "application_max_2": [
-            "1,000 versus 200 in Recife",
-            "Supermarket hours advice"
+            "1,000-person Recife sample covers more shoppers than 200",
+            "200-person sample is 20% of the 1,000-person size"
           ],
           "analysis_max_2": [
-            "More reliable conclusions",
-            "Smaller sample saves cost"
+            "Safer hours recommendation for the client",
+            "A well-chosen 200 sample may suffice and save cost"
           ]
         },
         "qwen_marking_keys": {
@@ -7118,20 +7118,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of market research for Brambleway Herbs Ltd.",
-        "model_answer": "Point 1: Finds causes [k]. Research can explain why home sales are flat in Christchurch [app], so Emily Carter can make a suitable new product [an].\n\nPoint 2: Informs choices [k]. Knowing the 900 restaurant buyers are 20% of sales guides where to focus [app], though research costs time and money [an].",
+        "question_text": "Analyse the trade-offs facing Brambleway Herbs Ltd in deciding whether it should use interviews rather than a wider survey.",
+        "model_answer": "Point 1: Interviews give depth and reveal reasons behind behaviour [k] interviews with cooks can reveal why home buyers avoid Brambleway's herbs in Christchurch [app] depth that the 4,500-bunch sales figure cannot show helps design the right new product [an].\n\nPoint 2: A survey can quantify a problem across more people [k] a survey could reach more Christchurch households than interviews [app] it can measure the flat demand among all 4,500 monthly buyers, which a few interviews cannot [an].\n\nConclusion: Use a few interviews first to find the issues in Christchurch then a short survey to measure them across the wider market.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Research identifies causes of problems",
-            "Evidence guides product decisions"
+            "Interviews give depth and reveal reasons",
+            "Surveys quantify a problem across more people"
           ],
           "application_max_2": [
-            "Flat home sales in Christchurch",
-            "900 restaurant buyers and 20%"
+            "Interviews with cooks on why home buyers avoid herbs in Christchurch",
+            "Survey reaching more of the 4,500 monthly buyers"
           ],
           "analysis_max_2": [
-            "Better product choice",
-            "Research cost and delay"
+            "Depth helps design a suitable new product beyond sales figures",
+            "A survey measures flat demand across all buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -7243,20 +7243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of qualitative data for Larkvale Creamery Ltd.",
-        "model_answer": "Point 1: Explains reasons [k]. The 240 comments tell Sean O'Malley why tasters liked a flavour in Galway [app], which sales numbers cannot [an].\n\nPoint 2: Reveals new ideas [k]. Tasters may suggest improvements not on the form [app], though four comments per session is a small base for a recipe change [an].",
+        "question_text": "Analyse the trade-offs facing Larkvale Creamery Ltd in deciding whether it should change the recipe based on these comments.",
+        "model_answer": "Point 1: Direct comments give reasons that guide product changes [k] comments from 60 Galway sessions give direct flavour feedback [app] these may guide a new cheese better than past sales figures alone [an].\n\nPoint 2: A small base of comments can be unrepresentative [k] only four comments per session were recorded across the 60 Galway sessions [app] a few strong opinions could dominate the 240 views and mislead a recipe change [an].\n\nConclusion: Use the comments to shortlist changes and test again do not rewrite the recipe until more tasters confirm the 240 views.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Qualitative data gives reasons",
-            "Can surface unexpected views"
+            "Direct comments give reasons that guide product changes",
+            "A small base of comments can be unrepresentative"
           ],
           "application_max_2": [
-            "240 comments in Galway",
-            "Four comments per session"
+            "Comments from 60 Galway tasting sessions on flavour",
+            "Only four comments per session across 60 sessions"
           ],
           "analysis_max_2": [
-            "Explains flavour preferences",
-            "Small base for a big change"
+            "Comments may guide a new cheese better than past sales",
+            "A few strong opinions could dominate 240 views"
           ]
         },
         "qwen_marking_keys": {
@@ -7368,20 +7368,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of public relations for Marina Bay Seafood Ltd.",
-        "model_answer": "Point 1: Builds goodwill [k]. A community event in Mumbai gives the brand a friendly image [app], which 5,000 visitors experienced directly [an].\n\nPoint 2: Generates trial [k]. Cooking demonstrations let people taste the fish [app], leading to 750 sales; but the 15% rate may not cover the £7,000 cost [an].",
+        "question_text": "Analyse the trade-offs facing Marina Bay Seafood Ltd in deciding whether it should repeat the cooking event rather than advertise.",
+        "model_answer": "Point 1: Events can build awareness and goodwill at a fixed cost [k] the £7,000 event reached 5,000 people in Mumbai [app] the friendly image may earn more lasting awareness than paid adverts at the same cost [an].\n\nPoint 2: Low conversion means awareness may not turn into sales [k] only 750 of the 5,000 Mumbai visitors bought, a 15% rate [app] paid advertising might reach more buyers who are ready to purchase than the event did [an].\n\nConclusion: Repeat a smaller event and add a paid follow-up to the 750 buyers the 15% rate suggests awareness alone is not enough to justify a full repeat.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Builds a favourable image",
-            "Encourages first-time trial"
+            "Events build awareness and goodwill at a fixed cost",
+            "Low conversion means awareness may not become sales"
           ],
           "application_max_2": [
-            "Mumbai event and 5,000 visitors",
-            "750 sales and £7,000 cost"
+            "£7,000 event reached 5,000 people in Mumbai",
+            "Only 750 of 5,000 visitors bought, a 15% rate"
           ],
           "analysis_max_2": [
-            "Goodwill in the community",
-            "15% rate may not repay cost"
+            "Friendly image may give lasting awareness versus adverts",
+            "Paid ads might reach more ready buyers than the event"
           ]
         },
         "qwen_marking_keys": {
@@ -7493,20 +7493,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of market leadership for Alpine Crest Outfitters Ltd.",
-        "model_answer": "Point 1: Strong loyalty [k]. The 6,000 repeat Innsbruck buyers show trust that a new rival must work hard to match [app], supporting the leading position [an].\n\nPoint 2: Brand recognition [k]. A leading name attracts new skiers [app], though lower prices from a rival could erode the 75% rate [an].",
+        "question_text": "Analyse the trade-offs facing Alpine Crest Outfitters Ltd in deciding whether it should use loyalty rewards rather than cut prices against the new rival.",
+        "model_answer": "Point 1: Rewards protect an existing loyal base without cutting revenue [k] with a 75% repeat rate, rewarding the 6,000 buyers protects Alpine Crest's leading position in Innsbruck [app] it keeps revenue on every jacket while discouraging switching to the new rival [an].\n\nPoint 2: Lower prices can attract price-sensitive customers faster [k] a new rival in Innsbruck may draw price-sensitive skiers away [app] cutting prices could defend market share more quickly than rewards that only reach existing buyers [an].\n\nConclusion: Reward loyalty first since 6,000 of 8,000 already return cut prices only if the 75% repeat rate begins to fall.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leaders enjoy customer loyalty",
-            "High recognition attracts new buyers"
+            "Rewards protect a loyal base without cutting revenue",
+            "Lower prices attract price-sensitive customers faster"
           ],
           "application_max_2": [
-            "6,000 repeat buyers in Innsbruck",
-            "75% repeat rate and new rival"
+            "75% repeat rate and 6,000 buyers in Innsbruck",
+            "A new rival attracting price-sensitive skiers in Innsbruck"
           ],
           "analysis_max_2": [
-            "Loyalty defends against entry",
-            "Price competition may reduce repeats"
+            "Rewards keep revenue and discourage switching",
+            "Price cuts may defend share faster than rewards"
           ]
         },
         "qwen_marking_keys": {
@@ -7618,20 +7618,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of good customer service for Silverlake Hotels Ltd.",
-        "model_answer": "Point 1: Encourages returns [k]. Faster check-in Geneva can turn the 600 complainants into repeat guests [app], protecting the 3,000 bookings [an].\n\nPoint 2: Builds reputation [k]. Positive reviews attract new visitors [app], though cutting rates may be a quicker fix than changing service routines [an].",
+        "question_text": "Analyse the trade-offs facing Silverlake Hotels Ltd in deciding whether it should improve service rather than cut room rates.",
+        "model_answer": "Point 1: Service improvements address the cause of complaints [k] faster check-in addresses why 600 of 3,000 Geneva guests complained [app] good service can win repeat bookings without losing room revenue [an].\n\nPoint 2: Lower prices can fill rooms quickly [k] cutting rates at the Geneva hotel could attract bookings faster [app] service changes require staff training and time before they affect occupancy [an].\n\nConclusion: Fix check-in first because the 20% complaint rate has a clear cause reduce rates only if occupancy still falls afterwards.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Good service encourages repeat visits",
-            "Creates a positive reputation"
+            "Service improvements address the cause of complaints",
+            "Lower prices can fill rooms quickly"
           ],
           "application_max_2": [
-            "600 complaints and check-in Geneva",
-            "3,000 guests"
+            "600 of 3,000 Geneva guests complained about check-in",
+            "Cutting rates at the Geneva hotel to attract bookings"
           ],
           "analysis_max_2": [
-            "More returning guests",
-            "Rate cuts may be quicker"
+            "Good service wins repeat bookings without losing revenue",
+            "Service changes need staff training and time"
           ]
         },
         "qwen_marking_keys": {
@@ -7743,20 +7743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of market mapping for Bluestone Research Ltd.",
-        "model_answer": "Point 1: Finds gaps [k]. Plotting eight Tallinn shops across 48 lines can show an unserved price band [app], guiding a client's offer [an].\n\nPoint 2: Simplifies comparison [k]. Price and range appear side by side [app], though six lines per shop may miss other factors like service [an].",
+        "question_text": "Analyse the trade-offs facing Bluestone Research Ltd in deciding whether it can trust this map before advising its client.",
+        "model_answer": "Point 1: A structured map gives a clear view of competitors [k] covering eight Tallinn shops and 48 lines gives a structured view that highlights gaps [app] raw data alone would hide the gap the client wants to exploit [an].\n\nPoint 2: A map may omit important competitors and factors [k] eight Tallinn rivals may miss key shops, and 48 lines average six per shop [app] service or quality differences could be missed, weakening the advice [an].\n\nConclusion: Use the map as a guide for the Tallinn client add checks on other shops and factors before the client spends money on the gap.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reveals underserved market spaces",
-            "Makes comparisons visual"
+            "A structured map gives a clear competitor view",
+            "A map may omit competitors and important factors"
           ],
           "application_max_2": [
-            "Eight shops and 48 lines in Tallinn",
-            "Six lines per shop"
+            "Eight Tallinn shops and 48 lines highlighting gaps",
+            "Six lines per shop may miss service or quality"
           ],
           "analysis_max_2": [
-            "Gap can guide a new offer",
-            "Limited factors may mislead"
+            "The map reveals a gap raw data would hide",
+            "Missing shops or factors could weaken advice"
           ]
         },
         "qwen_marking_keys": {
@@ -7868,20 +7868,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of competitive pricing for Redwood Coffee Ltd.",
-        "model_answer": "Point 1: Attracts buyers [k]. A price near the £4.50 rival keeps Redwood competitive in Addis Ababa [app], protecting sales of the £4 bag [an].\n\nPoint 2: Simple decisions [k]. Daniel Bekele can follow the market without complex research [app], though matching a rival ignores the £2.50 cost base [an].",
+        "question_text": "Analyse the trade-offs facing Redwood Coffee Ltd in deciding whether it should raise its price to match the £4.50 rival.",
+        "model_answer": "Point 1: A higher price can increase margin and signal quality [k] moving to £4.50 lifts the £1.50 contribution to £2.00 per bag in Addis Ababa [app] it would also match the rival's quality signal [an].\n\nPoint 2: Price-sensitive buyers may switch if price rises [k] buyers who chose the £4 bag may leave for cheaper options [app] the £2.50 cost already leaves £1.50, so Redwood can compete on price instead [an].\n\nConclusion: Hold the £4 price unless demand proves insensitive the £1.50 margin covers costs, and a rise could lose price-sensitive buyers in Addis Ababa.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Keeps a business in the market",
-            "Simple to apply"
+            "A higher price can increase margin and signal quality",
+            "Price-sensitive buyers may switch if price rises"
           ],
           "application_max_2": [
-            "£4 versus £4.50 in Addis Ababa",
-            "£2.50 cost base"
+            "At £4.50 contribution rises from £1.50 to £2.00 in Addis Ababa",
+            "Buyers of the £4 bag may switch away"
           ],
           "analysis_max_2": [
-            "Protects sales",
-            "Ignores own costs"
+            "Matching the rival may improve the quality signal",
+            "£2.50 cost leaves £1.50, allowing price competition"
           ]
         },
         "qwen_marking_keys": {
@@ -7993,20 +7993,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a market follower approach for Willowvale Soaps Ltd.",
-        "model_answer": "Point 1: Lower risk [k]. Copying a proven scent in Nice avoids the cost of failed new products [app], which matters at 7,200 bars [an].\n\nPoint 2: Proven demand [k]. The rival's 28,800 sales show buyers like the scent [app], though copying may leave Willowvale a 25% follower with no distinct edge [an].",
+        "question_text": "Analyse the trade-offs facing Willowvale Soaps Ltd in deciding whether it should copy the rival's scent rather than create a new one.",
+        "model_answer": "Point 1: Copying a proven scent is cheaper and safer [k] the rival's 28,800 bars prove the scent sells in Nice [app] copying avoids developing an unknown soap for a 7,200-bar business [an].\n\nPoint 2: A copy offers buyers no reason to switch [k] copying leaves Willowvale at 25% of the rival's 28,800 bars in Nice [app] with no distinct edge, it may stay a small follower [an].\n\nConclusion: Copy the scent but add a distinct olive-oil twist following is safer, yet a small difference can attract buyers from the leader in Nice.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Copying reduces innovation risk",
-            "Proven products have known demand"
+            "Copying a proven scent is cheaper and safer",
+            "A copy gives buyers no reason to switch"
           ],
           "application_max_2": [
-            "Nice scent and 7,200 bars",
-            "Rival's 28,800 sales and 25% ratio"
+            "Rival's 28,800 bars prove the scent sells in Nice",
+            "Copying leaves Willowvale at 25% of the rival's size"
           ],
           "analysis_max_2": [
-            "Lower development cost",
-            "No unique advantage as a follower"
+            "Copying avoids costs of an unknown soap at 7,200 bars",
+            "No distinct edge keeps Willowvale a small follower"
           ]
         },
         "qwen_marking_keys": {
@@ -8243,20 +8243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of questionnaires for Opal Coast Surveys Ltd.",
-        "model_answer": "Point 1: Low cost [k]. Sending 2,000 Busan questionnaires is cheaper than 2,000 interviews [app], giving 500 replies at 25% [an].\n\nPoint 2: Easy analysis [k]. Standard answers can be counted quickly for the retailer [app], though the format cannot explain why shoppers act [an].",
+        "question_text": "Analyse the trade-offs facing Opal Coast Surveys Ltd in deciding whether it should rely on this questionnaire before advising the retailer.",
+        "model_answer": "Point 1: A usable sample size gives reliable patterns [k] 500 replies from 2,000 questionnaires is a usable Busan sample, with a 25% rate [app] it can show shopper patterns for the retailer cheaply [an].\n\nPoint 2: A quarter response may exclude some shoppers [k] the 25% return in Busan may miss shoppers with less interest [app] questionnaires also cannot explain motives, limiting the advice [an].\n\nConclusion: Use the 500 replies for patterns in Busan add a few interviews before final advice, since 25% is workable but not complete.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Questionnaires are inexpensive",
-            "Standard answers ease analysis"
+            "A usable sample gives reliable patterns",
+            "A low return may exclude some shoppers and motives"
           ],
           "application_max_2": [
-            "2,000 sent in Busan and 500 replies",
-            "25% response rate"
+            "500 replies from 2,000 Busan questionnaires at 25%",
+            "25% return may miss less-interested Busan shoppers"
           ],
           "analysis_max_2": [
-            "Cost saving versus interviews",
-            "No deeper explanation"
+            "Patterns can be shown cheaply for the retailer",
+            "Missing shoppers and motives limit the advice"
           ]
         },
         "qwen_marking_keys": {
@@ -8368,20 +8368,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of direct marketing for Marblearch Interiors Ltd.",
-        "model_answer": "Point 1: Targeted reach [k]. The 3,000 Adelaide homes were chosen specifically [app], producing 450 orders at 15% [an].\n\nPoint 2: Measurable results [k]. Chloe Bennett can count responses from the mailing [app], though social media ads may reach more people cheaply as ad costs rise [an].",
+        "question_text": "Analyse the trade-offs facing Marblearch Interiors Ltd in deciding whether it should repeat the mailing rather than use social media ads.",
+        "model_answer": "Point 1: A proven response justifies repeating a channel [k] the 15% response from 3,000 Adelaide homes shows the mailing works [app] a repeat can reuse the same list and earn more curtain orders [an].\n\nPoint 2: Social media can reach more buyers cheaply [k] social media ads may cost less as Adelaide ad prices rise [app] they can reach buyers beyond the 3,000 homes that the mailing cannot [an].\n\nConclusion: Repeat the mailing once with a revised offer compare it with a small social media test, using the 15% rate as the benchmark.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Targets chosen households",
-            "Results are measurable"
+            "A proven response justifies repeating the channel",
+            "Social media can reach more buyers cheaply"
           ],
           "application_max_2": [
-            "3,000 Adelaide homes and 450 orders",
-            "15% response rate"
+            "15% response from 3,000 Adelaide homes",
+            "Rising Adelaide ad prices favour cheaper social media"
           ],
           "analysis_max_2": [
-            "Focused audience",
-            "Alternative media may be cheaper"
+            "A repeat can reuse the list and win more orders",
+            "Social media reaches buyers beyond the 3,000 homes"
           ]
         },
         "qwen_marking_keys": {
@@ -8743,20 +8743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems with this sampling frame for Willowbank Research Ltd.",
-        "model_answer": "Point 1: Incomplete contact [k]. Only 6,300 of 9,000 Dunedin names were reachable [app], so the 30% missing group may differ from respondents [an].\n\nPoint 2: Outdated register [k]. Names on the list may no longer live there [app], which skews the 70% contact rate [an].",
+        "question_text": "Analyse the trade-offs facing Willowbank Research Ltd in deciding whether it should try to contact the missing residents again.",
+        "model_answer": "Point 1: Reaching more names improves representativeness [k] contacting more of the 9,000 Dunedin names would lift the 70% rate [app] this would reduce bias in the health survey results [an].\n\nPoint 2: A second contact costs time and money [k] re-contacting the missing Dunedin residents adds cost for Willowbank [app] the 6,300 reached may already describe the main population well enough [an].\n\nConclusion: Try one cheap second contact for the missing 30% if response stays low, report the 70% limit clearly with the results.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Missing residents can bias results",
-            "Lists may be out of date"
+            "Reaching more names improves representativeness",
+            "A second contact costs time and money"
           ],
           "application_max_2": [
-            "6,300 of 9,000 in Dunedin",
-            "70% contact rate"
+            "Lifting 70% rate by contacting more of the 9,000 Dunedin names",
+            "Cost of re-contacting missing Dunedin residents"
           ],
           "analysis_max_2": [
-            "Missing 30% may differ",
-            "Stale entries distort findings"
+            "More contacts reduce health-survey bias",
+            "The 6,300 reached may already describe the population"
           ]
         },
         "qwen_marking_keys": {
@@ -8868,20 +8868,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of in-store displays for Sunbeam Lighting Ltd.",
-        "model_answer": "Point 1: Reaches buyers at purchase [k]. A display in Malmo shops catches people ready to buy a lamp [app], at only £5,000 [an].\n\nPoint 2: Complements advertising [k]. Displays remind shoppers of the £12,000 ad message [app], though they cannot build wide awareness alone [an].",
+        "question_text": "Analyse the trade-offs facing Sunbeam Lighting Ltd in deciding whether it should move money from advertising to displays.",
+        "model_answer": "Point 1: Displays cost less and reach buyers at purchase [k] displays cost £5,000 against £12,000 for adverts and reach Malmo buyers choosing a lamp [app] shifting funds could raise sales at the point of sale for less money [an].\n\nPoint 2: Advertising builds wide awareness that displays cannot [k] the £7,000 gap reflects the wider reach of the £12,000 campaign in Malmo [app] cutting adverts may reduce awareness and future demand for the lamps [an].\n\nConclusion: Keep both but shift a small amount to displays test the point-of-sale channel before replacing the £12,000 campaign.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Displays reach shoppers at the point of sale",
-            "Can support other promotion"
+            "Displays cost less and reach buyers at purchase",
+            "Advertising builds wide awareness"
           ],
           "application_max_2": [
-            "Malmo shops and £5,000 cost",
-            "£12,000 advertising spend"
+            "Displays £5,000 vs £12,000 adverts reaching Malmo buyers",
+            "£7,000 gap reflects wider £12,000 campaign reach"
           ],
           "analysis_max_2": [
-            "Catches ready buyers",
-            "Limited awareness on its own"
+            "Shifting funds could raise point-of-sale sales cheaply",
+            "Cutting adverts may reduce awareness and demand"
           ]
         },
         "qwen_marking_keys": {
@@ -8993,20 +8993,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a craft position for Larkfield Ceramics Ltd.",
-        "model_answer": "Point 1: Distinct from rivals [k]. Hand-painted plates differ from machine-made tableware in Brno [app], justifying a higher price [an].\n\nPoint 2: Builds loyalty [k]. Buyers who value craft may return [app], and 1,250 already do [an]; but a 25% share means most buyers still choose cheaper plates.",
+        "question_text": "Analyse the trade-offs facing Larkfield Ceramics Ltd in deciding whether it should stress craft rather than low price.",
+        "model_answer": "Point 1: A proven preference supports a craft premium [k] 1,250 of 5,000 Brno buyers already choose hand-painted plates [app] craft positioning can defend a higher price against machine-made rivals [an].\n\nPoint 2: Low price can attract the wider market [k] the other 3,750 Brno buyers choose cheaper tableware [app] a low-price image could win those buyers that craft positioning does not reach [an].\n\nConclusion: Stress craft because 1,250 buyers already prefer it use occasional discounts rather than a permanent low-price image in Brno.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Distinct features separate a firm from rivals",
-            "Craft appeal can build loyalty"
+            "A proven preference supports a craft premium",
+            "Low price can attract the wider market"
           ],
           "application_max_2": [
-            "Hand-painted plates in Brno",
-            "1,250 buyers and 25% share"
+            "1,250 of 5,000 Brno buyers choose hand-painted plates",
+            "The other 3,750 Brno buyers choose cheaper tableware"
           ],
           "analysis_max_2": [
-            "Higher price possible",
-            "Most buyers choose cheaper plates"
+            "Craft positioning defends a premium against machine-made rivals",
+            "Low price could win buyers craft does not reach"
           ]
         },
         "qwen_marking_keys": {
@@ -9118,20 +9118,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of customer relationship management for Hazelwood Care Ltd.",
-        "model_answer": "Point 1: Builds trust [k]. Regular updates for the 300 Perth families can ease worries [app], supporting relationships across 1,200 residents [an].\n\nPoint 2: Aids retention [k]. Families who feel heard are more likely to keep a place [app], though a 25% contact rate may signal unmet needs [an].",
+        "question_text": "Analyse the trade-offs facing Hazelwood Care Ltd in deciding whether it should build relationships rather than offer a fee discount.",
+        "model_answer": "Point 1: Relationships address the reasons families make contact [k] the 300 families who contacted staff in Perth signal a need for better communication [app] lasting trust may keep all 1,200 residents without cutting fees [an].\n\nPoint 2: A discount gives immediate financial relief [k] a one-off fee discount could help paying families in Perth [app] relationship building takes staff time and may not satisfy families as quickly [an].\n\nConclusion: Improve regular contact first because the 25% rate signals a need use discounts only for families facing real difficulty.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Relationships build trust",
-            "Helps retain customers"
+            "Relationships address why families make contact",
+            "A discount gives immediate financial relief"
           ],
           "application_max_2": [
-            "300 families in Perth",
-            "1,200 residents and 25% contact"
+            "300 families contacting staff in Perth",
+            "A one-off fee discount for paying families"
           ],
           "analysis_max_2": [
-            "Greater family confidence",
-            "Contact rate may reveal problems"
+            "Trust may keep 1,200 residents without cutting fees",
+            "Relationship building takes staff time"
           ]
         },
         "qwen_marking_keys": {
@@ -9243,20 +9243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of random sampling for Ivorygate Research Ltd.",
-        "model_answer": "Point 1: Reduces bias [k]. Every Riga resident had an equal chance [app], so the 400 names should mirror the 2,000 list [an].\n\nPoint 2: Simple to explain [k]. Clients trust a fair 20% selection [app], though non-response may still skew who actually answers [an].",
+        "question_text": "Analyse the trade-offs facing Ivorygate Research Ltd in deciding whether it should follow up non-respondents rather than accept the 20% sample.",
+        "model_answer": "Point 1: Follow-up reduces non-response bias [k] chasing missing names could make the 400-person sample reflect all 2,000 Riga residents [app] the retail study would then be more reliable for the client [an].\n\nPoint 2: A 20% random sample is already reasonable [k] the 400 names are a fair 20% of the Riga list [app] follow-up calls cost time and money for little extra gain [an].\n\nConclusion: Make one cheap follow-up to the missing names in Riga if it adds few replies, report the 20% limit openly.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equal selection reduces bias",
-            "Method is easy to justify"
+            "Follow-up reduces non-response bias",
+            "A 20% random sample is already reasonable"
           ],
           "application_max_2": [
-            "400 of 2,000 in Riga",
-            "20% sample fraction"
+            "Chasing missing names to reflect all 2,000 Riga residents",
+            "400 names are a fair 20% of the Riga list"
           ],
           "analysis_max_2": [
-            "Representative sample likely",
-            "Non-response can still distort"
+            "A more reflective sample improves the retail study",
+            "Follow-up calls cost time with little extra gain"
           ]
         },
         "qwen_marking_keys": {
@@ -9368,20 +9368,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of using dealers for Riverside Furniture Ltd.",
-        "model_answer": "Point 1: Wider reach [k]. Kyoto dealers already have customers [app], selling 900 chairs without a new shop [an].\n\nPoint 2: No rent risk [k]. Using dealers avoids high Kyoto rents [app], though the 25% channel share means dealers may limit direct contact with buyers [an].",
+        "question_text": "Analyse the trade-offs facing Riverside Furniture Ltd in deciding whether it should open a direct shop rather than rely on dealers.",
+        "model_answer": "Point 1: Direct selling keeps the full margin and buyer contact [k] a Kyoto shop would keep the margin on chairs and let Kenji Sato meet buyers [app] this could improve on the 900 dealer sales [an].\n\nPoint 2: High fixed costs can erase the extra margin [k] high Kyoto rents could wipe out the margin gained from direct sales [app] dealers already provide a 25% channel with no fixed costs [an].\n\nConclusion: Keep dealers and test direct selling online first open a Kyoto shop only if the 900-unit dealer channel cannot grow further.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Intermediaries reach more customers",
-            "Avoids fixed shop costs"
+            "Direct selling keeps the full margin and buyer contact",
+            "High fixed costs can erase the extra margin"
           ],
           "application_max_2": [
-            "900 chairs via Kyoto dealers",
-            "3,600 total chairs and high rents"
+            "Kyoto shop keeping margin and meeting buyers beyond 900 dealer sales",
+            "High Kyoto rents versus a 25% dealer channel with no fixed costs"
           ],
           "analysis_max_2": [
-            "Lower fixed cost",
-            "Less control over 25% of sales"
+            "Direct selling could improve on 900 dealer sales",
+            "Rent could wipe out the extra margin dealers avoid"
           ]
         },
         "qwen_marking_keys": {
@@ -9618,20 +9618,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of age segmentation for Meadowvale Toys Ltd.",
-        "model_answer": "Point 1: Meets safety needs [k]. Pre-school blocks can be sized for younger children in Warsaw [app], serving the 1,500 buyers [an].\n\nPoint 2: Follows growth [k]. Rising birth rates may expand that 25% segment [app], though older-child buyers still account for 4,500 sets [an].",
+        "question_text": "Analyse the trade-offs facing Meadowvale Toys Ltd in deciding whether it should launch a pre-school range rather than target older children.",
+        "model_answer": "Point 1: A growing segment suggests future demand [k] 1,500 of 6,000 Warsaw sets went to under-fives where birth rates are rising [app] a pre-school range could capture that growth early [an].\n\nPoint 2: The larger base should not be ignored [k] older children account for 4,500 sets in Warsaw [app] a new range needs design and safety testing that could be spent on the bigger market [an].\n\nConclusion: Add a small pre-school range alongside the main line expand only if the 1,500 sets grow enough to justify extra costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Age groups have distinct needs",
-            "Segments can be tracked over time"
+            "A growing segment suggests future demand",
+            "The larger customer base should not be ignored"
           ],
           "application_max_2": [
-            "Pre-school blocks in Warsaw and 1,500 sets",
-            "4,500 older-child sets"
+            "1,500 of 6,000 Warsaw sets to under-fives with rising birth rates",
+            "Older children accounting for 4,500 sets"
           ],
           "analysis_max_2": [
-            "Safer, suitable product",
-            "Growth offset by existing demand"
+            "A pre-school range could capture segment growth",
+            "New range costs could go to the bigger market"
           ]
         },
         "qwen_marking_keys": {
@@ -9743,20 +9743,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of field research for Stellarpoint Research Ltd.",
-        "model_answer": "Point 1: Real behaviour [k]. Watching 250 Guadalajara shoppers shows what they actually pick [app], not what they claim [an].\n\nPoint 2: Context is visible [k]. Researchers see shelf position and promotions together [app], though 50 shoppers each may not cover every store [an].",
+        "question_text": "Analyse the trade-offs facing Stellarpoint Research Ltd in deciding whether it should use field research rather than a survey for the snack launch.",
+        "model_answer": "Point 1: Observation reveals real choices before a launch [k] observing 250 shoppers in Guadalajara shows real snack choices [app] a survey might not show what people actually pick [an].\n\nPoint 2: Observers may change behaviour and reach fewer people [k] the five observers may alter how Guadalajara shoppers act [app] a survey could ask far more than 250 people about reasons for choices [an].\n\nConclusion: Use field research to spot behaviour in Guadalajara add a short survey to explain motives, since five observers give depth but not reasons.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shows actual behaviour",
-            "Captures the shopping context"
+            "Observation reveals real choices before launch",
+            "Observers may change behaviour and reach fewer people"
           ],
           "application_max_2": [
-            "250 shoppers in Guadalajara",
-            "50 watched per researcher"
+            "Observing 250 shoppers in Guadalajara",
+            "Five observers possibly altering behaviour versus a larger survey"
           ],
           "analysis_max_2": [
-            "More reliable than claims",
-            "Limited store coverage"
+            "Real choices may differ from survey claims",
+            "A survey could reach more people on reasons"
           ]
         },
         "qwen_marking_keys": {
@@ -9868,20 +9868,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of radio advertising for Coppervale Bicycles Ltd.",
-        "model_answer": "Point 1: Wide reach [k]. Radio touched 50,000 Bordeaux listeners for £10,000 [app], far more than the 20,000 poster viewers [an].\n\nPoint 2: Quick message [k]. A short audio spot can describe a new bike [app], though the £200 per thousand cost must be compared with posters [an].",
+        "question_text": "Analyse the trade-offs facing Coppervale Bicycles Ltd in deciding whether it should spend more on radio rather than posters.",
+        "model_answer": "Point 1: Radio gives greater scale at a similar unit cost [k] radio reached 50,000 listeners at £200 per thousand, the same rate as the £4,000 posters [app] more radio could build wider awareness for the bikes [an].\n\nPoint 2: Posters last longer and cost less overall [k] posters cost £4,000 and stay visible in Bordeaux, while radio adverts disappear after broadcast [app] saving the £10,000 could fund other promotion [an].\n\nConclusion: Keep both, since cost per thousand is similar in Bordeaux shift funds only if radio produces more bike orders than the 20,000 poster viewers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Radio reaches many listeners",
-            "Audio allows a spoken message"
+            "Radio gives scale at a similar unit cost",
+            "Posters last longer and cost less overall"
           ],
           "application_max_2": [
-            "50,000 listeners for £10,000",
-            "20,000 poster viewers"
+            "Radio 50,000 listeners at £200 per thousand like £4,000 posters",
+            "Posters cost £4,000 and persist while adverts vanish"
           ],
           "analysis_max_2": [
-            "Broader reach",
-            "Cost per thousand needs comparison"
+            "More radio could build wider bike awareness",
+            "Poster savings could fund other promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -9993,20 +9993,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of repositioning for Willowcrest Dairy Ltd.",
-        "model_answer": "Point 1: Higher margins [k]. An upmarket Luxembourg image can justify a higher price [app], building on the 1,800 premium pots [an].\n\nPoint 2: Clearer identity [k]. A single premium message is easier to promote [app], but the 7,200 value buyers may leave [an].",
+        "question_text": "Analyse the trade-offs facing Willowcrest Dairy Ltd in deciding whether it should reposition the whole brand upmarket.",
+        "model_answer": "Point 1: A premium share shows willingness to pay more [k] 1,800 of 9,000 pots in Luxembourg are the new premium line, a 20% share [app] one clear upmarket image could raise revenue across all pots [an].\n\nPoint 2: A full shift risks losing value buyers [k] the other 7,200 buyers in Luxembourg choose the yoghurt for value [app] moving the whole brand upmarket could drive away most of the customer base [an].\n\nConclusion: Keep a value line and grow the premium range separately 20% is promising but not strong enough to replace 7,200 value sales in Luxembourg.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Premium positions support higher prices",
-            "Clear identity aids promotion"
+            "A premium share shows willingness to pay more",
+            "A full upmarket shift risks losing value buyers"
           ],
           "application_max_2": [
-            "1,800 premium pots in Luxembourg",
-            "7,200 value buyers"
+            "1,800 of 9,000 Luxembourg pots are premium (20%)",
+            "7,200 buyers choose the yoghurt for value"
           ],
           "analysis_max_2": [
-            "Better margins",
-            "Loss of value customers"
+            "One upmarket image could raise revenue across pots",
+            "A full shift could lose most of the customer base"
           ]
         },
         "qwen_marking_keys": {

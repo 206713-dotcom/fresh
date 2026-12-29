@@ -56,20 +56,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting checking from assembling at Kibera Sunlight Crafts.",
-        "model_answer": "Point 1: Quality [k]. If one person only checks lamps, faults are spotted before they reach local shops [app], protecting the £9,800 monthly sales [an].\n\nPoint 2: Speed [k]. Twelve artisans currently lose time checking their own work [app], so separating the task should raise output beyond one lamp an hour per artisan [an].",
+        "question_text": "Analyse the trade-offs facing Kibera Sunlight Crafts in deciding whether it should split the checking from the assembling work.",
+        "model_answer": "Point 1: [k] A dedicated checker raises quality. [app] Faulty lamps would be caught before reaching local shops in Nairobi, protecting £9,800 sales. [an] Better quality protects the workshop's reputation and future orders.\n\nPoint 2: [k] Fewer workers assemble lamps. [app] Taking one of the twelve artisans off assembly could cut output and added value below £5,600. [an] Lower output may reduce sales if demand is strong.\n\nConclusion: Split the tasks if faults cost more than the lost output. Quality protects longer-term custom for the sole trader.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A separate checker improves quality",
-            "Specialisation saves time"
+            "A dedicated checker raises quality",
+            "Fewer workers assemble lamps"
           ],
           "application_max_2": [
-            "Faults caught before reaching shops",
-            "Twelve artisans stop double-checking"
+            "Twelve artisans and £9,800 monthly sales at Kibera Sunlight Crafts",
+            "Added value of £5,600 a month"
           ],
           "analysis_max_2": [
-            "Protects £9,800 sales",
-            "Output rises beyond one lamp an hour"
+            "Better quality protects reputation and orders",
+            "Lost assembly time may reduce sales"
           ]
         },
         "qwen_marking_keys": {
@@ -179,20 +179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits for Rift Valley Timber Mills Ltd of planting its own forest.",
-        "model_answer": "Point 1: Supply security [k]. Owning a 200-hectare forest would give the mill logs without relying on 40 smallholder farmers [app], stabilising the flow of planks to builders [an].\n\nPoint 2: Sector extension [k]. Growing trees adds a primary-sector activity to its secondary milling [app], so the firm could keep more of the value created from each log [an].",
+        "question_text": "Analyse the trade-offs facing Rift Valley Timber Mills Ltd in deciding whether it should plant its own 200-hectare forest.",
+        "model_answer": "Point 1: [k] Control of supply protects jobs. [app] Owning 200 hectares would protect the 54 yard jobs if the 40 farmers deliver fewer logs. [an] A steady log flow keeps planks moving to builders.\n\nPoint 2: [k] Trees take years to mature. [app] The mill needs logs now for its 90 workers, and land could absorb cash better spent on equipment. [an] A young forest cannot support current output.\n\nConclusion: Plant as a long-term addition alongside current suppliers. The forest cannot replace logs immediately. In this case, It buys from 40 smallholder farmers and employs 90 workers, of whom 54 work in the milling yard and 36 in sales and offices.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Own supply reduces dependence",
-            "Primary plus secondary activity"
+            "Control of supply protects jobs",
+            "Trees take years to mature"
           ],
           "application_max_2": [
-            "200 hectares replaces 40 farmers",
-            "More value kept per log"
+            "200 hectares and 54 yard jobs at Rift Valley Timber Mills Ltd",
+            "90 workers and 40 smallholder farmers"
           ],
           "analysis_max_2": [
-            "Steadier plank flow",
-            "Higher value retained"
+            "Steady logs keep planks flowing to builders",
+            "Young forest cannot support current output"
           ]
         },
         "qwen_marking_keys": {
@@ -302,20 +302,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways opening a second branch could help Savanna Solar Systems grow.",
-        "model_answer": "Point 1: More customers [k]. A branch in the nearby town would reach shops beyond Kumasi [app], building on the rise from 120 to 150 installations [an].\n\nPoint 2: Larger purchases [k]. Installing more systems lets the partnership buy solar panels in bigger batches [app], lowering average costs and protecting the £600,000 revenue [an].",
+        "question_text": "Analyse the trade-offs facing Savanna Solar Systems in deciding whether it should open a second branch in the nearby town.",
+        "model_answer": "Point 1: [k] Demand is rising. [app] Installations rose 25% from 120 to 150, lifting revenue to £600,000. [an] A new branch could capture that demand for the partnership.\n\nPoint 2: [k] Staff are limited. [app] Only 12 technicians serve Kumasi, so splitting them between branches may slow work. [an] The two partners may struggle to control both sites.\n\nConclusion: Open only after hiring enough technicians. The original Kumasi service must stay strong. In this case, It fitted 120 systems last year and 150 this year, lifting revenue from £480,000 to £600,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New branch reaches new customers",
-            "Bulk buying lowers costs"
+            "Demand is rising",
+            "Staff are limited"
           ],
           "application_max_2": [
-            "Beyond Kumasi",
-            "Bigger panel batches"
+            "150 systems and £600,000 revenue at Savanna Solar Systems",
+            "12 technicians and two partners"
           ],
           "analysis_max_2": [
-            "Builds on 120 to 150 rise",
-            "Protects £600,000 revenue"
+            "New branch captures growing demand",
+            "Splitting staff may slow work and control"
           ]
         },
         "qwen_marking_keys": {
@@ -425,20 +425,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages for Atlas Cold Stores Ltd of becoming a public limited company.",
-        "model_answer": "Point 1: More capital [k]. Selling shares to the public could raise the £2 million needed for a second warehouse [app], expanding cold-storage capacity beyond Thessaloniki [an].\n\nPoint 2: Shared risk [k]. With many new shareholders, the existing six investors no longer carry all the financial risk alone [app], which may encourage them to back larger projects [an].",
+        "question_text": "Analyse the trade-offs facing Atlas Cold Stores Ltd in deciding whether it should become a public limited company.",
+        "model_answer": "Point 1: [k] Public shares can fund rapid expansion. [app] The £2 million would build a second warehouse and let 45 workers grow. [an] More capacity could raise profit beyond £340,000.\n\nPoint 2: [k] Control is diluted and pressure rises. [app] The six owners would share decisions with new shareholders. [an] Profit pressure may clash with steady cold-storage contracts.\n\nConclusion: Convert only if rapid expansion is wanted. If control matters more, private status is safer. In this case, Six shareholders own the firm, which made £340,000 profit last year and employs 45 workers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Access to more capital",
-            "Risk spread among shareholders"
+            "Public shares can fund rapid expansion",
+            "Control is diluted and pressure rises"
           ],
           "application_max_2": [
-            "£2 million for warehouse",
-            "Six investors share risk"
+            "£2 million warehouse and 45 workers at Atlas Cold Stores Ltd",
+            "Six shareholders and £340,000 profit"
           ],
           "analysis_max_2": [
-            "Capacity beyond Thessaloniki",
-            "Encourages larger projects"
+            "More capacity could raise profit",
+            "Profit pressure may clash with steady contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -548,20 +548,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two conflicting stakeholder objectives at Coral Bay Resorts Ltd.",
-        "model_answer": "Point 1: Shareholders [k]. Owners want dividends from the £1.08 million profit [app], which reduces cash available for other groups [an].\n\nPoint 2: Community and staff [k]. Residents want less water use and the 60 staff want higher wages [app], both of which would cut short-term profit if funded [an].",
+        "question_text": "Analyse the trade-offs facing Coral Bay Resorts Ltd in deciding whether it should fund the water-saving project rather than pay higher dividends.",
+        "model_answer": "Point 1: [k] Meeting community needs protects the business. [app] Cutting water use answers residents' complaints in Mombasa. [an] Good relations protect the licence to run two beach hotels.\n\nPoint 2: [k] Shareholders expect returns. [app] Profit rose 20% to £1.08 million, so dividends are reasonable now. [an] Spending on water cuts cash available to owners.\n\nConclusion: Fund a modest scheme while keeping some dividend. Ignoring the community could cost more later. In this case, Profit rose from £900,000 to £1.08 million last year, and the board wants to maximise returns for shareholders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shareholders want dividends",
-            "Staff and community want spending"
+            "Meeting community needs protects the business",
+            "Shareholders expect returns"
           ],
           "application_max_2": [
-            "£1.08 million profit",
-            "60 staff and water use"
+            "Residents' complaints in Mombasa",
+            "20% profit rise to £1.08 million at Coral Bay Resorts Ltd"
           ],
           "analysis_max_2": [
-            "Less cash for others",
-            "Cuts short-term profit"
+            "Good relations protect the licence to operate",
+            "Spending reduces cash to owners"
           ]
         },
         "qwen_marking_keys": {
@@ -671,20 +671,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of specialisation for Redclay Roof Tiles.",
-        "model_answer": "Point 1: Skill [k]. Workers who only mould tiles become faster and make fewer faulty tiles [app], protecting the £52,000 monthly sales [an].\n\nPoint 2: Time saved [k]. No time is lost switching between moulding and firing [app], so the 20 workers can raise output and added value above £37,000 [an].",
+        "question_text": "Analyse the trade-offs facing Redclay Roof Tiles in deciding whether it should introduce specialisation next season.",
+        "model_answer": "Point 1: [k] Specialisation raises efficiency. [app] Faster, more consistent work could lift output beyond the 20-worker level and raise £37,000 added value. [an] More tiles could be sold to local builders.\n\nPoint 2: [k] Repetition can bore workers. [app] If one moulder is absent in Guadalajara, the line may slow. [an] Dependence on one task could disrupt the £52,000 sales.\n\nConclusion: Introduce specialisation with job rotation. Efficiency gains outweigh the risk while demand stays strong. In this case, Clay costs £15,000 a month and tile sales reach £52,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repetition raises skill",
-            "No time lost switching tasks"
+            "Specialisation raises efficiency",
+            "Repetition can bore workers"
           ],
           "application_max_2": [
-            "Fewer faulty tiles",
-            "20 workers raise output"
+            "£37,000 added value and 20 workers at Redclay Roof Tiles",
+            "One moulder absent in Guadalajara"
           ],
           "analysis_max_2": [
-            "Protects £52,000 sales",
-            "Added value above £37,000"
+            "More tiles sold to local builders",
+            "Absence could disrupt tile sales"
           ]
         },
         "qwen_marking_keys": {
@@ -794,20 +794,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of Riverbend Freight Ltd buying its own trucks.",
-        "model_answer": "Point 1: Control [k]. Owning eight trucks lets the firm meet European retailers' faster delivery demands directly [app], protecting the £1.2 million revenue [an].\n\nPoint 2: Cost control [k]. Avoiding subcontractor fees gives more predictable costs than hiring outside firms [app], so the 30 drivers can be used more fully [an].",
+        "question_text": "Analyse the trade-offs facing Riverbend Freight Ltd in deciding whether it should buy eight new trucks.",
+        "model_answer": "Point 1: [k] Own trucks improve reliability. [app] Eight new trucks should satisfy European retailers and support £1.2 million revenue. [an] Better service can win more garment contracts.\n\nPoint 2: [k] Buying vehicles needs capital and upkeep. [app] The 15 office staff still depend on 30 drivers, and maintenance adds cost. [an] Idle trucks in quiet months would waste money.\n\nConclusion: Buy only if demand keeps eight trucks busy. Otherwise subcontractors keep costs flexible. In this case, It earned £1.2 million last year and employs 30 drivers plus 15 office staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More control over service",
-            "Predictable costs"
+            "Own trucks improve reliability",
+            "Buying vehicles needs capital and upkeep"
           ],
           "application_max_2": [
-            "Eight trucks for faster delivery",
-            "Avoid subcontractor fees"
+            "Eight trucks and £1.2 million revenue at Riverbend Freight Ltd",
+            "30 drivers and 15 office staff in Dhaka"
           ],
           "analysis_max_2": [
-            "Protects £1.2 million revenue",
-            "Uses 30 drivers fully"
+            "Better service wins garment contracts",
+            "Idle trucks waste money in quiet months"
           ]
         },
         "qwen_marking_keys": {
@@ -917,20 +917,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of building a second processing plant for Orchid Valley Dairy.",
-        "model_answer": "Point 1: Handle surplus [k]. A new plant would process extra milk beyond the current 50,000 litres a day [app], so fewer litres are wasted and members sell more [an].\n\nPoint 2: Bigger scale [k]. Spreading processing over more litres lowers average cost per litre [app], which could raise the £3.6 million annual sales value [an].",
+        "question_text": "Analyse the trade-offs facing Orchid Valley Dairy in deciding whether it should build a second processing plant now.",
+        "model_answer": "Point 1: [k] Growth raises members' sales. [app] A second plant would let all 200 farmers sell more of the 50,000 litres. [an] Less waste and more output could lift the £3.6 million revenue.\n\nPoint 2: [k] Money could be paid to members instead. [app] A new plant needs funds that would otherwise raise payments to 200 farmers. [an] Kampala demand may not absorb extra packaged milk.\n\nConclusion: Build only if members agree to reinvest. Growth that strains payments could split the private limited company. In this case, It collects 50,000 litres a day and sells packaged milk worth £3.6 million a year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processes surplus milk",
-            "Lower average cost at scale"
+            "Growth raises members' sales",
+            "Money could be paid to members instead"
           ],
           "application_max_2": [
-            "Beyond 50,000 litres",
-            "More litres lowers unit cost"
+            "200 farmers and 50,000 litres at Orchid Valley Dairy",
+            "£3.6 million revenue and Kampala demand"
           ],
           "analysis_max_2": [
-            "Less waste, more sales",
-            "Raises £3.6 million sales value"
+            "Less waste could lift revenue",
+            "Extra output may not be absorbed"
           ]
         },
         "qwen_marking_keys": {
@@ -1040,20 +1040,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages for Tala Tea Rooms of taking a partner.",
-        "model_answer": "Point 1: Extra capital [k]. The friend's £40,000 could fund a second cafe in Dar es Salaam [app], letting the tea rooms grow beyond one site [an].\n\nPoint 2: Shared workload [k]. A partner would help run the new cafe [app], reducing the £96,000 profit pressure on one owner [an].",
+        "question_text": "Analyse the trade-offs facing Tala Tea Rooms in deciding whether the owner of Tala Tea Rooms should accept the friend's £40,000 investment in exchange for a share of the business.",
+        "model_answer": "Point 1: [k] Extra capital speeds growth. [app] The £40,000 would fund the second cafe and share the workload. [an] More sites could raise profit beyond £96,000.\n\nPoint 2: [k] A partner reduces control. [app] The owner must consult the friend on decisions at Tala Tea Rooms. [an] Disagreements could slow service and affect future profit.\n\nConclusion: Accept if the friend brings useful skills. Otherwise a loan would fund growth without sharing control. In this case, The owner made £96,000 profit last year and wants to open a second cafe.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Partner brings capital",
-            "Workload is shared"
+            "Extra capital speeds growth",
+            "A partner reduces control"
           ],
           "application_max_2": [
-            "£40,000 funds second cafe",
-            "Help running new cafe"
+            "£40,000 for a second cafe at Tala Tea Rooms",
+            "£96,000 profit and shared decisions"
           ],
           "analysis_max_2": [
-            "Grow beyond one site",
-            "Reduces pressure on owner"
+            "More sites could raise profit",
+            "Disagreements could slow service"
           ]
         },
         "qwen_marking_keys": {
@@ -1163,20 +1163,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Gilded Threads Fashion Ltd as it aims to raise its market share from 8% to 12% within two years.",
-        "model_answer": "Point 1: Suppliers vs growth [k]. Faster payment to suppliers would use cash that the firm needs to reach a 12% market share [app], slowing expansion [an].\n\nPoint 2: Workers vs shareholders [k]. Training the 80 factory workers raises costs now [app], which may reduce short-term returns on the £2.5 million revenue [an].",
+        "question_text": "Analyse the trade-offs facing Gilded Threads Fashion Ltd in deciding whether it should prioritise market-share growth over stakeholder demands.",
+        "model_answer": "Point 1: [k] Growth can raise revenue and jobs. [app] Moving from 8% to 12% could lift the £2.5 million revenue and secure 80 jobs. [an] A bigger share supports long-term stability.\n\nPoint 2: [k] Ignoring stakeholders damages quality. [app] Suppliers want faster payment and workers want training in Porto. [an] Poor supply and skills could harm clothing quality.\n\nConclusion: Grow without squeezing suppliers. A bigger share is worthless if quality and supply collapse. In this case, It holds an 8% share of its local market and wants to reach 12% within two years.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Supplier cash conflicts with growth",
-            "Training conflicts with returns"
+            "Growth can raise revenue and jobs",
+            "Ignoring stakeholders damages quality"
           ],
           "application_max_2": [
-            "Cash for 12% share",
-            "80 workers training"
+            "8% to 12% share and £2.5 million revenue",
+            "80 workers and suppliers in Porto"
           ],
           "analysis_max_2": [
-            "Slower expansion",
-            "Lower short-term returns"
+            "Bigger share supports long-term jobs",
+            "Poor supply and skills harm quality"
           ]
         },
         "qwen_marking_keys": {
@@ -1286,20 +1286,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the mechanical dryer could add value at Kanso Rice Mills.",
-        "model_answer": "Point 1: Less waste [k]. A £60,000 dryer would cut spoilage, so more of the paddy bought for £9,000 becomes saleable rice [app], raising output from the same inputs [an].\n\nPoint 2: Better quality [k]. Drier rice keeps longer in Cebu's markets [app], helping protect the £70,000 monthly sales [an].",
+        "question_text": "Analyse the trade-offs facing Kanso Rice Mills in deciding whether it should buy the £60,000 mechanical dryer.",
+        "model_answer": "Point 1: [k] Less spoilage raises profit. [app] Cutting waste could lift the £17,000 monthly profit and justify the £60,000 outlay. [an] More saleable rice from the same inputs raises added value.\n\nPoint 2: [k] Capital spending can strain cash. [app] The £26,000 workers' bill must be paid monthly, and a sales dip could hurt a sole trader. [an] The dryer may take months before it saves enough.\n\nConclusion: Buy only if spoilage figures justify it. Check the savings before committing £60,000. In this case, Each month it pays £18,000 for mill rental, £26,000 for workers and £9,000 for paddy, selling rice for £70,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less spoilage means more output",
-            "Better quality lasts longer"
+            "Less spoilage raises profit",
+            "Capital spending can strain cash"
           ],
           "application_max_2": [
-            "£60,000 dryer cuts waste",
-            "Protects £70,000 sales"
+            "£17,000 monthly profit and £60,000 dryer at Kanso Rice Mills",
+            "£26,000 workers cost in Cebu"
           ],
           "analysis_max_2": [
-            "More saleable rice from £9,000",
-            "Longer shelf life"
+            "More saleable rice raises added value",
+            "Sales dip could strain cash flow"
           ]
         },
         "qwen_marking_keys": {
@@ -1409,20 +1409,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of opening a farm shop for Verdant City Farms.",
-        "model_answer": "Point 1: New sector [k]. A farm shop adds a tertiary activity to growing vegetables [app], so the enterprise reaches shoppers in Rotterdam directly [an].\n\nPoint 2: Higher margin [k]. Selling direct avoids restaurant wholesale prices [app], which could lift the £840,000 revenue from the same 22 growers [an].",
+        "question_text": "Analyse the trade-offs facing Verdant City Farms in deciding whether it should open a farm shop to sell directly to shoppers.",
+        "model_answer": "Point 1: [k] Direct sales can raise revenue. [app] A shop could lift the £840,000 revenue and give 22 growers customer contact. [an] More margin per vegetable is kept in the enterprise.\n\nPoint 2: [k] Retailing needs different skills. [app] Growers supply 25 restaurants and may lack shop experience. [an] The shop could compete with those restaurant buyers.\n\nConclusion: Open only after testing demand in Rotterdam. Avoid alienating the 25 restaurants that already buy vegetables. In this case, It supplies 25 local restaurants and earned £840,000 last year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Adds a tertiary activity",
-            "Direct sales raise margin"
+            "Direct sales can raise revenue",
+            "Retailing needs different skills"
           ],
           "application_max_2": [
-            "Reaches Rotterdam shoppers",
-            "Avoids wholesale prices"
+            "£840,000 revenue and 22 growers at Verdant City Farms",
+            "25 local restaurants in Rotterdam"
           ],
           "analysis_max_2": [
-            "Broadens beyond primary",
-            "Lifts £840,000 revenue"
+            "More margin kept by the enterprise",
+            "Shop may compete with restaurant buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -1532,20 +1532,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of the fourth press for Meridian Print Works Ltd.",
-        "model_answer": "Point 1: More output [k]. A fourth press would let the firm print more packaging [app], helping it lift the 6% market share [an].\n\nPoint 2: Lower unit costs [k]. Spreading overheads over four presses rather than three lowers average cost [app], protecting profits from the £450,000 investment [an].",
+        "question_text": "Analyse the trade-offs facing Meridian Print Works Ltd in deciding whether it should buy the fourth press for £450,000.",
+        "model_answer": "Point 1: [k] Each press can earn revenue. [app] Three presses produced £1.8 million, so a fourth could add about £600,000 and raise the 6% share. [an] More capacity meets food-firm demand.\n\nPoint 2: [k] Cash is needed elsewhere. [app] The £450,000 outlay uses cash that 28 staff depend on. [an] Idle presses would raise costs rather than profit.\n\nConclusion: Buy only if orders are secured in Ljubljana. Idle capacity would turn growth into higher costs. In this case, The directors want to buy a fourth press for £450,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output raises sales",
-            "Lower average cost"
+            "Each press can earn revenue",
+            "Cash is needed elsewhere"
           ],
           "application_max_2": [
-            "Fourth press lifts 6% share",
-            "Overheads over four presses"
+            "£1.8 million from three presses at Meridian Print Works Ltd",
+            "£450,000 outlay and 28 staff"
           ],
           "analysis_max_2": [
-            "Higher market share",
-            "Protects profit on £450,000"
+            "More capacity meets food-firm demand",
+            "Idle presses raise costs not profit"
           ]
         },
         "qwen_marking_keys": {
@@ -1655,20 +1655,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of the franchise structure for Hearthstone Bakeries.",
-        "model_answer": "Point 1: Brand recognition [k]. Trading under a national brand attracts Adelaide customers already familiar with the name [app], supporting £720,000 sales [an].\n\nPoint 2: Support from the franchisor [k]. The franchisor supplies recipes and training for the 14 staff [app], reducing the owner's own management burden [an].",
+        "question_text": "Analyse the trade-offs facing Hearthstone Bakeries in deciding whether the owner should buy a second franchise in a nearby suburb with strong foot traffic.",
+        "model_answer": "Point 1: [k] A second outlet adds sales. [app] A franchise in the suburb would spread the national brand's benefits. [an] More shops could increase revenue beyond £720,000.\n\nPoint 2: [k] Another fee must be paid. [app] Hearthstone Bakeries already pays 7% of sales and has five years left on the agreement. [an] Extra fees reduce profit from the 14 staff's work.\n\nConclusion: Buy only if foot traffic is confirmed. Otherwise renew the first agreement. In this case, The owner pays the franchisor a 7% fee on £720,000 annual sales and employs 14 staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Known brand attracts customers",
-            "Franchisor gives training"
+            "A second outlet adds sales",
+            "Another fee must be paid"
           ],
           "application_max_2": [
-            "National brand in Adelaide",
-            "Supports 14 staff"
+            "Second franchise in a suburb with foot traffic",
+            "7% fee on £720,000 at Hearthstone Bakeries"
           ],
           "analysis_max_2": [
-            "Supports £720,000 sales",
-            "Reduces owner's burden"
+            "More shops increase revenue",
+            "Extra fees reduce profit"
           ]
         },
         "qwen_marking_keys": {
@@ -1778,20 +1778,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two objective conflicts at Solidarity Health Clinics.",
-        "model_answer": "Point 1: Patients vs investors [k]. Patients want fees kept low [app], but that reduces the profit investors expect from the £1.1 million revenue [an].\n\nPoint 2: Expansion vs affordability [k]. Opening more clinics would extend affordable care [app], yet each new site adds costs for the 45 staff and facilities [an].",
+        "question_text": "Analyse the trade-offs facing Solidarity Health Clinics in deciding whether it should prioritise profit over its social objective.",
+        "model_answer": "Point 1: [k] Profit can fund better services. [app] Higher profit on £1.1 million could improve equipment and secure 45 staff jobs. [an] Stronger finances support more clinics.\n\nPoint 2: [k] Higher fees exclude patients. [app] Families in Medellín rely on low-cost care at three clinics. [an] Losing affordability breaks the social objective.\n\nConclusion: Do not abandon affordable care. Seek efficiency savings before raising patient fees. In this case, It has 45 staff and revenue of £1.1 million. In this case, Solidarity Health Clinics is a social enterprise in Medellín, Colombia, that runs three low-cost clinics for families.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Low fees conflict with profit",
-            "Expansion conflicts with cost"
+            "Profit can fund better services",
+            "Higher fees exclude patients"
           ],
           "application_max_2": [
-            "Patients want low fees",
-            "New clinics add costs"
+            "£1.1 million revenue and 45 staff at Solidarity Health Clinics",
+            "Families in Medellín using three low-cost clinics"
           ],
           "analysis_max_2": [
-            "Lower investor returns",
-            "Strain on £1.1 million revenue"
+            "Profit supports equipment and jobs",
+            "Fees would break the social objective"
           ]
         },
         "qwen_marking_keys": {
@@ -1901,20 +1901,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of training two more potters to glaze.",
-        "model_answer": "Point 1: Less bottleneck [k]. If only one of nine potters glazes, bowls queue up [app], so two more glazers would smooth output and protect the £22,000 sales [an].\n\nPoint 2: Flexibility [k]. Training spreads a scarce skill across the workshop in Bukhara [app], so absence of one potter need not halt glazing [an].",
+        "question_text": "Analyse the trade-offs facing Cinder and Clay Pottery in deciding whether the owner should train two more potters to glaze at Cinder and Clay Pottery.",
+        "model_answer": "Point 1: [k] Removing a bottleneck raises output. [app] The £16,000 added value could rise if glazing stops limiting bowls. [an] More bowls could be sold from £22,000 of sales.\n\nPoint 2: [k] Training costs time and money. [app] A sole trader in Bukhara has limited cash to spare. [an] Training hours could cut output while potters learn.\n\nConclusion: Train if the two potters learn quickly. Removing the bottleneck is cheaper than buying equipment. In this case, Clay and glaze cost £6,000 a month and bowls sell for £22,000.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reduces bottleneck",
-            "Spreads scarce skill"
+            "Removing a bottleneck raises output",
+            "Training costs time and money"
           ],
           "application_max_2": [
-            "Two more glazers",
-            "Nine potters"
+            "£16,000 added value and £22,000 sales at Cinder and Clay Pottery",
+            "Sole trader with limited cash in Bukhara"
           ],
           "analysis_max_2": [
-            "Protects £22,000 sales",
-            "Absence risk reduced"
+            "More bowls raise sales",
+            "Training time may reduce output"
           ]
         },
         "qwen_marking_keys": {
@@ -2024,20 +2024,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of moving into the secondary sector for Highland Wool Growers.",
-        "model_answer": "Point 1: More value retained [k]. Spinning wool into yarn captures manufacturing value that currently goes to buyers [app], raising the £2.2 million sales value [an].\n\nPoint 2: New market [k]. Yarn can be sold to textile mills beyond Queenstown [app], reducing reliance on a single raw-wool buyer [an].",
+        "question_text": "Analyse the trade-offs facing Highland Wool Growers in deciding whether it should build the spinning mill to make yarn.",
+        "model_answer": "Point 1: [k] Yarn captures manufacturing value. [app] Each of 60 farmers sells about £36,667 of wool, which could rise with yarn. [an] More value per farmer raises private limited company income.\n\nPoint 2: [k] A mill needs capital and skill. [app] Building in New Zealand is costly and members lack manufacturing experience. [an] A mill with no buyer would waste members' money.\n\nConclusion: Build only if a yarn buyer is found first. A secondary-sector move adds value with a market. In this case, Highland Wool Growers is a private limited company in Queenstown, New Zealand, made up of 60 sheep farmers who sell raw wool.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Retains manufacturing value",
-            "Opens new markets"
+            "Yarn captures manufacturing value",
+            "A mill needs capital and skill"
           ],
           "application_max_2": [
-            "Yarn instead of raw wool",
-            "Beyond Queenstown"
+            "£36,667 wool sales per farmer at Highland Wool Growers",
+            "Members lacking experience in New Zealand"
           ],
           "analysis_max_2": [
-            "Raises £2.2 million value",
-            "Less buyer reliance"
+            "More value raises private limited company income",
+            "No buyer would waste capital"
           ]
         },
         "qwen_marking_keys": {
@@ -2147,20 +2147,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of raising exports from 15% to 30% at Nile Crystal Bottlers Ltd.",
-        "model_answer": "Point 1: Higher sales [k]. Doubling the export share would add to the £4.2 million revenue [app], spreading fixed bottling costs over more units [an].\n\nPoint 2: Reduced dependence [k]. Selling more in export markets makes the firm less reliant on Cairo supermarkets [app], stabilising demand across the year [an].",
+        "question_text": "Analyse the trade-offs facing Nile Crystal Bottlers Ltd in deciding whether it should add a new line to raise exports to 30% within two years.",
+        "model_answer": "Point 1: [k] New capacity can lift exports. [app] Only 18 workers link to export output now, so a new line could push exports toward 30%. [an] More exports would raise the £4.2 million revenue.\n\nPoint 2: [k] Machinery needs capital. [app] The other 120 workers rely on domestic orders and new equipment in Egypt costs money. [an] Unused capacity would waste cash.\n\nConclusion: Add the line only if export orders are contracted. Growth funded by real demand is safer. In this case, Revenue reached £4.2 million last year and it employs 120 workers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More sales spread fixed costs",
-            "Less reliance on one market"
+            "New capacity can lift exports",
+            "Machinery needs capital"
           ],
           "application_max_2": [
-            "£4.2 million revenue",
-            "Less reliant on Cairo"
+            "18 workers on export output at Nile Crystal Bottlers Ltd",
+            "£4.2 million revenue and 120 workers in Egypt"
           ],
           "analysis_max_2": [
-            "Lower unit costs",
-            "More stable demand"
+            "More exports raise revenue",
+            "Unused capacity wastes cash"
           ]
         },
         "qwen_marking_keys": {
@@ -2270,20 +2270,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of forming a private limited company for Briarcliffe Tutoring.",
-        "model_answer": "Point 1: Limited liability [k]. Incorporation would end the tutors' unlimited liability [app], protecting their personal savings in Belfast [an].\n\nPoint 2: Easier to raise capital [k]. A company can sell shares to fund growth [app], helping the partnership expand beyond its current three tutors [an].",
+        "question_text": "Analyse the trade-offs facing Briarcliffe Tutoring in deciding whether it should form a private limited company.",
+        "model_answer": "Point 1: [k] Limited liability protects personal savings. [app] Each tutor risks savings for partnership debts under unlimited liability. [an] Incorporation ends that exposure for three tutors.\n\nPoint 2: [k] Incorporation has costs and disclosure. [app] Legal fees and published accounts may outweigh £60,000 each. [an] A small practice may not need them.\n\nConclusion: Incorporate if the tutors plan to grow. For a steady practice the partnership may suffice. In this case, The partnership made £180,000 profit last year. In this case, Briarcliffe Tutoring is a partnership in Belfast, Northern Ireland, with three tutors offering exam preparation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability protects savings",
-            "Shares raise capital"
+            "Limited liability protects personal savings",
+            "Incorporation has costs and disclosure"
           ],
           "application_max_2": [
-            "Ends unlimited liability",
-            "Grow beyond three tutors"
+            "Unlimited liability risk in Belfast at Briarcliffe Tutoring",
+            "£180,000 profit and £60,000 per tutor"
           ],
           "analysis_max_2": [
-            "Personal savings protected",
-            "Funds expansion"
+            "Protection ends exposure",
+            "Costs may outweigh benefits for a small practice"
           ]
         },
         "qwen_marking_keys": {
@@ -2393,20 +2393,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder issues arising from switching to cheaper brakes.",
-        "model_answer": "Point 1: Customers [k]. Riders have already raised complaints about braking quality [app], so cheaper brakes could damage safety and the brand [an].\n\nPoint 2: Shareholders [k]. The supplier's lower price would raise the 20% margin [app], benefiting owners who seek profit maximisation [an].",
+        "question_text": "Analyse the trade-offs facing Zenith Cycle Works Ltd in deciding whether it should switch to the cheaper brakes.",
+        "model_answer": "Point 1: [k] Cheaper parts raise profit. [app] A margin above 20% on £2.8 million would help the profit objective. [an] Savings could fund growth for regional shops.\n\nPoint 2: [k] Cutting quality risks customers. [app] Complaints about braking quality in Chiang Mai suggest riders value safety. [an] Faulty brakes could lose sales and harm the brand.\n\nConclusion: Do not switch unless brakes pass safety tests. Protecting riders preserves sales better than margin gains. In this case, Profit on £2.8 million revenue is £560,000 and the board's main objective is profit maximisation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Customers want safe products",
-            "Owners want higher profit"
+            "Cheaper parts raise profit",
+            "Cutting quality risks customers"
           ],
           "application_max_2": [
-            "Braking quality complaints",
-            "Cheaper brakes raise margin"
+            "Margin above 20% on £2.8 million at Zenith Cycle Works Ltd",
+            "Braking complaints in Chiang Mai"
           ],
           "analysis_max_2": [
-            "Brand damage",
-            "Benefit to shareholders"
+            "Savings could fund growth",
+            "Faulty brakes could lose sales and harm brand"
           ]
         },
         "qwen_marking_keys": {
@@ -2999,20 +2999,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Ridgeline Outdoor Gear Ltd over funding a customer call centre or raising dividends.",
-        "model_answer": "Point 1: Shareholders vs service [k]. Higher dividends would take cash from the £740,000 profit [app], leaving less for the customer call centre [an].\n\nPoint 2: Staff vs service [k]. The 55 warehouse staff want flexible shifts [app], which may leave fewer people available to answer customer queries [an].",
+        "question_text": "Analyse the trade-offs facing Ridgeline Outdoor Gear Ltd in deciding whether it should fund the new call centre rather than raise dividends.",
+        "model_answer": "Point 1: With a 20% margin [k], the £740,000 profit on £3.7 million revenue could support better customer service in Innsbruck [app]; better support should lift online sales of hiking equipment and reinforce the stated objective [an].\n\nPoint 2: Shareholders expect returns [k], and diverting profit to the call centre means lower dividends from the £740,000 [app]; the 55 warehouse staff also want flexible shifts, which could stretch resources further [an].\n\nConclusion: Yes, if customer service is genuinely the objective, because better support should grow online sales; if profit is the real aim, higher dividends are more consistent.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dividends conflict with investment",
-            "Shift wishes conflict with service"
+            "A healthy margin can fund service investment",
+            "Shareholders expect a return on their investment"
           ],
           "application_max_2": [
-            "£740,000 profit",
-            "55 warehouse staff"
+            "20% margin on £3.7 million revenue in Innsbruck",
+            "£740,000 profit split between call centre and dividends"
           ],
           "analysis_max_2": [
-            "Less for call centre",
-            "Fewer staff for queries"
+            "better support should raise sales and satisfy the service objective",
+            "lower dividends and staff demands may unsettle stakeholders"
           ]
         },
         "qwen_marking_keys": {
@@ -3606,20 +3606,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Pawprint Pet Services Ltd as thirty groomers request a pay rise while profit has fallen to £290,000.",
-        "model_answer": "Point 1: Staff vs survival [k]. Thirty groomers want a pay rise [app], but higher wages would consume the £290,000 profit needed to survive [an].\n\nPoint 2: Customers vs staff [k]. Customers are sensitive to prices [app], so raising fees to fund pay rises may drive them away [an].",
+        "question_text": "Analyse the trade-offs facing Pawprint Pet Services Ltd in deciding whether it should raise its fees.",
+        "model_answer": "Point 1: A 14.5% margin on £2 million revenue [k] means modest fee rises could fund the 30 groomers' pay and protect the £290,000 profit [app]; keeping staff may protect service and sales [an].\n\nPoint 2: Customers are price-sensitive [k] and in Melbourne may switch to rival groomers [app]; losing clients would cut revenue below £2 million and worsen the survival problem [an].\n\nConclusion: Only if fee rises are small, because losing customers would threaten survival more than a temporary lower margin.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay rises conflict with survival",
-            "Higher fees risk customers"
+            "Fee rises can fund wages from the existing margin",
+            "Price-sensitive customers may switch to rivals"
           ],
           "application_max_2": [
-            "Thirty groomers",
-            "Price-sensitive customers"
+            "14.5% margin on £2 million revenue",
+            "30 groomers and customers in Melbourne"
           ],
           "analysis_max_2": [
-            "Consumes £290,000",
-            "Customers may leave"
+            "funding pay can keep staff and protect service",
+            "lost clients reduce revenue and threaten survival"
           ]
         },
         "qwen_marking_keys": {
@@ -4211,20 +4211,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Eastline Rail Cargo Ltd as revenue grows from £5 million to £6.8 million.",
-        "model_answer": "Point 1: Customers vs growth [k]. Lower freight prices would attract customers [app], but reduce the cash available to fund the sales growth objective [an].\n\nPoint 2: Government vs cost [k]. Safety checks demanded by the government in Chittagong add expense [app], squeezing margins on the £6.8 million revenue [an].",
+        "question_text": "Analyse the trade-offs facing Eastline Rail Cargo Ltd in deciding whether it should cut prices rather than invest in safety checks.",
+        "model_answer": "Point 1: A 36% revenue rise shows momentum [k], and lower freight prices could win more customers in Bangladesh [app]; winning extra volume would support the sales growth objective [an].\n\nPoint 2: Ignoring government safety demands in Chittagong [k] risks fines and accidents on the £6.8 million operation [app], which could halt rail services and damage the firm's reputation [an].\n\nConclusion: No, because safety protects the licence to operate; the firm should fund checks first and offer selective discounts later. In this case, Its objective is sales growth, and revenue rose from £5 million to £6.8 million last year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices conflict with funds",
-            "Safety checks add costs"
+            "Price cuts can win more customers",
+            "Ignoring safety rules risks fines and accidents"
           ],
           "application_max_2": [
-            "Price-sensitive customers",
-            "Government safety demands"
+            "36% revenue rise on £6.8 million",
+            "government safety demands in Chittagong"
           ],
           "analysis_max_2": [
-            "Less cash for growth",
-            "Squeezed margins"
+            "lower prices could boost volume and growth",
+            "fines or accidents could halt the rail operation"
           ]
         },
         "qwen_marking_keys": {
@@ -4574,20 +4574,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a third machine for Rosewood Paper Ltd.",
-        "model_answer": "Point 1: More output [k]. A third machine would raise production of recycled paper [app], helping the firm lift its 12% market share [an].\n\nPoint 2: New markets [k]. Extra capacity would let Rosewood supply schools in nearby countries [app], adding to the £4.6 million turnover [an].",
+        "question_text": "Analyse the trade-offs facing Rosewood Paper Ltd in deciding whether it should add a third machine.",
+        "model_answer": "Point 1: Each machine generates about £2.3 million [k], so another could lift the 12% share in Malaysia and add to the £4.6 million turnover [app]; extra capacity would let Rosewood supply schools in nearby countries from next year [an].\n\nPoint 2: The 60 staff would need training [k], and demand from schools is not yet guaranteed [app], so the new machine could stand idle [an].\n\nConclusion: Yes, if school orders are confirmed, because growth should follow demand rather than hope.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output",
-            "Access new markets"
+            "More machines can raise output and sales",
+            "New machines need training and proven demand"
           ],
           "application_max_2": [
-            "Third machine",
-            "Schools in nearby countries"
+            "£2.3 million per machine and a 12% share",
+            "60 staff in Kuala Lumpur needing training"
           ],
           "analysis_max_2": [
-            "Lifts 12% share",
-            "Adds to £4.6 million"
+            "extra capacity can win school contracts",
+            "unconfirmed demand could leave the machine idle"
           ]
         },
         "qwen_marking_keys": {
@@ -4695,20 +4695,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of forming a private limited company for Crestline Security.",
-        "model_answer": "Point 1: Limited liability [k]. Incorporation would end unlimited liability [app], protecting the owner's savings while keeping control of the £2.4 million business [an].\n\nPoint 2: Credibility [k]. A company may look more reliable to clients than a sole trader [app], helping it compete with the rival in Birmingham [an].",
+        "question_text": "Analyse the trade-offs facing Crestline Security in deciding whether the owner of Crestline Security should form a company or sell to the competitor.",
+        "model_answer": "Point 1: Forming a company protects the owner from unlimited liability [k], while £60,000 revenue per guard suggests a viable business in Birmingham [app]; limited liability solves the personal risk while keeping control [an].\n\nPoint 2: The competitor's offer gives cash now [k], and the 40 guards may lose jobs under new ownership [app], ending the business the owner built [an].\n\nConclusion: Form the company, because the owner values control and limited liability solves the risk without giving up the business.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability",
-            "Greater credibility"
+            "Incorporation limits the owner's personal risk",
+            "Selling gives immediate cash but loses control"
           ],
           "application_max_2": [
-            "Ends unlimited liability",
-            "Compete with rival"
+            "£60,000 revenue per guard in Birmingham",
+            "40 guards facing a change of ownership"
           ],
           "analysis_max_2": [
-            "Protects savings and control",
-            "Wins clients"
+            "limited liability protects assets while the trade continues",
+            "a sale could cost the guards their jobs"
           ]
         },
         "qwen_marking_keys": {
@@ -4816,20 +4816,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Nimbus Courier Ltd over whether to buy newer vans or pay dividends from £410,000 profit.",
-        "model_answer": "Point 1: Drivers vs shareholders [k]. Newer vans cost money [app] that shareholders want as dividends from the £410,000 profit [an].\n\nPoint 2: Customers vs cost [k]. Reliable deliveries in Bratislava need good vehicles [app], yet spending on them reduces short-term distributions [an].",
+        "question_text": "Analyse the trade-offs facing Nimbus Courier Ltd in deciding whether it should spend on newer vans rather than pay dividends.",
+        "model_answer": "Point 1: A 20% margin on £2.05 million revenue [k] can fund newer vans and better service for customers in Bratislava [app]; reliable vans support the customer satisfaction objective [an].\n\nPoint 2: Shareholders in Slovakia expect returns [k], and shifting spend to vehicles delays their dividends from the £410,000 profit [app]; that may unsettle investors [an].\n\nConclusion: Yes, if customer satisfaction is the stated objective, because vans support that goal; dividends should wait until service improves. In this case, Profit on £2.05 million revenue is £410,000 and its main objective is customer satisfaction.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Vans conflict with dividends",
-            "Service conflicts with cost"
+            "Vehicle investment can improve service",
+            "Shareholders expect dividend returns"
           ],
           "application_max_2": [
-            "Forty-eight drivers",
-            "Bratislava deliveries"
+            "20% margin on £2.05 million revenue",
+            "£410,000 profit split between vans and dividends"
           ],
           "analysis_max_2": [
-            "Uses £410,000",
-            "Less short-term distribution"
+            "better vans raise reliability and satisfaction",
+            "delayed dividends may unsettle shareholders"
           ]
         },
         "qwen_marking_keys": {
@@ -5058,20 +5058,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of privatisation on stakeholders at Metro Transit Authority.",
-        "model_answer": "Point 1: Workers [k]. A private company may cut the 1,100 jobs to reduce costs [app], worrying unions in Manila [an].\n\nPoint 2: Taxpayers [k]. Private operation could lower the £18 million subsidy burden [app], leaving more public money for other services [an].",
+        "question_text": "Analyse the trade-offs facing Metro Transit Authority in deciding whether the government should privatise Metro Transit Authority.",
+        "model_answer": "Point 1: Each bus earns about £90,000 [k], and a private firm might run the 200 buses more efficiently for taxpayers in the Philippines [app], lowering subsidies [an].\n\nPoint 2: The 1,100 jobs could be lost [k], and service quality in Manila may fall as the firm seeks profit [app], hurting passengers [an].\n\nConclusion: Yes, only with job and fare protections, because efficiency is useful but passengers and workers must not lose out. In this case, Metro Transit Authority is a state-owned bus operator in Manila, Philippines, running 200 buses with 1,100 staff.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Jobs may be cut",
-            "Subsidy burden may fall"
+            "Private firms may operate more efficiently",
+            "Job losses and lower service quality are risks"
           ],
           "application_max_2": [
-            "1,100 jobs",
-            "£18 million revenue"
+            "£90,000 fare revenue per bus across 200 buses",
+            "1,100 jobs and passengers in Manila"
           ],
           "analysis_max_2": [
-            "Union concern",
-            "Money for other services"
+            "efficiency can reduce the subsidy burden",
+            "service cuts and redundancies harm stakeholders"
           ]
         },
         "qwen_marking_keys": {
@@ -5300,20 +5300,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two arguments for forming a company at Stellar Driving School.",
-        "model_answer": "Point 1: Limited liability [k]. A company would end unlimited liability [app], protecting partners if the road-safety contract makes losses [an].\n\nPoint 2: Stability [k]. A company can keep trading if a partner leaves in Tallinn [app], unlike a simple partnership [an].",
+        "question_text": "Analyse the trade-offs facing Stellar Driving School in deciding whether the partners of Stellar Driving School should form a company.",
+        "model_answer": "Point 1: With £170,000 per instructor [k], personal assets are worth protecting from contract losses [app]; limited liability would shield the four partners if the new road-safety contract fails [an].\n\nPoint 2: Account filing in Estonia costs time and money [k] that four instructors could avoid in a partnership [app], reducing the benefit of the £680,000 revenue [an].\n\nConclusion: Yes, if the new contract is large, because limited liability outweighs filing costs; if the school stays small, the partnership may be enough.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability protects partners",
-            "Continuity"
+            "Limited liability protects personal assets",
+            "Company accounts add administrative costs"
           ],
           "application_max_2": [
-            "Road-safety contract losses",
-            "Partner leaving"
+            "£170,000 revenue per instructor at risk",
+            "account filing in Estonia for four instructors"
           ],
           "analysis_max_2": [
-            "Personal assets safe",
-            "Business survives"
+            "protection matters if the contract makes losses",
+            "filing costs reduce the gain for a small school"
           ]
         },
         "qwen_marking_keys": {
@@ -5421,20 +5421,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Cobalt Sky Airlines plc.",
-        "model_answer": "Point 1: Residents vs shareholders [k]. Locals complain about night noise in Doha [app], but quieter engines would use cash that shareholders want as dividends [an].\n\nPoint 2: Government vs profit [k]. The government wants quieter aircraft [app], which adds costs against the £22 million profit objective [an].",
+        "question_text": "Analyse the trade-offs facing Cobalt Sky Airlines plc in deciding whether it should buy newer engines rather than raise dividends.",
+        "model_answer": "Point 1: A 10% margin on £220 million revenue [k] could fund newer, quieter engines for Qatar [app], reducing night noise complaints in Doha [an].\n\nPoint 2: Shareholders expect dividends [k], and engine purchases may not raise sales enough to justify spending the £22 million profit [app], lowering returns [an].\n\nConclusion: Yes, if night flights are restricted, because engines protect the licence to operate; otherwise dividends could be raised partially. In this case, Profit on £220 million revenue reached £22 million last year and shareholders want it maximised.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Noise conflicts with dividends",
-            "Regulation conflicts with profit"
+            "Newer engines can cut noise",
+            "Engine purchases reduce funds for dividends"
           ],
           "application_max_2": [
-            "Night noise in Doha",
-            "Quieter aircraft"
+            "10% margin on £220 million revenue in Doha",
+            "£22 million profit and shareholder dividend demands"
           ],
           "analysis_max_2": [
-            "Cash diverted from dividends",
-            "Costs against £22 million"
+            "quieter engines ease resident and government pressure",
+            "spending may not lift sales enough to justify it"
           ]
         },
         "qwen_marking_keys": {
@@ -6026,20 +6026,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Crestview College Ltd as it weighs raising fees for its 1,200 students.",
-        "model_answer": "Point 1: Parents vs growth [k]. Parents want lower fees [app], but fee income from the £3.4 million revenue funds more student places [an].\n\nPoint 2: Lecturers vs cost [k]. The 70 lecturers want better resources in Lahore [app], which would raise costs and limit intake growth [an].",
+        "question_text": "Analyse the trade-offs facing Crestview College Ltd in deciding whether it should raise fees.",
+        "model_answer": "Point 1: At about £2,833 per student [k], higher fees could fund better resources and support the 1,200 students [app]; improved resources could attract more students and meet the growth objective [an].\n\nPoint 2: Parents in Lahore want lower fees [k], and rises may reduce applications to the £3.4 million college [app], limiting intake growth [an].\n\nConclusion: Only if resources improve visibly, because growth depends on keeping students; fees should rise gradually with clear benefits. In this case, It has 1,200 students and revenue of £3.4 million.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fees conflict with growth",
-            "Resources conflict with cost"
+            "Fee income can fund resources and growth",
+            "Higher fees can deter applications"
           ],
           "application_max_2": [
-            "Lower fees",
-            "70 lecturers"
+            "£2,833 per student across 1,200 students",
+            "parents in Lahore and the £3.4 million revenue"
           ],
           "analysis_max_2": [
-            "Less £3.4 million income",
-            "Limits growth"
+            "better resources support more student places",
+            "fewer applications would slow growth"
           ]
         },
         "qwen_marking_keys": {
@@ -6510,20 +6510,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of a company for the ownership transfer.",
-        "model_answer": "Point 1: Shares transfer easily [k]. A company can pass the retiring partner's stake in Bristol [app], making the change smoother [an].\n\nPoint 2: Limited liability [k]. The remaining owner would no longer risk personal savings for the £520,000 business [app], which is safer after the retirement [an].",
+        "question_text": "Analyse the trade-offs facing Willow and Oak Joinery in deciding whether it should form a company.",
+        "model_answer": "Point 1: With £28,889 profit per staff member [k], protecting the remaining owner from unlimited liability is valuable [app]; company status would make the retiring partner's share transfer smoother [an].\n\nPoint 2: Two joiners in the UK would face legal fees and published accounts [k] for the £520,000 business [app], adding administration [an].\n\nConclusion: Yes, because the retirement makes the transfer smoother and limits risk, provided the owners accept the extra administration. In this case, Profit is £520,000 and both partners have unlimited liability.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares transfer easily",
-            "Limited liability"
+            "Company status aids ownership transfer and limits risk",
+            "Legal fees and accounts add costs"
           ],
           "application_max_2": [
-            "Retiring partner's stake",
-            "£520,000 business"
+            "£28,889 profit per staff member in Bristol",
+            "two joiners facing legal fees for the £520,000 business"
           ],
           "analysis_max_2": [
-            "Smoother change",
-            "Savings protected"
+            "smoother transfer reduces disruption from retirement",
+            "administration costs reduce the benefit"
           ]
         },
         "qwen_marking_keys": {
@@ -6631,20 +6631,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Silver Sands Resorts Ltd as managers decide whether to hire locally and train 90 staff or keep costs low.",
-        "model_answer": "Point 1: Community vs profit [k]. Hiring local residents in Djerba may cost more [app], conflicting with the £1.6 million profit objective [an].\n\nPoint 2: Staff vs cost [k]. The 90 staff want training [app], which adds expense that profit maximisation seeks to avoid [an].",
+        "question_text": "Analyse the trade-offs facing Silver Sands Resorts Ltd in deciding whether it should hire locally and train.",
+        "model_answer": "Point 1: Each hotel earns about £800,000 [k], so some profit can fund local jobs and training in Djerba [app]; local goodwill could attract more guests to the two seaside hotels [an].\n\nPoint 2: Keeping costs low protects the profit maximisation objective in Tunisia [k], and training the 90 staff adds expense [app], reducing the £1.6 million profit [an].\n\nConclusion: Yes, because local goodwill supports the two seaside hotels; savings from low costs may be offset by poor community relations.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local hiring conflicts with profit",
-            "Training conflicts with cost"
+            "Local hiring and training build goodwill",
+            "Training and local wages raise costs"
           ],
           "application_max_2": [
-            "Jobs in Djerba",
-            "90 staff training"
+            "£800,000 profit per hotel in Djerba",
+            "90 staff and the £1.6 million profit objective"
           ],
           "analysis_max_2": [
-            "Limits £1.6 million profit",
-            "Added expense"
+            "goodwill may raise guest numbers",
+            "higher costs reduce short-run profit"
           ]
         },
         "qwen_marking_keys": {
@@ -7236,20 +7236,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Pioneer Aquarium Ltd over ticket prices and pay for its 45 staff.",
-        "model_answer": "Point 1: Families vs shareholders [k]. Families want cheaper tickets in Genoa [app], but higher prices would raise the £2.2 million revenue for shareholders [an].\n\nPoint 2: Staff vs profit [k]. The 45 staff want better pay [app], which would reduce profit that owners seek [an].",
+        "question_text": "Analyse the trade-offs facing Pioneer Aquarium Ltd in deciding whether it should raise ticket prices.",
+        "model_answer": "Point 1: At about £48,889 per staff member [k], higher tickets could fund better pay and exhibits for the £2.2 million aquarium [app]; better exhibits could improve the visitor experience [an].\n\nPoint 2: Families in Genoa want cheaper tickets [k], and education may suffer if visitors fall [app], reducing the aquarium's educational reach [an].\n\nConclusion: No, because the stated objective is education; the aquarium should seek sponsorship before raising prices that exclude families. In this case, Revenue is £2.2 million and its stated objective is education, but shareholders want higher profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper tickets conflict with revenue",
-            "Pay conflicts with profit"
+            "Higher prices can fund pay and exhibits",
+            "Higher prices may reduce visitor numbers"
           ],
           "application_max_2": [
-            "Families in Genoa",
-            "45 staff"
+            "£48,889 revenue per staff member in Genoa",
+            "£2.2 million revenue and 45 staff"
           ],
           "analysis_max_2": [
-            "Raises £2.2 million",
-            "Reduces owner returns"
+            "improved exhibits benefit visitors and staff",
+            "fewer visitors weaken the education objective"
           ]
         },
         "qwen_marking_keys": {
@@ -7358,20 +7358,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting pouring from labelling at Amberleaf Candles.",
-        "model_answer": "Point 1: Faster work [k]. Ten workers doing one task each finish more candles [app], protecting the £24,000 sales [an].\n\nPoint 2: Neater labels [k]. Specialists in Poland label more carefully [app], supporting the £17,000 added value [an].",
+        "question_text": "Analyse the trade-offs facing Amberleaf Candles in deciding whether it should split pouring from labelling.",
+        "model_answer": "Point 1: Division of labour lets workers specialise and work faster [k]. Splitting the ten workers into pourers and labellers at the Kraków workshop would raise output of scented candles [app]. Higher output would protect the £24,000 sales and the £17,000 added value this autumn [an].\n\nPoint 2: Specialisation can make workers dependent on one task [k]. If a single pourer is absent at Amberleaf Candles, labelling could stop [app]. The sole trader could then miss gift shop orders and lose part of the £17,000 added value [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster production",
-            "Better presentation"
+            "Division of labour increases speed through specialisation",
+            "Specialisation creates dependence on individual workers"
           ],
           "application_max_2": [
-            "Ten workers",
-            "Neater labels"
+            "Ten workers split into pourers and labellers at the Kraków workshop",
+            "A missing pourer could halt labelling at Amberleaf Candles"
           ],
           "analysis_max_2": [
-            "Protects £24,000",
-            "Supports £17,000"
+            "Higher candle output protects the £24,000 sales and £17,000 added value",
+            "Absence could disrupt gift shop orders and reduce added value"
           ]
         },
         "qwen_marking_keys": {
@@ -7850,20 +7850,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Cedarview Golf Club Ltd as members want lower fees while the council demands less water use.",
-        "model_answer": "Point 1: Members vs profit [k]. Members want lower fees in Calgary [app], but fees fund the £4.4 million revenue [an].\n\nPoint 2: Council vs cost [k]. The council wants less water use [app], so drought-resistant grass adds cost against profit maximisation [an].",
+        "question_text": "Analyse the trade-offs facing Cedarview Golf Club Ltd in deciding whether it should spend on drought-resistant grass.",
+        "model_answer": "Point 1: Meeting regulator demands protects a business licence [k]. The council wants less water use, so drought-resistant grass would satisfy requirements in Calgary [app]. With £5,500 revenue per member, the club can fund this from its £4.4 million revenue [an].\n\nPoint 2: Spending reduces profit available to owners [k]. Drought-resistant grass is a cost that works against profit maximisation at the 800-member club [app]. Higher spending could mean higher fees, which members already oppose [an].\n\nConclusion: The club should spend on the grass. Avoiding fines and keeping the licence matters more than a small fall in profit, and the £4.4 million revenue can absorb the cost.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower fees conflict with revenue",
-            "Water rules conflict with cost"
+            "Meeting regulations protects the business licence",
+            "Extra spending reduces profit for owners"
           ],
           "application_max_2": [
-            "Members in Calgary",
-            "Council water demands"
+            "The council's water rules apply in Calgary",
+            "The 800-member club's £4.4 million revenue funds the cost"
           ],
           "analysis_max_2": [
-            "Funds £4.4 million",
-            "Adds costs"
+            "Compliance avoids fines and protects revenue",
+            "Costs work against profit maximisation and may raise fees"
           ]
         },
         "qwen_marking_keys": {
@@ -7973,20 +7973,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting weaving from finishing at Hazelwood Basket Makers.",
-        "model_answer": "Point 1: Faster output [k]. Fourteen workers doing one task each finish more baskets [app], protecting the £31,000 sales [an].\n\nPoint 2: Better finish [k]. Specialists in Ireland produce neater baskets [app], supporting the £22,000 added value [an].",
+        "question_text": "Analyse the trade-offs facing Hazelwood Basket Makers in deciding whether the partners should split weaving from finishing at Hazelwood Basket Makers.",
+        "model_answer": "Point 1: Division of labour allows workers to specialise and produce more [k]. Splitting the 14 workers into weavers and finishers at Killarney would raise basket output before Christmas [app]. More baskets would protect the £31,000 sales and £22,000 added value [an].\n\nPoint 2: Specialisation creates dependence on individual workers [k]. If one weaver is absent, the partnership in Ireland could fall behind on orders [app]. Missing Christmas deliveries could lose garden centre customers and sales [an].\n\nConclusion: The partners should split the tasks with cross-training. That raises output for Christmas while avoiding reliance on a single weaver, protecting the £22,000 added value.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster output",
-            "Better quality"
+            "Division of labour raises output through specialisation",
+            "Specialisation creates dependence on individual workers"
           ],
           "application_max_2": [
-            "Fourteen workers",
-            "Neater baskets"
+            "Fourteen workers split into weavers and finishers in Killarney",
+            "A missing weaver could delay Christmas orders"
           ],
           "analysis_max_2": [
-            "Protects £31,000",
-            "Supports £22,000"
+            "Higher basket output protects the £31,000 sales",
+            "Missed deliveries could lose garden centre customers"
           ]
         },
         "qwen_marking_keys": {
@@ -8096,20 +8096,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a cheese plant for Canterbury Dairy Co-op.",
-        "model_answer": "Point 1: More value [k]. Making cheese captures processing value [app], adding to the £8.2 million sales [an].\n\nPoint 2: Secondary sector [k]. A plant in Christchurch would process milk from 120 farms locally [app], creating jobs and steadier demand [an].",
+        "question_text": "Analyse the trade-offs facing Canterbury Dairy Co-op in deciding whether it should build a cheese plant.",
+        "model_answer": "Point 1: Processing milk into cheese adds value [k]. Each of the 120 farms supplies about 458 litres a day, so keeping that milk in New Zealand could raise income beyond £8.2 million [app]. Members would share the extra processing profit [an].\n\nPoint 2: A processing plant needs capital and new skills [k]. Building a cheese plant for 55,000 litres a day would cost money the co-op must find [app]. Without a cheese buyer, the £8.2 million sales could be diverted into unsold stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Captures processing value",
-            "Enters secondary sector"
+            "Processing raw milk into cheese adds value",
+            "A plant needs capital and new skills"
           ],
           "application_max_2": [
-            "Cheese plant",
-            "120 farms"
+            "120 farms supply about 458 litres each day in New Zealand",
+            "A plant for 55,000 litres a day must be funded"
           ],
           "analysis_max_2": [
-            "Adds to £8.2 million",
-            "Steadier demand"
+            "Extra processing profit could raise members' income",
+            "Unsold cheese would waste the £8.2 million sales base"
           ]
         },
         "qwen_marking_keys": {
@@ -8342,20 +8342,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of renewing the franchise at Sunseeker Travel.",
-        "model_answer": "Point 1: Known brand [k]. A well-known brand attracts Cape Town customers [app], supporting the £1.8 million sales [an].\n\nPoint 2: Support [k]. The franchisor provides training for the 20 staff [app], reducing the owner's workload [an].",
+        "question_text": "Analyse the trade-offs facing Sunseeker Travel in deciding whether it should renew the franchise or become independent.",
+        "model_answer": "Point 1: Renewing keeps an established brand [k]. Sunseeker's well-known name supports the £1.8 million sales in Cape Town [app]. Renewal avoids the cost and risk of building a new reputation for the 20 staff [an].\n\nPoint 2: Independence avoids franchise fees [k]. An independent agency would not pay the £108,000 annual fee and could keep all profit [app]. With four years left on the agreement, the owner could build a local brand in Cape Town [an].\n\nConclusion: The owner should renew the franchise. Keeping the brand and support is safer than starting recognition from scratch, provided the fee stays worthwhile.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Brand attracts customers",
-            "Franchisor support"
+            "Renewal keeps an established brand",
+            "Independence avoids franchise fees"
           ],
           "application_max_2": [
-            "Cape Town",
-            "20 staff"
+            "Sunseeker's name supports £1.8 million sales in Cape Town",
+            "Going independent saves the £108,000 annual fee"
           ],
           "analysis_max_2": [
-            "Supports £1.8 million",
-            "Less workload"
+            "Renewal avoids rebuilding a reputation for 20 staff",
+            "A local brand could be built in the remaining four years"
           ]
         },
         "qwen_marking_keys": {
@@ -8465,20 +8465,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Lumen Cinema Group Ltd as it considers opening a fourth cinema in Warsaw.",
-        "model_answer": "Point 1: Customers vs growth [k]. Cheaper tickets please customers [app] but reduce the £5.6 million revenue funding growth [an].\n\nPoint 2: Staff vs cost [k]. The 70 staff want steadier hours in Warsaw [app], which raises costs for three cinemas [an].",
+        "question_text": "Analyse the trade-offs facing Lumen Cinema Group Ltd in deciding whether it should open a fourth cinema.",
+        "model_answer": "Point 1: Growth can raise revenue [k]. Each of the three cinemas earns about £1.87 million, so a fourth could add sales in Warsaw [app]. That would support the stated growth objective [an].\n\nPoint 2: Ignoring existing stakeholders can weaken a business [k]. Customers want cheaper tickets and the 70 staff want steadier hours at the three cinemas [app]. Opening a fourth site while they are unhappy could reduce revenue from the £5.6 million base [an].\n\nConclusion: Managers should improve the three cinemas before expanding. Growth built on dissatisfied customers and staff is fragile, so raising revenue per cinema should come first.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper tickets conflict with growth",
-            "Steadier hours conflict with cost"
+            "Growth can raise revenue",
+            "Unhappy stakeholders can weaken revenue"
           ],
           "application_max_2": [
-            "Customer demand",
-            "70 staff"
+            "A fourth cinema could add to the £1.87 million per cinema in Warsaw",
+            "Customers and 70 staff are dissatisfied at three cinemas"
           ],
           "analysis_max_2": [
-            "Less £5.6 million",
-            "Higher costs"
+            "Extra cinema revenue could support the growth objective",
+            "Neglected cinemas could lose part of the £5.6 million revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -8711,20 +8711,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of buying four more trucks at Atlas Cold Chain Ltd.",
-        "model_answer": "Point 1: More deliveries [k]. Four extra refrigerated trucks could reach rural areas in Nigeria [app], adding to the £7.1 million revenue [an].\n\nPoint 2: Government support [k]. Meeting vaccine delivery targets in Lagos may win more contracts [app], using the 75 staff more fully [an].",
+        "question_text": "Analyse the trade-offs facing Atlas Cold Chain Ltd in deciding whether it should buy four more refrigerated trucks.",
+        "model_answer": "Point 1: Extra capacity can raise revenue [k]. Each of the 18 trucks earns about £394,444, so four more could serve rural vaccine deliveries [app]. Government demand in Nigeria could add to the £7.1 million revenue [an].\n\nPoint 2: Refrigerated trucks are expensive [k]. Buying and running four trucks would cost capital and need drivers beyond the 75 staff [app]. Without government contracts, the £7.1 million revenue would have to cover idle capacity [an].\n\nConclusion: The directors should buy the trucks only if government contracts are confirmed. Guaranteed vaccine work justifies the cost; otherwise the existing 18 trucks should be used first.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More deliveries",
-            "Wins government contracts"
+            "Extra capacity can raise revenue",
+            "Refrigerated trucks are expensive to buy and run"
           ],
           "application_max_2": [
-            "Rural areas",
-            "Lagos targets"
+            "Eighteen trucks earn about £394,444 each in Lagos",
+            "Four new trucks need drivers beyond the 75 staff"
           ],
           "analysis_max_2": [
-            "Adds to £7.1 million",
-            "Uses 75 staff fully"
+            "Rural vaccine demand could grow the £7.1 million revenue",
+            "Idle trucks would add costs without contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -8834,20 +8834,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a third plant in Poland for Cobalt Motor Works Ltd.",
-        "model_answer": "Point 1: More output [k]. A third plant would make more scooter parts [app], adding to the £28 million turnover [an].\n\nPoint 2: Closer to markets [k]. A plant in Poland serves retailers in the region [app], reducing delivery costs from Italy [an].",
+        "question_text": "Analyse the trade-offs facing Cobalt Motor Works Ltd in deciding whether it should open a third plant in Poland.",
+        "model_answer": "Point 1: Overseas expansion can raise sales [k]. Each of the two plants turns over about £14 million, so a third in Poland could add output for retailers [app]. A plant nearer those retailers would also cut delivery costs from Italy [an].\n\nPoint 2: A new plant needs heavy investment [k]. The 240 staff and a new Polish site would require capital, and retailer demand is uncertain [app]. If orders fall short, the £28 million turnover would carry extra fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output",
-            "Closer to customers"
+            "Overseas expansion can raise sales",
+            "A new plant needs heavy investment"
           ],
           "application_max_2": [
-            "Third plant",
-            "Poland"
+            "Two plants turn over about £14 million each",
+            "A Polish site and 240 staff require capital"
           ],
           "analysis_max_2": [
-            "Adds to £28 million",
-            "Lower delivery costs"
+            "A nearer plant could cut delivery costs from Italy",
+            "Unsold output would add fixed costs to £28 million turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -9203,20 +9203,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting arranging from delivery at Bramble and Bloom Flowers.",
-        "model_answer": "Point 1: More orders [k]. Eleven workers doing one task each can handle more bouquets [app], protecting the £21,000 sales [an].\n\nPoint 2: Better service [k]. Dedicated drivers in Bloemfontein deliver faster [app], supporting the £15,000 added value [an].",
+        "question_text": "Analyse the trade-offs facing Bramble and Bloom Flowers in deciding whether the owner should split arranging from delivery at Bramble and Bloom Flowers.",
+        "model_answer": "Point 1: Specialisation can handle more orders [k]. Splitting the 11 workers into arrangers and drivers would process more bouquets at weekends [app]. Higher sales would protect the £21,000 revenue and £15,000 added value [an].\n\nPoint 2: Specialisation can create dependency [k]. If one driver is absent in Bloemfontein, deliveries would suffer [app]. The sole trader could lose customers and sales at busy weekends [an].\n\nConclusion: The owner should split the tasks with cross-training. More bouquets can then be handled at weekends without relying on one driver, protecting the £15,000 added value.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Handle more orders",
-            "Faster delivery"
+            "Specialisation can handle more orders",
+            "Specialisation can create dependency"
           ],
           "application_max_2": [
-            "Eleven workers",
-            "Bloemfontein drivers"
+            "Eleven workers split into arrangers and drivers in Bloemfontein",
+            "A missing driver could disrupt weekend deliveries"
           ],
           "analysis_max_2": [
-            "Protects £21,000",
-            "Supports £15,000"
+            "More bouquets would protect the £21,000 sales",
+            "Lost weekend customers would cut the £15,000 added value"
           ]
         },
         "qwen_marking_keys": {
@@ -9326,20 +9326,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of the city shop for Highland Woollen Mills Ltd.",
-        "model_answer": "Point 1: Direct sales [k]. A shop in the city captures retail margin [app], adding to the £5.8 million sales [an].\n\nPoint 2: New customers [k]. Visitors and residents in Edinburgh can buy tweed goods [app], giving the 45 staff a steadier demand [an].",
+        "question_text": "Analyse the trade-offs facing Highland Woollen Mills Ltd in deciding whether it should open a city shop.",
+        "model_answer": "Point 1: Retailing can add revenue [k]. A shop in Edinburgh would capture retail margin on tweed goods beyond the £5.8 million sales [app]. Direct contact with visitors could create steadier demand for the 45 staff [an].\n\nPoint 2: Retailing brings extra costs and skills [k]. Shop rent in Scotland and sales skills would add costs for the 45-staff mill [app]. If few visitors buy tweed, the £5.8 million sales would not cover the shop [an].\n\nConclusion: The board should open the shop only if rent is reasonable. Direct sales complement tweed making, but high rent would waste money; otherwise keep selling to clothing makers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Captures retail margin",
-            "Reaches new buyers"
+            "Retailing can add revenue",
+            "Retailing brings extra costs and skills"
           ],
           "application_max_2": [
-            "Shop in the city",
-            "Edinburgh"
+            "An Edinburgh shop adds retail margin to £5.8 million sales",
+            "Rent and sales skills add costs for 45 staff"
           ],
           "analysis_max_2": [
-            "Adds to £5.8 million",
-            "Steadier demand"
+            "Visitor demand could steady work for the 45 staff",
+            "Weak tweed sales would not cover shop costs"
           ]
         },
         "qwen_marking_keys": {
@@ -9449,20 +9449,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of international growth at Zenith Print Solutions Ltd.",
-        "model_answer": "Point 1: New customers [k]. Serving firms in nearby countries would add to the £16 million revenue [app], spreading press costs [an].\n\nPoint 2: Less dependence [k]. A 7% share of Seoul is small [app], so overseas work reduces reliance on one city [an].",
+        "question_text": "Analyse the trade-offs facing Zenith Print Solutions Ltd in deciding whether it should expand abroad.",
+        "model_answer": "Point 1: International growth can raise sales [k]. Each branch earns about £3.2 million, so overseas work could grow the five-branch firm [app]. A 7% share of Seoul is small, so nearby markets offer room to expand [an].\n\nPoint 2: Exporting brings unfamiliar risks [k]. The 130 staff lack export experience, and nearby countries may have local rivals [app]. A failed expansion could strain the £16 million revenue base [an].\n\nConclusion: The directors should expand only with a local partner. A partner reduces the risk of unfamiliar markets; without one, growth may not be realistic.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New customers",
-            "Reduced dependence"
+            "International growth can raise sales",
+            "Exporting brings unfamiliar risks"
           ],
           "application_max_2": [
-            "Nearby countries",
-            "7% in Seoul"
+            "Five branches earn about £3.2 million each",
+            "The 130 staff lack export experience"
           ],
           "analysis_max_2": [
-            "Adds to £16 million",
-            "Wider market base"
+            "A 7% Seoul share leaves room in nearby markets",
+            "Local rivals could cause losses"
           ]
         },
         "qwen_marking_keys": {
@@ -9572,20 +9572,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of taking a partner at Bloomfield Childcare.",
-        "model_answer": "Point 1: Shared capital [k]. The friend's £120,000 could improve the nursery [app], supporting the 24 staff [an].\n\nPoint 2: Shared liability [k]. A partner would share the unlimited liability in New Zealand [app], reducing the owner's personal risk [an].",
+        "question_text": "Analyse the trade-offs facing Bloomfield Childcare in deciding whether the owner should accept the partner at Bloomfield Childcare.",
+        "model_answer": "Point 1: Shared capital can help growth [k]. With £40,000 income per staff member, the £120,000 investment could expand the nursery for the 24 staff [app]. Unlimited liability would also be shared with the friend [an].\n\nPoint 2: Partnership means sharing control and profit [k]. A half share gives the friend a say in the Dunedin nursery and half of the £960,000 income [app]. Disagreements could slow decisions [an].\n\nConclusion: The owner should accept if the friend is trustworthy. Shared risk and capital outweigh giving up half the business when the partner is reliable.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capital",
-            "Shared liability"
+            "Shared capital can help growth",
+            "Partnership means sharing control and profit"
           ],
           "application_max_2": [
-            "£120,000",
-            "24 staff"
+            "The £120,000 could expand the nursery for 24 staff",
+            "A half share gives control of the Dunedin nursery"
           ],
           "analysis_max_2": [
-            "Improves nursery",
-            "Lowers personal risk"
+            "Unlimited liability would be shared",
+            "Disagreements could slow decisions over £960,000 income"
           ]
         },
         "qwen_marking_keys": {
@@ -9695,20 +9695,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Orchard Valley Juices Ltd over paying more for fruit to make its natural juice.",
-        "model_answer": "Point 1: Suppliers vs shareholders [k]. Higher prices for fruit in Spain would raise costs [app], which shareholders want to avoid [an].\n\nPoint 2: Customers vs cost [k]. Buyers expect natural juice from the £6.4 million range [app], so cheaper concentrate may damage quality [an].",
+        "question_text": "Analyse the trade-offs facing Orchard Valley Juices Ltd in deciding whether it should pay more for fruit.",
+        "model_answer": "Point 1: Better fruit supports the quality objective [k]. At £8 per bottle, fairer prices could protect the 800,000 bottles and the natural juice image [app]. Quality keeps customers loyal to the £6.4 million brand [an].\n\nPoint 2: Higher fruit prices raise costs [k]. Shareholders in Valencia want lower costs, and concentrate is cheaper [app]. Extra costs would reduce profit from the 800,000 bottles [an].\n\nConclusion: Managers should pay more for fruit. The stated objective is product quality, so protecting natural juice matters more than short-term cost savings.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Supplier prices conflict with costs",
-            "Quality conflicts with cheap inputs"
+            "Better fruit supports the quality objective",
+            "Higher fruit prices raise costs"
           ],
           "application_max_2": [
-            "Higher fruit prices",
-            "Natural juice"
+            "Fairer prices protect 800,000 bottles at £8 each",
+            "Concentrate is cheaper for shareholders in Valencia"
           ],
           "analysis_max_2": [
-            "Shareholder returns fall",
-            "Brand quality damaged"
+            "Quality keeps customers loyal to the £6.4 million brand",
+            "Higher costs would reduce profit per bottle"
           ]
         },
         "qwen_marking_keys": {
@@ -9818,20 +9818,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting knitting from finishing at Silver Fern Knitwear.",
-        "model_answer": "Point 1: More output [k]. Seventeen workers doing one task each knit more jumpers [app], protecting the £41,000 sales [an].\n\nPoint 2: Better quality [k]. Finishers in Sri Lanka check seams carefully [app], supporting the £28,000 added value [an].",
+        "question_text": "Analyse the trade-offs facing Silver Fern Knitwear in deciding whether the partners should split knitting from finishing at Silver Fern Knitwear.",
+        "model_answer": "Point 1: Specialisation raises output and quality [k]. Splitting the 17 workers into knitters and finishers would produce more jumpers before the export deadline [app]. Better finishing would protect the £41,000 sales and £28,000 added value [an].\n\nPoint 2: Specialisation creates dependence [k]. If one knitter is absent in Kandy, the partnership could miss the export deadline [app]. Late delivery could lose customers and sales [an].\n\nConclusion: The partners should split the tasks with cross-training. Output then rises for the deadline without relying on one knitter, protecting the £28,000 added value.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output",
-            "Better quality"
+            "Specialisation raises output and quality",
+            "Specialisation creates dependence"
           ],
           "application_max_2": [
-            "Seventeen workers",
-            "Seam checking"
+            "Seventeen workers split into knitters and finishers in Kandy",
+            "A missing knitter could miss the export deadline"
           ],
           "analysis_max_2": [
-            "Protects £41,000",
-            "Supports £28,000"
+            "Better finishing protects the £41,000 sales",
+            "Late delivery could lose customers"
           ]
         },
         "qwen_marking_keys": {
@@ -9941,20 +9941,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a smokehouse for Harbourline Seafoods Ltd.",
-        "model_answer": "Point 1: Extra value [k]. Smoking fish before sale captures more value [app], adding to the £11 million revenue [an].\n\nPoint 2: Wider sales [k]. Shops in Norway would buy smoked fish directly [app], using the 30 local boats more fully [an].",
+        "question_text": "Analyse the trade-offs facing Harbourline Seafoods Ltd in deciding whether it should add a smokehouse.",
+        "model_answer": "Point 1: Processing adds value [k]. Each of the 30 boats accounts for about £366,667, and smoking fish would raise value beyond the £11 million revenue [app]. Local shops could buy the smoked fish [an].\n\nPoint 2: New equipment needs investment and skills [k]. A smokehouse would cost money and require training for the 85 staff in Bergen [app]. Without local buyers, the equipment would be wasted [an].\n\nConclusion: The board should add the smokehouse if local shops commit to buying. Processing raises value, but without buyers the investment is wasted.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Captures more value",
-            "Wider sales"
+            "Processing fish adds value",
+            "New equipment needs investment and skills"
           ],
           "application_max_2": [
-            "Smokehouse",
-            "Shops in Norway"
+            "Thirty boats account for about £366,667 each",
+            "A smokehouse needs training for 85 staff in Bergen"
           ],
           "analysis_max_2": [
-            "Adds to £11 million",
-            "Uses 30 boats fully"
+            "Smoked fish could raise the £11 million revenue",
+            "Unsold smoked fish would waste the equipment"
           ]
         },
         "qwen_marking_keys": {
@@ -10064,20 +10064,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a fourth centre for Larkspur Garden Centres Ltd.",
-        "model_answer": "Point 1: New customers [k]. A fourth centre in a nearby town would attract local buyers [app], adding to the £7.4 million revenue [an].\n\nPoint 2: Bigger scale [k]. More centres in Canada spread buying and marketing costs [app], helping the 70 staff serve more customers [an].",
+        "question_text": "Analyse the trade-offs facing Larkspur Garden Centres Ltd in deciding whether it should open a fourth centre.",
+        "model_answer": "Point 1: Growth can raise revenue [k]. Each centre earns about £2.47 million, so another in the nearby town could add sales [app]. Larger scale would spread buying costs for the 70 staff [an].\n\nPoint 2: Expansion needs proven demand [k]. Plant demand in the town is uncertain and the 70 staff may be stretched [app]. An under-used centre would add costs to the £7.4 million revenue [an].\n\nConclusion: The owners should open the centre once demand is confirmed. Growth follows customers, but an under-used site would raise costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New customers",
-            "Spread costs"
+            "Growth can raise revenue",
+            "Expansion needs proven demand"
           ],
           "application_max_2": [
-            "Nearby town",
-            "Canada"
+            "Three centres earn about £2.47 million each",
+            "Plant demand in the nearby town is uncertain"
           ],
           "analysis_max_2": [
-            "Adds to £7.4 million",
-            "Helps 70 staff"
+            "More scale could spread costs for 70 staff",
+            "An under-used centre would add costs to £7.4 million"
           ]
         },
         "qwen_marking_keys": {
@@ -10310,20 +10310,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Solstice Solar Farms Ltd as managers decide whether to expand onto more farmland or pay dividends from its £700,000 profit.",
-        "model_answer": "Point 1: Farmers vs shareholders [k]. Farmers want land access in Quito [app], but expansion would use cash that shareholders want as dividends from the £700,000 profit [an].\n\nPoint 2: Growth vs dividends [k]. More solar parks need investment [app], which reduces the money available for dividends this year [an].",
+        "question_text": "Analyse the trade-offs facing Solstice Solar Farms Ltd in deciding whether it should expand onto more farmland.",
+        "model_answer": "Point 1: Investment supports the growth objective [k]. A 20% margin on £3.5 million revenue gives cash to fund more solar parks in Ecuador [app]. More parks would raise future profit [an].\n\nPoint 2: Expansion hurts other stakeholders [k]. Farmers in Quito would lose land, and shareholders want higher dividends from the £700,000 profit [app]. Spreading the three parks could strain management [an].\n\nConclusion: Managers should expand only if farmland is leased fairly. Growth needs sites, but ignoring farmers and shareholders is unsafe; otherwise dividends should take priority.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Farmers conflict with shareholders",
-            "Growth conflicts with dividends"
+            "Investment supports the growth objective",
+            "Expansion can hurt other stakeholders"
           ],
           "application_max_2": [
-            "Land access in Quito",
-            "More solar parks"
+            "A 20% margin on £3.5 million funds parks in Ecuador",
+            "Farmers in Quito want land and shareholders want dividends"
           ],
           "analysis_max_2": [
-            "Uses £700,000 cash",
-            "Less money to distribute"
+            "More parks would raise future profit",
+            "Managing more than three parks could be strained"
           ]
         },
         "qwen_marking_keys": {
@@ -10433,20 +10433,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of splitting cutting from stitching at Marten Leatherworks.",
-        "model_answer": "Point 1: Faster output [k]. Nine workers doing one task each finish more belts [app], protecting the £39,000 sales [an].\n\nPoint 2: Better stitching [k]. Specialists in Austria make neater belts [app], supporting the £27,000 added value [an].",
+        "question_text": "Analyse the trade-offs facing Marten Leatherworks in deciding whether the owner should split cutting from stitching at Marten Leatherworks.",
+        "model_answer": "Point 1: Specialisation raises output [k]. Splitting the nine workers into cutters and stitchers would fill larger orders in Graz [app]. More belts would protect the £39,000 sales and £27,000 added value [an].\n\nPoint 2: Specialisation creates dependence [k]. If one cutter is absent, the sole trader could delay belt orders [app]. Lost sales in Austria would reduce the £27,000 added value [an].\n\nConclusion: The owner should split the tasks with cross-training. Output rises for larger orders without relying on one cutter, protecting the £27,000 added value.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster output",
-            "Better quality"
+            "Specialisation raises output",
+            "Specialisation creates dependence"
           ],
           "application_max_2": [
-            "Nine workers specialise",
-            "Neater belts"
+            "Nine workers split into cutters and stitchers in Graz",
+            "A missing cutter could delay larger orders"
           ],
           "analysis_max_2": [
-            "Protects £39,000",
-            "Supports £27,000"
+            "More belts protect the £39,000 sales",
+            "Lost orders in Austria reduce added value"
           ]
         },
         "qwen_marking_keys": {
@@ -10556,20 +10556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of privatisation on stakeholders at Andes Water Authority.",
-        "model_answer": "Point 1: Workers [k]. A private operator may cut the 850 staff to lower costs [app], worrying unions in Santiago [an].\n\nPoint 2: Households [k]. Private management could improve efficiency for 300,000 homes [app], but bills might rise [an].",
+        "question_text": "Analyse the trade-offs facing Andes Water Authority in deciding whether the government should privatise Andes Water Authority.",
+        "model_answer": "Point 1: Private management can improve efficiency [k]. Each of the 850 staff accounts for about £49,412 of revenue, so cutting waste could lower costs in Chile [app]. The 300,000 homes could benefit from better service [an].\n\nPoint 2: Privatisation can harm workers and customers [k]. Job losses among the 850 staff in Santiago and higher bills for 300,000 homes would hurt citizens [app]. Water is essential, so service quality could suffer [an].\n\nConclusion: The government should privatise only with job and price protections. Efficiency helps, but water is essential and the unions' fears must be addressed.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Jobs may be cut",
-            "Efficiency may rise"
+            "Private management can improve efficiency",
+            "Privatisation can harm workers and customers"
           ],
           "application_max_2": [
-            "850 staff",
-            "300,000 homes"
+            "Eight hundred fifty staff account for about £49,412 each",
+            "Three hundred thousand homes could face higher bills"
           ],
           "analysis_max_2": [
-            "Union concern",
-            "Higher bills possible"
+            "Cutting waste could lower costs in Chile",
+            "Job losses and higher prices would hurt citizens"
           ]
         },
         "qwen_marking_keys": {
@@ -10679,20 +10679,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a second assembly line at Porto Bicycle Works Ltd.",
-        "model_answer": "Point 1: More output [k]. A second assembly line would make more bicycles [app], adding to the £5 million revenue [an].\n\nPoint 2: Meet demand [k]. Extra capacity in Portugal would shorten waiting times [app], helping the 95 staff serve more customers [an].",
+        "question_text": "Analyse the trade-offs facing Porto Bicycle Works Ltd in deciding whether it should buy a second assembly line.",
+        "model_answer": "Point 1: Growth can justify investment [k]. Revenue rose 25% to £5 million, so a second line could support further growth in Porto [app]. More bicycles would meet rising demand [an].\n\nPoint 2: New equipment costs money [k]. Buying an assembly line needs capital and training for the 95 staff [app]. If orders slow, the £5 million revenue would carry unused equipment [an].\n\nConclusion: The directors should buy the line if orders keep rising. Growth should follow demand; unused equipment would waste capital.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output",
-            "Meet demand faster"
+            "Growth can justify investment",
+            "New equipment costs money"
           ],
           "application_max_2": [
-            "Second assembly line",
-            "Portugal"
+            "Revenue rose 25% to £5 million in Porto",
+            "A new line needs training for 95 staff"
           ],
           "analysis_max_2": [
-            "Adds to £5 million",
-            "Serves more customers"
+            "More bicycles would meet rising demand",
+            "Slower orders would leave equipment unused"
           ]
         },
         "qwen_marking_keys": {
@@ -11171,20 +11171,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of the packing service at Maas Logistics Ltd.",
-        "model_answer": "Point 1: Extra revenue [k]. A packing service would add to the £23 million revenue [app], using the 220 staff more fully [an].\n\nPoint 2: More clients [k]. Packing in Rotterdam attracts the 150 exporters [app], widening the tertiary-sector base [an].",
+        "question_text": "Analyse the trade-offs facing Maas Logistics Ltd in deciding whether it should add a packing service.",
+        "model_answer": "Point 1: Tertiary services can add value [k]. Each warehouse earns about £4.6 million, so packing could add revenue along the port in Rotterdam [app]. The 150 exporters may buy the new service [an].\n\nPoint 2: New services need equipment and training [k]. Packing would cost money and require training for the 220 staff [app]. Without client demand, the £23 million revenue would not cover the cost [an].\n\nConclusion: The board should add the service if clients will pay. Packing fits the port business, but without demand it would lose money.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra revenue",
-            "Attracts more clients"
+            "Tertiary services can add value",
+            "New services need equipment and training"
           ],
           "application_max_2": [
-            "Packing service",
-            "Rotterdam"
+            "Five warehouses earn about £4.6 million each",
+            "Packing needs training for 220 staff in Rotterdam"
           ],
           "analysis_max_2": [
-            "Adds to £23 million",
-            "Wider tertiary base"
+            "The 150 exporters could buy the service",
+            "Weak demand would not cover costs from £23 million"
           ]
         },
         "qwen_marking_keys": {
@@ -11294,20 +11294,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a new filter line at Lima Filters Ltd.",
-        "model_answer": "Point 1: Higher share [k]. A new filter line could raise output [app], increasing the current 6% share in Peru [an].\n\nPoint 2: More sales [k]. Extra filters would add to the £2.4 million sales [app], using the 70 staff better [an].",
+        "question_text": "Analyse the trade-offs facing Lima Filters Ltd in deciding whether it should add a new filter line.",
+        "model_answer": "Point 1: A small share leaves room to grow [k]. At 6% of a £40 million market, more filters could raise the £2.4 million sales in Lima [app]. The 70 staff could then serve more customers [an].\n\nPoint 2: New capacity needs demand [k]. The 70 staff need training and the market may not absorb more filters [app]. An idle line would add costs without sales [an].\n\nConclusion: The directors should add the line only if demand is proven. A small share offers room, but without buyers the line would sit idle.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher market share",
-            "More sales"
+            "A small share leaves room to grow",
+            "New capacity needs demand"
           ],
           "application_max_2": [
-            "New filter line",
-            "Peru"
+            "Six per cent of a £40 million market leaves room in Lima",
+            "The 70 staff need training for a new line"
           ],
           "analysis_max_2": [
-            "Raises 6% share",
-            "Uses 70 staff better"
+            "More filters could raise the £2.4 million sales",
+            "An idle line would add costs"
           ]
         },
         "qwen_marking_keys": {
@@ -11417,20 +11417,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of renewing the franchise at Frostline Coffee.",
-        "model_answer": "Point 1: Known brand [k]. The brand attracts customers in Tampere [app], supporting the £900,000 sales [an].\n\nPoint 2: Support [k]. The franchisor helps the 18 staff with training [app], reducing the owner's workload [an].",
+        "question_text": "Analyse the trade-offs facing Frostline Coffee in deciding whether it should renew the franchise or become independent.",
+        "model_answer": "Point 1: Renewal keeps brand and support [k]. The known brand draws customers and helps the 18 staff in Tampere [app]. Keeping the franchise avoids building recognition from scratch [an].\n\nPoint 2: Independence saves the fee [k]. An independent café in Finland would save the £45,000 annual fee and keep all profit [app]. With three years left on the agreement, the owner could build a local name [an].\n\nConclusion: The owner should renew while the brand draws customers. Independence means starting recognition from scratch, so renewal is safer for the £900,000 sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Known brand attracts trade",
-            "Franchisor support"
+            "Renewal keeps brand and support",
+            "Independence saves the franchise fee"
           ],
           "application_max_2": [
-            "Tampere",
-            "18 staff"
+            "The brand supports 18 staff in Tampere",
+            "Independence saves £45,000 a year in Finland"
           ],
           "analysis_max_2": [
-            "Supports £900,000",
-            "Less workload"
+            "Renewal avoids rebuilding recognition",
+            "A local name could be built in three years"
           ]
         },
         "qwen_marking_keys": {
@@ -11540,20 +11540,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Danube Foods Ltd as eighty workers seek higher pay and shareholders want dividends from its £2.1 million profit.",
-        "model_answer": "Point 1: Workers vs profit [k]. Eighty workers want higher pay [app], which cuts the £2.1 million profit [an].\n\nPoint 2: Customers vs cost [k]. Quality spending satisfies customers in Croatia [app], but shareholders want it as dividends [an].",
+        "question_text": "Analyse the trade-offs facing Danube Foods Ltd in deciding whether it should spend on quality rather than cut costs.",
+        "model_answer": "Point 1: Quality supports the stated objective [k]. With £26,250 profit per worker, spending on quality fits the customer satisfaction objective in Zagreb [app]. Satisfied customers buy more packaged meals [an].\n\nPoint 2: Cutting costs raises short-term profit [k]. Shareholders want dividends, and lower costs would lift the £2.1 million profit [app]. The 80 workers want higher pay, which quality spending might delay [an].\n\nConclusion: Managers should spend on quality. The stated objective is customer satisfaction, and long-term loyalty matters more than one quarter's dividend.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay conflicts with profit",
-            "Quality conflicts with dividends"
+            "Quality supports the customer satisfaction objective",
+            "Cutting costs raises short-term profit"
           ],
           "application_max_2": [
-            "Eighty workers",
-            "Quality spending in Croatia"
+            "Quality spending fits the objective in Zagreb",
+            "Shareholders want dividends from £2.1 million"
           ],
           "analysis_max_2": [
-            "Cuts £2.1 million",
-            "Shareholders want cash"
+            "Satisfied customers buy more packaged meals",
+            "Pay rises for 80 workers may be delayed"
           ]
         },
         "qwen_marking_keys": {
@@ -11909,20 +11909,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a third plant at Rift Valley Dairy Ltd.",
-        "model_answer": "Point 1: More output [k]. A third plant would make more yoghurt [app], adding to the £13 million revenue [an].\n\nPoint 2: Closer to shops [k]. A new plant in Kenya could serve more shops [app], spreading work among 180 staff [an].",
+        "question_text": "Analyse the trade-offs facing Rift Valley Dairy Ltd in deciding whether it should open a third plant.",
+        "model_answer": "Point 1: Expansion can raise revenue [k]. Each of the two plants earns about £6.5 million, so a third could grow sales in Nairobi [app]. More shops could be served with extra yoghurt [an].\n\nPoint 2: A new plant is expensive [k]. Building it would cost capital and the 180 staff may be stretched [app]. If yoghurt demand is weak, the £13 million revenue would carry idle capacity [an].\n\nConclusion: The directors should open the plant once yoghurt demand is confirmed. Growth should follow sales; idle capacity would waste money.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output",
-            "Serve more shops"
+            "Expansion can raise revenue",
+            "A new plant is expensive"
           ],
           "application_max_2": [
-            "Third plant",
-            "Kenya"
+            "Two plants earn about £6.5 million each in Nairobi",
+            "A new plant needs capital and strains 180 staff"
           ],
           "analysis_max_2": [
-            "Adds to £13 million",
-            "Uses 180 staff"
+            "More yoghurt could reach more shops",
+            "Weak demand would leave £13 million with idle capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -12032,20 +12032,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two arguments for becoming a public limited company at Moravian Textiles Ltd.",
-        "model_answer": "Point 1: More capital [k]. Selling new shares to the public raises £8 million [app], funding looms for the 250 staff [an].\n\nPoint 2: Prestige [k]. A public listing in the Czech Republic raises the firm's profile [app], helping it win furniture contracts [an].",
+        "question_text": "Analyse the trade-offs facing Moravian Textiles Ltd in deciding whether it should become a public limited company.",
+        "model_answer": "Point 1: Public shares raise large capital [k]. The £8 million, about £32,000 per staff member, could buy new looms in Brno [app]. More looms would raise output for the 250 staff [an].\n\nPoint 2: A listing means shared ownership and disclosure [k]. The founding family would dilute control and publish accounts in the Czech Republic [app]. Takeover risk and reporting costs would follow [an].\n\nConclusion: Managers should go ahead if the funds buy productive looms. Capital outweighs disclosure, and the family could keep a majority stake.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Raises more capital",
-            "Higher profile"
+            "Public shares raise large capital",
+            "A listing means shared ownership and disclosure"
           ],
           "application_max_2": [
-            "£8 million",
-            "Czech Republic"
+            "Eight million pounds could buy looms in Brno",
+            "The founding family would dilute control"
           ],
           "analysis_max_2": [
-            "Funds looms for 250 staff",
-            "Wins contracts"
+            "More looms would raise output for 250 staff",
+            "Reporting costs and takeover risk would follow"
           ]
         },
         "qwen_marking_keys": {
@@ -12155,20 +12155,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Atlantic Wind Power Ltd as it weighs more turbines against dividends from its £1.35 million profit.",
-        "model_answer": "Point 1: Residents vs profit [k]. Locals want cheaper electricity in Nantes [app], but lower prices would cut the £1.35 million profit [an].\n\nPoint 2: Shareholders vs investment [k]. Owners want dividends [app], while new turbines need cash that could be paid out [an].",
+        "question_text": "Analyse the trade-offs facing Atlantic Wind Power Ltd in deciding whether it should invest in more turbines rather than pay dividends.",
+        "model_answer": "Point 1: Investment supports sustainable growth [k]. A 15% margin on £9 million revenue can fund more turbines in France [app]. Extra turbines would raise future profit [an].\n\nPoint 2: Shareholders want returns now [k]. Owners in Nantes want dividends, and extra turbines need suitable sites [app]. Delaying payouts could disappoint owners [an].\n\nConclusion: Managers should invest if sites are available. The sustainable growth objective needs investment, and dividends can rise once new turbines earn. In this case, Profit on £9 million revenue is £1.35 million and its objective is sustainable growth.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper power conflicts with profit",
-            "Dividends conflict with investment"
+            "Investment supports sustainable growth",
+            "Shareholders want returns now"
           ],
           "application_max_2": [
-            "Nantes residents",
-            "New turbines"
+            "A 15% margin on £9 million funds turbines in France",
+            "Owners in Nantes want dividends"
           ],
           "analysis_max_2": [
-            "Cuts £1.35 million",
-            "Cash paid out instead"
+            "Extra turbines would raise future profit",
+            "Suitable sites may be hard to find"
           ]
         },
         "qwen_marking_keys": {

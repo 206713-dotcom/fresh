@@ -296,20 +296,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the appreciation of the zloty could affect Lodz Cabinet Makers Plc.",
-        "model_answer": "Point 1: Lower local revenue [k]. With the zloty up 7%, each €420 cabinet converts to fewer zlotys [app], so profit in Poland falls even if sales are unchanged [an].\n\nPoint 2: Lost orders [k]. Because its cabinets cost more in euro terms than the €395 rival from Slovakia [app], German buyers may switch suppliers, reducing the 65% of output sold abroad [an].",
+        "question_text": "Analyse the trade-offs facing Lodz Cabinet Makers Plc in deciding whether it should cut its euro price to €395 to match the Slovak rival.",
+        "model_answer": "Point 1: Matching a rival's price can defend market share [k]. The Slovak competitor offers cabinets at €395 against the current €420 price, and 65% of Lodz Cabinet Makers Plc's output goes to Germany [app]. Removing the €25 gap should protect those important German orders [an].\n\nPoint 2: Cutting export prices reduces domestic revenue when the currency is strong [k]. After a 7% zloty appreciation, a lower euro price converts to even fewer zlotys per cabinet [app]. Margins would be squeezed further even if sales volume held up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Appreciation cuts export earnings",
-            "Exports lose price competitiveness"
+            "Matching a rival's price can defend market share",
+            "Cutting export prices reduces domestic revenue when the currency is strong"
           ],
           "application_max_2": [
-            "7% rise and €420 price",
-            "€395 Slovak rival and 65% exports"
+            "€395 Slovak rival versus the current €420 cabinet price",
+            "7% zloty appreciation and 65% of output sold in Germany"
           ],
           "analysis_max_2": [
-            "Local profit falls",
-            "German buyers may switch"
+            "Removing the €25 gap protects German orders but at a lower price",
+            "Fewer zlotys per cabinet squeeze profit even if volume holds"
           ]
         },
         "qwen_marking_keys": {
@@ -417,20 +417,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways higher interest rates could affect Guayaquil Rice Mills Co.",
-        "model_answer": "Point 1: Higher costs [k]. The loan rate has risen to 11%, adding £4,500 a month [app], so less cash remains for maintenance and the firm's profit falls [an].\n\nPoint 2: Softer demand [k]. With the base rate at 8.5% shoppers cut spending and rice demand fell 3% [app], so revenue declines at the same time as costs rise [an].",
+        "question_text": "Analyse the trade-offs facing Guayaquil Rice Mills Co in deciding whether it should delay the new dryer purchase.",
+        "model_answer": "Point 1: Delaying capital spending preserves cash when borrowing is expensive [k]. The 11% loan adds £4,500 a month while rice demand is down 3% at Guayaquil Rice Mills Co [app]. Keeping that cash eases the burden of costly credit [an].\n\nPoint 2: Old equipment may fail and disrupt production [k]. The firm is considering a new dryer, and a breakdown could cut output just as customers are buying less rice [app]. Lost output would reduce revenue at a difficult time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing becomes dearer",
-            "Consumers reduce spending"
+            "Delaying capital spending preserves cash when borrowing is expensive",
+            "Old equipment may fail and disrupt production"
           ],
           "application_max_2": [
-            "£4,500 extra each month",
-            "Demand down 3% with base rate 8.5%"
+            "£4,500 a month extra interest on the 11% loan and rice demand down 3%",
+            "A new dryer is being considered by Guayaquil Rice Mills Co in Ecuador"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Revenue falls with costs"
+            "Preserved cash eases the burden of expensive credit",
+            "Breakdowns could cut output just as demand is weak, losing sales"
           ]
         },
         "qwen_marking_keys": {
@@ -540,20 +540,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the landfill tax rise could affect Cape Town Glass Recyclers Ltd.",
-        "model_answer": "Point 1: Higher costs [k]. With 571.2 tonnes going to landfill at £18 a tonne, a 25% tax rise increases the bill substantially [app], cutting the firm's profit [an].\n\nPoint 2: Incentive to invest [k]. A higher landfill charge makes the £150,000 sorting line more attractive because recycling 60% would avoid disposal fees [app], so the payback improves [an].",
+        "question_text": "Analyse the trade-offs facing Cape Town Glass Recyclers Ltd in deciding whether it should buy the £150,000 sorting line.",
+        "model_answer": "Point 1: More recycling reduces the tonnage subject to landfill charges [k]. Raising recycling from 32% to 60% of 840 tonnes a month would sharply cut the tonnage facing the 25% tax rise at Cape Town Glass Recyclers Ltd [app]. Avoided disposal charges recur monthly and can recover the investment over time [an].\n\nPoint 2: A large capital outlay may not be recovered if savings are small [k]. The £150,000 sorting line is costly, and the collected glass may not all be clean enough to recycle [app]. If the line cannot reach 60%, the expected savings will fall short [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste taxes raise costs",
-            "Taxes encourage recycling"
+            "More recycling reduces the tonnage subject to landfill charges",
+            "A large capital outlay may not be recovered if savings are small"
           ],
           "application_max_2": [
-            "571.2 tonnes at £18 a tonne",
-            "25% rise and 60% recycling target"
+            "Recycling rising from 32% to 60% of 840 tonnes a month at Cape Town Glass Recyclers Ltd",
+            "£150,000 sorting line cost and a 25% landfill tax rise"
           ],
           "analysis_max_2": [
-            "Profit reduced",
-            "Investment becomes better value"
+            "Avoided disposal charges recur each month and can recover the investment",
+            "If collected glass is too dirty the line cannot reach 60% and savings fall"
           ]
         },
         "qwen_marking_keys": {
@@ -662,20 +662,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the new tariff could affect Hanoi Components Ltd.",
-        "model_answer": "Point 1: Reduced competitiveness [k]. The tariff lifts landed cost from £80 to £89.60 [app], so US buyers may switch to the Mexican rival that pays no duty [an].\n\nPoint 2: Lower profit [k]. If the firm absorbs the £9.60 rather than raising prices [app], its margin on the half of output exported to the United States will shrink [an].",
+        "question_text": "Analyse the trade-offs facing Hanoi Components Ltd in deciding whether it should absorb the 12% tariff rather than raise prices.",
+        "model_answer": "Point 1: Holding the price protects competitiveness in the importing market [k]. Absorbing the £9.60 keeps the £80 price of Hanoi Components Ltd's consignments against a Mexican supplier that pays no tariff [app]. Keeping that price preserves US orders that a rise could lose [an].\n\nPoint 2: Absorbing a duty permanently lowers profit per unit [k]. The 12% tariff cuts the margin on every consignment, and half of the firm's output goes to the United States [app]. If the tariff lasts, the lower margin is unsustainable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariffs make exports dearer",
-            "Margins fall if duty absorbed"
+            "Holding the price protects competitiveness in the importing market",
+            "Absorbing a duty permanently lowers profit per unit"
           ],
           "application_max_2": [
-            "£89.60 landed cost",
-            "Mexican rival pays no tariff"
+            "£9.60 duty on an £80 consignment, with a Mexican rival paying no tariff",
+            "Half of Hanoi Components Ltd's output is exported to the United States"
           ],
           "analysis_max_2": [
-            "Buyers may switch",
-            "Export margin shrinks"
+            "Keeping the £80 price preserves US orders that a price rise could lose",
+            "A sustained 12% tariff would keep eroding margin on every consignment"
           ]
         },
         "qwen_marking_keys": {
@@ -783,20 +783,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways rising unemployment could affect Sfax Olive Growers Co.",
-        "model_answer": "Point 1: Lower spending [k]. With unemployment at 16%, premium bottle sales fell 8% as households cut back [app], leaving 40 tonnes of unsold stock [an].\n\nPoint 2: Shift to value lines [k]. Demand for the 500 ml line rose 11% [app], so the mix of sales moves towards cheaper oil and revenue per litre falls [an].",
+        "question_text": "Analyse the trade-offs facing Sfax Olive Growers Co in deciding whether it should launch a discount brand.",
+        "model_answer": "Point 1: A discount brand can capture fast-growing budget demand [k]. The 500 ml line is up 11%, and a budget label could help clear the 40 tonnes of unsold stock at Sfax Olive Growers Co [app]. It would target buyers who are still spending despite 16% unemployment [an].\n\nPoint 2: A lower-priced brand may cannibalise existing premium sales [k]. Premium bottle sales have already fallen 8%, so a discount label could damage the image built over years [app]. Cutting prices directly could reduce revenue from loyal customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Unemployment cuts disposable income",
-            "Demand shifts to cheaper goods"
+            "A discount brand can capture fast-growing budget demand",
+            "A lower-priced brand may cannibalise existing premium sales"
           ],
           "application_max_2": [
-            "16% unemployment and 8% premium fall",
-            "500 ml line up 11%"
+            "500 ml demand up 11% and 40 tonnes of unsold stock at Sfax Olive Growers Co",
+            "Premium bottle sales have fallen 8% with unemployment at 16%"
           ],
           "analysis_max_2": [
-            "Unsold stock rises",
-            "Revenue per litre falls"
+            "A budget label can clear stock and tap the growing value segment",
+            "Cutting prices directly may erode the premium image built over years"
           ]
         },
         "qwen_marking_keys": {
@@ -904,20 +904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways campaigner pressure could affect Bristol Coffee Roasters Ltd.",
-        "model_answer": "Point 1: Reputation risk [k]. A boycott would publicise that only 37.5% of suppliers meet the fair-trade minimum [app], so UK customers may switch to competitors [an].\n\nPoint 2: Higher costs [k]. Switching the 15 non-compliant suppliers would raise bean costs by 6% [app], squeezing margins unless prices rise [an].",
+        "question_text": "Analyse the trade-offs facing Bristol Coffee Roasters Ltd in deciding whether it should switch all suppliers despite the 6% higher bean costs.",
+        "model_answer": "Point 1: Full ethical compliance removes the threat of a consumer boycott [k]. Bristol Coffee Roasters Ltd has a one-year deadline, with only 37.5% of its 24 suppliers paying the fair-trade minimum [app]. Meeting the deadline protects the brand with ethically minded UK drinkers [an].\n\nPoint 2: Higher bean costs may have to be passed to customers [k]. Switching the 15 non-compliant suppliers raises costs by 6% [app]. Passing on that rise could lose price-sensitive customers if the change is not explained [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bad publicity loses customers",
-            "Ethical sourcing raises costs"
+            "Full ethical compliance removes the threat of a consumer boycott",
+            "Higher bean costs may have to be passed to customers"
           ],
           "application_max_2": [
-            "37.5% compliance",
-            "6% higher bean costs"
+            "15 of 24 suppliers below the fair-trade minimum, a 6% cost rise, and a one-year deadline",
+            "Bristol Coffee Roasters Ltd faces a boycott threat from UK campaigners"
           ],
           "analysis_max_2": [
-            "Customers may switch",
-            "Margins squeezed"
+            "Meeting the deadline protects the brand with ethically minded drinkers",
+            "Passing on 6% could lose price-sensitive customers if not explained"
           ]
         },
         "qwen_marking_keys": {
@@ -1025,20 +1025,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways globalisation could affect Colombo Tea Exports Ltd.",
-        "model_answer": "Point 1: New opportunities [k]. Open markets in Poland and Romania give access beyond Europe's traditional buyers [app], so the 720 tonnes could be sold to a wider set of customers [an].\n\nPoint 2: Stronger competition [k]. An Indian producer undercuts prices by 12% [app], so existing European contracts may be lost unless Colombo responds [an].",
+        "question_text": "Analyse the trade-offs facing Colombo Tea Exports Ltd in deciding whether it should enter the new markets rather than discount in Europe.",
+        "model_answer": "Point 1: Entering new markets reduces dependence on existing customers [k]. Poland and Romania offer new outlets for the 720 tonnes exported by Colombo Tea Exports Ltd, avoiding a price war with the Indian producer [app]. Spreading sales lowers the risk of losing one market [an].\n\nPoint 2: Discounting can quickly defend sales in familiar markets [k]. Setting up distribution in Poland and Romania takes time and money, while targeted discounts could hold known European contracts against a rival 12% cheaper [app]. New market entry delays returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Globalisation opens markets",
-            "Globalisation increases rivalry"
+            "Entering new markets reduces dependence on existing customers",
+            "Discounting can quickly defend sales in familiar markets"
           ],
           "application_max_2": [
-            "Poland and Romania opportunities",
-            "Indian rival 12% cheaper"
+            "Poland and Romania as new markets versus existing European contracts for 720 tonnes",
+            "An Indian rival with a 12% price advantage"
           ],
           "analysis_max_2": [
-            "Wider customer base",
-            "Contracts at risk"
+            "Spreading sales lowers the risk of losing one market",
+            "Setting up distribution in new markets costs time and money"
           ]
         },
         "qwen_marking_keys": {
@@ -1148,20 +1148,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways slower economic growth could affect Accra Packaging Co.",
-        "model_answer": "Point 1: Fewer orders [k]. As growth slowed to 2.1%, local manufacturers cut orders by 14% [app], leaving the 30 staff with less work [an].\n\nPoint 2: Squeezed profit [k]. Paper input prices rose 6% while demand weakened [app], so the firm cannot easily pass on costs and its margin falls [an].",
+        "question_text": "Analyse the trade-offs facing Accra Packaging Co in deciding whether it should seek export orders in Togo rather than cut staff hours.",
+        "model_answer": "Point 1: Exports can fill spare capacity created by weak home demand [k]. Export orders in Togo would use the spare capacity of 30 staff after local orders fell 14% at Accra Packaging Co [app]. Extra orders keep workers busy and spread revenue sources [an].\n\nPoint 2: Entering a new market adds contact and transport costs [k]. Togo requires new contacts and transport on top of the existing £90,000 overdraft [app]. Added costs could strain cash further [an].\n\nConclusion: Try export orders before cutting hours. Set a limit on new spending to protect cash.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Slower growth reduces demand",
-            "Costs cannot be passed on"
+            "Exports can fill spare capacity created by weak home demand",
+            "Entering a new market adds contact and transport costs"
           ],
           "application_max_2": [
-            "Orders down 14%",
-            "Paper up 6%"
+            "30 staff with 14% fewer local orders and a £90,000 overdraft at Accra Packaging Co",
+            "Neighbouring Togo as a potential export market"
           ],
           "analysis_max_2": [
-            "Idle labour",
-            "Margin falls"
+            "Extra orders keep workers busy and spread revenue sources",
+            "Added transport costs could strain an already large overdraft"
           ]
         },
         "qwen_marking_keys": {
@@ -1268,20 +1268,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways buyers' environmental requirements could affect Concepcion Seafood Ltd.",
-        "model_answer": "Point 1: Market access [k]. European buyers demand a 15% cut, so failing to reduce the 1,240 tonnes could lose contracts [app], threatening the export business [an].\n\nPoint 2: Cost burden [k]. Meeting the target through £320,000 electric trucks or offsets raises operating costs [app], and with 0.8 tonnes of CO2 per tonne of fish the problem is large [an].",
+        "question_text": "Analyse the trade-offs facing Concepcion Seafood Ltd in deciding whether it should buy electric trucks rather than carbon offsets.",
+        "model_answer": "Point 1: Electric vehicles can deliver a lasting cut in emissions [k]. A permanent cut of the required 186 tonnes from 1,240 tonnes would protect European contracts for Concepcion Seafood Ltd [app]. A lasting reduction secures those buyers and may lower fuel spending [an].\n\nPoint 2: Carbon offsets achieve a reduction with no large capital outlay [k]. Offsets are cheaper initially and deliver the 15% cut without spending £320,000 [app]. They avoid upfront cash but do not change the firm's own emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buyers set green conditions",
-            "Compliance costs money"
+            "Electric vehicles can deliver a lasting cut in emissions",
+            "Carbon offsets achieve a reduction with no large capital outlay"
           ],
           "application_max_2": [
-            "15% cut and 1,240 tonnes",
-            "£320,000 trucks and 0.8 per tonne"
+            "A required 186-tonne cut from 1,240 tonnes at Concepcion Seafood Ltd",
+            "£320,000 electric trucks versus buying offsets for European buyers"
           ],
           "analysis_max_2": [
-            "Contracts could be lost",
-            "Costs reduce profit"
+            "A permanent cut secures European contracts and may reduce fuel spending",
+            "Offsets avoid upfront cash but do not change the firm's own emissions"
           ]
         },
         "qwen_marking_keys": {
@@ -1389,20 +1389,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the depreciation of the ringgit could affect Penang Rubber Products Co.",
-        "model_answer": "Point 1: Cheaper exports [k]. A 9% fall in the ringgit makes gloves priced at $0.18 more attractive abroad [app], so the 4 million pairs may be easier to sell [an].\n\nPoint 2: Dearer inputs [k]. Imported latex costs 13% more in ringgit terms [app], raising costs and offsetting the benefit of higher sales [an].",
+        "question_text": "Analyse the trade-offs facing Penang Rubber Products Co in deciding whether it should raise its export prices.",
+        "model_answer": "Point 1: Higher prices can recover increased input costs [k]. Latex is up 13%, so a rise would protect the $720,000 export revenue in ringgit terms for Penang Rubber Products Co [app]. A higher price restores revenue lost to dearer latex [an].\n\nPoint 2: Raising prices may give up market share gained from a weaker currency [k]. The 9% depreciation has made $0.18 gloves competitive abroad, and higher dollar prices could return that advantage to rivals [app]. Share gained could be lost quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Depreciation boosts exports",
-            "Imports become dearer"
+            "Higher prices can recover increased input costs",
+            "Raising prices may give up market share gained from a weaker currency"
           ],
           "application_max_2": [
-            "9% fall and $0.18 price",
-            "Latex up 13%"
+            "Latex up 13% and $720,000 export revenue at Penang Rubber Products Co",
+            "A 9% depreciation that has made $0.18 gloves more competitive"
           ],
           "analysis_max_2": [
-            "Sales volume may rise",
-            "Costs offset gains"
+            "A price rise protects ringgit revenue from dearer latex",
+            "Higher dollar prices could return the advantage to rivals"
           ]
         },
         "qwen_marking_keys": {
@@ -1511,20 +1511,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways falling consumer confidence could affect Lagos Furniture Works Ltd.",
-        "model_answer": "Point 1: Fewer visitors [k]. With confidence down 16 points, showroom visits fell 21% [app], so fewer customers see the tables and chairs [an].\n\nPoint 2: Stock builds up [k]. Imported timber costs rose 10% while buyers hold back [app], leaving £55,000 of finished stock unsold and tying up cash [an].",
+        "question_text": "Analyse the trade-offs facing Lagos Furniture Works Ltd in deciding whether it should run the 12% discount promotion.",
+        "model_answer": "Point 1: A discount can clear slow-moving stock [k]. A 12% promotion should shift the £55,000 of finished stock and attract customers during the festive season at Lagos Furniture Works Ltd [app]. Lower prices should bring buyers back despite a 21% fall in showroom visits [an].\n\nPoint 2: Discounting when costs have risen can erase profit [k]. Imported timber prices are up 10%, so a 12% discount could push prices below cost [app]. Selling stock at a loss would worsen cash rather than help it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower confidence reduces visits",
-            "Unsold stock ties up cash"
+            "A discount can clear slow-moving stock",
+            "Discounting when costs have risen can erase profit"
           ],
           "application_max_2": [
-            "16-point fall and 21% fewer visits",
-            "Timber up 10%, stock £55,000"
+            "£55,000 of finished stock and a 12% promotion at Lagos Furniture Works Ltd",
+            "Imported timber costs up 10% and showroom visits down 21%"
           ],
           "analysis_max_2": [
-            "Fewer sales opportunities",
-            "Cash flow strained"
+            "Lower prices should attract buyers during the festive season",
+            "A 12% cut may leave prices below cost on high-timber items"
           ]
         },
         "qwen_marking_keys": {
@@ -1755,20 +1755,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the trade agreement could affect Nairobi Garment Exports Ltd.",
-        "model_answer": "Point 1: Lower prices [k]. Removing the 10% duty saves £24,000 [app], so uniforms can be priced more competitively in South Africa [an].\n\nPoint 2: Tougher rivalry [k]. Cheaper imports from Bangladesh also enter the market [app], so the saving may simply be matched by lower prices rather than higher sales [an].",
+        "question_text": "Analyse the trade-offs facing Nairobi Garment Exports Ltd in deciding whether it should expand capacity to serve South Africa.",
+        "model_answer": "Point 1: A removed duty improves the profitability of serving a market [k]. Nairobi Garment Exports Ltd already sells £240,000 of uniforms in South Africa and now saves £24,000 in duty [app]. The saving gives room to compete or invest in quality [an].\n\nPoint 2: New capacity is risky if competitors undercut the firm [k]. Cheaper Bangladeshi imports in South Africa could absorb the £24,000 advantage through lower prices [app]. Extra machines could stand idle if orders go to Bangladesh [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Removing duty reduces costs",
-            "Markets become more contested"
+            "A removed duty improves the profitability of serving a market",
+            "New capacity is risky if competitors undercut the firm"
           ],
           "application_max_2": [
-            "10% duty removed, £24,000 saved",
-            "Bangladesh imports"
+            "£24,000 duty saving on £240,000 of existing sales to South Africa",
+            "Cheaper Bangladeshi imports in the same market"
           ],
           "analysis_max_2": [
-            "Prices can fall",
-            "Gains may be competed away"
+            "Lower costs give room to compete or invest in quality",
+            "Extra machines could stand idle if orders go to Bangladesh"
           ]
         },
         "qwen_marking_keys": {
@@ -1877,20 +1877,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the rise in corporate tax could affect Lamphun Silk Weavers Co.",
-        "model_answer": "Point 1: Less retained profit [k]. The 23% tax takes £21,000 more [app], leaving less money to buy new looms [an].\n\nPoint 2: Offset from tourism [k]. A weaker baht makes scarves 8% cheaper for tourists [app], so higher sales may partly replace the lost profit [an].",
+        "question_text": "Analyse the trade-offs facing Lamphun Silk Weavers Co in deciding whether it should expand production despite the higher tax.",
+        "model_answer": "Point 1: Cheaper goods for tourists can increase sales and justify expansion [k]. The baht fall has made scarves 8% cheaper for tourists, supporting extra output at Lamphun Silk Weavers Co [app]. Extra tourist demand can fill increased output [an].\n\nPoint 2: Less retained profit makes borrowing more likely [k]. Paying 23% tax leaves £21,000 less of the £700,000 profit to fund expansion [app]. Borrowing to expand raises risk when profit is lower [an].\n\nConclusion: Expand modestly using retained profit. Avoid debt until tourist demand is proven.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher tax reduces retained earnings",
-            "Other factors may offset"
+            "Cheaper goods for tourists can increase sales and justify expansion",
+            "Less retained profit makes borrowing more likely"
           ],
           "application_max_2": [
-            "£21,000 extra tax",
-            "Baht fall makes scarves 8% cheaper"
+            "Scarves 8% cheaper for tourists with a £21,000 fall in post-tax profit",
+            "Corporate tax of 23% at Lamphun Silk Weavers Co in Thailand"
           ],
           "analysis_max_2": [
-            "Less investment possible",
-            "Sales may recover profit"
+            "Extra tourist demand can fill increased output",
+            "Borrowing to expand raises risk when profit is lower"
           ]
         },
         "qwen_marking_keys": {
@@ -1999,20 +1999,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the waste levy and buyer offer could affect Surabaya Plastic Goods Ltd.",
-        "model_answer": "Point 1: New cost [k]. Dumped waste faces a £12 a tonne levy [app], adding about £162 a month to costs [an].\n\nPoint 2: Revenue chance [k]. A buyer offers 4% more if 50% of waste is recycled [app], so improving recycling could raise both price and efficiency [an].",
+        "question_text": "Analyse the trade-offs facing Surabaya Plastic Goods Ltd in deciding whether it should buy the £95,000 grinder.",
+        "model_answer": "Point 1: More recycling can earn a price premium and cut a levy [k]. The grinder could raise recycling from 25% towards 50%, winning the buyer's 4% premium and cutting the £162 monthly levy at Surabaya Plastic Goods Ltd [app]. The premium plus avoided levy can build a strong return [an].\n\nPoint 2: A large outlay may exceed the immediate saving [k]. The £95,000 grinder is big compared with a £12 a tonne levy [app]. If the buyer's order is lost, the levy saving alone is small [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Levies raise disposal costs",
-            "Buyers reward recycling"
+            "More recycling can earn a price premium and cut a levy",
+            "A large outlay may exceed the immediate saving"
           ],
           "application_max_2": [
-            "£12 a tonne and 18 tonnes",
-            "4% more at 50% recycling"
+            "£95,000 grinder against a £162 monthly levy at Surabaya Plastic Goods Ltd",
+            "A buyer offering 4% more at 50% recycling, up from 25%"
           ],
           "analysis_max_2": [
-            "Monthly cost rises",
-            "Price and efficiency improve"
+            "The 4% premium plus avoided levy can build a strong return",
+            "If the order is lost the levy saving alone is small"
           ]
         },
         "qwen_marking_keys": {
@@ -2121,20 +2121,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways import competition could affect Monterrey Auto Parts Ltd.",
-        "model_answer": "Point 1: Lost sales [k]. Chinese pads priced on a £11 unit cost have taken 18% of the market [app], so local garages switch and sales fall by £180,000 [an].\n\nPoint 2: Margin pressure [k]. Matching the £11 cost is impossible with a £14 cost [app], so the firm must either accept lower margins or lose orders [an].",
+        "question_text": "Analyse the trade-offs facing Monterrey Auto Parts Ltd in deciding whether it should source pads from Asia.",
+        "model_answer": "Point 1: Cheaper sourcing can restore price competitiveness [k]. Sourcing at the £11 Asian cost would let Monterrey Auto Parts Ltd compete with imports and recover part of the £180,000 sales lost [app]. Lower costs allow competitive pricing and lost orders to be won back [an].\n\nPoint 2: Imported supply can bring delivery and quality risks [k]. Longer lead times and quality concerns could upset local garages that value quick delivery [app]. Garages that need pads quickly may switch to other suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Imports take market share",
-            "Cost gap limits price cuts"
+            "Cheaper sourcing can restore price competitiveness",
+            "Imported supply can bring delivery and quality risks"
           ],
           "application_max_2": [
-            "18% share and £180,000 fall",
-            "£14 versus £11 unit cost"
+            "£11 Asian cost versus the £14 local cost after a £180,000 sales fall",
+            "Local garages value quick delivery from Monterrey Auto Parts Ltd"
           ],
           "analysis_max_2": [
-            "Garages switch supplier",
-            "Margins squeezed"
+            "Lower costs allow competitive pricing and lost sales to be won back",
+            "Longer lead times could lose customers who need pads quickly"
           ]
         },
         "qwen_marking_keys": {
@@ -2243,20 +2243,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways rising energy costs could affect Tashkent Cotton Products Co.",
-        "model_answer": "Point 1: Lower margin [k]. The gas bill rose to £73,200 while towel prices stayed at £8 [app], cutting the margin from 20% to 12% [an].\n\nPoint 2: Competitive risk [k]. Raising prices to recover the 22% cost rise may lose shoppers [app], who are already resisting higher prices [an].",
+        "question_text": "Analyse the trade-offs facing Tashkent Cotton Products Co in deciding whether it should raise towel prices.",
+        "model_answer": "Point 1: A price rise can recover higher energy costs [k]. It would recover the £13,200 quarterly increase and rebuild the 12% margin on £8 towels at Tashkent Cotton Products Co [app]. A higher price restores margin on each towel sold [an].\n\nPoint 2: Price-sensitive shoppers may buy less if prices rise [k]. Shoppers are resisting higher prices after the 22% energy rise, so dearer towels could cut sales [app]. A big rise could shrink sales and leave total profit lower [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Costs reduce margin",
-            "Price rises may lose customers"
+            "A price rise can recover higher energy costs",
+            "Price-sensitive shoppers may buy less if prices rise"
           ],
           "application_max_2": [
-            "£73,200 bill and £8 price",
-            "20% to 12% margin"
+            "£13,200 quarterly increase from £60,000 to £73,200 and a 12% margin at Tashkent Cotton Products Co",
+            "Towel price held at £8 while shoppers resist higher prices"
           ],
           "analysis_max_2": [
-            "Profit squeezed",
-            "Volume at risk"
+            "A higher price restores margin on each towel sold",
+            "A big rise could shrink sales and leave total profit lower"
           ]
         },
         "qwen_marking_keys": {
@@ -2364,20 +2364,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways pressure from ethical consumers could affect Dhaka Fair Wear Garments Ltd.",
-        "model_answer": "Point 1: Lost orders [k]. Two brands threaten no new orders if the 40% of factories below code are not fixed [app], so revenue could fall sharply [an].\n\nPoint 2: Upgrade costs [k]. Bringing the six factories up to standard costs £480,000 within nine months [app], straining cash [an].",
+        "question_text": "Analyse the trade-offs facing Dhaka Fair Wear Garments Ltd in deciding whether it should upgrade all six factories.",
+        "model_answer": "Point 1: Upgrading protects existing orders from ethical brands [k]. The two brands require compliance within nine months at Dhaka Fair Wear Garments Ltd, where 6 of 15 factories are below code [app]. Keeping the brands safeguards a large share of current revenue [an].\n\nPoint 2: The investment may not pay off if orders later fall [k]. Upgrading all six factories costs £480,000, which could be too high if the brands reduce orders anyway [app]. If orders fall the upgrade would not be recovered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ethical pressure loses orders",
-            "Compliance requires spending"
+            "Upgrading protects existing orders from ethical brands",
+            "The investment may not pay off if orders later fall"
           ],
           "application_max_2": [
-            "40% below code and two brands",
-            "£480,000 in nine months"
+            "6 of 15 factories below code and a £480,000 cost at Dhaka Fair Wear Garments Ltd",
+            "Two brands requiring compliance within nine months"
           ],
           "analysis_max_2": [
-            "Revenue at risk",
-            "Cash flow strained"
+            "Keeping the brands safeguards a large share of current revenue",
+            "If brands cut orders the upgrade would not be recovered"
           ]
         },
         "qwen_marking_keys": {
@@ -2486,20 +2486,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the export quota could affect Yangon Rice Traders Ltd.",
-        "model_answer": "Point 1: Lost export revenue [k]. The quota cuts planned shipments by 2,600 tonnes [app], so the firm loses £286,000 compared with selling abroad [an].\n\nPoint 2: Domestic price pressure [k]. Selling the excess at £310 in Myanmar may push local prices down [app], reducing the return on all remaining sales [an].",
+        "question_text": "Analyse the trade-offs facing Yangon Rice Traders Ltd in deciding whether it should sell the excess rice at home rather than wait for a higher quota.",
+        "model_answer": "Point 1: Selling now converts stock into cash and avoids storage [k]. The 2,600 tonnes can be sold at £310 a tonne now, avoiding storage costs at Yangon Rice Traders Ltd [app]. Immediate cash helps cover storage and other costs [an].\n\nPoint 2: Selling below the export price reduces potential revenue [k]. Accepting £310 loses £286,000 against £420 abroad and may depress the Myanmar market [app]. A £110 per tonne loss may also push down local prices [an].\n\nConclusion: Sell only if storage costs are significant. Keep pressing the government for a larger quota.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quota reduces export volume",
-            "Extra supply lowers home prices"
+            "Selling now converts stock into cash and avoids storage",
+            "Selling below the export price reduces potential revenue"
           ],
           "application_max_2": [
-            "2,600 tonnes blocked",
-            "£310 home price versus £420"
+            "2,600 tonnes at £310 at home versus £420 abroad for Yangon Rice Traders Ltd",
+            "A quota of 9,000 tonnes against planned shipments of 11,600 tonnes"
           ],
           "analysis_max_2": [
-            "Revenue falls by £286,000",
-            "Local prices weaken"
+            "Immediate cash helps cover storage and other costs",
+            "A £110 per tonne loss may also push down local prices"
           ]
         },
         "qwen_marking_keys": {
@@ -2609,20 +2609,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the minimum wage rise could affect Fez Leather Goods Co.",
-        "model_answer": "Point 1: Higher costs [k]. The wage bill rises to £57,240 for 45 workers [app], squeezing profit on handbags already facing falling demand [an].\n\nPoint 2: Staff cuts [k]. To offset the £3,240 increase the owner may reduce hours [app], which could lower output and service quality [an].",
+        "question_text": "Analyse the trade-offs facing Fez Leather Goods Co in deciding whether it should raise prices rather than reduce staff hours.",
+        "model_answer": "Point 1: Higher prices can cover increased wage costs without cutting staff [k]. Raising prices recovers the £3,240 monthly wage increase for Fez Leather Goods Co without losing skilled staff [app]. Keeping skilled makers avoids recruitment and training costs [an].\n\nPoint 2: Higher prices may reduce sales when demand is already falling [k]. Tourist arrivals are down 4%, so dearer handbags may add to the £62,000 of unsold stock [app]. Dearer bags could add to unsold stock during a tourist slump [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Wage rises increase costs",
-            "Firms may cut labour"
+            "Higher prices can cover increased wage costs without cutting staff",
+            "Higher prices may reduce sales when demand is already falling"
           ],
           "application_max_2": [
-            "£57,240 bill for 45 workers",
-            "Tourist arrivals down 4%"
+            "£3,240 monthly wage increase and tourist arrivals down 4% at Fez Leather Goods Co",
+            "£62,000 of unsold handbag stock with a £57,240 wage bill"
           ],
           "analysis_max_2": [
-            "Profit squeezed",
-            "Output and service may suffer"
+            "Keeping skilled makers avoids recruitment and training costs",
+            "Dearer bags could add to unsold stock during a tourist slump"
           ]
         },
         "qwen_marking_keys": {
@@ -2730,20 +2730,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways community and regulatory pressure could affect Kampot Salt Works Ltd.",
-        "model_answer": "Point 1: Financial penalties [k]. A £2,500 monthly fine would cost £30,000 a year [app], reducing profit from salt sales [an].\n\nPoint 2: Licence risk [k]. Complaints from 30 families could lead to closure of the ponds [app], ending production entirely in Cambodia [an].",
+        "question_text": "Analyse the trade-offs facing Kampot Salt Works Ltd in deciding whether it should install the £78,000 liner.",
+        "model_answer": "Point 1: Containment equipment can end pollution and avoid fines [k]. The liner stops the brine, avoids £30,000 of annual fines and protects the licence at Kampot Salt Works Ltd [app]. Avoided fines accumulate each year and protect production [an].\n\nPoint 2: A one-off cost may be too high for a small firm [k]. The £78,000 liner is large for a small salt producer [app]. Cheaper containment might achieve the same result for less [an].\n\nConclusion: Install the liner. Ongoing fines and closure risk exceed the one-off investment.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fines raise costs",
-            "Licences can be withdrawn"
+            "Containment equipment can end pollution and avoid fines",
+            "A one-off cost may be too high for a small firm"
           ],
           "application_max_2": [
-            "£30,000 annual fines",
-            "30 families complain"
+            "£78,000 liner versus £30,000 a year in fines at Kampot Salt Works Ltd",
+            "Brine harming fish stocks that 30 families depend on"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Production could stop"
+            "Avoided fines accumulate each year and protect the licence",
+            "Cheaper containment could achieve the same result for less"
           ]
         },
         "qwen_marking_keys": {
@@ -2851,20 +2851,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the stronger euro could affect Tampere Paper Exports Plc.",
-        "model_answer": "Point 1: Lower local revenue [k]. Each £640 now yields €752 rather than €800 [app], so revenue falls despite steady sales of 5,000 tonnes [an].\n\nPoint 2: Price competition [k]. The Swedish mill offers paper at €740 [app], so UK buyers may switch if Tampere quotes in euros [an].",
+        "question_text": "Analyse the trade-offs facing Tampere Paper Exports Plc in deciding whether it should quote in euros rather than keep pound prices.",
+        "model_answer": "Point 1: Quoting in the home currency gives predictable revenue [k]. Euro prices would give a stable €3,760,000 on 5,000 tonnes at €752 per £640 for Tampere Paper Exports Plc [app]. Euro pricing removes the risk of further exchange rate moves [an].\n\nPoint 2: Customers may prefer to buy in their own currency [k]. UK buyers may dislike paying euros and would compare directly with the Swedish €740 offer [app]. Pound prices keep comparisons natural for UK buyers [an].\n\nConclusion: Keep pound prices but review them often. Familiar currency protects volume in the United Kingdom.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stronger currency cuts export earnings",
-            "Buyers compare euro prices"
+            "Quoting in the home currency gives predictable revenue",
+            "Customers may prefer to buy in their own currency"
           ],
           "application_max_2": [
-            "€752 instead of €800",
-            "Swedish rival at €740"
+            "€3,760,000 revenue at €752 per £640 on 5,000 tonnes for Tampere Paper Exports Plc",
+            "A Swedish mill offering paper at €740 to UK buyers"
           ],
           "analysis_max_2": [
-            "Revenue falls",
-            "Orders may switch"
+            "Euro pricing removes the risk of further exchange rate moves",
+            "Pound prices keep comparisons natural for UK buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -2973,20 +2973,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways rising steel costs could affect Lahore Bike Assembly Co.",
-        "model_answer": "Point 1: Lower margin [k]. Steel adds £28 to a £160 bike [app], so profit per bicycle falls unless the price rises [an].\n\nPoint 2: Stock build-up [k]. Demand has fallen 6% while costs rise [app], leaving 1,200 bikes unsold and tying up cash [an].",
+        "question_text": "Analyse the trade-offs facing Lahore Bike Assembly Co in deciding whether it should raise the price to £175.",
+        "model_answer": "Point 1: A price rise can recover higher material costs [k]. The 9.4% rise from £160 to £175 recovers much of the £28 steel increase at Lahore Bike Assembly Co [app]. The extra £15 per bike restores some lost margin [an].\n\nPoint 2: Raising prices when demand is falling can increase stock [k]. Demand is already down 6%, so dearer bicycles could add to the 1,200 in stock [app]. A higher price could slow sales further and add to stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher input costs reduce profit",
-            "Weak demand leaves stock"
+            "A price rise can recover higher material costs",
+            "Raising prices when demand is falling can increase stock"
           ],
           "application_max_2": [
-            "£28 on a £160 bike",
-            "Demand down 6%, stock 1,200"
+            "A 9.4% rise from £160 to £175 against a £28 steel increase at Lahore Bike Assembly Co",
+            "Demand down 6% with 1,200 bikes already in stock"
           ],
           "analysis_max_2": [
-            "Margin squeezed",
-            "Cash tied up"
+            "The extra £15 per bike restores some lost margin",
+            "A higher price could slow sales further and add to stock"
           ]
         },
         "qwen_marking_keys": {
@@ -3095,20 +3095,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways carbon labelling could affect Warsaw Organic Dairy Ltd.",
-        "model_answer": "Point 1: Cost exposure [k]. Emissions of 0.45 kg exceed the 0.30 kg threshold [app], so the 3% levy applies to 360,000 kg of CO2 [an].\n\nPoint 2: Customer choice [k]. Since 60% of emissions come from transport [app], a visible label may push shoppers towards locally delivered rivals [an].",
+        "question_text": "Analyse the trade-offs facing Warsaw Organic Dairy Ltd in deciding whether it should spend £65,000 on local distribution.",
+        "model_answer": "Point 1: Cutting transport emissions can reduce a levy [k]. Local delivery targets the 60% of emissions from transport and reduces the 3% levy on 800,000 jars at Warsaw Organic Dairy Ltd [app]. Local delivery tackles the largest source of emissions [an].\n\nPoint 2: The annual cost may be greater than the saving [k]. The £65,000 annual cost may exceed the levy saving on 800,000 jars [app]. If the levy is small the £65,000 cost is not recovered [an].\n\nConclusion: Adopt local distribution only if the levy and lost sales exceed £65,000. Otherwise look for cheaper ways to cut emissions.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Levies penalise high emissions",
-            "Labels influence buyers"
+            "Cutting transport emissions can reduce a levy",
+            "The annual cost may be greater than the saving"
           ],
           "application_max_2": [
-            "0.45 kg against 0.30 kg",
-            "60% from transport"
+            "£65,000 local distribution versus a 3% levy on 800,000 jars at Warsaw Organic Dairy Ltd",
+            "60% of the 0.45 kg per jar comes from transport"
           ],
           "analysis_max_2": [
-            "Levy raises costs",
-            "Sales may shift"
+            "Local delivery tackles the largest source of emissions",
+            "If the levy is small the £65,000 cost is not recovered"
           ]
         },
         "qwen_marking_keys": {
@@ -3339,20 +3339,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways inflation could affect Alexandria Detergent Ltd.",
-        "model_answer": "Point 1: Input costs [k]. A key chemical has risen 19% while sales stay at £850,000 [app], so profit is squeezed [an].\n\nPoint 2: Worker relations [k]. With real wages down 4% despite a 7% rise [app], staff may press for more pay or reduce effort [an].",
+        "question_text": "Analyse the trade-offs facing Alexandria Detergent Ltd in deciding whether it should raise the £5 price.",
+        "model_answer": "Point 1: A higher price can recover increased input costs [k]. Raising the £5 price would recover the 19% chemical rise and protect the margin at Alexandria Detergent Ltd [app]. A price rise protects the margin on flat sales of £850,000 [an].\n\nPoint 2: Price rises may lose customers when real incomes are falling [k]. With inflation at 11% and real wages down 4%, customers may buy cheaper brands [app]. Customers may switch brands if the price rises too far [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Input costs rise",
-            "Real pay falls"
+            "A higher price can recover increased input costs",
+            "Price rises may lose customers when real incomes are falling"
           ],
           "application_max_2": [
-            "Chemical up 19%, sales £850,000",
-            "7% versus 11% inflation"
+            "Chemical costs up 19% and a proposed rise in the £5 price at Alexandria Detergent Ltd",
+            "Inflation at 11% with real wages down 4% and sales flat at £850,000"
           ],
           "analysis_max_2": [
-            "Margin squeezed",
-            "Industrial relations risk"
+            "A price rise protects the margin on flat sales",
+            "Customers may switch to cheaper brands if prices rise too far"
           ]
         },
         "qwen_marking_keys": {
@@ -3462,20 +3462,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the retailer's certification demand could affect Porto Cork Products Ltd.",
-        "model_answer": "Point 1: Lost contract [k]. Only 65% of farms are certified, so failing to convert the other 28 within 18 months could lose the retailer [app], cutting sales sharply [an].\n\nPoint 2: Training cost [k]. Training 28 farms at £4,200 each costs £117,600 [app], which raises costs unless prices rise [an].",
+        "question_text": "Analyse the trade-offs facing Porto Cork Products Ltd in deciding whether it should fund the training rather than find new suppliers.",
+        "model_answer": "Point 1: Training existing suppliers preserves established relationships [k]. Funding training for 28 farms keeps long-standing ties and secures the retailer's order at Porto Cork Products Ltd [app]. Keeping trusted farms protects bark quality and supply [an].\n\nPoint 2: Switching to certified farms avoids training costs [k]. Finding 28 new certified farms avoids the £117,600 outlay [app]. New farms may take time to deliver reliable quantities [an].\n\nConclusion: Fund the training for the 28 farms. Replacing trusted suppliers may cost more in quality and reliability.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buyer conditions threaten orders",
-            "Certification costs money"
+            "Training existing suppliers preserves established relationships",
+            "Switching to certified farms avoids training costs"
           ],
           "application_max_2": [
-            "65% certified and 28 farms",
-            "28 × £4,200 = £117,600"
+            "28 farms needing £4,200 training each against an 18-month retailer deadline",
+            "52 of 80 farms already certified at Porto Cork Products Ltd"
           ],
           "analysis_max_2": [
-            "Contract could be lost",
-            "Costs may need price rises"
+            "Keeping trusted farms protects bark quality and supply",
+            "New farms may take time to deliver reliable quantities"
           ]
         },
         "qwen_marking_keys": {
@@ -3584,20 +3584,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways global market changes could affect Durban Sugar Exports Ltd.",
-        "model_answer": "Point 1: Higher revenue [k]. The world price rose 8% to £520 [app], lifting profit to £600,000 on 12,000 tonnes [an].\n\nPoint 2: New competition [k]. A Brazilian supplier has entered the main market [app], which could push the price down again and reduce those profits [an].",
+        "question_text": "Analyse the trade-offs facing Durban Sugar Exports Ltd in deciding whether it should expand output rather than secure long-term contracts.",
+        "model_answer": "Point 1: Expanding output increases profit when margin per unit is positive [k]. At £50 profit a tonne, extra output would add to the £600,000 profit on 12,000 tonnes at Durban Sugar Exports Ltd [app]. Extra tonnes add directly to profit [an].\n\nPoint 2: A long-term contract can protect against a future price fall [k]. A contract locks in the £520 price before the new Brazilian rival can push it down [app]. A price fall would erode the £50 margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices raise revenue",
-            "New rivals threaten price"
+            "Expanding output increases profit when margin per unit is positive",
+            "A long-term contract can protect against a future price fall"
           ],
           "application_max_2": [
-            "8% rise to £520",
-            "Brazilian supplier enters"
+            "£50 profit a tonne on 12,000 tonnes at Durban Sugar Exports Ltd with a new Brazilian rival",
+            "World price up 8% to £520 against £470 costs"
           ],
           "analysis_max_2": [
-            "Profit rises to £600,000",
-            "Price may fall later"
+            "Extra tonnes add directly to the £600,000 profit",
+            "A price fall from new competition would erode that margin"
           ]
         },
         "qwen_marking_keys": {
@@ -3706,20 +3706,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways higher government spending could affect Tegucigalpa Cement Co.",
-        "model_answer": "Point 1: More orders [k]. Government spending up 15% adds 2,400 tonnes a month [app], so the plant can use spare capacity [an].\n\nPoint 2: Higher costs [k]. An 8% fuel surcharge raises delivery costs on the extra tonnage [app], reducing profit per order [an].",
+        "question_text": "Analyse the trade-offs facing Tegucigalpa Cement Co in deciding whether it should run overtime rather than turn down new orders.",
+        "model_answer": "Point 1: Overtime allows a firm to meet extra orders without new capacity [k]. It lets Tegucigalpa Cement Co use its 20% spare capacity to fulfil the 2,400 extra tonnes a month [app]. Spare capacity can be used to win more revenue [an].\n\nPoint 2: Extra costs can make additional orders unprofitable [k]. Overtime pay plus the 8% fuel surcharge on 2,400 tonnes could make the extra orders unprofitable [app]. Overtime pay and fuel costs could exceed the extra revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public spending boosts demand",
-            "Fuel costs reduce profit"
+            "Overtime allows a firm to meet extra orders without new capacity",
+            "Extra costs can make additional orders unprofitable"
           ],
           "application_max_2": [
-            "2,400 extra tonnes",
-            "8% fuel surcharge"
+            "7,200 of 9,000 tonnes capacity and 2,400 extra monthly tonnes at Tegucigalpa Cement Co",
+            "An 8% fuel surcharge on delivery of the extra output"
           ],
           "analysis_max_2": [
-            "Spare capacity used",
-            "Margin per order falls"
+            "Spare capacity can be used to win more revenue",
+            "Overtime pay and fuel costs could exceed the extra revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -3828,20 +3828,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the offcut situation could affect Kathmandu Woollen Goods Ltd.",
-        "model_answer": "Point 1: Disposal cost [k]. Dumping 2.8 tonnes at £65 a tonne costs £182 a month [app], which is pure waste of cash [an].\n\nPoint 2: Extra income [k]. The charity pays £1.10 a kilogram for the offcuts [app], so reuse could turn a cost into revenue [an].",
+        "question_text": "Analyse the trade-offs facing Kathmandu Woollen Goods Ltd in deciding whether it should accept the charity's offer.",
+        "model_answer": "Point 1: Selling offcuts can generate more cash than dumping [k]. Selling 2,800 kg at £1.10 brings £3,080, far more than the £182 dump cost and £900 baling cost at Kathmandu Woollen Goods Ltd [app]. The sale more than covers collection and disposal costs [an].\n\nPoint 2: Reliance on a charity buyer may be uncertain [k]. Collection and baling may disrupt the factory, and the charity may not buy every month [app]. If it stops buying, the firm returns to paying disposal costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Disposal is a cost",
-            "Waste can earn revenue"
+            "Selling offcuts can generate more cash than dumping",
+            "Reliance on a charity buyer may be uncertain"
           ],
           "application_max_2": [
-            "2.8 tonnes at £65",
-            "£1.10 per kilogram"
+            "2,800 kg at £1.10 bringing £3,080 against £182 dumping and £900 baling at Kathmandu Woollen Goods Ltd",
+            "Offcuts are 14% of 20 tonnes of wool used monthly"
           ],
           "analysis_max_2": [
-            "Cash wasted",
-            "Cost becomes income"
+            "The sale more than covers collection and dumping costs",
+            "If the charity stops buying the firm returns to paying disposal costs"
           ]
         },
         "qwen_marking_keys": {
@@ -3949,20 +3949,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the fall in the rial could affect Isfahan Carpet Weavers Co.",
-        "model_answer": "Point 1: Higher local revenue [k]. Each carpet now yields 50,400 more rials [app], helping to cover rising domestic costs [an].\n\nPoint 2: Payment obstacles [k]. Sanctions make bank transfers difficult [app], so the extra rials may not be usable for buying materials abroad [an].",
+        "question_text": "Analyse the trade-offs facing Isfahan Carpet Weavers Co in deciding whether it should seek new markets in Asia rather than raise euro prices.",
+        "model_answer": "Point 1: New markets can reduce reliance on difficult payment routes [k]. Seeking buyers in Asia reduces dependence on sanctioned payment routes and keeps the €2,400 price competitive for Isfahan Carpet Weavers Co [app]. Asian buyers could replace sales threatened by sanctions [an].\n\nPoint 2: Higher prices can immediately increase revenue from a weak currency [k]. Raising euro prices would use the 14% depreciation to gain 50,400 rials per sale immediately [app]. A price rise would gain revenue but might lose orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Depreciation raises local receipts",
-            "Sanctions hinder payments"
+            "New markets can reduce reliance on difficult payment routes",
+            "Higher prices can immediately increase revenue from a weak currency"
           ],
           "application_max_2": [
-            "50,400 extra rials",
-            "Bank payment difficulties"
+            "50,400 extra rials per €2,400 carpet with sanctions on bank payments at Isfahan Carpet Weavers Co",
+            "A 14% rial depreciation and current euro price of €2,400"
           ],
           "analysis_max_2": [
-            "Costs covered",
-            "Funds hard to use overseas"
+            "Asian buyers could replace sales threatened by sanctions",
+            "A price rise would gain revenue but might lose orders"
           ]
         },
         "qwen_marking_keys": {
@@ -4071,20 +4071,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways a recession could affect San Jose Fresh Produce Ltd.",
-        "model_answer": "Point 1: Lost orders [k]. Recession abroad has cut orders 12% [app], leaving £140,000 of salad unsold [an].\n\nPoint 2: Rising costs [k]. Fertiliser now costs £18,000 more a year [app], so profit falls just as revenue declines [an].",
+        "question_text": "Analyse the trade-offs facing San Jose Fresh Produce Ltd in deciding whether it should cut planting rather than find new customers.",
+        "model_answer": "Point 1: Cutting output avoids waste when demand is low [k]. Cutting planting avoids adding to £140,000 of waste while orders are down 12% at San Jose Fresh Produce Ltd [app]. Less planting reduces the amount that rots unsold [an].\n\nPoint 2: New customers can absorb surplus production [k]. New customers could absorb the extra salad and spread the £18,000 fertiliser cost [app]. Finding buyers spreads fixed costs over more sales [an].\n\nConclusion: Look for new buyers before cutting planting. Salads are perishable and 60 workers need steady work.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recession reduces demand",
-            "Costs still rise"
+            "Cutting output avoids waste when demand is low",
+            "New customers can absorb surplus production"
           ],
           "application_max_2": [
-            "Orders down 12%, stock £140,000",
-            "Fertiliser up £18,000"
+            "£140,000 of unsold produce and orders down 12% at San Jose Fresh Produce Ltd",
+            "An extra £18,000 fertiliser cost and 60 seasonal workers"
           ],
           "analysis_max_2": [
-            "Unsold produce",
-            "Profit squeezed"
+            "Less planting reduces the amount that rots unsold",
+            "Finding buyers spreads fixed costs over more sales"
           ]
         },
         "qwen_marking_keys": {
@@ -4192,20 +4192,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways green certification could affect Windhoek Solar Bricks Ltd.",
-        "model_answer": "Point 1: Higher sales [k]. The label could raise demand 9% [app], giving the firm a competitive edge in Namibia [an].\n\nPoint 2: Qualification [k]. Emissions of 95 tonnes are below the 100 tonne limit [app], so the firm qualifies after a 245 tonne cut [an].",
+        "question_text": "Analyse the trade-offs facing Windhoek Solar Bricks Ltd in deciding whether it should publish its emissions data.",
+        "model_answer": "Point 1: Publishing data can support a certification claim [k]. Publishing the 245 tonnes cut supports the bid for the green label and a possible 9% sales gain at Windhoek Solar Bricks Ltd [app]. Evidence of the cut helps win the green label [an].\n\nPoint 2: Public data can reveal a method to competitors [k]. Rivals could copy the solar kiln idea once the figures are public [app]. Rivals may adopt the same solar kiln technology [an].\n\nConclusion: Publish the emissions figures. The marketing benefit outweighs the risk of imitation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification boosts demand",
-            "Firm meets the threshold"
+            "Publishing data can support a certification claim",
+            "Public data can reveal a method to competitors"
           ],
           "application_max_2": [
-            "9% sales rise",
-            "95 below 100 tonnes"
+            "245 tonnes of CO2 saved and a possible 9% sales rise at Windhoek Solar Bricks Ltd",
+            "95 tonnes of emissions against a 100 tonne certification limit"
           ],
           "analysis_max_2": [
-            "Competitive advantage",
-            "Investment justified"
+            "Evidence of the cut helps win the green label",
+            "Rivals may adopt the same solar kiln technology"
           ]
         },
         "qwen_marking_keys": {
@@ -4313,20 +4313,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the higher duty could affect Georgetown Rice Exports Ltd.",
-        "model_answer": "Point 1: Higher landed price [k]. The extra £72,000 makes Guyanese rice dearer [app], so buyers may switch to the duty-free Trinidad competitor [an].\n\nPoint 2: Lower margin [k]. If the firm absorbs the duty to keep customers [app], profit on the £1.8 million shipment falls [an].",
+        "question_text": "Analyse the trade-offs facing Georgetown Rice Exports Ltd in deciding whether it should share the extra cost with buyers rather than seek a new market.",
+        "model_answer": "Point 1: Sharing a cost increase can retain existing customers [k]. Sharing the £72,000 keeps Caribbean customers and avoids the cost of finding new buyers at Georgetown Rice Exports Ltd [app]. Sharing the duty avoids a sharp price rise that could lose orders [an].\n\nPoint 2: A new market reduces reliance on one government's policy [k]. A new market would remove dependence on a government that keeps raising duties, while a duty-free Trinidad rival competes [app]. Dependence on one market leaves the firm exposed to further rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Duty raises prices",
-            "Absorbing duty cuts profit"
+            "Sharing a cost increase can retain existing customers",
+            "A new market reduces reliance on one government's policy"
           ],
           "application_max_2": [
-            "£72,000 extra",
-            "Trinidad rival pays none"
+            "£72,000 extra duty on a £1.8 million shipment at Georgetown Rice Exports Ltd",
+            "A duty-free Trinidad competitor in the Caribbean"
           ],
           "analysis_max_2": [
-            "Buyers may switch",
-            "Margin reduced"
+            "Sharing the duty avoids a sharp price rise that could lose orders",
+            "Dependence on one market leaves the firm exposed to further duty rises"
           ]
         },
         "qwen_marking_keys": {
@@ -4435,20 +4435,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways higher interest rates could affect Budapest Food Processors Plc.",
-        "model_answer": "Point 1: Dearer borrowing [k]. Interest costs rose £96,000 a year [app], leaving less profit from frozen meals [an].\n\nPoint 2: Weak demand [k]. Consumers have cut spending 4% while energy costs rose 11% [app], so revenue falls as costs climb [an].",
+        "question_text": "Analyse the trade-offs facing Budapest Food Processors Plc in deciding whether it should postpone the £400,000 expansion rather than borrow more.",
+        "model_answer": "Point 1: Postponing investment avoids expensive new borrowing [k]. It avoids borrowing for the £400,000 expansion at 7.5% when demand is down 4% and interest has risen £96,000 [app]. Waiting avoids adding to interest costs while sales are weak [an].\n\nPoint 2: Delaying expansion can let rivals gain market share [k]. Postponing the expansion may let competitors capture the market when demand recovers [app]. Competitors may capture demand when the market recovers [an].\n\nConclusion: Postpone the expansion until demand improves. Borrowing at 7.5% adds £96,000 of pressure.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interest raises costs",
-            "Demand falls"
+            "Postponing investment avoids expensive new borrowing",
+            "Delaying expansion can let rivals gain market share"
           ],
           "application_max_2": [
-            "£96,000 extra interest",
-            "Demand down 4%, energy up 11%"
+            "A £400,000 expansion with rates up to 7.5% and £96,000 extra interest at Budapest Food Processors Plc",
+            "Consumer demand down 4% and energy costs up 11%"
           ],
           "analysis_max_2": [
-            "Profit reduced",
-            "Revenue falls"
+            "Waiting avoids adding to interest costs while sales are weak",
+            "Competitors may capture demand when the market recovers"
           ]
         },
         "qwen_marking_keys": {
@@ -4556,20 +4556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways water pressure could affect Mumbai Cotton Textiles Ltd.",
-        "model_answer": "Point 1: Higher costs [k]. A £360,000 water tax would sharply raise costs [app], squeezing profit on dyed fabric [an].\n\nPoint 2: Community conflict [k]. Local farmers complain the river is low [app], so the firm's licence and reputation could suffer [an].",
+        "question_text": "Analyse the trade-offs facing Mumbai Cotton Textiles Ltd in deciding whether it should install the £280,000 recycling plant.",
+        "model_answer": "Point 1: Recycling can cut water use and the associated tax [k]. Cutting use 30% would save £108,000 of the £360,000 tax and ease farmers' concerns at Mumbai Cotton Textiles Ltd [app]. Lower use reduces the tax and eases community tension [an].\n\nPoint 2: A large investment may be hard to fund early [k]. The £280,000 plant may be hard to fund before the tax is even introduced [app]. Funding that sum before the tax starts could strain cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Taxes raise costs",
-            "Community pressure harms reputation"
+            "Recycling can cut water use and the associated tax",
+            "A large investment may be hard to fund early"
           ],
           "application_max_2": [
-            "£360,000 tax",
-            "Farmers complain about river"
+            "A 30% cut in 900 million litres saving £108,000 of a £360,000 tax at Mumbai Cotton Textiles Ltd",
+            "A £280,000 recycling plant and complaints from local farmers"
           ],
           "analysis_max_2": [
-            "Profit squeezed",
-            "Licence at risk"
+            "Lower use reduces the tax and eases community tension",
+            "Funding £280,000 before the tax starts could strain cash"
           ]
         },
         "qwen_marking_keys": {
@@ -4677,20 +4677,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the currency and trade changes could affect Auckland Wine Exports Ltd.",
-        "model_answer": "Point 1: Lower local receipts [k]. A 6% appreciation means each A$18 converts to fewer New Zealand dollars [app], reducing profit on A$5,400,000 of sales [an].\n\nPoint 2: Duty removal [k]. Scrapping the 4% duty lowers the landed price in Australia [app], which may stimulate demand for the wine [an].",
+        "question_text": "Analyse the trade-offs facing Auckland Wine Exports Ltd in deciding whether it should raise Australian prices.",
+        "model_answer": "Point 1: Higher prices can offset the loss from a stronger currency [k]. Raising Australian prices would recover the loss caused by the 6% appreciation at Auckland Wine Exports Ltd [app]. Higher prices restore the New Zealand dollar value of sales [an].\n\nPoint 2: A price rise may waste the demand boost from a duty cut [k]. Removing the 4% duty has made wine cheaper in Australia, so a rise could waste the sales chance on 300,000 bottles [app]. The duty saving makes wine cheaper, so holding price can win volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Appreciation cuts export value",
-            "Duty removal helps sales"
+            "Higher prices can offset the loss from a stronger currency",
+            "A price rise may waste the demand boost from a duty cut"
           ],
           "application_max_2": [
-            "6% rise and A$5,400,000",
-            "4% duty removed"
+            "A 6% appreciation against a 4% duty removal at Auckland Wine Exports Ltd",
+            "300,000 bottles at A$18, giving A$5,400,000 of sales in Australia"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Demand may rise"
+            "Raising prices restores the New Zealand dollar value of sales",
+            "The duty saving makes wine cheaper, so holding price can win volume"
           ]
         },
         "qwen_marking_keys": {
@@ -4799,20 +4799,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the rise in packaging costs could affect Addis Ababa Coffee Roasters Co.",
-        "model_answer": "Point 1: Squeezed margin [k]. Packaging is up 22% but prices can only rise 10% [app], so profit per pack falls [an].\n\nPoint 2: Shopper reaction [k]. With inflation at 18%, smaller 450 g packs may be seen as a stealth price rise [app], risking the 50 tonnes of steady demand [an].",
+        "question_text": "Analyse the trade-offs facing Addis Ababa Coffee Roasters Co in deciding whether it should reduce the pack size rather than raise prices further.",
+        "model_answer": "Point 1: Smaller packs can recover costs without changing the price [k]. A 10% smaller pack, from 500 g to 450 g, matches the allowed price rise without new price tags at Addis Ababa Coffee Roasters Co [app]. A smaller pack matches the allowed increase discreetly [an].\n\nPoint 2: Customers may feel cheated by a smaller pack [k]. Cafes may notice less coffee per pack and resent paying the same price [app]. Cafes may object to less coffee for the same price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Costs rise faster than prices",
-            "Customers dislike smaller packs"
+            "Smaller packs can recover costs without changing the price",
+            "Customers may feel cheated by a smaller pack"
           ],
           "application_max_2": [
-            "22% versus 10%",
-            "18% inflation and 50 tonnes"
+            "500 g to 450 g is a 10% cut against 22% higher packaging costs at Addis Ababa Coffee Roasters Co",
+            "Prices can rise only 10% with 18% inflation and demand of 50 tonnes"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Demand could drop"
+            "A smaller pack matches the allowed increase discreetly",
+            "Cafes may object to less coffee for the same price"
           ]
         },
         "qwen_marking_keys": {
@@ -7240,20 +7240,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the tariff could affect Port-of-Spain Flour Mills Ltd.",
-        "model_answer": "Point 1: Higher costs [k]. The bill rose £84,000 to £1.284 million [app], squeezing profit on flour [an].\n\nPoint 2: Lost customers [k]. Bakeries threaten to buy from Guyana [app], so local sales could fall if prices rise [an].",
+        "question_text": "Analyse the trade-offs facing Port-of-Spain Flour Mills Ltd in deciding whether it should absorb the tariff rather than raise flour prices.",
+        "model_answer": "Point 1: Absorbing £84,000 keeps flour competitive with cheaper Guyana flour and holds local bakeries [k]. The £1.2 million wheat purchase secures continuing production [app]. Stable prices protect sales volume [an].\n\nPoint 2: Absorbing the tariff permanently cuts the margin on every bag of flour [k]. The 7% duty applies to all £1.2 million of wheat, so the cost is recurring [app]. If Guyana flour is much cheaper, absorbing may still not hold the bakeries [an].\n\nConclusion: Absorb the tariff briefly, then raise prices gradually while seeking cheaper wheat sources. This protects bakeries in the short run without permanently sacrificing margin.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff raises input costs",
-            "Buyers seek cheaper rivals"
+            "Absorbing maintains price competitiveness",
+            "A recurring tariff erodes margins"
           ],
           "application_max_2": [
-            "£84,000 extra",
-            "Guyanese flour alternative"
+            "£84,000 on a £1.2 million wheat bill",
+            "Bakeries threatening to buy from Guyana"
           ],
           "analysis_max_2": [
-            "Profit squeezed",
-            "Sales at risk"
+            "Holds volume while prices stay competitive",
+            "Permanent margin loss and still may lose buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -7731,20 +7731,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the lower interest rate could affect Maseru Knitwear Co.",
-        "model_answer": "Point 1: Lower costs [k]. Interest falls £13,500 a year [app], improving profit on sweaters [an].\n\nPoint 2: Expansion risk [k]. Cheaper loans make new machines affordable [app], but export demand has fallen 6% [an].",
+        "question_text": "Analyse the trade-offs facing Maseru Knitwear Co in deciding whether it should expand production rather than repay debt.",
+        "model_answer": "Point 1: Cheaper borrowing at 7% makes new machines affordable and the £13,500 saving improves cash flow [k]. Stable wool costs keep expansion costs predictable [app]. Extra machines could raise output when demand recovers [an].\n\nPoint 2: Repaying £450,000 removes interest entirely, which is better than merely saving £13,500 [k]. Export demand has fallen 6%, so extra sweaters may not sell [app]. New capacity adds fixed costs if orders stay weak [an].\n\nConclusion: Repay part of the debt first, since weak export demand makes expansion risky. Reconsider new machines once the 6% fall in orders reverses.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper debt helps profit",
-            "Demand may be weak"
+            "Lower rates support investment",
+            "Debt repayment removes interest while demand is weak"
           ],
           "application_max_2": [
-            "£13,500 saved",
-            "Exports down 6%"
+            "£13,500 saved at 7% on a £450,000 loan",
+            "Export demand down 6% and wool costs stable"
           ],
           "analysis_max_2": [
-            "Margin improves",
-            "Capacity may be idle"
+            "Affordable capacity for future recovery",
+            "Idle machines and fixed costs if orders fall further"
           ]
         },
         "qwen_marking_keys": {
@@ -9689,20 +9689,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the new disposal rule could affect N'Djamena Solar Lamps Ltd.",
-        "model_answer": "Point 1: Financial penalty [k]. Uncollected batteries attract a £32,000 fine [app], cutting profit on solar lights [an].\n\nPoint 2: Scheme benefit [k]. Recovering 16,000 batteries would remove most of the fine [app], though the scheme costs £60,000 [an].",
+        "question_text": "Analyse the trade-offs facing N'Djamena Solar Lamps Ltd in deciding whether it should fund the £60,000 collection scheme.",
+        "model_answer": "Point 1: The scheme recovers 16,000 batteries and avoids most of the £32,000 fine [k]. It would raise collection from 4,000 to 16,000 batteries a year [app]. Safe disposal protects the firm's reputation for solar lights [an].\n\nPoint 2: The £60,000 cost is more than the £32,000 annual fine [k]. The firm still may not collect every battery, so some fine remains [app]. Cheaper collection partners could reduce the cost [an].\n\nConclusion: Do not fund the full scheme yet; seek a cheaper partner while improving collection of the 16,000 batteries. Reconsider if the fine rises or a partner shares the cost.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fines raise costs",
-            "Collection avoids fines"
+            "The scheme avoids most of the fine",
+            "The cost exceeds the current annual fine"
           ],
           "application_max_2": [
-            "£32,000 fine",
-            "£60,000 scheme and 16,000 batteries"
+            "£60,000 vs a £32,000 fine on 16,000 batteries",
+            "Collection of 4,000 of 20,000 today"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Cost may exceed fine"
+            "Improves disposal and reputation",
+            "A fine may remain and cheaper options exist"
           ]
         },
         "qwen_marking_keys": {
@@ -9931,20 +9931,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways rising cotton costs could affect Tiraspol Textile Co.",
-        "model_answer": "Point 1: Lower margin [k]. Cotton is up 21% while sheets sell at 80 lei [app], squeezing profit on 60,000 units [an].\n\nPoint 2: Demand risk [k]. With inflation at 13% and demand down 5% [app], a price rise may reduce sales [an].",
+        "question_text": "Analyse the trade-offs facing Tiraspol Textile Co in deciding whether it should raise the price of its sheets to 90 lei or reduce output to protect cash.",
+        "model_answer": "Point 1: [k] Raising the selling price increases revenue on every unit sold and helps recover higher input costs [app], so a move from 80 to 90 lei, a 12.5% rise, would help Tiraspol Textile Co offset much of the 21% cotton increase [an], protecting profit on 60,000 sheets without cutting sales volume.\n\nPoint 2: [k] Cutting output can protect cash by avoiding the cost of making goods that may not sell [app], and with demand down 5% and inflation at 13%, dearer sheets could further reduce orders for Tiraspol Textile Co [an], leaving unsold stock and lower total revenue.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Input costs squeeze profit",
-            "Price rises risk demand"
+            "A higher price raises revenue per unit and recovers input costs",
+            "Reducing output can protect cash when demand is weak"
           ],
           "application_max_2": [
-            "Cotton up 21% and 60,000 sheets",
-            "13% inflation, demand down 5%"
+            "A 12.5% rise from 80 to 90 lei against a 21% cotton rise",
+            "Demand down 5% with inflation at 13% for 60,000 sheets"
           ],
           "analysis_max_2": [
-            "Margin falls",
-            "Sales may drop"
+            "A price rise protects margin on 60,000 sheets without losing volume",
+            "Dearer sheets could cut orders further, creating unsold stock"
           ]
         },
         "qwen_marking_keys": {
@@ -10294,20 +10294,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways slower growth could affect Beira Sugar Co.",
-        "model_answer": "Point 1: Fewer orders [k]. Growth slowing by 2.7 points has cut orders 10% [app], leaving 300 tonnes of stock [an].\n\nPoint 2: Higher costs [k]. Transport costs rose 9% while demand weakened [app], squeezing margin per tonne [an].",
+        "question_text": "Analyse the trade-offs facing Beira Sugar Co in deciding whether it should discount its sugar or hold the 300 tonnes of stock until demand recovers.",
+        "model_answer": "Point 1: [k] Discounting can clear surplus stock quickly and release cash for the business [app], so with orders down 10% and 300 tonnes of sugar in stock, Beira Sugar Co could turn that stock into cash to cover its 9% higher transport costs [an], reducing storage needs and improving short-term cash flow.\n\nPoint 2: [k] Holding stock can be better when a product keeps well and prices may recover [app], so if demand returns as growth picks up from 2.4%, Beira Sugar Co could sell its 300 tonnes later at full price [an], avoiding the margin lost through a discount.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Slower growth cuts demand",
-            "Costs still rise"
+            "Discounting clears stock and releases cash",
+            "Holding stock can earn a better price when demand recovers"
           ],
           "application_max_2": [
-            "2.7-point slowdown and 10% fewer orders",
-            "Transport up 9%"
+            "Orders down 10% with 300 tonnes in stock and transport up 9%",
+            "Growth has slowed from 5.1% to 2.4%"
           ],
           "analysis_max_2": [
-            "Stock builds",
-            "Margin falls"
+            "Selling stock improves cash flow and cuts storage costs",
+            "Waiting for recovery avoids losing margin on a discount"
           ]
         },
         "qwen_marking_keys": {
@@ -10415,20 +10415,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the new discharge rules could affect Mulanje Tea Ltd.",
-        "model_answer": "Point 1: Fines [k]. Discharge exceeds the cap by 25,000 litres a day [app], so £1,800 monthly fines apply [an].\n\nPoint 2: Investment [k]. A £180,000 plant would cut discharge to 15,000 litres [app], safely below 20,000 [an].",
+        "question_text": "Analyse the trade-offs facing Mulanje Tea Ltd in deciding whether it should install the £180,000 treatment plant to meet the new discharge cap.",
+        "model_answer": "Point 1: [k] Installing a plant brings discharge below the legal limit and ends recurring fines [app], so the £180,000 plant would cut Mulanje Tea Ltd's effluent from 45,000 to 15,000 litres a day, below the 20,000 cap, stopping the £1,800 monthly penalties [an], and protecting the river used by downstream villages.\n\nPoint 2: [k] A large outlay is costly and cheaper process changes might achieve compliance [app], so the £180,000 could strain Mulanje Tea Ltd's cash [an], and if simpler changes could cut the 25,000-litre excess, the full plant may not be necessary.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rules bring fines",
-            "Rules force investment"
+            "A treatment plant can bring discharge below the legal cap and stop fines",
+            "The large outlay may be avoidable through cheaper process changes"
           ],
           "application_max_2": [
-            "25,000 litres over",
-            "£180,000 plant to 15,000"
+            "Cutting 45,000 to 15,000 litres ends £1,800 monthly fines at Mulanje Tea Ltd",
+            "The £180,000 cost against a 25,000-litre daily excess"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Compliance achieved"
+            "Compliance protects the river used by downstream villages",
+            "Cheaper changes might meet the cap without the large spend"
           ]
         },
         "qwen_marking_keys": {
@@ -10536,20 +10536,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways global market changes could affect Chittagong Jute Exports Ltd.",
-        "model_answer": "Point 1: Lower profit [k]. The price fell 9% to £700 [app], cutting profit to £360,000 on 6,000 tonnes [an].\n\nPoint 2: Extra rivalry [k]. An Indian competitor has cut prices 5% [app], so buyers may switch [an].",
+        "question_text": "Analyse the trade-offs facing Chittagong Jute Exports Ltd in deciding whether it should seek new markets in Africa rather than cut output after the jute price fell.",
+        "model_answer": "Point 1: [k] Finding new markets can keep output and sales high when existing prices fall [app], so African buyers could help Chittagong Jute Exports Ltd keep selling its 6,000 tonnes and maintain the £360,000 profit instead of losing sales [an], spreading fixed costs over the same volume.\n\nPoint 2: [k] Cutting output can limit losses when the price barely covers costs [app], and with the world price down 9% to £700 and an Indian rival 5% cheaper, Chittagong Jute Exports Ltd may make only £60 per tonne [an], so reducing output could avoid selling at a thin margin.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price fall reduces profit",
-            "Rivals take orders"
+            "New markets can maintain sales volume and spread fixed costs",
+            "Cutting output can avoid selling at a thin margin"
           ],
           "application_max_2": [
-            "9% fall to £700",
-            "Indian rival down 5%"
+            "African buyers could replace the £360,000 profit on 6,000 tonnes",
+            "The price is £700 against £640 costs with a 5% cheaper Indian rival"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Customers may switch"
+            "Keeping volume sold covers fixed costs",
+            "A 9% price fall leaves little margin per tonne"
           ]
         },
         "qwen_marking_keys": {
@@ -11020,20 +11020,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways higher interest rates could affect Baku Packaging Co.",
-        "model_answer": "Point 1: Dearer borrowing [k]. Interest costs rose £27,000 a year on the £900,000 loan [app], reducing profit [an].\n\nPoint 2: Weak demand [k]. Orders fell 4% while paper costs rose 7% [app], so revenue falls as costs climb [an].",
+        "question_text": "Analyse the trade-offs facing Baku Packaging Co in deciding whether it should postpone its planned expansion or borrow more to fund it.",
+        "model_answer": "Point 1: [k] Postponing expansion avoids taking on costly new debt when trading is weak [app], so with interest rates up to 8% and demand down 4%, Baku Packaging Co can avoid adding to the £27,000 extra interest already burdening its £900,000 loan [an], protecting cash while orders are soft.\n\nPoint 2: [k] Delaying investment can let rivals capture future demand [app], and although paper costs rose 7%, if carton demand recovers Baku Packaging Co could lose orders it could have served with extra capacity [an], missing a chance to grow.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interest raises costs",
-            "Demand falls"
+            "Postponing avoids expensive new debt when demand is weak",
+            "Delaying investment can cede future orders to rivals"
           ],
           "application_max_2": [
-            "£27,000 extra interest",
-            "Demand down 4%, paper up 7%"
+            "Interest up to 8% and demand down 4% with a £27,000 interest rise",
+            "Paper costs up 7% on carton production at Baku Packaging Co"
           ],
           "analysis_max_2": [
-            "Profit falls",
-            "Revenue falls"
+            "Avoiding new debt protects cash while orders are soft",
+            "Lost capacity could cost orders if demand recovers"
           ]
         },
         "qwen_marking_keys": {
@@ -11141,20 +11141,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways community pressure could affect Saint-Louis Solar Farms Ltd.",
-        "model_answer": "Point 1: Consent risk [k]. New rules require local agreement [app], so disputes over 25% of land could halt the project [an].\n\nPoint 2: Compensation cost [k]. Returning 20 hectares at £8,000 each costs £160,000 [app], raising costs [an].",
+        "question_text": "Analyse the trade-offs facing Saint-Louis Solar Farms Ltd in deciding whether it should return 20 hectares of land to local herders.",
+        "model_answer": "Point 1: [k] Returning land can secure the community consent that a project legally needs [app], so giving back 20 hectares would address herders' complaints over the 30 hectares lost from the 120-hectare site [an], reducing the risk of conflict or a halt to the solar farm.\n\nPoint 2: [k] Compensation is a significant cost that lowers the project's return [app], because 20 hectares at £8,000 each costs Saint-Louis Solar Farms Ltd £160,000 [an], money that could otherwise be spent on running the farm.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Community consent can block projects",
-            "Compensation costs money"
+            "Returning land secures required community consent",
+            "Compensation reduces the project's financial return"
           ],
           "application_max_2": [
-            "25% land lost",
-            "20 hectares at £8,000"
+            "Giving back 20 hectares addresses the loss of 30 of 120 hectares",
+            "The £160,000 cost of returning 20 hectares at £8,000 each"
           ],
           "analysis_max_2": [
-            "Project at risk",
-            "Costs rise"
+            "Consent reduces the risk of conflict or a project halt",
+            "The £160,000 could otherwise fund the solar farm"
           ]
         },
         "qwen_marking_keys": {
@@ -11262,20 +11262,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the new market and Fijian rival could affect Port Vila Kava Exports Ltd.",
-        "model_answer": "Point 1: Growth chance [k]. Australia could raise sales beyond £1,800,000 [app], giving room to expand [an].\n\nPoint 2: Price pressure [k]. Fijian kava is 7% cheaper [app], so the new market may be won on price [an].",
+        "question_text": "Analyse the trade-offs facing Port Vila Kava Exports Ltd in deciding whether it should focus on quality rather than expand output for the new Australian market.",
+        "model_answer": "Point 1: [k] Focusing on quality distinguishes a product from cheaper rivals [app], so premium kava would make the 7% lower Fijian price less important to Australian buyers [an], helping Port Vila Kava Exports Ltd protect its £1.8 million revenue without entering a price war.\n\nPoint 2: [k] Expanding output can capture a new market quickly before rivals establish themselves [app], and with Australia newly open, Port Vila Kava Exports Ltd could raise sales well beyond 200 tonnes at £9,000 a tonne [an], gaining first-mover volume in the Australian market.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New market grows sales",
-            "Rivals undercut prices"
+            "Quality differentiation reduces the threat from cheaper rivals",
+            "Early expansion can capture volume in a new market"
           ],
           "application_max_2": [
-            "Australian market and £1,800,000",
-            "Fiji rival 7% cheaper"
+            "Fijian kava is 7% cheaper than Port Vila's product",
+            "Australia could lift sales beyond 200 tonnes at £9,000 a tonne"
           ],
           "analysis_max_2": [
-            "Expansion possible",
-            "Price war risk"
+            "Premium quality makes buyers less sensitive to the 7% price gap",
+            "Expansion could win first-mover volume in Australia"
           ]
         },
         "qwen_marking_keys": {
@@ -11383,20 +11383,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways cost and demand changes could affect Mombasa Cement Co.",
-        "model_answer": "Point 1: Higher costs [k]. Fuel now costs £460,000 [app], squeezing profit on cement [an].\n\nPoint 2: More orders [k]. Government projects lifted orders 12% [app], so the firm can grow if capacity allows [an].",
+        "question_text": "Analyse the trade-offs facing Mombasa Cement Co in deciding whether it should expand capacity or raise prices to deal with higher fuel costs and rising orders.",
+        "model_answer": "Point 1: [k] Expanding capacity lets a firm serve growing demand and spread fixed costs [app], so with government projects lifting orders 12%, Mombasa Cement Co could supply more building sites and grow revenue beyond its current level [an], gaining from the extra work rather than turning it away.\n\nPoint 2: [k] Expansion is costly when margins are already squeezed by higher inputs [app], and with fuel up 15% to £460,000 and inflation at 8%, Mombasa Cement Co may have little cash to fund new capacity [an], so raising prices might be needed first.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fuel costs raise expenses",
-            "Public projects boost demand"
+            "Extra capacity allows a firm to meet rising demand",
+            "Expansion is expensive when input costs squeeze margins"
           ],
           "application_max_2": [
-            "£460,000 fuel bill",
-            "Orders up 12%"
+            "Orders up 12% from government building projects",
+            "Fuel bill up £60,000 to £460,000 with 8% inflation"
           ],
           "analysis_max_2": [
-            "Margin squeezed",
-            "Growth opportunity"
+            "More capacity converts extra orders into revenue",
+            "Higher fuel costs limit cash available for investment"
           ]
         },
         "qwen_marking_keys": {
@@ -11504,20 +11504,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the new rule could affect Swakopmund Salt Works Ltd.",
-        "model_answer": "Point 1: Investment need [k]. Saving 225,000 litres a day needs new equipment [app], such as a £95,000 pond [an].\n\nPoint 2: Wildlife protection [k]. Less brine helps birdlife [app], improving the firm's reputation in Namibia [an].",
+        "question_text": "Analyse the trade-offs facing Swakopmund Salt Works Ltd in deciding whether it should build the £95,000 pond to meet the new discharge rule.",
+        "model_answer": "Point 1: [k] A pond that cuts discharge beyond the legal requirement ensures compliance and reduces environmental harm [app], so a 30% cut would beat the required 25% for Swakopmund Salt Works Ltd [an], protecting birdlife in Namibia and improving the firm's reputation.\n\nPoint 2: [k] A sizeable outlay can be difficult for a small producer to afford [app], so the £95,000 pond is a large cost for Swakopmund Salt Works Ltd relative to its salt business [an], which may strain cash if cheaper changes could meet the 25% rule.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rules force investment",
-            "Compliance improves reputation"
+            "A larger cut ensures compliance and reduces environmental harm",
+            "The capital cost may be high for a small producer"
           ],
           "application_max_2": [
-            "225,000 litres saved",
-            "£95,000 pond and birdlife"
+            "A 30% cut exceeds the required 25% at Swakopmund Salt Works Ltd",
+            "The £95,000 pond against a 225,000-litre daily saving"
           ],
           "analysis_max_2": [
-            "Costs rise",
-            "Image improves"
+            "Protecting birdlife improves reputation in Namibia",
+            "The outlay strains cash if cheaper options exist"
           ]
         },
         "qwen_marking_keys": {
@@ -11625,20 +11625,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways external changes, including the removal of Japan's 8% duty, could affect Lae Coffee Exports Ltd.",
-        "model_answer": "Point 1: Lower costs [k]. The duty removal saves £108,800 [app], improving profit on £1,360,000 of sales [an].\n\nPoint 2: Price rivalry [k]. Brazilian coffee is 9% cheaper [app], so the saving may be needed to hold prices [an].",
+        "question_text": "Analyse the trade-offs facing Lae Coffee Exports Ltd in deciding whether it should differentiate its coffee rather than expand output after the Japanese duty was removed.",
+        "model_answer": "Point 1: [k] Differentiation reduces the threat from lower-priced competitors [app], so a distinct premium coffee would make the 9% Brazilian price cut less damaging to Lae Coffee Exports Ltd in Japan [an], protecting the £1.36 million of sales won through the duty saving.\n\nPoint 2: [k] Expansion lets a firm use a cost saving to win extra volume [app], and the £108,800 saved on the 8% duty could help Lae Coffee Exports Ltd sell more than 400 tonnes in Japan [an], raising total revenue if the market can absorb it.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Duty removal helps profit",
-            "Rivals cut prices"
+            "Differentiation reduces the impact of cheaper competitors",
+            "Expansion uses savings to win more sales volume"
           ],
           "application_max_2": [
-            "£108,800 saved",
-            "Brazilian rival down 9%"
+            "A 9% Brazilian price cut threatens £1.36 million of Japan sales",
+            "The £108,800 duty saving on 400 tonnes of coffee"
           ],
           "analysis_max_2": [
-            "Margin improves",
-            "Price may fall"
+            "Premium coffee makes buyers less sensitive to the 9% price gap",
+            "Using the saving to raise volume could grow revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -11867,20 +11867,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the brand's requirement could affect Bamako Cotton Ltd.",
-        "model_answer": "Point 1: Contract risk [k]. At 35% certified, the brand's 70% target is unmet [app], so orders may be lost [an].\n\nPoint 2: Certification cost [k]. Checking 175 more farmers at £180 each costs £31,500 [app], raising costs [an].",
+        "question_text": "Analyse the trade-offs facing Bamako Cotton Ltd in deciding whether it should certify all 500 farmers rather than just enough to reach the brand's 70% target.",
+        "model_answer": "Point 1: [k] Full certification guarantees the ethical requirement and protects farmers [app], so certifying all 500 farmers would secure the sportswear brand's orders and improve conditions for every supplier of Bamako Cotton Ltd [an], strengthening the firm's reputation with other ethical buyers.\n\nPoint 2: [k] Only part of the farmer base needs certifying to hit the target [app], because moving from 175 to 350 certified farmers reaches 70%, so certifying the remaining 150 is not needed for this brand [an], and the extra spending on top of £31,500 would not win extra orders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buyer wants more certification",
-            "Certification costs money"
+            "Full certification secures the contract and protects all farmers",
+            "Only part of the base is needed to reach the 70% target"
           ],
           "application_max_2": [
-            "35% now versus 70% wanted",
-            "175 × £180 = £31,500"
+            "Certifying 500 farmers versus the 350 needed for 70%",
+            "The £31,500 cost of certifying 175 more farmers"
           ],
           "analysis_max_2": [
-            "Order at risk",
-            "Costs rise"
+            "Full certification improves reputation with ethical buyers",
+            "Extra certification beyond 70% wins no additional orders here"
           ]
         },
         "qwen_marking_keys": {
@@ -11988,20 +11988,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways external changes could affect Roseau Banana Exports Ltd as the UK duty is removed and Ghanaian bananas undercut it by 5%.",
-        "model_answer": "Point 1: Lower costs [k]. Removing the duty saves £56,160 on £936,000 of exports [app], improving profit [an].\n\nPoint 2: Price rivalry [k]. Ghanaian bananas are 5% cheaper [app], so the saving may be needed to match prices [an].",
+        "question_text": "Analyse the trade-offs facing Roseau Banana Exports Ltd in deciding whether it should differentiate its bananas rather than expand output after the UK duty was removed.",
+        "model_answer": "Point 1: [k] Differentiation reduces the impact of cheaper rivals on a commodity product [app], so a distinct quality banana would make the 5% Ghanaian price gap less important to UK buyers [an], protecting the £936,000 of sales Roseau Banana Exports Ltd wins through the duty removal.\n\nPoint 2: [k] Expansion lets a firm use a cost saving to win more volume [app], and the £56,160 saved on the 6% duty could help Roseau Banana Exports Ltd sell more than 1,200 tonnes in the United Kingdom [an], increasing revenue if demand is there.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Duty removal helps profit",
-            "Rivals undercut prices"
+            "Differentiation reduces the threat from cheaper rivals",
+            "Expansion uses savings to win extra volume"
           ],
           "application_max_2": [
-            "£56,160 saved",
-            "Ghana rival 5% cheaper"
+            "Ghanaian bananas are 5% cheaper in the UK market",
+            "The £56,160 duty saving on 1,200 tonnes of bananas"
           ],
           "analysis_max_2": [
-            "Margin improves",
-            "Price may fall"
+            "Distinct bananas make buyers less sensitive to the 5% price gap",
+            "Using the saving to raise volume could grow sales"
           ]
         },
         "qwen_marking_keys": {
