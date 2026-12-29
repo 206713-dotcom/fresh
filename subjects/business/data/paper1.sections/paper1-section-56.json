@@ -3630,7 +3630,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two points about the liquidity of Blue Danube Ceramics.",
-        "model_answer": "Point 1: The £80,000 of working capital in Belgrade shows current assets comfortably exceed the £25,000 owed to suppliers [k], so short-term debts look well covered [app], though £50,000 is tied up in stock [an].\n\nPoint 2: The £110,000 long-term loan is not due soon [k], so it does not strain current assets [app], but interest will reduce future profit [an].",
+        "model_answer": "Point 1: The £80,000 of working capital in Belgrade shows current assets comfortably exceed the £25,000 owed to suppliers [k][app]; short-term debts look well covered, though £50,000 is tied up in stock [an].\n\nPoint 2: The £110,000 long-term loan is not due soon [k][app], so it does not strain current assets, but interest will reduce future profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Positive working capital shows liquidity",
