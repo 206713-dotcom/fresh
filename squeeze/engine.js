@@ -7,16 +7,29 @@
 // Nothing here touches the page, so node can test it (tests/squeeze.test.mjs).
 (function (root) {
   const MODES = {
-    cups: { name: 'Mystery Cups', unit: 'ml', line: 'Answer, then pick a cup. You might gain juice, spill it, or steal someone else’s.', short: 'Luck and stealing', mins: 7 },
-    quick: { name: 'Quick Squeeze', unit: 'points', line: 'One question on every screen at once. Being right matters most, being quick helps.', short: 'Everyone together', mins: 0 },
-    stand: { name: 'Juice Stand', unit: 'coins', line: 'Right answers earn coins. Buy machines that keep making money while you think.', short: 'Build and upgrade', mins: 7 },
-    boss: { name: 'Beat the Blender', unit: 'hits', line: 'The whole class is one team. Every right answer hits the Blender. Stop it before time runs out.', short: 'One big team', mins: 5 },
+    cups: { name: 'Mystery Cups', unit: 'ml', line: 'Answer, then pick a cup. You might gain juice, spill it or steal some. Three right brings a big pour.', short: 'Luck and stealing', mins: 7 },
+    quick: { name: 'Quick Squeeze', unit: 'points', line: 'One question on every screen at once. Being right matters most. Three right and your Pip takes off.', short: 'Everyone together', mins: 0 },
+    stand: { name: 'Juice Stand', unit: 'coins', line: 'Right answers earn coins. Buy machines that earn while you think. Three right calls in a delivery.', short: 'Build and upgrade', mins: 7 },
+    boss: { name: 'Beat the Blender', unit: 'hits', line: 'The whole class is one team. Three right answers load a missile. Break the Blender before time runs out.', short: 'One big team', mins: 5 },
   };
   const MAX = 80, SHOP = [['Lemon squeezer', 40, 1], ['Smoothie cart', 180, 4], ['Ice lolly freezer', 700, 14], ['Juice truck', 2600, 45], ['Juice factory', 9000, 150]];
   const price = (i, owned) => Math.round(SHOP[i][1] * 1.45 ** owned / 5) * 5, rate = own => SHOP.reduce((n, s, i) => n + s[2] * (own[i] || 0), 0);
   // the same shuffle on every device: options in the same place on the big screen and on the phones
   const rng = seed => { let a = 0; for (const c of String(seed)) a = Math.imul(a ^ c.charCodeAt(0), 2654435761) >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
   const mix = (n, seed) => { const r = rng(seed), a = Array.from({ length: n }, (_, i) => i); for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // ---------- shots: every third right answer loads one ----------
+  // [name, what it does (shown on the phone), strength 1 to 5, chance, effect]. Which one a player gets is worked out from
+  // the game, the player and the turn, the same on both ends, so nobody can pick their own. It can be changed once.
+  const LOAD = 3, SHOTS = {
+    boss: [['Banana boomerang', 'Hits it twice: 40', 1, 28, 40], ['Watermelon bomb', 'A heavy splat: 55', 2, 26, 55], ['Chilli rocket', 'Burns it: 70', 3, 20, 70], ['Ice lolly', 'Freezes it: 30, and everyone hits double for 10 seconds', 4, 14, 30], ['Pineapple missile', 'The big one: 110', 5, 12, 110]],
+    cups: [['Juice carton', '+60 ml in your glass', 1, 28, 60], ['Coconut crack', '+90 ml in your glass', 2, 26, 90], ['Giant jug', '+130 ml in your glass', 3, 20, 130], ['Mega straw', 'Slurps 20% from whoever is winning', 4, 14, 20], ['Golden tap', '+250 ml in your glass', 5, 12, 250]],
+    stand: [['Scooter delivery', 'A crate of coins', 1, 28, 1], ['Coin cloud', 'It rains coins', 2, 26, 1.5], ['Juice blimp', 'A big crate by parachute', 3, 20, 2.2], ['Hungry crowd', 'Everyone wants your juice', 4, 14, 3], ['Orange UFO', 'Beams down a fortune', 5, 12, 5]],
+    quick: [['Paper plane', '+100 points', 1, 28, 100], ['Balloon bunch', '+150 points', 2, 26, 150], ['Fizzy bottle', '+200 points', 3, 20, 200], ['Fruit rocket', '+300 points', 4, 14, 300], ['Rainbow comet', '+450 points', 5, 12, 450]],
+  };
+  const shot = (mode, seed, not = -1) => { const l = SHOTS[mode], r = rng(seed); r(); let i; do { let x = r() * 100; i = l.findIndex(s => (x -= s[3]) < 0); if (i < 0) i = 0; } while (i === not); return i; };
+  /** the shot a player is dealt for their k-th load, or the one they change it for */
+  const deal = (mode, gid, id, k, changed) => { const a = shot(mode, `${gid}/${id}/${k}`); return changed ? shot(mode, `${gid}/${id}/${k}/b`, a) : a; };
 
   // ---------- cups ----------
   const CUPS = [['add', 20, 20], ['add', 30, 20], ['add', 50, 18], ['add', 80, 10], ['add', 120, 4], ['x', 2, 7], ['x', 3, 2], ['spill', 25, 8], ['steal', 10, 9], ['steal', 25, 6], ['swap', 0, 2], ['none', 0, 5]];
@@ -26,12 +39,14 @@
   class Host {
     /** opts: mode, set {sub, id, t, n, q (questions), own}, mins, secs, count, names 'fun' | 'own', now() */
     constructor(opts, saved) {
-      this.o = opts; this.now = opts.now || Date.now; this.players = new Map(); this.ban = []; this.news = []; this.phase = 'lobby'; this.gid = Math.random().toString(36).slice(2, 7); this.log = {}; this.dirty = true;
+      this.o = opts; this.now = opts.now || Date.now; this.players = new Map(); this.ban = []; this.news = []; this.phase = 'lobby'; this.gid = Math.random().toString(36).slice(2, 7); this.log = {}; this.dirty = true; this.show3 = []; this.evN = 0;
       if (saved) { Object.assign(this, saved, { players: new Map(saved.players) }); if (this.end) this.end = this.now() + saved.left; }
     }
-    save() { const { o, players, ban, news, phase, gid, log, end, boss, q, order, won } = this; return { players: [...players], ban, news, phase, gid, log, end, boss, q, order, won, left: end ? Math.max(0, end - this.now()) : 0, o: { ...o, now: undefined } }; }
+    save() { const { o, players, ban, news, phase, gid, log, end, boss, q, order, won, down } = this; return { players: [...players], ban, news, phase, gid, log, end, boss, q, order, won, down, left: end ? Math.max(0, end - this.now()) : 0, o: { ...o, now: undefined } }; }
     get list() { return [...this.players.values()]; }
     get ranked() { return this.list.sort((a, b) => b.score - a.score || b.right - a.right || a.at - b.at); }
+    /** something the big screen acts out: the host's page reads and empties `show3` (it is never sent) */
+    act3(k, p, x = {}) { this.show3.push({ n: ++this.evN, k, id: p.id, name: p.name, pip: p.pip, ...x }); if (this.show3.length > 60) this.show3.shift(); }
     say(text) { this.newsN = (this.newsN || 0) + 1; this.news = [[this.newsN, text], ...this.news].slice(0, 4); }
     /** a message from a player: { id, ops: [[n, kind, ...]] } */
     got(m) {
@@ -53,27 +68,36 @@
       if (kind === 'ans') {
         const [q, c] = v, set = this.o.set.q; if (!Number.isInteger(q) || !Number.isInteger(c) || !set[q] || !set[q][1][c]) return; const ok = c === 0;
         if (mode === 'quick') { if (this.phase !== 'q' || q !== this.q.i || p.done === this.q.k) return; p.done = this.q.k; p.took = this.now() - this.q.at; p.pick = c; }
-        p.total++; if (ok) { p.right++; p.streak++; p.best = Math.max(p.best, p.streak); } else p.streak = 0;
+        p.total++; if (ok) { p.right++; p.streak++; p.best = Math.max(p.best, p.streak); p.load = Math.min(LOAD, (p.load || 0) + 1); } else p.streak = 0;
         const L = this.log[q] ||= [0, 0, 0, 0]; L[c]++;
         if (mode === 'quick') p.gain = ok ? 600 + Math.round(300 * Math.max(0, 1 - p.took / (this.o.secs * 1000))) + Math.min(5, p.streak - 1) * 20 : 0;
-        if (mode === 'boss' && ok) { const hit = (10 + Math.min(5, p.streak - 1) * 2) * (this.boss.up > this.now() ? 2 : 1); this.hit(p, hit); }
+        if (mode === 'boss' && ok) { const hit = (10 + Math.min(5, p.streak - 1) * 2) * (this.boss.up > this.now() ? 2 : 1); this.hit(p, hit); this.act3('hit', p, { d: hit }); }
       }
       if (kind === 'cup' && mode === 'cups') this.cup(p, v[0], v[1], v[2]);
       if (kind === 'coin' && mode === 'stand') { const c = Number(v[0]); if (Number.isFinite(c) && c >= p.score && c < 1e9) p.score = Math.floor(c); }
-      if (kind === 'boost' && mode === 'boss') { if (v[0] === 'team') { this.boss.up = this.now() + 10000; this.say(`${p.name} powered everyone up`); } else this.hit(p, 40); }
+      if (kind === 'fire') this.fire(p, v[0] ? 1 : 0, v[1]);
     }
-    hit(p, n) { if (this.phase !== 'play') return; n = Math.min(n, this.boss.hp); this.boss.hp -= n; p.score += n; if (this.boss.hp <= 0) this.finish(true); }
+    fire(p, changed, claim) {
+      const mode = this.o.mode; if ((p.load || 0) < LOAD || (mode === 'quick' && this.phase === 'q')) return; p.load = 0; const i = deal(mode, this.gid, p.id, p.fired = (p.fired || 0) + 1, changed), s = SHOTS[mode][i], x = { i, d: s[4] };
+      if (mode === 'boss') { x.d = s[4] * (this.boss.up > this.now() ? 2 : 1); this.hit(p, x.d); if (i === 3) this.boss.up = this.now() + 10000; }
+      if (mode === 'quick') p.score += s[4];
+      if (mode === 'cups') { if (i === 3) { const t = this.ranked.find(q => q !== p); x.d = t ? Math.round(t.score * .2) : 0; if (t && x.d) { t.score -= x.d; x.to = t.id; t.hurt = [p.name, x.d, (t.hurt?.[2] || 0) + 1]; } else x.d = 60; } p.score += x.d; }
+      if (mode === 'stand') { const c = Number(claim); x.d = Number.isFinite(c) ? Math.max(0, Math.min(1e8, Math.floor(c))) : 0; }
+      this.act3('fire', p, x); this.say(`${p.name}: ${s[0]}${x.d ? ` +${x.d}` : ''}`);
+    }
+    hit(p, n) { if (this.phase !== 'play' || this.down) return; n = Math.min(n, this.boss.hp); this.boss.hp -= n; p.score += n; if (this.boss.hp <= 0) this.down = this.now() + 6500; }   // time for the last hit and the Blender's end on the big screen
     cup(p, k, n, to) {
-      const t = this.players.get(to), had = p.score; n = Number(n) || 0;
+      const t = this.players.get(to), had = p.score; n = Number(n) || 0; if (!/^(add|x|spill|steal|swap)$/.test(k)) return;
       if (k === 'add') p.score += Math.min(120, Math.max(0, n)); if (k === 'x') p.score *= n === 3 ? 3 : 2; if (k === 'spill') p.score = Math.round(p.score * .75);
       if (k === 'steal' && t && t !== p) { const take = Math.round(t.score * (n === 25 ? .25 : .1)); t.score -= take; p.score += take; t.hurt = [p.name, take, (t.hurt?.[2] || 0) + 1]; if (take) this.say(`${p.name} took ${take} ml from ${t.name}`); }
       if (k === 'swap' && t && t !== p) { [p.score, t.score] = [t.score, p.score]; t.hurt = [p.name, 0, (t.hurt?.[2] || 0) + 1, 1]; this.say(`${p.name} swapped glasses with ${t.name}`); }
+      this.act3('cup', p, { c: k, d: p.score - had, to: t && t !== p && /steal|swap/.test(k) ? t.id : undefined });
       if (k === 'x' && had >= 50) this.say(`${p.name} ${n === 3 ? 'tripled' : 'doubled'} up`);
     }
     start() {
-      for (const p of this.list) Object.assign(p, { score: 0, right: 0, total: 0, streak: 0, best: 0, done: -1, gain: 0, hurt: null }); this.log = {}; this.news = []; this.won = null; this.gid = Math.random().toString(36).slice(2, 7); const n = this.o.set.q.length;
+      for (const p of this.list) Object.assign(p, { score: 0, right: 0, total: 0, streak: 0, best: 0, done: -1, gain: 0, hurt: null, load: 0, fired: 0 }); this.log = {}; this.show3 = []; this.down = 0; this.news = []; this.won = null; this.gid = Math.random().toString(36).slice(2, 7); const n = this.o.set.q.length;
       if (this.o.mode === 'quick') { this.order = mix(n, this.gid).slice(0, this.o.count || n); this.q = { k: -1 }; this.end = 0; this.next(); }
-      else { this.phase = 'play'; this.end = this.now() + this.o.mins * 60000; if (this.o.mode === 'boss') { const hp = Math.max(1, this.list.length) * Math.round(this.o.mins * 75); this.boss = { hp, max: hp, up: 0 }; } }
+      else { this.phase = 'play'; this.end = this.now() + this.o.mins * 60000; if (this.o.mode === 'boss') { const hp = Math.max(1, this.list.length) * Math.round(this.o.mins * 95); this.boss = { hp, max: hp, up: 0 }; } }
       this.dirty = true;
     }
     next() { const k = this.q.k + 1; if (k >= this.order.length) { this.finish(); return; } this.q = { k, i: this.order[k], at: this.now() + 1500 }; this.phase = 'q'; this.end = this.q.at + this.o.secs * 1000; this.dirty = true; }
@@ -85,7 +109,8 @@
     tick() {
       const t = this.now(); for (const p of this.list) if (!p.bot && !p.away && t - p.seen > 16000) { p.away = 1; this.dirty = true; }
       if (this.phase === 'q') { const here = this.list.filter(p => !p.away); if (t >= this.end + 400 || (here.length && t > this.q.at && here.every(p => p.done === this.q.k))) this.show(); }
-      if (this.phase === 'play' && t >= this.end) this.finish(false);
+      if (this.phase === 'play' && this.down) { if (t >= this.down) this.finish(true); }
+      else if (this.phase === 'play' && t >= this.end) this.finish(false);
     }
     /** what every player's device is sent, over and over: small, and whole each time */
     snap() {
@@ -116,6 +141,6 @@
     next() { if (!this.line.length) { this.line = mix(this.n, this.seed + this.r++); if (this.line.length > 1 && this.line[0] === this.last) this.line.push(this.line.shift()); } return this.last = this.line.shift(); }
     mark(i, ok) { if (ok) return; this.miss[i] = (this.miss[i] || 0) + 1; this.line = this.line.filter(x => x !== i); this.line.splice(Math.min(3, this.line.length), 0, i); }
   }
-  const api = { MODES, SHOP, MAX, Host, Player, Deck, cups, mix, price, rate };
+  const api = { MODES, SHOP, SHOTS, LOAD, deal, MAX, Host, Player, Deck, cups, mix, price, rate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SqueezeGame = api;
 })(this);

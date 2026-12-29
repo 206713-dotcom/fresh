@@ -39,8 +39,12 @@ test('Quick Squeeze: everyone gets the same question, right beats quick, and it 
   assert.equal(h.players.get('p0').score, 0); assert.ok(h.players.get('p1').score >= 600); assert.equal(h.players.get('p1').total, 1); h.next(); sync(); assert.notEqual(h.q.i, i); wait(30000); assert.equal(h.phase, 'show'); h.next(); assert.equal(h.phase, 'end'); assert.equal(h.hard()[0].i, i); assert.equal(h.hard()[0].share, .5);
 });
 test('Beat the Blender: the whole team wins together, or time runs out', () => {
-  const a = table('boss', 2); a.h.start(); for (let i = 0; i < 80; i++) a.ps[i % 2].op('ans', i % 6, 0); assert.equal(a.h.phase, 'end'); assert.equal(a.h.won, true);
+  const a = table('boss', 2); a.h.start(); for (let i = 0; i < 80; i++) a.ps[i % 2].op('ans', i % 6, 0); assert.equal(a.h.boss.hp, 0); assert.equal(a.h.phase, 'play'); a.wait(7000); assert.equal(a.h.phase, 'end'); assert.equal(a.h.won, true);
   const b = table('boss', 2); b.h.start(); b.wait(6 * 60000); assert.equal(b.h.phase, 'end'); assert.equal(b.h.won, false);
+});
+test('three right answers load one shot, the host decides which, and it can be changed once', () => {
+  for (const mode of ['boss', 'cups', 'stand']) { const { h, ps, sync } = table(mode, 2); h.start(); sync(); const p = ps[0], me = h.players.get('p0'); p.op('fire', 0); assert.equal(h.show3.filter(e => e.k === 'fire').length, 0); for (let i = 0; i < 3; i++) p.op('ans', i, 0); assert.equal(me.load, 3); if (mode === 'cups') { ps[1].op('cup', 'add', 100); } p.op('fire', 1, 50); p.op('fire', 0, 50); const f = h.show3.filter(e => e.k === 'fire'); assert.equal(f.length, 1); assert.equal(f[0].i, G.deal(mode, h.gid, 'p0', 1, 1)); assert.notEqual(f[0].i, G.deal(mode, h.gid, 'p0', 1, 0)); assert.equal(me.load, 0); }
+  for (const l of Object.values(G.SHOTS)) assert.equal(l.reduce((n, s) => n + s[3], 0), 100);
 });
 test('Juice Stand: coins only go up, and machines get dearer', () => {
   const { h, ps } = table('stand', 1); h.start(); ps[0].op('coin', 50); ps[0].op('coin', 20); assert.equal(h.players.get('p0').score, 50); assert.ok(G.price(0, 1) > G.price(0, 0)); assert.equal(G.rate([2, 1]), 6);

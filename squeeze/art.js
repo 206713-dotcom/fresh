@@ -29,5 +29,8 @@
   const sound = k => { if (!read().sound) return; try { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); for (const [f, at] of TUNES[k]) tone(f, at, k === 'no' ? .22 : .18); } catch { /* no sound here */ } };
   const tell = t => { const s = $('#say'); if (s) s.textContent = t; };
   const splash = (el, col = '#ff8f2e') => { if (still() || !el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'splash'; b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px`; b.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30 + Math.random() * 18}deg;--d:${70 + Math.random() * 80}px;--s:${8 + Math.random() * 12}px;background:${i % 3 ? col : '#fff'}"></i>`).join(''); document.body.append(b); setTimeout(() => b.remove(), 800); };
-  root.SQ = { esc, $, $$, num, clock, nth, still, cup, blender, machine, wave, sound, tell, splash, read, keep, reduce: still };
+  // the big screen's show is fetched only when it is needed: stage() for the close-up on a phone, stage('boss') for a whole scene
+  const got = {}, script = f => got[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}.js?v=1`; s.onload = ok; s.onerror = () => { delete got[f]; no(new Error(f)); }; document.head.append(s); });
+  const stage = async mode => { await script('things'); await script('stage'); if (mode) await script('scene-' + mode); return root.SqueezeStage; };
+  root.SQ = { stage, esc, $, $$, num, clock, nth, still, cup, blender, machine, wave, sound, tell, splash, read, keep, reduce: still };
 })(window);
