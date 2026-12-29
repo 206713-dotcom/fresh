@@ -8413,22 +8413,22 @@ var s=document.createElement('style');s.id='gfx';s.textContent=css;document.head
 function cl(x,a,b){return x<a?a:x>b?b:x}
 
 var SC={
- print:{name:"Offset printing",steps:[[0,"Cyan","The first roller inks the sheet."],[0.28,"Magenta","The second colour goes on top."],[0.46,"Yellow","Colours overlap to make new ones."],[0.63,"Black","The key colour adds detail."]]},
- laser:{name:"Laser cutting",steps:[[0,"Load","Card sits flat on the bed."],[0.08,"Cut","The beam follows the outline."],[0.86,"Score","Fold lines are marked."]]},
- fold:{name:"Folding a carton",steps:[[0,"Flat net","Cut from one sheet."],[0.15,"Fold","The walls turn up."],[0.6,"Close","The lid folds over."],[0.85,"Done","A box from a flat pack."]]},
- fdm:{name:"3D printing",steps:[[0,"Slice","The model is cut into thin layers."],[.05,"Extrude","Hot plastic is laid down."],[.45,"Stack","Each layer bonds to the one below."],[.82,"Finish","The vase is complete."]]},
- vac:{name:"Vacuum forming",steps:[[0,"Heat","The sheet softens and sags."],[0.42,"Form","The sheet is drawn over the mould."],[0.62,"Cool","The shape sets."]]},
- inject:{name:"Injection moulding",steps:[[0,"Close","The mould clamps shut."],[0.15,"Inject","The screw forces in melted plastic."],[0.4,"Cool","The part hardens."],[0.68,"Eject","The mould opens and the part drops."]]},
- blow:{name:"Blow moulding",steps:[[0,"Parison","A soft plastic tube hangs."],[0.25,"Clamp","The mould closes around it."],[0.45,"Blow","Air pushes the plastic out."],[0.66,"Release","The mould opens."]]},
- die:{name:"Die cutting",steps:[[0,"Feed","Card sits under the die."],[0.3,"Press","One stroke cuts and creases."],[0.5,"Strip","The net is lifted from the waste."]]},
- screen:{name:"Screen printing",steps:[[0,"Set up","A stencil screen sits over the paper."],[0.28,"Squeegee","Ink is pulled through the mesh."],[0.78,"Lift","The screen comes away."],[0.92,"Dry","A sharp, solid colour print."]]},
- cnc:{name:"CNC routing",steps:[[0,"Zero","The machine finds its start point."],[.12,"Cut","A spinning cutter follows the toolpath."],[.85,"Finish","The head lifts clear."]]},
- bend:{name:"Line bending",steps:[[0,"Heat","A hot wire warms one narrow line."],[0.45,"Bend","The sheet folds to the angle needed."],[0.74,"Cool","It is held until rigid."]]},
- extrude:{name:"Extrusion",steps:[[0,"Feed","Granules drop into the barrel."],[.1,"Extrude","A screw pushes melt through a die."],[.75,"Cut","The length is cut off."]]},
- vinyl:{name:"Vinyl cutting",steps:[[0,"Cut","A small blade traces the design."],[0.6,"Weed","Unwanted vinyl is peeled away."],[0.85,"Transfer","The letters are left on the sign."]]},
- emboss:{name:"Embossing",steps:[[0,"Position","Card sits between two shaped plates."],[.3,"Press","Pressure stretches the fibres."],[.65,"Reveal","A raised design is left in the card."]]},
- roto:{name:"Rotational moulding",steps:[[0,"Load","Plastic powder goes into the mould."],[0.15,"Rotate","The heated mould turns on two axes."],[0.55,"Cool","An even hollow wall sets."],[0.8,"Open","A hollow ball comes out."]]},
- press:{name:"Compression moulding",steps:[[0,"Charge","A slug of plastic goes into the mould."],[0.3,"Press","The heated mould squeezes it into shape."],[0.5,"Cure","Heat sets the shape."],[0.68,"Remove","The finished bowl is lifted out."]]}
+ print:{name:"Offset printing",steps:[[0,"Cyan","The first rollers print the sky."],[.29,"Magenta","Printed over cyan, it makes purple."],[.42,"Yellow","Printed over cyan, it makes green."],[.55,"Black","The key colour adds the detail."]]},
+ laser:{name:"Laser cutting",steps:[[0,"Score","The laser marks dashed fold lines first."],[.27,"Cut","Then it follows the outline of the net."],[.86,"Lift","The finished net lifts out of the card."]]},
+ fold:{name:"Folding a carton",steps:[[0,"Flat net","Cut and scored from one sheet."],[.1,"Fold","Glue tabs and walls turn up."],[.46,"Flaps","The dust flaps fold in."],[.58,"Close","The lid closes and its flap tucks in."]]},
+ fdm:{name:"3D printing",steps:[[0,"Base","The nozzle lays down melted plastic."],[.16,"Layers","Each layer bonds to the one below."],[.9,"Finish","The nozzle lifts clear of the pot."]]},
+ vac:{name:"Vacuum forming",steps:[[0,"Heat","The sheet softens and sags."],[.4,"Lower","The soft sheet stretches over the mould."],[.58,"Vacuum","Air is sucked out, pulling it tight."],[.8,"Release","The cooled sheet lifts off the mould."]]},
+ inject:{name:"Injection moulding",steps:[[0,"Close","The two mould halves clamp shut."],[.17,"Inject","The screw pushes in melted plastic."],[.38,"Cool","The part sets while the screw reloads."],[.54,"Eject","The mould opens and pins push it off."]]},
+ blow:{name:"Blow moulding",steps:[[0,"Parison","A soft tube of plastic is pushed out."],[.2,"Clamp","The mould closes around it."],[.36,"Blow","Air pushes the plastic to the walls."],[.64,"Release","The mould opens around the bottle."]]},
+ die:{name:"Die cutting",steps:[[0,"Load","Card sits under the die."],[.16,"Press","One stroke cuts and creases the net."],[.45,"Feed","Rollers carry the sheet out."],[.58,"Strip","Suction cups lift away the waste."]]},
+ screen:{name:"Screen printing",steps:[[0,"Lower","The stencil screen comes down on the paper."],[.28,"Squeegee","Ink is pushed through the open star."],[.7,"Lift","The screen lifts off the print."]]},
+ cnc:{name:"CNC routing",steps:[[0,"Position","The cutter moves to its start point."],[.12,"Cut","It follows the toolpath, throwing off chips."],[.84,"Finish","The cutter lifts clear."]]},
+ bend:{name:"Line bending",steps:[[0,"Heat","A hot wire softens one narrow line."],[.42,"Bend","The plate folds the sheet to 90 degrees."],[.62,"Cool","It is held still until rigid."],[.8,"Release","The plate drops and the bend stays."]]},
+ extrude:{name:"Extrusion",steps:[[0,"Melt","The screw melts plastic and drives it on."],[.1,"Shape","The die gives it an L-shaped section."],[.42,"Cut","The saw travels with it as it cuts."],[.7,"Run out","The cut length rolls away."]]},
+ vinyl:{name:"Vinyl cutting",steps:[[0,"Cut","A small blade traces the letters."],[.64,"Weed","The unwanted vinyl is peeled away."],[.87,"Done","Only the letters are left."]]},
+ emboss:{name:"Embossing",steps:[[0,"Position","Card sits between two shaped plates."],[.22,"Press","The plates push the shape into the card."],[.52,"Reveal","A raised design is left behind."]]},
+ roto:{name:"Rotational moulding",steps:[[0,"Load","Plastic powder goes into the mould."],[.07,"Rotate","It turns two ways as the powder melts on."],[.6,"Cool","An even, hollow wall sets."],[.78,"Open","The mould opens to show a hollow ball."]]},
+ press:{name:"Compression moulding",steps:[[0,"Charge","A measured slug of plastic goes in."],[.2,"Press","The heated mould squeezes it into shape."],[.5,"Cure","Heat sets the plastic."],[.62,"Eject","A pin lifts out the finished bowl."]]}
 };
 var ORDER=Object.keys(SC);
 window.MFG={SC:SC,ORDER:ORDER};
