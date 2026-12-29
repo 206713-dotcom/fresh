@@ -11133,20 +11133,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zinnia Gifts Ltd in deciding whether it should do primary research before approving the £50,000 campaign.",
-        "model_answer": "Point 1: The dip needs a local answer [k]. Questioning 250 browsers in Buenos Aires can explain why online sales fell [app], for £2,500 and a £1,500 saving, before spending £50,000 [an].\n\nPoint 2: The report is immediate [k]. The £4,000 report is available now [app], while questioning 250 people takes time before next month's £50,000 decision [an].\n\nConclusion: Check the report first. If it cannot explain the dip, spend £2,500 on the 250-browser survey before approving £50,000. In this case, It can run primary research with 250 recent online browsers or buy a report from a trade body for £4,000.",
+        "question_text": "Explain two factors in choosing the research method.",
+        "model_answer": "Point 1: Relevance [k]. Questioning 250 browsers can explain the local dip in Buenos Aires [app], while a general report may not [an].\n\nPoint 2: Cost and speed [k]. The £1,500 saving matters [an], but the £4,000 report is available immediately for the £50,000 decision [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary data explains local problems",
-            "Secondary report is quicker but costlier"
+            "Own data may be more relevant",
+            "Cost and speed differ"
           ],
           "application_max_2": [
-            "250 browsers, £2,500 and £1,500 saving in Buenos Aires",
-            "£4,000 report, £50,000 campaign decision"
+            "250 browsers in Buenos Aires",
+            "£1,500 saving and £50,000 campaign"
           ],
           "analysis_max_2": [
-            "Specific answer avoids a wrong £50,000 spend",
-            "Survey delay may be a problem"
+            "Explains the dip",
+            "Immediate report may be worth more"
           ]
         },
         "qwen_marking_keys": {

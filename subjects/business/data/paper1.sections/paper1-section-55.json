@@ -5004,20 +5004,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Petherton Rotors Ltd in deciding whether it should finance the £110,000 grinder mainly by borrowing.",
-        "model_answer": "Point 1: A loan can supply the full amount needed [k], so the £70,000 still required after using retained profit would let the business buy the £110,000 grinder at once [app], keeping production of brake rotors in Birmingham uninterrupted [an].\n\nPoint 2: Interest on a loan is an extra cost whereas trade credit is free [k], so a loan at 6.5% over five years adds interest while credit on £30,000 of materials charges nothing [app], which reduces profit and the cash left for wages [an].",
+        "question_text": "Explain two factors Petherton Rotors Ltd should weigh when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 6.5% on £70,000 costs £4,550 a year [app], which reduces profit [an]. This squeezes the profit figure, making this more than a short-term issue for Petherton Rotors Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Cash flow [k]. Trade credit on £30,000 delays payment [app], keeping cash for wages [an]. This safeguards the wage bill, so managers at Petherton Rotors Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan can supply the full amount needed",
-            "Loan interest is a cost whereas trade credit is free"
+            "Interest cost",
+            "Cash flow timing"
           ],
           "application_max_2": [
-            "The £110,000 grinder and the £70,000 needed after retained profit",
-            "6.5% over five years versus £30,000 of free trade credit"
+            "£4,550 interest",
+            "£30,000 delayed"
           ],
           "analysis_max_2": [
-            "Buying the grinder now avoids a pause in brake rotor production",
-            "Interest lowers profit and the cash available for wages"
+            "Reduces profit",
+            "Protects wages"
           ]
         },
         "qwen_marking_keys": {
@@ -5866,20 +5866,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wootton Weaving Ltd in deciding whether it should buy the £60,000 loom.",
-        "model_answer": "Point 1: A cost-saving machine can increase profit [k], and cutting waste by £18,000 a year would recover the £60,000 cost in a little over three years [app], after which it would add to the £132,000 operating profit [an].\n\nPoint 2: A large outlay risks cash and depends on the saving being achieved [k], so paying £60,000 at once could strain cash [app] and an over-estimated saving would leave money tied up in Bordeaux [an].\n\nConclusion: Buy if the firm has spare cash and the £18,000 saving is reliable; otherwise postpone until demand for cotton denim is clearer.",
+        "question_text": "Explain two effects of buying the loom on Wootton Weaving Ltd.",
+        "model_answer": "Point 1: Lower waste [k]. Saving £18,000 a year would lift the £132,000 operating profit [app], improving efficiency. This means profit rises [an], which is why it deserves real weight in Wootton Weaving Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Capital cost [k]. The £60,000 loom is a large outlay that must be funded [app], possibly by borrowing. This means funding is needed [an], which directly shapes how Wootton Weaving Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cost-saving machine can increase profit",
-            "A large outlay risks cash and depends on the saving being achieved"
+            "Waste saving",
+            "Capital outlay"
           ],
           "application_max_2": [
-            "The £18,000 yearly saving against the £60,000 loom price",
-            "The £132,000 operating profit and the loom in Bordeaux"
+            "£18,000 saved",
+            "£60,000 loom"
           ],
           "analysis_max_2": [
-            "After about three years the saving adds to annual profit",
-            "An uncertain saving leaves cash tied up in the asset"
+            "Profit rises",
+            "Funding needed"
           ]
         },
         "qwen_marking_keys": {
@@ -5988,20 +5988,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yatton Nurseries Ltd in deciding whether it should borrow £95,000 for the glasshouse.",
-        "model_answer": "Point 1: Borrowing funds expansion and spreads the cost [k], so a loan for the £95,000 glasshouse keeps the £10,000 working capital surplus [app] and lets bedding plant sales in Wexford grow without using up cash [an].\n\nPoint 2: New repayments can weaken liquidity [k], and with only £25,000 of cash against £120,000 of current liabilities [app] repayments could strain the firm if the season is poor [an].\n\nConclusion: Borrow over a long term for the glasshouse, but only after checking that sales forecasts justify the extra repayments.",
+        "question_text": "Explain two concerns about Yatton Nurseries Ltd's financial position.",
+        "model_answer": "Point 1: Small surplus [k]. Working capital of £10,000 is too little to fund a £95,000 glasshouse [app]. This means the firm cannot fund the glasshouse [an], which is why it deserves real weight in Yatton Nurseries Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Liquidity [k]. With £25,000 of cash against £120,000 of current liabilities [app], the firm needs a buffer. This needs a cash buffer [an], which directly shapes how Yatton Nurseries Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing funds expansion and spreads the cost",
-            "New repayments can weaken liquidity"
+            "Low working capital",
+            "Liquidity need"
           ],
           "application_max_2": [
-            "The £95,000 glasshouse and the £10,000 working capital surplus",
-            "£25,000 cash against £120,000 of current liabilities"
+            "£10,000 surplus",
+            "£25,000 cash"
           ],
           "analysis_max_2": [
-            "More bedding plants could be grown and sold in Wexford",
-            "A poor season would make repayments hard to meet"
+            "Cannot fund glasshouse",
+            "Needs cash buffer"
           ]
         },
         "qwen_marking_keys": {
@@ -6235,20 +6235,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amberglen Motors Ltd in deciding whether it should buy the diagnostic machine with a loan rather than lease it.",
-        "model_answer": "Point 1: Buying builds an asset and can be cheaper than leasing [k], with 7% interest on £100,000 costing £7,000 a year against £16,000 leasing [app], so ownership should save money on vehicle repairs in Turin over time [an].\n\nPoint 2: Leasing avoids using cash or large debt [k], needing no £30,000 of retained profit and no £100,000 loan [app], which keeps payments predictable for owners who cannot afford high fixed outlays [an].\n\nConclusion: Buy with a loan if the machine will be used for many years; lease if the owners need to protect cash now.",
+        "question_text": "Explain two factors Amberglen Motors Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 7% on £100,000 costs £7,000 a year [app], less than £16,000 leasing. This means the loan is cheaper [an], so it affects Amberglen Motors Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Ownership. A purchased machine becomes a company asset [k], while leased equipment never does. For Amberglen Motors Ltd, the relevant case detail is the £130,000 diagnostic machine [app], which the owners want to own eventually but cannot afford large fixed payments for. This means the purchase builds an asset [an], making this more than a short-term issue for Amberglen Motors Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buying builds an asset and can be cheaper than leasing",
-            "Leasing avoids using cash or large debt"
+            "Cost of finance",
+            "Ownership of asset"
           ],
           "application_max_2": [
-            "The £130,000 machine, £7,000 interest versus £16,000 leasing",
-            "Preserving £30,000 retained profit and avoiding £100,000 of debt"
+            "£7,000 interest",
+            "£16,000 lease"
           ],
           "analysis_max_2": [
-            "Lower long-run cost improves returns from repairing commercial vehicles",
-            "Fixed lease payments suit a firm wary of large outlays in Turin"
+            "Loan cheaper",
+            "Purchase builds asset"
           ]
         },
         "qwen_marking_keys": {
@@ -6482,20 +6482,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chippingvale Stationery Ltd in deciding whether it should raise prices by 6%.",
-        "model_answer": "Point 1: A price rise can increase revenue and profit [k], so 6% could add about £38,400 of revenue, improving the £96,000 operating profit [app] without changing the £384,000 cost of sales [an].\n\nPoint 2: A fall in volume and rivals can offset a price rise [k], with 3% fewer units losing about £19,200 of revenue [app], and competitors may undercut the new price in Ottawa [an].\n\nConclusion: Raise prices only if a trial shows demand for notebooks is steady; hold prices if the 3% volume fall is likely to be larger.",
+        "question_text": "Explain two effects of the proposed change on Chippingvale Stationery Ltd.",
+        "model_answer": "Point 1: Higher price [k]. A 6% rise would add revenue per notebook [app], lifting the £96,000 operating profit. This means revenue per unit rises [an], so it affects Chippingvale Stationery Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Lower volume [k]. A 3% fall in units sold would reduce total sales and profit [app]. This means total sales fall [an], making this more than a short-term issue for Chippingvale Stationery Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can increase revenue and profit",
-            "A fall in volume and rivals can offset a price rise"
+            "Price rises",
+            "Volume falls"
           ],
           "application_max_2": [
-            "The £38,400 gain against £96,000 profit and £384,000 cost of sales",
-            "The £19,200 lost from a 3% volume fall in Ottawa"
+            "6% price rise",
+            "3% fewer units"
           ],
           "analysis_max_2": [
-            "Extra revenue flows through to profit when costs are unchanged",
-            "Lost sales and competition reduce the benefit"
+            "Revenue per unit rises",
+            "Total sales fall"
           ]
         },
         "qwen_marking_keys": {
@@ -6606,20 +6606,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ducklington Pumps Ltd in deciding whether it should borrow £160,000 for the testing rig.",
-        "model_answer": "Point 1: Borrowing allows immediate investment [k], and the £520,000 non-current asset base supports a loan for the £160,000 rig [app], so testing capacity for water pumps in Utrecht can expand without waiting [an].\n\nPoint 2: Low working capital increases the risk of repayment problems [k], with only £20,000 against £190,000 of current liabilities [app], so repayments could strain cash if orders are slow [an].\n\nConclusion: Borrow if long-term orders justify the rig, and keep the loan term long so repayments stay affordable.",
+        "question_text": "Explain two reasons why the balance sheet matters to Ducklington Pumps Ltd.",
+        "model_answer": "Point 1: Small surplus [k]. Working capital of £20,000 is low compared with the £160,000 rig [app]. This means there is a limited cushion [an], so it affects Ducklington Pumps Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Security [k]. Non-current assets of £520,000 could support a secured loan [app], lowering lender risk. This supports borrowing [an], making this more than a short-term issue for Ducklington Pumps Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing allows immediate investment",
-            "Low working capital increases the risk of repayment problems"
+            "Low working capital",
+            "Security for loans"
           ],
           "application_max_2": [
-            "The £160,000 rig and £520,000 of non-current assets",
-            "The £20,000 surplus against £190,000 of current liabilities"
+            "£20,000 surplus",
+            "£520,000 assets"
           ],
           "analysis_max_2": [
-            "Earlier testing raises capacity for water pumps in Utrecht",
-            "Repayments could reduce cash for day-to-day bills"
+            "Limited cushion",
+            "Supports borrowing"
           ]
         },
         "qwen_marking_keys": {
@@ -6854,20 +6854,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Farnhill Pottery Ltd in deciding whether it should borrow for the kiln rather than rely on trade credit.",
-        "model_answer": "Point 1: A loan can fund the full cost of an asset [k], so it covers the whole £55,000 kiln while credit covers only £15,000 of clay [app], letting the firm own the kiln and make more ceramic vases in Naples at once [an].\n\nPoint 2: Interest is a fixed cost that free credit avoids [k], so £2,960 a year on the £37,000 loan is a burden [app] and relying on credit would protect profit and cash for wages [an].\n\nConclusion: Use both sources — take trade credit for clay and borrow only the £37,000 balance for the kiln.",
+        "question_text": "Explain two factors Farnhill Pottery Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 8% on £37,000 costs £2,960 a year [app], reducing profit [an]. This squeezes the profit figure, with clear effects on Farnhill Pottery Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Cash flow [k]. Trade credit on £15,000 of clay delays payment [app], protecting wages [an]. This safeguards the wage bill, which is why it deserves real weight in Farnhill Pottery Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan can fund the full cost of an asset",
-            "Interest is a fixed cost that trade credit avoids"
+            "Interest cost",
+            "Cash flow timing"
           ],
           "application_max_2": [
-            "The £55,000 kiln versus £15,000 of clay credit",
-            "The £2,960 annual interest on £37,000 at 8%"
+            "£2,960 interest",
+            "£15,000 delayed"
           ],
           "analysis_max_2": [
-            "Owning the kiln allows more vases to be produced in Naples",
-            "Free credit protects cash needed for wages"
+            "Reduces profit",
+            "Protects wages"
           ]
         },
         "qwen_marking_keys": {
@@ -6977,20 +6977,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gilthwaite Fabric Ltd in deciding whether it should use an overdraft rather than chase the two hotels.",
-        "model_answer": "Point 1: An overdraft can cover an urgent bill [k], giving cash for the £17,000 loom part [app], so weaving of curtain fabric in Edinburgh can continue and orders are not lost [an].\n\nPoint 2: Collecting debts is free while borrowing costs interest [k], so chasing £8,000 from the two hotels charges nothing [app] while interest adds to a balance that fell from £28,000 to £21,000 in April [an].\n\nConclusion: Chase the hotels first; arrange an overdraft only if the £8,000 is not received before the May payment.",
+        "question_text": "Explain two ways Gilthwaite Fabric Ltd could protect its cash position.",
+        "model_answer": "Point 1: Chase the two hotels [k]. Recovering £8,000 would raise the £21,000 balance [app], funding the loom part. This means funds the part [an], with clear effects on Gilthwaite Fabric Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Delay the £17,000 part [app]. Later payment protects cash [k], but production may stop. This means production may stop [an], which is why it deserves real weight in Gilthwaite Fabric Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft can cover an urgent bill",
-            "Collecting debts is free while borrowing costs interest"
+            "Collect delayed receipts",
+            "Delay payments"
           ],
           "application_max_2": [
-            "The £17,000 loom part and the £8,000 owed by two hotels",
-            "The April balance falling from £28,000 to £21,000"
+            "Recover £8,000",
+            "Delay £17,000 part"
           ],
           "analysis_max_2": [
-            "Keeping the loom running protects curtain fabric orders",
-            "Interest adds to costs after a £7,000 net outflow"
+            "Funds the part",
+            "Production may stop"
           ]
         },
         "qwen_marking_keys": {
@@ -7099,20 +7099,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hathersage Rope Ltd in deciding whether it should buy the £50,000 machine.",
-        "model_answer": "Point 1: A machine can save costs and raise profit [k], so saving £14,000 a year would recover the £50,000 cost in under four years [app] and then lift the £140,000 operating profit from making climbing ropes in Auckland [an].\n\nPoint 2: The outlay ties up cash and the saving may be uncertain [k], so £50,000 spent at once could strain cash [app] and a smaller saving would leave the money tied up [an].\n\nConclusion: Buy if a trial confirms the £14,000 saving; delay the purchase if cash is tight.",
+        "question_text": "Explain two effects of buying the machine on Hathersage Rope Ltd.",
+        "model_answer": "Point 1: Lower waste [k]. Saving £14,000 a year would raise the £140,000 operating profit [app], improving margins. This means profit rises [an], with clear effects on Hathersage Rope Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Outlay [k]. The £50,000 machine needs funding [app], which may require borrowing. This means borrowing may be needed [an], which is why it deserves real weight in Hathersage Rope Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A machine can save costs and raise profit",
-            "The outlay ties up cash and the saving may be uncertain"
+            "Waste saving",
+            "Capital outlay"
           ],
           "application_max_2": [
-            "The £14,000 annual saving against the £50,000 price",
-            "The £140,000 operating profit in Auckland"
+            "£14,000 saved",
+            "£50,000 machine"
           ],
           "analysis_max_2": [
-            "After about four years the saving adds to annual profit",
-            "An uncertain saving leaves cash tied up in the machine"
+            "Profit rises",
+            "Borrowing may be needed"
           ]
         },
         "qwen_marking_keys": {
@@ -7468,20 +7468,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kembleford Optics Ltd in deciding whether it should wait for the grant before borrowing.",
-        "model_answer": "Point 1: A grant reduces borrowing and interest [k], so the free £30,000 would cut the loan to £150,000 [app] for the coating machine in Zurich and lower debt [an].\n\nPoint 2: Delaying finance can postpone investment and weaken cash [k], so waiting may delay the £240,000 machine [app] while spending all £60,000 retained profit leaves no buffer for the directors who want a quick decision [an].\n\nConclusion: Take the grant but keep some retained profit; arrange the loan now so the machine is not delayed.",
+        "question_text": "Explain two factors Kembleford Optics Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. The £30,000 grant is free, and 4.5% on £150,000 costs £6,750 a year [app]. This means a free grant lowers cost [an], so managers at Kembleford Optics Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Speed [k]. Grant approval may take months [app], while the loan can be arranged quickly. This means speed matters [an], so it affects Kembleford Optics Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A grant reduces borrowing and interest",
-            "Delaying finance can postpone investment and weaken cash"
+            "Cost of finance",
+            "Speed of arrangement"
           ],
           "application_max_2": [
-            "The £30,000 grant cutting the loan to £150,000",
-            "Using all £60,000 retained profit for the £240,000 machine"
+            "£6,750 interest",
+            "Grant delay"
           ],
           "analysis_max_2": [
-            "Lower debt improves returns from spectacle lenses in Zurich",
-            "A delay and no cash buffer risk day-to-day payments"
+            "Free grant lowers cost",
+            "Speed matters"
           ]
         },
         "qwen_marking_keys": {
@@ -7591,20 +7591,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Loundsborough Cables Ltd in deciding whether it should offer the 2% discount.",
-        "model_answer": "Point 1: Discounts speed up cash collection [k], so faster cash would strengthen the £38,000 balance [app] before the £28,000 copper bill is due, avoiding borrowing for a month [an].\n\nPoint 2: Discounts reduce revenue and profit [k], so 2% of £112,000 inflows costs about £2,240 [app], and some distributors may delay even with the offer [an].\n\nConclusion: Offer the discount only to the two late distributors; do not apply it to customers who already pay promptly. In this case, Its forecast for September shows inflows of £112,000 and outflows of £104,000, with an opening balance of £30,000.",
+        "question_text": "Explain two ways Loundsborough Cables Ltd could protect its cash position.",
+        "model_answer": "Point 1: Offer a 2% discount [app]. Prompt payment would raise the £38,000 balance [k], covering the £28,000 copper bill [an]. This covers the copper bill, which directly shapes how Loundsborough Cables Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Delay the £28,000 copper bill [app]. Later payment protects cash [k], but may raise prices. This means supplier prices may rise [an], with clear effects on Loundsborough Cables Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discounts speed up cash collection",
-            "Discounts reduce revenue and profit"
+            "Incentivise payment",
+            "Delay payments"
           ],
           "application_max_2": [
-            "The £38,000 balance and £28,000 copper bill in October",
-            "2% of £112,000 inflows costing about £2,240"
+            "2% discount",
+            "Delay £28,000 bill"
           ],
           "analysis_max_2": [
-            "Earlier cash avoids short-term borrowing costs",
-            "The loss of £2,240 lowers profit on electrical cables"
+            "Covers copper bill",
+            "Supplier prices may rise"
           ]
         },
         "qwen_marking_keys": {
@@ -7714,20 +7714,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Merevale Adhesives Ltd in deciding whether it should raise prices rather than cut expenses.",
-        "model_answer": "Point 1: Price rises protect margin against cost increases [k], so higher prices defend the £234,000 gross profit against the 7% rise [app] without changing service to furniture makers, protecting the £104,000 operating profit [an].\n\nPoint 2: Cost cuts raise profit without affecting sales [k], so saving £12,000 of expenses lifts profit directly [app] and avoids price rises that may lose customers in Warsaw, though savings may be limited [an].\n\nConclusion: Cut expenses first, then raise prices only if the 7% cost rise still cannot be absorbed.",
+        "question_text": "Explain two effects of the directors' options on Merevale Adhesives Ltd.",
+        "model_answer": "Point 1: Raise prices [k]. Passing on the 7% rise protects the £234,000 gross profit [app], but may lose customers. This means a price rise may lose sales [an], which directly shapes how Merevale Adhesives Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Cut expenses by £12,000 [k][app]. Lower overheads raise the £104,000 operating profit without affecting sales. This means the cost cut raises profit [an], with clear effects on Merevale Adhesives Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises protect margin against cost increases",
-            "Cost cuts raise profit without affecting sales"
+            "Increase price",
+            "Reduce expenses"
           ],
           "application_max_2": [
-            "The £234,000 gross profit and 7% rise versus £12,000 of expense cuts",
-            "Cutting overheads for glue makers in Warsaw"
+            "7% cost rise",
+            "£12,000 saving"
           ],
           "analysis_max_2": [
-            "Stable service keeps furniture maker customers",
-            "Price increases could reduce orders for glues"
+            "Price rise may lose sales",
+            "Cost cut raises profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8084,20 +8084,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pennard Paints Ltd in deciding whether it should borrow rather than rely on trade credit.",
-        "model_answer": "Point 1: A loan funds the whole asset cost [k], covering the full £95,000 tank while credit covers only £20,000 of pigments [app], so the firm can own the tank and make more decorative paints in Swansea at once [an].\n\nPoint 2: Interest is a fixed cost that free credit avoids [k], so £4,200 a year at 6% on £70,000 is a burden [app] and free credit protects cash for wages and profit [an].\n\nConclusion: Use both sources, borrowing the £70,000 shortfall while taking 60 days' credit on pigments.",
+        "question_text": "Explain two factors Pennard Paints Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 6% on £70,000 costs £4,200 a year [app], reducing profit [an]. This squeezes the profit figure, which directly shapes how Pennard Paints Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Cash flow [k]. Trade credit on £20,000 delays payment [app], keeping cash for wages. This preserves cash [an], with clear effects on Pennard Paints Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan funds the whole asset cost",
-            "Interest is a fixed cost that free credit avoids"
+            "Interest cost",
+            "Cash flow timing"
           ],
           "application_max_2": [
-            "The £95,000 tank versus £20,000 of pigments on credit",
-            "The £4,200 annual interest at 6% on £70,000"
+            "£4,200 interest",
+            "£20,000 delayed"
           ],
           "analysis_max_2": [
-            "Owning the tank allows more paints to be mixed in Swansea",
-            "Free credit protects wages and profit"
+            "Reduces profit",
+            "Preserves cash"
           ]
         },
         "qwen_marking_keys": {
@@ -8207,20 +8207,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quillford Paper Ltd in deciding whether it should use an overdraft rather than chase the two customers.",
-        "model_answer": "Point 1: An overdraft covers urgent payments [k], giving cash for the £19,000 maintenance bill [app], so machines keep running and output of recycled paper in Helsinki stays on schedule [an].\n\nPoint 2: Collecting debts is free while borrowing costs interest [k], so chasing £10,000 from two customers charges nothing [app] while interest adds to a June balance that fell from £23,000 to £15,000 [an].\n\nConclusion: Chase the two customers first; use an overdraft only if the £10,000 is not paid before the July maintenance.",
+        "question_text": "Explain two ways Quillford Paper Ltd could protect its cash position.",
+        "model_answer": "Point 1: Chase the two customers [k]. Recovering £10,000 would raise the £15,000 balance [app], covering maintenance [an]. This covers maintenance, which directly shapes how Quillford Paper Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Delay the £19,000 maintenance [app]. Later payment protects cash [k], but machines may fail. This means machines may fail [an], with clear effects on Quillford Paper Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft covers urgent payments",
-            "Collecting debts is free while borrowing costs interest"
+            "Chase late payers",
+            "Delay payments"
           ],
           "application_max_2": [
-            "The £19,000 bill and the £10,000 delayed by two customers",
-            "The June balance falling from £23,000 to £15,000"
+            "Recover £10,000",
+            "Delay £19,000"
           ],
           "analysis_max_2": [
-            "On-time maintenance avoids lost output of recycled paper",
-            "Interest adds to costs after an £8,000 net outflow"
+            "Covers maintenance",
+            "Machines may fail"
           ]
         },
         "qwen_marking_keys": {
@@ -8330,20 +8330,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rowanhill Preserves Ltd in deciding whether it should raise prices by 5%.",
-        "model_answer": "Point 1: A price rise can raise revenue and profit [k], so 5% could add about £23,000 of revenue, improving the £90,000 operating profit [app] without increasing the £230,000 cost of sales [an].\n\nPoint 2: Lower volume and competition can reduce the benefit [k], so 2% fewer jars would lose about £9,200 of revenue [app] and shoppers may switch brands in Aberdeen [an].\n\nConclusion: Raise prices if the fruit jam brand is strong enough to hold sales; hold prices if shoppers are likely to switch.",
+        "question_text": "Explain two effects of the proposed change on Rowanhill Preserves Ltd.",
+        "model_answer": "Point 1: Higher price [k]. A 5% rise would add revenue per jar [app], lifting the £90,000 operating profit. This means revenue per jar rises [an], which directly shapes how Rowanhill Preserves Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Lower volume [k]. A 2% fall in jars sold would reduce total revenue [app]. This means total revenue is pulled down [an], with clear effects on Rowanhill Preserves Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can raise revenue and profit",
-            "Lower volume and competition can reduce the benefit"
+            "Price rises",
+            "Volume falls"
           ],
           "application_max_2": [
-            "The £23,000 gain against £90,000 profit and £230,000 cost of sales",
-            "The £9,200 lost from 2% fewer jars in Aberdeen"
+            "5% price rise",
+            "2% fewer jars"
           ],
           "analysis_max_2": [
-            "Extra revenue flows through when costs are unchanged",
-            "Lost sales reduce the net gain from the price rise"
+            "Revenue per jar rises",
+            "Total revenue falls"
           ]
         },
         "qwen_marking_keys": {
@@ -8823,20 +8823,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vintner Hill Wines Ltd in deciding whether it should offer the 2.5% discount.",
-        "model_answer": "Point 1: Discounts speed up cash collection [k], so faster cash strengthens the £47,000 balance [app] before the £30,000 bottling order, avoiding borrowing to pay for bottling in September [an].\n\nPoint 2: Discounts reduce revenue and profit [k], so 2.5% of £120,000 inflows costs about £3,000 [app] and some wholesalers may delay anyway [an].\n\nConclusion: Offer the discount only to the two late wholesalers; do not give it to those who already pay on time. In this case, Its forecast for August shows inflows of £120,000 and outflows of £108,000, with an opening balance of £35,000.",
+        "question_text": "Explain two ways Vintner Hill Wines Ltd could protect its cash position.",
+        "model_answer": "Point 1: Offer a 2.5% discount [app]. Prompt payment would raise the £47,000 balance [k], covering the £30,000 order. This covers the order [an], which is why it deserves real weight in Vintner Hill Wines Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Delay the £30,000 bottling order [app]. Later payment protects cash [k], but may delay production. This means production may be delayed [an], which directly shapes how Vintner Hill Wines Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discounts speed up cash collection",
-            "Discounts reduce revenue and profit"
+            "Incentivise payment",
+            "Delay payments"
           ],
           "application_max_2": [
-            "The £47,000 balance and £30,000 bottling order",
-            "2.5% of £120,000 costing about £3,000"
+            "2.5% discount",
+            "Delay £30,000 order"
           ],
           "analysis_max_2": [
-            "Earlier cash avoids short-term borrowing for wine bottling",
-            "The £3,000 loss lowers profit on bottled wine"
+            "Covers order",
+            "Production may delay"
           ]
         },
         "qwen_marking_keys": {
@@ -9313,20 +9313,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Drybrook Fasteners Ltd in deciding whether it should buy the machine with a loan rather than lease it.",
-        "model_answer": "Point 1: Buying creates an asset and can be cheaper [k], with £6,825 interest on £105,000 below £17,000 a year [app], so ownership should save money on making metal bolts in Bristol over time [an].\n\nPoint 2: Leasing preserves cash and avoids debt [k], needing no £35,000 of retained profit and no £105,000 loan [app], which keeps payments predictable for owners who cannot afford high fixed outlays [an].\n\nConclusion: Buy with a loan if the machine is long-lived; lease if protecting cash now is more important.",
+        "question_text": "Explain two factors Drybrook Fasteners Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 6.5% on £105,000 costs £6,825 a year [app], less than £17,000 leasing. This means the loan is cheaper [an], so managers at Drybrook Fasteners Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Ownership. A bought machine becomes a company asset [k], while leased equipment never does. For Drybrook Fasteners Ltd, the relevant case detail is the £140,000 thread-cutting machine [app], which the owners want to own eventually but cannot afford high fixed payments for. This means the purchase builds an asset [an], so it affects Drybrook Fasteners Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buying creates an asset and can be cheaper",
-            "Leasing preserves cash and avoids debt"
+            "Cost of finance",
+            "Ownership of asset"
           ],
           "application_max_2": [
-            "The £140,000 machine, £6,825 interest versus £17,000 leasing",
-            "Keeping £35,000 retained profit and avoiding £105,000 of debt"
+            "£6,825 interest",
+            "£17,000 lease"
           ],
           "analysis_max_2": [
-            "Lower long-run cost improves returns from metal bolts in Bristol",
-            "Fixed lease payments suit cautious owners"
+            "Loan cheaper",
+            "Purchase builds asset"
           ]
         },
         "qwen_marking_keys": {
@@ -9437,20 +9437,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ebbwvale Metals Ltd in deciding whether it should use an overdraft rather than chase the two dealers.",
-        "model_answer": "Point 1: An overdraft can cover an urgent payment [k], giving cash for the £15,000 scrap payment [app], so aluminium supplies in Cardiff are protected and output is not lost [an].\n\nPoint 2: Chasing debts is free while borrowing costs interest [k], so recovering £9,000 from two dealers charges nothing [app] while interest adds to a March balance that fell from £20,000 to £12,000 [an].\n\nConclusion: Chase the dealers first; keep an overdraft as a backup if the £9,000 does not arrive before April.",
+        "question_text": "Explain two ways Ebbwvale Metals Ltd could protect its cash position.",
+        "model_answer": "Point 1: Chase the two dealers [k]. Recovering £9,000 would raise the £12,000 balance [app], covering the scrap payment. This covers the payment [an], so managers at Ebbwvale Metals Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Delay the £15,000 scrap payment [k][app]. Later payment protects cash, but supply may suffer. This means supply may suffer [an], so it affects Ebbwvale Metals Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft can cover an urgent payment",
-            "Chasing debts is free while borrowing costs interest"
+            "Chase late payers",
+            "Delay payments"
           ],
           "application_max_2": [
-            "The £15,000 scrap payment and £9,000 owed by two dealers",
-            "The March balance falling from £20,000 to £12,000"
+            "Recover £9,000",
+            "Delay £15,000"
           ],
           "analysis_max_2": [
-            "Paying on time protects aluminium supplies in Cardiff",
-            "Interest adds to costs after an £8,000 net outflow"
+            "Covers payment",
+            "Supply may suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -9560,20 +9560,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belper Hosiery Ltd in deciding whether it should buy machinery rather than offer discounts.",
-        "model_answer": "Point 1: New machinery raises capacity for more sales [k], so it could handle the 9% extra orders and raise the £90,000 operating profit [app] from sock production in Leicester once demand is met [an].\n\nPoint 2: A discount is a cheaper short-term way to win orders [k], so 3% off may secure the 9% orders without the £25,000 outlay [app], though revenue per sock would fall [an].\n\nConclusion: Buy machinery if the extra orders are durable; use a discount only if demand is likely to be short-lived.",
+        "question_text": "Explain two effects of the directors' options on Belper Hosiery Ltd.",
+        "model_answer": "Point 1: New machinery [k]. Spending £25,000 could raise capacity [app], helping meet the 9% extra orders [an]. This meets extra orders, so managers at Belper Hosiery Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Discount [k]. A 3% discount may win the 9% orders [app], but revenue per sock falls. This means revenue per unit is lower [an], so it affects Belper Hosiery Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery raises capacity for more sales",
-            "A discount is a cheaper short-term way to win orders"
+            "More capacity",
+            "Price discount"
           ],
           "application_max_2": [
-            "The 9% order rise and £90,000 operating profit in Leicester",
-            "A 3% discount versus the £25,000 machinery cost"
+            "£25,000 machinery",
+            "3% discount"
           ],
           "analysis_max_2": [
-            "Meeting extra demand increases profit from socks",
-            "A discount lowers revenue on every sock sold"
+            "Meets extra orders",
+            "Lower revenue per unit"
           ]
         },
         "qwen_marking_keys": {
@@ -9932,20 +9932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe Robotics Ltd in deciding whether it should fund its £260,000 production line with a share issue rather than a bank loan.",
-        "model_answer": "Point 1: A share issue raises the £260,000 without interest or fixed repayments [k], so the Oxford firm avoids the 5% interest burden while the new line is built [app], easing cash flow during construction [an].\n\nPoint 2: Issuing shares gives investors voting rights and a claim on future profits [k], so the founders of Marlowe Robotics lose control of the warehouse robot business [app], and using £70,000 retained profit plus a £190,000 loan keeps ownership while repayments stay predictable [an].",
+        "question_text": "Explain two factors Marlowe Robotics Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 5% on £190,000 costs £9,500 a year [app], reducing profit. This means interest reduces profit [an], with clear effects on Marlowe Robotics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Control [k]. A share issue needs no repayment but gives investors voting rights [app], reducing founders' control. This means founders lose influence [an], which is why it deserves real weight in Marlowe Robotics Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares need no interest or repayment",
-            "Bank loan keeps ownership with predictable repayments"
+            "Interest cost",
+            "Loss of control"
           ],
           "application_max_2": [
-            "Avoids 5% interest on the £260,000 line",
-            "£70,000 retained profit plus £190,000 loan keeps control"
+            "£9,500 annual interest",
+            "Investors gain votes"
           ],
           "analysis_max_2": [
-            "Eases cash flow while the production line is built",
-            "Predictable repayments preserve founders' ownership"
+            "Interest reduces profit",
+            "Founders lose influence"
           ]
         },
         "qwen_marking_keys": {
@@ -10057,20 +10057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nantby Ceramics Ltd in deciding whether it should arrange an overdraft rather than chase the two retailers for the £10,000.",
-        "model_answer": "Point 1: An overdraft provides immediate funds to meet the £18,000 clay bill in March [k], keeping the Stoke porcelain tile works supplied from the £17,000 balance [app], so production and sales continue without interruption [an].\n\nPoint 2: Chasing the two retailers for £10,000 is free and would raise the closing balance [k], whereas overdraft interest adds cost to Nantby Ceramics' negative February net cash flow of £8,000 [app], so recovery is cheaper than borrowing [an].\n\nConclusion: The finance director should chase the retailers first because it is cost-free and covers much of the clay bill, keeping the overdraft only as a backup if the £10,000 is not received in time.",
+        "question_text": "Explain two ways Nantby Ceramics Ltd could protect its cash position.",
+        "model_answer": "Point 1: Chase the two retailers [k]. Recovering £10,000 would raise the £17,000 balance [app], covering the clay bill. This covers the bill [an], with clear effects on Nantby Ceramics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Delay the £18,000 clay bill [app]. Later payment protects cash [k], but supply may suffer. This means supply may suffer [an], which is why it deserves real weight in Nantby Ceramics Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft gives immediate short-term funds",
-            "Chasing receivables is free and raises cash"
+            "Chase late payers",
+            "Delay payments"
           ],
           "application_max_2": [
-            "Meeting the £18,000 clay bill from a £17,000 balance",
-            "Recovering £10,000 with an £8,000 net outflow"
+            "Recover £10,000",
+            "Delay £18,000 bill"
           ],
           "analysis_max_2": [
-            "Avoids lost output at the Stoke tile works",
-            "Cheaper recovery avoids overdraft interest"
+            "Covers bill",
+            "Supply may suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -10182,20 +10182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orwell Bakers Ltd in deciding whether it should raise bread prices rather than switch to a cheaper mill.",
-        "model_answer": "Point 1: A price rise passes the 6% flour increase on to shops [k], protecting the £352,000 gross profit and £132,000 operating profit at the Ipswich bakery [app], so margins are defended without changing suppliers [an].\n\nPoint 2: A cheaper mill could cut the £528,000 cost of sales directly [k], avoiding price rises that might lose shop customers in Ipswich [app], although lower-quality flour could reduce bread sales [an].\n\nConclusion: The directors should negotiate with the mill first and raise prices only if savings are insufficient, because protecting both margin and customers matters most.",
+        "question_text": "Explain two effects of the directors' options on Orwell Bakers Ltd.",
+        "model_answer": "Point 1: Raise prices [k]. Passing on 6% protects the £352,000 gross profit [app], but may lose shop customers. This means a price rise may lose sales [an], making this more than a short-term issue for Orwell Bakers Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Cheaper mill [k]. Lower flour costs defend margins [app], though bread quality may suffer. This means there is a quality risk [an], so managers at Orwell Bakers Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices pass costs on",
-            "Cheaper supplier cuts cost of sales"
+            "Increase price",
+            "Change supplier"
           ],
           "application_max_2": [
-            "Protect £352,000 gross profit and £132,000 operating profit",
-            "Reduce £528,000 cost of sales without losing Ipswich shops"
+            "6% cost rise",
+            "Protect £352,000 gross profit"
           ],
           "analysis_max_2": [
-            "Defends margin without disrupting supply",
-            "Quality risk could offset cost savings"
+            "Price rise may lose sales",
+            "Quality risk"
           ]
         },
         "qwen_marking_keys": {
@@ -10306,20 +10306,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penkridge Alloys Ltd in deciding whether it should borrow £150,000 to buy a new furnace rather than pay cash.",
-        "model_answer": "Point 1: A loan funds the £150,000 furnace immediately [k], and the £560,000 of non-current assets can secure the borrowing at the Wolverhampton foundry [app], raising casting capacity without draining cash [an].\n\nPoint 2: Working capital is only £20,000 and cash is £40,000 [k], so new loan repayments would strain the thin liquidity of Penkridge Alloys [app], risking difficulty paying the £170,000 current liabilities [an].\n\nConclusion: The board should borrow only if long-term orders justify the furnace, since the £560,000 asset base supports debt but the £20,000 working capital limits risk-taking.",
+        "question_text": "Explain two reasons why the balance sheet matters to Penkridge Alloys Ltd.",
+        "model_answer": "Point 1: Small surplus [k]. Working capital of £20,000 is low compared with the £150,000 furnace [app]. This means there is a limited cushion [an], making this more than a short-term issue for Penkridge Alloys Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Security [k]. Non-current assets of £560,000 could support a secured loan [app], lowering lender risk. This supports borrowing [an], so managers at Penkridge Alloys Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan funds the purchase while preserving cash",
-            "Low working capital increases repayment risk"
+            "Low working capital",
+            "Security for loans"
           ],
           "application_max_2": [
-            "£560,000 non-current assets secure the £150,000 loan",
-            "£20,000 working capital and £40,000 cash"
+            "£20,000 surplus",
+            "£560,000 assets"
           ],
           "analysis_max_2": [
-            "Increases capacity without a cash outflow",
-            "Repayments could strain £170,000 current liabilities"
+            "Limited cushion",
+            "Supports borrowing"
           ]
         },
         "qwen_marking_keys": {
@@ -10431,20 +10431,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrington Textiles Ltd in deciding whether it should buy a new loom given its 30% gross profit margin and 12% ROCE.",
-        "model_answer": "Point 1: The gross margin has improved from 28% to 30% [k], so a new loom could raise the £720,000 revenue and £54,000 operating profit at the Manchester mill [app], building on the upward trend [an].\n\nPoint 2: ROCE of 12% on £450,000 capital employed is modest [k], and a loom adds to capital employed, which could dilute the return further [app], so expansion may not create value [an].\n\nConclusion: The board should improve ROCE before buying the loom, investing only if the extra fabric sales lift operating profit above 12% on the larger capital base.",
+        "question_text": "Explain two limitations of these ratios for Quarrington Textiles Ltd.",
+        "model_answer": "Point 1: One year [k]. The 30% margin improves on 28% [app] but shows no long trend. This means the trend is unknown [an], making this more than a short-term issue for Quarrington Textiles Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: No benchmark [k]. A 12% ROCE cannot be judged without rivals [app], so performance is unclear. This means relative performance is unknown [an], so managers at Quarrington Textiles Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improving gross margin supports investment",
-            "Low ROCE warns against expansion"
+            "Need for trend",
+            "Need for comparison"
           ],
           "application_max_2": [
-            "28% to 30% with £720,000 revenue",
-            "12% ROCE on £450,000 capital employed"
+            "30% versus 28%",
+            "12% ROCE"
           ],
           "analysis_max_2": [
-            "Loom could raise revenue and operating profit",
-            "Extra capital may dilute returns"
+            "Trend unknown",
+            "Relative performance unknown"
           ]
         },
         "qwen_marking_keys": {
@@ -10556,20 +10556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redbrook Engines Ltd in deciding whether it should fund the £120,000 dyno with a bank loan rather than rely on trade credit.",
-        "model_answer": "Point 1: A loan provides the £90,000 needed after retained profit [k], funding the full £120,000 dyno while trade credit covers only £25,000 of parts [app], so the engine reconditioning business owns the machine now [an].\n\nPoint 2: Trade credit on £25,000 is free and preserves cash for wages [k], whereas 7% interest on £90,000 costs £6,300 a year at the Coventry firm [app], adding a fixed burden to costs [an].\n\nConclusion: The directors should use both sources, borrowing the £90,000 shortfall while taking the 90-day credit, because the dyno is owned but wages remain protected.",
+        "question_text": "Explain two factors Redbrook Engines Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 7% on £90,000 costs £6,300 a year [app], reducing profit [an]. This squeezes the profit figure, making this more than a short-term issue for Redbrook Engines Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Cash flow [k]. Trade credit on £25,000 delays payment [app], keeping cash for wages [an]. This safeguards the wage bill, so managers at Redbrook Engines Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan funds the full asset purchase",
-            "Trade credit is free and protects cash"
+            "Interest cost",
+            "Cash flow timing"
           ],
           "application_max_2": [
-            "£90,000 loan after £30,000 retained profit",
-            "7% costs £6,300 versus free £25,000 credit"
+            "£6,300 interest",
+            "£25,000 delayed"
           ],
           "analysis_max_2": [
-            "Dyno owned immediately, boosting capacity",
-            "Fixed interest adds to wage-sensitive costs"
+            "Reduces profit",
+            "Protects wages"
           ]
         },
         "qwen_marking_keys": {
@@ -10681,20 +10681,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowmarket Foods Ltd in deciding whether it should offer the 2% discount to speed up the £12,000 owed by supermarkets.",
-        "model_answer": "Point 1: Faster payment would strengthen the £21,000 balance before the £22,000 packaging order [k], avoiding the need to borrow at the Norwich ready-meal plant [app], so production continues smoothly [an].\n\nPoint 2: A 2% discount on £104,000 of inflows costs about £2,080 [k], reducing profit at Stowmarket Foods [app], and some supermarkets may delay even with the offer [an].\n\nConclusion: The finance manager should offer the discount only to the two late supermarkets, keeping the cash benefit while limiting the cost to the £12,000 at risk.",
+        "question_text": "Explain two ways Stowmarket Foods Ltd could protect its cash position.",
+        "model_answer": "Point 1: Offer a 2% discount [app]. Prompt payment would raise the £21,000 balance [k], covering the packaging order. This covers the order [an], making this more than a short-term issue for Stowmarket Foods Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Delay the £22,000 packaging order [app]. Later payment protects cash [k], but may delay production. This means production may be delayed [an], so managers at Stowmarket Foods Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A discount speeds up inflows",
-            "A discount reduces revenue and profit"
+            "Incentivise payment",
+            "Delay payments"
           ],
           "application_max_2": [
-            "£21,000 balance versus £22,000 order",
-            "2% of £104,000 is about £2,080"
+            "2% discount",
+            "Delay £22,000 order"
           ],
           "analysis_max_2": [
-            "Avoids borrowing and keeps production running",
-            "Cost may not be recovered if payment is still late"
+            "Covers order",
+            "Production may delay"
           ]
         },
         "qwen_marking_keys": {
@@ -10806,20 +10806,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tiverton Mills Ltd in deciding whether it should buy the £70,000 grinder that cuts waste by £20,000 a year.",
-        "model_answer": "Point 1: A £20,000 annual saving would repay the £70,000 cost in three and a half years [k], then add to the £160,000 operating profit at the Devon animal-feed mill [app], improving efficiency over time [an].\n\nPoint 2: The £70,000 outlay could strain cash or require borrowing [k], and the waste saving is an estimate that may not materialise at Tiverton Mills [app], so returns could disappoint [an].\n\nConclusion: The directors should buy the grinder only after a trial confirms the £20,000 saving, because the return looks reasonable but depends on the estimate being reliable.",
+        "question_text": "Explain two effects of buying the grinder on Tiverton Mills Ltd.",
+        "model_answer": "Point 1: Lower waste [k]. Saving £20,000 a year would lift the £160,000 operating profit [app], improving margins. This means profit rises [an], making this more than a short-term issue for Tiverton Mills Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Outlay [k]. The £70,000 grinder needs funding [app], which may require borrowing. This means borrowing may be needed [an], so managers at Tiverton Mills Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Savings can repay the capital cost",
-            "Outlay and uncertain savings are risks"
+            "Waste saving",
+            "Capital outlay"
           ],
           "application_max_2": [
-            "£20,000 saving versus £70,000 grinder",
-            "£160,000 operating profit at the Devon mill"
+            "£20,000 saved",
+            "£70,000 grinder"
           ],
           "analysis_max_2": [
-            "Repayment in three and a half years then higher profit",
-            "Uncertain saving may leave cash strained"
+            "Profit rises",
+            "Borrowing may be needed"
           ]
         },
         "qwen_marking_keys": {
@@ -10930,20 +10930,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Uffculme Gaskets Ltd in deciding whether it should borrow £80,000 for a new moulding press rather than pay cash.",
-        "model_answer": "Point 1: A loan funds the £80,000 press while preserving the £16,000 working capital [k], so the Exeter rubber-seal maker keeps its limited cash for the £108,000 current liabilities [app], protecting liquidity [an].\n\nPoint 2: Interest on the new loan adds to costs [k], and with only £22,000 of cash the firm has a small cushion for repayments [app], so debt could worsen an already tight position [an].\n\nConclusion: The board should borrow over several years only if orders for seals are secure, since spreading repayments protects cash but interest must be covered by extra output.",
+        "question_text": "Explain two concerns about Uffculme Gaskets Ltd's financial position.",
+        "model_answer": "Point 1: Small surplus [k]. Working capital of £16,000 is too little for an £80,000 press [app]. This means the firm cannot fund the press [an], making this more than a short-term issue for Uffculme Gaskets Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Liquidity [k]. With £22,000 of cash against £108,000 of current liabilities [app], the firm needs a buffer. This needs a cash buffer [an], so managers at Uffculme Gaskets Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan preserves scarce cash",
-            "Interest and low cash increase risk"
+            "Low working capital",
+            "Liquidity need"
           ],
           "application_max_2": [
-            "£80,000 press with £16,000 working capital",
-            "£22,000 cash against £108,000 liabilities"
+            "£16,000 surplus",
+            "£22,000 cash"
           ],
           "analysis_max_2": [
-            "Liquidity protected for current liabilities",
-            "Repayments may strain the thin cushion"
+            "Cannot fund press",
+            "Needs cash buffer"
           ]
         },
         "qwen_marking_keys": {
@@ -11055,20 +11055,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valewick Jewellery Ltd in deciding whether it should invest £70,000 in a new workshop rather than spend more on advertising.",
-        "model_answer": "Point 1: ROCE has risen from 13% to 14.5% [k], so a workshop could lift the £58,000 operating profit at the Birmingham jeweller [app], earning a return on the extra capital [an].\n\nPoint 2: The £70,000 outlay raises capital employed [k], which may lower the 14.5% ROCE if profit lags [app], and advertising could boost sales without adding to capital [an].\n\nConclusion: The directors should invest in the workshop only if extra jewellery sales are likely, because higher profit is needed to avoid diluting the improved ROCE.",
+        "question_text": "Explain two limitations of ROCE for Valewick Jewellery Ltd.",
+        "model_answer": "Point 1: Historic [k]. The 14.5% is based on past results and may not reflect the workshop [app]. This means past figures may not predict the future [an], so it affects Valewick Jewellery Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: No benchmark [k]. Without rivals' figures, 14.5% cannot be judged, so performance is unclear. For Valewick Jewellery Ltd, the relevant case detail is the lack of rival jewellery makers' ROCE figures to compare with its own 14.5% [app]. This means relative performance is unknown [an], making this more than a short-term issue for Valewick Jewellery Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rising ROCE supports expansion",
-            "Extra capital can dilute ROCE"
+            "Past data",
+            "No comparison"
           ],
           "application_max_2": [
-            "13% to 14.5% on £58,000 profit",
-            "£70,000 workshop raises capital employed"
+            "14.5% is historic",
+            "£70,000 workshop"
           ],
           "analysis_max_2": [
-            "Workshop could increase operating profit",
-            "Advertising avoids increasing capital employed"
+            "May not predict future",
+            "Relative performance unknown"
           ]
         },
         "qwen_marking_keys": {
@@ -11179,20 +11179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wembridge Printers Ltd in deciding whether it should wait for the £20,000 grant before borrowing for the digital press.",
-        "model_answer": "Point 1: The free £20,000 grant cuts the loan needed to £110,000 [k], saving interest and reducing debt at the Reading print firm [app], so long-term costs are lower [an].\n\nPoint 2: Waiting for approval could delay the press [k], risking the major contract and leaving a small buffer after using all £50,000 retained profit [app], so speed matters more than saving £20,000 [an].\n\nConclusion: The directors should take the grant but keep some retained profit as a buffer, arranging the loan quickly so the contract is not lost.",
+        "question_text": "Explain two factors Wembridge Printers Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. The £20,000 grant is free, and 6% on £110,000 costs £6,600 a year [app]. This means a free grant lowers cost [an], so it affects Wembridge Printers Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Speed [k]. Grant approval may take months [app], while the loan can be arranged quickly. This means speed matters [an], making this more than a short-term issue for Wembridge Printers Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grant reduces borrowing and interest",
-            "Delay risks the contract and cash buffer"
+            "Cost of finance",
+            "Speed of arrangement"
           ],
           "application_max_2": [
-            "£20,000 grant cuts the loan to £110,000",
-            "Using all £50,000 retained profit at Reading"
+            "£6,600 interest",
+            "Grant delay"
           ],
           "analysis_max_2": [
-            "Lower long-term debt cost",
-            "A lost contract could outweigh the grant"
+            "Free grant lowers cost",
+            "Speed matters"
           ]
         },
         "qwen_marking_keys": {
@@ -11681,20 +11681,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fossway Polymers Ltd in deciding whether it should buy a new moulding machine given its 30% margin and 12% ROCE.",
-        "model_answer": "Point 1: The gross margin has improved from 28% to 30% [k], so a moulding machine could raise the £640,000 revenue and £48,000 operating profit at the Lincoln plant [app], extending the trend [an].\n\nPoint 2: ROCE is only 12% on £400,000 capital employed [k], and a new machine adds capital that may dilute the return further [app], so the investment may not add value [an].\n\nConclusion: The board should improve ROCE before expanding, buying the machine only if higher component sales push profit above 12% on the new capital.",
+        "question_text": "Explain two limitations of these ratios for Fossway Polymers Ltd.",
+        "model_answer": "Point 1: One year [k]. The 30% margin improves on 28% [app] but shows no long trend. This means the trend is unknown [an], so it affects Fossway Polymers Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: No benchmark [k]. A 12% ROCE cannot be judged without rivals [app], so performance is unclear. This means relative performance is unknown [an], making this more than a short-term issue for Fossway Polymers Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improving margin supports investment",
-            "Low ROCE cautions against expansion"
+            "Need for trend",
+            "Need for comparison"
           ],
           "application_max_2": [
-            "28% to 30% with £640,000 revenue",
-            "12% on £400,000 capital employed"
+            "30% versus 28%",
+            "12% ROCE"
           ],
           "analysis_max_2": [
-            "Machine could lift revenue and profit",
-            "Extra capital could dilute ROCE"
+            "Trend unknown",
+            "Relative performance unknown"
           ]
         },
         "qwen_marking_keys": {
@@ -11806,20 +11806,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grafton Valves Ltd in deciding whether it should buy the £200,000 testing rig with a loan rather than lease it for £24,000 a year.",
-        "model_answer": "Point 1: Buying builds a £200,000 asset [k], and 5.5% interest on £145,000 is about £7,975 a year, below £24,000 leasing [app], saving money over the rig's life [an].\n\nPoint 2: Leasing needs no large upfront payment [k], so the £55,000 retained profit stays in the Northampton business for wages [app], keeping payments predictable as the owners require [an].\n\nConclusion: The owners should buy with a loan if the rig is long-lived, because lower yearly cost and ownership outweigh leasing's cash-flow benefit.",
+        "question_text": "Explain two factors Grafton Valves Ltd should consider when choosing finance.",
+        "model_answer": "Point 1: Cost [k]. A loan at 5.5% on £145,000 costs £7,975 a year [app], less than £24,000 leasing. This means the loan is cheaper [an], so it affects Grafton Valves Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Ownership. A bought rig becomes a company asset [k], while leased equipment never does. For Grafton Valves Ltd, the relevant case detail is the £200,000 testing rig [app], which the owners want to own eventually but cannot afford large fixed payments for. This means the purchase builds an asset [an], making this more than a short-term issue for Grafton Valves Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Purchase builds an asset",
-            "Leasing preserves cash and is predictable"
+            "Cost of finance",
+            "Ownership of asset"
           ],
           "application_max_2": [
-            "£7,975 interest versus £24,000 leasing",
-            "£55,000 retained profit kept at Northampton"
+            "£7,975 interest",
+            "£24,000 lease"
           ],
           "analysis_max_2": [
-            "Cheaper over the rig's life",
-            "Predictable payments suit the owners' wishes"
+            "Loan cheaper",
+            "Purchase builds asset"
           ]
         },
         "qwen_marking_keys": {
@@ -11931,20 +11931,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartlepool Seafoods Ltd in deciding whether it should arrange an overdraft rather than chase the two restaurants for £11,000.",
-        "model_answer": "Point 1: An overdraft provides cash for the £19,000 vessel repair [k], avoiding a breakdown and lost catches at the Hartlepool shellfish firm [app], so processing continues [an].\n\nPoint 2: Chasing £11,000 from the restaurants is free [k], while overdraft interest adds cost to the £19,000 balance after a £7,000 net outflow [app], so recovery is cheaper [an].\n\nConclusion: The finance director should chase the restaurants first, keeping the overdraft as a safety net, because free cash recovery covers much of the repair without interest.",
+        "question_text": "Explain two ways Hartlepool Seafoods Ltd could protect its cash position.",
+        "model_answer": "Point 1: Chase the two restaurants [k]. Recovering £11,000 would raise the £19,000 balance [app], covering the vessel repair. This covers the repair [an], with clear effects on Hartlepool Seafoods Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Delay the £19,000 repair [app]. Later payment protects cash [k], but the vessel may break down. This means the vessel may break down [an], which is why it deserves real weight in Hartlepool Seafoods Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft gives immediate funds for repairs",
-            "Chasing debts is free"
+            "Chase late payers",
+            "Delay payments"
           ],
           "application_max_2": [
-            "£19,000 repair at Hartlepool",
-            "£11,000 owed after a £7,000 net outflow"
+            "Recover £11,000",
+            "Delay £19,000 repair"
           ],
           "analysis_max_2": [
-            "Avoids lost catches",
-            "Avoids interest on the overdraft"
+            "Covers repair",
+            "Vessel may break down"
           ]
         },
         "qwen_marking_keys": {
@@ -12056,20 +12056,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Islington Cosmetics Ltd in deciding whether it should run the £35,000 advertising campaign to raise sales by 6%.",
-        "model_answer": "Point 1: A 6% sales rise could add about £49,200 of revenue [k], lifting the £160,000 operating profit and brand awareness for the London skincare maker [app], so the campaign may pay for itself [an].\n\nPoint 2: The £35,000 cost must be recovered first [k], and the 6% estimate is uncertain at Islington Cosmetics [app], so profit may not improve if sales disappoint [an].\n\nConclusion: The directors should run the campaign only if the 6% forecast is reliable, since the extra revenue must comfortably exceed the £35,000 outlay.",
+        "question_text": "Explain two effects of the campaign on Islington Cosmetics Ltd.",
+        "model_answer": "Point 1: Higher sales [k]. A 6% rise would raise the £820,000 revenue [app], adding contribution from creams. This means revenue rises [an], with clear effects on Islington Cosmetics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Extra cost [k]. The £35,000 campaign is an operating expense [app], reducing this year's profit. This means profit falls this year [an], which is why it deserves real weight in Islington Cosmetics Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can raise revenue",
-            "Campaign cost and uncertainty reduce returns"
+            "Sales may rise",
+            "Extra expense"
           ],
           "application_max_2": [
-            "£49,200 extra on £820,000 revenue",
-            "£35,000 cost versus £160,000 profit"
+            "6% more sales",
+            "£35,000 campaign"
           ],
           "analysis_max_2": [
-            "Possible profit gain and brand awareness",
-            "Uncertain sales may leave the cost unrecovered"
+            "Revenue rises",
+            "Profit falls this year"
           ]
         },
         "qwen_marking_keys": {
@@ -12181,20 +12181,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kirkby Castings Ltd in deciding whether it should borrow £140,000 for a new furnace.",
-        "model_answer": "Point 1: A loan funds the £140,000 furnace immediately [k], and the £580,000 non-current asset base at the Liverpool foundry supports secured borrowing [app], increasing casting capacity [an].\n\nPoint 2: Working capital of only £20,000 and £30,000 of cash [k] mean loan repayments could strain cash needed for the £160,000 current liabilities [app], risking liquidity problems [an].\n\nConclusion: The board should borrow only if long-term orders justify the furnace, because the asset base allows debt but the thin working capital limits repayment capacity.",
+        "question_text": "Explain two concerns about Kirkby Castings Ltd's financial position.",
+        "model_answer": "Point 1: Small surplus [k]. Working capital of £20,000 is low compared with the £140,000 furnace [app]. This means there is a limited cushion [an], with clear effects on Kirkby Castings Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Security [k]. Non-current assets of £580,000 could support a secured loan [app], lowering lender risk. This supports borrowing [an], which is why it deserves real weight in Kirkby Castings Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan funds the furnace with asset security",
-            "Low working capital raises repayment risk"
+            "Low working capital",
+            "Security for loans"
           ],
           "application_max_2": [
-            "£580,000 assets back a £140,000 furnace",
-            "£20,000 working capital and £30,000 cash"
+            "£20,000 surplus",
+            "£580,000 assets"
           ],
           "analysis_max_2": [
-            "More casting capacity",
-            "Repayments may strain current liabilities"
+            "Limited cushion",
+            "Supports borrowing"
           ]
         },
         "qwen_marking_keys": {

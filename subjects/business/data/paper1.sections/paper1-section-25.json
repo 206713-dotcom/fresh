@@ -57,20 +57,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowgate Furniture Ltd in deciding whether it should move its new chairs to batch production while keeping tables as job production.",
-        "model_answer": "Point 1: Batch production makes runs of identical items with one set-up [k], so Harrowgate could set jigs once for the standard chairs and clear work faster than the 60-table backlog, spreading the £260,000 fixed costs over more of the 2,600 units [app]; this lowers unit cost and protects the £130 contribution on each sale [an].\n\nPoint 2: Batch work requires new jigs and stock space [k], and the 24 craftsmen may resist repetitive tasks while the 60 oak tables depend on skilled job production for their handmade quality [app]; if quality slips, the £310 premium price and the reputation behind it could be damaged [an].",
+        "question_text": "Explain two reasons why batch production could benefit Harrowgate Furniture Ltd's new chair range.",
+        "model_answer": "Point 1: A run of identical chairs lets the firm set machines and jigs once [k], so output is faster than one-off tables and labour cost per chair falls [app][an].\n\nPoint 2: A standard chair allows timber and fixings to be bought in bulk [k], which lowers the £180 variable cost and protects the £130 contribution earned on each sale [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch production uses one set-up for identical items",
-            "Batch work needs new jigs and may meet resistance from skilled craftsmen"
+            "Batch production makes identical items in groups",
+            "Bulk buying reduces material cost per unit"
           ],
           "application_max_2": [
-            "Jigs set once for standard chairs, spreading £260,000 fixed costs over 2,600 units",
-            "24 craftsmen and 60 bespoke oak tables depend on job production"
+            "2,600 units a year instead of one-off tables",
+            "Variable cost £180; contribution £130"
           ],
           "analysis_max_2": [
-            "Lower unit cost protects the £130 contribution on each sale",
-            "Repetitive work could damage handmade quality and the £310 premium price"
+            "Faster runs lower unit cost and raise profit",
+            "Cheaper materials protect the margin against rivals"
           ]
         },
         "qwen_marking_keys": {
@@ -182,20 +182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnbeck Engineering Ltd in deciding whether it should spend £180,000 on a robotic loading arm.",
-        "model_answer": "Point 1: Automation keeps machines running without breaks [k], so the arm could run the three lathes through the night and push output beyond the 12,000-unit break-even, adding £40 contribution on each extra part towards the £180,000 cost [app]; spreading the £480,000 fixed costs over more units would lower average cost per part [an].\n\nPoint 2: The arm requires a large capital outlay [k], and £180,000 is substantial beside fixed costs of £480,000 for a firm producing 15,500 units [app]; if pump makers do not place enough orders, night shifts would stay idle and finance costs could outweigh the savings [an].",
+        "question_text": "Explain two benefits of the robotic loading arm for Tarnbeck Engineering Ltd.",
+        "model_answer": "Point 1: A robot loads lathes through the night without breaks or overtime pay [k], so the £480,000 fixed costs are spread over more than 15,500 units a year [app], lowering average cost per part [an].\n\nPoint 2: Robotic handling is consistent [k], so fewer steel parts are scrapped or reworked, saving the £45 variable cost on rejected items and improving delivery reliability for pump makers [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation allows continuous output and extra contribution",
-            "The robotic arm is a large capital outlay with finance costs"
+            "Robots work continuously without breaks",
+            "Consistent handling reduces rejects"
           ],
           "application_max_2": [
-            "Three lathes running nights beyond the 12,000 break-even adds £40 per part",
-            "£180,000 cost is large beside £480,000 fixed costs at 15,500 units"
+            "Fixed costs £480,000; output above 15,500 units",
+            "Variable cost £45 a unit"
           ],
           "analysis_max_2": [
-            "Spreading fixed costs lowers average cost per part",
-            "Idle night shifts would make finance costs outweigh savings"
+            "More units spread fixed costs and cut average cost",
+            "Fewer rejects saves materials and protects delivery dates"
           ]
         },
         "qwen_marking_keys": {
@@ -307,20 +307,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Greenhaugh Packaging Ltd in deciding whether it should buy the £250,000 compactor or keep paying for offcut disposal.",
-        "model_answer": "Point 1: Recycling offcuts into baled board creates a new saleable product [k], so the £250,000 compactor could turn the waste from 245,000 boxes into income and remove the recurring disposal charge, adding to the £2 contribution on each unit [app]; this would improve the margin on each £5 box sold to online retailers [an].\n\nPoint 2: The compactor is a large fixed outlay [k], and £250,000 is heavy when fixed costs are already £380,000 a year [app]; if the price paid for baled board falls, the machine would take longer to pay for itself and the saving would be delayed [an].",
+        "question_text": "Explain two benefits of buying the compactor for Greenhaugh Packaging Ltd.",
+        "model_answer": "Point 1: Baling offcuts turns a disposal cost into a saleable product [k], so the 245,000 units made each year create extra income instead of waste charges [app], improving the profit margin [an].\n\nPoint 2: Less waste leaving for landfill shrinks the firm's carbon footprint [k][app], which helps it keep contracts with online retailers who audit suppliers' environmental records [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling offcuts creates a saleable product and removes disposal charges",
-            "The compactor is a large fixed outlay that delays payback if prices fall"
+            "Waste becomes a product that can be sold",
+            "Less waste sent to landfill"
           ],
           "application_max_2": [
-            "£250,000 compactor uses waste from 245,000 boxes, adding to £2 contribution",
-            "£250,000 is heavy beside £380,000 fixed costs"
+            "245,000 units a year; £3 variable cost a unit",
+            "Baled board sold instead of paying disposal"
           ],
           "analysis_max_2": [
-            "Extra income improves margin on each £5 box to online retailers",
-            "Falling baled-board prices lengthen the time before the machine saves money"
+            "Extra income improves the profit margin",
+            "Green credentials protect retailer contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -557,20 +557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Bakery Ltd in deciding whether it should introduce a quality assurance system with temperature checks.",
-        "model_answer": "Point 1: Quality assurance prevents defects before dispatch [k], so temperature checks at every stage would catch spoilage among the 138,000 loaves before the three late, stale-delivery complaints grow, protecting the £2 contribution on each £3 loaf [app]; prevention is cheaper than replacing rejected bread [an].\n\nPoint 2: A documented system adds checks and training [k], raising fixed costs above the current £220,000 and slowing the line for a bakery selling 138,000 units [app]; it may still be blamed for delays caused by its delivery vans rather than production [an].",
+        "question_text": "Explain two benefits of introducing a quality assurance system at Ashcombe Bakery Ltd.",
+        "model_answer": "Point 1: Temperature checks at every stage catch spoilage before loaves leave the bakery [k], so fewer of the 138,000 units are rejected and the £3 selling price is protected [app][an].\n\nPoint 2: A documented system reassures supermarket buyers that standards are consistent [k][app], which reduces the risk of losing supply contracts worth many thousands of pounds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality assurance prevents defects before dispatch",
-            "Checks and training add to fixed costs"
+            "Quality is built into each production stage",
+            "Documented checks give buyers confidence"
           ],
           "application_max_2": [
-            "Temperature checks protect £2 contribution on 138,000 loaves at £3",
-            "Costs rise above £220,000 for a 138,000-unit bakery"
+            "138,000 units a year at £3 each",
+            "Three late deliveries already complained about"
           ],
           "analysis_max_2": [
-            "Prevention is cheaper than replacing rejected bread",
-            "Checks may not fix delays caused by delivery vans"
+            "Fewer rejects protect revenue",
+            "Consistent standards safeguard supermarket contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -682,20 +682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draymore Cafe in deciding whether it should move to the retail park.",
-        "model_answer": "Point 1: Greater footfall brings more customers [k], so the retail park could lift sales above the current 18,000-meal break-even, and each extra meal at £14 earns £9 contribution that would soon cover the £18,000 rent rise [app]; the cafe currently sells 23,000 meals a year [an].\n\nPoint 2: Higher rent is a fixed commitment [k], lifting fixed costs from £162,000 to £180,000 and break-even from 18,000 to 20,000 meals [app]; office workers may not travel out of town, shrinking the 5,000-unit safety margin [an].",
+        "question_text": "Explain two reasons why the retail park unit might raise Draymore Cafe's sales.",
+        "model_answer": "Point 1: A retail park draws shoppers with free parking [k], so far more people pass the door than on the side street, raising the chance that each of the 23,000 meals sold finds a customer [app][an].\n\nPoint 2: Being beside national stores lets the cafe benefit from their advertising and from families making a whole shopping trip [k][app], which can lift average spending per visit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher footfall can increase sales",
-            "Higher rent raises fixed costs and break-even"
+            "Retail parks attract shoppers with parking",
+            "Nearby large stores draw custom"
           ],
           "application_max_2": [
-            "£9 contribution on meals above 18,000 break-even covers £18,000 rent rise",
-            "Fixed costs rise from £162,000 to £180,000; break-even to 20,000"
+            "23,000 units a year at £14",
+            "Footfall has fallen on the side street"
           ],
           "analysis_max_2": [
-            "23,000 meals currently sold could grow at the retail park",
-            "Safety margin shrinks from 5,000 if office workers do not travel"
+            "More passing trade raises meals sold",
+            "Shared trips increase spending per customer"
           ]
         },
         "qwen_marking_keys": {
@@ -807,20 +807,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larchmere Dairy Ltd in deciding whether it should install a second flow line or pay overtime on the existing line.",
-        "model_answer": "Point 1: A second flow line adds capacity for the new supermarket contracts [k], so the £9 contribution on each extra unit could repay the investment without paying premium overtime on the 14-hour line, and total profit could rise above the current £126,000 [app]; more bottles also spread the £270,000 fixed costs [an].\n\nPoint 2: A second line raises fixed costs and exposure if contracts end [k], pushing break-even above 30,000 units for the dairy [app]; overtime keeps costs variable and flexible when the two contracts are uncertain [an].",
+        "question_text": "Explain two benefits of flow production for Larchmere Dairy Ltd.",
+        "model_answer": "Point 1: A continuous line makes the same bottled product without stopping [k], so the £270,000 fixed costs are spread across 44,000 units and average cost per crate falls [app][an].\n\nPoint 2: Automated filling gives consistent volumes and seals [k][app], which reduces leakage and complaints and helps meet the strict standards of supermarket buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second line adds capacity for new contracts",
-            "Overtime keeps labour costs variable and flexible"
+            "Continuous line produces large volumes",
+            "Standardised process gives consistent quality"
           ],
           "application_max_2": [
-            "£9 contribution per extra unit and £126,000 current profit at 44,000 units",
-            "Fixed costs of £270,000 and break-even above 30,000 units"
+            "44,000 units a year; fixed costs £270,000",
+            "£24 selling price per unit"
           ],
           "analysis_max_2": [
-            "More bottles spread fixed costs and raise profit",
-            "Uncertain contracts make extra fixed capacity risky"
+            "Fixed costs spread over high volume",
+            "Fewer leaks protect supermarket contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -1057,20 +1057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thirsk Renewables Ltd in deciding whether it should spend £120,000 replacing its diesel vans with electric vans.",
-        "model_answer": "Point 1: Electric vans match the firm's green brand [k], so installers promoting low-carbon solar panels avoid criticism and may win more of the 390 jobs a year, supporting the £12,000 price [app]; better credibility could help during rising demand [an].\n\nPoint 2: The £120,000 outlay adds to fixed costs of £1,050,000 [k], and rural North Yorkshire has few charging points while each van saves only modest running costs against the £8,500 variable cost per unit [app]; the payback could therefore be slow [an].",
+        "question_text": "Explain two benefits to Thirsk Renewables Ltd of rising demand for solar installations.",
+        "model_answer": "Point 1: More enquiries mean the £1,050,000 fixed costs are spread over more than 390 installations a year [k][app], so average cost per job falls and profit grows. This means average cost falls as volume rises [an], which is why it deserves real weight in Thirsk Renewables Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: A green reputation lets the firm charge a premium near the £12,000 price and win school and council contracts that favour low-carbon suppliers [k][app]. This means premium pricing and preferred-supplier status follow [an], which directly shapes how Thirsk Renewables Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vans reinforce a green brand",
-            "The outlay adds to fixed costs with limited savings"
+            "Higher volume spreads fixed costs",
+            "Green reputation wins public-sector work"
           ],
           "application_max_2": [
-            "£120,000 adds to £1,050,000 fixed costs; few rural charging points",
-            "Credibility supports 390 jobs at £12,000 each"
+            "Fixed costs £1,050,000; 390 installations",
+            "Selling price £12,000 a unit"
           ],
           "analysis_max_2": [
-            "Green credibility can win more installations",
-            "Sparse charging and modest savings slow payback"
+            "Average cost falls as volume rises",
+            "Premium pricing and preferred-supplier status"
           ]
         },
         "qwen_marking_keys": {
@@ -1432,20 +1432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halberton Laundry Ltd in deciding whether it should move to the motorway site.",
-        "model_answer": "Point 1: Better road access cuts delivery time [k], so the junction site could shorten the vans' 40-mile days and serve more hotels, improving the £3 contribution on each of the 112,000 units washed [app]; fewer vehicles might be needed [an].\n\nPoint 2: Higher rent is a fixed cost [k], lifting fixed costs from £270,000 to £300,000 and break-even from 90,000 to 100,000 units [app]; the safety margin would fall from 22,000 to 12,000 units, and staff may find the new site harder to reach [an].",
+        "question_text": "Explain two reasons why a site beside a motorway junction could reduce Halberton Laundry Ltd's costs.",
+        "model_answer": "Point 1: Faster roads mean each van completes more collections in a day [k], so fewer vehicles and drivers are needed to handle 112,000 units [an], cutting the wage bill that sits inside fixed costs of £270,000 [app].\n\nPoint 2: Less time queuing in city traffic lowers fuel used per mile and reduces wear on the vans [k][an], trimming the £2 variable cost carried by every unit washed [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better transport links cut delivery time",
-            "Higher rent raises fixed costs and break-even"
+            "Faster routes raise van productivity",
+            "Less congestion cuts fuel and wear"
           ],
           "application_max_2": [
-            "Shorter 40-mile journeys improve £3 contribution on 112,000 units",
-            "Rent lifts fixed costs £270,000 to £300,000 and break-even to 100,000"
+            "112,000 units a year; fixed costs £270,000",
+            "Variable cost £2; 40 miles a day now"
           ],
           "analysis_max_2": [
-            "Fewer vans may be needed",
-            "Safety margin falls from 22,000 to 12,000; staff travel issues"
+            "Fewer vans and drivers lower fixed costs",
+            "Lower fuel per delivery cuts variable cost"
           ]
         },
         "qwen_marking_keys": {
@@ -1557,20 +1557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pennick & Vale Ceramics in deciding whether it should increase its batch size from 50 to 200 mugs.",
-        "model_answer": "Point 1: Larger batches cut set-up time and material costs [k], so average cost falls and the partners keep more of the £7 contribution on each mug, while output could rise further above the 12,000-unit break-even [app]; the £84,000 fixed costs would be spread over more of the 17,500 mugs [an].\n\nPoint 2: Larger batches tie up cash in stock [k], since 200 mugs of one glaze must be stored until gift shops buy them [app]; shops wanting a variety of glazes may go elsewhere, leaving unsold mugs [an].",
+        "question_text": "Explain two advantages of increasing the batch size to 200 mugs for Pennick & Vale Ceramics.",
+        "model_answer": "Point 1: A bigger batch means the kiln is loaded and the glaze mixed less often [k], so the £84,000 fixed costs are spread over more of the 17,500 mugs made each year [app], lowering average cost [an].\n\nPoint 2: Buying clay and glaze in larger quantities earns discounts [k], reducing the £5 variable cost and raising the £7 contribution earned on every mug sold [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Larger batches lower average cost",
-            "Large batches tie up cash in stock and reduce variety"
+            "Fewer machine set-ups per batch",
+            "Bulk buying of clay and glaze"
           ],
           "application_max_2": [
-            "£7 contribution and 12,000 break-even at 17,500 mugs",
-            "200 mugs of one glaze stored for gift shops"
+            "Fixed costs £84,000; 17,500 units a year",
+            "Variable cost £5; contribution £7"
           ],
           "analysis_max_2": [
-            "Fixed costs spread over more output",
-            "Variety-seeking shops may buy elsewhere, leaving unsold stock"
+            "Lower average cost improves margin",
+            "Cheaper inputs raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -1807,20 +1807,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alderney Springs Ltd in deciding whether it should switch to returnable glass bottles.",
-        "model_answer": "Point 1: Returnable bottles cut plastic waste [k], so green-minded hotels and gyms may sign longer contracts, supporting sales of the 168,000 units above the 130,000-unit break-even and the £4 price [app]; the brand would stand out from cheaper rivals [an].\n\nPoint 2: The £140,000 washing line adds to fixed costs of £260,000 [k], and heavier glass raises delivery fuel and breakage costs on each of the 168,000 units [app]; bottles must also be collected back from customers, which may not happen reliably [an].",
+        "question_text": "Explain two ways switching to returnable glass bottles could improve Alderney Springs Ltd's reputation.",
+        "model_answer": "Point 1: Hotels and gyms increasingly advertise their green credentials [k][app], so buying water in reusable bottles helps them and makes Alderney the preferred supplier [an].\n\nPoint 2: Press coverage of a plastic-free refill scheme can differentiate the brand from cheaper rivals [k], supporting the £4 price and reducing customer complaints about waste [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Returnable bottles reduce plastic waste and appeal to green customers",
-            "Washing line adds fixed costs and heavier glass raises delivery costs"
+            "Customers want environmentally friendly suppliers",
+            "Positive publicity differentiates the brand"
           ],
           "application_max_2": [
-            "168,000 units and £4 price supported above 130,000 break-even",
-            "£140,000 added to £260,000 fixed costs; breakages on 168,000 units"
+            "Selling price £4; 168,000 units a year",
+            "£140,000 washing line"
           ],
           "analysis_max_2": [
-            "Longer contracts differentiate the brand",
-            "Collection may be unreliable, raising costs"
+            "Preferred-supplier status protects contracts",
+            "Green image supports a higher price"
           ]
         },
         "qwen_marking_keys": {
@@ -1932,20 +1932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ingleby Pumps Ltd in deciding whether it should add a night shift or build a new factory.",
-        "model_answer": "Point 1: A night shift uses the existing building [k], so fixed costs stay near £900,000 while output rises beyond 2,550 pumps and spreads them further, with the £450 contribution on each extra pump adding to profit [app]; capacity grows without heavy capital spending [an].\n\nPoint 2: Night work can cause fatigue and defects [k], while a new factory, though costly, would remove the limit of the current site for the Warwickshire firm [app]; doubling fixed costs would push break-even far above the present 2,000 units [an].",
+        "question_text": "Explain two possible diseconomies of scale Ingleby Pumps Ltd might suffer if it doubles output.",
+        "model_answer": "Point 1: Managing twice the output makes coordination harder [k], so decisions slow and mistakes multiply [an], raising average cost above the level achieved with fixed costs of £900,000 [app].\n\nPoint 2: A larger workforce may feel less involved [k], raising absenteeism and turnover, which adds recruitment and training costs to each of the 2,550 units [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Night shift uses existing capacity with low fixed cost",
-            "A new factory adds capacity but doubles fixed costs and break-even"
+            "Coordination and communication become harder",
+            "Worker motivation may fall"
           ],
           "application_max_2": [
-            "£900,000 fixed costs and £450 contribution per extra pump beyond 2,550",
-            "New factory doubles fixed costs; break-even above 2,000 units"
+            "Doubling output from 2,550 units",
+            "Fixed costs £900,000"
           ],
           "analysis_max_2": [
-            "Capacity grows without heavy capital spending",
-            "Night fatigue can cause defects; large factory is risky if demand falls"
+            "Slower decisions raise average cost",
+            "Higher staff turnover adds training costs"
           ]
         },
         "qwen_marking_keys": {
@@ -2182,20 +2182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selbyton Distribution Ltd in deciding whether it should take the motorway site or the cheaper inland site.",
-        "model_answer": "Point 1: The motorway site supports faster, cheaper deliveries [k], so the £35 contribution on each of the 20,000 units means small transport savings add up and national retailers are more likely to be won [app]; delivery slots are easier to meet [an].\n\nPoint 2: The cheaper site lowers fixed costs [k], reducing the 16,000-unit break-even and protecting profit if volumes fall [app], but 25 miles of extra driving raises fuel and driver time on every delivery [an].\n\nConclusion: Selbyton should choose the motorway site because distribution depends on speed and reliability, provided the rent premium stays modest.",
+        "question_text": "Explain two reasons why the motorway-side warehouse might be better for Selbyton Distribution Ltd.",
+        "model_answer": "Point 1: Fast motorway access lets vans reach retailers across the country sooner [k], so the 20,000 units are delivered within promised slots and customers avoid waiting [app][an].\n\nPoint 2: Shorter journey times per pallet cut fuel and driver hours [k], lowering the £45 variable cost and widening the £35 contribution earned on each delivery [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Motorway access improves delivery speed and reliability",
-            "A cheaper site lowers fixed costs and break-even"
+            "Quick access to national road network",
+            "Shorter journeys cut fuel and driver time"
           ],
           "application_max_2": [
-            "£35 contribution on 20,000 units rewards small transport savings",
-            "Cheaper site lowers 16,000 break-even; 25 miles extra driving raises costs"
+            "20,000 units a year at £80",
+            "Variable cost £45 a unit"
           ],
           "analysis_max_2": [
-            "More national contracts and reliable slots",
-            "Extra driving raises fuel and driver time"
+            "Reliable delivery wins repeat contracts",
+            "Lower transport cost raises contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -2307,20 +2307,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corran Print Works Ltd in deciding whether it should group similar print jobs or keep each customer's job separate.",
-        "model_answer": "Point 1: Grouping similar jobs cuts plate and ink changes [k], so output rises above the 8,000-unit break-even without extra machines, and delivery times shorten for most charities [app]; the £144,000 fixed costs are spread over more of the 11,400 units [an].\n\nPoint 2: A charity may wait until enough similar work arrives [k], risking lost orders and unhappy customers [app], and scheduling mistakes could mix up two customers' leaflets, damaging the firm's reputation [an].\n\nConclusion: Corran should group jobs by paper and colour where customers accept longer lead times, because the efficiency gain is significant.",
+        "question_text": "Explain two ways lean production could help Corran Print Works Ltd.",
+        "model_answer": "Point 1: Grouping similar jobs reduces plate changes and set-up time [k], so more of the 11,400 units are printed each week and the £144,000 fixed costs are spread over higher output [app][an].\n\nPoint 2: Lean working cuts paper spoilage at the start of each run [k], lowering the £22 variable cost and raising the £18 contribution per thousand leaflets [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grouping jobs cuts set-up time and raises output",
-            "Grouping can delay jobs and risk mixing customer work"
+            "Fewer set-ups reduce wasted time",
+            "Less spoilage reduces wasted paper"
           ],
           "application_max_2": [
-            "Output beyond 8,000 break-even spreads £144,000 over 11,400 units",
-            "Charities may wait and leaflets could be mixed up"
+            "11,400 units a year; fixed costs £144,000",
+            "Variable cost £22; contribution £18"
           ],
           "analysis_max_2": [
-            "Shorter delivery times for most customers",
-            "Lost orders and damaged reputation"
+            "More output per shift lowers average cost",
+            "Less waste raises contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -2807,20 +2807,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanbridge Tools Ltd in deciding whether it should train all 60 staff in total quality management or hire specialist inspectors.",
-        "model_answer": "Point 1: Training prevents faults at source [k], so fewer sets would be returned and the £60 contribution on each of the 9,200 units is protected, while staff feel trusted [app]; the 4% return rate should fall [an].\n\nPoint 2: Training takes staff off the line and costs money [k], adding to fixed costs of £450,000 for the Birmingham firm [app], while inspectors would find snapped bits immediately without changing working habits [an].\n\nConclusion: Stanbridge should invest in total quality management because the returns come from manufacture, though a small inspection sample should remain.",
+        "question_text": "Explain two benefits of total quality management training for Stanbridge Tools Ltd.",
+        "model_answer": "Point 1: Training makes each worker check their own work [k], so snapped bits are spotted before packing, cutting returns below 4% and saving the £70 variable cost tied up in each replacement [app][an].\n\nPoint 2: A quality culture raises pride and motivation among the 60 staff [k][app], reducing absenteeism and improving the firm's reputation with trade suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "TQM prevents faults at source",
-            "Training costs money; inspectors find faults quickly"
+            "Workers check quality themselves",
+            "Quality culture raises motivation"
           ],
           "application_max_2": [
-            "£60 contribution on 9,200 units as 4% returns fall",
-            "Training cost adds to £450,000 fixed costs in Birmingham"
+            "4% of 9,200 sets returned",
+            "Variable cost £70 a set"
           ],
           "analysis_max_2": [
-            "Prevention reduces returns and motivates staff",
-            "Inspection gives a quick check without changing habits"
+            "Fewer returns cut replacement costs",
+            "Better reputation wins trade orders"
           ]
         },
         "qwen_marking_keys": {
@@ -2932,20 +2932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Norbury Garden Centre Ltd in deciding whether it should move to the out-of-town site.",
-        "model_answer": "Point 1: More parking and the £60,000 grant would help sales rise above the 48,000-unit break-even [k], and each extra plant adds £9 contribution towards covering the move for the Surrey firm [app]; a bypass location widens the catchment [an].\n\nPoint 2: The move raises rent and fixed costs to £477,000 [k], pushing break-even up to 53,000 units and leaving a safety margin of only 6,000 if sales stay at 59,000 [app]; older customers without cars may be lost [an].",
+        "question_text": "Explain two reasons why the out-of-town site might attract more customers to Norbury Garden Centre Ltd.",
+        "model_answer": "Point 1: Free parking and wide aisles suit customers buying bulky plants and furniture [k][an], so more of the 59,000 units are sold to car owners who avoid the town centre [app].\n\nPoint 2: A bypass site is easier to reach from surrounding towns [k][app], widening the catchment and encouraging family trips that increase spending per visit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Parking and grants can raise sales",
-            "Higher rent raises break-even and loses some customers"
+            "Parking suits customers buying bulky goods",
+            "Wider catchment area"
           ],
           "application_max_2": [
-            "£60,000 grant and £9 contribution help sales exceed 48,000 break-even",
-            "Fixed costs £477,000, break-even 53,000, margin 6,000 at 59,000 units"
+            "59,000 units a year at £16",
+            "Town-centre site has little parking"
           ],
           "analysis_max_2": [
-            "Bypass widens the customer catchment",
-            "Lost older customers and higher break-even increase exposure"
+            "Car-borne customers buy more",
+            "Bigger catchment raises visitor numbers"
           ]
         },
         "qwen_marking_keys": {
@@ -3307,20 +3307,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sorrelbank Foods Ltd in deciding whether it should invest in smaller pack sizes or partner with a food bank.",
-        "model_answer": "Point 1: Smaller packs let the firm match demand more closely [k], so fewer of the 161,000 units are thrown away and the £4 contribution on each sale is protected [app]; they attack the cause of the weekly waste [an].\n\nPoint 2: New pack sizes need new machinery and may raise the £4 variable cost per meal [k], while a food bank only reduces disposal of unsold stock and does nothing about overproduction at the Lancashire plant [app]; it may also help the firm's reputation with supermarkets [an].",
+        "question_text": "Explain two ways reducing food waste could raise Sorrelbank Foods Ltd's profit.",
+        "model_answer": "Point 1: Every wasted meal has already cost the £4 variable cost in ingredients and packaging [k][app], so throwing away fewer of the 161,000 units directly cuts costs and raises profit [an].\n\nPoint 2: Less waste lowers disposal charges and protects the firm's reputation with supermarkets that audit supplier sustainability [k][app], helping keep contracts worth many thousands [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Smaller packs reduce overproduction",
-            "A food bank only handles surplus, and new packs cost money"
+            "Waste represents wasted materials and money",
+            "Disposal charges are avoided"
           ],
           "application_max_2": [
-            "£4 contribution on 161,000 units protected by smaller packs",
-            "New machinery raises £4 variable cost in Lancashire"
+            "Variable cost £4 a meal",
+            "161,000 units a year at £8"
           ],
           "analysis_max_2": [
-            "Attacks the cause of weekly waste",
-            "Food bank does not fix overproduction but helps reputation"
+            "Lower waste cuts cost and lifts profit",
+            "Green record protects supermarket contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -3682,20 +3682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Farlow Fishmongers in deciding whether it should take the harbour-side shop or the cheaper inland unit.",
-        "model_answer": "Point 1: The harbour shop keeps stock fresher and captures tourist trade [k], so sales should stay above the 7,500-unit break-even and the £28 contribution on each sale is protected [app]; impulse buys from Whitby tourists add to the 9,400 portions [an].\n\nPoint 2: Higher rent raises fixed costs above £210,000 [k], pushing break-even above 7,500 units and shrinking the 1,900-unit safety margin [app]; restaurant orders may also be delayed by tourist queues [an].\n\nConclusion: The owner should take the harbour shop because freshness is the core of the business, provided the rent rise is covered by expected tourist sales.",
+        "question_text": "Explain two reasons why the harbour-side shop could help Farlow Fishmongers' business.",
+        "model_answer": "Point 1: Fish landed metres away arrives fresher and needs less chilled transport [k], so quality is higher and the £42 variable cost per portion is lower [app][an].\n\nPoint 2: Tourists walking the harbour are likely to buy dressed crab or smoked fish on impulse [k], adding sales above the 7,500 units needed to break even [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Harbour location keeps fish fresh and attracts tourists",
-            "Higher rent raises break-even and shrinks the safety margin"
+            "Shorter journey from boat to shop",
+            "Tourist footfall generates impulse sales"
           ],
           "application_max_2": [
-            "£28 contribution and 7,500 break-even at Whitby harbour",
-            "Fixed costs above £210,000 and margin down from 1,900 units"
+            "Variable cost £42 a unit",
+            "Break-even output 7,500 units"
           ],
           "analysis_max_2": [
-            "Impulse tourist sales add to 9,400 portions",
-            "Queues may delay restaurant orders"
+            "Fresher stock supports a premium image",
+            "Extra tourist sales widen the safety margin"
           ]
         },
         "qwen_marking_keys": {
@@ -3807,20 +3807,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sable & Finch Tailoring in deciding whether it should add a range of standard-sized suits.",
-        "model_answer": "Point 1: Standard sizes can be made in quieter weeks [k], lifting output above the 500-unit break-even using the same £215,000 premises, and giving faster service to city clients [app]; more suits add to the £430 contribution [an].\n\nPoint 2: A ready-made range may dilute the exclusivity behind the £950 price [k], and the partners would hold stock and buy more cloth for suits that take 30 hours of hand work [app]; bespoke capacity is already limited [an].\n\nConclusion: The partners should add a small standard range for customers who will not wait, but keep bespoke suits as the core of the brand.",
+        "question_text": "Explain two advantages of job production for Sable & Finch Tailoring.",
+        "model_answer": "Point 1: Each suit is cut to one client's measurements [k], so the firm can charge the £950 price that bespoke work commands and earn the £430 contribution on every order [app][an].\n\nPoint 2: Craftsmen use their full range of skills on each garment [k][app], which keeps motivation high and avoids holding finished stock that may not sell [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Standard sizes raise output and speed service",
-            "Standard range dilutes exclusivity and ties up stock"
+            "Each item made to one customer's order",
+            "Skilled workers use varied skills"
           ],
           "application_max_2": [
-            "500-unit break-even and £215,000 fixed costs; £430 contribution",
-            "£950 price and 30 hours of hand work per suit in London"
+            "Selling price £950; contribution £430",
+            "640 units a year"
           ],
           "analysis_max_2": [
-            "More suits add contribution using spare time",
-            "Stock and cloth costs with limited bespoke capacity"
+            "High price supports a strong margin",
+            "No unsold finished stock"
           ]
         },
         "qwen_marking_keys": {
@@ -4557,20 +4557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kilve Confectionery Ltd in deciding whether it should hold more stock or move to just-in-time deliveries.",
-        "model_answer": "Point 1: Just-in-time would free cash tied up in three weeks of sugar and cocoa [k] and cut storage costs, improving cash flow while fixed costs stay at £360,000 for the Somerset firm [app]; less money is tied up in ingredients [an].\n\nPoint 2: Cocoa prices are rising and supplies are uncertain [k], so a late delivery could stop the line and lose the £4 contribution on many of the 122,000 units [app]; small frequent deliveries also cost more per tonne [an].",
+        "question_text": "Explain two reasons why holding three weeks of sugar and cocoa might help Kilve Confectionery Ltd.",
+        "model_answer": "Point 1: Buffer stock protects the flow line if a delivery is late [k], so production of the 122,000 units continues and the £4 contribution on each bar is not lost [app][an].\n\nPoint 2: Buying in bulk before the cocoa price rise locks in a lower £2 variable cost [k][app], protecting profit when competitors face higher costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "JIT frees cash and cuts storage cost",
-            "Rising, uncertain cocoa supply makes stock necessary"
+            "Protects production from late deliveries",
+            "Bulk buying at lower prices"
           ],
           "application_max_2": [
-            "Cash freed from three weeks of stock; £360,000 fixed costs in Somerset",
-            "Late delivery risks £4 contribution on 122,000 units"
+            "122,000 units a year; contribution £4",
+            "Variable cost £2 a bar"
           ],
           "analysis_max_2": [
-            "Improved cash flow but more frequent deliveries",
-            "Line stoppage and higher delivery cost per tonne"
+            "Continuous output protects contribution",
+            "Cheaper cocoa protects margin"
           ]
         },
         "qwen_marking_keys": {
@@ -4807,20 +4807,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhanger Brewery Ltd in deciding whether it should invest £175,000 in solar panels and water recovery.",
-        "model_answer": "Point 1: The system lowers energy and water costs [k], and pubs increasingly favour brewers with green credentials, supporting sales of the 7,600 units and the £65 contribution [app]; solar power also shields the brewery from future energy price rises [an].\n\nPoint 2: £175,000 is large against fixed costs of £390,000 and profit of £104,000 [k], and the brewery roof may need strengthening while savings arrive slowly [app]; the outlay could strain cash flow at the Hampshire firm [an].\n\nConclusion: Oakhanger should install solar panels first and add water recovery later, because that spreads the cost and captures the most visible saving.",
+        "question_text": "Explain two ways solar panels could benefit Oakhanger Brewery Ltd.",
+        "model_answer": "Point 1: Solar generation cuts the electricity bought for brewing [k], lowering the £95 variable cost per unit and raising the £65 contribution on each of the 7,600 units sold [app][an].\n\nPoint 2: Solar power shields the brewery from future energy price rises [k], making costs more predictable and protecting the £160 price against sudden increases [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Green energy lowers costs and attracts pubs",
-            "Large outlay with slow savings and roof costs"
+            "Reduces bought-in electricity",
+            "Protects against energy price rises"
           ],
           "application_max_2": [
-            "£65 contribution on 7,600 units supported by green credentials",
-            "£175,000 against £390,000 fixed costs and £104,000 profit"
+            "Variable cost £95; contribution £65",
+            "Output 7,600 units a year"
           ],
           "analysis_max_2": [
-            "Protection from future energy price rises",
-            "Slow payback strains cash flow"
+            "Lower energy cost raises contribution",
+            "Predictable costs aid pricing decisions"
           ]
         },
         "qwen_marking_keys": {
@@ -5056,20 +5056,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cotterill Pens Ltd in deciding whether it should introduce quality circles to tackle its leaking pens.",
-        "model_answer": "Point 1: A quality circle of line workers can trace the leaks to the new ink supplier and fix the cause at source [k], and with £3 contribution on each of the 98,000 pens that protects turnover against £240,000 of fixed costs [app], so fewer faulty pens are made in the first place [an].\n\nPoint 2: Quality circles meet during working time and can take weeks to act [k], whereas final inspection of pens in Nottingham can remove faulty units immediately before the wholesaler receives them [app], giving a quick check on the new ink supplier [an].",
+        "question_text": "Explain two benefits of consistent quality for Cotterill Pens Ltd.",
+        "model_answer": "Point 1: Offices and schools reorder when pens work reliably [k], so sales stay above the 80,000 units needed to break even [app][an].\n\nPoint 2: Fewer leaking pens means fewer complaints and returns [k], saving the £1 variable cost tied up in each replacement and protecting the firm's reputation [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality circles let workers trace defects back to their source, such as the ink supplier",
-            "Final inspection removes faulty pens immediately before dispatch"
+            "Reliable products win repeat orders",
+            "Fewer returns and complaints"
           ],
           "application_max_2": [
-            "£3 contribution on each of 98,000 pens against £240,000 fixed costs",
-            "Leaking ballpoint pens and the wholesaler complaint in Nottingham"
+            "Break-even output 80,000 units",
+            "Variable cost £1; selling price £4"
           ],
           "analysis_max_2": [
-            "Fixing the leak at source prevents waste and protects contribution",
-            "Inspection gives a fast check but does not stop the cause recurring"
+            "Repeat orders protect volume",
+            "Lower replacement cost improves profit"
           ]
         },
         "qwen_marking_keys": {
@@ -5180,20 +5180,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amblewood Sawmill Ltd in deciding whether it should stay beside the managed forest or move nearer its Midlands customers.",
-        "model_answer": "Point 1: Staying beside the forest keeps haulage of heavy logs short [k], which holds the £90 variable cost down and protects the £60 contribution on each of 10,400 beams [app], so the £480,000 fixed costs are comfortably covered [an].\n\nPoint 2: Moving nearer the Midlands would shorten delivery of finished beams and could widen the customer base [k], but a new yard would raise fixed costs above £480,000 and push break-even above the current 8,000 units [app], so the saving on deliveries may be offset [an].",
+        "question_text": "Explain two reasons why Amblewood Sawmill Ltd benefits from being close to its raw material.",
+        "model_answer": "Point 1: Heavy logs are expensive to move [k], so a short haul keeps the £90 variable cost per beam low and protects the £60 contribution on each of the 10,400 units [app][an].\n\nPoint 2: Freshly felled timber dries and saws better before it deteriorates [k][app], improving the quality of beams sold to builders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Locating near raw materials cuts the cost of moving heavy logs",
-            "Locating near customers reduces delivery distance for finished beams"
+            "Heavy raw materials cost a lot to transport",
+            "Fresh timber gives better quality"
           ],
           "application_max_2": [
-            "£90 variable cost and £60 contribution on 10,400 beams near the Cumbria forest",
-            "A Midlands move would raise fixed costs above £480,000"
+            "Variable cost £90 a beam; contribution £60",
+            "10,400 units a year"
           ],
           "analysis_max_2": [
-            "Short log hauls protect contribution and cover fixed costs",
-            "Higher fixed costs at a new site raise break-even above 8,000 units"
+            "Short haulage lowers unit cost",
+            "Better quality supports builder orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5555,20 +5555,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenwood Timber Ltd in deciding whether it should invest £260,000 in certification and replanting.",
-        "model_answer": "Point 1: Certification keeps access to building merchant contracts worth 10,200 units a year [k], and each unit carries £50 of contribution, so losing those sales would cost far more than £260,000 [app], which protects the £400,000 fixed-cost base [an].\n\nPoint 2: £260,000 adds to fixed costs of £400,000 [k], trees take decades to mature and some customers will not pay more for certified timber [app], so the cash benefit may arrive slowly [an].\n\nConclusion: Overall, Brackenwood Timber Ltd should invest in certification because it protects the market for 10,200 units, but phase the replanting so the £260,000 cost is spread over time.",
+        "question_text": "Explain two benefits for Brackenwood Timber Ltd of gaining sustainable certification.",
+        "model_answer": "Point 1: Builders' merchants increasingly require certified timber [k], so certification protects orders for the 10,200 units made each year and avoids losing contracts to rivals [app][an].\n\nPoint 2: A certified supply chain reduces the risk of protests [k], blockades and bad publicity, protecting the £120 price and the £50 contribution per unit [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects access to merchants requiring sustainable timber",
-            "Replanting and certification add to fixed costs"
+            "Certified timber meets buyer requirements",
+            "Reduces protest and reputational risk"
           ],
           "application_max_2": [
-            "10,200 units at £50 contribution against a £260,000 outlay",
-            "Fixed costs of £400,000 rise with the investment"
+            "10,200 units a year at £120",
+            "Contribution £50 per unit"
           ],
           "analysis_max_2": [
-            "Losing the contracts would cost more than the investment",
-            "Slow tree growth delays the return on spending"
+            "Keeps valuable merchant contracts",
+            "Protects price and reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -5805,20 +5805,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mowbray Biscuits Ltd in deciding whether it should spend on stronger tins or on staff training.",
-        "model_answer": "Point 1: Stronger tins stop breakages during delivery, which is where the damage occurs [k], and each saved tin is worth £10 against a £4 variable cost across 68,500 units [app], so refunds fall and the £6 contribution is kept [an].\n\nPoint 2: Packaging adds to the £4 variable cost on all 68,500 tins [k], while training packing staff in Suffolk could reduce rough handling for a one-off cost [app], tackling the cause rather than the symptom [an].\n\nConclusion: Overall, Mowbray Biscuits Ltd should train packing staff first, because handling causes most breakages, and strengthen the tins only if farm-shop complaints continue.",
+        "question_text": "Explain two ways better packaging could improve the quality of Mowbray Biscuits Ltd's tins.",
+        "model_answer": "Point 1: Stronger tins protect biscuits in transit [k], so fewer arrive broken and the £10 price is justified [app], protecting £6 contribution per tin [an].\n\nPoint 2: Better sealing keeps biscuits fresh for longer [k][app], so farm shops can display them with confidence and reorder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stronger packaging reduces damage in transit",
-            "Training can cut rough handling at source"
+            "Packaging protects the product in transit",
+            "Sealing keeps food fresh"
           ],
           "application_max_2": [
-            "Each saved tin earns £10 against £4 variable cost on 68,500 units",
-            "Packaging raises the £4 cost on every tin in Suffolk"
+            "Selling price £10; contribution £6",
+            "Variable cost £4 a tin"
           ],
           "analysis_max_2": [
-            "Fewer refunds protect the £6 contribution per tin",
-            "Training addresses the handling cause for a one-off cost"
+            "Fewer breakages protect revenue",
+            "Fresh stock encourages reorders"
           ]
         },
         "qwen_marking_keys": {
@@ -5929,20 +5929,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penhallow Boatyard Ltd in deciding whether it should move to the larger deep-water site or expand its present yard.",
-        "model_answer": "Point 1: The larger site allows output above the 1,200-unit break-even [k], and each extra boat adds £550 of contribution towards the £660,000 fixed costs [app], while deep water remains available for launching the fishing boats [an].\n\nPoint 2: A move raises fixed costs and may lose skilled boatbuilders who cannot travel [k], harming quality at the Cornwall yard [app], whereas expanding the present site keeps the workforce and avoids disruption [an].\n\nConclusion: Overall, Penhallow Boatyard Ltd should move only if it can keep its skilled boatbuilders, because labour supply matters as much as deep water for building and repairing boats.",
+        "question_text": "Explain two reasons why Penhallow Boatyard Ltd should stay beside deep water.",
+        "model_answer": "Point 1: Boats must be launched and tested in deep water [k], and moving hulls inland would add transport cost to the £850 variable cost per boat [app][an].\n\nPoint 2: Marine suppliers [k], engineers and experienced boatbuilders cluster around working harbours [app], giving the yard access to skills and parts that keep production on schedule [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A larger site raises capacity and output",
-            "Moving can lose skilled staff and raise fixed costs"
+            "Boats need water for launching and testing",
+            "Marine suppliers and skills cluster at harbours"
           ],
           "application_max_2": [
-            "£550 contribution per boat above the 1,200 break-even against £660,000 fixed costs",
-            "Skilled boatbuilders in Cornwall may not follow a move"
+            "Variable cost £850 per boat",
+            "1,540 units a year at £1,400"
           ],
           "analysis_max_2": [
-            "Extra boats add contribution but only if launch facilities remain",
-            "Losing workers harms quality and delays repairs"
+            "Inland moves add haulage cost",
+            "Clusters supply skills and parts"
           ]
         },
         "qwen_marking_keys": {

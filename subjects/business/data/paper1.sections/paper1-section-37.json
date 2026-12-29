@@ -794,20 +794,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wuhan Steel Works in deciding whether it should outsource delivery to the logistics company.",
-        "model_answer": "Point 1: [k] Specialist logistics can deliver more efficiently. [app] The logistics firm could move the 4,200 tonnes to construction firms faster than the 22 drivers. [an] Managers can focus the 180 workers on the five rolling mills and cut the 252 rejected tonnes.\n\nPoint 2: [k] In-house drivers hold valuable local knowledge. [app] The 22 drivers know routes to construction firms and losing them may disrupt supply. [an] Service quality may fall, damaging customer relationships.\n\nConclusion: Keep the 22 drivers until the 6% rejection rate is under control. Review outsourcing only if delivery costs rise or service slips.",
+        "question_text": "Explain two effects of outsourcing delivery at Wuhan Steel Works.",
+        "model_answer": "Point 1: Focus [k]. The 180 workers could concentrate on five rolling mills [app], cutting the 252 rejected tonnes. This means quality focus improves performance [an], so managers at Wuhan Steel Works need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Sector shift [k]. Delivery moves to tertiary work, so 22 drivers may transfer [app]. This means drivers are affected [an], so it affects Wuhan Steel Works's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Outsourcing brings specialist efficiency",
-            "In-house staff hold local knowledge"
+            "Focus on manufacturing",
+            "Jobs move sector"
           ],
           "application_max_2": [
-            "Logistics firm moving 4,200 tonnes to construction firms",
-            "22 drivers with local route knowledge"
+            "180 workers and five mills",
+            "252 tonnes and 22 drivers"
           ],
           "analysis_max_2": [
-            "Focus on mills could reduce 252 rejected tonnes",
-            "Loss of knowledge may disrupt supply to customers"
+            "Quality focus improves",
+            "Drivers affected"
           ]
         },
         "qwen_marking_keys": {
@@ -1286,20 +1286,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cebu Weaving Co in deciding whether it should buy better thread rather than reorganise labour.",
-        "model_answer": "Point 1: [k] Better materials can remove faults at source. [app] Stronger thread could cut the 190 frayed mats out of 2,800 a month. [an] Higher quality helps win more orders from hotels in Manila.\n\nPoint 2: [k] Fraying may be caused by poor workmanship. [app] If the 36 workers rush on the 22 looms, better thread alone may not help. [an] A clearer division of labour attacks the 6.8% fraying rate directly.\n\nConclusion: Clarify tasks first if fraying comes from rushing. Buy better thread if faults continue after the 36 workers are reorganised.",
+        "question_text": "Explain two ways Cebu Weaving Co could add value to its mats.",
+        "model_answer": "Point 1: Better thread [k]. Stronger thread could cut the 190 frayed mats [app], raising quality. This means there are fewer faults [an], with clear effects on Cebu Weaving Co's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Skilled tasks [k]. If the 36 workers specialise [app], mat quality improves, winning orders from hotels in Manila. This means more orders are won [an], which is why it deserves real weight in Cebu Weaving Co's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better thread reduces material faults",
-            "Work organisation affects mat quality"
+            "Better materials reduce faults",
+            "Skill improves quality"
           ],
           "application_max_2": [
-            "190 frayed mats out of 2,800 monthly",
-            "36 workers rushing on 22 looms"
+            "190 frayed and 22 looms",
+            "36 workers and Manila hotels"
           ],
           "analysis_max_2": [
-            "Quality gains win hotel orders in Manila",
-            "Division of labour addresses the 6.8% fraying rate"
+            "Fewer faults",
+            "More orders won"
           ]
         },
         "qwen_marking_keys": {
@@ -2027,20 +2027,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tucson Copper Mine in deciding whether it should build a smelter rather than open a fifth pit.",
-        "model_answer": "Point 1: [k] Processing ore captures more value. [app] A smelter would turn the 1,300 tonnes of ore into higher-value copper. [an] Extra revenue could offset the 11% storm loss in daily output.\n\nPoint 2: [k] A new pit restores lost output with familiar skills. [app] A fifth pit could recover the 11% fall using the 92 workers and four excavators. [an] Smelting needs new skills that may slow operations.\n\nConclusion: Open the fifth pit first to recover output to 1,300 tonnes. Build the smelter once ore supply is stable and workers are trained.",
+        "question_text": "Explain two effects of building a smelter at Tucson Copper Mine.",
+        "model_answer": "Point 1: Higher value [k]. Refining ore into copper earns more, offsetting the drop to 1,157 tonnes [app]. This means revenue offsets the cost [an], making this more than a short-term issue for Tucson Copper Mine and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: New work [k]. The 92 workers would need smelting skills [app], beyond the four excavators. This means training is needed [an], so managers at Tucson Copper Mine need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Smelting adds value to ore",
-            "New pit restores output with existing skills"
+            "Processing adds value",
+            "New skills required"
           ],
           "application_max_2": [
-            "1,300 tonnes of ore converted into copper",
-            "11% storm loss and 92 workers on four excavators"
+            "1,157 tonnes and smelting",
+            "92 workers and four excavators"
           ],
           "analysis_max_2": [
-            "Higher revenue offsets storm losses",
-            "New smelting skills may disrupt output"
+            "Revenue offset",
+            "Training needed"
           ]
         },
         "qwen_marking_keys": {
@@ -2273,20 +2273,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kandy Tea Growers Ltd in deciding whether it should elect a manager with authority to sell leaves.",
-        "model_answer": "Point 1: [k] A manager can decide quickly without full votes. [app] This could secure the £34,000 contract and sell the 300 tonnes without three-day delays. [an] Faster sales raise income for the 84 smallholders.\n\nPoint 2: [k] Members may lose democratic control. [app] One manager deciding alone could override the 84 smallholders over £260,000 of sales. [an] Decisions may ignore members' interests.\n\nConclusion: Elect a manager with a clear limit on the value of sales decisions. Keep major votes so members retain control of the private limited company.",
+        "question_text": "Explain two drawbacks of the cooperative structure at Kandy Tea Growers Cooperative.",
+        "model_answer": "Point 1: Slow decisions [k]. Committee votes delay the 300 tonnes by three days [app], risking the £34,000 contract [an]. This puts the contract at risk, making this more than a short-term issue for Kandy Tea Growers Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Shared funds [k]. Sales of £260,000 split among 84 smallholders limit money for new machinery [app]. This means investment is constrained [an], so managers at Kandy Tea Growers Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Manager speeds up decisions",
-            "Members risk losing democratic voice"
+            "Decisions are slow",
+            "Capital is limited"
           ],
           "application_max_2": [
-            "Securing £34,000 contract and 300 tonnes without three-day delays",
-            "One manager deciding on £260,000 of sales for 84 members"
+            "300 tonnes and £34,000",
+            "£260,000 and 84 smallholders"
           ],
           "analysis_max_2": [
-            "Faster sales increase member income",
-            "Decisions may overlook member interests"
+            "Contract at risk",
+            "Investment constrained"
           ]
         },
         "qwen_marking_keys": {
@@ -2642,20 +2642,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pune Auto Components in deciding whether it should outsource warehouse storage.",
-        "model_answer": "Point 1: [k] Specialist storage can be more efficient. [app] The logistics firm could handle the 9,600 parts more efficiently than 20 storekeepers. [an] The 150 workers could focus on six presses and cut the 672 rejected parts.\n\nPoint 2: [k] In-house staff know the stock and local needs. [app] The 20 storekeepers understand local stock, and losing them may disrupt supply to car makers. [an] Service may suffer during the change.\n\nConclusion: Keep storage in-house while the 7% rejection rate is a problem. Consider outsourcing only if storage costs rise or service stays reliable.",
+        "question_text": "Explain two effects of outsourcing warehouse storage at Pune Auto Components.",
+        "model_answer": "Point 1: Focus [k]. The 150 workers could focus on six presses [app], cutting the 672 rejected parts. This means quality focus improves performance [an], so it affects Pune Auto Components's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Sector shift [k]. Storage moves to tertiary work, so 20 storekeepers may transfer [app]. This means storekeepers are affected [an], making this more than a short-term issue for Pune Auto Components and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Outsourcing improves storage efficiency",
-            "In-house storekeepers hold valuable knowledge"
+            "Focus on manufacturing",
+            "Jobs move sector"
           ],
           "application_max_2": [
-            "Logistics firm handling 9,600 parts versus 20 storekeepers",
-            "150 workers focusing on six presses and 672 rejected parts"
+            "150 workers and six presses",
+            "672 parts and 20 storekeepers"
           ],
           "analysis_max_2": [
-            "Focus may reduce rejected parts",
-            "Loss of knowledge may disrupt car makers"
+            "Quality focus improves",
+            "Storekeepers affected"
           ]
         },
         "qwen_marking_keys": {
@@ -3259,20 +3259,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bergen Fish Farming in deciding whether it should build a processing plant rather than buy more pens.",
-        "model_answer": "Point 1: [k] Processing captures more value than raw sales. [app] Smoking salmon could earn more than selling the 340 tonnes raw. [an] Extra revenue could offset the 8% disease loss in output.\n\nPoint 2: [k] More pens restore lost output with familiar skills. [app] Buying pens could recover the 8% fall using the 58 workers and 24 pens. [an] Processing needs new skills that may slow operations.\n\nConclusion: Buy more pens first to recover output to 340 tonnes. Build the plant once salmon supply is stable and workers are trained.",
+        "question_text": "Explain two effects of building a processing plant at Bergen Fish Farming.",
+        "model_answer": "Point 1: Higher value [k]. Smoking salmon earns more, offsetting the drop to 312.8 tonnes [app]. This means revenue offsets the cost [an], so it affects Bergen Fish Farming's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: New work [k]. The 58 workers would need processing skills [app], beyond the 24 pens. This means training is needed [an], making this more than a short-term issue for Bergen Fish Farming and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing adds value to salmon",
-            "More pens restore output with existing skills"
+            "Processing adds value",
+            "New skills required"
           ],
           "application_max_2": [
-            "340 tonnes of salmon smoked for higher value",
-            "8% disease loss with 58 workers and 24 pens"
+            "312.8 tonnes and processing",
+            "58 workers and 24 pens"
           ],
           "analysis_max_2": [
-            "Higher revenue offsets disease losses",
-            "New processing skills may disrupt work"
+            "Revenue offset",
+            "Training needed"
           ]
         },
         "qwen_marking_keys": {
@@ -5951,20 +5951,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Graz Woodworkers Private limited company in deciding whether it should elect a manager with authority to buy timber.",
-        "model_answer": "Point 1: A manager could secure the £30,000 bulk discount quickly [k]. Faster decisions would stop the monthly meetings running late and help the 24 members buy timber cheaper [app]. This could raise the £420,000 of sales [an].\n\nPoint 2: Electing a manager weakens democratic control [k]. The 24 members may lose their say over how the £420,000 is spent [app]. A manager might buy poor timber without full discussion [an].\n\nConclusion: Elect a manager with a spending limit, so the £30,000 discount is won while members keep control of major decisions. Review the manager's authority if the 24 members are unhappy.",
+        "question_text": "Explain two drawbacks of the cooperative structure at Graz Woodworkers Cooperative.",
+        "model_answer": "Point 1: Slow decisions [k]. Full votes delay buying timber, risking the £30,000 discount [app]. This means the discount may be lost [an], so managers at Graz Woodworkers Private limited company need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Limited capital [k]. With sales of £420,000 split among 24 members [app], funds for new machinery are limited. This means investment is constrained [an], so it affects Graz Woodworkers Private limited company's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A manager can speed up decisions",
-            "Democratic member control is reduced by a powerful manager"
+            "Decisions are slow",
+            "Capital is limited"
           ],
           "application_max_2": [
-            "Securing the £30,000 bulk discount and shortening late meetings",
-            "24 members losing say over £420,000 spending"
+            "Timber votes and £30,000",
+            "24 members and £420,000"
           ],
           "analysis_max_2": [
-            "Faster buying cuts costs and lifts sales",
-            "Loss of member control risks poor purchasing decisions"
+            "Discount may be lost",
+            "Investment constrained"
           ]
         },
         "qwen_marking_keys": {
@@ -8132,20 +8132,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Adelaide Wine Estates in deciding whether it should buy grapes rather than offer vineyard tours.",
-        "model_answer": "Point 1: Buying grapes keeps the 12 tanks full and restores output toward 240,000 litres [k]. It protects the 12% harvest shortfall immediately [app]. The 64 workers keep their wine-making roles [an].\n\nPoint 2: Tours spread risk if future harvests fail again [k]. They add tertiary income beyond relying on grapes [app]. But tours need guiding skills the 64 workers may lack [an].\n\nConclusion: Buy grapes now to protect wine output after the 12% loss. Develop tours later as a secondary source of income.",
+        "question_text": "Explain two effects of adding vineyard tours at Adelaide Wine Estates.",
+        "model_answer": "Point 1: New income [k]. Tours bring tertiary-sector revenue, offsetting the drop to 211,200 litres [app]. This means the income offsets the cost [an], so it affects Adelaide Wine Estates's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Staff changes [k]. The 64 workers would need guiding skills, away from the 12 fermentation tanks [app]. This means the production focus shifts [an], making this more than a short-term issue for Adelaide Wine Estates and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buying grapes restores wine output",
-            "Tours diversify income but need new skills"
+            "Extra service revenue",
+            "New skills needed"
           ],
           "application_max_2": [
-            "Filling 12 tanks to recover toward 240,000 litres after a 12% loss",
-            "64 workers needing guiding skills for tours"
+            "211,200 litres and tours",
+            "64 workers and 12 tanks"
           ],
           "analysis_max_2": [
-            "Protects output and keeps workers in wine-making",
-            "Tours hedge risk but require training"
+            "Income offset",
+            "Production focus shifts"
           ]
         },
         "qwen_marking_keys": {
@@ -8737,20 +8737,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Durban Container Services in deciding whether it should buy the repair workshop rather than hire more drivers.",
-        "model_answer": "Point 1: Repairs create secondary-sector income beyond moving 2,400 containers [k]. The workshop could repair containers using the three idle trucks' capacity [app]. It diversifies the company beyond logistics [an].\n\nPoint 2: Three idle trucks could be used by hiring drivers [k]. That uses the 14 trucks fully without new repair skills for 96 workers [app]. Training for repairs would cost time and money [an].\n\nConclusion: Hire drivers first to use the idle trucks. Consider the workshop once the core service of moving 2,400 containers is stable.",
+        "question_text": "Explain two effects of buying the container repair workshop at Durban Container Services.",
+        "model_answer": "Point 1: Extra income [k]. Repairing containers adds secondary-sector work, using the 14 trucks more fully [app]. This means idle capacity is used [an], so managers at Durban Container Services need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: New skills [k]. The 96 workers know driving [app], not repair, so training would be needed. This means training costs money [an], so it affects Durban Container Services's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repairs diversify into secondary-sector income",
-            "Hiring drivers uses idle trucks without new skills"
+            "New revenue stream",
+            "Skills must change"
           ],
           "application_max_2": [
-            "Workshop income beyond 2,400 containers using idle trucks",
-            "96 workers needing repair training if the workshop is bought"
+            "14 trucks and repair work",
+            "96 workers training"
           ],
           "analysis_max_2": [
-            "Diversification beyond logistics",
-            "Cheaper use of idle trucks avoids training costs"
+            "Idle capacity used",
+            "Training cost"
           ]
         },
         "qwen_marking_keys": {
@@ -9342,20 +9342,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Fibre Recovery in deciding whether it should outsource collection to the waste collection firm.",
-        "model_answer": "Point 1: Specialists could collect textiles more cheaply [k]. Lower costs would help the 120 tonnes a month operation and the 15 contaminated tonnes [app]. The 44 workers could focus on the three sorting lines [an].\n\nPoint 2: The 14 drivers know which loads are clean, helping limit the 15 contaminated tonnes [k]. Losing them may raise contamination [app]. Outsourcing also reduces control of the input quality [an].\n\nConclusion: Keep collection in-house until the 12.5% contamination rate falls. Reconsider outsourcing only if the 14 drivers' knowledge can be replaced.",
+        "question_text": "Explain two effects of outsourcing collection at Ghent Fibre Recovery.",
+        "model_answer": "Point 1: Focus [k]. The 44 workers could focus on the three sorting lines [app], cutting the 15 contaminated tonnes. This means contamination falls [an], which directly shapes how Ghent Fibre Recovery can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Sector shift [k]. Collection moves to the tertiary sector, so 14 drivers may transfer [app]. This means drivers are affected [an], with clear effects on Ghent Fibre Recovery's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialist collection can cut costs",
-            "In-house drivers help control contamination"
+            "Focus on processing",
+            "Jobs move sector"
           ],
           "application_max_2": [
-            "Lower costs for 120 tonnes a month and 15 contaminated tonnes",
-            "14 drivers' knowledge limiting the 15 contaminated tonnes"
+            "44 workers and 15 tonnes",
+            "14 drivers and collection"
           ],
           "analysis_max_2": [
-            "44 workers focus on sorting lines",
-            "Losing drivers may raise contamination and reduce control"
+            "Contamination falls",
+            "Drivers affected"
           ]
         },
         "qwen_marking_keys": {
@@ -9584,20 +9584,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lilongwe Parcel Express in deciding whether it should end the franchise and trade independently.",
-        "model_answer": "Point 1: Independence would end the £7,000 royalty and allow cheaper vans [k]. The franchisee could keep more of the 2,600 parcels' income [app]. Freedom to choose suppliers may cut costs across four depots [an].\n\nPoint 2: Dropping the brand could reverse the 5% delivery rise [k]. The 30 staff rely on franchisor systems and the trusted name [app]. Going alone risks losing customers across four depots [an].\n\nConclusion: Stay in the franchise and renegotiate van supply, since the brand supports 2,600 weekly parcels. Leave only if royalties and supply rules cost more than the brand's value.",
+        "question_text": "Explain two benefits the franchise gives Lilongwe Parcel Express.",
+        "model_answer": "Point 1: Brand [k]. Customers trust the delivery name, helping four depots handle 2,600 parcels a week [app]. This means more parcels are handled [an], which directly shapes how Lilongwe Parcel Express can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Support [k]. Systems from the franchisor help the 30 staff [app], justifying the £12,000 fee. This means the fee is justified [an], with clear effects on Lilongwe Parcel Express's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Independence ends royalties and allows cheaper supplies",
-            "The brand and systems support deliveries"
+            "Known brand",
+            "Systems and support"
           ],
           "application_max_2": [
-            "Ending the £7,000 royalty on 2,600 weekly parcels",
-            "30 staff relying on the brand and systems at four depots"
+            "Four depots and 2,600 parcels",
+            "30 staff and £12,000"
           ],
           "analysis_max_2": [
-            "More income but lost brand value",
-            "Leaving risks reversing the 5% rise"
+            "Parcels handled",
+            "Fee justified"
           ]
         },
         "qwen_marking_keys": {
@@ -9950,20 +9950,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salta Lithium in deciding whether it should build a processing plant rather than dig a fourth well.",
-        "model_answer": "Point 1: [k] Processing captures more value than exporting raw brine. [app] A processing plant would turn the lithium brine from the salt flats into a higher-value product for Salta Lithium. [an] Higher value per tonne could offset the 10% drought loss that cut output from 800 tonnes.\n\nPoint 2: [k] A fourth well is a familiar, quicker way to restore volume. [app] Digging a fourth well could replace the lost output using the 55 workers' existing well skills. [an] It avoids the cost and delay of building a plant while the drought still limits supply.",
+        "question_text": "Explain two effects of building a processing plant at Salta Lithium.",
+        "model_answer": "Point 1: Higher value [k]. Refining brine into lithium carbonate earns more, offsetting the drop to 720 tonnes [app]. This means revenue offsets the cost [an], making this more than a short-term issue for Salta Lithium and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: New work [k]. The 55 workers would need processing skills [app], beyond three wells. This means training is needed [an], so managers at Salta Lithium need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing captures more value than selling raw brine",
-            "A new well restores volume with familiar skills"
+            "Processing adds value",
+            "New skills required"
           ],
           "application_max_2": [
-            "10% drought cut output from 800 tonnes at Salta Lithium",
-            "55 workers across three wells"
+            "720 tonnes and processing",
+            "55 workers and three wells"
           ],
           "analysis_max_2": [
-            "Higher value per tonne could offset the drought loss",
-            "A new well avoids plant costs while supply is limited"
+            "Revenue offset",
+            "Training needed"
           ]
         },
         "qwen_marking_keys": {

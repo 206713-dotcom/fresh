@@ -5546,30 +5546,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two reasons why Overdale Retail Ltd's 30.0% gross profit margin matters when deciding whether to cut prices.",
-        "model_answer": "Point 1: The gross profit margin shows how much of each sale remains after cost of sales [k]. At 30.0% on £350,000 of revenue the company keeps £105,000 of gross profit after £245,000 of cost of sales [app], so a price cut would thin that margin and leave less to cover operating costs, putting the £28,000 operating profit at risk [an].\n\nPoint 2: It allows comparison with rival chains [k]. Overdale can compare its 30.0% margin and 10% return on £280,000 of capital employed with the rival [app], so directors can judge whether cutting prices still earns enough on capital to justify the campaign [an].",
+        "question_text": "Explain how two stakeholders of Overdale Retail Ltd would use its ratio results.",
+        "model_answer": "Point 1: The directors use the 30.0% gross profit margin to judge whether cutting prices is affordable [k], because a lower margin on £350,000 of revenue would reduce the £105,000 of gross profit [app], leaving less to cover operating costs [an].\n\nPoint 2: A supplier would compare operating profit of £28,000 with capital employed of £280,000 [k], assessing whether the company can pay for stock on credit [app], which affects the terms offered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Gross profit margin shows trading profit before overheads",
-            "Ratios allow comparison with rival chains"
+            "Directors judge pricing decisions",
+            "Suppliers assess creditworthiness"
           ],
           "application_max_2": [
-            "30.0% margin on £350,000 revenue gives £105,000 gross profit",
-            "£28,000 operating profit on £280,000 capital employed"
+            "30.0% gross margin",
+            "£28,000 profit on £280,000 capital"
           ],
           "analysis_max_2": [
-            "A price cut thins the margin and endangers operating profit",
-            "Lower returns on capital may deter further investment"
+            "Price cuts reduce gross profit",
+            "Credit terms depend on profitability"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "30.0%",
             "£350,000",
-            "£245,000",
             "£105,000",
             "£28,000",
-            "£280,000"
+            "gross profit margin"
           ]
         }
       },

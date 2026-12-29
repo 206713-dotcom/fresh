@@ -3629,20 +3629,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Blue Danube Ceramics in deciding how Blue Danube Ceramics should fund a new kiln given its £110,000 existing loan.",
-        "model_answer": "Point 1: A loan funds the kiln at once [k], and the £80,000 working capital in Belgrade suggests the firm can service more borrowing for export orders [app], adding to the £220,000 asset base [an].\n\nPoint 2: More debt raises interest costs [k], and the existing £110,000 loan in Belgrade already requires interest [app], so another loan could strain cash if the £50,000 of stock sells slowly [an].\n\nConclusion: Delay the kiln or use retained profit, because £110,000 of debt is already significant.",
+        "question_text": "Explain two points about the liquidity of Blue Danube Ceramics.",
+        "model_answer": "Point 1: The £80,000 of working capital in Belgrade shows current assets comfortably exceed the £25,000 owed to suppliers [k], so short-term debts look well covered [app], though £50,000 is tied up in stock [an].\n\nPoint 2: The £110,000 long-term loan is not due soon [k], so it does not strain current assets [app], but interest will reduce future profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan provides funds immediately",
-            "Extra borrowing increases interest and risk"
+            "Positive working capital shows liquidity",
+            "Long-term loans are not current liabilities"
           ],
           "application_max_2": [
-            "£80,000 working capital supports servicing a loan in Belgrade",
-            "£110,000 existing loan plus £50,000 slow stock"
+            "£80,000 working capital versus £25,000 payables in Belgrade",
+            "£110,000 loan is longer term"
           ],
           "analysis_max_2": [
-            "Kiln expands export output",
-            "Interest could strain cash if stock is slow"
+            "Stock may be slow to sell",
+            "Interest reduces future profit"
           ]
         },
         "qwen_marking_keys": {

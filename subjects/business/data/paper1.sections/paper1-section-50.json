@@ -7616,20 +7616,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beechfield Cabinets Ltd in deciding whether it should switch from batch methods to a flow line to supply the chain.",
-        "model_answer": "Point 1: A flow line would let the 18 workers specialise, lifting output to the 7,000 units the chain wants and clearing the 5,600-unit break-even (£336,000 ÷ £60) [k] [app], so the 1,400-unit margin of safety would turn into real profit [an].\n\nPoint 2: The order depends on one chain buyer, and repetitive flow work may bore the 18 workers used to assembling one unit at a time [k] [app], so a lost contract or higher labour turnover could leave the line underused [an].",
+        "question_text": "Explain two benefits of a flow line for Beechfield Cabinets Ltd.",
+        "model_answer": "Point 1: A flow line lets 18 workers specialise [k], lifting output to 7,000 units and spreading the £336,000 fixed costs [app]. This means more output spreads fixed costs [an], which directly shapes how Beechfield Cabinets Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Repeated tasks cut the £30 variable cost per unit [k][app], raising the £60 contribution. This means lower cost raises contribution [an], with clear effects on Beechfield Cabinets Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow line raises output and clears break-even",
-            "Single buyer dependence and repetitive work risk demotivation"
+            "Flow line enables specialisation",
+            "Repeated tasks lower unit cost"
           ],
           "application_max_2": [
-            "7,000 units for the chain and 5,600-unit break-even",
-            "1,400-unit margin of safety with 18 workers"
+            "18 workers and 7,000 units",
+            "£336,000 and £30"
           ],
           "analysis_max_2": [
-            "Extra units beyond break-even generate profit",
-            "Lost contract or turnover could leave line idle"
+            "More output spreads fixed costs",
+            "Lower cost raises contribution"
           ]
         },
         "qwen_marking_keys": {

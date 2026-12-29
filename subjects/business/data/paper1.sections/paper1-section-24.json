@@ -55,20 +55,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halvard Row Coffee Roasters in deciding whether it should invest £24,000 in barista training and branded packaging or cut the price to £8.",
-        "model_answer": "Point 1: Training and packaging protect the premium position [k]. Cafes that value consistent espresso and a story about single-origin beans may accept £11, and 900 bags at £11 already earns £9,900 a month, so the £24,000 equals about two and a half months of current revenue [app]. That investment can help stop the slide from 18% to 12% without giving away margin [an].\n\nPoint 2: Cutting to £8 keeps the price nearer the £4 own-brand bag and may stop cafes leaving [k], but each bag then earns £3 less, so 900 bags bring in £7,200 instead of £9,900 and the roastery loses £2,700 a month at current volume [app]. A quick cut protects the 900-bag volume while training takes time to work [an].",
+        "question_text": "Explain two ways competition from supermarket own-brand coffee may affect Halvard Row Coffee Roasters.",
+        "model_answer": "Point 1: Supermarket brands set a low reference price [k], so cafes compare Halvard Row's £11 bag with the £4 own-brand bag and may demand discounts or switch supplier [app], which helps explain the fall in market share from 18% to 12% [an]. Halvard Row must then justify its premium through freshness and origin.\n\nPoint 2: Competition also limits the volume a small roaster can sell [k]. With 900 bags a month [app], losing a few cafe customers cuts revenue and spreads the cost of the roastery over fewer bags, so unit costs rise and the owners' income falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training and branding can defend a premium price",
-            "A lower price reduces revenue on every bag sold"
+            "Rivals compete on low price",
+            "Competition can take sales volume from a small producer"
           ],
           "application_max_2": [
-            "£24,000 investment against two and a half months of £9,900 revenue at £11",
-            "Cutting to £8 yields £7,200 from 900 bags against £4 own-brand coffee"
+            "£4 own-brand bag versus £11 bag",
+            "Market share fell from 18% to 12%"
           ],
           "analysis_max_2": [
-            "Branding and training can slow the fall from 18% to 12% without losing margin",
-            "A quick cut protects volume but loses £2,700 a month at current sales"
+            "Price comparison pushes cafes to switch or bargain",
+            "Lower volume raises unit cost and cuts owner income"
           ]
         },
         "qwen_marking_keys": {
@@ -178,20 +178,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pineholt Cereals in deciding whether it should launch the children's cereal on the questionnaire evidence or pay £6,500 for face-to-face interviews.",
-        "model_answer": "Point 1: The questionnaire is free to use now and 96 replies show some interest, so launching quickly could capture shelf space before rivals act [k]. Spending nothing extra also protects cash while Pineholt sells 7,800 boxes a month at £4.60 [app]. A fast launch could win shelf space while competitors are still researching [an].\n\nPoint 2: The sample is biased towards households without young children and only 24% replied, so a launch based on it risks a costly failure [k]. The £6,500 interviews would test flavour, pack size and price with actual parents outside three primary schools [app], and that cost is small if it prevents one bad product [an].",
+        "question_text": "Explain two drawbacks for Pineholt Cereals of using this postal questionnaire.",
+        "model_answer": "Point 1: Only 96 of 400 holders replied [app], a 24% response rate [k], so the views of 304 silent customers are missing and the sample may not represent the 7,800 buyers [an]. If unhappy or uninterested households simply ignored the form, the results flatter demand for the children's cereal.\n\nPoint 2: The replies came mostly from households without young children [app], yet those parents are the target buyers [k], so the data cannot show whether children would ask for the cereal or whether parents would pay £4.60. Postal forms also give no chance to probe answers, so the director learns little about flavour or pack size [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cheap, quick survey can speed a launch to market",
-            "Biased evidence can lead to a failed product launch"
+            "Low response rates create bias",
+            "Respondents may not match the target market"
           ],
           "application_max_2": [
-            "96 replies at no extra cost on 7,800 boxes a month at £4.60",
-            "£6,500 interviews with parents outside three primary schools after a 24% response"
+            "96 replies from 400 forms sent",
+            "Most replies came from households without young children"
           ],
           "analysis_max_2": [
-            "A fast launch could capture shelf space before rivals act",
-            "Testing flavour and pack size reduces the risk of one bad product"
+            "Missing voices make the sample unrepresentative",
+            "No probing means weak detail on flavour and price"
           ]
         },
         "qwen_marking_keys": {
@@ -300,20 +300,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gannetry Seafoods in deciding whether it should launch its prawn curry at £3.80 or at £5.20 a tub.",
-        "model_answer": "Point 1: £3.80 buys trial and shelf space quickly, which an unknown partnership needs [k]. At 12,000 tubs the low price still brings in £45,600, and repeat buyers could establish the brand before the prawn price rise forces a second increase [app]. A quick trial matters because only one launch campaign is affordable [an].\n\nPoint 2: The 40-pence rise in prawn prices means £3.80 may leave almost no margin, and there is no advertising budget left to raise the price later [k]. Matching £5.20 protects profit on every tub and avoids teaching shoppers to expect discounts [app], so each sale contributes more to fixed costs [an].",
+        "question_text": "Explain two reasons why penetration pricing may help Gannetry Seafoods launch the prawn curry.",
+        "model_answer": "Point 1: A £3.80 tub is £1.40 below the established brands [app], so shoppers who would not normally risk an unknown curry may try it once [an]. That first trial matters [k] because the launch budget covers only one campaign, and repeat buyers are needed before the 12,000 tubs reach their use-by date.\n\nPoint 2: Low pricing can persuade independent grocers to stock the line. A grocer choosing between three chilled curries will favour the one most likely to sell [k], and a cheap tub widens the appeal to price-conscious shoppers [app], helping Gannetry win shelf space it could not buy with advertising [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A low launch price wins trial and shelf space",
-            "A low price can leave too little margin after a cost rise"
+            "Low price encourages trial by new customers",
+            "Retailers prefer lines that are easy to sell"
           ],
           "application_max_2": [
-            "12,000 tubs at £3.80 earn £45,600 with only one campaign",
-            "A 40-pence prawn rise and established brands at £5.20"
+            "£3.80 against rival brands at £5.20",
+            "12,000 tubs in the first launch"
           ],
           "analysis_max_2": [
-            "Repeat purchases from trial can establish the brand quickly",
-            "No budget remains to raise price later, so margin may stay thin"
+            "Trial is vital when only one campaign is affordable",
+            "Shelf space is won through likely sales"
           ]
         },
         "qwen_marking_keys": {
@@ -546,20 +546,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penharrow Seaweed Snacks in deciding whether it should accept the supermarket listing of 6,000 packs a month at £2.10.",
-        "model_answer": "Point 1: The listing would lift output from 1,600 to 6,000 packs a month, spreading harvesting and packing costs over far more units [k]. Even at £2.10 the volume could raise total contribution above present levels and turn a hobby-scale business into a national brand [app]. National distribution also raises awareness beyond the 40,000-pack specialist market [an].\n\nPoint 2: The chain pays £2.10 against £2.75 now, so each pack earns 65 pence less, and stricter packaging and reliable supply for nearly four times the volume must be funded [k]. Losing the listing later would leave the owner dependent on one buyer [app]. A small sole trader may not cope with the chain's demands [an].",
+        "question_text": "Explain two benefits to Penharrow of targeting a niche market.",
+        "model_answer": "Point 1: Small specialist buyers are less price-sensitive [k], so Penharrow can charge £2.75 a pack [an] while supermarkets demand £2.10 [app]. That extra 65 pence helps a sole trader absorb rising seaweed and packing costs without cutting quality.\n\nPoint 2: A niche lets a tiny producer compete without matching national advertising budgets [k]. Surf shops and festivals recommend products to customers who trust them [an], so 1,600 packs a month can be sold through relationships rather than expensive promotion [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A larger order spreads fixed costs over more units",
-            "A lower price and stricter terms reduce margin and add costs"
+            "Less price competition in a specialised segment",
+            "Small firms can compete without large promotion budgets"
           ],
           "application_max_2": [
-            "1,600 to 6,000 packs a month at £2.10 against £2.75",
-            "Stricter packaging and one buyer in a 40,000-pack market"
+            "£2.75 from specialists versus £2.10 demanded by the chain",
+            "1,600 packs sold through surf shops and festivals"
           ],
           "analysis_max_2": [
-            "Higher volume can raise total contribution and national awareness",
-            "Dependence on one chain and extra packaging costs raise risk"
+            "Higher price supports margin on small volume",
+            "Personal recommendation substitutes for advertising"
           ]
         },
         "qwen_marking_keys": {
@@ -668,20 +668,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerrivoe Chocolate in deciding whether Skerrivoe should launch the salted caramel bar on the report evidence or commission new research costing £9,200.",
-        "model_answer": "Point 1: The report already confirms a growing premium market and costs nothing more, so launching now could beat rivals who are also entering [k]. £9,200 is a large sum for a company selling 5,200 bars at £3.40, equal to about 2,700 bars of revenue [app], and the report may be good enough for a small trial [an].\n\nPoint 2: The report cannot answer whether customers want salted caramel, and three-year-old figures may overstate demand now rivals have entered [k]. £9,200 spent on a tasting panel and short survey would give direct evidence before moulds and packaging are bought [app], reducing the chance of a failed launch [an].",
+        "question_text": "Explain two drawbacks for Skerrivoe of relying on this market report.",
+        "model_answer": "Point 1: The figures are three years old [k], so the £18 million market and its 7% growth may no longer describe the present [app], especially as rivals have entered quickly. A launch priced from stale data could miss a market that is now crowded or slowing [an].\n\nPoint 2: The report says nothing about salted caramel [app], so it cannot show whether the 5,200 existing buyers would pay £3.40 for that flavour or how many bars they would buy [an]. Skerrivoe would be guessing at the very decision the research was meant to support [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Existing secondary data can support a quick launch",
-            "A report may be outdated and may not cover the new flavour"
+            "Secondary data may be out of date",
+            "Existing data may not answer the specific question"
           ],
           "application_max_2": [
-            "£18 million market growing 7% a year against £9,200 research cost",
-            "5,200 bars at £3.40 and rivals entering quickly"
+            "Report is three years old",
+            "No data on salted caramel"
           ],
           "analysis_max_2": [
-            "Launching first could beat rivals into the market",
-            "Direct evidence before tooling reduces the risk of a failed launch"
+            "Stale figures mislead pricing and forecasting",
+            "Flavour demand remains unknown"
           ]
         },
         "qwen_marking_keys": {
@@ -1039,20 +1039,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corrimore Bike Hire in deciding whether Corrimore should accept the hotel contract for 500 guests a month at £26 a day.",
-        "model_answer": "Point 1: The contract pays £26 a day, £8 more than the tourist rate, and 500 guaranteed hires would add £13,000 a month [k]. Corporate guests hire on weekdays when tourist demand is quieter, so the contract could use idle bikes from the 1,900 fleet [app]. That raises revenue without cutting the £18 tourist price [an].\n\nPoint 2: Delivery, helmets and staff would raise costs, and 500 bikes taken from the tourist trade could lose reliable £18 hires [k]. Putting a large share of capacity behind one hotel group leaves Corrimore exposed if the contract is not renewed [app], which threatens the £34,200 monthly tourist revenue [an].",
+        "question_text": "Explain two reasons why Corrimore might target the mass tourist market rather than the hotel contract.",
+        "model_answer": "Point 1: Tourists are many and varied [k], so a single £18 daily price and three convenient shops can fill 1,900 hires without special delivery or helmet fitting [app]. That keeps operations simple for a partnership with limited staff [an].\n\nPoint 2: The tourist trade is spread across the season [k], while 500 corporate guests a month would depend on one hotel group [app]. If that contract ended [an], Corrimore would have moved bikes and staff away from customers who can still be served every day.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher-value contract can use spare capacity",
-            "Serving one large client creates dependency and extra costs"
+            "Large customer group supports simple, standard service",
+            "Spreading risk across many customers"
           ],
           "application_max_2": [
-            "500 guests at £26 add £13,000 against £18 tourist hires",
-            "Delivery and helmets for the hotel group across three shops"
+            "1,900 hires at £18 from tourists",
+            "500 corporate guests at £26 from one hotel group"
           ],
           "analysis_max_2": [
-            "Weekday hires can add revenue without lowering the tourist price",
-            "Losing the contract would hit the £34,200 tourist base"
+            "Standard service suits limited staff",
+            "Dependence on one contract raises risk"
           ]
         },
         "qwen_marking_keys": {
@@ -1282,20 +1282,21 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunvane Furniture in deciding whether Dunvane should sell through the online retailer at 25% commission or open a third showroom for £140,000.",
-        "model_answer": "Point 1: The online retailer reaches customers beyond the two showrooms without £140,000 of capital, and 25% commission arises only when a sofa sells [k]. At 340 sofas the £97,750 cost is covered by extra volume, while retained profit stays available for stock [app]. A wider reach could raise sales above the current 340 units [an].\n\nPoint 2: The third showroom keeps the full £1,150 from every sofa and lets buyers try the product, which matters for a high-price purchase [k]. Commission of £97,750 a year is permanent, and the retailer may demand discounts that damage the brand [app], while £140,000 buys a lasting asset [an].",
+        "question_text": "Explain two factors Dunvane should consider when choosing its distribution channel.",
+        "model_answer": "Point 1: The cost of each route matters [k]. Selling through the online retailer costs £97,750 in commission on 340 sofas [app], while a third showroom needs £140,000 upfront, so the partners must compare a repeated charge with a large one-off investment [an].\n\nPoint 2: Control over how sofas are presented is also important [k]. Own showrooms let customers sit on the sofa and meet staff, whereas an online retailer decides the photographs and may discount [an], weakening the £1,150 price [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An intermediary can add volume without capital spending",
-            "Owning a showroom retains control and full margin"
+            "Cost of the channel",
+            "Degree of control over presentation and price"
           ],
           "application_max_2": [
-            "25% commission of £97,750 against £140,000 capital",
-            "340 sofas at £1,150 sold through two showrooms"
+            "£97,750 commission on 340 sofas",
+            "£140,000 for a third showroom",
+            "£1,150 price"
           ],
           "analysis_max_2": [
-            "Extra reach can cover the variable commission",
-            "Permanent commission and discounts may erode the brand"
+            "Compares variable commission with fixed investment",
+            "Online selling reduces control of price and display"
           ]
         },
         "qwen_marking_keys": {
@@ -1770,20 +1771,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carrowdore Cider in deciding whether Carrowdore should run the buy-one-get-one-half-price offer in 20 shops or spend £7,500 on radio advertising.",
-        "model_answer": "Point 1: The offer produces an immediate reason to buy and can be measured shop by shop, while radio may be heard by thousands who never shop in farm shops [k]. With flat sales, a short offer on 8,400 bottles could clear stock before the next harvest [app]. A quick promotion suits a poor harvest year [an].\n\nPoint 2: Rising apple costs mean a half-price second bottle cuts margin on every pair sold, and shoppers may wait for the next offer instead of paying £6.80 [k]. Radio builds the brand over time and reaches the whole county for a fixed £7,500 [app]. Protecting the £6.80 price preserves unit margin [an].",
+        "question_text": "Explain two reasons why a sales promotion may increase Carrowdore's sales.",
+        "model_answer": "Point 1: An offer gives shoppers a reason to choose Carrowdore now rather than another cider on the shelf [k], so a buy-one-get-one-half-price deal can lift sales in the 20 participating shops quickly [app]. Flat sales suggest the brand is being overlooked rather than rejected [an].\n\nPoint 2: A promotion encourages trial by customers who have never paid £6.80 for a premium bottle [k]. If they enjoy it, some become regular buyers, which matters [an] because 8,400 bottles a year depend on repeat trade through farm shops [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sales promotions can produce an immediate increase in purchases",
-            "Discounts reduce margin and may train buyers to wait"
+            "Short-term incentive attracts attention",
+            "Encourages trial by new customers"
           ],
           "application_max_2": [
-            "BOGOF in 20 shops for 8,400 bottles at £6.80",
-            "£7,500 radio campaign after a poor harvest"
+            "Offer in 20 farm shops",
+            "8,400 bottles at £6.80 with flat sales"
           ],
           "analysis_max_2": [
-            "Short offer can clear stock before the next harvest",
-            "Radio builds reach without cutting each bottle's margin"
+            "Immediate lift in a crowded shelf",
+            "Trial can create repeat buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -2015,20 +2016,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vellthorne Garden Rooms in deciding whether Vellthorne should spend £12,000 on customer research before designing its next model.",
-        "model_answer": "Point 1: Customers already mention planning help, insulation and matching finishes, so structured research can rank those features and show what buyers will pay [k]. £12,000 is less than half the price of one £28,000 office, and a better model could raise sales across all 26 [app]. Research also answers rivals who already advertise these features [an].\n\nPoint 2: The founder has run the business for years and the requests are already clear, so £12,000 may simply confirm what he knows [k]. That money could pay for insulation and planning support directly, giving customers the features now rather than after another design cycle [app]. Faster action could protect the 26-office volume [an].",
+        "question_text": "Explain two benefits to Vellthorne of becoming more market-oriented.",
+        "model_answer": "Point 1: Customers are asking for planning help and insulation [k], so building those into the design would make each £28,000 office easier to sell and reduce the need for discounts [an]. At 26 offices a year [app], even one extra sale adds £28,000.\n\nPoint 2: Research with 120 past customers could reveal which feature buyers value most [app], so the £12,000 is spent on changes that win orders rather than on the founder's preferences [an]. It also gives Vellthorne evidence to answer rivals who already advertise these features [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Research can rank customer priorities before design",
-            "Existing knowledge may make formal research unnecessary"
+            "Design matches what customers ask for",
+            "Research directs spending to valued features"
           ],
           "application_max_2": [
-            "£12,000 against one £28,000 office across 26 units",
-            "Requests for insulation and planning help already known"
+            "£28,000 per office and 26 offices a year",
+            "120 past customers and a £12,000 research cost"
           ],
           "analysis_max_2": [
-            "Evidence helps compete with rivals advertising similar features",
-            "Direct spending delivers requested features sooner"
+            "Better fit reduces discounting and lifts sales",
+            "Evidence supports competitive claims"
           ]
         },
         "qwen_marking_keys": {
@@ -2137,20 +2138,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vantorre Cosmetics in deciding whether Vantorre should spend £9,400 testing a new case, or commission a national survey of 1,500 users costing £4,800.",
-        "model_answer": "Point 1: The focus group has already identified the case as the problem, so testing a better case turns feedback into a change that could raise sales of 9,600 lipsticks at £12 [k]. A survey would only confirm opinions the company has already heard [app], delaying a visible improvement [an].\n\nPoint 2: Eight buyers are too few to justify £9,400, and the shade complaint may matter more than the case [k]. A survey of 1,500 costing £4,800 would show how many of the 9,600 monthly buyers share each concern before tooling is committed [app]. This avoids spending on the wrong feature [an].",
+        "question_text": "Explain two reasons why Vantorre should collect both quantitative and qualitative data.",
+        "model_answer": "Point 1: The survey shows that 170 of 250 users were satisfied with colour [app], which measures how widespread the strength is and allows Vantorre to track changes after a redesign [an]. Numbers alone, however, cannot explain the cheap feel of the case [k].\n\nPoint 2: The focus group explains why eight regular buyers were unhappy [app], pointing to the case and the shade range rather than the colour [k]. That detail guides the design of a new case, which a percentage could never reveal [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Qualitative feedback can point to a specific product problem",
-            "A larger survey can measure how widespread a complaint is"
+            "Quantitative data measures scale and allows comparison",
+            "Qualitative data explains reasons and feelings"
           ],
           "application_max_2": [
-            "Eight focus-group buyers and 9,600 lipsticks at £12",
-            "A £4,800 survey of 1,500 versus £9,400 tooling"
+            "170 of 250 users satisfied with colour",
+            "Eight regular buyers criticised case and shades"
           ],
           "analysis_max_2": [
-            "Testing the case acts quickly on known feedback",
-            "Measuring complaint rates avoids spending on the wrong feature"
+            "Numbers track improvement over time",
+            "Opinions identify what to change"
           ]
         },
         "qwen_marking_keys": {
@@ -2259,20 +2260,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanniford Watches in deciding whether Stanniford should invest the £60,000 in a smart strap or launch a cheaper watch at £45.",
-        "model_answer": "Point 1: A smart strap adds a reason to buy without abandoning the £85 classic, and the existing factory and 14-year brand support it [k]. It targets younger buyers who have moved to smartwatches while keeping older customers who value the classic face [app], protecting the 21,000-unit base [an].\n\nPoint 2: The £45 watch meets younger buyers at a price they can afford and uses simpler technology, so the £60,000 goes further [k]. Stanniford's cost base may suit a cheaper volume product better than a complex electronic accessory [app], and sales have already fallen 30% [an].",
+        "question_text": "Explain two reasons why Stanniford should use an extension strategy for its watches.",
+        "model_answer": "Point 1: The classic watch is in decline [k], with sales down 30% to 21,000 units [app], so an extension such as a smart strap could attract younger buyers before the line becomes unprofitable [an]. The factory and brand already exist, which is cheaper than starting again.\n\nPoint 2: Extension protects the £85 price and the 14-year reputation [app]. A smart strap keeps the classic face that older customers trust [k] while adding a feature students and younger workers expect, so Stanniford need not compete only on price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An accessory can extend an established product",
-            "A cheaper product can reach price-sensitive younger buyers"
+            "Decline stage threatens future sales",
+            "Extension uses existing brand and facilities"
           ],
           "application_max_2": [
-            "£60,000 smart strap linked to the £85 classic with a 14-year brand",
-            "A £45 watch aimed at students after a 30% sales fall"
+            "Sales fell from 30,000 to 21,000 units",
+            "£85 price and 14 years of trading"
           ],
           "analysis_max_2": [
-            "The strap retains older buyers while attracting younger ones",
-            "The cheaper watch may use the budget more efficiently"
+            "New feature reaches younger buyers",
+            "Keeps premium position instead of discounting"
           ]
         },
         "qwen_marking_keys": {
@@ -2381,20 +2382,21 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunlough Pottery in deciding whether Dunlough should shift most of its £22,000 promotion budget to vases.",
-        "model_answer": "Point 1: Vases earn a much higher margin at £48 and sell to hotels and restaurants that buy in larger orders, so each promotion pound can return more than on a £14 mug [k]. The mug market is already served and may only need repeat trade [app], while 900 vases offer room for growth [an].\n\nPoint 2: Mugs bring £100,800 of the £144,000 revenue, and their 7,200 units keep the kiln busy all year [k]. Cutting their promotion could reduce reliable volume, while hotels buy seasonally and may demand long payment terms [app]. Losing mug sales would strand fixed kiln costs [an].",
+        "question_text": "Explain two reasons why Dunlough's marketing mix should be consistent.",
+        "model_answer": "Point 1: Vases at £48 are a premium product for hotels [app], so promotion should show them in a restaurant setting and place them through hospitality suppliers rather than gift shops. If the same budget advertises cheap mugs [k], buyers receive a confused picture of quality [an].\n\nPoint 2: Consistency supports the price [k]. A £48 vase needs packaging [an], display and service that feel expensive, while the £14 mug can sell on value [app]; mixing the two messages weakens both and may force discounts.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher-margin products can justify more promotion",
-            "High-volume products provide steady revenue and cover fixed costs"
+            "Each element should support the same positioning",
+            "Consistency justifies the price to buyers"
           ],
           "application_max_2": [
-            "900 vases at £48 to hotels versus 7,200 mugs at £14",
-            "£22,000 budget and £100,800 of £144,000 revenue from mugs"
+            "£48 vases for hotels and restaurants",
+            "£14 mugs sold through gift shops",
+            "£22,000 promotion budget"
           ],
           "analysis_max_2": [
-            "Promoting vases can raise return per pound spent",
-            "Cutting mug promotion risks losing reliable kiln-filling volume"
+            "Wrong channel and message confuse the buyer",
+            "Packaging and service must match a premium price"
           ]
         },
         "qwen_marking_keys": {
@@ -2504,20 +2506,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ardmere Pet Nutrition in deciding whether it should launch the senior-dog range at £24.",
-        "model_answer": "Point 1: The 1,408 owners of dogs aged over eight already ask for joint care, so there is a known group to sell to [k]. At £24 a bag Ardmere earns £8 more than the current £16 price, and the 6,400-strong loyalty list gives a ready audience [app]. This could raise revenue on 4,800 bags a month and stop those owners buying a specialist senior brand [an].\n\nPoint 2: The £8,600 research and equipment must be recovered, and sales to existing £16 buyers may simply be swapped rather than added [k]. Older dogs are only 22% of the 6,400 list, so the 1,408 owners limit volume at the higher price [app]. If few switch, the £8,600 outlay could take a long time to pay back [an].",
+        "question_text": "Explain two benefits to Ardmere of segmenting the market by the age of customers' dogs.",
+        "model_answer": "Point 1: Owners of dogs over eight have a clear need for joint care and softer kibble [k], so Ardmere can design one product for them instead of spreading 4,800 bags across every type of dog [app]. A focused recipe is easier to explain on the pack [an].\n\nPoint 2: Segmentation supports a higher price [k]. Owners worried about an older dog may pay £24 rather than £16 when the food visibly meets that need [app], and 1,408 known customers give Ardmere a ready group to approach first [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Known demand from owners of older dogs for joint care",
-            "The £8,600 cost must be recovered and sales may be swapped"
+            "Identifies customers with specific unmet needs",
+            "Allows a targeted product and price"
           ],
           "application_max_2": [
-            "1,408 owners of dogs over eight on the 6,400 loyalty list",
-            "£24 price versus £16 and the £8,600 research cost"
+            "22% of 6,400 own dogs over eight, about 1,408 customers",
+            "£24 against the current £16 bag"
           ],
           "analysis_max_2": [
-            "Premium price lifts revenue and stops switching to specialist brands",
-            "Small segment and cannibalisation delay payback on £8,600"
+            "Focused design is clearer and cheaper to promote",
+            "Willingness to pay rises with a specific need"
           ]
         },
         "qwen_marking_keys": {
@@ -2996,20 +2998,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerriggan Outdoor Wear in deciding whether it should match the £110 price or fund the £38,000 repair service.",
-        "model_answer": "Point 1: The repair service strengthens the reason customers already buy, because 62% are repeat buyers who praise the free repairs [k]. It protects the £140 price, and £38,000 spent on a controlled booking system keeps the cost manageable [app]. Loyal owners are likely to value repairs more than a £30 saving [an].\n\nPoint 2: A £30 price gap is easy for shoppers to see, and £38,000 is a large fixed cost for a partnership [k]. Matching £110 keeps the jackets competitive immediately, whereas repairs may attract only customers who already buy [app]. Revenue could fall before any benefit appears [an].",
+        "question_text": "Explain two ways strong brand loyalty may help Skerriggan against the cheaper rival.",
+        "model_answer": "Point 1: Customers who already trust the jackets may keep paying £140 even [k] though the rival asks £110 [app], because they value the fit and the repairs they have received. That protects revenue on 2,700 jackets without a price cut [an].\n\nPoint 2: Loyal buyers recommend the brand to friends and return for other items [k], giving Skerriggan promotion that the rival must pay for [an]. With 62% repeat sales [app], the partnership can focus on service rather than matching every discount.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "After-sales care is already valued by repeat customers",
-            "A visible £30 price gap and a large fixed cost"
+            "Loyalty reduces the pull of a lower price",
+            "Loyal customers provide recommendations and repeat sales"
           ],
           "application_max_2": [
-            "62% repeat buyers and 2,700 jackets at £140",
-            "£38,000 repairs versus the £110 rival price"
+            "£140 against the rival's £110",
+            "62% of 2,700 jacket sales are repeat customers"
           ],
           "analysis_max_2": [
-            "Repairs protect price and revenue; a price cut sacrifices £81,000",
-            "Matching £110 is immediate but may only attract existing buyers"
+            "Trust and service offset a £30 gap",
+            "Word of mouth lowers promotion costs"
           ]
         },
         "qwen_marking_keys": {
@@ -3118,20 +3120,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ellerston Print in deciding whether it should base its press purchase on the two reports.",
-        "model_answer": "Point 1: The two reports disagree by £1.2 million on a £24 million market, which is too wide a margin for a large decision [k]. Spending £5,600 on 150 customers would reveal whether they want digital work and what they would pay [app]. Orders, not market growth, will pay for the press [an].\n\nPoint 2: The reports are already available and cover the whole market, while 150 customers would only show Ellerston's own contacts [k]. Both estimates show growth rather than decline, and £5,600 is better kept towards the press [app]. Primary data may be too narrow to guide the purchase [an].",
+        "question_text": "Explain two reasons why Ellerston's two secondary sources may give different figures.",
+        "model_answer": "Point 1: The government report and the trade journal may define the print market differently [app], with one including packaging or labels and the other counting only leaflets and magazines [an]. A wider definition would produce a larger market and a different growth rate [k].\n\nPoint 2: They may cover different periods or use different methods [k]. A journal surveying its own members could report 9% growth from a small optimistic sample [app], while official data at 4% may be based on tax returns and lag behind [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The two reports disagree widely",
-            "The reports are available and cover the whole market"
+            "Different definitions of the market",
+            "Different methods, samples or time periods"
           ],
           "application_max_2": [
-            "£1.2 million disagreement on a £24m market; £5,600 for 150 customers",
-            "1,400 jobs at £260 and both estimates show growth"
+            "4% in the government report against 9% in the journal",
+            "£24 million market before growth"
           ],
           "analysis_max_2": [
-            "Customer orders, not market growth, will pay for the press",
-            "Primary data is limited to Ellerston's own customers"
+            "Definition changes the measured size",
+            "Survey method and timing alter the figure"
           ]
         },
         "qwen_marking_keys": {
@@ -3362,20 +3364,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobblerow Deli in deciding whether it should repeat the same £6,000 campaign next year.",
-        "model_answer": "Point 1: The campaign added £4,138 a week, so the £6,000 was recovered in under two weeks, and customers and spend stayed higher afterwards [k]. Weekly customers rose to 1,240 and average spend to £16.20 [app]. Repeating it builds recognition and gives the deli a reason to attract new people [an].\n\nPoint 2: The first campaign benefited from novelty, and posters and tastings may work less well a second time [k]. £6,000 is a large share of a partnership's cash, and the rise to 1,240 may include regulars who simply spent more [app]. The gain may not be repeated [an].",
+        "question_text": "Explain two ways Cobblerow could judge whether the campaign was a success.",
+        "model_answer": "Point 1: Sales revenue rose by £4,138 a week [k], which covers the £6,000 cost in under two weeks [app], so on sales alone the campaign worked. The partners can compare this with the same weeks last year to allow for seasonal changes [an].\n\nPoint 2: Customer numbers and average spend both moved [k], showing the campaign attracted new people rather than only raising prices [app]. Repeat visits in the following month would show whether those new customers stayed [an], which matters more than a short rush.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Campaign delivered a large rise in weekly revenue",
-            "Novelty may make a repeat less effective"
+            "Compare sales or revenue before and after",
+            "Look at customer numbers, spend and repeat visits"
           ],
           "application_max_2": [
-            "£4,138 extra per week versus the £6,000 cost",
-            "1,240 customers and £16.20 spend after the campaign"
+            "Revenue up £4,138 a week against a £6,000 cost",
+            "Customers up from 1,100 to 1,240"
           ],
           "analysis_max_2": [
-            "Repetition builds recognition but may not repeat the gain",
-            "£6,000 is a large cash commitment for a partnership"
+            "Cost recovery in under two weeks suggests success",
+            "Repeat visits show whether the gain lasts"
           ]
         },
         "qwen_marking_keys": {
@@ -3608,20 +3610,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowby Sports in deciding whether it should extend its hours using this survey.",
-        "model_answer": "Point 1: Extending hours could attract the weekend users the gym needs, and the survey shows 78% support from 150 members [k]. Waiting to email 4,200 people delays a decision and may lose members to a rival that opens longer [app]. A quick decision protects membership [an].\n\nPoint 2: The sample missed weekend and evening users, exactly the people longer hours would serve, so 78% may overstate demand [k]. Emailing all 4,200 costs little and can ask which hours and what price members would accept [app]. This prevents £11,000 a year being spent on the wrong times [an].",
+        "question_text": "Explain two reasons why Harrowby's survey results may be biased.",
+        "model_answer": "Point 1: The volunteer questioned people at the gym on weekday mornings [app], so members who work then were absent and their views on opening hours are missing [an]. The 78% support may reflect only those free during the day [k].\n\nPoint 2: The yes or no format gave no room to explain when members would use the gym or what they would pay [app]. A member who wants later weekend hours is counted the same as one wanting early mornings [k], so the 117 replies cannot guide a timetable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The survey missed the users the change would serve",
-            "The survey already shows strong support"
+            "Sample taken at a time that excludes some members",
+            "Closed questions limit the information collected"
           ],
           "application_max_2": [
-            "Weekday-morning sample of 150; 117 wanted longer hours",
-            "£11,000 a year and 4,200 members contactable by email"
+            "150 people asked on weekday mornings",
+            "Only yes or no answers offered"
           ],
           "analysis_max_2": [
-            "Email can identify which hours and price, avoiding wasted spend",
-            "Delaying risks losing members to a rival opening longer"
+            "Absent groups make support look stronger",
+            "Answers cannot show which hours are wanted"
           ]
         },
         "qwen_marking_keys": {
@@ -3730,20 +3732,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashven Toys in deciding whether it should charge £19.50 instead of its £17.55 cost-plus price.",
-        "model_answer": "Point 1: £19.50 reflects what gift buyers will pay for a wooden set and adds £1.95 more than the cost-plus price on each of 9,500 sets [k]. It creates room to absorb a rise in wood or labour costs without another price change [app]. A premium suits a handmade product [an].\n\nPoint 2: At £19.50 the sets are £3.10 above the rival's £16.40 plastic version, which may push price-sensitive parents away [k]. The £17.55 price already covers costs with a 30% mark-up and keeps the set within reach [app]. It protects volume [an].",
+        "question_text": "Explain two reasons why cost-plus pricing may suit Ashven Toys.",
+        "model_answer": "Point 1: The method guarantees that each of the 9,500 sets covers its £13.50 cost and adds a margin [k][app], so the partnership does not accidentally sell below cost when wood prices rise [an]. That simplicity suits a small team without a pricing specialist.\n\nPoint 2: It is quick to apply and easy to explain to buyers [k]. A £17.55 price can be justified by the materials and labour in each set [an], which helps when gift shops compare it with the £16.40 plastic rival [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher price adds margin on every set",
-            "The rival's £16.40 price limits what buyers will pay"
+            "Ensures costs are covered with a margin",
+            "Simple and defensible to customers"
           ],
           "application_max_2": [
-            "£19.50 adds £1.95 on 9,500 sets; £3.10 above £16.40",
-            "£17.55 already gives a 30% mark-up on £13.50"
+            "£13.50 unit cost and 30% mark-up",
+            "Rival plastic set at £16.40"
           ],
           "analysis_max_2": [
-            "Premium price absorbs future cost rises",
-            "A large gap to the plastic rival may lose price-sensitive buyers"
+            "Protects profit when input costs change",
+            "Clear basis for explaining price to retailers"
           ]
         },
         "qwen_marking_keys": {
@@ -3973,20 +3975,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belthorne Opticians in deciding whether it should offer free eye tests or invest in a wider frame range.",
-        "model_answer": "Point 1: Free tests match the rival immediately and keep the 3,200 monthly customers coming through the door, where 45% buy glasses at £180 [k]. The cost is variable, and every test is a chance to prove Belthorne's better fitting [app]. Traffic is preserved [an].\n\nPoint 2: Free tests give away £60 on all 3,200 tests and may attract bargain hunters who never buy frames [k]. A £40,000 frame range gives customers a reason to choose Belthorne that the chain cannot copy, protecting the £180 average sale [app]. Free tests start a price war [an].",
+        "question_text": "Explain two ways the new chain may affect Belthorne Opticians.",
+        "model_answer": "Point 1: Free tests remove the £60 charge that customers currently pay [app], so some of the 3,200 monthly tests may move to the chain. If those customers also buy glasses at £180 [k], Belthorne loses both the test fee and the frame sale [an].\n\nPoint 2: The two-pairs-for-£99 offer changes what shoppers expect to pay [k]. Belthorne may have to justify its £180 average by emphasising fitting and lens quality [app], or accept lower prices that reduce the value of each sale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Free tests keep customers coming through the door",
-            "A wider frame range protects the £180 sale"
+            "Rival pricing can take existing customers",
+            "Competition changes customers' price expectations"
           ],
           "application_max_2": [
-            "3,200 tests at £60 and 45% buying glasses at £180",
-            "£40,000 frames versus giving away £60 on every test"
+            "Free tests against Belthorne's £60",
+            "Two pairs for £99 against a £180 average"
           ],
           "analysis_max_2": [
-            "Free tests may attract bargain hunters and start a price war",
-            "A distinctive range supports the quality claim"
+            "Loss of test fee and frame sale together",
+            "Pressure to discount or justify premium"
           ]
         },
         "qwen_marking_keys": {
@@ -4095,20 +4097,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sableford Toys in deciding whether it should pay £12,000 for the agency report.",
-        "model_answer": "Point 1: The report gives a national figure of 380,000 toys and shows Sableford's 1.7% share, which its own records cannot reveal [k]. A lender may take an independent report more seriously when Sableford borrows for machinery [app]. It also indicates room to grow [an].\n\nPoint 2: The £12,000 report is two years old and covers only large retailers, so it may miss the independent shops where Sableford sells [k]. Its own 6,400 sales at £26 show real demand, and the £12,000 is better spent on the machinery itself [app]. Its records do not show market growth though [an].",
+        "question_text": "Explain two reasons why Sableford should know the size of its market.",
+        "model_answer": "Point 1: Knowing the market is 380,000 toys lets Sableford see that 6,400 sales are about 1.7% [app], so there is room to grow without taking sales directly from rivals [an]. That supports the case for borrowing for machinery [k].\n\nPoint 2: Market size helps judge whether a sales target is realistic [k]. If the market is not growing, Sableford must win share to sell more than 6,400 toys [app], which means promotion and price competition rather than simply producing more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The report provides a national market figure and share",
-            "The report is old and covers the wrong retailers"
+            "Shows the room available for growth",
+            "Helps set realistic sales targets"
           ],
           "application_max_2": [
-            "£12,000 for 380,000-toy figure versus 6,400 sales at £26",
-            "Two-year-old data on large retailers only"
+            "6,400 toys against a 380,000 market",
+            "Borrowing planned for new machinery"
           ],
           "analysis_max_2": [
-            "An independent report may reassure a lender",
-            "Own records show demand but not market growth"
+            "Low share suggests growth potential",
+            "A static market forces competition for share"
           ]
         },
         "qwen_marking_keys": {
@@ -4217,20 +4219,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenroe Paints in deciding whether it should accept the DIY chain's offer.",
-        "model_answer": "Point 1: The chain would take 150,000 litres, over half of current output, giving volume that could lower the cost per litre and fund expansion [k]. Its 200 stores offer national exposure that 40 hardware shops cannot match [app]. The order would grow sales [an].\n\nPoint 2: The chain takes a 20% margin and 150,000 litres, so Brackenroe would depend on one buyer that can demand further discounts [k]. Losing independent shops would remove the advice and loyalty that support the £9.20 price [app]. A cancelled order would be a severe blow [an].",
+        "question_text": "Explain two advantages for Brackenroe of selling through independent hardware shops.",
+        "model_answer": "Point 1: Independent shops know the products and can advise customers [k], which suits a paint sold at £9.20 a litre where colour choice matters [app]. That service helps Brackenroe compete without national advertising [an].\n\nPoint 2: Forty small shops spread the risk [k]. If one closes or stops ordering, only a small part of the 240,000 litres is affected [app], whereas a single chain order would tie most of the output to one buyer's decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The chain offers large volume and wide exposure",
-            "A 20% margin and dependence on one buyer"
+            "Personal service and product knowledge",
+            "Sales spread across many customers"
           ],
           "application_max_2": [
-            "150,000 litres and 20% margin versus 40 independents",
+            "40 independent shops",
             "240,000 litres at £9.20"
           ],
           "analysis_max_2": [
-            "Volume could lower unit costs but creates buyer power",
-            "Losing independent shops removes personal service"
+            "Advice supports a considered purchase",
+            "Diversity of buyers reduces dependence"
           ]
         },
         "qwen_marking_keys": {
@@ -4460,20 +4462,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Garrowmere Dairy in deciding whether it should invest £120,000 in converting to organic production.",
-        "model_answer": "Point 1: Supermarkets and cafes are moving towards organic, and a premium price could lift revenue above the £15,400 a week earned now [k]. Converting early would let Garrowmere supply that demand before neighbouring farms do [app]. A premium would improve margins [an].\n\nPoint 2: The £120,000 is a heavy burden for a partnership, and two years without premium sales means the cost must be financed from standard milk at £1.10 a litre [k]. Tastes may change again, and organic certification brings inspections and higher feed costs [app]. The whole income is at risk [an].",
+        "question_text": "Explain two ways changing customer tastes may affect Garrowmere Dairy.",
+        "model_answer": "Point 1: Cafes that stop buying standard milk reduce the 14,000 litres sold each week [app], so revenue at £1.10 a litre falls without any change in price [an]. Losing a few business customers matters because each buys in bulk [k].\n\nPoint 2: Rising demand for organic milk could let Garrowmere charge a premium [k], but only after two years of conversion and £120,000 of cost [app]. Until then, the partnership carries the expense while still selling at the standard price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Demand for organic milk is rising among supermarkets",
-            "£120,000 and two years without a premium is a heavy risk"
+            "Demand shifts away from standard products",
+            "New tastes create premium opportunities at a cost"
           ],
           "application_max_2": [
-            "Premium versus £15,400 a week at £1.10; two cafes lost",
-            "14,000 litres a week and organic certification costs"
+            "14,000 litres a week at £1.10",
+            "£120,000 and two years to convert"
           ],
           "analysis_max_2": [
-            "Early conversion could win demand before rivals",
-            "The partnership must finance conversion from standard milk sales"
+            "Lost bulk customers cut revenue directly",
+            "Premium price comes only after a long, costly change"
           ]
         },
         "qwen_marking_keys": {
@@ -4582,20 +4584,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rillmere Homeware in deciding whether it should use the 22 interviews or the 400-customer questionnaire.",
-        "model_answer": "Point 1: The interviews cost £1,870 but produced reasons, not just opinions, and 14 of 22 shoppers raised delivery without prompting [k]. A postal form cannot probe an unexpected answer, so the detail helps design the service [app]. This is more useful when deciding whether to launch [an].\n\nPoint 2: Twenty-two people out of 6,200 is a very small group, and several had never used delivery, so their views may mislead [k]. The questionnaire reaches 400 customers for only £480 and would show how widespread the demand is [app]. It is far cheaper per person [an].",
+        "question_text": "Explain two advantages of interviews over a postal questionnaire for Rillmere's research.",
+        "model_answer": "Point 1: Interviewers can ask follow-up questions [k], so when shoppers mentioned they had never used delivery [an], Rillmere could discover why and what would persuade them [app]. A postal form cannot probe an unexpected answer.\n\nPoint 2: Interviews reach people who would ignore a form [k]. The 22 shoppers gave immediate replies [an], whereas a postal survey of 400 may suffer a low response rate and say nothing about those who do not reply [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews give detailed reasons",
-            "The questionnaire covers 400 customers cheaply"
+            "Follow-up questions reveal reasons",
+            "Higher response and immediate feedback"
           ],
           "application_max_2": [
-            "£1,870 for 22 interviews versus £480 for 400",
-            "14 of 22 raised delivery; 6,200 customers"
+            "22 shoppers interviewed in store",
+            "400 postal questionnaires planned"
           ],
           "analysis_max_2": [
-            "Detail helps design a service but on a tiny sample",
-            "The questionnaire shows how widespread demand is"
+            "Probing explains delivery reluctance",
+            "Non-response weakens postal evidence"
           ]
         },
         "qwen_marking_keys": {
@@ -4704,20 +4706,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnwick Boats in deciding whether it should sponsor the regatta or exhibit at the national boat show.",
-        "model_answer": "Point 1: The regatta reaches committed sailors in a setting where Tarnwick's name is seen repeatedly, and £25,000 buys a season of exposure rather than a few days [k]. The name appears on buoys and race programmes, and goodwill may produce recommendations [app]. Support for local sailing builds goodwill [an].\n\nPoint 2: A boat show puts buyers face to face with the boats, which matters for a £46,000 purchase that sailors research carefully [k]. Visitors arrive intending to compare models, so Tarnwick can answer questions and take deposits [app]. Direct inspection converts serious buyers [an].",
+        "question_text": "Explain two ways sponsoring the regatta may help Tarnwick Boats.",
+        "model_answer": "Point 1: The regatta puts the Tarnwick name in front of experienced sailors who already race and may buy a £46,000 boat [k][app], so the sponsorship reaches the right audience rather than a general crowd [an].\n\nPoint 2: Sponsorship creates goodwill and media coverage that an advert cannot buy [k]. Being linked to a respected coastal event makes the brand look established [an], which matters when a buyer is choosing among boats costing £46,000 [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Regatta builds repeated exposure and goodwill",
-            "A boat show enables direct selling to serious buyers"
+            "Reaches a targeted sailing audience",
+            "Builds reputation and goodwill through association"
           ],
           "application_max_2": [
-            "£25,000 on buoys and programmes versus a stand",
-            "38 boats at £46,000 to researching sailors"
+            "38 boats a year at £46,000",
+            "£25,000 sponsorship budget"
           ],
           "analysis_max_2": [
-            "Goodwill may produce recommendations among sailors",
-            "Face-to-face comparison can secure deposits"
+            "Audience already interested in sailing",
+            "Association signals a trustworthy brand"
           ]
         },
         "qwen_marking_keys": {
@@ -4826,20 +4828,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Strathallen Spring Water in deciding whether it should spend £150,000 on a rebrand.",
-        "model_answer": "Point 1: A 20-pence rise on 2.4 million bottles would add £480,000 of revenue if volume holds, far more than the £150,000 cost [k]. A stronger image also addresses the bottom-shelf problem in a 30 million-bottle market [app]. Higher price and visibility could lift sales [an].\n\nPoint 2: Shoppers who buy on price may reject a £1.15 bottle, and retailers may still place it low on the shelf [k]. The £150,000 is spent before any extra revenue arrives, and a new name throws away the recognition 2.4 million bottles have built [app]. The risk is high [an].",
+        "question_text": "Explain two reasons why Strathallen might rebrand its water.",
+        "model_answer": "Point 1: The plain label and bottom-shelf position signal low quality [k], which limits the price to £0.95 and makes the brand easy to ignore among 30 million bottles of competition [app]. A new look could lift it to £1.15 and earn 20 pence more on every bottle. This means a premium image supports a higher price [an], which is why it deserves real weight in Strathallen Spring Water's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Rebranding can attract retailers and younger shoppers who choose water by appearance. A distinctive bottle shape may win shelf space at eye level [k], where customers are more likely to notice it. For Strathallen Spring Water, the relevant case detail is the planned £150,000 rebrand that would give it a new name and a distinctive bottle shape plus a logo aimed at younger shoppers who choose water by appearance [app]. This means distinctive packaging improves visibility [an], which directly shapes how Strathallen Spring Water can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher price could add £480,000 of revenue",
-            "Shoppers may reject the price and the cost is upfront"
+            "Changes an unfavourable image",
+            "Can win better shelf space and new customers"
           ],
           "application_max_2": [
-            "£150,000 cost and 20c rise on 2.4m bottles at £0.95",
-            "Bottom-shelf position and 30m-bottle competition"
+            "£0.95 price and bottom-shelf placement",
+            "Planned price of £1.15"
           ],
           "analysis_max_2": [
-            "Rebrand could win shelf space and lift revenue",
-            "A new name risks losing existing recognition"
+            "Premium image supports a higher price",
+            "Distinctive packaging improves visibility"
           ]
         },
         "qwen_marking_keys": {
@@ -4948,20 +4950,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quellstone Jewellery in deciding whether it should spend £46,000 on a bridal collection.",
-        "model_answer": "Point 1: Customers already ask for matching wedding bands, so demand is visible rather than guessed, and 850 sales a year come from the age group most likely to marry [k]. A bridal range could raise the average sale above £310 and bring couples back [app]. Repeat purchases would grow revenue [an].\n\nPoint 2: The £46,000 is a large sum for a partnership selling 1,250 pieces, and bridal designs date quickly [k]. Quellstone may compete with established bridal jewellers, while display cases and a campaign add cost before a single ring is sold [app]. The outlay is risky [an].",
+        "question_text": "Explain two benefits to Quellstone of segmenting the market by buying occasion.",
+        "model_answer": "Point 1: Engagement and anniversary buyers have different needs [k], so Quellstone can design and display rings for each occasion rather than offering one general range [an]. A couple choosing an engagement ring may then return for wedding bands [app].\n\nPoint 2: Occasion segmentation supports higher prices [k]. An anniversary gift bought at £310 carries more emotion than a general piece [an], and 850 sales already come from the 25 to 40 age group most likely to marry [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Customers already ask for wedding bands",
-            "£46,000 is large and designs date quickly"
+            "Groups customers by the reason for buying",
+            "Allows products and displays to match each occasion"
           ],
           "application_max_2": [
-            "850 sales from 25-40; £46,000 cost on 1,250 pieces at £310",
-            "Display cases and campaign before any sale"
+            "1,250 pieces at an average of £310",
+            "68% of sales from customers aged 25 to 40"
           ],
           "analysis_max_2": [
-            "A bridal range could raise the average sale",
-            "Competition from established bridal jewellers"
+            "Meeting a specific occasion encourages related purchases",
+            "Emotional purchases support a higher price"
           ]
         },
         "qwen_marking_keys": {
@@ -5070,20 +5072,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornlea Florists in deciding whether it should launch the subscription based on 60 replies.",
-        "model_answer": "Point 1: The random sample shows 65% support and avoids annoying all 480 customers with calls [k]. At £28 a week even 200 subscribers would justify the £16,000 van, and launching now captures the season when flowers are plentiful [app]. Early launch builds the customer base [an].\n\nPoint 2: Sixty people is only one eighth of the list, and saying they would pay £28 is not the same as doing so every week [k]. Surveying all 480 by email costs little and shows whether enough customers would commit to cover a £16,000 van and weekly flowers [app]. It protects cash [an].",
+        "question_text": "Explain two reasons why a sample of 60 may be enough for Thornlea's research.",
+        "model_answer": "Point 1: The 60 were chosen at random from the 480 account customers [k][app], so every customer had an equal chance of being asked and the group should reflect the whole list. A clear 65% result is unlikely to be reversed by asking the remaining 420 [an].\n\nPoint 2: Telephoning 60 customers is quick and cheap for a sole trader who must also run the shop [app]. The owner needs a direction for the £16,000 van decision [an], not a perfect census [k], and a larger sample would delay the order.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Random sample shows 65% support",
-            "Stated intent may not become weekly payment"
+            "Random selection gives a representative group",
+            "Small samples save time and cost"
           ],
           "application_max_2": [
-            "39 of 60 at £28; 200 subscribers would justify £16,000",
-            "480 customers contactable by email"
+            "60 chosen from 480 account customers",
+            "39 of 60, or 65%, would subscribe"
           ],
           "analysis_max_2": [
-            "Launching now captures the season but risks overbuying",
-            "A full survey protects the £16,000 outlay"
+            "A clear majority is unlikely to change",
+            "Speed matters for the van decision"
           ]
         },
         "qwen_marking_keys": {
@@ -5192,20 +5194,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orrinvale Software in deciding whether it should spend £72,000 on a mobile app or on advertising.",
-        "model_answer": "Point 1: The mobile app attacks the cause of 110 cancellations a month, which at £14 each is £1,540 of lost revenue every month [k]. Advertising would bring new users into a product that soon loses them [app]. Fixing the product stops the leak [an].\n\nPoint 2: The £72,000 is a large development cost and rivals are already ahead, so the app may only match them [k]. Advertising could attract subscribers immediately, and the desktop product may still suit accountants who work at a desk all day [app]. Cancellations cost £18,480 a year [an].",
+        "question_text": "Explain two reasons why adding a mobile version may reduce Orrinvale's cancellations.",
+        "model_answer": "Point 1: Cancellations have risen from 40 to 110 a month [k][app] because users cannot work on a phone, so a mobile app removes the exact reason people leave. Keeping those subscribers protects monthly revenue of £47,600. This means retaining subscribers protects revenue [an], which is why it deserves real weight in Orrinvale Software's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Rival apps already run on phones [k], so the missing feature makes Orrinvale look outdated. A mobile version would let users record expenses on the move, making the app more useful and harder to cancel. For Orrinvale Software, the relevant case detail is that rival apps already run on phones [app], while its bookkeeping app only works on desktop computers. This means added convenience raises the app's value [an], which directly shapes how Orrinvale Software can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The mobile app addresses the cause of cancellations",
-            "£72,000 is large and rivals are ahead"
+            "Removes the feature causing cancellations",
+            "Matches what rival products offer"
           ],
           "application_max_2": [
-            "110 cancellations x £14 = £1,540 a month; £72,000 cost",
-            "3,400 subscribers and £47,600 monthly revenue"
+            "Cancellations up from 40 to 110 a month",
+            "3,400 subscribers paying £14"
           ],
           "analysis_max_2": [
-            "Advertising cannot fix a product customers leave",
-            "The app may only match rivals but stops the loss"
+            "Retaining subscribers protects revenue",
+            "Added convenience raises the app's value"
           ]
         },
         "qwen_marking_keys": {
@@ -5435,20 +5437,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenlow Tours in deciding whether it should add the birdwatching tours.",
-        "model_answer": "Point 1: The £690 price adds £270 per booking and moves Fenlow away from rivals who discount general holidays [k]. Six hundred bookings would use the spare coach and drivers, and specialist tours build a reputation that protects future prices [app]. New wildlife enthusiasts may book again [an].\n\nPoint 2: Specialist guides and smaller groups raise costs, and 600 bookings is only a forecast from one guide [k]. Fenlow's 5,800 general bookings at £420 are reliable, and splitting coaches between two formats may raise costs for both [app]. The core trade could be disrupted [an].",
+        "question_text": "Explain two reasons why Fenlow might add the birdwatching tours.",
+        "model_answer": "Point 1: The tours sell at £690 against £420 for a general holiday [k][app], so each booking earns £270 more and lifts margin above the thin returns on coach holidays [an]. Six hundred bookings would add revenue without filling a whole coach with discount seekers.\n\nPoint 2: A specialist tour gives Fenlow something rivals cannot easily copy and reduces the need to match their discounts [k][app]. It also reaches a different audience of wildlife enthusiasts who may book again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher £690 price lifts margin",
-            "Specialist costs and an unproven 600-booking forecast"
+            "Higher price per booking improves margin",
+            "Specialisation differentiates Fenlow from discounting rivals"
           ],
           "application_max_2": [
-            "£690 versus £420 on 600 bookings; one spare coach",
-            "5,800 general bookings at £420 and two drivers"
+            "£690 against £420 a booking",
+            "600 birdwatching bookings expected"
           ],
           "analysis_max_2": [
-            "Specialist tours reduce reliance on discounting",
-            "Running two formats may raise costs for both"
+            "Extra £270 per booking supports profit",
+            "A distinct product reduces price competition"
           ]
         },
         "qwen_marking_keys": {
@@ -5557,20 +5559,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Copperbeck Cafe in deciding whether it should install the second till for £7,200.",
-        "model_answer": "Point 1: The observation shows 45 of 120 customers leaving, which at an average spend of £6.40 is about £288 of lost sales in just three mornings [k]. A second till would recover much of that, and £7,200 is soon repaid at 900 customers a week [app]. Serving queues faster protects sales [an].\n\nPoint 2: Watching 120 customers for three mornings may catch an unusual rush, so the loss may be overstated [k]. A second till needs a trained barista whose wages add to the £7,200, and the counter has no spare space [app]. The estimate assumes every leaver would have spent £6.40 [an].",
+        "question_text": "Explain two advantages of observation for Copperbeck Cafe.",
+        "model_answer": "Point 1: Observation records what customers actually do [k], not what they say they would do, so the 45 people who left are direct evidence of lost sales [an]. A questionnaire might have produced polite answers that hid the queue problem [app].\n\nPoint 2: It is cheap and needs no research training [k], which suits a sole trader watching her own cafe over three mornings [app]. She can also see exactly when queues form, information that helps decide staffing at peak times [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Observation shows measurable lost sales",
-            "A short observation may overstate the queue problem"
+            "Records actual behaviour rather than opinions",
+            "Low cost and reveals timing of problems"
           ],
           "application_max_2": [
-            "45 of 120 leaving at £6.40 (about £288); £7,200 cost",
-            "900 customers a week and no spare counter space"
+            "120 customers watched over three mornings",
+            "45 left without buying"
           ],
           "analysis_max_2": [
-            "A till could recover sales but needs barista wages",
-            "The loss depends on leavers actually spending"
+            "Direct evidence of lost sales",
+            "Shows when extra staff are needed"
           ]
         },
         "qwen_marking_keys": {
@@ -5679,20 +5681,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmarch Garden Furniture in deciding whether it should extend its guarantee to five years.",
-        "model_answer": "Point 1: The shorter guarantee is a visible weakness beside two rivals offering five years, and customers already ask about weather damage [k]. The £28,080 a year is about 33 sets of revenue at £840, so a small rise in sales would cover it [app]. A long promise supports the price [an].\n\nPoint 2: The guarantee adds £28,080 of annual cost and may attract claims from customers who leave furniture out all winter [k]. Dunmarch could instead improve the finish and advertise that, avoiding a promise it may struggle to honour [app]. Repair claims would erode margin [an].",
+        "question_text": "Explain two reasons why a longer guarantee may increase Dunmarch's sales.",
+        "model_answer": "Point 1: Outdoor furniture is left in the rain and sun [k], so buyers worry about rot and fading [an]. A five-year promise answers that fear and matches the two rivals, removing a reason to reject Dunmarch at £840 [app].\n\nPoint 2: A long guarantee signals confidence in quality [k], which supports the price rather than inviting a discount [an]. Customers who compare three similar sets may choose the one that protects them for longer [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching rivals removes a visible weakness",
-            "£28,080 a year in extra repair cost"
+            "Reduces buyer risk on a weather-exposed product",
+            "Signals quality and supports the price"
           ],
           "application_max_2": [
-            "Two-year versus five-year guarantees; £28,080 on 780 sets at £840",
-            "Customers asking about weather damage"
+            "780 sets at £840",
+            "Two-year guarantee against rivals' five years"
           ],
           "analysis_max_2": [
-            "A small sales rise could cover the cost",
-            "Winter claims could make the promise expensive"
+            "Removes a reason to choose a rival",
+            "Confidence in quality justifies the price"
           ]
         },
         "qwen_marking_keys": {
@@ -5801,20 +5803,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrabee Spice in deciding whether it should invest £64,000 in the packing line.",
-        "model_answer": "Point 1: The catering packs would bring £52,200 in the first year from 900 packs at £58, and restaurants reorder regularly, so the £64,000 could be recovered within about two years [k]. Bulk buyers also cost less to serve than thousands of grocers [app]. Repeat orders support growth [an].\n\nPoint 2: The packing line costs more than the first year's catering revenue and needs a food-safety inspection before selling begins [k]. Restaurant demand is unproven and the partners have no experience of it [app]. Existing sales of 24,000 packs at £4.20 may suffer if the new line takes focus [an].",
+        "question_text": "Explain two reasons why selling catering packs to restaurants may help Yarrabee grow.",
+        "model_answer": "Point 1: Restaurants buy in bulk [k], so 900 packs at £58 is £52,200 from a small number of customers, far less selling effort than 24,000 retail packs at £4.20 [app]. Each restaurant order is also repeatable week after week [an].\n\nPoint 2: Catering packs use the same spice recipes and widen the customer base beyond independent grocers [k], reducing dependence on a few retailers [an]. Restaurants that like the mix may also recommend it to their customers [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Catering packs could bring £52,200 and repeat orders",
-            "The line costs more than first-year revenue and demand is unproven"
+            "Bulk buyers give large orders per customer",
+            "Wider customer base reduces dependence"
           ],
           "application_max_2": [
-            "900 packs at £58 = £52,200 versus £64,000 line",
-            "24,000 packs at £4.20 and no restaurant experience"
+            "900 packs at £58 against 24,000 packs at £4.20",
+            "£64,000 packing line"
           ],
           "analysis_max_2": [
-            "Bulk buyers are cheaper to serve than many grocers",
-            "Focus on restaurants could harm existing sales"
+            "Fewer, larger orders lower selling cost",
+            "New segment spreads risk"
           ]
         },
         "qwen_marking_keys": {
@@ -5923,20 +5925,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmorran Coach Tours in deciding whether it should spend £19,000 on wi-fi or on more legroom.",
-        "model_answer": "Point 1: Wi-fi is a visible improvement that answers one of the two main complaints without reducing the number of seats sold [k]. It can be advertised to attract new groups, and it does not cut capacity on coaches carrying 3,900 passengers at £58 [app]. New groups raise revenue [an].\n\nPoint 2: Removing six seats gives every passenger more room, which addresses the complaint mentioned most, and comfort is harder for rivals to copy than wi-fi [k]. Fewer seats mean less revenue per coach at £58 a trip [app]. Retired group travellers value comfort highly [an].",
+        "question_text": "Explain two ways poor customer satisfaction may affect Dunmorran Coach Tours.",
+        "model_answer": "Point 1: Passengers who complain about cramped seats may not book again [k], so the 3,900 trips at £58 could fall and the owner would lose repeat revenue [app][an]. A 5% complaint rate also suggests many unhappy customers who never write.\n\nPoint 2: Word of mouth spreads quickly among coach travellers [k], so complaints about comfort and no internet may discourage new groups from booking [app]. Rivals offering wi-fi then win customers without lowering their prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Wi-fi is visible and does not cut capacity",
-            "Legroom tackles the most common complaint"
+            "Dissatisfied customers do not return",
+            "Negative recommendations deter new customers"
           ],
           "application_max_2": [
-            "£19,000 wi-fi and 195 complaints; 3,900 passengers at £58",
-            "Six seats removed per coach and retired group travellers"
+            "195 complaints from 3,900 passengers",
+            "£58 per trip"
           ],
           "analysis_max_2": [
-            "Wi-fi can be advertised to win new groups",
-            "Removing seats reduces revenue per coach"
+            "Lost repeat bookings cut revenue",
+            "Reputation damage hands customers to rivals"
           ]
         },
         "qwen_marking_keys": {
@@ -6045,20 +6047,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Velindre Bakery in deciding whether it should pay £7,800 for the taste panel and trial or £3,200 for the questionnaire.",
-        "model_answer": "Point 1: Gluten-free bread succeeds or fails on taste and texture, and only a taste panel and four-week trial can test those with real customers [k]. The extra £4,600 buys evidence on repeat purchase, which a questionnaire cannot provide [app]. It reduces the risk of a failed launch [an].\n\nPoint 2: A questionnaire of 250 customers costs £3,200 and can measure how many of the 4,600 weekly customers want gluten-free bread at all [k]. If only a few do, the £7,800 trial would be wasted on a range with no market [app]. The busy owner has little spare time [an].",
+        "question_text": "Explain two reasons why Velindre should research demand before launching gluten-free bread.",
+        "model_answer": "Point 1: Separate baking equipment is expensive [k], and a range that few of the 4,600 weekly customers want would leave the bakery with idle machinery and wasted ingredients [app]. Research shows whether demand is large enough to justify the cost [an].\n\nPoint 2: Gluten-free bread must taste good and be trusted by people with a medical need [k], so a taste panel can reveal problems before launch [an]. A failed range could also damage confidence in Velindre's ordinary bread [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A trial tests taste and repeat purchase",
-            "The questionnaire cheaply sizes demand"
+            "Avoids costly equipment for unproven demand",
+            "Tests taste and trust before launch"
           ],
           "application_max_2": [
-            "£7,800 trial versus £3,200 questionnaire; 4,600 weekly customers at £5.80",
-            "Separate baking equipment at stake"
+            "4,600 customers a week spending £5.80",
+            "Separate baking equipment required"
           ],
           "analysis_max_2": [
-            "Taste evidence matters but only if a market exists",
-            "Sequencing avoids wasting the larger sum"
+            "Idle machinery and waste reduce profit",
+            "A poor product harms the wider brand"
           ]
         },
         "qwen_marking_keys": {

@@ -7999,20 +7999,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Velvetfern Cosmetics Ltd in deciding whether it should use random sampling for the £29 night cream test.",
-        "model_answer": "Point 1: Random sampling gives every customer an equal chance of selection [k], so 400 chosen from 48,000 customers should reflect the whole customer base [app]. This avoids researcher bias in who is tested [an].\n\nPoint 2: Quota sampling guarantees representation of chosen groups [k], while a random sample of 400 may contain too few older or younger buyers for a £29 night cream [app]. Velvetfern sells 22 skincare products, so tastes within the list vary widely [an].\n\nConclusion: Random selection is the fairer method, but quota sampling is more useful here; Velvetfern should use 100 from each age group and check results against overall sales.",
+        "question_text": "Explain two advantages to Velvetfern of using quota sampling rather than random sampling for this test.",
+        "model_answer": "Point 1: Quota sampling guarantees that every age group is represented [k]. With 100 customers from each of four age groups [app], Velvetfern can compare how a £29 night cream is received by younger and older buyers, which random selection might not deliver in a sample of 400 [an].\n\nPoint 2: Quotas can be filled quickly and cheaply from the customer list [k]. Researchers simply approach customers until each quota is full, so the test can start sooner and a small sample of 400 still covers all four groups [app]. That speed matters when rivals launch creams frequently [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Random sampling gives each member an equal chance of selection.",
-            "Quota sampling guarantees representation of chosen groups."
+            "Quota sampling ensures each chosen group is represented",
+            "Quotas are quick to fill and need no full list"
           ],
           "application_max_2": [
-            "Random selection of 400 from 48,000 customers for a £29 cream.",
-            "Quotas of 100 from each of four age groups."
+            "100 customers from each of four age groups",
+            "A sample of 400 customers to test a £29 cream"
           ],
           "analysis_max_2": [
-            "Random selection reduces the risk of researcher bias.",
-            "A random 400 may be too small to judge older buyers' reactions reliably."
+            "Age comparison shows which segment accepts the price",
+            "Faster fieldwork lets Velvetfern respond to rivals sooner"
           ]
         },
         "qwen_marking_keys": {
@@ -8121,20 +8121,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunhollow Brewery in deciding whether it should carry out the telephone survey instead of buying the £2,500 report.",
-        "model_answer": "Point 1: Primary research can test actual buyers' reactions [k], so Dunhollow's own 85 pubs can say if they would stock the new ale [app]. Sixty calls at £18 each cost £1,080, which is £1,420 less than the report [an].\n\nPoint 2: Secondary reports can cover national trends a local survey cannot [k], and some of the 60 landlords may not know how drinkers would respond [app]. The £2,500 report arrives immediately and is independent of the partners' hopes [an].",
+        "question_text": "Explain two advantages to Dunhollow of buying the national drinks report.",
+        "model_answer": "Point 1: The report covers the whole low-alcohol segment [k], not just Dunhollow's own pubs. It can show how fast the segment is growing nationally [app], so the partners can judge whether 240,000 litres of existing ale output gives them a base to enter it [an].\n\nPoint 2: Ready-made data saves time and is independent [k]. For £2,500 the partners receive figures immediately instead of spending weeks telephoning 60 landlords [app], and an independent report is less likely to be shaped by their own hopes for the new ale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary research can test actual buyers' reactions.",
-            "Secondary reports can cover national trends a local survey cannot."
+            "Secondary data gives a broad view of the whole market",
+            "Bought data is quick and independently produced"
           ],
           "application_max_2": [
-            "60 calls at £18 each cost £1,080 against a £2,500 report.",
-            "Sales of 240,000 litres to 85 pubs at £3.20 a litre."
+            "£2,500 for the national drinks report",
+            "240,000 litres of ale sold to 85 pubs"
           ],
           "analysis_max_2": [
-            "Dunhollow's own landlords can say if they would stock the new ale.",
-            "A national report helps set output and price once interest is confirmed."
+            "National growth trends help judge entry into low-alcohol ale",
+            "Immediate, independent evidence reduces bias and delay"
           ]
         },
         "qwen_marking_keys": {
@@ -9585,20 +9585,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gorsefield Outdoor Clothing in deciding whether it should start selling online.",
-        "model_answer": "Point 1: Direct sales can raise the margin earned on each jacket [k], so £112 online keeps more than the £71.50 left by the 45% shop margin [app]. Extra margin on 9,000 jackets could repay the £70,000 stock and website cost [an].\n\nPoint 2: Intermediaries can provide services such as fitting and advice [k], and the 22 specialist shops let buyers try a £130 jacket on [app]. If Gorsefield undercuts them they may drop the brand, and stock held online may sit unsold [an].",
+        "question_text": "Explain two advantages to Gorsefield of selling directly online rather than through specialist shops.",
+        "model_answer": "Point 1: Gorsefield would keep the whole selling price instead of losing a 45% margin [k]. At £112 online it receives £40.50 more per jacket than the £71.50 it gets from a shop selling at £130 [app], so each of the 9,000 jackets earns more [an].\n\nPoint 2: Direct selling gives the partners control of the customer relationship [k]. They can collect emails, learn which sizes sell and promote new jackets themselves, rather than depending on 22 shops to push the brand [app]. That information supports better stock decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct sales can raise the margin earned on each jacket.",
-            "Intermediaries can provide services such as fitting and advice."
+            "Direct selling removes the retailer's margin",
+            "The producer controls customer data and promotion"
           ],
           "application_max_2": [
-            "£112 online against £71.50 after the shops' 45% margin.",
-            "Twenty-two specialist shops and a £70,000 stock and website cost."
+            "£112 online versus £71.50 through a shop",
+            "22 specialist shops and 9,000 jackets a year"
           ],
           "analysis_max_2": [
-            "Extra margin on 9,000 jackets could repay the £70,000.",
-            "Dropping shops removes the fitting service that helps sell a £130 jacket."
+            "Keeping the margin raises revenue per jacket",
+            "Customer data improves stock and promotion decisions"
           ]
         },
         "qwen_marking_keys": {
@@ -9829,20 +9829,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexley Printworks in deciding whether it should spend £12,000 on the website and social media adverts.",
-        "model_answer": "Point 1: Online promotion can address a decline caused by online competition [k], so a website puts Wexley in front of couples who now design cards online [app]. It can showcase albums and stationery together and reach more of the 1,400-order market [an].\n\nPoint 2: A new product can add revenue without extra advertising spend [k], and £12,000 is heavy for a sole trader earning £133,000 [app]. Social adverts also compete with thousands of other wedding suppliers [an].\n\nConclusion: The website is the better use of the money because the cause of the decline is online, but Wexley should photograph the new £140 albums for the site so it sells a product online card tools cannot match.",
+        "question_text": "Explain two ways adding photo albums might extend the life of Wexley's product range.",
+        "model_answer": "Point 1: Albums create a second sale from the same customer [k]. A couple buying stationery at £95 could return after the wedding for a £140 album [app], so each wedding generates more revenue and the range stays relevant for longer [an].\n\nPoint 2: Albums compete with the online design services that caused the 18% fall [app]. Couples may design a card on a screen [k] but still want a printed album they can hold [an], so Wexley offers something the websites handle less well. That gives the business a new reason for customers to visit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online promotion can address a decline caused by online competition.",
-            "A new product can add revenue without extra advertising spend."
+            "New products can generate repeat sales from existing customers",
+            "Products that rivals cannot easily copy extend a range"
           ],
           "application_max_2": [
-            "£12,000 on a website after orders fell 18% from 1,400.",
-            "Photo albums priced at £140 alongside £95 stationery."
+            "Stationery orders average £95, albums sell at £140",
+            "Orders have fallen 18% in two years"
           ],
           "analysis_max_2": [
-            "Visibility online reaches couples who now design cards on screen.",
-            "Spending on albums may be cheaper than fighting for online attention."
+            "A second purchase raises revenue per wedding",
+            "Printed albums answer a gap left by online design tools"
           ]
         },
         "qwen_marking_keys": {
@@ -10077,20 +10077,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowby Hampers in deciding whether it should spend the £30,000 on six months of social media content rather than sponsoring the local food festival.",
-        "model_answer": "Point 1: Continuous online content keeps a product in front of buyers right through a season [k]. Six months of content for £30,000 would promote the summer picnic hamper across the quiet summer, when the partnership packs 7,200 hampers a year but most orders arrive in December [app]. Social media can also reach buyers beyond one town and show hampers visually, so awareness may last longer than a single festival weekend [an].\n\nPoint 2: A festival gives direct tasting and local goodwill that online content cannot match [k]. The £30,000 sponsorship puts the hampers in front of people who already enjoy local food, and the partners can count visitors who stop at the stall [app]. Social media is crowded and needs consistent skill to work, so the content may be ignored and produce fewer certain sales [an].",
+        "question_text": "Explain two advantages to Willowby of sponsoring the food festival.",
+        "model_answer": "Point 1: The festival puts the hampers in front of people who already enjoy local food [k][app]. Visitors can see and taste the summer picnic hamper, so the £30,000 reaches an audience interested in exactly that kind of product [an].\n\nPoint 2: Being named as a sponsor builds local credibility [k]. A partnership selling 7,200 hampers a year gains trust when the festival advertises its support [app], and local press may mention the name at no extra cost [an]. That reputation helps during the quiet summer months, when orders are far below December levels.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustained online content maintains awareness across a whole season",
-            "Face-to-face events give direct tasting and local goodwill"
+            "Sponsorship puts products before a relevant audience",
+            "Being associated with an event builds credibility and publicity"
           ],
           "application_max_2": [
-            "7,200 hampers a year mostly ordered in December versus quiet summer",
-            "£30,000 either for six months of content or for festival sponsorship"
+            "£30,000 sponsorship of a local food festival",
+            "Most orders arrive in December"
           ],
           "analysis_max_2": [
-            "Longer, wider visual reach can build awareness beyond one weekend",
-            "Crowded social media may be ignored unlike a measurable festival stall"
+            "Tasting reaches buyers interested in local food",
+            "Local press coverage adds free promotion and trust"
           ]
         },
         "qwen_marking_keys": {
@@ -10201,20 +10201,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornleigh Garden Rooms Ltd in deciding whether it should add a second installation team rather than open a £60,000 showroom.",
-        "model_answer": "Point 1: Capacity is the immediate problem because customers are cancelling rather than waiting [k]. Nine cancellations at £31,000 each mean £279,000 of lost revenue, so a second four-person team costing £180,000 a year could recover more than its cost by cutting the 14-week wait [app]. Shorter waits also reduce complaints and protect the premium reputation of the insulated garden offices [an].\n\nPoint 2: A permanent team adds a fixed cost that must be met even if demand falls [k]. Only 34 installations were completed last year, so demand may not stay high enough, whereas a £60,000 showroom is a one-off cost that could attract more enquiries [app]. If capacity does not rise, more enquiries would simply lengthen the queue and create more dissatisfied customers [an].",
+        "question_text": "Explain two reasons why a 14-week waiting time may damage Thornleigh Garden Rooms.",
+        "model_answer": "Point 1: Long waits cause cancellations and lost revenue [k]. Nine customers have already cancelled, which at £31,000 each means £279,000 of work lost [app][an], and customers who stay may demand discounts to accept the delay.\n\nPoint 2: Bad word of mouth damages a premium brand [k]. A buyer paying £31,000 for a garden office tells neighbours about the experience, so a 14-week wait and cancelled orders can put off the next customer before the showroom even sees them [app]. Repeat and recommended business then falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity can convert cancelled orders into completed sales",
-            "Permanent staff create fixed costs that depend on steady demand"
+            "Delays lead to cancellations and lost sales",
+            "Poor experience damages reputation and recommendations"
           ],
           "application_max_2": [
-            "9 cancellations at £31,000 each equal £279,000 lost against £180,000 team cost",
-            "£60,000 showroom and 34 installations last year"
+            "9 cancellations at £31,000 each",
+            "Customers wait 14 weeks"
           ],
           "analysis_max_2": [
-            "Shorter waits protect revenue and the premium brand",
-            "More enquiries without capacity would worsen the queue"
+            "£279,000 of lost work weakens cash flow",
+            "Word of mouth affects future high-value buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -10578,20 +10578,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenlow Motorcycles Ltd in deciding whether it should spend £240,000 on 24 magazine adverts rather than £85,000 on an email campaign.",
-        "model_answer": "Point 1: Full-page adverts can show the bike in detail and reach buyers who have never heard of Fenlow [k]. The 24 adverts cost £240,000, which fits inside the £260,000 budget, and can display the £2,150 electric bike to new readers beyond the 40,000 past buyers [app]. A brand selling only 2,800 bikes a year needs new customers, and print can build awareness that an email to existing buyers cannot [an].\n\nPoint 2: The spend consumes nearly all the budget and reaches many non-buyers [k]. It leaves just £20,000 for other promotion, while the £85,000 email campaign targets 40,000 past buyers who already know the brand and is measurable [app]. Spending £240,000 to sell 2,800 bikes is a high cost per sale, and Fenlow can count opens and clicks from the email [an].",
+        "question_text": "Explain two advantages to Fenlow of the email campaign to past buyers.",
+        "model_answer": "Point 1: The message goes to people who already know the brand [k]. 40,000 past buyers have ridden or considered a Fenlow bike [app], so an email about a new model is far more likely to be read than an advert seen by strangers [an].\n\nPoint 2: It is cheap per customer and easy to measure [k]. At £85,000 for 40,000 buyers the cost is about £2.13 each [app], well below the magazine option, and Fenlow can count how many open the email or click through. That evidence shows whether the money worked [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Print adverts can build awareness among new customers",
-            "Lower-cost targeted email gives measurable results"
+            "Existing customers are more receptive than cold audiences",
+            "Digital campaigns are cheap per contact and measurable"
           ],
           "application_max_2": [
-            "£240,000 of £260,000 budget versus £85,000 email to 40,000 buyers",
-            "2,800 bikes at £2,150 a year"
+            "40,000 past buyers",
+            "£85,000 for the six-month campaign"
           ],
           "analysis_max_2": [
-            "New-customer awareness is needed for growth",
-            "Near-total budget use and weak targeting raise cost per sale"
+            "Prior knowledge raises the chance of a response",
+            "Cost per contact and click data allow evaluation"
           ]
         },
         "qwen_marking_keys": {
@@ -10830,20 +10830,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rowancliff Outdoor Pursuits in deciding whether the owner of Rowancliff Outdoor Pursuits should buy 14 indoor climbing walls for £46,000.",
-        "model_answer": "Point 1: The winter loss is large enough to justify the investment [k]. Sixty per cent of 3,600 bookings, or 2,160 places at £52, is £112,320 of revenue a year, far more than the £46,000 cost of the walls [app]. Indoor walls would keep staff and the site earning from October to March rather than idle, and a £52 course could still be charged [an].\n\nPoint 2: The outlay is high for a sole trader and brings new operating needs [k]. Indoor walls may need different instructors and safety equipment, and could sit unused in summer, while a 25% cut to £39 could fill winter places for much less than £46,000 [app]. Discounted places may also earn less per booking than the £52 summer price [an].",
+        "question_text": "Explain two reasons why winter demand for Rowancliff's courses is lower.",
+        "model_answer": "Point 1: Cold, wet and icy weather makes outdoor climbing unpleasant and unsafe [k]. Many customers will not book a course when rock faces are slippery [an], and daylight is short, so bookings fall by 60% between October and March [app].\n\nPoint 2: Customers choose other leisure activities in winter [k]. Families and groups spend their money on indoor sports, holidays or Christmas, so the 3,600 bookings a year cluster in the warmer months when climbing is a natural day out [app]. The owner's income is therefore uneven [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New capacity can recover revenue lost in a quiet season",
-            "Large outlays and new equipment needs carry risk"
+            "Weather conditions make outdoor activity unattractive",
+            "Rivals for leisure spending increase in winter"
           ],
           "application_max_2": [
-            "2,160 lost bookings at £52 equal £112,320 against £46,000 walls",
-            "25% price cut to £39 as a cheaper alternative"
+            "Bookings fall by 60% from October to March",
+            "3,600 bookings a year at £52"
           ],
           "analysis_max_2": [
-            "Year-round use spreads the cost of staff and site",
-            "Discounting fills places but lowers revenue per booking"
+            "Safety and daylight limit winter course bookings",
+            "Competing leisure spending concentrates demand in summer"
           ]
         },
         "qwen_marking_keys": {
@@ -11209,20 +11209,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saffronwell Health Foods in deciding whether the owner of Saffronwell Health Foods should spend £7,200 on a window refit and new signs instead of a monthly email with vouchers.",
-        "model_answer": "Point 1: A modern window and signs attract passing customers the shop has never reached [k]. The £7,200 refit is a lasting improvement for the one shop, unlike emails that run for a limited period, and it can lift trade beyond the £410,000 taken now [app]. A better frontage also supports the 1,900 loyalty-card members' pride in the shop [an].\n\nPoint 2: The real loss is among 900 members who have not shopped for six months [k]. A window will not bring back someone who has changed habits, while a £7,200 email with £4 vouchers targets those members directly and can be measured by returns [app]. Spending on new passers-by ignores the loyal base that already generates most revenue [an].",
+        "question_text": "Explain two ways the email with recipes and £4 vouchers could improve customer retention at Saffronwell Health Foods.",
+        "model_answer": "Point 1: A monthly email reminds lapsed members that the shop exists [k]. Many of the 900 customers may simply have forgotten Saffronwell rather than chosen a rival [app], so a recipe and a £4 voucher give them a reason to return [an].\n\nPoint 2: Recipes show how to use the products [k], which increases their value. If customers learn new ways to cook with health foods they buy more of them, and the voucher lowers the cost of the next visit [app]. Regular contact builds a habit that keeps them away from supermarkets [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Storefront improvements attract new passing trade",
-            "Targeted incentives can reactivate lapsed known customers"
+            "Regular contact reminds customers to return",
+            "Added value and incentives encourage repeat purchase"
           ],
           "application_max_2": [
-            "£7,200 refit versus email to 900 lapsed members with £4 vouchers",
-            "Shop with 1,900 members and £410,000 sales"
+            "900 members have not shopped for six months",
+            "£4 vouchers and monthly recipes"
           ],
           "analysis_max_2": [
-            "A lasting frontage may raise awareness beyond current trade",
-            "Ignoring lapsed members wastes the chance to recover known revenue"
+            "Reminders recover customers who drifted away",
+            "Usage ideas and vouchers build a repeat-purchase habit"
           ]
         },
         "qwen_marking_keys": {
@@ -11461,20 +11461,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northfield Play Equipment in deciding whether it should spend £12,500 designing a range for nurseries and schools rather than a stand at a national family show.",
-        "model_answer": "Point 1: Schools and nurseries offer larger, repeat orders that could lift sales beyond 210 family jobs a year [k]. A dedicated £12,500 range gives the partners a specific product to show buyers who may need several frames, unlike single-family jobs averaging £3,400 [app]. Repeat replacement orders could make £714,000 of revenue more predictable [an].\n\nPoint 2: Institutional buyers often use slow formal purchasing and strict child-safety requirements [k]. The £12,500 could instead buy a stand at a family show where the partners already know how to sell to their main customers [app]. A new range may need redesign to meet standards, adding time and cost before any order [an].",
+        "question_text": "Explain two reasons why selling to nurseries and schools could raise Northfield's sales.",
+        "model_answer": "Point 1: Nurseries and schools buy in larger orders than a single family [k]. One nursery may need several climbing frames for its garden, so a handful of contracts could add substantially to the 210 jobs completed each year [app][an].\n\nPoint 2: Institutional buyers often reorder and replace equipment regularly [k]. A school that is pleased with an installation may come back as new classes grow, giving Northfield repeat business that does not depend on finding new families [app]. That makes revenue more predictable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Institutional buyers can provide large repeat orders",
-            "Formal procurement and safety rules slow institutional sales"
+            "Organisations place larger orders than households",
+            "Institutional customers provide repeat business"
           ],
           "application_max_2": [
-            "£12,500 range against 210 jobs at £3,400 and £714,000 revenue",
-            "£12,500 family show stand as the alternative"
+            "210 jobs a year at an average £3,400",
+            "Nearly all current sales are to families"
           ],
           "analysis_max_2": [
-            "Repeat orders make revenue more predictable",
-            "Compliance and delays can postpone returns on the new range"
+            "A few contracts can add many installations",
+            "Repeat institutional orders make revenue steadier"
           ]
         },
         "qwen_marking_keys": {
@@ -11587,20 +11587,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verity Home Care Ltd in deciding whether it should spend £24,000 on 12 months of social media videos rather than leaflets and a launch event.",
-        "model_answer": "Point 1: Care is bought on trust and video shows real people [k]. Twelve months at £2,000 a month let families see how carers behave before contacting a firm that currently gets most clients from GP referrals [app]. Videos can be shared by relatives far away, which widens reach beyond the 62,000 hours of care sold locally [an].\n\nPoint 2: Older clients may not use social media and videos are easily ignored [k]. Leaflets costing £18,000 reach local homes directly and leave £6,000 for a launch event where families can meet staff face to face [app]. Without paid promotion the £24,000 may produce few enquiries, whereas a printed leaflet stays in the home [an].",
+        "question_text": "Explain two reasons why social media videos might attract more private clients to Verity Home Care than leaflets.",
+        "model_answer": "Point 1: Care is a service that must be trusted [k], and video shows people rather than claims [app]. Families choosing support for a parent can see staff speaking warmly and demonstrating what a visit involves, which builds confidence that a leaflet cannot. This means seeing carers at work reassures anxious families [an], which is why it deserves real weight in Verity Home Care Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: The decision is often made by adult children who spend time online. Verity currently relies on GP referrals [app], but social media reaches family members who research care options themselves and may share the videos with relatives [k]. The reach does not depend on a single local delivery round. This means online sharing extends reach beyond one neighbourhood [an], which directly shapes how Verity Home Care Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Video builds trust by showing staff and can be shared widely",
-            "Print and events give direct, certain local contact"
+            "Video builds trust by showing real service delivery",
+            "Social media reaches family decision-makers online"
           ],
           "application_max_2": [
-            "£2,000 a month for 12 months versus £18,000 leaflets plus £6,000 event",
-            "GP referrals and 62,000 hours of care at £27"
+            "Most clients come from GP referrals",
+            "£2,000 a month for 12 months of videos"
           ],
           "analysis_max_2": [
-            "Online reach extends beyond local GP referral networks",
-            "Ignored videos may waste spend versus a retained leaflet"
+            "Seeing carers at work reassures anxious families",
+            "Online sharing extends reach beyond one neighbourhood"
           ]
         },
         "qwen_marking_keys": {
@@ -11713,20 +11713,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windermere Houseboats in deciding whether the partners at Windermere Houseboats should spend £38,000 on a photographer and a new booking website rather than refurbishing two boats.",
-        "model_answer": "Point 1: Good photographs and online booking can show the boats at their best and reach customers beyond the current 92% occupancy [k]. The £38,000 spend creates a lasting asset that can take bookings without phone calls for the six houseboats [app]. It could attract guests comparing the £1,450 price with the rival's £1,700 boats [an].\n\nPoint 2: Photographs cannot change what guests find when they arrive [k]. The gap with the rival is physical, so refurbishing two boats for £38,000 would support a £250 price rise towards £1,700 and improve reviews from real stays [app]. Better reviews would then support bookings more credibly than a website alone [an].",
+        "question_text": "Explain two ways refurbishing the boats could improve Windermere's brand image.",
+        "model_answer": "Point 1: Newer interiors remove the visible gap with the rival [k]. If the rival's boats look newer and charge £1,700 [app], refreshed boats help customers see Windermere as a quality choice rather than the cheaper option [an].\n\nPoint 2: Refurbishment justifies a higher weekly price [k]. Raising the price by £250 to £1,700 matches the rival and signals improved quality [app], so guests expect more and reviews are likely to mention the updated boats [an]. Better reviews then support future bookings.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digital assets can widen reach and take bookings",
-            "Physical refurbishment improves the real guest experience"
+            "Improved appearance raises perceived quality",
+            "A higher price can signal a better experience"
           ],
           "application_max_2": [
-            "£38,000 website against 92% occupancy at £1,450 a week",
-            "£38,000 refurbishment supporting a £250 rise to £1,700"
+            "Rival boats look newer and charge £1,700",
+            "Price rise of £250 a week"
           ],
           "analysis_max_2": [
-            "Online reach may lift occupancy above 92%",
-            "Real improvements drive reviews that justify the higher price"
+            "Refurbishment closes the visible quality gap",
+            "Guests link a higher price to a better stay"
           ]
         },
         "qwen_marking_keys": {
@@ -11839,20 +11839,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowfield Cameras in deciding whether the owner of Yarrowfield Cameras should build a £52,000 export website rather than double the shop's display space.",
-        "model_answer": "Point 1: Australia's used-lens market is worth £2,400,000 and growing 9% a year, adding about £216,000 of value that one shop cannot reach [k]. A £52,000 website opens that demand without the rent of a second premises, beyond the £1,008,000 earned from 4,800 local sales [app]. It turns a growing market into new customers for the same stock [an].\n\nPoint 2: £52,000 is a large sum for a sole trader and export brings shipping, returns and payment problems [k]. Doubling display space would serve local customers who want to inspect lenses before paying £210 and who already support 4,800 sales a year [app]. Familiar local selling is less risky than learning export procedures [an].",
+        "question_text": "Explain two reasons why selling online to Australia buyers could increase Yarrowfield's sales.",
+        "model_answer": "Point 1: Australia's market is growing [k], so there are more buyers each year [an]. A market worth £2,400,000 growing 9% adds £216,000 of value annually [app], and Yarrowfield currently relies on 4,800 local sales.\n\nPoint 2: An export website removes the limit of one shop's footfall [k]. Buyers in Australia can browse the full stock of used lenses without travelling, so the owner can sell to customers who would never visit the shop [an]. More potential buyers should mean more sales from the same stock [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Export websites access growing overseas demand",
-            "Large investment and export complexity carry risk"
+            "A growing market offers more potential customers",
+            "Online selling removes geographical limits on reach"
           ],
           "application_max_2": [
-            "£2,400,000 Australia market at 9% growth versus £52,000 website",
-            "£52,000 display space for 4,800 sales at £210"
+            "Australia market worth £2,400,000, growing 9%",
+            "4,800 sales a year at an average £210"
           ],
           "analysis_max_2": [
-            "New market adds customers without new premises rent",
-            "Local buyers value inspection and export is unfamiliar"
+            "£216,000 of annual growth is available to win",
+            "Stock can be sold beyond one shop's footfall"
           ]
         },
         "qwen_marking_keys": {
@@ -12091,20 +12091,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penhale Boat Trips Ltd in deciding whether it should buy a £46,000 glass-bottom boat instead of offering a £19 school rate.",
-        "model_answer": "Point 1: A glass-bottom boat gives passengers a clearer view of marine life and can justify a higher ticket price [k]. It is a visible improvement that rivals may lack and could attract families who have already taken a standard cruise among the 18,000 passengers a year [app]. A better product may support repeat visits from the families providing 70% of bookings [an].\n\nPoint 2: The £46,000 outlay is large against £522,000 revenue and still needs crew and maintenance [k]. The £19 school rate fills 3,000 unused weekday seats for £57,000 of revenue with no capital spending, reaching clubs and schools that book rarely [app]. Using empty seats earns money without new fixed costs [an].",
+        "question_text": "Explain two reasons why attracting school groups could benefit Penhale.",
+        "model_answer": "Point 1: School trips fill seats on weekdays when families are at work or school [k]. The £19 rate would bring 3,000 passengers into otherwise empty places [app], adding £57,000 of revenue without needing a second boat [an].\n\nPoint 2: Schools and wildlife clubs book in groups and often return each year. A successful trip can lead to repeat visits and recommendations to other schools [k], which broadens Penhale's customer base beyond the families who provide 70% of bookings [app]. That reduces dependence on one type of customer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Product improvements can create differentiation and repeat visits",
-            "Using spare capacity avoids new capital costs"
+            "Group bookings fill off-peak capacity",
+            "Repeat educational visits broaden the customer base"
           ],
           "application_max_2": [
-            "£46,000 boat against £522,000 revenue",
-            "£19 rate filling 3,000 weekday seats for £57,000"
+            "3,000 weekday seats at £19",
+            "Families provide 70% of bookings"
           ],
           "analysis_max_2": [
-            "Better viewing may lift repeat family bookings",
-            "Empty seats can be filled without new fixed costs"
+            "£57,000 from seats that would otherwise be empty",
+            "Less reliance on a single customer type"
           ]
         },
         "qwen_marking_keys": {
@@ -12217,20 +12217,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skylark Childcare in deciding whether it should cut its fees by 8% to £1,085.60 instead of running a £9,500 campaign of open days and local adverts.",
-        "model_answer": "Point 1: An 8% cut to £1,085.60 gives parents a clear saving and may fill twelve empty places quickly [k]. With a new nursery opening in March, a lower fee makes Skylark more attractive to families comparing two nurseries [app]. Filling places keeps the two nurseries busy and maintains the £1,359,360 income potential [an].\n\nPoint 2: The cut costs £94.40 a place a month, about £108,748.80 a year across 96 places [k]. The campaign costs only £9,500 and can win places without reducing income from parents already paying £1,180 [app]. A fee cut also starts price competition with the new nursery as soon as it opens [an].",
+        "question_text": "Explain two ways the open days and local adverts could fill Skylark's empty places.",
+        "model_answer": "Point 1: Open days let parents see the nursery before choosing [k]. Parents decide childcare on trust, so visiting the rooms and meeting staff is more convincing than a leaflet [an], and twelve empty places could be filled by families who see the setting [app].\n\nPoint 2: Local adverts reach families before the new nursery opens in March [k]. Being visible while parents are comparing options helps Skylark win bookings first [an], and a £9,500 campaign is far cheaper than losing fee income from 96 places [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price cuts can win customers during increased competition",
-            "Blanket fee cuts reduce income from all places"
+            "Open days build trust through direct experience",
+            "Early local promotion wins customers before a rival opens"
           ],
           "application_max_2": [
-            "£1,085.60 after 8% cut and £108,748.80 across 96 places",
-            "£9,500 campaign and 12 empty places with nursery opening in March"
+            "Twelve places are empty",
+            "New nursery opens nearby in March"
           ],
           "analysis_max_2": [
-            "Lower fees may fill places before the rival opens",
-            "Cut affects all 96 places and invites price competition"
+            "Seeing the setting persuades parents to book",
+            "Early visibility secures bookings ahead of the rival"
           ]
         },
         "qwen_marking_keys": {

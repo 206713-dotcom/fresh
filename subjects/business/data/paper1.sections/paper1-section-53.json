@@ -6925,20 +6925,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Auckland Eco Cleaning in deciding whether it should borrow at 8% rather than lease the new equipment.",
-        "model_answer": "Point 1: [k] Borrowing builds an owned asset over time. [app] Auckland Eco Cleaning can borrow £33,000 after £12,000 retained profit to buy the £45,000 equipment. [an] Ongoing cleaning contracts can cover £2,640 interest, so the asset is kept.\n\nPoint 2: [k] Leasing avoids a large commitment and may cover repairs. [app] Lease payments suit a founder who wants to avoid lump sums. [an] Ownership is not gained, and total lease costs can exceed the loan over time.\n\nConclusion: Choose the loan if cleaning contracts are secure. Ownership is worth more than leasing once £2,640 interest is affordable and the £12,000 reserve stays intact.",
+        "question_text": "Explain two factors Auckland Eco Cleaning should consider before choosing leasing or a loan.",
+        "model_answer": "Point 1: Ownership [k]. A loan leads to owning the £45,000 equipment [app], while leasing keeps ownership with the supplier. This means the loan builds an asset [an], making this more than a short-term issue for Auckland Eco Cleaning and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Cost [k]. The loan costs £2,640 interest yearly [app], but lease payments may include maintenance. This means leasing may include maintenance [an], so managers at Auckland Eco Cleaning need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan builds an owned asset",
-            "Leasing avoids a large commitment and may cover repairs"
+            "Ownership",
+            "Cost of finance"
           ],
           "application_max_2": [
-            "£33,000 loan after £12,000 profit buys £45,000 equipment",
-            "£2,640 interest is covered by cleaning contracts"
+            "£45,000 equipment",
+            "£2,640 interest"
           ],
           "analysis_max_2": [
-            "Ownership adds value once interest is paid",
-            "Leasing avoids lump sums but gives no asset"
+            "Loan builds an asset",
+            "Leasing may include maintenance"
           ]
         },
         "qwen_marking_keys": {
@@ -9398,20 +9398,21 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pontevedra Seafood Coop in deciding whether it should take the £36,000 loan at 6.5% for the new freezer.",
-        "model_answer": "Point 1: [k] The loan funds the freezer without losing member control. [app] Pontevedra Seafood Coop can borrow £36,000 after £14,000 retained profit to reach the £50,000 freezer. [an] Better storage may raise fish prices and cover the £2,340 interest.\n\nPoint 2: [k] Fish landings vary, so income is uncertain. [app] The £2,340 interest is due even in poor months. [an] Heavy debt conflicts with members' wish to avoid it, and the £14,000 reserve could cover smaller needs.\n\nConclusion: Borrow only if a repayment fund is set up. A 6.5% loan is risky while landings are uncertain, so protect the £14,000 reserve against poor months.",
+        "question_text": "Explain two factors the cooperative should consider before taking the loan.",
+        "model_answer": "Point 1: Cost [k]. The loan costs £2,340 interest yearly [app], which must come from fish sales. This means interest reduces the surplus [an], which directly shapes how Pontevedra Seafood Coop can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Repayment risk [k]. Landings vary by season [app], so fixed repayments could be hard in poor months. This means fixed repayments are risky [an], with clear effects on Pontevedra Seafood Coop's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan funds the asset without losing control",
-            "Variable landings make fixed interest risky"
+            "Cost of borrowing",
+            "Repayment risk"
           ],
           "application_max_2": [
-            "£36,000 loan after £14,000 profit funds the £50,000 freezer",
-            "£2,340 interest due in poor months"
+            "£2,340 interest",
+            "£36,000 loan",
+            "varying landings"
           ],
           "analysis_max_2": [
-            "Better storage may raise fish prices",
-            "Heavy debt conflicts with members' wishes"
+            "Interest reduces surplus",
+            "Fixed repayments risky"
           ]
         },
         "qwen_marking_keys": {

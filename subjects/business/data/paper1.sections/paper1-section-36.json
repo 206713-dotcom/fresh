@@ -7396,20 +7396,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensby Hotels Ltd in deciding whether it should add the £2.00 tourist tax to room rates.",
-        "model_answer": "Point 1: Passing on the tax raises £49,640 a year and protects a margin already squeezed by 3.9% inflation [k]. A £2.00 addition is small beside the £80 rate and is easy to explain to guests [app], so revenue rises with little risk [an].\n\nPoint 2: With only 68 of 96 rooms occupied, a higher headline rate may lose bookings to hotels that absorb the tax [k]. Empty rooms still cost money to clean and heat [app], so lost occupancy could cost more than the tax collected [an].",
+        "question_text": "Explain two effects of 3.9% inflation on Ravensby Hotels Ltd.",
+        "model_answer": "Point 1: Energy and food costs rise [k]. A hotel with fixed room rates of £80 cannot reprice nightly [an], so 3.9% inflation compresses the margin on every occupied room [app].\n\nPoint 2: Guests negotiate harder on price [k]. Households facing 3.9% inflation take shorter breaks, and with 68 of 96 rooms sold the hotel has spare capacity it may fill only by discounting [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Passing on a tax protects margin with little price increase",
-            "A higher room rate can reduce occupancy and revenue"
+            "Operating costs rise across the board",
+            "Guests become more price-conscious"
           ],
           "application_max_2": [
-            "£49,640 recovered against £80 rates and 3.9% inflation",
-            "68 of 96 rooms occupied means empty-room costs matter"
+            "Inflation of 3.9%",
+            "Room rate of £80"
           ],
           "analysis_max_2": [
-            "Certain extra revenue offsets rising energy and food costs",
-            "Lost bookings on empty rooms could exceed the tax gained"
+            "Fixed rates squeeze margin on each room",
+            "Spare rooms encourage discounting"
           ]
         },
         "qwen_marking_keys": {

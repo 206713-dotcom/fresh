@@ -3009,20 +3009,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchard Vale Cider Ltd in deciding whether it should raise cider prices by 5%.",
-        "model_answer": "Point 1: A 5% rise would add about £114,000 [k], covering most of the £130,000 concentrate increase on £2,280,000 revenue [app]; that protects the margin squeezed by 4.4% inflation [an].\n\nPoint 2: With inflation at 4.4%, UK pubs may reject higher prices [k], and Orchard Vale's pub contracts in Hereford could be lost [app]; losing contracts would cost more than the £114,000 gained [an].\n\nConclusion: Raise prices by about 3% rather than 5%; that recovers much of the £130,000 while protecting the pub contracts vital to the Hereford business.",
+        "question_text": "Explain two effects of 4.4% inflation on Orchard Vale Cider Ltd.",
+        "model_answer": "Point 1: Higher input costs [k]. Apple concentrate rose £130,000 [app], cutting profit on £2,280,000 sales in Hereford. This means profit falls if prices are held [an], making this more than a short-term issue for Orchard Vale Cider Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Pub resistance [k]. Pubs facing 4.4% inflation may reject a 5% price rise [app], risking the firm's contracts. This puts contracts at risk if prices are raised [an], so managers at Orchard Vale Cider Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 5% rise adds £114,000 of revenue",
-            "Pubs may resist price rises during inflation"
+            "Costs increase",
+            "Customers resist price rises"
           ],
           "application_max_2": [
-            "Covers most of the £130,000 concentrate rise",
-            "Risks Hereford pub contracts on £2,280,000 sales"
+            "£130,000 concentrate rise",
+            "UK pubs face 4.4% inflation"
           ],
           "analysis_max_2": [
-            "Protects margin squeezed by 4.4% inflation",
-            "Lost contracts would outweigh the revenue gain"
+            "Profit falls if prices held",
+            "Contracts at risk if raised"
           ]
         },
         "qwen_marking_keys": {
@@ -4115,20 +4115,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobbleridge Footwear Ltd in deciding whether it should raise shoe prices by 6%.",
-        "model_answer": "Point 1: A 6% rise would add £171,000 [k], covering the £165,000 leather increase on £2,850,000 revenue [app]; that protects margin as 5.8% inflation raises other costs [an].\n\nPoint 2: With inflation at 5.8%, dearer shoes in Krakow may lose customers [k], and two orders have already gone to cheaper imports [app]; a price rise could accelerate that trend [an].\n\nConclusion: Raise prices by about 5% and seek small cost savings; that nearly covers £165,000 while limiting the risk of lost shoe sales in Krakow.",
+        "question_text": "Explain two effects of 5.8% inflation on Cobbleridge Footwear Ltd.",
+        "model_answer": "Point 1: Cost squeeze [k]. Leather rose £165,000 [app], eroding profit on £2,850,000 sales in Krakow. This means profit falls [an], so it affects Cobbleridge Footwear Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Customer caution [k]. Polish shoppers facing 5.8% inflation may delay shoe purchases [app], so a 6% rise could cut volume. This means volume may fall after a price rise [an], making this more than a short-term issue for Cobbleridge Footwear Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 6% rise yields £171,000",
-            "Higher prices may lose customers to imports"
+            "Input costs rise",
+            "Consumers spend less"
           ],
           "application_max_2": [
-            "Covers £165,000 leather rise on £2,850,000",
-            "Two orders already lost to cheaper imports"
+            "£165,000 leather rise",
+            "5.8% inflation in Poland"
           ],
           "analysis_max_2": [
-            "Protects margin under 5.8% inflation",
-            "Price rises could speed loss of orders"
+            "Profit falls",
+            "Volume may fall after price rise"
           ]
         },
         "qwen_marking_keys": {
@@ -4976,20 +4976,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowbank Dairies Ltd in deciding whether it should build the £520,000 treatment pond.",
-        "model_answer": "Point 1: The pond treats 5,400,000 litres yearly and ends the £90,000 order [k], protecting Auckland's streams [app]; cleaner water reduces the risk of losing the dairy's licence [an].\n\nPoint 2: £520,000 is heavy against £4,250,000 revenue [k], and the order is smaller than the investment [app]; cash could instead expand milk processing [an].\n\nConclusion: Build the pond; recurring £90,000 penalties and the risk to the licence make £520,000 worthwhile over time. In this case, It discharges 18,000 litres of wash water daily and faces a £90,000 compliance order.",
+        "question_text": "Explain two reasons for Willowbank Dairies Ltd to treat its wash water.",
+        "model_answer": "Point 1: Avoid the £90,000 order [app]. A compliance penalty reduces profit on £4,250,000 sales in Auckland [k]. This means profit is reduced [an], so managers at Willowbank Dairies Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Protect waterways [k]. Wash water with milk fats harms streams near Auckland [app], risking the dairy's licence. This means the licence may be lost [an], so it affects Willowbank Dairies Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The pond ends the compliance order",
-            "The investment is large versus revenue"
+            "Penalties cut profit",
+            "Environmental harm creates risk"
           ],
           "application_max_2": [
-            "Treats 5,400,000 litres; ends £90,000 order",
-            "£520,000 against £4,250,000 revenue"
+            "£90,000 order on £4,250,000",
+            "Streams near Auckland"
           ],
           "analysis_max_2": [
-            "Cleaner streams protect the licence",
-            "Cash could fund other expansion"
+            "Profit reduced",
+            "Licence may be lost"
           ]
         },
         "qwen_marking_keys": {
@@ -5345,20 +5345,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunegrass Textiles Ltd in deciding whether it should install the £390,000 water-recycling system.",
-        "model_answer": "Point 1: Recycling cuts 1,200,000 litres of yearly water use and water bills [k], protecting rug making in water-scarce Marrakesh [app]; new dry-season restrictions could halt dyeing without it [an].\n\nPoint 2: £390,000 is expensive against £2,720,000 sales [k], and water may remain affordable [app]; the cash could fund more looms instead [an].\n\nConclusion: Install the system; water shortages in Morocco threaten long-term production and lower bills help repay £390,000. In this case, Dunegrass Textiles Ltd is a private limited company weaving rugs in Marrakesh, Morocco, with sales of £2,720,000.",
+        "question_text": "Explain two reasons for Dunegrass Textiles Ltd to recycle water.",
+        "model_answer": "Point 1: Water scarcity [k]. Using 1,200,000 litres yearly worsens shortages in Marrakesh [app], risking community conflict. This means community risk is reduced [an], so managers at Dunegrass Textiles Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Lower bills [k]. Recycling cuts water purchases, protecting profit on £2,720,000 sales in Morocco [app]. This means the margin is protected [an], so it affects Dunegrass Textiles Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling saves water and bills",
-            "The system is expensive"
+            "Conserve scarce resource",
+            "Reduce operating costs"
           ],
           "application_max_2": [
-            "Saves 1,200,000 litres yearly in Marrakesh",
-            "£390,000 against £2,720,000 sales"
+            "1,200,000 litres in Marrakesh",
+            "£2,720,000 sales"
           ],
           "analysis_max_2": [
-            "Restrictions could halt dyeing",
-            "Cash could fund other equipment"
+            "Community risk reduced",
+            "Margin protected"
           ]
         },
         "qwen_marking_keys": {
@@ -6332,20 +6332,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skye Ferries Ltd in deciding whether it should raise fares by 8%.",
-        "model_answer": "Point 1: An 8% fare rise helps cover the £252,000 fuel increase and £300,000 subsidy loss [k], keeping winter sailings from Portree [app]; island residents would still reach the mainland [an].\n\nPoint 2: Higher fares could reduce passenger numbers [k], and cutting quiet routes saves fuel faster [app]; islanders depend on ferries and may not afford 8% more [an].\n\nConclusion: Raise fares about 4% and trim the quietest winter sailings; that shares the £552,000 cost pressure without pricing islanders off the ferries.",
+        "question_text": "Explain two effects of the fuel price rise on Skye Ferries Ltd.",
+        "model_answer": "Point 1: Higher costs [k]. Fuel rose 14% to £2,052,000 [app], squeezing profit on £4,700,000 revenue from Portree. This means profit is reduced [an], which is why it deserves real weight in Skye Ferries Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Fare pressure [k]. The £300,000 subsidy cut plus fuel rise may force 8% higher fares [app], deterring passengers. This means higher fares cut demand [an], which directly shapes how Skye Ferries Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fares can cover fuel and subsidy losses",
-            "Higher fares may deter passengers"
+            "Fuel costs increase",
+            "Prices may rise"
           ],
           "application_max_2": [
-            "£252,000 fuel and £300,000 subsidy losses",
-            "Islanders depend on Portree ferries"
+            "14% rise to £2,052,000",
+            "£300,000 subsidy cut"
           ],
           "analysis_max_2": [
-            "Keeping sailings maintains the lifeline",
-            "Quiet route cuts save fuel quickly"
+            "Profit reduced",
+            "Higher fares cut demand"
           ]
         },
         "qwen_marking_keys": {
@@ -6947,20 +6947,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Baikal Fish Ltd in deciding whether it should target South Korean buyers.",
-        "model_answer": "Point 1: A 9% quota cut removes £307,800 of sales [k], and South Korea could replace them while the 8% weaker rouble helps exports [app]; new buyers reduce dependence on Japanese quotas [an].\n\nPoint 2: Korean buyers may want different species and pay less [k], while Japanese importers demand faster delivery [app]; winning Korean orders takes time [an].\n\nConclusion: Enter the South Korean market; the £307,800 loss and 8% currency gain make diversification worthwhile with careful product choice. In this case, Baikal Fish Ltd is a private limited company freezing fish in Irkutsk, Russia, and exports £3,420,000 to Japan each year.",
+        "question_text": "Explain two effects of the 8% rouble depreciation on Baikal Fish Ltd.",
+        "model_answer": "Point 1: Higher local earnings [k]. Each yen converts into more roubles, boosting the £3,420,000 income in Irkutsk. For Baikal Fish Ltd, the relevant case detail is the 8% fall in the rouble against the yen on £3,420,000 of fish exports to Japan [app]. This means revenue per unit rises [an], which is why it deserves real weight in Baikal Fish Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Quota pressure [k]. A 9% cut removes £307,800 of sales [app], partly cancelling the currency gain. This means volume loss offsets the gain [an], which directly shapes how Baikal Fish Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Korea can replace lost sales",
-            "Korean buyers may pay less"
+            "Exports earn more local currency",
+            "Quotas limit sales"
           ],
           "application_max_2": [
-            "£307,800 lost; 8% weaker rouble",
-            "Japanese importers demand faster delivery"
+            "8% rouble fall aids conversion",
+            "£307,800 lost"
           ],
           "analysis_max_2": [
-            "Diversification cuts quota dependence",
-            "Product choice matters for new buyers"
+            "Revenue per unit rises",
+            "Volume loss offsets gain"
           ]
         },
         "qwen_marking_keys": {
@@ -7441,20 +7441,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbour Stone Ltd in deciding whether it should raise its stone prices by 5% or keep prices to hold construction contracts.",
-        "model_answer": "Point 1: [k] Raising prices passes rising costs to buyers and can protect the margin on each sale. [app] A 5% rise on £2,460,000 of limestone blocks gives £123,000, more than the £95,000 diesel increase. [an] This keeps profit per block stable and funds the higher fuel bill without cutting output in Valletta.\n\nPoint 2: [k] Higher prices may lose customers to cheaper substitutes, cutting total revenue. [app] Maltese builders warned they may switch to concrete if Harbour Stone Ltd raises prices, risking the £2,460,000 of construction contracts. [an] Losing even a few large contracts would cost more than the £123,000 gained, leaving idle cutting capacity.",
+        "question_text": "Explain two effects of 4.9% inflation on Harbour Stone Ltd.",
+        "model_answer": "Point 1: Rising costs [k]. Diesel rose £95,000 [app], cutting profit on £2,460,000 sales in Valletta. This means profit falls [an], with clear effects on Harbour Stone Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Contractor resistance [k]. Maltese builders facing 4.9% inflation may reject a 5% rise [app], risking orders. This puts contracts at risk if prices are raised [an], which is why it deserves real weight in Harbour Stone Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises pass costs to customers and protect margin",
-            "Higher prices may drive customers to substitutes and cut revenue"
+            "Costs increase",
+            "Customers resist price rises"
           ],
           "application_max_2": [
-            "5% rise on £2,460,000 limestone sales yields £123,000 against £95,000 diesel costs",
-            "Maltese builders may switch to concrete, risking £2,460,000 of contracts"
+            "£95,000 diesel rise",
+            "4.9% in Malta"
           ],
           "analysis_max_2": [
-            "Protects profit per block and funds fuel without cutting Valletta output",
-            "Lost contracts and idle cutting capacity would exceed the £123,000 gain"
+            "Profit falls",
+            "Contracts at risk if raised"
           ]
         },
         "qwen_marking_keys": {
@@ -7699,20 +7699,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pacific Pearl Ltd in deciding whether it should seek Australian buyers or accept lower prices from Japanese buyers.",
-        "model_answer": "Point 1: [k] New markets replace sales lost to trade restrictions. [app] An 8% quota cut removes £222,400 of pearl sales, and Australia is a nearer market without that quota. [an] Finding Australian buyers would restore revenue and reduce reliance on Japan.\n\nPoint 2: [k] New buyers may pay lower prices and the currency move reduces earnings. [app] Australian buyers may pay less for pearls, while a 3% stronger Pacific franc cuts the yen value of all exports. [an] Lower prices plus the currency effect could leave the £2,780,000 trade less profitable even with more sales.",
+        "question_text": "Explain two effects of the franc appreciation on Pacific Pearl Ltd.",
+        "model_answer": "Point 1: Lower local earnings [k]. Each yen converts into fewer francs, reducing the £2,780,000 income in Papeete [app]. This means revenue is pulled down [an], with clear effects on Pacific Pearl Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Quota pressure [k]. An 8% cut removes £222,400 of sales [app], worsening the currency effect. This means volume loss compounds it [an], which is why it deserves real weight in Pacific Pearl Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New markets replace sales lost to quotas",
-            "New buyers and stronger currency can reduce earnings"
+            "Exports earn less local currency",
+            "Quotas restrict sales"
           ],
           "application_max_2": [
-            "8% quota cut removes £222,400 and Australia has no such quota",
-            "3% stronger franc reduces yen earnings from £2,780,000 of pearls"
+            "3% franc rise",
+            "£222,400 lost"
           ],
           "analysis_max_2": [
-            "Restores revenue and cuts reliance on Japan",
-            "Lower prices plus currency effect reduce profit on the pearl trade"
+            "Revenue falls",
+            "Volume loss compounds it"
           ]
         },
         "qwen_marking_keys": {
@@ -7953,20 +7953,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Xingu Nuts Ltd in deciding whether it should spend £420,000 on sustainable collection training or keep clearing land.",
-        "model_answer": "Point 1: [k] Sustainable methods protect the resource and customer goodwill. [app] Training would halt the 140 hectares of clearing and answer the boycott threat to £3,120,000 of sales. [an] Protecting the forest secures future nut supplies and keeps the European retailer's orders.\n\nPoint 2: [k] The cost is high and the threat may not be real. [app] £420,000 equals £3,000 per hectare for a nut collector, and campaigners may never actually boycott. [an] Spending heavily on an uncertain threat could drain cash from the Brazilian business.",
+        "question_text": "Explain two reasons for Xingu Nuts Ltd to adopt sustainable collection.",
+        "model_answer": "Point 1: Avoid boycott [k]. Campaigners threaten sales of £3,120,000 [app], so better practices protect Brazilian buyers. This means a boycott would cut revenue [an], with clear effects on Xingu Nuts Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Protect forest [k]. Stopping the 140 hectares cleared preserves the resource the firm depends on near Manaus [app]. This means future nut supply is secured [an], which is why it deserves real weight in Xingu Nuts Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainable methods protect resources and customer goodwill",
-            "High cost may not be justified if threat is uncertain"
+            "Reputation protects sales",
+            "Resource conservation"
           ],
           "application_max_2": [
-            "Training halts 140 hectares clearing and answers boycott on £3,120,000 sales",
-            "£420,000 is £3,000 per hectare and boycott may not occur"
+            "£3,120,000 at risk",
+            "140 hectares cleared"
           ],
           "analysis_max_2": [
-            "Secures future nut supply and keeps retailer orders",
-            "Spending on an uncertain threat drains Brazilian cash"
+            "Boycott would cut revenue",
+            "Future nut supply secured"
           ]
         },
         "qwen_marking_keys": {
@@ -8207,20 +8207,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Baltic Amber Ltd in deciding whether it should buy the £380,000 polishing machines or raise prices by 6%.",
-        "model_answer": "Point 1: [k] Machines cut unit costs and reduce reliance on scarce labour. [app] At 3.5% unemployment, Polish jewellers compete for the same polishers, and £380,000 machines would lower labour needs in Gdansk. [an] Lower unit costs would protect the margin on £1,980,000 of sales.\n\nPoint 2: [k] Buying machines requires costly borrowing while a price rise is quick. [app] At 5.8% interest the machines cost £22,040 a year, whereas a 6% price rise brings cash immediately. [an] The interest adds a fixed cost before the machines deliver savings.",
+        "question_text": "Explain two effects of 3.5% unemployment on Baltic Amber Ltd.",
+        "model_answer": "Point 1: Wage pressure [k]. At 3.5% unemployment [app], Polish polishers demand higher pay, raising costs on £1,980,000 sales. This means costs rise per piece [an], making this more than a short-term issue for Baltic Amber Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Strong demand [k]. Low unemployment means more spending in Gdansk, supporting jewellery sales [app]. This means volume is supported [an], so managers at Baltic Amber Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery lowers unit costs and labour dependence",
-            "Price rises are quicker than funded investment"
+            "Labour scarcity raises wages",
+            "Incomes boost demand"
           ],
           "application_max_2": [
-            "3.5% unemployment and competition for polishers in Gdansk",
-            "5.8% interest gives £22,040 charge versus quick 6% rise"
+            "3.5% in Poland",
+            "£1,980,000 sales"
           ],
           "analysis_max_2": [
-            "Lower unit costs protect £1,980,000 margin",
-            "Interest adds fixed cost before savings arrive"
+            "Costs rise per piece",
+            "Volume supported"
           ]
         },
         "qwen_marking_keys": {
@@ -8334,20 +8334,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sundown Solar Ltd in deciding whether it should buy the £330,000 recovery line or keep paying the disposal levy.",
-        "model_answer": "Point 1: [k] Recovery avoids levies and recovers useful material. [app] The line would end the £74,000 levy and recover 7.8 tonnes of material from the 12 tonnes of broken panels. [an] Reused material cuts raw material purchases, supporting the £4,080,000 panel trade in Jaipur.\n\nPoint 2: [k] The equipment is costly and savings may be slow. [app] £330,000 is a big outlay against £4,080,000 sales, and recovered material may not cover running costs. [an] Cash spent on the line could delay other investment.\n\nConclusion: The levy and material savings justify the investment. Buy the line: avoided levies plus 7.8 tonnes of reused material should repay £330,000 over time.",
+        "question_text": "Explain two benefits of the recovery line for Sundown Solar Ltd.",
+        "model_answer": "Point 1: Levy avoided [k]. The £74,000 disposal levy ends when panels are recycled [app], protecting £4,080,000 sales. This means profit is improved [an], making this more than a short-term issue for Sundown Solar Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Material recovered [k]. Some 7.8 tonnes can re-enter production in Jaipur [app], cutting raw material purchases. This means input costs are lowered [an], so managers at Sundown Solar Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recovery avoids disposal levies and returns material",
-            "High equipment cost may delay other investment"
+            "Levy saved",
+            "Materials reused"
           ],
           "application_max_2": [
-            "Ends £74,000 levy and recovers 7.8 tonnes from 12 tonnes of panels",
-            "£330,000 is large against £4,080,000 sales in Jaipur"
+            "£74,000 levy on 12 tonnes",
+            "7.8 tonnes recovered"
           ],
           "analysis_max_2": [
-            "Reused material cuts purchases and supports panel sales",
-            "Outlay could delay other spending"
+            "Profit improved",
+            "Input costs lowered"
           ]
         },
         "qwen_marking_keys": {
@@ -8588,20 +8588,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meadowlands Dairy Ltd in deciding whether it should raise cheese prices by 5% or hold prices to keep supermarket listings.",
-        "model_answer": "Point 1: [k] Higher prices recover increased costs and protect profit. [app] A 5% rise on £5,240,000 gives £262,000, covering the £230,000 milk increase during 5.1% inflation. [an] This restores margin on cheese sold through Irish supermarkets.\n\nPoint 2: [k] Price increases may lose key customers. [app] Irish supermarkets facing 5.1% inflation have demanded a firm price and may drop cheese that rises 5%, risking the £5,240,000 trade. [an] Losing listings would cut sales more than the £262,000 gained.\n\nConclusion: A smaller rise with negotiation is safer than the full 5%. Raise about 4% and talk to retailers, recovering most of £230,000 while protecting Cork listings.",
+        "question_text": "Explain two effects of 5.1% inflation on Meadowlands Dairy Ltd.",
+        "model_answer": "Point 1: Cost squeeze [k]. Milk rose £230,000 [app], cutting profit on £5,240,000 sales in Cork. This means profit falls [an], which directly shapes how Meadowlands Dairy Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Buyer resistance [k]. Irish supermarkets facing 5.1% inflation may reject a 5% rise [app], risking listings [an]. This puts listings at risk, with clear effects on Meadowlands Dairy Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices recover costs and protect margin",
-            "Price rises risk losing important customers"
+            "Input costs rise",
+            "Customers resist hikes"
           ],
           "application_max_2": [
-            "5% rise on £5,240,000 gives £262,000 against £230,000 milk rise",
-            "Supermarkets demand firm price and may drop cheese at 5%"
+            "£230,000 milk rise",
+            "5.1% in Ireland"
           ],
           "analysis_max_2": [
-            "Restores margin on Irish supermarket cheese",
-            "Lost listings would exceed the £262,000 gain"
+            "Profit falls",
+            "Listings at risk"
           ]
         },
         "qwen_marking_keys": {
@@ -9350,20 +9350,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Avonmouth Cement Ltd in deciding whether it should raise cement prices by 6% or hold prices to keep construction accounts.",
-        "model_answer": "Point 1: [k] Price rises recover costs and protect margin. [app] A 6% rise on £6,120,000 gives £367,200, covering the £310,000 energy increase during 5.6% inflation. [an] This protects profit on each bag of cement sold in Bristol.\n\nPoint 2: [k] Price rises may lose customers in a slowing market. [app] Bristol builders facing 5.6% inflation and a slowdown may switch suppliers if cement rises 6%, risking major construction accounts. [an] Losing accounts would cost more than the £367,200 gained.\n\nConclusion: A moderate rise balances cost recovery and customer retention. Raise about 5% to cover most of £310,000 while keeping the Bristol construction accounts behind £6,120,000 revenue.",
+        "question_text": "Explain two effects of 5.6% inflation on Avonmouth Cement Ltd.",
+        "model_answer": "Point 1: Cost pressure [k]. Energy rose £310,000 [app], squeezing profit on £6,120,000 sales in Bristol. This means profit falls [an], so it affects Avonmouth Cement Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Buyer resistance [k]. Builders facing 5.6% inflation may resist a 6% rise [app], risking construction accounts [an]. This puts accounts at risk, making this more than a short-term issue for Avonmouth Cement Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises recover costs and protect margin",
-            "Price rises may lose customers in a weak market"
+            "Costs rise",
+            "Customers resist hikes"
           ],
           "application_max_2": [
-            "6% rise on £6,120,000 gives £367,200 against £310,000 energy",
-            "Bristol builders may switch suppliers at 6%"
+            "£310,000 energy rise",
+            "5.6% in UK"
           ],
           "analysis_max_2": [
-            "Protects profit per bag of cement",
-            "Lost accounts exceed the £367,200 gain"
+            "Profit falls",
+            "Accounts at risk"
           ]
         },
         "qwen_marking_keys": {
@@ -9477,20 +9477,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tasmanian Timber Ltd in deciding whether it should install the £980,000 kiln filters or keep paying the carbon price.",
-        "model_answer": "Point 1: [k] Filters cut emissions and the carbon bill. [app] Installing them would end the £75,400 yearly bill and cut 1,450 tonnes of emissions in Hobart. [an] This improves the green image of the business and protects its £3,940,000 revenue.\n\nPoint 2: [k] The filters cost far more than one year's carbon bill. [app] £980,000 exceeds the £75,400 annual cost, and the £3,940,000 revenue may need other investment. [an] The large outlay could limit funds for other improvements.\n\nConclusion: Phase in the filters rather than paying the price indefinitely. Introduce filters over time, since the £52 per tonne price will persist and cutting emissions protects the Hobart timber business.",
+        "question_text": "Explain two effects of the carbon price on Tasmanian Timber Ltd.",
+        "model_answer": "Point 1: Higher costs [k]. The £75,400 bill cuts profit on £3,940,000 revenue in Hobart [app]. This means profit falls [an], so it affects Tasmanian Timber Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Cleaner incentive [k]. At £52 per tonne [app], £980,000 filters look better over time, reducing emissions. This means filters may repay slowly [an], making this more than a short-term issue for Tasmanian Timber Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filters cut emissions and the carbon bill",
-            "Equipment cost exceeds one year of carbon charges"
+            "Costs increase",
+            "Encourages green technology"
           ],
           "application_max_2": [
-            "Ends £75,400 bill and 1,450 tonnes of emissions in Hobart",
-            "£980,000 far above £75,400 with £3,940,000 revenue"
+            "£75,400 on £3,940,000",
+            "£52 per tonne"
           ],
           "analysis_max_2": [
-            "Improves green image and protects revenue",
-            "Large outlay limits other investment"
+            "Profit falls",
+            "Filters may repay slowly"
           ]
         },
         "qwen_marking_keys": {
@@ -9857,20 +9857,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yellowstone Bottling Ltd in deciding whether it should buy the £720,000 bottle-washing line or keep paying the recycling levy.",
-        "model_answer": "Point 1: [k] Reuse cuts bottle purchases and avoids levies. [app] The line would end the £105,000 levy and reduce buying 30 million new bottles, protecting £5,580,000 of sales. [an] Stricter US rules on single-use bottles would also be met.\n\nPoint 2: [k] The line is expensive and customers may resist reused bottles. [app] £720,000 is a large outlay, and customers may prefer single-use bottles for hygiene. [an] Hygiene concerns could limit savings if customers reject washed bottles.\n\nConclusion: The levy and likely stricter rules justify the line. Buy the washing line: avoided levies and lower bottle costs should repay £720,000 while cutting Denver plastic waste.",
+        "question_text": "Explain two benefits of the bottle-washing line for Yellowstone Bottling Ltd.",
+        "model_answer": "Point 1: Levy avoided [k]. The £105,000 recycling levy ends when bottles are reused [app], protecting £5,580,000 sales. This means profit is improved [an], so managers at Yellowstone Bottling Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Lower bottle costs [k]. Reusing bottles cuts purchases of new plastic in Denver [app], raising margin. This means resource costs are lowered [an], so it affects Yellowstone Bottling Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reuse cuts purchases and avoids levies",
-            "High cost and customer resistance reduce benefits"
+            "Levy saved",
+            "Material costs fall"
           ],
           "application_max_2": [
-            "Ends £105,000 levy and 30 million new bottles on £5,580,000",
-            "£720,000 outlay; customers may prefer single-use"
+            "£105,000 levy",
+            "30 million bottles reused"
           ],
           "analysis_max_2": [
-            "Meets stricter US single-use rules",
-            "Hygiene concerns may limit savings"
+            "Profit improved",
+            "Resource costs lowered"
           ]
         },
         "qwen_marking_keys": {
@@ -9984,20 +9984,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highland Salmon Ltd in deciding whether it should seek Spanish buyers or cut prices to keep French orders.",
-        "model_answer": "Point 1: [k] New markets replace restricted sales and benefit from currency. [app] A 10% quota cut removes £362,000 of sales, and the 4% weaker pound helps salmon exports to Spain. [an] Spanish buyers would restore lost revenue and cut reliance on France.\n\nPoint 2: [k] New buyers may want different products and pay less. [app] Spanish buyers may prefer cheaper local fish and demand different smoking, while the 4% pound move still affects French trade. [an] Adapting the product and accepting lower prices could reduce the £3,620,000 margin.",
+        "question_text": "Explain two effects of the 4% pound depreciation on Highland Salmon Ltd.",
+        "model_answer": "Point 1: Higher local earnings [k]. Each euro converts into more pounds, boosting the £3,620,000 income in Stornoway [app]. This means revenue per unit rises [an], so managers at Highland Salmon Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Quota pressure [k]. A 10% cut removes £362,000 of sales [app], partly cancelling the currency gain. This means volume loss offsets the gain [an], so it affects Highland Salmon Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New markets replace restricted sales and gain from currency",
-            "New buyers may demand changes and lower prices"
+            "Exports earn more local currency",
+            "Quotas limit sales"
           ],
           "application_max_2": [
-            "10% quota cut removes £362,000; 4% weaker pound helps exports",
-            "Spanish buyers may prefer cheaper fish and different smoking"
+            "4% pound fall aids conversion",
+            "£362,000 lost"
           ],
           "analysis_max_2": [
-            "Restores revenue and cuts reliance on France",
-            "Product adaptation and lower prices reduce margin"
+            "Revenue per unit rises",
+            "Volume loss offsets gain"
           ]
         },
         "qwen_marking_keys": {
@@ -10111,20 +10111,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coppervalley Wires Ltd in deciding whether it should borrow £760,000 for a new drawing machine or keep the old one.",
-        "model_answer": "Point 1: [k] New machinery lowers unit costs and waste. [app] A new machine would cut waste and help absorb the £290,000 copper rise in Cairo. [an] Lower unit costs would protect the margin on £4,860,000 of wire sales.\n\nPoint 2: [k] Borrowing is expensive when rates are high. [app] At 8.2% interest the £760,000 costs £62,320 a year, and Egyptian power cuts add to risk. [an] Interest and unreliable power could delay the savings from the machine.\n\nConclusion: Delay borrowing until conditions improve. Tackle the copper rise first, then borrow for the machine when 8.2% rates ease, as £62,320 is costly now.",
+        "question_text": "Explain two effects of the 8.2% interest rate on Coppervalley Wires Ltd.",
+        "model_answer": "Point 1: Costly borrowing [k]. The £62,320 interest comes before the machine saves money [app], affecting £4,860,000 sales. This means interest must be paid before any savings appear [an], so managers at Coppervalley Wires Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Copper pressure [k]. A £290,000 cost rise already strains cash in Cairo [app], so debt adds risk. This means debt raises vulnerability [an], so it affects Coppervalley Wires Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery lowers unit costs and waste",
-            "High interest and power cuts add borrowing risk"
+            "Borrowing cost rises",
+            "Other costs strain cash"
           ],
           "application_max_2": [
-            "Machine absorbs £290,000 copper rise in Cairo",
-            "8.2% gives £62,320 interest plus power cuts"
+            "£62,320 on £760,000",
+            "£290,000 copper rise"
           ],
           "analysis_max_2": [
-            "Lower unit costs protect £4,860,000 margin",
-            "Interest and power cuts delay savings"
+            "Interest before savings",
+            "Debt raises vulnerability"
           ]
         },
         "qwen_marking_keys": {
@@ -10238,20 +10238,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosebay Cosmetics Ltd in deciding whether it should install the £390,000 recovery unit or keep discharging solvent.",
-        "model_answer": "Point 1: [k] Recovery avoids fines and protects reputation. [app] The unit would stop 280,000 litres of solvent yearly and the £72,000 fine, protecting the £3,180,000 perfume brand. [an] A cleaner process supports the natural and pure image marketed in Provence.\n\nPoint 2: [k] The unit is costly and recovery may be slow. [app] £390,000 is large against £3,180,000 sales, and solvent recovery may take time to pay off. [an] Cash spent on equipment could limit other brand investment.\n\nConclusion: Reputation and fine avoidance justify the unit. Install it: protecting the natural perfume brand in Provence and avoiding the £72,000 fine outweighs £390,000.",
+        "question_text": "Explain two consequences of the solvent release for Rosebay Cosmetics Ltd.",
+        "model_answer": "Point 1: Fine risk [k]. A £72,000 penalty would cut profit on £3,180,000 sales in Provence [app]. This means profit falls [an], so managers at Rosebay Cosmetics Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Reputation harm [k]. Chemical pollution near Provence damages the natural image of perfume [app], risking buyers. This means sales may suffer [an], so it affects Rosebay Cosmetics Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recovery avoids fines and protects reputation",
-            "High cost and slow recovery limit benefits"
+            "Fines reduce profit",
+            "Reputation damage"
           ],
           "application_max_2": [
-            "Stops 280,000 litres and £72,000 fine on £3,180,000 brand",
-            "£390,000 large against sales and slow to repay"
+            "£72,000 fine on £3,180,000",
+            "Provence environment"
           ],
           "analysis_max_2": [
-            "Supports natural and pure image in Provence",
-            "Outlay limits other brand investment"
+            "Profit falls",
+            "Sales may suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -10492,20 +10492,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchard Gate Wines Ltd in deciding whether it should raise wine prices by 15% or hold prices to protect export contracts.",
-        "model_answer": "Point 1: [k] Price rises recover costs during inflation. [app] A 15% rise on £4,240,000 gives £636,000, covering the £380,000 grape increase at 18% inflation. [an] This restores margin on wine made in Mendoza.\n\nPoint 2: [k] Price rises can lose export buyers to competitors. [app] Overseas distributors facing 18% Argentine inflation may reject a 15% rise and switch to cheaper Chilean wines. [an] Losing contracts would cost more than £636,000.\n\nConclusion: A smaller rise with renegotiation is safer. Raise about 12% and renegotiate contracts, covering the £380,000 rise while keeping the vital Mendoza export relationships.",
+        "question_text": "Explain two effects of 18% inflation on Orchard Gate Wines Ltd.",
+        "model_answer": "Point 1: Cost surge [k]. Grapes rose £380,000 [app], eroding profit on £4,240,000 sales in Mendoza. This means profit falls [an], so managers at Orchard Gate Wines Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Buyer resistance [k]. Overseas distributors facing 18% Argentine inflation may reject a 15% rise [app], risking contracts [an]. This puts export contracts at risk, so it affects Orchard Gate Wines Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises recover costs during inflation",
-            "Price rises risk losing buyers to competitors"
+            "Costs rise sharply",
+            "Customers resist price rises"
           ],
           "application_max_2": [
-            "15% gives £636,000 against £380,000 at 18% inflation",
-            "Distributors may switch to cheaper Chilean wines"
+            "£380,000 grape rise",
+            "18% inflation in Argentina"
           ],
           "analysis_max_2": [
-            "Restores Mendoza wine margins",
-            "Lost contracts exceed £636,000"
+            "Profit falls",
+            "Export contracts at risk"
           ]
         },
         "qwen_marking_keys": {
@@ -10619,20 +10619,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Blue Ridge Textiles Ltd in deciding whether it should install the £440,000 water-recycling plant or keep drawing fresh water.",
-        "model_answer": "Point 1: [k] Recycling cuts water use and bills. [app] The plant would cut 182,000 litres of weekly use and reduce water purchases, protecting £3,680,000 of fabric sales. [an] Less abstraction eases stress on the Asheville river and reduces bills.\n\nPoint 2: [k] The plant is costly and water may be cheap. [app] £440,000 is a large outlay against £3,680,000 sales, and water may remain cheap for now. [an] Spending heavily on cheap water could delay other investment.\n\nConclusion: Long-term river stress justifies the plant. Install it: protecting the stressed Asheville river and lowering water bills helps repay £440,000 over time.",
+        "question_text": "Explain two reasons for Blue Ridge Textiles Ltd to recycle water.",
+        "model_answer": "Point 1: River stress [k]. Drawing 182,000 litres weekly worsens pressure on the Asheville river [app], risking restrictions. This means restrictions risk is reduced [an], so managers at Blue Ridge Textiles Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Lower bills [k]. Recycling reduces water purchases, protecting profit on £3,680,000 sales [app]. This means the margin is protected [an], so it affects Blue Ridge Textiles Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling cuts water use and bills",
-            "High cost may not pay if water stays cheap"
+            "Conserve scarce water",
+            "Cut costs"
           ],
           "application_max_2": [
-            "Plant cuts 182,000 litres weekly on £3,680,000 sales",
-            "£440,000 large outlay while water is cheap"
+            "182,000 litres weekly",
+            "£3,680,000 sales"
           ],
           "analysis_max_2": [
-            "Eases river stress and reduces bills",
-            "Heavy spending delays other investment"
+            "Restrictions risk reduced",
+            "Margin protected"
           ]
         },
         "qwen_marking_keys": {
@@ -10873,20 +10873,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maple Ridge Syrup Ltd in deciding whether it should buy the £410,000 evaporators or raise syrup prices by 6%.",
-        "model_answer": "Point 1: [k] Equipment cuts labour dependence and unit costs. [app] At 4.1% unemployment Quebec workers seek higher pay, and £410,000 evaporators would cut labour needs. [an] Lower unit costs would protect margins as Canadian syrup demand grows.\n\nPoint 2: [k] Borrowing is costly while a price rise is fast. [app] At 5.3% interest the evaporators cost £21,730 a year, while a 6% rise brings cash quickly. [an] Interest adds a fixed cost before the equipment pays off.\n\nConclusion: Raise prices first given rising Canadian demand. Use the 6% rise to offset wages now and buy evaporators when 5.3% rates fall.",
+        "question_text": "Explain two effects of 4.1% unemployment on Maple Ridge Syrup Ltd.",
+        "model_answer": "Point 1: Wage pressure [k]. At 4.1% unemployment [app], Quebec workers seek higher pay, raising costs on £2,940,000 sales. This means costs rise per unit [an], which directly shapes how Maple Ridge Syrup Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Strong demand [k]. Low unemployment supports Canadian spending on syrup, sustaining sales volume [app]. This means volume is supported [an], with clear effects on Maple Ridge Syrup Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment cuts labour costs and unit costs",
-            "Price rises are faster than funded investment"
+            "Labour scarcity raises wages",
+            "Incomes support demand"
           ],
           "application_max_2": [
-            "4.1% unemployment pushes Quebec wages up",
-            "5.3% gives £21,730 charge versus quick 6% rise"
+            "4.1% in Canada",
+            "£2,940,000 sales"
           ],
           "analysis_max_2": [
-            "Protects margin as syrup demand grows",
-            "Interest adds cost before savings arrive"
+            "Costs rise per unit",
+            "Volume supported"
           ]
         },
         "qwen_marking_keys": {
@@ -11000,20 +11000,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Emerald Isle Hotels Ltd in deciding whether it should install the £430,000 composting plant or keep paying disposal charges.",
-        "model_answer": "Point 1: [k] Composting ends fines and cuts charges. [app] Processing 204 tonnes yearly would end the £75,000 fine and lower charges, protecting the Killarney hotels. [an] A greener image would attract Irish tourists who expect high standards.\n\nPoint 2: [k] The plant is costly and the fine may not recur. [app] £430,000 is large against £2,820,000 revenue, and the threatened fine may not be repeated. [an] The outlay could strain hotel cash without a guaranteed fine.\n\nConclusion: Standards and fine avoidance justify the plant. Install it: greener hotels and avoided £75,000 fines justify £430,000 over time in Killarney.",
+        "question_text": "Explain two benefits of a composting plant for Emerald Isle Hotels Ltd.",
+        "model_answer": "Point 1: Avoid the £75,000 fine [k][app]. Composting 204 tonnes yearly removes the penalty risk, protecting £2,820,000 revenue. This means profit is protected [an], which directly shapes how Emerald Isle Hotels Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Lower charges [k]. Less waste sent away cuts bills in Killarney, raising profit per guest. For Emerald Isle Hotels Ltd, the relevant case detail is the 17 tonnes of waste its Killarney guests generate monthly [app], which the £430,000 composting plant would treat on site. This means the margin improves [an], with clear effects on Emerald Isle Hotels Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Composting avoids fines and cuts charges",
-            "High cost may not be warranted if fine is rare"
+            "Fine avoided",
+            "Disposal costs fall"
           ],
           "application_max_2": [
-            "204 tonnes yearly ends £75,000 fine in Killarney",
-            "£430,000 large against £2,820,000; fine uncertain"
+            "£75,000 fine risk",
+            "204 tonnes composted"
           ],
           "analysis_max_2": [
-            "Greener image attracts high-standard Irish tourists",
-            "Outlay strains cash without guaranteed fine"
+            "Profit protected",
+            "Margin improves"
           ]
         },
         "qwen_marking_keys": {
@@ -11381,20 +11381,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ebony Furniture Ltd in deciding whether it should buy the £280,000 briquette machine or keep paying the levy.",
-        "model_answer": "Point 1: [k] The machine turns waste into saleable fuel. [app] It would end the £58,000 levy and turn 19 tonnes of offcuts into briquettes, which Ghanaian fuel sellers have offered to buy. [an] Fuel sales would add income to the Kumasi workshop.\n\nPoint 2: [k] The machine is costly and demand for briquettes is uncertain. [app] £280,000 is large against £2,350,000 sales, and buyers for briquettes may not be reliable. [an] Uncertain demand could leave the firm with unused machinery.\n\nConclusion: Equipment plus a ready buyer makes the investment sensible. Buy the machine: avoided levy and briquette sales should repay £280,000 while cutting Ghana waste.",
+        "question_text": "Explain two benefits of the briquette machine for Ebony Furniture Ltd.",
+        "model_answer": "Point 1: Levy avoided [k]. The £58,000 charge ends when offcuts become briquettes [app], protecting £2,350,000 sales. This means profit is improved [an], making this more than a short-term issue for Ebony Furniture Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Fuel product [k]. Briquettes can be sold as cooking fuel in Kumasi [app], adding income to the workshop. This means new revenue offsets the machine cost [an], so managers at Ebony Furniture Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Waste-to-product machinery creates income",
-            "High cost and uncertain demand reduce benefits"
+            "Levy saved",
+            "By-product sold"
           ],
           "application_max_2": [
-            "Ends £58,000 levy and makes briquettes from 19 tonnes",
-            "£280,000 large against £2,350,000; demand uncertain"
+            "£58,000 levy on 19 tonnes",
+            "Briquettes sold in Kumasi"
           ],
           "analysis_max_2": [
-            "Adds workshop income from fuel sales",
-            "Uncertain demand may idle the machine"
+            "Profit improved",
+            "New revenue offsets machine"
           ]
         },
         "qwen_marking_keys": {
@@ -11635,20 +11635,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonegate Builders Ltd in deciding whether it should raise apartment prices by 7% or keep prices to sell units faster.",
-        "model_answer": "Point 1: [k] Price rises recover costs and protect margin. [app] A 7% rise on £5,380,000 gives £376,600, covering the £260,000 steel increase at 6.4% inflation. [an] This protects profit on each apartment in Tbilisi.\n\nPoint 2: [k] Price rises may slow sales in a cautious market. [app] Georgian buyers facing 6.4% inflation and higher borrowing costs are already delaying purchases, so 7% could slow sales further. [an] Unsold apartments tie up cash and could cost more than £376,600.\n\nConclusion: A smaller rise balances cost and sales speed. Raise about 5% to cover most of £260,000 while keeping apartments attractive to Tbilisi buyers.",
+        "question_text": "Explain two effects of 6.4% inflation on Stonegate Builders Ltd.",
+        "model_answer": "Point 1: Cost squeeze [k]. Steel rose £260,000 [app], cutting profit on £5,380,000 sales in Tbilisi. This means profit falls [an], which is why it deserves real weight in Stonegate Builders Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Buyer caution [k]. Georgians facing 6.4% inflation may delay apartment purchases [app], so a 7% rise could slow sales. This means higher prices may cut sales [an], which directly shapes how Stonegate Builders Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises recover costs and protect margin",
-            "Price rises can slow sales in a weak market"
+            "Input costs rise",
+            "Demand falls"
           ],
           "application_max_2": [
-            "7% gives £376,600 against £260,000 steel at 6.4%",
-            "Georgian buyers delaying purchases at 6.4% inflation"
+            "£260,000 steel rise",
+            "6.4% in Georgia"
           ],
           "analysis_max_2": [
-            "Protects profit per apartment",
-            "Unsold units tie up cash"
+            "Profit falls",
+            "Higher prices may cut sales"
           ]
         },
         "qwen_marking_keys": {
@@ -11762,20 +11762,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Golden Sands Resorts Ltd in deciding whether it should install the £410,000 recycling plant or keep paying cleanup charges.",
-        "model_answer": "Point 1: [k] Recycling avoids fines and protects appeal. [app] Processing 192 tonnes yearly would end the £69,000 fine and keep Djerba beaches clean for the £3,460,000 resorts. [an] Clean beaches drive bookings and protect tourism income.\n\nPoint 2: [k] The plant is costly and the fine may not recur. [app] £410,000 is a big outlay for three hotels, and the fine may not be repeated. [an] The cost could strain cash without a guaranteed penalty.\n\nConclusion: Beach appeal justifies the investment. Install the plant: clean Djerba beaches and avoided £69,000 fines justify £410,000 over time.",
+        "question_text": "Explain two reasons to tackle plastic waste at Golden Sands Resorts Ltd.",
+        "model_answer": "Point 1: Avoid the £69,000 fine [app]. A penalty cuts into £3,460,000 revenue [k], lowering profit in Djerba. This means profit is hit by penalties [an], which is why it deserves real weight in Golden Sands Resorts Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Protect beach appeal [app]. Plastic spoils the coastline tourists visit [k], so recycling protects future bookings. This means bookings fall if beaches are dirty [an], which directly shapes how Golden Sands Resorts Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling avoids fines and protects beach appeal",
-            "High cost may not be warranted if fine is rare"
+            "Fines reduce profit",
+            "Environment underpins tourism"
           ],
           "application_max_2": [
-            "192 tonnes ends £69,000 fine and protects £3,460,000 tourism",
-            "£410,000 big for three hotels; fine uncertain"
+            "£69,000 fine on £3,460,000",
+            "Beaches in Djerba"
           ],
           "analysis_max_2": [
-            "Clean beaches drive bookings",
-            "Outlay strains cash without guaranteed fine"
+            "Profit hit by penalties",
+            "Bookings fall if beaches dirty"
           ]
         },
         "qwen_marking_keys": {
@@ -12143,20 +12143,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willow Creek Dairy Ltd in deciding whether it should build the £470,000 treatment pond or keep discharging effluent.",
-        "model_answer": "Point 1: [k] Treatment avoids fines and protects waterways. [app] The pond would treat 6,600,000 litres yearly, end the £84,000 fine and protect Waikato waterways. [an] It would also reduce the risk of losing the dairy's operating licence.\n\nPoint 2: [k] The pond is costly and the fine may not recur. [app] £470,000 is large against £4,560,000 revenue, and the fine may not be repeated. [an] The outlay could strain farm cash without a guaranteed penalty.\n\nConclusion: Repeated fines and licence risk justify the pond. Build it: protecting Waikato waterways and the operating licence is worth more than £470,000 over time.",
+        "question_text": "Explain two reasons to treat the dairy effluent.",
+        "model_answer": "Point 1: Avoid the £84,000 fine [app]. A penalty cuts profit on £4,560,000 revenue in Waikato [k]. This means profit falls [an], which is why it deserves real weight in Willow Creek Dairy Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Protect streams. Effluent harms waterways near the Waikato farm [k], risking the dairy's operating licence. For Willow Creek Dairy Ltd, the relevant case detail is the 22,000 litres of effluent produced daily in Waikato [app], which could harm nearby streams. This means licence risk threatens trade [an], which directly shapes how Willow Creek Dairy Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Treatment avoids fines and protects waterways",
-            "High cost may not be warranted if fine is rare"
+            "Fines reduce profit",
+            "Environmental harm creates risk"
           ],
           "application_max_2": [
-            "Pond treats 6,600,000 litres and ends £84,000 fine in Waikato",
-            "£470,000 large against £4,560,000; fine uncertain"
+            "£84,000 fine on £4,560,000",
+            "6,600,000 litres yearly"
           ],
           "analysis_max_2": [
-            "Reduces risk of losing operating licence",
-            "Outlay strains cash without guaranteed fine"
+            "Profit falls",
+            "Licence risk threatens trade"
           ]
         },
         "qwen_marking_keys": {
@@ -12270,20 +12270,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Baltik Seafood Ltd in deciding whether it should seek Polish buyers or cut prices to keep Swedish orders.",
-        "model_answer": "Point 1: [k] Nearby markets replace restricted sales. [app] A 9% quota cut removes £230,400 of sales, and Poland is a nearby market without that restriction. [an] Polish buyers would restore lost revenue and cut transport costs from Klaipeda.\n\nPoint 2: [k] New buyers may pay less while the currency affects trade. [app] Polish buyers may pay less, and a 4% weaker pound still affects the £2,560,000 Swedish trade. [an] Lower prices could reduce the margin on smoked fish.\n\nConclusion: Enter Poland while keeping Sweden. Replace the £230,400 loss with Polish sales and meet Swedish quality rules, since proximity keeps costs low.",
+        "question_text": "Explain two effects of the 4% pound depreciation on Baltik Seafood Ltd.",
+        "model_answer": "Point 1: Lower local earnings [k]. Each pound converts into fewer litas, reducing the £2,560,000 income in Lithuania [app]. This means revenue is pulled down [an], which is why it deserves real weight in Baltik Seafood Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: Quota pressure [k]. A 9% cut removes £230,400 of sales [app], worsening the currency effect. This means volume loss compounds it [an], which directly shapes how Baltik Seafood Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Nearby markets replace quota-lost sales",
-            "New buyers may pay less while currency affects trade"
+            "Exports earn less local money",
+            "Quotas limit sales"
           ],
           "application_max_2": [
-            "9% cut removes £230,400; Poland has no restriction",
-            "Polish buyers pay less; 4% weaker pound affects £2,560,000"
+            "4% pound fall",
+            "£230,400 lost"
           ],
           "analysis_max_2": [
-            "Restores revenue and cuts freight from Klaipeda",
-            "Lower prices reduce smoked fish margin"
+            "Revenue falls",
+            "Volume loss compounds it"
           ]
         },
         "qwen_marking_keys": {
@@ -12397,20 +12397,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosewood Textiles Ltd in deciding whether it should raise fabric prices by 9% or hold prices to keep garment-maker contracts.",
-        "model_answer": "Point 1: [k] Price rises recover costs during inflation. [app] A 9% rise on £3,140,000 gives £282,600, covering the £180,000 electricity rise at 9.3% inflation. [an] This protects the margin on fabric made in Lahore.\n\nPoint 2: [k] Price rises may lose key customers. [app] Pakistani garment makers under pressure from foreign buyers may reject a 9% rise, risking contracts worth £3,140,000. [an] Losing contracts would cost more than the £282,600 gained.\n\nConclusion: A smaller rise with negotiation is safer. Raise about 7% and negotiate, covering most of £180,000 while keeping the garment-maker contracts behind £3,140,000 of sales.",
+        "question_text": "Explain two effects of 9.3% inflation on Rosewood Textiles Ltd.",
+        "model_answer": "Point 1: Cost pressure [k]. Electricity rose £180,000 [app], cutting profit on £3,140,000 sales in Lahore. This means profit falls [an], so it affects Rosewood Textiles Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: Buyer resistance [k]. Garment makers facing 9.3% inflation may reject a 9% rise [app], risking contracts [an]. This puts contracts at risk, making this more than a short-term issue for Rosewood Textiles Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises recover costs during inflation",
-            "Price rises risk losing important customers"
+            "Costs rise",
+            "Customers resist price hikes"
           ],
           "application_max_2": [
-            "9% gives £282,600 against £180,000 at 9.3% inflation",
-            "Garment makers under foreign pressure may reject 9%"
+            "£180,000 power rise",
+            "9.3% in Pakistan"
           ],
           "analysis_max_2": [
-            "Protects Lahore fabric margins",
-            "Lost contracts exceed £282,600"
+            "Profit falls",
+            "Contracts at risk"
           ]
         },
         "qwen_marking_keys": {

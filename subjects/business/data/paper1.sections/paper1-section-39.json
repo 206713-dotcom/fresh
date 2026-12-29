@@ -4790,20 +4790,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meadowlark Milks in deciding whether Deb should buy out the franchise and trade independently.",
-        "model_answer": "Point 1: Ending the 8% royalty would save £54,400 a year [k], increasing profit on £680,000 sales as a sole trader [app], so Deb keeps more of each sale [an].\n\nPoint 2: Losing the Meadowlark Milks brand and training in Madison, USA [k] could reduce customers [app], and building a new reputation takes time and money [an].\n\nConclusion: Keep the franchise while sales depend on the brand, because the £54,400 fee buys recognition and support an owner would struggle to replace.",
+        "question_text": "Explain two advantages and two drawbacks of the franchise for Deb.",
+        "model_answer": "Point 1: The franchise gives Deb a known brand and training in Madison [k][app], USA, so customers trust Meadowlark Milks and she avoids building a reputation from scratch [an].\n\nPoint 2: The 8% royalty cost £54,400 last year [app], and menu restrictions limit her freedom [k], so becoming a sole trader could raise profit [an] but would lose support.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ending royalties raises retained profit",
-            "Losing the brand and training can reduce customers"
+            "Brand and training benefit",
+            "Royalty and restriction drawback"
           ],
           "application_max_2": [
-            "£54,400 royalty on £680,000 sales in Madison, USA",
-            "Meadowlark Milks brand and training"
+            "Madison, USA brand",
+            "£54,400 royalty at 8%"
           ],
           "analysis_max_2": [
-            "More profit per sale as an independent trader",
-            "New reputation takes time and money to build"
+            "Faster customer trust",
+            "Higher profit versus lost support"
           ]
         },
         "qwen_marking_keys": {
@@ -5039,20 +5039,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tamarind Tankers in deciding whether it should buy ten more tankers for £700,000.",
-        "model_answer": "Point 1: More tankers would raise capacity to win new contracts [k], so Arjun Nair's fleet of 40 could gain ten more and move more than 8,000 tonnes [app], lifting revenue above £1,600,000 and spreading the £700,000 cost over more work [an].\n\nPoint 2: Idle tankers add cost without extra revenue [k], and the £700,000 is a large sum beside the £900,000 spent on fuel, drivers and maintenance in Chennai, India [app], so a private limited company that cannot fill them would see average costs rise [an].",
+        "question_text": "Explain two ways Tamarind Tankers adds value for chemical manufacturers.",
+        "model_answer": "Point 1: Moving 8,000 tonnes safely in Chennai [app], India gives firms specialist transport they cannot run themselves [k], so customers pay the £1,600,000 revenue for expertise and compliance [an].\n\nPoint 2: Reliable scheduling and tracking of 40 tankers reduces customers' stockouts [k][an], so the £900,000 spent on fuel and maintenance becomes dependable delivery worth paying for [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra tankers increase capacity to win new contracts and revenue",
-            "Idle capacity raises average costs when a large capital sum is added"
+            "Specialist transport adds value",
+            "Reliability adds value"
           ],
           "application_max_2": [
-            "Ten more tankers could expand the 40-tanker fleet beyond 8,000 tonnes",
-            "£700,000 compared with £900,000 operating costs in Chennai, India"
+            "8,000 tonnes in Chennai, India",
+            "£900,000 spent on operations"
           ],
           "analysis_max_2": [
-            "Spreading the £700,000 over more deliveries raises revenue above £1,600,000",
-            "Unused tankers increase costs for the private limited company without sales"
+            "Expertise customers pay for",
+            "Reduced stockouts"
           ]
         },
         "qwen_marking_keys": {
@@ -7262,20 +7262,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Barleyfield Bakers in deciding whether Sean should end the franchise and trade independently.",
-        "model_answer": "Point 1: Stopping the 6% royalty saves £44,400 a year [k], increasing profit on the £740,000 sales as an independent sole trader in Oamaru, New Zealand [app], so Sean would keep more of what the five outlets earn [an].\n\nPoint 2: Losing the Barleyfield Bakers brand in Oamaru, New Zealand could reduce customers [k], and independent baking needs new recipes and marketing [app], so sales could fall below £740,000 without the franchisor's support [an].\n\nConclusion: Sean should keep the franchise while the brand drives sales, because the £44,400 buys recognition and training that would be costly to replace.",
+        "question_text": "Explain two advantages and drawbacks of the franchise for Sean.",
+        "model_answer": "Point 1: The franchise supplies recipes and training in Oamaru [k], New Zealand [app], so five outlets can sell a consistent product that customers recognise [an].\n\nPoint 2: The 6% royalty cost £44,400 last year [app], and brand rules limit Sean's choices [k], so independence as a sole trader could save money but lose support [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ending the franchise saves the royalty",
-            "Losing the brand and support could cut sales"
+            "Brand and training benefit",
+            "Royalty and restriction drawback"
           ],
           "application_max_2": [
-            "£44,400 saved on £740,000 sales in Oamaru, New Zealand",
-            "Five outlets relying on the Barleyfield Bakers brand and training"
+            "Five outlets in Oamaru, New Zealand",
+            "£44,400 at 6%"
           ],
           "analysis_max_2": [
-            "More profit retained from the outlets",
-            "Sales may fall without recipes and marketing"
+            "Consistent recognised product",
+            "Savings versus lost support"
           ]
         },
         "qwen_marking_keys": {

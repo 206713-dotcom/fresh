@@ -57,20 +57,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenfield Dairy Ltd in deciding whether it should raise its litre price to £1.22.",
-        "model_answer": "Point 1: [k] A price rise recovers higher costs. [app] Moving from £1.10 to £1.22 helps cover the 14% feed rise and the £100,000 interest on the £2,000,000 loan. [an] This protects margins on 2,400,000 litres in Gdansk despite 6.8% inflation.\n\nPoint 2: [k] Important customers refuse a rise. [app] Two supermarket chains have refused any price rise, so raising to £1.22 could lose their orders. [an] Lost shelf space could cut volume by more than the price gain, hurting the £1.10 business.\n\nConclusion: Losing the chains would be more damaging than absorbing costs. Brackenfield Dairy Ltd should negotiate first and raise to £1.22 only after the chains agree.",
+        "question_text": "Explain two ways in which rising costs could affect Brackenfield Dairy Ltd.",
+        "model_answer": "Point 1: With feed prices up 14% and inflation at 6.8% [app], margins on the £1.10 litre will shrink unless the price rises [k], reducing profit despite steady sales in Gdansk [an].\n\nPoint 2: The two supermarket chains refuse a higher price [k][app], so the firm may lose shelf space if it raises the price to £1.22 [an], yet absorbing costs with 5.0% interest could weaken cash flow.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise recovers higher costs",
-            "Key customers may refuse a price rise"
+            "Cost inflation squeezes profit margins",
+            "Customer resistance can limit price rises"
           ],
           "application_max_2": [
-            "£1.10 to £1.22 covers 14% feed and £100,000 loan interest",
-            "Two supermarket chains refuse a rise in Gdansk"
+            "Feed up 14% and inflation 6.8% on a £1.10 litre",
+            "Supermarket chains in Poland refuse the £1.22 price"
           ],
           "analysis_max_2": [
-            "The rise protects margins on 2,400,000 litres at 6.8% inflation",
-            "Lost shelf space could cut volume more than the price gain"
+            "Absorbing costs weakens cash flow with dearer debt",
+            "Losing shelf space could cut long-run sales"
           ]
         },
         "qwen_marking_keys": {
@@ -183,20 +183,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenwick Glassworks Ltd in deciding whether it should install the £1,600,000 furnace.",
-        "model_answer": "Point 1: [k] The furnace guarantees compliance. [app] Removing 26% of emissions beats the 20% rule and avoids the £280,000 annual fine for the £4,500,000 Krakow business. [an] This secures the 900,000-jar operation and satisfies shareholders wanting a clear plan.\n\nPoint 2: [k] The furnace is expensive. [app] At £1,600,000 it costs far more than the £240,000 recycling scheme, and 1,100 tonnes of landfill waste still need attention. [an] The recycling option is cheaper, though its 9% cut misses the 20% target.\n\nConclusion: The furnace is the only option that guarantees the 20% cut. Fenwick Glassworks Ltd should install it but combine it with recycling to address landfill too.",
+        "question_text": "Explain two effects the emissions rule could have on Fenwick Glassworks Ltd.",
+        "model_answer": "Point 1: Missing the 20% target brings a £280,000 fine each year [k][app], which would erase much of the £4,500,000 revenue, so the rule creates a strong financial incentive to invest in Krakow [an].\n\nPoint 2: Installing the £1,600,000 furnace cuts emissions 26% and avoids fines [app], but the £240,000 recycling scheme saves only 9% [k]; the better technical choice ties up far more cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The furnace guarantees compliance with the rule",
-            "The furnace is more expensive than recycling"
+            "Regulation can impose fines or force investment",
+            "Firms weigh compliance cost against penalties"
           ],
           "application_max_2": [
-            "26% cut avoids the £280,000 fine on £4,500,000 revenue",
-            "£1,600,000 versus £240,000 and 1,100 tonnes of landfill"
+            "£280,000 fine against £4,500,000 revenue",
+            "£1,600,000 furnace removes 26% versus 9% recycling"
           ],
           "analysis_max_2": [
-            "Compliance secures 900,000 jars and satisfies shareholders",
-            "Recycling is cheaper but its 9% cut misses the 20% target"
+            "Fine threatens profitability in Krakow",
+            "Higher capital cost may strain shareholder returns"
           ]
         },
         "qwen_marking_keys": {
@@ -816,20 +816,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrystone Furniture Ltd in deciding whether it should spend £520,000 on advertising rather than discount by 10%.",
-        "model_answer": "Point 1: [k] Advertising can lift demand without cutting price. [app] A £520,000 campaign could lift demand 9% and protect the £860 price, unlike a 10% discount that cuts profit £744,000. [an] This helps defend the 12,000-sofa business in Melbourne and its brand.\n\nPoint 2: [k] Advertising may fail in a recession. [app] With incomes down 4% and 1,800 fewer sofas already forecast, a campaign may not work. [an] The £520,000 could be wasted while a discount protects volume immediately.\n\nConclusion: Preserving price and brand beats a £744,000 profit loss. Quarrystone Furniture Ltd should run the campaign only if it is targeted at likely buyers.",
+        "question_text": "Explain two ways the recession could affect Quarrystone Furniture Ltd.",
+        "model_answer": "Point 1: Incomes down 4% and unemployment at 6.1% cut consumer confidence [k][app], so sales of £860 sofas in Melbourne may fall 15% as households postpone spending [an].\n\nPoint 2: A £520,000 campaign might lift demand 9% [app], but a 10% discount would cost £744,000 in profit [an]; with tighter budgets neither option guarantees a return [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can lift demand without cutting price",
-            "Advertising may fail in a recession"
+            "Recession reduces consumer spending",
+            "Firms respond with marketing or discounting"
           ],
           "application_max_2": [
-            "£520,000 could add 9% demand versus a £744,000 profit loss",
-            "Incomes down 4% and 1,800 fewer sofas forecast"
+            "Incomes down 4%, unemployment 6.1%",
+            "£520,000 campaign, 9% lift, £744,000 profit loss"
           ],
           "analysis_max_2": [
-            "A campaign protects 12,000 sofas and the £860 price",
-            "Spending may be wasted while a discount protects volume"
+            "Big-ticket sofas are sensitive to confidence",
+            "Discount may destroy more profit than it saves"
           ]
         },
         "qwen_marking_keys": {
@@ -1321,20 +1321,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmridge Packaging Ltd in deciding whether it should buy the £380,000 baler instead of the training plan.",
-        "model_answer": "Point 1: [k] The baler reliably meets the target. [app] Recycling 1,100 tonnes safely beats the 55% target in Valencia and avoids a £121,600 annual levy on 640 tonnes. [an] This protects the 3,200,000-box business before the levy starts in six months.\n\nPoint 2: [k] The baler is expensive. [app] At £380,000 it costs far more than the £96,000 training plan, and the boxes earn thin margins. [an] Training raises sorting only 18%, so it may not reach the target and still trigger the levy.\n\nConclusion: The avoided levy is recurring, so the baler can pay for itself over time. Elmridge Packaging Ltd should buy the baler if savings across several years justify the outlay.",
+        "question_text": "Explain two effects of the new waste law on Elmridge Packaging Ltd.",
+        "model_answer": "Point 1: With a 55% recycling target [k], failing to act exposes the firm to a £190 per tonne levy on its 640 tonnes [app], adding £121,600 of cost in Valencia [an].\n\nPoint 2: The £380,000 baler handles 1,100 tonnes [k], but the £96,000 training plan raises sorting only 18% [app]; the cheaper option may not reach the target and still triggers the levy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The baler reliably meets the recycling target",
-            "The baler costs more than training"
+            "Waste laws create penalties or investment needs",
+            "Firms compare compliance options"
           ],
           "application_max_2": [
-            "1,100 tonnes beats 55% and avoids a £121,600 levy",
-            "£380,000 versus £96,000 with thin box margins"
+            "55% target and £190 levy on 640 tonnes",
+            "£380,000 baler versus £96,000 training"
           ],
           "analysis_max_2": [
-            "Compliance protects 3,200,000 boxes before the six-month deadline",
-            "Training's 18% gain may miss the target and trigger the levy"
+            "Full levy threatens cost control",
+            "Training may fail to meet the target"
           ]
         },
         "qwen_marking_keys": {
@@ -1448,20 +1448,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nordhaven Foods Ltd in deciding whether it should adapt its cans for the Japanese market.",
-        "model_answer": "Point 1: [k] Adapting meets customer preferences. [app] Matching 120-gram cans and local labelling suits Japanese tastes and helps the Osaka distributor beat the Norwegian rival. [an] This could secure exports of 480,000 cans from Copenhagen.\n\nPoint 2: [k] Adapting raises costs and squeezes margins. [app] Repackaging costs £260,000 and lifts unit cost from £4.10 to £4.55, while the distributor wants a 12% margin. [an] The extra £216,000 must be recovered, risking price rises in a competitive market.\n\nConclusion: Long-term market access justifies the cost. Nordhaven Foods Ltd should adapt, since £216,000 is worth it for a lasting foothold in Japan.",
+        "question_text": "Explain two effects of cultural differences on Nordhaven Foods Ltd's Japanese sales.",
+        "model_answer": "Point 1: Japanese buyers prefer 120-gram cans and local labelling [k][app], so keeping the standard pack could lose orders to the Norwegian rival in Osaka [an].\n\nPoint 2: Adapting raises unit cost from £4.10 to £4.55 and needs £260,000 [k][app], while the Osaka distributor wants 12% margin; the extra £216,000 must be recovered somehow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Adapting meets local customer preferences",
-            "Adapting raises costs and squeezes margins"
+            "Tastes differ between markets",
+            "Adaptation adds cost"
           ],
           "application_max_2": [
-            "120-gram cans and labelling beat the Norwegian rival in Osaka",
-            "£260,000, £4.55 unit cost and a 12% distributor margin"
+            "120-gram cans and labelling in Japan",
+            "£4.10 to £4.55 and 12% distributor margin"
           ],
           "analysis_max_2": [
-            "Adaptation secures 480,000-can exports from Copenhagen",
-            "The £216,000 extra cost risks higher prices"
+            "Failure to adapt loses sales",
+            "Cost must be absorbed or passed on"
           ]
         },
         "qwen_marking_keys": {
@@ -1574,20 +1574,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westmoor Hardware Ltd in deciding whether it should expand now rather than wait for growth of 3%.",
-        "model_answer": "Point 1: [k] Cheap borrowing supports early expansion. [app] At 4.8% interest costing £72,000, the £340,000 expansion adding 22,000 units positions the firm for the forecast 3% growth. [an] This could raise sales beyond 95,000 tools in Dunedin.\n\nPoint 2: [k] Current growth is weak and expansion risky. [app] Growth is only 1.2%, so the £340,000 outlay could strain cash if sales stay at 95,000 tools. [an] Waiting avoids risk until demand improves.\n\nConclusion: Expansion is best if demand is already firm. Westmoor Hardware Ltd should wait until demand strengthens, then use cheap debt to expand.",
+        "question_text": "Explain two ways the economic situation affects Westmoor Hardware Ltd.",
+        "model_answer": "Point 1: Growth of only 1.2% may hold sales near 95,000 tools in Dunedin [k][app], making the £340,000 expansion risky until demand improves [an].\n\nPoint 2: The fall in rates from 6.0% to 4.8% cuts interest to £72,000 [app], and with growth tipped to reach 3% next year [k], cheaper borrowing could justify expanding 22,000 units now [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheap borrowing supports early expansion",
-            "Weak current growth makes expansion risky"
+            "Low growth limits demand",
+            "Lower rates reduce borrowing costs"
           ],
           "application_max_2": [
-            "4.8% interest of £72,000 on a £340,000 expansion for 22,000 units",
-            "Growth is 1.2% with sales near 95,000 tools"
+            "1.2% growth on 95,000 tools",
+            "6.0% to 4.8% gives £72,000 interest"
           ],
           "analysis_max_2": [
-            "Early expansion could lift sales beyond 95,000 in Dunedin",
-            "Waiting avoids cash strain until demand improves"
+            "Expansion risky at low growth",
+            "Cheaper debt may bring forward investment"
           ]
         },
         "qwen_marking_keys": {
@@ -1700,20 +1700,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riverton Electronics Ltd in deciding whether it should certify its current supplier rather than switch.",
-        "model_answer": "Point 1: [k] Certification keeps the existing supply. [app] Paying £310,000 guarantees fair hours and keeps the £1,800,000 chip supply running for 720,000 headphones in Toronto. [an] This addresses the allegations without the disruption of a new supplier.\n\nPoint 2: [k] Switching ends allegations and may reassure investors. [app] Certification may not convince investors threatening £2,400,000 in share sales, whereas switching ends the 60-hour concern for an extra £162,000. [an] Cheaper than certification, it directly tackles the reputational threat.\n\nConclusion: Cost and reputation both matter before the annual meeting. Riverton Electronics Ltd should switch if reputation is the priority, since £162,000 is less than certification and ends the allegations.",
+        "question_text": "Explain two possible effects of the overtime allegations on Riverton Electronics Ltd.",
+        "model_answer": "Point 1: Ethical investors could sell £2,400,000 of shares [k][app], pushing down the share price in Toronto and raising the cost of capital [an].\n\nPoint 2: Certification costs £310,000 [app], while switching suppliers adds £162,000 to chips [k]; both options cost money, but ignoring 60-hour weeks risks reputational damage across 720,000 headphones [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification keeps existing supply and guarantees fair hours",
-            "Switching may better reassure investors"
+            "Ethical concerns can trigger investor action",
+            "Remedies carry extra costs"
           ],
           "application_max_2": [
-            "£310,000 certification versus £162,000 to switch; 60-hour concern",
-            "£2,400,000 of shares at risk in Toronto"
+            "£2,400,000 share sale threat in Toronto",
+            "£310,000 certification or £162,000 chip rise"
           ],
           "analysis_max_2": [
-            "Certification avoids disruption to 720,000 headphones",
-            "Switching directly ends the reputational threat more cheaply"
+            "Share price effect may exceed remedy cost",
+            "Reputation affects future sales"
           ]
         },
         "qwen_marking_keys": {
@@ -1951,20 +1951,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Schiedam Logistics Ltd in deciding whether it should switch 20 vans to electric rather than pass costs to customers.",
-        "model_answer": "Point 1: [k] Electric vans cut fuel costs. [app] Saving 40% on fuel reduces the £252,000 duty burden and protects the £6,200,000 revenue from future tax rises. [an] This helps the 140-van fleet in Rotterdam after company tax rose to 28%.\n\nPoint 2: [k] Electric vans need large upfront investment. [app] The £260,000 charging hub plus 20 vans at £74,000 is a big outlay, whereas passing costs on is quicker. [an] Customers may accept higher prices, avoiding the investment entirely.\n\nConclusion: The hub can serve more vans later, spreading the benefit. Schiedam Logistics Ltd should switch gradually, since customers may reject higher prices.",
+        "question_text": "Explain two effects of the tax and fuel duty rises on Schiedam Logistics Ltd.",
+        "model_answer": "Point 1: Company tax up from 25% to 28% takes more of the £6,200,000 revenue in Rotterdam [k][app], leaving less to reinvest in the fleet [an].\n\nPoint 2: A £252,000 fuel duty bill encourages switching 20 vans to electric models saving 40% [k][app], but the £260,000 charging hub and £74,000 per van are costly upfront [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vans cut fuel costs and tax exposure",
-            "Electric vans need large upfront investment"
+            "Higher tax reduces retained profit",
+            "Fuel duty raises operating costs"
           ],
           "application_max_2": [
-            "40% fuel saving reduces £252,000 duty on £6,200,000 revenue",
-            "£260,000 hub plus 20 vans at £74,000"
+            "25% to 28% on £6,200,000",
+            "£252,000 duty and 40% fuel saving"
           ],
           "analysis_max_2": [
-            "Switching protects the 140-van fleet after tax rose to 28%",
-            "Passing costs on avoids the outlay but may raise prices"
+            "Less profit limits investment",
+            "Capital cost delays the switch"
           ]
         },
         "qwen_marking_keys": {
@@ -2078,20 +2078,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hallbrook Fisheries Ltd in deciding whether it should install the £720,000 filtration system rather than buy better feed.",
-        "model_answer": "Point 1: [k] Filtration reliably meets the limit. [app] Cutting discharge to 210 tonnes is well below the 300 limit, securing the Bergen licence and avoiding the £44,200 fine. [an] This protects the 900-tonne salmon operation before the licence renewal.\n\nPoint 2: [k] Filtration is costly. [app] At £720,000 it far exceeds £180,000 a year for feed, and the farm produces only 900 tonnes of salmon. [an] Feed is cheaper though a 24% cut may still breach the 300-tonne limit.\n\nConclusion: The licence is at risk if limits are breached. Hallbrook Fisheries Ltd should choose filtration if the licence is at risk, because a 24% feed cut may still leave discharge too high.",
+        "question_text": "Explain two effects of the discharge rules on Hallbrook Fisheries Ltd.",
+        "model_answer": "Point 1: Discharging 170 tonnes above the limit brings a £44,200 fine and risks the licence renewal in Bergen [k][app], threatening 900 tonnes of salmon output [an].\n\nPoint 2: The £720,000 filtration system cuts discharge to 210 tonnes [k][app], safely under 300, while £180,000 feed cuts only 24% [an]; the cheaper option may still breach the rule.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filtration reliably meets the waste limit",
-            "Filtration is more expensive than feed"
+            "Rules create fines and licence risk",
+            "Firms invest to cut discharge"
           ],
           "application_max_2": [
-            "210 tonnes beats the 300 limit and avoids a £44,200 fine",
-            "£720,000 versus £180,000 feed on 900 tonnes"
+            "170 tonnes over limit gives £44,200",
+            "£720,000 filtration to 210 tonnes versus 24%"
           ],
           "analysis_max_2": [
-            "Secures the Bergen licence for 900 tonnes of salmon",
-            "Feed is cheaper but 24% may still breach 300 tonnes"
+            "Licence loss threatens output",
+            "Feed may not reach the 300-tonne target"
           ]
         },
         "qwen_marking_keys": {
@@ -2456,20 +2456,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verdant Skincare Ltd in deciding whether it should certify its palm oil and raise the price to £14.30.",
-        "model_answer": "Point 1: [k] Certification protects customer loyalty. [app] It answers the 62% of customers who want proof, and £14.30 covers the £108,000 added cost plus the £220,000 fee. [an] This protects sales of 360,000 bottles in Melbourne against the traceable rival.\n\nPoint 2: [k] A higher price may push buyers away. [app] At £14.30, customers may switch to the rival in Melbourne, and £220,000 is a big upfront sum. [an] The price rise could accelerate the very loss the certification aims to prevent.\n\nConclusion: Losing 62% of customers would cost far more than certifying. Verdant Skincare Ltd should certify but phase in the £0.30 rise to protect sales.",
+        "question_text": "Explain two effects of customer pressure for sustainability on Verdant Skincare Ltd.",
+        "model_answer": "Point 1: With 62% of buyers ready to switch [k][app], failing to certify palm oil could cost many of the 360,000 bottle sales in Melbourne [an].\n\nPoint 2: Certification plus £108,000 in added costs could be passed on at £14.30 [k][app], but the rival's traceability claim may win customers regardless of price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects customer loyalty",
-            "A higher price may push buyers to rivals"
+            "Consumer pressure can shift demand",
+            "Firms respond with certification"
           ],
           "application_max_2": [
-            "£14.30 covers £108,000 plus £220,000 for 62% of buyers",
-            "A traceable rival in Melbourne and a big upfront fee"
+            "62% switch risk on 360,000 bottles",
+            "£220,000 and £108,000 versus £14.30"
           ],
           "analysis_max_2": [
-            "Certification protects 360,000 bottles against the rival",
-            "A price rise could speed up customer losses"
+            "Reputational loss may exceed costs",
+            "Rival advantage may persist"
           ]
         },
         "qwen_marking_keys": {
@@ -2955,20 +2955,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakvale Retail Ltd in deciding whether it should enter the United States rather than focus on Canada.",
-        "model_answer": "Point 1: An 8% weaker Canadian dollar lowers the cost of the £3,600,000 expansion and opens a market beyond the 85 stores in Canada [k]; the £300,000 cost per store compares with growth limited at home [app]; entering the US could grow the store base if the 12 stores succeed [an].\n\nPoint 2: A US chain already holds 22% market share, so winning customers is uncertain [k]; the £900,000 of imported fixtures from Toronto adds cost before sales arrive [app]; failure would leave 12 costly stores with no share against the incumbent [an].",
+        "question_text": "Explain two effects of the international situation on Oakvale Retail Ltd.",
+        "model_answer": "Point 1: An 8% weaker Canadian dollar lowers the relative cost of selling abroad [k][an], but a US rival with 22% share already dominates the market [app].\n\nPoint 2: Twelve stores at £300,000 each plus £900,000 of fixtures require £3,600,000 [app], while staying in Canada avoids that risk [an] but limits growth from 85 stores [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A weaker currency supports overseas market entry",
-            "An established rival with high market share deters new entrants"
+            "Depreciation helps exporters",
+            "Existing rivals limit opportunities"
           ],
           "application_max_2": [
-            "8% weaker dollar and £3,600,000 for 12 US stores from Toronto",
-            "US chain holds 22% share; £900,000 of imported fixtures"
+            "8% weaker dollar and 22% rival share",
+            "£300,000 per store and £900,000 fixtures"
           ],
           "analysis_max_2": [
-            "US entry could grow the business beyond 85 Canadian stores",
-            "A failed entry leaves costly stores against a dominant rival"
+            "Expansion may be too costly",
+            "Domestic focus sacrifices growth"
           ]
         },
         "qwen_marking_keys": {
@@ -3081,20 +3081,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marsden Steelwork Ltd in deciding whether it should bid low for the infrastructure contract rather than cut 40 jobs.",
-        "model_answer": "Point 1: Winning the £2,100,000 contract could lift demand 14% and keep the 24,000 tonnes of steel frame capacity used in Sheffield [k]; a low bid at £1,212.50 a tonne preserves the workforce [app]; retained skilled workers position the firm for later contracts when deflation ends [an].\n\nPoint 2: Deflation of 1.4% means customers delay orders and prices fall 3%, so a low bid may add little profit [k]; cutting 40 jobs would quickly reduce the cost base while input costs stay flat [app]; a low-price contract could worsen the margin already squeezed in Sheffield [an].",
+        "question_text": "Explain two effects of deflation on Marsden Steelwork Ltd.",
+        "model_answer": "Point 1: With deflation at 1.4% [k], customers delay orders and the 3% price cut to £1,212.50 reduces revenue on 24,000 tonnes in Sheffield [app][an].\n\nPoint 2: A £2,100,000 infrastructure contract could lift demand 14% and absorb spare capacity [k][app], but bidding low may worsen the margin already hit by flat input costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large contract can fill spare capacity and protect jobs",
-            "Bidding low in deflation can damage profit margins"
+            "Deflation delays spending and cuts revenue",
+            "Government contracts can boost demand"
           ],
           "application_max_2": [
-            "£2,100,000 contract and 14% demand lift for 24,000 tonnes in Sheffield",
-            "40 job cuts versus a £1,212.50 low bid with flat input costs"
+            "1.4% deflation and £1,212.50 price on 24,000 tonnes",
+            "£2,100,000 contract and 14% demand"
           ],
           "analysis_max_2": [
-            "Retained workers secure future contracts after deflation",
-            "A low bid deepens the margin squeeze from a 3% price fall"
+            "Lower prices reduce cash flow",
+            "Bid may trade margin for volume"
           ]
         },
         "qwen_marking_keys": {
@@ -3584,20 +3584,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunfield Cosmetics Ltd in deciding whether it should reformulate rather than pay for a lab test.",
-        "model_answer": "Point 1: Reformulating at £340,000 makes the reef-safe claim truly accurate and protects 410,000 sales in Auckland [k]; it secures the trust of two retailers threatening to delist [app]; a genuine product change removes the risk of a £180,000 fine permanently [an].\n\nPoint 2: A £46,000 lab test is far cheaper and may clear the claim [k]; the £180,000 fine is uncertain and reformulation costs £294,000 more [app]; if the claim is supportable, spending £340,000 before summer is unnecessary [an].",
+        "question_text": "Explain two effects of the misleading claim on Sunfield Cosmetics Ltd.",
+        "model_answer": "Point 1: A £180,000 fine and delisting by two retailers could cut sales of 410,000 units in Auckland [k][app]. This means delisting threatens seasonal sales [an], so managers at Sunfield Cosmetics Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Reformulating at £340,000 fixes the product [k] but a £46,000 lab test may be cheaper if the claim can be substantiated [app]; regulators may not accept a test alone. This means a test may not remove reputational harm [an], so it affects Sunfield Cosmetics Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reformulation removes the cause of a misleading claim",
-            "A lab test is a low-cost way to verify the claim"
+            "Misleading claims bring fines and lost sales",
+            "Firms can test or change products"
           ],
           "application_max_2": [
-            "£340,000 change protects 410,000 units and two retailers in Auckland",
-            "£46,000 test against a possible £180,000 fine"
+            "£180,000 fine and two retailers in Auckland",
+            "£340,000 reformulation versus £46,000 test"
           ],
           "analysis_max_2": [
-            "A true claim avoids lasting damage to the reef-safe brand",
-            "Testing first could save £294,000 if the claim stands"
+            "Delisting threatens seasonal sales",
+            "Test may not remove reputational harm"
           ]
         },
         "qwen_marking_keys": {
@@ -3962,20 +3962,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernhollow Poultry Ltd in deciding whether it should convert to free range rather than fund an audit.",
-        "model_answer": "Point 1: Conversion removes the cramped-cage problem and protects £3,800,000 of supermarket contracts in Poland [k]; the 1,400,000 chickens would meet higher welfare standards [app]; real change is more convincing to shoppers than a report [an].\n\nPoint 2: The £1,900,000 outlay plus £630,000 a year is heavy [k]; a £120,000 audit is cheaper and may show standards are acceptable [app]; spending on conversion may be unnecessary if the two chains accept the audit [an].\n\nConclusion: Convert to free range; supermarkets are likely to demand real change and losing £3,800,000 of contracts costs far more.",
+        "question_text": "Explain two effects of the investigation on Fernhollow Poultry Ltd.",
+        "model_answer": "Point 1: Two supermarket chains reviewing £3,800,000 of contracts in Gdansk could remove a large share of the 1,400,000 chicken sales [k][app]. This means lost contracts may exceed the conversion cost [an], with clear effects on Fernhollow Poultry Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Conversion costs £1,900,000 plus £630,000 a year [k][app], while a £120,000 audit is cheaper but may not satisfy shoppers concerned about cramped cages. This means an audit may not restore trust [an], which is why it deserves real weight in Fernhollow Poultry Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher-welfare conversion satisfies ethical buyers",
-            "An audit is a cheaper way to verify existing standards"
+            "Bad publicity can lose contracts",
+            "Ethical fixes cost money"
           ],
           "application_max_2": [
-            "1,400,000 chickens and £3,800,000 contracts in Poland",
-            "£1,900,000 plus £630,000 versus a £120,000 audit"
+            "£3,800,000 contracts in Gdansk",
+            "£1,900,000 plus £630,000 versus £120,000 audit"
           ],
           "analysis_max_2": [
-            "Visible change protects supermarket relationships",
-            "Conversion may be wasted if the audit clears the farm"
+            "Lost contracts may exceed conversion cost",
+            "Audit may not restore trust"
           ]
         },
         "qwen_marking_keys": {
@@ -4088,20 +4088,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halewood Furniture Ltd in deciding whether it should shift assembly to Adelaide.",
-        "model_answer": "Point 1: Local assembly avoids the 14% tariff and beats the lower-wage Indonesian rival on delivery to the £14,560,000 Australian market [k]; 280,000 chairs at £52 stay competitive [app]; avoiding the tariff on every chair secures the trade for years [an].\n\nPoint 2: The £1,400,000 shift is costly, and a 3% stronger ringgit already makes Kuala Lumpur operations dearer [k]; setting up in Adelaide adds cost before sales rise [app]; if the tariff is temporary, the £1,400,000 is wasted [an].",
+        "question_text": "Explain two effects of the tariff rise on Halewood Furniture Ltd.",
+        "model_answer": "Point 1: Raising the tariff from 5% to 14% makes the £52 chairs dearer in Australia [k][app], threatening the £14,560,000 export trade from Kuala Lumpur [an].\n\nPoint 2: A 3% stronger ringgit adds to costs [k], and a lower-wage Indonesian rival gains ground [an]; assembly in Adelaide for £1,400,000 would avoid the tariff [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production avoids tariffs and improves delivery",
-            "Relocation is expensive and may not be needed if tariffs fall"
+            "Tariffs raise export prices",
+            "Currency and rivals add pressure"
           ],
           "application_max_2": [
-            "14% tariff on £52 chairs and a £14,560,000 market",
-            "£1,400,000 Adelaide plant versus 3% stronger ringgit in Kuala Lumpur"
+            "5% to 14% tariff on £52 chairs",
+            "3% ringgit rise and £1,400,000 Adelaide option"
           ],
           "analysis_max_2": [
-            "Avoiding 14% on every chair protects long-term sales",
-            "A temporary tariff would not repay the £1,400,000"
+            "Sales may fall in Australia",
+            "Local assembly offsets protection"
           ]
         },
         "qwen_marking_keys": {
@@ -4214,20 +4214,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanton Engineering Ltd in deciding whether it should train local workers rather than automate 30 roles.",
-        "model_answer": "Point 1: Training 25 locals with a £180,000 grant fills vacancies unfilled for 4 months and keeps skills in Birmingham [k]; with unemployment at 7.8% recruitment is viable [app]; trained workers can be retained after the grant ends [an].\n\nPoint 2: The £320,000 automation plan replaces 30 roles permanently and lowers the £4,200,000 wage bill over time [k]; it does not depend on local availability of skills [app]; automation may be more reliable than 4-month vacancies [an].\n\nConclusion: Take the grant and train local workers; automation is costly and 7.8% local unemployment makes recruitment practical.",
+        "question_text": "Explain two effects of the labour market situation on Stanton Engineering Ltd.",
+        "model_answer": "Point 1: With regional unemployment at 7.8% [k] but 25 posts unfilled for 4 months [app], the firm loses output [an] while teaching locals the needed skills.\n\nPoint 2: A £180,000 grant helps fund training [k], but a £320,000 automation plan could replace 30 roles and reduce dependence on scarce skills in Birmingham [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training fills skill gaps and keeps workers",
-            "Automation reduces long-term wage costs"
+            "Skills shortage limits output",
+            "Training or automation are responses"
           ],
           "application_max_2": [
-            "£180,000 grant for 25 locals in Birmingham with 7.8% unemployment",
-            "£320,000 automation replaces 30 roles on a £4,200,000 wage bill"
+            "7.8% unemployment and 25 vacancies for 4 months",
+            "£180,000 grant versus £320,000 automation"
           ],
           "analysis_max_2": [
-            "Training creates lasting local capacity",
-            "Automation avoids dependence on scarce local skills"
+            "Training takes time",
+            "Automation cuts long-run labour needs"
           ]
         },
         "qwen_marking_keys": {
@@ -4340,20 +4340,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornton Beverages Ltd in deciding whether it should buy the £860,000 recycling equipment rather than repair leaks.",
-        "model_answer": "Point 1: Saving 234,000 litres, or 18%, protects 9,600,000 litres of output if abstraction licences are cut in Valencia [k]; the £860,000 equipment addresses the 22% drought supply fall [app]; a large saving makes the firm less exposed to future restrictions [an].\n\nPoint 2: The £140,000 leak repair saves 4% at a fraction of the cost [k]; competitors face the same drought rules, so a small saving may be enough [app]; spending £860,000 before licences are cut could be premature [an].",
+        "question_text": "Explain two effects of the drought on Thornton Beverages Ltd.",
+        "model_answer": "Point 1: Supply down 22% and possible licence restrictions threaten the 9,600,000 litres bottled each year in Valencia [k][app]. This means licences could halt output [an], making this more than a short-term issue for Thornton Beverages Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: The £860,000 recycling equipment saves 234,000 litres [k], while £140,000 leak repairs save only 4% [app]; both reduce pressure on the aquifer but at very different cost. This means leak repair is cheap [an] but small, so managers at Thornton Beverages Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Large water savings protect output under restrictions",
-            "Cheap leak repairs give quick savings at low cost"
+            "Scarcity threatens production",
+            "Firms invest in water saving"
           ],
           "application_max_2": [
-            "234,000 litres saved from 1,300,000 in Valencia against 9,600,000 litres",
-            "£140,000 repair versus £860,000 equipment during a 22% supply cut"
+            "22% supply cut on 9,600,000 litres",
+            "£860,000 for 18% versus £140,000 for 4%"
           ],
           "analysis_max_2": [
-            "Bigger savings reduce exposure to future licence cuts",
-            "Spending early may be unnecessary if rules stay loose"
+            "Licences could halt output",
+            "Leak repair is cheap but small"
           ]
         },
         "qwen_marking_keys": {
@@ -4592,20 +4592,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe Property Ltd in deciding whether it should sell two apartments rather than refurbish for £2,400,000.",
-        "model_answer": "Point 1: Selling two apartments repays debt and cuts the £397,800 interest bill while rents stay capped at £1,450 [k]; the sale raises cash without new borrowing at 5.1% in Dublin [app]; debt reduction protects the remaining 60-apartment business [an].\n\nPoint 2: Refurbishment could lift rents 8% on the remaining units [k]; £2,400,000 of new borrowing is expensive at 5.1% but may pay off through higher rents [app]; selling shrinks the rental base and future income [an].\n\nConclusion: Sell two apartments to reduce debt now; a rate of 5.1% makes further borrowing risky in Dublin.",
+        "question_text": "Explain two effects of the rate rise on Marlowe Property Ltd.",
+        "model_answer": "Point 1: Interest up £117,000 to £397,800 cuts profit on 60 apartments in Dublin [k][app], especially with rents capped at £1,450 and occupancy at 94% [an].\n\nPoint 2: A £2,400,000 refurbishment could lift rents 8% [app], but new borrowing adds more interest [k]; selling two apartments raises cash [an] but shrinks the rental base.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling assets can repay debt and cut interest",
-            "Refurbishment can increase rental income"
+            "Higher rates raise debt costs",
+            "Firms seek ways to boost income"
           ],
           "application_max_2": [
-            "£397,800 interest and £1,450 capped rents in Dublin",
-            "£2,400,000 refinancing at 5.1% for an 8% rent rise"
+            "£117,000 extra on £7,800,000 in Dublin",
+            "£2,400,000 refurbishment for 8% rent rise"
           ],
           "analysis_max_2": [
-            "Debt repayment reduces fixed charges",
-            "Fewer apartments mean lower long-term rental income"
+            "Capped rents limit pass-through",
+            "Selling reduces future income"
           ]
         },
         "qwen_marking_keys": {
@@ -4718,20 +4718,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westfield Construction Ltd in deciding whether it should reject the payment and invest £90,000 in compliance training.",
-        "model_answer": "Point 1: Rejecting £240,000 avoids illegal conduct and protects the firm's name in Kenya [k]; £90,000 of training answers the two hotline complaints [app]; a clean reputation secures future tenders beyond this contract [an].\n\nPoint 2: The £12,000,000 contract would keep 180 workers busy in Nairobi [k]; rivals may pay quietly and win the tender [app]; losing the contract would idle 180 workers and cost more than £90,000 [an].\n\nConclusion: Reject the payment and train staff; legal consequences would cost far more than the £12,000,000 contract in Kenya.",
+        "question_text": "Explain two effects of the bribery suggestion on Westfield Construction Ltd.",
+        "model_answer": "Point 1: Paying £240,000 [k], or 2% of the £12,000,000 contract [app], is illegal and could lead to prosecution and loss of future tenders in Kenya [an].\n\nPoint 2: Two hotline complaints signal internal concern [k]; £90,000 of training strengthens compliance [app], while losing the contract would idle 180 workers in Nairobi [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rejecting bribery protects legal standing and reputation",
-            "Losing a large contract can idle workers"
+            "Bribery brings legal and reputational risk",
+            "Training promotes ethical conduct"
           ],
           "application_max_2": [
-            "£240,000 payment and £90,000 training against a £12,000,000 tender in Nairobi",
-            "Two hotline complaints and 180 workers at risk"
+            "£240,000 is 2% of £12,000,000 in Kenya",
+            "Two complaints, £90,000 training, 180 workers"
           ],
           "analysis_max_2": [
-            "A clean record wins future tenders",
-            "Short-term job losses must be weighed against legal risk"
+            "Prosecution outweighs short-term gain",
+            "Jobs depend on ethical reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -4970,20 +4970,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marston Rail Ltd in deciding whether it should cut services rather than accept losses.",
-        "model_answer": "Point 1: Cutting some of the 14 trains reduces costs after the £1,400,000 subsidy loss and £286,000 charge rise [k]; the 3,100,000 passengers could still be served on fewer routes in Manchester [app]; saving costs avoids mounting losses [an].\n\nPoint 2: Fewer services mean fewer than 3,100,000 passengers and lost fare income [k]; fares can rise only 4%, so an £980,000 efficiency drive saving 7% offers savings without cuts [app]; cutting services may push passengers to rivals [an].\n\nConclusion: Try the efficiency drive first; cutting services may shrink revenue more than it saves costs in Manchester.",
+        "question_text": "Explain two effects of the government changes on Marston Rail Ltd.",
+        "model_answer": "Point 1: Losing £1,400,000 of subsidy and paying £286,000 more in track charges squeezes the budget for 3,100,000 passengers in Manchester [k][app]. This means the cost gap must be closed somehow [an], which directly shapes how Marston Rail Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Fares can rise only 4% [k], so an £980,000 efficiency drive saving 7% may be needed [app]; cutting services would reduce passenger numbers further. This means service cuts may reduce revenue [an], with clear effects on Marston Rail Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting services reduces operating costs",
-            "Efficiency savings avoid losing passengers"
+            "Subsidy cuts raise financial pressure",
+            "Regulated fares limit price response"
           ],
           "application_max_2": [
-            "£1,400,000 subsidy loss and £286,000 charge rise on 14 trains in Manchester",
-            "£980,000 plan saving 7% versus 3,100,000 passengers"
+            "£1,400,000 subsidy and £286,000 charges",
+            "4% fare cap and £980,000 efficiency"
           ],
           "analysis_max_2": [
-            "Cost cuts stop losses but may reduce fare revenue",
-            "Efficiency protects services and passengers"
+            "Cost gap must be closed somehow",
+            "Service cuts may reduce revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -5601,20 +5601,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ellersley Wool Ltd in deciding whether it should spend £720,000 marketing wool in India.",
-        "model_answer": "Point 1: A trade deal with India could replace the 80,000 kilograms lost to China and diversify the 560,000-kilogram business [k]; £720,000 of marketing targets new buyers from Melbourne [app]; diversity reduces reliance on one quota-limited market [an].\n\nPoint 2: Marketing costs £720,000 with no guaranteed sales [k]; a 4% weaker yuan may still allow 200,000 kilograms of Chinese sales [app]; new markets may be slow to develop [an].\n\nConclusion: Invest in India marketing; relying on a quota-limited Chinese market is risky for wool growers in Australia.",
+        "question_text": "Explain two effects of the quota cut on Ellersley Wool Ltd.",
+        "model_answer": "Point 1: Losing 80,000 kilograms of allowed exports to China cuts sales for the 560,000-kilogram business in Melbourne [k][app]. This means the revenue loss may be large [an], so it affects Ellersley Wool Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.\n\nPoint 2: A 4% weaker yuan makes Chinese buyers poorer [app], but a trade deal with India could open new markets [k]; £720,000 of marketing would chase those buyers. This means marketing cost needs new orders [an], making this more than a short-term issue for Ellersley Wool Ltd and one that managers must plan around when choosing their next step or making future plans.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New markets can replace lost export volume",
-            "Marketing spend is uncertain and costly"
+            "Quotas restrict export volume",
+            "New markets can replace lost sales"
           ],
           "application_max_2": [
-            "£720,000 to replace 80,000 kilograms of lost Chinese sales from Melbourne",
-            "4% weaker yuan and a 200,000-kilogram China quota remain"
+            "80,000 kg cut from 560,000 total",
+            "4% yuan fall and £720,000 India marketing"
           ],
           "analysis_max_2": [
-            "Diversification reduces dependence on China",
-            "India buyers may take time to build"
+            "Revenue loss may be large",
+            "Marketing cost needs new orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5982,20 +5982,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsley Apparel Ltd in deciding whether it should move production to Vietnam.",
-        "model_answer": "Point 1: A 55% cut saves £1,980,000 and lets the firm meet retail buyers' prices for the next season [k]; the £3,600,000 wage bill in London falls sharply [app]; lower costs protect orders from price-sensitive buyers [an].\n\nPoint 2: The £1,800,000 setup, 6 weeks of training and a union campaign may wipe out early gains [k]; moving 240 jobs may lower morale among remaining staff in London [app]; reputational damage can cost more than the saving [an].\n\nConclusion: Keep production in London for now; delays and reputational damage could outweigh £1,980,000 of savings.",
+        "question_text": "Explain two effects of the offshoring proposal on Kingsley Apparel Ltd.",
+        "model_answer": "Point 1: Saving £1,980,000 on the £3,600,000 wage bill helps meet retail buyers' price demands [an], but £1,800,000 setup and 6 weeks of training delay benefits [k][app].\n\nPoint 2: A union campaign in London could damage the brand [k], and moving 240 jobs abroad may lower morale among remaining staff [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Offshoring cuts costs and meets buyer prices",
-            "Union campaigns and delays reduce the benefits"
+            "Offshoring cuts costs",
+            "Can harm reputation and staff"
           ],
           "application_max_2": [
-            "£1,980,000 saving on a £3,600,000 wage bill for the next season",
-            "£1,800,000 setup, 6 weeks training and 240 jobs in London"
+            "£1,980,000 saving and £1,800,000 setup",
+            "240 jobs and 6 weeks training in London"
           ],
           "analysis_max_2": [
-            "Lower costs secure price-sensitive retail orders",
-            "Morale and reputation can erode the savings"
+            "Union campaign may cost sales",
+            "Savings take time to arrive"
           ]
         },
         "qwen_marking_keys": {
@@ -6108,20 +6108,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunbar Logistics Ltd in deciding whether it should fund the £720,000 fleet upgrade rather than raise wages by £280,000.",
-        "model_answer": "Point 1: Removing 32 driver roles eases the 40-vacancy shortage and cuts dependence on drivers in Edinburgh [k]; a 10% reduction addresses the shortage from the 320-driver base [app]; less subcontracting lowers costs on the £6,400,000 wage base [an].\n\nPoint 2: The £720,000 cost is high versus £280,000 for wages [k]; a wage rise could bring 9% of deliveries back in-house quickly [app]; higher wages may solve the shortage without capital spending [an].\n\nConclusion: Invest in the fleet; a 10% reduction in drivers solves a structural shortage that higher wages may not fix.",
+        "question_text": "Explain two effects of the labour shortage on Dunbar Logistics Ltd.",
+        "model_answer": "Point 1: With unemployment at 4.2% and 40 vacancies unfilled in Edinburgh [app], 9% of deliveries are subcontracted [k], raising costs on the £6,400,000 wage base [an].\n\nPoint 2: A £280,000 wage rise could fill posts [k], but a £720,000 fleet upgrade removes 32 driver roles [app]; both options need cash before winter [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Labour-saving investment eases recruitment problems",
-            "Pay rises can fill vacancies more cheaply"
+            "Labour shortages raise costs",
+            "Firms can pay more or invest"
           ],
           "application_max_2": [
-            "32 roles removed from 320 drivers versus £280,000 wage rise in Edinburgh",
-            "9% subcontracted deliveries on a £6,400,000 wage bill"
+            "4.2% unemployment, 40 posts and 9% subcontracting",
+            "£280,000 wages versus £720,000 fleet"
           ],
           "analysis_max_2": [
-            "Fleet upgrade reduces reliance on scarce drivers",
-            "Higher wages may solve the shortage faster"
+            "Subcontracting erodes margins",
+            "Fleet saves labour long term"
           ]
         },
         "qwen_marking_keys": {
@@ -6234,20 +6234,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashford Foods Ltd in deciding whether it should buy certified palm oil rather than only fund the £260,000 audit.",
-        "model_answer": "Point 1: Certified oil ends the deforestation link and secures the two retailers' listings for 2,800 tonnes of palm oil [k]; the £336,000 premium in Bristol is less than losing new listings [app]; acting early protects the biscuit brand [an].\n\nPoint 2: The £336,000 annual premium plus £260,000 audit is costly [k]; the report may not affect sales in Bristol, so an audit alone could suffice [app]; spending before a boycott starts may be unnecessary [an].\n\nConclusion: Buy certified palm oil; retailer requirements are becoming standard and the cost is less than losing listings.",
+        "question_text": "Explain two effects of the deforestation report on Ashford Foods Ltd.",
+        "model_answer": "Point 1: A boycott over 640 hectares of lost forest could cut biscuit sales in Bristol [k][app], while two retailers demand proof of sourcing [an].\n\nPoint 2: Certified oil adds £336,000 a year and a £260,000 audit traces the supply [app]; acting protects listings [k], while inaction risks the brand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certified inputs protect retailer relationships",
-            "An audit alone may satisfy buyers at lower cost"
+            "Environmental reports can trigger boycotts",
+            "Retailers demand verification"
           ],
           "application_max_2": [
-            "£336,000 premium on 2,800 tonnes for two retailers in Bristol",
-            "£260,000 audit against a 640-hectare deforestation report"
+            "640 hectares and two retailers in Bristol",
+            "£336,000 plus £260,000 audit"
           ],
           "analysis_max_2": [
-            "Early action protects the biscuit brand",
-            "Audit-only may be enough if sales are unaffected"
+            "Lost listings may exceed costs",
+            "Traceability reduces future risk"
           ]
         },
         "qwen_marking_keys": {
@@ -6488,20 +6488,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carisbrook Engineering Ltd in deciding whether it should buy the £1,100,000 robot line rather than train staff.",
-        "model_answer": "Point 1: A 22% output gain closes the 18% productivity gap, and the £240,000 grant lowers the £1,100,000 cost [k]; 48,000 gearboxes in Cardiff could rise substantially [app]; automation gives a faster, measurable productivity fix [an].\n\nPoint 2: Training 150 workers on £30,000 wages may improve skills more cheaply [k]; it avoids redundancies in Cardiff while the robot line may replace staff [app]; training benefits may last longer than a one-off machine [an].\n\nConclusion: Buy the robots; the grant and 22% gain offer a faster fix than training while German competition is strong.",
+        "question_text": "Explain two effects of the productivity gap on Carisbrook Engineering Ltd.",
+        "model_answer": "Point 1: Producing 320 gearboxes per worker [app] while German rivals are 18% more productive raises unit costs in Cardiff [k][an].\n\nPoint 2: The £1,100,000 robot line lifts output 22% and a £240,000 grant helps [k][app], but training 150 workers may be cheaper and protect jobs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation delivers large productivity gains",
-            "Training is cheaper and protects jobs"
+            "Low productivity raises costs",
+            "Firms can automate or train"
           ],
           "application_max_2": [
-            "22% gain and £240,000 grant on a £1,100,000 line in Cardiff",
-            "150 workers on £30,000 versus an 18% productivity gap"
+            "320 per worker and 18% German gap in Cardiff",
+            "£1,100,000 robots, 22% lift, £240,000 grant"
           ],
           "analysis_max_2": [
-            "Automation closes the gap quickly",
-            "Training may be sustainable but slower"
+            "Cost gap threatens competitiveness",
+            "Training preserves morale"
           ]
         },
         "qwen_marking_keys": {
@@ -6614,20 +6614,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penrose Seafood Ltd in deciding whether it should improve conditions rather than only commission the £130,000 audit.",
-        "model_answer": "Point 1: Ending the £2,800 fee practice removes exploitation and protects supermarket contracts in Hull [k]; the £216,000 cost covers 1,200,000 kilograms of fish [app]; genuine change protects the brand and avoids legal action [an].\n\nPoint 2: The £216,000 annual cost is high, and an audit may satisfy the two supermarkets without changing conditions [k]; the £130,000 audit is cheaper and faster [app]; an audit-only approach may be enough to renew contracts [an].\n\nConclusion: Improve conditions; an audit alone cannot hide the problem and contracts depend on genuine ethical standards.",
+        "question_text": "Explain two effects of the report on Penrose Seafood Ltd.",
+        "model_answer": "Point 1: Allegations of £2,800 fees could cost two supermarket contracts in Hull and damage the brand built on 1,200,000 kilograms of fish [k][app]. This means lost contracts may exceed the costs [an], so managers at Penrose Seafood Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: An audit costs £130,000 and better conditions add £216,000 [k][app], but ignoring exploitation risks legal action and lost sales. This means legal risk adds urgency [an], so it affects Penrose Seafood Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ending exploitation protects brand and contracts",
-            "An audit is cheaper but may not change practice"
+            "Ethical reports can lose contracts",
+            "Remedies carry costs"
           ],
           "application_max_2": [
-            "£216,000 improvement on 1,200,000 kg in Hull versus £130,000 audit",
-            "Two supermarkets and £2,800 illegal recruitment fees"
+            "£2,800 fees and two supermarkets in Hull",
+            "£130,000 audit and £216,000 improvement"
           ],
           "analysis_max_2": [
-            "Real change avoids legal risk",
-            "Audit-only may secure renewal without improvement"
+            "Lost contracts may exceed costs",
+            "Legal risk adds urgency"
           ]
         },
         "qwen_marking_keys": {
@@ -6992,20 +6992,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowfield Plastics Ltd in deciding whether it should buy the £640,000 granulator rather than make the £180,000 design change.",
-        "model_answer": "Point 1: Recycling 60% of waste sharply cuts the £86,400 tax and lets the firm match rivals' recycled-content advertising [k]; the 720 tonnes in Antwerp would be greatly reduced [app]; the recurring tax saving builds a marketing benefit [an].\n\nPoint 2: The £180,000 design change is cheaper and cuts waste 12% without large capital spending [k]; the granulator costs £640,000 before savings arrive [app]; a small design change is quicker to implement in Belgium [an].\n\nConclusion: Buy the granulator; the recurring tax saving and marketing benefit outweigh £640,000 over time.",
+        "question_text": "Explain two effects of the landfill tax on Harrowfield Plastics Ltd.",
+        "model_answer": "Point 1: Paying £86,400 on 720 tonnes raises costs in Antwerp [k][app], so cutting waste directly reduces the tax bill [an].\n\nPoint 2: The £640,000 granulator recycles 60% and supports recycled-content claims [k], while the £180,000 design change cuts only 12% [app]; rivals already advertise green credentials [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling cuts recurring tax and supports marketing",
-            "Cheap design changes reduce waste with less capital"
+            "Waste taxes raise disposal costs",
+            "Firms invest in reduction"
           ],
           "application_max_2": [
-            "60% of 720 tonnes and an £86,400 tax in Antwerp",
-            "£640,000 granulator versus £180,000 design change cutting 12%"
+            "£86,400 on 720 tonnes in Antwerp",
+            "£640,000 recycles 60% versus £180,000 cuts 12%"
           ],
           "analysis_max_2": [
-            "Ongoing tax savings accumulate",
-            "Lower upfront cost preserves cash"
+            "Tax bill is recurring",
+            "Recycling also aids marketing"
           ]
         },
         "qwen_marking_keys": {
@@ -7244,20 +7244,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lonsdale Chemicals Ltd in deciding whether it should invest £1,700,000 in heat recovery rather than raise the price to £1,260.",
-        "model_answer": "Point 1: Saving £360,000 on energy tackles the 24% rise directly and keeps the £1,180 price competitive during 0.6% growth [k]; the 42,000 tonnes of solvents in Rotterdam stay affordable [app]; lower costs protect margins without losing customers [an].\n\nPoint 2: The £1,700,000 cost is high, and a price rise to £1,260 would improve margin faster [k]; customers already demand lower prices under 8.2% inflation [app]; a price rise may lose volume in weak growth [an].\n\nConclusion: Invest in heat recovery; with 8.2% inflation customers cannot absorb price rises and lower energy costs are more durable.",
+        "question_text": "Explain two effects of stagflation on Lonsdale Chemicals Ltd.",
+        "model_answer": "Point 1: Growth of 0.6% limits demand for 42,000 tonnes of solvents [k][an], while 8.2% inflation and a 24% energy rise squeeze margins in Rotterdam [app].\n\nPoint 2: A £1,700,000 heat-recovery system saves £360,000 [app][an], but a price rise to £1,260 may lose customers who are already asking for lower prices [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Energy efficiency cuts costs without raising prices",
-            "Price rises can restore margins quickly but may lose demand"
+            "Stagflation limits demand and raises costs",
+            "Firms weigh investment against pricing"
           ],
           "application_max_2": [
-            "£360,000 saving on £2,400,000 energy with 0.6% growth in Rotterdam",
-            "£1,700,000 investment versus £1,180 to £1,260 price and 8.2% inflation"
+            "0.6% growth, 8.2% inflation, 24% energy rise",
+            "£1,700,000 system saves £360,000"
           ],
           "analysis_max_2": [
-            "Cost savings preserve price competitiveness",
-            "Raising prices risks losing volume"
+            "Weak demand restricts price rises",
+            "Energy saving is recurring"
           ]
         },
         "qwen_marking_keys": {
@@ -7370,20 +7370,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kielder Forestry Ltd in deciding whether it should plant 4,200 hectares of native species rather than risk losing the £3,200,000 investment.",
-        "model_answer": "Point 1: Planting 4,200 native hectares keeps the £3,200,000 funding and improves biodiversity in Scotland [k]; the 14,000-hectare woodland in Inverness keeps its investor [app]; meeting 30% now protects future finance [an].\n\nPoint 2: Native seedlings add £280,000 a year and certification costs £95,000 [k]; other investors may not require native planting [app]; the extra cost could strain the business before the planting season [an].\n\nConclusion: Meet the 30% target; losing £3,200,000 would cost far more than the added seedling expense in Inverness.",
+        "question_text": "Explain two effects of the fund's demand on Kielder Forestry Ltd.",
+        "model_answer": "Point 1: Losing £3,200,000 of investment would harm the 14,000-hectare business in Inverness [k][app], so meeting the 30% native rule matters. This means loss of funds threatens operations [an], which directly shapes how Kielder Forestry Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Native seedlings add £280,000 a year and certification costs £95,000 [app]; refusing could alienate other ethically minded investors [k]. This means certification may satisfy the fund [an], with clear effects on Kielder Forestry Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meeting investor demands protects funding",
-            "Native planting carries extra costs"
+            "Investors can influence decisions",
+            "Ethical standards may raise costs"
           ],
           "application_max_2": [
-            "£3,200,000 funding for 4,200 of 14,000 hectares in Inverness",
-            "£280,000 seedlings plus £95,000 certification"
+            "£3,200,000 withdrawal threat in Inverness",
+            "£280,000 added cost and £95,000 certification"
           ],
           "analysis_max_2": [
-            "Compliance secures future investment",
-            "Extra costs may not be required elsewhere"
+            "Loss of funds threatens operations",
+            "Certification may satisfy the fund"
           ]
         },
         "qwen_marking_keys": {
@@ -7496,20 +7496,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belmont Shipping Ltd in deciding whether it should spend £1,300,000 redeploying two vessels to Asia.",
-        "model_answer": "Point 1: Redeployment protects revenue against a £3,080,000 sanctions loss and gets ahead of the Cyprus rival [k]; two vessels from Piraeus could earn on Asian routes [app]; acting early secures alternative work [an].\n\nPoint 2: The £1,300,000 cost is high, and an exemption could restore Russian routes cheaply [k]; waiting may avoid the cost if sanctions are lifted [app]; Asian routes may be less profitable than the original trade [an].\n\nConclusion: Redeploy now; sanctions are unlikely to lift quickly and idle vessels would lose more than £1,300,000.",
+        "question_text": "Explain two effects of the sanctions on Belmont Shipping Ltd.",
+        "model_answer": "Point 1: Losing £3,080,000 of revenue from Russian routes in Piraeus leaves two vessels idle [app][an] while a Cyprus rival seeks the same work [k].\n\nPoint 2: Redeployment costs £1,300,000 [app] but opens Asian routes [k]; an exemption may be slow and uncertain under the new rules [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Redeployment protects revenue after sanctions",
-            "An exemption could restore routes at low cost"
+            "Sanctions can remove markets",
+            "Firms redeploy assets"
           ],
           "application_max_2": [
-            "£3,080,000 loss on £11,000,000 versus £1,300,000 redeployment from Piraeus",
-            "Cyprus rival seeking the same Russian routes"
+            "£3,080,000 loss in Piraeus and Cyprus rival",
+            "£1,300,000 redeployment for two vessels"
           ],
           "analysis_max_2": [
-            "Early action secures alternative earnings",
-            "Waiting risks idle vessels if sanctions persist"
+            "Idle vessels still cost money",
+            "Exemption may not arrive"
           ]
         },
         "qwen_marking_keys": {
@@ -7622,20 +7622,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beckworth Appliances Ltd in deciding whether it should fund the £840,000 trade-in scheme rather than offer a 5% discount.",
-        "model_answer": "Point 1: [k] A trade-in scheme stimulates demand without cutting the listed price, protecting margin on each unit. [app] Beckworth's £840,000 scheme could lift sales of £520 washing machines by 11% from a base of 145,000 in Turin. [an] Higher volume with the £520 price intact offsets the scheme cost and keeps revenue growing despite tighter household credit.\n\nPoint 2: [k] A discount is cheaper to run and passes an immediate saving to customers. [app] A 5% discount worth £26 reduces the price to £494 and needs no £840,000 outlay, useful when hire-purchase approvals have fallen 16%. [an] Losing £26 of margin on every machine could be costly if the 11% sales uplift does not materialise while rates stay high.",
+        "question_text": "Explain two effects of tighter credit on Beckworth Appliances Ltd.",
+        "model_answer": "Point 1: Hire-purchase approvals down 16% make the £520 machines harder to finance [k][app], so sales of 145,000 units in Turin may slip [an].\n\nPoint 2: A £840,000 trade-in scheme could lift sales 11% [k][app], while a 5% discount worth £26 cuts margin [an]; high rates may also raise holding costs on stock.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Trade-in schemes can raise demand while preserving the headline price",
-            "Price discounts are low-cost but reduce margin on every unit sold"
+            "Tighter credit reduces demand",
+            "Firms use incentives to restore sales"
           ],
           "application_max_2": [
-            "£840,000 trade-in scheme could lift sales of £520 machines by 11% from 145,000 units in Turin",
-            "5% discount worth £26 cuts price to £494 with hire-purchase approvals down 16%"
+            "16% approval fall on 145,000 machines",
+            "£840,000 scheme and £26 discount"
           ],
           "analysis_max_2": [
-            "Higher volume at full price can offset scheme cost and grow revenue despite tighter credit",
-            "Lost margin on each discounted machine may outweigh gains if the 11% uplift fails"
+            "Big-ticket goods are credit-sensitive",
+            "Discount erodes margin on each unit"
           ]
         },
         "qwen_marking_keys": {
@@ -7748,20 +7748,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ferncliff Foundry Ltd in deciding whether it should install the £1,240,000 filter rather than change its process.",
-        "model_answer": "Point 1: [k] Filtration delivers a large, reliable cut in emissions. [app] The £1,240,000 filter cuts Ferncliff's 1,850 tonnes by 70%, taking dust well below the 900-tonne cap. [an] This secures the permit renewal in Bilbao and ends the £200-per-tonne fine risk and local complaints.\n\nPoint 2: [k] Process changes are much cheaper and prevent dust forming. [app] The £300,000 change cuts 22% at a fraction of the filter's cost, which might satisfy residents near the foundry. [an] However, 22% off 1,850 tonnes still breaches the cap, leaving Ferncliff exposed to a £190,000 fine.",
+        "question_text": "Explain two effects of the clean-air rules on Ferncliff Foundry Ltd.",
+        "model_answer": "Point 1: Exceeding the 900-tonne cap brings a £190,000 fine and risks the permit in Bilbao [k][app], threatening the foundry's operations [an].\n\nPoint 2: A £1,240,000 filter cuts dust 70% [app], but a £300,000 process change cuts only 22% [an]; the cheaper option may still breach the cap [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filtration gives a large, dependable reduction in emissions",
-            "Process changes are cheaper but may not achieve the required cut"
+            "Rules bring fines and permit risk",
+            "Firms invest to cut emissions"
           ],
           "application_max_2": [
-            "£1,240,000 filter cuts 1,850 tonnes by 70%, below the 900-tonne cap in Bilbao",
-            "£300,000 process change cuts only 22% and risks a £190,000 fine"
+            "950 tonnes over cap gives £190,000",
+            "£1,240,000 filter cuts 70% versus 22%"
           ],
           "analysis_max_2": [
-            "A 70% cut secures the permit and ends the £200-per-tonne fine and local complaints",
-            "A 22% cut still breaches the cap, leaving the foundry fined despite lower cost"
+            "Permit loss is serious",
+            "Process change may miss target"
           ]
         },
         "qwen_marking_keys": {
@@ -8000,20 +8000,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Regency Hotels Ltd in deciding whether it should claim the £210,000 grant rather than cut 80 seasonal jobs.",
-        "model_answer": "Point 1: [k] Retention grants let a firm keep workers during a temporary downturn. [app] The £210,000 grant covers keeping 80 seasonal staff when local unemployment is 5.6% in Brighton. [an] Retaining staff avoids rehiring and training costs when bookings recover across the nine hotels.\n\nPoint 2: [k] Marketing can restore demand so jobs pay for themselves. [app] Spending £460,000 on marketing might lift bookings 8% and make the 620-strong workforce profitable without aid. [an] Depending on government support may not solve the underlying 11% demand fall if the grant ends.",
+        "question_text": "Explain two effects of the fall in demand on Regency Hotels Ltd.",
+        "model_answer": "Point 1: Bookings down 11% with 620 staff in Brighton create surplus labour [k][app], and 80 seasonal posts may go [an].\n\nPoint 2: A £210,000 grant protects jobs [k], while £460,000 of marketing could lift bookings 8% [app]; local unemployment of 5.6% makes rehiring hard later [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job retention grants preserve staff through a temporary demand fall",
-            "Marketing can restore demand so labour becomes profitable again"
+            "Weak demand causes job cuts",
+            "Firms can claim grants or market"
           ],
           "application_max_2": [
-            "£210,000 grant keeps 80 seasonal jobs with local unemployment at 5.6%",
-            "£460,000 marketing could lift bookings 8% across nine Brighton hotels"
+            "11% demand fall and 80 jobs in Brighton",
+            "£210,000 grant versus £460,000 marketing"
           ],
           "analysis_max_2": [
-            "Keeping staff avoids rehiring costs when demand recovers",
-            "Marketing addresses the 11% demand fall but depends on campaign success"
+            "Job cuts save cost but lose skills",
+            "Marketing may restore demand"
           ]
         },
         "qwen_marking_keys": {
@@ -8254,20 +8254,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Caldervale Steel Ltd in deciding whether it should invest £3,200,000 in the Gauteng plant.",
-        "model_answer": "Point 1: [k] Lower costs protect export margins against subsidies. [app] The £3,200,000 plant cuts costs 8%, nearly matching the 9% rival subsidy on Caldervale's £115,200,000 steel trade. [an] Permanent cost savings defend the Durban operation even if the foreign subsidy continues.\n\nPoint 2: [k] Currency weakness already supports exports at no cost. [app] The 5% weaker rand helps the 180,000 tonnes without spending £3,200,000. [an] If the subsidy is removed or the rand falls further, the new plant could be an unnecessary expense.\n\nConclusion: Invest, because an 8% cost cut is lasting while a subsidy or currency advantage may disappear. The plant secures the £115,200,000 export base in South Africa for the long term.",
+        "question_text": "Explain two effects of the subsidy on Caldervale Steel Ltd.",
+        "model_answer": "Point 1: A 9% rival subsidy undercuts £640 steel [k][app], threatening the £115,200,000 export trade from Durban. This means price cuts may be unsustainable [an], which is why it deserves real weight in Caldervale Steel Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: A 5% weaker rand helps competitiveness [k], and a £3,200,000 Gauteng plant would cut costs 8% [app]; appealing to regulators may be slow. This means the cost reduction is lasting [an], which directly shapes how Caldervale Steel Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cost cuts defend export competitiveness against subsidised rivals",
-            "A weaker currency supports exports without capital spending"
+            "Subsidies distort competition",
+            "Currency and investment can help"
           ],
           "application_max_2": [
-            "£3,200,000 Gauteng plant cuts costs 8% on £115,200,000 of steel",
-            "5% weaker rand benefits 180,000 tonnes from Durban"
+            "9% subsidy against £640 steel in Durban",
+            "5% rand fall and £3,200,000 plant"
           ],
           "analysis_max_2": [
-            "Permanent savings protect margins even if the subsidy persists",
-            "Investment may be wasted if subsidy ends or rand falls further"
+            "Price cuts may be unsustainable",
+            "Cost reduction is lasting"
           ]
         },
         "qwen_marking_keys": {
@@ -8508,20 +8508,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Newforte Aggregates Ltd in deciding whether it should install the £620,000 conveyor rather than only restore 10.5 hectares.",
-        "model_answer": "Point 1: [k] Reducing the footprint lowers future restoration obligations. [app] The £620,000 conveyor cuts the quarry footprint 14%, reducing pressure on the 42-hectare site and strengthening the Galway licence case. [an] Smaller future restoration bills could offset the conveyor cost over time for 780,000 tonnes of stone.\n\nPoint 2: [k] The rule only requires a defined, cheaper action. [app] Restoring 25% of 42 hectares costs just £189,000, far less than the £620,000 conveyor. [an] Spending £620,000 before expansion is confirmed may tie up cash with no immediate benefit.",
+        "question_text": "Explain two effects of the biodiversity rule on Newforte Aggregates Ltd.",
+        "model_answer": "Point 1: Restoring 10.5 hectares at £189,000 raises costs in Galway [k][app] but is needed for the licence renewal on 780,000 tonnes of stone [an].\n\nPoint 2: A £620,000 conveyor cuts the footprint 14% [app], easing future pressure [k], but is far costlier than the immediate restoration work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A smaller quarry footprint reduces future restoration costs",
-            "Meeting the minimum legal requirement is cheaper than extra investment"
+            "Rules require habitat restoration",
+            "Firms can reduce their footprint"
           ],
           "application_max_2": [
-            "£620,000 conveyor cuts footprint 14% on the 42-hectare Galway site",
-            "Restoring 10.5 hectares costs £189,000"
+            "£189,000 for 10.5 hectares in Galway",
+            "£620,000 conveyor cuts 14% footprint"
           ],
           "analysis_max_2": [
-            "Smaller footprint lowers future bills for 780,000 tonnes of stone",
-            "Early spending may waste cash before expansion is confirmed"
+            "Licence depends on compliance",
+            "Conveyor helps long-run operations"
           ]
         },
         "qwen_marking_keys": {
@@ -8634,20 +8634,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ardenvale Exports Ltd in deciding whether it should open the Shanghai currency account rather than pay £38,000 for letters of credit.",
-        "model_answer": "Point 1: [k] A currency account lowers costs and eases payment in the buyer's currency. [app] The Shanghai account saves £36,000 on fees and handles yuan for Ardenvale's £4,800,000 wine trade to China. [an] Cheaper conversions improve margins on each shipment to Bordeaux's customers.\n\nPoint 2: [k] Letters of credit protect against non-payment. [app] The £38,000 service guarantees payment on 60-day terms, which the account does not. [an] One unpaid £4,800,000 shipment would wipe out many years of £36,000 fee savings.\n\nConclusion: Use both if possible; if not, choose letters of credit, because a £36,000 saving is less than one unpaid shipment. Add the Shanghai account once payment risk is covered by the guarantee.",
+        "question_text": "Explain two ways the payment terms could affect Ardenvale Exports Ltd.",
+        "model_answer": "Point 1: Accepting yuan and 60-day terms exposes the £4,800,000 wine trade in Bordeaux to currency and delayed-payment risk [k][app]. This means delay strains cash flow [an], which is why it deserves real weight in Ardenvale Exports Ltd's decision-making alongside the other pressures and constraints described in the case.\n\nPoint 2: The £38,000 letter-of-credit service guarantees payment [k][app], while a Shanghai account saves £36,000 on fees; insisting on pounds may lose Chinese buyers. This means insisting on pounds may cost sales [an], which directly shapes how Ardenvale Exports Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A foreign currency account reduces conversion fees",
-            "Letters of credit protect overseas sellers against buyer default"
+            "Foreign payment terms create risk",
+            "Firms use services to manage it"
           ],
           "application_max_2": [
-            "Shanghai account saves £36,000 of £120,000 fees on £4,800,000 wine",
-            "£38,000 letter of credit covers 60-day terms"
+            "£4,800,000 in wine and 60-day terms",
+            "£38,000 service versus £36,000 saving"
           ],
           "analysis_max_2": [
-            "Lower conversion costs improve margins on each shipment",
-            "A single default could exceed years of fee savings"
+            "Delay strains cash flow",
+            "Insisting on pounds may cost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -8760,20 +8760,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmhurst Retail Ltd in deciding whether it should absorb half the tax rather than pass it all on.",
-        "model_answer": "Point 1: [k] Absorbing tax keeps prices lower and protects sales volume. [app] Paying £12.60 of the £25.20 tax holds Elmhurst's price down against a rival absorbing 5%, protecting 620,000 unit sales in Oslo. [an] Keeping customers now may build loyalty and market share while cost savings are found.\n\nPoint 2: [k] Passing on the tax preserves margin on every unit. [app] Adding the full £25.20 to the £180 price avoids eroding profit, and £260,000 savings could fund a smaller absorption later. [an] Absorbing half permanently cuts margin if the tax is not temporary.",
+        "question_text": "Explain two effects of the sales tax on Elmhurst Retail Ltd.",
+        "model_answer": "Point 1: Passing on £25.20 raises prices on 620,000 units in Oslo and may lose customers to the rival absorbing only 5% [k][app]. This means a price rise may cut sales [an], with clear effects on Elmhurst Retail Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Absorbing half at £12.60 each erodes margin [k], while finding £260,000 of savings may be easier than either option [app]. This means cost savings protect both [an], which is why it deserves real weight in Elmhurst Retail Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Partial absorption protects sales volume and market share",
-            "Passing on the tax maintains unit margins"
+            "Taxes affect price or margin",
+            "Competitors influence the choice"
           ],
           "application_max_2": [
-            "£12.60 absorption keeps prices below a rival absorbing 5% on 620,000 units",
-            "Full £25.20 pass-on plus £260,000 savings protects profit"
+            "£25.20 on 620,000 units in Oslo",
+            "£12.60 absorbed and £260,000 savings"
           ],
           "analysis_max_2": [
-            "Lower prices retain customers and share while savings are made",
-            "Permanent absorption erodes margin if the tax persists"
+            "Price rise may cut sales",
+            "Cost savings protect both"
           ]
         },
         "qwen_marking_keys": {
@@ -8886,20 +8886,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valebrook Fashion Ltd in deciding whether it should install the £540,000 recycling line rather than the £120,000 pattern redesign.",
-        "model_answer": "Point 1: [k] Recycling delivers a large cut in landfill waste. [app] The £540,000 line recovers 336 tonnes, or 70% of offcuts, answering the 68% of young shoppers who avoid wasteful brands. [an] A strong waste record protects sales of 1,500,000 garments in Braga and Portugal.\n\nPoint 2: [k] Design changes are cheaper and prevent waste at source. [app] The £120,000 redesign cuts waste 15% at a fraction of the recycling line's cost. [an] It may satisfy critics more cheaply, though a 15% cut is far smaller than 70%.",
+        "question_text": "Explain two effects of shopper attitudes on Valebrook Fashion Ltd.",
+        "model_answer": "Point 1: With 68% of young shoppers avoiding wasteful brands in Braga [k][app], the 480 tonnes of offcuts could damage sales of 1,500,000 garments [an].\n\nPoint 2: The £540,000 recycling line recovers 336 tonnes [app], while the £120,000 redesign cuts only 15% [an]; the bigger investment better answers shopper pressure [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling can recover most of a firm's fabric waste",
-            "Design changes prevent waste cheaply but yield smaller cuts"
+            "Consumer attitudes affect demand",
+            "Firms invest to reduce waste"
           ],
           "application_max_2": [
-            "£540,000 line recovers 70% of 480 tonnes for 68% concerned shoppers",
-            "£120,000 redesign cuts 15% of waste"
+            "68% of shoppers and 480 tonnes in Braga",
+            "£540,000 line recovers 336 tonnes versus 15%"
           ],
           "analysis_max_2": [
-            "A 70% cut protects garment sales and brand image in Braga",
-            "A 15% cut may be too small to satisfy concerned shoppers"
+            "Reputation loss may exceed costs",
+            "Redesign may be insufficient"
           ]
         },
         "qwen_marking_keys": {
@@ -9012,20 +9012,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairhaven Motors Ltd in deciding whether it should build the £3,400,000 plant in Colombo.",
-        "model_answer": "Point 1: [k] Local assembly avoids tariffs and meets cheaper rivals. [app] The £3,400,000 Colombo plant removes the 19% duty and answers the 6% cheaper Vietnamese rival on Fairhaven's £44,400,000 trade. [an] Duty-free local supply protects scooter sales from Chennai in Sri Lanka.\n\nPoint 2: [k] A stronger currency and high capital cost squeeze returns. [app] The 2% stronger rupee already cuts margins, and £3,400,000 is a large investment for 24,000 scooters. [an] If Sri Lankan demand falls, the plant could be underused and costly.\n\nConclusion: Build the plant if scooter demand in Sri Lanka is secure, because a 19% duty is a lasting barrier. Delay if volumes are uncertain, since £3,400,000 is a heavy cost with a 2% stronger rupee.",
+        "question_text": "Explain two effects of the duty rise on Fairhaven Motors Ltd.",
+        "model_answer": "Point 1: Raising duty from 12% to 19% makes the £1,850 scooters dearer in Sri Lanka [app][an], threatening the £44,400,000 export trade from Chennai [k].\n\nPoint 2: A 2% stronger rupee and a 6% cheaper Vietnamese rival add pressure [k][app], while a £3,400,000 Colombo plant would avoid the duty [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production avoids duties and improves price competitiveness",
-            "Currency strength and capital cost can weaken the investment case"
+            "Higher duties reduce demand for exports",
+            "Currency and rivals add pressure"
           ],
           "application_max_2": [
-            "£3,400,000 Colombo plant avoids 19% duty on £44,400,000 trade",
-            "2% stronger rupee squeezes margins on 24,000 scooters"
+            "12% to 19% duty on £1,850 scooters",
+            "2% rupee rise and £3,400,000 plant"
           ],
           "analysis_max_2": [
-            "Duty-free supply counters the 6% cheaper Vietnamese rival",
-            "Uncertain demand could leave the plant underused"
+            "Sales may fall in Sri Lanka",
+            "Local plant removes the duty"
           ]
         },
         "qwen_marking_keys": {
@@ -9138,20 +9138,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Engineering Ltd in deciding whether it should repay loans rather than buy £980,000 of machinery.",
-        "model_answer": "Point 1: [k] Reducing debt cuts costs and risk in a weak market. [app] Repaying loans at 7.2% saves interest on £2,600,000 while confidence is down 14 points in Coventry. [an] Lower debt proves safer than idle machinery when clients delay orders.\n\nPoint 2: [k] Machinery can lift output when orders return. [app] The £980,000 investment could raise productivity for 190 workers, and rates may fall to 5.8%, saving £36,400. [an] Delaying investment may leave the firm unable to meet demand when confidence recovers.\n\nConclusion: Repay some debt now, because with clients delaying orders idle machinery adds cost without output. Reconsider the £980,000 machinery once rates fall to 5.8% and orders resume.",
+        "question_text": "Explain two effects of the economic outlook on Draycott Engineering Ltd.",
+        "model_answer": "Point 1: Confidence down 14 points means clients delay orders [k], leaving 190 workers underused in Coventry [app]. This means cheaper debt may help later [an], with clear effects on Draycott Engineering Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: Loans at 7.2% cost dearly [k], though a fall to 5.8% saves £36,400 [app]; buying £980,000 of machinery now may be premature. This means idle capacity reduces the need for machinery [an], which is why it deserves real weight in Draycott Engineering Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Debt repayment cuts interest cost and financial risk",
-            "Machinery raises productivity when demand returns"
+            "Low confidence reduces orders",
+            "Interest costs affect investment"
           ],
           "application_max_2": [
-            "7.2% loans of £2,600,000 with confidence down 14 points",
-            "£980,000 machinery and possible 5.8% rate saving £36,400"
+            "14-point fall and 190 workers in Coventry",
+            "7.2% to 5.8% saves £36,400"
           ],
           "analysis_max_2": [
-            "Lower debt is safer than unused machinery in a downturn",
-            "Delayed investment may limit capacity when orders recover"
+            "Idle capacity reduces need for machinery",
+            "Cheaper debt may help later"
           ]
         },
         "qwen_marking_keys": {
@@ -9264,20 +9264,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kirkvale Dyes Ltd in deciding whether it should install the £1,800,000 treatment plant rather than the £420,000 recovery system.",
-        "model_answer": "Point 1: [k] Full treatment ensures legal compliance. [app] The £1,800,000 plant meets the 400,000-litre limit and ends the £187,000 daily fine on 620,000 litres in Lodz. [an] Compliance protects the firm from escalating penalties and secures continued operations.\n\nPoint 2: [k] A cheaper system cuts the fine at lower cost. [app] The £420,000 recovery system cuts discharge 25%, reducing the excess and the fine at a fraction of the cost. [an] However, 25% still leaves the firm above the cap and fined every day.\n\nConclusion: Install the plant, because a few days of £187,000 fines would exceed the £420,000 option's advantage. Full compliance is essential with enforcement starting next month in Lodz.",
+        "question_text": "Explain two effects of the discharge rules on Kirkvale Dyes Ltd.",
+        "model_answer": "Point 1: Discharging 220,000 litres above the cap brings a £187,000 daily fine in Lodz [k][app], which would quickly exceed any investment [an].\n\nPoint 2: The £1,800,000 treatment plant meets the limit [k], while the £420,000 system cuts only 25% [app]; the cheaper option still breaches the rule [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Treatment plants ensure discharge meets legal limits",
-            "Recovery systems cut discharge more cheaply but incompletely"
+            "Rules bring heavy fines",
+            "Firms invest to comply"
           ],
           "application_max_2": [
-            "£1,800,000 plant meets 400,000-litre cap and ends £187,000 daily fine",
-            "£420,000 system cuts only 25% of 620,000 litres"
+            "£187,000 daily fine in Lodz",
+            "£1,800,000 plant versus 25% cut"
           ],
           "analysis_max_2": [
-            "Compliance stops escalating penalties and protects operations",
-            "A 25% cut still breaches the cap, leaving daily fines"
+            "Fines escalate quickly",
+            "Recovery system may not suffice"
           ]
         },
         "qwen_marking_keys": {
@@ -9390,20 +9390,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartley Coffee Ltd in deciding whether it should invest £760,000 in the Seoul franchise.",
-        "model_answer": "Point 1: [k] Local production avoids tariffs and supports branding. [app] The £760,000 franchise avoids the 10% tariff and builds the branding Korean cafes want for Hartley's £4,080,000 trade. [an] A local presence can win custom from the 8% cheaper rival and strengthen market position.\n\nPoint 2: [k] High capital cost and price competition limit returns. [app] £760,000 is a large outlay for a firm exporting from Wellington, and the 8% cheaper rival may still win on price. [an] If Korean demand is flat, the franchise could struggle to earn back its cost.",
+        "question_text": "Explain two effects of the international situation on Hartley Coffee Ltd.",
+        "model_answer": "Point 1: A 10% import tariff and an 8% cheaper Korean rival threaten the £4,080,000 coffee trade from Wellington [k][app]. This means sales may fall without action [an], with clear effects on Hartley Coffee Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: A £760,000 franchise in Seoul avoids the tariff and answers demands for branding [app], but adds capital and management risk [k]. This means the franchise cost must be recovered [an], which is why it deserves real weight in Hartley Coffee Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local franchises avoid tariffs and enable stronger branding",
-            "Capital cost and cheaper rivals can weaken returns"
+            "Tariffs reduce export competitiveness",
+            "Local presence can help"
           ],
           "application_max_2": [
-            "£760,000 franchise avoids 10% tariff on £4,080,000 coffee",
-            "8% cheaper rival and exporting from Wellington"
+            "10% tariff and 8% rival on £12 coffee",
+            "£760,000 franchise in Seoul"
           ],
           "analysis_max_2": [
-            "Local presence can win customers and beat the rival",
-            "Flat demand could leave the franchise unprofitable"
+            "Sales may fall without action",
+            "Franchise cost must be recovered"
           ]
         },
         "qwen_marking_keys": {
@@ -9516,20 +9516,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Valley Ltd in deciding whether it should raise the lowest wage rather than spend £240,000 on training.",
-        "model_answer": "Point 1: [k] Raising the lowest wage closes the gap immediately. [app] Increasing the £20,000 wage directly narrows the eight-times gap before next year's publication in Coventry. [an] A better reported gap protects reputation and helps recruit among 190 workers.\n\nPoint 2: [k] Training improves long-term skills and pay. [app] The £240,000 fund could raise productivity, while the minimum wage rises 6% to £21,200 anyway. [an] A wage rise only shifts the gap if top pay also changes, so training may be more lasting.\n\nConclusion: Do both if cash allows, but prioritise the wage rise because the published gap matters immediately. Use training to make the pay improvement sustainable in Coventry.",
+        "question_text": "Explain two effects of the pay-gap rule on Draycott Valley Ltd.",
+        "model_answer": "Point 1: Publishing an eight-times gap against a £20,000 wage could harm reputation in Coventry and make recruitment harder [k][app]. This means bad publicity may deter applicants [an], with clear effects on Draycott Valley Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.\n\nPoint 2: A £240,000 training fund raises skills [k], and a 6% minimum-wage rise adds £1,200 per worker [app]; acting before publication looks better. This means training improves long-term pay [an], which is why it deserves real weight in Draycott Valley Ltd's decision-making alongside the other pressures and constraints described in the case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Raising low pay directly narrows the reported gap",
-            "Training lifts skills and long-term earning potential"
+            "Pay transparency affects reputation",
+            "Firms can raise skills or wages"
           ],
           "application_max_2": [
-            "£20,000 wage rise before eight-times gap publication in Coventry",
-            "£240,000 training and 6% minimum-wage rise to £21,200"
+            "Eight-times gap on £20,000 in Coventry",
+            "£240,000 fund and 6% rise"
           ],
           "analysis_max_2": [
-            "A smaller gap protects reputation and recruitment",
-            "Training may be more durable than a one-off wage change"
+            "Bad publicity may deter applicants",
+            "Training improves long-term pay"
           ]
         },
         "qwen_marking_keys": {
@@ -9642,20 +9642,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunridge Cereals Ltd in deciding whether it should reformulate its cereal rather than run a £160,000 health campaign.",
-        "model_answer": "Point 1: [k] Changing the product addresses the criticism directly. [app] Reformulating at £0.09 a box costs £171,000 but protects sales of 1,900,000 boxes in Austria from an 18% loss. [an] A healthier product removes the reason for a ban on adverts to children under 10.\n\nPoint 2: [k] Campaigns are cheaper and can promote existing lines. [app] The £160,000 campaign markets healthier options without changing the £0.09-per-box recipe. [an] It may avoid an 18% sales drop more quickly, though it does not fix the product itself.",
+        "question_text": "Explain two effects of the advertising rules on Sunridge Cereals Ltd.",
+        "model_answer": "Point 1: An 18% sales loss would cut 1,900,000 box sales in Vienna if adverts to children under 10 are banned [k][app]. This means child-targeted sales are at risk [an], making this more than a short-term issue for Sunridge Cereals Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Reformulating costs £171,000 while a £160,000 health campaign may keep the brand [app]; changing the product addresses the criticism directly [k]. This means product change is more credible [an], so managers at Sunridge Cereals Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reformulation directly removes the cause of criticism",
-            "Campaigns promote existing products at lower cost"
+            "Regulation can reduce sales",
+            "Firms adapt products or messages"
           ],
           "application_max_2": [
-            "£171,000 reformulation protects 1,900,000 boxes from 18% loss",
-            "£160,000 campaign promotes healthier options in Austria"
+            "18% loss on 1,900,000 boxes in Vienna",
+            "£171,000 reformulation versus £160,000 campaign"
           ],
           "analysis_max_2": [
-            "A healthier product removes the basis for an advertising ban",
-            "A campaign may be faster but leaves the product unchanged"
+            "Child-targeted sales are at risk",
+            "Product change is more credible"
           ]
         },
         "qwen_marking_keys": {
@@ -9768,20 +9768,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Billington Foods Ltd in deciding whether it should restructure for £340,000 rather than accept the 15% tax.",
-        "model_answer": "Point 1: [k] Restructuring cuts the recurring tax bill. [app] Paying £340,000 once avoids £240,000 a year on £4,000,000 of profits and matches the rival's response. [an] The cost is recovered in under two years, then lowers tax on the £12,000,000 sales base.\n\nPoint 2: [k] The one-off cost is large and alternatives exist. [app] Relocation or waiting may be cheaper, and the £12,000,000 sales base can absorb £240,000 in Singapore. [an] Spending £340,000 could strain cash if profits fall below £4,000,000.\n\nConclusion: Restructure, because £340,000 is recovered in under two years through lower tax payments. Reconsider relocation only if the £4,000,000 profit level proves temporary.",
+        "question_text": "Explain two effects of the global minimum tax on Billington Foods Ltd.",
+        "model_answer": "Point 1: Paying 15% instead of 9% adds £240,000 on shifted profits [k][app], reducing cash from the £12,000,000 sales base. This means the tax saving is permanent [an], making this more than a short-term issue for Billington Foods Ltd and one that managers must plan around when choosing their next step or making future plans.\n\nPoint 2: Restructuring costs £340,000 and a rival has already acted [app]; relocation is another option [k] but disrupts Singapore operations. This means relocation carries disruption risk [an], so managers at Billington Foods Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Restructuring removes an ongoing tax disadvantage",
-            "The one-off cost may be high relative to current profits"
+            "Minimum tax raises effective rate",
+            "Firms must restructure or relocate"
           ],
           "application_max_2": [
-            "£340,000 avoided by £240,000 annual saving on £4,000,000",
-            "£12,000,000 sales base in Singapore"
+            "£240,000 extra on £4,000,000 in Singapore",
+            "£340,000 compliance and rival action"
           ],
           "analysis_max_2": [
-            "Cost recovered in under two years, then pure saving",
-            "Lower profits could make the outlay hard to justify"
+            "Tax saving is permanent",
+            "Relocation carries disruption risk"
           ]
         },
         "qwen_marking_keys": {
@@ -10019,20 +10019,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashgrove Aviation Ltd in deciding whether it should upgrade its fleet for £4,600,000 rather than buy offsets.",
-        "model_answer": "Point 1: [k] Cutting emissions reduces the recurring offset bill. [app] A 16% cut lowers the 104,000 tonnes needing offsets, easing the £2,288,000 cost for Ashgrove in Germany. [an] Over many years of 840,000 passengers, the saving can repay the £4,600,000 investment.\n\nPoint 2: [k] Offsets are cheaper in the short term. [app] Paying £2,288,000 a year avoids a £4,600,000 outlay, and passengers may resist fare rises in Dusseldorf. [an] If the airline shrinks, the upgrade may not be recovered.\n\nConclusion: Upgrade if the airline plans to fly for many years, because a 16% cut permanently reduces the offset bill. Use offsets meanwhile if demand or fares cannot support £4,600,000.",
+        "question_text": "Explain two effects of the offset rules on Ashgrove Aviation Ltd.",
+        "model_answer": "Point 1: Offsetting 104,000 tonnes costs £2,288,000 a year [k][app], raising costs for 840,000 passengers in Dusseldorf. This means fare rises may reduce passengers [an], which directly shapes how Ashgrove Aviation Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: A £4,600,000 fleet upgrade cuts emissions 16% [k][app], reducing future offset needs; higher ticket prices could fund either but may cut demand. This means the offsets are a recurring cost [an], with clear effects on Ashgrove Aviation Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Emission cuts reduce recurring offset costs",
-            "Offsets avoid large upfront capital spending"
+            "Offset rules raise operating costs",
+            "Firms can cut emissions instead"
           ],
           "application_max_2": [
-            "16% cut reduces 104,000 tonnes and £2,288,000 offsets",
-            "£4,600,000 upgrade vs annual offsets for 840,000 passengers"
+            "£2,288,000 for 104,000 tonnes in Dusseldorf",
+            "£4,600,000 upgrade cuts 16%"
           ],
           "analysis_max_2": [
-            "Long-run savings can repay the upgrade",
-            "Fare resistance or falling demand may delay recovery"
+            "Offsets are recurring cost",
+            "Fare rises may reduce passengers"
           ]
         },
         "qwen_marking_keys": {
@@ -10271,20 +10271,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Crofton Bakeries Ltd in deciding whether it should invest £380,000 in efficiency rather than raise the price to £2.35.",
-        "model_answer": "Point 1: [k] Cost savings attack the problem without losing customers. [app] The £380,000 plan saves 8%, offsetting the 19% flour rise while keeping the £2.10 loaf price in Belfast. [an] Durable savings protect margins on 2,400,000 loaves even if inflation stays at 6.2%.\n\nPoint 2: [k] A price rise recovers costs immediately. [app] Raising the price to £2.35 recovers £228,000 at once, while £380,000 of investment takes time with inflation at 6.2%. [an] Higher prices may lose customers if the 2% target is achieved and rivals hold prices.",
+        "question_text": "Explain two effects of the inflation gap on Crofton Bakeries Ltd.",
+        "model_answer": "Point 1: With inflation at 6.2% against a 2% target [k][app], flour up 19% adds £228,000, squeezing margins on £2.10 loaves in Belfast [an].\n\nPoint 2: Raising the price to £2.35 may recover costs [an] but lose customers [k], while a £380,000 plan saving 8% attacks the problem directly [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Efficiency savings cut costs without raising prices",
-            "Price rises recover costs quickly but may deter buyers"
+            "High inflation raises input costs",
+            "Firms can raise prices or cut costs"
           ],
           "application_max_2": [
-            "£380,000 saves 8% vs 19% flour rise on £2.10 loaves",
-            "£2.35 price recovers £228,000 with inflation at 6.2%"
+            "6.2% versus 2% and £228,000 extra in Belfast",
+            "£380,000 saves 8% versus £2.35 price"
           ],
           "analysis_max_2": [
-            "Savings protect margins on 2,400,000 loaves long term",
-            "Higher prices risk lost sales when inflation falls"
+            "Price rise may cut loaf sales",
+            "Efficiency gives lasting saving"
           ]
         },
         "qwen_marking_keys": {
@@ -10397,20 +10397,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hallcourt Logistics Ltd in deciding whether it should buy electric vans rather than install the £210,000 route system.",
-        "model_answer": "Point 1: [k] Electric vans make a large cut in emissions. [app] A 35% cut greatly reduces the £91,000 charge and future-proofs Hallcourt's 90-van fleet in Genoa. [an] Bigger emission savings mean lower annual charges than a 9% route saving.\n\nPoint 2: [k] Electric vans need much more capital. [app] At £58,000 each, replacing vans costs far more than the £210,000 system that saves 9% on 1,400 tonnes. [an] The route system can be installed quickly before the zone starts.\n\nConclusion: Replace vans gradually, because a 35% cut delivers bigger recurring savings than route planning alone. Use the £210,000 system immediately to cut the £91,000 charge while the fleet changes.",
+        "question_text": "Explain two effects of the low-emission zone on Hallcourt Logistics Ltd.",
+        "model_answer": "Point 1: A £91,000 annual charge on 1,400 tonnes raises costs for 90 vans in Genoa unless emissions fall [k][app]. This means the charge is recurring [an], which directly shapes how Hallcourt Logistics Ltd can respond and carry out its plans, so managers should build this into their next decision to protect its position and reputation.\n\nPoint 2: Electric vans costing £58,000 cut emissions 35% [app], while a £210,000 route system saves 9%; the vans cut the charge far more but need more capital [k]. This means vans give a larger long-run saving [an], with clear effects on Hallcourt Logistics Ltd's costs and cash position that managers must allow for rather than treating it as a minor detail that can be ignored.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vans deliver large emission cuts",
-            "Route systems are cheaper but yield smaller cuts"
+            "Zone charges raise operating costs",
+            "Firms invest in cleaner options"
           ],
           "application_max_2": [
-            "35% cut reduces £91,000 charge for 90 vans in Genoa",
-            "£58,000 each vs £210,000 system saving 9%"
+            "£91,000 on 1,400 tonnes in Genoa",
+            "£58,000 vans cut 35% versus 9%"
           ],
           "analysis_max_2": [
-            "Larger cuts mean lower recurring zone charges",
-            "Route system works immediately before the zone begins"
+            "Charge is recurring",
+            "Vans give larger long-run saving"
           ]
         },
         "qwen_marking_keys": {
@@ -10523,20 +10523,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valehurst Wines Ltd in deciding whether it should fund the £280,000 trade mission rather than use a Chinese distributor.",
-        "model_answer": "Point 1: [k] Direct selling avoids giving away margin. [app] The mission could secure 80,000 bottle orders in China without the distributor's 15% margin on the £5,060,000 trade. [an] Building direct contacts supports long-term growth from Mendoza.\n\nPoint 2: [k] Distributors give immediate, low-risk access. [app] A distributor offers instant market entry, while £280,000 is costly with a 7% weaker peso. [an] The mission may fail to win orders, leaving £280,000 spent with no sales.\n\nConclusion: Use the distributor first to test demand, then fund the mission if Chinese orders justify £280,000. Direct selling is worthwhile only once 80,000-bottle demand is proven.",
+        "question_text": "Explain two effects of the China opportunity on Valehurst Wines Ltd.",
+        "model_answer": "Point 1: A £280,000 trade mission could win 80,000 extra bottle orders in China [k][app], expanding the £5,060,000 export base from Mendoza [an].\n\nPoint 2: The 15% distributor margin would cut profit [k], while a 7% weaker peso helps competitiveness [app]; existing markets may be safer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct market entry avoids intermediary margins",
-            "Distributors provide fast access with lower upfront cost"
+            "New markets can raise sales",
+            "Intermediaries reduce margin"
           ],
           "application_max_2": [
-            "£280,000 mission for 80,000 bottles vs 15% distributor margin",
-            "7% weaker peso in Mendoza"
+            "80,000 bottles and £280,000 mission",
+            "15% margin and 7% peso fall"
           ],
           "analysis_max_2": [
-            "Direct contacts support long-term export growth",
-            "Mission may fail, wasting £280,000"
+            "Mission cost needs many orders",
+            "Distributor gives faster access"
           ]
         },
         "qwen_marking_keys": {
@@ -10649,20 +10649,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmgrove Construction Ltd in deciding whether it should fix its interest rate rather than invest £1,100,000 in solar.",
-        "model_answer": "Point 1: [k] Fixing removes a certain cost increase. [app] The £45,000 fee avoids the £64,800 annual rise from 4.2% to 5.4%, protecting cash for 140 staff in Swansea. [an] Certainty helps budgeting when the rate rise is expected next year.\n\nPoint 2: [k] Solar cuts energy costs longer term. [app] The £1,100,000 installation cuts energy 18%, and a £200,000 grant lowers the net cost. [an] This saving continues beyond one year, unlike a one-off rate protection fee.\n\nConclusion: Do both if cash allows, but fix the rate first because the rise from 4.2% to 5.4% is certain. Add solar once the £200,000 grant and cash flow are confirmed.",
+        "question_text": "Explain two effects of the rate rise on Elmgrove Construction Ltd.",
+        "model_answer": "Point 1: Paying £64,800 more interest cuts funds for 140 workers in Swansea [k][app], and the £45,000 fixed-rate fee offers certainty [an].\n\nPoint 2: A £1,100,000 solar plan cuts energy 18% and a £200,000 grant helps [app][an], but both options compete for cash [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fixed rates give certainty against known rises",
-            "Solar investment gives lasting energy savings"
+            "Higher rates raise debt costs",
+            "Firms can hedge or invest"
           ],
           "application_max_2": [
-            "£45,000 fee avoids £64,800 rise for 140 workers",
-            "£1,100,000 solar, 18% cut, £200,000 grant"
+            "£64,800 extra on £5,400,000 in Swansea",
+            "£45,000 fee and £1,100,000 solar"
           ],
           "analysis_max_2": [
-            "Certainty aids budgeting for the next year",
-            "Energy savings recur beyond the initial fee"
+            "Fixing gives budget certainty",
+            "Solar reduces future energy costs"
           ]
         },
         "qwen_marking_keys": {
@@ -10775,20 +10775,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foxglove Hotels Ltd in deciding whether it should install both insulation and smart meters rather than pay the £120,000 penalty.",
-        "model_answer": "Point 1: [k] Together the measures meet the required saving. [app] The 16% and 7% savings together exceed 20%, avoiding the £120,000 penalty across 12 hotels in Bath. [an] The £360,000 annual saving repays the spending over time and lowers the £1,800,000 bill.\n\nPoint 2: [k] The penalty can be cheaper in the short term. [app] Paying £120,000 is less than the £740,000 insulation cost in one year, so penalties may preserve cash. [an] However, paying the penalty does nothing to cut energy use or bills.",
+        "question_text": "Explain two effects of the new rule on Foxglove Hotels Ltd.",
+        "model_answer": "Point 1: Missing the 20% target brings a £120,000 penalty across 12 hotels in Bath [k][app], so a £360,000 saving is needed [an].\n\nPoint 2: Insulation at £740,000 saves 16% and smart meters at £180,000 save 7% [app]; only together do they exceed the target [k][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Combined measures can meet the required energy cut",
-            "Paying a penalty avoids upfront cost but saves nothing"
+            "Rules bring penalties or investment",
+            "Savings must reach the target"
           ],
           "application_max_2": [
-            "16% and 7% exceed 20% on £1,800,000 in 12 Bath hotels",
-            "£120,000 penalty vs £740,000 insulation"
+            "£120,000 penalty and £360,000 saving in Bath",
+            "£740,000 saves 16% plus £180,000 saves 7%"
           ],
           "analysis_max_2": [
-            "£360,000 saving repays investment over time",
-            "Penalty leaves energy use unchanged"
+            "Penalty is a recurring risk",
+            "Combined options just clear 20%"
           ]
         },
         "qwen_marking_keys": {
@@ -10901,20 +10901,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wolverton Foods Ltd in deciding whether it should invest £410,000 in traceability rather than seek Asian buyers.",
-        "model_answer": "Point 1: [k] Compliance protects existing sales. [app] The £410,000 system keeps the 612,000-kilogram European trade and matches the Ethiopian rival's compliance. [an] Losing European access would cost far more than £410,000 for 720,000 kilograms of coffee.\n\nPoint 2: [k] New markets spread risk without the outlay. [app] Asian buyers avoid the £410,000 cost, and a 4% weaker shilling improves price competitiveness elsewhere. [an] However, building Asian contacts takes time and may not replace 85% of exports quickly.\n\nConclusion: Invest, because losing European access would cost more than £410,000 and the system supports future sales. Pursue Asian buyers as a complement, not a replacement, for the 612,000-kilogram trade.",
+        "question_text": "Explain two effects of the European rule on Wolverton Foods Ltd.",
+        "model_answer": "Point 1: Without £410,000 of traceability investment [k], the 612,000 kilograms sold to Europe could be rejected in Kampala [app][an].\n\nPoint 2: An Ethiopian rival already complies and a 4% weaker shilling helps prices [app]; Asian buyers offer an alternative [an] but need new contacts [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Compliance retains regulated market access",
-            "Diversification spreads risk without capital cost"
+            "Rules can close export markets",
+            "Competitors may be ahead"
           ],
           "application_max_2": [
-            "£410,000 protects 612,000 kg to Europe vs Ethiopian rival",
-            "4% weaker shilling helps Asian sales"
+            "£410,000 and 612,000 kg in Kampala",
+            "Ethiopian rival and 4% shilling fall"
           ],
           "analysis_max_2": [
-            "Losing Europe would cost more than the investment",
-            "New markets take time to replace 85% of exports"
+            "Losing Europe would be severe",
+            "Asia offers diversification"
           ]
         },
         "qwen_marking_keys": {
@@ -11027,20 +11027,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornbury Vale Ltd in deciding whether it should grant the 8% wage rise rather than automate 30 roles.",
-        "model_answer": "Point 1: [k] A wage rise avoids disruption and keeps staff. [app] Granting 8% ends strike threats and retains 260 workers in Wroclaw despite 7.6% inflation. [an] Continuity avoids the output loss a strike would cause with energy already up 21%.\n\nPoint 2: [k] Automation cuts long-term labour costs. [app] The £640,000 plan removes 30 roles and the £416,000 annual wage increase. [an] But it risks skills and disruption while energy costs have risen 21%.\n\nConclusion: Negotiate a smaller rise first, because the 21% energy rise leaves little room for the full 8% claim. Automate only if talks fail and strikes threaten output.",
+        "question_text": "Explain two effects of the inflation and wage claims on Thornbury Vale Ltd.",
+        "model_answer": "Point 1: An 8% claim adds £416,000 to the £5,200,000 wage bill in Wroclaw [k][app], while energy up 21% also raises costs [an].\n\nPoint 2: Strikes would halt output [k], yet a £640,000 automation plan removes 30 roles [app]; negotiation may avoid both cost and disruption [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Wage rises can prevent strikes and retain workers",
-            "Automation lowers ongoing wage costs"
+            "Wage claims raise costs",
+            "Industrial action disrupts output"
           ],
           "application_max_2": [
-            "8% claim adds £416,000 for 260 workers at 7.6% inflation",
-            "£640,000 automation removes 30 roles; energy up 21%"
+            "£416,000 on £5,200,000 and 21% energy",
+            "£640,000 automation replaces 30 roles"
           ],
           "analysis_max_2": [
-            "Avoiding strikes protects output",
-            "Automation saves wages but risks skills and disruption"
+            "Strikes threaten customer orders",
+            "Automation has upfront cost"
           ]
         },
         "qwen_marking_keys": {
@@ -11153,20 +11153,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redfern Appliances Ltd in deciding whether it should fund the £920,000 return scheme rather than the £260,000 design change.",
-        "model_answer": "Point 1: [k] The return scheme meets the legal target. [app] It reaches 34%, clearing the 30% rule of 102,000 appliances on 340,000 units in Sweden. [an] Compliance avoids penalties and builds a circular reputation in Malmo.\n\nPoint 2: [k] The design change is cheaper and improves repairability. [app] At £260,000 it cuts waste and repair costs, but 18% misses the required 30%. [an] Alone it leaves Redfern short of the rule despite lower cost.\n\nConclusion: Fund the return scheme to meet 30%, then add design changes later to reduce waste. The £260,000 option is a complement, not a replacement, for Malmo's appliances.",
+        "question_text": "Explain two effects of the take-back rules on Redfern Appliances Ltd.",
+        "model_answer": "Point 1: Reaching 30% means taking back 102,000 appliances [k], far above the current 12% [app], so the £920,000 scheme is needed in Malmo [an].\n\nPoint 2: A £260,000 design-for-repair change reaches only 18% [app], but it could cut waste and repair costs [an]; the two options cost very different amounts [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Return schemes can meet take-back targets",
-            "Design changes are cheaper but may fall short of targets"
+            "Rules require more product returns",
+            "Firms redesign or collect"
           ],
           "application_max_2": [
-            "£920,000 scheme reaches 34% vs 102,000 target",
-            "£260,000 design gives only 18%"
+            "102,000 target versus 12% in Malmo",
+            "£920,000 for 34% versus £260,000 for 18%"
           ],
           "analysis_max_2": [
-            "Compliance avoids penalties and aids reputation",
-            "Design alone misses the 30% rule"
+            "Collection is essential for compliance",
+            "Design change supports repair"
           ]
         },
         "qwen_marking_keys": {
@@ -11279,20 +11279,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belhaven Pharmaceuticals Ltd in deciding whether it should license to the Kenyan partner for £620,000 rather than build a £4,100,000 plant.",
-        "model_answer": "Point 1: [k] Licensing protects sales at low cost. [app] The £620,000 fee satisfies the 40% rule for £3,840,000 of vaccine sales without huge capital. [an] It quickly meets local-content demands in the affected markets from Geneva.\n\nPoint 2: [k] Owning a plant gives control over quality and profits. [app] A £4,100,000 Nairobi plant keeps control of production, while a partner may capture profits from Belhaven's technology. [an] Licensing risks quality and shared earnings on £9,600,000 of exports.\n\nConclusion: License first, because £620,000 protects sales cheaply while the partner relationship is tested. Build a plant only if local demand grows substantially and control becomes critical.",
+        "question_text": "Explain two effects of local-content rules on Belhaven Pharmaceuticals Ltd.",
+        "model_answer": "Point 1: With £3,840,000 of vaccines at risk from the 40% rule in Geneva [app], the firm must produce locally or lose orders [k][an].\n\nPoint 2: A £4,100,000 Nairobi plant gives full control [app], while licensing for £620,000 is cheaper [an] but shares profits and quality with a partner [k].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Licensing is a cheap way to meet local-content rules",
-            "Own plants give control over quality and profit"
+            "Local rules restrict exports",
+            "Firms invest or partner locally"
           ],
           "application_max_2": [
-            "£620,000 fee protects £3,840,000 of vaccine sales",
-            "£4,100,000 Nairobi plant vs partner sharing profits"
+            "£3,840,000 at risk from 40% rule",
+            "£4,100,000 plant versus £620,000 licence"
           ],
           "analysis_max_2": [
-            "Fast compliance in export markets",
-            "Licensing risks quality and shared earnings"
+            "Lost sales would be severe",
+            "Licensing reduces control"
           ]
         },
         "qwen_marking_keys": {
@@ -11405,20 +11405,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakfield Rail Ltd in deciding whether it should spend £1,400,000 bidding for the private contract rather than cut costs.",
-        "model_answer": "Point 1: [k] Winning new work replaces lost revenue. [app] The £1,400,000 bid could recover most of the £4,600,000 contract and protect 1,200 jobs in York. [an] Private work secures the firm's future as public borrowing is cut by £900,000,000.\n\nPoint 2: [k] Bids cost money with no guarantee. [app] Spending £1,400,000 may fail, while cutting costs protects margins immediately on the £32,000,000 revenue. [an] A lost bid leaves both the contract and the bid fee gone.\n\nConclusion: Bid, because a £900,000,000 public borrowing cut signals more cuts ahead and private work secures the future. Cut costs too, to reduce risk if the £1,400,000 bid fails.",
+        "question_text": "Explain two effects of the borrowing cuts on Oakfield Rail Ltd.",
+        "model_answer": "Point 1: Losing the £4,600,000 contract would cut revenue to £27,400,000 and could put 1,200 jobs at risk in York [k][app]. This means job losses would be severe [an], so managers at Oakfield Rail Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: A £1,400,000 private bid might replace the work [app], while lobbying could preserve it [k]; cutting costs without a replacement may reduce service quality. This means bidding has an upfront cost [an], so it affects Oakfield Rail Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New contracts replace lost public revenue",
-            "Bids carry cost and no guarantee of success"
+            "Public cuts reduce firm revenue",
+            "Firms seek alternative contracts"
           ],
           "application_max_2": [
-            "£1,400,000 bid vs £4,600,000 contract and 1,200 jobs",
-            "£900,000,000 borrowing cuts and £32,000,000 revenue"
+            "£4,600,000 loss and 1,200 staff in York",
+            "£1,400,000 bid to replace work"
           ],
           "analysis_max_2": [
-            "Private work protects long-term future",
-            "Failed bid wastes the fee and saves nothing"
+            "Job losses would be severe",
+            "Bidding has upfront cost"
           ]
         },
         "qwen_marking_keys": {
@@ -11531,20 +11531,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashdown Mining Ltd in deciding whether it should fund the £3,360,000 water plan rather than only commission the £280,000 audit.",
-        "model_answer": "Point 1: [k] Real action protects the licence and relationships. [app] The £3,360,000 plan answers water concerns for 210,000 tonnes of ore in Kalgoorlie and supports the licence review. [an] It addresses the community accusation directly, reducing investor withdrawal risk of £2,600,000.\n\nPoint 2: [k] An audit is far cheaper and informs decisions. [app] The £280,000 audit could confirm whether concerns are valid before spending £3,360,000. [an] Acting before facts are known risks wasting money on the wrong remedy.\n\nConclusion: Audit first, then fund the plan if concerns are confirmed, because £3,360,000 is large before the facts are known. The £2,600,000 investor threat makes a credible response important.",
+        "question_text": "Explain two effects of the community accusations on Ashdown Mining Ltd.",
+        "model_answer": "Point 1: Investors threatening to withdraw £2,600,000 could fund the £280,000 audit and part of a plan in Kalgoorlie [k][app]. This means loss of funds threatens investment [an], so managers at Ashdown Mining Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: Ignoring heritage and water concerns risks the licence review [k], while the £3,360,000 protection plan is costly [app] but may secure operations. This means licence loss would halt output [an], so it affects Ashdown Mining Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct action secures licences and community support",
-            "Audits provide facts before large spending"
+            "Ethical concerns affect investors",
+            "Licences depend on local acceptance"
           ],
           "application_max_2": [
-            "£3,360,000 plan for 210,000 tonnes in Kalgoorlie",
-            "£280,000 audit and £2,600,000 investor threat"
+            "£2,600,000 withdrawal threat in Kalgoorlie",
+            "£280,000 audit and £3,360,000 plan"
           ],
           "analysis_max_2": [
-            "Action reduces risk of investor withdrawal",
-            "Early spending may target the wrong problem"
+            "Loss of funds threatens investment",
+            "Licence loss would halt output"
           ]
         },
         "qwen_marking_keys": {
@@ -11783,20 +11783,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashleybrook Services Ltd in deciding whether it should fund the £360,000 benefits scheme rather than raise wages.",
-        "model_answer": "Point 1: [k] Benefits retain staff without a permanent wage bill rise. [app] The £360,000 scheme helps hold 310 workers in Newcastle while take-home pay falls £750 each. [an] It avoids raising the £7,750,000 wage bill permanently.\n\nPoint 2: [k] Workers may prefer cash after a tax rise. [app] Losing £750 in take-home pay and a rival's £20,000 offer may need a wage response. [an] Benefits may not stop staff leaving for higher pay elsewhere.\n\nConclusion: Raise wages for key staff and use benefits for the rest, because a 3% tax loss affects everyone differently. Target cash where the rival's £20,000 offer is a real threat.",
+        "question_text": "Explain two effects of the tax rise on Ashleybrook Services Ltd.",
+        "model_answer": "Point 1: Take-home pay down 3% [k], or £750 per worker [an], may push 310 staff to seek the rival offering £20,000 more in Newcastle [app].\n\nPoint 2: A £360,000 benefits scheme could aid retention [k], but raising wages to compensate may be costly on a £7,750,000 wage bill [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Benefits aid retention without permanent cost",
-            "Cash may be needed to match rival pay"
+            "Tax rises reduce worker income",
+            "Firms respond to retain staff"
           ],
           "application_max_2": [
-            "£360,000 benefits vs £750 loss for 310 staff",
-            "£20,000 rival offer and £7,750,000 wage bill"
+            "£750 loss and £20,000 rival offer in Newcastle",
+            "£360,000 benefits on £7,750,000 wages"
           ],
           "analysis_max_2": [
-            "Benefits avoid permanently higher wage costs",
-            "Benefits may not prevent losses to rivals"
+            "Turnover raises recruitment costs",
+            "Wage rises may trigger more demands"
           ]
         },
         "qwen_marking_keys": {
@@ -11909,20 +11909,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkfield Catering Ltd in deciding whether it should fund the £340,000 stock system rather than staff training.",
-        "model_answer": "Point 1: [k] A larger cut improves reported figures. [app] Cutting waste from 11% to 5% removes over half the 231,000 wasted meals and improves public reporting in Ireland. [an] It also saves more food cost across 2,100,000 meals than a 3% cut.\n\nPoint 2: [k] Training is much cheaper. [app] At £90,000, training cuts waste 3% without new technology in Waterford. [an] It may be enough to show action, though the reported figure stays high.\n\nConclusion: Fund the stock system, because the larger cut gives a better public report and saves more food cost. Add training later to support the system and cut waste further.",
+        "question_text": "Explain two effects of public food-waste reporting on Larkfield Catering Ltd.",
+        "model_answer": "Point 1: Publishing 231,000 wasted meals could damage the reputation of the 2,100,000-meal business in Waterford [k][app]. This means bad figures may lose customers [an], so managers at Larkfield Catering Ltd need to weigh it carefully when deciding how to respond and which trade-offs to accept and what to prioritise.\n\nPoint 2: A £340,000 inventory system cuts waste to 5% [k][app], while £90,000 training cuts only 3%; the better option improves both costs and image. This means inventory gives a bigger saving [an], so it affects Larkfield Catering Ltd's performance and the choices open to its managers both now and in the coming year, not just in this single trading period.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bigger waste cuts improve public reports and save costs",
-            "Training is cheaper but delivers smaller cuts"
+            "Public reporting affects reputation",
+            "Firms invest to cut waste"
           ],
           "application_max_2": [
-            "£340,000 system cuts waste to 5% from 11%",
-            "£90,000 training cuts 3% in Waterford"
+            "231,000 wasted meals in Waterford",
+            "£340,000 system to 5% versus £90,000 to 3%"
           ],
           "analysis_max_2": [
-            "Over half of 231,000 meals saved improves reporting",
-            "Training alone leaves waste high"
+            "Bad figures may lose customers",
+            "Inventory gives bigger saving"
           ]
         },
         "qwen_marking_keys": {
@@ -12161,20 +12161,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grantham Food Ltd in deciding whether it should automate 20 roles rather than absorb the £144,000 tax.",
-        "model_answer": "Point 1: [k] Automation ends the tax on those roles. [app] Removing 20 higher-paid roles cuts the £144,000 tax and long-term labour costs in Derby. [an] It reduces exposure to future tax rises on earnings above £30,000.\n\nPoint 2: [k] The one-off cost and lost skills are significant. [app] The £260,000 plan is high, and losing experienced workers may disrupt the 240-person operation. [an] £144,000 a year is less than the cost and risk of replacing 20 skilled staff.\n\nConclusion: Absorb the tax for now, because £144,000 is less than losing skills worth £260,000 to replace. Automate only if the tax rises further or roles become redundant.",
+        "question_text": "Explain two effects of the payroll tax on Grantham Food Ltd.",
+        "model_answer": "Point 1: Paying £144,000 extra on higher wages raises costs for 240 workers in Derby [k][app], and absorbing it cuts retained profit [an].\n\nPoint 2: A £260,000 automation plan removes 20 higher-paid roles [app], avoiding the tax but risking skills [k]; raising prices may pass costs on [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation removes tax and wage costs",
-            "Absorbing the tax preserves skills and avoids outlay"
+            "Payroll taxes raise labour costs",
+            "Firms absorb, pass on or automate"
           ],
           "application_max_2": [
-            "£260,000 automation vs £144,000 tax on £3,600,000",
-            "20 roles among 240 workers in Derby"
+            "£144,000 on £3,600,000 in Derby",
+            "£260,000 plan removes 20 roles"
           ],
           "analysis_max_2": [
-            "Long-term tax exposure is reduced",
-            "Losing skilled workers may cost more than the tax"
+            "Absorbing reduces margin",
+            "Automation loses expertise"
           ]
         },
         "qwen_marking_keys": {
@@ -12540,20 +12540,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redhill Retail Ltd in deciding whether it should fund the £1,800,000 loyalty scheme rather than offer a 5% discount.",
-        "model_answer": "Point 1: [k] Rewards build repeat custom without permanent price cuts. [app] The £1,800,000 scheme could lift sales 6% and keep the £26,000,000 revenue without a £1,300,000 discount. [an] Loyal customers protect the 22 stores as households save more.\n\nPoint 2: [k] Shoppers may want lower prices now. [app] With saving at 9% and inflation 4.8% in Southampton, a 5% discount gives immediate relief that rewards cannot. [an] Rewards may not work if customers are simply spending less.\n\nConclusion: Fund the loyalty scheme, because a 5% discount gives away margin permanently while rewards build repeat custom. Use a short discount only if the 6% sales lift fails to appear.",
+        "question_text": "Explain two effects of the higher saving ratio on Redhill Retail Ltd.",
+        "model_answer": "Point 1: Saving up from 6% to 9% cuts non-essential spending [k][app], so the £26,000,000 revenue across 22 stores in Southampton may fall [an].\n\nPoint 2: A £1,800,000 loyalty scheme could lift sales 6% [k][app], while a 5% discount worth £1,300,000 cuts margin [an]; holding cash avoids risk with 4.8% inflation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty schemes build repeat custom without cutting prices",
-            "Discounts offer immediate savings to cautious shoppers"
+            "More saving reduces spending",
+            "Firms use loyalty or discounts"
           ],
           "application_max_2": [
-            "£1,800,000 scheme lifts sales 6% vs £1,300,000 discount",
-            "9% saving ratio and 4.8% inflation in Southampton"
+            "6% to 9% saving on £26,000,000",
+            "£1,800,000 scheme and £1,300,000 discount"
           ],
           "analysis_max_2": [
-            "Repeat custom protects 22 stores",
-            "Rewards may fail if spending falls overall"
+            "Non-essentials hit first",
+            "Discount erodes margin"
           ]
         },
         "qwen_marking_keys": {
