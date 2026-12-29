@@ -83,7 +83,7 @@
     drawLaunch() {
       const s = this.s, k = this.fired + 1; this.stage = 'launch'; this.launching = 1; this.shot = G.deal(s.m, s.g, this.p.id, k); this.swapped = 0;
       this.show('launch:' + k, `<div class="launch m-${s.m}"><canvas aria-hidden="true"></canvas><div class="launch-say" aria-live="polite"></div><div class="launch-do"><button type="button" class="btn is-fire" data-do="fire">Fire!</button><button type="button" class="btn is-quiet" data-do="swap">Change it</button></div></div>`); this.sayShot(); sound('win'); $('.btn', this.main).focus({ preventScroll: true });
-      root.SQ.stage().then(S => { const c = $('.launch canvas', this.main); if (c && !root.SQ.still()) { this.bay?.close(); this.bay = new S.Bay(c, root.SqueezeThings.THINGS[s.m][this.shot]); } else c?.remove(); }).catch(() => $('.launch canvas', this.main)?.remove());
+      root.SQ.show('bay').then(async make => { const c = $('.launch canvas', this.main); if (c && !root.SQ.still()) { this.bay?.close(); this.bay = null; const put = b => { if (this.stage === 'launch' && !this.dead) this.bay = b; else b.close(); }; put(await make(c, { clear: true, mode: s.m, name: root.SqueezeThings.THINGS[s.m][this.shot] }, put)); } else c?.remove(); }).catch(() => $('.launch canvas', this.main)?.remove());
     }
     coins() { return Math.round(G.SHOTS.stand[this.shot][4] * (40 + G.rate(this.stand.own) * 12)); }
     sayShot() { const x = G.SHOTS[this.s.m][this.shot]; $('.launch-say', this.main).innerHTML = `<h1>${x[0]}</h1><p>${x[1]}${this.s.m === 'stand' ? `: +${num(this.coins())}` : ''}</p><span class="launch-pow" role="img" aria-label="Strength ${x[2]} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= x[2] ? 'is-on' : ''}"></i>`).join('')}</span>`; }

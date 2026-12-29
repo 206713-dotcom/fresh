@@ -30,7 +30,17 @@
   const tell = t => { const s = $('#say'); if (s) s.textContent = t; };
   const splash = (el, col = '#ff8f2e') => { if (still() || !el) return; const r = el.getBoundingClientRect(), b = document.createElement('div'); b.className = 'splash'; b.style.cssText = `left:${r.left + r.width / 2}px;top:${r.top + r.height / 2}px`; b.innerHTML = Array.from({ length: 12 }, (_, i) => `<i style="--a:${i * 30 + Math.random() * 18}deg;--d:${70 + Math.random() * 80}px;--s:${8 + Math.random() * 12}px;background:${i % 3 ? col : '#fff'}"></i>`).join(''); document.body.append(b); setTimeout(() => b.remove(), 800); };
   // the big screen's show is fetched only when it is needed: stage() for the close-up on a phone, stage('boss') for a whole scene
-  const got = {}, script = f => got[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}.js?v=1`; s.onload = ok; s.onerror = () => { delete got[f]; no(new Error(f)); }; document.head.append(s); });
+  const got = {}, script = f => got[f] ||= new Promise((ok, no) => { const s = document.createElement('script'); s.src = `${f}.js?v=2`; s.onload = ok; s.onerror = () => { delete got[f]; no(new Error(f)); }; document.head.append(s); });
   const stage = async mode => { await script('things'); await script('stage'); if (mode) await script('scene-' + mode); return root.SqueezeStage; };
-  root.SQ = { stage, esc, $, $$, num, clock, nth, still, cup, blender, machine, wave, sound, tell, splash, read, keep, reduce: still };
+  /** can this device play the 3D films (film.js)? Not without a real graphics chip, nor once it was too slow for them this visit */
+  let can; const slow = () => { try { return sessionStorage.getItem('fsq-2d'); } catch { return 0; } }, able = () => { try { if (root.SQUEEZE_2D || slow()) return false; if (root.SQUEEZE_3D) return true; if (can !== undefined) return can; can = false; const g = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g || !g.getExtension('EXT_color_buffer_float') && !g.getExtension('EXT_color_buffer_half_float')) return false; const i = g.getExtension('WEBGL_debug_renderer_info'), n = i ? g.getParameter(i.UNMASKED_RENDERER_WEBGL) : ''; g.getExtension('WEBGL_lose_context')?.loseContext(); return can = !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return can = false; } };
+  /** the show for a game ('boss', 'cups', 'stand', 'quick', or 'bay', the close-up on a phone): resolves to make(canvas, options, swap).
+   *  It is a 3D film where the device can play one, else the drawn show. If a film turns out too slow, `swap` gets the drawn show instead. */
+  const show = async mode => {
+    await stage(); let film = able(); if (film) try { await script('../practical/vendor/three.min'); await script('film'); await script('film-things'); await script('film-' + mode); } catch { film = false; }
+    const S = root.SqueezeStage, plain = async (c, o) => { if (mode === 'bay') return new S.Bay(c, o.name); await stage(mode); return new S.Stage(c, mode, o); }, fresh = c => { const n = c.cloneNode(); c.replaceWith(n); return n; }, never = () => { can = false; try { sessionStorage.setItem('fsq-2d', 1); } catch { /* this page only */ } };
+    if (!film) await (mode === 'bay' || stage(mode));
+    return async (c, o = {}, swap) => { if (!film || !able()) return plain(c, o); try { return new root.SqueezeFilm.Film(c, mode, { ...o, fail: async () => { never(); if (c.isConnected) swap?.(await plain(fresh(c), o)); } }); } catch { never(); c.parentNode.querySelector('.film-hud')?.remove(); return plain(fresh(c), o); } };
+  };
+  root.SQ = { stage, show, esc, $, $$, num, clock, nth, still, cup, blender, machine, wave, sound, tell, splash, read, keep, reduce: still };
 })(window);

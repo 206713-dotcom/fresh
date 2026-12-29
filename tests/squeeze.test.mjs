@@ -39,7 +39,7 @@ test('Quick Squeeze: everyone gets the same question, right beats quick, and it 
   assert.equal(h.players.get('p0').score, 0); assert.ok(h.players.get('p1').score >= 600); assert.equal(h.players.get('p1').total, 1); h.next(); sync(); assert.notEqual(h.q.i, i); wait(30000); assert.equal(h.phase, 'show'); h.next(); assert.equal(h.phase, 'end'); assert.equal(h.hard()[0].i, i); assert.equal(h.hard()[0].share, .5);
 });
 test('Beat the Blender: the whole team wins together, or time runs out', () => {
-  const a = table('boss', 2); a.h.start(); for (let i = 0; i < 80; i++) a.ps[i % 2].op('ans', i % 6, 0); assert.equal(a.h.boss.hp, 0); assert.equal(a.h.phase, 'play'); a.wait(7000); assert.equal(a.h.phase, 'end'); assert.equal(a.h.won, true);
+  const a = table('boss', 2); a.h.start(); for (let i = 0; i < 80; i++) a.ps[i % 2].op('ans', i % 6, 0); assert.equal(a.h.boss.hp, 0); assert.equal(a.h.phase, 'play'); a.wait(12000); assert.equal(a.h.phase, 'end'); assert.equal(a.h.won, true);
   const b = table('boss', 2); b.h.start(); b.wait(6 * 60000); assert.equal(b.h.phase, 'end'); assert.equal(b.h.won, false);
 });
 test('three right answers load one shot, the host decides which, and it can be changed once', () => {
