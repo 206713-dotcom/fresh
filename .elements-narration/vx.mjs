@@ -39,14 +39,18 @@ const { buildVideo } = await import(pathToFileURL(ROOT + 'js/vx/build.js'));
 const { compileVideo, narrationHash, minBeatDuration, trySeconds, pauseAfter, GAP } = await import(pathToFileURL(ROOT + 'js/vx/video/engine.js'));
 
 mkdirSync(outDir, { recursive: true }); mkdirSync(ROOT + 'audio/vx', { recursive: true });
-let made = 0, skipped = 0;
+let made = 0, skipped = 0; const SRC = {};
 const rows = [];
 const cuesOf = (f) => { try { return JSON.parse(readFileSync(fileURLToPath(new URL(f, import.meta.url)), 'utf8')); } catch (e) { return {}; } };
 const VC = CUES ? {} : cuesOf('vcues.json'), vcues = {};
-/* the voice, louder and even for phone speakers: low rumble off, gentle compression, about 9 dB up (to near -15 LUFS), peaks held */
-const VOICE_FX = 'highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=5:release=120:makeup=3,alimiter=limit=0.79:level=disabled';
-const AUDIO_V = 3;   // the timings and MP3 format: a video made before is made again
-for (const id of Object.keys(LEC.all).sort()) {
+/* the voice as English Literature's films have it (.lit-narration/render.mjs): low rumble off, evened to -18 LUFS,
+   24 kHz at 64 kbps, and at their pace (1.05: the recording is sped up without changing its pitch) */
+const VOICE_FX = 'highpass=f=70,loudnorm=I=-18:TP=-2:LRA=7', TEMPO = 1.05, EDGE = 0.06;
+const AUDIO_V = 4;   // the timings and MP3 format: a video made before is made again
+/* VX_SHARD=k/n cuts every n-th lesson from the k-th, so n can run at once */
+const [SK, SN] = (process.env.VX_SHARD || '0/1').split('/').map(Number);
+for (const [ix, id] of Object.keys(LEC.all).sort().entries()) {
+  if (ix % SN !== SK) continue;
   const r = buildVideo(EL, id); if (!r) { rows.push([id, 'not composed']); continue; }
   const beats = r.video.scenes.flatMap((s) => s.beats), estT = compileVideo(r.video, null).total;
   /* every sentence the video says, once: recorded together as <id>.v.flac (EL_EXTRA=v node render.mjs) */
@@ -65,9 +69,9 @@ for (const id of Object.keys(LEC.all).sort()) {
   /* timings as Vertex's narrate.py makes them: speech = audio + GAP, d = max(speech, min) + try */
   let s = 0; const tb = [], parts = [];
   beats.forEach((b, i) => {
-    const c = Y.at.get(b.say), len = c ? c[1] : 0;
+    const c = Y.at.get(b.say), len = c ? c[1] / TEMPO : 0;
     const speech = +(len + GAP).toFixed(3), d = +(Math.max(speech, minBeatDuration(b)) + trySeconds(b) + pauseAfter(b)).toFixed(3);
-    tb.push({ s: +s.toFixed(3), d, speech }); parts.push({ at: c ? c[0] : 0, len, d }); s += d;
+    tb.push({ s: +s.toFixed(3), d, speech }); parts.push({ at: c ? c[0] / TEMPO : 0, len, d }); s += d;
   });
   const total = +s.toFixed(3);
   rows.push([id, Math.round(estT), Math.round(total)]);
@@ -75,20 +79,21 @@ for (const id of Object.keys(LEC.all).sort()) {
   const json = ROOT + `audio/vx/${id}.json`;
   if (existsSync(json) && existsSync(`${outDir}/${id}.mp3`) && (() => { const j = JSON.parse(readFileSync(json, 'utf8')); return j.hash === hash && j.a === AUDIO_V; })()) continue;
   /* the MP3: each beat's stretch of the lecture recording, then silence to the end of the beat */
-  const decode = (f) => { const pcm = execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', String(RATE), 'pipe:1'], { maxBuffer: 1 << 30 }); return new Float32Array(pcm.buffer, pcm.byteOffset, pcm.byteLength / 4); };
-  const src32 = decode(Y.M);
+  const decode = (f) => { const pcm = execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-i', f, '-af', `atempo=${TEMPO}`, '-f', 'f32le', '-ac', '1', '-ar', String(RATE), 'pipe:1'], { maxBuffer: 1 << 30 }); return new Float32Array(pcm.buffer, pcm.byteOffset, pcm.byteLength / 4); };
+  const src32 = SRC.f === Y.M ? SRC.pcm : Object.assign(SRC, { f: Y.M, pcm: decode(Y.M) }).pcm;
   const out = new Float32Array(Math.ceil(total * RATE) + RATE);
   let o = 0;
   for (const p of parts) {
-    const a = Math.round(p.at * RATE), n = Math.round(p.len * RATE);
-    if (n) out.set(src32.subarray(a, Math.min(src32.length, a + n)), Math.round(o));
+    /* a little of the silence either side too, as the speeding up moves each sentence's edges by a few milliseconds */
+    const a = Math.round(p.at * RATE), n = Math.round(p.len * RATE), lead = Math.min(a, Math.round(o), Math.round(EDGE * RATE)), o0 = Math.round(o) - lead;
+    if (n) out.set(src32.subarray(a - lead, Math.min(src32.length, a + n + Math.round(EDGE * RATE), a - lead + out.length - o0)), o0);
     o += p.d * RATE;
   }
   const track = out.subarray(0, Math.round(total * RATE));
   execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', String(RATE), '-ac', '1', '-i', 'pipe:0', '-map_metadata', '-1',
-    '-af', VOICE_FX, '-ac', '1', '-ar', '16000', '-c:a', 'libmp3lame', '-abr', '1', '-b:a', '24k', `${outDir}/${id}.tmp.mp3`], { input: Buffer.from(track.buffer, track.byteOffset, track.byteLength), maxBuffer: 1 << 30 });
+    '-af', VOICE_FX, '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '64k', `${outDir}/${id}.tmp.mp3`], { input: Buffer.from(track.buffer, track.byteOffset, track.byteLength), maxBuffer: 1 << 30 });
   renameSync(`${outDir}/${id}.tmp.mp3`, `${outDir}/${id}.mp3`);
-  writeFileSync(json, JSON.stringify({ v: 1, a: AUDIO_V, voice: VOICE, speed: JSON.parse(readFileSync(`${recDir}/${lid}.v.json`, 'utf8')).speed, hash, total, beats: tb }) + '\n');
+  writeFileSync(json, JSON.stringify({ v: 1, a: AUDIO_V, voice: VOICE, speed: +(JSON.parse(readFileSync(`${recDir}/${lid}.v.json`, 'utf8')).speed * TEMPO).toFixed(3), hash, total, beats: tb }) + '\n');
   made++;
   }
 }

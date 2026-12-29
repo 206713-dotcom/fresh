@@ -50,8 +50,8 @@ export async function loadNarration(topicId, video, {base = 'media/narration/', 
     if (!json || json.hash !== hash || !Array.isArray(json.beats) || json.beats.length !== beats) {
       return {timeline: estimate(), audioSrc: null, json, reason: 'stale'};
     }
-    // The narration hash in the URL: regenerated narration is a new URL, so no cache can pair it with an old mp3.
-    return {timeline: compileVideo(video, json), audioSrc: `${audio || base}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}`, json, reason: 'ok'};
+    // The narration hash (and the cut's version, a) in the URL: regenerated narration is a new URL, so no cache can pair it with an old mp3.
+    return {timeline: compileVideo(video, json), audioSrc: `${audio || base}${topicId}.mp3?h=${encodeURIComponent(String(json.hash).slice(0, 16))}${json.a ? '&a=' + json.a : ''}`, json, reason: 'ok'};
   } catch {
     return {timeline: estimate(), audioSrc: null, json: null, reason: 'error'};
   }

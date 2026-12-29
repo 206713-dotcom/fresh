@@ -27,7 +27,8 @@ sentence by sentence, then cut to the video's timings:
    `<id>.v.json`, one worker per core (`EL_ONLY=ig-,ma-diff2` for some lessons only; an entry ending in - is a prefix).
 6. `node .elements-narration/vx.mjs <out> <vx out>` writes each video's MP3 to `<vx out>` (for the media repo at
    `subjects/elements/audio/vx/<id>.mp3`) and its timings to `subjects/elements/audio/vx/<id>.json` in Fresh. The voice is
-   cleaned and made louder (a high-pass, a gentle compressor and a limiter, about -16 LUFS), and the pause after each beat
+   given English Literature's films' sound (.lit-narration): their pace (the recording sped up to 1.05 without changing
+   pitch), a high-pass, -18 LUFS, 24 kHz at 64 kbps; and the pause after each beat
    (`pause` in build.js, longer after key points) is kept as silence. A video whose recording is missing or out of date
    is skipped, and plays with captions until it is made.
 
