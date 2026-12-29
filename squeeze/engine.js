@@ -85,7 +85,7 @@
       if (mode === 'stand') { const c = Number(claim); x.d = Number.isFinite(c) ? Math.max(0, Math.min(1e8, Math.floor(c))) : 0; }
       this.act3('fire', p, x); this.say(`${p.name}: ${s[0]}${x.d ? ` +${x.d}` : ''}`);
     }
-    hit(p, n) { if (this.phase !== 'play' || this.down) return; n = Math.min(n, this.boss.hp); this.boss.hp -= n; p.score += n; if (this.boss.hp <= 0) this.down = this.now() + 6500; }   // time for the last hit and the Blender's end on the big screen
+    hit(p, n) { if (this.phase !== 'play' || this.down) return; n = Math.min(n, this.boss.hp); this.boss.hp -= n; p.score += n; if (this.boss.hp <= 0) this.down = this.now() + 11500; }   // at most: time for the last hit and the Blender's end on the big screen
     cup(p, k, n, to) {
       const t = this.players.get(to), had = p.score; n = Number(n) || 0; if (!/^(add|x|spill|steal|swap)$/.test(k)) return;
       if (k === 'add') p.score += Math.min(120, Math.max(0, n)); if (k === 'x') p.score *= n === 3 ? 3 : 2; if (k === 'spill') p.score = Math.round(p.score * .75);
