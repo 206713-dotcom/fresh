@@ -1,4 +1,4 @@
-// Fresh Squeeze: the rules of the seven games. The host's screen keeps the one true game (`Host`); each player's device
+// Fresh Squeeze: the rules of the eight games. The host's screen keeps the one true game (`Host`); each player's device
 // (`Player`) sends numbered moves until the host says it has them, so a lost message or a phone that drops off loses nothing.
 //   quick  Quick Squeeze: one question for everyone at once
 //   cups   Mystery Cups: a right answer opens a cup: more juice, a splash, or someone else's juice
@@ -6,6 +6,7 @@
 //   boss   Beat the Blender: everyone together against one big blender
 //   climb  Treetop: a right answer climbs, a miss slips back to the last branch; whoever is at the top pulls the others up
 //   team   Fruit Salad: teams, with the four answers split between the teammates' phones, so they have to talk
+//   steal  Sticky Fingers: everyone for themselves; stolen jars are only yours after your next right answer, unless their owner gets one first
 //   last   Last Pip Standing: one question for everyone, three hearts each; whoever falls can answer their way back
 // Nothing here touches the page, so node can test it (tests/squeeze.test.mjs).
 (function (root) {
@@ -16,10 +17,13 @@
     climb: { name: 'Treetop', unit: 'm', tag: 'Race', line: 'Right answers climb the tree, a miss slips you down a bit. Get to the top, then pull the others up.', mins: 7 },
     boss: { name: 'Beat the Blender', unit: 'hits', tag: 'Co-op', line: 'The whole class is one team. Three right answers load a missile. Break the Blender before time runs out.', mins: 5 },
     team: { name: 'Fruit Salad', unit: 'fruit', tag: 'Teams', line: 'Each teammate gets some of the answers, and only one of you has the right one. Talk, then tap. First full bowl wins.', mins: 5, need: 2 },
+    steal: { name: 'Sticky Fingers', unit: 'jars', tag: 'Steal', line: 'Everyone for themselves. Fill your shelf with jam, or sneak some from someone else. Answer right to get away with it, or to catch a thief.', mins: 7 },
     last: { name: 'Last Pip Standing', unit: 'right', tag: 'Survive', line: 'One question for everyone. A miss costs a heart. Fall in, and two right in a row gets you back out.', mins: 0 },
   };
   /** one question on every screen at once, or everyone at their own pace */
-  const sync = m => m === 'quick' || m === 'last', HEARTS = 3, BRANCH = 50;
+  const sync = m => m === 'quick' || m === 'last', HEARTS = 3, BRANCH = 50, JARS = 50;
+  /** Sticky Fingers: what a thief gets from a shelf, a fifth from someone ahead of them and a tenth from someone behind; 0 when there is too little to take */
+  const loot = (mine, theirs) => theirs < 20 ? 0 : Math.max(4, Math.round(theirs * (theirs > mine ? .2 : .1))), pickN = streak => 10 + Math.min(5, Math.max(0, streak - 1)) * 2;
   const TEAMS = [['Mangoes', 'mango'], ['Strawberries', 'strawberry'], ['Kiwis', 'kiwi'], ['Blueberries', 'blueberry'], ['Lemons', 'lemon'], ['Watermelons', 'watermelon'], ['Oranges', 'orange'], ['Grapes', 'grape'], ['Pineapples', 'pineapple'], ['Cherries', 'cherry'], ['Pears', 'pear'], ['Coconuts', 'coconut']];
   /** how many teams for n players: about three or four in each */
   const teams = n => n < 4 ? 1 : Math.min(TEAMS.length, Math.max(2, Math.round(n / 3.5)));
@@ -41,6 +45,7 @@
     quick: [['Paper plane', '+100 points', 1, 28, 100], ['Balloon bunch', '+150 points', 2, 26, 150], ['Fizzy bottle', '+200 points', 3, 20, 200], ['Fruit rocket', '+300 points', 4, 14, 300], ['Rainbow comet', '+450 points', 5, 12, 450]],
     climb: [['Bouncy mushroom', 'Boing! Up 20 m', 1, 28, 20], ['Balloon ride', 'Up 30 m', 2, 26, 30], ['Toucan taxi', 'Up 45 m', 3, 20, 45], ['Slippery banana', 'Whoever is highest slips 25 m, and you climb 25 m', 4, 14, 25], ['Magic beanstalk', 'Up 80 m', 5, 12, 80]],
     team: [['Banana throw', '+1 fruit in your bowl', 1, 28, 1], ['Watermelon drop', '+2 fruit in your bowl', 2, 26, 2], ['Crate of fruit', '+3 fruit in your bowl', 3, 20, 3], ['Wooden spoon', 'Flicks 2 fruit out of the fullest bowl and into yours', 4, 14, 2], ['Giant pineapple', '+4 fruit in your bowl', 5, 12, 4]],
+    steal: [['Fishing rod', 'Hooks 10% off the fullest shelf', 1, 28, .1], ['Guard dog', '+20 jars, and nobody can steal from you for 40 seconds', 2, 26, 20], ['Jam hoover', 'Sucks a few jars off five shelves at once', 3, 20, .06], ['Giant magnet', 'Pulls 25% off the fullest shelf', 4, 14, .25], ['Golden key', 'Opens the secret cupboard: +100 jars', 5, 12, 100]],
     last: [['Rubber ring', 'Your next miss doesn’t count', 1, 28, 0], ['Spare heart', 'One more heart', 2, 26, 1], ['Beach ball', 'Bops the leader: their next miss costs two hearts', 3, 20, 0], ['Rescue blimp', 'Lifts everyone who fell back out', 4, 14, 0], ['Golden crown', 'Two more hearts', 5, 12, 2]],
   };
   const shot = (mode, seed, not = -1) => { const l = SHOTS[mode], r = rng(seed); r(); let i; do { let x = r() * 100; i = l.findIndex(s => (x -= s[3]) < 0); if (i < 0) i = 0; } while (i === not); return i; };
@@ -74,7 +79,7 @@
       for (const op of Array.isArray(m.ops) ? m.ops.slice(0, 60) : []) {
         if (!Array.isArray(op)) continue; const [n, kind, ...v] = op;
         if (!Number.isInteger(n)) continue;
-        if (!p) { if (kind !== 'join' || this.players.size >= MAX || (this.phase === 'end')) continue; this.players.set(id, p = { id, name: this.fit(v[0]), pip: String(v[1]).slice(0, 14), score: 0, ack: 0, right: 0, total: 0, streak: 0, best: 0, at: this.now(), seen: this.now() }); p.ack = n; this.dirty = true; if (this.phase !== 'lobby') { p.hearts = 1; if (this.tm) p.team = this.small(); } continue; }
+        if (!p) { if (kind !== 'join' || this.players.size >= MAX || (this.phase === 'end')) continue; this.players.set(id, p = { id, name: this.fit(v[0]), pip: String(v[1]).slice(0, 14), score: 0, ack: 0, right: 0, total: 0, streak: 0, best: 0, at: this.now(), seen: this.now() }); p.ack = n; this.dirty = true; if (this.phase !== 'lobby') { p.hearts = 1; if (this.o.mode === 'steal') p.score = JARS; if (this.tm) p.team = this.small(); } continue; }
         if (n !== p.ack + 1) continue; p.ack = n; if (kind === 'hop') { if (this.phase === 'lobby') this.act3('hop', p); continue; } this.dirty = true; this.act(p, kind, v);
       }
       if (p) p.seen = this.now();
@@ -83,7 +88,7 @@
     fit(name) { let n = String(name || 'Player').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18) || 'Player', k = 2; const base = n; while (this.list.some(p => p.name.toLowerCase() === n.toLowerCase())) n = base + ' ' + k++; return n; }
     act(p, kind, v) {
       if (kind === 'join') { if (this.phase === 'lobby') { p.pip = String(v[1]).slice(0, 14); if (v[0] !== p.name) { p.name = ''; p.name = this.fit(v[0]); } } return; }
-      if (kind === 'leave') { this.players.delete(p.id); return; }
+      if (kind === 'leave') { this.gone(p); return; }
       if (this.phase === 'lobby' || this.phase === 'end') return; const mode = this.o.mode;
       if (kind === 'ans') {
         const [q, c, typed] = v, set = this.o.set.q; if (!Number.isInteger(q) || !Number.isInteger(c) || !set[q] || !set[q][1][c]) return; const ok = c === 0;
@@ -92,9 +97,10 @@
         const L = this.log[q] ||= [0, 0, 0, 0]; L[c]++;
         if (mode === 'quick') p.gain = ok ? 600 + Math.round(300 * Math.max(0, 1 - p.took / (this.o.secs * 1000))) + Math.min(5, p.streak - 1) * 20 : 0;
         if (mode === 'boss' && ok) { const hit = (10 + Math.min(5, p.streak - 1) * 2) * (this.boss.up > this.now() ? 2 : 1); this.hit(p, hit); this.act3('hit', p, { d: hit }); }
-        if (mode === 'climb' && !this.down) this.climb(p, ok);
+        if (mode === 'climb' && !this.down) this.climb(p, ok); if (mode === 'steal') this.jam(p, ok);
       }
       if (kind === 'team' && mode === 'team') this.pick(p, v[0], v[1]); if (kind === 'tap' && mode === 'team') { const T = this.tm[p.team]; if (T?.st === 'load' && v[0] === T.k && !T.taps.includes(p.id)) T.taps.push(p.id); }
+      if (mode === 'steal' && p.may && (kind === 'grab' || kind === 'pick')) this.grab(p, kind === 'grab' ? v[0] : null);
       if (kind === 'cup' && mode === 'cups') this.cup(p, v[0], v[1], v[2]);
       if (kind === 'coin' && mode === 'stand') { const c = Number(v[0]); if (Number.isFinite(c) && c >= p.score && c < 1e9) p.score = Math.floor(c); }
       if (kind === 'fire') this.fire(p, v[0] ? 1 : 0, v[1]);
@@ -106,7 +112,7 @@
       if (mode === 'cups') { if (i === 3) { const t = this.ranked.find(q => q !== p); x.d = t ? Math.round(t.score * .2) : 0; if (t && x.d) { t.score -= x.d; x.to = t.id; t.hurt = [p.name, x.d, (t.hurt?.[2] || 0) + 1]; } else x.d = 60; } p.score += x.d; }
       if (mode === 'stand') { const c = Number(claim); x.d = Number.isFinite(c) ? Math.max(0, Math.min(1e8, Math.floor(c))) : 0; }
       if (mode === 'climb') { if (i === 3) { const t = this.ranked.find(q => q !== p && !q.topAt && q.score > 0); if (t) { const had = t.score; t.score = Math.max(0, had - 25); x.to = t.id; this.hurt(t, p, had - t.score, 2); } } const had = p.score; this.up(p, s[4]); x.d = p.score - had; }
-      if (mode === 'last') this.gift(p, i, x);
+      if (mode === 'last') this.gift(p, i, x); if (mode === 'steal') this.trick(p, i, x);
       this.act3('fire', p, x); this.say(`${p.name}: ${s[0]}${x.d ? ` +${x.d}` : ''}`);
     }
     hurt(t, p, n, k = 0) { t.hurt = [p.name, n, (t.hurt?.[2] || 0) + 1, k]; }
@@ -116,6 +122,25 @@
       if (p.topAt) { if (!ok) return; const t = this.ranked.filter(q => !q.topAt && !q.away).pop(); if (t) { p.helped = (p.helped || 0) + 1; this.up(t, 10); this.hurt(t, p, 10, 4); this.act3('help', p, { to: t.id, d: 10 }); } return; }
       if (ok) { const d = 10 + Math.min(5, p.streak - 1) * 2; this.up(p, d); this.act3('step', p, { d }); } else { const to = Math.max(Math.floor(p.score / BRANCH) * BRANCH, p.score - 8), d = to - p.score; p.score = to; if (d) this.act3('step', p, { d }); }
     }
+    // ---------- Sticky Fingers ----------
+    // a thief carries what they took in a sack ({ from, n, at }) and keeps it with their next right answer. A wrong one drops it, and the
+    // owner answering right first catches them: either way it goes back. One thief at a time for each shelf, and a rest after each.
+    safe(t) { return (t.guard || 0) > this.now() || (t.rest || 0) > this.now() || this.list.some(q => q.sack?.from === t.id); }
+    jam(p, ok) {
+      if (!ok) { if (p.sack) this.back(p, 'drop'); return; } p.may = 1; const thief = this.list.find(q => q.sack?.from === p.id); if (thief) this.back(thief, 'caught', p);
+      if (p.sack) { const { from, n } = p.sack, t = this.players.get(from); p.sack = null; p.score += n; p.stole = (p.stole || 0) + n; if (t) { t.rest = this.now() + (this.list.length < 8 ? 3000 : 8000); this.hurt(t, p, n, 9); } this.act3('bank', p, { d: n }); this.say(`${p.name} got away with ${n} jars`); }
+    }
+    back(q, how, by) { const { from, n } = q.sack, t = this.players.get(from); q.sack = null; if (t) { t.score += n; t.rest = this.now() + (this.list.length < 8 ? 3000 : 8000); if (how === 'caught') { t.caught = (t.caught || 0) + 1; this.hurt(q, by, n, 6); this.say(`${by.name} caught ${q.name} red-handed!`); } else this.hurt(t, q, n, 8); this.act3(how, q, { to: t.id, d: n }); } }
+    grab(p, id) {
+      const t = id == null ? null : this.players.get(id), n = t && t !== p && !p.sack && !this.safe(t) ? loot(p.score, t.score) : 0; p.may = 0; if (n) { t.score -= n; p.sack = { from: t.id, n, at: this.now() }; this.hurt(t, p, n, 5); this.act3('grab', p, { to: t.id, d: n }); this.say(`${p.name} is sneaking off with ${n} of ${t.name}’s jars`); return; }
+      const d = pickN(p.streak); p.score += d; this.act3('pick', p, { d }); if (id != null) this.hurt(p, p, d, 10);
+    }
+    trick(p, i, x) {
+      const s = SHOTS.steal[i][4], l = this.ranked, at = l.indexOf(p), can = q => q !== p && !((q.guard || 0) > this.now()) && q.score >= 10; x.from = []; const get = (t, f) => { const n = Math.min(t.score, Math.max(4, Math.round(t.score * f))); t.score -= n; x.from.push([t.id, n]); this.hurt(t, p, n, 7); return n; };
+      if (i === 1) { x.d = s; p.guard = this.now() + 40000; } else if (i === 4) x.d = s; else { const who = i === 2 ? [...l.slice(0, at).reverse(), ...l.slice(at + 1)].filter(can).slice(0, 5) : l.filter(can).slice(0, 1); x.d = who.reduce((n, t) => n + get(t, s), 0) || [20, 0, 30, 60][i]; } p.score += x.d;
+    }
+    /** someone leaves: what they were carrying goes home */
+    gone(p) { if (p.sack) this.back(p, 'drop'); this.players.delete(p.id); }
     // ---------- Fruit Salad ----------
     ask(T) { T.k++; T.st = 'ask'; T.q = T.deck.next(); T.c = null; T.until = 0; T.taps = []; this.dirty = true; }
     pick(p, k, c) {
@@ -155,7 +180,7 @@
       if (k === 'x' && had >= 50) this.say(`${p.name} ${n === 3 ? 'tripled' : 'doubled'} up`);
     }
     start() {
-      for (const p of this.list) Object.assign(p, { score: 0, right: 0, total: 0, streak: 0, best: 0, done: -1, gain: 0, hurt: null, load: 0, fired: 0, hearts: HEARTS, ring: 0, wet: 0, back: 0, lost: 0, topAt: 0, helped: 0, team: null }); this.tm = null; this.log = {}; this.show3 = []; this.down = 0; this.news = []; this.won = null; this.gid = Math.random().toString(36).slice(2, 7); const n = this.o.set.q.length;
+      for (const p of this.list) Object.assign(p, { score: 0, right: 0, total: 0, streak: 0, best: 0, done: -1, gain: 0, hurt: null, load: 0, fired: 0, hearts: HEARTS, ring: 0, wet: 0, back: 0, lost: 0, topAt: 0, helped: 0, team: null, sack: null, may: 0, guard: 0, rest: 0, stole: 0, caught: 0 }); if (this.o.mode === 'steal') for (const p of this.list) p.score = JARS; this.tm = null; this.log = {}; this.show3 = []; this.down = 0; this.news = []; this.won = null; this.gid = Math.random().toString(36).slice(2, 7); const n = this.o.set.q.length;
       if (sync(this.o.mode)) { this.order = mix(n, this.gid).slice(0, this.o.count || n); this.q = { k: -1 }; this.end = 0; this.next(); }
       else { this.phase = 'play'; this.end = this.now() + this.o.mins * 60000; if (this.o.mode === 'boss') { const hp = Math.max(1, this.list.length) * Math.round(this.o.mins * 95); this.boss = { hp, max: hp, up: 0 }; } this.top = this.o.mins * 80; if (this.o.mode === 'team') this.mixTeams(n); }
       this.dirty = true;
@@ -168,22 +193,22 @@
     get settled() { if (this.o.mode !== 'last' || this.q.k < 0) return false; const up = this.list.filter(p => p.hearts).length; return this.players.size > 1 ? up < 2 : !up; }
     next() { const k = this.q.k + 1; if (k >= this.order.length || this.settled) { this.finish(); return; } this.q = { k, i: this.order[k], at: this.now() + 1500 }; this.phase = 'q'; this.end = this.q.at + this.o.secs * 1000; this.dirty = true; }
     show() { if (this.phase !== 'q') return; this.phase = 'show'; this.end = 0; for (const p of this.list) { if (p.done !== this.q.k) { p.gain = 0; p.streak = 0; } if (this.o.mode === 'quick') p.score += p.gain; } if (this.o.mode === 'last') this.judge(); this.dirty = true; }
-    finish(won) { if (this.phase === 'end') return; this.phase = 'end'; this.end = 0; if (this.o.mode === 'boss') this.won = !!won || this.boss.hp <= 0; this.dirty = true; }
-    kick(id) { this.players.delete(id); this.ban = [...this.ban, id].slice(-50); this.dirty = true; }
+    finish(won) { if (this.phase === 'end') return; for (const p of this.list) if (p.sack) this.back(p, 'drop'); this.phase = 'end'; this.end = 0; if (this.o.mode === 'boss') this.won = !!won || this.boss.hp <= 0; this.dirty = true; }
+    kick(id) { const p = this.players.get(id); if (p) this.gone(p); this.ban = [...this.ban, id].slice(-50); this.dirty = true; }
     lobby(opts) { Object.assign(this.o, opts || {}); this.phase = 'lobby'; this.end = 0; this.news = []; for (const p of this.list) { p.score = 0; } this.dirty = true; }
     /** called a few times a second: ends the question or the game when its time is up */
     tick() {
       const t = this.now(); for (const p of this.list) if (!p.bot && !p.away && t - p.seen > 16000) { p.away = 1; this.dirty = true; }
       if (this.phase === 'q') { const here = this.list.filter(p => !p.away); if (t >= this.end + 400 || (here.length && t > this.q.at && here.every(p => p.done === this.q.k))) this.show(); }
-      if (this.phase === 'play' && this.tm) this.stir();
+      if (this.phase === 'play' && this.tm) this.stir(); if (this.phase === 'play' && this.o.mode === 'steal') for (const p of this.list) if (p.sack && t - p.sack.at > 60000) { this.back(p, 'drop'); this.dirty = true; }   // a thief who has put their phone down
       if (this.phase === 'play' && this.down) { if (t >= this.down) this.finish(true); }
       else if (this.phase === 'play' && t >= this.end) this.finish(false);
     }
     /** what every player's device is sent, over and over: small, and whole each time */
     snap() {
-      const { o, phase, q } = this, set = o.set, t = this.now();
+      const { o, phase, q } = this, set = o.set, t = this.now(), all = this.ranked, jam = o.mode === 'steal';
       return { t: 's', ph: phase, g: this.gid, m: o.mode, names: o.names, set: [set.sub, set.id, set.t, set.q.length, set.own ? 1 : 0], left: this.end ? Math.max(0, this.end - t) : 0, secs: o.secs, ban: this.ban.length ? this.ban : undefined, news: this.news[0],
-        pl: this.ranked.map(p => [p.id, p.name, p.pip, p.score, p.ack, p.right, p.total, p.away || 0, p.hurt || 0, p.gain || 0, p.streak, o.mode === 'last' ? p.hearts || 0 : o.mode === 'team' ? p.team ?? 0 : p.topAt ? 1 : 0, p.ring || 0, p.wet || 0, p.lost || 0, p.back || 0]),
+        pl: all.map(p => [p.id, p.name, p.pip, p.score, p.ack, p.right, p.total, p.away || 0, p.hurt || 0, p.gain || 0, p.streak, o.mode === 'last' ? p.hearts || 0 : o.mode === 'team' ? p.team ?? 0 : jam ? p.sack?.n || 0 : p.topAt ? 1 : 0, jam ? +this.safe(p) : p.ring || 0, jam ? (p.sack ? all.findIndex(q => q.id === p.sack.from) + 1 : 0) : p.wet || 0, jam ? Math.ceil(Math.max(0, (p.guard || 0) - t) / 1000) : p.lost || 0, p.back || 0]),   // Sticky Fingers: jars in the sack, can't be robbed now, whose they are (place in this list, from 1), seconds of guard dog
         top: o.mode === 'climb' ? this.top : undefined, goal: this.tm ? this.goal : undefined, tm: this.tm && o.mode === 'team' ? this.tm.map(T => [T.n, T.pip, T.score, T.st, T.k, T.q, T.c ?? -1, T.by || '', T.load, T.sh ?? 0, T.taps.length, T.until ? Math.max(0, T.until - t) : 0]) : undefined,
         q: phase === 'q' || phase === 'show' ? { k: q.k, i: q.i, of: this.order.length, wait: Math.max(0, q.at - t) } : undefined, boss: this.boss && o.mode === 'boss' ? [this.boss.hp, this.boss.max, Math.max(0, this.boss.up - t)] : undefined, won: this.won ?? undefined };
     }
@@ -216,6 +241,6 @@
   const far = (a, b) => { let d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const e = [i]; for (let j = 1; j <= b.length; j++) e[j] = Math.min(d[j] + 1, e[j - 1] + 1, d[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); d = e; } return d[b.length]; };
   /** what was typed is the answer: capitals, accents and small spelling slips don't matter, numbers must be exact, and it may not be nearer another choice */
   const typedRight = (q, t) => { const a = plain(t), b = plain(q[1][0]); if (!a) return false; if (a === b) return true; if (/\d/.test(b) || b.length < 6) return false; const d = far(a, b); return d <= (b.length > 9 ? 2 : 1) && q[1].slice(1).every(o => far(a, plain(o)) > d); };
-  const api = { typable, typedRight, sync, teams, split, TEAMS, HEARTS, BRANCH, MODES, SHOP, SHOTS, LOAD, deal, MAX, Host, Player, Deck, cups, mix, price, rate };
+  const api = { typable, typedRight, sync, teams, split, TEAMS, HEARTS, BRANCH, JARS, loot, pickN, MODES, SHOP, SHOTS, LOAD, deal, MAX, Host, Player, Deck, cups, mix, price, rate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.SqueezeGame = api;
 })(this);
