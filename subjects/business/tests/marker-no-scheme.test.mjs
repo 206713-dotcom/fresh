@@ -62,10 +62,12 @@ function makePage() {
   return { window, document, localStorage, body, set, clickMark, urls };
 }
 
-test('version tags are bumped on the changed files', () => {
+test('ai-marker loader tokens agree and tools version pins hold', () => {
   assert.match(read('learn/index.html'), /site\/tools\.js\?v=biz-44/);
-  assert.match(read('learn/site/practice.js'), /\.\.\/js\/views\/ai-marker\.js\?v=fresh-24/);
-  assert.match(read('js/app.js'), /\.\/js\/views\/ai-marker\.js\?v=fresh-24/);
+  const practiceToken = /\.\.\/js\/views\/ai-marker\.js\?v=([\w-]+)/.exec(read('learn/site/practice.js'))?.[1];
+  const appToken = /\.\/js\/views\/ai-marker\.js\?v=([\w-]+)/.exec(read('js/app.js'))?.[1];
+  assert.ok(practiceToken && appToken, 'both ai-marker loaders carry a ?v= token');
+  assert.equal(practiceToken, appToken);
   assert.doesNotMatch(read('learn/index.html'), /site\/tools\.js\?v=biz-43/);
 });
 

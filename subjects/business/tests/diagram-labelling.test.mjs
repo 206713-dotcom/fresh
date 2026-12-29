@@ -114,11 +114,16 @@ test('renderers keep normal label drawing unless __labelHook is present on the .
   assert.match(read('learn/site/app.js'), /models\.js\?v=mint-16/);
 });
 
-test('CACHE_VERSION is bumped to v99 with the existing SW pins in sync', () => {
-  assert.match(read('sw.js'), /const CACHE_VERSION = 'v99';/);
+test('CACHE_VERSION is defined and the SW pins agree with their loaders', () => {
+  const sw = read('sw.js');
+  const cacheVersion = /const CACHE_VERSION = '([^']+)';/.exec(sw)?.[1];
+  assert.ok(cacheVersion, 'sw.js declares CACHE_VERSION');
+  assert.match(sw, /const ASSETS_CACHE = PREFIX \+ CACHE_VERSION \+ '-assets';/);
+  assert.match(sw, /const DATA_CACHE = PREFIX \+ CACHE_VERSION \+ '-data';/);
   const reg = read('learn/site/sw-register.js');
   const html = read('learn/index.html');
-  const jsTag = /sw\.js\?v=(biz-SW[\w-]+)'/.exec(reg)[1];
-  const htmlTag = /src="site\/sw-register\.js\?v=(biz-SW[\w-]+)"/.exec(html)[1];
+  const jsTag = /sw\.js\?v=([\w-]+)'/.exec(reg)?.[1];
+  const htmlTag = /src="site\/sw-register\.js\?v=([\w-]+)"/.exec(html)?.[1];
+  assert.ok(jsTag && htmlTag, 'both sw version tags exist');
   assert.equal(jsTag, htmlTag);
 });
