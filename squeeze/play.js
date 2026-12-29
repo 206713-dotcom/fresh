@@ -9,8 +9,8 @@
   const mark = (el, right, chose) => { for (const b of $$('.q-opt', el)) { const c = +b.dataset.c; b.disabled = true; b.classList.add(c === right ? 'is-right' : c === chose ? 'is-wrong' : 'is-dim'); if (c === right) b.insertAdjacentHTML('beforeend', '<em>Right answer</em>'); else if (c === chose) b.insertAdjacentHTML('beforeend', '<em>Your pick</em>'); } };
 
   class Play {
-    constructor(el, { id, send, solo, load, onAgain, onLeave, rival }) {
-      Object.assign(this, { el, solo, rival, load, onAgain, onLeave }); this.p = new G.Player(id, send); this.set = null; this.key = ''; this.mine = {}; this.got1 = 0;
+    constructor(el, { id, send, solo, load, onAgain, onLeave, rival, poke }) {
+      Object.assign(this, { el, solo, rival, poke, load, onAgain, onLeave }); this.p = new G.Player(id, send); this.set = null; this.key = ''; this.mine = {}; this.got1 = 0;
       el.innerHTML = '<div class="pl"><header class="pl-top" hidden></header><div class="pl-main"></div></div>'; this.top = $('.pl-top', el); this.main = $('.pl-main', el);
       this.click = e => this.onClick(e); el.addEventListener('click', this.click); this.keys = e => this.onKey(e); addEventListener('keydown', this.keys);
       this.timer = setInterval(() => this.beat(), 250);
@@ -18,7 +18,7 @@
     close() { clearInterval(this.timer); this.bay?.close(); removeEventListener('keydown', this.keys); this.el.removeEventListener('click', this.click); this.dead = true; }
     show(key, html, head = true) { if (this.key === key) return false; this.key = key; this.top.hidden = !head; this.main.innerHTML = html; this.main.dataset.k = key.split(':')[0]; if (!this.quietScroll) scrollTo(0, 0); this.drawTop(); return true; }
     get s() { return this.p.s; } get me() { return this.p.me; }
-    left() { return this.end ? Math.max(0, this.end - Date.now()) : 0; }
+    left() { return this.s?.pz ? this.s.left : this.end ? Math.max(0, this.end - Date.now()) : 0; }
 
     got(s) {
       if (this.dead) return; const was = this.s, had = this.me; this.p.got(s); this.heard = Date.now(); this.fresh = 1;
@@ -27,8 +27,10 @@
       const k = s.set[0] + '/' + s.set[1]; if (this.setKey !== k) { this.setKey = k; this.set = null; this.load(s.set).then(x => { if (this.setKey === k) { this.set = x; this.draw(); } }).catch(() => { this.lost = 1; }); }
       if (!was || was.g !== s.g) this.begin(s);
       if (had && this.me && this.me.hurt && this.me.hurt[2] !== this.hurtN) { const [who, n, k, kind] = this.me.hurt; this.hurtN = k; if (kind !== 5) this.toast([`${who} took ${num(n)} ml from you`, `${who} swapped glasses with you`, `You slipped on ${who}’s banana: −${n} m`, `${who} bopped you with a beach ball! Your next miss costs two hearts`, `${who} pulled you up 10 m from the top!`, `${who} is running off with ${num(n)} of your jars! Answer right to catch them`, `${who} caught you! The ${num(n)} jars went back`, `${who} took ${num(n)} of your jars`, `${who} dropped your ${num(n)} jars, so they’re back on your shelf`, `${who} got away with ${num(n)} of your jars`, `You can’t steal there right now, so you filled your own shelf: +${n}`][kind || 0], [4, 8, 10].includes(kind)); }
-      this.draw();
+      this.draw(); this.hold(!!s.pz);
     }
+    /** the host has paused the game: nothing can be tapped until it goes on */
+    hold(on) { if (on === !!this.held) return; this.held = on; this.el.classList.toggle('is-paused', on); $('.pl-hold', this.el)?.remove(); if (on && !this.host) { this.el.insertAdjacentHTML('beforeend', `<div class="pl-hold" role="status">${P.pip(this.me?.pip || 'orange', 'wow')}<h1>Eyes up!</h1><p>The game is paused. It carries on where you left it.</p></div>`); document.activeElement?.blur?.(); } }
     begin(s) {
       this.stage = 'ask'; this.cur = null; this.streak = 0; this.miss = []; this.paid = 0; this.hurtN = this.me?.hurt?.[2] || 0; this.picks = {};
       this.deck = new G.Deck(s.set[3], s.g + this.p.id); let old = null; try { old = JSON.parse(sessionStorage.getItem('fsq-me')); } catch { /* none */ }
@@ -162,27 +164,28 @@
     drawEnd() {
       const s = this.s, me = this.me, m = G.MODES[s.m], n = s.pl.length, boss = s.m === 'boss', T = s.m === 'team' && s.tm?.[me.x], rank = T ? this.place() : me.rank; if (!this.show('end:' + s.g, '', false)) return; const miss = this.miss.filter(i => this.set.q[i]);
       let bonus = ''; if (!this.paid && me.total >= 5) { this.paid = 1; bonus = root.SqueezePaid(s.set, me); this.keepMe(); }
-      const title = boss ? (s.won ? 'You beat the Blender!' : 'The Blender got away') : T ? (s.tm.length > 1 ? `The ${T[0]} came ${nth(rank)}` : T[2] >= s.goal ? 'You filled the bowl!' : 'All done') : s.m === 'last' && n > 1 && rank === 1 ? 'You’re the last Pip standing!' : n > 1 ? `You came ${nth(rank)}` : 'All done'; if (rank === 1 || s.won) sound('win'); tell(title);
-      this.main.innerHTML = `<div class="pl-end"><div class="pl-mid">${P.pip(T ? T[1] : me.pip, !boss || s.won ? '' : 'sad')}<h1>${title}</h1><p class="end-sum"><b>${num(me.score)}</b> ${m.unit}<i></i><b>${me.right}</b> right out of ${me.total}</p>${this.rival ? `<p class="end-rival">${me.score > this.rival.score ? `You beat ${num(this.rival.score)}! Send it back and see if they can beat you.` : `${num(this.rival.score - me.score + 1)} more ${m.unit} to beat the challenge. Have another go!`}</p>` : ''}${bonus}<div class="row">${this.solo ? '<button type="button" class="btn is-big" data-do="again">Play again</button>' + (this.dare && me.score > 0 ? '<button type="button" class="btn is-big is-alt" data-do="dare">Challenge a friend</button>' : '') + '<a class="btn is-quiet" href="#host">Pick another set</a>' : this.host ? '' : '<p>Stay here if your group is playing another.</p>'}</div></div>
+      const title = !me.total ? 'All done' : boss ? (s.won ? 'You beat the Blender!' : 'The Blender got away') : T ? (s.tm.length > 1 ? `The ${T[0]} came ${nth(rank)}` : T[2] >= s.goal ? 'You filled the bowl!' : 'All done') : s.m === 'last' && n > 1 && rank === 1 ? 'You’re the last Pip standing!' : n > 1 ? `You came ${nth(rank)}` : 'All done'; if (rank === 1 || s.won) sound('win'); tell(title);
+      this.main.innerHTML = `<div class="pl-end"><div class="pl-mid">${P.pip(T ? T[1] : me.pip, !boss || s.won ? '' : 'sad')}<h1>${title}</h1><p class="end-sum"><b>${num(me.score)}</b> ${m.unit}<i></i><b>${me.right}</b> right out of ${me.total}</p>${this.rival ? `<p class="end-rival">${me.score > this.rival.score ? `You beat ${num(this.rival.score)}! Send it back and see if they can beat you.` : `${num(this.rival.score - me.score + 1)} more ${m.unit} to beat the challenge. Have another go!`}</p>` : ''}${bonus}${this.solo ? `<p class="end-when">${esc(s.set[2])}, ${m.name}. ${new Date().toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}</p>` : ''}<div class="row">${this.solo ? '<button type="button" class="btn is-big" data-do="again">Play again</button>' + (this.dare && me.score > 0 ? '<button type="button" class="btn is-big is-alt" data-do="dare">Challenge a friend</button>' : '') + '<a class="btn is-quiet" href="#host">Pick another set</a>' : this.host ? '' : '<p>Stay here if your group is playing another.</p>'}</div></div>
         ${miss.length ? `<section class="look"><h2>Look at ${miss.length === 1 ? 'this one' : 'these'} again</h2>${miss.slice(0, 12).map(i => `<article><h3>${esc(this.set.q[i][0])}</h3><p><b>${esc(this.set.q[i][1][0])}</b></p>${this.set.q[i][2] ? `<p>${esc(this.set.q[i][2])}</p>` : ''}</article>`).join('')}</section>` : me.total ? '<section class="look"><h2>You didn’t miss a single one</h2></section>' : ''}${this.set.u ? `<p class="look-go"><a class="btn is-quiet" href="../${esc(this.set.u)}">Learn this topic on Fresh</a></p>` : ''}</div>`;
+      if (miss.length && !this.host) $('.look', this.main).insertAdjacentHTML('beforeend', `<button type="button" class="btn is-big" data-do="misses">${this.solo ? 'Practise' : 'Leave the group and practise'} ${miss.length === 1 ? 'it' : `these ${miss.length}`}</button>`);
     }
 
     // ---------- clicks, keys and the clock ----------
     onClick(e) {
-      const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+      const b = e.target.closest('button'); if (!b || b.disabled || this.held) return; const d = b.dataset;
       if (d.c != null) { const c = +d.c; if (this.s.m === 'team') { const T = this.s.tm[this.me.x]; if (T[3] !== 'ask' || this.sentK === T[4]) return; this.sentK = T[4]; this.p.op('team', T[4], c); for (const x of $$('.q-opt', this.main)) { x.disabled = true; x.classList.add(x === b ? 'is-mine' : 'is-dim'); } sound('pop'); } else if (G.sync(this.s.m)) { if (this.s.ph !== 'q' || this.picks[this.s.q.k] != null) return; this.picks[this.s.q.k] = c; this.p.op('ans', this.s.q.i, c); this.lock(c); sound('pop'); this.keepMe(); } else this.answer(c); }
       else if (d.cup != null) this.pickCup(+d.cup, b); else if (d.who != null) this.who(d.who); else if (d.grab != null) this.grab(d.grab, b); else if (d.buy != null) this.buy(+d.buy, b);
       else if (d.pip) { this.hello.pip = d.pip; $$('[data-pip]', this.main).forEach(x => x.setAttribute('aria-checked', x === b)); sound('pop'); }
       else if (d.do === 'reroll') { this.hello.name = P.name(); $('.nick-name', this.main).textContent = this.hello.name; } else if (d.do === 'rename') { this.key = ''; this.hello = { name: this.me.name, typed: this.me.name, pip: this.me.pip }; this.drawHello(); }
       else if (d.do === 'hop') { if (Date.now() - (this.hopAt || 0) > 900) { this.hopAt = Date.now(); this.p.op('hop'); } b.classList.remove('is-up'); void b.offsetWidth; b.classList.add('is-up'); sound('pop'); } else if (d.do === 'tap') { b.disabled = true; b.textContent = 'Tapped!'; this.p.op('tap', this.s.tm[this.me.x][4]); sound('pop'); } else if (d.do === 'choices') { const q = this.set.q[this.cur]; this.choices(q, this.order[this.turn]); } else if (d.do === 'dare') this.dare(this.me, b);
       else if (d.do === 'next') this.forward(); else if (d.do === 'launch') this.drawLaunch(); else if (d.do === 'fire') this.fire(); else if (d.do === 'swap') this.swapShot();
-      else if (d.do === 'hostnext') this.onNext(); else if (d.do === 'stop') this.onStop(); else if (d.do === 'again') this.onAgain();
+      else if (d.do === 'misses') root.SqueezeAgain(this.set, this.miss.filter(i => this.set.q[i])); else if (d.do === 'hostnext') this.onNext(); else if (d.do === 'stop') this.onStop(); else if (d.do === 'again') this.onAgain();
     }
-    onKey(e) { if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return; const k = '1234'.indexOf(e.key) >= 0 ? +e.key - 1 : 'abcd'.indexOf(e.key.toLowerCase()); if (k < 0 || e.key.length > 1) return; const b = $$('.q-opt, .cup, .steal button', this.main)[k]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    onKey(e) { if (this.held || e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return; const k = '1234'.indexOf(e.key) >= 0 ? +e.key - 1 : 'abcd'.indexOf(e.key.toLowerCase()); if (k < 0 || e.key.length > 1) return; const b = $$('.q-opt, .cup, .steal button', this.main)[k]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
     beat() {
-      if (!this.s) return; const now = Date.now(); if (this.s.ph === 'play' && this.s.m === 'stand' && this.set && this.me) { const d = Math.min(2, (now - (this.beatAt || now)) / 1000) * G.rate(this.stand.own); this.stand.cash += d; this.stand.total += d; this.drawShop(); if (now - (this.coinAt || 0) > 3000 && this.stand.total > 0) { this.coinAt = now; this.p.op('coin', Math.floor(this.stand.total)); this.keepMe(); } } this.beatAt = now;
+      if (!this.s) return; const now = Date.now(); if (this.s.ph === 'play' && this.s.m === 'stand' && this.set && this.me && !this.held) { const d = Math.min(2, (now - (this.beatAt || now)) / 1000) * G.rate(this.stand.own); this.stand.cash += d; this.stand.total += d; this.drawShop(); if (now - (this.coinAt || 0) > 3000 && this.stand.total > 0) { this.coinAt = now; this.p.op('coin', Math.floor(this.stand.total)); this.keepMe(); } } this.beatAt = now;
       this.drawTop(); if (now - (this.p.last || 0) > (this.p.ops.length ? 1500 : 5000)) this.p.flush();
-      const gone = !this.solo && now - this.heard > 9000; if (gone !== this.gone) { this.gone = gone; $('.pl-gone', this.el)?.remove(); if (gone) this.el.insertAdjacentHTML('beforeend', '<p class="pl-gone" role="status">Lost the host’s screen for a moment. Trying again…</p>'); }
+      const gone = !this.solo && now - this.heard > 7000; if (gone && now - (this.poked || 0) > 6000) { this.poked = now; this.poke?.(); } if (gone !== this.gone) { this.gone = gone; $('.pl-gone', this.el)?.remove(); if (gone) this.el.insertAdjacentHTML('beforeend', '<p class="pl-gone" role="status">Lost the host’s screen for a moment. Trying again, and your score is safe.</p>'); }
     }
   }
   root.SqueezePlay = Play; root.SqueezeAsk = { ask, mark };
