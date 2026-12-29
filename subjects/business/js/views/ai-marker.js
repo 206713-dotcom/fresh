@@ -182,7 +182,8 @@
     "shop", "carpenter", "woodworker", "woodworkers", "wooden", "furniture", "cabinetry",
     "wood-router", "router", "timber", "lumber", "logger", "loggers", "sawmill", "mill",
     "pallet", "pallets", "espresso", "coffee", "roastery", "beans", "cafe", "cafes",
-    "bakery", "bread", "pastry", "pastries", "gelato", "dairy", "milk", "cheese", "solar",
+    "bakery", "bread", "loaf", "loaves", "pastry", "pastries", "cake", "cakes", "sandwich", "sandwiches",
+    "shopper", "shoppers", "patron", "patrons", "gelato", "dairy", "milk", "cheese", "solar",
     "panel", "panels", "battery", "batteries", "charger", "bioreactor", "bioreactors",
     "bio-engineer", "bio-engineers", "engineer", "engineers", "robot", "robots", "warehouse",
     "warehouses", "factory", "factories", "plant", "plants", "store", "stores", "restaurant",
@@ -227,7 +228,9 @@
   var CONSEQUENCE_TERMS = uniq([
     "cash flow", "cashflow", "cash inflow", "cash reserve", "working capital", "liquidity",
     "customers", "customer", "buyers", "buyer", "clients", "client", "households", "audience",
-    "freshness", "fresh", "response", "response rates", "results", "visibility", "awareness", "reach", "footfall",
+    "shoppers", "shopper", "patrons", "patron", "freshness", "fresh", "fresher",
+    "premium", "premium price", "willing to pay", "pay more", "repeat visits", "repeat trade", "repeat custom",
+    "response", "response rates", "results", "visibility", "awareness", "reach", "footfall",
     "overdraft", "insolvency", "bankruptcy", "cost", "costs", "unit cost", "average cost",
     "fixed cost", "variable cost", "overheads", "expenses", "interest payments", "wastage", "risk",
     "failure", "lost customers", "lost sales", "efficiency", "productivity", "output", "capacity",
@@ -252,8 +255,12 @@
 
   var STRICT_CAUSAL_RE = [
     /\b(?:because|since|as|due\s+to|owing\s+to)\b/i,
+    /* A fronted cause clause ("With net profit down to £8,000 and a rival
+     * nearby, the extra fixed cost is risky") states the reason before the
+     * effect without a connective. */
+    /^\s*(?:with|given|without|after|before)\b[^.!?]{12,},/i,
     /\b(?:therefore|thus|hence|consequently|as\s+a\s+result|which\s+leads?\s+to|leading\s+to|this\s+leads?\s+to|results?\s+in|resulting\s+in|which\s+means(?:\s+that)?|this\s+means(?:\s+that)?|meaning\s+that|thereby|so\s+that|in\s+turn)\b/i,
-    /\b(?:leads?\s+to|causes?|causing|reduces?|reducing|increases?|increasing|lowers?|lowering|raises?|raising|improves?|improving|boosts?|boosting|prevents?|preventing|avoids?|avoiding|protects?|protecting|preserves?|preserving|worsens?|damages?|damaging|harms?|delays?|delaying|erodes?|eroding|attracts?|retains?|hurts?|cuts?|stimulates?|saves?|saving|reach(?:es|ing)?|target(?:s|ing)?|treat(?:s|ing)?|appeal(?:s|ing)?|rose|fell|matters?)\b/i,
+    /\b(?:leads?\s+to|causes?|causing|reduces?|reducing|increases?|increasing|lowers?|lowering|raises?|raising|improves?|improving|boosts?|boosting|prevents?|preventing|avoids?|avoiding|protects?|protecting|preserves?|preserving|worsens?|damages?|damaging|harms?|delays?|delaying|slow(?:s|ing|ed)?|erodes?|eroding|attracts?|retains?|hurts?|cuts?|stimulates?|saves?|saving|reach(?:es|ing)?|target(?:s|ing)?|treat(?:s|ing)?|appeal(?:s|ing)?|rose|fell|matters?)\b/i,
     /* Ordinary student wording: "so", "meaning", "allowing", "spreading the
      * cost", "adding interest", "freeing cash", "diluting control" ... */
     /\b(?:so(?!\s+(?:far|many|much|long|called|on)\b)|meaning|means|ensur(?:e|es|ing)|allow(?:s|ing)?|enabl(?:e|es|ing)|lets?|giv(?:es|ing)|spread(?:s|ing)?|dilut(?:e|es|ing)|limit(?:s|ing)|strain(?:s|ing)?|squeez(?:e|es|ing)|absorb(?:s|ing)?|free(?:s|ing)|add(?:s|ing)|lift(?:s|ing)?|fall(?:s|ing)?|ris(?:e|es|ing)|grow(?:s|ing)?|shrink(?:s|ing)?|los(?:e|es|ing)|gain(?:s|ing)?|keep(?:s|ing)|forc(?:e|es|ing)|push(?:es|ing)?|turn(?:s|ing)|double[sd]?|doubling|halv(?:e|es|ing)|burden(?:s|ing)?|drain(?:s|ing)?|tie[sd]?\s+up|incur(?:s|red|ring)?|requir(?:e|es|ing)|never\s+has\s+to|no\s+need\s+to|help(?:s|ing)?|assist(?:s|ing)?|support(?:s|ing)?|win(?:s|ning)?|expand(?:s|ing)?|captur(?:e|es|ing)|command(?:s|ing)?|generat(?:e|es|ing)|bring(?:s|ing)?|brought|recover(?:s|ing)?|pay(?:s|ing)?\s+back|elevat(?:e|es|ing)|contribut(?:e|es|ing)\s+to|suppress(?:es|ing)?|de-?motivat\w*|motivat(?:e|es|ing)|discourag\w*|encourag\w*|weaken\w*|strengthen\w*|undermin\w*|threaten\w*|jeopardi[sz]\w*|exceed(?:s|ing)?|wast(?:e|es|ing)|enhanc(?:e|es|ing)|yield(?:s|ing)?)\b/i
@@ -624,7 +631,8 @@
       var addsOwn = sentenceAddsOwnReasoning(s, stemNorm) || own >= 3;
       /* A long copied run is an echo unless it is a short quoted clause
        * inside a sentence that is mostly the student's own reasoning. */
-      var echo = (grams.length >= 2 && gramOverlap >= CASE_ECHO_4GRAM) ||
+      var ownReasoning = hasStrictCausalLink(normalizeText(s)) && own >= 3;
+      var echo = (grams.length >= 2 && gramOverlap >= CASE_ECHO_4GRAM && !ownReasoning) ||
         (run >= CASE_ECHO_RUN && (run / Math.max(1, tokens.length) >= 0.5 || !addsOwn)) ||
         (shared >= CASE_ECHO_SHARED_WORDS && share >= 0.60 && !addsOwn) ||
         (share >= 0.72 && shared >= 4 && !addsOwn);
@@ -719,15 +727,25 @@
   /* Exactly one named synonym set per related concept family. */
   var TOPIC_SYNONYMS = [
     ["profit", "surplus", "earnings"],
-    ["revenue", "sales income", "turnover"],
+    ["revenue", "sales income", "turnover", "takings"],
     ["cost", "expense", "expenditure"],
-    ["workers", "employees", "staff"],
-    ["customers", "consumers", "buyers"],
+    ["workers", "employees", "staff", "workforce"],
+    ["customers", "consumers", "buyers", "shoppers", "clients", "patrons"],
     ["advertise", "promote", "market"],
     ["price cut", "discount", "lower price"],
     ["loan", "borrow", "debt finance"],
     ["job", "duties", "work", "tasks"],
-    ["perform", "do", "doing", "carry out"]
+    ["perform", "do", "doing", "carry out"],
+    ["bread", "loaf", "loaves", "baked goods"],
+    ["cake", "cakes", "pastry", "pastries"],
+    ["fresh", "fresher", "freshness", "freshly made"],
+    ["value", "added value", "premium", "extra worth"],
+    ["loyalty", "loyal", "reward", "rewards", "repeat custom", "repeat visits"],
+    ["sandwich", "sandwiches", "filled rolls"],
+    ["shop", "shops", "store", "stores", "outlet", "outlets", "branch", "branches"],
+    ["cheap", "cheaper", "low price", "budget", "affordable"],
+    ["quality", "standard", "grade"],
+    ["motivation", "incentive", "incentives", "reward"]
   ];
 
   function stemWord(w) {
@@ -740,8 +758,11 @@
   function synonymHit(wordSet, word) {
     if (wordSet[word]) return true;
     for (var g = 0; g < TOPIC_SYNONYMS.length; g++) {
-      var grp = TOPIC_SYNONYMS[g];
-      if (indexOf(grp, word) !== -1) {
+      var grp = TOPIC_SYNONYMS[g], inGroup = false;
+      for (var gi = 0; gi < grp.length; gi++) {
+        if (grp[gi] === word || stemWord(grp[gi]) === word) { inGroup = true; break; }
+      }
+      if (inGroup) {
         for (var m = 0; m < grp.length; m++) { if (wordSet[grp[m]] || wordSet[stemWord(grp[m])]) return true; }
       }
     }
@@ -1465,6 +1486,49 @@
       if (curatedSet[noun[n]] || indexOf(out.map(function (x) { return x.toLowerCase(); }), noun[n]) !== -1) continue;
       out.push(noun[n]);
     }
+    /* A student writing in their own words names the case's products and
+     * people with ordinary synonyms ("loaves", "pastries", "shoppers",
+     * "reward scheme"). Carry those across so genuine prose with no exact
+     * case wording is still application to THIS case. */
+    var CASE_SYNONYM_GROUPS = [
+      ["bread", "loaf", "loaves"],
+      ["cake", "cakes", "pastry", "pastries"],
+      ["sandwich", "sandwiches", "filled roll", "filled rolls"],
+      ["customer", "customers", "shopper", "shoppers", "consumer", "consumers", "buyer", "buyers", "patron", "patrons"],
+      ["loyalty card", "loyalty scheme", "reward scheme", "reward card", "rewards scheme"],
+      ["shop", "shops", "store", "stores", "outlet", "outlets", "branch", "branches"],
+      ["staff", "employees", "workers", "workforce"],
+      ["fresh", "fresher", "freshness"]
+    ];
+    var loweredOut = lowerArr(out.map(function (w) { return String(w).toLowerCase(); }));
+    var expanded = [];
+    for (var cg = 0; cg < CASE_SYNONYM_GROUPS.length; cg++) {
+      var grp = CASE_SYNONYM_GROUPS[cg], present = false;
+      for (var gm = 0; gm < grp.length; gm++) {
+        var member = grp[gm], memberStem = stemWord(member);
+        for (var oi2 = 0; oi2 < out.length; oi2++) {
+          var ow = String(out[oi2]).toLowerCase();
+          if (ow === member || stemWord(ow) === memberStem) { present = true; break; }
+        }
+        if (present) break;
+      }
+      if (!present) continue;
+      for (var gm2 = 0; gm2 < grp.length; gm2++) {
+        if (!loweredOut[grp[gm2]] && !isGenericAppWord(grp[gm2]) && !isCompanyToken(grp[gm2])) expanded.push(grp[gm2]);
+      }
+    }
+    for (var ex = 0; ex < expanded.length; ex++) {
+      var exl = expanded[ex].toLowerCase();
+      var dup = false;
+      for (var oi3 = 0; oi3 < out.length; oi3++) { if (String(out[oi3]).toLowerCase() === exl) { dup = true; break; } }
+      if (!dup) {
+        out.push(expanded[ex]);
+        /* A synonym of a curated case word is itself a fact about this case
+         * ("loaves" for the case's "bread"), so it is not dropped by the
+         * numeric-only filter below. */
+        curatedSet[exl] = true;
+      }
+    }
     /* Curated words outrank the numeric-only filter; everything else must
      * still be a case-specific fact rather than a bare syllabus term. */
     var specific = out.filter(function (w) {
@@ -1986,7 +2050,6 @@
      * from another business do not make a judgement "in context". */
     var sharedCase = caseWordsShared(finalP, opts.caseContext);
     var hasCase = caseCheck.found.length > 0 || ((number || sharedCase >= 2) && opts.ao2Score > 0) ||
-      (sharedCase >= 1 && causalMarker && opts.ao2Score > 0) ||
       (opts.effectiveAppWords || []).length === 0;
     var becauseCase = causalMarker && hasCase;
 
@@ -2103,11 +2166,12 @@
     }
 
     var raw = 0, fb = "AO4 score: 0/3: missing evaluative judgment or two-sided contrast in the final paragraph.";
-    if (clearDecision && hasCase && finalWords >= 16 && weighsBoth && (explainsAlt || becauseCase) && mitigation &&
-      referenced.length >= 2 && !introducesNewInfo) {
+    if (clearDecision && hasCase && finalWords >= 16 && mitigation &&
+      referenced.length >= 2 && (weighsBoth || explainsAlt || altCompare || becauseCase) && !introducesNewInfo) {
       raw = 3;
       fb = "Full evaluation (3/3): final paragraph chooses an option, weighs trade-offs and rejected alternatives with case figures, and addresses how to mitigate the main drawback.";
-    } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) || becauseCase || (mitigation && hasCase))) {
+    } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) ||
+      (becauseCase && (referenced.length >= 1 || altCompare)) || (mitigation && hasCase && referenced.length >= 1))) {
       raw = 2;
       fb = "Developed evaluation (2/3): clear recommendation weighing/rejecting alternatives in context. To unlock 3/3, explain how to mitigate the chosen option's main drawback or state a contextual condition.";
     } else if ((clearDecision && (hasCase || altCompare)) || (contrastEssay && hasCase)) {
@@ -2731,8 +2795,17 @@
         var localP2 = scanCausalChains(trimmed);
         var localStep = localP2.validatedChains >= 1 || localP2.singleStepReasons >= 1 || localChain.strongChains >= 1 || localChain.basicReasons >= 1;
         var topicEffect = effectSharesTopic(trimmed, opts.topic, kp, modelAnswer);
+        /* One sentence is one analysis point. A causal sentence only earns an
+         * AO3 mark when the sentence itself is developed (minAn words), has a
+         * strict causal link and reaches a business consequence: a keyword
+         * list dressed with connectives ("Freshness is important because
+         * customers pay more") is not analysis. */
+        var causalSents = splitSentences(trimmed).filter(function (sn) {
+          var sl = sn.toLowerCase();
+          return wc(sn) >= minAn && hasStrictCausalLink(sl) && consequenceHits(sl).length > 0;
+        });
         /* chain.passed already requires a causal link to a NEW business consequence. */
-        if (chain.passed && segWords >= minAn && topicEffect) an = 1;
+        if (chain.passed && causalSents.length >= 1 && segWords >= minAn && topicEffect) an = 1;
         /* Calculation questions: shown working plus a correct model output is a
          * valid AO3 chain to the commercial result (evaluator.ts calcCheck path). */
         if (!an && calc && calc.isCalculation && calc.hasWorking && (calc.matchedOutputs >= 1 || segWords >= minAn) && segWords >= minAn) an = 1;
@@ -2810,20 +2883,19 @@
       var anQuote = "";
       if (an) {
         anQuote = sentenceMatching(trimmed, function (sn) {
-          return hasStrictCausalLink(sn.toLowerCase()) && consequenceHits(sn.toLowerCase()).length > 0;
+          return wc(sn) >= minAn && hasStrictCausalLink(sn.toLowerCase()) && consequenceHits(sn.toLowerCase()).length > 0;
         }) || splitSentences(trimmed)[0] || "";
         anQuote = exactSpan(answerText, anQuote);
       }
-      /* On Paper 2 8-mark parts AO3 has a 4-mark cap (up to two analysis marks
-       * per explained point). A paragraph that develops a SECOND distinct
-       * causal chain to a business outcome carries that second AO3 mark in its
-       * own words; without its quote the Evidence pass cannot hold it. */
+      /* On Paper 2 8-mark parts AO3 has a 4-mark cap. A paragraph that develops
+       * a SECOND distinct causal sentence carries that second AO3 mark in its
+       * own words; one sentence never pays twice. */
       var anQuote2 = "";
       if (an && caps[2] >= 4) {
         var anS2 = splitSentences(trimmed), anQSeen = [];
         for (var ai2 = 0; ai2 < anS2.length; ai2++) {
           var al2 = anS2[ai2].toLowerCase();
-          if (!hasStrictCausalLink(al2) || !consequenceHits(al2).length) continue;
+          if (wc(anS2[ai2]) < minAn || !hasStrictCausalLink(al2) || !consequenceHits(al2).length) continue;
           var asp2 = exactSpan(answerText, anS2[ai2]);
           if (!asp2 || quoteKey(asp2) === quoteKey(anQuote)) continue;
           var seenQ2 = false;
@@ -2831,14 +2903,6 @@
           if (!seenQ2) anQSeen.push(asp2);
         }
         if (anQSeen.length) anQuote2 = anQSeen[0];
-      }
-      /* A developed prose paragraph often carries its second analysis mark
-       * in one rich causal sentence rather than two separate ones. When the
-       * paragraph is a full point (>=18 words) that has passed the chain and
-       * topic checks, that sentence carries both AO3 marks (the published
-       * "up to 2 marks per developed chain"). */
-      if (!anQuote2 && an && caps[2] >= 4 && segWords >= 18 && chain.passed && topicEffect) {
-        anQuote2 = anQuote;
       }
 
       return {
@@ -3183,7 +3247,10 @@
         levelDesc = "Applied Explanation — paragraphs explain points with case application and basic analysis.";
         requirement = !concSatisfied ? "Add a brief Conclusion answering the judgment prompt for Level 3 (7–8)." : "Ensure at least 2 paragraphs BOTH have Knowledge + concrete Case Application + detailed multi-step Analysis for Level 3 (7–8).";
       } else {
-        total = validKCount >= 2 && (appCount >= 1 || anCount >= 1) ? 3 : (validKCount >= 2 || appCount >= 1 || anCount >= 1) ? 2 : 1;
+        /* 3 marks at Level 1 needs some actual explanation (analysis) or a
+         * complete point (K + App + An), not just two named points and one
+         * case fact: two thin keywords plus a figure is a 2/8 answer. */
+        total = validKCount >= 2 && (anCount >= 1 || completeCount >= 1) ? 3 : (validKCount >= 2 || appCount >= 1 || anCount >= 1) ? 2 : 1;
         level = "Level 1 (1–3 marks)";
         levelDesc = "Limited / Generic Identification — generic syllabus statements with weak application and analysis.";
         requirement = "Apply specific case figures/facts and develop 'because -> therefore -> impact' chains inside 2+ paragraphs for Level 3 (7–8).";
@@ -3397,8 +3464,7 @@
         var dupRow = false;
         /* Two evaluation marks (and a full-credit 2-mark definition) can be
          * carried by one quoted sentence, so they are not collapsed. */
-        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && !defFault && ao1 === 2) ||
-          (key === "AO3" && caps[2] >= 4);
+        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && !defFault && ao1 === 2);
         if (!allowSameQuote) {
           /* The same sentence with/without a full stop is one point, not two. */
           var rk = quoteKey(rowsForAo[kr].quote);

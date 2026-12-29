@@ -118,19 +118,8 @@ export function reword(model) {
 }
 
 export function partial(text) {
-  const t = String(text);
-  const paras = t.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  const allSents = t.split(/(?<=[.!?])\s+/).filter(Boolean);
-  if (paras.length >= 2) {
-    const firstSents = paras[0].split(/(?<=[.!?])\s+/).filter(Boolean);
-    /* A prose model answer may only break before its last sentence; taking
-     * that whole first paragraph would be almost the full answer. Keep the
-     * partial shape genuinely partial: at most half the sentences. */
-    if (firstSents.length >= 2 && allSents.length >= 3 && firstSents.length > Math.ceil(allSents.length / 2)) {
-      return allSents.slice(0, Math.max(1, Math.floor(allSents.length / 2))).join(' ');
-    }
-    return paras[0];
-  }
+  const paras = String(text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  if (paras.length >= 2) return paras[0];
   const sents = String(text).split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sents.length >= 2) return sents.slice(0, Math.max(1, Math.floor(sents.length / 2))).join(' ');
   /* a one-sentence definition: its first half (one of the two defining features) */
