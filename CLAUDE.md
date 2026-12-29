@@ -201,9 +201,10 @@ Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
 - SAT: Maths questions with ids ending `-M<n>` were generated with their answers computed, and checked again independently.
 
 ### DT Graphics (subjects/dt-graphics)
-- Built to match Blueprint (subjects/design-and-technology): its fonts, left rail (Home, then Learn, Practise and More) and phone bar of five, the last one Menu. index.html is a small shell; the lectures are site/lectures.js, the pages site/app.js; sketch.js, workshop.js and windtunnel.js load only when opened. When changing a file, bump its `?v=` in index.html (or `V` in app.js for the ones that load later). A question's `a` (its mark scheme) is saved by position: never reorder it.
-- Its own look (site/look-g.css) is a green cutting mat: each heading is a mat in its topic's colour with the drawing on a printed card (site/mat.svg), and lectures are printed cards with trim marks. The way on at a lecture's end, and the bar on phones, are ../nav.js (`wayOn` in app.js).
-- The home page opens on a carton net that folds itself into a printed box on a cutting mat (site/net.js, three.js from Blueprint; drag or tap folds and unfolds it; `net.webp` stands in without WebGL). Keep words and labels off the picture.
+- Since 29 December 2026 this is the owner's own Auto site (their choice, replacing the green cutting-mat redesign of 22-23 December, which stays in the history up to commit 5e7248b7). index.html is one built file, written from the Auto site's own sources; its look is a design studio: warm paper grid, black outlines, a cyan, magenta, yellow and black bar.
+- videos/ holds the Blender animations of sixteen making processes ("Made, live." on the home page, and a small one on lectures about that process), played in random order.
+- site/ is the redesign's folder and is no longer shown, but keep it: squeeze/build.mjs reads the lectures from site/lectures.js, and a Key Notes test reads site/app.js. The corrected facts and diagrams made there are carried into index.html, so correct a lecture in both places.
+- Lesson addresses (`#y2028-l<id>`, with `-practice`) and saved progress (`gp0445:2028`) are the same in both. A lesson link followed from another Fresh page opens that lesson; any other visit starts at the home page (the owner's choice).
 
 ### Design & Technology (Blueprint, subjects/design-and-technology)
 - A lesson opens one part at a time (`#<lesson id>/<n>`; the plain address resumes at the saved place, `dt.place`), each part ending with the question its section names in `ask`; "Show the whole sheet on one page" keeps the long view. Check yourself must keep offering every multiple-choice question, as the Planner ticks from them. Content format: site/content/FORMAT.md.
