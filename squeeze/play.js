@@ -1,0 +1,133 @@
+// Fresh Squeeze: what a player sees, on a phone in a live game or on their own. It is given the host's snapshots (`got`)
+// and sends moves through its SqueezeGame.Player. One screen at a time: `show(key, html)` draws only when the key changes.
+(function (root) {
+  const { esc, $, $$, num, clock, nth, cup, blender, machine, sound, tell, splash, read, keep } = root.SQ, G = root.SqueezeGame, P = root.Pips;
+  const LETTER = ['A', 'B', 'C', 'D'];
+  /** the question itself: shared by phones, the big screen and the set's preview */
+  const ask = (q, order, { off = false } = {}) => `<div class="q-card${q[0].length > 170 ? ' is-long' : ''}"><h2 class="q-text">${esc(q[0])}</h2>${q[3] ? `<pre class="q-code"><code>${esc(q[3])}</code></pre>` : ''}</div><div class="q-opts${q[1].some(o => o.length > 42) ? ' is-tall' : ''}">${order.map((c, k) => `<button type="button" class="q-opt o${k}" data-c="${c}"${off ? ' disabled' : ''}><i aria-hidden="true">${LETTER[k]}</i><span>${esc(q[1][c])}</span></button>`).join('')}</div>`;
+  const mark = (el, right, chose) => { for (const b of $$('.q-opt', el)) { const c = +b.dataset.c; b.disabled = true; b.classList.add(c === right ? 'is-right' : c === chose ? 'is-wrong' : 'is-dim'); if (c === right) b.insertAdjacentHTML('beforeend', '<em>Right answer</em>'); else if (c === chose) b.insertAdjacentHTML('beforeend', '<em>Your pick</em>'); } };
+
+  class Play {
+    constructor(el, { id, send, solo, load, onAgain, onLeave }) {
+      Object.assign(this, { el, solo, load, onAgain, onLeave }); this.p = new G.Player(id, send); this.set = null; this.key = ''; this.mine = {}; this.got1 = 0;
+      el.innerHTML = '<div class="pl"><header class="pl-top" hidden></header><div class="pl-main"></div></div>'; this.top = $('.pl-top', el); this.main = $('.pl-main', el);
+      this.click = e => this.onClick(e); el.addEventListener('click', this.click); this.keys = e => this.onKey(e); addEventListener('keydown', this.keys);
+      this.timer = setInterval(() => this.beat(), 250);
+    }
+    close() { clearInterval(this.timer); removeEventListener('keydown', this.keys); this.el.removeEventListener('click', this.click); this.dead = true; }
+    show(key, html, head = true) { if (this.key === key) return false; this.key = key; this.top.hidden = !head; this.main.innerHTML = html; this.main.dataset.k = key.split(':')[0]; if (!this.quietScroll) scrollTo(0, 0); this.drawTop(); return true; }
+    get s() { return this.p.s; } get me() { return this.p.me; }
+    left() { return this.end ? Math.max(0, this.end - Date.now()) : 0; }
+
+    got(s) {
+      if (this.dead) return; const was = this.s, had = this.me; this.p.got(s); this.heard = Date.now(); this.fresh = 1;
+      if (this.p.out) { this.show('out', '<div class="pl-mid"><h1>You’re out of this game</h1><p>The host took you off the list.</p><a class="btn" href="#">Back to the start</a></div>', false); return; }
+      if (s.left) { const e = Date.now() + s.left; if (!this.end || Math.abs(e - this.end) > 500) this.end = e; } else this.end = 0;
+      const k = s.set[0] + '/' + s.set[1]; if (this.setKey !== k) { this.setKey = k; this.set = null; this.load(s.set).then(x => { if (this.setKey === k) { this.set = x; this.draw(); } }).catch(() => { this.lost = 1; }); }
+      if (!was || was.g !== s.g) this.begin(s);
+      if (had && this.me && this.me.hurt && this.me.hurt[2] !== this.hurtN) { this.hurtN = this.me.hurt[2]; this.toast(this.me.hurt[3] ? `${this.me.hurt[0]} swapped glasses with you` : `${this.me.hurt[0]} took ${num(this.me.hurt[1])} ml from you`); }
+      this.draw();
+    }
+    begin(s) {
+      this.stage = 'ask'; this.cur = null; this.streak = 0; this.miss = []; this.paid = 0; this.hurtN = this.me?.hurt?.[2] || 0; this.picks = {};
+      this.deck = new G.Deck(s.set[3], s.g + this.p.id); let old = null; try { old = JSON.parse(sessionStorage.getItem('fsq-me')); } catch { /* none */ }
+      this.stand = { cash: 0, total: 0, own: [0, 0, 0, 0, 0] };
+      if (old && old.g === s.g && old.id === this.p.id) { this.stand = old.stand; this.miss = old.miss; this.streak = old.streak; Object.assign(this.deck, old.deck); if (old.cur != null) this.deck.line.unshift(old.cur); this.picks = old.picks || {}; this.paid = old.paid || 0; }
+    }
+    keepMe() { if (this.solo) return; try { sessionStorage.setItem('fsq-me', JSON.stringify({ g: this.s.g, id: this.p.id, stand: this.stand, miss: this.miss, streak: this.streak, deck: { r: this.deck.r, line: this.deck.line, miss: this.deck.miss, last: this.deck.last }, cur: this.stage === 'ask' ? this.cur : null, picks: this.picks, paid: this.paid })); } catch { /* full */ } }
+
+    draw() {
+      const s = this.s; if (!s || this.p.out) return; document.body.classList.toggle('sq-on', s.ph !== 'end');
+      if (!this.me) { if (s.ph === 'end') this.show('over', '<div class="pl-mid"><h1>That game has just finished</h1><p>Ask the host for the next one.</p><a class="btn" href="#">Back to the start</a></div>', false); else if (!this.p.ops.length) this.drawHello(); return; }
+      if (s.ph === 'lobby') { if (this.show('lobby:' + this.me.name + this.me.pip, `<div class="pl-mid pl-in">${P.pip(this.me.pip)}<h1>You’re in</h1><p class="pl-name">${esc(this.me.name)}</p><p>${this.host ? 'Start the game when everyone is here.' : 'Watch the big screen. The game starts when the host is ready.'}</p>${this.host ? '' : '<button type="button" class="link" data-do="rename">Change pip or name</button>'}</div>`, false)) tell('You are in the game'); return; }
+      if (!this.set) { this.show('load', '<div class="pl-mid"><p>Getting the questions…</p></div>', false); return; }
+      if (s.ph === 'end') { this.drawEnd(); return; }
+      if (s.m === 'quick') this.drawQuick(); else { if (this.cur == null) this.nextQ(); else if (this.stage === 'ask') this.drawAsk(); }
+      this.drawTop();
+    }
+
+    // ---------- joining ----------
+    drawHello() {
+      const saved = read(), open = root.SqueezeOpen(); this.hello ||= { name: P.name(), pip: saved.pip && open.includes(saved.pip) ? saved.pip : open[Math.floor(Math.random() * open.length)] };
+      const h = this.hello, own = this.s.names === 'own';
+      if (this.show('hello', `<form class="pl-hello"><h1>Pick your Pip</h1><div class="pips" role="radiogroup" aria-label="Your Pip">${P.IDS.map(i => { const ok = open.includes(i); return `<button type="button" role="radio" aria-checked="${i === h.pip}" data-pip="${i}"${ok ? '' : ' disabled'} aria-label="${P.title(i)}${ok ? '' : ', locked: finish more games'}">${P.pip(i, ok ? '' : 'zz')}</button>`; }).join('')}</div>
+        <div class="nick">${own ? `<label for="nick">Your nickname</label><input id="nick" maxlength="16" autocomplete="off" spellcheck="false" placeholder="${esc(h.name)}" value="${esc(h.typed || '')}">` : `<p>You’ll play as</p><output class="nick-name">${esc(h.name)}</output><button type="button" class="btn is-quiet" data-do="reroll">Another name</button>`}</div><button type="submit" class="btn is-big">${this.s.ph === 'lobby' ? 'Join the game' : 'Jump in'}</button></form>`, false))
+        $('form', this.main).onsubmit = e => { e.preventDefault(); const typed = $('#nick', this.main)?.value.trim(); keep({ pip: h.pip }); this.p.op('join', typed || h.name, h.pip); this.show('joining', '<div class="pl-mid"><p>Joining…</p></div>', false); sound('join'); };
+    }
+
+    // ---------- the strip along the top ----------
+    drawTop() {
+      const s = this.s, me = this.me; if (!s || !me || this.top.hidden) return; const m = G.MODES[s.m], n = s.pl.length, stand = s.m === 'stand', score = stand ? Math.floor(this.stand.cash) : me.score;
+      const html = `<span class="t-pip">${P.pip(me.pip)}</span><span class="t-score"><b data-n>${num(score)}</b> <small>${m.unit}</small></span>${stand ? `<span class="t-rate">+${num(G.rate(this.stand.own))} a second</span>` : ''}${n > 1 && s.m !== 'boss' ? `<span class="t-rank">${nth(me.rank)} <small>of ${n}</small></span>` : ''}${this.end && s.m !== 'quick' ? `<span class="t-time">${clock(this.left())}</span>` : ''}${this.solo ? '<button type="button" class="link t-end" data-do="stop">Finish</button>' : ''}`;
+      if (html !== this.topHtml) { const old = this.shown; this.topHtml = html; this.top.innerHTML = html; if (old != null && score > old && !stand) $('[data-n]', this.top).classList.add('is-up'); this.shown = score; }
+      if (s.m === 'boss' && s.boss) { let b = $('.pl-boss', this.main); if (!b && /^(ask|fb)/.test(this.key)) { this.main.insertAdjacentHTML('afterbegin', '<div class="pl-boss"><span class="pl-boss-pic"></span><div class="hp"><i></i></div><b></b></div>'); b = $('.pl-boss', this.main); }
+        if (b) { const h = s.boss[0] / s.boss[1], st = h > .66 ? 1 : h > .33 ? 2 : 3; if (b.dataset.st !== String(st)) { b.dataset.st = st; $('.pl-boss-pic', b).innerHTML = blender(h); } $('.hp i', b).style.transform = `scaleX(${h})`; $('b', b).textContent = s.boss[2] ? 'Double hits!' : Math.ceil(h * 100) + '% left'; b.classList.toggle('is-up', !!s.boss[2]); } }
+    }
+    toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; this.el.append(d); setTimeout(() => d.remove(), 2600); sound('no'); tell(t); }
+
+    // ---------- going at your own pace: cups, stand, boss ----------
+    nextQ() { this.cur = this.deck.next(); this.turn = (this.turn || 0) + 1; this.stage = 'ask'; this.keepMe(); this.drawAsk(); }
+    drawAsk() { const q = this.set.q[this.cur]; if (!q) return; this.order ||= {}; const o = this.order[this.turn] ||= G.mix(q[1].length, this.s.g + this.p.id + this.turn); if (this.show('ask:' + this.turn, `${ask(q, o)}<div class="fb" hidden></div>${this.s.m === 'stand' ? '<section class="shop" aria-label="Machines to buy"></section>' : ''}`)) { this.shopHtml = ''; this.drawShop(); } }
+    answer(c) {
+      const s = this.s, i = this.cur, q = this.set.q[i], ok = c === 0; if (this.stage !== 'ask') return; this.stage = 'fb'; mark(this.main, 0, c); this.deck.mark(i, ok); this.p.op('ans', i, c); this.streak = ok ? this.streak + 1 : 0; if (!ok && !this.miss.includes(i)) this.miss.push(i);
+      let gain = ''; if (ok && s.m === 'stand') { const n = Math.round((10 + G.rate(this.stand.own) * 5) * (1 + .1 * Math.min(5, this.streak - 1))); this.stand.cash += n; this.stand.total += n; this.p.op('coin', Math.floor(this.stand.total)); gain = `+${num(n)} coins`; } if (ok && s.m === 'boss') gain = this.streak > 1 ? `${this.streak} in a row` : 'Hit!';
+      this.power = ok && s.m === 'boss' && this.streak % 3 === 0;
+      const fb = $('.fb', this.main); fb.hidden = false; fb.className = 'fb ' + (ok ? 'is-yes' : 'is-no');
+      fb.innerHTML = `<div><strong>${ok ? 'Right!' : 'Not this time.'}</strong> ${gain ? `<b class="gain">${gain}</b>` : ''}${ok ? '' : `<span class="fb-ans">It’s <b>${esc(q[1][0])}</b>.</span>`}${q[2] ? `<p>${esc(q[2])}</p>` : ''}${ok ? '' : '<small>This one comes back in a few questions.</small>'}</div>${this.power ? '<div class="power"><button type="button" class="btn" data-do="smash">Big hit now</button><button type="button" class="btn" data-do="team">Double everyone for 10 s</button></div>' : `<button type="button" class="btn is-big fb-next${ok ? '' : ' is-wait'}" data-do="next"${ok ? '' : ' disabled'}>${ok && s.m === 'cups' ? 'Pick a cup' : 'Next question'}</button>`}`;
+      if (!ok) setTimeout(() => { const b = $('.fb-next', this.main); if (b) { b.disabled = false; b.classList.remove('is-wait'); b.focus({ preventScroll: true }); } }, 2500); else $('.fb .btn', this.main)?.focus({ preventScroll: true });
+      if (ok) splash($('.q-opt.is-right', this.main)); sound(ok ? 'yes' : 'no'); tell(ok ? 'Right' : `Not this time. The answer is ${q[1][0]}`); this.won = ok; this.keepMe(); this.drawTop(); const r = fb.getBoundingClientRect(); if (r.bottom > innerHeight - 12) scrollBy({ top: r.bottom - innerHeight + 20, behavior: 'smooth' });
+    }
+    forward() { if (this.s.ph !== 'play' && this.s.m !== 'quick') return; if (this.stage === 'fb' && this.won && this.s.m === 'cups') this.drawCups(); else this.nextQ(); }
+    drawCups() { this.stage = 'cup'; const alone = this.s.pl.length < 2; this.three = G.cups(alone, this.me.score); this.show('cup:' + this.turn, `<div class="pl-mid cups"><h1>Pick a cup</h1><div class="cups-row">${['#e5384f', '#ff8f2e', '#3f9b52'].map((c, i) => `<button type="button" class="cup" data-cup="${i}" aria-label="Cup ${i + 1}"><span>${cup(c)}</span><b></b></button>`).join('')}</div><div class="cup-say" aria-live="polite"></div></div>`); }
+    word([k, n]) { return { add: `+${n} ml`, x: n === 3 ? 'Triple!' : 'Double!', spill: 'Spill! −25%', steal: `Take ${n}%`, swap: 'Swap glasses', none: 'Empty' }[k]; }
+    pickCup(i, el) {
+      if (this.stage !== 'cup') return; this.stage = 'cup2'; const it = this.three[i], bad = it[0] === 'spill' || it[0] === 'none'; $$('.cup', this.main).forEach((b, k) => { b.disabled = true; $('b', b).textContent = this.word(this.three[k]); b.classList.add(k === i ? 'is-on' : 'is-off'); }); splash(el, bad ? '#8aa' : '#ffd95a'); sound(bad ? 'no' : 'cup');
+      if (it[0] === 'steal' || it[0] === 'swap') { const others = this.s.pl.filter(p => p[0] !== this.p.id && p[3] > 0); if (!others.length) { this.p.op('cup', 'add', 30); this.after('Nobody has any juice yet, so here’s 30 ml'); return; }
+        const list = others.length > 6 ? [...others.slice(0, 2), ...G.mix(others.length - 2, Math.random()).slice(0, 4).map(k => others[k + 2])] : others; this.act = it; $('.cup-say', this.main).innerHTML = `<h2>${it[0] === 'swap' ? 'Swap with who?' : `Take ${it[1]}% from who?`}</h2><div class="who">${list.map(p => `<button type="button" data-who="${esc(p[0])}">${P.pip(p[2])}<b>${esc(p[1])}</b><span>${num(p[3])} ml</span></button>`).join('')}<button type="button" class="who-no" data-who="">Leave it</button></div>`; return; }
+      if (it[0] !== 'none') this.p.op('cup', it[0], it[1]); this.after({ add: `+${it[1]} ml in your glass`, x: it[1] === 3 ? 'Your juice tripled' : 'Your juice doubled', spill: 'You spilled a quarter of it', none: 'Nothing in there. Next one!' }[it[0]]);
+    }
+    after(t) { $('.cup-say', this.main).innerHTML = `<h2>${esc(t)}</h2><button type="button" class="btn is-big" data-do="next">Next question</button>`; $('.cup-say .btn', this.main).focus({ preventScroll: true }); tell(t); this.stage = 'done'; }
+    who(id) { const it = this.act, t = this.s.pl.find(p => p[0] === id); if (!it) return; this.act = null; if (t) { this.p.op('cup', it[0], it[1], id); sound('win'); } this.after(!t ? 'Kind of you' : it[0] === 'swap' ? `You swapped with ${t[1]}` : `You took some of ${t[1]}’s juice`); }
+    drawShop() {
+      const el = $('.shop', this.main); if (!el) return; const { own, cash } = this.stand, next = G.SHOP.findIndex((x, i) => !own[i]);
+      const html = G.SHOP.map((x, i) => i > 0 && !own[i - 1] && !own[i] && i > next ? '' : `<button type="button" class="buy" data-buy="${i}"${cash >= G.price(i, own[i]) ? '' : ' disabled'}>${machine(i)}<b>${x[0]}${own[i] ? ` <i>×${own[i]}</i>` : ''}</b><span>+${x[2]} a second</span><em>${num(G.price(i, own[i]))}</em></button>`).join('');
+      if (html !== this.shopHtml) { this.shopHtml = html; const f = document.activeElement?.dataset?.buy; el.innerHTML = '<h2>Your machines</h2><div>' + html + '</div>'; if (f) $(`[data-buy="${f}"]:not(:disabled)`, el)?.focus({ preventScroll: true }); }
+    }
+    buy(i, el) { const c = G.price(i, this.stand.own[i]); if (this.stand.cash < c) return; this.stand.cash -= c; this.stand.own[i]++; splash(el, '#ffd95a'); sound('cup'); this.drawShop(); this.drawTop(); this.keepMe(); }
+
+    // ---------- one question for everyone ----------
+    drawQuick() {
+      const s = this.s, q = s.q && this.set.q[s.q.i]; if (!q) return; const o = G.mix(q[1].length, s.g + s.q.k), chose = this.picks[s.q.k];
+      if (s.ph === 'q') { this.cur = s.q.i; if (this.show('q:' + s.g + s.q.k, `<div class="q-line"><span>Question ${s.q.k + 1} of ${s.q.of}</span><div class="bar-time"><i></i></div></div>${ask(q, o, { off: chose != null })}<div class="fb is-lock" hidden></div>`)) { const b = $('.bar-time i', this.main), left = this.left(); b.style.animationDuration = s.secs + 's'; b.style.animationDelay = `${(left - s.secs * 1000) / 1000}s`; if (chose != null) this.lock(chose); } }
+      else { if (this.show('show:' + s.g + s.q.k, `<div class="q-line"><span>Question ${s.q.k + 1} of ${s.q.of}</span></div>${ask(q, o)}<div class="fb"></div>`)) { mark(this.main, 0, chose); const ok = chose === 0, fb = $('.fb', this.main); fb.classList.add(ok ? 'is-yes' : 'is-no'); fb.innerHTML = `<div><strong>${ok ? 'Right!' : chose == null ? 'Out of time.' : 'Not this time.'}</strong> ${ok ? `<b class="gain">+${num(this.me.gain)}</b>` : `<span class="fb-ans">It’s <b>${esc(q[1][0])}</b>.</span>`}${q[2] ? `<p>${esc(q[2])}</p>` : ''}</div>${this.solo ? '<button type="button" class="btn is-big" data-do="hostnext">Next question</button>' : `<p class="fb-rank">You’re ${nth(this.me.rank)}</p>`}`; if (!ok && !this.miss.includes(s.q.i)) this.miss.push(s.q.i); sound(ok ? 'yes' : 'no'); tell(ok ? 'Right' : 'The answer is ' + q[1][0]); if (ok) splash($('.q-opt.is-right', this.main)); this.keepMe(); $('.fb .btn', this.main)?.focus({ preventScroll: true }); } }
+    }
+    lock(c) { for (const b of $$('.q-opt', this.main)) { b.disabled = true; b.classList.add(+b.dataset.c === c ? 'is-mine' : 'is-dim'); } const f = $('.fb', this.main); f.hidden = false; f.innerHTML = '<div><strong>Locked in.</strong> Waiting for the others.</div>'; }
+
+    // ---------- the end ----------
+    drawEnd() {
+      const s = this.s, me = this.me, m = G.MODES[s.m], n = s.pl.length, boss = s.m === 'boss'; if (!this.show('end:' + s.g, '', false)) return; const miss = this.miss.filter(i => this.set.q[i]);
+      let bonus = ''; if (!this.paid && me.total >= 5) { this.paid = 1; bonus = root.SqueezePaid(s.set, me); this.keepMe(); }
+      const title = boss ? (s.won ? 'You beat the Blender!' : 'The Blender got away') : n > 1 ? `You came ${nth(me.rank)}` : 'All done'; if (me.rank === 1 || s.won) sound('win'); tell(title);
+      this.main.innerHTML = `<div class="pl-end"><div class="pl-mid">${P.pip(me.pip, !boss || s.won ? '' : 'sad')}<h1>${title}</h1><p class="end-sum"><b>${num(me.score)}</b> ${m.unit}<i></i><b>${me.right}</b> right out of ${me.total}</p>${bonus}<div class="row">${this.solo ? '<button type="button" class="btn is-big" data-do="again">Play again</button><a class="btn is-quiet" href="#host">Pick another set</a>' : this.host ? '' : '<p>Stay here if your group is playing another.</p>'}</div></div>
+        ${miss.length ? `<section class="look"><h2>Look at ${miss.length === 1 ? 'this one' : 'these'} again</h2>${miss.slice(0, 12).map(i => `<article><h3>${esc(this.set.q[i][0])}</h3><p><b>${esc(this.set.q[i][1][0])}</b></p>${this.set.q[i][2] ? `<p>${esc(this.set.q[i][2])}</p>` : ''}</article>`).join('')}</section>` : me.total ? '<section class="look"><h2>You didn’t miss a single one</h2></section>' : ''}${this.set.u ? `<p class="look-go"><a class="btn is-quiet" href="../${esc(this.set.u)}">Learn this topic on Fresh</a></p>` : ''}</div>`;
+    }
+
+    // ---------- clicks, keys and the clock ----------
+    onClick(e) {
+      const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
+      if (d.c != null) { const c = +d.c; if (this.s.m === 'quick') { if (this.s.ph !== 'q' || this.picks[this.s.q.k] != null) return; this.picks[this.s.q.k] = c; this.p.op('ans', this.s.q.i, c); this.lock(c); sound('pop'); this.keepMe(); } else this.answer(c); }
+      else if (d.cup != null) this.pickCup(+d.cup, b); else if (d.who != null) this.who(d.who); else if (d.buy != null) this.buy(+d.buy, b);
+      else if (d.pip) { this.hello.pip = d.pip; $$('[data-pip]', this.main).forEach(x => x.setAttribute('aria-checked', x === b)); sound('pop'); }
+      else if (d.do === 'reroll') { this.hello.name = P.name(); $('.nick-name', this.main).textContent = this.hello.name; } else if (d.do === 'rename') { this.key = ''; this.hello = { name: this.me.name, typed: this.me.name, pip: this.me.pip }; this.drawHello(); }
+      else if (d.do === 'next') this.forward(); else if (d.do === 'smash' || d.do === 'team') { this.p.op('boost', d.do); splash(b, '#ffd95a'); sound('win'); this.power = 0; this.nextQ(); }
+      else if (d.do === 'hostnext') this.onNext(); else if (d.do === 'stop') this.onStop(); else if (d.do === 'again') this.onAgain();
+    }
+    onKey(e) { if (e.target.closest('input, textarea') || e.metaKey || e.ctrlKey || e.altKey) return; const k = '1234'.indexOf(e.key) >= 0 ? +e.key - 1 : 'abcd'.indexOf(e.key.toLowerCase()); if (k < 0 || e.key.length > 1) return; const b = $$('.q-opt, .cup', this.main)[k]; if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+    beat() {
+      if (!this.s) return; const now = Date.now(); if (this.s.ph === 'play' && this.s.m === 'stand' && this.set && this.me) { const d = Math.min(2, (now - (this.beatAt || now)) / 1000) * G.rate(this.stand.own); this.stand.cash += d; this.stand.total += d; this.drawShop(); if (now - (this.coinAt || 0) > 3000 && this.stand.total > 0) { this.coinAt = now; this.p.op('coin', Math.floor(this.stand.total)); this.keepMe(); } } this.beatAt = now;
+      this.drawTop(); if (now - (this.p.last || 0) > (this.p.ops.length ? 1500 : 5000)) this.p.flush();
+      const gone = !this.solo && now - this.heard > 9000; if (gone !== this.gone) { this.gone = gone; $('.pl-gone', this.el)?.remove(); if (gone) this.el.insertAdjacentHTML('beforeend', '<p class="pl-gone" role="status">Lost the host’s screen for a moment. Trying again…</p>'); }
+    }
+  }
+  root.SqueezePlay = Play; root.SqueezeAsk = { ask, mark };
+})(window);
