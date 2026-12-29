@@ -2445,7 +2445,7 @@
         "part": "a",
         "mark_value": 2,
         "question_text": "Define 'capital' as a factor of production.",
-        "model_answer": "Capital is the man-made resources used to produce goods and services, such as Alderbrace's 2 tower cranes, 14 lorries, the equipment described in the case, which are used to build homes. [2]",
+        "model_answer": "Capital is the man-made resources used to produce goods and services, such as Alderbrace's 2 tower cranes, 14 lorries, the tower cranes and lorries, which are used to build homes. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
             "Capital = man-made / human-made resources used to produce goods and services",
@@ -2927,17 +2927,17 @@
   {
     "scenario_id": "P1_U5_SET_121",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Renwick Precision Ltd is a private limited company making metal brackets and gear housings for agricultural machinery in Country X. It employs 18 workers and wants an £80,000 CNC machining centre to win a contract worth £150,000 a year.\n\nOwner Priya Raman compares factoring of debts with crowdfunding. Debtors owe £100,000; a factor offers 80% (£80,000) now for a 3% fee of £3,000. Crowdfunding targets £85,000 with a 5% fee (£4,250), but needs videos and rewards for backers.",
+    "scenario_stem": "Renwick Precision Ltd is a private limited company making metal brackets and gear housings for agricultural machinery in Country X. It employs 18 workers and wants an £80,000 CNC machining centre to win a contract worth £150,000 a year.\n\nOwner Priya Raman compares a bank loan of £80,000 over five years at 8% interest, costing £6,400 a year and £32,000 in total interest, with crowdfunding that targets £85,000 with a 5% fee (£4,250), but needs videos and rewards for backers.",
     "questions": [
       {
         "part": "a",
         "mark_value": 2,
-        "question_text": "Define 'factoring of debts'.",
-        "model_answer": "Factoring of debts is when a business sells its unpaid customer invoices (debtors) to a specialist finance company, which pays an immediate cash advance and then collects the money owed, usually in return for a fee. [2]",
+        "question_text": "Define 'crowdfunding'.",
+        "model_answer": "Crowdfunding is raising finance by asking a large number of people to pledge small amounts of money, usually through an online platform, often in return for rewards or a share of the business. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling unpaid invoices/debtors to a specialist company (factor)",
-            "Factor pays an advance and collects the debts for a fee"
+            "raising finance from many people through an online platform",
+            "often in return for rewards or equity"
           ]
         },
         "qwen_marking_keys": {
@@ -2947,28 +2947,25 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two advantages of factoring of debts for Renwick Precision Ltd.",
-        "model_answer": "Advantage 1: Factoring releases cash immediately [k], so Renwick receives the £80,000 advance now instead of waiting for debtors to pay the £100,000 they owe, allowing it to buy the CNC machining centre costing £80,000 [app]. Advantage 2: The factor takes over chasing and collecting the debts [k], saving Renwick's 18 workers time and effort so that Priya Raman can concentrate on the new contract worth £150,000 a year [app].",
+        "question_text": "Explain two advantages of the bank loan for Renwick Precision Ltd.",
+        "model_answer": "Advantage 1: The bank loan gives the full £80,000 immediately [k], so Renwick can buy the CNC machining centre now and take on the contract worth £150,000 a year [app]. Advantage 2: Priya keeps full ownership and control of the business [k], and the £6,400 interest a year is a known fixed cost that the 18-worker firm can plan around [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Immediate cash advance against unpaid invoices",
-            "Factor handles collection/credit control of the debts"
+            "provides the full finance needed straight away",
+            "keeps ownership and control with fixed interest"
           ],
           "application_max_2": [
-            "£80,000 advance received now (80% of £100,000 owed)",
-            "CNC machining centre costing £80,000 / contract worth £150,000 a year",
-            "18 workers employed"
+            "£80,000 for the CNC machining centre",
+            "£150,000 a year contract / £6,400 interest / 18 workers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Renwick Precision Ltd",
-            "£100,000",
             "£80,000",
-            "18 workers",
             "CNC machining centre",
             "£150,000",
-            "debtors"
+            "£6,400",
+            "18 workers"
           ]
         }
       },
@@ -2976,29 +2973,27 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two disadvantages of crowdfunding for Renwick Precision Ltd.",
-        "model_answer": "Disadvantage 1: The campaign may fail to reach its target [k]; Priya needs £85,000, and if pledges fall short the platform returns all the money, leaving Renwick unable to buy the CNC machining centre [app] and in no position to accept the new contract worth £150,000 a year [an]. Disadvantage 2: Running the campaign costs time and money [k]; Priya must film promotional videos, send rewards to backers and pay the 5% fee (£4,250) [app], distracting her from the core business and reducing the net cash raised [an].",
+        "model_answer": "Point 1: The campaign may fail to reach its target [k], because Priya needs £85,000 and if pledges fall short the platform returns the money, leaving Renwick unable to buy the £80,000 CNC machining centre [app] and at risk of losing the contract worth £150,000 a year [an]. Point 2: Running the campaign costs time and money [k], because Priya must film promotional videos, send rewards to backers and pay the 5% fee of £4,250 [app], which distracts her from the 18-worker business and reduces the net cash raised [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Funds returned if target not reached / no guarantee of raising the money",
-            "Platform fee and campaign effort/cost (videos, rewards)"
+            "funds are returned if the target is not reached",
+            "platform fee and campaign effort/rewards"
           ],
           "application_max_2": [
             "£85,000 target / £4,250 fee (5%)",
-            "CNC machining centre costing £80,000",
-            "New contract worth £150,000 a year"
+            "£80,000 machine / £150,000 a year contract"
           ],
           "analysis_max_2": [
-            "Insufficient funds mean the CNC purchase or the new contract is delayed/lost",
-            "Campaign effort and fees reduce the net cash or time available for the business"
+            "failure to reach the target delays or loses the machine and contract",
+            "campaign effort and fees reduce net cash and management time"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "crowdfunding",
             "£85,000",
             "£4,250",
             "5% fee",
-            "rewards",
+            "£80,000",
             "CNC machining centre",
             "£150,000"
           ]
@@ -3007,41 +3002,36 @@
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Renwick Precision Ltd should use factoring of debts or crowdfunding? Justify your answer.",
-        "model_answer": "Factoring has clear advantages: Renwick would receive the £80,000 advance immediately, the factor collects the £100,000 owed, and the fee is only £3,000 (3%) [k] [app]; the certainty suits a business that cannot wait for its debtors to pay [an]. However, Renwick loses some control over how customers are chased, and the advance leaves less margin on the invoices it sells [an]. Crowdfunding could raise the full £85,000 and build a public profile, but success is not guaranteed and the 5% fee costs £4,250 before rewards are sent to backers [k] [app]. Overall, I think Renwick should use factoring [eval], because the £3,000 fee is cheaper than the £4,250 crowdfunding fee and the £80,000 advance is far more certain; crowdfunding remains a useful fallback if Renwick cannot afford the immediate loss of margin [eval].",
+        "question_text": "Do you think Renwick Precision Ltd should use the bank loan or crowdfunding to finance the CNC machining centre? Justify your answer.",
+        "model_answer": "The bank loan is certain [k]: £80,000 is received at once, enough to buy the CNC machining centre and win the £150,000-a-year contract [app], and Priya keeps control of the 18-worker firm [an]. Its cost is fixed at £6,400 interest a year, £32,000 over five years [k] [app], which must be paid even if the new contract is delayed. Crowdfunding targets £85,000 and avoids interest, but it may fail to reach its target and the 5% fee is £4,250 before the cost of videos and rewards [k] [app], so the net amount is uncertain. Overall, I think Renwick should take the bank loan [eval], because the £80,000 is guaranteed and the £32,000 interest over five years is a predictable cost against the risk of a failed campaign [eval]. Crowdfunding could be used later for a second product if Renwick wants to raise money without more debt [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring: immediate advance, factor collects the debts, fee payable",
-            "Crowdfunding: all-or-nothing target, platform fee, campaign effort/rewards"
+            "bank loan: certain funds, fixed interest, keeps ownership",
+            "crowdfunding: all-or-nothing target, fee and rewards"
           ],
           "application_max_2": [
-            "£80,000 advance / £100,000 owed / £3,000 fee (3%)",
-            "£85,000 target / £4,250 fee (5%)"
+            "£80,000 loan / £6,400 a year / £32,000 interest",
+            "£85,000 target / £4,250 fee / £150,000 contract"
           ],
           "analysis_max_2": [
-            "Certainty and speed of factoring vs uncertainty of crowdfunding",
-            "Effect on cash flow, profit margin and control of debtors"
+            "certainty of the loan secures the machine and contract",
+            "crowdfunding risks failure and reduces net proceeds"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing both sources with stem figures",
-            "Recognition of the condition under which crowdfunding might be preferable / justified overall judgement"
+            "clear justified recommendation",
+            "condition under which crowdfunding could be preferred"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Renwick Precision Ltd",
             "£80,000",
-            "£100,000",
-            "£3,000",
+            "£6,400",
+            "£32,000",
             "£85,000",
             "£4,250",
-            "factoring of debts",
+            "£150,000",
             "crowdfunding"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+          ]
         }
       }
     ],
@@ -3703,7 +3693,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of micro-finance for Greyfin Fisheries Ltd.",
+        "question_text": "Explain two disadvantages of the £45,000 micro-finance loan for Greyfin Fisheries Ltd's cold-storage room.",
         "model_answer": "Disadvantage 1: Interest and repayments must be made [k]; the £45,000 loan at 11% costs £4,950 a year and £19,800 in total interest [app], reducing the profit and cash available for other needs such as repairs or new equipment [an]. Disadvantage 2: Missing payments can damage the business [k]; with the cold-storage room unreliable, revenue could slip and Greyfin could struggle to meet the annual repayments of £4,950 [app], harming its credit record with lenders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4431,7 +4421,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of micro-finance for Kitebridge Apps Ltd.",
+        "question_text": "Explain two disadvantages of micro-finance for Kitebridge Apps Ltd in funding its £35,000 launch.",
         "model_answer": "Disadvantage 1: The loan is smaller than the amount needed [k]; at £20,000 it leaves a £15,000 shortfall against the £35,000 required [app], so the premium version and its marketing could be delayed, frustrating growth [an]. Disadvantage 2: Interest of 9% must be paid [k]; the loan costs £1,800 a year, £5,400 over 3 years [app], a heavy burden on annual revenue of only £38,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -5112,7 +5102,7 @@
   {
     "scenario_id": "P1_U5_SET_124",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Loomfield Textiles Ltd is a private limited company making workwear for hotels in Country X. It employs 28 workers. Hotel clients buy on 60-day credit and owe £75,000; rising energy bills have squeezed cash flow, so Daniel Okafor wants £36,000 equipment.\n\nA factoring company advances 85% of invoices (£63,750) for a 2.5% fee (£1,875). The alternative is an £18,000 government subsidy requiring all 28 jobs kept for 2 years and quarterly energy reports. Payment is due within 30 days.",
+    "scenario_stem": "Loomfield Textiles Ltd is a private limited company making workwear for hotels in Country X. It employs 28 workers. Hotel clients buy on 60-day credit and owe £75,000; rising energy bills have squeezed cash flow, so Daniel Okafor wants £36,000 equipment.\n\nA bank overdraft of £36,000 at 9% a year would cost £3,240 in interest a year, about £540 over two months. The alternative is an £18,000 government subsidy requiring all 28 jobs kept for 2 years and quarterly energy reports. Payment is due within 30 days.",
     "questions": [
       {
         "part": "a",
@@ -5132,27 +5122,27 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two advantages of factoring of debts for Loomfield Textiles Ltd.",
-        "model_answer": "Advantage 1: Immediate cash is received [k]; Loomfield gets £63,750 now (85% of the £75,000 owed) instead of waiting 60 days for its hotel clients to pay [app]. Advantage 2: The factor handles collection of the debts [k], taking the chasing burden off Daniel Okafor so he can meet the supplier's 30-day payment deadline for the £36,000 equipment [app].",
+        "question_text": "Explain two advantages of the bank overdraft for Loomfield Textiles Ltd.",
+        "model_answer": "Advantage 1: Cash is available quickly [k]; a £36,000 overdraft can be arranged within days, so Daniel Okafor can pay for the equipment before the supplier's 30-day deadline [app]. Advantage 2: Interest is only paid while the overdraft is used [k]; at 9% a year it costs about £540 over two months, and the overdraft can be cleared once hotel clients pay the £75,000 owed after 60 days [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Immediate advance of a percentage of outstanding invoices",
-            "Factor takes over collecting the debts"
+            "quick access to cash up to an agreed limit",
+            "interest only paid while the overdraft is used"
           ],
           "application_max_2": [
-            "£63,750 = 85% of £75,000 owed; 60-day credit",
-            "30-day supplier deadline / £36,000 equipment"
+            "£36,000 overdraft / 30-day supplier deadline",
+            "9% = £3,240 a year, about £540 over two months / £75,000 owed after 60 days"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "factoring",
-            "£63,750",
+            "£36,000",
+            "9%",
+            "£3,240",
+            "£540",
             "£75,000",
             "60-day credit",
-            "30 days",
-            "Loomfield Textiles Ltd",
-            "£36,000"
+            "30 days"
           ]
         }
       },
@@ -5190,41 +5180,35 @@
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Loomfield Textiles Ltd should use factoring of debts or the government subsidy? Justify your answer.",
-        "model_answer": "Factoring of debts is fast and certain [k]: £63,750 arrives immediately, which is more than enough to pay the £36,000 for the steam-dyeing equipment before the supplier's 30-day deadline, but the 2.5% fee costs £1,875 and the factor takes over chasing hotel clients, which may strain good relationships [app] [an]. The subsidy is cheaper in cash terms [k], at £18,000 of free money, but it covers only half the cost, depends on reports being approved and locks Loomfield into keeping 28 jobs for at least 2 years [app] [an]. Overall, I think Loomfield should use factoring of debts [eval], because the urgent 30-day deadline makes certainty more valuable than the £18,000 saving; once cash flow recovers, Loomfield could still claim future subsidies for other upgrades if the conditions then suit it [eval].",
+        "question_text": "Do you think Loomfield Textiles Ltd should use the bank overdraft or the government subsidy? Justify your answer.",
+        "model_answer": "The bank overdraft is fast and flexible [k]: £36,000 is available at once, enough to pay for the equipment before the supplier's 30-day deadline, and at 9% it costs about £540 over two months until hotel clients pay the £75,000 owed after 60 days [app] [an]. The subsidy is cheaper in cash terms [k], at £18,000 of free money, but it covers only half the £36,000 cost, requires all 28 jobs kept for 2 years and quarterly energy reports, and must be approved before the supplier is paid [app] [an]. Overall, I think Loomfield should use the bank overdraft [eval], because the urgent 30-day deadline makes certainty more valuable than the £18,000 saving [eval]. Once cash flow recovers, Loomfield could still claim future subsidies for other upgrades if the conditions then suit it [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring: immediate advance, fee payable, control of debts transferred",
-            "Subsidy: free money, partial coverage, conditions attached"
+            "overdraft: immediate cash, interest while used, flexible",
+            "subsidy: free money but partial coverage and conditions attached"
           ],
           "application_max_2": [
-            "£63,750 advance / £1,875 fee / £36,000 equipment / 30-day deadline",
+            "£36,000 overdraft / 9% = about £540 over two months / 30-day deadline",
             "£18,000 subsidy covers half / 28 jobs for 2 years / quarterly energy reports"
           ],
           "analysis_max_2": [
-            "Certainty and speed vs cost saving of the subsidy",
-            "Effect on customer relationships, flexibility and cash flow"
+            "certainty and speed of the overdraft against the subsidy's cost saving",
+            "subsidy conditions limit flexibility and cover only half the cost"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing both sources with stem figures",
-            "Recognition of conditions/when the subsidy might be preferable / justified overall judgement"
+            "clear justified recommendation weighing both sources with case figures",
+            "recognition of when the subsidy might be preferable"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Loomfield Textiles Ltd",
-            "£63,750",
-            "£1,875",
             "£36,000",
-            "30 days",
+            "£540",
+            "£75,000",
             "£18,000",
-            "factoring company",
-            "subsidy"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "28 jobs",
+            "30 days"
+          ]
         }
       }
     ],
@@ -6564,7 +6548,7 @@
   {
     "scenario_id": "P1_U5_SET_126",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Marigold & Rye Bakery Ltd is a private limited company running 3 outlets in Country X. It employs 24 staff. Wholesale clients buy on 45-day credit and owe £38,000; with £18,000 retained profit, the family wants a £45,000 van for a £95,000 supermarket contract.\n\nA factoring company advances 80% of invoices (£30,400) for a 4% fee (£1,520). Crowdfunding targets £50,000 with early-bird bread subscriptions as rewards and a 5% fee (£2,500). Deliveries must start within 8 weeks.",
+    "scenario_stem": "Marigold & Rye Bakery Ltd is a private limited company running 3 outlets in Country X. It employs 24 staff. Wholesale clients buy on 45-day credit and owe £38,000; with £18,000 retained profit, the family wants a £45,000 van for a £95,000 supermarket contract.\n\nA hire purchase agreement needs a £9,000 deposit and 36 monthly payments of £1,150 (£41,400 in total, £50,400 including the deposit). Crowdfunding targets £50,000 with early-bird bread subscriptions as rewards and a 5% fee (£2,500). Deliveries must start within 8 weeks.",
     "questions": [
       {
         "part": "a",
@@ -6584,27 +6568,27 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two advantages of factoring of debts for Marigold & Rye Bakery Ltd.",
-        "model_answer": "Advantage 1: Cash is received immediately [k]; 80% of the £38,000 owed (£30,400) is paid now rather than after 45 days [app]. Advantage 2: The factor takes over debt collection [k], reducing administration for the 24 staff so the family can focus on the supermarket contract worth £95,000 a year, with deliveries starting within 8 weeks [app].",
+        "question_text": "Explain two advantages of hire purchase for Marigold & Rye Bakery Ltd.",
+        "model_answer": "Advantage 1: The van can be used immediately [k]; the family pays a £9,000 deposit from retained profit and 36 monthly payments of £1,150 instead of £45,000 at once, so the bakery keeps cash for ingredients and wages [app]. Advantage 2: The payments are fixed and predictable [k]; £1,150 a month can be planned into the cash flow while the van helps win the supermarket contract worth £95,000 a year, with deliveries starting within 8 weeks [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Immediate cash advance from outstanding invoices",
-            "Factor takes over collecting the debts"
+            "asset used immediately while paying by instalments",
+            "fixed, predictable monthly payments aid cash-flow planning"
           ],
           "application_max_2": [
-            "£30,400 = 80% of £38,000 owed; 45-day credit",
-            "24 staff / £95,000 supermarket contract / 8 weeks"
+            "£9,000 deposit + 36 × £1,150 = £50,400",
+            "£45,000 van / £95,000 contract / 8 weeks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "factoring",
-            "£38,000",
-            "£30,400",
-            "45-day credit",
-            "24 staff",
+            "hire purchase",
+            "£9,000",
+            "£1,150",
+            "£45,000",
             "£95,000",
-            "8 weeks"
+            "8 weeks",
+            "24 staff"
           ]
         }
       },
@@ -6642,41 +6626,36 @@
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Marigold & Rye Bakery Ltd should use factoring of debts or crowdfunding? Justify your answer.",
-        "model_answer": "Factoring of debts [k] delivers £30,400 now, and together with the £18,000 retained profit it covers the £45,000 van (£48,400 in total), at a low fee of £1,520 (4%), with cash highly likely to arrive within the 8-week window before deliveries start [app] [an]. Crowdfunding could raise £50,000 and generate publicity and loyal bread subscribers [k], but success is not guaranteed, the 5% fee costs £2,500 and the family would owe subscriptions to donors for months [app] [an]. Overall, I think Marigold & Rye should use factoring of debts [eval], because certainty and speed matter most with deliveries due within 8 weeks and the cheaper fee preserves profit; crowdfunding could be run later, once the supermarket contract is won, purely as a marketing campaign [eval].",
+        "question_text": "Do you think Marigold & Rye Bakery Ltd should use hire purchase or crowdfunding? Justify your answer.",
+        "model_answer": "Hire purchase [k] provides the £45,000 van straight away for a £9,000 deposit and 36 monthly payments of £1,150, £50,400 in total, so deliveries can start within 8 weeks for the £95,000 supermarket contract [app] [an]. It costs £5,400 more than the cash price and the van is not owned until the final payment [k] [app]. Crowdfunding could raise £50,000 and build a following of bread subscribers, but success is not guaranteed, the 5% fee costs £2,500 and rewards must be supplied [k] [app] [an]. Overall, I think Marigold & Rye should use hire purchase [eval], because certainty and speed matter most with deliveries due within 8 weeks and the fixed £1,150 monthly payment can be planned [eval]. Crowdfunding could be run later, once the supermarket contract is won, purely as a marketing campaign [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring: certain immediate advance, fee payable",
-            "Crowdfunding: uncertain target, fee, marketing/reward costs"
+            "hire purchase: immediate use of the van, fixed instalments, costs more than cash price",
+            "crowdfunding: uncertain target, fee, rewards to fulfil"
           ],
           "application_max_2": [
-            "£30,400 advance + £18,000 retained profit vs £45,000 van",
+            "£9,000 deposit + 36 × £1,150 = £50,400 for a £45,000 van",
             "£50,000 target / £2,500 fee (5%) / 8 weeks"
           ],
           "analysis_max_2": [
-            "Certainty and speed vs publicity and risk of failure",
-            "Fee costs vs ongoing subscription obligations; effect on profit and cash flow"
+            "certainty and speed of hire purchase vs publicity and risk of failure",
+            "£5,400 extra cost vs ongoing subscription and fee costs"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing both sources with stem figures",
-            "Recognition of crowdfunding's marketing upside or sequencing argument / justified overall judgement"
+            "clear justified recommendation weighing both sources with case figures",
+            "recognition of crowdfunding's marketing upside or timing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Marigold & Rye Bakery Ltd",
-            "£30,400",
-            "£18,000",
             "£45,000",
-            "£1,520",
+            "£9,000",
+            "£1,150",
+            "£50,400",
             "£50,000",
-            "factoring company",
-            "crowdfunding"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "£2,500",
+            "£95,000"
+          ]
         }
       }
     ],
@@ -7292,7 +7271,7 @@
   {
     "scenario_id": "P1_U5_SET_127",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Vanguard Fleet Haulage Ltd is a private limited company providing regional logistics with 18 trucks in Country X. It employs 34 drivers and staff, with £2.4 million revenue. It can buy 4 electric trucks costing £120,000, cutting diesel costs by £15,000 a year.\n\nUnder a green-freight subsidy, the government pays £40,000 and Vanguard funds the remaining £80,000 from reserves, with trucks operational within 9 months. Alternatively, a factoring company advances 75% of £150,000 of outstanding customer invoices (£112,500) for a 3.5% fee (£5,250).",
+    "scenario_stem": "Vanguard Fleet Haulage Ltd is a private limited company providing regional logistics with 18 trucks in Country X. It employs 34 drivers and staff, with £2.4 million revenue. It can buy 4 electric trucks costing £120,000, cutting diesel costs by £15,000 a year.\n\nUnder a green-freight subsidy, the government pays £40,000 and Vanguard funds the remaining £80,000 from reserves, with trucks operational within 9 months. Alternatively, a bank loan of £80,000 at 7% over five years costs £5,600 interest a year (£28,000 in total).",
     "questions": [
       {
         "part": "a",
@@ -7339,72 +7318,66 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of factoring of debts for Vanguard Fleet Haulage Ltd.",
-        "model_answer": "Disadvantage 1: The fee reduces profit on every invoice [k]; at 3.5%, factoring the £150,000 owed costs £5,250 [app], eating into the thin margins on freight contracts [an]. Disadvantage 2: The factor takes over collection of the debts [k], dealing with Vanguard's customers about the £150,000 owed [app], which can strain relationships built over years and push clients towards rival hauliers [an].",
+        "question_text": "Explain two disadvantages of the bank loan for Vanguard Fleet Haulage Ltd.",
+        "model_answer": "Disadvantage 1: Interest adds to the cost [k]; 7% on £80,000 costs £5,600 a year and £28,000 over five years [app], eating into the £15,000 annual diesel saving and the thin margins on freight contracts [an]. Disadvantage 2: The loan must be repaid with interest [k], so the £80,000 principal is a fixed obligation for five years even if freight demand falls across the 18-truck fleet [app], and the bank may require security over the trucks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring fee charged on invoices/turnover",
-            "Factor takes control of debt collection"
+            "loan interest adds to the total cost",
+            "the loan must be repaid over a fixed term"
           ],
           "application_max_2": [
-            "3.5% fee = £5,250 on £150,000 owed",
-            "75% advance = £112,500 / Vanguard's customers"
+            "7% on £80,000 = £5,600 a year / £28,000 over five years",
+            "£15,000 diesel saving / 18 trucks / £120,000 cost"
           ],
           "analysis_max_2": [
-            "Fee erodes profit margins",
-            "Loss of direct customer contact can damage relationships and loyalty"
+            "interest eats into the diesel savings and margins",
+            "fixed repayments remain even if demand falls"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "factoring",
-            "3.5%",
-            "£5,250",
-            "£150,000",
-            "£112,500",
-            "outstanding customer invoices",
-            "factor"
+            "£80,000",
+            "7%",
+            "£5,600",
+            "£28,000",
+            "£15,000",
+            "18 trucks"
           ]
         }
       },
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Vanguard Fleet Haulage Ltd should use the green-freight subsidy or factoring of debts? Justify your answer.",
-        "model_answer": "The green-freight subsidy is the cheaper option [k]: £40,000 of the £120,000 purchase is free and Vanguard would save about £15,000 a year on diesel, but the remaining £80,000 must come from cash reserves and the trucks must be operational within 9 months, so reserves would be depleted during a period of thin freight margins [app] [an]. Factoring of debts would release £112,500 immediately [k], without touching reserves, but it costs £5,250 in fees and hands control of customer collections on the £150,000 owed to a third party [app] [an]. Overall, I think Vanguard should take the subsidy [eval], because the £40,000 saving and diesel savings outweigh the factoring fee and fit its electrification plan; if reserves fall too low before the subsidy is paid, factoring remains a prudent short-term bridge [eval].",
+        "question_text": "Do you think Vanguard Fleet Haulage Ltd should use the green-freight subsidy or a bank loan? Justify your answer.",
+        "model_answer": "The green-freight subsidy is the cheaper option [k]: £40,000 of the £120,000 purchase is free and Vanguard would save about £15,000 a year on diesel, but the remaining £80,000 must come from cash reserves and the trucks must be operational within 9 months [app], so reserves would be depleted during a period of thin freight margins [an]. A bank loan of £80,000 preserves those reserves [k], but it costs £5,600 a year in interest, £28,000 over five years [app], which reduces the benefit of the £15,000 diesel saving [an]. Overall, I think Vanguard should take the subsidy [eval], because the £40,000 saving and the diesel savings outweigh the £28,000 loan interest and fit its electrification plan [eval]. If reserves fall too low before the subsidy is paid, a short-term loan remains a prudent bridge [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Subsidy: non-repayable but must use own funds and meet conditions",
-            "Factoring: immediate cash at a fee, control of collections transferred"
+            "subsidy: non-repayable but must use own funds and meet conditions",
+            "bank loan: keeps reserves but adds interest over five years"
           ],
           "application_max_2": [
             "£40,000 subsidy / £80,000 from reserves / 9-month deadline",
-            "£112,500 advance / £5,250 fee on £150,000"
+            "£80,000 loan at 7% = £5,600 a year / £28,000 total"
           ],
           "analysis_max_2": [
-            "Cheaper long-term subsidy vs immediate cash relief from factoring",
-            "Effect on reserves, margins and customer relationships"
+            "subsidy is cheaper long term but depletes reserves",
+            "loan preserves reserves but its interest cuts into the £15,000 diesel saving"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing both sources with stem figures",
-            "Recognition of the circumstances favouring factoring as a bridge / justified overall judgement"
+            "clear justified recommendation weighing both sources with case figures",
+            "recognition of when the loan could be a bridge"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Vanguard Fleet Haulage Ltd",
             "£40,000",
             "£80,000",
+            "£120,000",
             "9 months",
-            "£112,500",
-            "£5,250",
-            "subsidy",
-            "factoring"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "£5,600",
+            "£28,000",
+            "£15,000"
+          ]
         }
       }
     ],
@@ -8064,7 +8037,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of crowdfunding for Coveside Lodge Ltd.",
+        "question_text": "Explain two disadvantages of crowdfunding for Coveside Lodge Ltd as it seeks £95,000 towards its £90,000 solar panels.",
         "model_answer": "Disadvantage 1: The target may not be reached [k]; if 'Adopt a Solar Panel' falls short of the £95,000 target, donations are returned and the £90,000 project could stall [app], leaving Coveside with high electricity bills and no new reception [an]. Disadvantage 2: Fees and rewards add costs [k]; the 5% platform fee is £4,750, and producing rooftop plaques and honouring discounted stays for donors adds expense for the 41 staff [app], reducing the net funds available for the work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8743,7 +8716,7 @@
   {
     "scenario_id": "P1_U5_SET_129",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Stanway Uniform Co is a private limited company making school and hospital uniforms in Country X. It employs 30 full-time production workers, with monthly wages of £28,000. Clients buy on 75-day credit and owe £84,000. Ruth Calloway needs £58,000 embroidery machines to keep a £120,000 hospital contract.\n\nA factoring company advances 90% of invoices (£75,600) for a 2% fee (£1,680) and takes over credit control. A £25,000 micro-finance loan charges 13% over 3 years, costing £3,250 a year and £9,750 total interest.",
+    "scenario_stem": "Stanway Uniform Co is a private limited company making school and hospital uniforms in Country X. It employs 30 full-time production workers, with monthly wages of £28,000. Clients buy on 75-day credit and owe £84,000. Ruth Calloway needs £58,000 embroidery machines to keep a £120,000 hospital contract.\n\nA bank loan of £58,000 over four years at 9% costs £5,220 a year and £20,880 in total interest. A bank overdraft of £58,000 at 12% costs £6,960 a year in interest.",
     "questions": [
       {
         "part": "a",
@@ -8763,26 +8736,25 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two advantages of factoring of debts for Stanway Uniform Co.",
-        "model_answer": "Advantage 1: Immediate cash is received [k]; 90% of the £84,000 owed (£75,600) is paid now, enough to buy the £58,000 embroidery machines without waiting 75 days [app]. Advantage 2: The factor takes over collecting the debts [k], removing the chasing workload from Ruth Calloway's 30 workers and helping to safeguard the hospital contract worth £120,000 a year [app].",
+        "question_text": "Explain two advantages of the bank loan for Stanway Uniform Co.",
+        "model_answer": "Advantage 1: The loan provides the full £58,000 immediately [k], enough to buy the embroidery machines without waiting 75 days for clients to pay the £84,000 owed [app]. Advantage 2: Interest is fixed at £5,220 a year [k], so Ruth can plan repayments alongside monthly wages of £28,000 while safeguarding the hospital contract worth £120,000 a year [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Immediate cash advance from outstanding invoices",
-            "Factor takes over debt collection/credit control"
+            "provides the full finance needed straight away",
+            "fixed interest and a planned repayment schedule"
           ],
           "application_max_2": [
-            "£75,600 = 90% of £84,000 owed; 75-day credit",
-            "£58,000 machines / £120,000 hospital contract / 30 workers"
+            "£58,000 for the embroidery machines / £84,000 owed on 75-day credit",
+            "£5,220 interest a year / £28,000 wages / £120,000 contract"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stanway Uniform Co",
-            "£84,000",
-            "£75,600",
             "£58,000",
+            "£84,000",
             "75-day credit",
-            "production workers",
+            "£5,220",
+            "£28,000",
             "£120,000"
           ]
         }
@@ -8790,72 +8762,66 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of micro-finance for Stanway Uniform Co.",
-        "model_answer": "Disadvantage 1: The loan is far too small [k]; at £25,000 it leaves a £33,000 shortfall against the £58,000 machines [app], so the hospital contract worth £120,000 a year could be lost [an]. Disadvantage 2: Interest is expensive relative to the amount borrowed [k]; 13% costs £3,250 a year and £9,750 over 3 years [app], a heavy strain alongside monthly wages of £28,000 [an].",
+        "question_text": "Explain two disadvantages of the bank overdraft for Stanway Uniform Co.",
+        "model_answer": "Disadvantage 1: It is expensive for finance needed over several years [k]; 12% on £58,000 costs £6,960 a year [app], which is £1,740 more than the loan's £5,220 and can be changed by the bank at short notice [an]. Disadvantage 2: An overdraft is repayable on demand [k], so Stanway could be asked to repay the £58,000 while clients still owe £84,000 on 75-day credit [app], risking the hospital contract worth £120,000 a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan size limited / below requirements",
-            "Interest must be paid / cost of borrowing"
+            "higher interest rate than a bank loan",
+            "repayable on demand / limit can be withdrawn"
           ],
           "application_max_2": [
-            "£25,000 vs £58,000 needed / £33,000 shortfall",
-            "13% = £3,250 a year / £9,750 over 3 years / £28,000 wages"
+            "12% on £58,000 = £6,960 a year vs £5,220 loan interest",
+            "£84,000 owed on 75-day credit / £120,000 hospital contract"
           ],
           "analysis_max_2": [
-            "Shortfall risks losing the hospital contract and revenue",
-            "Interest burden squeezes profit and cash flow alongside wages"
+            "costs £1,740 more a year than the loan",
+            "repayment on demand while £84,000 is still owed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "micro-finance",
-            "£25,000",
             "£58,000",
-            "13%",
-            "£3,250",
-            "£28,000",
-            "£9,750"
+            "12%",
+            "£6,960",
+            "£5,220",
+            "£84,000",
+            "£120,000"
           ]
         }
       },
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Stanway Uniform Co should use factoring of debts or micro-finance? Justify your answer.",
-        "model_answer": "Factoring of debts [k] provides £75,600 now, comfortably covering the £58,000 machines, at a fee of only £1,680 (2%), and hands the slow 75-day collections to a specialist—but Stanway loses some control over how its hospital and school clients are dealt with, and confidential invoice information is disclosed to the factor [app] [an]. Micro-finance would keep Stanway in full control of its customer relationships [k], but it supplies only £25,000, leaving a £33,000 gap, and costs £9,750 in interest over 3 years on top of £28,000 monthly wages [app] [an]. Overall, I think Stanway should use factoring of debts [eval], because the machines cannot wait and the fee is small beside a £120,000-a-year contract; micro-finance would make sense only if Stanway later improved collections and wanted to avoid further fees [eval].",
+        "question_text": "Do you think Stanway Uniform Co should use the bank loan or the bank overdraft to buy the embroidery machines? Justify your answer.",
+        "model_answer": "The bank loan [k] provides £58,000 at once, enough to buy the machines without waiting 75 days for the £84,000 owed by clients [app], and its 9% interest is fixed at £5,220 a year, £20,880 over four years [k] [app]. The overdraft is more flexible because interest is only paid while it is used, but at 12% it costs £6,960 a year and is repayable on demand [k] [app] [an]. Overall, I think Stanway should use the bank loan [eval], because the machines will be used for years and the fixed £5,220 a year is £1,740 cheaper than the overdraft, while the hospital contract worth £120,000 a year cannot wait [eval]. The overdraft would make sense only as a short bridge if the machines arrive before the loan is approved [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring: immediate advance, fee, confidentiality/control lost",
-            "Micro-finance: keeps control, smaller amount, interest"
+            "bank loan: fixed interest, planned repayments, cheaper for long-term needs",
+            "overdraft: flexible but higher interest and repayable on demand"
           ],
           "application_max_2": [
-            "£75,600 advance / £1,680 fee (2%) / £58,000 machines",
-            "£25,000 loan / 13% = £9,750 over 3 years / £120,000 contract"
+            "£58,000 loan at 9% = £5,220 a year / £20,880 total",
+            "overdraft at 12% = £6,960 a year / £84,000 owed / £120,000 contract"
           ],
           "analysis_max_2": [
-            "Speed and sufficiency vs cost and control",
-            "Effect on customer relationships, interest burden and profit"
+            "loan is £1,740 a year cheaper and matches a multi-year asset",
+            "overdraft risk of repayment on demand while £84,000 is owed"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing both sources with stem figures",
-            "Recognition of when micro-finance might be preferable / justified overall judgement"
+            "clear justified recommendation weighing both sources with case figures",
+            "recognition of when the overdraft might be preferable"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stanway Uniform Co",
-            "£75,600",
-            "£1,680",
             "£58,000",
-            "£25,000",
-            "£9,750",
-            "factoring company",
-            "micro-finance"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "£5,220",
+            "£6,960",
+            "£84,000",
+            "£120,000",
+            "9%",
+            "12%"
+          ]
         }
       }
     ],
@@ -10069,7 +10035,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_131",
@@ -10798,7 +10764,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_132",
@@ -11525,7 +11491,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_133",

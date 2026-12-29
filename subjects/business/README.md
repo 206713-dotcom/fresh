@@ -80,10 +80,10 @@ Below is how the work was divided: what I designed and tested myself, and what w
 
 | What | How much | Where it lives |
 |---|---:|---|
-| MCQ drill bank | **12,000** questions (2,000 per section, 27 chapters) | `data/mcq-section1..6.json` |
+| MCQ drill bank | **11,965** questions (the 35 duplicate texts were removed; 27 chapters) | `data/mcq-section1..6.json` |
 | Paper 1 scenarios | **6,000** (1,000 per section) | `data/paper1.json` |
 | Paper 1 structured questions | **24,000** — every set uses a = 2, b = 4, c = 6, d = 8, giving 6,000 questions at each mark value (120,000 marks in total) | same |
-| Paper 2 case studies | **3,000** (500 per section) | `data/paper2.json` |
+| Paper 2 case studies | **300** written for Fresh (50 per syllabus section) offered in practice; the old 3,000 machine-made cases stay in the bank but are hidden (`left_out` in `data/paper2-index.json`) | `data/paper2.sections/paper2-section-56.json` |
 | Paper 2 structured questions | **24,000** (12,000 × 8-mark, 12,000 × 12-mark; 240,000 marks) | same |
 | Verified past-paper questions | **189** (97 Paper 1, 92 Paper 2) | `data/verified-questions.json` |
 | Verified past-paper case studies | **31** (20 Paper 1 scenarios, 11 Paper 2 cases) | `data/verified-p1-cases.json, data/verified-p2-cases.json` |
@@ -102,7 +102,7 @@ Below is how the work was divided: what I designed and tested myself, and what w
 | Boss encounters | **6** | `js/views/boss.js` |
 | Automated tests | **231** passing across **43** Business test files | `tests/*.test.mjs` |
 
-That is **12,000 multiple-choice questions**, **48,000 structured Paper 1 and Paper 2 questions**, a separate **189-question verified archive**, **86 narrated concept videos** with 825 audio clips, and lesson, glossary and revision material spanning all six sections.
+That is **11,965 multiple-choice questions**, **48,000 structured Paper 1 and Paper 2 questions**, a separate **189-question verified archive**, **86 narrated concept videos** with 825 audio clips, and lesson, glossary and revision material spanning all six sections.
 
 One caveat: the large practice banks were generated with AI (Gemini) using Cambridge model answers as the basis, then checked and edited by me. They are built to *match* the syllabus, not to be official material. The separate verified archive (see *What is inside*, item 5) is the part of the app built from inspected Cambridge past papers.
 
@@ -171,7 +171,7 @@ Two-mark questions are a special case: they are pure knowledge. The engine force
 
 ### 4. Apply: the Paper 2 case-study simulator
 
-Paper 2 is a different skill: read an unseen business, use the appendices, and write under time pressure. The simulator includes **3,000 full case studies** in six sections of 500, each with:
+Paper 2 is a different skill: read an unseen business, use the appendices, and write under time pressure. The simulator offers **300 full case studies** written for Fresh (50 for each syllabus section), each with:
 
 - a main case narrative;
 - **Appendix 1** — Marketing & Operations Data;
@@ -179,11 +179,11 @@ Paper 2 is a different skill: read an unseen business, use the appendices, and w
 - **Appendix 3** — External Environment & Economic Gazette;
 - four topic pairs, `1(a)` to `4(b)`, each containing one 8-mark and one 12-mark question.
 
-That is **24,000 questions** in total — twelve thousand 8-mark and twelve thousand 12-mark, 240,000 marks across the bank. The 8-mark questions show separate AO1 (maximum 2) and AO2+AO3 (maximum 6) criteria. The 12-mark questions use the Cambridge bands Level 3 (9–12), Level 2 (5–8), Level 1 (1–4) and Level 0, with a supported recommendation at the top level.
+That is **2,400 questions** in total — twelve hundred 8-mark and twelve hundred 12-mark, 19,200 marks across the 300 cases. The old 3,000 machine-made cases remain in the bank but are hidden from practice. The 8-mark questions show separate AO1 (maximum 2) and AO2+AO3 (maximum 6) criteria. The 12-mark questions use the Cambridge bands Level 3 (9–12), Level 2 (5–8), Level 1 (1–4) and Level 0, with a supported recommendation at the top level.
 
 For 12 marks, the older workspace result screen shows the Level badge, the mark out of 12 and short qualitative tags per paragraph ("Knowledge & Context Shown", "Needs Consequence Chain", "Basic Judgement — Weigh Trade-offs"). It deliberately omits the AO1–AO4 card grid and per-paragraph marks, because those would imply a points-based scheme that the question does not use; per-paragraph numbers are correct on the 4-, 6- and 8-mark questions. The Learn site's result view is less strict: it renders an assessment-objectives grid and numeric paragraph subtotals wherever the engine reports them, so the workspace view is the one to use when teaching the Level bands.
 
-You can move sequentially, jump to a set by number, search across all 3,000 sets, or pick a random case. Answers can be marked by the local Qwen model (CPU/WASM) or by the built-in Instant examiner. A manual override modal records the original AI score, the new score, the reason and whether benefit of the doubt was applied, so a class discussion can correct a mark without erasing what the machine said.
+You can move sequentially, jump to a set by number, search across all 300 new sets, or pick a random case. Answers can be marked by the local Qwen model (CPU/WASM) or by the built-in Instant examiner. A manual override modal records the original AI score, the new score, the reason and whether benefit of the doubt was applied, so a class discussion can correct a mark without erasing what the machine said.
 
 **Retry and re-attempt paths.** There is no "try again" button on the answer flow itself: a written answer is kept in **Past attempts**, where **Show history** lists every marked attempt in order and **Self-assess latest attempt** stores your own mark separately from the examiner's. The override toolbar can save a self-assessed score, apply a +1 benefit-of-doubt mark, or reset to the AI mark. Literal retry controls exist only for failures: a **Retry local AI** label when the model is unavailable, and a **Retry loading case studies** button on data-load failure. The data path behind that button is deliberately layered: the view first loads `paper2-index` and a single 500-case section; if the gzipped section fails it retries with a raw `fetch`, then falls back to the full `data/paper2.json` and re-splits it into six sections. A 30-second watchdog fails a hung boot cleanly, and the retry button re-runs the whole boot.
 
@@ -363,7 +363,7 @@ Getting a 0.6B (very small) model to behave like a Cambridge examiner was not on
 
 **What I changed.** I built automatic reading of the case stem. It pulls concrete, defensible context: currencies, percentages, ratios, quantities and other figures, plus domain nouns that belong to the case. It also identifies standalone company names, brands and acronyms so name-dropping can be detected and excluded from the evidence pool. Curated keyword lists are still used, but as one signal among several rather than a hard gate.
 
-**Why it mattered.** AO2 is supposed to test whether a student can *use* the case, not whether they can memorise a keyword list. Automatic fact extraction made marking fairer across all 6,000 Paper 1 scenarios and 3,000 Paper 2 cases without hand-maintaining a keyword list for every case.
+**Why it mattered.** AO2 is supposed to test whether a student can *use* the case, not whether they can memorise a keyword list. Automatic fact extraction made marking fairer across all 6,000 Paper 1 scenarios and the Paper 2 cases without hand-maintaining a keyword list for every case.
 
 #### 5. Over-crediting wordy "analysis"
 
@@ -695,7 +695,7 @@ Open `http://localhost:8000/subjects/business/learn/index.html#start` for the st
 | `style.css`, `site.css`, `learn/site/*.css` | Plain CSS (design tokens, layout and component styles) |
 | `js/core.js`, `js/app.js` | Shared helpers and the lazy-view router — vanilla JavaScript |
 | `js/views/*.js` | One plain JavaScript file per section (quiz, Paper 1, Paper 2, lessons, progress, …) |
-| `data/*.json` | All question banks as static JSON: 12,000 MCQs, 6,000 Paper 1 sets / 24,000 questions, 3,000 Paper 2 cases / 24,000 questions, glossary, lessons, verified archive |
+| `data/*.json` | All question banks as static JSON: 11,965 MCQs, 6,000 Paper 1 sets / 24,000 questions, 300 new Paper 2 cases / 2,400 questions (plus 3,000 old machine-made cases kept but hidden), glossary, lessons, verified archive |
 | `data/videos_manifest.json`, `data/syllabus_videos.json`, `data/video_audio_index.json`, `data/video_captions_index.json`, `data/video_validation_report.json` | The 25 topic-video packages, 61 syllabus-point packages, 825 narration clips, caption/render lookup and gatekeeper results |
 | `data/video-slices/`, `data/videos/fragments/` | 24 per-lesson video lists and 61 syllabus-point fragments for lazy loading |
 | `assets/videos/` | Per-scene narration clips, WebVTT captions and render manifests |
@@ -875,7 +875,7 @@ The local suite grew to 231 tests across 43 files, including an accuracy baselin
 - [x] Add 61 syllabus-point videos, bringing the library to 86 videos and 825 narration clips.
 - [x] Move the optional local marker to a CPU/WASM GGUF path so it works without WebGPU.
 - [x] Add on-demand video slices, a service worker and a retry path for lazy Paper 2 data.
-- [ ] Add more Paper 2 case studies beyond the current 3,000.
+- [x] Paper 2 rebuilt: 300 hand-written cases (50 per syllabus section) replace the old 3,000 machine-made ones in practice.
 - [ ] Improve the AI examiner's rubric awareness while keeping the coded marking rules.
 
 ---

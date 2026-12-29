@@ -179,21 +179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Osaka Precision may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £500,, in your answer.",
-        "model_answer": "A risk Osaka Precision may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£500,) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delayering for Osaka Precision Ltd.",
+        "model_answer": "Point 1: Fewer layers speed decisions [k]. Removing layers means an order no longer needs 11 signatures and purchases under £500 can be settled locally [app]. Faster decisions help Osaka Precision match rivals' two-step approvals and win more tool orders [an].\n\nPoint 2: Wider spans cut costs [k]. With 320 workers and 6 layers, removing a layer reduces managers' salaries [app]. The saving can fund new machines, raising capacity without increasing the workforce [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fewer layers speed decisions",
+            "Wider spans cut costs"
           ],
           "application_max_2": [
-            "osaka precision",
-            "cash flow",
-            "osaka precision"
+            "Order no longer needs 11 signatures",
+            "Removing a layer cuts managers' salaries across 320 workers"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Faster decisions help match rivals and win orders",
+            "Savings can fund machines and raise capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -303,21 +302,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Hanoi Coffee could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider hanoi, coffee in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Hanoi Coffee [k]. If the case figures (the figures given) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including hanoi and coffee [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a formal induction programme at Hanoi Coffee Co.",
+        "model_answer": "Point 1: Better retention [k]. A proper induction would replace the two-hour tour, so the 12 new packers understand their roles and are less likely to join the 9 who left [app]. Staying longer means the 40-cafe contract can be fulfilled without constant rehiring [an].\n\nPoint 2: Faster competence [k]. On-the-job coaching teaches packing routines from day one [app]. New staff reach full speed sooner, so Hanoi Coffee can pack the contract volumes on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (the figures given)",
-            "Point two: Management can limit the exposure"
+            "Better retention",
+            "Faster competence"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "hanoi coffee co."
+            "12 packers less likely to join the 9 who left",
+            "Coaching teaches packing routines from day one"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Staying longer lets the 40-cafe contract be fulfilled",
+            "Staff reach full speed sooner"
           ]
         },
         "qwen_marking_keys": {
@@ -427,21 +425,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Lisbon Support's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Lisbon Support's customers may respond differently to the change () [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Lisbon Support should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways better communication could improve service at Lisbon Support Ltd.",
+        "model_answer": "Point 1: Email updates reach all agents [k]. Sending changes by email rather than a noticeboard would reach all 85 agents, so the 14 who missed hours would be informed [app]. Fewer mistakes about opening times should reduce the 60 weekly complaints [an].\n\nPoint 2: Team briefings allow feedback [k]. A daily briefing lets agents question changes before handling 3,000 calls [app]. Clarifying doubts early prevents wrong information reaching customers and improves service quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Email updates reach all agents",
+            "Team briefings allow feedback"
           ],
           "application_max_2": [
-            "lisbon support",
-            "customers",
-            "lisbon support"
+            "Email would reach all 85 agents instead of 14 missing it",
+            "Briefings let agents question changes before 3,000 calls"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Fewer mistakes reduce 60 weekly complaints",
+            "Clarifying doubts improves service quality"
           ]
         },
         "qwen_marking_keys": {
@@ -551,21 +548,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Medellin Flowers in this situation and judge which one is better supported by the case evidence. Consider medellin, flowers in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Medellin Flowers if the case evidence (£7; £40) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways an attendance bonus could affect Medellin Flowers Ltd.",
+        "model_answer": "Point 1: Lower absence [k]. A £40 bonus rewards the 60 stems-a-shift workers for attending, so the 18 monthly lost days could fall [app]. More harvest days mean more roses available for the holiday peak [an].\n\nPoint 2: Resentment risk [k]. Sick workers who exceed one absence get nothing, which may demotivate the very staff needed during the peak [app]. If morale falls, experienced pickers may leave and output could drop despite the bonus [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Lower absence",
+            "Resentment risk"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "medellin flowers ltd"
+            "£40 bonus could cut the 18 monthly lost days",
+            "Sick workers exceeding one absence get nothing"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More harvest days mean more roses for the peak",
+            "Demotivated pickers may leave, cutting output"
           ]
         },
         "qwen_marking_keys": {
@@ -675,21 +671,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Krakow Software? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £200; £1,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Krakow Software's position in the case (£200; £1,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Krakow Software can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two arguments for decentralising decisions at Krakow Software Ltd.",
+        "model_answer": "Point 1: Faster decisions [k]. Allowing teams to approve up to £1,000 removes the 8-day wait for £200 spending [app]. Developers could buy licences immediately, keeping 60 staff productive instead of idle [an].\n\nPoint 2: Better local knowledge [k]. Four product teams know their own needs better than headquarters [app]. They can judge which tools fit each app, improving the £1.5 million development work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster decisions",
+            "Better local knowledge"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "krakow software ltd"
+            "Approving £1,000 locally removes the 8-day wait",
+            "Four teams understand their own app needs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "60 staff stay productive instead of idle",
+            "Local judgement improves development work"
           ]
         },
         "qwen_marking_keys": {
@@ -799,21 +794,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Nairobi Dairy? Weigh the possible costs against the benefits and reach a justified conclusion. Consider nairobi, dairy in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Nairobi Dairy's position in the case, including nairobi and dairy [k]. That can raise revenue beyond the current figures (22%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of structured interviews at Nairobi Dairy Co.",
+        "model_answer": "Point 1: Fair comparison [k]. Asking all 10 candidates the same 8 questions lets managers compare answers directly [app]. This is fairer than a 15-minute chat and helps choose the best of the 48 applicants [an].\n\nPoint 2: Lower failure rate [k]. Consistent questions probe quality-control knowledge needed by the 6 inspectors [app]. Better choices should cut the 22% first-year failure rate among new inspectors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Fair comparison",
+            "Lower failure rate"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "nairobi dairy co."
+            "10 candidates asked the same 8 questions",
+            "Questions probe knowledge needed by 6 inspectors"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fairer than a chat and picks best of 48",
+            "Better choices cut the 22% failure rate"
           ]
         },
         "qwen_marking_keys": {
@@ -923,21 +917,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Melbourne Freight may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Melbourne Freight may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a formal messaging app for Melbourne Freight Ltd.",
+        "model_answer": "Point 1: Fewer errors [k]. A messaging app can send schedule changes to all 130 drivers at once, replacing the grapevine that sent 16 to the wrong depot [app]. Clear instructions reduce wasted journeys across the 7 depots [an].\n\nPoint 2: Record of messages [k]. Written messages can be checked later, so drivers cannot claim they never received a change [app]. This accountability lowers disputes and protects the 500 daily customer confirmations from error [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fewer errors",
+            "Record of messages"
           ],
           "application_max_2": [
-            "melbourne freight",
-            "cash flow",
-            "melbourne freight"
+            "App reaches 130 drivers instead of grapevine causing 16 errors",
+            "Written messages can be checked later"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Clear instructions reduce wasted journeys across 7 depots",
+            "Accountability protects customer confirmations"
           ]
         },
         "qwen_marking_keys": {
@@ -1047,21 +1040,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sao Paulo Bakeries is likely to face when applying this approach, and explain how it could affect the business. Recommend how Sao Paulo Bakeries should respond. Justify your recommendation. Refer to the case evidence, including 42%; £25, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Sao Paulo Bakeries's short-term profit margin [k]. The business should weigh this against the figures in the case (42%; £25) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Sao Paulo Bakeries to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways job rotation could motivate staff at Sao Paulo Bakeries Ltd.",
+        "model_answer": "Point 1: Less monotony [k]. Moving the 110 bakers between tasks addresses the 42% who repeat dough-mixing for 8 hours [app]. Variety makes shifts more interesting, which may reduce the 7 monthly leavers [an].\n\nPoint 2: Wider skills [k]. Training bakers in decorating as well as mixing builds flexibility across the 6 bakeries [app]. Multi-skilled staff can cover absences, so each bakery keeps output steady [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Less monotony",
+            "Wider skills"
           ],
           "application_max_2": [
-            "sao paulo bakeries",
-            "profit",
-            "sao paulo bakeries"
+            "Rotation addresses 42% repeating tasks for 8 hours",
+            "Training in decorating builds flexibility across 6 bakeries"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Variety may reduce 7 monthly leavers",
+            "Multi-skilled staff cover absences, keeping output steady"
           ]
         },
         "qwen_marking_keys": {
@@ -1171,21 +1163,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Toronto Health in this situation and judge which one is better supported by the case evidence. Consider toronto, health in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Toronto Health if the case evidence (the figures given) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of a matrix structure at Toronto Health Ltd.",
+        "model_answer": "Point 1: Better coordination [k]. A clinic leader can join nursing, admin and finance for each of the 4 clinics [app]. Patients would no longer be passed between 3 departments, speeding care [an].\n\nPoint 2: Flexible use of staff [k]. The 180 employees could work on both functional duties and clinic teams [app]. Nurses could help at busy clinics without leaving their department, improving service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Better coordination",
+            "Flexible use of staff"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "toronto health ltd"
+            "Clinic leader joins 3 functions across 4 clinics",
+            "180 staff work on both duties and teams"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Patients no longer passed between departments",
+            "Nurses can help at busy clinics"
           ]
         },
         "qwen_marking_keys": {
@@ -1295,21 +1286,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Jakarta Garments in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Jakarta Garments but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£15) to target a clearer improvement [k]. Given Jakarta Garments's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of mentoring for Jakarta Garments Ltd.",
+        "model_answer": "Point 1: Higher retention [k]. Pairing each of the 30 apprentices with a mentor gives them support during the 3-year course [app]. This should cut the 12 yearly dropouts and keep skilled machinists [an].\n\nPoint 2: Faster skill growth [k]. Mentors teach cutting and stitching alongside the 2 college days [app]. Apprentices reach full productivity sooner, raising uniform output among the 200 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Higher retention",
+            "Faster skill growth"
           ],
           "application_max_2": [
-            "jakarta garments",
-            "costs",
-            "jakarta garments"
+            "30 apprentices get support through the 3-year course",
+            "Mentors teach skills alongside 2 college days"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Cutting 12 dropouts keeps skilled machinists",
+            "Apprentices reach full productivity sooner"
           ]
         },
         "qwen_marking_keys": {
@@ -1419,21 +1409,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Cape Town Safaris? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Cape Town Safaris's position in the case () [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Cape Town Safaris can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways email bulletins could improve communication at Cape Town Safaris Ltd.",
+        "model_answer": "Point 1: Clearer guest details [k]. Email can confirm pickup times to guests, replacing the leaflet that confused 11 people [app]. Clearer details reduce complaints and help the 24 guides run tours smoothly [an].\n\nPoint 2: Fast agent updates [k]. Email bulletins reach all 30 travel agents at once with new routes [app]. Quicker information lets agents sell the 8 vehicles' tours accurately, raising bookings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Clearer guest details",
+            "Fast agent updates"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "cape town safaris ltd"
+            "Email replaces leaflet that confused 11 guests",
+            "Bulletins reach 30 travel agents at once"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Clear details help 24 guides and cut complaints",
+            "Agents sell tours accurately, raising bookings"
           ]
         },
         "qwen_marking_keys": {
@@ -1543,21 +1532,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Manila Circuits's customers and its competitors, and assess whether the overall impact on Manila Circuits is likely to be positive or negative.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Manila Circuits [k]. For competitors, it may prompt a similar response or make Manila Circuits more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Manila Circuits is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways teamworking could raise output at Manila Circuits Ltd.",
+        "model_answer": "Point 1: Shared effort [k]. A £90 team bonus gives the 15 teams a common goal of 220 boards [app]. Workers would help the 6 weak teams improve, lifting total output toward 3,300 boards [an].\n\nPoint 2: Ideas from meetings [k]. Weekly meetings let 150 workers suggest faster assembly methods [app]. Practical ideas from those doing the job can remove bottlenecks and raise weekly output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Shared effort",
+            "Ideas from meetings"
           ],
           "application_max_2": [
-            "manila circuits",
-            "customers",
-            "manila circuits"
+            "£90 bonus gives 15 teams a 220-board goal",
+            "Meetings let 150 workers suggest methods"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Weak teams improve and total output rises",
+            "Worker ideas remove bottlenecks"
           ]
         },
         "qwen_marking_keys": {
@@ -1667,21 +1655,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Austin Fitness may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £35; £2,000, in your answer.",
-        "model_answer": "A risk Austin Fitness may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£35; £2,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delegation at Austin Fitness Ltd.",
+        "model_answer": "Point 1: Faster response [k]. With control of £2,000, a gym manager can answer 12 member complaints about classes at once [app]. Decisions no longer wait for the owner approving every £35 purchase [an].\n\nPoint 2: Motivation [k]. Trainers who feel untrusted would gain responsibility in a flatter structure [app]. Empowering 75 trainers can raise job satisfaction and reduce the sense that the owner micromanages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Faster response",
+            "Motivation"
           ],
           "application_max_2": [
-            "austin fitness",
-            "cash flow",
-            "austin fitness"
+            "£2,000 control answers 12 member complaints",
+            "75 trainers gain responsibility"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Decisions no longer wait for £35 approvals",
+            "Empowerment raises job satisfaction"
           ]
         },
         "qwen_marking_keys": {
@@ -1791,21 +1778,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Seville Tiles is likely to face when applying this approach, and explain how it could affect the business. Recommend how Seville Tiles should respond. Justify your recommendation. Refer to the case evidence, including 55 staff, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Seville Tiles's short-term profit margin [k]. The business should weigh this against the figures in the case (55 staff) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Seville Tiles to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a training needs analysis for Seville Tiles Ltd.",
+        "model_answer": "Point 1: Targeted training [k]. The analysis reveals which painters need digital skills, so the 20 places go to those who need them most [app]. Training money is not wasted on the 4 already skilled [an].\n\nPoint 2: Right method [k]. It shows whether courses or on-the-job coaching suit the 55 painters before the machine arrives in 10 weeks [app]. Choosing well means the glazing machine can be used fully from day one [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Targeted training",
+            "Right method"
           ],
           "application_max_2": [
-            "seville tiles",
-            "profit",
-            "seville tiles"
+            "20 places go to painters who need them, not the 4 skilled",
+            "Analysis before the machine arrives in 10 weeks"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Training money is not wasted",
+            "Machine can be used fully from day one"
           ]
         },
         "qwen_marking_keys": {
@@ -1915,21 +1901,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Belfast Textiles's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Belfast Textiles's customers may respond differently to the change () [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Belfast Textiles should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of a 10-minute morning briefing over a noticeboard at Belfast Textiles Ltd.",
+        "model_answer": "Point 1: Immediate feedback [k]. A briefing lets the 90 staff ask questions about safety, avoiding the 17 who missed the notice [app]. Understanding is checked on the spot, reducing accidents [an].\n\nPoint 2: Reliable delivery [k]. A spoken update reaches everyone present, unlike a board some workers ignore [app]. With 5 managers leading briefings, messages are consistent across the factory [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Immediate feedback",
+            "Reliable delivery"
           ],
           "application_max_2": [
-            "belfast textiles",
-            "customers",
-            "belfast textiles"
+            "90 staff can ask questions instead of 17 missing notices",
+            "5 managers give consistent messages"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Understanding is checked, reducing accidents",
+            "Messages consistent across the factory"
           ]
         },
         "qwen_marking_keys": {
@@ -2039,21 +2024,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Queretaro Motors in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £4; 5%, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Queretaro Motors but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£4; 5%) to target a clearer improvement [k]. Given Queretaro Motors's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible effects of profit sharing at Queretaro Motors Ltd.",
+        "model_answer": "Point 1: Greater commitment [k]. Sharing £200,000 links the 260 workers to the £4 million profit [app]. Staff may work harder to raise profit, building on the 6% productivity gain [an].\n\nPoint 2: Retention [k]. A share of profit gives workers a reason to stay beyond the 24 who left [app]. Keeping experienced staff reduces recruitment costs and supports steady output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Greater commitment",
+            "Retention"
           ],
           "application_max_2": [
-            "queretaro motors",
-            "costs",
-            "queretaro motors"
+            "Sharing £200,000 links 260 workers to £4 million profit",
+            "A share gives workers a reason beyond the 24 leavers"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Staff may build on the 6% productivity gain",
+            "Keeping staff reduces recruitment costs"
           ]
         },
         "qwen_marking_keys": {
@@ -2163,21 +2147,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Singapore Hotels? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 400 staff; £300, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Singapore Hotels's position in the case (400 staff; £300) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Singapore Hotels can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of giving hotel managers local authority at Singapore Hotels Ltd.",
+        "model_answer": "Point 1: Quicker repairs [k]. Authority over £1,500 spending lets a manager replace a £300 machine the same day [app]. Guests wait less, improving service across the 5 hotels [an].\n\nPoint 2: Local knowledge [k]. Hotel managers know which of the 400 staff can cover a shift better than head office [app]. Local hiring fills gaps quickly during busy periods [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Quicker repairs",
+            "Local knowledge"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "singapore hotels ltd"
+            "£1,500 authority replaces a £300 machine the same day",
+            "Managers know which of 400 staff can cover shifts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Guest service improves across 5 hotels",
+            "Local hiring fills busy-period gaps"
           ]
         },
         "qwen_marking_keys": {
@@ -2287,21 +2270,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Accra Pharma's customers and its competitors, and assess whether the overall impact on Accra Pharma is likely to be positive or negative. Refer to the case evidence, including £3,000; £2,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Accra Pharma [k]. For competitors, it may prompt a similar response or make Accra Pharma more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Accra Pharma is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of external recruitment for Accra Pharma Ltd.",
+        "model_answer": "Point 1: Wider choice [k]. Advertising could attract 60 applicants for the 8 lab posts [app]. A larger pool raises the chance of finding qualified technicians beyond the 5 internal staff [an].\n\nPoint 2: New skills [k]. External candidates bring fresh laboratory experience into Accra Pharma [app]. New ideas can improve medicine-testing methods and support growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Wider choice",
+            "New skills"
           ],
           "application_max_2": [
-            "accra pharma",
-            "customers",
-            "accra pharma"
+            "60 applicants for 8 lab posts",
+            "External candidates bring fresh lab experience"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Larger pool beyond the 5 internal staff",
+            "New ideas improve testing methods"
           ]
         },
         "qwen_marking_keys": {
@@ -2411,21 +2393,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Dublin Press may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 70 staff, in your answer.",
-        "model_answer": "A risk Dublin Press may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (70 staff) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a shared digital platform at Dublin Press Ltd.",
+        "model_answer": "Point 1: Fewer errors [k]. A platform lets 70 editors comment on drafts before printing, addressing the 9 errors [app]. Early corrections improve accuracy and protect the paper's reputation [an].\n\nPoint 2: Two-way communication [k]. Reporters and editors can exchange ideas instantly instead of waiting for instructions [app]. Faster dialogue helps the 12 sales staff relay reader concerns from 200 responses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fewer errors",
+            "Two-way communication"
           ],
           "application_max_2": [
-            "dublin press",
-            "cash flow",
-            "dublin press"
+            "70 editors comment on drafts, addressing 9 errors",
+            "Dialogue helps 12 sales staff relay 200 responses"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Early corrections protect reputation",
+            "Faster dialogue improves reader relations"
           ]
         },
         "qwen_marking_keys": {
@@ -3158,21 +3139,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Leeds Print may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 240 staff; £250, in your answer.",
-        "model_answer": "A risk Leeds Print may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (240 staff; £250) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems caused by the tall structure at Leeds Print Ltd.",
+        "model_answer": "Point 1: Slow decisions [k]. A £250 design change needs 9 approvals through 7 levels [app]. The 6-day turnaround on small jobs lets rivals win more work [an].\n\nPoint 2: High costs [k]. Many managers supervising just 5 workers each add salary costs [app]. That money could buy faster presses for the 240 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Slow decisions",
+            "High costs"
           ],
           "application_max_2": [
-            "leeds print",
-            "cash flow",
-            "leeds print"
+            "£250 change needs 9 approvals through 7 levels",
+            "Managers supervising 5 workers add salary costs"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "6-day turnaround loses work to rivals",
+            "Savings could buy faster presses"
           ]
         },
         "qwen_marking_keys": {
@@ -3284,21 +3264,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Pretoria Motors is likely to face when applying this approach, and explain how it could affect the business. Recommend how Pretoria Motors should respond. Justify your recommendation. Refer to the case evidence, including £1,200, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Pretoria Motors's short-term profit margin [k]. The business should weigh this against the figures in the case (£1,200) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Pretoria Motors to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a person specification for Pretoria Motors Ltd.",
+        "model_answer": "Point 1: Better applicants [k]. A person specification lists the electrical skills needed, so the 5 mechanic posts attract suitable people [app]. Fewer of the 3 in 8 mismatches should apply [an].\n\nPoint 2: Fairer selection [k]. Clear criteria let managers compare candidates consistently for the £1,200-funded advert [app]. Consistent standards help choose the best-qualified mechanics [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Better applicants",
+            "Fairer selection"
           ],
           "application_max_2": [
-            "pretoria motors",
-            "profit",
-            "pretoria motors"
+            "Electrical skills listed for 5 mechanic posts",
+            "Clear criteria for the £1,200 advert"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Fewer of the 3 in 8 mismatches",
+            "Consistent standards pick the best"
           ]
         },
         "qwen_marking_keys": {
@@ -3786,21 +3765,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Amman Weaving's customers and its competitors, and assess whether the overall impact on Amman Weaving is likely to be positive or negative. Refer to the case evidence, including 12 staff; £150, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Amman Weaving [k]. For competitors, it may prompt a similar response or make Amman Weaving more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Amman Weaving is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of on-the-job coaching at Amman Weaving Ltd.",
+        "model_answer": "Point 1: Lower cost [k]. Coaching by the 3 skilled operators avoids the £1,800 course fee for 12 staff [app]. Savings could fund more loom maintenance [an].\n\nPoint 2: Better retention [k]. Learning on the job alongside colleagues may reduce the 6 training-related leavers [app]. Supportive coaching makes 90 staff feel valued and more likely to stay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Lower cost",
+            "Better retention"
           ],
           "application_max_2": [
-            "amman weaving",
-            "customers",
-            "amman weaving"
+            "3 operators coach 12 staff, avoiding £1,800",
+            "Coaching may reduce 6 training-related leavers"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Savings fund loom maintenance",
+            "Supportive coaching raises retention"
           ]
         },
         "qwen_marking_keys": {
@@ -3913,21 +3891,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Cork Seafoods may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Cork Seafoods may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of written standard recipes at Cork Seafoods Ltd.",
+        "model_answer": "Point 1: Fewer mistakes [k]. Displaying recipes on the floor removes the word-of-mouth barrier behind 9 wrong batches [app]. All 70 staff can follow the same brine mix [an].\n\nPoint 2: Consistent quality [k]. Written instructions survive staff turnover better than verbal ones [app]. The 6 managers can check batches against the written standard [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fewer mistakes",
+            "Consistent quality"
           ],
           "application_max_2": [
-            "cork seafoods",
-            "cash flow",
-            "cork seafoods"
+            "Written recipes address 9 wrong brine mixes",
+            "6 managers check against a written standard"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "70 staff follow the same mix",
+            "Quality survives staff turnover"
           ]
         },
         "qwen_marking_keys": {
@@ -4039,21 +4016,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Guadalajara Tiles is likely to face when applying this approach, and explain how it could affect the business. Recommend how Guadalajara Tiles should respond. Justify your recommendation. Refer to the case evidence, including 35%; £25, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Guadalajara Tiles's short-term profit margin [k]. The business should weigh this against the figures in the case (35%; £25) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Guadalajara Tiles to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways job enrichment could motivate workers at Guadalajara Tiles Ltd.",
+        "model_answer": "Point 1: More interest [k]. Designing a whole tile makes an 8-hour shift less repetitive for the 35% who are bored [app]. Greater variety may cut the 10 quarterly leavers [an].\n\nPoint 2: Pride in work [k]. Finishing a tile gives workers responsibility for quality among 75 staff [app]. The £25 bonus rewards that care, raising job satisfaction [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "More interest",
+            "Pride in work"
           ],
           "application_max_2": [
-            "guadalajara tiles",
-            "profit",
-            "guadalajara tiles"
+            "Whole tile addresses 35% bored during 8-hour shifts",
+            "Finishing a tile gives 75 staff responsibility"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Variety may cut 10 quarterly leavers",
+            "£25 bonus raises job satisfaction"
           ]
         },
         "qwen_marking_keys": {
@@ -4166,7 +4142,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits of a flatter structure at Kuala Lumpur Bank Ltd.",
+        "question_text": "Explain two benefits of a flatter structure at Kuala Lumpur Bank Ltd where a £500 loan exception needs six approvals.",
         "model_answer": "Point 1: Faster service [k]. Cutting 6 approvals to 1 shortens the 5-day wait on £500 loans [app]. The 24 branches can serve customers quicker [an].\n\nPoint 2: Lower costs [k]. Fewer management levels across 600 staff reduce salary expense [app]. Savings can be spent on training branch managers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4291,21 +4267,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Alexandria Labs could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider alexandria, tests in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Alexandria Labs [k]. If the case figures (£120) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including alexandria and tests [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of behavioural questions at Alexandria Labs Ltd.",
+        "model_answer": "Point 1: Predicts performance [k]. Asking about past work reveals real lab skills for the 5 analyst posts [app]. Better choices could reduce the 4 of 6 early leavers [an].\n\nPoint 2: Fairer scoring [k]. Two interviewers score answers against the same criteria [app]. This reduces the bias of the single 'Do you like science?' question [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£120) are not",
-            "Point two: Management can limit the exposure"
+            "Predicts performance",
+            "Fairer scoring"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "alexandria labs ltd"
+            "Past work reveals skills for 5 analyst posts",
+            "2 interviewers score against common criteria"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Better choices reduce 4 of 6 early leavers",
+            "Reduces bias of one trivial question"
           ]
         },
         "qwen_marking_keys": {
@@ -4416,21 +4391,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Wellington Walks? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Wellington Walks's position in the case () [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Wellington Walks can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of an automated text for Wellington Walks Ltd.",
+        "model_answer": "Point 1: Clearer directions [k]. A text with the exact meeting point can reach 32 guides' guests directly [app]. Fewer than 14 should arrive at the wrong place [an].\n\nPoint 2: Timely reminders [k]. Texts sent the night before reach guests wherever they are [app]. This reduces the 9 office staff's time answering confused calls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Clearer directions",
+            "Timely reminders"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "wellington walks ltd"
+            "Text gives exact meeting point to guests of 32 guides",
+            "Night-before texts reduce calls to 9 office staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fewer than 14 wrong arrivals",
+            "Staff time saved"
           ]
         },
         "qwen_marking_keys": {
@@ -4543,21 +4517,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Vilnius Electronics could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider vilnius, electronics in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Vilnius Electronics [k]. If the case figures (£12; 40%; £50) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including vilnius and electronics [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the proposed rewards could affect Vilnius Electronics Ltd.",
+        "model_answer": "Point 1: Higher output [k]. The £50 bonus rewards building 34 boards above the current 30 [app]. Workers may raise output, benefiting 120 staff and the firm [an].\n\nPoint 2: Better morale [k]. The £200 health allowance addresses the 40% dissatisfied with pay [app]. Improved welfare may cut the 11 monthly leavers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£12; 40%; £50)",
-            "Point two: Management can limit the exposure"
+            "Higher output",
+            "Better morale"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "vilnius electronics ltd"
+            "£50 bonus rewards 34 boards above 30",
+            "£200 allowance addresses 40% dissatisfaction"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Output rises across 120 staff",
+            "Welfare may cut 11 leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -5169,21 +5142,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Rotterdam Installations in this situation and judge which one is better supported by the case evidence. Consider rotterdam, installations in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Rotterdam Installations if the case evidence (the figures given) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a single leader per project at Rotterdam Installations Ltd.",
+        "model_answer": "Point 1: Clear priorities [k]. One leader per team of 12 ends the conflict between two bosses [app]. The 8 delayed jobs a month should fall [an].\n\nPoint 2: Faster decisions [k]. A leader can commit 170 engineers' resources without consulting two managers [app]. Clients get quicker installations on their contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Clear priorities",
+            "Faster decisions"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "rotterdam installations ltd"
+            "One leader ends two-boss conflict for teams of 12",
+            "Leader commits resources across 170 engineers"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "8 delayed jobs should fall",
+            "Clients get quicker installations"
           ]
         },
         "qwen_marking_keys": {
@@ -5294,21 +5266,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Lviv Kitchens's customers and its competitors, and assess whether the overall impact on Lviv Kitchens is likely to be positive or negative.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Lviv Kitchens [k]. For competitors, it may prompt a similar response or make Lviv Kitchens more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Lviv Kitchens is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of adding a role-play at Lviv Kitchens Ltd.",
+        "model_answer": "Point 1: Tests people skills [k]. A role-play shows how candidates handle customers, unlike the 30-minute written test [app]. This addresses the 5 of 9 who struggled [an].\n\nPoint 2: Better hiring [k]. Marking by 2 staff reduces bias for the 6 installer posts [app]. Better-matched hires cut costly reinstallations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Tests people skills",
+            "Better hiring"
           ],
           "application_max_2": [
-            "lviv kitchens",
-            "customers",
-            "lviv kitchens"
+            "Role-play complements the 30-minute written test",
+            "2 staff mark candidates for 6 posts"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Addresses 5 of 9 who struggled",
+            "Better hires cut reinstallation costs"
           ]
         },
         "qwen_marking_keys": {
@@ -5419,21 +5390,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Glasgow Radio may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Glasgow Radio may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a shared digital script folder at Glasgow Radio Ltd.",
+        "model_answer": "Point 1: Timely access [k]. A shared folder gives 26 presenters scripts as soon as they are ready, reducing the 6 late mistakes [app]. Shows run more smoothly [an].\n\nPoint 2: Version control [k]. The 8 producers can edit one file so nobody uses an old script [app]. Consistent information lowers on-air errors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Timely access",
+            "Version control"
           ],
           "application_max_2": [
-            "glasgow radio",
-            "cash flow",
-            "glasgow radio"
+            "Folder gives 26 presenters scripts early, cutting 6 mistakes",
+            "8 producers edit one file"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Shows run more smoothly",
+            "Consistent information lowers errors"
           ]
         },
         "qwen_marking_keys": {
@@ -5545,21 +5515,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Salvador Bakes is likely to face when applying this approach, and explain how it could affect the business. Recommend how Salvador Bakes should respond. Justify your recommendation. Refer to the case evidence, including 105 staff; £9, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Salvador Bakes's short-term profit margin [k]. The business should weigh this against the figures in the case (105 staff; £9) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Salvador Bakes to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways fringe benefits could help Salvador Bakes Ltd.",
+        "model_answer": "Point 1: Better morale [k]. A free meal addresses the 45% who value benefits across 105 staff [app]. Happier workers may cut the 20 departures [an].\n\nPoint 2: Flexibility [k]. A flexible rota helps staff balance work and life at £9 an hour [app]. Reduced stress can raise effort in the 7 bakeries and support two new openings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Better morale",
+            "Flexibility"
           ],
           "application_max_2": [
-            "salvador bakes",
-            "profit",
-            "salvador bakes"
+            "Free meal addresses 45% of 105 staff",
+            "Flexible rota helps staff earning £9 an hour"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Happier workers may cut 20 departures",
+            "Less stress supports seven bakeries and new openings"
           ]
         },
         "qwen_marking_keys": {
@@ -5672,21 +5641,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Seoul Components's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £400; 18 staff, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Seoul Components's customers may respond differently to the change (£400; 18 staff) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Seoul Components should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delayering at Seoul Components Ltd.",
+        "model_answer": "Point 1: Faster fixes [k]. Cutting 8 levels to 4 removes layers that add 3 minutes each [app]. The 2-day wait on £400 faults could become same-day [an].\n\nPoint 2: Lower costs [k]. Fewer managers among 280 workers save salaries [app]. Savings can fund quality equipment for precision parts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Faster fixes",
+            "Lower costs"
           ],
           "application_max_2": [
-            "seoul components",
-            "customers",
-            "seoul components"
+            "Cutting 8 levels to 4 removes 3-minute delays",
+            "Fewer managers among 280 workers save salaries"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "2-day fault waits become same-day",
+            "Savings fund quality equipment"
           ]
         },
         "qwen_marking_keys": {
@@ -5799,21 +5767,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Kigali Coffee in this situation and judge which one is better supported by the case evidence. Consider kigali, coffee in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Kigali Coffee if the case evidence (£6; £25) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of mentoring at Kigali Coffee Ltd.",
+        "model_answer": "Point 1: Higher retention [k]. Mentoring supports the 10 apprentices through 9 months of training [app]. Better support may cut the 6 of 12 who quit [an].\n\nPoint 2: Skills before harvest [k]. Mentors teach grading over 4 days a week [app]. Skilled apprentices can help when the harvest starts in 5 months [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Higher retention",
+            "Skills before harvest"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "kigali coffee ltd"
+            "Mentors support 10 apprentices for 9 months",
+            "Teaching 4 days a week builds grading skills"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Support may cut 6 of 12 quitting",
+            "Skills help at harvest in 5 months"
           ]
         },
         "qwen_marking_keys": {
@@ -5926,21 +5893,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Valletta Hotels? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 240 staff; 22 employees, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Valletta Hotels's position in the case (240 staff; 22 employees) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Valletta Hotels can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of an internal email bulletin at Valletta Hotels Ltd.",
+        "model_answer": "Point 1: Faster delivery [k]. Email reaches 240 staff instantly, unlike post that missed 22 people [app]. Safety rules arrive before incidents occur [an].\n\nPoint 2: Consistent messages [k]. One bulletin can be sent to all 6 hotels at once [app]. Managers avoid mixed information across the group [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster delivery",
+            "Consistent messages"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "valletta hotels ltd"
+            "Email reaches 240 staff, unlike post missing 22",
+            "One bulletin goes to 6 hotels at once"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Safety rules arrive before incidents",
+            "Managers avoid mixed information"
           ]
         },
         "qwen_marking_keys": {
@@ -6175,21 +6141,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Tbilisi Cellars could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider tbilisi, cellars in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Tbilisi Cellars [k]. If the case figures (the figures given) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including tbilisi and cellars [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of democratic leadership at Tbilisi Cellars Ltd.",
+        "model_answer": "Point 1: Better morale [k]. Consulting 85 staff in meetings addresses the 14 who left [app]. Workers feel valued, which may reduce turnover during harvest [an].\n\nPoint 2: Better ideas [k]. A suggestion scheme gathers local knowledge from 6 managers and workers [app]. Practical ideas can improve wine-making methods [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (the figures given)",
-            "Point two: Management can limit the exposure"
+            "Better morale",
+            "Better ideas"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "tbilisi cellars ltd"
+            "Consulting 85 staff addresses 14 leavers",
+            "Suggestion scheme gathers knowledge from 6 managers and workers"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Feeling valued may cut harvest turnover",
+            "Local ideas improve wine-making"
           ]
         },
         "qwen_marking_keys": {
@@ -6299,21 +6264,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kampala Fabrics is likely to face when applying this approach, and explain how it could affect the business. Recommend how Kampala Fabrics should respond. Justify your recommendation.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Kampala Fabrics's short-term profit margin [k]. The business should weigh this against the figures in the case (£12) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Kampala Fabrics to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of checking references at Kampala Fabrics Ltd.",
+        "model_answer": "Point 1: Verifies reliability [k]. A 2-day check with past employers confirms the reliability of the 7 operators [app]. This could cut the 5 of 9 early leavers [an].\n\nPoint 2: Avoids bad hires [k]. References costing £12 each are cheaper than retraining [app]. Better choices protect the new loom investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Verifies reliability",
+            "Avoids bad hires"
           ],
           "application_max_2": [
-            "kampala fabrics",
-            "profit",
-            "kampala fabrics"
+            "2-day check confirms reliability of 7 operators",
+            "£12 references are cheaper than retraining"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Could cut 5 of 9 early leavers",
+            "Better choices protect the new loom"
           ]
         },
         "qwen_marking_keys": {
@@ -6425,21 +6389,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Pattaya Resorts's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 300 staff; 300 staff, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Pattaya Resorts's customers may respond differently to the change (300 staff; 300 staff) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Pattaya Resorts should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of QR codes for Pattaya Resorts Ltd.",
+        "model_answer": "Point 1: Clear directions [k]. QR codes can show maps to guests who got lost among 21 last month [app]. Fewer guests wander, improving the 4 hotels' reputation [an].\n\nPoint 2: Easy updates [k]. Codes can link to current information without reprinting paper maps [app]. The 300 staff can direct guests to the same digital guide [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Clear directions",
+            "Easy updates"
           ],
           "application_max_2": [
-            "pattaya resorts",
-            "customers",
-            "pattaya resorts"
+            "QR codes address the 21 guests who got lost",
+            "Codes update without reprinting maps"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Reputation of 4 hotels improves",
+            "300 staff use the same guide"
           ]
         },
         "qwen_marking_keys": {
@@ -6552,21 +6515,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Bilbao Forge in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 30%; £70, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Bilbao Forge but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (30%; £70) to target a clearer improvement [k]. Given Bilbao Forge's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the proposals could motivate staff at Bilbao Forge Ltd.",
+        "model_answer": "Point 1: Shared goal [k]. A £70 team bonus tied to 40 beams gives 8 teams a clear target [app]. The 3 weak teams may improve, lifting output toward 320 beams [an].\n\nPoint 2: Pride [k]. Team-coloured helmets address the 30% who feel no pride among 160 workers [app]. Visible identity can raise belonging and effort [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Shared goal",
+            "Pride"
           ],
           "application_max_2": [
-            "bilbao forge",
-            "costs",
-            "bilbao forge"
+            "£70 bonus tied to 40 beams for 8 teams",
+            "Coloured helmets address 30% lacking pride"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Three weak teams improve toward 320 beams",
+            "Identity raises belonging among 160"
           ]
         },
         "qwen_marking_keys": {
@@ -6679,21 +6641,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Hamburg Haulage? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Hamburg Haulage's position in the case (£250) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Hamburg Haulage can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of widening spans at Hamburg Haulage Ltd.",
+        "model_answer": "Point 1: Faster approvals [k]. Cutting 5 signatures to 2 would speed £250 repairs [app]. Trucks return to service sooner across 220 drivers [an].\n\nPoint 2: Safety risk [k]. A span of 24 may leave less time for safety checks than 20 [app]. Fewer checks could raise accidents at the depot [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster approvals",
+            "Safety risk"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "hamburg haulage ltd"
+            "Cutting 5 signatures speeds £250 repairs for 220 drivers",
+            "Span of 24 leaves less time than 20"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Trucks return to service sooner",
+            "Fewer checks could raise accidents"
           ]
         },
         "qwen_marking_keys": {
@@ -6806,21 +6767,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Chittagong Apparel's customers and its competitors, and assess whether the overall impact on Chittagong Apparel is likely to be positive or negative. Refer to the case evidence, including £80; 20 staff, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Chittagong Apparel [k]. For competitors, it may prompt a similar response or make Chittagong Apparel more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Chittagong Apparel is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of structured training at Chittagong Apparel Ltd.",
+        "model_answer": "Point 1: Fewer faults [k]. A 3-week course in pattern reading addresses the 12 faulty cuts [app]. Better cutting raises shirt quality among 250 staff [an].\n\nPoint 2: Better retention [k]. Training 20 cutters properly may reduce the 15 who left last year [app]. Skilled staff stay longer, cutting hiring costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Fewer faults",
+            "Better retention"
           ],
           "application_max_2": [
-            "chittagong apparel",
-            "customers",
-            "chittagong apparel"
+            "3-week course addresses 12 faulty cuts",
+            "Training 20 cutters may reduce 15 leavers"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Better cutting raises shirt quality",
+            "Skilled staff cut hiring costs"
           ]
         },
         "qwen_marking_keys": {
@@ -6932,21 +6892,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Nice Residences may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 95 staff, in your answer.",
-        "model_answer": "A risk Nice Residences may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (95 staff) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a digital job log at Nice Residences Ltd.",
+        "model_answer": "Point 1: Fewer missed jobs [k]. A shared log records all tasks for 95 staff, tackling the 18 missed jobs [app]. Clear assignments improve maintenance [an].\n\nPoint 2: Progress tracking [k]. Managers can see which of 5 blocks still need work [app]. Better oversight helps staff prioritise urgent repairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fewer missed jobs",
+            "Progress tracking"
           ],
           "application_max_2": [
-            "nice residences",
-            "cash flow",
-            "nice residences"
+            "Shared log addresses 18 missed jobs for 95 staff",
+            "Managers see work across 5 blocks"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Clear assignments improve maintenance",
+            "Staff prioritise urgent repairs"
           ]
         },
         "qwen_marking_keys": {
@@ -7057,21 +7016,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Adelaide Cellars is likely to face when applying this approach, and explain how it could affect the business. Recommend how Adelaide Cellars should respond. Justify your recommendation. Refer to the case evidence, including 120 staff; £2.5, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Adelaide Cellars's short-term profit margin [k]. The business should weigh this against the figures in the case (120 staff; £2.5) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Adelaide Cellars to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two arguments for profit sharing at Adelaide Cellars Ltd.",
+        "model_answer": "Point 1: Shared interest [k]. Giving 4% of £2.5 million links 120 workers to profitability [app]. Staff may work harder during harvest, raising profit [an].\n\nPoint 2: Retention [k]. A stake in profit may cut the 16 leavers [app]. Keeping skilled winery staff supports steady production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Shared interest",
+            "Retention"
           ],
           "application_max_2": [
-            "adelaide cellars",
-            "profit",
-            "adelaide cellars"
+            "4% of £2.5 million links 120 workers to profit",
+            "Stake may cut 16 leavers"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Staff work harder during harvest",
+            "Keeping staff supports production"
           ]
         },
         "qwen_marking_keys": {
@@ -7183,21 +7141,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Brno Engineering's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 200 employees; £300, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Brno Engineering's customers may respond differently to the change (200 employees; £300) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Brno Engineering should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two consequences of reducing levels at Brno Engineering Ltd.",
+        "model_answer": "Point 1: Faster change [k]. Cutting 8 signatures to 3 would speed £300 design changes [app]. Pump orders can be filled sooner across 200 staff [an].\n\nPoint 2: Training risk [k]. Spans of 16 leave less guidance for 30 new engineers [app]. Mistakes may rise if experienced supervisors are removed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Faster change",
+            "Training risk"
           ],
           "application_max_2": [
-            "brno engineering",
-            "customers",
-            "brno engineering"
+            "8 signatures cut to 3 speeds £300 changes",
+            "Spans of 16 leave less guidance for 30 new engineers"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Pump orders filled sooner",
+            "Mistakes may rise without supervisors"
           ]
         },
         "qwen_marking_keys": {
@@ -7309,21 +7266,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Lahore Foods in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £1,800; £1,800, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Lahore Foods but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£1,800; £1,800) to target a clearer improvement [k]. Given Lahore Foods's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of mixing internal and external recruitment at Lahore Foods Ltd.",
+        "model_answer": "Point 1: Wider pool [k]. Reaching 50 external applicants helps fill 9 supervisor posts beyond the 2 qualified internal staff [app]. More choice improves hiring quality [an].\n\nPoint 2: Morale [k]. Promoting internal staff shows the 6 applicants that progress is possible [app]. Retention and motivation rise among existing workers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Wider pool",
+            "Morale"
           ],
           "application_max_2": [
-            "lahore foods",
-            "costs",
-            "lahore foods"
+            "50 external applicants help fill 9 posts beyond 2 qualified",
+            "Promoting internal staff encourages the 6 applicants"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "More choice improves hiring quality",
+            "Retention and motivation rise"
           ]
         },
         "qwen_marking_keys": {
@@ -7434,21 +7390,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Utrecht Insurance? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 500 staff; 25 employees, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Utrecht Insurance's position in the case (500 staff; 25 employees) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Utrecht Insurance can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of an intranet at Utrecht Insurance Ltd.",
+        "model_answer": "Point 1: Instant updates [k]. An intranet can publish the claims change for 500 staff at once, avoiding the 25 who missed post [app]. Faster information reduces claim errors [an].\n\nPoint 2: Consistent information [k]. All 14 branches read the same page [app]. Clients receive consistent advice from staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Instant updates",
+            "Consistent information"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "utrecht insurance ltd"
+            "Intranet reaches 500 staff, replacing post missed by 25",
+            "All 14 branches read the same page"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster information reduces claim errors",
+            "Clients get consistent advice"
           ]
         },
         "qwen_marking_keys": {
@@ -7681,21 +7636,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Stockholm Play? Weigh the possible costs against the benefits and reach a justified conclusion. Consider stockholm, develops in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Stockholm Play's position in the case, including stockholm and develops [k]. That can raise revenue beyond the current figures (£1,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of appointing team leaders at Stockholm Play Ltd.",
+        "model_answer": "Point 1: Faster decisions [k]. A leader with £1,000 authority ends the 5-day agreement wait [app]. The late release can get back on schedule [an].\n\nPoint 2: Clear accountability [k]. Ten leaders take responsibility for 90 designers [app]. Managers know who to ask about each game [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Faster decisions",
+            "Clear accountability"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "stockholm play ltd"
+            "£1,000 authority ends 5-day waits",
+            "Ten leaders take responsibility for 90 designers"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Late release gets back on schedule",
+            "Managers know who to ask"
           ]
         },
         "qwen_marking_keys": {
@@ -7805,21 +7759,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Porto Weaving in this situation and judge which one is better supported by the case evidence. Consider porto, weaving in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Porto Weaving if the case evidence (£75) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of structured interviews at Porto Weaving Ltd.",
+        "model_answer": "Point 1: Fair comparison [k]. Eight set questions let 2 managers compare candidates directly [app]. This is fairer than the 15-minute chats [an].\n\nPoint 2: Better choices [k]. Consistent questions probe supervision skills for the 4 posts [app]. Better picks should reduce the 5 of 8 who struggled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Fair comparison",
+            "Better choices"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "porto weaving ltd"
+            "8 set questions let 2 managers compare candidates",
+            "Questions probe supervision skills for 4 posts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fairer than 15-minute chats",
+            "Better picks reduce 5 of 8 struggling"
           ]
         },
         "qwen_marking_keys": {
@@ -7929,21 +7882,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Davao Produce in this situation and judge which one is better supported by the case evidence. Consider davao, produce in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Davao Produce if the case evidence (the figures given) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a supplier portal at Davao Produce Ltd.",
+        "model_answer": "Point 1: Current standards [k]. A portal gives suppliers the latest quality rules instantly, addressing the 9 rejected loads [app]. Fewer consignments are wasted [an].\n\nPoint 2: Two-way updates [k]. Suppliers can raise questions for 12 office staff directly [app]. Faster answers help 130 workers pack fruit correctly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Current standards",
+            "Two-way updates"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "davao produce ltd"
+            "Portal addresses 9 rejected consignments",
+            "12 office staff answer supplier questions"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fewer loads wasted",
+            "130 workers pack fruit correctly"
           ]
         },
         "qwen_marking_keys": {
@@ -8053,21 +8005,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Basel Diagnostics in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 35%; £40, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Basel Diagnostics but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (35%; £40) to target a clearer improvement [k]. Given Basel Diagnostics's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of job rotation at Basel Diagnostics Ltd.",
+        "model_answer": "Point 1: Less boredom [k]. Rotating across 4 stages addresses the 35% who are bored [app]. Variety may cut the 7 quarterly leavers among 150 staff [an].\n\nPoint 2: Wider skills [k]. A £40 bonus rewards staff mastering two stages [app]. Multi-skilled workers can cover the new testing line [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Less boredom",
+            "Wider skills"
           ],
           "application_max_2": [
-            "basel diagnostics",
-            "costs",
-            "basel diagnostics"
+            "Rotation across 4 stages addresses 35% boredom",
+            "£40 bonus rewards mastering two stages"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Variety may cut 7 leavers",
+            "Multi-skilled staff cover the new line"
           ]
         },
         "qwen_marking_keys": {
@@ -8177,21 +8128,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Memphis Distribution in this situation and judge which one is better supported by the case evidence. Consider memphis, distribution in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Memphis Distribution if the case evidence (£400; £1,500) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delegation at Memphis Distribution Ltd.",
+        "model_answer": "Point 1: Faster repairs [k]. Authority up to £1,500 ends the 6-day wait for £400 fixes [app]. The 11 customer complaints should fall [an].\n\nPoint 2: Manager growth [k]. Depot managers learn to decide for 240 staff [app]. Head office can focus on strategy and weekly reports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Faster repairs",
+            "Manager growth"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "memphis distribution ltd"
+            "£1,500 authority ends 6-day waits for £400 repairs",
+            "Managers learn to decide for 240 staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "11 complaints should fall",
+            "Head office focuses on strategy"
           ]
         },
         "qwen_marking_keys": {
@@ -8302,21 +8252,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Fez Ceramics in this situation and judge which one is better supported by the case evidence. Consider ceramics, makes in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Fez Ceramics if the case evidence (£30) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of mentoring at Fez Ceramics Ltd.",
+        "model_answer": "Point 1: Better retention [k]. A mentor supports each of 8 apprentices through 2 years [app]. Support may cut the 6 who quit [an].\n\nPoint 2: Stronger skills [k]. Mentors teach glazing alongside 1 college day [app]. Skilled apprentices help meet the export order in 7 months [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Better retention",
+            "Stronger skills"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "fez ceramics ltd"
+            "Mentor supports 8 apprentices over 2 years",
+            "Glazing taught alongside 1 college day"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Support may cut 6 quitting",
+            "Skills help meet export order in 7 months"
           ]
         },
         "qwen_marking_keys": {
@@ -8427,21 +8376,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Gdansk Repairs may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Gdansk Repairs may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of daily toolbox talks at Gdansk Repairs Ltd.",
+        "model_answer": "Point 1: Safety [k]. Ten foremen can explain the welding rule to 175 engineers each morning [app]. Fewer than 20 should miss it, reducing accidents [an].\n\nPoint 2: Feedback [k]. Engineers can ask questions about the rule immediately [app]. Clarified safety messages protect workers and clients [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Safety",
+            "Feedback"
           ],
           "application_max_2": [
-            "gdansk repairs",
-            "cash flow",
-            "gdansk repairs"
+            "10 foremen explain rules to 175 engineers",
+            "Engineers ask questions immediately"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Fewer than 20 miss the rule, reducing accidents",
+            "Clarified messages protect workers and clients"
           ]
         },
         "qwen_marking_keys": {
@@ -8551,21 +8499,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Maracaibo Services is likely to face when applying this approach, and explain how it could affect the business. Recommend how Maracaibo Services should respond. Justify your recommendation.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Maracaibo Services's short-term profit margin [k]. The business should weigh this against the figures in the case (£50) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Maracaibo Services to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the proposals could improve safety at Maracaibo Services Ltd.",
+        "model_answer": "Point 1: Reward [k]. A £50 bonus gives 200 technicians a reason to avoid the 14 incidents [app]. Fewer accidents protect workers and the new contract [an].\n\nPoint 2: Involvement [k]. Near-miss reporting lets staff identify risks before harm occurs [app]. Being heard may cut the 18 leavers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Reward",
+            "Involvement"
           ],
           "application_max_2": [
-            "maracaibo services",
-            "profit",
-            "maracaibo services"
+            "£50 bonus targets 14 incidents among 200 technicians",
+            "Near-miss reporting identifies risks early"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Fewer accidents protect the new contract",
+            "Being heard may cut 18 leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -8675,21 +8622,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Inverness Guides could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider inverness, guides in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Inverness Guides [k]. If the case figures (£200; £900; £5,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including inverness and guides [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delegating purchases at Inverness Guides Ltd.",
+        "model_answer": "Point 1: Fewer delays [k]. Approval up to £900 ends the 4-day wait for £200 equipment [app]. Tours start on time for 85 guides [an].\n\nPoint 2: Local judgement [k]. The 6 leaders know which gear each tour needs [app]. Better purchases improve safety and service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£200; £900; £5,000)",
-            "Point two: Management can limit the exposure"
+            "Fewer delays",
+            "Local judgement"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "inverness guides ltd"
+            "£900 authority ends 4-day waits for £200 gear",
+            "6 leaders know each tour's needs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Tours start on time for 85 guides",
+            "Better purchases improve safety"
           ]
         },
         "qwen_marking_keys": {
@@ -8799,21 +8745,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Kaohsiung Optics in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Kaohsiung Optics but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£65) to target a clearer improvement [k]. Given Kaohsiung Optics's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of a work sample test at Kaohsiung Optics Ltd.",
+        "model_answer": "Point 1: Predicts skill [k]. Spotting 8 faults in 20 minutes shows real inspection ability [app]. Better picks should cut the 6 of 10 who missed defects [an].\n\nPoint 2: Fairer than interviews [k]. A practical test judged against 8 faults reduces bias for the 5 posts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Predicts skill",
+            "Fairer than interviews"
           ],
           "application_max_2": [
-            "kaohsiung optics",
-            "costs",
-            "kaohsiung optics"
+            "Spotting 8 faults in 20 minutes shows ability",
+            "Practical test judged against 8 faults for 5 posts"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Better picks cut 6 of 10 missing defects",
+            "Practical test reduces bias"
           ]
         },
         "qwen_marking_keys": {
@@ -8923,21 +8868,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Tromso Seafood? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Tromso Seafood's position in the case () [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Tromso Seafood can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a shared feedback form at Tromso Seafood Ltd.",
+        "model_answer": "Point 1: Closes the loop [k]. A form passes the 12 complaints to 115 production workers [app]. Mistakes are corrected, reducing repeat complaints [an].\n\nPoint 2: Consistent records [k]. Seven supervisors can track feedback from 30 customers in one place [app]. Patterns are spotted and fixed faster [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Closes the loop",
+            "Consistent records"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "tromso seafood ltd"
+            "Form passes 12 complaints to 115 workers",
+            "7 supervisors track 30 customers' feedback"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Mistakes corrected, reducing complaints",
+            "Patterns spotted faster"
           ]
         },
         "qwen_marking_keys": {
@@ -9047,21 +8991,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Multan Spinning's customers and its competitors, and assess whether the overall impact on Multan Spinning is likely to be positive or negative. Refer to the case evidence, including 33%; £20, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Multan Spinning [k]. For competitors, it may prompt a similar response or make Multan Spinning more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Multan Spinning is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways recognition could motivate the 140 workers at Multan Spinning Ltd.",
+        "model_answer": "Point 1: Higher self-worth [k]. A 'star worker' board addresses the 33% who feel unnoticed among 140 staff [app]. Feeling valued can raise effort and yarn output [an].\n\nPoint 2: Retention [k]. A £20 gift rewards chosen workers and may cut the 10 leavers [app]. Recognised staff are likelier to stay for the large order [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Higher self-worth",
+            "Retention of skilled staff"
           ],
           "application_max_2": [
-            "multan spinning",
-            "customers",
-            "multan spinning"
+            "Board addresses 33% unnoticed among 140 staff",
+            "£20 gift may cut 10 leavers"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Feeling valued raises yarn output",
+            "Recognised staff stay for the order"
           ]
         },
         "qwen_marking_keys": {
@@ -9171,21 +9114,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Zaragoza Motors may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 260 staff; £500, in your answer.",
-        "model_answer": "A risk Zaragoza Motors may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (260 staff; £500) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of delegation at Zaragoza Motors Ltd.",
+        "model_answer": "Point 1: Faster action [k]. Authority up to £2,000 ends the 9-day wait for £500 tools [app]. Production lines keep running across 260 staff [an].\n\nPoint 2: Developed managers [k]. Five supervisors gain decision skills [app]. The owner can focus on strategy instead of routine approvals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Faster action",
+            "Developed managers"
           ],
           "application_max_2": [
-            "zaragoza motors",
-            "cash flow",
-            "zaragoza motors"
+            "£2,000 authority ends 9-day waits for £500 tools",
+            "5 supervisors gain decision skills"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Production lines keep running for 260 staff",
+            "Owner focuses on strategy"
           ]
         },
         "qwen_marking_keys": {
@@ -9295,21 +9237,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Fianarantsoa Crafts is likely to face when applying this approach, and explain how it could affect the business. Recommend how Fianarantsoa Crafts should respond. Justify your recommendation. Refer to the case evidence, including 20 staff; £120, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Fianarantsoa Crafts's short-term profit margin [k]. The business should weigh this against the figures in the case (20 staff; £120) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Fianarantsoa Crafts to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a training needs analysis at Fianarantsoa Crafts Ltd.",
+        "model_answer": "Point 1: Targeted places [k]. The analysis picks the 20 workers who need machine skills, not the 3 already skilled [app]. Training money is used well [an].\n\nPoint 2: Right method [k]. It shows whether a £120 course or coaching suits the 100 staff [app]. Good choices may reduce the 9 who left after training [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Targeted places",
+            "Right method"
           ],
           "application_max_2": [
-            "fianarantsoa crafts",
-            "profit",
-            "fianarantsoa crafts"
+            "20 workers chosen instead of the 3 skilled",
+            "Analysis picks a £120 course or coaching"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Training money used well",
+            "Good choices may reduce 9 leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -9419,21 +9360,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Kotka Paper's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 16 staff; 22 customers, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Kotka Paper's customers may respond differently to the change (16 staff; 22 customers) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Kotka Paper should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a digital noticeboard at Kotka Paper Ltd.",
+        "model_answer": "Point 1: Fewer errors [k]. A digital board shows shifts to all 185 workers, addressing the 16 who arrived wrongly [app]. Better scheduling keeps the mill running [an].\n\nPoint 2: Current information [k]. Nine supervisors can update one board instantly across the site [app]. Everyone reads the same rota, reducing disputes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Fewer errors",
+            "Current information"
           ],
           "application_max_2": [
-            "kotka paper",
-            "customers",
-            "kotka paper"
+            "Board shows shifts to 185 workers, addressing 16 errors",
+            "9 supervisors update one board"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Better scheduling keeps the mill running",
+            "Same rota reduces disputes"
           ]
         },
         "qwen_marking_keys": {
@@ -9543,21 +9483,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Nicosia Bakes in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 110 staff; 40%, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Nicosia Bakes but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (110 staff; 40%) to target a clearer improvement [k]. Given Nicosia Bakes's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways job enrichment could motivate staff at Nicosia Bakes Ltd.",
+        "model_answer": "Point 1: More interest [k]. Handling a whole product combats the 40% boredom during 8-hour shifts [app]. Variety may cut the 12 leavers among 110 staff [an].\n\nPoint 2: Pride and reward [k]. The £30 quality bonus pays for care across 5 bakeries [app]. Responsible workers feel proud and raise standards [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "More interest",
+            "Pride and reward"
           ],
           "application_max_2": [
-            "nicosia bakes",
-            "costs",
-            "nicosia bakes"
+            "Whole products combat 40% boredom in 8-hour shifts",
+            "£30 bonus pays for care across 5 bakeries"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Variety may cut 12 leavers",
+            "Responsible workers raise standards"
           ]
         },
         "qwen_marking_keys": {
@@ -9667,21 +9606,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Changchun Auto? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Changchun Auto's position in the case (£450) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Changchun Auto can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of reducing levels at Changchun Auto Ltd.",
+        "model_answer": "Point 1: Faster change [k]. Cutting 8 signatures to 3 speeds £450 tooling changes [app]. The model changeover can proceed quicker across 310 workers [an].\n\nPoint 2: Training risk [k]. Spans of 15 leave less guidance for 25 new technicians [app]. Mistakes during changeover may rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster change",
+            "Training risk"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "changchun auto ltd"
+            "8 signatures cut to 3 speeds £450 changes",
+            "Spans of 15 leave less guidance for 25 technicians"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Model changeover proceeds quicker",
+            "Mistakes during changeover may rise"
           ]
         },
         "qwen_marking_keys": {
@@ -9791,21 +9729,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Bulawayo Weaving's customers and its competitors, and assess whether the overall impact on Bulawayo Weaving is likely to be positive or negative.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Bulawayo Weaving [k]. For competitors, it may prompt a similar response or make Bulawayo Weaving more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Bulawayo Weaving is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of panel interviews at Bulawayo Weaving Ltd.",
+        "model_answer": "Point 1: Less bias [k]. Three managers judge answers, unlike one 10-minute chat [app]. Fairer scoring improves the 6 supervisor appointments [an].\n\nPoint 2: Better choices [k]. Job-related questions reveal ability for the 6 posts [app]. Better hires could cut the 5 of 9 who left quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Less bias",
+            "Better choices"
           ],
           "application_max_2": [
-            "bulawayo weaving",
-            "customers",
-            "bulawayo weaving"
+            "3 managers replace one 10-minute chat",
+            "Job-related questions suit the 6 posts"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Fairer scoring improves appointments",
+            "Better hires cut 5 of 9 early leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -9915,21 +9852,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Kaunas Haulage may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Kaunas Haulage may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a driver app at Kaunas Haulage Ltd.",
+        "model_answer": "Point 1: Clear slots [k]. An app can show delivery windows to 120 drivers, addressing the 19 who missed them [app]. Fewer missed slots improve service [an].\n\nPoint 2: Written record [k]. Eight planners can update one app and see who has read it [app]. Accountability reduces confusion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Clear slots",
+            "Written record"
           ],
           "application_max_2": [
-            "kaunas haulage",
-            "cash flow",
-            "kaunas haulage"
+            "App shows windows to 120 drivers, addressing 19 misses",
+            "8 planners update one app"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Fewer missed slots improve service",
+            "Accountability reduces confusion"
           ]
         },
         "qwen_marking_keys": {
@@ -10039,21 +9975,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Recife Seafood is likely to face when applying this approach, and explain how it could affect the business. Recommend how Recife Seafood should respond. Justify your recommendation. Refer to the case evidence, including 36%; £45, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Recife Seafood's short-term profit margin [k]. The business should weigh this against the figures in the case (36%; £45) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Recife Seafood to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the proposals could motivate staff at Recife Seafood Ltd.",
+        "model_answer": "Point 1: Shared goal [k]. A £45 bonus rewards 5 teams reaching 30 crates [app]. The 2 weak teams may improve, lifting total output [an].\n\nPoint 2: Recognition [k]. Supervisor praise addresses the 36% who feel unnoticed among 95 workers [app]. Feeling valued may cut the 11 leavers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Shared goal",
+            "Recognition"
           ],
           "application_max_2": [
-            "recife seafood",
-            "profit",
-            "recife seafood"
+            "£45 bonus rewards 5 teams for 30 crates",
+            "Praise addresses 36% unnoticed among 95 workers"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Two weak teams improve output",
+            "Feeling valued may cut 11 leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -10163,21 +10098,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Porto Alegre Tech's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £600; £1,200, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Porto Alegre Tech's customers may respond differently to the change (£600; £1,200) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Porto Alegre Tech should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of appointing team leads at Porto Alegre Tech Ltd.",
+        "model_answer": "Point 1: Fewer delays [k]. A lead with £1,200 authority approves a £600 licence immediately [app]. The 5-day stoppage ends for 100 developers [an].\n\nPoint 2: Creativity risk [k]. Ten leads add hierarchy that 100 staff may resist [app]. Innovation could fall if developers feel controlled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Fewer delays",
+            "Creativity risk"
           ],
           "application_max_2": [
-            "porto alegre tech",
-            "customers",
-            "porto alegre tech"
+            "£1,200 authority approves £600 licences at once",
+            "Ten leads add hierarchy for 100 staff"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "5-day stoppage ends",
+            "Innovation could fall"
           ]
         },
         "qwen_marking_keys": {
@@ -10287,21 +10221,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Tetouan Leather in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Tetouan Leather but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£95) to target a clearer improvement [k]. Given Tetouan Leather's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of the course and evaluation at Tetouan Leather Ltd.",
+        "model_answer": "Point 1: Fewer faults [k]. A 2-week course teaches stitching to address the 10 faulty bags [app]. Better quality cuts waste among 80 workers [an].\n\nPoint 2: Better spending [k]. Comparing faults shows whether £1,520 was worthwhile [app]. Effective courses can continue; poor ones can change [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Fewer faults",
+            "Better spending"
           ],
           "application_max_2": [
-            "tetouan leather",
-            "costs",
-            "tetouan leather"
+            "2-week course addresses 10 faulty bags",
+            "Fault comparison judges the £1,520 cost"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Better quality cuts waste among 80 workers",
+            "Effective courses continue, poor ones change"
           ]
         },
         "qwen_marking_keys": {
@@ -10411,21 +10344,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Winnipeg Cover? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Winnipeg Cover's position in the case () [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Winnipeg Cover can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a weekly webinar at Winnipeg Cover Ltd.",
+        "model_answer": "Point 1: Faster updates [k]. A webinar can brief 140 agents live, replacing memos missed by 23 [app]. Clients get correct advice sooner [an].\n\nPoint 2: Feedback [k]. Twelve managers can answer questions during the webinar [app]. Doubts are cleared before agents advise policyholders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster updates",
+            "Feedback"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "winnipeg cover ltd"
+            "Webinar briefs 140 agents, replacing memos missed by 23",
+            "12 managers answer questions live"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Clients get correct advice sooner",
+            "Doubts cleared before advising clients"
           ]
         },
         "qwen_marking_keys": {
@@ -10535,21 +10467,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Kandy Tea's customers and its competitors, and assess whether the overall impact on Kandy Tea is likely to be positive or negative. Refer to the case evidence, including £10; 44%, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Kandy Tea [k]. For competitors, it may prompt a similar response or make Kandy Tea more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Kandy Tea is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways fringe benefits could help Kandy Tea Ltd.",
+        "model_answer": "Point 1: Better morale [k]. Free transport and meals suit the 44% among 130 staff who value them [app]. Happier workers may cut the 28 leavers [an].\n\nPoint 2: More output [k]. A £20 award rewards attendance for workers earning £10 a day [app]. Regular staff can pack more than 18 boxes in the peak season [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Better morale",
+            "More output"
           ],
           "application_max_2": [
-            "kandy tea",
-            "customers",
-            "kandy tea"
+            "Benefits suit 44% of 130 workers",
+            "£20 award rewards workers on £10 a day"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Happier workers may cut 28 leavers",
+            "Regular staff pack more than 18 boxes"
           ]
         },
         "qwen_marking_keys": {
@@ -10659,21 +10590,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Curitiba Fixtures may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 25 staff; £350, in your answer.",
-        "model_answer": "A risk Curitiba Fixtures may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (25 staff; £350) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two consequences of the proposed changes at Curitiba Fixtures Ltd.",
+        "model_answer": "Point 1: Faster buying [k]. Authority up to £1,400 ends the 5-day wait for £350 materials [app]. Jobs finish sooner for 175 workers [an].\n\nPoint 2: Quality risk [k]. A span of 35 gives less time to check fittings than 25 [app]. More rework could cost more than the time saved [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Faster buying",
+            "Quality risk"
           ],
           "application_max_2": [
-            "curitiba fixtures",
-            "cash flow",
-            "curitiba fixtures"
+            "£1,400 authority ends 5-day waits for £350 materials",
+            "Span of 35 leaves less checking time than 25"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Jobs finish sooner for 175 workers",
+            "Rework could cost more than time saved"
           ]
         },
         "qwen_marking_keys": {
@@ -10783,21 +10713,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ghent Fabrics is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ghent Fabrics should respond. Justify your recommendation. Refer to the case evidence, including £1,500; £1,500, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ghent Fabrics's short-term profit margin [k]. The business should weigh this against the figures in the case (£1,500; £1,500) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ghent Fabrics to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of combining recruitment methods at Ghent Fabrics Ltd.",
+        "model_answer": "Point 1: Wider pool [k]. Local advertising and a £1,500 agency can fill the 4 posts left by 3 internal applicants [app]. More choice improves the 7 hires [an].\n\nPoint 2: Morale and knowledge [k]. Internal notices motivate the 3 existing applicants [app]. Local candidates know buyers, helping the 7 sales roles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Wider pool",
+            "Morale and knowledge"
           ],
           "application_max_2": [
-            "ghent fabrics",
-            "profit",
-            "ghent fabrics"
+            "Advertising and agency fill 4 posts left by 3 internal applicants",
+            "Internal notices motivate 3 existing applicants"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "More choice improves 7 hires",
+            "Local candidates know buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -10907,21 +10836,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Halifax Marine's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Halifax Marine's customers may respond differently to the change () [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Halifax Marine should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of toolbox talks at Halifax Marine Ltd.",
+        "model_answer": "Point 1: Better safety [k]. Eleven foremen can explain the lifting rule to 160 engineers each morning [app]. Fewer than 17 should miss it, reducing accidents [an].\n\nPoint 2: Feedback [k]. Engineers can raise concerns immediately rather than wait for bulletins [app]. Early warnings improve safety on ships [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Better safety",
+            "Feedback"
           ],
           "application_max_2": [
-            "halifax marine",
-            "customers",
-            "halifax marine"
+            "11 foremen explain rules to 160 engineers",
+            "Engineers raise concerns immediately"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Fewer than 17 miss the rule, reducing accidents",
+            "Early warnings improve ship safety"
           ]
         },
         "qwen_marking_keys": {
@@ -11031,21 +10959,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Plovdiv Foods in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 39%; £25, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Plovdiv Foods but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (39%; £25) to target a clearer improvement [k]. Given Plovdiv Foods's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways recognition could motivate staff at Plovdiv Foods Ltd.",
+        "model_answer": "Point 1: Higher self-worth [k]. A monthly board addresses the 39% who feel unnoticed among 145 staff [app]. Feeling valued may raise effort and output [an].\n\nPoint 2: Retention [k]. A £25 voucher rewards winners and may cut the 12 leavers [app]. Recognised staff are likelier to stay for the new launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Higher self-worth",
+            "Retention"
           ],
           "application_max_2": [
-            "plovdiv foods",
-            "costs",
-            "plovdiv foods"
+            "Board addresses 39% unnoticed among 145 staff",
+            "£25 voucher may cut 12 leavers"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Feeling valued raises effort and output",
+            "Recognised staff stay for the launch"
           ]
         },
         "qwen_marking_keys": {
@@ -11155,21 +11082,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Fukuoka Robotics? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 210 staff; £900, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Fukuoka Robotics's position in the case (210 staff; £900) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Fukuoka Robotics can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of cross-functional teams at Fukuoka Robotics Ltd.",
+        "model_answer": "Point 1: Faster development [k]. A team of 7 can decide across 3 departments at once, cutting the 14-day approval [app]. Robots reach customers sooner [an].\n\nPoint 2: Shared ideas [k]. A £900 budget lets teams act on combined engineering and sales views [app]. Better designs may result for 210 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Faster development",
+            "Shared ideas"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "fukuoka robotics ltd"
+            "Team of 7 cuts 14-day approvals across 3 departments",
+            "£900 budget lets teams act on combined views"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Robots reach customers sooner",
+            "Better designs may result"
           ]
         },
         "qwen_marking_keys": {
@@ -11279,21 +11205,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Irbid Plastics's customers and its competitors, and assess whether the overall impact on Irbid Plastics is likely to be positive or negative.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Irbid Plastics [k]. For competitors, it may prompt a similar response or make Irbid Plastics more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Irbid Plastics is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of induction at Irbid Plastics Ltd.",
+        "model_answer": "Point 1: Fewer errors [k]. A 3-day induction teaches safety and machine rules to address the 13 first-month errors [app]. Better starts raise quality among 110 staff [an].\n\nPoint 2: Better retention [k]. Mentoring for 2 weeks supports 18 new operators [app]. Support may cut the 10 who left last year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Fewer errors",
+            "Better retention"
           ],
           "application_max_2": [
-            "irbid plastics",
-            "customers",
-            "irbid plastics"
+            "3-day induction addresses 13 first-month errors",
+            "2 weeks of mentoring support 18 new operators"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Better starts raise quality among 110 staff",
+            "Support may cut 10 leavers"
           ]
         },
         "qwen_marking_keys": {
@@ -11403,21 +11328,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Limassol Freight may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Limassol Freight may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a crew messaging app at Limassol Freight Ltd.",
+        "model_answer": "Point 1: Clear instructions [k]. An app can send port details to 120 crew at once, addressing the 15 late deliveries [app]. Shipments run on time [an].\n\nPoint 2: Written record [k]. Nine office staff can confirm messages were read [app]. Accountability reduces disputes about instructions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Clear instructions",
+            "Written record"
           ],
           "application_max_2": [
-            "limassol freight",
-            "cash flow",
-            "limassol freight"
+            "App sends details to 120 crew, addressing 15 late deliveries",
+            "9 office staff confirm messages were read"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Shipments run on time",
+            "Accountability reduces disputes"
           ]
         },
         "qwen_marking_keys": {
@@ -11527,21 +11451,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Faisalabad Cotton is likely to face when applying this approach, and explain how it could affect the business. Recommend how Faisalabad Cotton should respond. Justify your recommendation.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Faisalabad Cotton's short-term profit margin [k]. The business should weigh this against the figures in the case (£35) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Faisalabad Cotton to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible effects of the bonus at Faisalabad Cotton Ltd.",
+        "model_answer": "Point 1: Better attendance [k]. A £35 bonus rewards workers for avoiding the 24 monthly absences [app]. More staff present raises yarn output among 165 workers [an].\n\nPoint 2: Fairness issue [k]. Sick workers may lose the bonus unfairly [app]. Resentment could lower morale despite the weekly 26-cone target [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Better attendance",
+            "Fairness issue"
           ],
           "application_max_2": [
-            "faisalabad cotton",
-            "profit",
-            "faisalabad cotton"
+            "£35 bonus targets 24 monthly absences",
+            "Sick workers may lose the bonus unfairly"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "More staff raise yarn output among 165",
+            "Resentment could lower morale"
           ]
         },
         "qwen_marking_keys": {
@@ -11651,21 +11574,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Kosice Motors's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Kosice Motors's customers may respond differently to the change (£400) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Kosice Motors should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of delayering at Kosice Motors Ltd.",
+        "model_answer": "Point 1: Faster fixes [k]. Cutting 7 approvals to 3 speeds £400 machine stops [app]. Engines keep moving for 230 workers [an].\n\nPoint 2: Quality risk [k]. Spans of 16 give less time for checks than 7 [app]. Faulty engines during launch could damage reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Faster fixes",
+            "Quality risk"
           ],
           "application_max_2": [
-            "kosice motors",
-            "customers",
-            "kosice motors"
+            "7 approvals cut to 3 speeds £400 stops",
+            "Spans of 16 give less checking time than 7"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Engines keep moving for 230 workers",
+            "Faulty engines could damage reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -11775,21 +11697,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Almaty Foods in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 125 staff; £3,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Almaty Foods but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (125 staff; £3,000) to target a clearer improvement [k]. Given Almaty Foods's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of evaluating training at Almaty Foods Ltd.",
+        "model_answer": "Point 1: Better spending [k]. Comparing scores shows whether the £3,000 courses help [app]. If only 50% pass, funds can shift to better methods [an].\n\nPoint 2: Improved hygiene [k]. Tracking 15 staff for 2 months reveals whether mistakes fall [app]. Successful training can extend to 125 workers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Better spending",
+            "Improved hygiene"
           ],
           "application_max_2": [
-            "almaty foods",
-            "costs",
-            "almaty foods"
+            "£3,000 courses judged by the 50% pass rate",
+            "15 staff tracked for 2 months"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Funds shift to better methods",
+            "Successful training extends to 125 workers"
           ]
         },
         "qwen_marking_keys": {
@@ -11899,21 +11820,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Montevideo Dairy? Weigh the benefits against the drawbacks and reach a justified conclusion.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Montevideo Dairy's position in the case () [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Montevideo Dairy can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a suggestion box at Montevideo Dairy Ltd.",
+        "model_answer": "Point 1: Staff voice [k]. A box lets 105 workers report the 14 faults formally [app]. Managers can fix repeated problems, raising efficiency [an].\n\nPoint 2: Better decisions [k]. Ideas from plant staff are practical for 40 supermarket orders [app]. Acting on feedback improves service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Staff voice",
+            "Better decisions"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "montevideo dairy ltd"
+            "Box lets 105 workers report 14 faults",
+            "Ideas from staff suit 40 supermarket orders"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Repeated problems fixed, raising efficiency",
+            "Acting on feedback improves service"
           ]
         },
         "qwen_marking_keys": {
@@ -12023,21 +11943,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Bengaluru Apps's customers and its competitors, and assess whether the overall impact on Bengaluru Apps is likely to be positive or negative. Refer to the case evidence, including 32%; £40, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Bengaluru Apps [k]. For competitors, it may prompt a similar response or make Bengaluru Apps more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Bengaluru Apps is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways flexible working could motivate staff at Bengaluru Apps Ltd.",
+        "model_answer": "Point 1: Better balance [k]. Flexible hours and 2 remote days address the 32% with poor balance [app]. Happier developers may cut the 20 leavers [an].\n\nPoint 2: Autonomy [k]. A £40 allowance supports home working for 130 staff [app]. Trust raises responsibility and can improve app quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Better balance",
+            "Autonomy"
           ],
           "application_max_2": [
-            "bengaluru apps",
-            "customers",
-            "bengaluru apps"
+            "Flexible hours and 2 remote days address 32% poor balance",
+            "£40 allowance supports home working for 130 staff"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Happier developers may cut 20 leavers",
+            "Trust raises responsibility and app quality"
           ]
         },
         "qwen_marking_keys": {
@@ -12147,21 +12066,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Nantes Beauty may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 190 staff; £400, in your answer.",
-        "model_answer": "A risk Nantes Beauty may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (190 staff; £400) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of decentralisation at Nantes Beauty Ltd.",
+        "model_answer": "Point 1: Faster response [k]. Authority up to £1,600 ends the 8-day wait for £400 changes [app]. The 12 delayed orders should fall [an].\n\nPoint 2: Local knowledge [k]. Five managers know their site's needs among 190 staff [app]. Quicker local choices improve service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Faster response",
+            "Local knowledge"
           ],
           "application_max_2": [
-            "nantes beauty",
-            "cash flow",
-            "nantes beauty"
+            "£1,600 authority ends 8-day waits for £400 changes",
+            "5 managers know their site's needs"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "12 delayed orders should fall",
+            "Quicker local choices improve service"
           ]
         },
         "qwen_marking_keys": {
@@ -12271,21 +12189,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Lobamba Crafts is likely to face when applying this approach, and explain how it could affect the business. Recommend how Lobamba Crafts should respond. Justify your recommendation.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Lobamba Crafts's short-term profit margin [k]. The business should weigh this against the figures in the case (£500) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Lobamba Crafts to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of assessment centres at Lobamba Crafts Ltd.",
+        "model_answer": "Point 1: Predicts performance [k]. A design exercise shows real skill for the 4 posts [app]. Better choices could cut the 6 of 9 early leavers [an].\n\nPoint 2: Fair scoring [k]. Three assessors judge a group task, reducing one person's bias [app]. Consistent marking improves the quality of hires [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Predicts performance",
+            "Fair scoring"
           ],
           "application_max_2": [
-            "lobamba crafts",
-            "profit",
-            "lobamba crafts"
+            "Design exercise shows skill for 4 posts",
+            "3 assessors judge a group task"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Better choices cut 6 of 9 leavers",
+            "Consistent marking improves hires"
           ]
         },
         "qwen_marking_keys": {
@@ -12395,21 +12312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Sapporo Stays's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 260 staff; 24 employees, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Sapporo Stays's customers may respond differently to the change (260 staff; 24 employees) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Sapporo Stays should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of an internal app at Sapporo Stays Ltd.",
+        "model_answer": "Point 1: Instant updates [k]. An app can notify 260 staff of the check-in rule, replacing posts missed by 24 [app]. Fewer mistakes improve guest service [an].\n\nPoint 2: Consistent messages [k]. Seven hotels receive the same information at once [app]. Managers avoid mixed instructions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Instant updates",
+            "Consistent messages"
           ],
           "application_max_2": [
-            "sapporo stays",
-            "customers",
-            "sapporo stays"
+            "App notifies 260 staff, replacing posts missed by 24",
+            "7 hotels receive the same information"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Fewer mistakes improve guest service",
+            "Managers avoid mixed instructions"
           ]
         },
         "qwen_marking_keys": {

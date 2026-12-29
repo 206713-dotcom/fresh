@@ -3162,17 +3162,17 @@
   {
     "scenario_id": "P1_U5_SET_138",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Marlborough Freight Ltd is a private limited company delivering building materials in Country X, with revenue of £3.6 million and trade receivables of £96,000, including £38,000 from one builder 60 days late, while the insurer demands payment within 30 days of renewal.\n\nFacing an £80,000 cash shortfall for insurance renewals and repairs, with two contracts starting in February, it compares factoring its debts for a 3% fee of £2,880 with an overdraft at 10.5% interest, costing about £3,500 over 5 months.",
+    "scenario_stem": "Marlborough Freight Ltd is a private limited company delivering building materials in Country X, with revenue of £3.6 million and trade receivables of £96,000, including £38,000 from one builder 60 days late, while the insurer demands payment within 30 days of renewal.\n\nFacing an £80,000 cash shortfall for insurance renewals and repairs, with two contracts starting in February, it compares a five-month bank loan of £80,000 at 9% a year, costing about £3,000 in interest, with an overdraft at 10.5% interest, costing about £3,500 over 5 months.",
     "questions": [
       {
         "part": "a",
         "mark_value": 2,
-        "question_text": "Define the term 'factoring of debts'.",
-        "model_answer": "Selling trade receivables to a specialist firm for immediate cash, minus a fee, rather than waiting for customers to pay [2].",
+        "question_text": "Define the term 'bank overdraft'.",
+        "model_answer": "A bank overdraft is an arrangement with a bank that lets a business spend more than it holds in its current account, up to an agreed limit, with interest charged on the amount borrowed [2].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "selling trade receivables to a specialist firm",
-            "provides immediate cash minus a fee"
+            "spend more than the current account balance up to an agreed limit",
+            "interest charged on the amount overdrawn"
           ]
         },
         "qwen_marking_keys": {
@@ -3182,27 +3182,27 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two factors Marlborough Freight Ltd should consider when choosing between factoring and the overdraft.",
-        "model_answer": "Factor 1: The cost of each option [k], because factoring costs 3%, or £2,880, on the £96,000 receivables, while the overdraft costs about £3,500 over 5 months at 10.5% [app]. Factor 2: How fast the cash arrives [k], because factoring releases money within days, whereas the overdraft limit must first be agreed with the bank [app].",
+        "question_text": "Explain two factors Marlborough Freight Ltd should consider when choosing between the bank loan and the overdraft.",
+        "model_answer": "Factor 1: The cost of each option [k], because the 9% loan costs about £3,000 over five months on £80,000, while the overdraft at 10.5% costs about £3,500 [app]. Factor 2: How certain the finance is [k], because a five-month loan of £80,000 is agreed for the full period and cannot be withdrawn, whereas an overdraft limit can be reduced by the bank at short notice [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "the cost of each source of finance",
-            "the speed at which finance can be accessed"
+            "the certainty and flexibility of each source"
           ],
           "application_max_2": [
-            "factoring costs 3%, or £2,880, on £96,000 of receivables versus about £3,500 overdraft interest",
-            "factoring releases money within days while an overdraft limit must be agreed with the bank"
+            "loan at 9% costs about £3,000 over 5 months vs overdraft about £3,500",
+            "£80,000 shortfall / £38,000 from a builder 60 days late"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "factoring",
-            "£2,880",
-            "3%",
+            "£80,000",
+            "£3,000",
             "£3,500",
+            "9%",
             "10.5%",
-            "overdraft",
-            "£96,000"
+            "£38,000",
+            "5 months"
           ]
         }
       },
@@ -3239,40 +3239,36 @@
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think factoring the debts is a better option than the overdraft for the £80,000 shortfall? Justify your answer.",
-        "model_answer": "Factoring is quicker and cheaper [k], because the 3% fee of £2,880 beats the £3,500 five month overdraft interest, and cash can arrive within days [app], plugging the gap before insurance renewals and repairs fall due [an]. However, factoring hands over a slice of profit [k], because the factor keeps £2,880 of the £96,000 receivables and may chase the late builder aggressively for the £38,000 [app], risking a customer relationship that drives future contracts [an]. Overall, factoring is the better choice this month because it is £620 cheaper and immediate, bringing certain cash into Marlborough when the insurer demands payment within 30 days [eval], but the firm should also tighten credit checks and chase the £38,000 late payer before the next renewal [eval].",
+        "question_text": "Do you think a five-month bank loan is a better option than the overdraft for the £80,000 shortfall? Justify your answer.",
+        "model_answer": "The five-month bank loan is slightly cheaper and more certain [k], because 9% on £80,000 costs about £3,000 against about £3,500 of 10.5% overdraft interest, and the money cannot be withdrawn during the five months [app], covering the insurance renewal due within 30 days and the repairs [an]. However, the loan charges interest on the full £80,000 from day one [k], even though the firm is owed £96,000 including £38,000 from a builder 60 days late [app], whereas an overdraft charges only for the amount used [an]. Overall, the loan is the better choice because it is about £500 cheaper and certain when the insurer demands payment within 30 days [eval], but Marlborough should also chase the £38,000 late payer and tighten credit checks before the next renewal [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "factoring provides immediate cash at a percentage fee",
-            "overdrafts charge interest and are repayable on demand"
+            "bank loan: fixed, certain funds but interest on the full amount",
+            "overdraft: flexible, interest only when used, repayable on demand"
           ],
           "application_max_2": [
-            "3% fee of £2,880 beats £3,500 of five month overdraft interest",
-            "the factor may chase the £38,000 late builder aggressively"
+            "9% on £80,000 costs about £3,000 over 5 months vs about £3,500 overdraft interest",
+            "£38,000 late from a builder / 30-day insurance deadline"
           ],
           "analysis_max_2": [
-            "plugs the gap before insurance renewals and repairs fall due",
-            "aggressive chasing could damage a customer relationship driving future contracts"
+            "loan costs about £500 less and cannot be withdrawn",
+            "overdraft only charges for the amount used but is repayable on demand"
           ],
           "evaluation_max_2": [
-            "weighs the £620 saving and speed of factoring against the lost customer relationship",
-            "recommends factoring now but tightening credit control afterwards"
+            "weighs the saving and certainty against flexibility",
+            "recommends the loan now and tighter credit control afterwards"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "factoring",
-            "£2,880",
+            "£80,000",
+            "£3,000",
             "£3,500",
             "£38,000",
-            "overdraft",
-            "£80,000",
-            "3%"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "9%",
+            "10.5%",
+            "30 days"
+          ]
         }
       }
     ],
@@ -3759,7 +3755,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_139",

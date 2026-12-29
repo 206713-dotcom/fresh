@@ -2424,21 +2424,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Vellumridge Publishing in this situation and judge which one is better supported by the case evidence. Consider vellumridge, publishing in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Vellumridge Publishing if the case evidence (£22) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Vellumridge Publishing could increase penetration and one risk.",
+        "model_answer": "Point 1: Price cuts can attract visitors [k]. Reducing the £22 guide may win buyers from rival souvenirs in Edinburgh [app], but lower prices reduce revenue on the existing 8,000 sales [an].\n\nPoint 2: More advertising raises awareness [k]. Extra promotion in tourist shops could push sales toward 8,800 [app], yet flat sales for three years suggest demand may not respond [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Lower prices can stimulate demand",
+            "Advertising can raise awareness"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "vellumridge publishing ltd"
+            "£22 price and Edinburgh tourist shops",
+            "8,800 target"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue loss on 8,000 sales",
+            "Three flat years limit response"
           ]
         },
         "qwen_marking_keys": {
@@ -3301,21 +3300,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Frostvale Ice Cream could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider frostvale, cream in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Frostvale Ice Cream [k]. If the case figures (£8; £45,000; £30,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including frostvale and cream [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Olivier Tremblay should consider before extending the product mix.",
+        "model_answer": "Point 1: Payback on launch cost [k]. Each flavour costs £45,000 but adds only £30,000 in year one [app], so the £480,000 revenue base must fund a shortfall [an].\n\nPoint 2: Shelf space in Montreal [k]. The supermarket may drop a slow existing flavour to fit two new ones [app], so total sales could stay flat despite a wider product mix [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£8; £45,000; £30,000)",
-            "Point two: Management can limit the exposure"
+            "Compare launch cost with added sales",
+            "Range changes can shift existing sales"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "frostvale ice cream ltd"
+            "£45,000 cost versus £30,000 sales",
+            "Montreal supermarket shelves"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£480,000 funds the shortfall",
+            "Cannibalisation of current flavours"
           ]
         },
         "qwen_marking_keys": {
@@ -3931,21 +3929,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Kitehill Kites? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £38; £6, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Kitehill Kites's position in the case (£38; £6) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Kitehill Kites can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Tane Ropata should assess before adding LED lights.",
+        "model_answer": "Point 1: Customer demand [k]. Buyers of the 7,000 kites may not want lights, so the £50 price could deter them [app], shortening rather than extending the product life cycle [an].\n\nPoint 2: Margin effect [k]. The £12 price rise exceeds the £6 cost, so profit per kite improves in Wellington [app], but development and battery complaints could offset that [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Need to test customer demand",
+            "Compare price rise with cost rise"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "kitehill kites ltd"
+            "7,000 kites and £50 price",
+            "£6 cost in Wellington"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Risk of shortening the life cycle",
+            "Batteries may offset margin gain"
           ]
         },
         "qwen_marking_keys": {
@@ -4057,21 +4054,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Larkspur Gifts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider larkspur, gifts in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Larkspur Gifts [k]. If the case figures (£24) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including larkspur and gifts [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of targeting gift buyers for Larkspur Gifts.",
+        "model_answer": "Point 1: Clearer messages [k]. Ads about presents for relatives suit most of the 26,000 orders [app], so marketing spend works harder than a broad 'for everyone' approach, protecting the £624,000 revenue [an].\n\nPoint 2: Better product ideas [k]. Gift wrapping and occasion designs fit the £24 mug buyer in Melbourne [app], but a narrow focus could miss non-gift buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£24) are not",
-            "Point two: Management can limit the exposure"
+            "Targeting sharpens promotion",
+            "Products can suit the chosen group"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "larkspur gifts ltd"
+            "26,000 orders and gift messages",
+            "£24 mug in Melbourne"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher return on marketing spend",
+            "Non-gift buyers may be missed"
           ]
         },
         "qwen_marking_keys": {
@@ -4184,21 +4180,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Mossbank Mushrooms? Weigh the possible costs against the benefits and reach a justified conclusion. Consider mossbank, mushrooms in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Mossbank Mushrooms's position in the case, including mossbank and mushrooms [k]. That can raise revenue beyond the current figures (30%; £40,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two design issues with this questionnaire.",
+        "model_answer": "Point 1: Length matters [k]. Twelve questions may discourage the 400 busy wholesale buyers [app], pushing replies below the 120 forecast and short of 100 [an].\n\nPoint 2: Question wording matters [k]. Leading questions about the new packs in Perth could inflate support [app], making £40,000 look justified when it is not [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Long questionnaires reduce response",
+            "Leading questions bias answers"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "mossbank mushrooms ltd"
+            "12 questions and 400 customers",
+            "£40,000 in Perth"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Below 100 replies blocks decision",
+            "False support for packaging"
           ]
         },
         "qwen_marking_keys": {
@@ -4436,21 +4431,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Orchardale Ciders and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider orchardale, ciders in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Orchardale Ciders [k]. Whether that outweighs the spending depends on the case figures (£9) [k]. Point two: Rivals may copy the move or undercut Orchardale Ciders in response, changing the competitive balance described in the case, including orchardale and ciders [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two issues with relaunching under a new brand name.",
+        "model_answer": "Point 1: Lost recognition [k]. Buyers of the 14,000 bottles know the old name in Hereford [app], so a new brand may waste the £126,000 revenue base [an].\n\nPoint 2: Cost of relaunch [k]. New labels and advertising are expensive while growth is already slowing [app], and a new name does not change the cider itself [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Brand awareness can be lost",
+            "Relaunches carry costs"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "orchardale ciders ltd"
+            "14,000 buyers in Hereford",
+            "£126,000 revenue base"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Recognition may fall",
+            "Cost without product change"
           ]
         },
         "qwen_marking_keys": {
@@ -4562,21 +4556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Pinecrest Pet Foods could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider pinecrest, foods in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Pinecrest Pet Foods [k]. If the case figures (£22; £120,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including pinecrest and foods [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of refocusing the campaign on working-dog owners.",
+        "model_answer": "Point 1: Spend is efficient [k]. The £120,000 campaign can speak to the buyers most likely to need grain-free food [app], protecting £836,000 revenue [an].\n\nPoint 2: Message clarity [k]. Images of active dogs in Toronto make the £22 benefit obvious [app], but other owners may feel excluded [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£22; £120,000) are",
-            "Point two: Management can limit the exposure"
+            "Focused marketing is more efficient",
+            "Clearer messages for a group"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "pinecrest pet foods ltd"
+            "£120,000 campaign and £836,000 revenue",
+            "£22 bags in Toronto"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Spend reaches likely buyers",
+            "Other owners may be excluded"
           ]
         },
         "qwen_marking_keys": {
@@ -4689,21 +4682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on customers, staff and finance. Which single consequence matters most for Quarrybank Tools, and why? Consider quarrybank, tools in your answer.",
-        "model_answer": "Point one: The main consequence for customers may be a change in value or choice, which affects repeat purchases from Quarrybank Tools [k]. A fall in demand would weaken revenue against the case figures (4%) [k]. Point two: Competitors may respond with their own offers or price changes, given the market position described in the case, including quarrybank and tools [app]. That response could reduce the lasting benefit of the decision [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems with comparing these two data sources.",
+        "model_answer": "Point 1: Definitions differ [k]. The 4% industry figure may count all faults, while 1,200 claims cover only warranty returns [app], so the 2% rate is not directly comparable [an].\n\nPoint 2: Age and scope differ [k]. A national report may be older than Sheffield sales records [app], making it a weak benchmark for Quarrybank's 60,000 tools [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fall in demand would weaken revenue",
-            "Point two: Competitors may respond with their"
+            "Definitions may differ between sources",
+            "Data age and scope matter"
           ],
           "application_max_2": [
-            "That response could reduce the lasting benefit",
-            "This follows from the evidence given in",
-            "quarrybank tools ltd"
+            "4% industry versus 2% from 1,200 claims",
+            "Sheffield records of 60,000 tools"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Rates not directly comparable",
+            "Older report is weak benchmark"
           ]
         },
         "qwen_marking_keys": {
@@ -5067,21 +5059,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Thornfield Herbs could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider thornfield, herbs in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Thornfield Herbs [k]. If the case figures (£5) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including thornfield and herbs [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of focusing on customer needs for Thornfield Herbs.",
+        "model_answer": "Point 1: Sales growth [k]. Understanding herbal tea drinkers helped sales double from 16,500 to 33,000 sachets [app], so the £5 product clearly meets a need in Dakar [an].\n\nPoint 2: Efficient marketing [k]. Amina Diallo can aim messages at a defined niche [app], but a narrow focus may miss wider West African wellness buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£5) are not",
-            "Point two: Management can limit the exposure"
+            "Customer focus drives sales",
+            "Marketing can be focused"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "thornfield herbs ltd"
+            "16,500 to 33,000 sachets in Dakar",
+            "£5 herbal product"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Growth shows needs are met",
+            "Niche may limit reach"
           ]
         },
         "qwen_marking_keys": {
@@ -5320,21 +5311,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Tamarind Trading and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider tamarind, trading in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Tamarind Trading [k]. Whether that outweighs the spending depends on the case figures (£28; £36,000) [k]. Point two: Rivals may copy the move or undercut Tamarind Trading in response, changing the competitive balance described in the case, including tamarind and trading [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors in choosing personal selling for Tamarind Trading.",
+        "model_answer": "Point 1: Covering the cost [k]. The £42,000 extra revenue leaves only £6,000 above the £36,000 agent cost [app], so the 1,500-order estimate must be accurate [an].\n\nPoint 2: Buyer relationships [k]. Face-to-face contact at Nairobi trade fairs can build trust for woven baskets [app], but email already serves 8,000 orders cheaply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Costs must be covered",
+            "Relationships can be built face-to-face"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "tamarind trading ltd"
+            "£42,000 versus £36,000 and 1,500 orders",
+            "8,000 email orders in Nairobi"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Small £6,000 margin of safety",
+            "Email is cheaper per order"
           ]
         },
         "qwen_marking_keys": {
@@ -5447,21 +5437,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Zenith Office Supplies? Weigh the possible costs against the benefits and reach a justified conclusion. Consider zenith, office in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Zenith Office Supplies's position in the case, including zenith and office [k]. That can raise revenue beyond the current figures (£20,000; £6,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Grace Nakato should consider before switching.",
+        "model_answer": "Point 1: Reach of 5,000 customers [k]. Email saves £14,000 but requires valid addresses [app], while printed catalogues reach Kampala firms without email [an].\n\nPoint 2: Measurability [k]. Opening rates can be tracked online [app], but catalogue readers may respond better to paper [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Channel reach depends on customer access",
+            "Online results can be measured"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "zenith office supplies ltd"
+            "5,000 customers and £14,000 saving",
+            "Kampala firms without email"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Addresses may be incomplete",
+            "Paper may convert better"
           ]
         },
         "qwen_marking_keys": {
@@ -5700,21 +5689,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Cobblewick Shoes? Weigh the possible costs against the benefits and reach a justified conclusion. Consider cobblewick, shoes in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Cobblewick Shoes's position in the case, including cobblewick and shoes [k]. That can raise revenue beyond the current figures (£30; 12%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems with relying on the industry report.",
+        "model_answer": "Point 1: It may not fit Cairo [k]. A 12% national trend may ignore local June patterns [app], so 23,520 pairs could be wrong for the 21,000-pair business [an].\n\nPoint 2: Forecasts can be wrong [k]. An industry report assumes growth continues [app], and three years of firm records may show a different trend [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "General data may not fit local market",
+            "Forecasts are uncertain"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "cobblewick shoes ltd"
+            "12% and 23,520 pairs in Cairo",
+            "Three-year sales records"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Local June demand may differ",
+            "Records may contradict forecast"
           ]
         },
         "qwen_marking_keys": {
@@ -5827,21 +5815,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Dunlin Dining could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider dunlin, dining in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Dunlin Dining [k]. If the case figures (£2; £24,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including dunlin and dining [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Omar Haddad should consider before building the website.",
+        "model_answer": "Point 1: Payback [k]. The £72,800 saving covers the £24,000 build cost [app], but only if all 700 orders shift online in Amman [an].\n\nPoint 2: Customer habits [k]. Some buyers prefer phoning an agent [app], so a website may lose orders it was meant to save [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£2; £24,000) are",
-            "Point two: Management can limit the exposure"
+            "Compare savings with build cost",
+            "Customer channel preferences matter"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "dunlin dining ltd"
+            "£72,800 saving and £24,000 cost",
+            "700 orders in Amman"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Assumes full migration",
+            "Phone preference may cut orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5954,21 +5941,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Evergrove Organics's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Evergrove Organics's customers may respond differently to the change (£7) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Evergrove Organics should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Evergrove Organics could build competitive advantage.",
+        "model_answer": "Point 1: Lower prices [k]. Cutting the £7 jar could beat rivals in Beirut [app], but it reduces revenue from the 16,000 jars that make £112,000 [an].\n\nPoint 2: Unique recipes [k]. Local-fruit baby food is hard for rivals to copy exactly [app], though it costs more to develop [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Price can be an advantage",
+            "Unique products can differentiate"
           ],
           "application_max_2": [
-            "evergrove organics",
-            "customers",
-            "evergrove organics"
+            "£7 jar and £112,000 revenue",
+            "Local fruit in Beirut"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Price cuts reduce revenue",
+            "Unique recipes cost more to develop"
           ]
         },
         "qwen_marking_keys": {
@@ -6207,21 +6193,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Glenross Glassware and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider glenross, glassware in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Glenross Glassware [k]. Whether that outweighs the spending depends on the case figures (the figures given) [k]. Point two: Rivals may copy the move or undercut Glenross Glassware in response, changing the competitive balance described in the case, including glenross and glassware [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two sources of bias in this research design.",
+        "model_answer": "Point 1: Location bias [k]. The main entrance in Ljubljana may hold casual passers-by [app], so 200 replies may miss serious glass buyers [an].\n\nPoint 2: Timing bias [k]. Surveying at one time of day favours certain visitors [app], so the 25% sample may not represent all 800 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Location can bias who is surveyed",
+            "Timing can bias responses"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "glenross glassware ltd"
+            "Main entrance in Ljubljana",
+            "25% of 800 visitors"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Serious buyers missed",
+            "One time slot not representative"
           ]
         },
         "qwen_marking_keys": {
@@ -6460,21 +6445,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Inkwell Prints may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £13; £5, in your answer.",
-        "model_answer": "A risk Inkwell Prints may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£13; £5) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Inkwell Prints should assess before extending the brand.",
+        "model_answer": "Point 1: Fit with the brand [k]. Pencil cases suit the 18,000 notebook buyers in Bratislava [app], but poor quality could damage the whole Inkwell name [an].\n\nPoint 2: Profit potential [k]. The £7 contribution looks attractive [app], yet launch costs and shelf space may consume it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Brand fit matters",
+            "Compare contribution with launch costs"
           ],
           "application_max_2": [
-            "inkwell prints",
-            "cash flow",
-            "inkwell prints"
+            "18,000 notebook buyers in Bratislava",
+            "£7 per case"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Quality can harm the brand",
+            "Launch costs reduce profit"
           ]
         },
         "qwen_marking_keys": {
@@ -7090,21 +7074,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Nimbus Sports's customers and its competitors, and assess whether the overall impact on Nimbus Sports is likely to be positive or negative. Refer to the case evidence, including £65; 40%, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Nimbus Sports [k]. For competitors, it may prompt a similar response or make Nimbus Sports more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Nimbus Sports is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two implications of this segmentation for Nimbus Sports.",
+        "model_answer": "Point 1: Tailored campaign [k]. A message for women aged 25-40 targets 20,800 buyers [app], and the £65 shoe can be promoted with relevant designs in Taipei [an].\n\nPoint 2: Other groups matter [k]. The remaining 60% of 52,000 buyers may be ignored [app], cutting sales if the campaign replaces broader advertising [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Segments enable tailored messages",
+            "Other segments still generate sales"
           ],
           "application_max_2": [
-            "nimbus sports",
-            "customers",
-            "nimbus sports"
+            "20,800 buyers and £65 shoes",
+            "Remaining 60% in Taipei"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Relevant designs may lift sales",
+            "Neglecting 60% is risky"
           ]
         },
         "qwen_marking_keys": {
@@ -7217,21 +7200,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Opal Skincare? Weigh the possible costs against the benefits and reach a justified conclusion. Consider skincare, makes in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Opal Skincare's position in the case, including skincare and makes [k]. That can raise revenue beyond the current figures (£120,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limits of this testing for the £120,000 decision.",
+        "model_answer": "Point 1: Dropouts [k]. Fifty of 250 volunteers may not finish, so 200 results may not represent all users [app], yet £120,000 depends on them in Chiang Mai [an].\n\nPoint 2: Short trial [k]. Four weeks cannot reveal long-term skin reactions [app], so positive early feedback could be misleading [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Dropouts can bias results",
+            "Short trials miss long-term effects"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "opal skincare ltd"
+            "200 of 250 and £120,000",
+            "Four weeks in Chiang Mai"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Unrepresentative finishers",
+            "Long-term reactions unknown"
           ]
         },
         "qwen_marking_keys": {
@@ -7344,21 +7326,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Pioneer Paints is likely to face when applying this approach, and explain how it could affect the business. Recommend how Pioneer Paints should respond. Justify your recommendation. Refer to the case evidence, including £22; £18, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Pioneer Paints's short-term profit margin [k]. The business should weigh this against the figures in the case (£22; £18) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Pioneer Paints to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of competitive pricing for Pioneer Paints.",
+        "model_answer": "Point 1: Share protection [k]. A £19 tin is only £1 above the rival [app], which may hold the 40,000 sales in Da Nang [an].\n\nPoint 2: Lower margin [k]. Contribution falls from £11 to £8 [app], so volume must rise to keep total profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Prices near rivals can hold share",
+            "Lower price reduces margin"
           ],
           "application_max_2": [
-            "pioneer paints",
-            "profit",
-            "pioneer paints"
+            "£19 versus £18 and 40,000 tins",
+            "£11 to £8 contribution in Da Nang"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Share may be protected",
+            "Volume must compensate"
           ]
         },
         "qwen_marking_keys": {
@@ -7471,21 +7452,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Quicksilver Couriers in this situation and judge which one is better supported by the case evidence. Consider quicksilver, couriers in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Quicksilver Couriers if the case evidence (£9) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways to achieve penetration and a risk for Quicksilver Couriers.",
+        "model_answer": "Point 1: Loyalty card [k]. Rewards may raise order frequency among Penang firms [app], growing the £648,000 revenue [an].\n\nPoint 2: Price promotion [k]. A short cut on the £9 parcel could attract new local users [app], but a discount may simply reduce revenue from the 6,000 existing parcels [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Loyalty schemes raise repeat orders",
+            "Price offers can attract new buyers"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "quicksilver couriers ltd"
+            "£648,000 revenue in Penang",
+            "£9 parcels and 6,000 volume"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher frequency",
+            "Discount reduces existing revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -8696,21 +8676,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Cloudberry Cosmetics may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider cloudberry, cosmetics in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (the figures given) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems with this sampling plan.",
+        "model_answer": "Point 1: District bias [k]. One district in Manila excludes other shoppers [app], so random selection within it still misses parts of the market [an].\n\nPoint 2: Small processed sample [k]. Analysing only 300 of 1,200 gives 25% [app], which may not reflect the variety of lip balm buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Sampling frame may exclude groups",
+            "Small analysed sample limits reliability"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "cloudberry cosmetics ltd"
+            "One district in Manila",
+            "300 of 1,200 equals 25%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Other buyers missed",
+            "Variety may not be represented"
           ]
         },
         "qwen_marking_keys": {
@@ -8943,21 +8922,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Eagle Express and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider eagle, express in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Eagle Express [k]. Whether that outweighs the spending depends on the case figures (£12; £180,000) [k]. Point two: Rivals may copy the move or undercut Eagle Express in response, changing the competitive balance described in the case, including eagle and express [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two challenges of exporting for Eagle Express.",
+        "model_answer": "Point 1: Setup cost [k]. The £180,000 must be covered by the £432,000 forecast [app], leaving little margin if 3,000 parcels is optimistic [an].\n\nPoint 2: Local knowledge [k]. Nearby markets may have different regulations from Dubai [app], so the 20,000-parcel home model may not transfer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Setup costs must be recovered",
+            "Overseas markets differ"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "eagle express ltd"
+            "£180,000 and £432,000",
+            "20,000 parcels in Dubai"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Forecast risk",
+            "Regulations may block expansion"
           ]
         },
         "qwen_marking_keys": {
@@ -9066,21 +9044,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Fjord Foods in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Fjord Foods but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£14) to target a clearer improvement [k]. Given Fjord Foods's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a market orientation for Fjord Foods.",
+        "model_answer": "Point 1: Finds causes of flat sales [k]. Asking the 22,000 buyers may reveal why £308,000 has stalled in Helsinki [app], guiding the new range [an].\n\nPoint 2: Better range decisions [k]. Customer views on the £14 pack reduce guesswork [app], but buyers may not know what they will buy next [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Customer insight explains sales",
+            "Reduces guesswork in product decisions"
           ],
           "application_max_2": [
-            "fjord foods",
-            "costs",
-            "fjord foods"
+            "22,000 buyers and £308,000 in Helsinki",
+            "£14 pack"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Identifies flat-sales cause",
+            "Customers may not predict future demand"
           ]
         },
         "qwen_marking_keys": {
@@ -9559,21 +9536,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Jasmine Juices is likely to face when applying this approach, and explain how it could affect the business. Recommend how Jasmine Juices should respond. Justify your recommendation. Refer to the case evidence, including 64,000 bottles; £4, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Jasmine Juices's short-term profit margin [k]. The business should weigh this against the figures in the case (64,000 bottles; £4) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Jasmine Juices to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of encouraging repeat purchase for Jasmine Juices.",
+        "model_answer": "Point 1: Steady sales [k]. The 16,000 repeat buyers support 25% of the 64,000 bottles in Warsaw [app], giving a base against the rival's discounts [an].\n\nPoint 2: Lower marketing cost [k]. Keeping existing buyers is cheaper than finding new ones for the £4 juice [app], though an app has its own cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Repeat buyers provide stable revenue",
+            "Retention is often cheaper"
           ],
           "application_max_2": [
-            "jasmine juices",
-            "profit",
-            "jasmine juices"
+            "16,000 buyers and 25% in Warsaw",
+            "£4 juice and rival discounts"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Base protects sales",
+            "App cost must be weighed"
           ]
         },
         "qwen_marking_keys": {
@@ -9806,21 +9782,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on customers, staff and finance. Which single consequence matters most for Lapis Crafts, and why? Consider lapis, crafts in your answer.",
-        "model_answer": "Point one: The main consequence for customers may be a change in value or choice, which affects repeat purchases from Lapis Crafts [k]. A fall in demand would weaken revenue against the case figures (£22; £38,000; £20,000) [k]. Point two: Competitors may respond with their own offers or price changes, given the market position described in the case, including lapis and crafts [app]. That response could reduce the lasting benefit of the decision [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Fatima Idrissi should assess before funding the new design.",
+        "model_answer": "Point 1: Recovering cost [k]. The 1.9-year figure assumes £20,000 repeats [app], but the 11,000-tile base in Fez may not grow [an].\n\nPoint 2: Customer taste [k]. A new £22 pattern may not appeal to existing buyers [app], and design costs cannot be reversed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fall in demand would weaken revenue",
-            "Point two: Competitors may respond with their"
+            "Cost recovery depends on sales",
+            "Taste is uncertain"
           ],
           "application_max_2": [
-            "That response could reduce the lasting benefit",
-            "This follows from the evidence given in",
-            "lapis crafts ltd"
+            "£20,000 and 11,000 tiles in Fez",
+            "£22 pattern"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Forecast may be optimistic",
+            "Cost is sunk if design fails"
           ]
         },
         "qwen_marking_keys": {
@@ -9930,21 +9905,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Meadowfield Meats? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £8; £55,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Meadowfield Meats's position in the case (£8; £55,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Meadowfield Meats can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two risks of new product development for Meadowfield Meats.",
+        "model_answer": "Point 1: Uncertain demand [k]. The £28,000 forecast may not happen in Arusha [app], leaving the £55,000 cost unrecovered [an].\n\nPoint 2: Cannibalisation [k]. The spicy line may take buyers from the 30,000 packs that already sell at £8 [app], so total sales may barely rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "New product demand is uncertain",
+            "Existing sales may be affected"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "meadowfield meats ltd"
+            "£28,000 forecast and £55,000 cost",
+            "30,000 packs at £8 in Arusha"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cost may not be recovered",
+            "Cannibalisation limits growth"
           ]
         },
         "qwen_marking_keys": {
@@ -10053,21 +10027,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Nautilus News could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider nautilus, publishes in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Nautilus News [k]. If the case figures (£3) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including nautilus and publishes [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of tighter targeting for Nautilus News.",
+        "model_answer": "Point 1: Better use of sales team [k]. Focusing on small retailers in Durban makes the £3 paper relevant to 46,000 buyers [app], which may lift the £138,000 revenue [an].\n\nPoint 2: Clearer message [k]. Ads can speak to retailers' needs [app], but a narrow target may miss general readers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£3) are not",
-            "Point two: Management can limit the exposure"
+            "Targeting focuses resources",
+            "Messages become clearer"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "nautilus news ltd"
+            "46,000 buyers in Durban and £3",
+            "£138,000 revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Sales team more effective",
+            "General readers may be lost"
           ]
         },
         "qwen_marking_keys": {
@@ -10177,21 +10150,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Olivebranch Oils? Weigh the possible costs against the benefits and reach a justified conclusion. Consider olivebranch, makes in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Olivebranch Oils's position in the case, including olivebranch and makes [k]. That can raise revenue beyond the current figures (£75,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of these focus groups for the £75,000 decision.",
+        "model_answer": "Point 1: Small sample [k]. Just 32 chefs in Tunis may not represent all buyers [app], so a £75,000 launch based on them is risky [an].\n\nPoint 2: Group influence [k]. One chef may dominate a session [app], so the themes may reflect one opinion rather than 8 separate views [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Small samples limit generalisation",
+            "Group dynamics can distort views"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "olivebranch oils ltd"
+            "32 chefs and £75,000 in Tunis",
+            "8 chefs per session"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Launch risk",
+            "Dominant voices mislead"
           ]
         },
         "qwen_marking_keys": {
@@ -10422,21 +10394,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Quartz Clocks in this situation and judge which one is better supported by the case evidence. Consider quartz, clocks in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Quartz Clocks if the case evidence (£520,000; £300,000; £110,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two risks of this diversification for Quartz Clocks.",
+        "model_answer": "Point 1: Unfamiliar buyers [k]. Gyms in Geneva differ from clock customers [app], so the £110,000 forecast may be unrealistic [an].\n\nPoint 2: Cash strain [k]. The £300,000 could weaken the £520,000 core business if mirrors fail [app], reducing overall investment ability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "New markets are uncertain",
+            "Large costs can strain resources"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "quartz clocks ltd"
+            "£110,000 forecast and gyms in Geneva",
+            "£300,000 versus £520,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Forecast may be wrong",
+            "Core business could suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -10544,21 +10515,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Rosewood Resorts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider rosewood, resorts in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Rosewood Resorts [k]. If the case figures (£180) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including rosewood and resorts [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors in improving customer relationships here.",
+        "model_answer": "Point 1: Personal contact [k]. Thank-you messages can rebuild the relationship with 12,000 guests cheaply in Phuket [app], but may not reverse falling repeat bookings [an].\n\nPoint 2: Discounts [k]. A return discount may lift bookings and the £2,160,000 revenue [app], yet it cuts income from each £180 stay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£180) are not",
-            "Point two: Management can limit the exposure"
+            "Personal contact can build ties",
+            "Discounts can stimulate returns"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "rosewood resorts ltd"
+            "12,000 guests in Phuket",
+            "£180 stays and £2,160,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Messages may not change behaviour",
+            "Discount reduces margin"
           ]
         },
         "qwen_marking_keys": {
@@ -10667,21 +10637,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sandalwood Soaps could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider sandalwood, soaps in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Sandalwood Soaps [k]. If the case figures (£30,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including sandalwood and soaps [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems caused by this response rate.",
+        "model_answer": "Point 1: Below target [k]. The 35% rate gives only 175 replies, short of the 200 needed for a £30,000 decision in Chennai [app], so evidence is weak [an].\n\nPoint 2: Non-response bias [k]. Buyers with strong scent views may have replied [app], so the 500 list is not represented by 175 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£30,000) are not",
-            "Point two: Management can limit the exposure"
+            "Below target replies weaken decisions",
+            "Non-respondents may differ"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "sandalwood soaps ltd"
+            "175 of 500 and £30,000",
+            "Chennai scent preferences"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Insufficient evidence",
+            "Bias toward keen buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -11160,7 +11129,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two factors in choosing the research method.",
-        "model_answer": "Point 1: Relevance [k]. Questioning 250 browsers can explain the local dip in Buenos Aires, while a general report may not [k]. Point 2: Cost and speed [app]. The £1,500 saving matters, but the £4,000 report is available immediately for the £50,000 decision [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Relevance [k]. Questioning 250 browsers can explain the local dip in Buenos Aires [app], while a general report may not [an].\n\nPoint 2: Cost and speed [k]. The £1,500 saving matters, but the £4,000 report is available immediately for the £50,000 decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Own data may be more relevant",
@@ -11282,21 +11251,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Acacia Apparel? Weigh the possible costs against the benefits and reach a justified conclusion. Consider acacia, apparel in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Acacia Apparel's position in the case, including acacia and apparel [k]. That can raise revenue beyond the current figures (£32; £26; £32,) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two pricing options open to Acacia Apparel.",
+        "model_answer": "Point 1: Match at £26 [k]. Cutting the £32 price could hold 28,000 sales in Medellín [app], but it reduces revenue from £896,000 [an].\n\nPoint 2: Cheaper second line [k]. A lower-priced shirt can reach price-sensitive buyers without cutting the £32 core [app], though it may confuse boutique shoppers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Price matching protects volume",
+            "A second line segments pricing"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "acacia apparel ltd"
+            "£26 rival and 28,000 shirts",
+            "£896,000 in Medellín"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue falls if matched",
+            "Second line may confuse buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -11770,21 +11738,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Estrella Electronics and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider estrella, electronics in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Estrella Electronics [k]. Whether that outweighs the spending depends on the case figures (£35; £22; £85,000) [k]. Point two: Rivals may copy the move or undercut Estrella Electronics in response, changing the competitive balance described in the case, including estrella and electronics [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors in adding the third model.",
+        "model_answer": "Point 1: Net gain [k]. The £85,000 extra sales exceed the £60,000 launch cost [app], adding £25,000 in Puebla [an].\n\nPoint 2: Cannibalisation risk [k]. A £22 model may take buyers from the £35 headphones [app], reducing the £2,170,000 base [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Compare added sales with launch cost",
+            "New models may steal existing sales"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "estrella electronics ltd"
+            "£85,000 and £60,000 in Puebla",
+            "£35 and £22 models"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£25,000 net gain",
+            "Revenue base at risk"
           ]
         },
         "qwen_marking_keys": {
@@ -11895,21 +11862,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Fuego Foods could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider fuego, foods in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Fuego Foods [k]. If the case figures (£7; £48,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including fuego and foods [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors in choosing the extension strategy.",
+        "model_answer": "Point 1: Development cost [k]. The £48,000 must be recovered by growing the £252,000 revenue beyond 36,000 bottles in Guadalajara [app], which peaked after three years [an].\n\nPoint 2: Customer appeal [k]. Smoky flavour may attract new buyers to the £7 sauce [app], but existing fans may prefer the original [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£7; £48,000) are",
-            "Point two: Management can limit the exposure"
+            "Cost must be recovered",
+            "New variants may attract buyers"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "fuego foods ltd"
+            "£48,000 and 36,000 bottles",
+            "£7 sauce in Guadalajara"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Peaked sales make recovery hard",
+            "Original fans may stay loyal"
           ]
         },
         "qwen_marking_keys": {
@@ -12018,21 +11984,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Girasol Goods in this situation and judge which one is better supported by the case evidence. Consider girasol, goods in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Girasol Goods if the case evidence (£26) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two considerations for Girasol Goods.",
+        "model_answer": "Point 1: Niche value [k]. Tourists pay £26 for fair-trade sandals in Havana [app], supporting £195,000 from just 7,500 pairs [an].\n\nPoint 2: Growth limit [k]. The niche may be too small to expand [app], while cheaper local sandals need new marketing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Niche can support premium prices",
+            "Niche size can limit growth"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "girasol goods ltd"
+            "£26 and £195,000 in Havana",
+            "7,500 pairs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Premium revenue protected",
+            "Local market needs new approach"
           ]
         },
         "qwen_marking_keys": {
@@ -12142,21 +12107,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Hurricane Hardware? Weigh the possible costs against the benefits and reach a justified conclusion. Consider hurricane, hardware in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Hurricane Hardware's position in the case, including hurricane and hardware [k]. That can raise revenue beyond the current figures (40%; £25,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two design issues with the questionnaire.",
+        "model_answer": "Point 1: Length [k]. Ten questions for 600 buyers may reduce returns below 240 in Santo Domingo [app], risking the 200 target [an].\n\nPoint 2: Wording [k]. Leading questions about returns could exaggerate faults [app], justifying a £25,000 change wrongly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Length affects response",
+            "Leading questions bias answers"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "hurricane hardware ltd"
+            "10 questions and 600 buyers",
+            "£25,000 in Santo Domingo"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "May miss 200 target",
+            "False fault data"
           ]
         },
         "qwen_marking_keys": {
@@ -12388,21 +12352,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Jacaranda Jewellery? Weigh the possible costs against the benefits and reach a justified conclusion. Consider jacaranda, jewellery in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Jacaranda Jewellery's position in the case, including jacaranda and jewellery [k]. That can raise revenue beyond the current figures (£42) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options in this competitive strategy.",
+        "model_answer": "Point 1: Price matching [k]. Lowering the £42 price could keep 13,000 sales in São Paulo [app], but revenue of £546,000 would fall [an].\n\nPoint 2: Unique designs [k]. Brazilian designs justify £42 and attract buyers [app], though a rival may copy them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Price cuts can defend volume",
+            "Differentiation supports premium prices"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "jacaranda jewellery ltd"
+            "£42 and 13,000 rings in São Paulo",
+            "£546,000 revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue loss from price cut",
+            "Designs may be copied"
           ]
         },
         "qwen_marking_keys": {

@@ -406,7 +406,8 @@
   const FEAT = {};
   const loadFeatured = n => FEAT[n] || (FEAT[n] = getJSON(`featured-p${n}.json`).then(d => (d && d.cases) || []).catch(e => { delete FEAT[n]; throw e; }));
   const isNew = s => /^P1_NEW_/.test((s && s.scenario_id) || ''), unitOf = s => (/Unit\s+(\d)/.exec((s && s.unit) || '') || [])[1] || '';
-  /* Paper 1 cases on offer: the bank without the ones its check left out (left_out in paper1-index.json). */
+  /* Cases on offer: the bank without the ones left out (left_out in paper1-index.json: the bank check's
+     faults; in paper2-index.json: the old machine-made cases, replaced by the 300 written ones). */
   const offered1 = i => Number(i.total) - ((i.left_out || []).length);
   function writtenDone(id, r) { if (r && r.totalScore > 0) points(5, 'Written answer marked', 'biz-written:' + id); }
   function vPractice(paper, pin) {
@@ -450,12 +451,12 @@
       let feat = [];
       /* Paper 1 sections step over the cases the bank check left out. P.at keeps the case's place among all of the
          section's cases, as it always has; what the student sees is its number among the cases that are offered. */
-      const kept = () => paper === 1 && !best() && !(P.q || '').trim() && ALL && typeof ALL.kept === 'function' ? ALL.kept(P.unit) : null;
+      const kept = () => !best() && !(P.q || '').trim() && ALL && typeof ALL.kept === 'function' ? ALL.kept(paper === 1 ? P.unit : '1') : null;
       const countFor = () => { const K = kept(); return K ? K.length : best() ? feat.length : (ALL && typeof ALL.caseCount === 'function') ? ALL.caseCount(P.unit) : Number((ALL && ALL.total) || 0); };
       const rankOf = i => { const K = kept(); if (!K) return i; const r = K.findIndex(x => x >= i); return r < 0 ? K.length - 1 : r; };
       const placeAt = r => { const K = kept(); return K ? K[Math.max(0, Math.min(K.length - 1, r))] : r; };
       const caseAt = i => best() ? Promise.resolve(feat[i] || null) : ALL.caseAt(P.unit, i);
-      const note = () => { const el = $('#prNote'); if (!el) return; el.innerHTML = best() ? paper === 1 ? `<b>Hand-picked:</b> ${feat.length ? feat.filter(s => !isNew(s)).length + ' ' : ''}of the most realistic cases in the bank, six from each section. <b>New:</b> ${feat.length ? feat.filter(isNew).length + ' ' : ''}cases written for Fresh with AI, two for each section, not checked by a teacher. The sections hold ${(ALL && ALL.index ? offered1(ALL.index) : 4000).toLocaleString('en-GB')} machine-made cases.` : `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the most realistic cases, checked by hand. The full bank holds 3,000 machine-made practice cases.` : paper === 1 ? `Machine-made practice cases. A computer check has left out the ones that ask the same thing twice, copy another case or have a very short answer. For the best ones, choose <b>Hand-picked and new</b>.` : `Machine-made practice cases. For the most realistic ones, choose <b>Hand-picked</b>.`; };
+      const note = () => { const el = $('#prNote'); if (!el) return; const p2n = (ALL && ALL.index ? offered1(ALL.index) : 300).toLocaleString('en-GB'); el.innerHTML = best() ? paper === 1 ? `<b>Hand-picked:</b> ${feat.length ? feat.filter(s => !isNew(s)).length + ' ' : ''}of the most realistic cases in the bank, six from each section. <b>New:</b> ${feat.length ? feat.filter(isNew).length + ' ' : ''}cases written for Fresh with AI, two for each section, not checked by a teacher. The sections hold ${(ALL && ALL.index ? offered1(ALL.index) : 4000).toLocaleString('en-GB')} machine-made cases.` : `<b>Hand-picked:</b> ${feat.length ? feat.length + ' ' : ''}of the ${p2n} new case studies to start with. All ${p2n} were written for Fresh with AI, 50 for each syllabus section, and have not been checked by a teacher.` : paper === 1 ? `Machine-made practice cases. A computer check has left out the ones that ask the same thing twice, copy another case or have a very short answer. For the best ones, choose <b>Hand-picked and new</b>.` : `The ${p2n} new case studies, written for Fresh with AI, 50 for each syllabus section, not checked by a teacher. The old machine-made cases are hidden from practice; a saved answer or bookmark still opens its case.`; };
       /* A search still needs the whole bank; navigation by number does not. */
       let list = null;
       function searchList() {

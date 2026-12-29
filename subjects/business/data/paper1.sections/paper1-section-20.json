@@ -181,21 +181,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Red River Garments? Weigh the possible costs against the benefits and reach a justified conclusion. Consider river, garments in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Red River Garments's position in the case, including river and garments [k]. That can raise revenue beyond the current figures (16%; 5.6%; £48,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects on Red River Garments Ltd of widening each supervisor's span of control from 30 to 40 workers.",
+        "model_answer": "Point 1: A wider span means each supervisor has less time per worker [k], so with 40 machinists to watch, faults in stitching may be spotted later and more output is reworked [app], which raises costs and slows delivery of hotel uniform orders [an].\n\nPoint 2: A wider span removes a layer of supervision, so decisions reach the 240 production workers faster and £96,000 of supervisor salaries is saved [app], but supervisors become overloaded and may delegate less, so the 14 vacant machinist posts are covered more slowly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Wider span reduces contact time between supervisor and worker",
+            "Fewer supervisors saves cost but weakens control"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "red river garments ltd"
+            "40 machinists per supervisor instead of 30",
+            "£96,000 of supervisor salaries saved"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faults are detected later, raising rework costs",
+            "Faster decisions but overloaded supervisors"
           ]
         },
         "qwen_marking_keys": {
@@ -307,7 +306,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why the lack of job descriptions may make recruitment harder for Paulista Bakehouse Ltd.",
-        "model_answer": "Point 1: Without a job description the owner cannot state clear duties, so applicants do not know what the counter assistant role involves and suitable candidates may not apply, leaving the 7 posts vacant for longer while existing staff cover extra shifts [k]. Point 2: A job description provides the basis for a person specification and interview questions, so the five-minute chat tests nothing specific and weak selection lets unsuitable people through, which helps explain why turnover is 34% and each failed hire costs part of the £12,950 [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Without a job description the owner cannot state clear duties, so applicants do not know what the counter assistant role involves [app] and suitable candidates may not apply, leaving the 7 posts vacant for longer while existing staff cover extra shifts [an].\n\nPoint 2: A job description provides the basis for a person specification and interview questions [k], so the five-minute chat tests nothing specific and weak selection lets unsuitable people through [app], which helps explain why turnover is 34% and each failed hire costs part of the £12,950 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Job descriptions define duties so applicants can self-assess",
@@ -556,21 +555,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Sakai Precision Tools in this situation and judge which one is better supported by the case evidence. Consider sakai, precision in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Sakai Precision Tools if the case evidence (12%; 3.8%; £1.25) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Taylor's piece-rate system might raise output at Sakai Precision Tools Ltd.",
+        "model_answer": "Point 1: Taylor believed workers are motivated mainly by money and will produce more when pay rises with output [k], so at £1.25 a unit a worker who lifts output from 240 units earns more than the flat hourly rate allows [app], and effort increases because every extra drill bit adds directly to the wage packet [an].\n\nPoint 2: Taylor also favoured selecting and training the best method for each task [k], so timing how skilled workers set and cut tools could remove wasted movements for all 180 workers [app], raising units per hour without extra machinery and helping cover the 6 vacant tool-setting posts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Taylor: money is the main motivator",
+            "Taylor: study and standardise the best method of working"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "sakai precision tools ltd"
+            "£1.25 per unit against a flat hourly rate",
+            "240 units from a typical worker each week"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Extra output directly raises pay so effort increases",
+            "Standard methods cut wasted movement and raise productivity"
           ]
         },
         "qwen_marking_keys": {
@@ -682,21 +680,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Atlas Leather Goods and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider atlas, leather in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Atlas Leather Goods [k]. Whether that outweighs the spending depends on the case figures (21%; 9.1%; £38,000) [k]. Point two: Rivals may copy the move or undercut Atlas Leather Goods in response, changing the competitive balance described in the case, including atlas and leather [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems caused by Atlas Leather Goods Ltd having four layers of management.",
+        "model_answer": "Point 1: A long chain of command slows communication, because an order from the owner passes through four levels before reaching production [app], so changes to a bag design take days to arrive and 18 vacant stitching posts are not filled quickly [an].\n\nPoint 2: Each extra layer adds salary cost and can distort the message [k], and with 12 middle managers earning £38,000 the firm spends £456,000 a year on supervision rather than on pay that might reduce the 21% turnover [app], while instructions may be altered at each level so the factory floor receives a different brief [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Long chains slow down communication",
+            "Extra layers add cost and distort messages"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "atlas leather goods ltd"
+            "Four layers between owner and factory floor",
+            "12 middle managers costing £456,000 a year"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Design changes arrive late and vacancies persist",
+            "Money spent on supervision rather than on retention"
           ]
         },
         "qwen_marking_keys": {
@@ -807,21 +804,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Burrard Outdoor Gear in this situation and judge which one is better supported by the case evidence. Consider burrard, outdoor in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Burrard Outdoor Gear if the case evidence (28%; 5.2%; £78,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Burrard Outdoor Gear Ltd of introducing proper induction training.",
+        "model_answer": "Point 1: Induction teaches safety rules and correct machine use before a new sewer starts work [k], so staff on the 15 vacant sewing posts are less likely to injure themselves or damage waterproof fabric [app], cutting waste and the cost of replacing ruined jackets [an].\n\nPoint 2: Induction helps new staff settle and feel welcome, which reduces early leavers [k], and since many of the 130 staff currently quit within three months, better settling-in should lower the 28% turnover and the recruitment cost that comes with it [app], while also reducing absence as confidence grows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Induction teaches safety and correct working methods",
+            "Induction helps new staff settle and reduces early leaving"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "burrard outdoor gear ltd"
+            "15 vacant sewing machine posts",
+            "Many staff leave within three months"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fewer accidents and less damaged fabric",
+            "Lower early turnover cuts replacement costs"
           ]
         },
         "qwen_marking_keys": {
@@ -934,7 +930,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways language differences may cause communication problems at Deccan Auto Components Ltd.",
-        "model_answer": "Point 1: Written notices in one language cannot be read by 91 of the 260 workers, so a warning sign beside a press may be ignored and the misunderstanding that caused two accidents last month will repeat, raising the risk of injury and of a safety inspection closing the line [k]. Point 2: Five spoken languages on the shop floor make verbal instructions unreliable, because a supervisor's explanation may be translated differently by each team, so machine settings are wrong, parts are scrapped and the 22 vacant operator posts are filled by people who need even more explanation [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Written notices in one language cannot be read by 91 of the 260 workers [app], so a warning sign beside a press may be ignored and the misunderstanding that caused two accidents last month will repeat [an], raising the risk of injury and of a safety inspection closing the line [an].\n\nPoint 2: Five spoken languages on the shop floor make verbal instructions unreliable, because a supervisor's explanation may be translated differently by each team [app], so machine settings are wrong, parts are scrapped and the 22 vacant operator posts are filled by people who need even more explanation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Written messages are useless to those who cannot read the language",
@@ -1183,21 +1179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Nordkust Batteries could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider nordkust, batteries in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Nordkust Batteries [k]. If the case figures (9%; 4.4%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including nordkust and batteries [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Nordkust Batteries Ltd of delegating more decisions to its six team leaders.",
+        "model_answer": "Point 1: Delegation frees senior managers from routine choices, so the managing director can concentrate on planning instead of 45 weekly decisions [app], and with only 4 technician posts vacant the extra time can be used to recruit and train replacements [an].\n\nPoint 2: Being trusted with authority raises team leaders' esteem and gives them a form of job enrichment [k], so the six leaders are more likely to stay and to solve problems quickly on the line [app], which reduces delays and helps hold turnover below 9% among the 175 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (9%; 4.4%) are",
-            "Point two: Management can limit the exposure"
+            "Delegation frees managers for more important work",
+            "Authority and responsibility can motivate subordinates"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "nordkust batteries ltd"
+            "45 weekly decisions made by one director",
+            "Six team leaders with no authority over materials or overtime"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Manager gains time for recruitment and planning",
+            "Team leaders gain esteem and decide faster"
           ]
         },
         "qwen_marking_keys": {
@@ -1681,21 +1676,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Ege Denim? Weigh the possible costs against the benefits and reach a justified conclusion. Consider denim, family in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Ege Denim's position in the case, including denim and family [k]. That can raise revenue beyond the current figures (15%; 5.1%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems caused by filling management posts with family members at Ege Denim Ltd.",
+        "model_answer": "Point 1: Relatives without production experience cannot judge denim finishing work [k], so orders are scheduled badly and the 10 vacant finishing posts stay empty because nobody sets priorities [app], which delays deliveries and raises costs [an].\n\nPoint 2: Promoting family over skilled staff weakens the chain of command [k], so 210 employees bypass their supervisors and take problems straight to the owner [app], slowing every decision and demotivating capable workers who see no promotion path, which helps explain the 15% turnover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Family managers may lack the technical expertise to direct work",
+            "Promotion by relationship undermines the chain of command"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "ege denim ltd"
+            "Five of twenty managers have no production experience",
+            "Workers bypass supervisors to ask the owner"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Poor scheduling delays finishing and leaves posts empty",
+            "Bypassing supervisors slows decisions and demotivates staff"
           ]
         },
         "qwen_marking_keys": {
@@ -1806,21 +1800,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Umgeni Textiles could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider umgeni, textiles in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Umgeni Textiles [k]. If the case figures (27%; 9.4%; 11%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including umgeni and textiles [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Umgeni Textiles Ltd of funding proper off-the-job training.",
+        "model_answer": "Point 1: Off-the-job training teaches the correct way to set and run a loom away from production pressure [k], so operators make fewer threading errors and the 11% of output that is faulty cloth should fall [app], cutting wasted cotton and the cost of remaking orders [an].\n\nPoint 2: Trained staff feel the firm is investing in them, which raises motivation and reduces leaving [k], so the 17 vacant loom operator posts become easier to fill and the 27% turnover falls as new workers stay beyond the first months [app], protecting delivery dates for customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (27%; 9.4%; 11%)",
-            "Point two: Management can limit the exposure"
+            "Off-the-job training teaches correct methods without production pressure",
+            "Training can raise motivation and retention"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "umgeni textiles ltd"
+            "11% of output is faulty cloth",
+            "17 vacant loom operator posts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fewer threading errors reduce waste and rework",
+            "Investment in staff lowers turnover and aids recruitment"
           ]
         },
         "qwen_marking_keys": {
@@ -2182,7 +2175,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by each department buying materials and quoting separately at Leipzig Tooling Ltd.",
-        "model_answer": "Point 1: Separate buying means the five departments cannot combine orders, so each pays list price and three even pay £72,000 for duplicate software, raising costs that must be recovered in die prices and making the firm less competitive [k]. Point 2: Independent quoting lets two departments give a customer different prices for the same die, which confuses buyers and damages the firm's reputation, while the 190 staff waste time correcting quotes and the 7 vacant toolmaker posts are filled more slowly because purchasing keeps changing suppliers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Separate buying means the five departments cannot combine orders, so each pays list price and three even pay £72,000 for duplicate software [app], raising costs that must be recovered in die prices and making the firm less competitive [an].\n\nPoint 2: Independent quoting lets two departments give a customer different prices for the same die [k], which confuses buyers and damages the firm's reputation [app], while the 190 staff waste time correcting quotes and the 7 vacant toolmaker posts are filled more slowly because purchasing keeps changing suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Separate purchasing loses bulk-buying discounts",
@@ -2432,7 +2425,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by relying on one noticeboard at Bayan Lepas Circuits Ltd.",
-        "model_answer": "Point 1: A noticeboard in the main office is seen only by staff who pass it, and 150 of the 250 workers do not read it each week, so the night shift starts without knowing about a design change and boards are assembled with old components, creating scrap and rework [k]. Point 2: Posting a notice is one-way communication with no way to ask questions, so technicians cannot check what a change means for their machine, and with 11 technician posts vacant the few experienced staff spend their shift correcting errors instead of training newcomers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A noticeboard in the main office is seen only by staff who pass it, and 150 of the 250 workers do not read it each week [app], so the night shift starts without knowing about a design change and boards are assembled with old components [an], creating scrap and rework [an].\n\nPoint 2: Posting a notice is one-way communication with no way to ask questions [k], so technicians cannot check what a change means for their machine [app], and with 11 technician posts vacant the few experienced staff spend their shift correcting errors instead of training newcomers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A single location is missed by staff on other shifts",
@@ -2679,7 +2672,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by having six layers of management at Douro Furniture Ltd.",
-        "model_answer": "Point 1: Each extra layer slows down instructions, so a change to a table design passes through six levels before reaching the workshop, and the 8 vacant cabinetmaker posts are filled more slowly because approval for new tools takes weeks [k]. Point 2: Layers add salary cost and distance managers from the work, and with nine junior managers earning £44,000 the firm spends £396,000 a year on supervision rather than on the workshop, so nobody feels responsible for quality and faults are discovered only at final assembly [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Each extra layer slows down instructions, so a change to a table design passes through six levels before reaching the workshop [app], and the 8 vacant cabinetmaker posts are filled more slowly because approval for new tools takes weeks [an].\n\nPoint 2: Layers add salary cost and distance managers from the work [k], and with nine junior managers earning £44,000 the firm spends £396,000 a year on supervision rather than on the workshop [app], so nobody feels responsible for quality and faults are discovered only at final assembly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "More layers slow communication",
@@ -2803,7 +2796,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by recruiting only from inside the business at Cebu Reef Divers Ltd.",
-        "model_answer": "Point 1: Internal promotion repeats the same skills, so nobody on the team has rescue experience and advanced courses cannot be offered, which limits what the 70 staff can sell and leaves the 6 dive master posts filled by instructors who need outside training [k]. Point 2: Promoting only insiders can cause resentment among those not chosen and gives no fresh ideas, so instructors compete rather than cooperate, safety briefings become inconsistent and the 29% turnover rises as disappointed staff leave, while the £10,200 saved on recruitment is lost in repeated hiring [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Internal promotion repeats the same skills, so nobody on the team has rescue experience and advanced courses cannot be offered [app], which limits what the 70 staff can sell and leaves the 6 dive master posts filled by instructors who need outside training [an].\n\nPoint 2: Promoting only insiders can cause resentment among those not chosen and gives no fresh ideas [k], so instructors compete rather than cooperate, safety briefings become inconsistent and the 29% turnover rises as disappointed staff leave [app], while the £10,200 saved on recruitment is lost in repeated hiring [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Internal recruitment brings no new skills or experience",
@@ -2927,7 +2920,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by using WhatsApp groups for official instructions at Cordoba Solar Ltd.",
-        "model_answer": "Point 1: Chat messages are mixed with social talk, so an urgent safety instruction can be buried among jokes and missed, and with 25% arriving outside working hours the 105 staff either switch off or feel they can never escape work, which lowers morale and feeds the 22% turnover [k]. Point 2: Group messages are informal and leave no clear record of who has read them, so the 10 vacant installer posts are covered by new staff who never saw the roof-loading rule, raising the risk of unsafe installation and costly call-backs [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Chat messages are mixed with social talk, so an urgent safety instruction can be buried among jokes and missed [app], and with 25% arriving outside working hours the 105 staff either switch off or feel they can never escape work [an], which lowers morale and feeds the 22% turnover [an].\n\nPoint 2: Group messages are informal and leave no clear record of who has read them [k], so the 10 vacant installer posts are covered by new staff who never saw the roof-loading rule [app], raising the risk of unsafe installation and costly call-backs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Informal chat buries important messages",
@@ -3175,7 +3168,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by each supervisor controlling 60 workers at Buriganga Fabrics Ltd.",
-        "model_answer": "Point 1: With 60 workers to watch, a supervisor cannot check each loom, so a broken thread runs for hours before anyone notices, producing faulty cloth that must be sold cheaply and reducing the value of output [k]. Point 2: A wide span leaves no time to pass instructions to the night shift or train new operators, so the 26 vacant machine operator posts are filled by people who learn by watching, and mistakes repeat because nobody corrects them, which helps explain the 30% turnover and 11.5% absence [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: With 60 workers to watch, a supervisor cannot check each loom, so a broken thread runs for hours before anyone notices [app], producing faulty cloth that must be sold cheaply and reducing the value of output [an].\n\nPoint 2: A wide span leaves no time to pass instructions to the night shift or train new operators [k], so the 26 vacant machine operator posts are filled by people who learn by watching [app], and mistakes repeat because nobody corrects them, which helps explain the 30% turnover and 11.5% absence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Wide spans mean less supervision of each worker",
@@ -3299,21 +3292,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Aburra Flowers and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider aburra, flowers in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Aburra Flowers [k]. Whether that outweighs the spending depends on the case figures (24%; 9.8%; £900) [k]. Point two: Rivals may copy the move or undercut Aburra Flowers in response, changing the competitive balance described in the case, including aburra and flowers [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Aburra Flowers Ltd of introducing an induction programme.",
+        "model_answer": "Point 1: Induction teaches safe handling of chemicals before a new worker enters a greenhouse [k], so the 24 accidents that cost £21,600 should fall, protecting staff from injury and the firm from compensation claims [an].\n\nPoint 2: Induction explains picking standards and shift routines, so new staff on the 18 vacant greenhouse posts become productive faster and feel supported [app], which reduces early leaving and helps bring the 24% turnover and 9.8% absence down [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Induction teaches safety before work begins",
+            "Induction speeds up settling in and productivity"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "aburra flowers ltd"
+            "24 accidents costing £900 each",
+            "18 vacant greenhouse posts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fewer accidents cut medical and compensation costs",
+            "Supported newcomers stay longer"
           ]
         },
         "qwen_marking_keys": {
@@ -3425,7 +3417,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by briefing safety drills in Norwegian only at Fjordhavn Ferries Ltd.",
-        "model_answer": "Point 1: The 60 Polish crew cannot follow the drill, so they may misunderstand evacuation routes and muster points, which is dangerous on a passenger ferry where seconds matter and could lead to injury or a failed safety inspection [k]. Point 2: A one-way briefing in a second language gives no check of understanding, so crew nod without comprehending and the 5 vacant engineer posts are filled by people who rely on colleagues rather than official instructions, weakening the safety culture across all 180 crew [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The 60 Polish crew cannot follow the drill, so they may misunderstand evacuation routes and muster points [app], which is dangerous on a passenger ferry where seconds matter and could lead to injury or a failed safety inspection [an].\n\nPoint 2: A one-way briefing in a second language gives no check of understanding [k], so crew nod without comprehending and the 5 vacant engineer posts are filled by people who rely on colleagues rather than official instructions [app], weakening the safety culture across all 180 crew [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Crew cannot understand the language used",
@@ -3673,7 +3665,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by the owner signing every purchase order at Ashanti Cocoa Processing Ltd.",
-        "model_answer": "Point 1: Every order waits for one person, so supervisors wait up to three weeks for parts, and machines stand idle while the 15 maintenance posts remain unfilled because tools and spares arrive late, reducing output and delaying customer deliveries [k]. Point 2: The owner spends time on 60 routine orders a month instead of planning and selling, and supervisors feel they are not trusted, which lowers morale among the 200 staff, so absence rises to 8.5% and some of the 18% who leave blame slow decisions [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Every order waits for one person, so supervisors wait up to three weeks for parts [app], and machines stand idle while the 15 maintenance posts remain unfilled because tools and spares arrive late [an], reducing output and delaying customer deliveries.\n\nPoint 2: The owner spends time on 60 routine orders a month instead of planning and selling [k], and supervisors feel they are not trusted, which lowers morale among the 200 staff [app], so absence rises to 8.5% and some of the 18% who leave blame slow decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Centralised approval creates delays and idle equipment",
@@ -3920,7 +3912,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by sending instructions by letter to orchard workers at Torrens Valley Orchards Ltd.",
-        "model_answer": "Point 1: Letters go to home addresses, but 36 of the 90 staff have no fixed address and move between farms, so instructions about spray safety or start times never arrive and workers turn up unprepared [k]. Point 2: A letter is slow and one-way, giving no chance to ask questions before the next day's picking, and with 7 packing posts vacant the supervisor must repeat everything verbally, so the £1,296 postage buys little and mistakes waste fruit [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Letters go to home addresses, but 36 of the 90 staff have no fixed address and move between farms [app], so instructions about spray safety or start times never arrive and workers turn up unprepared [an].\n\nPoint 2: A letter is slow and one-way, giving no chance to ask questions before the next day's picking [k], and with 7 packing posts vacant the supervisor must repeat everything verbally, so the £1,296 postage buys little and mistakes waste fruit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "The channel does not reach workers without fixed addresses",
@@ -4168,7 +4160,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by unclear authority over the night shift at Bologna Packaging Ltd.",
-        "model_answer": "Point 1: When two managers both give orders, night staff cannot tell which to follow, so a print run may be set up with the wrong ink and cartons are wasted, adding cost and delaying customer orders [k]. Point 2: Unclear authority means nobody is accountable when something goes wrong, so the 6 vacant print operator posts are filled without proper induction and mistakes are blamed on the shift rather than fixed, lowering morale among the 150 staff and keeping absence at 5.3% [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: When two managers both give orders, night staff cannot tell which to follow [app], so a print run may be set up with the wrong ink and cartons are wasted [an], adding cost and delaying customer orders [an].\n\nPoint 2: Unclear authority means nobody is accountable when something goes wrong [k], so the 6 vacant print operator posts are filled without proper induction and mistakes are blamed on the shift rather than fixed [app], lowering morale among the 150 staff and keeping absence at 5.3% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Conflicting instructions mean staff cannot know which order is valid",
@@ -4290,21 +4282,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kilimanjaro Coffee Roasters could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider kilimanjaro, coffee in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Kilimanjaro Coffee Roasters [k]. If the case figures (23%; 6.5%; 14%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including kilimanjaro and coffee [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Kilimanjaro Coffee Roasters Ltd of sending key staff on an external roasting course.",
+        "model_answer": "Point 1: External trainers teach the science of roasting, such as temperature curves and bean development, which colleagues on the floor may not know [k], so the 14% of batches rejected for uneven colour should fall as staff roast more consistently [app], raising the value of export sales [an].\n\nPoint 2: Staff who are sent away feel valued, which meets esteem needs and improves retention [k], so the 100 workers see a career path and the 23% turnover eases [app], while trained roasters can pass skills to newcomers filling the 9 packing posts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (23%; 6.5%; 14%)",
-            "Point two: Management can limit the exposure"
+            "External courses teach technical knowledge not available internally",
+            "Training builds esteem and loyalty"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "kilimanjaro coffee roasters ltd"
+            "14% of roasted batches rejected",
+            "23% turnover and 9 vacant packing posts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Better roasting reduces rejected batches and raises export value",
+            "Trained staff stay and pass on skills"
           ]
         },
         "qwen_marking_keys": {
@@ -4415,7 +4406,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by holding the only staff meeting at 9am at Waikato Dairy Co-op Ltd.",
-        "model_answer": "Point 1: The 39 night-shift workers are finishing work at 9am and cannot attend, so they learn about changes second-hand, and a wrong version of a milk-collection instruction may be passed on, causing spoiled loads and customer complaints [k]. Point 2: One meeting for 130 staff is overcrowded and gives little chance to speak, so drivers on the 6 vacant tanker posts feel unheard and rely on informal talk, which weakens trust in management and could raise absence above the current 4.1% [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The 39 night-shift workers are finishing work at 9am and cannot attend, so they learn about changes second-hand [app], and a wrong version of a milk-collection instruction may be passed on, causing spoiled loads and customer complaints [an].\n\nPoint 2: One meeting for 130 staff is overcrowded and gives little chance to speak [k], so drivers on the 6 vacant tanker posts feel unheard and rely on informal talk [app], which weakens trust in management and could raise absence above the current 4.1% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "One meeting time excludes staff on other shifts",
@@ -4538,7 +4529,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why an output-only bonus may reduce quality at Debrecen Medical Devices Ltd.",
-        "model_answer": "Point 1: The bonus rewards speed rather than care, so workers push 50 units through and skip checks to earn more, which helps explain why inspectors reject 8% of weekly output, or 680 units, wasting materials and delaying hospital orders [k]. Point 2: Individual bonuses discourage cooperation, so an operator who spots a fault in a colleague's syringe has no reason to report it, and with 14 machine operator posts vacant the pressure to keep the line moving overrides quality, damaging the firm's reputation with medical buyers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The bonus rewards speed rather than care, so workers push 50 units through and skip checks to earn more [app], which helps explain why inspectors reject 8% of weekly output, or 680 units [an], wasting materials and delaying hospital orders [an].\n\nPoint 2: Individual bonuses discourage cooperation, so an operator who spots a fault in a colleague's syringe has no reason to report it [k], and with 14 machine operator posts vacant the pressure to keep the line moving overrides quality [app], damaging the firm's reputation with medical buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Bonuses based on output encourage speed over care",
@@ -4661,7 +4652,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by having no organisation chart at Cuenca Hat Company Ltd.",
-        "model_answer": "Point 1: Without a chart, workers do not know which supervisor decides, so they ask two people and receive different answers, which delays a simple decision about hat blocking and wastes the time of 80 staff [k]. Point 2: Overlapping roles mean tasks fall between departments or are done twice, so the 5 vacant blocking posts are covered by whoever is free rather than a trained person, lowering quality and making responsibility impossible to trace when a hat is faulty [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Without a chart, workers do not know which supervisor decides, so they ask two people and receive different answers [app], which delays a simple decision about hat blocking and wastes the time of 80 staff [an].\n\nPoint 2: Overlapping roles mean tasks fall between departments or are done twice [k], so the 5 vacant blocking posts are covered by whoever is free rather than a trained person [app], lowering quality and making responsibility impossible to trace when a hat is faulty [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "No chart leaves staff unsure who has authority",
@@ -4784,7 +4775,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by recruiting through a labour contractor at Faisalabad Knitwear Ltd.",
-        "model_answer": "Point 1: The contractor is paid £220 a worker whether or not the person suits the job, so the firm has no say in who is sent, and unsuitable workers leave within a month, helping explain 35% turnover and the 28 posts reopening [k]. Point 2: Workers recruited this way may feel loyal to the contractor rather than the firm and receive little explanation of pay or safety, so absence reaches 12.4% and supervisors spend time retraining replacements instead of raising output, while the £6,160 fee is wasted [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The contractor is paid £220 a worker whether or not the person suits the job, so the firm has no say in who is sent [app], and unsuitable workers leave within a month, helping explain 35% turnover and the 28 posts reopening [an].\n\nPoint 2: Workers recruited this way may feel loyal to the contractor rather than the firm and receive little explanation of pay or safety [k], so absence reaches 12.4% and supervisors spend time retraining replacements instead of raising output [app], while the £6,160 fee is wasted [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "The business cannot control who the contractor sends",
@@ -4908,7 +4899,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by working from printed drawing packs at Aarhus Wind Components Ltd.",
-        "model_answer": "Point 1: Printed packs cannot be updated once distributed, so when a drawing changes the 160 staff may still weld to the old dimensions, producing housings that do not fit and turning steel into scrap [k]. Point 2: Printing 12 drawings 14 times a week creates 168 pages that must be sorted and delivered to each workstation, so time is wasted and old and new versions get mixed up, while the 9 vacant welder posts are filled by people who cannot tell which sheet is current [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Printed packs cannot be updated once distributed, so when a drawing changes the 160 staff may still weld to the old dimensions [app], producing housings that do not fit and turning steel into scrap [an].\n\nPoint 2: Printing 12 drawings 14 times a week creates 168 pages that must be sorted and delivered to each workstation [k], so time is wasted and old and new versions get mixed up [app], while the 9 vacant welder posts are filled by people who cannot tell which sheet is current [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Printed copies become out of date when drawings change",
@@ -5156,7 +5147,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by the owner doing no planning or coordination at Ghent Brewery Ltd.",
-        "model_answer": "Point 1: Without coordination, the three supervisors order maintenance separately, so the same pump is serviced twice while another is neglected, wasting money and risking a stoppage during a brew [k]. Point 2: Clashing production targets mean one team brews a batch while another plans a clean-down of the same vessel, so output is lost and workers are unsure which instruction to follow, while the 4 vacant delivery posts are filled without a clear schedule [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Without coordination, the three supervisors order maintenance separately, so the same pump is serviced twice while another is neglected [app], wasting money and risking a stoppage during a brew [an].\n\nPoint 2: Clashing production targets mean one team brews a batch while another plans a clean-down of the same vessel [k], so output is lost and workers are unsure which instruction to follow [app], while the 4 vacant delivery posts are filled without a clear schedule [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "No coordination duplicates work and wastes resources",
@@ -5278,21 +5269,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Jinja Sugar Works could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider jinja, sugar in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Jinja Sugar Works [k]. If the case figures (32%; 10.8%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including jinja and sugar [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Jinja Sugar Works Ltd of introducing formal appraisals.",
+        "model_answer": "Point 1: An appraisal sets agreed targets, so each of the 300 workers knows what standard is expected instead of guessing [app], which reduces avoidable errors and gives supervisors evidence when deciding who should be promoted [an].\n\nPoint 2: A recorded appraisal lets training needs be identified and discussed, which meets esteem needs and shows the firm is interested in progression [k], so staff have a reason to stay and the 32% turnover should fall, while the 35 vacancies become easier to fill internally [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (32%; 10.8%) are",
-            "Point two: Management can limit the exposure"
+            "Appraisal clarifies standards and targets",
+            "Appraisal identifies training needs and supports promotion"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "jinja sugar works ltd"
+            "300 staff receive only informal comments",
+            "35 vacancies remain open"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Clear standards reduce errors and support fair promotion",
+            "Interest in progression raises retention"
           ]
         },
         "qwen_marking_keys": {
@@ -5403,7 +5393,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by engineers and the factory floor using different systems at Tampere Machine Vision Ltd.",
-        "model_answer": "Point 1: A complaint recorded on a paper form never reaches the design team's email inbox, so the fault is not fixed and the customer complains again, which wastes the time of 85 staff and damages the firm's reputation for reliable inspection cameras [k]. Point 2: Two systems mean the same issue is recorded twice or not at all, and nobody knows which version is current, so the 6 vacant engineer posts are filled by people who cannot find past solutions, slowing every project and raising the risk of repeating a known fault [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A complaint recorded on a paper form never reaches the design team's email inbox, so the fault is not fixed and the customer complains again [app], which wastes the time of 85 staff and damages the firm's reputation for reliable inspection cameras [an].\n\nPoint 2: Two systems mean the same issue is recorded twice or not at all, and nobody knows which version is current [k], so the 6 vacant engineer posts are filled by people who cannot find past solutions [app], slowing every project and raising the risk of repeating a known fault [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Separate systems prevent information from reaching the right team",
@@ -5649,21 +5639,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Cork Harbour Seafood could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider harbour, seafood in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Cork Harbour Seafood [k]. If the case figures (14%; 5.0%; £3,500) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including harbour and seafood [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Cork Harbour Seafood Ltd of empowering its five team leaders.",
+        "model_answer": "Point 1: Team leaders could order ice or change a shift immediately instead of waiting for the owner [app], so mussels are kept fresh and a spoilage risk is removed, which raises the value of each catch [an].\n\nPoint 2: Authority gives team leaders responsibility and status, meeting Maslow's esteem needs [k], so they feel trusted and are more likely to stay, which helps fill the 7 factory posts as they recommend the firm to others [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (14%; 5.0%; £3,500)",
-            "Point two: Management can limit the exposure"
+            "Empowerment speeds up operational decisions",
+            "Authority and responsibility meet esteem needs"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "cork harbour seafood ltd"
+            "Ordering ice and stopping a line without the owner",
+            "7 vacant factory posts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster decisions protect product quality",
+            "Trusted leaders stay and aid recruitment"
           ]
         },
         "qwen_marking_keys": {
@@ -5775,7 +5764,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by recruiting with only a sign at the gate at Mekong Garment Ltd.",
-        "model_answer": "Point 1: A gate sign gives no information about pay, hours or duties, so applicants arrive with wrong expectations and leave after discovering the wage, which helps explain 152 leavers a year and the 45 vacant machinist posts [k]. Point 2: Without a job description the firm cannot check whether applicants can use an industrial machine, so untrained people are hired and supervisors spend time teaching basics, while absence reaches 13.2% as workers who dislike the job simply stay away [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A gate sign gives no information about pay, hours or duties, so applicants arrive with wrong expectations and leave after discovering the wage [app], which helps explain 152 leavers a year and the 45 vacant machinist posts [an].\n\nPoint 2: Without a job description the firm cannot check whether applicants can use an industrial machine [k], so untrained people are hired and supervisors spend time teaching basics [app], while absence reaches 13.2% as workers who dislike the job simply stay away [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A gate sign gives too little information about the job",
@@ -5898,7 +5887,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two communication problems caused by sound-only alarms at Antigua Textiles Ltd.",
-        "model_answer": "Point 1: The 12 deaf weavers cannot hear a fire alarm, so they depend on a colleague noticing and telling them, which delays evacuation and puts lives at risk if nobody is nearby [k]. Point 2: Machine warnings are also sound-only, so a deaf weaver may keep feeding a jammed loom, damaging cloth and the machine, and because the 9 vacant loom posts are filled by untrained staff the reliance on colleagues grows [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The 12 deaf weavers cannot hear a fire alarm, so they depend on a colleague noticing and telling them [app], which delays evacuation and puts lives at risk if nobody is nearby [an].\n\nPoint 2: Machine warnings are also sound-only, so a deaf weaver may keep feeding a jammed loom [k], damaging cloth and the machine [app], and because the 9 vacant loom posts are filled by untrained staff the reliance on colleagues grows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Sound-only warnings exclude deaf employees",
@@ -6021,7 +6010,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways a harvest bonus of £6 a tonne may motivate press operators at Sousse Olive Oil Ltd.",
-        "model_answer": "Point 1: Taylor argued that pay tied to output raises effort, and at £6 a tonne a worker pressing 18 tonnes earns £108 extra a week, so there is a clear reason to keep the press running and waste less fruit [k]. Point 2: A bonus recognises effort during the harvest, which supports Maslow's esteem needs, so the 125 staff feel their extra work is noticed and are less likely to leave, helping fill the 15 vacant press operator posts [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Taylor argued that pay tied to output raises effort, and at £6 a tonne a worker pressing 18 tonnes earns £108 extra a week [app], so there is a clear reason to keep the press running and waste less fruit [an].\n\nPoint 2: A bonus recognises effort during the harvest, which supports Maslow's esteem needs [k], so the 125 staff feel their extra work is noticed and are less likely to leave, helping fill the 15 vacant press operator posts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Taylor: output-linked pay raises effort",
@@ -6145,7 +6134,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems caused by laissez-faire leadership at Montevideo Software Ltd.",
-        "model_answer": "Point 1: Each team sets its own deadline, so releases are not coordinated and clients receive late or incomplete payroll apps, which damages the firm's reputation and may lose contracts [k]. Point 2: With no direction, junior developers do not know which tasks have priority and work is duplicated, so the 84 developers in post waste time and the 11 vacant developer posts are hard to fill because new staff receive no clear brief, while turnover stays at 16% [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Each team sets its own deadline, so releases are not coordinated and clients receive late or incomplete payroll apps [app], which damages the firm's reputation and may lose contracts [an].\n\nPoint 2: With no direction, junior developers do not know which tasks have priority and work is duplicated [k], so the 84 developers in post waste time and the 11 vacant developer posts are hard to fill because new staff receive no clear brief [app], while turnover stays at 16% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "No coordination means deadlines and releases slip",
@@ -6393,21 +6382,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Harrowgate Fenn Motors? Weigh the possible costs against the benefits and reach a justified conclusion. Consider harrowgate, motors in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Harrowgate Fenn Motors's position in the case, including harrowgate and motors [k]. That can raise revenue beyond the current figures (12%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways removing one layer of management could affect Harrowgate Fenn Motors. [6]",
+        "model_answer": "Point 1: A shorter chain of command [k]. Instructions from the managing director would reach the 20 supervisors in fewer steps [app], so a repair problem can be reported and approved faster, which may reverse the 12% rise in complaints [an].\n\nPoint 2: Wider spans of control [k]. Each remaining supervisor would oversee more of the 180 staff [app], and with less time to coach each person, some vans may be checked less thoroughly and repairs could slow again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Instructions pass through fewer levels",
+            "Remaining managers have more staff to supervise"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "harrowgate fenn motors"
+            "Messages reach the 20 supervisors in fewer steps",
+            "Each supervisor covers more of the 180 staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster approval may reverse the 12% rise in complaints",
+            "Less coaching per person may reduce repair quality"
           ]
         },
         "qwen_marking_keys": {
@@ -6518,21 +6506,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Brindlemoor Care Homes could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider brindlemoor, homes in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Brindlemoor Care Homes [k]. If the case figures (32%; £190) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including brindlemoor and homes [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Brindlemoor Care Homes of recruiting team leaders internally. [6]",
+        "model_answer": "Point 1: Faster settling in [k]. An experienced assistant already knows the residents and routines, so a promoted team leader can supervise from the first week [app], which helps cover the 18 vacant care posts without waiting for a long induction [an].\n\nPoint 2: Stronger motivation [k]. Seeing colleagues promoted encourages the 150 care assistants to stay and work towards promotion [app], which may lower the 32% turnover that forces the homes to pay £190 a shift for agency staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (32%; £190) are",
-            "Point two: Management can limit the exposure"
+            "Internal candidates need less induction",
+            "Promotion motivates existing staff to stay"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "brindlemoor care homes"
+            "Assistants already know the residents and routines",
+            "Promotion prospects may reduce 32% turnover and agency use"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Quicker supervision helps cover 18 vacant posts",
+            "Lower turnover reduces reliance on £190 agency shifts"
           ]
         },
         "qwen_marking_keys": {
@@ -6767,21 +6754,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Evaluate one risk Ostrey could face when implementing this plan, and recommend how management should reduce it.",
-        "model_answer": "A key risk is unexpected extra cost or weak demand, which could reduce Ostrey profit [k]. Management should test demand before committing and review costs regularly, limiting the downside while keeping the opportunity open [k]. Therefore the business should weigh the extra benefit against the additional cost before deciding [app]. This follows from the evidence given in the case [app]. The figures in the case help to support this point [an]. The business must weigh the extra cost against the expected benefit [an].",
+        "question_text": "Explain two non-financial ways Ostrey Pickles could raise output per worker. [6]",
+        "model_answer": "Point 1: Job rotation [k]. Moving the 60 staff between pickling, bottling and packing reduces boredom [app], so workers stay alert and make fewer mistakes, which raises output without adding to the £1,080,000 wage bill [an].\n\nPoint 2: Recognition and responsibility [k]. Letting teams set their own daily target and praising those who beat it meets esteem needs [app], so staff take more pride in the product and need less supervision, lifting output per worker towards competitors' levels [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "unexpected extra cost or weak demand",
-            "test demand before committing"
+            "Job rotation reduces boredom",
+            "Recognition and responsibility satisfy esteem needs"
           ],
           "application_max_2": [
-            "ostrey",
-            "costs",
-            "profit"
+            "Moving 60 staff between pickling, bottling and packing",
+            "Teams set their own daily target and are praised"
           ],
           "analysis_max_2": [
-            "could reduce profit",
-            "limits the downside while keeping the opportunity open"
+            "Less boredom and fewer mistakes raise output without higher wages",
+            "Pride and less supervision lift output per worker"
           ]
         },
         "qwen_marking_keys": {
@@ -10548,21 +10534,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Oakhurst Credit Union could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider oakhurst, credit in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Oakhurst Credit Union [k]. If the case figures (the figures given) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including oakhurst and credit [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the email system could cause errors at Oakhurst Credit Union. [6]",
+        "model_answer": "Point 1: The message depends on a manager [k]. Head office emails branch managers, but the 17 staff in each branch only hear the rule if it is passed on [app], so one branch missed the lending change and three loans were approved incorrectly [an].\n\nPoint 2: No check of understanding [k]. An email cannot confirm that a manager has read or interpreted the rule correctly [app], so different branches may apply the same policy in different ways, which is a serious problem for a financial business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (the figures given)",
-            "Point two: Management can limit the exposure"
+            "Relies on managers forwarding messages",
+            "No confirmation that the rule was understood"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "oakhurst credit union"
+            "A rule reached only two of three branches",
+            "Three loans approved incorrectly"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Missed rules cause incorrect lending decisions",
+            "Inconsistent interpretation creates compliance risk"
           ]
         },
         "qwen_marking_keys": {
@@ -11036,21 +11021,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Selwick Aviation? Weigh the possible costs against the benefits and reach a justified conclusion. Consider selwick, aviation in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Selwick Aviation's position in the case, including selwick and aviation [k]. That can raise revenue beyond the current figures (28%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two communication barriers faced by Selwick Aviation. [6]",
+        "model_answer": "Point 1: Language and distance [k]. Updates are written in English for engineers in four countries [app], so some may not understand technical terms fully, and 28% missed a critical update [an].\n\nPoint 2: Time zones and shift work [k]. Head office sends messages while some of the 85 engineers per zone are asleep or off shift [app], so the update sits unread in an inbox and an engine was reassembled with the wrong torque setting [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Language differences distort technical messages",
+            "Time zones and shifts delay receipt"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "selwick aviation"
+            "English updates for four countries",
+            "28% missed a critical update"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Misunderstanding leads to missed technical detail",
+            "Delayed reading caused an outdated torque setting"
           ]
         },
         "qwen_marking_keys": {
@@ -11281,21 +11265,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Halversham Clinic could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider halversham, clinic in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Halversham Clinic [k]. If the case figures (the figures given) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including halversham and clinic [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways autocratic leadership could be damaging Halversham Clinic. [6]",
+        "model_answer": "Point 1: Managers are demotivated [k]. When the medical director decides everything, the 8 department managers feel like messengers and lose the will to solve problems [app], and two have already resigned, taking knowledge of the clinic's routines with them [an].\n\nPoint 2: Decisions are slow and poor [k]. One person controlling theatre schedules cannot know every department's pressures [app], so operating lists are planned badly and waiting times have grown to 11 weeks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (the figures given)",
-            "Point two: Management can limit the exposure"
+            "Managers feel undervalued and leave",
+            "One person cannot use local knowledge"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "halversham clinic"
+            "8 department managers feel like messengers",
+            "Waiting times have grown to 11 weeks"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Two resignations remove day-to-day expertise",
+            "Central planning of theatres lengthens patient waits"
           ]
         },
         "qwen_marking_keys": {
@@ -11770,21 +11753,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Wexley Motors in this situation and judge which one is better supported by the case evidence. Consider wexley, motors in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Wexley Motors if the case evidence (26%) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the founder's leadership style could be reducing motivation at Wexley Motors. [6]",
+        "model_answer": "Point 1: Supervisors cannot reward or correct staff [k]. Six supervisors must seek approval to praise good work or discipline poor work [app], so effort goes unnoticed and the 132 staff see no reason to improve [an].\n\nPoint 2: No share in success [k]. Fixed wages with no bonus mean staff gain nothing when sales rise, yet they bear the pressure when targets are missed [app], which helps explain the 26% turnover and three quarters of falling sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Supervisors lack authority to reward or correct",
+            "Fixed pay gives no share in improved results"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "wexley motors"
+            "Approval needed to praise or discipline",
+            "26% turnover and three quarters of falling sales"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Effort goes unnoticed, so staff stop trying",
+            "No reward for success drives staff to leave"
           ]
         },
         "qwen_marking_keys": {
@@ -12015,21 +11997,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Grimsdale Laundry could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider grimsdale, laundry in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Grimsdale Laundry [k]. If the case figures (the figures given) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including grimsdale and laundry [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways noise could cause errors at Grimsdale Laundry. [6]",
+        "model_answer": "Point 1: Instructions are misheard [k]. When supervisors must shout over machines, a word such as hot can be lost [app], so new staff wash delicate linen at the wrong temperature and items shrink [an].\n\nPoint 2: Hand signals are ambiguous [k]. A gesture meaning stop may look like slow down across a noisy room [app], so mistakes continue until damage is visible, and two hotel contracts were lost last year as a result [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (the figures given)",
-            "Point two: Management can limit the exposure"
+            "Shouted instructions are misheard",
+            "Hand signals can be misread"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "grimsdale laundry"
+            "Hot wash instructions lost over machine noise",
+            "Two hotel contracts lost last year"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Wrong temperature damages linen and needs replacing",
+            "Uncorrected errors cost hotel contracts"
           ]
         },
         "qwen_marking_keys": {

@@ -226,6 +226,8 @@
 
   var CONSEQUENCE_TERMS = uniq([
     "cash flow", "cashflow", "cash inflow", "cash reserve", "working capital", "liquidity",
+    "customers", "customer", "buyers", "buyer", "clients", "client", "households", "audience",
+    "freshness", "fresh", "response", "response rates", "results", "visibility", "awareness", "reach", "footfall",
     "overdraft", "insolvency", "bankruptcy", "cost", "costs", "unit cost", "average cost",
     "fixed cost", "variable cost", "overheads", "expenses", "interest payments", "wastage", "risk",
     "failure", "lost customers", "lost sales", "efficiency", "productivity", "output", "capacity",
@@ -251,7 +253,7 @@
   var STRICT_CAUSAL_RE = [
     /\b(?:because|since|as|due\s+to|owing\s+to)\b/i,
     /\b(?:therefore|thus|hence|consequently|as\s+a\s+result|which\s+leads?\s+to|leading\s+to|this\s+leads?\s+to|results?\s+in|resulting\s+in|which\s+means(?:\s+that)?|this\s+means(?:\s+that)?|meaning\s+that|thereby|so\s+that|in\s+turn)\b/i,
-    /\b(?:leads?\s+to|causes?|causing|reduces?|reducing|increases?|increasing|lowers?|lowering|raises?|raising|improves?|improving|boosts?|boosting|prevents?|preventing|avoids?|avoiding|protects?|protecting|preserves?|preserving|worsens?|damages?|damaging|harms?|delays?|delaying|erodes?|eroding|attracts?|retains?|hurts?|cuts?|stimulates?|saves?|saving)\b/i,
+    /\b(?:leads?\s+to|causes?|causing|reduces?|reducing|increases?|increasing|lowers?|lowering|raises?|raising|improves?|improving|boosts?|boosting|prevents?|preventing|avoids?|avoiding|protects?|protecting|preserves?|preserving|worsens?|damages?|damaging|harms?|delays?|delaying|erodes?|eroding|attracts?|retains?|hurts?|cuts?|stimulates?|saves?|saving|reach(?:es|ing)?|target(?:s|ing)?|treat(?:s|ing)?|appeal(?:s|ing)?|rose|fell|matters?)\b/i,
     /* Ordinary student wording: "so", "meaning", "allowing", "spreading the
      * cost", "adding interest", "freeing cash", "diluting control" ... */
     /\b(?:so(?!\s+(?:far|many|much|long|called|on)\b)|meaning|means|ensur(?:e|es|ing)|allow(?:s|ing)?|enabl(?:e|es|ing)|lets?|giv(?:es|ing)|spread(?:s|ing)?|dilut(?:e|es|ing)|limit(?:s|ing)|strain(?:s|ing)?|squeez(?:e|es|ing)|absorb(?:s|ing)?|free(?:s|ing)|add(?:s|ing)|lift(?:s|ing)?|fall(?:s|ing)?|ris(?:e|es|ing)|grow(?:s|ing)?|shrink(?:s|ing)?|los(?:e|es|ing)|gain(?:s|ing)?|keep(?:s|ing)|forc(?:e|es|ing)|push(?:es|ing)?|turn(?:s|ing)|double[sd]?|doubling|halv(?:e|es|ing)|burden(?:s|ing)?|drain(?:s|ing)?|tie[sd]?\s+up|incur(?:s|red|ring)?|requir(?:e|es|ing)|never\s+has\s+to|no\s+need\s+to|help(?:s|ing)?|assist(?:s|ing)?|support(?:s|ing)?|win(?:s|ning)?|expand(?:s|ing)?|captur(?:e|es|ing)|command(?:s|ing)?|generat(?:e|es|ing)|bring(?:s|ing)?|brought|recover(?:s|ing)?|pay(?:s|ing)?\s+back|elevat(?:e|es|ing)|contribut(?:e|es|ing)\s+to|suppress(?:es|ing)?|de-?motivat\w*|motivat(?:e|es|ing)|discourag\w*|encourag\w*|weaken\w*|strengthen\w*|undermin\w*|threaten\w*|jeopardi[sz]\w*|exceed(?:s|ing)?|wast(?:e|es|ing)|enhanc(?:e|es|ing)|yield(?:s|ing)?)\b/i
@@ -996,7 +998,10 @@
       }
     }
     if (total > 0) { out.detected = true; out.total = total; }
-    else out.total = marks >= 8 ? 4 : marks >= 6 ? 3 : marks >= 4 ? 2 : 1;
+    /* An 8-mark "Explain how/why" question with no number in its stem is a
+     * two-point explanation (4 marks per developed point), not a four-point
+     * list. Four points was capping good two-point prose answers at 6/8. */
+    else out.total = marks >= 12 ? 4 : marks >= 8 ? 2 : marks >= 6 ? 3 : marks >= 4 ? 2 : 1;
     out.perPoint = out.total > 0 ? Math.floor(marks / out.total) : 2;
     /* A question that asks for more points than it has marks for is
      * mis-specified or multi-part: the per-point cap would be punitive, so the
@@ -1910,8 +1915,8 @@
       /* proper nouns (the company's name) say nothing about which option */
       var plain = parts[i].replace(/(^|\s)[A-Z][A-Za-z&'-]*(?=\s+[A-Z])/g, " ").replace(/\b[A-Z]{2,}\b/g, " ");
       var words = normalizeText(plain).split(/\s+/).filter(function (w) {
-        return w.length >= 4 && !/\d/.test(w) && !GENERIC_FILLER[w] && !COMMAND_WORDS[w] && !OPTION_STOP[w] && !RELEVANCE_STOP[stemWord(w)];
-      }).slice(0, 4);
+        return w.length >= 3 && !/\d/.test(w) && !GENERIC_FILLER[w] && !COMMAND_WORDS[w] && !OPTION_STOP[w] && !RELEVANCE_STOP[stemWord(w)];
+      }).slice(0, 6);
       if (words.length) out.push(words);
     }
     return out.length >= 2 && out.length <= 4 ? out : [];
@@ -1964,7 +1969,7 @@
       if (DECISION_PATTERN.test(finalSents[dsi])) { decisionSentence = finalSents[dsi]; break; }
     }
     if (!decisionSentence) decisionSentence = finalP;
-    var contrastFinal = /\b(?:however|on the other hand|whereas|although|meanwhile|despite|nevertheless|nonetheless|even though|in contrast|conversely|alternatively|while)\b/i.test(finalP);
+    var contrastFinal = /\b(?:however|but|on the other hand|whereas|although|meanwhile|despite|nevertheless|nonetheless|even though|in contrast|conversely|alternatively|while)\b/i.test(finalP);
     var contrastEssay = /\b(?:however|on the other hand|whereas|although|meanwhile|despite|nevertheless|even though|in contrast|conversely|alternatively|while)\b/i.test(opts.answer);
     var drawback = /\b(?:cost\w*|expensive|fee\w*|risk\w*|drawback\w*|disadvantage\w*|limitation\w*|short[\s-]+term|interest|debt|overdraft|training|burden|loss|strain|capital|delay\w*|time[\s-]+consuming|lacks?|dilut\w*|loss of control)\b/i.test(finalP);
     var benefit = /\b(?:profit\w*|revenue\w*|sales|demand|cash\s*flow|cashflow|liquidity|quality|defect\w*|rework|brand|reputation|loyalty|customer\w*|retention|growth|survival|efficiency|productivity|long[\s-]+term|unit\s*cost\w*|output|orders)\b/i.test(finalP);
@@ -1979,7 +1984,9 @@
     /* Context means THIS case: a figure counts when the answer applies this
      * case elsewhere (a worked figure such as "$30,600 interest"); figures
      * from another business do not make a judgement "in context". */
-    var hasCase = caseCheck.found.length > 0 || ((number || caseWordsShared(finalP, opts.caseContext) >= 2) && opts.ao2Score > 0) ||
+    var sharedCase = caseWordsShared(finalP, opts.caseContext);
+    var hasCase = caseCheck.found.length > 0 || ((number || sharedCase >= 2) && opts.ao2Score > 0) ||
+      (sharedCase >= 1 && causalMarker && opts.ao2Score > 0) ||
       (opts.effectiveAppWords || []).length === 0;
     var becauseCase = causalMarker && hasCase;
 
@@ -2065,6 +2072,7 @@
       if (num && String(bodyText).indexOf(num) === -1 && caseFigures.indexOf(num) === -1) { introducesNewInfo = true; break; }
     }
 
+   
     if (marks === 8) {
       /* Mark 1 needs a judgement: a decision the answer actually makes. */
       if (!clearDecision || finalWords < 6) {
@@ -2099,7 +2107,7 @@
       referenced.length >= 2 && !introducesNewInfo) {
       raw = 3;
       fb = "Full evaluation (3/3): final paragraph chooses an option, weighs trade-offs and rejected alternatives with case figures, and addresses how to mitigate the main drawback.";
-    } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) || becauseCase)) {
+    } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) || becauseCase || (mitigation && hasCase))) {
       raw = 2;
       fb = "Developed evaluation (2/3): clear recommendation weighing/rejecting alternatives in context. To unlock 3/3, explain how to mitigate the chosen option's main drawback or state a contextual condition.";
     } else if ((clearDecision && (hasCase || altCompare)) || (contrastEssay && hasCase)) {
@@ -2420,7 +2428,9 @@
      * the model answer three times is never "the full model answer"; the
      * structure rule uses the student's own paragraphs (no point splitting). */
     var exemplarText = dedup.duplicateCount ? dedup.text : text;
-    var isModelMatch = checkIsModelAnswer(exemplarText, modelAnswer, qtext, caseStem) && !(marks >= 4 && splitResponsePoints(exemplarText).length < 2);
+    var isModelMatch = checkIsModelAnswer(exemplarText, modelAnswer, qtext, caseStem) &&
+      stripAoAnnotations(exemplarText).length >= stripAoAnnotations(modelAnswer).length * 0.95 &&
+      !(marks >= 4 && splitResponsePoints(exemplarText, marks, buildQuestionTopic(qtext, markScheme, modelAnswer, flattenScheme(markScheme))).length < 2);
     /* Echo sentences are stripped before AO checks. A genuinely short answer
      * is never profiled as a copy; the official exemplar is never demoted. */
     var textForK = (copyProfile.flagged && !isModelMatch) ? copyProfile.ownText : (dedup.unique.length ? dedup.text : text);
@@ -2822,6 +2832,14 @@
         }
         if (anQSeen.length) anQuote2 = anQSeen[0];
       }
+      /* A developed prose paragraph often carries its second analysis mark
+       * in one rich causal sentence rather than two separate ones. When the
+       * paragraph is a full point (>=18 words) that has passed the chain and
+       * topic checks, that sentence carries both AO3 marks (the published
+       * "up to 2 marks per developed chain"). */
+      if (!anQuote2 && an && caps[2] >= 4 && segWords >= 18 && chain.passed && topicEffect) {
+        anQuote2 = anQuote;
+      }
 
       return {
         k: k, app: app, an: an, duplicate: false, echo: false, hadEcho: !!empty.hadEcho, found: found,
@@ -2895,7 +2913,7 @@
         }
         if (ck && capp && can) completeCount++;
         if (ck && capp && can && detailed) detailedCount++;
-        ao1 += ck; ao2 += capp; ao3 += can;
+        ao1 += ck; ao2 += capp; ao3 += can + (can && r.anQuote2 ? 1 : 0);
       }
     }
 
@@ -3086,7 +3104,8 @@
     var total = 0, level = "Level 0 (0 marks)", levelDesc = "", requirement = "";
     var onTopic = validKCount > 0 || knowledge.matchedCount > 0 || countSyllabusTerms(text.toLowerCase()) > 0;
 
-    if (p2 && marks === 12) {
+   
+        if (p2 && marks === 12) {
       /* Official 12-mark 3-level rubric (Level 1/2/3/0). */
       var options = [];
       for (var oi = 0; oi < segments.length; oi++) {
@@ -3100,13 +3119,14 @@
         if (oa && oa.k_score && (oa.an_score || oa.app_score)) analysedOptions++;
         if (oa && oa.k_score && oa.app_score && oa.an_score) {
           completeOptions++;
-          if (wc(oa.isolated_quote) >= 12 && p2Causal.validatedChains >= 1) detailedOptions++;
+          if (wc(oa.isolated_quote) >= 12 && (p2Causal.validatedChains >= 1 || hasClearBusinessConsequenceChain(oa.isolated_quote).passed)) detailedOptions++;
         }
       }
       /* Every option discussed (K + App or An) and at least two fully developed: a third option
        * that re-uses an already-cited figure is still a discussed option. */
       var allThree = completeOptions >= 3 || (completeOptions >= 2 && analysedOptions >= 3) ||
         (options.length <= 2 && completeOptions >= 2 && detailedOptions >= 2);
+     
       var concDup = conclusionSeg ? isSegmentDuplicateOfAny(conclusionSeg, options.map(function (x) { return x.isolated_quote; })) : false;
       var raw = ao1 + ao2 + ao3 + ao4;
       /* Level 2 needs knowledge IN CONTEXT: case facts applied in at least two
@@ -3377,7 +3397,8 @@
         var dupRow = false;
         /* Two evaluation marks (and a full-credit 2-mark definition) can be
          * carried by one quoted sentence, so they are not collapsed. */
-        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && !defFault && ao1 === 2);
+        var allowSameQuote = key === "AO4" || (key === "AO1" && marks <= 2 && isDef2 && !defFault && ao1 === 2) ||
+          (key === "AO3" && caps[2] >= 4);
         if (!allowSameQuote) {
           /* The same sentence with/without a full stop is one point, not two. */
           var rk = quoteKey(rowsForAo[kr].quote);
@@ -4684,12 +4705,27 @@
         for (var si = 0; si < sents.length; si++) {
           var sent = sents[si].trim();
           if (!sent) continue;
-          if (cur && NEW_POINT_START.test(sent) && wc(cur) >= 8) { split.push(cur.trim()); cur = sent; }
+          if (cur && (NEW_POINT_START.test(sent) || PROSE_POINT_START.test(sent)) && wc(cur) >= 8) { split.push(cur.trim()); cur = sent; }
           else cur = cur ? cur + " " + sent : sent;
         }
         if (cur.trim()) split.push(cur.trim());
       }
       out = split;
+    }
+    /* A one-block "Explain two..." answer whose second point starts with an
+     * ordinary subject ("The new rules add...", "A part can be...") rather
+     * than a connective: split after the first full sentence so both points
+     * are marked. */
+    if (want === 2 && marks >= 8 && out.length === 1) {
+      var one = out[0];
+      var ts = one.replace(/([.!?])\s+/g, "$1\u0001").split("\u0001").filter(function (x) { return x && x.trim(); });
+      if (ts.length >= 2 && wc(one) >= 20) {
+        var cut = wc(ts[0]) >= 8 ? 1 : Math.min(2, ts.length - 1);
+        /* A sentence that opens with a back-reference ("This means...",
+         * "It also...") is developing the point just made, not a new one. */
+        var ANAPHORA = /^(?:this|that|these|those|it|they|which|such|there|therefore|thus|hence|so|as a result|consequently|because of this|in turn)\b/i;
+        if (!ANAPHORA.test(ts[cut])) out = [ts.slice(0, cut).join(" ").trim(), ts.slice(cut).join(" ").trim()];
+      }
     }
     /* Still one long block for an 8/12-mark answer: each long, self-contained
      * sentence (15+ words) is its own point; short follow-on sentences
@@ -4704,7 +4740,7 @@
           var t2 = ss2[s2].trim();
           if (!t2) continue;
           /* a new point = a long sentence about the question's own topic */
-          var startsPoint = NEW_POINT_START.test(t2) || (wc(t2) >= 12 && (!topic || coreTopicHits(t2, topic).length >= 1));
+          var startsPoint = NEW_POINT_START.test(t2) || PROSE_POINT_START.test(t2) || (wc(t2) >= 12 && (!topic || coreTopicHits(t2, topic).length >= 1));
           if (cur2 && wc(cur2) >= 12 && startsPoint) { grouped.push(cur2.trim()); cur2 = t2; }
           else cur2 = cur2 ? cur2 + " " + t2 : t2;
         }
@@ -4714,6 +4750,11 @@
     }
     return out;
   }
+  /* A new point in prose often starts with the business (or a pronoun) as
+   * the subject: "NB also sells...", "It could also...", "The firm would
+   * also...". Without this, a one-paragraph answer with two points was read
+   * as a single point and capped at half marks. */
+  var PROSE_POINT_START = /^(?:it|they|he|she|we|the (?:business|firm|company|owner|owners|partner|partners|director|directors|manager|managers|staff|employees|team|shop|store|restaurant|factory|supplier|suppliers|government|bank|council|charity|customers?)|[a-z][a-z0-9&'.-]{1,14}(?:\s+[a-z][a-z0-9&'.-]{1,14})?)\s+(?:also|(?:could|would|can|should|may|might|will)\s+also)\b/i;
   var NEW_POINT_START = /^(?:however|but|on the other hand|alternatively|in contrast|conversely|another|secondly|second|thirdly|third|finally|also|additionally|furthermore|moreover|a (?:second|further|third)|the (?:second|other|main) (?:option|method|way|advantage|disadvantage|benefit|drawback|source|reason)|(?:a|one|the) (?:main )?(?:disadvantage|drawback|advantage|benefit|limitation|problem|risk) (?:is|of)|(?:a|the) \d{1,2}-year|overall|in conclusion|to conclude|to sum up|in summary|on balance|ultimately|i (?:would )?recommend|i think|i believe|in my opinion|recommendation|conclusion)\b/i;
 
   /* Closes open delimiters in a truncated JSON fragment (webllm.ts:440-493). */
@@ -5879,6 +5920,12 @@
       requiredPointCount: requiredPointCount, creditedPointStats: creditedPointStats,
       pointSideOfText: pointSideOfText, missingPointLine: missingPointLine,
       analysisIsRestatementOnly: analysisIsRestatementOnly,
+      splitResponsePoints: splitResponsePoints,
+      hasClearBusinessConsequenceChain: hasClearBusinessConsequenceChain,
+      effectSharesTopic: effectSharesTopic,
+      consequenceHits: consequenceHits,
+      topicHits: topicHits,
+      scanCausalChains: scanCausalChains,
       photoTranscriptCheck: photoTranscriptCheck,
       /* Test-only: set module-level AI state so photoTranscriptCheck can be
          driven with a stubbed generator without downloading the model. */

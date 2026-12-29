@@ -118,8 +118,19 @@ export function reword(model) {
 }
 
 export function partial(text) {
-  const paras = String(text).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-  if (paras.length >= 2) return paras[0];
+  const t = String(text);
+  const paras = t.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+  const allSents = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (paras.length >= 2) {
+    const firstSents = paras[0].split(/(?<=[.!?])\s+/).filter(Boolean);
+    /* A prose model answer may only break before its last sentence; taking
+     * that whole first paragraph would be almost the full answer. Keep the
+     * partial shape genuinely partial: at most half the sentences. */
+    if (firstSents.length >= 2 && allSents.length >= 3 && firstSents.length > Math.ceil(allSents.length / 2)) {
+      return allSents.slice(0, Math.max(1, Math.floor(allSents.length / 2))).join(' ');
+    }
+    return paras[0];
+  }
   const sents = String(text).split(/(?<=[.!?])\s+/).filter(Boolean);
   if (sents.length >= 2) return sents.slice(0, Math.max(1, Math.floor(sents.length / 2))).join(' ');
   /* a one-sentence definition: its first half (one of the two defining features) */
@@ -127,9 +138,17 @@ export function partial(text) {
   return words.slice(0, Math.ceil(words.length / 2)).join(' ').replace(/[,;:]$/, '') + '.';
 }
 
+/* Paper 2 cases students can actually open: positions listed in left_out are
+ * hidden (old machine-made cases), so calibration must not sample them. */
+function offeredPaper2() {
+  const idx = JSON.parse(readFileSync(new URL('paper2-index.json', dataDir), 'utf8'));
+  const left = new Set((idx.left_out || []).map(Number));
+  return loadData('paper2.json').filter((sc, i) => !left.has(i + 1));
+}
+
 /* ~40 questions: Paper 1 2m x6, 4m x8, 6m x8, 8m x8 (incl. Harrowfield), Paper 2 8m x5, 12m x5. */
 export function buildSet() {
-  const p1 = loadData('paper1.json'), p2 = loadData('paper2.json');
+  const p1 = loadData('paper1.json'), p2 = offeredPaper2();
   const pick = (src, mark, count, paper, offset = 0) => {
     const out = [], step = Math.floor(src.length / count);
     for (let i = offset; i < src.length && out.length < count; i += step) {

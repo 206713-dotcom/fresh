@@ -87,7 +87,7 @@ test('share: the card is a real 1200x630 raster PNG with a kept HTML source', ()
   assert.match(src, /width:\s*1200px;\s*height:\s*630px/, 'source page is exactly 1200x630');
   assert.match(src, /EcBiz Business/);
   assert.match(src, /6,000 Paper 1 cases/);
-  assert.match(src, /3,000 Paper 2 case studies/);
+  assert.match(src, /300 Paper 2 case studies/);
 });
 
 /* ---------------------------- About page -------------------------------- */
@@ -126,7 +126,7 @@ test('about: honest copy, attribution and the verbatim disclaimer', () => {
 
   /* Plain-language claims from the brief. */
   assert.match(infoPages, /25 topic videos and 61 syllabus-point videos/);
-  assert.match(infoPages, /12,000 multiple-choice questions/);
+  assert.match(infoPages, /11,965 multiple-choice questions/);
   assert.match(infoPages, /Qwen 3 0\.6B, about 650 MB/);
   assert.match(infoPages, /Marks are guidance, not official Cambridge marking/);
   assert.match(infoPages, /Nothing you write is uploaded/);

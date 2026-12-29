@@ -19,7 +19,7 @@ const banks = loadBanks();
 const byId = new Map(banks.map(b => [b.q.id, b.q]));
 
 test('every bank was loaded', () => {
-  assert.ok(banks.length >= 12000, 'expected the six section banks, got ' + banks.length);
+  assert.ok(banks.length >= 11965, 'expected the six section banks (11,965 after de-duplication), got ' + banks.length);
   assert.equal(new Set(banks.map(b => b.file)).size, 6, 'six section banks');
 });
 

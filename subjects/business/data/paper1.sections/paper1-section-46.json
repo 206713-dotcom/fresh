@@ -59,7 +59,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways competition may affect Kalinga Coffee Growers.",
-        "model_answer": "Point 1: Rivals selling at £9 undercut Kalinga's £14 price, so price-conscious cafes may switch [k]. The 900-bag fall in sales shows this is already happening and monthly revenue is falling [k]. Point 2: Competition forces the private limited company to add value instead of fighting on price alone [app]. Premium packaging could defend the remaining 3,200 bags, but only if cafes notice the difference [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Rivals selling at £9 undercut Kalinga's £14 price, so price-conscious cafes may switch [k]. The 900-bag fall in sales shows this is already happening and monthly revenue is falling [an].\n\nPoint 2: Competition forces the cooperative to add value instead of fighting on price alone [k]. Premium packaging could defend the remaining 3,200 bags, but only if cafes notice the difference [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rivals can take customers through lower prices",
@@ -185,21 +185,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Tobo Lake Fisheries's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £7; £2,400, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Tobo Lake Fisheries's customers may respond differently to the change (£7; £2,400) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Tobo Lake Fisheries should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems with the survey evidence available to Tobo Lake Fisheries.",
+        "model_answer": "Point 1: A 30% response rate means 350 of the 500 shoppers did not answer [k]. Those silent shoppers may differ from the 150 who replied, so the 40 preferring frozen fillets may not represent Kampala buyers [an].\n\nPoint 2: Asking only about frozen fillets limits what the owners learn [k]. Without questions on price, a £7 pack could still fail even if shoppers like the product [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Low response can make a sample unrepresentative",
+            "Narrow questions limit usefulness"
           ],
           "application_max_2": [
-            "tobo lake fisheries",
-            "customers",
-            "tobo lake fisheries"
+            "150 of 500 replied and 40 preferred frozen",
+            "£7 pack price"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Non-responders may bias the findings",
+            "Missing price data weakens the decision"
           ]
         },
         "qwen_marking_keys": {
@@ -313,21 +312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Maputo Sandal Works in this situation and judge which one is better supported by the case evidence. Consider maputo, sandal in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Maputo Sandal Works if the case evidence (£22; £15,; £18) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix changes that could help Maputo Sandal Works.",
+        "model_answer": "Point 1: Changing price from £22 toward the £15 rival could win back some of the 120 lost pairs [k]. A lower price narrows the gap tourists see, although it also cuts revenue on every pair sold [an].\n\nPoint 2: Moving place to a waterfront stall puts sandals directly in front of tourists [k]. Better visibility may raise sales above 640 pairs without a price cut, but the stall costs £3,500 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Price can be changed to attract buyers",
+            "Place affects where customers see the product"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "maputo sandal works"
+            "£22 versus £15 and 120 lost pairs",
+            "Waterfront stall costing £3,500"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower price trades volume against margin",
+            "A stall may raise visibility at a cost"
           ]
         },
         "qwen_marking_keys": {
@@ -441,21 +439,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Trastevere Gelato? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £5; £4, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Trastevere Gelato's position in the case (£5; £4) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Trastevere Gelato can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two strategies Trastevere Gelato could use to grow its market share.",
+        "model_answer": "Point 1: Loyalty cards encourage repeat buying [k]. If regular customers return more often, Trastevere can raise its 2,100 cups without cutting the £5 price against the £4 rival [an].\n\nPoint 2: A delivery app reaches customers outside the single Rome cafe [k]. That could win a slice of the 42,000-cup market, but the £1,200 monthly fee must be covered by extra cups [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Repeat purchases can build share",
+            "New channels can reach more customers"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "trastevere gelato"
+            "2,100 of 42,000 cups and £5 versus £4",
+            "£1,200 monthly app fee"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Loyalty raises frequency without price cuts",
+            "App cost must be covered by extra sales"
           ]
         },
         "qwen_marking_keys": {
@@ -569,21 +566,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Savanna Honey Collective's customers and its competitors, and assess whether the overall impact on Savanna Honey Collective is likely to be positive or negative. Refer to the case evidence, including £8; £5, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Savanna Honey Collective [k]. For competitors, it may prompt a similar response or make Savanna Honey Collective more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Savanna Honey Collective is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways imported competition affects Savanna Honey Collective.",
+        "model_answer": "Point 1: Imports at £5 make the £8 jar look expensive [k]. The 600-jar drop suggests buyers are switching, which reduces cooperative income [an].\n\nPoint 2: Competition pushes the collective to stress local sourcing [k]. Radio adverts could rebuild demand for all 4,500 jars, but only if shoppers value origin enough to pay more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Lower-priced rivals attract buyers",
+            "Businesses highlight unique qualities"
           ],
           "application_max_2": [
-            "savanna honey collective",
-            "customers",
-            "savanna honey collective"
+            "£5 imports versus £8 jars and 600 jars lost",
+            "4,500 jars and local sourcing"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Price gap explains falling sales",
+            "Origin appeal may defend the price"
           ]
         },
         "qwen_marking_keys": {
@@ -697,21 +693,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Hue Incense Studio may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £12; £1,800, in your answer.",
-        "model_answer": "A risk Hue Incense Studio may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£12; £1,800) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two weaknesses of the trial evidence for Hue Incense Studio.",
+        "model_answer": "Point 1: Only 60 of the 90 who said yes actually bought [k]. Stated interest overstates real demand, so the £12 gift box may sell less than expected [an].\n\nPoint 2: The 300 visitors were Hanoi tourists, not the wider market [k]. Their tastes may not apply to other buyers, making the 900-box base a weak guide [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Stated intent may not become purchase",
+            "A local sample may not represent all buyers"
           ],
           "application_max_2": [
-            "hue incense studio",
-            "cash flow",
-            "hue incense studio"
+            "90 said yes but 60 bought and £12 price",
+            "300 Hanoi visitors and 900 boxes"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Actual sales are lower than claimed interest",
+            "Findings may not transfer to other markets"
           ]
         },
         "qwen_marking_keys": {
@@ -825,21 +820,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Gyeongju Hanbok Maker is likely to face when applying this approach, and explain how it could affect the business. Recommend how Gyeongju Hanbok Maker should respond. Justify your recommendation. Refer to the case evidence, including £30; £20,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Gyeongju Hanbok Maker's short-term profit margin [k]. The business should weigh this against the figures in the case (£30; £20,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Gyeongju Hanbok Maker to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Gyeongju Hanbok Maker after bookings fell 50 a week against a £20 rival.",
+        "model_answer": "Point 1: Lowering price from £30 to £25 [app] narrows the gap to the £20 rival and may recover some of the 50 bookings [k]. However, each rental then earns less, so volume must rise enough to replace the revenue [an].\n\nPoint 2: Embroidery improves the product and could justify the £30 price [k]. The £4,000 cost [app] must be spread over the 220 weekly rentals before it adds profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price can be reduced to attract buyers",
+            "Product features can justify a price"
           ],
           "application_max_2": [
-            "gyeongju hanbok maker",
-            "profit",
-            "gyeongju hanbok maker"
+            "£30 to £25 versus £20 and 50 lost bookings",
+            "£4,000 embroidery and 220 rentals"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Lower price needs higher volume",
+            "Embroidery cost must be recovered"
           ]
         },
         "qwen_marking_keys": {
@@ -953,21 +947,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Oaxaca Chocolate's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £6; £5,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Oaxaca Chocolate's customers may respond differently to the change (£6; £5,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Oaxaca Chocolate should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Oaxaca Chocolate Co could increase its market share.",
+        "model_answer": "Point 1: A festival stall lets customers taste the £6 bars [k]. Samples may convert buyers in the 60,000-bar market and lift sales above 3,000, though the stall costs £5,000 [an].\n\nPoint 2: Social adverts can target people beyond Oaxaca [k]. If they reach new buyers cheaply, the 5% share can grow, but £2,000 must bring in enough £6 bars to pay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Sampling can win new customers",
+            "Advertising can widen reach"
           ],
           "application_max_2": [
-            "oaxaca chocolate",
-            "customers",
-            "oaxaca chocolate"
+            "£6 bars, 3,000 of 60,000 and £5,000 stall",
+            "£2,000 adverts and 5% share"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Tasting may convert but stalls cost more",
+            "Reach must justify ad spend"
           ]
         },
         "qwen_marking_keys": {
@@ -1081,21 +1074,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Rift Valley Ceramics in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £18; £12,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Rift Valley Ceramics but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£18; £12,) to target a clearer improvement [k]. Given Rift Valley Ceramics's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of competition on Rift Valley Ceramics.",
+        "model_answer": "Point 1: The £12 rival undercuts the £18 pot, so hotel buyers may switch [k]. The 200-pot fall in orders shows revenue is already falling [an].\n\nPoint 2: Competition pushes the partnership to improve quality [k]. A finer finish from the £6,000 kiln could justify £18, but hotels must value it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Rivals can take customers on price",
+            "Competition can drive quality improvement"
           ],
           "application_max_2": [
-            "rift valley ceramics",
-            "costs",
-            "rift valley ceramics"
+            "£12 versus £18 and 200 fewer pots",
+            "£6,000 kiln and 1,200 pots"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Price gap reduces orders",
+            "Quality only works if buyers pay for it"
           ]
         },
         "qwen_marking_keys": {
@@ -1209,21 +1201,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Tashkent Silk Route Tours? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £90; £3,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Tashkent Silk Route Tours's position in the case (£90; £3,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Tashkent Silk Route Tours can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the questionnaire evidence for Tashkent Silk Route Tours.",
+        "model_answer": "Point 1: Only 25% of 400 tourists replied, so 300 opinions are missing [k]. Those silent tourists may not want evening walks, making the 30 requests a weak guide [an].\n\nPoint 2: Written answers cannot explore why tourists want evening walks [k]. Without depth, the £90 tour may be redesigned wrongly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Low response may bias results",
+            "Written answers lack depth"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "tashkent silk route tours"
+            "100 of 400 replied and 30 asked for walks",
+            "£90 tour price"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Missing opinions change the conclusion",
+            "Shallow answers risk a wrong decision"
           ]
         },
         "qwen_marking_keys": {
@@ -1337,21 +1328,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Bratislava Knitwear's customers and its competitors, and assess whether the overall impact on Bratislava Knitwear is likely to be positive or negative. Refer to the case evidence, including £40; £32,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Bratislava Knitwear [k]. For competitors, it may prompt a similar response or make Bratislava Knitwear more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Bratislava Knitwear is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix decisions facing Bratislava Knitwear.",
+        "model_answer": "Point 1: Cutting price from £40 to £36 closes the gap to the £32 outlet and may recover 300 orders [k]. Each jumper earns less, so sales must rise enough to offset the lower price [an].\n\nPoint 2: A £9,000 machine can improve patterns and speed [k]. It may support the £40 price, but the cost must be spread over the 2,500 monthly jumpers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Price changes affect demand and revenue",
+            "Product and production affect quality"
           ],
           "application_max_2": [
-            "bratislava knitwear",
-            "customers",
-            "bratislava knitwear"
+            "£40 to £36 versus £32 and 300 lost orders",
+            "£9,000 machine and 2,500 jumpers"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower price needs extra volume",
+            "Machine cost must be recovered"
           ]
         },
         "qwen_marking_keys": {
@@ -1465,21 +1455,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Ipanema Beachwear in this situation and judge which one is better supported by the case evidence. Consider ipanema, beachwear in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Ipanema Beachwear if the case evidence (£28; £12,000; £4,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Ipanema Beachwear could grow market share.",
+        "model_answer": "Point 1: A pop-up store gives shoppers direct access to the £28 swimsuits [k]. It could lift sales above 5,000, but £12,000 must be covered by extra units [an].\n\nPoint 2: Social campaigns can build brand awareness across Brazil [k]. If they reach buyers beyond Rio, the 2% share can rise, though £4,000 must produce enough £28 sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Direct selling can raise sales",
+            "Awareness can widen the customer base"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ipanema beachwear"
+            "£28 swimsuits, 5,000 units and £12,000 store",
+            "£4,000 campaigns and 2% share"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Store cost needs extra volume",
+            "Campaigns may reach a wider market"
           ]
         },
         "qwen_marking_keys": {
@@ -1593,21 +1582,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ubud Balinese Spices is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ubud Balinese Spices should respond. Justify your recommendation. Refer to the case evidence, including £9; £6,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ubud Balinese Spices's short-term profit margin [k]. The business should weigh this against the figures in the case (£9; £6,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ubud Balinese Spices to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways competition affects Ubud Balinese Spices.",
+        "model_answer": "Point 1: Supermarket packs at £6 make the £9 blend look costly [k]. The 250-pack drop suggests hotel buyers are switching or buying elsewhere [an].\n\nPoint 2: Rivals push the sole trader to stand out in shops [k]. A £5,000 display may keep the remaining 1,600 packs visible, but only if hotels shop there [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Lower rival prices attract buyers",
+            "Visibility can defend sales"
           ],
           "application_max_2": [
-            "ubud balinese spices",
-            "profit",
-            "ubud balinese spices"
+            "£6 versus £9 and 250 fewer packs",
+            "£5,000 display and 1,600 packs"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Price gap reduces orders",
+            "Display works only in the right shops"
           ]
         },
         "qwen_marking_keys": {
@@ -1721,21 +1709,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Antananarivo Vanilla Growers may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider antananarivo, vanilla in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (£25; £3,600) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two issues the cooperative must consider when using the tasting results.",
+        "model_answer": "Point 1: Half the 500 bakers preferred small jars, but 200 cared more about price [k]. A switch to small jars may not raise sales of the £25 product if those 200 buy elsewhere [an].\n\nPoint 2: Tasting answers show preference, not actual orders [k]. The 700 jars currently sold may not grow even if 250 like the new pack [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Preferences may conflict with price concerns",
+            "Stated preference is not a purchase"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "antananarivo vanilla growers"
+            "250 of 500 and 200 price-focused, £25 jars",
+            "700 jars sold"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price concerns can block the change",
+            "Sales may not follow preference"
           ]
         },
         "qwen_marking_keys": {
@@ -1849,21 +1836,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Krakow Amber Jewellery in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £65; £48,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Krakow Amber Jewellery but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£65; £48,) to target a clearer improvement [k]. Given Krakow Amber Jewellery's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Krakow Amber Jewellery as it sells 60 fewer necklaces and faces a £48 market stall.",
+        "model_answer": "Point 1: Cutting price to £55 makes the necklace closer to the £48 stall [app] and might recover 60 sales [k]. But each sale earns less, so total revenue may not recover [an].\n\nPoint 2: An £8,000 display case improves how the £65 pieces look [k] [app]. Better presentation may justify the price, but the cost exceeds this year's £3,900 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Price reduction can attract buyers",
+            "Presentation supports product value"
           ],
           "application_max_2": [
-            "krakow amber jewellery",
-            "costs",
-            "krakow amber jewellery"
+            "£65 to £55 versus £48 and 60 fewer sales",
+            "£8,000 case and £3,900 loss"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Lower price needs more volume",
+            "Case cost outweighs current loss"
           ]
         },
         "qwen_marking_keys": {
@@ -1977,21 +1963,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Casablanca Olive Oil in this situation and judge which one is better supported by the case evidence. Consider casablanca, olive in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Casablanca Olive Oil if the case evidence (£11; £6,500; £2,200) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Casablanca Olive Oil could increase market share.",
+        "model_answer": "Point 1: An exporter fair introduces the £11 bottles to foreign buyers [k]. New orders could lift sales past 2,800, but the £6,500 stand must be covered [an].\n\nPoint 2: Local adverts can attract Moroccan shoppers [k]. If they persuade buyers in the 140,000-bottle market, the 2% share may rise, though £2,200 must earn back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Trade fairs reach new buyers",
+            "Adverts can grow local demand"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "casablanca olive oil"
+            "£11 bottles, 2,800 of 140,000 and £6,500",
+            "£2,200 adverts and 2% share"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Export orders may exceed local reach",
+            "Ad cost must raise enough sales"
           ]
         },
         "qwen_marking_keys": {
@@ -2105,21 +2090,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Mombasa Dhows's customers and its competitors, and assess whether the overall impact on Mombasa Dhows is likely to be positive or negative. Refer to the case evidence, including £45; £35,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Mombasa Dhows [k]. For competitors, it may prompt a similar response or make Mombasa Dhows more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Mombasa Dhows is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the rival's price on Mombasa Dhows Ltd.",
+        "model_answer": "Point 1: A £35 trip undercuts the £45 price, so price-sensitive tourists may book elsewhere [k]. The 20-place drop shows this is already reducing revenue [an].\n\nPoint 2: Competition pushes the company to improve how buyers find it [k]. A £4,500 website could lift bookings above 90, but only if tourists use it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Rival prices can switch customers",
+            "Visibility can defend sales"
           ],
           "application_max_2": [
-            "mombasa dhows",
-            "customers",
-            "mombasa dhows"
+            "£35 versus £45 and 20 fewer places",
+            "£4,500 website and 90 places"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Price gap explains falling bookings",
+            "Website only helps if used"
           ]
         },
         "qwen_marking_keys": {
@@ -2233,21 +2217,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Plovdiv Yoghurt Dairy may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £2; £2,000, in your answer.",
-        "model_answer": "A risk Plovdiv Yoghurt Dairy may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£2; £2,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two questions about the tasting evidence for Plovdiv Yoghurt Dairy.",
+        "model_answer": "Point 1: Only 30% of 600 shoppers liked the flavour [k]. The remaining 420 may stick with the £2 pots, so a launch could fail [an].\n\nPoint 2: Just 120 said they would pay more, which is fewer than the 180 who liked it [k]. The 6,000-pot base may not grow if price rises put buyers off [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Minority preference is risky",
+            "Willingness to pay may be lower than liking"
           ],
           "application_max_2": [
-            "plovdiv yoghurt dairy",
-            "cash flow",
-            "plovdiv yoghurt dairy"
+            "180 of 600 and £2 price, 120 would pay more",
+            "6,000 pots sold"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Most tasters may not switch",
+            "Price rise could limit demand"
           ]
         },
         "qwen_marking_keys": {
@@ -2361,21 +2344,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Valencia Paella Pans is likely to face when applying this approach, and explain how it could affect the business. Recommend how Valencia Paella Pans should respond. Justify your recommendation. Refer to the case evidence, including £55; £42,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Valencia Paella Pans's short-term profit margin [k]. The business should weigh this against the figures in the case (£55; £42,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Valencia Paella Pans to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix responses for Valencia Paella Pans.",
+        "model_answer": "Point 1: Cutting price to £48 moves closer to the £42 discount and could recover 140 orders [k]. Each pan yields less, so volume must rise to protect revenue [an].\n\nPoint 2: Engraving adds a personal touch for restaurants [k]. The £7,600 cost is close to the £7,700 lost revenue, so it must win back most of those orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price cuts can win orders",
+            "Extra service can add value"
           ],
           "application_max_2": [
-            "valencia paella pans",
-            "profit",
-            "valencia paella pans"
+            "£55 to £48 versus £42 and 140 lost orders",
+            "£7,600 engraving and £7,700 loss"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Lower price needs higher volume",
+            "Promotion cost is near the loss"
           ]
         },
         "qwen_marking_keys": {
@@ -2489,21 +2471,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Kathmandu Trekking Gear's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £85; £9,500, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Kathmandu Trekking Gear's customers may respond differently to the change (£85; £9,500) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Kathmandu Trekking Gear should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Kathmandu Trekking Gear could grow its market share.",
+        "model_answer": "Point 1: A refitted shop can display more £85 jackets to agencies [k]. Better display may lift sales above 850, but the £9,500 cost must be covered [an].\n\nPoint 2: Online adverts can reach trekkers beyond Kathmandu [k]. If they bring new orders from the 17,000-jacket market, the 5% share can rise, but £3,000 must be earned back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Better display can raise sales",
+            "Adverts can widen customer reach"
           ],
           "application_max_2": [
-            "kathmandu trekking gear",
-            "customers",
-            "kathmandu trekking gear"
+            "£85 jackets, 850 of 17,000 and £9,500",
+            "£3,000 adverts and 5% share"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Refit cost needs extra volume",
+            "Ads may reach new regions"
           ]
         },
         "qwen_marking_keys": {
@@ -2618,7 +2599,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the plantation group's offer on Sulawesi Cocoa Farmers.",
-        "model_answer": "Point 1: A £24 sack undercuts the £30 price, so exporters may switch [k]. The 300-sack fall shows revenue is already dropping [k]. Point 2: Certification could make the 2,400 sacks stand out [app]. Organic status may justify £30, but £8,400 must first be recovered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A £24 sack undercuts the £30 price, so exporters may switch [k]. The 300-sack fall shows revenue is already dropping [an].\n\nPoint 2: Certification could make the 2,400 sacks stand out [k]. Organic status may justify £30, but £8,400 must first be recovered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower rival prices attract buyers",
@@ -2745,7 +2726,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems with the survey evidence for Ljubljana Oxygen Bars.",
-        "model_answer": "Point 1: Only 25% of 800 students answered, so 600 opinions are absent [k]. Those silent students may differ from the 50 wanting cheaper packages [k]. Point 2: An app survey reaches only app users [app]. Other Ljubljana students buying £16 sessions may be missed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 800 students answered, so 600 opinions are absent [k]. Those silent students may differ from the 50 wanting cheaper packages [an].\n\nPoint 2: An app survey reaches only app users [k]. Other Ljubljana students buying £16 sessions may be missed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response can bias findings",
@@ -2871,21 +2852,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Johannesburg Township Art could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider johannesburg, township in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Johannesburg Township Art [k]. If the case figures (£35; £18,; £6,300) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including johannesburg and township [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix changes for Johannesburg Township Art.",
+        "model_answer": "Point 1: Cutting the price from £35 to £29 moves closer to the £18 print and might recover 90 sales [k]. Each canvas earns less, so volume must rise [an].\n\nPoint 2: A gallery showing promotes the work to buyers [k]. It may lift sales above 720, but £6,300 exceeds the £3,150 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£35; £18,; £6,300)",
-            "Point two: Management can limit the exposure"
+            "Price changes affect demand",
+            "Promotion raises customer awareness"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "johannesburg township art"
+            "£35 to £29 versus £18 and 90 lost",
+            "£6,300 showing and £3,150 loss"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower price needs more volume",
+            "Showing cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -3000,7 +2980,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two strategic options for Buenos Aires Tango Shoes.",
-        "model_answer": "Point 1: Lowering price to £60 narrows the gap to the £52 rival and may recover 35 orders [k]. Each pair earns less, so volume must compensate [k]. Point 2: A dance fair stand demonstrates the leather shoes to studios [app]. It may lift sales above 260 pairs, but £5,600 must be earned back [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Lowering price to £60 narrows the gap to the £52 rival and may recover 35 orders [k]. Each pair earns less, so volume must compensate [an].\n\nPoint 2: A dance fair stand demonstrates the leather shoes to studios [k]. It may lift sales above 260 pairs, but £5,600 must be earned back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -3127,7 +3107,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the hotel's competition on Banaue Rice Terraces Tours.",
-        "model_answer": "Point 1: A £20 walk undercuts the £28 tour, so budget visitors may book the hotel [k]. The 30-place drop shows bookings are falling [k]. Point 2: A website could make the 180 places easier to find [app]. Better booking may defend sales, but the £3,600 cost must be weighed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A £20 walk undercuts the £28 tour, so budget visitors may book the hotel [k]. The 30-place drop shows bookings are falling [an].\n\nPoint 2: A website could make the 180 places easier to find [k]. Better booking may defend sales, but the £3,600 cost must be weighed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rivals can take customers on price",
@@ -3253,8 +3233,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways the private limited company could respond to the wholesaler's price.",
-        "model_answer": "Point 1: Reducing price from £32 to £28 narrows the £25 gap and could recover 160 orders [k]. Lower price means less revenue per scarf, so volume must rise [k]. Point 2: A £7,000 loom may improve texture and defend £32 [app]. The cost is larger than the £5,120 loss, so many scarves must sell [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the cooperative could respond to the wholesaler's price.",
+        "model_answer": "Point 1: Reducing price from £32 to £28 narrows the £25 gap and could recover 160 orders [k]. Lower price means less revenue per scarf, so volume must rise [an].\n\nPoint 2: A £7,000 loom may improve texture and defend £32 [k]. The cost is larger than the £5,120 loss, so many scarves must sell [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -3380,8 +3360,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of the survey for Tallinn Digital Games.",
-        "model_answer": "Point 1: Only 25% of 1,000 players replied, so 750 views are missing [k]. Those silent players may not want harder levels, making the 75 requests unreliable [k]. Point 2: A short survey cannot show how players use the £9 app [app]. A wrong update could reduce the 4,800 downloads [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the survey of 1,000 players for Tallinn Digital Games before it updates its £9 puzzle app.",
+        "model_answer": "Point 1: Only 25% of 1,000 players replied [app], so 750 views are missing [k]. Those silent players may not want harder levels, making the 75 requests unreliable [an].\n\nPoint 2: A short survey cannot show how players use the £9 app [k], such as which levels they play most [app]. A wrong update could reduce the 4,800 downloads [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -3508,7 +3488,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Accra Shea Butter Co could defend its position.",
-        "model_answer": "Point 1: Cutting price from £14 to £11 narrows the gap to the £9 cream and could recover 240 tubs [k]. Revenue per tub falls, so volume must rise [k]. Point 2: Demonstrations show how shea butter is used [app]. They may lift sales above 1,900 tubs, but £5,400 exceeds the £3,360 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Cutting price from £14 to £11 narrows the gap to the £9 cream and could recover 240 tubs [k]. Revenue per tub falls, so volume must rise [an].\n\nPoint 2: Demonstrations show how shea butter is used [k]. They may lift sales above 1,900 tubs, but £5,400 exceeds the £3,360 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to imports",
@@ -3635,7 +3615,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of factory competition on Chiang Mai Lantern Makers.",
-        "model_answer": "Point 1: Lanterns at £7 undercut the £11 price, so shops may switch [k]. The 150-lantern drop shows sales are falling [k]. Point 2: A craft stall can reach buyers directly [app]. It may lift sales above 1,050, but £3,900 must be earned back [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Lanterns at £7 undercut the £11 price, so shops may switch [k]. The 150-lantern drop shows sales are falling [an].\n\nPoint 2: A craft stall can reach buyers directly [k]. It may lift sales above 1,050, but £3,900 must be earned back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower rival prices attract buyers",
@@ -3762,7 +3742,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the panel evidence for Kigali Coffee Roasters.",
-        "model_answer": "Point 1: Only 30% rated the blend positively, so 420 drinkers were not convinced [k]. Launching to all 2,600-bag buyers could waste stock [k]. Point 2: Just 90 said they would pay more, fewer than the 180 who liked it [app]. A higher price for the £19 blend may lose cafes [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 30% rated the blend positively, so 420 drinkers were not convinced [k]. Launching to all 2,600-bag buyers could waste stock [an].\n\nPoint 2: Just 90 said they would pay more, fewer than the 180 who liked it [k]. A higher price for the £19 blend may lose cafes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Minority approval is risky",
@@ -3888,8 +3868,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Bilbao Basque Cheesecake.",
-        "model_answer": "Point 1: Reducing price from £18 to £15 moves closer to the £11 slices and may recover 80 orders [k]. Lower price cuts revenue on each cake [k]. Point 2: A display fridge lets cafes show the cakes well [app]. It could recover part of the £1,440 lost revenue, but £2,700 must be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Bilbao Basque Cheesecake as it weighs a £2,700 display fridge or cutting the £18 price to £15.",
+        "model_answer": "Point 1: Reducing price from £18 to £15 moves closer to the £11 supermarket slices [k], which may recover the 80 lost cake orders [app], but a lower price cuts revenue on each cake [an]. Point 2: A display fridge lets cafes show the cakes well [k], and it could recover part of the £1,440 lost revenue [app], but the £2,700 cost must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -4015,8 +3995,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Montevideo Mate Gourds.",
-        "model_answer": "Point 1: Cutting price from £26 to £22 reduces the gap to the £18 rival [k]. It may recover 110 sales, but each gourd earns less [k]. Point 2: Engraving adds a personal feature [app]. It may recover the £2,860 loss, but £4,200 must be covered by the 880 monthly gourds [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Montevideo Mate Gourds to respond to a rival selling similar gourds at £18.",
+        "model_answer": "Point 1: Cutting price from £26 to £22 reduces the gap to the £18 rival [k]. It may recover 110 sales [app], but each gourd earns less [an].\n\nPoint 2: Engraving adds a personal feature [k]. It may recover the £2,860 loss [app], but £4,200 must be covered by the 880 monthly gourds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can attract buyers",
@@ -4143,7 +4123,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the mill's competition on Samarkand Paper Makers.",
-        "model_answer": "Point 1: Sheets at £8 undercut the £12 price, so calligraphers may switch [k]. The 190-sheet fall shows demand dropping [k]. Point 2: A press could improve consistency and defend handmade paper [app]. It costs £5,800, more than the £2,280 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Sheets at £8 undercut the £12 price, so calligraphers may switch [k]. The 190-sheet fall shows demand dropping [an].\n\nPoint 2: A press could improve consistency and defend handmade paper [k]. It costs £5,800, more than the £2,280 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rivals can take customers on price",
@@ -4270,7 +4250,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two limitations of the questionnaire for Dushanbe Tea House.",
-        "model_answer": "Point 1: Only 30% of 300 guests wanted longer hours, so most may be content [k]. Changing hours for 540 cups a week could add cost without demand [k]. Point 2: The questionnaire did not ask what else guests want [app]. Spending £1,700 on interviews may reveal more useful issues [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 30% of 300 guests wanted longer hours, so most may be content [k]. Changing hours for 540 cups a week could add cost without demand [an].\n\nPoint 2: The questionnaire did not ask what else guests want [k]. Spending £1,700 on interviews may reveal more useful issues [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Minority views may not justify change",
@@ -4396,21 +4376,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Wroclaw Beer Gardens's customers and its competitors, and assess whether the overall impact on Wroclaw Beer Gardens is likely to be positive or negative. Refer to the case evidence, including £7; £5,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Wroclaw Beer Gardens [k]. For competitors, it may prompt a similar response or make Wroclaw Beer Gardens more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Wroclaw Beer Gardens is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options Wroclaw Beer Gardens could use to recover the 400 pints lost to the £5 pub.",
+        "model_answer": "Point 1: Cutting price from £7 to £6 moves closer to the £5 pub and may recover 400 pints [k] [app]. Each pint earns less, so volume must rise [an].\n\nPoint 2: Live music creates a reason to visit [k]. It could lift sales above 3,200 pints [app], but £8,100 is far above the £2,800 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Price can respond to rivals",
+            "Entertainment can attract customers"
           ],
           "application_max_2": [
-            "wroclaw beer gardens",
-            "customers",
-            "wroclaw beer gardens"
+            "£7 to £6 versus £5 and 400 pints",
+            "£8,100 music and £2,800 loss"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower price needs high volume",
+            "Music cost is very high"
           ]
         },
         "qwen_marking_keys": {
@@ -4524,8 +4503,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Cape Town Wine Shuttles.",
-        "model_answer": "Point 1: Lowering price from £60 to £52 narrows the gap to the £45 rival and may recover 45 seats [k]. Revenue per seat falls, so volume must rise [k]. Point 2: New minibuses can improve comfort and justify £60 [app]. The £6,600 cost is more than twice the £2,700 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Cape Town Wine Shuttles after 45 fewer seats were booked against a £45 rival.",
+        "model_answer": "Point 1: Lowering price from £60 to £52 [app] narrows the gap to the £45 rival and may recover 45 seats [k]. Revenue per seat falls, so volume must rise [an].\n\nPoint 2: New minibuses can improve comfort and justify £60 [k]. The £6,600 cost [app] is more than twice the £2,700 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -4652,7 +4631,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the freezing plant on Luanda Fish Smokehouse.",
-        "model_answer": "Point 1: Fish at £7 undercuts the £10 pack, so traders may switch [k]. The 210-pack fall shows sales are dropping [k]. Point 2: A stall puts smoked fish closer to traders [app]. It may lift sales above 1,500 packs, but £4,400 must be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Fish at £7 undercuts the £10 pack, so traders may switch [k]. The 210-pack fall shows sales are dropping [an].\n\nPoint 2: A stall puts smoked fish closer to traders [k]. It may lift sales above 1,500 packs, but £4,400 must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower prices attract buyers",
@@ -4779,7 +4758,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two weaknesses of the survey for Sofia Rose Oil.",
-        "model_answer": "Point 1: Only 25% of 200 replied, so 150 perfumers are silent [k]. Their views may differ from the 50 replies, weakening decisions on the £90 oil [k]. Point 2: The survey cannot explain why 70 bottles were lost to the £65 lab [app]. Interviews could reveal the real reason [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 200 replied, so 150 perfumers are silent [k]. Their views may differ from the 50 replies, weakening decisions on the £90 oil [an].\n\nPoint 2: The survey cannot explain why 70 bottles were lost to the £65 lab [k]. Interviews could reveal the real reason [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -4905,21 +4884,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Penang Nutmeg Confectionery in this situation and judge which one is better supported by the case evidence. Consider penang, nutmeg in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Penang Nutmeg Confectionery if the case evidence (£13; £9,; £5,200) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix changes for Penang Nutmeg Confectionery.",
+        "model_answer": "Point 1: Cutting price from £13 to £11 moves toward the £9 rival and may recover 260 boxes [k]. Lower price reduces revenue per box [an].\n\nPoint 2: New packaging can attract shoppers in Georgetown shops [k]. It may lift sales above 2,200 boxes, but £5,200 exceeds the £3,380 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Price can respond to rivals",
+            "Packaging can attract buyers"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "penang nutmeg confectionery"
+            "£13 to £11 versus £9 and 260 boxes",
+            "£5,200 redesign and £3,380 loss"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower price needs volume",
+            "Redesign cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -5034,7 +5012,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two strategic options for Reykjavik Woollen Hats.",
-        "model_answer": "Point 1: Reducing price from £38 to £33 narrows the gap to the £27 import and may recover 120 sales [k]. Each hat earns less, so volume must rise [k]. Point 2: A kiosk in the tourist centre puts hats in front of buyers [app]. It may recover the £4,560 loss, but £6,800 must be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Reducing price from £38 to £33 narrows the gap to the £27 import and may recover 120 sales [k]. Each hat earns less, so volume must rise [an].\n\nPoint 2: A kiosk in the tourist centre puts hats in front of buyers [k]. It may recover the £4,560 loss, but £6,800 must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to imports",
@@ -5161,7 +5139,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the travel app's price on Hanoi Water Puppet Tickets.",
-        "model_answer": "Point 1: Seats at £9 undercut the £12 ticket, so tourists may book on the app [k]. The 160-ticket fall shows revenue is already dropping [k]. Point 2: A street kiosk makes tickets easier to buy directly [app]. It could recover the £1,920 loss, but £3,300 must be paid first [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Seats at £9 undercut the £12 ticket, so tourists may book on the app [k]. The 160-ticket fall shows revenue is already dropping [an].\n\nPoint 2: A street kiosk makes tickets easier to buy directly [k]. It could recover the £1,920 loss, but £3,300 must be paid first [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower rival prices attract buyers",
@@ -5288,7 +5266,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two research issues facing Alexandria Flax Weavers.",
-        "model_answer": "Point 1: Only 25% of 400 tailors answered, so 300 views are missing [k]. Their opinions on the £15 linen may differ from the 100 answers [k]. Point 2: The survey may not explain why 140 metres were lost to the £11 factory [app]. Loom repairs address quality, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 400 tailors answered, so 300 views are missing [k]. Their opinions on the £15 linen may differ from the 100 answers [an].\n\nPoint 2: The survey may not explain why 140 metres were lost to the £11 factory [k]. Loom repairs address quality, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -5414,21 +5392,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Medellin Flower Exports is likely to face when applying this approach, and explain how it could affect the business. Recommend how Medellin Flower Exports should respond. Justify your recommendation. Refer to the case evidence, including £3; £2, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Medellin Flower Exports's short-term profit margin [k]. The business should weigh this against the figures in the case (£3; £2) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Medellin Flower Exports to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Medellin Flower Exports after 900 fewer rose stems were ordered this week.",
+        "model_answer": "Point 1: Cutting price to £2.50 moves closer to the £2 rival [app] and may recover 900 stems [k]. Each stem earns less, so volume must rise to protect revenue [an].\n\nPoint 2: A cooler keeps roses fresher and may justify £3 [k] [app]. The £5,100 cost exceeds the £2,700 loss, so extra sales are needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price can respond to rivals",
+            "Better storage can add value"
           ],
           "application_max_2": [
-            "medellin flower exports",
-            "profit",
-            "medellin flower exports"
+            "£3 to £2.50 versus £2 and 900 stems",
+            "£5,100 cooler and £2,700 loss"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Lower price needs more volume",
+            "Cooler cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -5542,8 +5519,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Lisbon Custard Tarts.",
-        "model_answer": "Point 1: Cutting price from £4 to £3.50 narrows the gap to the £3 bakery [k]. It may recover 180 sales, but each tart earns less [k]. Point 2: A window display attracts passers-by [app]. It could recover the £720 loss, but £2,600 must be spent first [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Lisbon Custard Tarts after 180 fewer tarts were sold at £4 when a nearby bakery charged £3.",
+        "model_answer": "Point 1: Cutting price from £4 to £3.50 narrows the gap to the £3 bakery [k]. It may recover 180 sales [app], but each tart earns less [an].\n\nPoint 2: A window display attracts passers-by [k]. It could recover the £720 loss [app], but £2,600 must be spent first [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -5670,7 +5647,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the rival's price on Pokhara Paragliding Club.",
-        "model_answer": "Point 1: Flights at £75 undercut the £95 price, so tourists may switch [k]. The 25-flight drop shows bookings falling [k]. Point 2: New harnesses could support a safety claim for £95 [app]. They cost £5,800, more than the £2,375 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Flights at £75 undercut the £95 price, so tourists may switch [k]. The 25-flight drop shows bookings falling [an].\n\nPoint 2: New harnesses could support a safety claim for £95 [k]. They cost £5,800, more than the £2,375 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower prices attract customers",
@@ -5797,7 +5774,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two limitations of the stall survey.",
-        "model_answer": "Point 1: Only 25% of 500 buyers replied, so 375 views are missing [k]. The £8 spice packs may be judged differently by those silent buyers [k]. Point 2: The survey may not explain the 320 packs lost to the £5 wholesaler [app]. Signage addresses visibility, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 500 buyers replied, so 375 views are missing [k]. The £8 spice packs may be judged differently by those silent buyers [an].\n\nPoint 2: The survey may not explain the 320 packs lost to the £5 wholesaler [k]. Signage addresses visibility, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -5923,21 +5900,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Cork Seaweed Snacks's customers and its competitors, and assess whether the overall impact on Cork Seaweed Snacks is likely to be positive or negative. Refer to the case evidence, including 3,400 bags; £6, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Cork Seaweed Snacks [k]. For competitors, it may prompt a similar response or make Cork Seaweed Snacks more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Cork Seaweed Snacks is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Cork Seaweed Snacks as it weighs a £6,200 vending machine or cutting the £6 price to £5.",
+        "model_answer": "Point 1: Reducing price from £6 to £5 moves closer to the £4 rival [k], which may recover the 410 bags lost this month [app], but each bag earns less [an]. Point 2: A vending machine opens a new place to sell [k], and it could recover the £2,460 loss [app], but the £6,200 cost must be earned back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Price can respond to rivals",
+            "New channels can raise sales"
           ],
           "application_max_2": [
-            "cork seaweed snacks",
-            "customers",
-            "cork seaweed snacks"
+            "£6 to £5 versus £4 and 410 bags",
+            "£6,200 machine and 3,400 bags"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower price needs volume",
+            "Machine cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -6051,8 +6027,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Split Stone Masonry.",
-        "model_answer": "Point 1: Cutting price from £80 to £70 narrows the gap to the £62 importer and may recover 40 orders [k]. Each piece earns less, so volume must rise [k]. Point 2: New tools allow finer carving that may justify £80 [app]. They cost £7,400, well above the £3,200 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Split Stone Masonry to respond to an importer offering stone pieces at £62.",
+        "model_answer": "Point 1: Cutting price from £80 to £70 narrows the gap to the £62 importer [k]. It may recover 40 orders [app], but each piece earns less so volume must rise [an].\n\nPoint 2: New tools allow finer carving that may justify £80 [k]. They cost £7,400, well above the £3,200 loss [app], so the investment takes longer to repay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to imports",
@@ -6179,7 +6155,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of competition on Kakheti Wine Cellars.",
-        "model_answer": "Point 1: Wine at £16 undercuts the £22 bottle, so shops may switch [k]. The 150-bottle drop shows revenue falling [k]. Point 2: Cellar tours can build interest in the £22 wine [app]. They cost £5,600, more than the £3,300 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Wine at £16 undercuts the £22 bottle, so shops may switch [k]. The 150-bottle drop shows revenue falling [an].\n\nPoint 2: Cellar tours can build interest in the £22 wine [k]. They cost £5,600, more than the £3,300 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rivals can take customers on price",
@@ -6306,7 +6282,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two weaknesses of the online poll for Yerevan Apricot Brandy.",
-        "model_answer": "Point 1: Only 30% of 300 replied, so 210 opinions are absent [k]. Their views on the £48 brandy may differ [k]. Point 2: The poll may not explain 65 lost bottles to the £36 rival [app]. New casks address taste, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 30% of 300 replied, so 210 opinions are absent [k]. Their views on the £48 brandy may differ [an].\n\nPoint 2: The poll may not explain 65 lost bottles to the £36 rival [k]. New casks address taste, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -6432,21 +6408,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Queretaro Cheese Makers in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £20; £15,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Queretaro Cheese Makers but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£20; £15,) to target a clearer improvement [k]. Given Queretaro Cheese Makers's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options Queretaro Cheese Makers could use against the dairy selling cheese at £15 a wheel.",
+        "model_answer": "Point 1: Lowering price from £20 to £17 moves closer to the £15 dairy and could recover 200 wheels [k] [app]. Each wheel earns less, so volume must rise [an].\n\nPoint 2: A curing room may improve the £20 cheese [k]. It costs £6,300 [app], more than the £4,000 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Price can meet rival offers",
+            "Better facilities can add value"
           ],
           "application_max_2": [
-            "queretaro cheese makers",
-            "costs",
-            "queretaro cheese makers"
+            "£20 to £17 versus £15 and 200 wheels",
+            "£6,300 room and £4,000 loss"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Lower price needs volume",
+            "Room cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -6560,8 +6535,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Belgrade Street Food.",
-        "model_answer": "Point 1: Cutting price from £7 to £6 closes the gap to the £5 truck [k]. It may recover 110 rolls, but each earns less [k]. Point 2: A canopy makes the stall usable in rain [app]. It could recover the £770 loss, but £2,900 must be paid [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Belgrade Street Food after 110 fewer rolls were sold against a £5 food truck.",
+        "model_answer": "Point 1: Cutting price from £7 to £6 [app] closes the gap to the £5 truck [k]. It may recover 110 rolls, but each earns less [an].\n\nPoint 2: A canopy makes the stall usable in rain [k]. It could recover the £770 loss [app], but £2,900 must be paid [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -6688,7 +6663,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of factory competition on Ulaanbaatar Felt Crafts.",
-        "model_answer": "Point 1: Goods at £17 undercut the £24 price, so tourists may switch [k]. The 95-item drop shows sales falling [k]. Point 2: A workshop could show making felt by hand [app]. It may recover the £2,280 loss, but £4,300 must be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Goods at £17 undercut the £24 price, so tourists may switch [k]. The 95-item drop shows sales falling [an].\n\nPoint 2: A workshop could show making felt by hand [k]. It may recover the £2,280 loss, but £4,300 must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower prices attract buyers",
@@ -6815,7 +6790,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the feedback evidence for Vientiane Sticky Rice.",
-        "model_answer": "Point 1: Only 25% of 200 comments asked for delivery, so most did not [k]. Buying a £1,800 bike for a minority might not recover the 130 lost boxes [k]. Point 2: The book may not say why buyers chose the £4 cart [app]. A £5 box could lose on price even with delivery [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 200 comments asked for delivery, so most did not [k]. Buying a £1,800 bike for a minority might not recover the 130 lost boxes [an].\n\nPoint 2: The book may not say why buyers chose the £4 cart [k]. A £5 box could lose on price even with delivery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Minority requests are risky",
@@ -6941,21 +6916,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ho Chi Minh Cycles is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ho Chi Minh Cycles should respond. Justify your recommendation. Refer to the case evidence, including 540 bikes; £120, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ho Chi Minh Cycles's short-term profit margin [k]. The business should weigh this against the figures in the case (540 bikes; £120) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ho Chi Minh Cycles to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Ho Chi Minh Cycles after 60 fewer city bikes were bought this month.",
+        "model_answer": "Point 1: Reducing price from £120 to £105 moves closer to the £95 importer [k] [app]. It may recover 60 sales, but each bike earns less [an].\n\nPoint 2: A showroom lets riders inspect the £120 bikes [k] [app]. It may recover the £7,200 loss, but £9,600 must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price can respond to rivals",
+            "Display can support sales"
           ],
           "application_max_2": [
-            "ho chi minh cycles",
-            "profit",
-            "ho chi minh cycles"
+            "£120 to £105 versus £95 and 60 bikes",
+            "£9,600 showroom and £7,200 loss"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Lower price needs volume",
+            "Showroom cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -7069,8 +7043,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Lagos Ankara Fabrics.",
-        "model_answer": "Point 1: Cutting price from £11 to £9 narrows the gap to the £8 mill and may recover 300 metres [k]. Each metre earns less, so volume must rise [k]. Point 2: New rollers can improve print quality [app]. They cost £6,700, more than the £3,300 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Lagos Ankara Fabrics after 300 fewer metres of cloth were sold at £11 when a mill charged £8.",
+        "model_answer": "Point 1: Cutting price from £11 to £9 narrows the gap to the £8 mill [k] and may recover 300 metres [app]. Each metre earns less, so volume must rise [an].\n\nPoint 2: New rollers can improve print quality [k]. They cost £6,700, more than the £3,300 loss [app], so the partnership waits longer to recover the outlay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -7197,7 +7171,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the shop's competition on Male Coral Souvenirs.",
-        "model_answer": "Point 1: Items at £13 undercut the £18 price, so tourists may switch [k]. The 100-item fall shows sales dropping [k]. Point 2: A jetty stall puts carvings where tourists land [app]. It may recover the £1,800 loss, but £3,800 is needed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Items at £13 undercut the £18 price, so tourists may switch [k]. The 100-item fall shows sales dropping [an].\n\nPoint 2: A jetty stall puts carvings where tourists land [k]. It may recover the £1,800 loss, but £3,800 is needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower rival prices attract buyers",
@@ -7324,7 +7298,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the tasting evidence for Colombo Ceylon Tea.",
-        "model_answer": "Point 1: Only 7.5% of 800 preferred the new flavour, so most did not [k]. A tasting room for £7,200 may not lift sales of the £14 tins [k]. Point 2: The 200 opinions may not explain the 360 tins lost to the £10 blend [app]. Price could be the real issue [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 7.5% of 800 preferred the new flavour, so most did not [k]. A tasting room for £7,200 may not lift sales of the £14 tins [an].\n\nPoint 2: The 200 opinions may not explain the 360 tins lost to the £10 blend [k]. Price could be the real issue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Small minority preference is weak",
@@ -7450,21 +7424,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Tirana Olive Farms's customers and its competitors, and assess whether the overall impact on Tirana Olive Farms is likely to be positive or negative. Refer to the case evidence, including £16; £12,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Tirana Olive Farms [k]. For competitors, it may prompt a similar response or make Tirana Olive Farms more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Tirana Olive Farms is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Tirana Olive Farms as it weighs £5,500 of extra presses or cutting the £16 price to £14.",
+        "model_answer": "Point 1: Cutting price from £16 to £14 moves toward the £12 rival [k], which may recover the 170 litres lost this month [app], but each litre earns less [an]. Point 2: Extra presses can raise output and quality [k], and they could recover the £2,720 loss [app], but they cost £5,500 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Price can respond to rivals",
+            "Equipment can improve output"
           ],
           "application_max_2": [
-            "tirana olive farms",
-            "customers",
-            "tirana olive farms"
+            "£16 to £14 versus £12 and 170 litres",
+            "£5,500 presses and £2,720 loss"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower price needs volume",
+            "Press cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -7578,8 +7551,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Almaty Ski Rentals.",
-        "model_answer": "Point 1: Cutting price from £40 to £35 narrows the gap to the £30 rival [k]. It may recover 50 sets, but each rental earns less [k]. Point 2: Better boots may justify £40 [app]. They cost £5,000, more than twice the £2,000 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Almaty Ski Rentals to respond to a rival renting ski kits at £30 a week.",
+        "model_answer": "Point 1: Cutting price from £40 to £35 narrows the gap to the £30 rival [k]. It may recover 50 sets [app], but each rental earns less [an].\n\nPoint 2: Better boots may justify £40 [k]. They cost £5,000, more than twice the £2,000 loss [app], so the owner may not recover the outlay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -7703,21 +7676,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Marrakesh Leather Goods is likely to face when applying this approach, and explain how it could affect the business. Recommend how Marrakesh Leather Goods should respond. Justify your recommendation. Refer to the case evidence, including 950 bags; £42, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Marrakesh Leather Goods's short-term profit margin [k]. The business should weigh this against the figures in the case (950 bags; £42) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Marrakesh Leather Goods to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of factory competition on Marrakesh Leather Goods.",
+        "model_answer": "Point 1: Bags at £30 undercut the £42 price, so shops may switch [k]. The 105-bag drop shows sales falling [an].\n\nPoint 2: A tanning vat could improve leather quality and defend £42 [k]. It costs £6,100, more than the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Lower rival prices attract buyers",
+            "Equipment can improve quality"
           ],
           "application_max_2": [
-            "marrakesh leather goods",
-            "profit",
-            "marrakesh leather goods"
+            "£30 versus £42 and 105 fewer bags",
+            "£6,100 vat and 950 bags"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Price gap explains lost sales",
+            "Vat cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -7827,8 +7799,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of the survey for Addis Ababa Coffee Ceremony.",
-        "model_answer": "Point 1: Only 25% of 400 replied, so 300 guests are silent [k]. Their views on the £15 ceremony may differ [k]. Point 2: The survey cannot explain why 60 guests went to the £11 cafe [app]. Interviews could explore that reason [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the 400-guest survey carried out by Addis Ababa Coffee Ceremony.",
+        "model_answer": "Point 1: Only 25% of 400 replied, so 300 guests are silent [k] [app]. Their views on the £15 ceremony may differ [an].\n\nPoint 2: The survey cannot explain why 60 guests went to the £11 cafe [k] [app]. Interviews could explore that reason [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -7950,8 +7922,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Bucharest Carpathian Tours.",
-        "model_answer": "Point 1: Cutting price from £70 to £62 moves closer to the £55 rival [k]. It may recover 30 places, but each trip earns less [k]. Point 2: A booking van can reach tourists in more places [app]. It may lift sales above 260, but £4,800 must be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Bucharest Carpathian Tours after 30 fewer places were booked against a £55 rival.",
+        "model_answer": "Point 1: Cutting price from £70 to £62 [app] moves closer to the £55 rival [k]. It may recover 30 places, but each trip earns less [an].\n\nPoint 2: A booking van can reach tourists in more places [k]. It may lift sales above 260 [app], but £4,800 must be covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -8073,8 +8045,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Riga Amber Workshops.",
-        "model_answer": "Point 1: Lowering price from £50 to £44 narrows the gap to the £38 stall [k]. It may recover 70 sales, but each piece earns less [k]. Point 2: Display lights can show the amber well [app]. They cost £4,600, more than the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Riga Amber Workshops after 70 fewer amber pieces were bought this month.",
+        "model_answer": "Point 1: Lowering price from £50 to £44 narrows the gap to the £38 stall [k] [app]. It may recover 70 sales, but each piece earns less [an].\n\nPoint 2: Display lights can show the amber well [k] [app]. They cost £4,600, more than the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -8196,21 +8168,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Manaus Brazil Nuts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider manaus, brazil in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Manaus Brazil Nuts [k]. If the case figures (£18; £14,; £8,200) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including manaus and brazil [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the trading firm's offer on Manaus Brazil Nuts.",
+        "model_answer": "Point 1: An offer of £14 undercuts £18, so exporters may switch [k]. The 400-sack fall shows sales dropping [an].\n\nPoint 2: A shelling machine may add value to the 3,600 sacks [k]. It costs £8,200, above the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£18; £14,; £8,200)",
-            "Point two: Management can limit the exposure"
+            "Lower rival offers attract buyers",
+            "Processing can add value"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "manaus brazil nuts"
+            "£14 versus £18 and 400 sacks",
+            "£8,200 machine and 3,600 sacks"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price gap explains lost orders",
+            "Machine cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -8321,7 +8292,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey evidence for Dakar Mango Orchards.",
-        "model_answer": "Point 1: Only 25% of 600 replied, so 450 opinions are missing [k]. Their views on the £20 crates may differ [k]. Point 2: The survey may not explain the 450 crates lost to the £15 wholesaler [app]. Cold storage addresses freshness, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 600 replied, so 450 opinions are missing [k]. Their views on the £20 crates may differ [an].\n\nPoint 2: The survey may not explain the 450 crates lost to the £15 wholesaler [k]. Cold storage addresses freshness, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -8443,8 +8414,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix decisions for Brno Wooden Toys.",
-        "model_answer": "Point 1: Reducing price from £28 to £24 moves closer to the £21 importer [k]. It may recover 240 sets, but each earns less [k]. Point 2: A paint line can improve the £28 toys [app]. It costs £5,900, close to the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix decisions for Brno Wooden Toys after 240 fewer wooden sets were sold at £28 when an importer charged £21.",
+        "model_answer": "Point 1: Reducing price from £28 to £24 moves closer to the £21 importer [k]. It may recover 240 sets [app], but each earns less [an].\n\nPoint 2: A paint line can improve the £28 toys [k]. It costs £5,900 [app], close to the monthly loss, so payback is slow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -8566,8 +8537,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Nadi Island Tours.",
-        "model_answer": "Point 1: Cutting price from £55 to £49 narrows the gap to the £44 rival [k]. It may recover 40 seats, but each earns less [k]. Point 2: A new engine can make trips more reliable [app]. It costs £4,300, about twice the weekly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Nadi Island Tours as it weighs a £4,300 new engine or cutting its £55 boat trip price to £49.",
+        "model_answer": "Point 1: Cutting price from £55 to £49 narrows the gap to the £44 rival [k], which may recover the 40 seats lost this week [app], but each seat earns less [an]. Point 2: A new engine can make boat trips more reliable [k], which could protect weekly bookings [app], but it costs £4,300, about twice the weekly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -8689,21 +8660,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Patan Metal Crafts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider patan, metal in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Patan Metal Crafts [k]. If the case figures (£60; £45,; £5,400) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including patan and metal [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the workshop's competition on Patan Metal Crafts.",
+        "model_answer": "Point 1: Pieces at £45 undercut £60, so galleries may switch [k]. The 80-piece drop shows sales falling [an].\n\nPoint 2: New tools may improve casting detail [k]. They cost £5,400, above the annual loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£60; £45,; £5,400)",
-            "Point two: Management can limit the exposure"
+            "Lower prices attract buyers",
+            "Tools can improve quality"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "patan metal crafts"
+            "£45 versus £60 and 80 fewer pieces",
+            "£5,400 tools and 720 pieces"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price gap explains lost orders",
+            "Tool cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -8813,8 +8783,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of the survey for Kandy Spice Gardens.",
-        "model_answer": "Point 1: Only 25% of 500 replied, so 375 views are missing [k]. Their opinions on the £13 packs may differ [k]. Point 2: The survey may not explain the 190 packs lost to the £10 rival [app]. A tasting counter may not solve price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the survey of 500 visitors for Kandy Spice Gardens as it decides whether to cut the £13 price.",
+        "model_answer": "Point 1: Only 25% of 500 replied [app], so 375 views are missing [k] and their opinions on the £13 packs may differ [an].\n\nPoint 2: The survey may not explain the 190 packs lost to the £10 rival [k], as it does not test the £13 price against the £10 rival [app], so a tasting counter may not solve the problem [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -8936,8 +8906,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Ghent Chocolate Shops.",
-        "model_answer": "Point 1: Cutting price from £24 to £21 narrows the gap to the £18 chain [k]. It may recover 150 boxes, but each earns less [k]. Point 2: Window displays attract passers-by [app]. They cost £5,600, more than the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options Ghent Chocolate Shops could use to answer the chain selling pralines at £18 a box.",
+        "model_answer": "Point 1: Cutting price from £24 to £21 narrows the gap to the £18 chain [k] [app]. It may recover 150 boxes, but each earns less [an].\n\nPoint 2: Window displays attract passers-by [k]. They cost £5,600 [app], more than the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -9059,8 +9029,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Vilnius Linen Studio.",
-        "model_answer": "Point 1: Cutting price from £26 to £23 narrows the gap to the £20 mill [k]. It may recover 100 metres, but each earns less [k]. Point 2: A new loom can improve linen quality [app]. It costs £4,900, nearly double the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Vilnius Linen Studio after 100 fewer metres were ordered against a £20 mill price.",
+        "model_answer": "Point 1: Cutting price from £26 to £23 [app] narrows the gap to the £20 mill [k]. It may recover 100 metres, but each earns less [an].\n\nPoint 2: A new loom can improve linen quality [k]. It costs £4,900 [app], nearly double the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -9183,7 +9153,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the rival's price on Sucre Chocolate Makers.",
-        "model_answer": "Point 1: Bars at £7 undercut £10, so shops may switch [k]. The 220-bar drop shows sales falling [k]. Point 2: A roaster could improve the taste of 1,900 bars [app]. It costs £4,700, more than the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Bars at £7 undercut £10, so shops may switch [k]. The 220-bar drop shows sales falling [an].\n\nPoint 2: A roaster could improve the taste of 1,900 bars [k]. It costs £4,700, more than the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower prices attract buyers",
@@ -9306,7 +9276,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey evidence for Asuncion Lace Workshops.",
-        "model_answer": "Point 1: Only 25% of 300 replied, so 225 views are missing [k]. Their views on £22 lace may differ [k]. Point 2: The survey may not explain 85 pieces lost to the £16 importer [app]. A showroom may not solve price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 300 replied, so 225 views are missing [k]. Their views on £22 lace may differ [an].\n\nPoint 2: The survey may not explain 85 pieces lost to the £16 importer [k]. A showroom may not solve price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -9428,8 +9398,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Aarhus Design Furniture.",
-        "model_answer": "Point 1: Lowering price from £150 to £135 closes the gap to the £120 importer [k]. It may recover 50 chairs, but each earns less [k]. Point 2: A showroom lets offices see the chairs [app]. It costs £8,600, above the £7,500 loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Aarhus Design Furniture after 50 fewer chairs were ordered this month.",
+        "model_answer": "Point 1: Lowering price from £150 to £135 closes the gap to the £120 importer [k] [app]. It may recover 50 chairs, but each earns less [an].\n\nPoint 2: A showroom lets offices see the chairs [k] [app]. It costs £8,600, above the £7,500 loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -9551,8 +9521,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Bergen Fjord Cruises.",
-        "model_answer": "Point 1: Cutting price from £85 to £75 narrows the gap to the £68 rival [k]. It may recover 45 seats, but each earns less [k]. Point 2: A bigger boat can carry more tourists [app]. It costs £7,100, nearly twice the weekly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Bergen Fjord Cruises after 45 fewer seats were booked at £85 when a rival charged £68.",
+        "model_answer": "Point 1: Cutting price from £85 to £75 narrows the gap to the £68 rival [k]. It may recover 45 seats [app], but each earns less [an].\n\nPoint 2: A bigger boat can carry more tourists [k]. It costs £7,100 [app], nearly twice the weekly loss, so it takes many weeks to pay back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -9674,21 +9644,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Marrakech Spice Bazaar's customers and its competitors, and assess whether the overall impact on Marrakech Spice Bazaar is likely to be positive or negative. Refer to the case evidence, including 1,800 customers; £9, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Marrakech Spice Bazaar [k]. For competitors, it may prompt a similar response or make Marrakech Spice Bazaar more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Marrakech Spice Bazaar is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of supermarket competition on Marrakech Spice Bazaar.",
+        "model_answer": "Point 1: Spices at £6 undercut £9, so shoppers may switch [k]. The 210-customer drop shows sales falling [an].\n\nPoint 2: A sign can draw attention in the market [k]. It costs £3,900, more than twice the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Lower prices attract buyers",
+            "Signage can raise visibility"
           ],
           "application_max_2": [
-            "marrakech spice bazaar",
-            "customers",
-            "marrakech spice bazaar"
+            "£6 versus £9 and 210 customers",
+            "£3,900 sign and 1,800 customers"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Price gap explains lost trade",
+            "Sign cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -9798,8 +9767,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of the survey for Nairobi Beadwork Coop.",
-        "model_answer": "Point 1: Only 25% of 600 replied, so 450 views are missing [k]. Their views on £19 jewellery may differ [k]. Point 2: The survey may not explain the 120 pieces lost to the £14 stall [app]. Interviews could find the reason [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the survey of 600 tourists for Nairobi Beadwork Coop's bead jewellery pricing.",
+        "model_answer": "Point 1: Only 25% of the 600 tourists replied [k], so 450 views are missing [app], and their views on £19 bead jewellery may differ [an]. Point 2: The survey may not explain the 120 pieces lost to the £14 stall [k], as it did not ask why tourists bought elsewhere [app], so interviews could find the reason [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -9921,8 +9890,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix decisions for Chiang Rai Tea Plantation.",
-        "model_answer": "Point 1: Reducing price from £12 to £10 moves closer to the £9 rival [k]. It may recover 270 packets, but each earns less [k]. Point 2: A drying room can improve tea quality [app]. It costs £5,800, close to twice the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix decisions for Chiang Rai Tea Plantation as a rival sells tea at £9 a packet.",
+        "model_answer": "Point 1: Reducing price from £12 to £10 moves closer to the £9 rival [k]. It may recover 270 packets [app], but each earns less [an].\n\nPoint 2: A drying room can improve tea quality [k]. It costs £5,800, close to twice the monthly loss [app], so the investment takes time to repay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -10044,8 +10013,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Pattaya Boat Charters.",
-        "model_answer": "Point 1: Cutting price from £65 to £57 narrows the gap to the £50 rival [k]. It may recover 35 boats, but each earns less [k]. Point 2: New life jackets improve safety [app]. They cost £5,300, more than double the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Pattaya Boat Charters after losing 35 boat hires a month to the rival charging £50.",
+        "model_answer": "Point 1: Cutting price from £65 to £57 narrows the gap to the £50 rival [k] [app]. It may recover 35 boats, but each earns less [an].\n\nPoint 2: New life jackets improve safety [k]. They cost £5,300 [app], more than double the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -10167,21 +10136,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Siem Reap Craft Schools could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider craft, schools in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Siem Reap Craft Schools [k]. If the case figures (£28; £20,; £3,900) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including craft and schools [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the souvenir shop's competition on Siem Reap Craft Schools.",
+        "model_answer": "Point 1: Carvings at £20 undercut £28, so tourists may switch [k]. The 65-carving drop shows sales falling [an].\n\nPoint 2: A training bench may improve carving skill [k]. It costs £3,900, more than twice the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£28; £20,; £3,900)",
-            "Point two: Management can limit the exposure"
+            "Lower prices attract buyers",
+            "Training can improve quality"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "siem reap craft schools"
+            "£20 versus £28 and 65 fewer carvings",
+            "£3,900 bench and 560 carvings"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price gap explains lost sales",
+            "Bench cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -10292,7 +10260,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey evidence for Yangon Lacquer Ware.",
-        "model_answer": "Point 1: Only 25% of 400 replied, so 300 views are missing [k]. Their views on the £30 bowls may differ [k]. Point 2: The survey may not explain 95 bowls lost to the £22 importer [app]. A drying room addresses quality, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 400 replied, so 300 views are missing [k]. Their views on the £30 bowls may differ [an].\n\nPoint 2: The survey may not explain 95 bowls lost to the £22 importer [k]. A drying room addresses quality, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -10414,8 +10382,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix decisions for Dhaka Jute Bags.",
-        "model_answer": "Point 1: Cutting price from £9 to £8 narrows the gap to the £7 mill [k]. It may recover 320 bags, but each earns less [k]. Point 2: New looms can raise output of the 2,800 bags [app]. They cost £5,700, above the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix decisions for Dhaka Jute Bags after 320 fewer bags were bought against a £7 mill price.",
+        "model_answer": "Point 1: Cutting price from £9 to £8 [app] narrows the gap to the £7 mill [k]. It may recover 320 bags, but each earns less [an].\n\nPoint 2: New looms can raise output of the 2,800 bags [k]. They cost £5,700 [app], above the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -10537,8 +10505,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Karachi Fashion House.",
-        "model_answer": "Point 1: Cutting price from £45 to £39 narrows the gap to the £35 rival [k]. It may recover 80 sales, but each earns less [k]. Point 2: A studio can display dresses to boutiques [app]. It costs £6,400, well above the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Karachi Fashion House after 80 fewer dresses were bought this month.",
+        "model_answer": "Point 1: Cutting price from £45 to £39 narrows the gap to the £35 rival [k] [app]. It may recover 80 sales, but each earns less [an].\n\nPoint 2: A studio can display dresses to boutiques [k] [app]. It costs £6,400, well above the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -10661,7 +10629,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the workshop's price on Agra Marble Inlay.",
-        "model_answer": "Point 1: Tiles at £27 undercut £36, so hotels may switch [k]. The 85-tile drop shows sales falling [k]. Point 2: Finer tools may improve detail and justify £36 [app]. They cost £5,200, above the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Tiles at £27 undercut £36, so hotels may switch [k]. The 85-tile drop shows sales falling [an].\n\nPoint 2: Finer tools may improve detail and justify £36 [k]. They cost £5,200, above the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower prices attract buyers",
@@ -10784,7 +10752,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey for Jaipur Block Prints.",
-        "model_answer": "Point 1: Only 25% of 500 replied, so 375 views are missing [k]. Their views on the £14 cotton may differ [k]. Point 2: The survey may not explain 200 metres lost to the £10 factory [app]. New blocks may not solve price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 500 replied, so 375 views are missing [k]. Their views on the £14 cotton may differ [an].\n\nPoint 2: The survey may not explain 200 metres lost to the £10 factory [k]. New blocks may not solve price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -10906,8 +10874,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Kochi Spice Boats.",
-        "model_answer": "Point 1: Lowering price from £8 to £7 closes the gap to the £6 stall [k]. It may recover 150 customers, but each earns less [k]. Point 2: A second boat can reach more customers [app]. It costs £3,500, more than double the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Kochi Spice Boats after 150 fewer customers came at £8 when a market stall charged £6.",
+        "model_answer": "Point 1: Lowering price from £8 to £7 closes the gap to the £6 stall [k]. It may recover 150 customers [app], but each earns less [an].\n\nPoint 2: A second boat can reach more customers [k]. It costs £3,500 [app], more than double the monthly loss, so the owner needs a loan or savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -11029,8 +10997,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Panaji Seafood Shacks.",
-        "model_answer": "Point 1: Cutting price from £16 to £14 narrows the gap to the £12 shack [k]. It may recover 100 meals, but each earns less [k]. Point 2: A larger grill can serve more meals [app]. It costs £4,800, three times the weekly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Panaji Seafood Shacks as it weighs a £4,800 larger grill or cutting its £16 meal price to £14.",
+        "model_answer": "Point 1: Cutting price from £16 to £14 narrows the gap to the £12 shack [k], which may recover the 100 lost meals [app], but each meal earns less [an]. Point 2: A larger grill can serve more meals [k], which could recover the weekly loss [app], but it costs £4,800, three times that loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -11152,21 +11120,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Zanzibar Clove Farms could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider zanzibar, clove in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Zanzibar Clove Farms [k]. If the case figures (£15; £11,; £6,300) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including zanzibar and clove [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the trading firm's offer on Zanzibar Clove Farms.",
+        "model_answer": "Point 1: An offer of £11 undercuts £15, so exporters may switch [k]. The 220-kilo drop shows sales falling [an].\n\nPoint 2: Drying racks could improve quality and defend £15 [k]. They cost £6,300, about twice the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£15; £11,; £6,300)",
-            "Point two: Management can limit the exposure"
+            "Lower rival offers attract buyers",
+            "Equipment can add value"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "zanzibar clove farms"
+            "£11 versus £15 and 220 fewer kilos",
+            "£6,300 racks and 1,900 kilos"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price gap explains lost orders",
+            "Rack cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -11276,8 +11243,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of the survey for Victoria Falls Crafts.",
-        "model_answer": "Point 1: Only 25% of 300 replied, so 225 views are missing [k]. Their views on £22 carvings may differ [k]. Point 2: The survey may not explain 75 pieces lost to the £16 shop [app]. A kiosk may not solve price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the survey of 300 visitors for Victoria Falls Crafts as it decides whether to cut the £22 price.",
+        "model_answer": "Point 1: Only 25% of 300 replied [app], so 225 views are missing [k] and their views on £22 carvings may differ [an].\n\nPoint 2: The survey may not explain 75 pieces lost to the £16 shop [k], as it does not test the £22 price against the £16 shop [app], so a kiosk may not solve the problem [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -11399,8 +11366,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix decisions for Harare Flower Growers.",
-        "model_answer": "Point 1: Cutting price from £4 to £3.50 closes the gap to the £3 rival [k]. It may recover 600 stems, but each earns less [k]. Point 2: A greenhouse can raise output of the 5,200 stems [app]. It costs £6,600, well above the weekly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix decisions Harare Flower Growers could make after losing 600 rose stem orders to a £3 rival.",
+        "model_answer": "Point 1: Cutting price from £4 to £3.50 closes the gap to the £3 rival [k] [app]. It may recover 600 stems, but each earns less [an].\n\nPoint 2: A greenhouse can raise output of the 5,200 stems [k]. It costs £6,600 [app], well above the weekly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -11522,8 +11489,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Lusaka Beaded Sandals.",
-        "model_answer": "Point 1: Cutting price from £24 to £21 narrows the gap to the £18 importer [k]. It may recover 90 pairs, but each earns less [k]. Point 2: New tools may improve beading quality [app]. They cost £4,400, double the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Lusaka Beaded Sandals after 90 fewer pairs were bought against an £18 importer.",
+        "model_answer": "Point 1: Cutting price from £24 to £21 [app] narrows the gap to the £18 importer [k]. It may recover 90 pairs, but each earns less [an].\n\nPoint 2: New tools may improve beading quality [k]. They cost £4,400 [app], double the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to imports",
@@ -11645,21 +11612,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Gaborone Craft Market in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £20; £15,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Gaborone Craft Market but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£20; £15,) to target a clearer improvement [k]. Given Gaborone Craft Market's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of supermarket competition on Gaborone Craft Market.",
+        "model_answer": "Point 1: Baskets at £15 undercut £20, so shoppers may switch [k]. The 85-buyer drop shows sales falling [an].\n\nPoint 2: Better stalls can improve display [k]. They cost £3,800, more than twice the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Lower prices attract buyers",
+            "Stalls can raise visibility"
           ],
           "application_max_2": [
-            "gaborone craft market",
-            "costs",
-            "gaborone craft market"
+            "£15 versus £20 and 85 fewer buyers",
+            "£3,800 stalls and 720 buyers"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Price gap explains lost trade",
+            "Stall cost is high"
           ]
         },
         "qwen_marking_keys": {
@@ -11770,7 +11736,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey for Windhoek Karakul Sheep.",
-        "model_answer": "Point 1: Only 25% of 400 replied, so 300 views are missing [k]. Their views on £55 pelts may differ [k]. Point 2: The survey may not explain 120 pelts lost to the £44 rival [app]. Fencing may not solve price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 400 replied, so 300 views are missing [k]. Their views on £55 pelts may differ [an].\n\nPoint 2: The survey may not explain 120 pelts lost to the £44 rival [k]. Fencing may not solve price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -11892,8 +11858,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two marketing mix options for Maseru Mohair.",
-        "model_answer": "Point 1: Reducing price from £18 to £16 moves closer to the £14 mill [k]. It may recover 160 balls, but each earns less [k]. Point 2: New spindles can improve yarn quality [app]. They cost £5,600, nearly double the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two marketing mix options for Maseru Mohair after 160 fewer balls of mohair yarn were bought this month.",
+        "model_answer": "Point 1: Reducing price from £18 to £16 moves closer to the £14 mill [k] [app]. It may recover 160 balls, but each earns less [an].\n\nPoint 2: New spindles can improve yarn quality [k] [app]. They cost £5,600, nearly double the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -12015,8 +11981,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Mbabane Craft Brews.",
-        "model_answer": "Point 1: Cutting price from £7 to £6 narrows the gap to the £5 rival [k]. It may recover 190 bottles, but each earns less [k]. Point 2: A bottling line can improve presentation of 1,600 bottles [app]. It costs £3,900, about three times the loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Mbabane Craft Brews after 190 fewer bottles were sold at £7 when a rival charged £5.",
+        "model_answer": "Point 1: Cutting price from £7 to £6 narrows the gap to the £5 rival [k]. It may recover 190 bottles [app], but each earns less [an].\n\nPoint 2: A bottling line can improve presentation of 1,600 bottles [k]. It costs £3,900 [app], about three times the loss, so the outlay takes long to recover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",
@@ -12139,7 +12105,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two issues with the survey for Roseau Bay Rum.",
-        "model_answer": "Point 1: Only 25% of 300 replied, so 225 views are missing [k]. Their views on £32 rum may differ [k]. Point 2: The survey may not explain 65 bottles lost to the £24 rival [app]. New casks address taste, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 300 replied, so 225 views are missing [k]. Their views on £32 rum may differ [an].\n\nPoint 2: The survey may not explain 65 bottles lost to the £24 rival [k]. New casks address taste, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -12262,7 +12228,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems with the panel evidence for Kingston Blue Mountain Coffee.",
-        "model_answer": "Point 1: Only 25% of 600 gave ratings, so 450 views are missing [k]. Silent drinkers may judge the £26 coffee differently [k]. Point 2: The panel may not explain 240 bags lost to the £20 rival [app]. A roaster addresses quality, not price [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Only 25% of 600 gave ratings, so 450 views are missing [k]. Silent drinkers may judge the £26 coffee differently [an].\n\nPoint 2: The panel may not explain 240 bags lost to the £20 rival [k]. A roaster addresses quality, not price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Low response may bias results",
@@ -12385,7 +12351,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two marketing mix decisions for Port of Spain Steel Pans.",
-        "model_answer": "Point 1: Cutting price from £180 to £160 narrows the gap to the £140 workshop [k]. It may recover 40 sales, but each earns less [k]. Point 2: Tuning tools can improve sound quality [app]. They cost £8,400, above the annual loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Cutting price from £180 to £160 narrows the gap to the £140 workshop [k]. It may recover 40 sales, but each earns less [an].\n\nPoint 2: Tuning tools can improve sound quality [k]. They cost £8,400, above the annual loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can meet rival offers",
@@ -12507,8 +12473,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two options for Georgetown Cashew Nuts.",
-        "model_answer": "Point 1: Cutting price from £17 to £15 narrows the gap to the £13 rival [k]. It may recover 200 packs, but each earns less [k]. Point 2: A roaster may improve the 1,700 packs [app]. It costs £5,900, above the monthly loss [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two options for Georgetown Cashew Nuts as it weighs a £5,900 roaster or cutting its £17 pack price to £15.",
+        "model_answer": "Point 1: Cutting price from £17 to £15 narrows the gap to the £13 rival [k], which may recover the 200 packs lost this month [app], but each pack earns less [an]. Point 2: A roaster may improve the 1,700 packs sold each month [k], which could raise quality and sales [app], but it costs £5,900, above the monthly loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Price can respond to rivals",

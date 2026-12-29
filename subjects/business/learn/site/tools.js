@@ -945,18 +945,36 @@
   }).catch(() => ({}));
   const p1Pos = id => { const m = /^P1_(?:U(\d)_)?SET_(\d+)$/.exec(String(id)); return m ? (m[1] ? (+m[2] - 1) * 6 + +m[1] : +m[2]) : 0; };
   const p1UnitOf = s => (/Unit\s+(\d)/.exec(s.unit || '') || [])[1] || '';
+  /* Paper 2: the old machine-made cases are left out (paper2-index.json left_out). The 300 written cases sit in the
+     chunks flagged handWritten (one per syllabus section), which every Paper 2 mock loads: the only cases a paper is
+     built from are the ones the site offers. */
+  const P2_LEFT_OUT = new Set();
+  const P2_NEW_CHUNKS = [];
   const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
+    (idx.left_out || []).forEach(pos => P2_LEFT_OUT.add(Number(pos)));
+    const secs = Array.isArray(idx.sections) && idx.sections.length ? idx.sections : [];
+    const hand = secs.filter(s => s.handWritten).map(s => +s.n);
+    hand.forEach(n => { if (P2_NEW_CHUNKS.indexOf(n) < 0) P2_NEW_CHUNKS.push(n); });
+    P2_NEW_CHUNKS.sort((a, b) => a - b);
+    if (secs.length) return secs.map(s => +s.n).filter(n => hand.indexOf(n) < 0);
     const size = idx.sectionSize || 55;
     return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
   }).catch(() => [1, 2, 3, 4, 5, 6]);
+  const p2Pos = id => { const m = /^P2_SET_(\d+)$/.exec(String(id)); return m ? +m[1] : 0; };
   const p1Sec = (n, unit) => P1_CHUNKS.then(byUnit => {
     const nums = unit && byUnit[unit] && byUnit[unit].length ? byUnit[unit] : (byUnit[String(n)] || [n]);
     return Promise.all(nums.map(k => chunkJSON(`paper1.sections/paper1-section-${k}.json`))).then(parts => [].concat(...parts));
   });
   const p2Sec = n => P2_CHUNKS.then(nums => {
+    const k = Math.max(1, Number(n) || 1);
+    /* Written cases first: section k of a Paper 2 mock takes its own chunk of new cases (50 of them). */
+    if (P2_NEW_CHUNKS.length) {
+      const pick = P2_NEW_CHUNKS.length >= k ? [P2_NEW_CHUNKS[k - 1]] : P2_NEW_CHUNKS.slice();
+      return Promise.all(pick.map(c => chunkJSON(`paper2.sections/paper2-section-${c}.json`))).then(parts => [].concat(...parts));
+    }
     const per = Math.max(1, Math.ceil(nums.length / 6));
-    const from = (Math.max(1, Number(n) || 1) - 1) * per + 1;
-    return Promise.all(nums.slice(from - 1, from - 1 + per).map(k => chunkJSON(`paper2.sections/paper2-section-${k}.json`))).then(parts => [].concat(...parts));
+    const from = (k - 1) * per + 1;
+    return Promise.all(nums.slice(from - 1, from - 1 + per).map(c => chunkJSON(`paper2.sections/paper2-section-${c}.json`))).then(parts => [].concat(...parts));
   });
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
@@ -992,6 +1010,7 @@
     function choose(c, pool) {
       /* the chunks hold every section, so keep the cases of the section the student chose */
       if (c.paper === 1) { const keep = pool.filter(s => !P1_LEFT_OUT.has(p1Pos(s.scenario_id)) && (p1Unit === 'mixed' || p1UnitOf(s) === p1Unit)); if (keep.length >= 4) pool = keep; }
+      if (c.paper === 2) { const keep = pool.filter(s => !P2_LEFT_OUT.has(p2Pos(s.scenario_id))); if (keep.length >= 4) pool = keep; }
       const done = doneIds(), isDone = (sid, q) => done.includes(c.paper === 1 ? sid + '_' + q.part : sid + '-' + q.number);
       if (c.id === 'paper1_full_exam') {
         const M = { a: 2, b: 4, c: 6, d: 8 }, full = s => ['a', 'b', 'c', 'd'].every(p => (s.questions || []).some(q => q.part === p && q.mark_value === M[p]));
@@ -1014,7 +1033,8 @@
     function poolFor(c, src) {
       const load = (paper, n, unit) => (paper === 1 ? p1Sec(n, unit) : p2Sec(n));
       if (src && Array.isArray(src.secs) && src.secs.length) return Promise.all(src.secs.map(n => load(c.paper, n, String(n)))).then(a => [].concat(...a));
-      let secs; if (c.paper === 2) secs = [1 + Math.floor(Math.random() * 6)]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
+      /* Paper 2 mocks are built from all six written-case chunks (one per syllabus section), so the pool is the full set of 300 offered cases. */
+      let secs; if (c.paper === 2) secs = [1, 2, 3, 4, 5, 6]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
       return Promise.all(secs.map(n => load(c.paper, n, String(n)))).then(a => { const pool = [].concat(...a); pool._secs = secs; return pool; });
     }
     function start(id, draft) {
@@ -1458,7 +1478,7 @@
     const pool = () => { const w = st.wrong ? new Set(wrongIds()) : null; return mFilter(items).filter(q => (st.chapter === 'all' || q.chapter === st.chapter) && (!w || w.has(q.id))); };
     function newSet() { clearDraft(); if (st.chapter !== 'all' && !chapters().includes(st.chapter)) st.chapter = 'all'; st.qs = pick(pool(), st.size); Object.assign(st, { i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' }); draw(); }
     function load(then) {
-      const my = ++token; body.querySelector('.bt-dr-main').innerHTML = `<p class="def-wait">Loading ${st.section === 'all' ? 'all 12,000 questions' : 'Section ' + st.section + ' questions'}…</p>`;
+      const my = ++token; body.querySelector('.bt-dr-main').innerHTML = `<p class="def-wait">Loading ${st.section === 'all' ? 'all 11,965 questions' : 'Section ' + st.section + ' questions'}…</p>`;
       const p = st.section !== 'all' ? mcqSection(st.section) : st.wrong ? Promise.all([...new Set(wrongIds().map(secOfId).filter(Boolean))].map(mcqSection)).then(a => [].concat(...a)) : mcqAll();
       p.then(a => { if (!alive() || my !== token) return; items = a; then ? then() : newSet(); }).catch(err => { if (alive()) body.querySelector('.bt-dr-main').innerHTML = `<div class="bt-empty"><p>The question bank did not load: ${esc(err.message)}</p></div>`; });
     }

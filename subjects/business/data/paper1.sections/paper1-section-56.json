@@ -185,21 +185,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Mekong Bamboo Craft in this situation and judge which one is better supported by the case evidence. Consider mekong, bamboo in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Mekong Bamboo Craft if the case evidence (£38,000; £21,000; £9,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible causes of cash flow problems for Mekong Bamboo Craft.",
+        "model_answer": "Point 1: Customers may pay late [k], so the £38,000 of monthly revenue may not arrive before the £34,000 of bills are due in Hanoi [app], leaving the partnership unable to pay suppliers on time [an].\n\nPoint 2: Buying the £15,000 van creates a large one-off outflow [k], which could exceed the £4,000 monthly surplus [app], so the firm could run short of cash despite being profitable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Late payment by customers reduces inflows",
+            "Large capital purchases create sudden outflows"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "mekong bamboo craft"
+            "£38,000 revenue may lag behind £34,000 bills in Hanoi",
+            "£15,000 van exceeds the £4,000 monthly surplus"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Late inflows cause a short-term liquidity gap",
+            "A profitable firm can still lack cash"
           ]
         },
         "qwen_marking_keys": {
@@ -313,21 +312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sertao Ceramics is likely to face when applying this approach, and explain how it could affect the business. Recommend how Sertao Ceramics should respond. Justify your recommendation. Refer to the case evidence, including £720,000; £450,000,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Sertao Ceramics's short-term profit margin [k]. The business should weigh this against the figures in the case (£720,000; £450,000,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Sertao Ceramics to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Sertao Ceramics could increase its net profit.",
+        "model_answer": "Point 1: Cutting cost of sales would raise gross profit [k], so reducing the £450,000 spent on materials and labour directly increases the £270,000 gross profit in Recife [app], which flows through to the £85,000 net profit [an].\n\nPoint 2: Raising prices could lift the £720,000 revenue by the planned 12% [k], adding revenue without extra cost of sales [app], although a rival's 8% price cut may make tiles harder to sell [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Lower cost of sales raises gross profit",
+            "Higher prices can raise revenue"
           ],
           "application_max_2": [
-            "sertao ceramics",
-            "profit",
-            "sertao ceramics"
+            "Reduce the £450,000 cost of sales in Recife",
+            "A 12% rise on £720,000 revenue"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Profit flows through to the £85,000 net figure",
+            "Rival's 8% cut may limit sales"
           ]
         },
         "qwen_marking_keys": {
@@ -441,21 +439,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Vistula Timber Joinery in this situation and judge which one is better supported by the case evidence. Consider vistula, timber in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Vistula Timber Joinery if the case evidence (£96,000; £44,000,; £18,000,) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two differences between current assets and non-current assets for Vistula Timber Joinery.",
+        "model_answer": "Point 1: Current assets such as the £18,000 of inventories and £20,000 of receivables are turned into cash within a year [k], whereas the £96,000 of workshop assets in Gdansk are kept for long-term use [app], so they support different operating needs [an].\n\nPoint 2: Current assets change constantly as frames are made and sold [k], while non-current assets like machinery are bought rarely and last many years [app], meaning the £44,000 current figure is more volatile than the £96,000 figure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Current assets convert to cash within one year",
+            "Non-current assets are for long-term use"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "vistula timber joinery"
+            "£18,000 inventories and £20,000 receivables versus £96,000 in Gdansk",
+            "£44,000 current assets change more often"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Different time horizons support different needs",
+            "Current asset figure is more volatile"
           ]
         },
         "qwen_marking_keys": {
@@ -569,21 +566,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Atlas Spice Mills in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £180,000,; £70,000,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Atlas Spice Mills but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£180,000,; £70,000,) to target a clearer improvement [k]. Given Atlas Spice Mills's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of using ratio analysis to judge Atlas Spice Mills.",
+        "model_answer": "Point 1: Ratios use a single snapshot [k], so the 2.0 : 1 current ratio at £180,000 of assets may hide seasonal changes in spice stocks in Casablanca [app], giving a misleading picture of liquidity over the year [an].\n\nPoint 2: Comparisons depend on the rival being similar [k], and its 2.4 : 1 ratio may reflect a different product mix [app], so a simple comparison of ratios may not fairly judge Atlas Spice Mills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Ratios are based on a single point in time",
+            "Comparisons require similar businesses"
           ],
           "application_max_2": [
-            "atlas spice mills",
-            "costs",
-            "atlas spice mills"
+            "2.0 : 1 may hide seasonal stock changes in Casablanca",
+            "Rival's 2.4 : 1 may reflect different products"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Snapshot can mislead over the year",
+            "Comparison may be unfair"
           ]
         },
         "qwen_marking_keys": {
@@ -697,21 +693,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Rift Valley Dairy? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £60,000; £75,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Rift Valley Dairy's position in the case (£60,000; £75,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Rift Valley Dairy can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of using share capital rather than a bank loan for Rift Valley Dairy.",
+        "model_answer": "Point 1: Share capital does not have to be repaid [k], so the £75,000 contributed by members in Nakuru eases cash flow in the seasonal months [app], unlike a loan with fixed interest [an].\n\nPoint 2: Members who invest become more committed to the cooperative [k], so they may support the £75,000 pasteuriser project [app], whereas a bank is only interested in the £33,750 of interest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Share capital need not be repaid",
+            "Investors may become more committed"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "rift valley dairy"
+            "£75,000 from Nakuru members eases seasonal cash flow",
+            "Bank focuses on £33,750 interest"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "No fixed repayment helps a seasonal business",
+            "Local investors support the project"
           ]
         },
         "qwen_marking_keys": {
@@ -720,7 +715,7 @@
             "Nakuru",
             "£33,750",
             "share capital",
-            "private limited company"
+            "cooperative"
           ]
         }
       },
@@ -825,21 +820,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Highland Weavers's customers and its competitors, and assess whether the overall impact on Highland Weavers is likely to be positive or negative. Refer to the case evidence, including £28,000; £19,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Highland Weavers [k]. For competitors, it may prompt a similar response or make Highland Weavers more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Highland Weavers is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Highland Weavers should prepare a cash flow forecast.",
+        "model_answer": "Point 1: It reveals a small £500 surplus in Edinburgh [k], so the owner can see that the £3,200 opening cash is barely growing [app], and plan for the £9,000 order requiring materials [an].\n\nPoint 2: It highlights when the £5,000 overdraft might be needed [k], because 60 days' credit delays the £9,000 inflow [app], allowing the firm to arrange borrowing before cash runs out [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Forecasts reveal expected surplus or deficit",
+            "They help plan borrowing in advance"
           ],
           "application_max_2": [
-            "highland weavers",
-            "customers",
-            "highland weavers"
+            "£500 surplus on £3,200 opening cash in Edinburgh",
+            "£9,000 order on 60 days' credit"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Slow growth signals a need to plan",
+            "Early borrowing avoids a cash crisis"
           ]
         },
         "qwen_marking_keys": {
@@ -953,21 +947,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Cacao Sol may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £12; £480,000, in your answer.",
-        "model_answer": "A risk Cacao Sol may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£12; £480,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors Cacao Sol should consider before launching the £16 premium bar.",
+        "model_answer": "Point 1: The higher price of £16 versus £12 could raise revenue per bar in Quito [k], but the extra £2 cost reduces the gain to £2 per bar [app], so the £70,000 net profit may not rise much [an].\n\nPoint 2: Customer demand is uncertain [k], and the £110,000 of existing expenses may grow if the launch needs marketing [app], which could wipe out the extra margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Higher price may raise revenue",
+            "Demand and extra costs are uncertain"
           ],
           "application_max_2": [
-            "cacao sol",
-            "cash flow",
-            "cacao sol"
+            "£16 versus £12 with £2 extra cost in Quito",
+            "£110,000 expenses may rise with marketing"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Net gain is only £2 per bar",
+            "Extra costs may erase the margin"
           ]
         },
         "qwen_marking_keys": {
@@ -1081,21 +1074,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Danube Glassworks is likely to face when applying this approach, and explain how it could affect the business. Recommend how Danube Glassworks should respond. Justify your recommendation. Refer to the case evidence, including £410,000; £132,000,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Danube Glassworks's short-term profit margin [k]. The business should weigh this against the figures in the case (£410,000; £132,000,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Danube Glassworks to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two features of the statement of financial position of Danube Glassworks, including its £150,000 long-term loans.",
+        "model_answer": "Point 1: The £410,000 of non-current assets in Budapest shows long-term investment in plant [k], which supports bottle production over many years [app], unlike the £132,000 of assets that turn over quickly [an].\n\nPoint 2: The £150,000 of long-term loans is a claim on future assets [k], so the business must generate enough profit to service this debt [app], while the £88,000 of current liabilities needs near-term cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Non-current assets show long-term investment",
+            "Loans are claims on future assets"
           ],
           "application_max_2": [
-            "danube glassworks",
-            "profit",
-            "danube glassworks"
+            "£410,000 plant in Budapest versus £132,000 current assets",
+            "£150,000 loans and £88,000 current liabilities"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Long-term assets support steady production",
+            "Different claims have different time pressures"
           ]
         },
         "qwen_marking_keys": {
@@ -1209,21 +1201,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Sahara Dates Processing? Weigh the possible costs against the benefits and reach a justified conclusion. Consider sahara, dates in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Sahara Dates Processing's position in the case, including sahara and dates [k]. That can raise revenue beyond the current figures (£120,000,; £48,000; £60,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the owner of Sahara Dates Processing could improve the gross profit margin.",
+        "model_answer": "Point 1: Raising selling prices would lift the £360,000 revenue in Tunis [k], so the £144,000 gross profit would grow without extra cost [app], improving the 40% margin [an].\n\nPoint 2: Reducing the cost of the £48,000 of inventories would lower cost of sales [k], increasing gross profit from £144,000 [app], though lower-quality dates could harm sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Higher prices can raise gross profit margin",
+            "Lower purchase costs raise gross profit"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "sahara dates processing"
+            "Increase £360,000 revenue in Tunis",
+            "Cut the £48,000 inventory cost"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Margin improves without extra volume",
+            "Quality may suffer if costs are cut"
           ]
         },
         "qwen_marking_keys": {
@@ -1337,21 +1328,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Chao Phraya Rice Mills in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £90,000; 10%, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Chao Phraya Rice Mills but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£90,000; 10%) to target a clearer improvement [k]. Given Chao Phraya Rice Mills's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of leasing the dryer rather than borrowing £90,000 for Chao Phraya Rice Mills.",
+        "model_answer": "Point 1: Leasing needs no large upfront payment [k], so the Bangkok partners keep cash for seasonal rice purchases instead of spending £90,000 [app], which suits uneven cash flow [an].\n\nPoint 2: The £18,000 a year lease is a fixed cost [k], compared with £9,000 annual interest plus repaying the £90,000 loan [app], so budgeting is simpler for the partnership [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Leasing avoids a large upfront cost",
+            "Lease payments are predictable"
           ],
           "application_max_2": [
-            "chao phraya rice mills",
-            "costs",
-            "chao phraya rice mills"
+            "£18,000 a year versus £90,000 loan in Bangkok",
+            "£9,000 interest plus loan repayment"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Cash is preserved for seasonal needs",
+            "Fixed payments ease budgeting"
           ]
         },
         "qwen_marking_keys": {
@@ -1465,21 +1455,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Andean Knitwear? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £22,000; £14,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Andean Knitwear's position in the case (£22,000; £14,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Andean Knitwear can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two actions Andean Knitwear could take to improve its July cash position.",
+        "model_answer": "Point 1: Chasing the £14,000 owed by credit customers in Cusco would add an inflow [k], turning the -£4,000 net flow into a surplus [app], so the owner could pay suppliers without borrowing [an].\n\nPoint 2: Taking 30 days' credit from the supplier delays the £16,000 materials payment [k], easing the July outflow [app], though it may damage the supplier relationship if overused [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Collecting receivables increases cash inflow",
+            "Delaying payments improves short-term cash"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "andean knitwear"
+            "£14,000 owed in Cusco versus -£4,000 net flow",
+            "30 days' credit on £16,000 materials"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Collection avoids the need to borrow",
+            "Delayed payment may harm relationships"
           ]
         },
         "qwen_marking_keys": {
@@ -1593,21 +1582,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Marga Seafood and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider marga, seafood in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Marga Seafood [k]. Whether that outweighs the spending depends on the case figures (£1,200,000,; £780,000; £260,000) [k]. Point two: Rivals may copy the move or undercut Marga Seafood in response, changing the competitive balance described in the case, including marga and seafood [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 6% fall in export prices on Marga Seafood.",
+        "model_answer": "Point 1: A 6% price fall lowers revenue in Jakarta [k], so the £1,200,000 figure would fall by £72,000 if volumes are unchanged [app], reducing the £420,000 gross profit [an].\n\nPoint 2: Lower revenue squeezes profit after the £260,000 of expenses [k], so the firm may need to cut the £780,000 cost of sales [app], or profit will fall sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Lower prices reduce revenue",
+            "Profit is squeezed if costs stay fixed"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "marga seafood"
+            "6% of £1,200,000 is £72,000 in Jakarta",
+            "£780,000 cost of sales may need cutting"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Gross profit falls with revenue",
+            "Costs must adjust to protect profit"
           ]
         },
         "qwen_marking_keys": {
@@ -1721,21 +1709,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Carpathian Furniture may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £150,000,; £60,000,, in your answer.",
-        "model_answer": "A risk Carpathian Furniture may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£150,000,; £60,000,) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two points about the liquidity of Carpathian Furniture shown by these figures.",
+        "model_answer": "Point 1: The £72,000 of current assets exceeds the £22,000 owed to suppliers in Cluj [k], so short-term debts look covered [app], though £35,000 is tied up in inventories that may sell slowly [an].\n\nPoint 2: The £9,000 of cash is small compared with the £70,000 mortgage [k], so cash for daily costs is limited [app], and the business relies on converting stock and receivables [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Current assets should cover short-term debts",
+            "Cash level shows immediate liquidity"
           ],
           "application_max_2": [
-            "carpathian furniture",
-            "cash flow",
-            "carpathian furniture"
+            "£72,000 assets versus £22,000 suppliers in Cluj",
+            "£9,000 cash versus £70,000 mortgage"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Inventories may be slow to convert",
+            "Daily spending depends on stock sales"
           ]
         },
         "qwen_marking_keys": {
@@ -1849,21 +1836,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Nile Cotton Ginning could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider cotton, ginning in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Nile Cotton Ginning [k]. If the case figures (£240,000,; £96,000; £120,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including cotton and ginning [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of comparing Nile Cotton Ginning with the competitor's ratios.",
+        "model_answer": "Point 1: The competitor's 1.6 : 1 current ratio may reflect a different stock mix [k], so the 1.2 : 1 acid test in Alexandria is not directly comparable [app], making judgements unreliable [an].\n\nPoint 2: A single year's figures can be distorted by timing [k], such as a large £96,000 inventory purchase near the year end [app], so neither ratio shows the normal liquidity position [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£240,000,; £96,000; £120,000)",
-            "Point two: Management can limit the exposure"
+            "Different businesses may not be comparable",
+            "Single-year figures can be distorted"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "nile cotton ginning"
+            "1.6 : 1 rival versus 1.2 : 1 acid test in Alexandria",
+            "£96,000 inventory purchase timing"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Comparisons may mislead",
+            "Year-end timing distorts the picture"
           ]
         },
         "qwen_marking_keys": {
@@ -1977,21 +1963,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Sierra Nel's Hats's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £12,000; £20,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Sierra Nel's Hats's customers may respond differently to the change (£12,000; £20,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Sierra Nel's Hats should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of the microfinance loan over the friend's offer for Sierra Nel's Hats.",
+        "model_answer": "Point 1: The owner keeps all the profit [k], because a £4,800 interest cost is fixed while the friend would take half the profits in Freetown [app], which could grow as tourism rises [an].\n\nPoint 2: A formal loan builds a credit record [k], so the £20,000 can be repaid over two years [app], helping the business borrow again for the next seasonal expansion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "A loan keeps ownership and profit",
+            "Repayment builds a credit record"
           ],
           "application_max_2": [
-            "sierra nel's hats",
-            "customers",
-            "sierra nel's hats"
+            "£4,800 interest versus half of profits in Freetown",
+            "£20,000 repaid over two years"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Profit is retained as tourism grows",
+            "Future borrowing becomes easier"
           ]
         },
         "qwen_marking_keys": {
@@ -2105,21 +2090,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Lagos Lanterns in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £45,000; £30,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Lagos Lanterns but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£45,000; £30,000) to target a clearer improvement [k]. Given Lagos Lanterns's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two cash flow risks facing Lagos Lanterns in September.",
+        "model_answer": "Point 1: The £2,000 opening balance is small [k], so the £12,000 of materials for the large order cannot be paid from cash in Lagos [app], creating an immediate shortfall [an].\n\nPoint 2: Payment is delayed 90 days [k], so the £45,000 monthly inflow may not cover the earlier outflow [app], and the partnership would need borrowing to bridge the gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Low opening balance creates a shortfall",
+            "Delayed receipts worsen cash flow"
           ],
           "application_max_2": [
-            "lagos lanterns",
-            "costs",
-            "lagos lanterns"
+            "£2,000 balance versus £12,000 materials in Lagos",
+            "90-day payment delay on the order"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Immediate cash gap arises",
+            "Borrowing is needed to bridge it"
           ]
         },
         "qwen_marking_keys": {
@@ -2233,21 +2217,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Pampas Leather Goods? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 5,000 bags; £140, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Pampas Leather Goods's position in the case (5,000 bags; £140) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Pampas Leather Goods can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of hiring the new designer on Pampas Leather Goods.",
+        "model_answer": "Point 1: Extra sales of 1,000 bags at £140 add £140,000 of revenue in Buenos Aires [k], raising gross profit from £280,000 if the £420,000 cost scales moderately [app], so profit could grow [an].\n\nPoint 2: The £30,000 designer cost increases operating expenses above £180,000 [k], so the extra profit must exceed this new cost [app], or net profit would fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Extra sales increase revenue",
+            "Higher expenses reduce net profit"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "pampas leather goods"
+            "1,000 bags at £140 add £140,000 in Buenos Aires",
+            "£30,000 raises the £180,000 expenses"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Gross profit may rise",
+            "Extra profit must cover the £30,000"
           ]
         },
         "qwen_marking_keys": {
@@ -2361,21 +2344,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Baltic Amber Jewellery's customers and its competitors, and assess whether the overall impact on Baltic Amber Jewellery is likely to be positive or negative. Refer to the case evidence, including £58,000; £26,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Baltic Amber Jewellery [k]. For competitors, it may prompt a similar response or make Baltic Amber Jewellery more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Baltic Amber Jewellery is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two points about the financial position of Baltic Amber Jewellery.",
+        "model_answer": "Point 1: The £36,000 of working capital in Vilnius is positive [k], so the £15,000 owed to suppliers is covered by liquid assets [app], which supports steady production of pendants [an].\n\nPoint 2: The £40,000 bank loan is a long-term claim [k], so interest must be paid from profits on the £58,000 of assets [app], limiting funds for expansion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Positive working capital aids liquidity",
+            "Long-term loans need profit to service"
           ],
           "application_max_2": [
-            "baltic amber jewellery",
-            "customers",
-            "baltic amber jewellery"
+            "£36,000 working capital covers £15,000 payables in Vilnius",
+            "£40,000 loan against £58,000 assets"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Liquidity supports steady output",
+            "Interest limits expansion funds"
           ]
         },
         "qwen_marking_keys": {
@@ -2489,21 +2471,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Deccan Spices may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £150,000,; £60,000, in your answer.",
-        "model_answer": "A risk Deccan Spices may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£150,000,; £60,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Deccan Spices could improve its profitability.",
+        "model_answer": "Point 1: Cutting the cost of the £60,000 stock would raise the £180,000 gross profit in Pune [k], lifting the 12% margin [app], though lower-quality spices could reduce sales [an].\n\nPoint 2: Using the £270,000 capital employed more productively would raise ROCE [k], so more revenue from the same assets improves returns [app], but it may require extra working capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Lower costs raise gross profit",
+            "Better asset use raises returns"
           ],
           "application_max_2": [
-            "deccan spices",
-            "cash flow",
-            "deccan spices"
+            "Reduce £60,000 stock cost in Pune",
+            "Use £270,000 capital more productively"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Margin rises if quality holds",
+            "More revenue may need extra capital"
           ]
         },
         "qwen_marking_keys": {
@@ -2871,21 +2852,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Andes Woollen Mills in this situation and judge which one is better supported by the case evidence. Consider andes, woollen in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Andes Woollen Mills if the case evidence (£640,000,; £400,000; £150,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects the new looms could have on Andes Woollen Mills.",
+        "model_answer": "Point 1: Cutting £24,000 from the £400,000 cost of sales in La Paz would raise gross profit from £240,000 [k], lifting the £90,000 net profit [app], which helps repay the £80,000 investment [an].\n\nPoint 2: The £80,000 spent on looms may require borrowing [k], adding interest that could offset the £24,000 saving [app], so cash flow must be checked [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Lower costs raise profit",
+            "Investment may need borrowing"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "andes woollen mills"
+            "£24,000 cut from £400,000 in La Paz",
+            "£80,000 loom cost and interest"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit aids repayment",
+            "Interest may offset savings"
           ]
         },
         "qwen_marking_keys": {
@@ -3253,21 +3233,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Lake Victoria Fishnets may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £40,000; £65,000, in your answer.",
-        "model_answer": "A risk Lake Victoria Fishnets may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£40,000; £65,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of using member contributions and retained profit for Lake Victoria Fishnets.",
+        "model_answer": "Point 1: Using £40,000 from members plus £25,000 of retained profit covers the full £65,000 in Mwanza [k], avoiding the £26,000 interest charge entirely [app], so more profit stays in the cooperative [an].\n\nPoint 2: Members who contribute feel greater ownership of the new machines [k], so they may support the cooperative more [app], unlike a bank that only wants interest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Internal finance avoids interest",
+            "Contributors feel greater ownership"
           ],
           "application_max_2": [
-            "lake victoria fishnets",
-            "cash flow",
-            "lake victoria fishnets"
+            "£40,000 plus £25,000 covers £65,000 in Mwanza",
+            "Avoids £26,000 interest"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "More profit is retained",
+            "Member commitment grows"
           ]
         },
         "qwen_marking_keys": {
@@ -3635,7 +3614,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Blue Danube Ceramics.",
+        "question_text": "Explain two points about the liquidity of Blue Danube Ceramics before it funds a new kiln for export orders.",
         "model_answer": "Point 1: The £80,000 of working capital in Belgrade shows current assets comfortably exceed the £25,000 owed to suppliers [k], so short-term debts look well covered [app], though £50,000 is tied up in stock [an].\n\nPoint 2: The £110,000 long-term loan is not due soon [k], so it does not strain current assets [app], but interest will reduce future profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -3762,7 +3741,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the ratios of Thar Desert Wool.",
+        "question_text": "Explain two points about the ratios of Thar Desert Wool when compared with a rival's acid test ratio of 1.4:1 and ROCE of 20%.",
         "model_answer": "Point 1: The 1.2 : 1 acid test in Jodhpur is below the rival's 1.4 : 1 [k], because £64,000 is in inventories [app], so liquid assets are thinner than the rival's [an].\n\nPoint 2: ROCE of £48,000 / £320,000 is 15%, below the rival's 20% [k], suggesting the £320,000 capital is used less well [app], which may worry the partners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4143,21 +4122,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Caribbean Cocoa and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider caribbean, cocoa in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Caribbean Cocoa [k]. Whether that outweighs the spending depends on the case figures (£9; £540,000; £330,000) [k]. Point two: Rivals may copy the move or undercut Caribbean Cocoa in response, changing the competitive balance described in the case, including caribbean and cocoa [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects the new wrappers could have on Caribbean Cocoa.",
+        "model_answer": "Point 1: Extra sales of 8,000 bars at £9 add £72,000 of revenue in Port of Spain [k], raising gross profit from £210,000 if costs scale moderately [app], which could lift the £90,000 net profit [an].\n\nPoint 2: The £15,000 wrapper cost raises expenses above £120,000 [k], so the extra gross profit must exceed £15,000 [app], or profit will not improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Extra sales raise revenue",
+            "Higher costs reduce net profit"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "caribbean cocoa"
+            "8,000 bars at £9 add £72,000 in Port of Spain",
+            "£15,000 raises £120,000 expenses"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Gross profit may grow",
+            "Extra profit must cover £15,000"
           ]
         },
         "qwen_marking_keys": {
@@ -4398,21 +4376,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Coffee Coast Exporters in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £200,000,; £80,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Coffee Coast Exporters but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£200,000,; £80,000) to target a clearer improvement [k]. Given Coffee Coast Exporters's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of judging Coffee Coast Exporters by its ratios alone.",
+        "model_answer": "Point 1: The 2.0 : 1 current ratio in Mombasa may hide the fact that £80,000 of the £200,000 assets is coffee stock [k], which may not sell quickly [app], so liquidity could be weaker than it appears [an].\n\nPoint 2: The rival's 16% profit margin may reflect a different trade [k], so comparing it with Coffee Coast requires care [app], and ratios alone cannot explain the difference [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Ratios can hide stock liquidity",
+            "Comparisons need similar businesses"
           ],
           "application_max_2": [
-            "coffee coast exporters",
-            "costs",
-            "coffee coast exporters"
+            "£80,000 of £200,000 is stock in Mombasa",
+            "Rival's 16% margin may differ in mix"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Apparent liquidity may be misleading",
+            "Ratios do not explain differences"
           ]
         },
         "qwen_marking_keys": {
@@ -4526,21 +4503,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Highveld Engineering? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £120,000; 9%, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Highveld Engineering's position in the case (£120,000; 9%) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Highveld Engineering can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of a share issue over a bank loan for Highveld Engineering.",
+        "model_answer": "Point 1: Share capital does not need repaying [k], so the £120,000 raised in Johannesburg need not be returned [app], unlike a loan with £54,000 interest [an].\n\nPoint 2: New shareholders bring fresh funds without creating a fixed debt [k], so the £120,000 machine can be bought while cash is preserved [app], supporting growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Share capital need not be repaid",
+            "No fixed debt is created"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "highveld engineering"
+            "£120,000 raised in Johannesburg versus £54,000 interest",
+            "Cash preserved for the machine"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "No repayment improves cash flow",
+            "Growth is funded without debt"
           ]
         },
         "qwen_marking_keys": {
@@ -4654,21 +4630,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Tiger Pearl Fisheries? Weigh the possible costs against the benefits and reach a justified conclusion. Consider tiger, pearl in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Tiger Pearl Fisheries's position in the case, including tiger and pearl [k]. That can raise revenue beyond the current figures (£41,000; £25,000; £8,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two cash flow risks for Tiger Pearl Fisheries in March.",
+        "model_answer": "Point 1: The £2,900 opening cash plus £4,000 net inflow gives a modest buffer in Chittagong [k], but the £13,000 order brings no cash for 90 days [app], so a sudden cost could cause a shortage [an].\n\nPoint 2: Divers must be paid £25,000 promptly [k], so delaying payments could reduce pearl harvesting [app], hitting future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Small cash buffer creates risk",
+            "Delaying payments harms supply"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "tiger pearl fisheries"
+            "£2,900 cash plus £4,000 inflow in Chittagong",
+            "£13,000 order on 90 days"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Sudden costs could cause shortage",
+            "Future pearl supply may fall"
           ]
         },
         "qwen_marking_keys": {
@@ -4782,21 +4757,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Prairie Grain Foods and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider prairie, grain in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Prairie Grain Foods [k]. Whether that outweighs the spending depends on the case figures (£1,050,000,; £630,000; £240,000) [k]. Point two: Rivals may copy the move or undercut Prairie Grain Foods in response, changing the competitive balance described in the case, including prairie and grain [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of buying the £90,000 equipment.",
+        "model_answer": "Point 1: Cutting £75,000 from the £630,000 cost of sales in Winnipeg would raise gross profit from £420,000 [k], lifting the £180,000 net profit [app], which helps repay the £90,000 [an].\n\nPoint 2: The £90,000 purchase uses cash or adds borrowing [k], reducing liquidity [app], so the firm must ensure sales remain steady [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Lower costs raise gross profit",
+            "Investment reduces cash or adds debt"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "prairie grain foods"
+            "£75,000 cut from £630,000 in Winnipeg",
+            "£90,000 purchase and liquidity"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit aids repayment",
+            "Sales must stay steady"
           ]
         },
         "qwen_marking_keys": {
@@ -5037,21 +5011,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sunrise Spice Mills could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider sunrise, spice in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Sunrise Spice Mills [k]. If the case figures (£140,000,; £56,000; £70,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including sunrise and spice [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two points about the ratios of Sunrise Spice Mills compared with the rival's 1.3:1 acid test and 18% ROCE.",
+        "model_answer": "Point 1: The acid test ratio is (£140,000 - £56,000) / £70,000 = 1.2 : 1 in Colombo [k], below the rival's 1.3 : 1 [app], so liquid assets are slightly weaker [an].\n\nPoint 2: ROCE of 15% is below the rival's 18% [k], meaning the £280,000 capital employs less productively [app], so the partners should look at profit or asset use [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£140,000,; £56,000; £70,000)",
-            "Point two: Management can limit the exposure"
+            "Acid test compares liquid assets",
+            "ROCE measures return on capital"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "sunrise spice mills"
+            "1.2 : 1 versus 1.3 : 1 with £56,000 stock in Colombo",
+            "15% ROCE on £280,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Liquidity is slightly weaker",
+            "Capital could be used better"
           ]
         },
         "qwen_marking_keys": {
@@ -5165,21 +5138,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Kilimanjaro Tea Estates and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider kilimanjaro, estates in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Kilimanjaro Tea Estates [k]. Whether that outweighs the spending depends on the case figures (£140,000; 7%; £30,000) [k]. Point two: Rivals may copy the move or undercut Kilimanjaro Tea Estates in response, changing the competitive balance described in the case, including kilimanjaro and estates [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of issuing shares over taking the bank loan for Kilimanjaro Tea Estates.",
+        "model_answer": "Point 1: Share capital never has to be repaid [k], so the £140,000 raised in Moshi avoids the £58,800 interest charge [app], which suits a long-term tea project [an].\n\nPoint 2: New shareholders bring funds without monthly repayments [k], so cash from tea exports can fund growing seasons [app], unlike a loan that needs regular payments [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Shares need not be repaid",
+            "No fixed repayments"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "kilimanjaro tea estates"
+            "£140,000 shares avoid £58,800 interest in Moshi",
+            "Tea export cash stays for growing seasons"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Long-term project is funded",
+            "Cash flow is protected"
           ]
         },
         "qwen_marking_keys": {
@@ -5293,21 +5265,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Sahara Leather Works? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £33,000; £18,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Sahara Leather Works's position in the case (£33,000; £18,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Sahara Leather Works can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Sahara Leather Works could improve its June cash flow.",
+        "model_answer": "Point 1: A 2% discount on the £12,000 order in Marrakesh would bring cash forward [k], costing £240 but avoiding overdraft interest [app], improving immediate liquidity [an].\n\nPoint 2: The £4,500 net inflow plus £6,000 opening cash gives a buffer [k], so a £5,000 overdraft is unlikely to be fully needed [app], though timing can still cause a gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Discounts accelerate cash receipts",
+            "A cash buffer reduces borrowing"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "sahara leather works"
+            "2% of £12,000 is £240 in Marrakesh",
+            "£4,500 inflow plus £6,000 opening cash"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Small discount may beat interest",
+            "Timing can still create a gap"
           ]
         },
         "qwen_marking_keys": {
@@ -5421,21 +5392,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Bali Bamboo Furniture in this situation and judge which one is better supported by the case evidence. Consider bamboo, furniture in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Bali Bamboo Furniture if the case evidence (£780,000,; £468,000; £175,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of buying the £55,000 glue machines.",
+        "model_answer": "Point 1: Saving £22,000 on the £468,000 cost of sales in Denpasar would raise gross profit from £312,000 [k], lifting the £137,000 net profit [app], which helps repay the £55,000 [an].\n\nPoint 2: Paying £55,000 reduces cash [k], so the firm may need a loan with interest [app], which could offset part of the £22,000 saving [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Lower costs raise gross profit",
+            "Investment may require borrowing"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "bali bamboo furniture"
+            "£22,000 saved from £468,000 in Denpasar",
+            "£55,000 cost may need a loan"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit aids repayment",
+            "Interest may erode savings"
           ]
         },
         "qwen_marking_keys": {
@@ -5549,7 +5519,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two features of the statement of financial position of Caribbean Rum Distillers.",
+        "question_text": "Explain two features of the statement of financial position of Caribbean Rum Distillers before it spends £25,000 on ageing casks.",
         "model_answer": "Point 1: The £350,000 of non-current assets in Kingston reflects long-term distilling plant [k], supporting rum production over many years [app], unlike the £60,000 of inventories that turn over with each batch [an].\n\nPoint 2: The £180,000 bank loan is a long-term claim on future cash [k], so interest must be met from sales [app], while £30,000 of payables is due soon [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -5676,21 +5646,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ganges Jute Mills is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ganges Jute Mills should respond. Justify your recommendation. Refer to the case evidence, including £190,000,; £76,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ganges Jute Mills's short-term profit margin [k]. The business should weigh this against the figures in the case (£190,000,; £76,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ganges Jute Mills to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of comparing Ganges Jute Mills' ratios with the rival's 2.2:1 current ratio and 18% ROCE.",
+        "model_answer": "Point 1: The 2.0 : 1 current ratio in Kolkata may hide that £76,000 of assets is jute stock [k], which may not sell quickly [app], so liquidity may be weaker than the rival's 2.2 : 1 suggests [an].\n\nPoint 2: ROCE of £62,400 / £390,000 is 16% [k], below the rival's 18% [app], but a single year's figures may not show the trend [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Ratios can hide stock liquidity",
+            "Single-year figures may mislead"
           ],
           "application_max_2": [
-            "ganges jute mills",
-            "profit",
-            "ganges jute mills"
+            "£76,000 of £190,000 is stock in Kolkata",
+            "£62,400 on £390,000 is 16%"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Liquidity may be overstated",
+            "Trends matter more than one year"
           ]
         },
         "qwen_marking_keys": {
@@ -5804,21 +5773,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Patagonia Wool Exports's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £50,000; £50,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Patagonia Wool Exports's customers may respond differently to the change (£50,000; £50,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Patagonia Wool Exports should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of the bank loan over hire purchase for Patagonia Wool Exports.",
+        "model_answer": "Point 1: The loan's total interest is £50,000 x 12% x 3 = £18,000 [k], so total repayment of £68,000 is still above the £56,000 hire cost [app], but the baler is owned from the start [an].\n\nPoint 2: A loan gives full £50,000 upfront in Punta Arenas [k], so the £18,000 of retained profit stays free for wool purchases [app], unlike an £8,000 deposit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Loan gives immediate ownership",
+            "Full funds are available upfront"
           ],
           "application_max_2": [
-            "patagonia wool exports",
-            "customers",
-            "patagonia wool exports"
+            "£18,000 interest versus £56,000 hire cost",
+            "£50,000 loan in Punta Arenas"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Asset owned from the start",
+            "Retained profit stays for trading"
           ]
         },
         "qwen_marking_keys": {
@@ -6186,7 +6154,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Taranaki Dairy.",
+        "question_text": "Explain two points about the liquidity of Taranaki Dairy before it buys a £12,000 pasteuriser.",
         "model_answer": "Point 1: The £78,000 of working capital in New Plymouth shows current assets well cover the £26,000 due to suppliers [k], so short-term debts look safe [app], though £52,000 is held as cheese stock [an].\n\nPoint 2: The £140,000 bank loan is long term [k], so it does not strain current assets now [app], but interest will reduce future profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6313,21 +6281,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Zambezi Timber Exports could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider zambezi, timber in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Zambezi Timber Exports [k]. If the case figures (£170,000,; £68,000; £85,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including zambezi and timber [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of judging Zambezi Timber Exports by these ratios.",
+        "model_answer": "Point 1: The 1.2 : 1 acid test in Lusaka may be distorted if the £68,000 of timber stock is slow to sell [k], so the figure may change quickly [app], making one snapshot unreliable [an].\n\nPoint 2: The rival's 44% gross margin may reflect different timber products [k], so comparing margins alone could mislead [app], without knowing the product mix [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£170,000,; £68,000; £85,000)",
-            "Point two: Management can limit the exposure"
+            "Snapshots can be distorted",
+            "Comparisons need similar products"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "zambezi timber exports"
+            "£68,000 timber stock in Lusaka",
+            "Rival's 44% margin may differ in mix"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "One figure may be unreliable",
+            "Comparisons can mislead"
           ]
         },
         "qwen_marking_keys": {
@@ -6441,21 +6408,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for River Plate Bakeries? Weigh the possible costs against the benefits and reach a justified conclusion. Consider river, plate in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by River Plate Bakeries's position in the case, including river and plate [k]. That can raise revenue beyond the current figures (£24,000; 10%; £6,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of using retained profit and savings for River Plate Bakeries.",
+        "model_answer": "Point 1: The £10,000 retained profit plus £14,000 savings covers the full £24,000 in Rosario [k], avoiding £9,600 of interest [app], so more profit stays in the bakery [an].\n\nPoint 2: No repayment timetable is needed [k], so cash flow stays smooth in a steady bread trade [app], unlike a loan with fixed payments [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Internal funds avoid interest",
+            "No fixed repayments"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "river plate bakeries"
+            "£10,000 plus £14,000 covers £24,000 in Rosario",
+            "Avoids £9,600 interest"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More profit is retained",
+            "Cash flow stays steady"
           ]
         },
         "qwen_marking_keys": {
@@ -6569,21 +6535,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Cape Town Ceramics? Weigh the possible costs against the benefits and reach a justified conclusion. Consider ceramics, partnership in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Cape Town Ceramics's position in the case, including ceramics and partnership [k]. That can raise revenue beyond the current figures (£38,000; £22,000; £8,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two cash flow risks for Cape Town Ceramics in October.",
+        "model_answer": "Point 1: The £6,000 of materials is needed now in Cape Town [k], but the £14,000 arrives only after 90 days [app], so the £3,500 opening cash cannot cover both [an].\n\nPoint 2: Wages of £8,000 must be paid on time [k], so diverting cash to materials could delay wages [app], harming staff morale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Early costs precede late receipts",
+            "Wages need prompt payment"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "cape town ceramics"
+            "£6,000 now versus £14,000 in 90 days in Cape Town",
+            "£3,500 opening cash"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash gap emerges",
+            "Staff morale may suffer"
           ]
         },
         "qwen_marking_keys": {
@@ -6697,21 +6662,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Sichuan Spice Foods in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £710,000,; £426,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Sichuan Spice Foods but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£710,000,; £426,000) to target a clearer improvement [k]. Given Sichuan Spice Foods's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the £70,000 bottling line on Sichuan Spice Foods.",
+        "model_answer": "Point 1: Saving £28,000 on the £426,000 cost of sales in Chengdu raises gross profit from £284,000 [k], lifting the £124,000 net profit [app], helping repay £70,000 [an].\n\nPoint 2: The £70,000 outlay reduces cash [k], so borrowing may add interest [app], which could offset the £28,000 saving if sales are weak [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Lower costs raise gross profit",
+            "Investment uses cash or adds debt"
           ],
           "application_max_2": [
-            "sichuan spice foods",
-            "costs",
-            "sichuan spice foods"
+            "£28,000 saved from £426,000 in Chengdu",
+            "£70,000 outlay and possible interest"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Higher profit aids repayment",
+            "Weak sales would erode savings"
           ]
         },
         "qwen_marking_keys": {
@@ -6952,21 +6916,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Atacama Mining Supplies's customers and its competitors, and assess whether the overall impact on Atacama Mining Supplies is likely to be positive or negative. Refer to the case evidence, including £130,000,; £52,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Atacama Mining Supplies [k]. For competitors, it may prompt a similar response or make Atacama Mining Supplies more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Atacama Mining Supplies is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of comparing Atacama Mining Supplies with the rival, whose current ratio is 2.6:1 and profit margin 14%.",
+        "model_answer": "Point 1: The current ratio here is £130,000 / £65,000 = 2.0 : 1 in Antofagasta [k], below the rival's 2.6 : 1 [app], but £52,000 is tied up in stock [an], so the gap may be misleading.\n\nPoint 2: The 14% rival margin may come from a different line of tools [k], so a simple profit comparison may be unfair [app], as ratios do not reveal product differences [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Ratios can hide stock liquidity",
+            "Comparisons need similar businesses"
           ],
           "application_max_2": [
-            "atacama mining supplies",
-            "customers",
-            "atacama mining supplies"
+            "2.0 : 1 with £52,000 stock in Antofagasta",
+            "Rival's 14% margin may differ in mix"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Gap may overstate weakness",
+            "Product mix affects margins"
           ]
         },
         "qwen_marking_keys": {
@@ -7080,21 +7043,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Himalayan Woollens could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider himalayan, woollens in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Himalayan Woollens [k]. If the case figures (£45,000; £45,000; 8%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including himalayan and woollens [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of member contributions over a bank loan for Himalayan Woollens as it seeks £45,000 for new looms.",
+        "model_answer": "Point 1: Members' £45,000 carries no interest [k], so the cooperative avoids the £18,000 interest charge in Kathmandu [app], keeping more funds for shawl production [an].\n\nPoint 2: Contributing members gain a stake in the new looms [k], so they are more committed to the cooperative [app], unlike a bank that only wants repayment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£45,000; £45,000; 8%)",
-            "Point two: Management can limit the exposure"
+            "Member funds carry no interest",
+            "Contributors become more committed"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "himalayan woollens"
+            "£45,000 avoids £18,000 interest in Kathmandu",
+            "Members gain a stake in looms"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More funds for production",
+            "Commitment to the cooperative grows"
           ]
         },
         "qwen_marking_keys": {
@@ -7103,7 +7065,7 @@
             "£18,000",
             "Kathmandu",
             "members",
-            "private limited company"
+            "cooperative"
           ]
         }
       },
@@ -7208,21 +7170,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Red Sea Salt and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider trader, aqaba in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Red Sea Salt [k]. Whether that outweighs the spending depends on the case figures (£29,000; £17,000; £5,000) [k]. Point two: Rivals may copy the move or undercut Red Sea Salt in response, changing the competitive balance described in the case, including trader and aqaba [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two cash flow risks for Red Sea Salt in February.",
+        "model_answer": "Point 1: The £11,000 order pays only after 45 days in Aqaba [k], while £25,000 of costs arise monthly [app], so the £3,300 opening cash may not cover the delay [an].\n\nPoint 2: Labour of £17,000 must be paid promptly [k], so a delay in the £11,000 receipt could force the owner to borrow [app], adding interest costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Delayed receipts create a gap",
+            "Prompt wages force borrowing"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "red sea salt"
+            "£11,000 order on 45 days in Aqaba",
+            "£17,000 labour and £3,300 cash"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash gap may appear",
+            "Interest costs rise"
           ]
         },
         "qwen_marking_keys": {
@@ -7336,21 +7297,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Mesoamerican Cocoa's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £560,000,; £336,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Mesoamerican Cocoa's customers may respond differently to the change (£560,000,; £336,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Mesoamerican Cocoa should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the £48,000 roaster on Mesoamerican Cocoa.",
+        "model_answer": "Point 1: Saving £20,000 on the £336,000 cost of sales in Antigua raises gross profit from £224,000 [k], lifting the £94,000 net profit [app], helping repay £48,000 [an].\n\nPoint 2: The £48,000 cost uses cash or adds borrowing [k], so interest may offset the £20,000 saving [app], especially if cocoa demand is weak [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Lower costs raise gross profit",
+            "Investment may add interest"
           ],
           "application_max_2": [
-            "mesoamerican cocoa",
-            "customers",
-            "mesoamerican cocoa"
+            "£20,000 saved from £336,000 in Antigua",
+            "£48,000 cost and possible interest"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Higher profit aids repayment",
+            "Weak demand erodes savings"
           ]
         },
         "qwen_marking_keys": {
@@ -7464,7 +7424,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Osaka Precision Tools.",
+        "question_text": "Explain two points about the liquidity of Osaka Precision Tools before it buys a £20,000 grinder.",
         "model_answer": "Point 1: The £96,000 of working capital in Osaka shows current assets far above the £36,000 owed to suppliers [k], so short-term debts are well covered [app], though £62,000 is tied up in tool stock [an].\n\nPoint 2: The £210,000 bank loan is long term [k], so it does not reduce working capital now [app], but interest will use future cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -7591,21 +7551,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Plata Grain Traders could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider plata, grain in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Plata Grain Traders [k]. If the case figures (£210,000,; £84,000; £105,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including plata and grain [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two points about the acid test ratio and ROCE of Plata Grain Traders compared with its rival.",
+        "model_answer": "Point 1: The acid test ratio is (£210,000 - £84,000) / £105,000 = 1.2 : 1 in Buenos Aires [k], below the rival's 1.4 : 1 [app], so liquid assets are thinner [an].\n\nPoint 2: ROCE of 18% beats the rival's 17% [k], showing the £360,000 capital is used well [app], which offsets weaker liquidity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£210,000,; £84,000; £105,000)",
-            "Point two: Management can limit the exposure"
+            "Acid test compares liquid assets",
+            "ROCE measures return on capital"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "plata grain traders"
+            "1.2 : 1 versus 1.4 : 1 with £84,000 stock in Buenos Aires",
+            "18% ROCE on £360,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Liquidity is weaker",
+            "Stronger returns offset this"
           ]
         },
         "qwen_marking_keys": {
@@ -8086,7 +8045,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Kigali Weavers.",
+        "question_text": "Explain two points about the liquidity of Kigali Weavers before it buys the £9,000 loom.",
         "model_answer": "Point 1: The £42,000 of working capital in Kigali shows current assets cover the £14,000 owed to suppliers [k], so short-term debts look safe [app], though £28,000 is basket stock [an].\n\nPoint 2: The £45,000 bank loan is long term [k], so it does not strain current assets now [app], but interest will use future cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8701,7 +8660,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two features of the statement of financial position of Dnieper Metals.",
+        "question_text": "Explain two features of the statement of financial position of Dnieper Metals, including its £240,000 bank loan.",
         "model_answer": "Point 1: The £400,000 of non-current assets in Dnipro reflects long-term plant [k], supporting steel production over many years [app], unlike the £70,000 of inventories that change with orders [an].\n\nPoint 2: The £240,000 bank loan is a long-term claim [k], needing interest from sales [app], while £40,000 of payables is due soon [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8824,7 +8783,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of comparing Zagros Spices with the rival.",
+        "question_text": "Explain two limitations of comparing Zagros Spices with the rival, which has an acid test ratio of 1.6:1 and a 43% gross margin.",
         "model_answer": "Point 1: The 1.2 : 1 acid test in Shiraz may be distorted if the £72,000 of pepper stock is slow to sell [k], so the figure may change quickly [app], making one snapshot unreliable [an].\n\nPoint 2: The rival's 43% gross margin may reflect different spices [k], so comparing margins alone could mislead [app], without knowing the product mix [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8947,7 +8906,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of member contributions over the bank loan for Mekong Rice Co-op.",
+        "question_text": "Explain two advantages of member contributions over a bank loan for Mekong Rice Co-op as it seeks £38,000 for a new dryer.",
         "model_answer": "Point 1: Members' £38,000 carries no interest [k], so the private limited company avoids the £7,980 interest charge in Vinh Long [app], keeping more funds for rice milling [an].\n\nPoint 2: Contributions give members a stake in the dryer [k], so they are more committed to the co-op [app], unlike a bank that only wants repayment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9316,7 +9275,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Baltic Fisheries.",
+        "question_text": "Explain two points about the liquidity of Baltic Fisheries before it buys an £11,000 fish smoker.",
         "model_answer": "Point 1: The £68,000 of working capital in Riga shows current assets well cover the £18,000 owed to suppliers [k], so short-term debts are safe [app], though £44,000 is fish stock [an].\n\nPoint 2: The £100,000 bank loan is long term [k], so it does not strain current assets now [app], but interest will reduce future cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9439,7 +9398,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of comparing Sahel Textiles with the rival.",
+        "question_text": "Explain two limitations of comparing Sahel Textiles' 2.0:1 current ratio and profit margin with the rival.",
         "model_answer": "Point 1: The current ratio here is £220,000 / £110,000 = 2.0 : 1 in Port Said [k], below the rival's 2.5 : 1 [app], but £88,000 is tied up in cloth stock [an], so the gap may mislead.\n\nPoint 2: The rival's 15% margin may come from different cloth products [k], so a simple profit comparison may be unfair [app], as ratios do not show product differences [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9931,7 +9890,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two features of the statement of financial position of Warsaw Packaging.",
+        "question_text": "Explain two features of the statement of financial position of Warsaw Packaging before it buys the £15,000 cutting table.",
         "model_answer": "Point 1: The £330,000 of non-current assets in Warsaw reflects long-term plant [k], supporting box production over many years [app], unlike the £56,000 of inventories that change with orders [an].\n\nPoint 2: The £170,000 bank loan is a long-term claim [k], needing interest from sales [app], while £29,000 of payables is due soon [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10054,7 +10013,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the ratios of Usambara Honey.",
+        "question_text": "Explain two points about the ratios of Usambara Honey, including its acid test ratio and 15% ROCE.",
         "model_answer": "Point 1: The acid test ratio is (£160,000 - £64,000) / £80,000 = 1.2 : 1 in Tanga [k], below the rival's 1.3 : 1 [app], so liquid assets are slightly thinner [an].\n\nPoint 2: ROCE of 15% is below the rival's 16% [k], meaning the £320,000 capital is used a little less well [app], so the partners should look at profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10177,7 +10136,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of member contributions over the bank loan for Sierra Coffee Co-op.",
+        "question_text": "Explain two advantages of member contributions over the bank loan for Sierra Coffee Co-op's £54,000 washing station.",
         "model_answer": "Point 1: Members' £54,000 carries no interest [k], so the private limited company avoids the £17,280 interest charge in Bo [app], keeping more funds for coffee growing [an].\n\nPoint 2: Contributions give members a stake in the washing station [k], so they are more committed to the co-op [app], unlike a bank that only wants repayment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10546,7 +10505,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two features of the statement of financial position of Tigris Textiles.",
+        "question_text": "Explain two features of the statement of financial position of Tigris Textiles before it decides on a £19,000 loom purchase.",
         "model_answer": "Point 1: The £275,000 of non-current assets in Baghdad reflects long-term plant [k], supporting cloth production over many years [app], unlike the £54,000 of inventories that change with orders [an].\n\nPoint 2: The £140,000 bank loan is a long-term claim [k], needing interest from sales [app], while £24,000 of payables is due soon [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11161,7 +11120,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Highland Ceramics.",
+        "question_text": "Explain two points about the liquidity of Highland Ceramics before it buys an £8,000 clay pot kiln.",
         "model_answer": "Point 1: The £70,000 of working capital in Addis Ababa shows current assets cover the £21,000 owed to suppliers [k], so short-term debts look safe [app], though £46,000 is pot stock [an].\n\nPoint 2: The £85,000 bank loan is long term [k], so it does not strain current assets now [app], but interest will reduce future cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11407,7 +11366,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages of member contributions over the bank loan for Lombok Pottery.",
+        "question_text": "Explain two advantages of member contributions over the bank loan for Lombok Pottery's £42,000 kiln.",
         "model_answer": "Point 1: Members' £42,000 carries no interest [k], so the private limited company avoids the £18,900 interest charge in Mataram [app], keeping more funds for clay and glazes [an].\n\nPoint 2: Contributions give members a stake in the kiln [k], so they are more committed to the co-op [app], unlike a bank that only wants repayment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11776,7 +11735,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two features of the statement of financial position of Patagonia Wool.",
+        "question_text": "Explain two features of the statement of financial position of Patagonia Wool before it buys the £14,000 spinning wheel.",
         "model_answer": "Point 1: The £225,000 of non-current assets in Bariloche reflects long-term plant [k], supporting wool spinning over many years [app], unlike the £50,000 of inventories that change with orders [an].\n\nPoint 2: The £115,000 bank loan is a long-term claim [k], needing interest from sales [app], while £23,000 of payables is due soon [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11899,7 +11858,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of comparing Tigray Grains with the rival.",
+        "question_text": "Explain two limitations of comparing Tigray Grains' current ratio and profit margin with the rival's 2.3:1 and 14%.",
         "model_answer": "Point 1: The current ratio here is £175,000 / £87,500 = 2.0 : 1 in Mekelle [k], below the rival's 2.3 : 1 [app], but £70,000 is tied up in grain stock [an], so the gap may mislead.\n\nPoint 2: The rival's 14% margin may come from different grains [k], so a simple profit comparison may be unfair [app], as ratios do not show product differences [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -12391,7 +12350,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the liquidity of Sofia Steel.",
+        "question_text": "Explain two points about the liquidity of Sofia Steel before it decides on a £28,000 welding unit.",
         "model_answer": "Point 1: The £99,000 of working capital in Sofia shows current assets far cover the £38,000 owed to suppliers [k], so short-term debts are safe [app], though £66,000 is pipe stock [an].\n\nPoint 2: The £250,000 bank loan is long term [k], so it does not strain current assets now [app], but interest will reduce future cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -12514,7 +12473,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two points about the ratios of Zanzibar Cloves.",
+        "question_text": "Explain two points about the ratios of Zanzibar Cloves when compared with a rival's acid test ratio of 1.4:1 and ROCE of 17%.",
         "model_answer": "Point 1: The acid test ratio is (£185,000 - £74,000) / £92,500 = 1.2 : 1 in Zanzibar [k], below the rival's 1.4 : 1 [app], so liquid assets are thinner [an].\n\nPoint 2: ROCE of 15% is below the rival's 17% [k], meaning the £370,000 capital is used less well [app], so the partners should raise profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [

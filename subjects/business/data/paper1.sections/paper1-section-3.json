@@ -289,30 +289,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain the difference between operating profit and net profit on an income statement.",
-        "model_answer": "Operating profit is the profit earned from normal business operations before deducting interest and corporation tax [k]; here £450,000 after deducting operating overheads of £1,350,000 from gross profit [app]. Net profit is the final profit after interest and tax [k]; here £270,000, out of which £180,000 dividends were paid, leaving £90,000 retained profit [app]. Operating profit therefore shows operational efficiency, whereas net profit shows the actual earnings available to shareholders [an]. The two measure profitability at different stages of the income statement [an].",
+        "question_text": "Explain two ways a 15% rise in cheese costs could reduce the profitability of the pizza delivery chain.",
+        "model_answer": "Point 1: Higher ingredient costs raise cost of sales [k]. If the £2,700,000 cost of sales rises with cheese while revenue stays at £4,500,000 [app], gross profit falls below £1,800,000 and the 40% gross margin drops [an]. Point 2: Lower gross profit leaves less to cover overheads [k]. With operating expenses already £1,350,000 across 15 outlets [app], operating profit of £450,000 and net profit of £270,000 would shrink unless menu prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "operating profit is profit before interest and tax",
-            "net profit is final profit after interest and tax"
+            "Higher ingredient costs raise cost of sales",
+            "Lower gross profit reduces operating and net profit"
           ],
           "application_max_2": [
-            "£450,000 operating profit",
-            "£270,000 net profit / £180,000 dividends"
+            "£2,700,000 cost of sales and £4,500,000 revenue",
+            "£1,350,000 operating expenses across 15 outlets"
           ],
           "analysis_max_2": [
-            "distinguishes operational efficiency from final shareholder returns",
-            "shows where value is consumed between operations and the final surplus"
+            "Gross margin falls below 40%",
+            "Net profit of £270,000 shrinks unless prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "operating profit",
-            "net profit",
-            "tax",
-            "dividends",
-            "pizza",
-            "£1,350,000"
+            "£2,700,000",
+            "£4,500,000",
+            "£1,350,000",
+            "£450,000",
+            "£270,000",
+            "15 outlets"
           ]
         }
       },
@@ -2474,30 +2474,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain the difference between non-current assets and current assets on a balance sheet.",
-        "model_answer": "Non-current assets are assets retained in the business for more than one year [k], such as factory premises and wood CNC machinery (£2,400,000) used in production [app]. Current assets are short-term assets expected to be converted into cash within one year [k], such as £350,000 timber stock, £220,000 trade receivables and £80,000 cash [app]. The distinction separates long-term fixed production assets from liquid working capital that supports day-to-day trading [an]. Current assets fund short-term bills while non-current assets generate operating capacity [an].",
+        "question_text": "Explain two advantages of leasing over a bank loan for the furniture manufacturer's £350,000 spray-painting facility.",
+        "model_answer": "Point 1: Leasing avoids a large cash outlay [k], because the £350,000 spray-painting facility is rented over 5 years instead of bought outright [app], so the £80,000 of cash stays free to pay the £340,000 owed to timber merchants [an].\n\nPoint 2: Leasing often includes maintenance and lets equipment be upgraded [k], as the 5-year agreement can cover servicing and be renewed [app], so the firm avoids unexpected repair bills while paying for the facility from trading income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "non-current assets retained > 1 year",
-            "current assets converted to cash <= 1 year"
+            "Leasing avoids large cash outlay",
+            "Leasing includes maintenance and upgrading"
           ],
           "application_max_2": [
-            "£2,400,000 non-current assets / CNC machinery",
-            "£350,000 timber stock / £220,000 receivables / £80,000 cash"
+            "£350,000 facility rented over 5 years",
+            "£80,000 cash and £340,000 payables"
           ],
           "analysis_max_2": [
-            "distinguishes fixed production assets from liquid operational working capital",
-            "shows how asset mix supports long-term capacity versus short-term bills"
+            "Cash kept for paying timber merchants",
+            "No surprise repair bills and easier upgrading"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "non-current assets",
-            "current assets",
-            "machinery",
-            "stock",
-            "cash",
-            "£350,000"
+            "£350,000",
+            "5-year",
+            "£80,000",
+            "£340,000",
+            "£650,000",
+            "£900,000"
           ]
         }
       },
@@ -3765,7 +3765,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_39",

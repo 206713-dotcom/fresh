@@ -5,7 +5,7 @@
  * lifted from OTHER questions, so a card read "£810 / Growth / Sale of
  * unwanted assets / <the real answer>".
  *
- * Part 1 checks the bank itself: six sections, 12,000 questions, four distinct
+ * Part 1 checks the bank itself: six sections, 11,965 questions, four distinct
  * options, and correctAnswer exactly equal to options[correctOption].
  * Part 2 scans every .js under learn/site for the two source patterns that
  * introduced the bug, and names the file and line if either comes back.
@@ -26,16 +26,16 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
 const SECTIONS = 6;
 /* Rechapthering moved questions between section banks, so the six sections are
- * no longer 2,000 each even though the total stays at 12,000. */
-const PER_SECTION = [2013, 2000, 2010, 2166, 2000, 1811];
-const TOTAL = 12000;
+ * no longer 2,000 each; the 35 duplicate texts were removed, leaving 11,965. */
+const PER_SECTION = [2007, 2000, 2008, 2165, 1991, 1794];
+const TOTAL = 11965;
 
 const banks = [];
 for (let i = 1; i <= SECTIONS; i++) {
   banks.push(JSON.parse(read(`data/mcq-section${i}.json`)));
 }
 
-test('MCQ bank: six sections make 12,000 questions', () => {
+test('MCQ bank: six sections make 11,965 unique questions', () => {
   assert.equal(banks.length, SECTIONS, 'six section files loaded');
   let total = 0;
   banks.forEach((bank, idx) => {

@@ -57,7 +57,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Fernhollow Nursery adds value for its customers.",
+        "question_text": "Explain two ways Fernhollow Nursery adds value for customers buying plants, compost and garden tools from its Vesland site.",
         "model_answer": "Point 1: Expert advice from staff [k], so a customer buying a £40,000 garden makeover of plants and tools gets planting and aftercare guidance [app], which means the nursery can charge more than a supermarket and still keep customers returning [an].\n\nPoint 2: Selling complementary products together [k], so one visit supplies plants, compost and tools from the Vesland site [app], saving customers time and making the whole purchase more convenient than shopping around [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4562,21 +4562,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Underhill Engineering could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider underhill, engineering in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Underhill Engineering [k]. If the case figures (£8.4m; 84%; £900,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including underhill and engineering [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Underhill Engineering might expand its design unit.",
+        "model_answer": "Point 1: Design services earn higher margins than manufacturing [k], and the unit already advises customers alongside £8.4m of parts sales [app], so expanding it could raise profit without buying more steel [an].\n\nPoint 2: Closer design work ties customers to the company [k], because turbines designed with Underhill's engineers are more likely to use its parts [app], protecting the 84% of revenue that comes from manufacturing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£8.4m; 84%; £900,000)",
-            "Point two: Management can limit the exposure"
+            "Services earn higher margins",
+            "Design work builds customer loyalty"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "underhill engineering"
+            "Design unit already advises customers",
+            "84% of revenue is manufacturing"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Profit rises without more materials",
+            "Customers are tied to Underhill parts"
           ]
         },
         "qwen_marking_keys": {
@@ -5927,21 +5926,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Hearthstone Stoves and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider hearthstone, stoves in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Hearthstone Stoves [k]. Whether that outweighs the spending depends on the case figures (£2.8m; £196,000,; £450,000) [k]. Point two: Rivals may copy the move or undercut Hearthstone Stoves in response, changing the competitive balance described in the case, including hearthstone and stoves [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Hearthstone Stoves of buying the installation firm.",
+        "model_answer": "Point 1: It secures installation for customers [k], because the firm already fits the stoves Hearthstone makes [app], so buyers are not lost to a rival installer [an].\n\nPoint 2: It captures the installer's revenue and margin [k], adding £700,000 to the £2.8m revenue and keeping profit that previously went to another business [app], improving the £196,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Guarantees installation capacity",
+            "Captures the distributor's margin"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "hearthstone stoves"
+            "Firm already fits Hearthstone stoves",
+            "£700,000 of extra revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Customers are not lost to rivals",
+            "Profit stays within the company"
           ]
         },
         "qwen_marking_keys": {
@@ -8012,28 +8010,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how closing the older site would affect two stakeholder groups of Thornbeck Tannery.",
-        "model_answer": "Point 1: The 45 employees at the older site would lose their jobs [k], and with 120 workers in total that is 37.5% of the workforce [app], so those households lose income and the remaining staff may fear further cuts, lowering motivation [an].\n\nPoint 2: Shareholders would benefit from a higher group profit [k], because closing a loss-making site should lift profit above £360,000 and support dividends [app], but the closure may also bring redundancy payments and damage the company's reputation with shoe makers who value local sourcing [an].",
+        "question_text": "Explain two consequences for stakeholders of Thornbeck Tannery if the board closes its loss-making older site.",
+        "model_answer": "Point 1: Employees at the older site lose their jobs and income [k], because closing it would make 45 of the 120 workers redundant [app], which cuts household spending in Lathia and lowers morale among the remaining staff [an].\n\nPoint 2: Shareholders gain from higher group profit [k], as removing a loss-making site should lift profit above £360,000 and support dividends [app], but redundancy payments and damage to the company's reputation with shoe makers who value local sourcing may offset that gain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Employees at the site lose jobs and income",
-            "Shareholders gain from higher profit and dividends"
+            "Employees lose jobs and income",
+            "Shareholders gain higher profit and dividends"
           ],
           "application_max_2": [
-            "45 of 120 workers, or 37.5%, are affected",
-            "Group profit could rise above £360,000"
+            "45 of 120 workers made redundant",
+            "Group profit rises above £360,000"
           ],
           "analysis_max_2": [
-            "Job losses reduce local spending and staff morale",
-            "Redundancy costs and reputation may offset the profit gain"
+            "Job losses cut local spending and staff morale",
+            "Redundancy costs and reputation may offset gain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Thornbeck Tannery",
             "45 people",
             "120 people",
-            "£360,000"
+            "£360,000",
+            "£4,800,000",
+            "older site"
           ]
         }
       },
@@ -8496,21 +8495,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Sandhaven Sea Salt and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider sandhaven, partnership in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Sandhaven Sea Salt [k]. Whether that outweighs the spending depends on the case figures (£150,000; £27,000; £60,000) [k]. Point two: Rivals may copy the move or undercut Sandhaven Sea Salt in response, changing the competitive balance described in the case, including sandhaven and partnership [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Sandhaven Sea Salt of agreeing to the joint venture.",
+        "model_answer": "Point 1: Access to the distributor's European network [k], because the French firm already sells to delicatessens in several countries [app], so Sandhaven can reach buyers that its six staff could not contact alone and raise sales above £150,000 [an].\n\nPoint 2: Shared cost and risk [k], as the £60,000 launch cost would be split between the two firms [app], so Sandhaven risks only £30,000 of its £27,000 profit rather than funding the whole European launch itself [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Partner provides access to new markets",
+            "Costs and risks are shared"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "sandhaven sea salt"
+            "The French distributor knows European delicatessens",
+            "The £60,000 launch cost is shared between two firms"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "New outlets can raise revenue above £150,000",
+            "Lower capital risk protects a profit of only £27,000"
           ]
         },
         "qwen_marking_keys": {
@@ -8618,21 +8616,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Tyrell Tiny Homes in this situation and judge which one is better supported by the case evidence. Consider tyrell, homes in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Tyrell Tiny Homes if the case evidence (£680,000; £34,000; 40%) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why survival may become the main objective of Tyrell Tiny Homes.",
+        "model_answer": "Point 1: Sales have fallen sharply [k], because demand is 40% lower after interest rates rose and first-time buyers struggle to obtain mortgages [app], so the board must keep selling enough homes to cover wages for nine people rather than chase maximum profit [an].\n\nPoint 2: Fixed costs continue even when sales fall [k], as the workshop, machinery and salaried staff must still be paid from revenue that was £680,000 last year [app], so the business needs steady cash inflow to avoid insolvency before demand recovers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "A sharp fall in sales threatens the business",
+            "Fixed costs must still be paid when revenue falls"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "tyrell tiny homes"
+            "Sales are 40% lower after interest rates rose",
+            "Nine employees and a workshop must still be paid"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Covering costs becomes more urgent than maximising profit",
+            "Steady cash inflow prevents insolvency during the downturn"
           ]
         },
         "qwen_marking_keys": {
@@ -8740,21 +8737,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Vellacott Marine could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider vellacott, marine in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Vellacott Marine [k]. If the case figures (£880,000; £66,000; £1,200) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including vellacott and marine [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways in which Vellacott Marine combines factors of production to build its dinghies.",
+        "model_answer": "Point 1: It combines labour with capital [k], because 22 boat builders use moulds, tools and the workshop to turn glass fibre into hulls [app], so the skills of the builders and the equipment work together to create each dinghy [an].\n\nPoint 2: It uses enterprise to organise the other factors [k], as the directors decide which dinghies to build, buy materials and take the risk of unsold boats [app], and their reward is the profit of £66,000 earned from £880,000 of revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£880,000; £66,000; £1,200)",
-            "Point two: Management can limit the exposure"
+            "Labour and capital are combined in production",
+            "Enterprise organises the other factors and bears risk"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "vellacott marine"
+            "22 boat builders use moulds and workshop equipment",
+            "Directors decide the product range and carry risk"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Combining skilled labour with tools creates a finished hull",
+            "Enterprise earns profit of £66,000 as its reward"
           ]
         },
         "qwen_marking_keys": {
@@ -9225,28 +9221,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how the noise problem affects two stakeholder groups of Bellwether Brewing.",
-        "model_answer": "Point 1: Local residents are disturbed at night [k], because late deliveries to the brewery create noise near their homes [app], so their sleep and property values may suffer and they could complain to the council, threatening the licence the brewery needs [an].\n\nPoint 2: The 18 employees depend on the brewery continuing [k], as a licence restriction or forced move could reduce production and hours [app], so staff may face lower pay or redundancy even though they are not responsible for the delivery timing [an].",
+        "question_text": "Explain two effects on Bellwether Brewing of spending £40,000 on soundproofing and changing delivery hours.",
+        "model_answer": "Point 1: Fewer complaints from local residents [k], because spending £40,000 on soundproofing and moving deliveries to earlier hours would cut noise near their homes [app], so complaints to the council are less likely and the brewery's licence is safer [an].\n\nPoint 2: Short-term profit falls [k], as the £40,000 outlay adds to costs against profit of £112,000 [app], although protecting £1,400,000 of revenue by avoiding forced changes to delivery hours may repay the spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Residents suffer noise and loss of amenity",
-            "Employees depend on the business for jobs and income"
+            "Soundproofing reduces noise complaints",
+            "£40,000 outlay reduces short-term profit"
           ],
           "application_max_2": [
-            "Late deliveries disturb nearby homes",
-            "18 people work at the brewery"
+            "£40,000 spent on soundproofing",
+            "Profit £112,000 and revenue £1,400,000"
           ],
           "analysis_max_2": [
-            "Complaints can lead to licence restrictions",
-            "Restrictions threaten jobs and hours"
+            "Fewer complaints protect the brewery's licence",
+            "Protected sales may repay the outlay"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18 employees",
-            "local residents",
+            "£40,000",
             "£112,000",
-            "deliveries"
+            "£1,400,000",
+            "late deliveries",
+            "nearby residents",
+            "soundproofing"
           ]
         }
       },
@@ -9346,21 +9344,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Coldharbour Kitchens could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider coldharbour, kitchens in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Coldharbour Kitchens [k]. If the case figures (£1,150,000; £92,000; 20%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including coldharbour and kitchens [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Coldharbour Kitchens of using division of labour.",
+        "model_answer": "Point 1: Workers become faster and more skilled [k], because each of the 30 staff would repeat one of the five tasks rather than build a whole cabinet [app], so output rises and the company can supply developers more quickly [an].\n\nPoint 2: Training and equipment costs fall [k], as a worker needs to learn only one task and specialised tools can be used at each stage [app], so the business can raise output by the expected 20% without spending as much on broad training for every employee [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£1,150,000; £92,000; 20%)",
-            "Point two: Management can limit the exposure"
+            "Repetition improves speed and skill",
+            "Specialised tools and shorter training lower costs"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "coldharbour kitchens"
+            "30 staff would each repeat one of five tasks",
+            "Output is expected to rise by 20%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster output allows quicker delivery to developers",
+            "Narrow training reduces the cost of raising output"
           ]
         },
         "qwen_marking_keys": {
@@ -10557,21 +10554,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Redmarley Riding School could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider redmarley, riding in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Redmarley Riding School [k]. If the case figures (£180,000,; £40,000; £20,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including redmarley and riding [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways in which the riding lessons provided by Redmarley Riding School differ from a physical good.",
+        "model_answer": "Point 1: The lesson is intangible [k], because the customer cannot take away or store the experience of riding, unlike a bought saddle [app], so the school must rely on staff skill and the quality of each lesson to earn repeat business from 300 clients [an].\n\nPoint 2: The customer takes part in producing the service [k], as the rider must attend and follow instructions for the lesson to happen [app], so the school cannot build up unsold lessons as stock and must manage bookings carefully to earn its £180,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£180,000,; £40,000; £20,000)",
-            "Point two: Management can limit the exposure"
+            "Services are intangible and cannot be stored",
+            "Customers often take part in providing the service"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "redmarley riding school"
+            "A riding lesson cannot be taken home like a saddle",
+            "Riders must attend for the lesson to take place"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Quality depends on staff performance at each lesson",
+            "Unsold lessons cannot be stored, so bookings matter"
           ]
         },
         "qwen_marking_keys": {
@@ -10679,21 +10675,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sallowfen Saddlery could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider sallowfen, saddlery in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Sallowfen Saddlery [k]. If the case figures (£240,000; £36,000; 20%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including sallowfen and saddlery [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways in which Sallowfen Saddlery depends on other sectors.",
+        "model_answer": "Point 1: It depends on the secondary sector for leather [k], because a tannery processes hides before the seven craftsmen can cut and stitch saddles [app], so a delay or price rise at the tannery would stop production and threaten the £240,000 revenue [an].\n\nPoint 2: It depends on the tertiary sector for sales [k], as riding schools and retailers provide the outlets through which saddles and bridles reach riders [app], so if those customers close or switch suppliers, the partnership would hold unsold stock and profit would fall below £36,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£240,000; £36,000; 20%)",
-            "Point two: Management can limit the exposure"
+            "It buys processed leather from the secondary sector",
+            "It relies on retailers or riding schools to sell output"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "sallowfen saddlery"
+            "A tannery supplies leather to seven craftsmen",
+            "Riding schools are the customers for saddles and bridles"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "A tannery delay halts production and revenue",
+            "Losing retail outlets leaves unsold stock"
           ]
         },
         "qwen_marking_keys": {
@@ -11043,28 +11038,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how longer opening hours would affect two stakeholder groups of Vantage Point Vets.",
-        "model_answer": "Point 1: Customers would gain easier access [k], because pet owners who work during the day could bring animals in the evening or at weekends [app], so the practice could serve more than its current clients and add up to £90,000 of revenue [an].\n\nPoint 2: The 22 staff would face changed working patterns [k], as evening and weekend shifts could disrupt family life even though £60,000 of extra wages is available [app], so some employees may resign or request overtime payments, raising costs above the estimate [an].",
+        "question_text": "Explain two financial effects of opening in the evenings and at weekends on Vantage Point Vets.",
+        "model_answer": "Point 1: Extra revenue [k], because opening in the evenings and at weekends is expected to add £90,000 of revenue from pet owners and farm animal clients [app], which is more than the £60,000 of extra wages so the £156,000 profit could rise [an].\n\nPoint 2: Higher wage costs [k], since the practice would pay £60,000 in extra wages to its 22 staff for evening and weekend shifts [app], which would reduce profit if the extra £90,000 of revenue does not arrive [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Customers gain more convenient access",
-            "Employees face changed hours and pressure"
+            "Extra revenue from longer opening hours",
+            "Higher wage costs from evening and weekend shifts"
           ],
           "application_max_2": [
-            "Pet owners can visit outside working hours",
-            "22 staff would work evening and weekend shifts"
+            "£90,000 of expected extra revenue",
+            "£60,000 of extra wages for 22 staff"
           ],
           "analysis_max_2": [
-            "Extra access could add £90,000 of revenue",
-            "Staff resistance could raise wage costs above £60,000"
+            "Revenue above extra wages raises the £156,000 profit",
+            "Profit falls if the extra revenue does not arrive"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "22 staff",
+            "£60,000",
+            "£90,000",
             "£156,000",
-            "evenings",
-            "customers"
+            "evenings"
           ]
         }
       },
@@ -11164,21 +11160,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Yardley Yarn Studio could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider yardley, studio in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Yardley Yarn Studio [k]. If the case figures (£52; £156,000; £36,000,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including yardley and studio [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways in which Yardley Yarn Studio adds value to raw wool.",
+        "model_answer": "Point 1: Hand-dyeing creates colours and blends that customers cannot get from plain wool [k], because the partners use dyes and skill on £36,000 of raw material [app], so each of the 3,000 skeins can be sold for £52 rather than as unprocessed fleece [an].\n\nPoint 2: Branding and presentation raise the product's appeal [k], as the studio labels and packages the yarn for craft shops and tells the story of local hand-dyeing [app], so buyers pay more for a distinctive product and the added value supports wages and studio rent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£52; £156,000; £36,000,)",
-            "Point two: Management can limit the exposure"
+            "Processing and dyeing change the raw material",
+            "Branding and packaging increase customer appeal"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "yardley yarn studio"
+            "£36,000 of wool and dyes becomes 3,000 skeins",
+            "Skeins sell at £52 to craft shops"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Dyeing allows a higher price than unprocessed wool",
+            "Branding supports the margin that pays £54,000 of costs"
           ]
         },
         "qwen_marking_keys": {
@@ -11286,21 +11281,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Thornbury Ice Cream could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider thornbury, cream in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Thornbury Ice Cream [k]. If the case figures (£840,000,; £504,000; £100,800) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including thornbury and cream [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the parlours may earn a higher profit margin than the wholesale sales.",
+        "model_answer": "Point 1: The parlours sell directly to consumers at the full retail price [k], because no wholesaler takes a share of the £504,000 earned from the four shops [app], so more of each sale remains with Thornbury to cover costs and profit [an].\n\nPoint 2: The parlours can sell cones, drinks and extras alongside tubs [k], as families visiting a seaside shop often buy more than one item [app], so the average spend per customer is higher and staff and rent are spread over more sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£840,000,; £504,000; £100,800)",
-            "Point two: Management can limit the exposure"
+            "Direct sales avoid a wholesaler's margin",
+            "Parlours can sell extra products to each customer"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "thornbury ice cream"
+            "The four parlours earn £504,000 directly",
+            "Customers buy cones, drinks and tubs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More of the retail price is retained",
+            "Higher spend per customer spreads shop costs"
           ]
         },
         "qwen_marking_keys": {
@@ -11408,21 +11402,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Inglewood Instrument Repair could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider inglewood, instrument in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Inglewood Instrument Repair [k]. If the case figures (£120,000; £30,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including inglewood and instrument [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why a small firm such as Inglewood Instrument Repair can survive alongside larger rivals.",
+        "model_answer": "Point 1: It offers personal service and specialist skill [k], because schools and orchestras value a repairer who knows their instruments and can work on rare cellos [app], so customers return even though the business has only two employees [an].\n\nPoint 2: It has low overheads and can be flexible [k], as a small workshop does not carry the rent and management layers of a large chain [app], so it can repair individual instruments profitably and respond quickly when a school needs urgent work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£120,000; £30,000) are",
-            "Point two: Management can limit the exposure"
+            "Personal service and specialist expertise attract loyal customers",
+            "Low overheads allow flexibility and small orders"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "inglewood instrument repair"
+            "Two staff repair violins and cellos for schools",
+            "The workshop earns £120,000 with low fixed costs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Reputation for rare instruments sustains demand",
+            "Low overheads let small jobs remain profitable"
           ]
         },
         "qwen_marking_keys": {
@@ -11893,21 +11886,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Wraybrook Trout Farm may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider wraybrook, trout in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (£280,000; £42,000; 15%) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the primary sector remains important in Ferrona.",
+        "model_answer": "Point 1: It supplies food and raw materials [k], because farms such as Wraybrook provide trout that fishmongers and restaurants depend on [app], so the country can feed its population and avoid importing all its fresh food [an].\n\nPoint 2: It provides employment in rural areas [k], as the farm employs eight staff and supports local suppliers of feed and equipment [app], so wages stay in the countryside and reduce migration to crowded cities [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Primary production supplies food and raw materials",
+            "It provides rural employment and income"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "wraybrook trout farm"
+            "Wraybrook supplies trout to fishmongers and restaurants",
+            "The farm employs eight staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Domestic food supply reduces reliance on imports",
+            "Rural wages support local communities"
           ]
         },
         "qwen_marking_keys": {
@@ -12257,21 +12249,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Willowby Baskets in this situation and judge which one is better supported by the case evidence. Consider willowby, baskets in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Willowby Baskets if the case evidence (£96,000; £19,200; £50,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why growth might be an important objective for Willowby Baskets.",
+        "model_answer": "Point 1: Growth could lower average costs [k], because a larger workshop and six more weavers would spread rent and equipment over more baskets [app], so each item costs less to make and the 20% margin can be protected if prices fall [an].\n\nPoint 2: Growth gives access to larger customers [k], as garden centres across the region may prefer suppliers who can deliver in bulk [app], so the partnership could raise revenue above £96,000 and reduce dependence on a few craft shops [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Growth spreads fixed costs over more output",
+            "Larger scale attracts bigger customers"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "willowby baskets"
+            "A larger workshop and six weavers raise capacity",
+            "Garden centres may order in bulk"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower average cost protects the 20% margin",
+            "Bigger customers reduce reliance on craft shops"
           ]
         },
         "qwen_marking_keys": {

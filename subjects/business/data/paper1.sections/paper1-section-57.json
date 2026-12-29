@@ -56,21 +56,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Halloway Looms? Weigh the possible costs against the benefits and reach a justified conclusion. Consider halloway, looms in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Halloway Looms's position in the case, including halloway and looms [k]. That can raise revenue beyond the current figures (£6,800,000; 6.2%; 18%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of 6.2% inflation on Halloway Looms Ltd.",
+        "model_answer": "Point 1: Input costs rise [k]. Raw cotton has gone up 18%, so the cost of each metre of fabric climbed [app], squeezing margins unless Halloway Looms Ltd raises prices [an].\n\nPoint 2: Wage demands increase [k]. Staff in Dhaka seek higher pay to match 6.2% inflation [app], raising costs further and risking strike action that disrupts output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Input costs increase"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "halloway looms ltd"
+            "Cotton up 18%",
+            "Wages in Dhaka"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Margins squeezed",
+            "Output disrupted"
           ]
         },
         "qwen_marking_keys": {
@@ -546,21 +544,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Verdant Dairies in this situation and judge which one is better supported by the case evidence. Consider verdant, dairies in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Verdant Dairies if the case evidence (£5,600,000; £650,000,; £20,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the new effluent rules on Verdant Dairies Ltd.",
+        "model_answer": "Point 1: Costs rise sharply [k]. Cutting 150,000 litres needs a £650,000 plant near Auckland [app], reducing profit from £5,600,000 unless milk prices rise [an].\n\nPoint 2: Legal risk grows [k]. Releasing 350,000 litres risks £20,000 a month fines [app], which would damage cash flow and the farm's reputation with regulators [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Higher compliance costs"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "verdant dairies ltd"
+            "£650,000 plant",
+            "£20,000 fines"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Profit falls",
+            "Cash flow risk"
           ]
         },
         "qwen_marking_keys": {
@@ -792,7 +788,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of rising unemployment on Orwell Engineering Ltd.",
+        "question_text": "Explain two effects of rising unemployment to 8% in Sheffield on Orwell Engineering Ltd's 260 staff.",
         "model_answer": "Point 1: Demand falls [k]. With 8% unemployment in Sheffield, car factories buy fewer tools [app], pushing orders down 22% and idle capacity [an].\n\nPoint 2: Labour is cheaper [k]. Higher unemployment may reduce wage pressure for 260 staff [app], lowering costs but also lowering morale and skills retention [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -1890,21 +1886,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Ashgrove Poultry may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 230 staff; £12,600,000, in your answer.",
-        "model_answer": "A risk Ashgrove Poultry may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (230 staff; £12,600,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the minimum wage rise on Ashgrove Poultry Ltd and its 230 staff.",
+        "model_answer": "Point 1: Costs increase [k]. The £540,000 rise pushes up the bill for 230 staff near São Paulo [app], cutting profit from £12,600,000 unless prices rise [an].\n\nPoint 2: Automation attractive [k]. Dearer labour makes the £2,100,000 line worthwhile [app], but 10.5% interest adds £220,500 yearly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Wage costs rise",
+            "Automation becomes more attractive"
           ],
           "application_max_2": [
-            "ashgrove poultry",
-            "cash flow",
-            "ashgrove poultry"
+            "£540,000 wage rise",
+            "230 staff"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Profit falls",
+            "Automation trade-off"
           ]
         },
         "qwen_marking_keys": {
@@ -2334,16 +2329,11 @@
         "part": "a",
         "mark_value": 2,
         "question_text": "Define 'sustainable production'.",
-        "model_answer": "Sustainable production means making goods in a way that reduces waste, uses resources efficiently and limits harm to the environment. [k] [app] [an]",
+        "model_answer": "Sustainable production means making goods in a way that reduces waste, uses resources efficiently and limits harm to the environment. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "making goods in a way that reduces waste"
-          ],
-          "application_max_2": [
-            "orchardvale juices"
-          ],
-          "analysis_max_2": [
-            "states why it matters to the business"
+            "making goods in a way that reduces waste",
+            "uses resources efficiently and limits harm to the environment"
           ]
         },
         "qwen_marking_keys": {
@@ -2508,7 +2498,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Peruvian competitor on Caldera Shipping Ltd.",
-        "model_answer": "Point 1: Contracts lost [k]. Lower freight rates from Peru win business, cutting the £21,500,000 revenue and leaving vessels idle [k]. Point 2: Costs squeezed [app]. With fuel up 30% and exports down 16%, Caldera Shipping Ltd cannot cut rates without losses [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Contracts lost [k]. Lower freight rates from Peru win business [app], cutting the £21,500,000 revenue and leaving vessels idle [an].\n\nPoint 2: Costs squeezed [k]. With fuel up 30% and exports down 16%, Caldera Shipping Ltd cannot cut rates without losses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -2873,21 +2863,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Pampas Leather's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 195 staff; £8,900,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Pampas Leather's customers may respond differently to the change (195 staff; £8,900,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Pampas Leather should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the cheaper Brazilian hides on Pampas Leather Ltd.",
+        "model_answer": "Point 1: Input costs fall [k]. Cheaper hides from Brazil lower tanning costs in Buenos Aires [app], helping offset Europe's tighter rules [an].\n\nPoint 2: Competition grows [k]. The Brazilian tannery may also sell finished leather [app], threatening £8,900,000 exports despite the 22% devaluation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Lower input costs"
           ],
           "application_max_2": [
-            "pampas leather",
-            "customers",
-            "pampas leather"
+            "Brazilian hides",
+            "Europe rules"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Costs fall",
+            "Competition threat"
           ]
         },
         "qwen_marking_keys": {
@@ -2997,21 +2985,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Stonebridge Builders in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 280 staff; £18,400,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Stonebridge Builders but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (280 staff; £18,400,000) to target a clearer improvement [k]. Given Stonebridge Builders's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 7.8% mortgage rate on Stonebridge Builders Ltd.",
+        "model_answer": "Point 1: Demand falls [k]. Higher repayments price buyers out in Cardiff [app], threatening £18,400,000 turnover [an].\n\nPoint 2: Grants offset the fall [k]. The £4,000,000 affordable housing fund offers work [app], but bidding needs resources while costs are up 12% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Demand falls"
           ],
           "application_max_2": [
-            "stonebridge builders",
-            "costs",
-            "stonebridge builders"
+            "Cardiff",
+            "£4,000,000 grants"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Turnover risk",
+            "Bid costs"
           ]
         },
         "qwen_marking_keys": {
@@ -3365,21 +3351,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Kestrel Haulage may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £6,600,000; 5.2%, in your answer.",
-        "model_answer": "A risk Kestrel Haulage may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£6,600,000; 5.2%) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the fall in construction activity on Kestrel Haulage Ltd.",
+        "model_answer": "Point 1: Revenue falls [k]. With loads down 13%, income drops to £5,742,000 in Nottingham [app], while £210,000 fuel surcharge remains [an].\n\nPoint 2: Costs are sticky [k]. Idle trucks still cost money with 96 drivers [app], and 5.2% inflation raises other expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Demand falls"
           ],
           "application_max_2": [
-            "kestrel haulage",
-            "cash flow",
-            "kestrel haulage"
+            "13% load fall",
+            "£210,000 fuel"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Revenue falls",
+            "Sticky costs"
           ]
         },
         "qwen_marking_keys": {
@@ -3733,21 +3717,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Willowvale Care could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider willowvale, private in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Willowvale Care [k]. If the case figures (£15,300,000; £1,200,000,; 5.75%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including willowvale and private [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the public spending cut on Willowvale Care Ltd.",
+        "model_answer": "Point 1: Empty beds [k]. Losing £1,200,000 of places leaves vacant rooms in Leeds [app], cutting £15,300,000 revenue [an].\n\nPoint 2: Costs remain [k]. With 340 staff and 5.75% interest, costs are hard to reduce [app], so a 5% fee rise is considered despite 3.9% inflation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£15,300,000; £1,200,000,; 5.75%)",
-            "Point two: Management can limit the exposure"
+            "Demand falls"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "willowvale care ltd"
+            "£1,200,000",
+            "340 staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue falls",
+            "Fees considered"
           ]
         },
         "qwen_marking_keys": {
@@ -4223,21 +4205,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Hazelbury Meats is likely to face when applying this approach, and explain how it could affect the business. Recommend how Hazelbury Meats should respond. Justify your recommendation. Refer to the case evidence, including 250 staff; £12,900,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Hazelbury Meats's short-term profit margin [k]. The business should weigh this against the figures in the case (250 staff; £12,900,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Hazelbury Meats to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the new odour rules on Hazelbury Meats Ltd.",
+        "model_answer": "Point 1: Costs rise [k]. Halving odour levels needs new equipment in Dublin [app], squeezing £12,900,000 sales [an].\n\nPoint 2: Fines risk [k]. Two past fines show weak compliance [app], and complaints may bring more penalties and damage trust with the retailer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Higher compliance costs"
           ],
           "application_max_2": [
-            "hazelbury meats",
-            "profit",
-            "hazelbury meats"
+            "Dublin",
+            "two fines"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Margins squeezed",
+            "Trust damaged"
           ]
         },
         "qwen_marking_keys": {
@@ -4835,21 +4815,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Redwood Automotive could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider redwood, automotive in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Redwood Automotive [k]. If the case figures (£35,600,000; 6.25%; 19%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including redwood and automotive [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of rising steel prices on Redwood Automotive Ltd.",
+        "model_answer": "Point 1: Costs rise [k]. Steel up 19% raises unit costs in Detroit [app], squeezing £35,600,000 revenue [an].\n\nPoint 2: Orders fall [k]. With orders down 11% in a recession, passing costs on is hard [app], so margins shrink [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£35,600,000; 6.25%; 19%)",
-            "Point two: Management can limit the exposure"
+            "Input costs rise"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "redwood automotive ltd"
+            "19% steel",
+            "11% orders"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Margins squeezed",
+            "Passing costs hard"
           ]
         },
         "qwen_marking_keys": {
@@ -4960,7 +4938,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the phosphate ban on Highfield Laundry Ltd.",
-        "model_answer": "Point 1: Costs rise [k]. Switching detergent in Brighton raises costs, squeezing £4,900,000 revenue [k]. Point 2: Audit pressure [app]. The hotel's six-month demand needs checks of 25,000,000 litres, but a good audit protects the contract [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Costs rise [k]. Switching detergent in Brighton raises costs [app], squeezing £4,900,000 revenue [an].\n\nPoint 2: Audit pressure [k]. The hotel's six-month demand needs checks of 25,000,000 litres [app], but a good audit protects the contract [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Higher costs"
@@ -5447,11 +5425,12 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two effects of the weaker pound on Sahara Textiles Ltd.",
+        "question_text": "Explain two effects of the weaker pound on Sahara Textiles Ltd's £1,200,000 of shirt exports to Turkey.",
         "model_answer": "Point 1: Exports cheaper [k]. A 7% weaker pound lowers shirt prices for Turkish buyers [app], softening the 10% tariff gain [an].\n\nPoint 2: Rival pressure [k]. The Moroccan factory's cheaper shirts in Europe threaten £13,700,000 exports [app], made worse by shipping delays [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Exports competitive"
+            "Exports become more competitive",
+            "Rival pressure"
           ],
           "application_max_2": [
             "7% weaker pound",
@@ -5569,21 +5548,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Pinecrest Dairy? Weigh the possible costs against the benefits and reach a justified conclusion. Consider pinecrest, dairy in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Pinecrest Dairy's position in the case, including pinecrest and dairy [k]. That can raise revenue beyond the current figures (£14,200,000; 8%; 5.25%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of falling consumer confidence on Pinecrest Dairy Ltd.",
+        "model_answer": "Point 1: Orders fall [k]. The retailer's £900,000 cancellation reflects weak confidence in Wisconsin [app], cutting £14,200,000 revenue [an].\n\nPoint 2: Inputs cheaper [k]. Milk down 8% lowers costs [app], but 5.25% interest makes the £600,000 campaign risky [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Demand falls"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "pinecrest dairy ltd"
+            "£900,000",
+            "8% milk"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue falls",
+            "Campaign risk"
           ]
         },
         "qwen_marking_keys": {
@@ -5816,7 +5793,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Fijian competitor on Pacific Seafood Ltd.",
-        "model_answer": "Point 1: Contracts lost [k]. Lower Fijian prices win Australian buyers, threatening £17,300,000 exports [k]. Point 2: Currency hurts [app]. A 5% stronger dollar raises prices further, while the 9% tariff adds £126,000 on £1,400,000 [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Contracts lost [k]. Lower Fijian prices win Australian buyers [app], threatening £17,300,000 exports [an].\n\nPoint 2: Currency hurts [k]. A 5% stronger dollar raises prices further [app], while the 9% tariff adds £126,000 on £1,400,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -6670,7 +6647,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the sugar tax on Orchardvale Cider Ltd.",
-        "model_answer": "Point 1: Costs rise [k]. The £190,000 tax plus £240,000 apple costs squeeze £5,100,000 revenue in Hereford [k]. Point 2: Product change [app]. A lower-sugar drink avoids the tax, but 5.75% rates make development costly [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Costs rise [k]. The £190,000 tax plus £240,000 apple costs squeeze £5,100,000 revenue [app] in Hereford [an].\n\nPoint 2: Product change [k]. A lower-sugar drink avoids the tax [app], but 5.75% rates make development costly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Costs rise"
@@ -6914,7 +6891,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Russian competitor on Caspian Caviar Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Lower Russian prices attract European buyers, threatening £11,200,000 exports [k]. Point 2: Currency helps [app]. A 6% weaker manat lowers pound prices, offsetting the 9% shipping rise and the permit delay [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Lower Russian prices attract European buyers [app], threatening £11,200,000 exports [an].\n\nPoint 2: Currency helps [k]. A 6% weaker manat lowers pound prices [app], offsetting the 9% shipping rise and the permit delay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -7036,7 +7013,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of rising crime on Foxhollow Motors Ltd.",
-        "model_answer": "Point 1: Trade falls [k]. Customers avoid evening travel in Johannesburg, cutting revenue to £5,270,000 [k]. Point 2: Costs rise [app]. Security at £300,000 plus a £140,000 levy hurt, while 8.25% rates make borrowing dear [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Trade falls [k]. Customers avoid evening travel in Johannesburg [app], cutting revenue to £5,270,000 [an].\n\nPoint 2: Costs rise [k]. Security at £300,000 plus a £140,000 levy hurt [app], while 8.25% rates make borrowing dear [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Demand falls"
@@ -7402,7 +7379,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the delayed £1,400,000 order on Pinevalley Paper Ltd.",
-        "model_answer": "Point 1: Cash flow tightens [k]. Losing the £1,400,000 order hits £13,400,000 revenue, while £680,000 pulp costs remain [k]. Point 2: Costs persist [app]. With 230 staff and 4.3% inflation, the £1,000,000 machine at £50,000 interest can wait [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Cash flow tightens [k]. Losing the £1,400,000 order hits £13,400,000 revenue [app], while £680,000 pulp costs remain [an].\n\nPoint 2: Costs persist [k]. With 230 staff and 4.3% inflation, the £1,000,000 machine at £50,000 interest can wait [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cash flow problems"
@@ -8012,7 +7989,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Tanzanian packer on Savannah Spices Ltd.",
-        "model_answer": "Point 1: Price pressure [k]. Cheaper Tanzanian spices win Kenyan buyers, threatening £6,400,000 exports [k]. Point 2: Costs rise [app]. Swahili labels and a 4% weaker shilling add expense, though the 10% tariff cut saves £62,000 [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Price pressure [k]. Cheaper Tanzanian spices win Kenyan buyers [app], threatening £6,400,000 exports [an].\n\nPoint 2: Costs rise [k]. Swahili labels and a 4% weaker shilling add expense [app], though the 10% tariff cut saves £62,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -8378,7 +8355,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Australian miner on Cobalt Mining Ltd.",
-        "model_answer": "Point 1: Supply increases [k]. More Australian cobalt lowers global prices, threatening £31,500,000 exports [k]. Point 2: Currency helps [app]. A 6% weaker franc offsets the 3.5% tax, but responsible sourcing audits in Congo add costs [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Supply increases [k]. More Australian cobalt lowers global prices [app], threatening £31,500,000 exports [an].\n\nPoint 2: Currency helps [k]. A 6% weaker franc offsets the 3.5% tax [app], but responsible sourcing audits in Congo add costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -9109,21 +9086,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Rhine Valley Wines could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider rhine, valley in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Rhine Valley Wines [k]. If the case figures (£10,100,000; 8%; 4%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including rhine and valley [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the Chilean winery on Rhine Valley Wines Ltd.",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Chilean wine attracts customers [app], threatening £10,100,000 exports [an].\n\nPoint 2: Currency helps [k]. A 4% weaker pound lowers real prices [app], offsetting the Chilean rival and labelling costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£10,100,000; 8%; 4%)",
-            "Point two: Management can limit the exposure"
+            "Competition increases"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "rhine valley wines ltd"
+            "Chilean winery",
+            "4% weaker pound"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Exports at risk",
+            "Costs offset"
           ]
         },
         "qwen_marking_keys": {
@@ -9234,7 +9209,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the lost £1,100,000 contract on Stonecrest Haulage Ltd.",
-        "model_answer": "Point 1: Revenue falls [k]. Losing quarry work in Cardiff cuts £7,900,000 income, with 105 drivers [k]. Point 2: Costs persist [app]. Diesel duty of £310,000 and 6.25% interest remain, making rate rises necessary [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Revenue falls [k]. Losing quarry work in Cardiff cuts £7,900,000 income [app], with 105 drivers [an].\n\nPoint 2: Costs persist [k]. Diesel duty of £310,000 and 6.25% interest remain [app], making rate rises necessary [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Demand falls"
@@ -9356,7 +9331,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the retailer's demand on Greenvale Packaging Ltd.",
-        "model_answer": "Point 1: Contract at risk [k]. A sustainability report protects the retailer's orders, supporting £11,200,000 revenue [k]. Point 2: Costs rise [app]. Reaching 70% in three years needs new processes in Toronto, while competitors gain praise [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Contract at risk [k]. A sustainability report protects the retailer's orders [app], supporting £11,200,000 revenue [an].\n\nPoint 2: Costs rise [k]. Reaching 70% in three years needs new processes in Toronto [app], while competitors gain praise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Revenue at risk"
@@ -9478,7 +9453,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Ethiopian tannery on Savanna Hides Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Ethiopian leather wins orders, threatening £8,600,000 exports [k]. Point 2: Currency hurts [app]. A 3% stronger shilling raises prices, while traceability adds costs for 215 staff in Nairobi [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Ethiopian leather wins orders [app], threatening £8,600,000 exports [an].\n\nPoint 2: Currency hurts [k]. A 3% stronger shilling raises prices [app], while traceability adds costs for 215 staff in Nairobi [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -9600,7 +9575,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the airport strike on Hazelmere Hotels Ltd.",
-        "model_answer": "Point 1: Bookings fall [k]. The Vienna strike cuts tourists 14%, reducing revenue to £18,662,000 [k]. Point 2: Costs persist [app]. A £520,000 levy and 4.6% inflation squeeze margins, while 4.75% rates make renovation costly [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Bookings fall [k]. The Vienna strike cuts tourists 14% [app], reducing revenue to £18,662,000 [an].\n\nPoint 2: Costs persist [k]. A £520,000 levy and 4.6% inflation squeeze margins [app], while 4.75% rates make renovation costly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Demand falls"
@@ -9845,7 +9820,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Guatemalan maker on Sierra Leather Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Guatemalan bags win orders, threatening £8,200,000 exports [k]. Point 2: Currency helps [app]. A 5% weaker córdoba supports prices, but US ethical labour proof adds costs for 190 staff [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Guatemalan bags win orders [app], threatening £8,200,000 exports [an].\n\nPoint 2: Currency helps [k]. A 5% weaker córdoba supports prices [app], but US ethical labour proof adds costs for 190 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -9968,7 +9943,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the falling consumer spending on Silverlake Electronics Ltd.",
-        "model_answer": "Point 1: Orders fall [k]. The £1,900,000 order cut reflects weak spending in Cork, hitting £14,400,000 revenue [k]. Point 2: Costs rise [app]. A £760,000 chip shortage and 6.0% interest squeeze margins, making cheaper components attractive [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Orders fall [k]. The £1,900,000 order cut reflects weak spending in Cork [app], hitting £14,400,000 revenue [an].\n\nPoint 2: Costs rise [k]. A £760,000 chip shortage and 6.0% interest squeeze margins [app], making cheaper components attractive [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Demand falls"
@@ -10215,7 +10190,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Egyptian producer on Atlas Cement Ltd.",
-        "model_answer": "Point 1: Price pressure [k]. Cheaper Egyptian cement wins West African buyers, threatening £18,900,000 exports [k]. Point 2: Currency helps [app]. A 4% weaker dirham supports prices, but £640,000 carbon rules squeeze 320 staff [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Price pressure [k]. Cheaper Egyptian cement wins West African buyers [app], threatening £18,900,000 exports [an].\n\nPoint 2: Currency helps [k]. A 4% weaker dirham supports prices [app], but £640,000 carbon rules squeeze 320 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -10587,7 +10562,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Russian exporter on Volga Grain Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Russian wheat wins contracts, threatening £26,800,000 sales [k]. Point 2: Currency helps [app]. An 8% weaker hryvnia lowers pound prices, offsetting £225,000 insurance rises for 270 staff [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Russian wheat wins contracts [app], threatening £26,800,000 sales [an].\n\nPoint 2: Currency helps [k]. An 8% weaker hryvnia lowers pound prices [app], offsetting £225,000 insurance rises for 270 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -10710,21 +10685,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Willowgate Pharmacy and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider willowgate, pharmacy in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Willowgate Pharmacy [k]. Whether that outweighs the spending depends on the case figures (£9,300,000; £350,000,; 5.5%) [k]. Point two: Rivals may copy the move or undercut Willowgate Pharmacy in response, changing the competitive balance described in the case, including willowgate and pharmacy [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the public health funding cut on Willowgate Pharmacy Ltd.",
+        "model_answer": "Point 1: Revenue falls [k]. Losing the £1,100,000 contract cuts income in Leeds [app], with 200 staff across eight branches [an].\n\nPoint 2: Costs persist [k]. A £350,000 levy and 5.5% interest squeeze margins [app], making closure an option [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Demand falls"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "willowgate pharmacy ltd"
+            "£1,100,000",
+            "£350,000 levy"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue falls",
+            "Closure considered"
           ]
         },
         "qwen_marking_keys": {
@@ -10961,7 +10934,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Australian spinner on Tasman Wool Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Australian wool wins orders, threatening £12,300,000 exports [k]. Point 2: Currency hurts [app]. A 5% stronger pound raises prices, while 8% freight costs offset the 11% tariff saving [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Australian wool wins orders [app], threatening £12,300,000 exports [an].\n\nPoint 2: Currency hurts [k]. A 5% stronger pound raises prices [app], while 8% freight costs offset the 11% tariff saving [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -11333,7 +11306,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Brazilian toolmaker on Plains Hardware Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian tools win orders, threatening £9,700,000 exports [k]. Point 2: Currency helps [app]. A 3% weaker dollar supports prices, but steel origin records add costs for 185 staff [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian tools win orders [app], threatening £9,700,000 exports [an].\n\nPoint 2: Currency helps [k]. A 3% weaker dollar supports prices [app], but steel origin records add costs for 185 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -11705,7 +11678,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Peruvian knitter on Andes Knitwear Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Peruvian sweaters win orders, threatening £7,200,000 exports [k]. Point 2: Currency helps [app]. A 4% weaker sucre supports prices, but wool labels add costs for 205 staff in Quito [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Peruvian sweaters win orders [app], threatening £7,200,000 exports [an].\n\nPoint 2: Currency helps [k]. A 4% weaker sucre supports prices [app], but wool labels add costs for 205 staff in Quito [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -11829,7 +11802,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the supermarket order cut on Verdemeadow Farms Ltd.",
-        "model_answer": "Point 1: Revenue falls [k]. Losing the £1,000,000 order cuts £8,400,000 revenue near Amsterdam, with 175 staff [k]. Point 2: Costs rise [app]. Fuel up 12% and 4.5% interest squeeze margins, making the £900,000 greenhouse risky [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Revenue falls [k]. Losing the £1,000,000 order cuts £8,400,000 revenue near Amsterdam [app], with 175 staff [an].\n\nPoint 2: Costs rise [k]. Fuel up 12% and 4.5% interest squeeze margins [app], making the £900,000 greenhouse risky [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Demand falls"
@@ -12077,7 +12050,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of the Brazilian exporter on Pampas Grain Ltd.",
-        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian soy wins contracts, threatening £23,400,000 sales [k]. Point 2: Currency helps [app]. A 6% weaker peso supports prices, but deforestation proof adds costs for 240 staff [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Buyers switch [k]. Cheaper Brazilian soy wins contracts [app], threatening £23,400,000 sales [an].\n\nPoint 2: Currency helps [k]. A 6% weaker peso supports prices [app], but deforestation proof adds costs for 240 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Competition increases"
@@ -12200,21 +12173,19 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Hazelridge Joinery and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider hazelridge, joinery in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Hazelridge Joinery [k]. Whether that outweighs the spending depends on the case figures (£6,800,000; 5.8%; 15%) [k]. Point two: Rivals may copy the move or undercut Hazelridge Joinery in response, changing the competitive balance described in the case, including hazelridge and joinery [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the council housebuilding cut on Hazelridge Joinery Ltd.",
+        "model_answer": "Point 1: Demand falls [k]. Losing the £1,400,000 contract in Belfast cuts £6,800,000 revenue [app], with 130 staff [an].\n\nPoint 2: Costs rise [k]. Timber up 15% and £260,000 energy costs squeeze margins [app], while 5.8% rates make expansion hard [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Demand falls"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "hazelridge joinery ltd"
+            "£1,400,000",
+            "£260,000 energy"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue falls",
+            "Margins squeezed"
           ]
         },
         "qwen_marking_keys": {

@@ -1251,9 +1251,9 @@
           '<div>' +
             '<h4 class="text-xs sm:text-sm font-bold text-neutral-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">' +
               ico(ICON.shield, 'w-4 h-4 text-indigo-600 dark:text-indigo-400') +
-              'Official Cambridge 0264 Paper 2 Mark Scheme &amp; Rubric' +
+              'Paper 2 Mark Scheme &amp; Rubric' +
             '</h4>' +
-            '<span class="text-[11px] text-neutral-500 dark:text-neutral-400">Exact mark allocation criteria from 0264 Paper 2 database</span>' +
+            '<span class="text-[11px] text-neutral-500 dark:text-neutral-400">How the marks for this question are allocated</span>' +
           '</div>' +
         '</div>' +
         '<div class="flex items-center gap-2">' +
@@ -1653,7 +1653,7 @@
       h += '<div class="mt-4 p-4 rounded-xl border border-blue-200 dark:border-blue-900 bg-blue-50/60 dark:bg-blue-950/30 space-y-2">' +
         '<div class="flex items-center justify-between">' +
           '<span class="text-xs font-bold text-blue-900 dark:text-blue-300 uppercase tracking-wider flex items-center gap-1.5">' +
-            ico(ICON.shield, 'w-4 h-4 text-blue-600 dark:text-blue-400') + 'Official Cambridge Mark Scheme Exemplar' +
+            ico(ICON.shield, 'w-4 h-4 text-blue-600 dark:text-blue-400') + 'Model answer' +
           '</span>' +
           '<span class="text-[11px] font-mono text-blue-700 dark:text-blue-400">Max: ' + esc(q.mark_value) + ' Marks</span>' +
         '</div>' +
