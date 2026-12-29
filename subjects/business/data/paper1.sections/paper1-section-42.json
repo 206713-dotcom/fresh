@@ -807,29 +807,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Birchwood Fisheries in deciding whether it should use an assessment centre rather than write a person specification.",
-        "model_answer": "Point 1: [k] Practical assessment directly observes essential skills [app] An assessment centre at Birchwood Fisheries would test food-safety competence, addressing the two weak hires [an] Capable new workers would protect the £2.3 million contracts and the approaching large order.\n\nPoint 2: [k] Assessment centres are costly and time-consuming [app] For a small firm of 18 people, an assessment centre is expensive, while a person specification is cheap [an] The cost may not be justified before the next three workers are hired.\n\nConclusion: Write a person specification first to guide interviews at no extra expense Reserve an assessment centre for the large order if the budget allows, protecting the £2.3 million contracts.",
+        "question_text": "Explain how a clear job description supports recruitment of three production workers at Birchwood Fisheries.",
+        "model_answer": "A job description sets out the exact duties, responsibilities and working conditions attached to a specific role [k]. Birchwood Fisheries smokes and supplies salmon in Bergen, Norway, employing 18 people and hiring three more production workers [app]. Writing down duties such as smoking, packing and maintaining clean food-handling areas tells applicants precisely what the work involves in a fish-smoking workplace, rather than leaving them with a vague impression of a general food job, avoiding wasted applications from people unsuited to fish processing [an].\n\nClear role definitions allow applicants to judge for themselves whether they want and can handle the work [k]. The firm has annual contracts worth £2.3 million and a large order approaching [app]. When candidates understand the physical and hygiene demands of fish production before applying, those who dislike such conditions are less likely to pursue the vacancy, leaving the owner with a self-selected pool of more suitable applicants for the three posts and making expectations clear during the first weeks on the job [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Practical assessment directly observes essential skills",
-            "Assessment centres are costly and time-consuming"
+            "Job description details tasks, duties and working conditions of the post",
+            "Accurate role descriptions enable realistic candidate self-selection"
           ],
           "application_max_2": [
-            "An assessment centre at Birchwood Fisheries would test food-safety competence after two weak hires",
-            "For 18 people a person specification is cheap while an assessment centre is expensive"
+            "Smoked salmon producer with 18 staff recruiting three workers",
+            "£2.3 million annual contracts and approaching large order"
           ],
           "analysis_max_2": [
-            "Capable hires would protect £2.3 million contracts and the large order",
-            "High cost may not be justified for three workers"
+            "Explicit duties prevent misconceptions about production work",
+            "Self-selection narrows applicants towards those suited to fish-smoking duties"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Birchwood Fisheries",
+            "job description",
+            "three workers",
+            "18 people",
+            "smoked salmon",
             "£2.3 million",
-            "person specification",
-            "assessment centre",
-            "interviews"
+            "production workers"
           ]
         }
       },
@@ -932,29 +934,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Diss Printworks in deciding whether it should rely on a noticeboard rather than team briefings.",
-        "model_answer": "Point 1: [k] A noticeboard is cheap and gives a permanent record [app] At Diss Printworks a noticeboard would give all 42 staff a lasting record of design changes [an] With £4.7 million of orders, a permanent low-cost record suits a busy packaging factory.\n\nPoint 2: [k] Notices can be ignored or misread [app] Team briefings at Diss Printworks let production workers question changes that caused five wrong batches [an] Two-way discussion would cut errors more reliably than a passive notice.\n\nConclusion: Use briefings for complex design changes so workers can ask questions and avoid the five errors Use the noticeboard for routine updates to keep costs low while protecting £4.7 million of orders.",
+        "question_text": "Explain how informal communication can create confusion at Diss Printworks during design changes.",
+        "model_answer": "Informal communication, often called the grapevine, spreads messages rapidly between employees through everyday social contact [k]. Diss Printworks in Norwich employs 42 people printing packaging worth £4.7 million in annual orders, and official design changes already reach the factory floor late [app]. When formal instructions are held up, production workers may exchange what they have overheard from colleagues at handover or break times, creating unofficial updates that travel faster than management channels through informal chats in corridors and handover conversations between colleagues [an].\n\nGrapevine messages are unwritten and unverified, so details change as they pass from person to person [k]. Five batches have already been printed wrongly at Diss Printworks after workers acted on instructions that did not match customer requirements [app]. If one press operator follows a colour or size change repeated second-hand by a colleague while another operator works from an older sheet, both believe they are following current instructions, leading to mismatched cartons, further wasted materials and disputes over whose version of the design was right [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A noticeboard is cheap and gives a permanent record",
-            "Notices can be ignored or misread"
+            "Informal grapevine spreads unverified information quickly through social contact",
+            "Unwritten messages distort or fragment as they are passed along"
           ],
           "application_max_2": [
-            "A noticeboard would give all 42 staff a lasting record at Diss Printworks",
-            "Briefings let workers question changes behind five wrong batches"
+            "42 employees printing packaging orders worth £4.7 million",
+            "Design changes arriving late and five batches printed wrongly"
           ],
           "analysis_max_2": [
-            "A cheap permanent record suits a busy factory",
-            "Two-way discussion cuts errors more reliably than notices"
+            "Unofficial rumours fill the gap left by slow formal design updates",
+            "Operators working to different versions print inconsistent packaging"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Diss Printworks",
+            "informal communication",
+            "42 people",
             "£4.7 million",
-            "four management layers",
-            "team briefing",
-            "noticeboard"
+            "design changes",
+            "five batches",
+            "packaging"
           ]
         }
       },
@@ -1556,29 +1560,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highfield Furniture in deciding whether it should choose profit-related pay rather than a suggestion scheme.",
-        "model_answer": "Point 1: [k] Profit-related pay gives staff a financial stake [app] At Highfield Furniture it links rewards to the £5.6 million turnover for all 64 craftspeople [an] A shared stake could lift effort and protect the £5.6 million turnover.\n\nPoint 2: [k] Pay alone cannot fix a recognition problem [app] Only 40% of staff at Highfield Furniture feel recognised after two skilled makers resigned [an] A suggestion scheme gives craftspeople a say that money cannot replace, so morale may improve more.\n\nConclusion: Launch the suggestion scheme first to rebuild recognition among the 64 craftspeople Introduce profit-related pay once staff feel their ideas are valued and the two resignations are reversed.",
+        "question_text": "Explain two challenges Highfield Furniture's managers face in keeping a stable workshop team.",
+        "model_answer": "When experienced workers leave a close-knit workshop, the remaining employees feel the pressure on their daily working lives [k]. Highfield Furniture employs 64 craftspeople making wooden chairs in Leicester, and two skilled makers resigned last month [app]. Their departures leave 62 craftspeople carrying a heavier share of chair orders, and colleagues who already felt undervalued may interpret further resignations as confirmation that management does not appreciate the craft, spreading unease around the workshop [an].  Retaining experienced woodworkers also keeps delivery schedules steadier for regular furniture customers.\n\nLoss of senior craftspeople interrupts the informal transfer of specialist hand skills to less experienced colleagues [k]. Skilled makers at Highfield Furniture hold practical knowledge of chair joinery, shaping and finishing that is learned by watching and practising alongside an expert rather than reading an instruction sheet [app]. When two makers leave suddenly, apprentices or less experienced woodworkers lose regular coaching on tricky joints and finishing techniques, so craftsmanship consistency across chair batches becomes harder to maintain. Management must rebuild mentoring relationships and show respect for technical skill so that valuable know-how stays inside the 64-person team [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit-related pay gives staff a financial stake",
-            "Pay alone cannot fix a recognition problem"
+            "Departures increase workload and affect morale of remaining colleagues",
+            "Tacit craft skills transfer through informal workplace mentoring"
           ],
           "application_max_2": [
-            "Profit-related pay links rewards to the £5.6 million turnover for 64 craftspeople",
-            "Only 40% feel recognised after two skilled makers resigned at Highfield Furniture"
+            "64 craftspeople making wooden chairs with two skilled makers leaving",
+            "Recognition concerns reported among the Leicester workforce"
           ],
           "analysis_max_2": [
-            "A financial stake could lift effort and protect turnover",
-            "A suggestion scheme addresses recognition that pay cannot"
+            "Remaining staff absorb heavier workloads amid spread of low morale",
+            "Loss of mentors weakens on-the-job joinery and finishing skill transfer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Highfield Furniture",
-            "£5.6 million",
-            "40%",
-            "profit-related pay",
-            "recognition"
+            "64 craftspeople",
+            "wooden chairs",
+            "recognition",
+            "two skilled makers resigned",
+            "craftsmanship",
+            "Leicester"
           ]
         }
       },
@@ -6735,29 +6741,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nairn Boatbuilding in deciding whether it should use an external training provider rather than buddies.",
-        "model_answer": "Point 1: [k] An external provider offers qualified instruction and certification. [app] At Nairn Boatbuilding it could teach correct sealing after one hull was sealed wrongly. [an] Formal training may cover techniques buddies overlook.\n\nPoint 2: [k] Buddies give daily, site-specific support at no extra cost. [app] The 33 shipwrights at Nairn Boatbuilding can coach apprentices on real boats without time away. [an] Continuous guidance prevents errors as they happen.\n\nConclusion: Buddies are the better choice for everyday coaching because support is immediate and cheap. Nairn Boatbuilding should use buddies daily and bring in an external provider for specific technical modules, protecting £4.6 million of contracts.",
+        "question_text": "Explain why Nairn Boatbuilding needs to evaluate the results of its apprentice training.",
+        "model_answer": "Training is only effective if it produces lasting changes in skills, behaviour and work quality back on the job [k]. Nairn Boatbuilding in Scotland employs 33 shipwrights building small fishing boats under £4.6 million of annual contracts [app]. Simply spending time on training sessions does not prove an apprentice has mastered boatbuilding; managers must check whether hull assembly and sealing quality improve on the workshop floor [an].  Evaluating those outcomes also helps supervisors give clearer, better-timed coaching on the workshop floor.\n\nMeasuring specific outcomes helps managers identify remaining skill gaps and justify further training effort [k]. At Nairn Boatbuilding, two apprentices left because no one showed them the building process, and one hull was sealed incorrectly [app]. Tracking indicators such as the number of apprentices completing training, their pass rate on supervised hull-sealing inspections and retention over the following months shows clearly whether training is solving those exact problems. Without such evaluation, the owner could continue funding an approach that looks well-intentioned yet still allows faulty hulls to reach customers on contracts worth £4.6 million, risking costly repairs and damage to the yard's reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External provider gives qualified instruction and certification",
-            "Buddies give daily site-specific support at low cost"
+            "Training evaluation checks whether learning transfers into improved workplace performance",
+            "Outcome measures identify remaining skill gaps and support training ROI decisions"
           ],
           "application_max_2": [
-            "Correct sealing after one wrong hull at Nairn Boatbuilding",
-            "33 shipwrights coaching on real boats"
+            "Two apprentices leaving and one hull sealed incorrectly",
+            "33 shipwrights working on £4.6 million annual contracts"
           ],
           "analysis_max_2": [
-            "Formal training covers overlooked techniques",
-            "Continuous guidance prevents errors as they happen"
+            "Session attendance alone fails to prove hull-sealing competence",
+            "Tracked defect and retention measures reveal whether training solves faults"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Nairn Boatbuilding",
+            "apprentices",
+            "training",
+            "33 shipwrights",
             "£4.6 million",
-            "two apprentices left",
-            "external training provider",
-            "buddy"
+            "hull",
+            "sealed incorrectly"
           ]
         }
       },
@@ -7104,29 +7112,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollybank Spa in deciding whether it should retain its current structure rather than delegate approval.",
-        "model_answer": "Point 1: [k] Central approval protects quality and consistent standards. [app] At Hollybank Spa it could safeguard treatment quality behind £3.6 million of revenue. [an] One manager checking plans keeps standards uniform.\n\nPoint 2: [k] Delegation removes delays and gives staff faster decisions. [app] Hours of waiting at Hollybank Spa already cost three clients among 39 therapists. [an] Local approval would speed service and improve satisfaction.\n\nConclusion: Delegation is the better choice because delays are losing clients. Hollybank Spa should delegate routine approvals to senior therapists while keeping quality checks, protecting £3.6 million without abandoning standards.",
+        "question_text": "Explain why careful rota scheduling matters for Hollybank Spa's therapists.",
+        "model_answer": "Effective organising of people involves matching staff availability and skills to expected customer demand [k]. Hollybank Spa in Bath runs wellness treatments employing 39 therapists and earns £3.6 million in annual revenue [app]. Different treatments require specific therapist skills and treatment-room times, so managers must plan rotas so that enough suitably trained therapists are on duty during busy periods while avoiding too many idle staff during quiet gaps [an].  Good rota planning links daily staffing capacity directly to customer bookings and treatment room schedules.\n\nWell-planned shift patterns also protect employee wellbeing and sustained service quality [k]. Thirty-nine therapists working across early mornings, evenings and weekend wellness appointments face uneven physical and mental demands on their time [app]. If rotas repeatedly assign the same staff back-to-back treatments or late finishes followed by early starts, tiredness builds up and therapists have less energy and patience for attentive client care. Fairly balanced rotas help prevent burnout and reduce staff absence, which keeps appointment schedules reliable and protects the smooth delivery of treatments that generate Hollybank Spa's £3.6 million revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Central approval protects quality and consistency",
-            "Delegation removes delays and speeds decisions"
+            "Organising workforce matches staff skills and hours to demand patterns",
+            "Fair workload distribution prevents fatigue and protects service standards"
           ],
           "application_max_2": [
-            "Safeguarding treatment quality and £3.6 million revenue",
-            "Three clients lost to hours-long waits among 39 therapists"
+            "39 therapists delivering wellness treatments in Bath",
+            "Annual revenue of £3.6 million"
           ],
           "analysis_max_2": [
-            "One manager keeps standards uniform",
-            "Local approval speeds service and satisfaction"
+            "Mismatched rotas create therapist shortages at busy times and idle pay in quiet times",
+            "Fatigue from uneven shifts harms client care and raises absence risk"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hollybank Spa",
+            "39 therapists",
+            "wellness treatments",
             "£3.6 million",
-            "three clients cancelled",
-            "delegating plan approval",
-            "current structure"
+            "rota",
+            "scheduling"
           ]
         }
       },
@@ -9974,29 +9983,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meadowbrook Logistics in deciding whether it should offer a fuel bonus instead of empowerment.",
-        "model_answer": "Point 1: [k] A fuel bonus rewards economical driving and can cut costs [app] the 77 drivers at Meadowbrook Logistics could be rewarded for saving fuel on £8.5 million of contracts [an] a financial incentive may quickly improve efficiency and reduce operating costs.\n\nPoint 2: [k] A bonus does not give drivers a voice in how they work [app] frustration came from no input into routes, cited by three drivers who left [an] empowerment over routes tackles the root cause, whereas a bonus leaves the lack of control unchanged.",
+        "question_text": "Analyse how working-hour predictability affects job satisfaction among Meadowbrook Logistics' drivers.",
+        "model_answer": "Job satisfaction depends heavily on work-life balance and employees' ability to plan their personal lives around work [k]. Meadowbrook Logistics employs 77 delivery drivers in Northampton and holds £8.5 million of annual contracts [app]. Drivers who know roughly when their shifts will finish can arrange childcare, family meals and rest periods reliably, whereas driving duties with unpredictable daily finish times make simple home commitments difficult to keep [an].  Reliable working schedules give drivers greater peace of mind away from the wheel.\n\nConstant uncertainty over shift length creates stress and fatigue beyond ordinary physical tiredness [k]. Three drivers left Meadowbrook Logistics last month amid reports of frustration on routes [app]. Long days that repeatedly finish much later than expected eat into recovery sleep and leisure time, and tired drivers climbing into vans early the next morning face higher strain on roads. Over weeks and months, loss of family time and disrupted rest wear down goodwill towards an employer, increasing the likelihood that other experienced drivers look for warehouse or logistics jobs with fixed hours and putting further pressure on route cover for the remaining 77 drivers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fuel bonus rewards economical driving and cuts costs",
-            "A bonus gives employees no voice in their work"
+            "Work-life balance and predictable schedules support job satisfaction",
+            "Unpredictable hours cause stress and fatigue that drive employee turnover"
           ],
           "application_max_2": [
-            "The 77 drivers could save fuel on £8.5 million of contracts",
-            "Three drivers left due to no route input"
+            "77 delivery drivers working on £8.5 million annual delivery contracts",
+            "Three drivers leaving last month with reported frustration"
           ],
           "analysis_max_2": [
-            "A financial incentive may improve efficiency quickly",
-            "Empowerment tackles the root cause a bonus leaves unchanged"
+            "Uncertain finish times disrupt family routines and rest recovery",
+            "Accumulated strain encourages experienced drivers to seek fixed-hour jobs elsewhere"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Meadowbrook Logistics",
+            "77 drivers",
+            "delivery",
+            "three",
             "£8.5 million",
-            "three left last month",
-            "empowerment",
-            "fuel bonus"
+            "work-life balance",
+            "routes"
           ]
         }
       },
@@ -10349,29 +10360,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarmouth Foams in deciding whether it should use a daily email update rather than a shared rota.",
-        "model_answer": "Point 1: [k] A daily email reminds all staff of current shift information [app] the 52 workers at Yarmouth Foams could receive daily reminders after two wrong-day arrivals [an] frequent reminders reduce the chance of missing a shift change.\n\nPoint 2: [k] Emails can be deleted or overlooked, unlike a permanent rota [app] reliance on the grapevine already caused confusion over shift days [an] without a single always-available source, staff may still get conflicting information.\n\nConclusion: The problem is unreliable information, so a permanent record is the safer base Yarmouth Foams should keep the shared rota as the record and send daily email reminders, protecting £3.3 million of sales.",
+        "question_text": "Explain two barriers to effective communication that could affect shift information at Yarmouth Foams.",
+        "model_answer": "Physical and timing barriers prevent messages from being received clearly by the people they are intended for [k]. Yarmouth Foams employs 52 workers in Great Yarmouth making foam padding, with annual sales of £3.3 million [app]. Machinery noise on the production floor can make spoken shift instructions hard to hear, while messages posted while workers are on days off or in the middle of breaks may not be read until after a shift has already started. In both cases the sender believes information has been shared even though it never reached staff effectively [an].\n\nChannel confusion and information overload also distort communication when messages arrive from several directions [k]. At Yarmouth Foams, managers previously relied on the grapevine for shift changes and two teams arrived on the wrong days [app]. If a worker hears one day from a colleague, another from an email or an intranet page, and conflicting times circulate, staff cannot easily tell which version is the authorised instruction. Overloaded with everyday messages as well, employees may skim or ignore a notice they wrongly assume they already understand, leaving shift errors and disrupted output unresolved [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Daily emails remind staff of shift information",
-            "Emails can be deleted or overlooked unlike a permanent rota"
+            "Physical noise and poor timing block message reception",
+            "Multiple conflicting channels and overload cause misunderstanding"
           ],
           "application_max_2": [
-            "The 52 workers could get reminders after two wrong-day arrivals",
-            "The grapevine caused confusion over shift days"
+            "52 workers making foam padding in Great Yarmouth on £3.3 million sales",
+            "Shift changes spread by grapevine caused two teams to arrive on wrong days"
           ],
           "analysis_max_2": [
-            "Frequent reminders reduce missed shift changes",
-            "Without a permanent source staff may get conflicting information"
+            "Off-shift staff miss messages posted outside working hours",
+            "Unclear authoritative source leads workers to follow conflicting shift times"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Yarmouth Foams",
-            "£3.3 million",
+            "52 workers",
             "grapevine",
-            "shared rota",
-            "daily email update"
+            "shift",
+            "intranet",
+            "email",
+            "foam padding"
           ]
         }
       },

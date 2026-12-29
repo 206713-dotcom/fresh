@@ -8441,29 +8441,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashby Fold Clothing Ltd in deciding whether it should move to the retail park.",
-        "model_answer": "Point 1: The park brings 30% more footfall [k], and with £36 contribution on 17,000 jackets extra store sales could add profit [app], while a visible site supports the 40% of sales not made online in Sri Lanka [an].\n\nPoint 2: Rent doubles to £240,000 and 60% of sales are already online [k], so a store may add fixed costs without extra revenue [app], pushing break-even above 14,500 jackets [an].\n\nConclusion: Overall, Ashby Fold Clothing Ltd should stay where it is, because most sales are online and doubling rent to £240,000 risks the £90,000 profit.",
+        "question_text": "Analyse how Ashby Fold Clothing Ltd's split between online and shop sales affects stock allocation.",
+        "model_answer": "Businesses selling through both physical shops and online channels must carefully allocate where finished stock is held [k]. Ashby Fold Clothing Ltd in Sri Lanka makes 17,000 outdoor jackets a year from its factory and already generates 60% of its sales from online orders [app]. Keeping a full range of jacket sizes on display for extra walk-in shoppers at a retail park unit ties up part of that 17,000-unit output on shop racks, leaving fewer jackets immediately available to pick and despatch for online buyers [an].\n\nStock committed to two separate sales channels can run short in one channel while sitting unsold in the other [k]. A proposed retail park site promising 30% more footfall would draw more jacket sizes into physical displays, even though the bulk of customer demand still arrives online at £62 a jacket [app]. Online shoppers told that their preferred jacket size is out of stock may cancel their order or buy a rival brand instead, and moving cartons of stock back and forth between channels adds handling work that reduces the return on each £62 sale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A retail park can raise store sales through footfall",
-            "Higher rent may not be justified when sales are online"
+            "Multi-channel selling requires allocating stock between locations and channels",
+            "Channel stock imbalances cause lost sales and reallocation effort"
           ],
           "application_max_2": [
-            "30% more footfall and £36 contribution on 17,000 jackets",
-            "Rent of £240,000 with 60% of sales online in Sri Lanka"
+            "17,000 jackets a year from one factory with 60% of sales online",
+            "30% more footfall at retail park and £62 selling price"
           ],
           "analysis_max_2": [
-            "Extra in-store buyers could lift profit",
-            "Doubled rent pushes break-even above 14,500 units"
+            "Display stock for extra footfall reduces stock available for online orders",
+            "Size shortages in one channel cause cancellations and extra handling"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ashby Fold Clothing Ltd",
-            "30%",
+            "Ashby Fold Clothing",
+            "17,000",
             "60%",
-            "14,500",
-            "£240,000"
+            "online orders",
+            "30% more footfall",
+            "£62",
+            "retail park"
           ]
         }
       },
@@ -8567,29 +8569,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerrypoint Ropes Ltd in deciding whether it should accept the chandler's order at £52 a coil.",
-        "model_answer": "Point 1: The order uses spare capacity on an existing line [k], and at £52 the contribution is still £28 a coil, or £280,000 across 10,000 coils [app], covering fixed costs without new investment in Tunisia [an].\n\nPoint 2: The price is £8 below the normal £60, which may upset existing buyers [k], and 2% of the coils could fail the strength test [app], risking returns while leaving less capacity for full-price work [an].\n\nConclusion: Overall, Skerrypoint Ropes Ltd should accept the order, because £280,000 of extra contribution is large against annual profit and the line has spare capacity.",
+        "question_text": "Analyse the pressure that running three production shifts places on Skerrypoint Ropes Ltd's quality control.",
+        "model_answer": "Continuous multi-shift production reduces the quiet periods available for thorough machinery inspection and adjustment [k]. Skerrypoint Ropes Ltd in Tunisia runs three shifts to manufacture 34,000 coils of mooring rope a year, with 2% of coils currently failing strength tests [app]. When production lines are kept running across successive shifts instead of stopping regularly for preventive maintenance, worn mechanical parts and drifting tension settings are corrected much later, which can change rope tension between one production batch and the next [an].\n\nDifferences in supervision and worker alertness between day shifts and night shifts can also affect finished rope strength [k]. Flow production of 34,000 standardised coils requires consistent splicing and braiding at every stage of the line, yet night shifts can involve workers experiencing fatigue and fewer senior technicians on duty [app]. A splice or tensioning error made late on a night shift may only be discovered at the final strength test once the entire coil is complete, lifting that 2% rejection rate and wasting the £24 variable inputs used in each rejected coil [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A special order can use spare capacity and add contribution",
-            "Lower prices and failures can harm existing sales"
+            "Continuous shifts compress maintenance windows and accelerate equipment drift",
+            "Night-shift fatigue and supervision differences increase process variation"
           ],
           "application_max_2": [
-            "£28 contribution on 10,000 coils at £52 in Tunisia",
-            "2% strength-test failures and the £60 normal price"
+            "Three shifts producing 34,000 coils with 2% failing strength tests",
+            "Variable cost of £24 per unit"
           ],
           "analysis_max_2": [
-            "Fixed costs are covered without capital spending",
-            "Discount anger and returns reduce the net benefit"
+            "Delayed maintenance allows tension and alignment faults to build up",
+            "Late-discovered splice faults waste variable inputs and raise reject rate"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Skerrypoint Ropes Ltd",
+            "Skerrypoint Ropes",
+            "three shifts",
             "34,000",
-            "£36",
-            "coils",
-            "2%"
+            "2%",
+            "strength test",
+            "£24",
+            "mooring ropes"
           ]
         }
       },
@@ -9575,29 +9579,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Emberfield Textiles Ltd in deciding whether it should pay £140,000 for traceability certification.",
-        "model_answer": "Point 1: Certification secures the 12,000 kg order [k], and at £9 contribution that order is worth £108,000 a year [app], so it repays £140,000 in about sixteen months [an].\n\nPoint 2: Certification does not fix the 9% shade rejects [k], and £140,000 adds to £270,000 of fixed costs in Thailand [app], raising break-even above 30,000 kg while rivals may copy the claim [an].\n\nConclusion: Overall, Emberfield Textiles Ltd should buy certification, because the buyer's condition controls access to 12,000 kg of sales and the cost is recovered in about sixteen months.",
+        "question_text": "Analyse what full traceability would require in Emberfield Textiles Ltd's supply chain and mill records.",
+        "model_answer": "Traceability means being able to prove the origin and movement of raw material through every single stage of production [k]. Emberfield Textiles Ltd makes recycled yarn from a single Thai mill producing 36,000 kg a year, and a fashion buyer wants 12,000 kg of fully traceable yarn [app]. To satisfy that buyer's standard, the mill would need accurate batch records linking specific bales of recycled fibre arriving at the factory gates to the exact spinning and dyeing batches that later leave the warehouse as finished yarn [an].\n\nMixing fibres or losing batch separation during reprocessing breaks the chain of evidence even when the underlying yarn is recycled [k]. Emberfield currently sees 9% of its dyed yarn rejected for shade variation and sells its output at a price of £16 per kg [app]. If rejected dyed batches are rewound, redyed or blended into traceable production runs without clear paperwork, the documented history for a 12,000 kg order no longer matches what is physically inside the cartons, which could lead the fashion buyer to reject the delivery and doubt the mill's reliability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification wins the traceable-yarn order",
-            "Certification raises costs and leaves quality faults unresolved"
+            "Traceability requires documented chain of custody from fibre to finished yarn",
+            "Blending or reprocessing without records breaks traceability claims"
           ],
           "application_max_2": [
-            "£9 contribution on 12,000 kg against a £140,000 cost",
-            "£140,000 added to £270,000 fixed costs in Thailand"
+            "36,000 kg annual output and 12,000 kg traceable order from fashion buyer",
+            "9% of dyed yarn rejected for shade variation and £16 selling price"
           ],
           "analysis_max_2": [
-            "The order repays the certification cost within sixteen months",
-            "Higher break-even and rivals reduce the long-term benefit"
+            "Batch records must link incoming recycled fibre to outgoing yarn batches",
+            "Reprocessing rejects without documentation risks rejected buyer shipments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Emberfield Textiles Ltd",
+            "Emberfield Textiles",
+            "traceable",
+            "36,000 kg",
             "12,000 kg",
             "9%",
-            "£7",
-            "recycled"
+            "shade variation",
+            "£16"
           ]
         }
       },
@@ -9701,29 +9707,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Holloway Tinware in deciding whether it should buy the £16,000 second-hand press.",
-        "model_answer": "Point 1: A second press ends the monthly breakdowns and lets the owner supply the 2,600 boxes ordered [k], and each box adds £9 contribution, so 300 extra boxes bring £2,700 a year [app], which repays £16,000 over several years in Ghana [an].\n\nPoint 2: The business is a sole trader with only £3,600 profit and 400 boxes of safety [k], so £16,000 is over four years of profit and adds to £17,100 of fixed costs [app], raising break-even further [an].",
+        "question_text": "Analyse the consequences for Holloway Tinware of its single press breaking down regularly.",
+        "model_answer": "Relying on a single piece of production equipment leaves a small manufacturer with no backup capacity when that machine stops [k]. Holloway Tinware makes metal storage boxes in Ghana with only one press, and that press breaks down about once a month while annual output stands at 2,300 units [app]. Every stoppage halts box pressing immediately, creating a growing queue of unfinished sheet metal that the sole trader cannot clear until a specialist technician can be called out, source the right spare parts and complete the machine repair [an].\n\nUnreliable output timing also damages relationships with business buyers who plan their own stock levels around promised delivery dates [k]. Customer orders for 2,600 boxes already exceed current yearly production of 2,300 units, and each box sells for £14 [app]. Buyers left waiting weeks longer than promised for metal storage boxes may place future orders with a more reliable supplier instead, and the cash Holloway expected from those sales arrives late while the owner still has to pay urgent repair bills out of pocket [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second press supports extra orders and avoids breakdowns",
-            "The outlay is large relative to profit and fixed costs"
+            "Single-machine reliance creates complete stoppage risk during breakdowns",
+            "Unreliable deliveries drive customers towards rival suppliers"
           ],
           "application_max_2": [
-            "300 extra boxes at £9 contribution in Ghana",
-            "£16,000 against £3,600 profit and £17,100 fixed costs"
+            "Only press breaking down about once a month with output of 2,300 units",
+            "Orders for 2,600 boxes at selling price of £14 each"
           ],
           "analysis_max_2": [
-            "Reliable capacity lets the owner fulfil orders",
-            "Higher fixed costs deepen the risk of a demand fall"
+            "Breakdowns create backlogs that must be cleared later",
+            "Late deliveries push buyers elsewhere and delay cash receipts needed for repair bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Holloway Tinware",
+            "only press",
+            "breaks down",
+            "once a month",
             "2,300",
-            "1,900",
-            "400",
-            "£9"
+            "2,600 boxes",
+            "£14",
+            "sole trader"
           ]
         }
       },
@@ -9827,29 +9836,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramblewick Toys Ltd in deciding whether it should spend £45,000 on new sanding equipment.",
-        "model_answer": "Point 1: Sanding equipment would remove the rough edges behind the 6% rejection rate [k], and at £11 contribution on 6,500 trains fewer rejects quickly add profit [app], while the toy chain will not stock trains that fail inspection [an].\n\nPoint 2: The fault may be poor worker training rather than the machines [k], and £45,000 adds to £59,400 of fixed costs in Romania [app], while break-even of 5,400 is close to 6,500 output [an].\n\nConclusion: Overall, Bramblewick Toys Ltd should buy the sanding equipment, because a 6% reject rate threatens the toy chain listing and £11 contribution on 6,500 trains can support £45,000.",
+        "question_text": "Explain how a paint safety test differs from rough-edge checks at Bramblewick Toys Ltd.",
+        "model_answer": "A paint safety test assesses chemical toxicity and compliance with toy safety rules rather than surface appearance [k]. Bramblewick Toys Ltd in Romania makes 6,500 wooden trains a year, and a toy chain will only stock them if the paint passes a safety test [app]. Unlike a slightly uneven edge that can be smoothed off, a paint batch containing unsafe substances cannot be sold safely as a children's toy at any price and must be discarded or completely stripped and repainted [an].\n\nFailure of a statutory safety requirement threatens access to an entire distribution channel rather than a small fraction of units [k]. The 6% of units rejected for rough edges compares with a situation in which a single failed paint safety test affects every train coated with that paint [app]. Losing a toy chain listing over unsafe paint cuts off mass-market sales far more severely than losing individual units out of 6,500, so strict verification of paint batches protects the firm's core route to market and £18 selling price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sanding equipment reduces rough-edge rejects",
-            "The fault may be training and the cost raises fixed costs"
+            "Paint safety testing checks chemical safety rather than cosmetic finish",
+            "Regulatory safety failure excludes products from retail distribution entirely"
           ],
           "application_max_2": [
-            "£11 contribution on 6,500 trains against £45,000",
-            "£45,000 added to £59,400 fixed costs in Romania"
+            "Toy chain requires paint to pass a safety test",
+            "6% rejected for rough edges out of 6,500 trains sold at £18"
           ],
           "analysis_max_2": [
-            "Fewer rejects protect the toy chain listing",
-            "A thin safety margin makes the outlay risky"
+            "Unsafe paint cannot be reworked like a cosmetic surface fault",
+            "Failed safety test risks whole-channel access rather than a fraction of units"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bramblewick Toys Ltd",
+            "Bramblewick Toys",
+            "paint",
+            "safety test",
+            "toy chain",
             "6%",
+            "rough edges",
             "6,500 trains",
-            "£7",
-            "paint"
+            "£18"
           ]
         }
       },

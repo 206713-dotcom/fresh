@@ -2435,29 +2435,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Medellin Coffee Roasters in deciding whether it should buy a second roaster given its margins.",
-        "model_answer": "Point 1: A 40% gross margin on £200,000 revenue suggests capacity to invest [k], and a second roaster could raise cafe and export sales [app], adding to the £30,000 operating profit [an].\n\nPoint 2: The £50,000 current assets against £25,000 liabilities leaves limited cash [k], and new machinery raises costs before sales grow [app], squeezing the 40% margin [an].\n\nConclusion: Delay the purchase until export orders justify it, because the 40% margin alone does not guarantee the £30,000 profit can fund a second roaster.",
+        "question_text": "Explain how profitability and liquidity can tell different stories for Medellin Coffee Roasters.",
+        "model_answer": "Profitability measures the surplus earned from trading over a period, whereas liquidity measures short-term cash strength [k]. Medellin Coffee Roasters in Colombia roasted coffee for cafes and export, earning £200,000 of revenue, £80,000 of gross profit and £30,000 of operating profit last year [app]. Those profit figures are calculated using accounting rules matching revenue and costs to the period, which is not identical to the cash balance actually sitting in the company's bank account [an].  Reading both measures side by side gives a fuller view of financial health.\n\nA profitable business can experience liquidity strain when funds are tied up in working capital [k]. Medellin holds £50,000 of current assets against £25,000 of current liabilities [app]. Cash paid for green coffee beans and roasting supplies may already have left the bank before roasted coffee is delivered to cafes and export customers who pay on credit, and beans held in store represent value that cannot yet pay bills. As a result, a company showing £30,000 of operating profit can still face awkward moments paying immediate invoices if customer payments arrive slowly while its own supplier bills fall due [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A strong gross margin may support investment",
-            "Limited cash and new costs can restrict a purchase"
+            "Profit is an accrual-based accounting measure, distinct from cash holdings",
+            "Working capital tied up in stock and receivables affects liquidity"
           ],
           "application_max_2": [
-            "The 40% margin on £200,000 revenue and £30,000 operating profit",
-            "The £50,000 current assets versus £25,000 liabilities"
+            "£200,000 revenue, £80,000 gross profit and £30,000 operating profit",
+            "Current assets of £50,000 and current liabilities of £25,000"
           ],
           "analysis_max_2": [
-            "More roasting capacity could raise sales and profit",
-            "New costs before sales growth would squeeze the margin"
+            "Accounting profit does not equal cash available in the bank",
+            "Unpaid customer invoices and bean stock delay cash for immediate supplier payments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40%",
-            "£30,000",
-            "£200,000",
             "Medellin Coffee Roasters",
-            "rival"
+            "profitability",
+            "liquidity",
+            "£200,000",
+            "£80,000",
+            "£30,000",
+            "£50,000",
+            "£25,000"
           ]
         }
       },
@@ -2685,29 +2688,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kampala Paper Products in deciding whether it should buy more pulp with its forecast surplus.",
-        "model_answer": "Point 1: The £19,200 closing balance suggests room to buy pulp [k], and bulk buying could cut the £8,000 cost [app], lifting margins on paper bags [an].\n\nPoint 2: The £6,000 receipt is a one-off [k], and tying up cash could leave the £10,500 wages uncovered [app], weakening the £17,000 net cash flow [an].\n\nConclusion: Buy only enough pulp for confirmed orders, since one month's £19,200 cash should not be risked while wages of £10,500 are due. In this case, It will pay wages £10,500, pulp £8,000, rent £2,600 and a £1,900 loan instalment.",
+        "question_text": "Explain why cash inflow reliability matters for Kampala Paper Products' monthly planning.",
+        "model_answer": "Cash inflows differ in how predictable and repeatable they are from one month to the next [k]. Kampala Paper Products, a recycled paper bag maker in Kampala, expects £34,000 of cash sales and a £6,000 contract receipt in August [app]. Everyday shop sales of paper bags tend to recur as regular customers restock, whereas the £6,000 contract payment is linked to a specific order and may not appear again in September or October [an].  Reliable forecasting depends on separating steady receipts from exceptional ones.\n\nOutflows that stay largely fixed require dependable inflows rather than occasional lump sums [k]. Kampala expects August payments of £10,500 in wages, £8,000 for pulp, £2,600 in rent and a £1,900 loan instalment [app]. Wages and rent must be paid on schedule whether or not a special contract payment arrives that month, while paper bag sales themselves can fluctuate with shop demand. If planners treat August's combined inflows as a normal monthly baseline for future budgets, months without the extra £6,000 contract receipt could fall short on cash and eat into the £2,200 opening balance, forcing rushed credit arrangements [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulk buying can lower material costs",
-            "One-off receipts and tied-up cash threaten wages"
+            "Recurring trade receipts are more reliable for future budgeting than one-off contract receipts",
+            "Fixed cash outflows continue regardless of short-term inflow variation"
           ],
           "application_max_2": [
-            "The £19,200 balance and £8,000 pulp cost",
-            "The £10,500 wages against the one-off £6,000 receipt"
+            "£34,000 cash sales and £6,000 contract receipt in August",
+            "£10,500 wages, £8,000 pulp, £2,600 rent, £1,900 loan instalment and £2,200 opening balance"
           ],
           "analysis_max_2": [
-            "Cheaper pulp raises margins on recycled bags",
-            "Tying up cash could weaken the £17,000 net cash flow"
+            "Assuming non-repeating contract receipts recur overstates future cash availability",
+            "Fixed commitments still require full payment in months with weaker sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8,000",
-            "£6,000",
-            "£1,900",
             "Kampala Paper Products",
-            "recycled"
+            "£34,000",
+            "£6,000",
+            "contract receipt",
+            "£10,500",
+            "£2,600",
+            "£1,900",
+            "£2,200"
           ]
         }
       },
@@ -2935,29 +2941,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wellington Woollen Mills Ltd weaves woollen fabrics in Wellington, New Zealand, for clothing brands. At the year end its non-current assets in deciding whether Wellington Woollen Mills Ltd should reduce inventories of £92,000 to improve working capital.",
-        "model_answer": "Point 1: Cutting slow-moving wool stock could release cash [k], increasing the £55,000 working capital [app] and helping repay the £210,000 loan [an].\n\nPoint 2: Too little stock could delay orders [k], and the £92,000 stock includes yarn needed for current contracts [app], risking sales [an].\n\nConclusion: Reduce only surplus stock, because the £55,000 working capital is healthy enough and losing orders would cost more than the cash released. In this case, At the year end its non-current assets were £450,000, inventories £92,000, trade receivables £47,000 and cash £21,000.",
+        "question_text": "Explain why the structure of long-term and short-term finance matters on Wellington Woollen Mills' statement of financial position.",
+        "model_answer": "Long-term assets are best financed by long-term sources of finance to reduce repayment risk [k]. Wellington Woollen Mills Ltd holds £450,000 of non-current assets in its woollen weaving business alongside a bank loan of £210,000 repayable in 2035 [app]. Looms and weaving machinery take many years to generate their full economic return, and matching that timescale with borrowing that does not fall due until 2035 prevents sudden repayment pressure from disrupting working cash. Financing heavy machinery with money that must be repaid quickly would leave the mill exposed [an].\n\nShort-term liabilities are intended for short-term working-capital cycles rather than funding permanent factory equipment [k]. The statement of financial position also shows current liabilities of £105,000 and current assets including £92,000 of inventories, £47,000 of trade receivables and £21,000 of cash [app]. Current liabilities are typically settled within the year through collecting debts from clothing brands and selling fabric stock, so they suit financing everyday stock and receivable movements rather than £450,000 of long-lived assets. A funding structure that keeps long-term finance aligned with long-term assets protects short-term stability even when working capital fluctuates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reducing stock can release cash and improve working capital",
-            "Low stock can delay orders and lose sales"
+            "Matching principle pairs long-term assets with long-term finance",
+            "Short-term liabilities suit short-term working-capital financing"
           ],
           "application_max_2": [
-            "The £92,000 wool stock against £55,000 working capital",
-            "Yarn in the £92,000 stock is needed for current contracts"
+            "£450,000 non-current assets and £210,000 bank loan repayable in 2035",
+            "£105,000 current liabilities against inventories, receivables and cash"
           ],
           "analysis_max_2": [
-            "Released cash could help repay the £210,000 loan",
-            "Stockouts would risk losing clothing-brand orders"
+            "Long-dated borrowing avoids sudden repayment pressure on looms",
+            "Short-term debt for permanent machinery exposes liquidity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Wellington Woollen Mills",
+            "non-current assets",
             "£450,000",
-            "£47,000",
-            "Wellington Woollen Mills Ltd",
-            "inventories",
-            "bank loan"
+            "£210,000",
+            "2035",
+            "current liabilities",
+            "£105,000"
           ]
         }
       },
@@ -4436,29 +4444,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valdivia Timber Ltd in deciding whether it should raise more through the loan and less through shares.",
-        "model_answer": "Point 1: A bigger loan avoids diluting family control [k], and growing furniture sales can cover £1,980 interest [app], keeping ownership intact [an].\n\nPoint 2: More debt raises fixed interest costs [k], and a £30,000 share issue brings cash with no repayment [app], easing pressure if timber demand dips [an].\n\nConclusion: Favour the loan while sales grow, but keep the £18,000 reserve intact, because £1,980 of interest is affordable only if the £70,000 saw raises output. In this case, It needs £70,000 for a new saw and has £18,000 of retained profit.",
+        "question_text": "Explain how leasing capital equipment differs from buying it outright using retained profits and external finance.",
+        "model_answer": "Leasing allows a business to use an asset in exchange for regular rental payments without owning it outright [k]. Valdivia Timber Ltd needs £70,000 for a new saw and has £18,000 of retained profit available [app]. Under a lease, the saw supplier or finance company owns the machine while Valdivia pays agreed instalments over an agreed period, spreading the cost rather than paying a large purchase sum at the start. At the end of the agreement the machine usually remains the property of the lessor unless a separate purchase arrangement applies [an].\n\nBuying outright transfers full ownership of the asset to the business once paid for [k]. To buy its £70,000 saw directly, Valdivia Timber could combine retained profit with external money raised through a share issue of £30,000 or borrowing at 9% a year [app]. Ownership gives the firm freedom to run, modify or eventually sell the saw without a lessor's conditions, and once purchase finance is repaid there are no further rental charges for using the machine. The trade-off is a heavy initial cash commitment compared with lease instalments, which leaves more cash available for day-to-day timber milling under leasing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More debt avoids giving up ownership",
-            "Share proceeds have no fixed repayment"
+            "Leasing provides asset use through rental payments without ownership transfer",
+            "Outright purchase confers ownership and control after payment"
           ],
           "application_max_2": [
-            "Growing furniture sales can cover the £1,980 interest",
-            "The £30,000 share issue needs no repayment if demand dips"
+            "£70,000 saw needed and £18,000 retained profit available",
+            "£30,000 share issue and borrowing at 9% a year as external finance"
           ],
           "analysis_max_2": [
-            "Keeping ownership intact suits the family",
-            "More debt raises fixed costs if timber sales fall"
+            "Leasing avoids a heavy upfront cash outlay but builds no ownership equity",
+            "Ownership frees the firm from lessor restrictions once repaid"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Valdivia Timber",
+            "saw",
+            "£70,000",
+            "£18,000",
             "£30,000",
-            "£1,980",
-            "share issue",
-            "Valdivia Timber Ltd",
-            "9%"
+            "9%",
+            "leasing",
+            "retained profit"
           ]
         }
       },

@@ -2477,30 +2477,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Daejeon Display Co. in deciding whether it should install the automated alignment systems.",
-        "model_answer": "Point 1: [k] The £2.4 million systems could cut 2,700 scrapped panels a month [app] improving quality and yield on 45,000 panels [an] lowering cost per good panel.\n\nPoint 2: [k] The two-month pause costs £300,000 in lost sales [app] and may disrupt supply of 45,000 panels [an] hurting customers during installation.\n\nConclusion: Daejeon Display Co. should install during a quiet period if scrap savings exceed the £2.4 million cost given the £300,000 disruption. In this case, It operates 20 assembly stations and produces 45,000 panels a month, but 6% are scrapped due to alignment errors.",
+        "question_text": "Analyse the impact of panel scrap rates on Daejeon Display's operations and customers.",
+        "model_answer": "Scrap represents output that consumes inputs and factory capacity without generating saleable revenue [k]. Daejeon Display operates 20 assembly stations producing 45,000 LCD panels a month, but 6% are scrapped because of alignment errors, meaning materials, labour and machine time are spent on defective units [app]. This waste inflates the true production cost of every good panel shipped, because fixed factory overheads must be absorbed by a smaller volume of saleable panels. Persistent alignment defects therefore reduce overall equipment effectiveness and erode profit margins even when headline monthly capacity looks substantial [an].\n\nProduct reliability is critical for a component supplier selling display panels to downstream manufacturers [k]. At Daejeon Display in South Korea, a 6% defect rate raises the risk that misaligned screens reach electronics assembly customers and disrupt their own production lines or finished-product quality [app]. Buyers discovering faulty batches may demand replacements, impose stricter inspection requirements or shift future orders to rival panel makers with tighter process control. Losing confidence among commercial buyers can damage long-term contracts far beyond the immediate material cost of the scrapped panels [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation cuts scrap and cost per panel",
-            "Installation disruption loses sales"
+            "Scrap consumes inputs and capacity without producing saleable output.",
+            "Component quality reliability affects B2B buyer trust and contracts."
           ],
           "application_max_2": [
-            "£2.4 million systems cutting 2,700 scrapped panels",
-            "Two-month pause costing £300,000 on 45,000 panels"
+            "45,000 panels monthly from 20 assembly stations at Daejeon Display.",
+            "6% scrapped due to alignment errors."
           ],
           "analysis_max_2": [
-            "Better yield lowers unit cost",
-            "Lost sales and disrupted supply hurt customers"
+            "Defective output raises unit cost of good panels and lowers equipment effectiveness.",
+            "Faulty batches damage buyer confidence and risk losing commercial contracts."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "daejeon",
-            "south korea",
-            "£2.4 million",
-            "£300,000",
+            "Daejeon",
+            "20",
+            "45,000",
             "6%",
-            "automated"
+            "alignment errors",
+            "LCD panels",
+            "scrap",
+            "South Korea"
           ]
         }
       },
@@ -3379,29 +3381,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Solaris Textiles Ltd in deciding whether it should expand its solar panels rather than buy cheaper grid electricity.",
-        "model_answer": "Point 1: A £280,000 expansion would end gas heating of the 100,000 litres now using gas, cutting emissions on 400,000 litres a month [k]. Solar also avoids the coal-heavy supplier and protects the green brand of the fabrics [app]. Lower fuel bills and green branding could retain eco-conscious buyers [an].\n\nPoint 2: Buying grid electricity would save £55,000 a year immediately, which matters on 400,000 litres of processing [k]. The £280,000 solar outlay is far larger than one year of savings [app]. If customers will not pay a premium, the firm forgoes a certain £55,000 saving [an].",
+        "question_text": "Analyse how green credentials and carbon footprints influence demand for Solaris Textiles' fabrics.",
+        "model_answer": "Carbon footprint measures the total greenhouse gas emissions associated with producing a good or service [k]. Solaris Textiles dyes cotton in Faro using solar-heated water for 75% of the 400,000 litres treated monthly, with only 25% currently heated by gas boilers [app]. Textile buyers and clothing brands increasingly scrutinise supplier emissions when setting sustainability targets for their own ranges. Fabrics dyed with lower-carbon energy can therefore carry a marketing advantage over rivals reliant on fossil-fuel heating or coal-heavy electricity supplies [an].\n\nCredible environmental claims help textile producers protect premium positioning, whereas inconsistent claims risk accusations of greenwashing [k]. At Solaris Textiles, using a coal-heavy grid source for heating would raise the embedded carbon of its cotton fabrics even though the firm currently promotes a solar-powered image [app]. Business customers making public environmental commitments could withdraw orders if independent checks revealed higher emissions from dyeing. Transparent measurement and verified renewable energy sourcing consequently safeguard brand reputation and long-term commercial relationships with eco-conscious buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Solar expansion removes gas use and protects brand",
-            "Grid electricity gives immediate cost saving"
+            "Carbon footprint captures greenhouse gas emissions from production processes.",
+            "Credible sustainability credentials differentiate suppliers to environmentally conscious buyers."
           ],
           "application_max_2": [
-            "100,000 litres gas-heated of 400,000 at Solaris",
-            "£55,000 annual saving vs £280,000 solar cost"
+            "400,000 litres treated monthly with 25% heated by gas boilers at Faro.",
+            "Coal-heavy grid option raises fabric carbon footprint by £55,000 saving."
           ],
           "analysis_max_2": [
-            "Green branding may retain eco-conscious customers",
-            "Large upfront cost may not be recovered without premium prices"
+            "Lower embedded carbon helps win textile orders from brands with green targets.",
+            "Unverified or contradictory green claims expose the firm to reputational damage."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "solaris",
-            "faro",
+            "Solaris Textiles",
+            "Faro",
+            "400,000",
+            "25%",
+            "gas boilers",
+            "carbon footprint",
             "£280,000",
             "£55,000",
-            "25%",
             "solar"
           ]
         }
@@ -3508,30 +3513,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tegal Plastics Ltd in deciding whether it should accept the supermarket buyer's order of 200,000 containers at £0.38.",
-        "model_answer": "Point 1: At £0.38 the order still exceeds the £0.30 variable cost, adding £0.08 contribution per container [k]. Output of 1.2 million already exceeds the 900,000 break-even, so no extra fixed cost is required [app]. The 200,000 containers would add about £16,000 to profit [an].\n\nPoint 2: A price of £0.38 is well below the normal £0.50 and could undercut other customers [k]. If other buyers demand the same discount, the £180,000 fixed costs must be covered at lower margins [app]. The supermarket may gain leverage and push prices down further [an].",
+        "question_text": "Analyse how economies of scale affect unit costs and competitiveness at Tegal Plastics.",
+        "model_answer": "Economies of scale occur when an increase in output leads to a fall in long-run average cost per unit [k]. Tegal Plastics moulds food containers in Tegal, Indonesia, producing 1.2 million containers a year with fixed costs of £180,000 [app]. Spreading those fixed costs across 1.2 million units brings fixed cost per container down compared with a smaller factory making far fewer mouldings. Larger production runs also allow the business to buy plastic resin in bulk and negotiate lower input prices per tonne from chemical suppliers [an].\n\nLower unit costs derived from scale can strengthen a manufacturer's price competitiveness [k]. With variable cost at £0.30 and a standard selling price of £0.50, Tegal Plastics earns contribution on each container that helps absorb the £180,000 fixed cost base [app]. Efficient utilisation of expensive injection moulding machinery spreads depreciation and energy setup costs over high output, enabling the firm to offer competitive contract prices without sacrificing margin. However, scale advantages only hold when output is sold; running machines beyond customer demand would simply build unsold plastic stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price above variable cost gives positive contribution",
-            "Low price may undercut other customers and erode margins"
+            "Economies of scale reduce average cost per unit as output expands.",
+            "Purchasing and technical scale economies lower input and fixed costs per unit."
           ],
           "application_max_2": [
-            "£0.38 vs £0.30 and 1.2 million containers above 900,000 break-even",
-            "£0.50 normal price and £180,000 fixed costs"
+            "1.2 million containers produced against £180,000 fixed costs.",
+            "Selling price £0.50 and variable cost £0.30 per container."
           ],
           "analysis_max_2": [
-            "Adds £16,000 profit with no extra fixed cost",
-            "Could trigger wider discounting and lower margins"
+            "Higher output spreads fixed overheads and supports stronger bulk pricing.",
+            "Unsold extra output ties up capital in stock instead of lowering effective unit cost."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "tegal",
-            "indonesia",
+            "Tegal",
             "£0.50",
             "£0.30",
             "£180,000",
-            "£0.38"
+            "1.2 million",
+            "200,000",
+            "£0.38",
+            "containers",
+            "contribution"
           ]
         }
       },
@@ -3637,30 +3645,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bern Bakery AG in deciding whether it should buy the £140,000 new ovens rather than train staff.",
-        "model_answer": "Point 1: New ovens with even heat tackle uneven crusts directly, cutting the 6% returns and 1,080 loaves a week [k]. Consistent quality across 18,000 loaves would reduce the £28,000 monthly credits [app]. Fewer returns protect the bakery's reputation with shops and may justify the £140,000 [an].\n\nPoint 2: Training costs only £22,000 and may fix dough handling, the cause behind the 6% faults [k]. If staff error is the problem, the cheaper course could cut 1,080 returns without a large outlay [app]. Spending £140,000 may be excessive before trying the low-cost option [an].",
+        "question_text": "Analyse how product returns and inconsistent quality affect retailer relationships at Bern Bakery.",
+        "model_answer": "Consistent product quality is essential in business-to-business supply relationships where retailers resell goods under their own reputation [k]. Bern Bakery produces 18,000 sourdough loaves a week in Switzerland, but 6% are returned by shops for uneven crusts, costing £28,000 a month in credits [app]. Shops receiving loaves with uneven crusts face gaps on their bakery shelves, disappointed shoppers and administrative effort handling returns and refund claims. Repeated quality failures make retail buyers question whether Bern can be relied upon to deliver saleable stock for morning trade [an].\n\nFinancial credits for returned goods only partially compensate suppliers for lost commercial goodwill [k]. Although £28,000 a month in credits directly reimburses shops, the deeper risk for Bern Bakery is erosion of buyer confidence and eventual loss of shelf listings [app]. Retailers disappointed by recurring 6% returns can trial sourdough loaves from competing artisan bakeries and switch future orders if the alternative proves more consistent. Winning back a lost retail account is usually harder and more expensive than retaining it through dependable quality from the outset [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Even-heat ovens directly fix uneven crusts",
-            "Training is cheaper and may address the root cause"
+            "Quality consistency builds supplier reliability and trust in B2B channels.",
+            "Returns impose administrative and reputational costs beyond direct credit refunds."
           ],
           "application_max_2": [
-            "£140,000 ovens cutting 1,080 returns on 18,000 loaves",
-            "£22,000 course and £28,000 monthly credits"
+            "18,000 loaves weekly with 6% returned for uneven crusts.",
+            "£28,000 monthly credits paid to shops in Bern."
           ],
           "analysis_max_2": [
-            "Consistent crusts protect shop orders and reputation",
-            "Cheap training may solve the fault at lower cost"
+            "Faulty deliveries cause shelf gaps and inconvenience that frustrate retail buyers.",
+            "Loss of retailer confidence threatens listings and pushes buyers to rival bakeries."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "bern",
-            "switzerland",
-            "£140,000",
-            "£22,000",
+            "Bern Bakery",
+            "18,000",
             "6%",
-            "ovens"
+            "£28,000",
+            "crusts",
+            "ovens",
+            "training",
+            "quality assurance"
           ]
         }
       },

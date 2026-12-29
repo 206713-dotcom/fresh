@@ -177,29 +177,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkfield Components Ltd in deciding whether it should buy the £150,000 robotic handling equipment.",
-        "model_answer": "Point 1: Robots can feed the cutters faster [k]. With output already 52,000 brackets above 40,000 break-even, labour savings on each bracket could repay £150,000 [app]. Consistent handling would also cut rejects that waste £11 of steel and power [an].\n\nPoint 2: Two buyers set the £18 price [k], so extra brackets may not be sold [app]. Robots are inflexible if designs change, and the firm would still pay £280,000 of fixed costs plus interest in a quiet period [an].",
+        "question_text": "Explain two risks for Larkfield Components Ltd of depending on only two buyers.",
+        "model_answer": "High customer concentration gives a small number of buyers strong bargaining power over prices and contract terms [k]. Larkfield Components Ltd sells laser-cut metal brackets at £18 per bracket on terms agreed with just two buyers, with annual output of 52,000 units [app]. Knowing that the manufacturer has few alternative large customers to absorb their volume, either buyer can press hard for lower prices or more generous delivery terms when contracts are renewed, knowing a refusal could cost the supplier a substantial share of its annual work [an].\n\nLosing one major account removes a large block of revenue while factory overheads remain unchanged [k]. Larkfield carries £280,000 of annual fixed costs covering factory rent and machine leases to keep producing 52,000 brackets for its two customers [app]. If one of those buyers switches to another bracket supplier, a large share of the revenue stream disappears overnight while the £280,000 rent and lease commitments still have to be paid, forcing Larkfield to seek new buyers quickly or leave laser-cutting machines running well below their previous utilisation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation can raise productivity and reduce waste",
-            "Customer control of price and designs limits extra sales"
+            "Customer concentration strengthens buyer bargaining power in price negotiations",
+            "Revenue loss from one account leaves fixed overheads uncovered"
           ],
           "application_max_2": [
-            "52,000 brackets at £18 with £11 variable cost",
-            "£150,000 cost with two buyers setting price"
+            "£18 selling price agreed with only two buyers on 52,000 brackets",
+            "£280,000 annual fixed costs of factory rent and machine leases"
           ],
           "analysis_max_2": [
-            "Rejects waste £11 of materials per bracket",
-            "Inflexible robots may become idle if designs change"
+            "Limited alternative outlets make the firm vulnerable to buyer demands",
+            "Departure of one buyer creates a revenue gap fixed costs cannot absorb"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Larkfield",
-            "52,000 units",
+            "Larkfield Components",
+            "two buyers",
+            "£18",
+            "52,000",
             "£280,000",
-            "£150,000",
-            "robotic handling equipment"
+            "fixed costs",
+            "brackets"
           ]
         }
       },

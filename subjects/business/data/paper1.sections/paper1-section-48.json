@@ -6443,28 +6443,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inkwell Prints Ltd in deciding whether it should launch the pencil cases.",
-        "model_answer": "Point 1: [k] Extensions use existing brand awareness [app] £12 cases earn £7 each and can use the Inkwell name built by 18,000 notebook sales in Bratislava [an] launch costs may be lower than for an unknown brand.\n\nPoint 2: [k] Poor quality can dilute a brand [app] a weak case could damage the whole Inkwell name and the £7 contribution may shrink after launch costs [an] notebook sales could suffer.\n\nConclusion: Test a limited batch under the Inkwell name extend fully only if quality reviews protect the brand and the £7 margin holds.",
+        "question_text": "Explain how brand loyalty benefits Inkwell Prints in the notebook market.",
+        "model_answer": "Brand loyalty exists when customers repeatedly choose one brand over competing alternatives even when substitutes are available [k]. Inkwell Prints sells 18,000 notebooks a year at £13 each in Bratislava under the Inkwell name, building recognition among buyers who return for familiar paper quality [app]. Loyal customers reduce the amount the business must spend on advertising and promotional discounts simply to attract replacement buyers each term. Repeat purchasers also provide a predictable base of demand that makes production runs and paper purchasing easier to plan efficiently [an].\n\nA strong brand reputation allows a business to defend price levels against cheaper unbranded stationery [k]. At £13 per notebook, Inkwell relies on customers trusting its binding durability, paper texture and print design enough to avoid switching to lower-priced alternatives [app]. Satisfied notebook buyers frequently recommend trusted stationery to friends, classmates or colleagues, generating word-of-mouth promotion at very low cost to Inkwell Prints. Maintaining consistent quality across every batch is essential, because a single disappointing run can break the habit of repeat buying that supports those 18,000 annual sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extensions exploit brand awareness",
-            "Poor quality can dilute a brand"
+            "Brand loyalty is repeat purchasing preference for a trusted brand.",
+            "Loyal customers lower marketing costs and support stable demand."
           ],
           "application_max_2": [
-            "£7 on cases using Inkwell awareness from 18,000 notebooks",
-            "A weak case could harm the Inkwell name"
+            "18,000 Inkwell notebooks sold at £13 each in Bratislava.",
+            "Brand extension being considered into matching stationery items."
           ],
           "analysis_max_2": [
-            "Awareness lowers launch costs",
-            "Dilution could hurt notebook sales"
+            "Repeat demand reduces reliance on costly promotions and steadies production planning.",
+            "Price premium depends on consistent quality sustaining customer trust."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18,000",
-            "£7",
+            "Inkwell",
             "Bratislava",
-            "Inkwell Prints"
+            "18,000",
+            "£13",
+            "notebooks",
+            "brand extension",
+            "£5",
+            "£12"
           ]
         }
       },
@@ -10392,29 +10396,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quartz Clocks Ltd in deciding whether it should diversify into smart mirrors for gyms.",
-        "model_answer": "Point 1: Diversification offers growth [k]. The £300,000 could open a new gym market, with about three years of £110,000 sales recovering the cost [app], beyond the £520,000 clock range [an].\n\nPoint 2: The market is untested [k]. Gyms in Geneva differ from clock buyers [app], so the £110,000 forecast is weak and the £300,000 could weaken the proven £520,000 business [an].\n\nConclusion: Prototype a few mirrors and test them in one gym. Commit the £300,000 only when real orders support the £110,000 forecast.",
+        "question_text": "Explain how innovation and product life cycles affect a traditional clock maker such as Quartz Clocks.",
+        "model_answer": "Products pass through stages of introduction, growth, maturity and eventual decline as consumer tastes and technologies evolve [k]. Quartz Clocks earns £520,000 a year in Geneva from its core wall clock range, a category facing long-term substitution as smartphones and digital devices tell the time [app]. A business depending entirely on one mature product category risks stagnating revenue if household demand for traditional clocks gradually shrinks. Investing in innovation and developing products with fresh functions can open new customer segments before the original product line reaches decline [an].\n\nInnovation into technologically unfamiliar categories demands new skills, processes and quality assurance systems [k]. Smart mirrors intended for gyms combine reflective surfaces with electronic displays, sensors and software, capabilities that differ markedly from assembling quartz clock mechanisms [app]. Quartz Clocks would need to master electronics reliability, software updates and gym equipment durability standards to satisfy commercial fitness operators. Successful product development can diversify revenue away from the £520,000 core range, but weak technical execution risks costly product failures that damage the firm's wider reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Diversification can open new growth",
-            "Unfamiliar market and cash risk"
+            "Product life cycle theory describes changing sales and profitability over a product's life.",
+            "Innovation introduces new products or features to sustain demand and reach new segments."
           ],
           "application_max_2": [
-            "£110,000 sales vs £300,000 investment; £520,000 core",
-            "Gym chains in Geneva vs clock customers"
+            "Core clock range earns £520,000 annually in Geneva.",
+            "Smart mirror project targets gyms with forecast £110,000 first-year sales."
           ],
           "analysis_max_2": [
-            "New revenue stream beyond clocks",
-            "Weak forecast could strain core business"
+            "Dependence on mature clock demand exposes revenue to gradual substitution by digital devices.",
+            "Combining electronics and software requires unfamiliar technical capabilities and quality control."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£110,000",
-            "£300,000",
-            "£520,000",
+            "Quartz Clocks",
             "Geneva",
-            "Quartz Clocks"
+            "£520,000",
+            "£300,000",
+            "£110,000",
+            "smart mirrors",
+            "gyms",
+            "diversification"
           ]
         }
       },

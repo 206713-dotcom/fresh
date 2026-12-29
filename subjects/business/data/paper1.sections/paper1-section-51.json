@@ -7271,28 +7271,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Falmouth Tours Ltd in deciding whether it should move its base nearer the city centre.",
-        "model_answer": "Point 1: A central office could win more bookings from tourists. [k] Extra tickets at £4.70 from the 80,000 passenger market would raise the £80,000 profit. [app] More passengers spread the £108,000 boat and office costs over a larger number of tickets. [an].\n\nPoint 2: The harbour is where boats depart and may suit customers. [k] Moving from the harbour may raise the £108,000 fixed costs, and tourists may still prefer to book there. [app] If bookings do not rise, the extra rent would cut the £2.35 contribution earned per ticket. [an].",
+        "question_text": "Explain why harbour infrastructure and boat departure logistics matter for a tour operator such as Falmouth Tours Ltd.",
+        "model_answer": "Marine tourism depends physically on water access, moorings and safe boarding facilities [k]. Falmouth Tours Ltd runs boat tours carrying 80,000 passengers a year from one harbour in Cape Town, South Africa [app]. Boats cannot depart from a city-centre street — they require berths, jetties and sheltered embarkation points suited to marine vessels, plus access to fuel and maintenance support near the water. Availability of those specific marine facilities sets a hard constraint on where a boat tour can operate from [an].\n\nSeparating a customer sales base from the boat departure point creates coordination risks for passengers [k]. Tickets are sold at £4.70 to visitors, and departure times must be matched to customers arriving on shore [app]. If a sales office sits away from the harbour jetty, visitors must travel from the booking point to the boat, increasing chances of late arrivals, confusion over meeting places and missed sailings. Tight links between booking, boarding staff and boat crews at or beside the harbour keep turnarounds smooth and protect customer reviews for a business built on 80,000 annual passenger journeys [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Central base may add bookings",
-            "Harbour location suits boat departures"
+            "Marine operators depend on berths, jetties and harbour infrastructure",
+            "Physical separation of booking and departure points complicates coordination"
           ],
           "application_max_2": [
-            "More £4.70 tickets from 80,000",
-            "Higher rent above £108,000"
+            "Boat tours for 80,000 passengers a year from one Cape Town harbour",
+            "Tickets priced at £4.70"
           ],
           "analysis_max_2": [
-            "Spreads fixed costs over more tickets",
-            "No sales rise would erode £2.35 contribution"
+            "Off-water offices cannot provide physical boat departure facilities",
+            "Tourists moving between distant office and jetty risk missed departures"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Falmouth",
+            "Falmouth Tours",
+            "harbour",
+            "Cape Town",
+            "boat tours",
             "80,000",
-            "£108,000",
-            "£80,000"
+            "jetty",
+            "departure"
           ]
         }
       },
@@ -10304,28 +10307,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Guildford Games Ltd in deciding whether it should add a third assembly line.",
-        "model_answer": "Point 1: [k] A third line could lift output above 34,000 games [app] with each extra game adding £4.50 contribution on sales to toy shops at £9.00 [an] spreading the £76,500 fixed costs and raising the £76,500 profit.\n\nPoint 2: [k] Another line raises the £76,500 a year of fixed costs [app] and tastes in card games change quickly [an] so toy shops may not buy more £9.00 games and the extra line would stand idle.\n\nConclusion: Guildford Games Ltd should add the line only with firm orders above 34,000 games because the £4.50 contribution becomes profit only when a game sells.",
+        "question_text": "Explain how batch production affects stock holding and product variety at Guildford Games Ltd.",
+        "model_answer": "Batch production manufactures groups of identical items in separate runs before switching to another design or specification [k]. Guildford Games Ltd makes card games by batch production, producing 34,000 units a year on two assembly lines in Copenhagen [app]. Grouping runs by game title lets the business print and pack different card-game themes on the same assembly equipment, offering toy shops a broader catalogue than a single continuous product could support. Stock planning sits at the centre of making batch production work profitably over time [an].\n\nProducing in batches creates inventory build-ups between runs and before customer orders are dispatched [k]. Materials such as card and boxes are bought for production runs at a variable cost of £4.50 per game [app]. During and after each run, batches of finished games sit in warehouse storage waiting for orders from toy shops, tying up working capital in unsold stock and taking up storage space. Oversized batches therefore raise the risk of holding unsold game titles if buyer tastes change quickly, whereas running frequent small batches demands more production changeovers and less steady use of the two lines [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra output adds contribution and spreads fixed costs",
-            "New line raises fixed costs and depends on demand"
+            "Batch production enables product variety on shared equipment",
+            "Batch runs create work-in-progress and finished stock holding between orders"
           ],
           "application_max_2": [
-            "£4.50 contribution on £9.00 games sold to toy shops",
-            "Extra line raises the £76,500 fixed costs"
+            "34,000 card game units a year made on two assembly lines",
+            "Variable cost of £4.50 for card and boxes"
           ],
           "analysis_max_2": [
-            "More sales spread costs and raise profit",
-            "Changing tastes can leave the line idle"
+            "Separate runs allow switching themes to serve different game buyers",
+            "Large batches tie working capital in warehouse stock at obsolescence risk"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Guildford",
+            "Guildford Games",
+            "batch production",
             "34,000",
-            "£76,500",
-            "£4.50"
+            "two assembly lines",
+            "card games",
+            "stock"
           ]
         }
       },

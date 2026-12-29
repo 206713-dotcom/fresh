@@ -6640,29 +6640,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hamburg Haulage Ltd in deciding whether it should merge the two supervisor roles.",
-        "model_answer": "Point 1: Nine supervisors with wider spans would cut costs and speed £250 repairs [k]. The 220 drivers would get trucks back sooner [app]. Fewer signatures reduce delays at the depot [an].\n\nPoint 2: A span of 24 risks safety checks [k]. Saving two salaries is small compared with an accident [app]. The busy depot needs close supervision of 220 drivers [an].\n\nConclusion: Merging is justified only if digital checklists keep safety checks reliable. Twenty-four drivers per supervisor must not compromise depot safety.",
+        "question_text": "Explain how a smaller supervisory team could affect development and communication for Hamburg Haulage Ltd's drivers.",
+        "model_answer": "Fewer supervisory posts reduce opportunities for upward career progression within the depot [k]. Hamburg Haulage Ltd has 220 drivers supervised by 11 supervisors and proposes merging roles to create 9 supervisors [app]. Ambitious experienced drivers looking for a step up into depot supervision find fewer openings available once two supervisory positions disappear. Narrower promotion ladders can weaken long-term career incentives for talented drivers. Clear development pathways help a busy freight depot keep ambitious and capable drivers engaged in long-term transport careers [an].\n\nSupervision also provides day-to-day coaching, feedback and listening that depend on manager time per worker [k]. At Hamburg Haulage, each supervisor currently looks after 20 drivers, a figure that would widen to 24 drivers under merged roles [app]. With more drivers reporting to each supervisor, less individual time is left for route coaching, discussing personal development or hearing early gripes about workloads and rota patterns. Communication becomes focused on urgent dispatch logistics rather than two-way developmental conversations, so management hears about problems later when they have already grown into formal disputes or staff resignations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Merging cuts costs and speeds repairs",
-            "Wider spans risk safety checks"
+            "Fewer management posts narrow internal promotion opportunities",
+            "Wider spans of control reduce individual coaching and listening time"
           ],
           "application_max_2": [
-            "Nine supervisors and faster £250 repairs for 220 drivers",
-            "Span of 24 at the busy depot raises safety risk"
+            "220 drivers managed by 11 supervisors merging to 9",
+            "Individual spans rising from 20 drivers to 24 drivers"
           ],
           "analysis_max_2": [
-            "Trucks return to service sooner",
-            "Two saved salaries are small versus an accident"
+            "Reduced upward openings weaken promotion motivation among drivers",
+            "Less individual supervisor attention leaves staff concerns unraised"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hamburg Haulage",
-            "220",
+            "supervisors",
             "11",
-            "5",
-            "£250"
+            "9",
+            "drivers",
+            "span of control",
+            "communication"
           ]
         }
       },
@@ -7015,29 +7017,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Adelaide Cellars Ltd in deciding whether it should choose profit sharing over a flat £800 bonus.",
-        "model_answer": "Point 1: Profit sharing ties rewards to the £2.5 million profit and may cut the 16 leavers [k]. It links 120 workers to the firm's success [app]. Commitment may rise during harvest [an].\n\nPoint 2: A flat £800 bonus costs £96,000 and gives 120 workers certainty [k]. Profit can vary, so staff may receive less than expected [app]. Profit sharing of about £100,000 is less predictable [an].\n\nConclusion: Profit sharing is justified because it links pay to success. A small guaranteed element should protect staff if profit falls below expectations.",
+        "question_text": "Analyse non-financial factors affecting staff retention and commitment at Adelaide Cellars.",
+        "model_answer": "Non-financial motivators such as recognition, working conditions and personal development influence loyalty alongside pay [k]. Adelaide Cellars employs 120 staff and lost 16 workers last year, so non-pay experiences clearly shape whether employees stay through demanding periods such as the wine harvest [app]. Long harvest shifts, physical strain and limited praise from supervisors can push capable cellar and vineyard workers to seek employers offering more supportive daily environments. If management improves only reward schemes while ignoring exhausting schedules or weak supervision, underlying reasons for leaving persist and turnover remains costly [an].\n\nCareer progression and skill development strengthen employees' psychological attachment to an employer [k]. At Adelaide Cellars, winemaking involves specialised knowledge of fermentation, blending and cellar care that staff can acquire over time if training opportunities are provided [app]. Offering structured development and clear routes into senior production roles gives the 120 workers a future inside the business rather than treating each vintage as temporary labour. Workers who see a long-term career path and feel valued for craft expertise are more likely to commit to the Adelaide winery across multiple seasons, protecting accumulated knowledge [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit sharing links pay to success",
-            "A flat bonus gives certainty"
+            "Non-financial motivation includes recognition, working conditions and career development.",
+            "Training and progression build employee attachment to the business."
           ],
           "application_max_2": [
-            "Profit sharing tied to £2.5 million for 120 staff",
-            "Flat £800 bonus costs £96,000"
+            "16 of 120 workers left Adelaide Cellars last year.",
+            "Wine production and harvest work require specialised cellar skills."
           ],
           "analysis_max_2": [
-            "Commitment may cut the 16 leavers",
-            "Variable profit may pay less than expected"
+            "Poor supervision or exhausting schedules keep driving leavers despite bonuses.",
+            "Visible career paths preserve tacit winemaking knowledge across vintages."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Adelaide Cellars",
             "120",
-            "£2.5 million",
-            "4%",
-            "16"
+            "16",
+            "Adelaide",
+            "wine",
+            "harvest",
+            "workers",
+            "turnover",
+            "motivation"
           ]
         }
       },
@@ -7389,29 +7394,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Utrecht Insurance Ltd in deciding whether it should use a client email bulletin for 80 corporate clients.",
-        "model_answer": "Point 1: A bulletin reaches 80 clients quickly with consistent quarterly updates [k]. It avoids delays of posted letters [app]. Clients get the same information at once [an].\n\nPoint 2: Some clients may want personal contact [k]. Email bulletins can be ignored among busy inboxes [app]. The 25 missed messages show written channels can fail [an].\n\nConclusion: The bulletin is justified for routine updates. Personal contact should be kept for important claims, because 80 clients need both speed and attention.",
+        "question_text": "Analyse the effects of internal communication failures on Utrecht Insurance's service quality.",
+        "model_answer": "Effective internal communication ensures employees apply current policies and procedures consistently across an organisation [k]. Utrecht Insurance has 500 staff across 14 branches in the Netherlands, and 25 employees missed a policy update on claims forms that was distributed by post [app]. Staff working from outdated claims forms may ask policyholders for wrong information, reject valid submissions or process payouts on superseded terms. Such errors force customers to resubmit paperwork and repeat telephone enquiries, lengthening settlement times and creating frustration with the insurer [an].\n\nInconsistent internal messages across multiple branches damage corporate coordination and regulatory compliance [k]. When 25 staff at Utrecht Insurance operate on different versions of claims procedures from colleagues at the other branches, two policyholders with identical circumstances may receive conflicting treatment [app]. Unequal claims handling exposes the firm to formal complaints and scrutiny from industry regulators responsible for fair customer outcomes. Over time, reputational damage from slow and inconsistent claims service can weaken policyholder loyalty in a market built on trust [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulletin gives fast, consistent updates",
-            "Some clients want personal contact"
+            "Internal communication aligns staff behaviour with current policies and procedures.",
+            "Consistency across branches supports fairness and regulatory compliance."
           ],
           "application_max_2": [
-            "Bulletin reaches 80 corporate clients quarterly",
-            "25 staff missed a posted claims change"
+            "25 employees missed the claims form update among 500 staff at 14 branches.",
+            "Policy updates sent by post at Utrecht Insurance."
           ],
           "analysis_max_2": [
-            "Clients get the same information at once",
-            "Emails may be ignored in busy inboxes"
+            "Outdated forms cause processing errors, rework and slower customer settlements.",
+            "Inconsistent branch treatment raises complaint risk and erodes trust."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Utrecht Insurance",
+            "Utrecht",
             "14",
             "500",
             "25",
-            "80"
+            "80",
+            "intranet",
+            "post",
+            "claims forms",
+            "insurance"
           ]
         }
       },
@@ -7757,29 +7766,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Porto Weaving Ltd in deciding whether it should spend £600 on structured interviews for 8 candidates.",
-        "model_answer": "Point 1: Structured interviews costing £600 could cut the 5 of 8 poor appointees among the 4 supervisor posts [k]. Eight set questions from 2 managers give a fairer basis than 15-minute chats [app]. Better hiring should reduce early turnover and the cost of replacing staff [an].\n\nPoint 2: Short informal chats are cheaper and may reveal personality that set questions miss [k]. Each interview costs £75 in time, so 8 interviews use resources for only 4 posts [app]. A rigid format may put off strong candidates [an].",
+        "question_text": "Analyse the organisational importance of effective supervision at Porto Weaving.",
+        "model_answer": "Supervisors act as the link between senior management instructions and shop-floor operatives carrying out production [k]. Porto Weaving in Porto needs 4 supervisors for its denim manufacturing operations, where coordination of loom teams and daily output targets falls directly on these line leaders [app]. A weak supervisor fails to communicate production schedules clearly or enforce machine safety rules, causing confusion and slowdowns across an entire team rather than just one workstation. Because supervisors amplify management policy across dozens of daily decisions, their competence has a multiplier effect on factory performance [an].\n\nLine supervision strongly influences product quality and operator morale in garment manufacturing [k]. At Porto Weaving, poor selection has already seen 5 of the last 8 appointees struggle in supervisory roles, creating disruption for the machinists under their direction [app]. Denim stitching tolerances and fabric inspections rely on supervisors spotting faults early and coaching machinists constructively when defects arise. Inconsistent or unfair supervision can drive skilled machinists to resign and push defect rates upward, harming both delivery reliability and unit costs for the denim producer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Structured interviews may cut the 5 of 8 poor appointees",
-            "Informal chats are cheaper and can reveal personality"
+            "Supervisors bridge management and operatives, translating plans into daily action.",
+            "Front-line supervision affects quality control and team morale."
           ],
           "application_max_2": [
-            "£600 for 8 interviews at £75 for the 4 supervisor posts",
-            "5 of 8 appointees struggled after 15-minute chats"
+            "4 supervisor vacancies at Porto Weaving's denim plant in Porto.",
+            "5 of the last 8 appointees struggled in the role."
           ],
           "analysis_max_2": [
-            "Better hiring reduces early turnover and replacement costs",
-            "Rigid questions may miss personality and deter strong candidates"
+            "Weak supervision multiplies disruption across whole production teams and safety compliance.",
+            "Poor coaching raises garment defects and drives skilled machinist turnover."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Porto Weaving",
+            "Porto",
             "4",
-            "15-minute",
+            "supervisors",
+            "15",
+            "5",
             "8",
-            "£75"
+            "£75",
+            "denim",
+            "appointees"
           ]
         }
       },
@@ -8249,29 +8262,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fez Ceramics Ltd in deciding whether it should pay the £30 weekly allowance to its 8 apprentices.",
-        "model_answer": "Point 1: A £30 allowance and mentors may cut the 6 dropouts and prepare 8 apprentices for the export order [k]. The allowance recognises the effort of 2 years of glazing training [app]. Better retention builds the skilled workforce needed in 7 months [an].\n\nPoint 2: The allowance costs £240 a week for the 8 apprentices [k]. The 65 artisans already train apprentices alongside 1 college day [app]. Extra pay may not be needed if mentoring alone improves retention [an].",
+        "question_text": "Analyse the value of combining college-based theory with workshop practice for glazing apprentices.",
+        "model_answer": "Off-the-job training provides structured theoretical knowledge that complements hands-on skills learned at the workplace [k]. Apprentices at Fez Ceramics spend 2 years learning glazing with 1 day a week at college alongside workshop work in Fez, Morocco [app]. College classes in glaze chemistry, kiln temperature reactions and colour pigments explain why specific recipes behave predictably under heat rather than relying on trial and error alone. Apprentices who understand the underlying science can adjust glaze mixtures intelligently when humidity, clay batches or firing conditions change, producing more consistent tiles [an].\n\nBalancing college days with workshop practice creates short-term capacity trade-offs for the training employer [k]. At Fez Ceramics, releasing 8 apprentices for 1 day a week at college removes a proportion of trainee bench labour from the 65 artisans' team each week [app]. Workshop production schedules must accommodate that absence, and experienced artisans still need time to supervise practical application once apprentices return. Yet combining both settings reduces costly glazing mistakes on finished tiles and develops versatile craftspeople better prepared for complex export specifications [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The allowance plus mentors may cut the 6 dropouts",
-            "65 artisans already train the apprentices"
+            "Off-the-job training teaches theoretical principles away from daily production pressure.",
+            "Integrating theory and practice develops deeper diagnostic and technical competence."
           ],
           "application_max_2": [
-            "£30 each for 8 apprentices and the export order in 7 months",
-            "£240 a week and 1 college day of existing training"
+            "8 apprentices and 65 artisans at Fez Ceramics in Fez.",
+            "2-year glazing programme with 1 day a week at college."
           ],
           "analysis_max_2": [
-            "Better retention builds skills for the 7-month order",
-            "Mentoring alone may achieve the same retention"
+            "Understanding glaze chemistry helps apprentices correct batch and firing variations.",
+            "Weekly college release reduces trainee bench time and requires careful rota planning."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fez Ceramics",
+            "Fez",
             "65",
             "8",
-            "6",
-            "£30"
+            "2 years",
+            "1 day",
+            "college",
+            "glazing",
+            "apprentices",
+            "mentor"
           ]
         }
       },

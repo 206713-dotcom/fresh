@@ -9254,28 +9254,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensdale Quarry in deciding whether it should spend £210,000 on new guarding and a staff rest room.",
-        "model_answer": "Point 1: Safety needs sit near the base of Maslow's hierarchy [k], so no pay rise can motivate workers who fear injury, and £42,000 a year over five years may cut 30% turnover [app], reducing disruption [an].\n\nPoint 2: With 96 workers the cost is about £2,188 each [k], and money may not solve turnover if pay and shifts stay poor [app], so the investment may have little effect [an].\n\nConclusion: The investment is justified, because four accidents and 12.3% absence show a safety problem that costs more than £42,000 a year.",
+        "question_text": "Explain two difficulties Ravensdale Quarry faces in filling its 13 plant operator vacancies.",
+        "model_answer": "Employers with a visible record of poor workplace safety struggle to attract applicants for skilled manual posts [k]. Ravensdale Quarry in Tunisia has recorded four accidents this year on old equipment with no fixed rest breaks, and 13 plant operator vacancies remain unfilled [app]. Experienced plant operators hear about hazardous sites through local word of mouth and may prefer safer quarry jobs elsewhere, so advertisements for those 13 positions can attract few suitable candidates even when the business urgently wants to expand its operating crews [an].\n\nUnfilled specialist posts also mean expensive quarry machinery cannot be used for the number of hours planned [k]. Trying to cover the duties of 13 missing plant operators with a total workforce of just 96 workers leaves fewer qualified drivers available for loaders and crushing equipment serving 40 building firms [app]. Because one absent or unfilled operator post can leave a whole machine idle, stone output falls short of what the plant could produce, making deliveries to construction customers less reliable and cutting into quarry revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Safety is a basic need that must be met first",
-            "Safety spending may not fix other causes of turnover"
+            "Poor safety reputation deters external job applicants",
+            "Specialist machinery cannot operate without qualified operators"
           ],
           "application_max_2": [
-            "£210,000 over five years is £42,000 a year",
-            "Four accidents and 12.3% absence at Ravensdale Quarry"
+            "Four accidents on old equipment and 13 open plant operator vacancies",
+            "Workforce of 96 supplying stone to 40 building firms"
           ],
           "analysis_max_2": [
-            "Safer conditions should reduce fear and absence",
-            "Pay and shifts may still drive 30% turnover"
+            "Local candidates avoid a quarry known for accidents",
+            "Idle machines caused by operator shortages restrict stone output and deliveries"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ravensdale Quarry",
+            "13 plant operator vacancies",
             "four accidents",
-            "12.3%",
-            "13 plant operator vacancies"
+            "old equipment",
+            "96 workers",
+            "40 building firms"
           ]
         }
       },

@@ -9374,28 +9374,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inglecroft Fashion Ltd sources jeans from 24 factories in Bangladesh and pays £7,600,000 a year in wages. A buyer audit costs £85,000 and three suppliers failed on safety. The buyer now demands audited suppliers only, while a 9% wage rise in deciding whether Inglecroft Fashion Ltd should consolidate to 12 audited suppliers.",
-        "model_answer": "Point 1: Fewer suppliers are cheaper to audit and the buyer will not accept unaudited factories [k]. Consolidating keeps the £7,600,000 jeans contract and concentrates the £684,000 wage rise on better sites [app]. Fewer sites reduce reputation risk after three failures [an].\n\nPoint 2: Twelve factories reduce flexibility if one is hit by a strike or flood [k]. The 9% wage increase still costs £684,000 across the business [app]. Dropped suppliers employ people who may lose work [an].\n\nConclusion: Consolidate but keep around 14 audited suppliers. The buyer requirement is unavoidable and fewer sites make the wage rise easier to enforce.",
+        "question_text": "Analyse the limitations of relying solely on periodic factory safety audits for Inglecroft Fashion Ltd.",
+        "model_answer": "Factory safety audits provide a snapshot of conditions on the specific day an inspector visits [k]. Inglecroft Fashion Ltd sources jeans from 24 factories in Bangladesh and spends £85,000 on buyer audits [app]. Managers at a garment factory know or anticipate an inspection and can tidy workstations, unblock fire exits or repair safety guards shortly before auditors arrive. Once the inspection is over, the same shortcuts can return during rushed production deadlines, leaving workers exposed to risks that a passed audit certificate suggests no longer exist [an].\n\nAudits alone rarely build the lasting safety habits needed inside a busy production factory [k]. In the supplier network used by Inglecroft Fashion, three factories failed a recent audit on safety grounds [app]. A checklist inspection can identify obvious physical hazards, yet it cannot by itself train line supervisors to maintain safe working routines every week or encourage workers to report dangers without fear of losing their jobs. For a brand with jeans made across 24 factories, trusting formal audit results alone therefore leaves a gap between paper compliance and everyday protection of the workers producing the garments [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer audited suppliers protect the buyer contract",
-            "Consolidation reduces flexibility and affects workers"
+            "Audits are point-in-time snapshots vulnerable to staged compliance",
+            "Sustainable safety requires ongoing culture, supervision and worker voice"
           ],
           "application_max_2": [
-            "12 audited sites after an £85,000 audit found three failures; £684,000 wage rise",
-            "£7,600,000 wage bill in Bangladesh and the buyer's audited-only rule"
+            "24 factories in Bangladesh audited at a cost of £85,000",
+            "Three suppliers failing on safety for jeans production"
           ],
           "analysis_max_2": [
-            "Lower monitoring cost and reputation risk keep orders",
-            "Less backup capacity and job losses are real drawbacks"
+            "Temporary tidying before visits hides everyday hazards from checklists",
+            "Without training and reporting culture paper passes may mask ongoing risk"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Inglecroft Fashion",
+            "Bangladesh",
+            "24 factories",
+            "audit",
             "£85,000",
-            "12",
-            "24",
-            "Inglecroft Fashion Ltd"
+            "safety",
+            "jeans"
           ]
         }
       },

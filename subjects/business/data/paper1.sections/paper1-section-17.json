@@ -7877,29 +7877,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldercombe Kitchens in deciding whether the partners should send all 26 fitters on a 3-day course at £480 each or use two senior fitters as mentors.",
-        "model_answer": "Point 1: [k] A course gives a known standard. [app] At £480 per fitter, or £12,480 for all 26, a 3-day course teaches alignment that directly targets the 14% error rate and 21 complaints. [an] Consistent technique protects the partnership's reputation when fitting kitchens in customers' homes.\n\nPoint 2: [k] Mentoring is cheaper and job-specific. [app] Two senior fitters coaching on real installations cost £7,800 in lost time, less than £12,480, and show the exact cabinets the 26 fitters meet. [an] Mentoring can spread bad habits, however, and removes the best fitters from paid work.",
+        "question_text": "Explain two effects of Aldercombe Kitchens' installation errors on its office workload and customer relationships.",
+        "model_answer": "Correcting faulty workmanship on customers' premises creates substantial administrative work as well as extra work on site [k]. At Aldercombe Kitchens, installation errors affect 14% of jobs and 21 customers complained last quarter about badly aligned doors, with only 9 office staff supporting 26 fitters [app]. Office employees have to spend hours apologising to unhappy homeowners, rearranging fitting schedules and coordinating return visits for doors to be realigned, which squeezes the time available for answering fresh customer enquiries and booking new kitchen installations each month [an].\n\nRepeated complaints about poorly fitted kitchens can also damage trust among homeowners who rely on personal recommendations [k]. The 21 complaints recorded in a single quarter concern doors fitted inside customers' own homes, where neighbours, relatives and visitors can easily see the alignment faults [app]. If dissatisfied customers warn friends and family against using the partnership, fresh enquiries for kitchen fitting and installation could drop off, leaving the 26 fitters with less steady work and weakening the revenue needed to fund their pay and future training [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Formal courses give consistent, correct technique",
-            "Mentoring is cheaper but may spread existing habits"
+            "Rework and complaints handling add administrative workload",
+            "Poor workmanship in customers' homes harms word-of-mouth reputation"
           ],
           "application_max_2": [
-            "£480 x 26 fitters = £12,480 versus £7,800 mentoring",
-            "14% error rate and 21 complaints at Aldercombe Kitchens"
+            "9 office staff supporting 26 fitters with 14% of jobs affected",
+            "21 complaints last quarter about badly aligned doors"
           ],
           "analysis_max_2": [
-            "Standard method cuts alignment errors and protects reputation",
-            "Mentoring saves money but uses the best fitters' time"
+            "Rescheduling and return visits squeeze time for new bookings",
+            "Negative recommendations reduce future enquiries and fitters' workload"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3-day",
-            "£480",
+            "Aldercombe Kitchens",
             "14%",
-            "21 complaints",
-            "26 fitters"
+            "21 customers",
+            "9 office staff",
+            "26 fitters",
+            "badly aligned doors",
+            "installation errors"
           ]
         }
       },

@@ -1582,29 +1582,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bristol Bottling Co Ltd in deciding whether the investment in faster machinery was a good decision for Bristol Bottling Co Ltd.",
-        "model_answer": "Point 1: Faster machinery raises output and margin [k]. Revenue expected up 12% from £750,000 while costs rise only 5% from £300,000 [app], so gross profit should grow well beyond £450,000 and easily cover £40,000 extra depreciation [an].\n\nPoint 2: The benefit depends on the sales forecast [k]. If 12% growth is too optimistic, the £40,000 depreciation is fixed and would cut operating profit when output is lower [app], hurting returns on the investment [an].\n\nConclusion: The investment was good provided demand reaches the 12% forecast. Check actual sales against the forecast, because the £40,000 extra expense is unavoidable even if growth falls short.",
+        "question_text": "Explain how depreciation of Bristol Bottling Co Ltd's machinery affects reported profit differently from cash flow.",
+        "model_answer": "Depreciation spreads the cost of a long-term asset over its useful life in the accounts as a non-cash expense [k]. Bristol Bottling Co Ltd invested in faster mineral-water machinery and added £40,000 to depreciation within operating expenses against previous expenses of £260,000 [app]. Because depreciation charges £40,000 to operating profit, reported profit is lower than it would have been without that charge, reflecting the wearing out and obsolescence of the productive asset. The corresponding reduction belongs in accounts rather than representing a new payment [an].\n\nUnlike payments for raw materials, depreciation in the current year involves no fresh outflow from the bank account [k]. The cash cost of Bristol Bottling's faster machinery was incurred at the time of purchase, whereas cost of sales of £300,000 last year reflects ongoing production inputs [app]. Subtracting the £40,000 depreciation charge from reported profit lowers accounting earnings without simultaneously removing £40,000 of cash during this financial year. Understanding this difference stops managers mistaking lower reported profit for an equivalent cash drain, while remembering that real cash returns must eventually cover the capital cost of £750,000-revenue operations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output can lift gross profit",
-            "Fixed depreciation is risky if sales miss forecast"
+            "Depreciation allocates asset cost over useful life",
+            "Depreciation is a non-cash charge reducing profit without reducing current cash"
           ],
           "application_max_2": [
-            "12% revenue growth vs 5% cost growth",
-            "£40,000 depreciation within £260,000 expenses"
+            "£40,000 additional depreciation within operating expenses of £260,000",
+            "Revenue of £750,000 and cost of sales of £300,000 for mineral water"
           ],
           "analysis_max_2": [
-            "Gross profit could exceed £450,000",
-            "Shortfall would cut operating profit"
+            "Higher depreciation lowers reported operating profit by £40,000",
+            "Cash leaves at asset purchase rather than with the annual depreciation charge"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "5%",
+            "Bristol Bottling",
+            "depreciation",
             "£40,000",
-            "£260,000",
-            "£450,000"
+            "machinery",
+            "operating expenses",
+            "cash flow",
+            "profit"
           ]
         }
       },
@@ -9279,29 +9281,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vientiane Cement Ltd in deciding whether it should borrow £200,000 for grinding machinery.",
-        "model_answer": "Point 1: New machinery expands capacity [k]. Adding to the £1,300,000 asset base could raise efficiency and cement output [app], increasing profit to service the loan [an].\n\nPoint 2: The liquidity buffer is small [k]. Working capital of only £60,000 means extra debt raises risk [app], especially if cement sales fall and interest still must be paid [an].\n\nConclusion: Borrow if demand is secure. Long-term debt suits long-life machinery, but the £60,000 buffer must be protected. In this case, Its statement of financial position shows non-current assets of £1,300,000, inventories £190,000, trade receivables £100,000, cash £50,000, current liabilities £280,000 and equity £900,000.",
+        "question_text": "Explain how equity and liabilities play different roles on Vientiane Cement Ltd's statement of financial position.",
+        "model_answer": "Equity represents capital contributed by the owners and accumulated reserves belonging to the shareholders [k]. Vientiane Cement Ltd in Vientiane, Laos, reports equity of £900,000 on a statement of financial position showing £1,300,000 of non-current assets [app]. Equity does not have to be repaid by a fixed date and does not carry mandatory annual interest payments, giving cement producers patient finance that stays committed to the business over many years. Losses made in poor trading years are absorbed primarily by equity capital [an].\n\nLiabilities represent obligations owed to external creditors that carry specific repayment terms and claims ahead of owners [k]. Vientiane Cement has current liabilities of £280,000 alongside long-term asset commitments in its cement works [app]. Creditors must be paid according to agreed schedules whether profits rise or fall, and failure to meet current liabilities on time can damage supplier relationships or lead to legal pressure on assets. Fixed assets such as grinding equipment or kilns worth part of the £1,300,000 non-current asset total cannot be sold quickly without disrupting cement production, so liabilities place a discipline on management to generate reliable cash from daily operations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment in machinery can raise output and profit",
-            "Extra borrowing increases financial risk when liquidity is thin"
+            "Equity is permanent owner finance without fixed repayment dates",
+            "Liabilities are creditor obligations carrying contractual repayment terms"
           ],
           "application_max_2": [
-            "£200,000 loan adds to the £1,300,000 asset base",
-            "Only £60,000 working capital against £280,000 current liabilities"
+            "Equity of £900,000 on statement of financial position of Vientiane Cement",
+            "Current liabilities of £280,000 and non-current assets of £1,300,000"
           ],
           "analysis_max_2": [
-            "Higher efficiency and output help service the loan",
-            "Falling sales would still leave interest to pay"
+            "Equity cushions losses without forcing cash repayments in weak years",
+            "Mandatory creditor repayments pressure cash flow and plant liquidity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£340,000",
-            "£280,000",
-            "£60,000",
+            "Vientiane Cement",
+            "equity",
+            "liabilities",
             "£900,000",
-            "£1,300,000"
+            "£280,000",
+            "£1,300,000",
+            "Laos"
           ]
         }
       },
@@ -10930,29 +10934,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Palembang Textiles Ltd in deciding whether it should delay the £9,000 machine payment until January.",
-        "model_answer": "Point 1: Delaying prevents a big shortfall [k]. With £7,000 delayed and only a £1,500 balance, paying £9,000 would create -£7,500 [app], so postponing protects December's cash [an].\n\nPoint 2: Delay may hurt trade [k]. Dyeing could be disrupted and January orders worth more than £9,000 lost [app], costing more than the cash saved [an].\n\nConclusion: Negotiate the delay. The January receipt will restore cash and avoid emergency borrowing, so it is worthwhile if orders are protected. In this case, Its cash flow forecast for December shows an opening balance of -£1,500, cash inflows of £52,000 and cash outflows of £49,000.",
+        "question_text": "Explain how the opening balance and capital payments affect Palembang Textiles Ltd's cash flow analysis.",
+        "model_answer": "Every monthly closing cash balance is built by adding net cash flow to the opening balance brought forward [k]. Palembang Textiles Ltd starts December with an opening cash balance of -£1,500 and forecasts £52,000 of inflows and £49,000 of outflows [app]. Starting the month already in overdraft means bank interest and charges accrue on negative balances from early December, and the business has zero cash reserve to absorb surprise expenses. An overdrawn starting position magnifies the impact of any further cash outflow during the month [an].\n\nCash flows also differ according to whether they arise from routine trading or long-term capital investment [k]. A dye machine payment of £9,000 in December buys a durable production asset rather than paying for everyday materials or wages, whereas the £7,000 delayed customer payment is ordinary trading income arriving late [app]. Separating one-off capital outlays from recurring operating flows shows directors whether the underlying dyeing trade generates cash or whether temporary equipment spending is squeezing short-term liquidity. Relying on short-term bank facilities to finance capital purchases deepens dependence on credit until delayed receipts restore the account [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying payments protects short-term cash",
-            "Delayed machinery can disrupt production and orders"
+            "Opening balance is the starting base for a monthly cash budget",
+            "Capital payments are one-off asset purchases distinct from revenue trading flows"
           ],
           "application_max_2": [
-            "£9,000 payment versus £1,500 balance and £7,000 delay creates -£7,500",
-            "January orders worth more than £9,000 at risk"
+            "Opening balance of -£1,500 with £52,000 inflows and £49,000 outflows in December",
+            "£9,000 dye machine payment and £7,000 delayed customer payment"
           ],
           "analysis_max_2": [
-            "Prevents a large December shortfall",
-            "Lost orders could cost more than the delay saves"
+            "Negative opening balance incurs interest early and offers no safety buffer",
+            "Using short-term credit for capital items deepens overdraft reliance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Palembang Textiles",
+            "opening balance",
+            "-£1,500",
+            "capital",
             "£9,000",
-            "£7,000",
-            "£1,500",
-            "-£7,500",
-            "January"
+            "dye machine",
+            "cash flow"
           ]
         }
       },
@@ -12073,29 +12079,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Puno Wool Ltd in deciding whether it should choose the bank loan rather than the business angel.",
-        "model_answer": "Point 1: The loan is cheaper and keeps control [k]. Interest is £10,000 against £16,000 for 20% of profit [app], and no outsider gains a share, preserving independence [an].\n\nPoint 2: An angel brings expertise [k]. A business angel may offer advice and needs no repayment if profits fall [app], easing pressure on the £80,000 profit in a bad year [an].\n\nConclusion: Choose the bank loan. It costs £6,000 less and keeps control, provided the £80,000 profit can cover £10,000 interest.",
+        "question_text": "Explain how retained profits can serve as a source of finance for investment such as Puno Wool Ltd's spinning frames.",
+        "model_answer": "Retained profit is the share of annual profit kept inside a business rather than distributed to owners [k]. Puno Wool Ltd spins alpaca wool in Arequipa, Peru, earning an annual profit of £80,000 [app]. Setting aside part of this £80,000 profit provides internal finance built from past trading success, reducing how much the firm needs to borrow or raise by issuing new shares to fund new spinning frames. Combining retained earnings with careful cash planning keeps ownership intact while funding machinery renewal [an].\n\nInternal profit reinvestment avoids both interest charges and ownership dilution, but its amount is naturally limited [k]. Using retained earnings towards a £100,000 equipment purchase means paying neither the 10% annual bank interest rate nor giving an outside investor a share of the company [app]. However, money kept inside the business is money not paid out to shareholders as dividends, so owners may press for payouts instead of leaving profits reinvested. Retained profit alone is also only as large as recent earnings allow, and committing too much of it to machinery can leave a thinner cash cushion for buying raw alpaca wool and meeting weekly wage bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan retains ownership and can be cheaper",
-            "A business angel can bring expertise and flexibility"
+            "Retained profit is internal finance generated from reinvested earnings",
+            "It avoids external interest and dilution but is limited by profit levels"
           ],
           "application_max_2": [
-            "£10,000 interest versus £16,000 for 20% of £80,000 profit",
-            "Angel support if profits fall"
+            "Annual profit of £80,000 against a £100,000 equipment requirement",
+            "10% bank interest rate on borrowed funds"
           ],
           "analysis_max_2": [
-            "Saves £6,000 and keeps independence",
-            "No fixed repayment if profits decline"
+            "Reinvestment reduces external borrowing and keeps ownership unchanged",
+            "Higher retention cuts dividends and reduces cash buffer for wool stocks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10,000",
-            "£16,000",
+            "Puno Wool",
+            "retained profit",
             "£80,000",
-            "20%",
-            "10%"
+            "spinning frames",
+            "reinvest",
+            "finance"
           ]
         }
       },

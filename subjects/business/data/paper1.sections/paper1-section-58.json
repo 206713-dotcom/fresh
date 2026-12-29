@@ -561,29 +561,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Apparel Ltd in deciding whether it should switch to the certified supplier.",
-        "model_answer": "Point 1: [k] Switching protects reputation and the brand. [app] It ends below-wage pay, cuts water use 35% and avoids an 18% boycott that could far outweigh the £212,500 extra cost. [an] This protects sales of 250,000 T-shirts in Lisbon and the brand's future.\n\nPoint 2: [k] Switching raises unit costs. [app] Paying £7.05 instead of £6.20 on 250,000 shirts adds £212,500 a year, and the boycott may never happen. [an] Higher costs squeeze margins before the autumn contract is signed.\n\nConclusion: The 18% boycott risk makes switching worthwhile. Larkspur Apparel Ltd should switch, since reputational protection and water savings secure the brand more than short-term savings.",
+        "question_text": "Explain why pressure groups often target importing brands like Larkspur Apparel Ltd over practices in overseas factories.",
+        "model_answer": "Pressure groups seek to change business behaviour by influencing public opinion and consumer purchasing decisions [k]. Larkspur Apparel Ltd is based in Lisbon, Portugal, importing 250,000 cotton T-shirts from a supplier in Bangladesh [app]. An overseas garment factory may be physically distant and little known to European shoppers, whereas the importing brand is the familiar face on the product label that consumers can identify and avoid. Targeting the visible importer therefore gives campaigners a clearer and more effective route to publicise concerns [an].\n\nBoycott threats use reputational leverage to make suppliers listen to campaigners' demands [k]. Campaigners against Larkspur Apparel threaten action that could cut sales by 18% after findings on living wages and water use of 1,800 tonnes per tonne of cotton [app]. The prospect of customers rejecting the brand forces managers to answer for factory conditions abroad because the commercial consequences land directly on the importing firm's sales and income. Other business partners, such as shops or distributors carrying the T-shirts, may also distance themselves from controversy, multiplying the pressure group's influence beyond its own membership numbers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching protects reputation and avoids boycotts",
-            "Switching raises unit costs"
+            "Pressure groups use public campaigns and boycotts to influence firms",
+            "Reputational pressure on consumer-facing brands is a key tactic"
           ],
           "application_max_2": [
-            "£212,500 extra versus an 18% boycott and 35% water cut",
-            "£7.05 instead of £6.20 on 250,000 shirts"
+            "Lisbon importer of 250,000 cotton T-shirts from Bangladesh",
+            "Threatened 18% sales boycott and 1,800 tonnes water per tonne of cotton"
           ],
           "analysis_max_2": [
-            "Protects 250,000 T-shirt sales and the Lisbon brand",
-            "Higher costs squeeze margins before the autumn contract"
+            "Consumers recognise importer labels more readily than overseas factories",
+            "Boycott threats transmit pressure through sales and retail partners"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Larkspur Apparel",
+            "pressure groups",
+            "boycott",
             "18%",
-            "1,800 tonnes",
-            "35%",
-            "£212,500",
-            "Lisbon"
+            "Bangladesh",
+            "Lisbon",
+            "250,000",
+            "living wage"
           ]
         }
       },
@@ -5470,29 +5473,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brambleton Bags Ltd in deciding whether it should move production to Vietnam rather than fund an inspection.",
-        "model_answer": "Point 1: Moving ends the child labour risk and protects £1,100,000 of school orders in France for the autumn term [k]; 380,000 backpacks would come from Vietnam [app]; a clear ethical stance protects the brand in Lyon [an].\n\nPoint 2: The £242,000 rise on £2,200,000 is high, and an £85,000 inspection may clear the Cambodian factory [k]; relocating before the facts are known is expensive [app]; costs may rise without any sales benefit [an].\n\nConclusion: Inspect first, then relocate only if abuse is confirmed; £242,000 is unjustified if the documentary was wrong.",
+        "question_text": "Explain why child labour allegations create particular reputational risks for suppliers to schools such as Brambleton Bags Ltd.",
+        "model_answer": "Educational institutions hold values centred on protecting and developing children, making ethical alignment with suppliers especially sensitive [k]. Brambleton Bags Ltd imports 380,000 backpacks a year from Cambodia and supplies four schools representing £1,100,000 of orders [app]. A school buying equipment for pupils cannot easily reconcile its public duty of care with allegations that 14-year-olds work on the production line making those very products. The clash between a school's stated values and the alleged sourcing practice creates a strong incentive to cut ties quickly [an].\n\nAllegations spread rapidly through public media and force institutional buyers to defend themselves to parents and communities [k]. A documentary alleged child labour at Brambleton Bags' Cambodian supplier, prompting four schools to threaten cancelling £1,100,000 of orders [app]. Once parents of schoolchildren see a brand associated with underage factory work, schools risk looking negligent if they keep buying those backpacks, so cancelling orders protects the schools' own reputations regardless of whether every allegation is later confirmed. For an importer in Lyon, France, losing anchor school contracts on £2,200,000 production spend can destabilise demand well beyond the immediate autumn term [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Relocation removes ethical risk and protects orders",
-            "An inspection is cheaper and may clear the supplier"
+            "Institutional buyers face strong pressure to align suppliers with their stated values",
+            "Public allegations force customer organisations to protect their own reputations"
           ],
           "application_max_2": [
-            "£242,000 cost increase versus £85,000 inspection and £1,100,000 orders in Lyon",
-            "380,000 backpacks from Cambodia or Vietnam"
+            "Four schools threatening to cancel £1,100,000 of backpack orders",
+            "Allegations of 14-year-olds on a production line with 380,000 backpacks imported"
           ],
           "analysis_max_2": [
-            "A clear ethical stance protects the autumn term brand",
-            "Early relocation risks needless cost"
+            "Child labour claims directly contradict schools' educational missions",
+            "Parent and community scrutiny pushes schools towards cancelling contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Brambleton Bags",
+            "child labour",
+            "schools",
             "£1,100,000",
-            "£85,000",
-            "£242,000",
-            "380,000",
-            "Lyon"
+            "14-year-olds",
+            "backpacks",
+            "Cambodia"
           ]
         }
       },
@@ -5848,29 +5853,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosebank Dairy Ltd in deciding whether it should invest £760,000 in paper cartons rather than keep plastic.",
-        "model_answer": "Point 1: Meeting the 71% demand and matching the rival protects 4,200,000 milk sales in Ireland [k]; the £760,000 machinery and £231,000 annual cost address shopper pressure [app]; early switching wins environmentally concerned customers [an].\n\nPoint 2: The £760,000 machinery and £231,000 annual cost are high [k]; a £0.06 price rise may push price-sensitive shoppers away [app]; keeping plastic avoids immediate capital spending in Cork [an].\n\nConclusion: Switch to paper cartons; plastic-free packaging is becoming standard and the rival already has the advantage in Cork.",
+        "question_text": "Explain how packaging choices by Rosebank Dairy Ltd create external costs or external benefits for third parties.",
+        "model_answer": "External costs are spillover harms imposed on third parties who are not directly involved in a production or consumption transaction [k]. Rosebank Dairy Ltd sells 4,200,000 cartons of milk a year in Cork, Ireland, where plastic packaging is currently used [app]. Discarded non-biodegradable milk cartons can end up as litter in streets and countryside or break down slowly in landfills and waterways, imposing clean-up costs on local authorities and harming wildlife that consumers never agreed to fund through milk prices. Because those costs fall on society at large, the retail price of milk does not fully capture its environmental impact [an].\n\nExternal benefits are positive spillovers enjoyed by third parties beyond the immediate buyer and seller [k]. Switching away from plastic cartons responds to survey findings that 71% of shoppers want plastic-free packaging [app]. Materials that degrade more easily or place less persistent plastic burden on recycling and waste systems reduce litter risks and protect shared public spaces around Cork, benefiting local residents, wildlife and municipal budgets alike. When a dairy moves towards lower-impact packaging, those community-wide gains extend beyond its own customer relationships and help explain why wider society welcomes reductions in plastic waste [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meeting shopper demand protects sales",
-            "Investment and price rises carry cost and demand risks"
+            "External costs are third-party harms not reflected in transaction prices",
+            "External benefits are positive spillovers to society from production or consumption"
           ],
           "application_max_2": [
-            "71% demand and 4,200,000 cartons in Ireland versus a rival",
-            "£760,000 machinery, £231,000 annual cost and a £0.06 price rise"
+            "4,200,000 milk cartons sold annually in Cork",
+            "Survey showing 71% of shoppers wanting plastic-free packaging"
           ],
           "analysis_max_2": [
-            "Early adoption wins green customers",
-            "Higher prices may deter price-sensitive buyers"
+            "Plastic litter imposes clean-up and wildlife costs on non-buyers",
+            "Reduced packaging pollution benefits wider community and public waste budgets"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Rosebank Dairy",
+            "packaging",
+            "plastic",
+            "cartons",
+            "4,200,000",
             "71%",
-            "£231,000",
-            "£760,000",
-            "£0.06",
-            "Cork"
+            "Cork",
+            "external"
           ]
         }
       },
@@ -6352,29 +6360,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollins Textiles Ltd in deciding whether it should accept the Canadian order rather than cut its US price.",
-        "model_answer": "Point 1: Taking 200,000 metres at £7.20 spreads risk away from the 16% duty in the United States [k]; the £6,750,000 US trade is exposed to duties [app]; diversification protects future sales from Ahmedabad [an].\n\nPoint 2: Cutting the US price could defend the £6,750,000 trade, while a 3% weaker rupee helps margins [k]; a price cut may keep the 900,000-metre business intact [app]; the Canadian price of £7.20 is lower than £7.50 [an].\n\nConclusion: Accept the Canadian order; a price cut against a 16% duty is costly and diversification protects Ahmedabad's future sales.",
+        "question_text": "Explain why governments impose anti-dumping duties and how these measures affect buyers in the importing country.",
+        "model_answer": "An anti-dumping duty is a tariff placed on imported goods believed to be sold below fair market value or below production cost [k]. The United States has imposed a 16% anti-dumping duty on Indian fabric from producers such as Hollins Textiles Ltd in Ahmedabad, whose fabric exports sell at £7.50 a metre [app]. Importing governments argue that dumping distorts normal competition by letting foreign suppliers undercut domestic mills through artificially cheap prices, threatening local textile employment and factory viability. A duty aims to neutralise that perceived unfair price advantage [an].\n\nProtection for domestic producers in the importing country often raises costs for downstream industrial buyers [k]. While a 16% duty helps shield US textile weavers from low-priced Indian fabric, US clothing manufacturers and fabric wholesalers who buy imported cloth face higher landed costs per metre [app]. Higher fabric input prices squeeze margins of garment firms buying imported material or push them towards pricier domestic suppliers, costs that may eventually feed into prices for final American clothing consumers. Anti-dumping measures therefore create winners and losers inside the importing economy, benefiting protected mills while burdening downstream users of imported fabric [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Diversification reduces exposure to trade barriers",
-            "A price cut can defend an existing export market"
+            "Anti-dumping duties counter below-cost or unfairly low import pricing",
+            "Protective tariffs redistribute costs and benefits within the importing economy"
           ],
           "application_max_2": [
-            "200,000 metres at £7.20 in Canada versus 16% duty on £6,750,000 in the US",
-            "3% weaker rupee and 900,000 metres from Ahmedabad"
+            "16% US anti-dumping duty on Indian fabric",
+            "Fabric sold at £7.50 a metre by Ahmedabad exporter"
           ],
           "analysis_max_2": [
-            "New buyers replace duties-hit sales",
-            "Cutting price may preserve the larger US trade"
+            "Duties protect domestic weavers' market share and jobs from cheap imports",
+            "Downstream clothing buyers pay more for fabric inputs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Hollins Textiles",
+            "anti-dumping",
             "16%",
-            "3%",
-            "200,000",
-            "£7.20",
-            "Ahmedabad"
+            "United States",
+            "£7.50",
+            "India",
+            "fabric"
           ]
         }
       },
@@ -8116,28 +8126,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosencroft Chocolates Ltd in deciding whether it should certify all its cocoa rather than fund the £180,000 education programme.",
-        "model_answer": "Point 1: [k] Certification directly meets retailer and consumer demands. [app] Full certification closes the 65% gap on 860,000 bars and satisfies the two retailers threatening Rosencroft's Zurich contracts. [an] It protects sales and removes the reputational damage from the farmer poverty campaign.\n\nPoint 2: [k] Education can address poverty more deeply than a label. [app] The £180,000 programme plus £122,980 in annual certification costs is a heavy bill for 860,000 bars. [an] Certification alone may not end poverty if farmers still receive low prices, leaving criticism alive.",
+        "question_text": "Explain why cocoa farmers in global supply chains can remain poor despite high sales of finished chocolate.",
+        "model_answer": "Primary commodity producers at the start of a supply chain often have weak bargaining power over final prices [k]. Farmers in Ghana grow the raw cocoa used in the 860,000 chocolate bars made each year by Rosencroft Chocolates Ltd in Zurich [app]. Smallholder growers usually sell unprocessed cocoa beans into international commodity markets where prices fluctuate and individual sellers are too small to dictate terms to large buying companies. Without storage or processing facilities, farmers cannot easily hold their crop back to wait for higher prices [an].\n\nMost value addition and branding power sit further downstream in manufacturing and retail stages [k]. Chocolate making, packaging, marketing and retail distribution of 860,000 bars happen in Zurich and shop networks far away from Ghanaian cocoa farms [app]. The finished branded bar captures intellectual and brand value created by manufacturers and retailers, whereas the raw bean sold by growers represents only one cost component of that finished product. Farmers therefore see only a modest slice of consumer spending on chocolate, helping explain why only a portion of supply chains being certified fair-trade still leaves campaigners highlighting rural poverty [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification meets buyer requirements and protects sales",
-            "Education addresses poverty but adds to certification costs"
+            "Primary commodity producers face volatile prices and weak bargaining power",
+            "Value added is concentrated in downstream processing, branding and retail"
           ],
           "application_max_2": [
-            "Certifying 65% of 860,000 bars costs £122,980 and satisfies two retailers",
-            "£180,000 education programme targets farmer poverty in Ghana"
+            "Cocoa sourced in Ghana for 860,000 chocolate bars made in Zurich",
+            "Campaign highlighting farmer poverty with partial fair-trade certification"
           ],
           "analysis_max_2": [
-            "Full certification removes reputational damage and secures retailer contracts",
-            "A label may not solve poverty without wider support for farmers"
+            "Small growers cannot store or withhold crops to push for better prices",
+            "Most margin is captured by brand and retail stages rather than farmers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£122,980",
-            "£180,000",
-            "860,000",
+            "Rosencroft Chocolates",
             "Ghana",
+            "cocoa",
+            "fair-trade",
+            "farmers",
+            "860,000",
             "Zurich"
           ]
         }
@@ -8368,29 +8380,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redwood Timber Ltd in deciding whether it should buy the £1,900,000 kiln now rather than wait for the housing plan.",
-        "model_answer": "Point 1: [k] Higher product quality can command a premium price. [app] The £1,900,000 kiln lifts Redwood's price 12% to £324.80 on 320,000 cubic metres and prepares for a possible 9% demand lift. [an] Extra revenue per unit can repay the investment and strengthen margins if the housing plan goes ahead.\n\nPoint 2: [k] Investing before demand recovers risks idle capacity and costly borrowing. [app] Construction is down 6% and rates of 4.5% make £1,900,000 expensive in Vancouver. [an] If the housing plan is delayed, the kiln could sit unused while interest costs mount.",
+        "question_text": "Explain how interest rates can affect demand for lumber through their influence on the housing sector.",
+        "model_answer": "Interest rates determine the cost of borrowing money for households, developers and businesses [k]. In Canada, where Redwood Timber Ltd produces lumber in Vancouver, interest rates stand at 4.5% [app]. Mortgage loans used to buy new houses are repaid over many years with interest, so a 4.5% rate directly shapes monthly mortgage repayments for prospective home buyers. Changes in borrowing affordability influence how many households commit to buying or building homes. Lumber producers must therefore watch credit-market conditions as closely as construction headlines themselves [an].\n\nLumber demand is closely tied to housing construction, which is sensitive to mortgage and property-development finance costs [k]. Redwood Timber's output of 320,000 cubic metres is sold at £290 into building markets [app]. When interest rates rise or stay elevated, higher mortgage payments deter marginal first-time buyers and property developers face costlier finance for new housing estates, slowing building starts and reducing timber orders from sawmills. Monetary policy set to manage national inflation therefore filters indirectly into demand for timber products, linking financial-sector conditions to sales volumes far downstream [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Upgrading quality can raise the price and revenue per unit",
-            "Investing before demand recovers risks unused capacity and high borrowing costs"
+            "Interest rates raise borrowing costs for mortgages and housing developers",
+            "Construction materials experience derived demand from housing activity"
           ],
           "application_max_2": [
-            "£1,900,000 kiln lifts price 12% to £324.80 on 320,000 cubic metres",
-            "Construction down 6% and rates 4.5% in Vancouver"
+            "Interest rates at 4.5% in Canada",
+            "Lumber output of 320,000 cubic metres sold at £290 each in Vancouver"
           ],
           "analysis_max_2": [
-            "Higher price and possible 9% demand lift can repay the kiln",
-            "Delayed housing plan leaves costly idle capacity"
+            "Higher mortgage costs reduce household demand for new homes",
+            "Slower building starts feed back into weaker lumber orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6%",
-            "1.8%",
-            "9%",
-            "£1,900,000",
-            "Vancouver"
+            "Redwood Timber",
+            "interest rates",
+            "4.5%",
+            "housing",
+            "lumber",
+            "construction",
+            "mortgage"
           ]
         }
       },
@@ -12273,29 +12287,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Winthrop Cosmetics Ltd in deciding whether it should spend £580,000 upgrading its lab rather than pay £42,000 per test.",
-        "model_answer": "Point 1: [k] A lab upgrade lowers the cost of each test. [app] Cutting costs to £18,000 protects 460 formulations and the £2,400,000 of sales at risk in the Netherlands. [an] With 460 tests a year, the saving quickly repays £580,000 while protecting the export market.\n\nPoint 2: [k] Paying per test avoids upfront spending. [app] At £42,000 per test, Winthrop needs no £580,000 outlay in Utrecht. [an] If formulations fall below 460, the upgrade may not be recovered.\n\nConclusion: Upgrade, because with 460 tests a year the saving quickly repays £580,000 while protecting sales. Pay per test only if testing volumes are likely to fall sharply.",
+        "question_text": "Explain how consumer attitudes to animal welfare affect a cosmetics firm such as Winthrop Cosmetics Ltd.",
+        "model_answer": "Ethical consumerism means buyers factor moral concerns such as animal welfare into purchasing decisions alongside price and quality [k]. Winthrop Cosmetics Ltd in Utrecht tests 460 new cosmetic formulations a year on animals and earns £8,000,000 a year [app]. Shoppers who object to animal testing may refuse products from a brand associated with animal experiments even where local law permits those tests. Personal buying choices based on animal welfare principles can shift demand towards rival brands perceived as cruelty-free [an].\n\nPublic values also shape brand image, media coverage and retail relationships over time [k]. Cosmetics buyers discuss product ethics through social networks and beauty communities where news of animal-testing practices spreads rapidly across markets [app]. A brand seen as lagging behind changing welfare expectations risks reputational damage among younger and ethically aware shoppers, while a credible shift to non-animal testing methods signals alignment with modern consumer values. Consumer attitudes therefore act as a commercial pressure distinct from formal legal bans, influencing long-term customer loyalty and market positioning for a cosmetics producer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Upgrades reduce per-unit testing costs",
-            "Per-test payments avoid capital spending"
+            "Ethical consumerism links animal welfare values to purchasing behaviour",
+            "Animal-testing reputations influence brand image and customer loyalty"
           ],
           "application_max_2": [
-            "£580,000 cuts 460 tests to £18,000 each, protecting £2,400,000",
-            "£42,000 per test avoids upfront cost"
+            "460 formulations tested on animals each year in Utrecht",
+            "Annual earnings of £8,000,000 in cosmetics"
           ],
           "analysis_max_2": [
-            "Savings repay the upgrade at current volumes",
-            "Lower volumes could leave the upgrade uneconomic"
+            "Ethical shoppers switch away from brands associated with animal testing",
+            "Positive welfare reputation strengthens appeal to growing buyer segments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,400,000",
-            "£42,000",
-            "£18,000",
-            "£580,000",
-            "Utrecht"
+            "Winthrop Cosmetics",
+            "animal welfare",
+            "animal testing",
+            "consumers",
+            "460",
+            "cosmetics",
+            "cruelty"
           ]
         }
       },

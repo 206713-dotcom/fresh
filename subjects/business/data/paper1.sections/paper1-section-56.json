@@ -185,29 +185,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mekong Bamboo Craft in deciding whether it should use the £10,000 overdraft to fund the £15,000 van rather than offering a 2% discount.",
-        "model_answer": "Point 1: The overdraft gives immediate access to £10,000 [k], so the £15,000 van can be bought and the £4,000 monthly surplus can repay the balance [app], without giving up 2% of revenue [an].\n\nPoint 2: Overdraft interest adds a cost [k], while a 2% discount on £38,000 of monthly sales could speed up inflows [app], although it reduces revenue by £760 and may not fund the van quickly [an].\n\nConclusion: The partners should use the overdraft for the one-off van purchase, planning repayments from the monthly surplus while keeping the discount for routine cash flow.",
+        "question_text": "Explain how working capital cycles influence cash management at Mekong Bamboo Craft.",
+        "model_answer": "Working capital management coordinates inventories, receivables and payables so that cash outflows and inflows remain aligned [k]. Mekong Bamboo Craft pays £21,000 to suppliers, £9,000 in wages and £4,000 for transport each month while receiving £38,000 from export customers, with opening cash of just £6,500 [app]. In a craft export business, bamboo and labour costs must be paid during production and shipping long before overseas buyers settle trade invoices. This operating cycle creates a timing gap in which cash is locked inside finished trays and unpaid customer invoices rather than sitting in the bank account [an].\n\nHolding buffer stock and extending trade credit both place demands on liquid resources [k]. For the Hanoi partnership, tying funds up in unsold bamboo trays or slow-paying export accounts reduces the cash immediately available to meet the £34,000 of combined monthly bills [app]. Because opening cash is only £6,500, even a modest slowdown in converting inventory or invoices into cash can push the bank balance into negative territory. Tighter control of stock levels and clearer customer credit terms therefore strengthen liquidity without necessarily increasing total annual sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft gives immediate funds",
-            "A discount is cheaper but smaller and slower"
+            "Working capital cycle links inventory, payables, production and receivables timing.",
+            "Operating cash is absorbed in stock and unpaid invoices before collection."
           ],
           "application_max_2": [
-            "£10,000 overdraft for the £15,000 van",
-            "2% of £38,000 is £760"
+            "Monthly outflows of £21,000, £9,000 and £4,000 against £38,000 receipts.",
+            "Opening cash only £6,500 at Mekong Bamboo Craft in Hanoi."
           ],
           "analysis_max_2": [
-            "Surplus repays the overdraft without lost revenue",
-            "The discount may not fund a large purchase"
+            "Timing gap between paying production costs and receiving export payments strains liquidity.",
+            "Slow stock or invoice conversion can push a small cash buffer negative."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£38,000",
-            "£34,000",
-            "£15,000",
+            "£21,000",
+            "£9,000",
             "£4,000",
-            "Hanoi"
+            "£6,500",
+            "Hanoi",
+            "bamboo trays",
+            "export",
+            "working capital"
           ]
         }
       },
@@ -312,27 +316,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sertao Ceramics in deciding whether it should cut costs rather than raise prices to deal with the rival's 8% price cut.",
-        "model_answer": "Point 1: Lowering the £450,000 cost of sales protects the £270,000 gross profit [k], and with the rival cutting 8% the Recife tile maker may need lower prices to keep sales [app], so savings defend the £85,000 net profit [an].\n\nPoint 2: Cutting costs could reduce tile quality and harm sales [k], while the planned 12% revenue rise from higher prices may be possible if the tiles are distinctive [app], though the rival's 8% cut makes price rises risky [an].",
+        "question_text": "Explain how product differentiation and brand identity support Sertao Ceramics in Recife.",
+        "model_answer": "Product differentiation makes a firm's offering distinct from rivals so buyers compare more than price [k]. Sertao Ceramics produces hand-painted tiles in Recife, Brazil, generating £720,000 of revenue from distinctive craft items rather than uniform factory-standard ceramics [app]. Hand-painted variation, local artistic motifs and bespoke design possibilities give interior designers and homeowners reasons to choose these tiles on aesthetic grounds. When customers value the uniqueness of the finish, a rival's price cut becomes less threatening because the products are not viewed as identical substitutes [an].\n\nStrong brand identity in craft markets depends on consistent design quality and clear provenance [k]. With gross profit of £270,000 on £720,000 of revenue at Sertao Ceramics, maintaining perceived artistic value supports the margin earned on each batch of tiles [app]. Partnerships with local architects, decorators and heritage restoration projects in Recife can reinforce recognition of the brand among buyers seeking authentic regional style. If quality slips while trying to chase higher volumes, the craftsmanship story weakens and customers become more willing to compare purely on cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cost cuts protect margin in a price war",
-            "Price rises risk losing sales"
+            "Differentiation distinguishes products on non-price features, reducing direct substitutability.",
+            "Brand identity and provenance sustain perceived value in craft markets."
           ],
           "application_max_2": [
-            "£450,000 costs and £270,000 gross profit",
-            "The rival's 8% cut in Recife"
+            "Hand-painted tiles made in Recife with £720,000 revenue.",
+            "£270,000 gross profit and a rival cutting prices by 8%."
           ],
           "analysis_max_2": [
-            "Savings support prices and net profit",
-            "Quality cuts could damage demand"
+            "Aesthetic uniqueness weakens buyer response to a rival's lower prices.",
+            "Maintaining craftsmanship standards protects margins and niche buyer loyalty."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£450,000",
-            "£270,000",
+            "Sertao",
+            "Recife",
+            "hand-painted",
+            "tiles",
             "£720,000",
+            "£270,000",
+            "£450,000",
             "12%",
             "8%"
           ]
@@ -1200,29 +1208,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sahara Dates Processing in deciding whether a 40% gross profit margin is satisfactory for Sahara Dates Processing compared with the rival's 42%.",
-        "model_answer": "Point 1: 40% is close to the rival's 42% [k], and £144,000 of gross profit on £360,000 revenue leaves £72,000 operating profit in Tunis [app], so the business is clearly profitable [an].\n\nPoint 2: The two-point gap suggests the rival controls costs better [k], so the £48,000 of inventories may be too expensive [app], and the 40% margin could weaken if competition grows [an].\n\nConclusion: The margin is acceptable but should be improved, since even a small gap behind a rival can matter over time.",
+        "question_text": "Explain how current asset composition affects liquidity management at Sahara Dates Processing.",
+        "model_answer": "Liquidity depends not just on the total of current assets but on how quickly those assets can convert into cash [k]. Sahara Dates Processing in Tunis reports current assets of £120,000, of which £48,000 is inventories, against current liabilities of £60,000 [app]. Although current assets are twice current liabilities on paper, inventories of dried dates and packaging cannot always be sold instantly at full market value. A large share of working capital locked inside physical stock means cash available to pay immediate bills is smaller than the headline current asset figure suggests [an].\n\nInventory management is particularly important for a food processor handling agricultural harvests [k]. Date fruit arrives from harvests in concentrated periods, encouraging Sahara Dates Processing to hold substantial stock when produce is plentiful and cheaper to buy in bulk [app]. Storing £48,000 worth of date inventories ties up cash that the sole trader might otherwise keep as a buffer for supplier payments or unexpected equipment repairs. Careful stock rotation, cool storage conditions and steady sales of the £360,000 annual revenue stream are therefore vital to prevent cash shortages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "40% is close to the rival and profitable",
-            "The gap suggests weaker cost control"
+            "Liquidity measures ability to meet short-term liabilities as they fall due.",
+            "Inventory is less liquid than cash because it requires sale and collection."
           ],
           "application_max_2": [
-            "£144,000 gross profit on £360,000 revenue",
-            "£48,000 of inventories versus the rival's 42%"
+            "£120,000 current assets including £48,000 inventories against £60,000 current liabilities.",
+            "Annual revenue £360,000 for the Tunis date processor."
           ],
           "analysis_max_2": [
-            "£72,000 operating profit shows viability",
-            "The margin could erode under competition"
+            "Heavy stock proportion limits cash immediately available to settle supplier debts.",
+            "Seasonal bulk buying ties up cash and demands careful storage and stock rotation."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£360,000",
-            "£144,000",
+            "Sahara Dates",
+            "Tunis",
+            "£120,000",
             "£48,000",
+            "£60,000",
+            "£360,000",
             "40%",
-            "Tunis"
+            "42%",
+            "inventories"
           ]
         }
       },
@@ -1962,29 +1974,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sierra Nel's Hats in deciding whether it should use the microfinance loan rather than the friend's £20,000.",
-        "model_answer": "Point 1: The £4,800 interest is predictable [k], and the owner keeps full control in Freetown while repaying over two years [app], which suits a seasonal hat business [an].\n\nPoint 2: Repayments are due even in a poor tourist season [k], while the friend shares the risk and takes half the profits only if profit exists [app], easing pressure in quiet months [an].\n\nConclusion: The loan is better if hat sales are reliable, but risk-sharing with the friend suits a highly seasonal trade.",
+        "question_text": "Explain how tourism seasonality shapes revenue patterns and financial planning for Sierra Nel's Hats.",
+        "model_answer": "Seasonal demand causes business sales to fluctuate predictably across the calendar year rather than arriving evenly each month [k]. Sierra Nel's Hats weaves hats for tourists in Freetown, Sierra Leone, selling mainly when holidaymakers visit the coastal city [app]. Peak tourist months generate bursts of cash income, whereas quiet periods bring far fewer visitors and consequently much thinner hat sales. Planning production and spending around an average month can mislead the owner, because fixed commitments and raw material purchases continue through quieter stretches when revenue falls sharply [an].\n\nBuilding cash reserves during peak trading months protects a seasonal business during lean intervals [k]. With tourism earnings arriving unevenly, the sole trader behind Sierra Nel's Hats benefits from setting aside surplus peak-season takings rather than treating busy months as permanently higher living or spending income [app]. Producing woven hats steadily for stock ahead of peak tourist arrivals also ensures enough variety is ready without rushing weavers at the last moment. Exploring sales to local residents or online buyers outside tourist seasons can further smooth annual cash inflows and reduce vulnerability to weather or travel disruptions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Predictable interest and full control",
-            "A friend shares risk in quiet seasons"
+            "Seasonality produces predictable peaks and troughs in sales revenue.",
+            "Cash-flow budgeting and reserve building smooth seasonal income gaps."
           ],
           "application_max_2": [
-            "£4,800 interest in Freetown",
-            "Half the profits only if profit exists"
+            "Sole trader weaving tourist hats in Freetown, Sierra Leone.",
+            "Tourism is seasonal and owner holds £12,000 savings toward a £20,000 loom."
           ],
           "analysis_max_2": [
-            "Repayment plan suits steady sales",
-            "No repayments when tourism is poor"
+            "Treating peak months as normal misstates cash available during quiet intervals.",
+            "Off-season stock building and alternative customer channels reduce income volatility."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4,800",
-            "£20,000",
+            "Sierra",
             "Freetown",
-            "half the profits",
-            "microfinance"
+            "£12,000",
+            "£20,000",
+            "12%",
+            "two years",
+            "tourists",
+            "seasonal",
+            "loom"
           ]
         }
       },

@@ -816,29 +816,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbourmint Jewellery Ltd in deciding whether it should refresh the packaging rather than withdraw the charm line.",
-        "model_answer": "Point 1: Sales of 4,400 charms still show real demand for the bracelets [k]. The 12% fall from 5,000 may reflect dated packaging rather than changing tastes in Lisbon [app]. A one-off refresh is cheaper than developing an entirely new jewellery line [an].\n\nPoint 2: A 12% decline may signal the product is reaching the end of its life cycle [k]. Carla Esteves could spend on new boxes in Lisbon only to delay withdrawal while tying up cash [app]. Continuing a declining range distracts from products customers now want [an].",
+        "question_text": "Explain how choice of distribution outlets affects the marketing of silver charm bracelets for Harbourmint Jewellery Ltd.",
+        "model_answer": "Selective distribution places products in a limited number of chosen outlets suited to brand image [k]. Harbourmint Jewellery Ltd makes silver charm bracelets, with sales falling 12% from 5,000 charms sold two years ago [app]. Selling through specialist jewellers gives customers access to trained staff who can demonstrate how silver charms combine into personal bracelet designs and explain metal care. Reputable jewellery settings reinforce the precious-metal quality image of silver products. Retail setting therefore forms part of the product experience itself for buyers comparing silver jewellery [an].\n\nIntensive distribution through wide low-cost outlets maximises availability but can expose goods to price-led positioning [k]. Placing silver charm bracelets in discount general shops alongside cheap costume jewellery changes the context in which shoppers judge their worth [app]. Shoppers browsing bargain racks compare mainly on price rather than craftsmanship or design story, eroding perceived value of silver charms. Outlet choice therefore shapes brand perception directly — a product positioned for jewellery lovers can lose prestige if distributed through channels that signal low price rather than specialist quality, making falling volumes harder to reverse [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Remaining sales show demand still exists",
-            "A sustained decline may signal the end of the life cycle"
+            "Selective distribution matches brand image with chosen specialist outlets",
+            "Intensive wide distribution risks price competition and lower perceived exclusivity"
           ],
           "application_max_2": [
-            "4,400 charms still sold after a 12% fall from 5,000",
-            "Packaging spend in Lisbon on a possibly declining range"
+            "Silver charm bracelets selling in Lisbon",
+            "Sales falling 12% from 5,000 charms two years ago"
           ],
           "analysis_max_2": [
-            "A cheap refresh may reverse a packaging-related fall",
-            "Spending may only delay an inevitable withdrawal"
+            "Specialist jewellers support craftsmanship storytelling and value perception",
+            "Discount outlets encourage price comparison over design value"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Harbourmint Jewellery Ltd",
-            "Lisbon",
+            "Harbourmint Jewellery",
+            "silver charm bracelets",
+            "distribution",
             "5,000",
             "12%",
-            "packaging"
+            "jewellers"
           ]
         }
       },
@@ -7117,29 +7118,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brambleway Herbs Ltd in deciding whether it should use interviews rather than a wider survey.",
-        "model_answer": "Point 1: Interviews give depth and reveal reasons behind behaviour [k] interviews with cooks can reveal why home buyers avoid Brambleway's herbs in Christchurch [app] depth that the 4,500-bunch sales figure cannot show helps design the right new product [an].\n\nPoint 2: A survey can quantify a problem across more people [k] a survey could reach more Christchurch households than interviews [app] it can measure the flat demand among all 4,500 monthly buyers, which a few interviews cannot [an].\n\nConclusion: Use a few interviews first to find the issues in Christchurch then a short survey to measure them across the wider market.",
+        "question_text": "Explain how multiplying rivals affect Brambleway Herbs' market position in Christchurch.",
+        "model_answer": "An increase in competing suppliers intensifies rivalry and reduces the pricing freedom of existing firms [k]. Brambleway Herbs sells 4,500 bunches a month in Christchurch, with 900 going to restaurants and home sales remaining flat while rivals multiply around Emily Carter [app]. New herb growers entering the same local area compete for the same supermarket shelf space, restaurant contracts and household buyers, often undercutting established suppliers to win trial orders. As switching between fresh herb suppliers becomes easy for buyers, Brambleway may face pressure on margins or lose volume among its 4,500 monthly bunches [an].\n\nEstablished customer relationships and dependable supply can protect a herb grower against new entrants [k]. The 900 restaurant bunches represent repeat commercial buyers whose chefs rely on consistent quality, freshness and delivery timing for menu planning, whereas home buyers may be more tempted by rival promotions [app]. Building loyalty with restaurant chefs through reliable service and distinctive herb varieties creates switching costs that purely price-led rivals struggle to overcome. Without such loyalty, multiplying competitors could erode Brambleway's share of Christchurch demand even if total market demand grows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews give depth and reveal reasons",
-            "Surveys quantify a problem across more people"
+            "More competitors increase rivalry and reduce pricing power.",
+            "Supplier reliability and quality consistency build commercial customer loyalty."
           ],
           "application_max_2": [
-            "Interviews with cooks on why home buyers avoid herbs in Christchurch",
-            "Survey reaching more of the 4,500 monthly buyers"
+            "4,500 bunches sold monthly, 900 to restaurants, in Christchurch.",
+            "Flat home sales while rivals multiply around Emily Carter."
           ],
           "analysis_max_2": [
-            "Depth helps design a suitable new product beyond sales figures",
-            "A survey measures flat demand across all buyers"
+            "Entrants bidding for shelf space and buyers squeeze volume and margins.",
+            "Strong chef relationships create switching costs that protect repeat orders."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Brambleway Herbs Ltd",
             "Christchurch",
             "4,500",
             "900",
-            "restaurants"
+            "Emily Carter",
+            "bunches",
+            "rivals",
+            "restaurants",
+            "herbs"
           ]
         }
       },
@@ -7992,29 +7996,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowvale Soaps Ltd in deciding whether it should copy the rival's scent rather than create a new one.",
-        "model_answer": "Point 1: Copying a proven scent is cheaper and safer [k] the rival's 28,800 bars prove the scent sells in Nice [app] copying avoids developing an unknown soap for a 7,200-bar business [an].\n\nPoint 2: A copy offers buyers no reason to switch [k] copying leaves Willowvale at 25% of the rival's 28,800 bars in Nice [app] with no distinct edge, it may stay a small follower [an].\n\nConclusion: Copy the scent but add a distinct olive-oil twist following is safer, yet a small difference can attract buyers from the leader in Nice.",
+        "question_text": "Explain how customer preferences and niche positioning shape competition in Nice's olive soap market.",
+        "model_answer": "Consumer demand in personal care markets is influenced by fragrance, ingredient quality, brand story and perceived skin benefits rather than price alone [k]. In Nice, olive soap buyers may value local Provencal heritage, natural olive oil content or particular scents when choosing between Willowvale's 7,200 annual bars and a larger rival's 28,800 [app]. Because preferences differ across segments, a smaller producer does not necessarily compete head-on for the same mass-market customer as the market leader. Targeting a clearly defined niche allows a small soap maker to build a loyal following willing to pay for attributes that match its specific tastes [an].\n\nDistinctive positioning reduces the intensity of direct price comparison between rival soap brands [k]. Willowvale Soaps operates in a local market where the leading seller moves 28,800 bars while Willowvale sells 7,200, meaning the rival already enjoys stronger brand recognition among mainstream shoppers [app]. If Willowvale's olive soaps communicate a clear local identity, attractive packaging or consistent artisanal quality, customers seeking that particular character are less likely to switch purely on price. Conversely, a product lacking any recognisable identity becomes easily substitutable, leaving the smaller business dependent on discounting to attract buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Copying a proven scent is cheaper and safer",
-            "A copy gives buyers no reason to switch"
+            "Non-price product attributes and segment preferences shape personal care demand.",
+            "Clear differentiation lowers substitutability and price sensitivity."
           ],
           "application_max_2": [
-            "Rival's 28,800 bars prove the scent sells in Nice",
-            "Copying leaves Willowvale at 25% of the rival's size"
+            "Willowvale sells 7,200 bars annually in Nice against a rival's 28,800.",
+            "Owner Sophie Martin makes olive soaps in Nice, France."
           ],
           "analysis_max_2": [
-            "Copying avoids costs of an unknown soap at 7,200 bars",
-            "No distinct edge keeps Willowvale a small follower"
+            "Serving a specific niche builds loyalty without fighting the leader for all buyers.",
+            "Indistinguishable products face easy substitution and discount pressure."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Willowvale Soaps Ltd",
+            "Willowvale",
             "Nice",
             "7,200",
             "28,800",
-            "scent"
+            "olive soaps",
+            "Sophie Martin",
+            "scent",
+            "market follower"
           ]
         }
       },

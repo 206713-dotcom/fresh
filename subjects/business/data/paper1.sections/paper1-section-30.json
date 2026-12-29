@@ -1791,29 +1791,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corlestone Farm in deciding whether it should buy the £28,000 combine in September.",
-        "model_answer": "Point 1: A combine can reduce long-run machinery costs [k]. August leaves a £12,000 net inflow [app] and the opening balance is £3,000, so £15,000 is available towards the £28,000 combine, which would cut reliance on hired machinery [an].\n\nPoint 2: A large purchase can exhaust the available cash [k]. The £15,000 is only just over half of £28,000 [app], so buying in September would leave almost no cash for autumn seed and fuel, risking short-notice borrowing after a poor harvest [an].",
+        "question_text": "Explain why seasonal harvest income makes cash flow forecasting harder for Corlestone Farm.",
+        "model_answer": "A harvest-based business receives most of its cash inflows in one concentrated period while paying costs throughout the year [k]. Corlestone Farm, a wheat and barley partnership, receives £96,000 of harvest inflows in August against outflows of £84,000 for seed, fuel, wages and machinery hire [app]. For the rest of the farming cycle there is no comparable harvest inflow to offset continuing farm bills, so the timing of that single August cash arrival determines how comfortable every other month of the year feels [an].\n\nA small opening cash buffer leaves little room for forecasting errors in a seasonal year [k]. The partners start August with an opening cash balance of only £3,000 before paying August outflows and considering a £28,000 purchase in September [app]. If part of the £96,000 harvest income arrives later than budgeted or slightly less grain is sold, cash available after August outgoings falls sharply relative to the £3,000 starting cushion, forcing the partnership to cut non-urgent farm spending or seek short-notice borrowing to bridge the gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A combine can reduce long-run machinery costs",
-            "A large purchase can exhaust the available cash"
+            "Seasonal businesses concentrate cash inflows into a short harvest window",
+            "Small cash buffers reduce resilience against forecast errors"
           ],
           "application_max_2": [
-            "£12,000 net inflow plus £3,000 opening balance gives £15,000 toward £28,000",
-            "A £13,000 shortfall and autumn seed and fuel costs remain"
+            "£96,000 August inflows against £84,000 of outflows",
+            "£3,000 opening cash balance and £28,000 September purchase"
           ],
           "analysis_max_2": [
-            "Owning a combine avoids hiring costs",
-            "Buying now leaves too little cash for the next season"
+            "Non-harvest months lack equivalent revenue to fund ongoing farm bills",
+            "Delayed or reduced harvest receipts drain thin cash reserves quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Corlestone Farm",
+            "wheat and barley",
             "£96,000",
+            "August",
+            "£84,000",
+            "£3,000",
             "£28,000",
-            "cash flow",
-            "profit",
-            "combine"
+            "September"
           ]
         }
       },

@@ -1409,28 +1409,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verdant City Farms in deciding whether it should open a farm shop to sell directly to shoppers.",
-        "model_answer": "Point 1: [k] Direct sales can raise revenue. [app] A shop could lift the £840,000 revenue and give 22 growers customer contact. [an] More margin per vegetable is kept in the enterprise.\n\nPoint 2: [k] Retailing needs different skills. [app] Growers supply 25 restaurants and may lack shop experience. [an] The shop could compete with those restaurant buyers.\n\nConclusion: Open only after testing demand in Rotterdam. Avoid alienating the 25 restaurants that already buy vegetables. In this case, It supplies 25 local restaurants and earned £840,000 last year.",
+        "question_text": "Explain how social enterprise objectives shape Verdant City Farms' priorities.",
+        "model_answer": "Social enterprises trade in markets to pursue social or environmental missions rather than maximising profit purely for private shareholders [k]. Verdant City Farms in Rotterdam grows vegetables on recycled urban land, earning £840,000 last year and employing 22 growers [app]. Its choice of recycled urban land to grow food shows an environmental commitment to reusing city space sustainably, so decisions on expansion or marketing must support that founding mission alongside earning enough revenue to cover costs [an].  This dual social and commercial accountability distinguishes it from an ordinary profit-seeking garden centre.\n\nStakeholder accountability in a social enterprise extends to workers, community partners and the wider local area [k]. Verdant City Farms supplies 25 local restaurants and has 22 growers directly involved in its work [app]. Priorities such as providing meaningful local employment, supporting nearby food businesses with fresh produce and keeping growing methods environmentally responsible carry real weight in board discussions, not just short-term margin figures. Being transparent about these wider social and environmental goals helps build trust with local partners and shoppers who choose Verdant City Farms precisely because of how it operates, strengthening long-run viability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct sales can raise revenue",
-            "Retailing needs different skills"
+            "Social enterprises use commercial trading to serve social and environmental purposes",
+            "Broader stakeholder accountability shapes strategic and operational priorities"
           ],
           "application_max_2": [
-            "£840,000 revenue and 22 growers at Verdant City Farms",
-            "25 local restaurants in Rotterdam"
+            "Vegetables grown on recycled urban land in Rotterdam earning £840,000 revenue",
+            "22 growers supplying 25 local restaurants"
           ],
           "analysis_max_2": [
-            "More margin kept by the enterprise",
-            "Shop may compete with restaurant buyers"
+            "Revenue generation must remain consistent with land reuse and environmental mission",
+            "Community and partner trust reinforce long-term trading relationships"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Verdant City Farms",
+            "social enterprise",
+            "recycled urban land",
             "Rotterdam",
+            "25 local restaurants",
             "£840,000",
-            "22 growers",
-            "vegetables"
+            "22 growers"
           ]
         }
       },
@@ -1532,28 +1535,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meridian Print Works Ltd in deciding whether it should buy the fourth press for £450,000.",
-        "model_answer": "Point 1: [k] Each press can earn revenue. [app] Three presses produced £1.8 million, so a fourth could add about £600,000 and raise the 6% share. [an] More capacity meets food-firm demand.\n\nPoint 2: [k] Cash is needed elsewhere. [app] The £450,000 outlay uses cash that 28 staff depend on. [an] Idle presses would raise costs rather than profit.\n\nConclusion: Buy only if orders are secured in Ljubljana. Idle capacity would turn growth into higher costs. In this case, The directors want to buy a fourth press for £450,000.",
+        "question_text": "Explain the difference between organic and inorganic growth and how each applies to Meridian Print Works.",
+        "model_answer": "Organic growth occurs when a business expands its own operations from within, typically using retained profits to fund higher capacity or sales [k]. Meridian Print Works Ltd in Ljubljana prints cardboard packaging with three presses and 28 staff, holding 6% of the local market and £1.8 million revenue [app]. Adding production capability to print more packaging for food firms is an example of internal organic growth, which management can build step by step and integrate into its existing systems [an].\n\nInorganic growth occurs externally through mergers, takeovers or acquisitions of other businesses [k]. A packaging printer in Slovenia wanting faster expansion could alternatively buy a rival printer serving food companies rather than building capacity piece by piece [app]. Inorganic expansion brings ready-made customer contracts, trained workers and existing factory assets all at once, allowing much quicker increases in market share than organic expansion normally achieves. However, merging two printing firms requires blending different workforces, production schedules and business cultures, which can cause disruption and higher integration costs compared with controlled internal growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Each press can earn revenue",
-            "Cash is needed elsewhere"
+            "Organic growth expands internal operations using the firm's own resources",
+            "Inorganic growth uses mergers or takeovers of external firms"
           ],
           "application_max_2": [
-            "£1.8 million from three presses at Meridian Print Works Ltd",
-            "£450,000 outlay and 28 staff"
+            "Three presses, 28 staff, £1.8 million revenue and 6% local market share in Ljubljana",
+            "Printing cardboard packaging for food firms"
           ],
           "analysis_max_2": [
-            "More capacity meets food-firm demand",
-            "Idle presses raise costs not profit"
+            "Organic expansion is controllable and incremental though slower to gain share",
+            "Acquisitions add customers and assets rapidly but create integration risks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£450,000",
-            "6%",
+            "Meridian Print Works",
+            "organic growth",
+            "inorganic",
+            "three presses",
             "28 staff",
-            "three presses"
+            "£1.8 million",
+            "6%",
+            "Ljubljana"
           ]
         }
       },
@@ -1655,28 +1662,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hearthstone Bakeries in deciding whether the owner should buy a second franchise in a nearby suburb with strong foot traffic.",
-        "model_answer": "Point 1: [k] A second outlet adds sales. [app] A franchise in the suburb would spread the national brand's benefits. [an] More shops could increase revenue beyond £720,000.\n\nPoint 2: [k] Another fee must be paid. [app] Hearthstone Bakeries already pays 7% of sales and has five years left on the agreement. [an] Extra fees reduce profit from the 14 staff's work.\n\nConclusion: Buy only if foot traffic is confirmed. Otherwise renew the first agreement. In this case, The owner pays the franchisor a 7% fee on £720,000 annual sales and employs 14 staff.",
+        "question_text": "Explain how franchise rules limit the business freedom of a franchise owner such as Hearthstone Bakeries.",
+        "model_answer": "Franchise agreements require franchisees to follow standardised operating procedures set by the franchisor [k]. Hearthstone Bakeries in Adelaide, Australia, sells sourdough bread under a national brand in return for a 7% fee on its £720,000 of annual sales [app]. To keep the brand experience identical for customers everywhere, the franchisor specifies recipes, baking methods, shop presentation and product standards that the local owner must follow consistently. Even small local variations that the owner thinks would appeal to Adelaide shoppers may be prohibited under those uniform rules [an].\n\nReduced independence extends to supplier choices and long-term strategic control over the business [k]. Hearthstone Bakeries employs 14 staff and is bound by a franchise agreement with five more years left to run [app]. A franchisee often cannot switch to cheaper local ingredient suppliers or experiment with new own-label products outside the brand's official range because all outlets are expected to sell approved items only. The owner therefore carries the everyday risk of running staff and meeting rent and costs while having much less entrepreneurial freedom to change strategy, pricing or product lines than an independent bakery owner enjoys [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A second outlet adds sales",
-            "Another fee must be paid"
+            "Franchisors impose standardised operating manuals restricting product and supplier choice",
+            "Fixed-term franchise agreements constrain strategic independence"
           ],
           "application_max_2": [
-            "Second franchise in a suburb with foot traffic",
-            "7% fee on £720,000 at Hearthstone Bakeries"
+            "7% fee on £720,000 annual sourdough sales under a national brand in Adelaide",
+            "14 staff and agreement with five years remaining"
           ],
           "analysis_max_2": [
-            "More shops increase revenue",
-            "Extra fees reduce profit"
+            "Uniform recipes prevent local adaptation even when local tastes differ",
+            "Franchisee bears trading risks while lacking full control of product innovation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "national brand",
+            "Hearthstone Bakeries",
+            "franchise",
+            "franchisor",
+            "7%",
             "£720,000",
+            "five",
             "14 staff",
-            "franchisor"
+            "Adelaide"
           ]
         }
       },
@@ -5421,28 +5432,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Sky Airlines plc in deciding whether it should buy newer engines rather than raise dividends.",
-        "model_answer": "Point 1: A 10% margin on £220 million revenue [k] could fund newer, quieter engines for Qatar [app], reducing night noise complaints in Doha [an].\n\nPoint 2: Shareholders expect dividends [k], and engine purchases may not raise sales enough to justify spending the £22 million profit [app], lowering returns [an].\n\nConclusion: Yes, if night flights are restricted, because engines protect the licence to operate; otherwise dividends could be raised partially. In this case, Profit on £220 million revenue reached £22 million last year and shareholders want it maximised.",
+        "question_text": "Explain why businesses such as Cobalt Sky Airlines plc may balance short-term and long-term objectives.",
+        "model_answer": "Short-term objectives focus on immediate results such as annual profit payouts, while long-term objectives focus on survival and durable growth [k]. Cobalt Sky Airlines plc operates short-haul flights from Doha, Qatar, earning £22 million profit on £220 million revenue last year [app]. Shareholders looking for maximised annual returns may press for immediate financial distributions, yet decisions taken purely to please owners in one year can neglect investments or relationships needed to sustain the airline over the next decade. A narrow focus on current-year figures can therefore undermine future earnings power [an].\n\nLong-term corporate reputation acts as a form of capital protecting future revenue and stakeholder support [k]. Residents of Doha complain about night noise and the government wants quieter aircraft, putting community relations in the spotlight [app]. Ignoring community and environmental concerns to protect short-term profits can damage public goodwill and encourage tighter scrutiny from regulators whose policies shape where and when an airline can fly. Balancing immediate financial expectations with a positive long-term standing among residents, officials and passengers helps safeguard the foundations of future profitability on routes serving £220 million revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Newer engines can cut noise",
-            "Engine purchases reduce funds for dividends"
+            "Short-term and long-term objectives can diverge when immediate returns conflict with durability",
+            "Reputation and stakeholder goodwill underpin long-run performance"
           ],
           "application_max_2": [
-            "10% margin on £220 million revenue in Doha",
-            "£22 million profit and shareholder dividend demands"
+            "£22 million profit on £220 million revenue at a Doha short-haul airline",
+            "Night noise complaints from residents and government call for quieter aircraft"
           ],
           "analysis_max_2": [
-            "quieter engines ease resident and government pressure",
-            "spending may not lift sales enough to justify it"
+            "Prioritising one year's payouts can crowd out future operational investment",
+            "Poor community relations invite tighter regulatory scrutiny affecting operations"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "night noise",
-            "government",
+            "Cobalt Sky Airlines",
+            "short-term",
+            "long-term",
             "£22 million",
-            "Doha"
+            "£220 million",
+            "Doha",
+            "night noise",
+            "shareholders"
           ]
         }
       },
@@ -7358,28 +7373,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amberleaf Candles in deciding whether it should split pouring from labelling.",
-        "model_answer": "Point 1: Division of labour lets workers specialise and work faster [k]. Splitting the ten workers into pourers and labellers at the Kraków workshop would raise output of scented candles [app]. Higher output would protect the £24,000 sales and the £17,000 added value this autumn [an].\n\nPoint 2: Specialisation can make workers dependent on one task [k]. If a single pourer is absent at Amberleaf Candles, labelling could stop [app]. The sole trader could then miss gift shop orders and lose part of the £17,000 added value [an].",
+        "question_text": "Explain how Amberleaf Candles depends on links between the secondary and tertiary sectors.",
+        "model_answer": "The secondary sector manufactures physical goods by processing raw and intermediate materials into finished products [k]. Amberleaf Candles is a sole trader workshop in Kraków, Poland, combining wax and jars bought at £7,000 a month into scented candles sold for £24,000 [app]. Turning raw wax and empty glass containers into finished scented candles adds form and utility, placing the workshop squarely in secondary-sector production rather than extraction or pure service provision.  Weak coordination between making and retailing therefore limits monthly sales even when candle quality stays high [an]\n\nThe tertiary sector provides services, including retail distribution that connects manufacturers with final consumers [k]. Amberleaf Candles sells its scented candles to gift shops rather than running a chain of its own high-street stores staffed from its 10 workers [app]. Gift shops stock the candles, display them attractively, advise shoppers choosing presents and bear the cost of shop premises close to customers, performing retail services that make buying easy. The workshop therefore depends on healthy tertiary retail relationships to turn £7,000 monthly material outlays into £24,000 monthly revenue; if gift shops struggle to attract shoppers or cut back orders, the candle maker feels that retail weakness directly in falling workshop output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Division of labour increases speed through specialisation",
-            "Specialisation creates dependence on individual workers"
+            "Secondary sector transforms materials into finished physical products",
+            "Tertiary sector provides retail and distribution services linking makers to buyers"
           ],
           "application_max_2": [
-            "Ten workers split into pourers and labellers at the Kraków workshop",
-            "A missing pourer could halt labelling at Amberleaf Candles"
+            "Kraków candle workshop using £7,000 of wax and jars sold for £24,000 monthly",
+            "Candles supplied to gift shops"
           ],
           "analysis_max_2": [
-            "Higher candle output protects the £24,000 sales and £17,000 added value",
-            "Absence could disrupt gift shop orders and reduce added value"
+            "Transforming wax into candles adds manufacturing value",
+            "Reliance on retail gift shops exposes workshop orders to high-street demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ten workers",
+            "Amberleaf Candles",
+            "secondary sector",
+            "tertiary sector",
+            "gift shops",
+            "£7,000",
             "£24,000",
-            "£17,000",
-            "Poland"
+            "wax and jars"
           ]
         }
       },
@@ -11171,28 +11189,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maas Logistics Ltd in deciding whether it should add a packing service.",
-        "model_answer": "Point 1: Tertiary services can add value [k]. Each warehouse earns about £4.6 million, so packing could add revenue along the port in Rotterdam [app]. The 150 exporters may buy the new service [an].\n\nPoint 2: New services need equipment and training [k]. Packing would cost money and require training for the 220 staff [app]. Without client demand, the £23 million revenue would not cover the cost [an].\n\nConclusion: The board should add the service if clients will pay. Packing fits the port business, but without demand it would lose money.",
+        "question_text": "Explain how tertiary-sector logistics businesses support other economic sectors at Rotterdam's port.",
+        "model_answer": "The tertiary sector supplies services that enable primary and secondary sector businesses to reach markets efficiently [k]. Maas Logistics Ltd in Rotterdam stores and ships goods for 150 exporters using five warehouses, 220 staff and £23 million of revenue [app]. Goods manufactured in factories must be stored safely, consolidated into shipping loads and moved to ports on schedule before they can earn export income, and logistics firms carry out these service tasks on behalf of producers.  Any breakdown in logistics services can therefore delay exports for many separate manufacturing customers [an]\n\nSpecialisation in logistics lets manufacturers concentrate capital and management on their core productive activities [k]. The 150 exporters using Maas Logistics can rely on dedicated warehousing rather than building and staffing five storage depots of their own [app]. Using external storage and shipping specialists saves exporters from large capital commitments and fixed overhead burdens, freeing cash to invest in production machinery and raw materials instead. Reliable logistics also cuts product damage and delivery delays, making Rotterdam's port-based trade more dependable and supporting secondary-sector export growth alongside employment for 220 logistics workers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tertiary services can add value",
-            "New services need equipment and training"
+            "Tertiary services support primary and secondary production through logistics and distribution",
+            "Specialisation allows firms to focus on core activities"
           ],
           "application_max_2": [
-            "Five warehouses earn about £4.6 million each",
-            "Packing needs training for 220 staff in Rotterdam"
+            "Rotterdam logistics firm storing and shipping for 150 exporters",
+            "Five warehouses, 220 staff and £23 million revenue near the port"
           ],
           "analysis_max_2": [
-            "The 150 exporters could buy the service",
-            "Weak demand would not cover costs from £23 million"
+            "Outsourced warehousing saves manufacturers capital and overhead costs",
+            "Efficient port logistics widens export market access for manufacturers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "packing service",
-            "£23 million",
+            "Maas Logistics",
+            "tertiary sector",
+            "Rotterdam",
+            "exporters",
+            "150",
+            "warehouses",
             "220 staff",
-            "Netherlands"
+            "£23 million"
           ]
         }
       },
@@ -11294,28 +11316,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lima Filters Ltd in deciding whether it should add a new filter line.",
-        "model_answer": "Point 1: A small share leaves room to grow [k]. At 6% of a £40 million market, more filters could raise the £2.4 million sales in Lima [app]. The 70 staff could then serve more customers [an].\n\nPoint 2: New capacity needs demand [k]. The 70 staff need training and the market may not absorb more filters [app]. An idle line would add costs without sales [an].\n\nConclusion: The directors should add the line only if demand is proven. A small share offers room, but without buyers the line would sit idle.",
+        "question_text": "Explain why raising market share in an existing market is often harder than it first appears for Lima Filters Ltd.",
+        "model_answer": "Market share is one firm's sales expressed as a proportion of total sales in a defined market [k]. Lima Filters Ltd makes water filters in Lima, Peru, with sales of £2.4 million in a local market worth £40 million and 70 staff [app]. Gaining share inside a market of fixed size generally means persuading existing buyers to switch away from rival water-filter brands rather than simply serving brand-new demand that arrives on its own. Market share expansion is therefore inherently competitive [an].\n\nEstablished rivals react to defend their customers and switching barriers slow customer movement [k]. Other water-filter sellers in Lima have their own customer relationships, retailer shelf positions and reputation for product reliability among households buying filters [app]. If Lima Filters pushes aggressively for a larger slice of the £40 million market, competitors may respond with promotional discounts, improved guarantees or stronger distributor incentives to keep their buyers, raising the cost of growth. Many customers also hesitate to switch filter brands because they trust familiar maintenance or replacement parts, meaning ambitious market share targets for the 70-person firm can absorb heavy marketing spend before producing clear sales gains [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A small share leaves room to grow",
-            "New capacity needs demand"
+            "Market share gain at others' expense requires winning customers from rivals",
+            "Competitor reactions and switching barriers constrain share growth"
           ],
           "application_max_2": [
-            "Six per cent of a £40 million market leaves room in Lima",
-            "The 70 staff need training for a new line"
+            "£2.4 million sales inside a £40 million Lima filter market",
+            "Workforce of 70 staff producing water filters"
           ],
           "analysis_max_2": [
-            "More filters could raise the £2.4 million sales",
-            "An idle line would add costs"
+            "Rivals counter share gains with promotions that raise costs",
+            "Brand trust and switching habits slow customer migration"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "new filter line",
+            "Lima Filters",
+            "market share",
             "£2.4 million",
+            "£40 million",
             "70 staff",
-            "Peru"
+            "water filters",
+            "Lima"
           ]
         }
       },
@@ -12032,28 +12057,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Moravian Textiles Ltd in deciding whether it should become a public limited company.",
-        "model_answer": "Point 1: Public shares raise large capital [k]. The £8 million, about £32,000 per staff member, could buy new looms in Brno [app]. More looms would raise output for the 250 staff [an].\n\nPoint 2: A listing means shared ownership and disclosure [k]. The founding family would dilute control and publish accounts in the Czech Republic [app]. Takeover risk and reporting costs would follow [an].\n\nConclusion: Managers should go ahead if the funds buy productive looms. Capital outweighs disclosure, and the family could keep a majority stake.",
+        "question_text": "Explain how limited liability and separate legal personality protect shareholders of a company such as Moravian Textiles Ltd.",
+        "model_answer": "Separate legal personality means a registered company exists in law as an entity distinct from its owners [k]. Moravian Textiles Ltd is a private limited company in Brno, Czech Republic, employing 250 staff and owned by a founding family [app]. Because the company itself enters contracts to supply woven fabric, borrows money and owns its looms in its own name, business obligations belong to Moravian Textiles rather than to individual family shareholders personally. That legal separation also makes contracts with furniture makers cleaner to enforce under one company identity [an].\n\nLimited liability restricts the financial loss shareholders can suffer if a company fails [k]. If Moravian Textiles ran into serious financial difficulty on business debts, the founding family stands to lose the value of the money invested in its shares rather than being forced to hand over personal houses or private savings [app]. This protection encourages owners to commit capital to risky long-term manufacturing investments — such as the major expansion funding being considered — without exposing their entire private wealth. Separate personality also brings continuity, so the company keeps operating its fabric contracts with furniture makers even if individual family members retire, sell shares or pass away [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public shares raise large capital",
-            "A listing means shared ownership and disclosure"
+            "Companies have separate legal personality distinct from shareholders",
+            "Limited liability caps shareholder loss at invested share capital"
           ],
           "application_max_2": [
-            "Eight million pounds could buy looms in Brno",
-            "The founding family would dilute control"
+            "Private limited company in Brno with 250 staff weaving for furniture makers",
+            "Founding family shareholding and proposed share capital expansion"
           ],
           "analysis_max_2": [
-            "More looms would raise output for 250 staff",
-            "Reporting costs and takeover risk would follow"
+            "Business debts fall on company rather than owners' personal property",
+            "Perpetual succession keeps trading contracts stable through ownership changes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8 million",
+            "Moravian Textiles",
+            "limited liability",
+            "legal personality",
+            "shareholders",
             "250 staff",
-            "public listing",
-            "Czech Republic"
+            "Brno",
+            "founding family"
           ]
         }
       },
@@ -12155,28 +12183,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlantic Wind Power Ltd in deciding whether it should invest in more turbines rather than pay dividends.",
-        "model_answer": "Point 1: Investment supports sustainable growth [k]. A 15% margin on £9 million revenue can fund more turbines in France [app]. Extra turbines would raise future profit [an].\n\nPoint 2: Shareholders want returns now [k]. Owners in Nantes want dividends, and extra turbines need suitable sites [app]. Delaying payouts could disappoint owners [an].\n\nConclusion: Managers should invest if sites are available. The sustainable growth objective needs investment, and dividends can rise once new turbines earn. In this case, Profit on £9 million revenue is £1.35 million and its objective is sustainable growth.",
+        "question_text": "Explain how operating wind turbines creates external benefits beyond Atlantic Wind Power Ltd's revenue.",
+        "model_answer": "External benefits are positive effects of production or consumption enjoyed by third parties without paying for them [k]. Atlantic Wind Power Ltd operates 40 wind turbines in Nantes, France, earning £1.35 million profit on £9 million revenue [app]. Generating electricity from wind does not burn coal, oil or gas at the point of generation, so clean power reaches the electricity grid without adding smoke-stack air pollutants or combustion greenhouse gases. Society receives cleaner air without directly paying Atlantic Wind Power an extra charge [an].\n\nPositive spillovers from renewable generation extend to public health, climate goals and wider energy security [k]. Reducing reliance on fossil-fuel power stations lowers emissions that would otherwise damage human respiratory health and contribute to global warming [app]. Local residents and future generations benefit from reduced environmental degradation even though they neither buy shares in the company nor pay directly for the external benefits created by its turbines. Long-term environmental objectives pursued by a wind operator therefore deliver community-wide gains alongside commercial revenue, illustrating why sustainable business objectives can create value far beyond private shareholders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment supports sustainable growth",
-            "Shareholders want returns now"
+            "External benefits are positive third-party spillovers outside market price",
+            "Renewable power generation reduces air pollution and emissions externally"
           ],
           "application_max_2": [
-            "A 15% margin on £9 million funds turbines in France",
-            "Owners in Nantes want dividends"
+            "40 wind turbines operated near Nantes by Atlantic Wind Power",
+            "£1.35 million profit on £9 million revenue"
           ],
           "analysis_max_2": [
-            "Extra turbines would raise future profit",
-            "Suitable sites may be hard to find"
+            "Wind generation displaces combustion emissions without fuel burning on site",
+            "Wider public enjoys cleaner air and climate gains without paying producer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cheaper electricity",
-            "£1.35 million",
-            "Local residents",
-            "France"
+            "Atlantic Wind Power",
+            "wind turbines",
+            "40",
+            "external benefits",
+            "environment",
+            "Nantes",
+            "electricity"
           ]
         }
       },

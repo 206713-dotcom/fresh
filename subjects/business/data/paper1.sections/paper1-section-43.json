@@ -795,29 +795,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bogota Coffee Roasters Ltd in deciding whether it should replace informal interviews with an assessment centre.",
-        "model_answer": "Point 1: An assessment centre tests practical skill directly. [k] Work-sample tasks could show which of the 120 applicants can actually roast beans, helping Bogota Coffee Roasters Ltd fill eight posts from the six suitable candidates with fewer mistakes. [app] Better selection would cut the cost of repeated recruitment. [an]\n\nPoint 2: Assessment centres cost more and take longer than informal interviews. [k] The Bogota firm may lose good candidates who dislike lengthy tasks, delaying the eight roaster appointments. [app] The extra cost may not be justified for a small hiring round. [an]",
+        "question_text": "Explain how realistic job advertisements can improve the quality of applicants for Bogota Coffee Roasters Ltd's roaster posts.",
+        "model_answer": "Job advertisements communicate role content and working conditions to prospective candidates before they apply [k]. Bogota Coffee Roasters Ltd needs eight roasters in Bogota and received 120 applications, of which only six candidates proved suitable [app]. A vague advert listing only a job title attracts large numbers of speculative applications, whereas honest detail about roasting duties, shift patterns and physical working conditions filters out people whose expectations do not match the job. Clear information lets candidates judge their own fit before investing time in an application [an].\n\nAccurate job previews support candidate self-selection and reduce later early exits [k]. The roasting business in Bogota, Colombia, supplies city cafes and depends on consistent bean quality from skilled roasters [app]. When applicants understand what coffee roasting involves day to day and what competencies the eight roles demand, the pool applying is more likely to include people with relevant practical aptitude rather than hundreds of unsuitable hopefuls. Better-matched starters are also less likely to resign after discovering unexpected conditions, sparing the firm from repeating recruitment cycles for the same eight positions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Assessment centres test practical ability directly",
-            "They are costly and time-consuming"
+            "Accurate job adverts inform applicant self-selection before application",
+            "Realistic job previews reduce mismatched expectations and early turnover"
           ],
           "application_max_2": [
-            "120 applicants and six suitable for eight roaster posts",
-            "Bogota Coffee Roasters Ltd selection for city cafes"
+            "Eight roaster vacancies with 120 applications and only six suitable candidates",
+            "Roasting beans for city cafes in Bogota"
           ],
           "analysis_max_2": [
-            "Better hiring reduces repeated recruitment costs",
-            "Higher cost and candidate drop-out may delay filling posts"
+            "Specific role details deter unsuitable speculative applicants",
+            "Better-informed hires stay longer and protect production continuity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bogota Coffee Roasters Ltd",
-            "Bogota",
-            "eight roasters",
-            "assessment centre",
-            "selection"
+            "Bogota Coffee Roasters",
+            "roasters",
+            "8",
+            "120 applications",
+            "six candidates",
+            "recruitment",
+            "applicants"
           ]
         }
       },
@@ -6083,28 +6085,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Utrecht Bike Parts Ltd in deciding whether it should rely on consultation rather than a works council.",
-        "model_answer": "Point 1: [k] Direct consultation gathers many views without formal structures [app], so managers can hear the 110 staff in Utrecht before changing shift rules; [an] a range of opinions may improve decisions on bicycle-chain production.\n\nPoint 2: [k] Consulting everyone is slow and can be dominated by a few [app], whereas a works council organises representation for the 110 staff in Utrecht; [an] an organised council focuses discussion and reduces resistance more reliably.\n\nConclusion: Use a works council for major shift changes at Utrecht Bike Parts Ltd; and informal consultation for smaller issues affecting the 110 staff.",
+        "question_text": "Explain why employees often resist imposed changes to working practices and how managers can reduce that resistance.",
+        "model_answer": "Resistance to change commonly arises from uncertainty and fear of losing control over established routines [k]. Utrecht Bike Parts Ltd employs 110 staff in Utrecht and new shift rules were imposed without discussion, causing resistance [app]. When managers announce shift changes from the top without explaining why, workers tend to assume the worst about effects on their earnings, leisure time and home commitments, and opposition hardens before the new rules are even tested. Unclear motives breed rumours that distort management's original intentions [an].\n\nOpen explanation of reasons and practical impact reduces anxiety and improves willingness to cooperate [k]. At Utrecht Bike Parts, communicating the operational problem behind shift changes — for example production bottlenecks on bicycle-chain lines — gives staff a rational basis to understand management's thinking [app]. Listening to practical feedback from supervisors about timing, training and travel arrangements lets managers adjust rough edges without abandoning necessary operational goals. Even where management keeps final decision-making authority, staff who feel informed and respected are more likely to implement new working practices properly rather than comply reluctantly or obstruct them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consultation gathers many views",
-            "A works council organises representation"
+            "Uncertainty and fear of personal loss drive resistance to imposed change",
+            "Clear communication of rationale and practical concerns reduces opposition"
           ],
           "application_max_2": [
-            "110 staff in Utrecht",
-            "Shift-rule changes at Utrecht Bike Parts Ltd"
+            "110 staff at Utrecht Bike Parts resisting new shift rules imposed without discussion",
+            "Bicycle-chain production working practices"
           ],
           "analysis_max_2": [
-            "Many views can improve decisions",
-            "A council focuses discussion and cuts resistance"
+            "Unexplained rules fuel negative assumptions and rumour spreading",
+            "Listening to practical feedback improves implementation of new shifts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Utrecht Bike Parts Ltd",
+            "Utrecht Bike Parts",
             "110 staff",
-            "works council",
-            "consultation",
+            "shift rules",
+            "resistance",
+            "communication",
             "Utrecht"
           ]
         }
@@ -6698,29 +6701,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mwanza Fish Nets Co in deciding whether it should keep classroom training rather than use e-learning.",
-        "model_answer": "Point 1: [k] Classroom sessions allow questions and supervision [app], so the 10 net makers in Mwanza can be watched while knotting nets and ask about knot steps; [an] a trainer can correct technique immediately.\n\nPoint 2: [k] A single classroom talk cannot be revisited [app], whereas e-learning modules can be repeated by the 10 net makers without stopping production; [an] repeatable modules reduce forgotten steps and errors.\n\nConclusion: Use e-learning for knot theory and repetition; and keep short classroom sessions for practical checks at Mwanza Fish Nets Co.",
+        "question_text": "Explain why practical hands-on training is important when teaching knotting skills to new net makers.",
+        "model_answer": "Psychomotor skills involving hand-eye coordination and physical technique are learned most effectively through active practice [k]. Mwanza Fish Nets Co in Mwanza, Tanzania, knots fishing nets and needs 10 net makers, yet training limited to a single classroom talk left new workers making errors [app]. Listening to an explanation of how a knot is tied cannot teach the finger movements and twine tension needed to tie knots that hold firmly under water and load. Physical repetition builds muscle memory that lecture-style instruction cannot develop [an].\n\nSupervised workplace practice lets trainers correct faulty technique at the moment it occurs [k]. During on-the-job training, new net makers practise directly with netting twine and actual knots rather than abstract descriptions of net-making [app]. A supervisor watching a learner's hands can spot immediately where thread is crossed wrongly or pulled too loosely and guide the trainee to retie the knot properly, ensuring consistent tightness across every net. Because poorly knotted nets fail in real fishing conditions, embedding hands-on correction from the start protects finished net quality and reduces the errors seen after one-off classroom sessions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Classroom training allows questions",
-            "E-learning can be repeated"
+            "Manual craft skills require physical practice and muscle memory",
+            "Supervised on-the-job feedback corrects motor technique in real time"
           ],
           "application_max_2": [
-            "10 net makers in Mwanza",
-            "A single classroom talk on knotting"
+            "10 net makers needed to knot fishing nets in Mwanza",
+            "Errors following training limited to a single classroom talk"
           ],
           "analysis_max_2": [
-            "Trainer corrects technique immediately",
-            "Repeated modules reduce errors"
+            "Classroom description cannot teach finger coordination or thread tension",
+            "Immediate correction stops weak knot habits becoming fixed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Mwanza Fish Nets Co",
-            "10 net makers",
-            "e-learning",
-            "classroom",
-            "Mwanza"
+            "Mwanza Fish Nets",
+            "net makers",
+            "10",
+            "knot",
+            "training",
+            "Mwanza",
+            "practical"
           ]
         }
       },
@@ -7436,28 +7441,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Palermo Citrus Crates Ltd in deciding whether it should offer promotion prospects rather than cash bonuses.",
-        "model_answer": "Point 1: [k] Promotion gives a lasting goal and develops skills [app], so the 66 workers in Palermo can grow into better crate-making roles; [an] ambition may reduce monotony and lift careful work.\n\nPoint 2: [k] Few senior posts exist for promotion [app], so a cash bonus can reward all 66 workers at Palermo Citrus Crates Ltd immediately; [an] bonuses are fairer when promotion places are limited.\n\nConclusion: Keep a small cash bonus for immediate reward; and publish promotion prospects so the 66 workers have a long-term goal.",
+        "question_text": "Explain why a cash bonus per crate packed can create unintended problems at Palermo Citrus Crates Ltd.",
+        "model_answer": "Piece-rate bonus schemes link earnings directly to physical output volume produced in a period [k]. Palermo Citrus Crates Ltd makes wooden citrus boxes in Palermo, Italy, employing 66 workers [app]. Paying a cash bonus for every extra crate packed rewards workers who assemble boxes faster, which can increase daily output across a team where tasks are repetitive. However, linking reward purely to speed pushes employees to prioritise quantity above careful workmanship. When quantity is rewarded on its own, standards of consistency often drift without tighter supervision [an].\n\nSpeed-driven assembly can lower build quality and create conflict with quality inspection standards [k]. Citrus boxes must be sturdy enough to hold heavy fruit loads during stacking and transport to growers and wholesalers [app]. Workers rushing to earn more per crate packed may hammer fewer nails home, leave joints loose or skip checking box corners, creating packaging that splits under weight. Unsuitable boxes lead to crushed fruit and complaints from citrus buyers, so the firm ends up spending extra time inspecting and remaking boxes that a speed bonus encouraged workers to rush [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Promotion offers a lasting goal",
-            "Few posts limit promotion opportunities"
+            "Piece-rate bonuses reward output quantity directly",
+            "Output-based incentives risk sacrificing quality for speed"
           ],
           "application_max_2": [
-            "66 workers in Palermo",
-            "Limited higher roles in crate making"
+            "Wooden citrus box maker with 66 workers in Palermo",
+            "Proposal of a cash bonus for each crate packed"
           ],
           "analysis_max_2": [
-            "Ambition may reduce monotony",
-            "Bonuses reward all when posts are few"
+            "Workers cut corners on joints and assembly to finish crates faster",
+            "Weak boxes fail in transit harming fruit buyers and raising rework"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Palermo Citrus Crates Ltd",
+            "Palermo Citrus Crates",
+            "crate",
             "66 workers",
-            "promotion prospects",
-            "cash bonus",
+            "bonus",
+            "monotony",
+            "wooden",
             "Palermo"
           ]
         }
@@ -8788,29 +8795,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kuching Palm Oil Ltd in deciding whether it should use email alerts rather than supplier conferences.",
-        "model_answer": "Point 1: [k] Email alerts are quick and cheap [app], so price changes can reach all 28 mills in Kuching as soon as palm oil rates change; [an] fast alerts reduce quoting old rates.\n\nPoint 2: [k] Alerts can be ignored and offer no discussion [app], whereas conferences let the 28 suppliers ask questions and give feedback; [an] dialogue avoids disputes that a one-way alert cannot.\n\nConclusion: Send email alerts for routine price changes; and hold conferences for major changes and relationship building at Kuching Palm Oil Ltd.",
+        "question_text": "Explain how choosing an unsuitable communication medium can cause problems between Kuching Palm Oil Ltd and its suppliers.",
+        "model_answer": "Communication fails when the chosen channel does not fit the receiver's technology and working routine [k]. Kuching Palm Oil Ltd in Malaysia sends price changes to 28 supplier mills by fax, and these messages often go unseen [app]. Fax machines sit at a single office location rather than following staff around a mill, and suppliers who rarely use fax paper or check the machine tray may never notice an incoming price sheet. Sending information by a medium the receiver neglects creates false confidence that news has reached them [an].\n\nA weak feedback loop leaves the sender unaware that messages have not been received or understood [k]. Suppliers of Kuching Palm Oil quote old palm oil rates because price changes sent by fax were missed [app]. Unlike a message confirmed directly by a receiver, an unacknowledged fax gives the sender no prompt check that the supplier's sales clerk actually updated the price list being quoted to customers. Outdated quotes then pass along the supply chain, causing disputes over invoiced prices and damaging trust between the palm oil firm and its 28 supplying mills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email alerts are quick and cheap",
-            "Conferences allow discussion"
+            "Effective communication matches medium to receiver habits and access",
+            "Lack of receipt confirmation prevents sender detecting non-delivery"
           ],
           "application_max_2": [
-            "28 mills in Kuching",
-            "Unseen faxed price notices"
+            "Price changes sent by fax to 28 suppliers go unseen",
+            "Suppliers quoting old palm oil price rates"
           ],
           "analysis_max_2": [
-            "Fast alerts reduce old-rate quotes",
-            "Dialogue prevents disputes"
+            "Outdated equipment channels leave messages unread on office machines",
+            "Unconfirmed delivery allows old price quotes to circulate undetected"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kuching Palm Oil Ltd",
-            "28 suppliers",
-            "supplier conferences",
-            "email alerts",
-            "Kuching"
+            "Kuching Palm Oil",
+            "fax",
+            "28",
+            "suppliers",
+            "price changes",
+            "communication"
           ]
         }
       },
@@ -9648,29 +9656,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Matagalpa Coffee Co in deciding whether it should use skills tests rather than a referral scheme.",
-        "model_answer": "Point 1: [k] Skills tests judge every applicant objectively [app], so the 11 grader posts in Matagalpa go to those who show bean-grading ability; [an] tests reduce bias and raise quality.\n\nPoint 2: [k] Tests need candidates first [app], and referrals are a cheap way to find reliable local workers for Matagalpa Coffee Co; [an] without referrals, few may apply for the 11 posts.\n\nConclusion: Use referrals to attract candidates; then skills tests to select the best 11 graders at Matagalpa Coffee Co. In this case, It needs 11 graders but struggles to find reliable staff in Matagalpa.",
+        "question_text": "Analyse the drawbacks of relying heavily on employee referrals at Matagalpa Coffee Co.",
+        "model_answer": "Employee networks tend to be socially narrow, limiting the diversity of the applicant pool [k]. Matagalpa Coffee Co grades green coffee beans in Matagalpa, Nicaragua, and needs 11 graders [app]. Workers recommending people from their own families, neighbourhoods and friendship groups draw repeatedly from a similar pool of candidates, which can shut out capable local jobseekers who simply do not know an existing employee. Over time, heavy reliance on referrals narrows the range of backgrounds and perspectives inside the grading team [an].\n\nReferral payments can also introduce personal bias and workplace friction into hiring decisions [k]. An employee referral scheme rewards current staff when their recommended candidate is hired [app]. That reward may tempt employees to put forward a relative or close friend mainly to help them or collect a payment rather than because of proven bean-grading ability, weakening objectivity in screening for the 11 posts. Tensions can then arise if managers reject a colleague's recommendation — embarrassing the referrer — or if a hired friend expects informal favours at work and resentments form among other graders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tests judge ability objectively",
-            "Referrals attract candidates cheaply"
+            "Referral networks limit applicant diversity through homogeneous social circles",
+            "Incentivised referrals risk bias and interpersonal workplace pressure"
           ],
           "application_max_2": [
-            "11 grader posts in Matagalpa",
-            "Bean-grading ability"
+            "11 bean-grading vacancies in Matagalpa",
+            "Employee referral scheme paying workers for recommended hires"
           ],
           "analysis_max_2": [
-            "Tests reduce bias",
-            "Referrals widen the local pool"
+            "Candidates outside staff social circles never hear of posts or get considered",
+            "Reward payments push loyalty-based rather than merit-based recommendations"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Matagalpa Coffee Co",
+            "Matagalpa Coffee",
+            "referral",
             "11 graders",
-            "employee referral scheme",
-            "skills tests",
-            "Matagalpa"
+            "candidates",
+            "Matagalpa",
+            "hiring"
           ]
         }
       },

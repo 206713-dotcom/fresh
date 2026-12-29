@@ -422,29 +422,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halstead Row Furnishings in deciding whether Halstead Row should spend £48,000 of its budget on social media videos rather than printed catalogues.",
-        "model_answer": "Point 1: Video reaches younger homeowners furnishing first homes and can show a room being transformed, which a flat catalogue page cannot [k]. It is measurable, so the board can see views, clicks and orders from the £48,000 and shift the rest of the £80,000 quickly [app]. That flexibility suits a £2.4 million business preparing for autumn [an].\n\nPoint 2: Furniture is a considered purchase and older customers with larger budgets still browse catalogues at home [k]. Printing can be targeted by postcode around the three stores, while social media may reach many viewers who never enter a showroom [app]. Ignoring these buyers risks losing the core market [an].",
+        "question_text": "Analyse why a consistent website matters to Halstead Row Furnishings alongside its other promotions.",
+        "model_answer": "The website acts as the place where promotional interest is checked and converted into actual furniture orders [k]. Halstead Row Furnishings runs three furniture stores plus a website, achieving £2.4 million of sales a year from an £80,000 marketing budget [app]. Shoppers who notice a furniture promotion and want to see more ranges, check measurements or place an order often visit the website next, so an unclear layout or missing product details can stall a purchase that advertising worked to create [an].\n\nInconsistent information between promotion, website and physical stores weakens customer confidence [k]. With 60% of the £80,000 marketing budget planned for one channel, the remaining spend and three showrooms must present matching offers to customers [app]. If a promoted furniture item is listed at a different price or appears unavailable online when customers arrive at a store, shoppers may conclude the business is disorganised and buy elsewhere, wasting part of the £80,000 budget and putting pressure on £2.4 million of sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Video can demonstrate products and be measured",
-            "Older customers may prefer printed catalogues for a considered purchase"
+            "Websites convert promotional interest into checked product choices and orders",
+            "Consistent information across channels builds buyer trust"
           ],
           "application_max_2": [
-            "£48,000 of £80,000 on videos for a £2.4 million business",
-            "Postcode catalogues around three stores for older buyers"
+            "Three stores plus website and £2.4 million annual sales",
+            "£80,000 marketing budget with 60% allocated to one channel"
           ],
           "analysis_max_2": [
-            "Measurable clicks allow the board to reallocate the remaining budget",
-            "Social viewers may never visit a showroom, unlike local catalogue readers"
+            "Poor website detail blocks conversion of shoppers drawn by promotion",
+            "Mismatched prices or stock information drives customers to rival retailers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Halstead Row Furnishings",
+            "three furniture stores",
+            "website",
+            "£2.4 million",
             "£80,000",
-            "social media videos",
-            "printed catalogues",
-            "autumn season",
-            "halstead row"
+            "60%",
+            "furniture"
           ]
         }
       },
@@ -788,29 +790,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkmere Kitchens in deciding whether Larkmere should launch at £14,500 and then cut to £11,800, or charge £11,800 from the start.",
-        "model_answer": "Point 1: Skimming earns £580,000 from 40 kitchens and captures the value of the new design from buyers who want it first [k]. The £14,500 launch price also creates a reason to advertise a cut to £11,800 later, which can revive interest beside cheaper rivals [app]. Early high margin helps recover design and tooling costs [an].\n\nPoint 2: At £14,500 Larkmere is £2,300 above local rivals at £12,200, and a small company may lack the reputation to justify that premium [k]. Starting at £11,800 undercuts rivals immediately and avoids annoying early buyers who see the price fall [app], protecting goodwill with the 40 expected customers [an].",
+        "question_text": "Explain two market characteristics facing Larkmere Kitchens when marketing bespoke fitted kitchens.",
+        "model_answer": "Fitted kitchens are made-to-measure purchases that must be designed around each customer's individual rooms [k]. Larkmere Kitchens fits handmade kitchens with quartz worktops and soft-close drawers and expects to fit 40 kitchens in its first year [app]. Unlike an off-the-shelf cabinet that can be stocked and delivered straight from a warehouse, every worktop cut to fit quartz and every drawer bank has to be measured against a specific kitchen layout before manufacturing can proceed, adding extra stages of customer liaison and planning to each individual order [an].\n\nThe product and its installation service are inseparable in the eyes of the customer [k]. Larkmere sells complete fitted kitchens at prices such as £11,800 and £14,500, facing local rivals advertising at £12,200 [app]. Customers judge whether a bespoke kitchen has been worth its price not only when they view drawings but on the day fitting teams finish installing units and worktops in their home, so poorly coordinated fitting dates or installation delays directly damage satisfaction and recommendations among future buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A high launch price can capture value from early buyers",
-            "A high price may not be credible without reputation"
+            "Bespoke products require custom measurement and design for each buyer",
+            "Service delivery forms part of customer evaluation of the product"
           ],
           "application_max_2": [
-            "£580,000 from 40 kitchens at £14,500 against rivals at £12,200",
-            "A later fall to £11,800 and a £2,300 gap with rivals"
+            "Quartz worktops and soft-close drawers with 40 fittings expected",
+            "Price points of £11,800 and £14,500 against rivals at £12,200"
           ],
           "analysis_max_2": [
-            "High early margin recovers design and tooling costs",
-            "Early buyers may resent a quick price cut, damaging goodwill"
+            "Individual room layouts prevent purely standardised product fulfilment",
+            "Installation quality and timing shape word-of-mouth for future orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£14,500",
-            "£11,800",
+            "Larkmere Kitchens",
+            "handmade kitchens",
+            "quartz worktops",
+            "soft-close drawers",
             "40 kitchens",
-            "£12,200",
-            "quartz worktops"
+            "£11,800",
+            "£14,500",
+            "£12,200"
           ]
         }
       },
@@ -910,29 +915,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverfen Tea in deciding whether Silverfen should spend the £15,000 on three social media influencers or on tastings in 60 stores.",
-        "model_answer": "Point 1: Influencers reach the younger segment that buys almost none of the tea, and a shared video can be seen many times for one fee [k]. The £15,000 also buys content Silverfen can reuse on its own pages long after the campaign ends [app]. That could reverse a year of flat sales in a 24,000-box-a-month business [an].\n\nPoint 2: Tastings put the tea in front of shoppers who already buy health products and allow immediate trial, which suits a drink whose taste decides repeat purchase [k]. Sixty stores give direct feedback and orders, whereas an influencer may be followed by people who never shop for tea [app]. Feedback from current buyers protects the £5.25 box [an].",
+        "question_text": "Explain why distribution channel choice matters for Silverfen Tea's younger drinker segment.",
+        "model_answer": "A product can only convert consumer interest into sales where target buyers can actually find and purchase it [k]. Silverfen Tea sells 24,000 boxes a month at £5.25 per box through health food shops, yet younger drinkers currently buy almost none of its tea [app]. Health food shops suit existing customers already shopping for health products, but if younger drinkers rarely browse those shelves, generating excitement about Silverfen's tea without checking where they buy drinks leaves demand stranded at the promotion stage [an].\n\nPoint-of-purchase availability is a vital link between marketing communication and final sales volume [k]. Sales have been flat for a year on 24,000 boxes a month despite a £15,000 marketing fund being saved [app]. A younger shopper who develops an interest in trying Silverfen's tea after seeing it promoted must still locate a £5.25 box on a convenient shop shelf; failing to find it quickly turns initial curiosity into frustration and discourages repeat interest, keeping overall sales flat and undermining the value of the marketing budget saved for growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Influencers can reach new customer segments at scale",
-            "Tastings can secure trial and direct feedback from existing buyers"
+            "Distribution makes the product physically accessible to the target segment",
+            "Availability at point of purchase converts promotional awareness into sales"
           ],
           "application_max_2": [
-            "£15,000 on three influencers for 24,000 boxes at £5.25",
-            "Free tastings in 60 stores with flat sales"
+            "24,000 boxes a month at £5.25 sold via health food shops",
+            "Flat sales for a year and £15,000 marketing savings"
           ],
           "analysis_max_2": [
-            "Reusable content and shares can extend the campaign's reach",
-            "Immediate trials support repeat buying among known customers"
+            "Promoting to buyers who do not visit existing retailers limits conversion",
+            "Difficulty finding a £5.25 box wastes interest created by promotion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15,000",
+            "Silverfen Tea",
+            "health food shops",
             "24,000 boxes",
             "£5.25",
-            "60 stores",
-            "influencer"
+            "younger drinkers",
+            "£15,000",
+            "flat"
           ]
         }
       },
@@ -1639,29 +1646,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ryehollow Bakery in deciding whether Ryehollow should use its own quota sample or pay £2,800 for the agency's random sample of 300.",
-        "model_answer": "Point 1: The quota sample is free, quick and guaranteed to include the under-35 group that matters for breakfast [k]. The owner can ask about price and portion size directly and start baking test batches within a week [app], which suits a bakery with 3,100 customers [an].\n\nPoint 2: Quota sampling can be biased because the interviewer chooses who to approach, and 120 customers is small against 3,100 [k]. The agency's random sample of 300 would allow proper comparisons between age groups and costs £2,800, less than the waste from a failed range [app]. Better data reduce the risk of a wasted launch [an].",
+        "question_text": "Explain why stated breakfast preferences in surveys may differ from real purchases at Ryehollow Bakery.",
+        "model_answer": "Stated preferences measure what people say they intend to buy rather than what they actually spend money on [k]. Ryehollow Bakery wants to test a breakfast range among its 3,100 customers, planning to survey 120 people with age quotas of 30% under 35, 45% aged 35 to 60 and 25% over 60 [app]. Customers answering politely inside a bakery may say a breakfast idea sounds appealing because it is pleasant to do so, or overestimate how frequently they would pay for it on busy mornings [an].\n\nReal purchasing behaviour includes price sensitivity and habit that hypothetical survey answers often understate [k]. Even a survey perfectly matching the 30%, 45% and 25% customer age shares would still record opinions rather than till transactions [app]. A respondent might express enthusiasm for a new breakfast pastry without meaning they would buy it every week alongside their usual bread shop, so treating stated enthusiasm as guaranteed demand could leave the bakery producing breakfast items that sell more slowly than the survey suggested [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quota sampling is cheap, quick and includes key groups",
-            "Interviewer bias and small samples limit reliability"
+            "Survey intentions do not automatically convert into actual buying behaviour",
+            "Hypothetical answers overlook habitual and price-driven purchase decisions"
           ],
           "application_max_2": [
-            "120 customers with 30% under 35 from 3,100",
-            "A £2,800 random sample of 300 from an agency"
+            "Breakfast range tested among 3,100 customers",
+            "Age quotas of 30% under 35, 45% aged 35 to 60 and 25% over 60"
           ],
           "analysis_max_2": [
-            "Fast feedback allows quick test batches",
-            "Random data allow age-group comparisons and reduce launch risk"
+            "Respondents give agreeable answers or overstate future purchase frequency",
+            "Enthusiasm for sampling does not prove repeat weekly purchases at full price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "quota",
-            "30%",
+            "Ryehollow Bakery",
+            "breakfast range",
+            "3,100 customers",
             "120",
-            "£2,800",
-            "breakfast"
+            "30%",
+            "45%",
+            "25%"
           ]
         }
       },
@@ -2863,29 +2872,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Barrafield Tools in deciding whether it should enter the DIY market through garden centres.",
-        "model_answer": "Point 1: DIY buyers pay £39 rather than £34, and garden centres reach shoppers who never visit a builders' merchant [k]. Entry would spread risk beyond 11,000 trade sales worth £374,000 and use the same factory [app]. A successful launch would grow sales [an].\n\nPoint 2: The £26,000 outlay buys only the basics of labels and displays [k]. DIY shoppers need help that trade buyers do not, and plain tools may look poor value at £39 while garden centres take a margin and return unsold stock [app]. Trade buyers could be unsettled [an].",
+        "question_text": "Explain two after-sales risks Barrafield Tools faces when selling power tools to DIY shoppers.",
+        "model_answer": "Consumer products used by non-professionals generate warranty claims and returns when buyers lack practical experience [k]. Barrafield Tools sells 11,000 power tools a year to builders' merchants, where professional builders already use tools every working day [app]. Hobby DIY shoppers buying a power tool for occasional home projects may use the wrong attachment or operate it beyond its intended capacity, leading to overheating or premature mechanical faults. Even when the fault stems from user misuse rather than poor manufacture, buyers often demand repairs, replacements or refunds under consumer guarantees [an].\n\nHandling warranty claims and retailer returns adds cost and complicates manufacturer-retailer relationships [k]. DIY shoppers expect support through the garden centres stocking Barrafield's products at a £39 retail price, far above simple trade transactions [app]. Each returned tool must be inspected, tested and either repaired, replaced or scrapped, which requires workshop time and shipping arrangements back from garden-centre counters. If faulty returns accumulate in a garden centre's storeroom, that retailer may push back on future orders or demand cost-sharing on returns, squeezing the margin Barrafield earns from the DIY channel [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher £39 price and access to new shoppers",
-            "£26,000 covers only the basics and DIY buyers need support"
+            "Non-professional users are more prone to product misuse and warranty claims",
+            "Returns handling imposes inspection, replacement and relationship costs"
           ],
           "application_max_2": [
-            "£39 versus £34 and garden centres versus builders' merchants",
-            "11,000 trade tools worth £374,000"
+            "11,000 power tools a year currently sold to trade buyers",
+            "Garden-centre DIY channel at a £39 retail price"
           ],
           "analysis_max_2": [
-            "Entry spreads risk beyond current trade sales",
-            "Garden-centre margins and plain appearance threaten the £39 price"
+            "Misuse causes early faults attributed to product quality",
+            "Accumulated returns burden garden centres and reduce Barrafield's DIY margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£26,000",
-            "11,000",
-            "£34",
-            "£374,000",
-            "DIY"
+            "Barrafield Tools",
+            "11,000 power tools",
+            "builders' merchants",
+            "DIY",
+            "garden centres",
+            "£39",
+            "£26,000"
           ]
         }
       },
@@ -3473,29 +3484,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnhollow Soft Drinks in deciding whether it should cut its price or invest in a sugar-free recipe.",
-        "model_answer": "Point 1: A sugar-free recipe answers what supermarkets are asking for and gives shoppers a reason to choose Tarnhollow other than price [k]. It protects the £1.60 price and could lift the 7.5% share of 24 million bottles without a permanent 16-pence discount [app]. The health claim is hard for the rival to match [an].\n\nPoint 2: The £95,000 recipe is a large risk for a company already selling 1.8 million bottles, and shoppers may not pay more for sugar-free [k]. A 10% cut from £1.60 to £1.44 is quick and reversible [app]. Supermarkets respond well to a competitive shelf price [an].",
+        "question_text": "Explain why market segmentation helps explain Tarnhollow Soft Drinks' stalled sales.",
+        "model_answer": "Market segmentation divides a total market into distinct groups of buyers who share particular needs or priorities [k]. Tarnhollow Soft Drinks sells 1.8 million bottles a year in a market of 24 million bottles, with supermarkets buying most of its output [app]. Within that 24-million-bottle market, some shoppers focus mainly on low shelf prices and are drawn to a rival's price cut, while other shoppers care far more about sugar content and health attributes. Treating all buyers as one uniform audience ignores these different motivations and makes a single unchanged offer less persuasive [an].\n\nShifts in segment size can leave a brand's sales flat even without an overall collapse in demand [k]. Tarnhollow's own sales have stopped growing, and supermarkets that stock its bottles are asking for a clear health claim [app]. Supermarkets notice purchasing patterns across thousands of shoppers and respond when health-conscious segments seek clearer nutritional choices on their shelves, placing pressure on brands whose products carry no such claim. If Tarnhollow's existing recipe appeals less to shoppers prioritising health while price-led shoppers are pulled towards a cheaper rival, volume stalls in the middle even though 24 million bottles are still being sold overall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A sugar-free recipe meets the supermarkets' demand",
-            "A price cut is quick but easily copied"
+            "Segmentation groups consumers by shared needs or buying behaviour",
+            "Different segments respond to different value propositions such as price or health"
           ],
           "application_max_2": [
-            "£95,000 versus a 10% cut from £1.60 to £1.44",
-            "1.8m bottles and 7.5% share of 24m"
+            "1.8 million bottles sold within a 24 million-bottle market",
+            "Rival's price cut pulling shoppers and supermarkets requesting a clear health claim"
           ],
           "analysis_max_2": [
-            "A health claim protects price and share without a permanent discount",
-            "A cut sacrifices 16 pence on every bottle"
+            "One product offer cannot satisfy distinct price-led and health-led segments equally",
+            "Segment preference shifts can stall a brand even when total market demand persists"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.8 million",
-            "7.5%",
-            "£1.60",
-            "£1.44",
-            "rival"
+            "Tarnhollow Soft Drinks",
+            "1.8 million bottles",
+            "24 million bottles",
+            "supermarkets",
+            "health claim",
+            "rival",
+            "segment"
           ]
         }
       },

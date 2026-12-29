@@ -2795,28 +2795,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cebu Reef Divers Ltd in deciding whether it should advertise the 6 dive master posts externally rather than promote existing instructors.",
-        "model_answer": "Point 1: External advertising can attract dive masters with rescue experience, which the 70 staff currently lack [k]; filling the 6 vacant posts from outside would cost £2,100 each but would allow advanced courses to be sold in Cebu [app], so revenue and safety could improve and the 29% turnover may ease [an].\n\nPoint 2: Internal promotion costs only £400 a post and motivates existing instructors by offering a career path [k]; the firm would save £10,200 across 6 posts, but outside recruits may not fit the small team or stay long [app], so the money saved could be lost if new staff leave [an].",
+        "question_text": "Analyse the impact of six vacant dive master posts on Cebu Reef Divers Ltd's course delivery.",
+        "model_answer": "Water-based adventure courses depend on having enough qualified supervisory staff in the water alongside paying customers [k]. Cebu Reef Divers Ltd runs dive courses in the Philippines with 70 staff on its books and 6 of its dive master posts standing unfilled [app]. Every unfilled dive master role limits how many supervised student groups the business can safely take into the water at one time, capping the number of paid dive courses it can offer even when tourist demand for lessons is strong [an].\n\nTrying to maintain course numbers despite missing supervisors also puts heavy extra strain on the remaining dive team [k]. The team at Cebu Reef Divers already lacks staff with rescue experience and faces a labour turnover rate of 29% [app]. Existing dive masters have to lead larger student groups or run back-to-back diving sessions with less rest between them, which reduces the individual attention each novice diver receives underwater, raises the risk of safety incidents and makes further staff departures more likely [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External recruitment provides skills not available inside the firm.",
-            "Internal recruitment is cheaper and can motivate existing employees."
+            "Qualified supervision limits capacity in water-based activity courses",
+            "Covering vacant posts increases workload on remaining specialists"
           ],
           "application_max_2": [
-            "6 dive master posts are vacant; external cost £2,100 against internal £400.",
-            "70 staff at Cebu Reef Divers Ltd have no rescue experience; turnover 29%."
+            "6 dive master vacancies among 70 staff at dive course business",
+            "Lack of rescue experience and 29% labour turnover"
           ],
           "analysis_max_2": [
-            "New rescue skills would allow advanced courses and improve safety.",
-            "Cheaper internal promotion may be false economy if outsiders fit better."
+            "Fewer dive masters restrict number of supervised courses offered",
+            "Larger groups and shorter rest periods raise safety risks and further exits"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Cebu Reef Divers",
+            "6 dive master",
+            "vacant",
             "70 staff",
-            "6 dive master posts",
-            "29% turnover",
-            "£10,200"
+            "dive courses",
+            "rescue experience",
+            "29%"
           ]
         }
       },
@@ -3416,28 +3419,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fjordhavn Ferries Ltd in deciding whether it should make English the working language rather than translate every safety briefing.",
-        "model_answer": "Point 1: One shared language lets all 180 crew follow the same drill and speak to each other in an emergency [k]; English is widely used in shipping and would help fill the 5 vacant engineer posts from an international pool [app], so safety and recruitment could both improve at Fjordhavn Ferries Ltd [an].\n\nPoint 2: Some of the 60 Polish crew may speak little English, so a single language still excludes them unless training is given [k]; translating each briefing reaches everyone in a language they understand [app], so switching too quickly could leave crew unsure of muster points on the Bergen ferries [an].",
+        "question_text": "Explain two communication barriers besides language that could affect safety on Fjordhavn Ferries' vessels.",
+        "model_answer": "Physical noise on board a working vessel can prevent clear verbal instructions from being heard and understood [k]. Fjordhavn Ferries runs passenger ferries from Bergen with 180 crew, including 60 Polish crew, working around engines and machinery [app]. Engine-room sound, wind on open decks and ferry horns can drown out spoken safety instructions during a drill or emergency, so even a crew member fluent in the briefing language may mishear a muster point or fail to catch a specific safety step [an].\n\nHierarchy and fear of embarrassment also stop junior staff from asking for clarification when an instruction is unclear [k]. Crew speaking Norwegian, English and Polish work together on ferries where safety drills are currently briefed in Norwegian only [app]. A junior crew member who is unsure of a procedure may stay silent rather than interrupt a senior officer in front of colleagues, or rely on guessing from gestures, which means confusion about duties stays hidden until it causes a mistake during a real evacuation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A single language standardises safety communication.",
-            "Translation ensures understanding but takes time and can vary."
+            "Noise and physical conditions distort or block spoken messages",
+            "Hierarchy and embarrassment discourage questions or feedback"
           ],
           "application_max_2": [
-            "180 crew, 60 Polish, safety drills briefed in Norwegian only.",
-            "5 engineer posts vacant; ferries run from Bergen."
+            "180 crew on ferries from Bergen working near engines and decks",
+            "60 Polish crew among multilingual crew with Norwegian-only briefings"
           ],
           "analysis_max_2": [
-            "A common language aids emergency response and wider recruitment.",
-            "Without training, Polish crew may still be left behind."
+            "Background noise makes even understood language hard to follow",
+            "Silent crew members proceed on guesses until errors surface in emergencies"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60 Polish crew",
+            "Fjordhavn Ferries",
             "180 crew",
-            "5 vacant engineer posts",
-            "Norwegian only"
+            "60 Polish crew",
+            "Norwegian",
+            "English",
+            "safety drills",
+            "Bergen"
           ]
         }
       },

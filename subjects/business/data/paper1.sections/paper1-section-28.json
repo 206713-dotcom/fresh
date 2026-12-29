@@ -2056,30 +2056,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ormsby Toys in deciding whether it should buy the £26,000 testing jig for loose wheels.",
-        "model_answer": "Point 1: Testing prevents faulty goods reaching customers and restores orders [k]. A retailer rejected a batch because 3% had loose wheels, so the £26,000 jig would test fittings at Ormsby Toys [app]. Catching loose wheels protects the £4.50 contribution on 47,000 toys sold at £10.00 and keeps output above the 38,000 break-even [an].\n\nPoint 2: A jig tests a symptom, not necessarily the cause of faults [k]. The £26,000 is large against the £40,500 profit and the £10.00 price is already £2 below plastic imports [app]. If rushed assembly caused the loose wheels, the jig would keep finding faults without stopping them [an].",
+        "question_text": "Explain why loose wheels undermine Ormsby Toys' appeal compared with plastic imports.",
+        "model_answer": "Wooden toys traditionally attract buyers because of their durability and long-lasting construction [k]. Ormsby Toys in Basel makes 47,000 wooden toys a year and sells them at £10.00, which is only £2 below the price of plastic imports [app]. Customers choosing a wooden toy over a cheaper plastic alternative expect a sturdier product that can survive years of children's play, so the extra cost relative to plastic imports rests heavily on perceived build quality and customer trust in solid workmanship [an].\n\nA visible structural fault contradicts that core promise of longevity and makes the price gap hard to justify [k]. A retailer rejected a whole batch from Ormsby Toys because 3% of the toys had loose wheels [app]. Loose wheels suggest a toy will fall apart quickly rather than last, and once parents or shop buyers associate the brand with poor durability they lose the main reason to pay for wooden toys instead of plastic ones, weakening Ormsby's competitive position in toy shops [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing prevents faulty goods reaching customers",
-            "A jig may not fix the cause of loose wheels"
+            "Durability is a primary buying reason for wooden toys over plastic alternatives",
+            "Product faults contradict brand positioning and erode perceived value"
           ],
           "application_max_2": [
-            "A retailer rejected a batch with 3% loose wheels",
-            "The £10.00 price is £2 below plastic imports"
+            "47,000 wooden toys priced at £10.00 against imports £2 cheaper",
+            "Retailer rejecting batch where 3% had loose wheels"
           ],
           "analysis_max_2": [
-            "Testing protects £4.50 contribution on 47,000 toys",
-            "Rushed assembly would keep causing faults"
+            "Loose wheels undermine the expectation of sturdy long-lasting wood",
+            "Faulty reputation removes justification for wooden toy price relative to plastic"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ormsby Toys",
+            "loose wheels",
+            "plastic imports",
             "£10.00",
-            "£5.50",
-            "£4.50",
-            "£171,000",
-            "47,000 units"
+            "£2 below",
+            "3%",
+            "wooden toys"
           ]
         }
       },
@@ -3827,30 +3828,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerryfield Nets in deciding whether it should buy the £47,000 powered loom for standard nets.",
-        "model_answer": "Point 1: A powered loom could make standard nets much faster than the 31,000 now produced [k]. Each extra net earns £7.00 contribution, spreading the £168,000 fixed costs and adding to the £49,000 profit [app]. It would also free time for more orders at £16.00 [an].\n\nPoint 2: Skippers order nets to fit their own boats, so standard designs may not sell [k]. The £47,000 loom is large against the £49,000 profit, and if standard demand is weak the money is wasted [app]. Bespoke work depends on skill rather than loom speed [an].",
+        "question_text": "Analyse how made-to-order lead times affect customer relationships at Skerryfield Nets.",
+        "model_answer": "Under job production, no finished item exists until a specific customer order has been placed and completed [k]. Skerryfield Nets in Halifax makes 31,000 fishing nets a year for skippers who each order a net suited to their own boat [app]. Because finished nets are not kept in a general warehouse ready for immediate dispatch, a skipper ordering replacement gear must wait through the queue of other skippers' jobs already in the workshop. Waiting times become longer precisely during busy periods when many skippers place orders ahead of fishing trips [an].\n\nUnpredictable workshop lead times put pressure on customers whose livelihoods depend on having equipment ready [k]. Each bespoke net sold at £16.00 uses materials such as twine and floats that cost £9.00 per unit [app]. A skipper whose boat is idle cannot go fishing and earn income while waiting for a custom net to be knotted, floated and finished, so even a skilled piece of net-making arrives too late to prevent lost fishing days if delivery dates slip. Customers facing tight sailing deadlines may then turn to alternative suppliers of nets rather than risk another delayed order, costing the sole trader repeat business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loom speeds up standard net output",
-            "Bespoke nets may not suit a powered loom"
+            "Job production produces only after receipt of an order, preventing off-the-shelf dispatch",
+            "Lead times affect customers whose work depends on equipment availability"
           ],
           "application_max_2": [
-            "Extra nets earn £7.00 and spread £168,000 against £49,000 profit",
-            "£47,000 cost and skippers' own designs in Halifax"
+            "31,000 nets made to each skipper's individual boat order",
+            "£16.00 selling price and £9.00 twine and floats variable cost"
           ],
           "analysis_max_2": [
-            "Higher output lowers average cost and frees capacity",
-            "Weak standard demand would leave the loom idle"
+            "Busy order books lengthen workshop queues ahead of urgent jobs",
+            "Skippers losing fishing time switch suppliers to avoid missed sailing dates"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Skerryfield Nets",
+            "job production",
+            "skipper",
+            "31,000",
             "£16.00",
             "£9.00",
-            "£7.00",
-            "£168,000",
-            "31,000 units"
+            "made to order"
           ]
         }
       },
@@ -9699,29 +9701,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oyo Plastics in deciding whether it should outsource part of its moulding to cut fixed costs.",
-        "model_answer": "Point 1: Outsourcing would lower the £210,000 fixed costs and move break-even below 140,000 units [k]. The £48,000 profit would be less vulnerable to a sales fall with a margin of safety of 32,000 units [app]. It also frees machine capacity [an].\n\nPoint 2: An outside supplier may charge more than the £0.60 variable cost [k]. That would cut the £1.50 contribution on every container and reduce control over quality [app]. The £2.10 price is unchanged despite inflation [an].\n\nConclusion: Outsource only non-core tasks where the cost rise is smaller than the fixed-cost saving. Keep core moulding in-house.",
+        "question_text": "Analyse how material wasted during production changes affects Oyo Plastics' unit costs.",
+        "model_answer": "Variable costs are incurred whenever raw materials are consumed, including material discarded during production processes [k]. Oyo Plastics pays a variable cost of £0.60 per container for plastic granules and colourant on output of 172,000 containers a year [app]. Changing moulds takes four hours and wastes material as old colour and molten plastic are purged from the machinery, yet that purged plastic never ends up inside a finished container sold to a customer. Consequently, the volume of plastic granules bought from suppliers exceeds the weight of containers actually shipped [an].\n\nWastage raises the effective material cost of each saleable unit even when the nominal variable cost figure stays fixed [k]. Oyo Plastics sells its containers at £2.10 each, a price that has remained unchanged despite inflation [app]. Every extra batch of granules discarded during a colour or container change adds real cost without adding to the number of containers available to earn £2.10, so material yield losses eat into the gap between the £2.10 selling price and manufacturing outlays. Over 172,000 units a year, these small per-unit material losses accumulate into a significant drain on operating profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Outsourcing reduces fixed costs and break-even",
-            "Outside supply can raise variable costs and reduce control"
+            "Variable material inputs consumed in waste increase real cost per saleable unit",
+            "Unchanged selling prices cannot offset rising material consumption"
           ],
           "application_max_2": [
-            "The £210,000 fixed costs, 140,000 break-even and 32,000 margin",
-            "A £0.60 cost and £2.10 price with £1.50 contribution"
+            "£0.60 variable cost for plastic granules and colourant on 172,000 units",
+            "Four-hour mould changes wasting material at an unchanged £2.10 selling price"
           ],
           "analysis_max_2": [
-            "A lower break-even protects the £48,000 profit",
-            "Higher unit costs would erode contribution on all output"
+            "Purged granules add cost without producing sellable containers",
+            "Material losses accumulate across large annual volumes to squeeze margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Oyo Plastics",
-            "£2.10",
+            "plastic granules and colourant",
             "£0.60",
-            "£210,000",
-            "172,000 units"
+            "£2.10",
+            "mould changes",
+            "four hours",
+            "172,000",
+            "inflation"
           ]
         }
       },
@@ -11039,29 +11044,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cuenca Hat Works in deciding whether it should spend £80,000 on a press to bale straw offcuts instead of burning them.",
-        "model_answer": "Point 1: Baling would stop open burning, avoiding complaints and fines [k]. Bales could be sold, adding revenue to the £8.40 contribution on hats sold at £16.80 [app]. A greener image may support export demand [an].\n\nPoint 2: The £80,000 press adds to the £294,000 fixed costs [k]. Break-even would move above 35,000 units until bale sales appear [app]. Storage of bales may be a problem [an].\n\nConclusion: Buy the press because burning now risks legal action. Bale sales would help offset the £80,000.",
+        "question_text": "Explain how improving raw-material efficiency could make Cuenca Hat Works more sustainable.",
+        "model_answer": "Sustainable production aims to reduce the natural inputs consumed and waste created for every unit of finished output [k]. Cuenca Hat Works makes 49,000 panama hats a year in Ecuador at a variable cost of £8.40 covering straw, sweatbands and boxes [app]. Straw offcuts produced while shaping and trimming hats mean part of the plant fibre harvested from farms never becomes part of a finished hat sold at £16.80. Cutting that avoidable material loss through more precise cutting plans reduces the acreage of straw plants and agricultural water and labour needed per hat [an].\n\nReducing packaging waste adds another layer of sustainability beyond the raw straw itself [k]. Boxes used to ship panama hats to export buyers form part of the same £8.40 variable cost alongside sweatbands [app]. Excess packaging material increases demand for cardboard, adds weight and bulk to export consignments, and leaves more packaging waste for overseas customers to throw away after opening their orders. Choosing lighter, right-sized packaging that still protects each panama hat lowers both packaging outlay per unit and the wider material footprint of serving foreign customers as export demand grows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Baling reduces pollution and can earn revenue",
-            "The press raises fixed costs and break-even"
+            "Resource efficiency reduces natural inputs and waste per unit of output",
+            "Packaging reduction lowers material consumption and disposal impacts"
           ],
           "application_max_2": [
-            "Burned straw offcuts at 49,000 hats with a £16.80 price",
-            "The £80,000 press against £294,000 fixed costs and 35,000 break-even"
+            "49,000 panama hats made with £8.40 variable cost covering straw, sweatbands and boxes",
+            "Selling price of £16.80 supported by rising export demand"
           ],
           "analysis_max_2": [
-            "Avoiding fines protects the £117,600 profit",
-            "Higher fixed costs delay the return on the press"
+            "Less straw waste cuts land and farm inputs needed per hat",
+            "Lighter packaging cuts cardboard demand and export waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Cuenca Hat Works",
-            "£16.80",
+            "panama hats",
+            "49,000",
             "£8.40",
-            "£294,000",
-            "49,000 units"
+            "£16.80",
+            "straw",
+            "boxes",
+            "export demand"
           ]
         }
       },

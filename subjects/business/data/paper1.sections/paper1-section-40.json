@@ -58,30 +58,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrel Willow Crafts in deciding whether it should hire an assistant for £12,000 a year.",
-        "model_answer": "Point 1: An assistant would raise output and revenue [k], so doubling from 900 baskets could add about £25,200 of revenue, far more than the £12,000 wage [app], leaving more profit after the £9,600 rent and tools [an].\n\nPoint 2: Demand from local florists in Ghent may be limited [k], so the extra baskets might go unsold [app], leaving the owner with a £12,000 bill and no extra sales to cover it [an].\n\nConclusion: She should hire the assistant only if florists confirm they will buy the additional output, because the £12,000 is a fixed commitment that is risky without guaranteed sales.",
+        "question_text": "Explain the difference between added value and profit for a sole trader business such as Kestrel Willow Crafts.",
+        "model_answer": "Added value is sales revenue minus the cost of bought-in raw materials and components [k]. Kestrel Willow Crafts in Ghent buys willow rods for £4,200 a year and sells 900 hand-woven baskets at £28 each for £25,200 revenue [app]. The gap between £25,200 revenue and £4,200 of rods shows value created by weaving labour that transforms basic plant rods into baskets florists want. It measures production value added before overheads are considered. Managers or sole traders judging craft returns must look past raw material gains to net profit remaining [an].\n\nProfit measures what remains only after all business costs have been deducted [k]. Kestrel Willow Crafts also pays annual rent and tools costs of £9,600 on top of willow rod purchases [app]. While added value subtracts only raw materials, calculating profit requires deducting those £9,600 overheads — and any staff wages paid — from revenue as well. A basket maker can therefore create healthy value added in weaving yet still earn modest profit once workshop rent, tool wear and labour costs are paid, which is why revenue or added value alone gives an incomplete picture of business earnings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More labour can raise output and revenue",
-            "Demand may be limited"
+            "Added value equals revenue less bought-in material costs",
+            "Profit equals revenue less all production and overhead costs"
           ],
           "application_max_2": [
-            "900 baskets and about £25,200 extra revenue against a £12,000 wage",
-            "Local florists in Ghent and the £9,600 fixed costs"
+            "900 baskets at £28 generating £25,200 from £4,200 of willow rods",
+            "Annual rent and tools costs of £9,600"
           ],
           "analysis_max_2": [
-            "Profit could rise after fixed costs",
-            "Unsold baskets leave the wage uncovered"
+            "Weaving creates value above raw willow cost alone",
+            "Overheads and wages reduce profit beyond the added-value figure"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Kestrel Willow Crafts",
+            "added value",
+            "profit",
             "£4,200",
             "£25,200",
-            "£21,000",
-            "Ghent",
-            "£28",
-            "added value"
+            "£9,600",
+            "sole trader"
           ]
         }
       },
@@ -8425,29 +8426,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunbeam Solar Private limited company in deciding whether it should expand using the government subsidies.",
-        "model_answer": "Point 1: Government subsidies [k] could cut the cost of more panels and raise output beyond 4,000 megawatt-hours at £110 [app], increasing the £270,000 surplus [an] and supplying more power to Adelaide residents.\n\nPoint 2: Subsidies [k] may attract private competitors into Adelaide [app], who could cut prices below £110 and reduce the private limited company's £440,000 revenue [an].\n\nConclusion: Expansion is worthwhile if the private limited company gives good service, because subsidies lower costs; it should also prepare for stronger competition from private firms.",
+        "question_text": "Explain how resident ownership shapes objectives and stakeholder relations at Sunbeam Solar.",
+        "model_answer": "A business owned by its local residents often pursues community benefit alongside commercial returns [k]. Sunbeam Solar is owned by residents in Adelaide, Australia, and its rooftop panels generated 4,000 megawatt-hours at £110 per unit last year, bringing in £440,000 of revenue against £170,000 of maintenance spending [app]. Shareholder objectives and customer interests overlap closely because the people receiving dividends or local benefits are also the households served by the rooftop network. Decisions on pricing and maintenance standards therefore tend to favour long-term reliability and fair treatment of local users rather than short-term extraction [an].\n\nRetaining local ownership can build strong trust and goodwill within a community [k]. With maintenance absorbing £170,000 out of £440,000 of revenue, Sunbeam Solar's resident owners have a direct incentive to keep panels dependable so that community assets continue earning income [app]. Local accountability makes managers more visible and answerable to the households around them, which can encourage transparent communication about service quality. The constraint is that relying on resident owners may narrow the pool of capital available for expansion compared with opening ownership to outside investors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Subsidies make expansion cheaper",
-            "Subsidies can bring in lower-priced private competition"
+            "Community ownership aligns business objectives with customer and resident interests.",
+            "Local accountability can strengthen trust but limit external capital access."
           ],
           "application_max_2": [
-            "More panels beyond 4,000 megawatt-hours at £110 in Adelaide",
-            "Private rivals threatening £440,000 revenue and the £110 price"
+            "Owned by Adelaide residents; 4,000 megawatt-hours sold at £110.",
+            "£440,000 revenue and £170,000 maintenance costs."
           ],
           "analysis_max_2": [
-            "A bigger surplus funds more supply to residents",
-            "Price competition could cut the private limited company's revenue"
+            "Overlap of owner and customer interests favours reliability and fair pricing.",
+            "Dependence on resident capital can constrain expansion funding."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "residents",
+            "Adelaide",
             "4,000",
             "£110",
-            "£270,000",
-            "Adelaide",
-            "subsidies"
+            "£440,000",
+            "£170,000",
+            "rooftop solar",
+            "private limited company"
           ]
         }
       },
@@ -8671,29 +8675,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinehill Hotels Ltd in deciding whether it should use a franchise for the third hotel.",
-        "model_answer": "Point 1: A franchise [k] could add revenue beyond the £5,720,000 current total [app], growing the brand in Interlaken without a large capital outlay [an] from the owners.\n\nPoint 2: Franchise fees [k] would cut the £1,620,000 gross profit [app], and weaker service in a third hotel could damage the 26,000 room-nights at £220 reputation [an].\n\nConclusion: A franchise is worthwhile only with strict service standards, because the £220 price depends on the reputation a poor franchisee could damage; fees must be weighed against the added revenue.",
+        "question_text": "Explain how seasonal tourism demand and perishability affect Pinehill Hotels' revenue.",
+        "model_answer": "Hotel accommodation is perishable because an unsold room-night cannot be stored and sold on a later date [k]. Pinehill Hotels runs two mountain hotels in Interlaken, Switzerland, selling 26,000 room-nights at £220 each last year for £5,720,000 of revenue [app]. Mountain resorts experience sharp peaks during winter skiing and summer hiking months, contrasted with quieter shoulder periods when fewer travellers visit the region. Empty rooms during off-peak weeks represent revenue capacity lost forever, whereas maintenance of buildings and grounds continues throughout the year [an].\n\nHigh fixed commitments in hospitality make revenue seasonality particularly challenging for cost management [k]. At Pinehill Hotels, staff and upkeep already absorb £4,100,000 against £5,720,000 of annual revenue, leaving limited room for prolonged dips in occupancy [app]. During peak weeks the hotels may fill rooms easily at £220, but quieter months require careful rostering and energy management to avoid paying for idle capacity. If visitor patterns become more volatile, the gap between busy and quiet periods can squeeze profitability and complicate cash-flow planning [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchising expands the brand with less capital",
-            "Franchise fees and weaker service are drawbacks"
+            "Service perishability means unsold capacity cannot be inventoried for future sale.",
+            "Hospitality fixed costs continue during low-occupancy seasons."
           ],
           "application_max_2": [
-            "Revenue beyond £5,720,000 in Interlaken",
-            "Fees cutting £1,620,000 gross profit and risking 26,000 room-nights at £220"
+            "Two mountain hotels in Interlaken; 26,000 room-nights at £220.",
+            "Revenue £5,720,000 against £4,100,000 staff and upkeep costs."
           ],
           "analysis_max_2": [
-            "Growth without large capital outlay benefits owners",
-            "Poor standards could damage the £220 reputation"
+            "Off-peak empty rooms represent permanently lost revenue while upkeep continues.",
+            "Narrow surplus above running costs leaves little buffer against occupancy volatility."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Pinehill Hotels",
             "Interlaken",
             "26,000",
             "£220",
-            "£1,620,000",
-            "franchise"
+            "£5,720,000",
+            "£4,100,000",
+            "room-nights",
+            "mountain"
           ]
         }
       },
@@ -8795,29 +8802,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchard Park Retirement in deciding whether it should prioritise owner profit over residents' activities.",
-        "model_answer": "Point 1: Prioritising profit [k] from the £4,320,000 revenue could fund improvements [app], benefiting owners and the care home's future in Toronto [an] as the £820,000 profit grows.\n\nPoint 2: Cutting activities for 90 residents [k] may reduce their satisfaction [app], hurting the reputation that supports the £4,000 monthly fee [an] and the £820,000 profit.\n\nConclusion: Residents' needs should come first because their satisfaction sustains the £820,000 profit; a good reputation protects both occupancy and income in Toronto. In this case, Last year it earned £4,320,000 revenue and spent £3,500,000 on care and facilities.",
+        "question_text": "Explain how carer motivation and continuity influence care quality at Orchard Park Retirement.",
+        "model_answer": "In personal care services, the quality of output depends heavily on the skill, patience and emotional well-being of front-line staff [k]. Orchard Park Retirement looks after 90 residents in Toronto, each paying £4,000 a month, so families judge the home largely through daily interactions with carers [app]. Care work involves intimate support with mobility, washing and medication, where rushed or demotivated staff can cause distress or neglect small warning signs of ill health. Investing in a motivated care team therefore protects resident safety and dignity rather than acting as an optional extra [an].\n\nContinuity of familiar carers is especially important for elderly residents building trust and stable routines [k]. At Orchard Park, where 90 residents pay fees totalling £4,320,000 of annual revenue, frequent changes in assigned staff disrupt personal routines and make residents feel unsettled [app]. Familiar carers notice subtle changes in appetite, mood or mobility that unfamiliar cover staff might overlook, enabling earlier medical attention. When residents feel secure and families see consistent, compassionate attention, satisfaction and positive word-of-mouth recommendations for the home both improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher profit can fund improvements and owners' returns",
-            "Cutting resident activities can damage satisfaction"
+            "Service quality in care homes is delivered directly by employees and depends on their motivation.",
+            "Relationship continuity and trust underpin effective personal care."
           ],
           "application_max_2": [
-            "£4,320,000 revenue and £820,000 profit in Toronto",
-            "Activities for 90 residents and the £4,000 monthly fee"
+            "90 residents paying £4,000 a month each at Orchard Park in Toronto.",
+            "Annual revenue £4,320,000 and £3,500,000 spent on care and facilities."
           ],
           "analysis_max_2": [
-            "Profit growth secures the home's future",
-            "Lower satisfaction threatens fees and reputation"
+            "Demotivated or rushed staff compromise resident dignity, safety and early health detection.",
+            "Stable carer relationships improve resident reassurance and family reputation."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£3,500,000",
-            "£4,320,000",
-            "£820,000",
+            "Orchard Park",
+            "Toronto",
             "90",
-            "Toronto"
+            "£4,000",
+            "£4,320,000",
+            "£3,500,000",
+            "residents",
+            "care home"
           ]
         }
       },
@@ -9788,29 +9798,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maple Grove Syrup in deciding whether it should buy the larger evaporator.",
-        "model_answer": "Point 1: A larger evaporator [k] could raise the £216,000 revenue and £156,000 added value [app], using more of the short sap season in Montreal [an] to boil more than 9,000 bottles.\n\nPoint 2: The machine [k] would be idle outside the short season [app], and the £14,000 of savings may be needed for other costs [an] of the sole trader business.\n\nConclusion: The purchase is worthwhile only if extra bottles cover the idle months, because seasonal equipment can be a poor use of savings; she should keep a cash reserve.",
+        "question_text": "Explain how harvest seasonality affects production planning and inventory holding at Maple Grove Syrup.",
+        "model_answer": "Seasonal production occurs when output depends on natural harvest windows that concentrate activity into limited months of the year [k]. Maple Grove Syrup boils maple sap in Montreal during a short sap season, producing 9,000 bottles sold at £24 each to food shops [app]. Sap flow from maple trees peaks briefly and raw sap deteriorates quickly once collected, forcing the producer to run boiling operations intensively during harvest weeks. Outside that window, machinery stands unused and direct production activity slows to bottling or stock handling rather than continuous year-round manufacturing [an].\n\nProducing for year-round retail demand from a short harvest season requires building finished-goods inventory [k]. Food shops supplied by Maple Grove Syrup expect steady deliveries of maple bottles beyond the few weeks when fresh sap is flowing, so syrup must be stored safely after boiling [app]. Holding bottles across many months ties up working capital in finished stock and storage space when revenue from shop sales arrives gradually. Careful forecasting of shop orders against the 9,000-bottle output helps prevent running out during peak retail demand or being left with unsold bottles before the next harvest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More capacity increases output in the season",
-            "Idle equipment and savings are tied up"
+            "Seasonal supply concentrates output into limited harvest periods.",
+            "Year-round sales from seasonal production require finished-goods inventory buffering."
           ],
           "application_max_2": [
-            "Revenue beyond £216,000 and £156,000 added value in Montreal",
-            "£14,000 savings and idle months outside the sap season"
+            "Short maple sap season in Montreal with 9,000 bottles sold at £24.",
+            "£216,000 revenue and £60,000 sap and bottle costs."
           ],
           "analysis_max_2": [
-            "More bottles raise seasonal output and added value",
-            "Idle months waste the machine and savings"
+            "Idle machinery outside sap weeks limits continuous utilisation of capacity.",
+            "Holding bottled syrup ties up working capital and requires accurate demand forecasting."
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Maple Grove",
+            "Montreal",
             "9,000",
             "£24",
-            "£156,000",
             "£216,000",
-            "Montreal"
+            "£60,000",
+            "£14,000",
+            "evaporator",
+            "sap"
           ]
         }
       },

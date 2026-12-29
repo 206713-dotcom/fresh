@@ -10675,28 +10675,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sallowfen Saddlery in deciding whether the partners should switch to the foreign tannery offering leather 20% cheaper.",
-        "model_answer": "Point 1: [k] Cheaper raw materials raise the margin [app], and leather 20% below the current supplier's price would lift the margin above the current 15% and increase profit beyond £36,000 [an].\n\nPoint 2: [k] Cheaper supplies may threaten quality and reliability [app], and faulty saddles could harm the reputation with council-run riding centres while transport or exchange-rate changes erase the 20% saving [an].\n\nConclusion: The partners should test a small order before switching completely. A 20% saving is valuable, but poor quality or late delivery would damage the customer relationships behind £240,000 of revenue.",
+        "question_text": "Analyse the importance of council-run customers for Sallowfen Saddlery.",
+        "model_answer": "Selling to local authority customers introduces public-sector procurement expectations that differ from ordinary private retail transactions [k]. Sallowfen Saddlery, a partnership of seven craftsmen earning £240,000 in revenue in Pellara, makes saddles and bridles for riding schools that include council-run riding centres [app]. Council-run centres must demonstrate responsible use of public money, so their buyers check durability, rider safety and value for money carefully before placing orders for equipment hired out or loaned to many different members of the public during each school term and weekend [an].\n\nDependence on public leisure budgets also exposes a small partnership to municipal spending priorities outside its control [k]. Sallowfen earns £36,000 of profit on its £240,000 of revenue from handmade leather saddles and bridles [app]. When a local council trims its leisure or sports budget to protect essential services, replacement saddle purchases at council-run riding centres can be postponed or cut even if craftsmanship is excellent, reducing regular workshop commissions for the seven craftsmen and making revenue harder to forecast [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower leather costs increase profit margin",
-            "Cheaper supplies can mean lower quality and less reliable delivery"
+            "Public-sector buyers follow formal value-for-money and safety procurement criteria",
+            "Council spending depends on public budget allocations rather than pure consumer demand"
           ],
           "application_max_2": [
-            "leather 20% cheaper than current supplier",
-            "£36,000 profit and 15% margin; council-run riding centres"
+            "Council-run riding centres among customers of seven-craftsman partnership",
+            "Revenue of £240,000 and profit of £36,000 from saddles and bridles"
           ],
           "analysis_max_2": [
-            "higher margin on each saddle raises total profit",
-            "faults or delays lose customers and the saving may vanish"
+            "Buyers prioritise durability and safety evidence",
+            "Council budget cuts can delay saddle orders and reduce craftsman workloads"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Sallowfen Saddlery",
-            "tannery",
-            "riding schools",
-            "£240,000"
+            "council-run riding centres",
+            "public sector",
+            "seven craftsmen",
+            "£240,000",
+            "£36,000",
+            "saddles and bridles"
           ]
         }
       },

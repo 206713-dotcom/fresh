@@ -9410,29 +9410,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Korat Silk Ltd in deciding whether it should pay £180,000 for ethical certification.",
-        "model_answer": "Point 1: Certification protects £1,440,000 of revenue from buyers who refuse uncertified silk [k]. That is eight times the £180,000 cost for Korat Silk Ltd, and the label opens premium markets in Europe [app]. Higher prices would lift margin on every scarf [an].\n\nPoint 2: £180,000 is a large fixed cost for a private company in Chiang Mai [k]. The audit may reveal pay or hours problems that need further spending, and the remaining 60% of buyers may accept uncertified silk [app]. Those buyers may resist any price rise [an].",
+        "question_text": "Explain what ethical certification requires of Korat Silk Ltd and why overseas buyers value independent checks.",
+        "model_answer": "Ethical trading certification examines how workers are treated during production rather than only how attractive the finished scarf looks [k]. Korat Silk Ltd weaves hand-woven silk scarves in Chiang Mai, Thailand, for export, earning £3,600,000 in annual revenue [app]. Standards behind such certification typically look at pay practices, working hours, health and safety conditions and the absence of exploitative child labour among the people weaving and finishing the silk, all of which require clear workplace policies and records that can be inspected [an].\n\nOverseas buyers value independent verification because they cannot personally inspect distant weaving workshops every week [k]. Buyers representing 40% of Korat Silk's revenue have already said they will not place orders without certification [app]. When scarves carry a credible certification mark, the retailer can reassure its own customers that labour standards were checked by an outside body rather than relying solely on the producer's own claims, reducing the buyer's reputational exposure to accusations of sweatshop or unfair labour sourcing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects major buyer revenue",
-            "Audit costs and remaining uncertified buyers"
+            "Ethical certification audits labour conditions, pay and working practices",
+            "Third-party verification gives buyers credible assurance of standards"
           ],
           "application_max_2": [
-            "£1,440,000 at risk versus £180,000 certification",
-            "Buyers in Europe and Chiang Mai silk scarves"
+            "Hand-woven silk scarves woven in Chiang Mai for export on £3,600,000 revenue",
+            "Buyers of 40% of revenue refusing to order without certification"
           ],
           "analysis_max_2": [
-            "Premium prices improve margins",
-            "Audit changes may add costs beyond the fee"
+            "Certification requires meeting workplace standards, not just product quality",
+            "Independent checks protect retailers from supply-chain labour scandals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,440,000",
+            "Korat Silk",
+            "ethical certification",
+            "ethical trading",
+            "Chiang Mai",
+            "hand-woven silk scarves",
             "£3,600,000",
-            "£180,000",
-            "40%",
-            "certification"
+            "40%"
           ]
         }
       },

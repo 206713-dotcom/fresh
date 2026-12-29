@@ -2273,28 +2273,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Morrowgate Cafes Ltd in deciding whether it should accept the £800,000 offer for the business.",
-        "model_answer": "Point 1: [k] A high offer gives shareholders an immediate gain. [app] £800,000 exceeds £410,000 of net assets by £390,000. [an] The eight cafes could not easily generate that premium from retained earnings of £160,000.\n\nPoint 2: [k] Selling gives up future profits. [app] The cafes may grow beyond the £720,000 of assets recorded. [an] If earnings rise, the £800,000 could prove too low.\n\nConclusion: The premium of £390,000 makes acceptance attractive. Reject only if strong profit growth is expected. In this case, Morrowgate Cafes Ltd is a private limited company in Zambia running eight cafes, with total assets of £720,000 and total liabilities of £310,000.",
+        "question_text": "Explain two limitations of judging Morrowgate Cafes solely by its balance sheet.",
+        "model_answer": "A statement of financial position values assets on accounting bases that may not reflect their real market or trading worth [k]. Morrowgate Cafes in Zambia records total assets of £720,000 across eight cafes, against total liabilities of £310,000 [app]. Equipment and fittings inside eight busy cafes are recorded using accounting valuation rules and depreciation over time, which does not show how much a buyer would pay for them or how much cash they could fetch if sold separately to a second-hand equipment dealer [an].\n\nA balance sheet also presents only a snapshot of financial position on one specific date [k]. Morrowgate's £250,000 of share capital sits alongside other equity and £310,000 of liabilities at that moment in time [app]. Cash and short-term debts inside the eight cafes can rise and fall considerably from month to month depending on trading receipts and supplier payment dates, so directors reading a single snapshot cannot see the day-to-day liquidity swings that happen between reporting dates across the eight cafes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A sale can realise more than recorded net assets",
-            "Selling forgoes future earnings"
+            "Book values of assets differ from market resale values or earning value",
+            "Statements of financial position are static snapshots at one date"
           ],
           "application_max_2": [
-            "£800,000 versus £410,000 net assets, a £390,000 premium",
-            "Eight cafes with £720,000 of assets"
+            "£720,000 total assets across eight cafes and £310,000 total liabilities",
+            "Share capital of £250,000"
           ],
           "analysis_max_2": [
-            "The premium exceeds what retained earnings could quickly produce",
-            "Future profit growth may exceed the offer value"
+            "Recorded equipment values do not reveal cash realisable from sales",
+            "Monthly cash and debt movements between reporting dates stay hidden"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Morrowgate",
+            "Morrowgate Cafes",
             "£720,000",
             "£310,000",
-            "£410,000"
+            "eight cafes",
+            "£250,000",
+            "share capital",
+            "statement of financial position"
           ]
         }
       },
@@ -2396,28 +2399,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Perrigreen Pharmacies Ltd in deciding whether it should close the two branches or renegotiate the leases.",
-        "model_answer": "Point 1: [k] Renegotiation keeps revenue. [app] It could reduce the £54,000 rent increase without losing sales from the £1,800,000 revenue. [an] The 10% net profit margin can then be maintained across all 15 chemists.\n\nPoint 2: [k] Closure removes losses directly. [app] The two loss-making branches reduce the £180,000 net profit. [an] Closing them saves their costs immediately, though some revenue is lost.\n\nConclusion: Try renegotiation first because it preserves sales. Close the branches only if leases cannot be improved. In this case, Perrigreen Pharmacies Ltd is a private limited company in Rwanda running 15 chemists, with revenue of £1,800,000, gross profit of £630,000 and expenses of £450,000.",
+        "question_text": "Explain how gross profit margins and overhead costs shape Perrigreen Pharmacies' profitability.",
+        "model_answer": "Gross profit shows the return left from pharmacy sales after paying for the cost of medicines and goods sold [k]. Perrigreen Pharmacies Ltd runs 15 chemists in Rwanda earning £1,800,000 of revenue and £630,000 of gross profit [app]. The relationship between £630,000 and £1,800,000 describes how much each pound of pharmacy sales contributes towards covering shop overheads, so how goods are priced and bought directly affects the size of the pool from which net profit is earned for owners and reinvestment in the pharmacies [an].\n\nNet profit is squeezed when operating expenses take a rising share of that gross profit [k]. Perrigreen's expenses stand at £450,000 and are set to rise by £54,000 because of higher rent in a crowded high street market [app]. Rent is an overhead cost that does not directly buy any extra medicine for customers, so a £54,000 increase in rent reduces net profit by £54,000 unless gross profit rises or other expenses are reduced, lowering the net profit margin earned on every pound of revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lease renegotiation can lower costs without losing sales",
-            "Closure eliminates loss-making costs but also revenue"
+            "Gross profit equals sales revenue minus cost of goods sold",
+            "Operating expenses are deducted from gross profit to give net profit"
           ],
           "application_max_2": [
-            "£54,000 rent rise against £1,800,000 revenue",
-            "Two branches reducing £180,000 net profit across 15 chemists"
+            "Revenue of £1,800,000 and gross profit of £630,000 across 15 chemists",
+            "Expenses of £450,000 rising by £54,000 in rent"
           ],
           "analysis_max_2": [
-            "Keeping customers protects the 10% margin",
-            "Closure saves costs but reduces total revenue"
+            "Gross profit pool funds all pharmacy overheads before net profit remains",
+            "Unoffset rent increase reduces net profit pound for pound and narrows margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Perrigreen",
-            "£54,000",
+            "Perrigreen Pharmacies",
+            "15 chemists",
+            "£1,800,000",
+            "£630,000",
+            "gross profit",
             "£450,000",
-            "£1,800,000"
+            "£54,000",
+            "rent"
           ]
         }
       },
@@ -2520,28 +2527,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tideharrow Marine Ltd in deciding whether it should lease or buy the £120,000 rescue boat.",
-        "model_answer": "Point 1: [k] Leasing spreads cost and includes servicing. [app] £2,400 a month for five years reaches £144,000 but includes £6,000 a year of servicing. [an] Cash is preserved for the £950,000 sailing boat business and repair bills are predictable.\n\nPoint 2: [k] Buying gives ownership. [app] An 8% loan costs £9,600 interest in the first year on the £120,000. [an] After the loan is repaid, Tideharrow owns the boat with no further payments, unlike leasing's £144,000.\n\nConclusion: Leasing suits Tideharrow if cash is limited. Buying is cheaper over many years if the boat is kept.",
+        "question_text": "Explain why rescue boat reliability matters to Tideharrow Marine Ltd's safety record and reputation.",
+        "model_answer": "Businesses offering water-based leisure activities have a duty of care towards customers who encounter difficulty on the water [k]. Tideharrow Marine Ltd hires out sailing boats in Morocco and earns £950,000 of annual revenue from its operations [app]. A rescue boat is the piece of equipment used to reach a capsized or stranded sailing boat quickly, so its availability underpins the safe running of the entire boat-hire service rather than acting as an optional extra for a responsible employer [an].\n\nUnreliable safety equipment can force a business to suspend normal trading and damages customer trust [k]. Tideharrow's new rescue boat costs £120,000, a sum that reflects the importance placed on having dependable safety cover on the water [app]. If a rescue boat will not start or suffers repeated faults when hirers are out sailing, Tideharrow may have to stop hiring out its boats until safety cover is restored, directly interrupting revenue from the sailing business and harming its standing with customers and local authorities [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing spreads payments and may include servicing",
-            "Buying results in ownership of the asset"
+            "Duty of care requires dependable rescue provision for leisure water users",
+            "Safety cover failures disrupt normal business operations and trust"
           ],
           "application_max_2": [
-            "£144,000 lease cost with £6,000 annual servicing",
-            "£120,000 loan at 8% costing £9,600 in year one"
+            "Sailing boat hire business earning £950,000 annual revenue in Morocco",
+            "Rescue boat costing £120,000"
           ],
           "analysis_max_2": [
-            "Predictable costs protect cash for other operations",
-            "Ownership ends payment obligations after the loan"
+            "Rescue readiness enables safe day-to-day boat hire",
+            "Unavailable rescue boat forces suspension of hire activities and harms reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tideharrow",
+            "Tideharrow Marine",
+            "rescue boat",
+            "sailing boats",
+            "£950,000",
             "£120,000",
-            "£2,400",
-            "servicing"
+            "hiring out",
+            "Morocco"
           ]
         }
       },
@@ -3264,28 +3274,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollowbrook Windows Ltd in deciding whether it should rely on its £20,000 overdraft rather than change its plans for March.",
-        "model_answer": "Point 1: [k] The overdraft limit covers the shortfall. [app] £20,000 is more than the -£6,000 March balance, and April recovers to £16,000. [an] It can keep installations going until cash recovers.\n\nPoint 2: [k] Borrowing hides the underlying problem. [app] The fall from £24,000 in January to -£6,000 in March shows a timing issue. [an] Interest on the overdraft would reduce already thin profits from double glazing.\n\nConclusion: Use the overdraft only as a short-term safety net. Fix the timing of outflows to avoid a repeat.",
+        "question_text": "Explain why lenders scrutinise negative cash forecasts like Hollowbrook Windows' March balance.",
+        "model_answer": "A negative forecast closing balance signals that planned cash outflows exceed available inflows for that period [k]. Hollowbrook Windows Ltd in Bulgaria forecasts its closing cash balance falling from £24,000 in January to £8,000 in February and -£6,000 in March [app]. For a bank being asked to extend a £20,000 overdraft, a predicted negative balance raises an immediate question about whether the borrower can reliably track and manage short-term cash obligations. Banks lend against expected repayment capacity, so weak-looking cash patterns make lenders more cautious about terms and limits [an].\n\nClear and realistic explanations of temporary cash dips build lender confidence far more than optimistic assumptions [k]. Hollowbrook expects cash to recover to £16,000 in April, while its opening January balance stood at £30,000 [app]. The bank's request for an explanation before extending the £20,000 overdraft reflects a desire to understand whether the March dip comes from normal seasonal payment timing or deeper trading weakness. If the directors present well-evidenced customer order and payment schedules, the bank is more likely to maintain overdraft support; if explanations prove unreliable, credit lines can be restricted at the exact moment cash is needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft can cover a forecast deficit",
-            "Borrowing does not solve the cause of a shortfall"
+            "Negative cash forecasts indicate outflows exceeding available funds",
+            "Lenders assess cash flow credibility when setting or renewing overdrafts"
           ],
           "application_max_2": [
-            "£20,000 limit against -£6,000 in March and £16,000 in April",
-            "Balances falling from £24,000 in January"
+            "Forecast closing balances of £24,000 January, £8,000 February and -£6,000 March",
+            "£20,000 overdraft, £30,000 January opening and £16,000 April closing"
           ],
           "analysis_max_2": [
-            "Work can continue while cash recovers",
-            "Interest would lower profit from installations"
+            "Negative balances make banks question short-term financial control",
+            "Well-evidenced explanations protect overdraft support whereas poor forecasts risk credit limits"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Hollowbrook",
+            "Hollowbrook Windows",
+            "-£6,000",
             "March",
-            "£20,000",
-            "inflows"
+            "£20,000 overdraft",
+            "£24,000",
+            "£16,000",
+            "bank"
           ]
         }
       },
@@ -5866,28 +5879,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yewbarrow Hotels Ltd in deciding whether it should spend £250,000 on the refurbishment.",
-        "model_answer": "Point 1: [k] Extra revenue can exceed the extra costs. [app] An 8% rise adds £168,000 a year while expenses rise by only £30,000, so profit could increase by £138,000. [an] That would lift net profit well above the current £350,000.\n\nPoint 2: [k] A large cost takes time to recover. [app] The £250,000 must be spent now, and demand in the competitive city market may not grow as expected. [an] If occupancy stays flat, the company has spent heavily for little extra revenue.\n\nConclusion: Proceed if occupancy is expected to remain strong. A £138,000 annual gain justifies the spend, but the directors should be cautious in a competitive market.",
+        "question_text": "Explain how capital expenditure and revenue expenditure are treated differently in Yewbarrow Hotels' profit and loss account.",
+        "model_answer": "Capital expenditure buys or improves long-term assets and is capitalised on the balance sheet rather than expensed all at once [k]. Yewbarrow Hotels Ltd operates four hotels in Lithuania and is considering a refurbishment costing £250,000 [app]. Because this £250,000 improves the hotels' fabric and facilities over several years of use, it is recorded as an investment in fixed assets, with its cost gradually transferred to the profit and loss account through depreciation charges across future years. Deducting the entire £250,000 immediately as one year's running expense would distort annual profit comparisons [an].\n\nRevenue expenditure pays for ongoing day-to-day running costs and is deducted in full in the profit and loss account for the year [k]. Alongside the refurbishment, Yewbarrow expects annual expenses to rise by £30,000 against current expenses of £910,000 and revenue of £2,100,000 [app]. These recurring £30,000 running costs reduce gross profit directly each year they are incurred, unlike the capital element which is spread via depreciation. Keeping both types of expenditure clearly separated gives directors and shareholders a truer picture of annual operating profitability and avoids confusing one-off investment outlays with recurring hotel operating costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Added revenue can outweigh added expenses",
-            "Large capital spending carries demand risk"
+            "Capital expenditure is capitalised and depreciated over asset life",
+            "Revenue expenditure is deducted as an operating cost in the period incurred"
           ],
           "application_max_2": [
-            "£168,000 extra revenue against £30,000 extra expenses",
-            "A £250,000 refurbishment cost"
+            "£250,000 hotel refurbishment across four hotels",
+            "£30,000 extra annual expenses on top of £910,000 expenses and £2,100,000 revenue"
           ],
           "analysis_max_2": [
-            "Profit could rise by £138,000 a year",
-            "Flat occupancy would leave the spend unrecovered"
+            "Full immediate deduction of capital outlay would distort one year's profit",
+            "Ongoing running cost increases reduce annual profit each year directly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Yewbarrow",
-            "8%",
+            "Yewbarrow Hotels",
+            "refurbishment",
+            "£250,000",
+            "£30,000",
+            "expenses",
             "£2,100,000",
-            "£168,000"
+            "£910,000",
+            "four hotels"
           ]
         }
       },

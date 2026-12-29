@@ -10436,28 +10436,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eastgate Bakery in deciding whether it should spend £88,000 on premises closer to its buyers.",
-        "model_answer": "Point 1: A site near the market cuts distribution costs and can raise sales [k]. The £88,000 site would put Eastgate Bakery closer to buyers of its 165,000 rye loaves, cutting delivery distances [app]. With the £2.25 price unchanged for two years, lower delivery cost would lift contribution above £1.50 a loaf and protect profit [an].\n\nPoint 2: Relocating uses capital and disrupts production while the new bakery is set up [k]. The £88,000 is more than a year's profit and bakery rent and ovens already cost £177,000 a year [app]. If sales stay at 165,000 loaves, the move adds cost without raising the £247,500 contribution [an].",
+        "question_text": "Explain two non-customer factors Eastgate Bakery must consider in a location choice.",
+        "model_answer": "Bakeries depend on a steady, reliable supply of perishable or bulk baking ingredients reaching the site [k]. Eastgate Bakery produces 165,000 rye loaves a year, with variable costs of £0.75 a unit covering flour and yeast [app]. A new bakery site must have good road links for flour deliveries arriving on schedule; if moving to a new area makes ingredient deliveries slower or less dependable, early-morning baking runs can be held up and fresh loaves may not be ready for customers [an].\n\nAccess to suitable labour and manageable operating overheads also shapes location suitability [k]. The existing bakery already pays £177,000 a year in fixed costs covering bakery rent and ovens, and rye loaves sell at £2.25 [app]. Moving to an unfamiliar area means finding workers able and willing to handle oven-based baking schedules, and higher local running costs or recruitment difficulties would add pressure to a £177,000 fixed-cost base at a time when the £2.25 selling price is not rising [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A market-facing site lowers distribution cost and may raise sales",
-            "Relocation costs capital and interrupts output"
+            "Proximity to reliable input supply routes matters for production schedules",
+            "Labour availability and local site costs influence location viability"
           ],
           "application_max_2": [
-            "The £88,000 site is closer to buyers of 165,000 loaves",
-            "Bakery rent and ovens cost £177,000 a year"
+            "165,000 rye loaves and £0.75 variable costs of flour and yeast",
+            "£177,000 fixed bakery rent and ovens against unchanged £2.25 price"
           ],
           "analysis_max_2": [
-            "Lower delivery cost raises contribution above £1.50 at the unchanged £2.25 price",
-            "Flat sales leave the £88,000 unrecovered"
+            "Unreliable flour delivery disrupts daily baking runs",
+            "Higher site overheads squeeze fixed-price margin on loaves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Eastgate Bakery",
-            "second site",
-            "£70,500",
-            "165,000 units"
+            "165,000",
+            "flour and yeast",
+            "£0.75",
+            "£177,000",
+            "rye loaves",
+            "£2.25"
           ]
         }
       },
