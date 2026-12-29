@@ -220,7 +220,7 @@
   let bossJs = null;
   const loadBoss = () => bossJs || (bossJs = window.BizBossCanvas ? Promise.resolve() : loadScript('site/boss-canvas.js?v=biz-13').catch(e => { bossJs = null; throw e; }));
   let themeJs = null;
-  const loadThemeShop = () => themeJs || (themeJs = window.BizThemeShop ? Promise.resolve() : loadScript('site/theme-shop.js?v=biz-8').catch(e => { themeJs = null; throw e; }));
+  const loadThemeShop = () => themeJs || (themeJs = window.BizThemeShop ? Promise.resolve() : loadScript('site/theme-shop.js?v=biz-9').catch(e => { themeJs = null; throw e; }));
   let formulaJs = null;
   const loadFormulaExercise = () => formulaJs || (formulaJs = window.BizFormulaExercise ? Promise.resolve() : loadScript('site/formula-exercise.js?v=4').catch(e => { formulaJs = null; throw e; }));
   let extrasJs = null;
