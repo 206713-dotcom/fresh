@@ -58,7 +58,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why batch production could benefit Harrowgate Furniture Ltd's new chair range.",
-        "model_answer": "Point 1: A run of identical chairs lets the firm set machines and jigs once, so output is faster than one-off tables and labour cost per chair falls [k]. Point 2: A standard chair allows timber and fixings to be bought in bulk, which lowers the £180 variable cost and protects the £130 contribution earned on each sale [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A run of identical chairs lets the firm set machines and jigs once, so output is faster than one-off tables [k] and labour cost per chair falls [an].\n\nPoint 2: A standard chair allows timber and fixings to be bought in bulk [k], which lowers the £180 variable cost and protects the £130 contribution earned on each sale [app].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Batch production makes identical items in groups",
@@ -183,7 +183,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of the robotic loading arm for Tarnbeck Engineering Ltd.",
-        "model_answer": "Point 1: A robot loads lathes through the night without breaks or overtime pay, so the £480,000 fixed costs are spread over more than 15,500 units a year, lowering average cost per part [k]. Point 2: Robotic handling is consistent, so fewer steel parts are scrapped or reworked, saving the £45 variable cost on rejected items and improving delivery reliability for pump makers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A robot loads lathes through the night without breaks or overtime pay [k], so the £480,000 fixed costs are spread over more than 15,500 units a year [app], lowering average cost per part [an].\n\nPoint 2: Robotic handling is consistent, so fewer steel parts are scrapped or reworked [k], saving the £45 variable cost on rejected items and improving delivery reliability for pump makers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Robots work continuously without breaks",
@@ -308,7 +308,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of buying the compactor for Greenhaugh Packaging Ltd.",
-        "model_answer": "Point 1: Baling offcuts turns a disposal cost into a saleable product, so the 245,000 units made each year create extra income instead of waste charges, improving the profit margin [k]. Point 2: Less waste leaving for landfill shrinks the firm's carbon footprint, which helps it keep contracts with online retailers who audit suppliers' environmental records [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Baling offcuts turns a disposal cost into a saleable product [k], so the 245,000 units made each year create extra income instead of waste charges [app], improving the profit margin [an].\n\nPoint 2: Less waste leaving for landfill shrinks the firm's carbon footprint [k], which helps it keep contracts with online retailers who audit suppliers' environmental records [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Waste becomes a product that can be sold",
@@ -432,20 +432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Evaluate whether Cranmore Bricks Ltd should install the second kiln, using the cost and output figures in the case. Justify your decision.",
-        "model_answer": "Point one: [k] The second kiln raises output by 25% and lowers average cost through economies of scale [app], spreading the £700,000 fixed costs over more than the current 6,300 units [an], so each unit sold at £320 has a wider margin over the £180 variable cost.\n\nPoint two: [k] The drawback is that extra fixed costs must be covered before the kiln adds profit [app], so if house builders do not buy the extra output, total profit could fall [an]. On balance, installing the kiln is justified if demand is strong enough to absorb the extra output.",
+        "question_text": "Explain two economies of scale Cranmore Bricks Ltd could gain from the second kiln.",
+        "model_answer": "Point 1: Technical economies arise because a larger kiln spreads the £700,000 fixed costs over 25% more output [app], so average cost per unit falls [an].\n\nPoint 2: Purchasing economies arise because clay, fuel and pallets are bought in bigger quantities [k], giving discounts that lower the £180 variable cost and widen the £140 contribution on each unit sold [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "second kiln raises output by 25% and lowers average cost",
-            "extra fixed costs must be covered before the kiln adds profit"
+            "Fixed costs spread over more output",
+            "Bulk buying earns discounts"
           ],
           "application_max_2": [
-            "£700,000 fixed costs over 6,300 units",
-            "£320 selling price and £180 variable cost"
+            "Fixed costs £700,000; output up 25%",
+            "Variable cost £180; contribution £140"
           ],
           "analysis_max_2": [
-            "wider margin over the £180 variable cost",
-            "if house builders do not buy the extra output total profit could fall"
+            "Lower average cost improves competitiveness",
+            "Cheaper inputs raise contribution per unit"
           ]
         },
         "qwen_marking_keys": {
@@ -558,7 +558,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of introducing a quality assurance system at Ashcombe Bakery Ltd.",
-        "model_answer": "Point 1: Temperature checks at every stage catch spoilage before loaves leave the bakery, so fewer of the 138,000 units are rejected and the £3 selling price is protected [app/an] [k]. Point 2: A documented system reassures supermarket buyers that standards are consistent, which reduces the risk of losing supply contracts worth many thousands of pounds [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Temperature checks at every stage catch spoilage before loaves leave the bakery [k], so fewer of the 138,000 units are rejected and the £3 selling price is protected [app/an].\n\nPoint 2: A documented system reassures supermarket buyers that standards are consistent [k], which reduces the risk of losing supply contracts worth many thousands of pounds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Quality is built into each production stage",
@@ -683,7 +683,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why the retail park unit might raise Draymore Cafe's sales.",
-        "model_answer": "Point 1: A retail park draws shoppers with free parking, so far more people pass the door than on the side street, raising the chance that each of the 23,000 meals sold finds a customer [app/an] [k]. Point 2: Being beside national stores lets the cafe benefit from their advertising and from families making a whole shopping trip, which can lift average spending per visit [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A retail park draws shoppers with free parking, so far more people pass the door than on the side street [k], raising the chance that each of the 23,000 meals sold finds a customer [app/an].\n\nPoint 2: Being beside national stores lets the cafe benefit from their advertising and from families making a whole shopping trip [k], which can lift average spending per visit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Retail parks attract shoppers with parking",
@@ -808,7 +808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of flow production for Larchmere Dairy Ltd.",
-        "model_answer": "Point 1: A continuous line makes the same bottled product without stopping, so the £270,000 fixed costs are spread across 44,000 units and average cost per crate falls [k]. Point 2: Automated filling gives consistent volumes and seals, which reduces leakage and complaints and helps meet the strict standards of supermarket buyers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A continuous line makes the same bottled product without stopping, so the £270,000 fixed costs are spread across 44,000 units [app] and average cost per crate falls [an].\n\nPoint 2: Automated filling gives consistent volumes and seals [k], which reduces leakage and complaints and helps meet the strict standards of supermarket buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Continuous line produces large volumes",
@@ -932,21 +932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Vellacott Signs? Weigh the possible costs against the benefits and reach a justified conclusion. Consider vellacott, signs in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Vellacott Signs's position in the case, including vellacott and signs [k]. That can raise revenue beyond the current figures (£95,000; £250,000; £140) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of computer-aided manufacturing for Vellacott Signs Ltd.",
+        "model_answer": "Point 1: A computer-controlled cutter follows the design file exactly, so intricate lettering is produced faster and with fewer mistakes than by hand [k], raising output towards the 3,200 units the firm can sell [app/an].\n\nPoint 2: Accurate cutting wastes less vinyl, cutting the £140 variable cost per sign [app] and allowing quotes to undercut rivals who still cut by hand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Machines follow design files precisely",
+            "Less material wasted in cutting"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "vellacott signs ltd"
+            "3,200 units a year; £140 variable cost",
+            "£95,000 cutting machine"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster accurate output raises capacity",
+            "Lower waste allows sharper pricing"
           ]
         },
         "qwen_marking_keys": {
@@ -1059,7 +1058,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits to Thirsk Renewables Ltd of rising demand for solar installations.",
-        "model_answer": "Point 1: More enquiries mean the £1,050,000 fixed costs are spread over more than 390 installations a year, so average cost per job falls and profit grows [k]. Point 2: A green reputation lets the firm charge a premium near the £12,000 price and win school and council contracts that favour low-carbon suppliers [k/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: More enquiries mean the £1,050,000 fixed costs are spread over more than 390 installations a year [app], so average cost per job falls and profit grows [an].\n\nPoint 2: A green reputation lets the firm charge a premium near the £12,000 price and win school and council contracts that favour low-carbon suppliers [k/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Higher volume spreads fixed costs",
@@ -1183,21 +1182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Skerry Tiles in this situation and judge which one is better supported by the case evidence. Consider skerry, tiles in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Skerry Tiles if the case evidence (£360,000; £25; £45,) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Skerry Tiles Ltd could increase its margin of safety.",
+        "model_answer": "Point 1: Cutting the £25 variable cost, for example by buying glaze in bulk, raises the £20 contribution per unit [app], so break-even falls and the safety margin widens [an].\n\nPoint 2: Marketing to builders' merchants outside Cornwall can raise sales above 22,500 units [k], using the spare capacity and adding contribution without increasing fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Lower variable cost raises contribution",
+            "Higher sales use spare capacity"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "skerry tiles ltd"
+            "Variable cost £25; contribution £20",
+            "Current output 22,500 units"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower break-even widens the safety margin",
+            "Extra sales add contribution at no fixed cost"
           ]
         },
         "qwen_marking_keys": {
@@ -1310,7 +1308,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two costs to Peveril Toys Ltd of producing poor-quality toys.",
-        "model_answer": "Point 1: The faulty batch must be recalled, scrapped or repainted, wasting the £9 variable cost already spent on each unit and reducing the cash available to cover £360,000 of fixed costs [k]. Point 2: A retailer may cancel orders, so sales fall below 29,500 units and the £15 contribution lost on every cancelled toy weakens profit and reputation [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The faulty batch must be recalled, scrapped or repainted, wasting the £9 variable cost already spent on each unit [app] and reducing the cash available to cover £360,000 of fixed costs [an].\n\nPoint 2: A retailer may cancel orders, so sales fall below 29,500 units [k] and the £15 contribution lost on every cancelled toy weakens profit and reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Faulty goods must be recalled or scrapped",
@@ -1435,7 +1433,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why a site beside a motorway junction could reduce Halberton Laundry Ltd's costs.",
-        "model_answer": "Point 1: Faster roads mean each van completes more collections in a day, so fewer vehicles and drivers are needed to handle 112,000 units, cutting the wage bill that sits inside fixed costs of £270,000 [app/an] [k]. Point 2: Less time queuing in city traffic lowers fuel used per mile and reduces wear on the vans, trimming the £2 variable cost carried by every unit washed [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Faster roads mean each van completes more collections in a day [k], so fewer vehicles and drivers are needed to handle 112,000 units, cutting the wage bill that sits inside fixed costs of £270,000 [app/an].\n\nPoint 2: Less time queuing in city traffic lowers fuel used per mile and reduces wear on the vans [k], trimming the £2 variable cost carried by every unit washed [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Faster routes raise van productivity",
@@ -1560,7 +1558,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages of increasing the batch size to 200 mugs for Pennick & Vale Ceramics.",
-        "model_answer": "Point 1: A bigger batch means the kiln is loaded and the glaze mixed less often, so the £84,000 fixed costs are spread over more of the 17,500 mugs made each year, lowering average cost [k]. Point 2: Buying clay and glaze in larger quantities earns discounts, reducing the £5 variable cost and raising the £7 contribution earned on every mug sold [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: A bigger batch means the kiln is loaded and the glaze mixed less often, so the £84,000 fixed costs are spread over more of the 17,500 mugs made each year [app], lowering average cost [an].\n\nPoint 2: Buying clay and glaze in larger quantities earns discounts [k], reducing the £5 variable cost and raising the £7 contribution earned on every mug sold [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Fewer machine set-ups per batch",
@@ -1684,21 +1682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Ormside Optics? Weigh the possible costs against the benefits and reach a justified conclusion. Consider ormside, optics in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Ormside Optics's position in the case, including ormside and optics [k]. That can raise revenue beyond the current figures (£420,000; £400,000; £70) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the robotic cells on Ormside Optics Ltd's workforce.",
+        "model_answer": "Point 1: Fewer technicians are needed to grind lenses, so some of the 30 staff may be redeployed or made redundant [k], which cuts the wage bill but damages morale and trust [an].\n\nPoint 2: New jobs appear for maintenance and programming staff [k], and technicians must be retrained to supervise the cells, changing the skills the firm needs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Some manual jobs are replaced",
+            "New technical roles are created"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "ormside optics ltd"
+            "30 skilled technicians employed now",
+            "£420,000 robotic cells"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Redundancy cuts costs but harms morale",
+            "Retraining shifts the skills mix"
           ]
         },
         "qwen_marking_keys": {
@@ -1811,7 +1808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways switching to returnable glass bottles could improve Alderney Springs Ltd's reputation.",
-        "model_answer": "Point 1: Hotels and gyms increasingly advertise their green credentials, so buying water in reusable bottles helps them and makes Alderney the preferred supplier [k/an] [k]. Point 2: Press coverage of a plastic-free refill scheme can differentiate the brand from cheaper rivals, supporting the £4 price and reducing customer complaints about waste [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Hotels and gyms increasingly advertise their green credentials, so buying water in reusable bottles helps them and makes Alderney the preferred supplier [k/an].\n\nPoint 2: Press coverage of a plastic-free refill scheme can differentiate the brand from cheaper rivals [k], supporting the £4 price and reducing customer complaints about waste [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Customers want environmentally friendly suppliers",
@@ -1936,7 +1933,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two possible diseconomies of scale Ingleby Pumps Ltd might suffer if it doubles output.",
-        "model_answer": "Point 1: Managing twice the output makes coordination harder, so decisions slow and mistakes multiply, raising average cost above the level achieved with fixed costs of £900,000 [app/an] [k]. Point 2: A larger workforce may feel less involved, raising absenteeism and turnover, which adds recruitment and training costs to each of the 2,550 units [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Managing twice the output makes coordination harder, so decisions slow and mistakes multiply [k], raising average cost above the level achieved with fixed costs of £900,000 [app/an].\n\nPoint 2: A larger workforce may feel less involved, raising absenteeism and turnover [k], which adds recruitment and training costs to each of the 2,550 units [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Coordination and communication become harder",
@@ -2060,21 +2057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Loxley Upholstery? Weigh the possible costs against the benefits and reach a justified conclusion. Consider loxley, upholstery in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Loxley Upholstery's position in the case, including loxley and upholstery [k]. That can raise revenue beyond the current figures (9%; £510,000; £540) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways a quality circle could reduce the returns at Loxley Upholstery Ltd.",
+        "model_answer": "Point 1: Upholsterers who wrap and load the sofas can identify why frames are scratched [k], so packaging and handling are improved before the next batch leaves [an].\n\nPoint 2: Involving staff in solving the problem raises motivation and care [k], reducing damage on the 1,880 units made each year and saving the £540 variable cost tied up in each remake [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Workers identify the cause of defects",
+            "Staff involvement raises motivation"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "loxley upholstery ltd"
+            "1,880 units a year; 9% returns",
+            "Variable cost £540 a sofa"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Better handling prevents repeat damage",
+            "Fewer remakes save materials and time"
           ]
         },
         "qwen_marking_keys": {
@@ -2187,7 +2183,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why the motorway-side warehouse might be better for Selbyton Distribution Ltd.",
-        "model_answer": "Point 1: Fast motorway access lets vans reach retailers across the country sooner, so the 20,000 units are delivered within promised slots and customers avoid waiting [k]. Point 2: Shorter journey times per pallet cut fuel and driver hours, lowering the £45 variable cost and widening the £35 contribution earned on each delivery [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Fast motorway access lets vans reach retailers across the country sooner [k], so the 20,000 units are delivered within promised slots and customers avoid waiting [an].\n\nPoint 2: Shorter journey times per pallet cut fuel and driver hours, lowering the £45 variable cost and widening the £35 contribution earned on each delivery [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Quick access to national road network",
@@ -2312,7 +2308,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways lean production could help Corran Print Works Ltd.",
-        "model_answer": "Point 1: Grouping similar jobs reduces plate changes and set-up time, so more of the 11,400 units are printed each week and the £144,000 fixed costs are spread over higher output [k]. Point 2: Lean working cuts paper spoilage at the start of each run, lowering the £22 variable cost and raising the £18 contribution per thousand leaflets [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Grouping similar jobs reduces plate changes and set-up time, so more of the 11,400 units are printed each week [app] and the £144,000 fixed costs are spread over higher output [an].\n\nPoint 2: Lean working cuts paper spoilage at the start of each run, lowering the £22 variable cost and raising the £18 contribution per thousand leaflets [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Fewer set-ups reduce wasted time",
@@ -2436,21 +2432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Fennymoor Publishing could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider fennymoor, publishing in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Fennymoor Publishing [k]. If the case figures (£315,000; £5; £14,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including fennymoor and publishing [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Fennymoor Publishing Ltd of selling mainly online.",
+        "model_answer": "Point 1: An online shop needs no high-street premises, so rent falls out of the £315,000 fixed costs and break-even moves below 48,000 units [app/an].\n\nPoint 2: The website reaches schools across the country, widening the market beyond local bookshops [k], and digital files carry almost no £5 variable cost, raising the £9 contribution per sale [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£315,000; £5; £14,)",
-            "Point two: Management can limit the exposure"
+            "No expensive shop premises",
+            "Wider national market reach"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "fennymoor publishing ltd"
+            "Fixed costs £315,000; 48,000 units a year",
+            "Variable cost £5; contribution £9"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower fixed costs reduce break-even",
+            "Digital delivery lifts contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -2562,21 +2557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Millcott Recycling could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider millcott, recycling in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Millcott Recycling [k]. If the case figures (£600,000; 55%; 80%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including millcott and recycling [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of the £600,000 optical sorting machine for Millcott Recycling Ltd.",
+        "model_answer": "Point 1: Better sorting raises the share of each tonne that can be resold from 55% to 80%, so more of the 19,000 units earns the £60 selling price [app], lifting revenue and profit [an].\n\nPoint 2: Less contaminated waste goes to landfill, avoiding landfill tax and penalty charges [k], which lowers the £30 variable cost per tonne processed [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£600,000; 55%; 80%)",
-            "Point two: Management can limit the exposure"
+            "Higher proportion of waste is resaleable",
+            "Less waste sent to landfill"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "millcott recycling ltd"
+            "Resale share rises from 55% to 80%",
+            "19,000 units a year at £60"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More resale income raises profit",
+            "Avoided landfill tax lowers unit cost"
           ]
         },
         "qwen_marking_keys": {
@@ -2688,21 +2682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Ryehill Glassworks in this situation and judge which one is better supported by the case evidence. Consider ryehill, glassworks in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Ryehill Glassworks if the case evidence (£525,000; £40; £75,) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of rising energy prices on Ryehill Glassworks Ltd's costs.",
+        "model_answer": "Point 1: Energy is needed to heat the furnace for every unit, so a price rise lifts the £40 variable cost and cuts the £35 contribution per pane [app/an].\n\nPoint 2: With contribution lower, break-even output rises above 15,000 units, so the current output of 18,600 leaves a smaller safety margin and less protection if builder orders fall [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Energy is a variable cost of each unit",
+            "Lower contribution raises break-even"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ryehill glassworks ltd"
+            "Variable cost £40 a unit; contribution £35",
+            "Current output 18,600 units"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher energy cost squeezes the margin",
+            "Break-even rises and safety margin shrinks"
           ]
         },
         "qwen_marking_keys": {
@@ -2815,7 +2808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of total quality management training for Stanbridge Tools Ltd.",
-        "model_answer": "Point 1: Training makes each worker check their own work, so snapped bits are spotted before packing, cutting returns below 4% and saving the £70 variable cost tied up in each replacement [app/an] [k]. Point 2: A quality culture raises pride and motivation among the 60 staff, reducing absenteeism and improving the firm's reputation with trade suppliers [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Training makes each worker check their own work, so snapped bits are spotted before packing [k], cutting returns below 4% and saving the £70 variable cost tied up in each replacement [app/an].\n\nPoint 2: A quality culture raises pride and motivation among the 60 staff [k], reducing absenteeism and improving the firm's reputation with trade suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Workers check quality themselves",
@@ -2940,7 +2933,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why the out-of-town site might attract more customers to Norbury Garden Centre Ltd.",
-        "model_answer": "Point 1: Free parking and wide aisles suit customers buying bulky plants and furniture, so more of the 59,000 units are sold to car owners who avoid the town centre [app/an] [k]. Point 2: A bypass site is easier to reach from surrounding towns, widening the catchment and encouraging family trips that increase spending per visit [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Free parking and wide aisles suit customers buying bulky plants and furniture [k], so more of the 59,000 units are sold to car owners who avoid the town centre [app/an].\n\nPoint 2: A bypass site is easier to reach from surrounding towns, widening the catchment [k] and encouraging family trips that increase spending per visit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Parking suits customers buying bulky goods",
@@ -3064,21 +3057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Brantwood Bicycles in this situation and judge which one is better supported by the case evidence. Consider brantwood, bicycles in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Brantwood Bicycles if the case evidence (£640,000; £260; £420,) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of division of labour on Brantwood Bicycles Ltd's lines.",
+        "model_answer": "Point 1: A worker who fits the same component all day becomes quick and accurate [k], so more than 5,300 bicycles can be assembled at the same daily rate [app], lowering labour cost per bike [an].\n\nPoint 2: Specialists make fewer mistakes and need less supervision [k], cutting rework and protecting the £160 contribution earned on each £420 bicycle [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Repetition builds speed and skill",
+            "Specialists make fewer errors"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "brantwood bicycles ltd"
+            "5,300 units a year; 21 bicycles a day",
+            "Contribution £160 per bicycle"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster assembly lowers labour cost",
+            "Fewer mistakes protect contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -3190,21 +3182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Rookwood Watch Repairs's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £48,000; £135,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Rookwood Watch Repairs's customers may respond differently to the change (£48,000; £135,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Rookwood Watch Repairs should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways a 3D printer could improve Rookwood Watch Repairs Ltd's service.",
+        "model_answer": "Point 1: Parts can be made in hours instead of waiting weeks for suppliers [k], so repairs are completed faster and more of the 3,850 units are handled each year [app/an].\n\nPoint 2: The printer can produce rare components that are no longer stocked [k], widening the range of watches the firm can repair and attracting jewellers who need awkward jobs done [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Parts produced on site quickly",
+            "Rare parts can be recreated"
           ],
           "application_max_2": [
-            "rookwood watch repairs",
-            "customers",
-            "rookwood watch repairs"
+            "3,850 units a year at £70",
+            "Parts currently take weeks to order"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Faster turnaround raises repair volume",
+            "Wider service range attracts jewellers"
           ]
         },
         "qwen_marking_keys": {
@@ -3317,7 +3308,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways reducing food waste could raise Sorrelbank Foods Ltd's profit.",
-        "model_answer": "Point 1: Every wasted meal has already cost the £4 variable cost in ingredients and packaging, so throwing away fewer of the 161,000 units directly cuts costs and raises profit [k]. Point 2: Less waste lowers disposal charges and protects the firm's reputation with supermarkets that audit supplier sustainability, helping keep contracts worth many thousands [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Every wasted meal has already cost the £4 variable cost in ingredients and packaging [app], so throwing away fewer of the 161,000 units directly cuts costs and raises profit [an].\n\nPoint 2: Less waste lowers disposal charges and protects the firm's reputation with supermarkets that audit supplier sustainability [k], helping keep contracts worth many thousands [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Waste represents wasted materials and money",
@@ -3441,21 +3432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Thornbury Beds? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £300,000; £40, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Thornbury Beds's position in the case (£300,000; £40) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Thornbury Beds can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the spring-making machine on Thornbury Beds Ltd's costs.",
+        "model_answer": "Point 1: Making springs in-house cuts the £300 variable cost by £40 a mattress [app], raising contribution to £260 and lowering break-even output [an].\n\nPoint 2: The £300,000 machine adds depreciation, maintenance and power to fixed costs above £660,000 [app], so the firm carries more cost even when few beds are made [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Variable cost per mattress falls",
+            "Fixed costs rise with the machine"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "thornbury beds ltd"
+            "Variable cost falls by £40 from £300",
+            "£300,000 machine; fixed costs £660,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower variable cost raises contribution",
+            "Higher fixed costs increase risk at low output"
           ]
         },
         "qwen_marking_keys": {
@@ -3567,21 +3557,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Waverley Cosmetics's customers and its competitors, and assess whether the overall impact on Waverley Cosmetics is likely to be positive or negative. Refer to the case evidence, including £540,000; £6, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Waverley Cosmetics [k]. For competitors, it may prompt a similar response or make Waverley Cosmetics more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Waverley Cosmetics is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways benchmarking could improve quality at Waverley Cosmetics Ltd.",
+        "model_answer": "Point 1: Comparing the cream with the rival's higher-scoring product shows exactly which feature, such as texture or scent, customers prefer [k], giving staff a clear target for reformulation [an].\n\nPoint 2: Benchmarking production methods can reveal cheaper or more consistent processes [k], cutting waste and protecting the £12 contribution on each of the 56,000 units [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Shows where the rival is better",
+            "Reveals better production methods"
           ],
           "application_max_2": [
-            "waverley cosmetics",
-            "customers",
-            "waverley cosmetics"
+            "56,000 units a year; contribution £12",
+            "Rival scored higher in a consumer test"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Clear targets guide reformulation",
+            "Process lessons cut waste"
           ]
         },
         "qwen_marking_keys": {
@@ -3694,7 +3683,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why the harbour-side shop could help Farlow Fishmongers' business.",
-        "model_answer": "Point 1: Fish landed metres away arrives fresher and needs less chilled transport, so quality is higher and the £42 variable cost per portion is lower [app/an] [k]. Point 2: Tourists walking the harbour are likely to buy dressed crab or smoked fish on impulse, adding sales above the 7,500 units needed to break even [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Fish landed metres away arrives fresher and needs less chilled transport [k], so quality is higher and the £42 variable cost per portion is lower [app/an].\n\nPoint 2: Tourists walking the harbour are likely to buy dressed crab or smoked fish on impulse [k], adding sales above the 7,500 units needed to break even [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Shorter journey from boat to shop",
@@ -3819,7 +3808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages of job production for Sable & Finch Tailoring.",
-        "model_answer": "Point 1: Each suit is cut to one client's measurements, so the firm can charge the £950 price that bespoke work commands and earn the £430 contribution on every order [k]. Point 2: Craftsmen use their full range of skills on each garment, which keeps motivation high and avoids holding finished stock that may not sell [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Each suit is cut to one client's measurements, so the firm can charge the £950 price that bespoke work commands [app] and earn the £430 contribution on every order [an].\n\nPoint 2: Craftsmen use their full range of skills on each garment [k], which keeps motivation high and avoids holding finished stock that may not sell [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Each item made to one customer's order",
@@ -3943,21 +3932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Caldbrook Motors's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 45 staff; £260,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Caldbrook Motors's customers may respond differently to the change (45 staff; £260,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Caldbrook Motors should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two drawbacks of introducing automated winding machines at Caldbrook Motors Ltd.",
+        "model_answer": "Point 1: The machines cost £260,000 and add depreciation and maintenance to fixed costs above £540,000 [app], so break-even rises and the firm carries more risk if orders fall [an].\n\nPoint 2: Manual winding jobs disappear, so some of the 45 staff may be made redundant [k], harming morale and industrial relations during the change [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Large capital outlay and maintenance",
+            "Manual jobs are lost"
           ],
           "application_max_2": [
-            "caldbrook motors",
-            "customers",
-            "caldbrook motors"
+            "£260,000 machines; fixed costs £540,000",
+            "45 staff on two shifts"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Higher fixed costs raise break-even",
+            "Redundancy damages morale"
           ]
         },
         "qwen_marking_keys": {
@@ -4069,21 +4057,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Wrenbury Clothing could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider wrenbury, clothing in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Wrenbury Clothing [k]. If the case figures (£210,000; £384,000; £12) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including wrenbury and clothing [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits for Wrenbury Clothing Ltd of switching to organic cotton and water recycling.",
+        "model_answer": "Point 1: Retail buyers are demanding organic cotton, so the change protects contracts covering the 30,500 units made each year [app] and avoids losing sales to greener rivals [an].\n\nPoint 2: A water-recycling system cuts the volume bought in, lowering the £12 variable cost per t-shirt [app], while the green story supports the £28 price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£210,000; £384,000; £12)",
-            "Point two: Management can limit the exposure"
+            "Meets retailer environmental demands",
+            "Recycling water reduces purchases"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "wrenbury clothing ltd"
+            "30,500 units a year; selling price £28",
+            "Variable cost £12 a unit"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Protects existing retail contracts",
+            "Lower water cost lifts contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -4195,21 +4182,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Elsworth Cider? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 20%; £448,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Elsworth Cider's position in the case (20%; £448,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Elsworth Cider can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible diseconomies of scale Elsworth Cider Ltd could face after expansion.",
+        "model_answer": "Point 1: More storage and a bigger fleet make scheduling harder, so coordination problems and delays raise average cost above today's level with fixed costs of £448,000 [app/an].\n\nPoint 2: Managing 20% more output may stretch supervisors, weakening communication and lowering staff motivation [k], which shows up as waste and slower work across the 34,500 units [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Coordination becomes more difficult",
+            "Supervision and communication weaken"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "elsworth cider ltd"
+            "Output to rise by 20% from 34,500 units",
+            "Fixed costs £448,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Delays and mistakes raise average cost",
+            "Poor motivation increases waste"
           ]
         },
         "qwen_marking_keys": {
@@ -4321,21 +4307,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Hensley Freezers could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider hensley, freezers in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Hensley Freezers [k]. If the case figures (£600,000; £400; £640,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including hensley and freezers [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two costs to Hensley Freezers Ltd of the faulty thermostat.",
+        "model_answer": "Point 1: The 120 recalled freezers must be collected, repaired or replaced, wasting the £400 variable cost spent on each unit [app] and adding transport costs [an].\n\nPoint 2: Shops may cancel orders, so sales fall below 3,150 units [k], and each lost sale takes away the £240 contribution needed to cover £600,000 of fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£600,000; £400; £640,)",
-            "Point two: Management can limit the exposure"
+            "Recalled goods must be repaired or replaced",
+            "Orders may be cancelled"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "hensley freezers ltd"
+            "120 freezers recalled; variable cost £400",
+            "Output 3,150 units; contribution £240"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Transport and repair add cost",
+            "Lost sales reduce contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -4447,21 +4432,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kestrelview Hotel could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider kestrelview, hotel in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Kestrelview Hotel [k]. If the case figures (£1,200,000; £40; £120,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including kestrelview and hotel [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Kestrelview Hotel Ltd's location helps it attract guests.",
+        "model_answer": "Point 1: Rooms overlooking the bay command the £120 room rate because guests pay for the view [app], supporting the £80 contribution on every room-night sold [an].\n\nPoint 2: The coastal setting draws summer tourists and wedding parties [k], filling many of the 60 rooms and spreading the £1,200,000 fixed costs [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£1,200,000; £40; £120,)",
-            "Point two: Management can limit the exposure"
+            "Scenic setting supports higher room rates",
+            "Tourism draws leisure guests"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "kestrelview hotel ltd"
+            "Selling price £120; contribution £80",
+            "60 rooms; fixed costs £1,200,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "View supports premium pricing",
+            "Summer trade spreads fixed costs"
           ]
         },
         "qwen_marking_keys": {
@@ -4574,7 +4558,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why holding three weeks of sugar and cocoa might help Kilve Confectionery Ltd.",
-        "model_answer": "Point 1: Buffer stock protects the flow line if a delivery is late, so production of the 122,000 units continues and the £4 contribution on each bar is not lost [app/an] [k]. Point 2: Buying in bulk before the cocoa price rise locks in a lower £2 variable cost, protecting profit when competitors face higher costs [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Buffer stock protects the flow line if a delivery is late, so production of the 122,000 units continues and the £4 contribution on each bar is not lost [app/an].\n\nPoint 2: Buying in bulk before the cocoa price rise locks in a lower £2 variable cost, protecting profit when competitors face higher costs [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Protects production from late deliveries",
@@ -4699,7 +4683,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of automated looms on Wexley Textiles Ltd's costs.",
-        "model_answer": "Point 1: Fewer operators per loom cuts the wage bill, which sits inside fixed costs of £520,000, so average cost falls as 16,800 units are produced [app/an] [k]. Point 2: Automated looms stop less often and waste less yarn, lowering the £55 variable cost and raising the £40 contribution per roll [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Fewer operators per loom cuts the wage bill, which sits inside fixed costs of £520,000, so average cost falls as 16,800 units are produced [app/an].\n\nPoint 2: Automated looms stop less often and waste less yarn, lowering the £55 variable cost and raising the £40 contribution per roll [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Lower labour cost per loom",
@@ -4824,7 +4808,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways solar panels could benefit Oakhanger Brewery Ltd.",
-        "model_answer": "Point 1: Solar generation cuts the electricity bought for brewing, lowering the £95 variable cost per unit and raising the £65 contribution on each of the 7,600 units sold [k]. Point 2: Solar power shields the brewery from future energy price rises, making costs more predictable and protecting the £160 price against sudden increases [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Solar generation cuts the electricity bought for brewing, lowering the £95 variable cost per unit [app] and raising the £65 contribution on each of the 7,600 units sold [an].\n\nPoint 2: Solar power shields the brewery from future energy price rises [k], making costs more predictable and protecting the £160 price against sudden increases [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Reduces bought-in electricity",
@@ -4948,21 +4932,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Fenwick Hosiery and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider fenwick, hosiery in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Fenwick Hosiery [k]. Whether that outweighs the spending depends on the case figures (£300,000; £3; £7,) [k]. Point two: Rivals may copy the move or undercut Fenwick Hosiery in response, changing the competitive balance described in the case, including fenwick and hosiery [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Fenwick Hosiery Ltd could benefit from producing a larger volume of socks.",
+        "model_answer": "Point 1: A larger volume spreads the £300,000 fixed costs over more pairs, so average cost falls and the £4 contribution on each pair adds more to profit [app/an].\n\nPoint 2: Bulk yarn purchases for the extra 15,000 pairs earn discounts [k], cutting the £3 variable cost and improving competitiveness against imported socks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Fixed costs spread over more units",
+            "Bulk buying of yarn"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "fenwick hosiery ltd"
+            "Fixed costs £300,000; output 93,000 units",
+            "Variable cost £3; contribution £4"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower average cost raises profit",
+            "Cheaper yarn improves price competitiveness"
           ]
         },
         "qwen_marking_keys": {
@@ -5074,7 +5057,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of consistent quality for Cotterill Pens Ltd.",
-        "model_answer": "Point 1: Offices and schools reorder when pens work reliably, so sales stay above the 80,000 units needed to break even [app/an] [k]. Point 2: Fewer leaking pens means fewer complaints and returns, saving the £1 variable cost tied up in each replacement and protecting the firm's reputation [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Offices and schools reorder when pens work reliably, so sales stay above the 80,000 units needed to break even [app/an].\n\nPoint 2: Fewer leaking pens means fewer complaints and returns, saving the £1 variable cost tied up in each replacement [app] and protecting the firm's reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Reliable products win repeat orders",
@@ -5198,7 +5181,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why Amblewood Sawmill Ltd benefits from being close to its raw material.",
-        "model_answer": "Point 1: Heavy logs are expensive to move, so a short haul keeps the £90 variable cost per beam low and protects the £60 contribution on each of the 10,400 units [k]. Point 2: Freshly felled timber dries and saws better before it deteriorates, improving the quality of beams sold to builders [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Heavy logs are expensive to move, so a short haul keeps the £90 variable cost per beam low [app] and protects the £60 contribution on each of the 10,400 units [an].\n\nPoint 2: Freshly felled timber dries and saws better before it deteriorates [k], improving the quality of beams sold to builders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Heavy raw materials cost a lot to transport",
@@ -5322,21 +5305,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Mardenhill Joinery could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider mardenhill, joinery in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Mardenhill Joinery [k]. If the case figures (£330,000; £150; £260,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including mardenhill and joinery [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of standardising Mardenhill Joinery Ltd's door designs.",
+        "model_answer": "Point 1: Standard doors can be cut with fixed jigs and settings, so output rises above 4,100 units and the £330,000 fixed costs are spread further [app/an].\n\nPoint 2: Identical doors let the firm buy timber in bulk and use offcuts efficiently [k], cutting the £150 variable cost and raising the £110 contribution per door [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£330,000; £150; £260,)",
-            "Point two: Management can limit the exposure"
+            "Fixed jigs speed up production",
+            "Bulk buying of materials"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "mardenhill joinery ltd"
+            "4,100 units a year; fixed costs £330,000",
+            "Variable cost £150; contribution £110"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher output lowers average cost",
+            "Cheaper materials raise contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -5448,21 +5430,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Dunsmere Pharmacy's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £420,000; £4, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Dunsmere Pharmacy's customers may respond differently to the change (£420,000; £4) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Dunsmere Pharmacy should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of online ordering for Dunsmere Pharmacy Ltd.",
+        "model_answer": "Point 1: An app lets customers order repeat prescriptions without queueing, so more of the 103,000 units are dispensed with fewer counter staff [app], cutting labour within fixed costs of £420,000 [an].\n\nPoint 2: Online ordering reaches patients who cannot travel to the shop [k], widening the customer base and adding £5 contribution on each extra prescription [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Customers order without visiting",
+            "Wider customer reach"
           ],
           "application_max_2": [
-            "dunsmere pharmacy",
-            "customers",
-            "dunsmere pharmacy"
+            "103,000 units a year; fixed costs £420,000",
+            "Contribution £5 per prescription"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Fewer counter staff lower fixed costs",
+            "Extra prescriptions add contribution"
           ]
         },
         "qwen_marking_keys": {
@@ -5575,7 +5556,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits for Brackenwood Timber Ltd of gaining sustainable certification.",
-        "model_answer": "Point 1: Builders' merchants increasingly require certified timber, so certification protects orders for the 10,200 units made each year and avoids losing contracts to rivals [k]. Point 2: A certified supply chain reduces the risk of protests, blockades and bad publicity, protecting the £120 price and the £50 contribution per unit [app/an] [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Builders' merchants increasingly require certified timber, so certification protects orders for the 10,200 units made each year [app] and avoids losing contracts to rivals [an].\n\nPoint 2: A certified supply chain reduces the risk of protests, blockades and bad publicity [k], protecting the £120 price and the £50 contribution per unit [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Certified timber meets buyer requirements",
@@ -5699,21 +5680,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Mallory Candles could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider mallory, candles in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Mallory Candles [k]. If the case figures (£275,000; £4; £9,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including mallory and candles [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Mallory Candles Ltd could reduce its break-even output.",
+        "model_answer": "Point 1: Moving to cheaper premises would cut rent, lowering fixed costs below £275,000 [app] and reducing the 55,000 units needed to break even [an].\n\nPoint 2: Buying wax in bulk cuts the £4 variable cost and raises the £5 contribution per candle [app], so break-even falls further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£275,000; £4; £9,)",
-            "Point two: Management can limit the exposure"
+            "Lower fixed costs reduce break-even",
+            "Lower variable cost raises contribution"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "mallory candles ltd"
+            "Fixed costs £275,000; break-even 55,000 units",
+            "Variable cost £4; contribution £5"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cheaper premises cut the output needed",
+            "Bulk wax raises contribution per unit"
           ]
         },
         "qwen_marking_keys": {
@@ -5826,7 +5806,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways better packaging could improve the quality of Mowbray Biscuits Ltd's tins.",
-        "model_answer": "Point 1: Stronger tins protect biscuits in transit, so fewer arrive broken and the £10 price is justified, protecting £6 contribution per tin [k]. Point 2: Better sealing keeps biscuits fresh for longer, so farm shops can display them with confidence and reorder [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Stronger tins protect biscuits in transit, so fewer arrive broken and the £10 price is justified [app], protecting £6 contribution per tin [an].\n\nPoint 2: Better sealing keeps biscuits fresh for longer [k], so farm shops can display them with confidence and reorder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Packaging protects the product in transit",
@@ -5950,7 +5930,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why Penhallow Boatyard Ltd should stay beside deep water.",
-        "model_answer": "Point 1: Boats must be launched and tested in deep water, and moving hulls inland would add transport cost to the £850 variable cost per boat [app/an] [k]. Point 2: Marine suppliers, engineers and experienced boatbuilders cluster around working harbours, giving the yard access to skills and parts that keep production on schedule [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Boats must be launched and tested in deep water, and moving hulls inland would add transport cost to the £850 variable cost per boat [app/an].\n\nPoint 2: Marine suppliers, engineers and experienced boatbuilders cluster around working harbours [k], giving the yard access to skills and parts that keep production on schedule [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Boats need water for launching and testing",
@@ -6074,21 +6054,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Netherby Kitchens is likely to face when applying this approach, and explain how it could affect the business. Recommend how Netherby Kitchens should respond. Justify your recommendation. Refer to the case evidence, including £1,020,000; £3,100, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Netherby Kitchens's short-term profit margin [k]. The business should weigh this against the figures in the case (£1,020,000; £3,100) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Netherby Kitchens to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages of job production for Netherby Kitchens Ltd.",
+        "model_answer": "Point 1: Each kitchen fits the customer's own room, so the firm can charge the £4,800 price and earn £1,700 contribution per kitchen [app].\n\nPoint 2: No finished kitchens are held in stock, so cash is not tied up in units that may not suit another buyer [k], and customers value the personal service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Each kitchen made to the customer's measurements",
+            "No finished stock is held"
           ],
           "application_max_2": [
-            "netherby kitchens",
-            "profit",
-            "netherby kitchens"
+            "Selling price £4,800; contribution £1,700",
+            "780 units a year"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Custom work supports a high price",
+            "No unsold stock protects cash flow"
           ]
         },
         "qwen_marking_keys": {
@@ -6200,21 +6179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Pellow Marine's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £150,000; £1,750,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Pellow Marine's customers may respond differently to the change (£150,000; £1,750,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Pellow Marine should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of computer-aided design for Pellow Marine Ltd.",
+        "model_answer": "Point 1: Designers can test hull shapes on screen before building, so costly mould mistakes are avoided [k] and the £6,100 variable cost of each hull is not wasted [app/an].\n\nPoint 2: Designs can be changed quickly for different yacht makers [k], shortening quotes and letting the firm win more of the 620 orders at the £9,600 price [app/an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Designs tested before manufacture",
+            "Quick changes for different customers"
           ],
           "application_max_2": [
-            "pellow marine",
-            "customers",
-            "pellow marine"
+            "Variable cost £6,100 a hull",
+            "620 units a year at £9,600"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Fewer mould errors save materials",
+            "Faster quotes win more orders"
           ]
         },
         "qwen_marking_keys": {
@@ -6326,21 +6304,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Thistlebrook Joinery in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 520 units; £532,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Thistlebrook Joinery but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (520 units; £532,000) to target a clearer improvement [k]. Given Thistlebrook Joinery's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Thistlebrook Joinery Ltd could increase productivity in its kitchen factory.",
+        "model_answer": "Point 1: Better training for the fitting teams [k], because 4% of doors are chipped, so skilled staff would cut rework on 520 kitchens [app], so less rework means more saleable output per hour and a lower unit cost [an].\n\nPoint 2: Invest in the £95,000 spray booth [k], because the booth is designed to give a consistent finish across the 560 kitchens already ordered [app], so automation speeds finishing, raising output per worker and spreading fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Better training for the fitting teams",
+            "Invest in the £95,000 spray booth"
           ],
           "application_max_2": [
-            "thistlebrook joinery",
-            "costs",
-            "thistlebrook joinery"
+            "4% of doors are chipped, so skilled staff would cut rework on 520 kitchens",
+            "the booth is designed to give a consistent finish across the 560 kitchens already ordered"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "less rework means more saleable output per hour and a lower unit cost",
+            "automation speeds finishing, raising output per worker and spreading fixed costs"
           ]
         },
         "qwen_marking_keys": {
@@ -6453,21 +6430,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Owlstone Robotics in this situation and judge which one is better supported by the case evidence. Consider owlstone, robotics in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Owlstone Robotics if the case evidence (£171,000; £5,200; £9,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Owlstone Robotics Ltd of using computer-aided design (CAD) when developing its robots.",
+        "model_answer": "Point 1: Faster, cheaper design changes [k], because the firm builds 60 robots a year and only 2 needed fixes, so quick redesign protects that record [app], so fewer physical prototypes cut development cost and shorten lead time [an].\n\nPoint 2: Better accuracy and simulation [k], because CAD can test how a 60-unit batch behaves before £5,200 of parts are ordered [app], so simulation avoids costly errors in the finished robot [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Faster, cheaper design changes",
+            "Better accuracy and simulation"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "owlstone robotics ltd"
+            "the firm builds 60 robots a year and only 2 needed fixes, so quick redesign protects that record",
+            "CAD can test how a 60-unit batch behaves before £5,200 of parts are ordered"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "fewer physical prototypes cut development cost and shorten lead time",
+            "simulation avoids costly errors in the finished robot"
           ]
         },
         "qwen_marking_keys": {
@@ -6580,21 +6556,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Greenhollow Packaging's customers and its competitors, and assess whether the overall impact on Greenhollow Packaging is likely to be positive or negative. Refer to the case evidence, including 126,000 units; £630,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Greenhollow Packaging [k]. For competitors, it may prompt a similar response or make Greenhollow Packaging more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Greenhollow Packaging is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Greenhollow Packaging Ltd could make production of its 126,000 moulded pulp trays more sustainable.",
+        "model_answer": "Point 1: Use more recycled pulp [k], because the supermarket demands 70% recycled material and 12% of output goes to landfill [app], so higher recycled content wins the contract and cuts raw material cost [an].\n\nPoint 2: Cut waste sent to landfill [k], because 12% of 126,000 trays is discarded [app], so reusing trim keeps material in production, lowering the £3 variable cost per tray [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Use more recycled pulp",
+            "Cut waste sent to landfill"
           ],
           "application_max_2": [
-            "greenhollow packaging",
-            "customers",
-            "greenhollow packaging"
+            "the supermarket demands 70% recycled material and 12% of output goes to landfill",
+            "12% of 126,000 trays is discarded"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "higher recycled content wins the contract and cuts raw material cost",
+            "reusing trim keeps material in production, lowering the £3 variable cost per tray"
           ]
         },
         "qwen_marking_keys": {
@@ -6707,21 +6682,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Dunmere Castings could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider dunmere, castings in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Dunmere Castings [k]. If the case figures (£700,000; £45; £95) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including dunmere and castings [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Dunmere Castings Ltd might benefit from increasing its scale of production.",
+        "model_answer": "Point 1: Spread fixed costs over more units [k], because £700,000 of fixed costs are shared by 17,000 housings [app], so a larger output lowers average fixed cost per housing and turns more of each £50 contribution into profit [an].\n\nPoint 2: Buy materials more cheaply in bulk [k], because 17,000 housings need large metal deliveries [app], so bulk discounts cut the £45 variable cost and ease cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£700,000; £45; £95)",
-            "Point two: Management can limit the exposure"
+            "Spread fixed costs over more units",
+            "Buy materials more cheaply in bulk"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "dunmere castings ltd"
+            "£700,000 of fixed costs are shared by 17,000 housings",
+            "17,000 housings need large metal deliveries"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "a larger output lowers average fixed cost per housing and turns more of each £50 contribution into profit",
+            "bulk discounts cut the £45 variable cost and ease cash flow"
           ]
         },
         "qwen_marking_keys": {
@@ -6834,21 +6808,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Welborne Instruments is likely to face when applying this approach, and explain how it could affect the business. Recommend how Welborne Instruments should respond. Justify your recommendation. Refer to the case evidence, including 11,000 units; £423,200, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Welborne Instruments's short-term profit margin [k]. The business should weigh this against the figures in the case (11,000 units; £423,200) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Welborne Instruments to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Welborne Instruments Ltd should improve the quality of its pressure gauges.",
+        "model_answer": "Point 1: Faulty gauges endanger customers [k], because 3 of 500 gauges were faulty and the gas customer demands zero defects [app], so safety failures damage reputation and could lead to compensation claims [an].\n\nPoint 2: Fewer rejects cut costs [k], because each gauge carries £46 contribution and £34 of variable cost [app], so reducing faults saves materials and rework, lifting profit above £82,800 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Faulty gauges endanger customers",
+            "Fewer rejects cut costs"
           ],
           "application_max_2": [
-            "welborne instruments",
-            "profit",
-            "welborne instruments"
+            "3 of 500 gauges were faulty and the gas customer demands zero defects",
+            "each gauge carries £46 contribution and £34 of variable cost"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "safety failures damage reputation and could lead to compensation claims",
+            "reducing faults saves materials and rework, lifting profit above £82,800"
           ]
         },
         "qwen_marking_keys": {
@@ -6961,21 +6934,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Penhaven Fish Smokery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 9,200 units; £70,200, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Penhaven Fish Smokery's customers may respond differently to the change (9,200 units; £70,200) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Penhaven Fish Smokery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two factors that make Penhaven Fish Smokery Ltd's harbour location important.",
+        "model_answer": "Point 1: Closeness to fresh fish [k], because 9,200 packs a year depend on daily landings at the harbour [app], so short transport keeps the £6 variable cost low and preserves freshness [an].\n\nPoint 2: Skilled local labour [k], because the smokery needs experienced filleters at the harbour [app], so a skilled local workforce raises quality and output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Closeness to fresh fish",
+            "Skilled local labour"
           ],
           "application_max_2": [
-            "penhaven fish smokery",
-            "customers",
-            "penhaven fish smokery"
+            "9,200 packs a year depend on daily landings at the harbour",
+            "the smokery needs experienced filleters at the harbour"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "short transport keeps the £6 variable cost low and preserves freshness",
+            "a skilled local workforce raises quality and output"
           ]
         },
         "qwen_marking_keys": {
@@ -7088,21 +7060,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Marren Vale Pottery in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 5,400 units; £63,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Marren Vale Pottery but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (5,400 units; £63,000) to target a clearer improvement [k]. Given Marren Vale Pottery's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Marren Vale Pottery uses job production rather than flow production.",
+        "model_answer": "Point 1: Every piece is unique [k], because each bowl is thrown by hand and the 3% kiln loss must be judged piece by piece [app], so flow production would standardise shapes and destroy the handmade appeal behind the £24 price [an].\n\nPoint 2: Annual volume is low [k], because output is 5,400 units a year while a six-week waiting list and 900 refused orders show demand is limited [app], so flow lines need far higher volumes to justify their set-up cost, so job methods keep unit costs sensible [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Every piece is unique",
+            "Annual volume is low"
           ],
           "application_max_2": [
-            "marren vale pottery",
-            "costs",
-            "marren vale pottery"
+            "each bowl is thrown by hand and the 3% kiln loss must be judged piece by piece",
+            "output is 5,400 units a year while a six-week waiting list and 900 refused orders show demand is limited"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "flow production would standardise shapes and destroy the handmade appeal behind the £24 price",
+            "flow lines need far higher volumes to justify their set-up cost, so job methods keep unit costs sensible"
           ]
         },
         "qwen_marking_keys": {
@@ -7215,21 +7186,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Tamsin Croft CNC? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 46,000 units; £342,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Tamsin Croft CNC's position in the case (46,000 units; £342,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Tamsin Croft CNC can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects on Tamsin Croft CNC Ltd of introducing CAM.",
+        "model_answer": "Point 1: Greater precision and consistency [k], because the customer demands 0.01 mm and 4% of deliveries are returned [app], so CAM holds tolerances, cutting returns and protecting the contract [an].\n\nPoint 2: Higher fixed costs [k], because a £180,000 CAM system adds to the existing £342,000 fixed costs [app], so break-even rises above 38,000 units, so volume must hold to stay profitable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Greater precision and consistency",
+            "Higher fixed costs"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "tamsin croft cnc ltd"
+            "the customer demands 0.01 mm and 4% of deliveries are returned",
+            "a £180,000 CAM system adds to the existing £342,000 fixed costs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "CAM holds tolerances, cutting returns and protecting the contract",
+            "break-even rises above 38,000 units, so volume must hold to stay profitable"
           ]
         },
         "qwen_marking_keys": {
@@ -7342,21 +7312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Reedmarsh Paper Mill's customers and its competitors, and assess whether the overall impact on Reedmarsh Paper Mill is likely to be positive or negative. Refer to the case evidence, including 165,000 units; £1,120,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Reedmarsh Paper Mill [k]. For competitors, it may prompt a similar response or make Reedmarsh Paper Mill more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Reedmarsh Paper Mill is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Reedmarsh Paper Mill plc could reduce the waste it produces.",
+        "model_answer": "Point 1: Reuse fibre within the process [k], because 20,000 tonnes of waste a year exceed the permit and attract a £40 fine a tonne [app], so reusing fibre cuts both disposal cost and fine payments [an].\n\nPoint 2: Improve machine maintenance [k], because breaks in the pulping line create off-specification paper among 165,000 units [app], so reliable machines reduce spoiled output and protect the £8 contribution earned per unit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Reuse fibre within the process",
+            "Improve machine maintenance"
           ],
           "application_max_2": [
-            "reedmarsh paper mill",
-            "customers",
-            "reedmarsh paper mill"
+            "20,000 tonnes of waste a year exceed the permit and attract a £40 fine a tonne",
+            "breaks in the pulping line create off-specification paper among 165,000 units"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "reusing fibre cuts both disposal cost and fine payments",
+            "reliable machines reduce spoiled output and protect the £8 contribution earned per unit"
           ]
         },
         "qwen_marking_keys": {
@@ -7469,21 +7438,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Quarrystone Aggregates may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 110,000 tonnes; £990,000, in your answer.",
-        "model_answer": "A risk Quarrystone Aggregates may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (110,000 tonnes; £990,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two economies of scale Quarrystone Aggregates plc could gain from a rail link.",
+        "model_answer": "Point 1: Lower transport cost per tonne [k], because the rail link cuts haulage from £7 to £3 on 110,000 tonnes [app], so cheaper haulage lowers variable cost per tonne and widens the £11 contribution [an].\n\nPoint 2: Bulk buying of fuel and spares [k], because larger volumes support bigger supplier orders [app], so discounts reduce unit cost and protect the margin against rivals who cut prices 6% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Lower transport cost per tonne",
+            "Bulk buying of fuel and spares"
           ],
           "application_max_2": [
-            "quarrystone aggregates",
-            "cash flow",
-            "quarrystone aggregates"
+            "the rail link cuts haulage from £7 to £3 on 110,000 tonnes",
+            "larger volumes support bigger supplier orders"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "cheaper haulage lowers variable cost per tonne and widens the £11 contribution",
+            "discounts reduce unit cost and protect the margin against rivals who cut prices 6%"
           ]
         },
         "qwen_marking_keys": {
@@ -7722,21 +7690,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Redcliff Metals's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 62,000 units; £2,052,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Redcliff Metals's customers may respond differently to the change (62,000 units; £2,052,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Redcliff Metals should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Redcliff Metals plc benefits from its coastal location.",
+        "model_answer": "Point 1: Port access for imported ore [k], because the plant processes 62,000 tonnes and imports raw material by sea [app], so cheap bulk shipping lowers the £30 variable cost per tonne [an].\n\nPoint 2: Closeness to export markets [k], because galvanised sheet can be shipped directly from the port [app], so short delivery distances cut transport cost and win overseas orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Port access for imported ore",
+            "Closeness to export markets"
           ],
           "application_max_2": [
-            "redcliff metals",
-            "customers",
-            "redcliff metals"
+            "the plant processes 62,000 tonnes and imports raw material by sea",
+            "galvanised sheet can be shipped directly from the port"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "cheap bulk shipping lowers the £30 variable cost per tonne",
+            "short delivery distances cut transport cost and win overseas orders"
           ]
         },
         "qwen_marking_keys": {
@@ -7849,21 +7816,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Cloverhithe Bakers in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 62,000 loaves; £144,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Cloverhithe Bakers but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (62,000 loaves; £144,000) to target a clearer improvement [k]. Given Cloverhithe Bakers's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Cloverhithe Bakers Ltd could reduce the unit cost of its loaves.",
+        "model_answer": "Point 1: Raise output on the existing ovens [k], because lifting output from 62,000 towards the 60,000-loaf supermarket order spreads the £144,000 fixed costs [app], so higher volume lowers average fixed cost per loaf [an].\n\nPoint 2: Buy flour in bulk [k], because variable cost is £2 a loaf, so a flour discount cuts the largest part of each loaf's cost [app], so a lower variable cost widens the £3 contribution and pulls break-even below 48,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Raise output on the existing ovens",
+            "Buy flour in bulk"
           ],
           "application_max_2": [
-            "cloverhithe bakers",
-            "costs",
-            "cloverhithe bakers"
+            "lifting output from 62,000 towards the 60,000-loaf supermarket order spreads the £144,000 fixed costs",
+            "variable cost is £2 a loaf, so a flour discount cuts the largest part of each loaf's cost"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "higher volume lowers average fixed cost per loaf",
+            "a lower variable cost widens the £3 contribution and pulls break-even below 48,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7976,21 +7942,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Harkwell Circuits? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 78,000 units; £1,664,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Harkwell Circuits's position in the case (78,000 units; £1,664,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Harkwell Circuits can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects on Harkwell Circuits plc of a serious failure in its production software.",
+        "model_answer": "Point 1: Output stops across the line [k], because two stoppages delayed 9,000 boards [app], so lost output of 9,000 boards forgoes £26 contribution each, so profit suffers [an].\n\nPoint 2: Delivery promises are broken [k], because 78,000 boards are made for customers who expect reliable dates [app], so late boards may lead buyers to the rival quoting £44, damaging future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Output stops across the line",
+            "Delivery promises are broken"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "harkwell circuits"
+            "two stoppages delayed 9,000 boards",
+            "78,000 boards are made for customers who expect reliable dates"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "lost output of 9,000 boards forgoes £26 contribution each, so profit suffers",
+            "late boards may lead buyers to the rival quoting £44, damaging future orders"
           ]
         },
         "qwen_marking_keys": {
@@ -8103,21 +8068,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Saltcoats Detergents's customers and its competitors, and assess whether the overall impact on Saltcoats Detergents is likely to be positive or negative. Refer to the case evidence, including 104,000 units; £352,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Saltcoats Detergents [k]. For competitors, it may prompt a similar response or make Saltcoats Detergents more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Saltcoats Detergents is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Saltcoats Detergents Ltd could cut waste in its factory.",
+        "model_answer": "Point 1: Fix the cap moulding fault [k], because 8% of caps are rejected, wasting 9,000 caps a year [app], so fewer rejects lower the £2 variable cost and raise output per batch [an].\n\nPoint 2: Switch to recycled bottles [k], because retailers ask for 100% recycled plastic [app], so recycled packaging reduces material purchases and wins shelf space [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Fix the cap moulding fault",
+            "Switch to recycled bottles"
           ],
           "application_max_2": [
-            "saltcoats detergents",
-            "customers",
-            "saltcoats detergents"
+            "8% of caps are rejected, wasting 9,000 caps a year",
+            "retailers ask for 100% recycled plastic"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "fewer rejects lower the £2 variable cost and raise output per batch",
+            "recycled packaging reduces material purchases and wins shelf space"
           ]
         },
         "qwen_marking_keys": {
@@ -8230,21 +8194,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Peatling Furniture Works may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £252,000; £140, in your answer.",
-        "model_answer": "A risk Peatling Furniture Works may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£252,000; £140) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Peatling Furniture Works may experience diseconomies of scale as it grows.",
+        "model_answer": "Point 1: Supervising more staff is harder [k], because two extra staff would join the workshop making 1,300 tables [app], so partners cannot check every joint, and 5% of tables already fail [an].\n\nPoint 2: Communication slows in a larger workshop [k], because a bigger site spreads work across more benches [app], so delays and duplicated effort raise average cost above today's level [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Supervising more staff is harder",
+            "Communication slows in a larger workshop"
           ],
           "application_max_2": [
-            "peatling furniture works",
-            "cash flow",
-            "peatling furniture works"
+            "two extra staff would join the workshop making 1,300 tables",
+            "a bigger site spreads work across more benches"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "partners cannot check every joint, and 5% of tables already fail",
+            "delays and duplicated effort raise average cost above today's level"
           ]
         },
         "qwen_marking_keys": {
@@ -8357,21 +8320,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Silverbank Pharma is likely to face when applying this approach, and explain how it could affect the business. Recommend how Silverbank Pharma should respond. Justify your recommendation. Refer to the case evidence, including 260,000 units; £1,100,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Silverbank Pharma's short-term profit margin [k]. The business should weigh this against the figures in the case (260,000 units; £1,100,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Silverbank Pharma to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Silverbank Pharma plc of achieving consistently high quality.",
+        "model_answer": "Point 1: Fewer failed batches [k], because 2 batches failed dissolution tests and each batch holds many of the 260,000 tablets [app], so fewer failures cut wasted £2 variable cost and protect output [an].\n\nPoint 2: Regulator and customer trust [k], because the regulator has already warned the firm [app], so a clean record avoids disruption and supports the £7 price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Fewer failed batches",
+            "Regulator and customer trust"
           ],
           "application_max_2": [
-            "silverbank pharma",
-            "profit",
-            "silverbank pharma"
+            "2 batches failed dissolution tests and each batch holds many of the 260,000 tablets",
+            "the regulator has already warned the firm"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "fewer failures cut wasted £2 variable cost and protect output",
+            "a clean record avoids disruption and supports the £7 price"
           ]
         },
         "qwen_marking_keys": {
@@ -8484,21 +8446,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Ashby Fold Clothing's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 17,000 units; £522,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Ashby Fold Clothing's customers may respond differently to the change (17,000 units; £522,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Ashby Fold Clothing should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Ashby Fold Clothing Ltd might choose a retail park location.",
+        "model_answer": "Point 1: Higher footfall brings more customers [k], because the retail park offers 30% more footfall [app], so more passing trade can lift sales above 14,500 break-even [an].\n\nPoint 2: Clustering with other retailers [k], because 60% of sales are online, so a store must attract the remaining 40% [app], so shoppers visiting other stores may browse the jackets, raising awareness [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Higher footfall brings more customers",
+            "Clustering with other retailers"
           ],
           "application_max_2": [
-            "ashby fold clothing",
-            "customers",
-            "ashby fold clothing"
+            "the retail park offers 30% more footfall",
+            "60% of sales are online, so a store must attract the remaining 40%"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "more passing trade can lift sales above 14,500 break-even",
+            "shoppers visiting other stores may browse the jackets, raising awareness"
           ]
         },
         "qwen_marking_keys": {
@@ -8611,21 +8572,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Skerrypoint Ropes in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 34,000 units; £954,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Skerrypoint Ropes but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (34,000 units; £954,000) to target a clearer improvement [k]. Given Skerrypoint Ropes's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Skerrypoint Ropes Ltd of using flow production.",
+        "model_answer": "Point 1: Low unit cost at high volume [k], because 34,000 coils share the £954,000 fixed costs, giving a £36 contribution on each [app], so spreading fixed costs keeps unit cost low enough to compete for the chandler's order [an].\n\nPoint 2: Consistent quality from standardised stages [k], because only 2% of coils fail the strength test on the line [app], so fewer failures cut waste and protect the firm's reputation with marine buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Low unit cost at high volume",
+            "Consistent quality from standardised stages"
           ],
           "application_max_2": [
-            "skerrypoint ropes",
-            "costs",
-            "skerrypoint ropes"
+            "34,000 coils share the £954,000 fixed costs, giving a £36 contribution on each",
+            "only 2% of coils fail the strength test on the line"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "spreading fixed costs keeps unit cost low enough to compete for the chandler's order",
+            "fewer failures cut waste and protect the firm's reputation with marine buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -8738,21 +8698,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Netherby Fabrications? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 1,400 units; £276,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Netherby Fabrications's position in the case (1,400 units; £276,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Netherby Fabrications can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Netherby Fabrications of investing in design software.",
+        "model_answer": "Point 1: Quicker design turnaround [k], because frames for 1,400 orders a year could be modelled in days rather than weeks [app], so faster quotes win more contracts and spread the £276,000 fixed costs [an].\n\nPoint 2: Fewer errors before cutting [k], because 7% of frames are rejected, often because of drawing errors [app], so accurate models cut scrap steel and rework, protecting the £240 contribution per frame [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Quicker design turnaround",
+            "Fewer errors before cutting"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "netherby fabrications"
+            "frames for 1,400 orders a year could be modelled in days rather than weeks",
+            "7% of frames are rejected, often because of drawing errors"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "faster quotes win more contracts and spread the £276,000 fixed costs",
+            "accurate models cut scrap steel and rework, protecting the £240 contribution per frame"
           ]
         },
         "qwen_marking_keys": {
@@ -8865,21 +8824,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Willowby Organics's customers and its competitors, and assess whether the overall impact on Willowby Organics is likely to be positive or negative. Refer to the case evidence, including £39,600; £6, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Willowby Organics [k]. For competitors, it may prompt a similar response or make Willowby Organics more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Willowby Organics is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Willowby Organics could reduce the waste created by bruised produce.",
+        "model_answer": "Point 1: Improve packing and insulation [k], because 15% of boxes are returned bruised across 4,400 boxes [app], so better protection cuts returns and the £6 variable cost wasted on each spoiled box [an].\n\nPoint 2: Harvest to match orders [k], because the partnership produces 4,400 boxes against 3,600 break-even [app], so matching supply to demand avoids surplus vegetables spoiling [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Improve packing and insulation",
+            "Harvest to match orders"
           ],
           "application_max_2": [
-            "willowby organics",
-            "customers",
-            "willowby organics"
+            "15% of boxes are returned bruised across 4,400 boxes",
+            "the partnership produces 4,400 boxes against 3,600 break-even"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "better protection cuts returns and the £6 variable cost wasted on each spoiled box",
+            "matching supply to demand avoids surplus vegetables spoiling"
           ]
         },
         "qwen_marking_keys": {
@@ -8992,21 +8950,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Stanbrook Ceramics may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £384,000; £4, in your answer.",
-        "model_answer": "A risk Stanbrook Ceramics may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£384,000; £4) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects on Stanbrook Ceramics Ltd of operating above its break-even output.",
+        "model_answer": "Point 1: Every extra tile adds profit [k], because output is 78,000 tiles against break-even of 64,000 [app], so each of the 14,000 extra tiles adds £6 contribution [an].\n\nPoint 2: A cushion absorbs a fall in sales [k], because the margin of safety is 14,000 tiles [app], so the firm can lose some orders before it starts making a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Every extra tile adds profit",
+            "A cushion absorbs a fall in sales"
           ],
           "application_max_2": [
-            "stanbrook ceramics",
-            "cash flow",
-            "stanbrook ceramics"
+            "output is 78,000 tiles against break-even of 64,000",
+            "the margin of safety is 14,000 tiles"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "each of the 14,000 extra tiles adds £6 contribution",
+            "the firm can lose some orders before it starts making a loss"
           ]
         },
         "qwen_marking_keys": {
@@ -9119,21 +9076,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Tolhurst Saddlery is likely to face when applying this approach, and explain how it could affect the business. Recommend how Tolhurst Saddlery should respond. Justify your recommendation. Refer to the case evidence, including 1,100 units; £34,200, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Tolhurst Saddlery's short-term profit margin [k]. The business should weigh this against the figures in the case (1,100 units; £34,200) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Tolhurst Saddlery to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Tolhurst Saddlery could improve the quality of its bridles.",
+        "model_answer": "Point 1: Use a stitching machine [k], because 4 of 60 bridles were returned because stitches split [app], so stronger, even stitching reduces returns and protects the £60 price [an].\n\nPoint 2: Check leather before cutting [k], because 1,100 bridles a year need hides free from weak patches [app], so rejecting poor hides early avoids faults that appear after sale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Use a stitching machine",
+            "Check leather before cutting"
           ],
           "application_max_2": [
-            "tolhurst saddlery",
-            "profit",
-            "tolhurst saddlery"
+            "4 of 60 bridles were returned because stitches split",
+            "1,100 bridles a year need hides free from weak patches"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "stronger, even stitching reduces returns and protects the £60 price",
+            "rejecting poor hides early avoids faults that appear after sale"
           ]
         },
         "qwen_marking_keys": {
@@ -9246,21 +9202,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Norbury Springs's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £492,000; £9, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Norbury Springs's customers may respond differently to the change (£492,000; £9) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Norbury Springs should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages for Norbury Springs Ltd of locating next to its steel supplier.",
+        "model_answer": "Point 1: Lower transport cost for steel [k], because the site would cut the £9 variable cost by £2 [app], so a £2 saving raises contribution from £12 to £14 on 48,000 springs [an].\n\nPoint 2: Reliable just-in-time deliveries [k], because steel would arrive daily rather than over 200 miles [app], so less stock and faster production reduce working capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Lower transport cost for steel",
+            "Reliable just-in-time deliveries"
           ],
           "application_max_2": [
-            "norbury springs",
-            "customers",
-            "norbury springs"
+            "the site would cut the £9 variable cost by £2",
+            "steel would arrive daily rather than over 200 miles"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "a £2 saving raises contribution from £12 to £14 on 48,000 springs",
+            "less stock and faster production reduce working capital"
           ]
         },
         "qwen_marking_keys": {
@@ -9373,21 +9328,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Fenwick Row Printworks in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 120,000 units; £380,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Fenwick Row Printworks but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (120,000 units; £380,000) to target a clearer improvement [k]. Given Fenwick Row Printworks's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two drawbacks for Fenwick Row Printworks Ltd of relying heavily on machinery.",
+        "model_answer": "Point 1: High fixed costs raise risk [k], because the £380,000 of fixed costs must be paid even when 120,000 brochures are not sold [app], so a fall in orders quickly turns profit into loss because break-even is 95,000 [an].\n\nPoint 2: Breakdowns stop the whole line [k], because one failed press halts all work, and 5% waste already shows quality is not perfect [app], so lost output cannot be recovered, so delivery promises to clients slip [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "High fixed costs raise risk",
+            "Breakdowns stop the whole line"
           ],
           "application_max_2": [
-            "fenwick row printworks",
-            "costs",
-            "fenwick row printworks"
+            "the £380,000 of fixed costs must be paid even when 120,000 brochures are not sold",
+            "one failed press halts all work, and 5% waste already shows quality is not perfect"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "a fall in orders quickly turns profit into loss because break-even is 95,000",
+            "lost output cannot be recovered, so delivery promises to clients slip"
           ]
         },
         "qwen_marking_keys": {
@@ -9500,21 +9454,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Glassmere Bottling? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 390,000 bottles; £620,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Glassmere Bottling's position in the case (390,000 bottles; £620,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Glassmere Bottling can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Glassmere Bottling Ltd uses a capital-intensive bottling line.",
+        "model_answer": "Point 1: High volume suits machines [k], because 390,000 bottles a year make hand blowing impossible [app], so machines spread £620,000 fixed costs over high output and keep unit cost low [an].\n\nPoint 2: Consistent shape and strength [k], because returned bottles are 3% of output and energy costs have risen 18% [app], so uniform machine-made bottles reduce breakages and waste [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "High volume suits machines",
+            "Consistent shape and strength"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "glassmere bottling ltd"
+            "390,000 bottles a year make hand blowing impossible",
+            "returned bottles are 3% of output and energy costs have risen 18%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "machines spread £620,000 fixed costs over high output and keep unit cost low",
+            "uniform machine-made bottles reduce breakages and waste"
           ]
         },
         "qwen_marking_keys": {
@@ -9627,21 +9580,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Emberfield Textiles's customers and its competitors, and assess whether the overall impact on Emberfield Textiles is likely to be positive or negative. Refer to the case evidence, including £270,000; £7, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Emberfield Textiles [k]. For competitors, it may prompt a similar response or make Emberfield Textiles more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Emberfield Textiles is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Emberfield Textiles Ltd could make its yarn production more sustainable.",
+        "model_answer": "Point 1: Increase recycled fibre content [k], because the buyer wants traceable yarn for 12,000 kg [app], so certified recycled fibre wins the order and reduces raw material purchases [an].\n\nPoint 2: Reduce the 9% shade rejects [k], because 9% of dyed yarn is rejected for shade variation [app], so fewer rejects cut wasted dye and fibre, lowering the £7 variable cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Increase recycled fibre content",
+            "Reduce the 9% shade rejects"
           ],
           "application_max_2": [
-            "emberfield textiles",
-            "customers",
-            "emberfield textiles"
+            "the buyer wants traceable yarn for 12,000 kg",
+            "9% of dyed yarn is rejected for shade variation"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "certified recycled fibre wins the order and reduces raw material purchases",
+            "fewer rejects cut wasted dye and fibre, lowering the £7 variable cost"
           ]
         },
         "qwen_marking_keys": {
@@ -9754,21 +9706,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Holloway Tinware may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 2,300 units; £17,100, in your answer.",
-        "model_answer": "A risk Holloway Tinware may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (2,300 units; £17,100) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Holloway Tinware has a low margin of safety.",
+        "model_answer": "Point 1: Output is close to break-even [k], because 2,300 boxes are made against break-even of 1,900 [app], so only 400 boxes of sales can be lost before a loss is made [an].\n\nPoint 2: Fixed costs are high relative to contribution [k], because £17,100 of fixed costs must be covered by £9 contribution a box [app], so a small fall in orders quickly pulls output below 1,900 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Output is close to break-even",
+            "Fixed costs are high relative to contribution"
           ],
           "application_max_2": [
-            "holloway tinware",
-            "cash flow",
-            "holloway tinware"
+            "2,300 boxes are made against break-even of 1,900",
+            "£17,100 of fixed costs must be covered by £9 contribution a box"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "only 400 boxes of sales can be lost before a loss is made",
+            "a small fall in orders quickly pulls output below 1,900"
           ]
         },
         "qwen_marking_keys": {
@@ -9881,21 +9832,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Bramblewick Toys is likely to face when applying this approach, and explain how it could affect the business. Recommend how Bramblewick Toys should respond. Justify your recommendation. Refer to the case evidence, including £59,400; £7, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Bramblewick Toys's short-term profit margin [k]. The business should weigh this against the figures in the case (£59,400; £7) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Bramblewick Toys to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Bramblewick Toys Ltd could apply total quality management.",
+        "model_answer": "Point 1: Train every worker to check their own work [k], because 6% of units are rejected for rough edges across 6,500 trains [app], so self-checking stops faults early and cuts the £7 of variable cost wasted on rejects [an].\n\nPoint 2: Work with paint suppliers on safety [k], because the toy chain demands paint that passes a safety test [app], so an approved paint supply prevents failed batches and protects the listing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Train every worker to check their own work",
+            "Work with paint suppliers on safety"
           ],
           "application_max_2": [
-            "bramblewick toys",
-            "profit",
-            "bramblewick toys"
+            "6% of units are rejected for rough edges across 6,500 trains",
+            "the toy chain demands paint that passes a safety test"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "self-checking stops faults early and cuts the £7 of variable cost wasted on rejects",
+            "an approved paint supply prevents failed batches and protects the listing"
           ]
         },
         "qwen_marking_keys": {
@@ -10008,21 +9958,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Cobblethwaite Brewery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £163,800; £32, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Cobblethwaite Brewery's customers may respond differently to the change (£163,800; £32) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Cobblethwaite Brewery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Cobblethwaite Brewery Ltd might move to an industrial estate.",
+        "model_answer": "Point 1: More space for larger deliveries [k], because the town-centre site cannot take bigger grain loads, and output could rise 15% [app], so bulk grain cuts the £32 variable cost and lifts capacity [an].\n\nPoint 2: Better road access for distribution [k], because cask ale must reach pubs quickly across the region [app], so faster deliveries protect freshness and customer relationships [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "More space for larger deliveries",
+            "Better road access for distribution"
           ],
           "application_max_2": [
-            "cobblethwaite brewery",
-            "customers",
-            "cobblethwaite brewery"
+            "the town-centre site cannot take bigger grain loads, and output could rise 15%",
+            "cask ale must reach pubs quickly across the region"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "bulk grain cuts the £32 variable cost and lifts capacity",
+            "faster deliveries protect freshness and customer relationships"
           ]
         },
         "qwen_marking_keys": {
@@ -12430,21 +12379,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Ormesby Drone Services? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £111,600; £60, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Ormesby Drone Services's position in the case (£111,600; £60) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Ormesby Drone Services can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Ormesby Drone Services of buying a second drone.",
+        "model_answer": "Point 1: More flights can be flown [k], because output is 760 surveys a year while two clients want weekly flights [app], so extra capacity raises output above 620 break-even and adds £180 contribution a survey [an].\n\nPoint 2: Back-up when a drone fails [k], because the only drone failed twice last season [app], so a spare protects bookings and the reputation that wins farm clients [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "More flights can be flown",
+            "Back-up when a drone fails"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ormesby drone services"
+            "output is 760 surveys a year while two clients want weekly flights",
+            "the only drone failed twice last season"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "extra capacity raises output above 620 break-even and adds £180 contribution a survey",
+            "a spare protects bookings and the reputation that wins farm clients"
           ]
         },
         "qwen_marking_keys": {

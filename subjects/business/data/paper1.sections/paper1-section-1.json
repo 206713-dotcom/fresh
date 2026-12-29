@@ -1276,31 +1276,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain one internal source and one external source of finance suitable for purchasing short-term raw material supplies.",
-        "model_answer": "Internal Source: Retained profit from previous trading years [k] can be used without paying interest [an], drawing on the cash balance of £70,000 to buy ingredients for the artisan breads [app]. External Source: Trade credit from flour and ingredient suppliers [k] allows the bakery to delay payment while it awaits supermarket invoices being settled [an], easing pressure on its current liabilities of £300,000 [app].",
+        "question_text": "Explain two drawbacks for Harrowfield Bakery Ltd of funding the £600,000 ovens by issuing new ordinary shares.",
+        "model_answer": "Point 1: Ownership and control are diluted [k]. New ordinary shares carry voting rights, so the existing shareholders would have less influence over decisions such as the £600,000 automated baking ovens project [app], which many owners want to avoid [an].\n\nPoint 2: Dividends must be shared more widely [k]. Ordinary shareholders expect a share of profits, so issuing new shares spreads future dividends over more owners [app], leaving less profit for reinvestment and reducing earnings per share [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retained profit",
-            "trade credit"
+            "Share issue dilutes ownership and control",
+            "Ordinary shareholders expect dividends"
           ],
           "application_max_2": [
-            "£70,000 cash balance / retained profit",
-            "£300,000 current liabilities / supermarket sales"
+            "New ordinary shares issued to existing shareholders",
+            "£600,000 automated baking ovens project"
           ],
           "analysis_max_2": [
-            "no interest costs incurred",
-            "improves short-term cash flow timing"
+            "Original owners lose influence over decisions",
+            "Future profit is spread over more shares"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "breads",
-            "supermarkets",
-            "£70,000",
-            "£300,000",
-            "current liabilities",
-            "cash",
-            "bakery"
+            "£600,000",
+            "ordinary share capital",
+            "£400,000 current assets",
+            "£70,000 cash",
+            "£300,000 current liabilities",
+            "10-year bank loan"
           ]
         }
       },
@@ -3478,31 +3477,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain the difference between gross profit and retained profit for a private limited company.",
-        "model_answer": "Gross Profit is revenue minus cost of sales (£1,280,000) [app], representing trading profit before overhead expenses [k]. Retained Profit is net profit remaining after deducting overhead expenses (£800,000), corporation tax, and £200,000 dividend payments to shareholders [app]. Retained profit (£120,000) is reinvested into the business to fund non-current assets [k], whereas gross profit covers the day-to-day operating expenses of the printing business [an], ensuring the company can keep trading until retained profit accumulates [an].",
+        "question_text": "Explain two ways Exportprint Ltd could protect its 40% gross profit margin against a 15% rise in paper pulp prices.",
+        "model_answer": "Point 1: Raise printing prices [k]. With revenue of £3,200,000 and cost of sales of £1,920,000, a price rise passes dearer pulp on to customers [app], which protects the £1,280,000 gross profit but may lose orders to rivals [an].\n\nPoint 2: Cut waste in the printing process [k]. Using paper more efficiently lowers the £1,920,000 cost of sales [app], so the 40% gross margin can be held even after pulp prices rise 15% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "gross profit trading surplus",
-            "retained profit remaining profit reinvested"
+            "Raising prices passes higher material costs to customers",
+            "Reducing waste lowers cost of sales"
           ],
           "application_max_2": [
-            "£1,280,000 gross profit vs £120,000 retained profit",
-            "£800,000 overheads / £200,000 dividends"
+            "Revenue of £3,200,000 and cost of sales of £1,920,000",
+            "15% rise in paper pulp prices"
           ],
           "analysis_max_2": [
-            "gross profit covers operational overheads",
-            "retained profit builds long-term capital reserves"
+            "Gross profit of £1,280,000 is protected by higher prices",
+            "Lower cost of sales maintains the 40% gross margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "gross profit",
-            "retained profit",
-            "dividends",
-            "revenue",
             "£3,200,000",
+            "£1,920,000",
+            "£1,280,000",
+            "40%",
+            "15%",
             "£800,000",
-            "£200,000"
+            "£320,000"
           ]
         }
       },
@@ -4943,31 +4942,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how an increase in lithium battery stock affects the liquidity position shown on a balance sheet.",
-        "model_answer": "Increasing lithium battery stock raises total current assets above £1,200,000 [app], which keeps the Current Ratio high [k]. However, stock is the least liquid current asset [k] because it cannot be instantly converted to cash to pay £550,000 trade payables [app]. Consequently, the Acid-Test Ratio falls below 0.69:1 (£550,000 / £800,000), deteriorating true liquid solvency [an] and increasing illiquidity risk [an].",
+        "question_text": "Explain two reasons why the acid test ratio gives a clearer view of the liquidity of Voltline Cycles PLC's lithium battery stock than the current ratio.",
+        "model_answer": "Point 1: The acid test excludes inventory [k], and Voltline Cycles PLC holds £650,000 of lithium battery stock out of £1,200,000 current assets [app], so the current ratio looks stronger than the cash actually available [an]. Point 2: It compares only liquid assets with current liabilities [k], such as the £550,000 of payables and £250,000 overdraft [app], showing whether cash and receivables can meet debts falling due within a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increases current assets / current ratio",
-            "reduces acid-test ratio / liquid cash availability"
+            "Acid test excludes inventory from liquid assets",
+            "Acid test compares liquid assets with current liabilities"
           ],
           "application_max_2": [
-            "£650,000 lithium battery stock",
-            "£550,000 trade payables / £800,000 current liabilities"
+            "£650,000 lithium battery stock within £1,200,000 current assets",
+            "£550,000 payables and £250,000 overdraft"
           ],
           "analysis_max_2": [
-            "locks cash in physical stock",
-            "increases risk of short-term illiquidity"
+            "Current ratio overstates ability to pay short-term debts",
+            "Shows whether liquid assets cover debts due within a year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "stock",
-            "battery",
-            "payables",
+            "Voltline Cycles PLC",
             "£650,000",
-            "£550,000",
             "£1,200,000",
-            "current assets"
+            "£550,000",
+            "£250,000",
+            "lithium battery stock"
           ]
         }
       },
@@ -7151,31 +7149,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how profitability ratios and liquidity ratios differ in measuring business performance.",
-        "model_answer": "Profitability Ratios (such as the 35% Gross Profit Margin and 5% Net Profit Margin) measure how effectively sales revenue (£4,000,000) is converted into profit after expenses [app], assessing operational management efficiency [k] and showing whether the business is earning enough from trading [an]. Liquidity Ratios (such as the 0.30:1 Acid-Test Ratio) measure the ability to settle short-term debts of £400,000 using liquid current assets [app], assessing short-term solvency and financial survival [k] and showing whether the company can keep trading day to day [an].",
+        "question_text": "Explain two ways Beanbridge Coffee Ltd could improve its liquidity position after its acid-test ratio fell to 0.30:1.",
+        "model_answer": "Point 1: Cutting cost of sales would raise cash and profit [k], because using cheaper coffee bean suppliers could reduce the £2,600,000 cost of sales [app], which would lift the 5% net margin and leave more cash to pay the £280,000 owed to suppliers [an].\n\nPoint 2: Raising retail coffee prices by 10% would increase cash inflows [k], as a tenth more on £4,000,000 of revenue could add £400,000 if sales hold [app], improving the 0.30:1 acid-test ratio by increasing £50,000 cash and reducing the £120,000 overdraft [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "profitability measures profit relative to sales/capital",
-            "liquidity measures short-term debt repayment ability"
+            "Lower cost of sales raises profit and cash",
+            "Higher prices increase cash inflows"
           ],
           "application_max_2": [
-            "35% gross margin / 5% net margin / £4,000,000 revenue",
-            "0.30:1 acid-test / £400,000 current liabilities"
+            "£2,600,000 cost of sales and 5% net margin",
+            "10% rise on £4,000,000 revenue"
           ],
           "analysis_max_2": [
-            "evaluates long-term earning efficiency",
-            "evaluates immediate financial survival and solvency"
+            "More profit helps pay £280,000 payables",
+            "Extra cash cuts £120,000 overdraft and lifts acid-test ratio"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "margin",
-            "acid-test",
-            "revenue",
             "£4,000,000",
+            "£2,600,000",
+            "£200,000",
             "0.30:1",
-            "5%",
-            "£400,000"
+            "£180,000 coffee stock",
+            "£400,000 current liabilities",
+            "£120,000 overdraft"
           ]
         }
       },
@@ -7886,30 +7884,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain one advantage and one disadvantage to a business of using a bank overdraft to meet short-term financial needs.",
-        "model_answer": "Advantage: Flexibility [k]. The business can overdraw its bank account up to £90,000 as needed [app], providing quick cash liquidity to pay £220,000 trade payables during temporary cash deficits [an]. Disadvantage: High variable interest rates [k]. Interest charges accumulate quickly on the £90,000 bank overdraft [app], increasing total annual operating expenses above £540,000 and reducing net profit [an].",
+        "question_text": "Explain two reasons why a 7-year bank loan may be suitable for funding PrintPress Packaging Ltd's £450,000 printing machine.",
+        "model_answer": "Point 1: The loan matches a long-term asset [k], because the £450,000 high-speed printing machine will be used for several years [app], so spreading repayment over seven years keeps the cost in line with the income it earns [an].\n\nPoint 2: Ownership is not diluted [k], as existing shareholders keep control of PrintPress Packaging Ltd instead of issuing new ordinary shares [app], although 6.5% interest must be paid yearly from operating profit of £300,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "flexible short-term access",
-            "high variable interest / repayable on demand"
+            "Long-term loan matches a long-term asset",
+            "Loan finance retains owner control"
           ],
           "application_max_2": [
-            "£90,000 bank overdraft",
-            "£220,000 trade payables / £540,000 expenses"
+            "£450,000 printing machine used for years",
+            "7-year loan at 6.5% interest"
           ],
           "analysis_max_2": [
-            "provides immediate liquidity for short-term bills",
-            "increases overhead expenses and lowers net profit"
+            "Repayment spread matches machine income",
+            "Interest is paid before dividends"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "overdraft",
-            "payables",
-            "expenses",
-            "interest",
-            "£90,000",
-            "£220,000"
+            "£450,000 printing machine",
+            "7-year loan",
+            "6.5% interest",
+            "£2,100,000 revenue",
+            "£300,000 operating profit",
+            "£90,000 overdraft"
           ]
         }
       },
@@ -9353,30 +9351,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain one advantage and one disadvantage to an enterprise of raising capital through venture capital equity investment.",
-        "model_answer": "Advantage: Permanent capital injection [k]. Venture capital provides the £300,000 expansion funds [app] without requiring monthly debt repayments or interest charges, preserving operational cash flow [an]. Disadvantage: Loss of equity ownership [k]. The green technology fund will demand a shareholding stake and board representation [app], diluting founder control over strategic decisions [an].",
+        "question_text": "Explain two reasons why a government grant may be better than venture capital for funding SunRay Solar Ltd's £300,000 battery storage expansion.",
+        "model_answer": "Point 1: A grant does not have to be repaid [k], because it would cover part of the £300,000 commercial battery expansion without interest [app], so SunRay Solar Ltd keeps more of its £50,000 cash for working capital [an].\n\nPoint 2: Control stays with the existing owners [k], as a grant does not give an outside investor a share of the business unlike venture capital [app], although approval may take time and impose conditions on the project [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "no debt repayment/interest burden",
-            "dilution of control / sharing future profits"
+            "Grant is non-repayable finance",
+            "Grant avoids loss of ownership control"
           ],
           "application_max_2": [
-            "£300,000 expansion capital",
-            "green technology fund equity stake"
+            "£300,000 commercial battery expansion",
+            "£50,000 cash and £60,000 overdraft"
           ],
           "analysis_max_2": [
-            "protects cash flow and liquidity",
-            "reduces original owners' managerial authority"
+            "No interest burden protects cash flow",
+            "Owners keep full decision-making"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "venture capital",
-            "equity",
-            "fund",
-            "£300,000",
-            "cash",
-            "green"
+            "£300,000 expansion",
+            "£140,000 stock",
+            "£50,000 cash",
+            "£60,000 overdraft",
+            "£210,000 current liabilities",
+            "£420,000 operating expenses"
           ]
         }
       },
@@ -10769,7 +10767,7 @@
   {
     "scenario_id": "P1_U5_SET_15",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "GreenScape Landscaping Ltd is a private limited company providing commercial landscaping and garden design services. Annual revenue is £1,200,000. Monthly winter cash inflows are £40,000 while outflows are £80,000, giving a £40,000 monthly deficit. Opening cash balance is £20,000, trade receivables £110,000 and the bank overdraft £50,000.\n\nTo overcome the £40,000 winter deficit, directors are choosing between invoice discounting through a bank of trade receivables and delaying trade payables to stone nurseries from 30 to 60 days.",
+    "scenario_stem": "GreenScape Landscaping Ltd is a private limited company providing commercial landscaping and garden design services. Annual revenue is £1,200,000. Monthly winter cash inflows are £40,000 while outflows are £80,000, giving a £40,000 monthly deficit. Opening cash balance is £20,000, trade receivables £110,000 and the bank overdraft £50,000.\n\nTo overcome the £40,000 winter deficit, directors are choosing between a £40,000 bank loan over 12 months at 8% interest (£3,200 in total) and delaying trade payables to stone nurseries from 30 to 60 days.",
     "questions": [
       {
         "part": "a",
@@ -10816,69 +10814,64 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain how invoice discounting through a bank works to resolve short-term cash flow deficits for a business.",
-        "model_answer": "Invoice discounting through a bank sells unpaid invoices to a third-party agency for immediate cash [k]. A invoice discounting through a bank agency buys the business's £110,000 trade receivables at a discount [app], providing immediate cash inflows of around 80-90% [k]. This injects liquid funds into the bank account [an], eliminating the -£40,000 winter cash deficit [app] and enabling payment of £110,000 trade payables without relying on the £50,000 bank overdraft [an].",
+        "question_text": "Explain two drawbacks to GreenScape Landscaping Ltd of delaying payment to its stone nurseries from 30 to 60 days.",
+        "model_answer": "Point 1: Suppliers may refuse or penalise longer credit [k], because stone nurseries would wait an extra 30 days for payment [app], so they may raise prices or stop supplying, disrupting GreenScape's winter landscaping contracts [an].\n\nPoint 2: Delaying payment only postpones the £40,000 winter deficit [k], as the £80,000 monthly outflows still have to be paid later [app], so the £50,000 overdraft may still be exhausted before spring inflows arrive [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "debt factor buys unpaid invoices for cash upfront",
-            "business receives immediate liquid funds"
+            "Suppliers may refuse or penalise longer credit",
+            "Delayed payments only postpone the cash shortage"
           ],
           "application_max_2": [
-            "£110,000 trade receivables",
-            "-£40,000 winter cash deficit / £50,000 overdraft"
+            "Stone nursery credit extended from 30 to 60 days",
+            "£40,000 monthly winter deficit and £50,000 overdraft"
           ],
           "analysis_max_2": [
-            "accelerates cash inflows into bank account",
-            "resolves seasonal liquidity shortfall without debt"
+            "Loss of goodwill or higher prices from nurseries",
+            "Cash shortfall returns later before spring inflows"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "invoice discounting through a bank",
-            "receivables",
-            "inflows",
-            "deficit",
-            "overdraft"
+            "£40,000",
+            "£80,000",
+            "£50,000",
+            "£110,000",
+            "stone nurseries"
           ]
         }
       },
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think invoice discounting through a bank or delaying supplier trade payables from 30 to 60 days is the better strategy to overcome the £40,000 winter cash deficit? Justify your answer.",
-        "model_answer": "Invoice discounting through a bank converts £110,000 trade receivables into immediate cash inflows [app], directly clearing the £40,000 winter cash deficit [app] and guaranteeing liquidity through the winter months [an]. However, the debt factor charges a commission fee (e.g. 5-10%) [k], reducing net profit margins [an]. Delaying payments to stone nurseries from 30 to 60 days reduces short-term cash outflows for £110,000 trade payables without incurring factoring fees [k]. But delaying payments risks damaging relationships with stone suppliers, who may refuse future credit or deliveries. Overall, invoice discounting through a bank is the better strategy because securing immediate cash inflows guarantees survival through winter months [eval], whereas risking supplier refusal during peak spring prep could threaten annual revenue of £1,200,000 [eval].",
+        "question_text": "Do you think a £40,000 bank loan or delaying supplier trade payables from 30 to 60 days is the better strategy to overcome the £40,000 winter cash deficit? Justify your answer.",
+        "model_answer": "A £40,000 bank loan provides cash straight away [k], covering the £40,000 monthly winter deficit so the £50,000 overdraft is not exceeded while inflows of £40,000 are below outflows of £80,000 [app], giving certainty through the winter months [an]. However, the 8% interest costs £3,200 and the loan must be repaid from spring income [k] [an]. Delaying payments to stone nurseries from 30 to 60 days keeps £110,000 of trade payables for an extra month without interest or fees [k], but nurseries may refuse future credit or raise prices, disrupting winter landscaping contracts [app] [an]. Overall, I think the bank loan is the better strategy [eval], because the £3,200 interest is a certain, modest cost against the risk of losing stone supplies during the winter [eval], and the £1,200,000 of annual revenue depends on reliable nurseries [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "factoring gives immediate cash but incurs commission fees",
-            "delaying payables saves fees but damages supplier trust"
+            "bank loan gives immediate cash but costs interest",
+            "delaying payables avoids interest but damages supplier trust"
           ],
           "application_max_2": [
-            "£110,000 trade receivables",
-            "£40,000 winter cash deficit",
-            "30 to 60 days credit terms",
-            "£1,200,000 revenue"
+            "£40,000 loan at 8% = £3,200 interest",
+            "£80,000 outflows vs £40,000 inflows / 30 to 60 days"
           ],
           "analysis_max_2": [
-            "guarantees liquidity cover during off-season",
-            "risks supply disruption and loss of credit terms"
+            "loan covers the deficit without exceeding the £50,000 overdraft",
+            "delaying payment risks refused credit or higher prices"
           ],
           "evaluation_max_2": [
-            "weighs factoring commission cost against severe supply chain disruption risk during seasonal downturn"
+            "weighs the £3,200 interest against disruption to stone supplies",
+            "clear justified recommendation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "invoice discounting through a bank",
-            "payables",
-            "receivables",
-            "deficit",
-            "nurseries",
-            "inflows"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "£40,000",
+            "£3,200",
+            "£80,000",
+            "£50,000",
+            "stone nurseries",
+            "8%"
+          ]
         }
       }
     ],

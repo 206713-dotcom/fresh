@@ -135,8 +135,10 @@ test('P2 8-mark application_analysis tiers only show rungs the scheme states, ve
 });
 
 test('explicit level band schemes use their own level wording and highlight by level range', () => {
-  const featured = JSON.parse(readRel('data/featured-p2.json'));
-  const q = featured.cases[0].questions.find((x) => Number(x.mark_value || x.marks) === 12) || featured.cases[0].questions[1];
+  /* The old machine-made bank (hidden from practice, still on disk) carries the level-band schemes; the 300 written
+     cases use allocation keys instead, so the fixture comes from section 1 of the old chunks. */
+  const oldBank = JSON.parse(readRel('data/paper2.sections/paper2-section-1.json'));
+  const q = oldBank[0].questions.find((x) => Number(x.mark_value || x.marks) === 12 && x.mark_scheme && x.mark_scheme.level_2_5_to_8) || oldBank[0].questions[1];
   const ladder = MV.buildBandLadder(q);
   assert.ok(ladder && ladder.kind === 'level');
   assert.equal(ladder.rungs.length, 3);

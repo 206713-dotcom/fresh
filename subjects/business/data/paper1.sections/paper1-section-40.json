@@ -58,21 +58,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kestrel Willow Crafts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider kestrel, willow in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Kestrel Willow Crafts [k]. If the case figures (£4,200; £28; £25,200) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including kestrel and willow [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways in which Kestrel Willow Crafts creates added value for its customers.",
+        "model_answer": "Point 1: Turning raw willow rods into finished baskets [k] raises the worth of the material, so the £4,200 of rods becomes baskets sold for £25,200 [app]; this transformation is the source of its £21,000 added value [an].\n\nPoint 2: Weaving by hand in Ghent gives a unique, local product [k], which florists value more than mass-produced containers [app], allowing a £28 price for each basket and a stronger reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£4,200; £28; £25,200)",
-            "Point two: Management can limit the exposure"
+            "Production process increases worth of inputs",
+            "Unique features make output more valuable"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "kestrel willow crafts"
+            "£4,200 of rods becomes £25,200 of baskets",
+            "Hand weaving in Ghent supports a £28 price"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Transformation explains the £21,000 added value",
+            "Uniqueness helps justify the price and reputation"
           ]
         },
         "qwen_marking_keys": {
@@ -1843,7 +1842,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Willowbank Farm Shop.",
+        "question_text": "Explain two stakeholder conflicts at Willowbank Farm Shop as the family weighs supplying a nearby supermarket against keeping its local identity.",
         "model_answer": "Point 1: The family wants to raise the £15 basket price to grow the £75,000 gross profit [k], but regular customers want fair prices in Devon [app], so a price rise could drive them away [an].\n\nPoint 2: Supplying the supermarket could bring more sales than £180,000 [k], but the shop would lose its local identity [app], which matters to customers who value home-grown produce [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -2479,7 +2478,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Harmony Childcare.",
+        "question_text": "Explain two stakeholder conflicts at Harmony Childcare over £400 nursery fees and more places for the local council.",
         "model_answer": "Point 1: Carers want higher pay, but the £470,000 wage bill already consumes most of the £576,000 income [k]; raising wages would cut the £106,000 surplus [app], leaving less for new nursery places [an].\n\nPoint 2: Parents want fees below £400, while the council wants more than 120 places in Melbourne [k]; lowering fees reduces income [app], making it harder to fund the extra places the council requests [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4387,7 +4386,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Willowmead College.",
+        "question_text": "Explain two stakeholder conflicts at Willowmead College as tutors seek higher pay and students want fees below £1,500.",
         "model_answer": "Point 1: Tutors want higher pay, but £1,250,000 already goes on staff and rooms [k]; pay rises would cut the £550,000 gross profit [app], reducing money for new courses in Ottawa [an].\n\nPoint 2: Students want fees below £1,500 while owners want more than 1,200 students [k]; cutting fees lowers revenue [app], making growth harder to fund [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4768,21 +4767,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Emberstone Jewellery in this situation and judge which one is better supported by the case evidence. Consider emberstone, jewellery in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Emberstone Jewellery if the case evidence (£42; £273,000; £110,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of training apprentices at Emberstone Jewellery.",
+        "model_answer": "Point 1: Apprentices could raise output beyond 6,500 rings at £42 [k], increasing the £163,000 added value [app], so the £273,000 revenue can grow [an].\n\nPoint 2: Skilled helpers in Jaipur can maintain quality while the owner designs [k], spreading work [app], which protects the reputation that supports the £42 price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "More workers increase output",
+            "Training spreads work and protects quality"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "emberstone jewellery"
+            "More than 6,500 rings at £42",
+            "Helpers in Jaipur"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Added value of £163,000 can rise",
+            "Quality supports the price"
           ]
         },
         "qwen_marking_keys": {
@@ -5023,7 +5021,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Coralhaven Resort.",
+        "question_text": "Explain two stakeholder conflicts at Coralhaven Resort over building more bungalows and pricing its 18,000 room-nights.",
         "model_answer": "Point 1: Shareholders want the £900,000 gross profit to grow [k], possibly by building more bungalows in Phuket [app], but residents want beaches protected from development [an].\n\nPoint 2: Tourists want room-nights below £150 while shareholders want higher returns [k]; cutting prices reduces the £2,700,000 revenue [app], limiting profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -5151,7 +5149,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of making finished furniture at Mossridge Timber.",
-        "model_answer": "Point 1: Furniture sells for far more than £260 a cubic metre, so turning more of the 9,000 cubic metres into chairs and tables could raise the £840,000 gross profit [k]. Point 2: Using its own boards in Tallinn gives a steady supply and keeps more value in Estonia, reducing reliance on furniture makers, which strengthens the firm's independence [k]. This judgement depends on the evidence in the case about costs, revenue and customer demand [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Furniture sells for far more than £260 a cubic metre [k], so turning more of the 9,000 cubic metres into chairs and tables could raise the £840,000 gross profit [an].\n\nPoint 2: Using its own boards in Tallinn gives a steady supply and keeps more value in Estonia [k], reducing reliance on furniture makers [app], which strengthens the firm's independence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Finished goods earn higher prices",
@@ -5785,21 +5783,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Pennant Slate could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider pennant, slate in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Pennant Slate [k]. If the case figures (£22; £660,000; £400,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including pennant and slate [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of recycling waste slate at Pennant Slate Ltd.",
+        "model_answer": "Point 1: Crushing waste into aggregates creates a product to sell beyond 30,000 tiles at £22 [k], raising the £260,000 gross profit [app], so more of the slate becomes revenue [an].\n\nPoint 2: Less waste sent to landfill cuts disposal costs in Cardiff [k], reducing the £400,000 cost base [app], which improves the firm's environmental reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£22; £660,000; £400,000)",
-            "Point two: Management can limit the exposure"
+            "Recycling creates saleable output",
+            "Less waste cuts disposal costs"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "pennant slate ltd"
+            "More than 30,000 tiles at £22",
+            "Lower costs in Cardiff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Gross profit of £260,000 can rise",
+            "Environmental image improves"
           ]
         },
         "qwen_marking_keys": {
@@ -6294,7 +6291,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Seabright Marine.",
+        "question_text": "Explain two stakeholder conflicts at Seabright Marine over more harbour boat tours and the 22,000 tickets sold at £55.",
         "model_answer": "Point 1: Shareholders want the £360,000 gross profit to grow [k], perhaps with more tours in Halifax [app], but fishers want less harbour traffic [an].\n\nPoint 2: Tourists want more than 22,000 trips at £55 [k], yet extra boats would disturb fishers [app], and cutting trips to please them would reduce the £1,210,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6929,7 +6926,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Bluefern Nursery.",
+        "question_text": "Explain two stakeholder conflicts at Bluefern Nursery over fees of £500 a week and wages for its carers.",
         "model_answer": "Point 1: Carers want higher wages, but the £760,000 wage bill already uses most of the £1,040,000 income [k]; increases would cut the £280,000 gross profit [app], limiting expansion in Perth [an].\n\nPoint 2: Parents want fees below £500 while owners want more than 80 children [k]; lower fees reduce income [app], making growth harder to fund [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -7564,7 +7561,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Palmview Resort.",
+        "question_text": "Explain two stakeholder conflicts at Palmview Resort as shareholders seek more profit from 14,000 room-nights while villagers want water protected.",
         "model_answer": "Point 1: Shareholders want the £900,000 gross profit to grow [k], perhaps with more villas in Bali [app], but villagers want local water protected from heavy use [an].\n\nPoint 2: Guests want room-nights below £200 while shareholders want higher returns [k]; cutting prices reduces the £2,800,000 revenue [app], limiting profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8058,21 +8055,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Fairwind Yachts could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider fairwind, yachts in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Fairwind Yachts [k]. If the case figures (£28,000; £3,920,000; £2,500,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including fairwind and yachts [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of a merger for Fairwind Yachts Ltd.",
+        "model_answer": "Point 1: Sharing a shipyard could reduce the £2,500,000 cost base in Auckland [k], raising the £1,420,000 gross profit [app], as two firms use one site [an].\n\nPoint 2: A larger firm could build more than 140 yachts at £28,000 [k], winning bigger orders [app], so the £3,920,000 revenue can grow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£28,000; £3,920,000; £2,500,000)",
-            "Point two: Management can limit the exposure"
+            "Merger can lower costs",
+            "Merger can increase capacity"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "fairwind yachts ltd"
+            "Shared shipyard in Auckland",
+            "More than 140 yachts"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Gross profit can rise",
+            "Revenue can grow"
           ]
         },
         "qwen_marking_keys": {
@@ -8183,21 +8179,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Hearthside Meals in this situation and judge which one is better supported by the case evidence. Consider hearthside, meals in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Hearthside Meals if the case evidence (£16; £640,000; £500,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Hearthside Meals over the £16 meal price and the council's request for more deliveries.",
+        "model_answer": "Point 1: Workers want higher pay, but the £500,000 wage and food bill uses most of the £640,000 revenue [k]; pay rises would cut the £140,000 surplus [app], leaving less for meals in Dublin [an].\n\nPoint 2: Clients want meals below £16 while the council wants more than 40,000 deliveries [k]; lower prices reduce income [app], making extra meals harder to fund [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Workers seek higher pay",
+            "Clients want low prices and council wants meals"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "hearthside meals"
+            "£500,000 costs and £140,000 surplus",
+            "Meals at £16 and 40,000 deliveries"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Pay rises reduce funds for meals",
+            "Lower prices limit expansion"
           ]
         },
         "qwen_marking_keys": {
@@ -8430,21 +8425,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Sunbeam Solar Private and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider sunbeam, solar in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Sunbeam Solar Private [k]. Whether that outweighs the spending depends on the case figures (£110; £440,000; £170,000) [k]. Point two: Rivals may copy the move or undercut Sunbeam Solar Private in response, changing the competitive balance described in the case, including sunbeam and solar [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of government subsidies for household solar in Adelaide.",
+        "model_answer": "Point 1: Subsidies could cut the cost of more panels [k], raising output beyond 4,000 megawatt-hours at £110 [app], so the £270,000 surplus can grow [an].\n\nPoint 2: Subsidies may attract private competitors to Adelaide [k], challenging the cooperative's £440,000 revenue [app], but competition could lower prices for residents [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Subsidies lower expansion costs",
+            "Subsidies may attract competitors"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "sunbeam solar private"
+            "Beyond 4,000 megawatt-hours",
+            "Competition in Adelaide"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£270,000 surplus can grow",
+            "Lower prices benefit residents"
           ]
         },
         "qwen_marking_keys": {
@@ -8677,21 +8671,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Pinehill Hotels and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider pinehill, hotels in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Pinehill Hotels [k]. Whether that outweighs the spending depends on the case figures (£220; £5,720,000; £4,100,000) [k]. Point two: Rivals may copy the move or undercut Pinehill Hotels in response, changing the competitive balance described in the case, including pinehill and hotels [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits and drawbacks of a franchise for Pinehill Hotels Ltd.",
+        "model_answer": "Point 1: A franchisee could fund a third hotel in Interlaken [k], expanding beyond 26,000 room-nights at £220 [app], without the owners buying the property [an].\n\nPoint 2: Franchise fees reduce the £1,620,000 gross profit [k], and weaker service could harm the brand [app], risking the standards that justify £220 a night [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Franchisee funds expansion",
+            "Fees and quality control are drawbacks"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "pinehill hotels ltd"
+            "Third hotel in Interlaken",
+            "Fees reduce £1,620,000 profit"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More room-nights can be sold",
+            "Brand damage risks the £220 price"
           ]
         },
         "qwen_marking_keys": {
@@ -8802,21 +8795,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Orchard Park Retirement in this situation and judge which one is better supported by the case evidence. Consider orchard, retirement in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Orchard Park Retirement if the case evidence (£4,000; £4,320,000; £3,500,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Orchard Park Retirement as staff seek higher pay and 90 residents want better activities.",
+        "model_answer": "Point 1: Staff want higher pay, but the £3,500,000 care bill already uses most of the £4,320,000 revenue [k]; wage rises would cut the £820,000 gross profit [app], limiting activities for 90 residents [an].\n\nPoint 2: Residents want better activities while owners want the £820,000 profit to grow [k]; more spending on activities reduces profit [app], creating tension over fees of £4,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Staff want higher pay",
+            "Residents want activities and owners want profit"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "orchard park retirement"
+            "£3,500,000 costs and £820,000 profit",
+            "90 residents at £4,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Wages limit activity funds",
+            "Activities reduce profit"
           ]
         },
         "qwen_marking_keys": {
@@ -9299,21 +9291,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Summit Print could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider summit, print in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Summit Print [k]. If the case figures (£4; £720,000; £420,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including summit and print [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of becoming a public limited company for Summit Print Ltd.",
+        "model_answer": "Point 1: Selling shares could raise capital for the new press in Oslo [k], beyond the £300,000 gross profit [app], allowing the firm to print more than 180,000 brochures [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win larger contracts [app], which grows the £720,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£4; £720,000; £420,000)",
-            "Point two: Management can limit the exposure"
+            "Plcs can raise share capital",
+            "Plc status can raise profile"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "summit print ltd"
+            "Capital for a press in Oslo",
+            "More than 180,000 brochures"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£300,000 profit can be exceeded",
+            "Revenue can grow"
           ]
         },
         "qwen_marking_keys": {
@@ -9424,21 +9415,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Goldcrest Farms and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider goldcrest, farms in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Goldcrest Farms [k]. Whether that outweighs the spending depends on the case figures (£320; £2,560,000; £1,700,000) [k]. Point two: Rivals may copy the move or undercut Goldcrest Farms in response, changing the competitive balance described in the case, including goldcrest and farms [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Goldcrest Farms over buying more machinery and the £320 a tonne wheat price.",
+        "model_answer": "Point 1: The family wants to grow the £860,000 profit [k], perhaps by buying more machinery near Winnipeg [app], but neighbours want less noise [an].\n\nPoint 2: Buyers want wheat below £320 a tonne while the family wants higher profit [k]; a lower price reduces the £2,560,000 revenue [app], limiting profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Owners seek profit",
+            "Neighbours want quiet, buyers want low prices"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "goldcrest farms"
+            "£860,000 profit and machinery near Winnipeg",
+            "Price below £320"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Growth conflicts with neighbours",
+            "Lower price cuts revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -9674,21 +9664,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Metrocycle Couriers? Weigh the possible costs against the benefits and reach a justified conclusion. Consider metrocycle, couriers in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Metrocycle Couriers's position in the case, including metrocycle and couriers [k]. That can raise revenue beyond the current figures (£9; £1,800,000; £1,350,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two issues in handing postal routes to Metrocycle Couriers.",
+        "model_answer": "Point 1: A private firm earning £450,000 gross profit may deliver 200,000 parcels more cheaply [k], saving the state money in Bratislava [app], but jobs could be lost [an].\n\nPoint 2: A public service reaches remote areas at a fixed £9 price [k], which a profit-driven firm might avoid [app], leaving some residents underserved [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Private firms may be more efficient",
+            "Public services may reach remote areas"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "metrocycle couriers"
+            "£450,000 profit in Bratislava",
+            "Fixed £9 price"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Efficiency saves money but risks jobs",
+            "Profit motive may leave gaps"
           ]
         },
         "qwen_marking_keys": {
@@ -9799,21 +9788,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Maple Grove Syrup in this situation and judge which one is better supported by the case evidence. Consider maple, grove in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Maple Grove Syrup if the case evidence (£24; £216,000; £60,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of a larger evaporator for Maple Grove Syrup.",
+        "model_answer": "Point 1: A bigger evaporator could boil more than 9,000 bottles at £24 [k], raising the £156,000 added value [app], so the £216,000 revenue can grow [an].\n\nPoint 2: Faster boiling in Montreal makes better use of the short sap season [k], capturing more sap before it spoils [app], which raises output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "More equipment raises output",
+            "Faster processing suits a short season"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "maple grove syrup"
+            "More than 9,000 bottles at £24",
+            "Short sap season in Montreal"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£156,000 added value can rise",
+            "More sap is used productively"
           ]
         },
         "qwen_marking_keys": {
@@ -9923,21 +9911,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Marlow Engineering is likely to face when applying this approach, and explain how it could affect the business. Recommend how Marlow Engineering should respond. Justify your recommendation. Refer to the case evidence, including £25; £2,000,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Marlow Engineering's short-term profit margin [k]. The business should weigh this against the figures in the case (£25; £2,000,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Marlow Engineering to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a partnership with the German firm for Marlow Engineering Ltd.",
+        "model_answer": "Point 1: Shared technology could improve the 80,000 gears at £25 [k], raising the £700,000 gross profit [app], as better designs attract more factory orders [an].\n\nPoint 2: A partner opens new markets in Germany [k], growing the £2,000,000 revenue [app], which helps the Birmingham firm expand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Shared technology improves products",
+            "Partner opens new markets"
           ],
           "application_max_2": [
-            "marlow engineering",
-            "profit",
-            "marlow engineering"
+            "80,000 gears at £25",
+            "Markets in Germany"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "£700,000 profit can rise",
+            "Revenue can grow beyond £2,000,000"
           ]
         },
         "qwen_marking_keys": {
@@ -10048,21 +10035,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Rosevale Care in this situation and judge which one is better supported by the case evidence. Consider rosevale, private in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Rosevale Care if the case evidence (£5,000; £3,600,000; £2,900,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Rosevale Care over pay and activities for its 60 residents paying £5,000 a month.",
+        "model_answer": "Point 1: Workers want higher pay, but the £2,900,000 staff bill uses most of the £3,600,000 revenue [k]; pay rises would cut the £700,000 gross profit [app], limiting activities for 60 residents [an].\n\nPoint 2: Residents want better activities while owners want the £700,000 profit to grow [k]; extra spending reduces profit [app], creating tension over fees of £5,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Workers want higher pay",
+            "Residents want activities and owners want profit"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "rosevale care"
+            "£2,900,000 costs and £700,000 profit",
+            "60 residents at £5,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Wages limit activity funds",
+            "Activities reduce profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10296,21 +10282,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Brightline Rail? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £14; £19,600,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Brightline Rail's position in the case (£14; £19,600,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Brightline Rail can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two issues in the debate about public versus private trains in Stockholm.",
+        "model_answer": "Point 1: Public operation could add carriages to ease crowding for 1,400,000 passengers in Stockholm [k], prioritising service over the £4,200,000 profit [app], but may be less efficient [an].\n\nPoint 2: The private contract gives a clear £19,600,000 cost [k], which helps the government budget [app], but a state operator may face fewer incentives to improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Public services may improve capacity",
+            "Private contracts give cost clarity"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "brightline rail"
+            "1,400,000 passengers in Stockholm",
+            "Cost of £19,600,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Service may improve",
+            "Efficiency incentives may weaken"
           ]
         },
         "qwen_marking_keys": {
@@ -10421,21 +10406,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Petals could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider petals, trader in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Petals [k]. If the case figures (£600; £540,000; £230,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including petals and trader [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of hiring assistants at Petals & Co.",
+        "model_answer": "Point 1: Assistants could take on more than 900 events at £600 [k], raising the £310,000 added value [app], so the £540,000 revenue can grow [an].\n\nPoint 2: Extra help in Durban reduces the owner's workload [k], allowing time to design better arrangements [app], which protects the quality behind £600 events [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£600; £540,000; £230,000)",
-            "Point two: Management can limit the exposure"
+            "More staff increase capacity",
+            "Help frees time for design"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "petals"
+            "More than 900 events at £600",
+            "Less workload in Durban"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£310,000 added value can rise",
+            "Quality supports the price"
           ]
         },
         "qwen_marking_keys": {
@@ -10547,21 +10531,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Hollins Print Partnership? Weigh the possible costs against the benefits and reach a justified conclusion. Consider hollins, print in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Hollins Print Partnership's position in the case, including hollins and print [k]. That can raise revenue beyond the current figures (£0.40; £200,000; £110,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a fourth partner for Hollins Print Partnership.",
+        "model_answer": "Point 1: The £15,000 could fund a digital press [k], helping print more than 500,000 cards at £0.40 [app], which would grow the £90,000 gross profit [an].\n\nPoint 2: Another partner shares work and decisions in Glasgow [k], reducing the load on three printers [app], which helps the firm meet more orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "New partner adds capital",
+            "Partner shares work"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "hollins print partnership"
+            "£15,000 for a digital press",
+            "Work shared in Glasgow"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£90,000 profit can rise",
+            "More orders can be met"
           ]
         },
         "qwen_marking_keys": {
@@ -10672,21 +10655,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Azure Coast Hotels and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider azure, coast in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Azure Coast Hotels [k]. Whether that outweighs the spending depends on the case figures (£260; £7,800,000; £5,600,000) [k]. Point two: Rivals may copy the move or undercut Azure Coast Hotels in response, changing the competitive balance described in the case, including azure and coast [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Azure Coast Hotels over £260 room-nights and the £2,200,000 gross profit.",
+        "model_answer": "Point 1: Shareholders want the £2,200,000 gross profit to grow [k], perhaps with more rooms in Nice [app], but residents want less traffic [an].\n\nPoint 2: Guests want room-nights below £260 while shareholders want higher returns [k]; cutting prices reduces the £7,800,000 revenue [app], limiting profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Owners seek profit growth",
+            "Residents want less traffic, guests want low prices"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "azure coast hotels"
+            "£2,200,000 profit and rooms in Nice",
+            "Prices below £260"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Expansion conflicts with residents",
+            "Lower prices cut revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -11169,21 +11151,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Ashgrove Medical? Weigh the possible costs against the benefits and reach a justified conclusion. Consider ashgrove, medical in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Ashgrove Medical's position in the case, including ashgrove and medical [k]. That can raise revenue beyond the current figures (£95; £1,520,000; £1,050,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits and drawbacks of a franchise for Ashgrove Medical Ltd.",
+        "model_answer": "Point 1: A franchisee could fund a new clinic in Nottingham [k], treating more than 16,000 patients at £95 [app], without the owners paying for premises [an].\n\nPoint 2: Fees reduce the £470,000 gross profit [k], and weaker clinical standards could harm the brand [app], risking patient trust in Nottingham [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Franchisee funds expansion",
+            "Fees and quality control are drawbacks"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "ashgrove medical ltd"
+            "New clinic in Nottingham",
+            "Fees reduce £470,000 profit"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More patients can be treated",
+            "Brand damage risks trust"
           ]
         },
         "qwen_marking_keys": {
@@ -11294,21 +11275,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Hillcrest Foods and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider hillcrest, foods in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Hillcrest Foods [k]. Whether that outweighs the spending depends on the case figures (£20; £1,800,000; £1,200,000) [k]. Point two: Rivals may copy the move or undercut Hillcrest Foods in response, changing the competitive balance described in the case, including hillcrest and foods [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Hillcrest Foods after a rival cut prices on maize flour in Kampala.",
+        "model_answer": "Point 1: The family wants to raise the £600,000 profit [k], perhaps by cutting the £1,200,000 costs in Kampala [app], but workers fear job losses [an].\n\nPoint 2: Customers want bags below £20 after the rival's price cut [k], but lower prices reduce the £1,800,000 revenue [app], limiting profit and jobs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Owners seek profit",
+            "Workers want security and customers want low prices"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "hillcrest foods"
+            "£600,000 profit and £1,200,000 costs",
+            "Price below £20 in Kampala"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cost cuts threaten jobs",
+            "Price cuts reduce revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -11419,21 +11399,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Millstone Grain in this situation and judge which one is better supported by the case evidence. Consider millstone, grain in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Millstone Grain if the case evidence (£500; £10,000,000; £7,000,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of packaged flour for Millstone Grain Ltd.",
+        "model_answer": "Point 1: Packaged flour sells for more than £500 a tonne [k], so converting some of the 20,000 tonnes could raise the £3,000,000 gross profit [app], adding value in Saskatoon [an].\n\nPoint 2: Selling to supermarkets diversifies customers [k], reducing reliance on bakeries [app], which strengthens the firm's position [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Finished products earn higher prices",
+            "Diversification reduces reliance"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "millstone grain ltd"
+            "More than £500 a tonne",
+            "Value added in Saskatoon"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£3,000,000 profit can rise",
+            "Customer base is broader"
           ]
         },
         "qwen_marking_keys": {
@@ -11543,21 +11522,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Coastline Ferries's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £22; £3,960,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Coastline Ferries's customers may respond differently to the change (£22; £3,960,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Coastline Ferries should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two arguments about public versus private ferry services in Waterford.",
+        "model_answer": "Point 1: A public service could cut fares below £22 for 180,000 passengers in Waterford [k], helping island residents [app], but may lose the £1,060,000 efficiency of the private firm [an].\n\nPoint 2: The private firm gives a clear £3,960,000 cost [k], which aids planning [app], while public operation may be slower to improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Public services may lower fares",
+            "Private contracts give cost clarity"
           ],
           "application_max_2": [
-            "coastline ferries",
-            "customers",
-            "coastline ferries"
+            "Fares below £22 in Waterford",
+            "Cost of £3,960,000"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Lower fares help residents",
+            "Public operation may be slow"
           ]
         },
         "qwen_marking_keys": {
@@ -11668,21 +11646,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Lavender Lane Soaps in this situation and judge which one is better supported by the case evidence. Consider lavender, soaps in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Lavender Lane Soaps if the case evidence (£15; £330,000; £95,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of hiring a helper and opening a shop.",
+        "model_answer": "Point 1: A helper could make more than 22,000 bars at £15 [k], raising the £235,000 added value [app], so the £330,000 revenue can grow [an].\n\nPoint 2: A shop in Marseille gives direct customer contact [k], helping sell bars at full price without gift-shop margins [app], which raises revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Extra staff raise output",
+            "Direct sales improve margin"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "lavender lane soaps"
+            "More than 22,000 bars at £15",
+            "Shop in Marseille"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£235,000 added value can rise",
+            "Direct sales raise revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -11792,21 +11769,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Lakeside Print could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider lakeside, print in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Lakeside Print [k]. If the case figures (£5; £1,200,000; £700,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including lakeside and print [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of becoming a public limited company for Lakeside Print Ltd.",
+        "model_answer": "Point 1: Selling shares could raise capital for a new press in Lausanne [k], beyond the £500,000 gross profit [app], allowing more than 240,000 brochures [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win tourist contracts [app], which grows the £1,200,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£5; £1,200,000; £700,000)",
-            "Point two: Management can limit the exposure"
+            "Plcs can raise share capital",
+            "Plc status can raise profile"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "lakeside print ltd"
+            "Capital for a press in Lausanne",
+            "More than 240,000 brochures"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£500,000 profit can be exceeded",
+            "Revenue can grow"
           ]
         },
         "qwen_marking_keys": {
@@ -11916,21 +11892,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Marina Bay Charters and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider marina, charters in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Marina Bay Charters [k]. Whether that outweighs the spending depends on the case figures (£85; £1,360,000; £950,000) [k]. Point two: Rivals may copy the move or undercut Marina Bay Charters in response, changing the competitive balance described in the case, including marina and charters [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Marina Bay Charters over £85 sailing tickets, harbour noise and shareholder profit.",
+        "model_answer": "Point 1: Shareholders want the £410,000 gross profit to grow [k], perhaps with more trips in Valletta [app], but residents complain about harbour noise [an].\n\nPoint 2: Tourists want tickets below £85 while shareholders want higher returns [k]; lower prices reduce the £1,360,000 revenue [app], limiting profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Owners seek profit growth",
+            "Residents want quiet and tourists want low prices"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "marina bay charters"
+            "£410,000 profit and more trips",
+            "Prices below £85"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More trips conflict with residents",
+            "Lower prices cut revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -12041,21 +12016,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Marlstone Quarry and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider marlstone, quarry in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Marlstone Quarry [k]. Whether that outweighs the spending depends on the case figures (£26; £3,640,000; £2,500,000) [k]. Point two: Rivals may copy the move or undercut Marlstone Quarry in response, changing the competitive balance described in the case, including marlstone and quarry [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of making garden stone at Marlstone Quarry Ltd.",
+        "model_answer": "Point 1: Garden stone can sell above £26 a tonne [k], so converting some of the 140,000 tonnes could raise the £1,140,000 gross profit [app], adding value in Bath [an].\n\nPoint 2: A premium product reduces reliance on construction demand [k], steadying sales [app], which makes the firm more resilient [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Premium products earn more",
+            "Diversification steadies sales"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "marlstone quarry ltd"
+            "More than £26 a tonne",
+            "Value added in Bath"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£1,140,000 profit can rise",
+            "Resilience improves"
           ]
         },
         "qwen_marking_keys": {
@@ -12166,21 +12140,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Aurora Grid in this situation and judge which one is better supported by the case evidence. Consider aurora, private in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Aurora Grid if the case evidence (£20; £72,000,000; £56,000,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two issues in the debate about public ownership of the electricity grid.",
+        "model_answer": "Point 1: Public ownership could invest in resilience for 300,000 customers in Helsinki [k], reducing storm outages [app], rather than focusing on the £16,000,000 profit [an].\n\nPoint 2: The private firm has a clear £20 charge and £72,000,000 revenue [k], giving predictable costs [app], but a state operator may be less efficient [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Public ownership may prioritise service",
+            "Private contracts give cost clarity"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "aurora grid co"
+            "300,000 customers in Helsinki",
+            "Charge of £20"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Resilience may improve",
+            "Efficiency may be lost"
           ]
         },
         "qwen_marking_keys": {
@@ -12291,21 +12264,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Wickerwell Baskets could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider wickerwell, baskets in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Wickerwell Baskets [k]. If the case figures (£36; £306,000; £90,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including wickerwell and baskets [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits of hiring weavers and a larger workshop.",
+        "model_answer": "Point 1: Two weavers could make more than 8,500 baskets at £36 [k], raising the £216,000 added value [app], so the £306,000 revenue can grow [an].\n\nPoint 2: A larger workshop in Gdansk allows more workstations [k], improving efficiency [app], which helps the firm meet more home-decorator orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£36; £306,000; £90,000)",
-            "Point two: Management can limit the exposure"
+            "More workers raise output",
+            "More space improves efficiency"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "wickerwell baskets"
+            "More than 8,500 baskets at £36",
+            "More workstations in Gdansk"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£216,000 added value can rise",
+            "More orders can be met"
           ]
         },
         "qwen_marking_keys": {
@@ -12415,21 +12387,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Oakmont Printers could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider oakmont, printers in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Oakmont Printers [k]. If the case figures (£0.50; £160,000; £90,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including oakmont and printers [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of becoming a public limited company for Oakmont Printers Ltd.",
+        "model_answer": "Point 1: Selling shares could raise capital for a new press in Dresden [k], beyond the £70,000 gross profit [app], allowing more than 320,000 leaflets [an].\n\nPoint 2: Plc status raises the firm's profile [k], helping win larger contracts [app], which grows the £160,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£0.50; £160,000; £90,000)",
-            "Point two: Management can limit the exposure"
+            "Plcs can raise share capital",
+            "Plc status can raise profile"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "oakmont printers ltd"
+            "Capital for a press in Dresden",
+            "More than 320,000 leaflets"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "£70,000 profit can be exceeded",
+            "Revenue can grow"
           ]
         },
         "qwen_marking_keys": {
@@ -12540,21 +12511,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Ashleigh Care in this situation and judge which one is better supported by the case evidence. Consider ashleigh, private in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Ashleigh Care if the case evidence (£4,800; £2,592,000; £2,000,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Ashleigh Care as workers seek higher pay and 45 residents want better activities.",
+        "model_answer": "Point 1: Workers want higher pay, but the £2,000,000 staff bill uses most of the £2,592,000 revenue [k]; wage rises would cut the £592,000 gross profit [app], limiting activities for 45 residents in Limerick [an].\n\nPoint 2: Residents want better activities while owners want the £592,000 profit to grow [k]; extra spending reduces profit [app], creating tension over fees of £4,800 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Workers want higher pay",
+            "Residents want activities and owners want profit"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ashleigh care"
+            "£2,000,000 costs and £592,000 profit",
+            "45 residents at £4,800"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Wages limit activity funds",
+            "Activities reduce profit"
           ]
         },
         "qwen_marking_keys": {

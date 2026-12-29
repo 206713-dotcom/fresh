@@ -940,7 +940,7 @@
       indexP: null, bankP: null, active: null
     },
     2: {
-      paper: 2, indexFile: 'paper2-index.json', total: 3000,
+      paper: 2, indexFile: 'paper2-index.json', total: 3300,
       raw: n => DATA + 'paper2.sections/paper2-section-' + n + '.json',
       cache: Object.create(null), pending: Object.create(null),
       indexP: null, bankP: null, active: null
@@ -991,7 +991,25 @@
     this.all = [];
     this.loading = null;
     this.full = false;
+    /* left_out: 1-based places in the bank that the site does not offer (Paper 1's check, and the old
+       machine-made Paper 2 cases). They stay in the bank so saved answers and bookmarks still open. */
+    this.leftOut = new Set(((index && index.left_out) || []).map(Number));
   }
+  /* How many cases the bank offers: everything except left_out. */
+  LazyBank.prototype.offered = function () {
+    return Math.max(0, (Number(this.total) || 0) - this.leftOut.size);
+  };
+  /* A chunk is only fetched when it holds at least one offered case (the 55 old Paper 2 chunks hold none). */
+  LazyBank.prototype.chunkHasOffered = function (n) {
+    if (!this.leftOut.size) return true;
+    const m = this.meta(n), a = +m.start || 0, b = +m.end || 0;
+    for (let g = a; g <= b; g++) if (!this.leftOut.has(g)) return true;
+    return false;
+  };
+  LazyBank.prototype.needed = function () {
+    if (!this.neededList) this.neededList = this.sections.filter(sec => this.chunkHasOffered(+sec.n));
+    return this.neededList;
+  };
   LazyBank.prototype.meta = function (n) {
     for (let i = 0; i < this.sections.length; i++) if (+this.sections[i].n === n) return this.sections[i];
     return { n: n, start: (n - 1) * this.sectionSize + 1, end: n * this.sectionSize };
@@ -1066,12 +1084,13 @@
   };
   LazyBank.prototype.rebuild = function () {
     const cfg = this.cfg, out = [];
-    this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr) out.push.apply(out, arr); });
+    this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr && this.chunkHasOffered(+sec.n)) out.push.apply(out, arr); });
     this.all = out;
-    this.full = this.sections.length > 0 && this.sections.every(sec => !!cfg.cache[sec.n]);
+    const need = this.needed();
+    this.full = need.length > 0 && need.every(sec => !!cfg.cache[sec.n]);
   };
   LazyBank.prototype.filter = function (fn) {
-    this.prefetch(); if (this.cfg.paper === 1) this.kept('1');
+    this.prefetch(); this.kept('1');
     const out = this.leftOut || new Set();
     return Array.prototype.filter.call(this.all, sc => !out.has(placeOf(sc.scenario_id)) && fn(sc));
   };
@@ -1082,9 +1101,9 @@
   LazyBank.prototype.loadAll = function () {
     if (this.loading) return this.loading;
     if (this.full) return Promise.resolve(this);
-    const cfg = this.cfg, missing = this.sections.map(sec => sec.n).filter(n => !cfg.cache[n]);
+    const cfg = this.cfg, missing = this.needed().map(sec => sec.n).filter(n => !cfg.cache[n]);
     if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
-    status(cfg.paper, 'Searching all ' + Number(this.total).toLocaleString('en-GB') + ' case studies…');
+    status(cfg.paper, 'Searching all ' + this.offered().toLocaleString('en-GB') + ' case studies…');
     this.loading = Promise.all(missing.map(n => loadChunk(cfg, n))).then(() => {
       this.loading = null; this.rebuild(); status(cfg.paper, ''); return this;
     }, () => {
@@ -1128,7 +1147,16 @@
     return globalCase;
   }
   function initialSection(cfg, index, at) {
-    const g = globalPosition(cfg, index, savedUnit(), at);
+    let g = globalPosition(cfg, index, savedUnit(), at);
+    /* Paper 2: the old machine-made cases are left out (left_out), so a fresh visitor (or an old saved place)
+       starts on the first case the site offers instead of downloading a chunk that is never shown. */
+    if (cfg.paper === 2) {
+      const out = new Set(((index && index.left_out) || []).map(Number));
+      if (out.has(g)) {
+        const total = Number(index && index.total) || 0;
+        for (let k = 1; k <= total; k++) if (!out.has(k)) { g = k; break; }
+      }
+    }
     for (let i = 0; i < index.sections.length; i++) {
       const sec = index.sections[i];
       if (g >= +sec.start && g <= +sec.end) return +sec.n;

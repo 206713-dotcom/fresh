@@ -55,21 +55,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Marrowgate Steel? Weigh the possible costs against the benefits and reach a justified conclusion. Consider marrowgate, steel in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Marrowgate Steel's position in the case, including marrowgate and steel [k]. That can raise revenue beyond the current figures (£64,000,000; 7.4%; 9.25%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 9.25% interest rate on Marrowgate Steel Ltd.",
+        "model_answer": "Point 1: The furnace loan becomes costly [k]. Borrowing £9,000,000 at 9.25% adds £832,500 of interest a year [app], which is £112,500 more than the £720,000 furnace hire and must be paid before the line earns anything [an].\n\nPoint 2: Builders who buy steel on credit cut orders [k]. Higher repayments squeeze Peruvian construction firms [app], so demand for reinforcing bars falls just as Marrowgate needs volume to cover its fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Borrowing becomes more expensive",
+            "Credit-financed construction demand falls"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "marrowgate steel ltd"
+            "£9,000,000 at 9.25% costs £832,500 a year",
+            "Hiring furnaces costs £720,000 a year"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Interest is paid before the investment earns revenue",
+            "Fewer orders spread fixed costs over fewer tonnes"
           ]
         },
         "qwen_marking_keys": {
@@ -179,21 +178,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Quillhaven Paper? Weigh the possible costs against the benefits and reach a justified conclusion. Consider quillhaven, paper in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Quillhaven Paper's position in the case, including quillhaven and paper [k]. That can raise revenue beyond the current figures (£780; £46; £18) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the carbon levy may affect Quillhaven Paper Ltd.",
+        "model_answer": "Point 1: Costs rise on every tonne dried [k]. The £46 levy adds £1,932,000 a year to a business charging £780 a tonne [app], and because paper buyers can switch supplier easily much of that cannot be passed on, so the margin on each tonne shrinks [an].\n\nPoint 2: Investment in electric dryers becomes more attractive [k]. The £18 a tonne paid for collected paper offsets part of the £3,600,000 conversion [app], reducing exposure to future carbon taxes and strengthening the recycled brand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Levy raises operating costs",
+            "Levy rewards cleaner technology"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "quillhaven paper ltd"
+            "£1,932,000 a year on 42,000 tonnes at £46",
+            "£18 a tonne received for collected paper"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Buyers resist higher prices so margins fall",
+            "Conversion cost is partly offset by recycling income"
           ]
         },
         "qwen_marking_keys": {
@@ -555,21 +553,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Silverbeck Laundry could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider silverbeck, laundry in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Silverbeck Laundry [k]. If the case figures (£1.45; £0.06; £640,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including silverbeck and laundry [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the water charge and limit may affect Silverbeck Laundry Ltd.",
+        "model_answer": "Point 1: The doubled charge raises operating costs [k]. At £0.06 a kilogram on 2,800,000 kilograms Silverbeck pays £168,000 a year [app], and hotels compare laundry prices closely, so most of it must be absorbed and the margin on each kilogram falls [an].\n\nPoint 2: The 2,400,000 kilogram limit caps output [k]. Silverbeck can no longer process 400,000 kilograms of linen sent by its 60 hotels [app], so it must turn work away or spend £640,000 on recycling equipment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£1.45; £0.06; £640,000)",
-            "Point two: Management can limit the exposure"
+            "Charge raises operating costs",
+            "Limit caps throughput"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "silverbeck laundry ltd"
+            "£168,000 a year at £0.06 a kilogram",
+            "400,000 kilograms above the limit"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Hotels resist price rises so margin falls",
+            "Growth is blocked with the 60 hotels"
           ]
         },
         "qwen_marking_keys": {
@@ -680,21 +677,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Kestrelford Cycles? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 480,000 bikes; £95, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Kestrelford Cycles's position in the case (480,000 bikes; £95) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Kestrelford Cycles can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 14% tariff on Kestrelford Cycles plc.",
+        "model_answer": "Point 1: Each bike becomes dearer in Germany [k]. A £95 bicycle carries £13.30 of tariff [app], so German buyers comparing it with European-made bikes switch, and Kestrelford sells fewer of its 480,000 units [an].\n\nPoint 2: Building inside the bloc avoids the barrier [k]. A German factory would sell tariff-free but must match Bangladeshi costs [app]; the 6% depreciation of the taka already helps exports, so the business must weigh that against moving [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Export price rises",
+            "Local production avoids the tariff"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "kestrelford cycles"
+            "£13.30 on every £95 bike",
+            "Taka down 6% against the pound"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher price cuts German demand",
+            "Moving loses low wage costs"
           ]
         },
         "qwen_marking_keys": {
@@ -805,21 +801,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Tanager Confectionery's customers and its competitors, and assess whether the overall impact on Tanager Confectionery is likely to be positive or negative. Refer to the case evidence, including £27,500,000; 310 staff, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Tanager Confectionery [k]. For competitors, it may prompt a similar response or make Tanager Confectionery more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Tanager Confectionery is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of rising costs on Tanager Confectionery Ltd.",
+        "model_answer": "Point 1: Margins are squeezed [k]. Inflation at 8.9%, an 11% wage rise and cocoa up 17% all raise unit costs [app], so unless the £2.50 bar price rises, profit on the output behind £27,500,000 of revenue falls [an].\n\nPoint 2: A 6% rise may not be enough [k]. Moving the bar to £2.65 recovers only part of an 11% wage increase [app], and shoppers facing 8.9% inflation may trade down to cheaper brands, so volume falls as well as margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Unit costs rise",
+            "Price rise is smaller than cost rise"
           ],
           "application_max_2": [
-            "tanager confectionery",
-            "customers",
-            "tanager confectionery"
+            "8.9% inflation, 11% wages, cocoa up 17%",
+            "6% rise takes the bar to £2.65"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Profit per bar falls if prices hold",
+            "Demand may fall at higher prices"
           ]
         },
         "qwen_marking_keys": {
@@ -929,21 +924,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Ridgecombe Tannery may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 18,000 tonnes; £34, in your answer.",
-        "model_answer": "A risk Ridgecombe Tannery may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (18,000 tonnes; £34) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the pollution may affect Ridgecombe Tannery Ltd.",
+        "model_answer": "Point 1: The business faces direct penalties [k]. A £34 levy on 18,000 tonnes costs £612,000 a year [app], a large sum for a tannery selling to price-sensitive shoe makers, so profit falls sharply [an].\n\nPoint 2: Reputation and orders are at risk [k]. Shoe brands audit their suppliers' water records [app], so evidence that effluent kills fish could lose Ridgecombe contracts worth more than the levy itself [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Financial penalties",
+            "Reputation and contracts at risk"
           ],
           "application_max_2": [
-            "ridgecombe tannery",
-            "cash flow",
-            "ridgecombe tannery"
+            "£612,000 a year on 18,000 tonnes",
+            "Shoe makers audit water records"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Profit falls on low-margin hides",
+            "Lost contracts exceed the levy"
           ]
         },
         "qwen_marking_keys": {
@@ -1050,21 +1044,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Waxwing Optics is likely to face when applying this approach, and explain how it could affect the business. Recommend how Waxwing Optics should respond. Justify your recommendation. Refer to the case evidence, including 260,000 units; 11%, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Waxwing Optics's short-term profit margin [k]. The business should weigh this against the figures in the case (260,000 units; 11%) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Waxwing Optics to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 11% appreciation on Waxwing Optics plc.",
+        "model_answer": "Point 1: Export prices rise in foreign currency [k]. An 11% appreciation makes each EUR 41 lens cost more euros unless Waxwing accepts a lower margin [app], and with the Vietnamese rival at EUR 35 the gap is already EUR 6 [an].\n\nPoint 2: Imported inputs become cheaper [k]. Glass blanks and coatings bought abroad cost fewer korunas [app], which softens the squeeze but is small beside the loss of competitiveness on 260,000 lenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Export prices rise",
+            "Imported inputs cheaper"
           ],
           "application_max_2": [
-            "waxwing optics",
-            "profit",
-            "waxwing optics"
+            "EUR 41 against a rival price of EUR 35",
+            "Gap of EUR 6 a lens"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Margin must absorb the currency rise",
+            "Input saving is smaller than lost sales"
           ]
         },
         "qwen_marking_keys": {
@@ -1175,21 +1168,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Dunlarkin Quarry's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 220,000 tonnes; £38, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Dunlarkin Quarry's customers may respond differently to the change (220,000 tonnes; £38) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Dunlarkin Quarry should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the new royalty on Dunlarkin Quarry Ltd.",
+        "model_answer": "Point 1: Profit falls on every tonne sold [k]. The 7% royalty takes £585,200 from £8,360,000 of sales [app], and builders can buy granite from rival quarries, so Dunlarkin cannot easily pass it on [an].\n\nPoint 2: The case for raising the price strengthens [k]. Moving from £38 to £41 adds £660,000 of revenue on 220,000 tonnes [app], but diesel is up 22%, so the increase may only restore the margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Royalty reduces profit",
+            "Higher price becomes more attractive"
           ],
           "application_max_2": [
-            "dunlarkin quarry",
-            "customers",
-            "dunlarkin quarry"
+            "£585,200 from £8,360,000 of sales",
+            "£3 rise adds £660,000"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Buyers can switch quarry",
+            "Diesel up 22% absorbs the gain"
           ]
         },
         "qwen_marking_keys": {
@@ -1301,21 +1293,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Fenmoss Nursery could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider fenmoss, nursery in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Fenmoss Nursery [k]. If the case figures (£3.80; 5%; £410,000,) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including fenmoss and nursery [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the levy and the peat ban may affect Fenmoss Nursery Ltd.",
+        "model_answer": "Point 1: Energy costs rise [k]. The 5% levy adds £20,500 to a £410,000 fuel bill [app], and heat is unavoidable in Icelandic greenhouses, so the cost must come out of 950,000 pots sold at £3.80, squeezing each margin [an].\n\nPoint 2: The peat ban forces a costly input change [k]. Coconut compost costs 18% more than peat [app], raising the price of every pot while garden centres resist increases, so Fenmoss may lose price-sensitive customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£3.80; 5%; £410,000,)",
-            "Point two: Management can limit the exposure"
+            "Energy costs rise",
+            "Input change raises costs"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "fenmoss nursery ltd"
+            "£20,500 on a £410,000 fuel bill",
+            "Coconut compost costs 18% more"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Heat cannot be cut in greenhouses",
+            "Garden centres resist price rises"
           ]
         },
         "qwen_marking_keys": {
@@ -1426,21 +1417,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Pikebrook Fisheries could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider pikebrook, fisheries in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Pikebrook Fisheries [k]. If the case figures (£2,150; 20%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including pikebrook and fisheries [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of Italy's 2,400 tonne quota on Pikebrook Fisheries Ltd's 3,200 tonne tuna catch.",
+        "model_answer": "Point 1: Sales to Italy are capped [k]. The 2,400 tonne quota leaves 800 tonnes of the 3,200 tonne catch without an Italian buyer [app], so Pikebrook must find another market before the tuna spoils [an].\n\nPoint 2: Selling the surplus elsewhere lowers revenue [k]. Kenyan buyers know the fish cannot go to Italy and will offer less than £2,150 a tonne [app], while the 20% tariff above the quota makes shipping to Italy unattractive, so income per tonne falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£2,150; 20%) are",
-            "Point two: Management can limit the exposure"
+            "Italian sales capped",
+            "Surplus must be sold cheaply"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "pikebrook fisheries ltd"
+            "800 tonnes above the 2,400 tonne quota",
+            "20% tariff above the quota"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Perishable fish must be sold quickly",
+            "Lower price per tonne cuts income"
           ]
         },
         "qwen_marking_keys": {
@@ -1552,21 +1542,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Ashcombe Chemicals's customers and its competitors, and assess whether the overall impact on Ashcombe Chemicals is likely to be positive or negative. Refer to the case evidence, including £118,000,000; £21,000,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Ashcombe Chemicals [k]. For competitors, it may prompt a similar response or make Ashcombe Chemicals more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Ashcombe Chemicals is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the higher corporation tax on Ashcombe Chemicals plc.",
+        "model_answer": "Point 1: Retained profit falls [k]. Paying 25% instead of 22% takes three percentage points more of profit [app], so less is left from £118,000,000 of revenue to fund the £14,000,000 expansion [an].\n\nPoint 2: The choice of finance shifts towards borrowing [k]. A £14,000,000 loan at 4.5% costs £630,000 a year [app], and although interest is a cost, the tax change makes debt relatively more attractive than using reserves, raising financial risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Retained profit falls",
+            "Borrowing becomes relatively attractive"
           ],
           "application_max_2": [
-            "ashcombe chemicals",
-            "customers",
-            "ashcombe chemicals"
+            "25% instead of 22% of profit",
+            "£630,000 annual interest"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Less internal finance for expansion",
+            "Higher interest commitments raise risk"
           ]
         },
         "qwen_marking_keys": {
@@ -1677,21 +1666,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Thrushwell Cosmetics could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider thrushwell, cosmetics in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Thrushwell Cosmetics [k]. If the case figures (£2.10; 30%; £900,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including thrushwell and cosmetics [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the animal testing allegation may affect Thrushwell Cosmetics Ltd.",
+        "model_answer": "Point 1: Retail access is threatened [k]. Two chains worth 30% of sales may delist the brand [app], removing £4,662,000 of revenue from 2,220,000 bottles and leaving factory capacity unused [an].\n\nPoint 2: The brand's reputation may be damaged [k]. Shampoo buyers switch brands easily and social media spreads allegations quickly [app], so Thrushwell may need £900,000 for certification and reformulation to win back trust [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£2.10; 30%; £900,000)",
-            "Point two: Management can limit the exposure"
+            "Retail access threatened",
+            "Brand reputation damaged"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "thrushwell cosmetics ltd"
+            "30% of sales worth £4,662,000",
+            "£900,000 certification cost"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lost revenue leaves capacity idle",
+            "Rebuilding trust is expensive"
           ]
         },
         "qwen_marking_keys": {
@@ -1800,21 +1788,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Bramblewick Toys is likely to face when applying this approach, and explain how it could affect the business. Recommend how Bramblewick Toys should respond. Justify your recommendation. Refer to the case evidence, including 3,600,000 units; £4.80, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Bramblewick Toys's short-term profit margin [k]. The business should weigh this against the figures in the case (3,600,000 units; £4.80) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Bramblewick Toys to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the multinational's arrival may affect Bramblewick Toys plc.",
+        "model_answer": "Point 1: Price competition intensifies [k]. The rival sells at £4.08 against Bramblewick's £4.80 [app], so retailers will demand discounts on 3,600,000 units, cutting the margin per toy [an].\n\nPoint 2: The depreciation offers some relief [k]. The leu's 7% fall makes Romanian costs cheaper in pound terms [app], helping Bramblewick quote lower pound prices, though not enough to close a 15% gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price competition intensifies",
+            "Depreciation lowers export prices"
           ],
           "application_max_2": [
-            "bramblewick toys",
-            "profit",
-            "bramblewick toys"
+            "£4.08 against £4.80",
+            "Leu down 7% against the pound"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Retailers demand discounts",
+            "Currency gain cannot close 15%"
           ]
         },
         "qwen_marking_keys": {
@@ -1925,21 +1912,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Calderby Hotels's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £19,600,000; £5,000,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Calderby Hotels's customers may respond differently to the change (£19,600,000; £5,000,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Calderby Hotels should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 12% appreciation on Calderby Hotels Ltd.",
+        "model_answer": "Point 1: American tourists find Costa Rica more expensive [k]. A 12% rise in the colon raises the pound price of a room [app], so Calderby risks losing bookings from the market that fills its 420 rooms [an].\n\nPoint 2: Imported costs fall [k]. Food, wine and equipment bought in pounds now cost fewer colones [app], protecting the margin on £19,600,000 of revenue, though the saving is small beside lost tourist demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Rooms dearer for foreign tourists",
+            "Imported supplies cheaper"
           ],
           "application_max_2": [
-            "calderby hotels",
-            "customers",
-            "calderby hotels"
+            "12% rise in the colon",
+            "Pound purchases cost fewer colones"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Bookings fall across 420 rooms",
+            "Input saving is small"
           ]
         },
         "qwen_marking_keys": {
@@ -2171,21 +2157,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Ironbark Mining? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 540,000 tonnes; £1,850, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Ironbark Mining's position in the case (540,000 tonnes; £1,850) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Ironbark Mining can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 9% tariff on Ironbark Mining plc.",
+        "model_answer": "Point 1: Revenue per tonne falls or the price rises [k]. The tariff is £166.50 on every £1,850 tonne [app], so Chinese smelters will demand a lower price for the 540,000 tonnes, cutting Ironbark's income [an].\n\nPoint 2: The case for processing locally grows [k]. A £210,000,000 smelter would sell metal rather than ore and avoid the raw-material tariff [app], but the sum is huge against one mine's output, so financing it is risky [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Revenue per tonne falls",
+            "Local processing avoids the tariff"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ironbark mining"
+            "£166.50 on every £1,850 tonne",
+            "£210,000,000 smelter"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Chinese buyers push the price down",
+            "Financing a smelter is risky"
           ]
         },
         "qwen_marking_keys": {
@@ -2296,21 +2281,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Larkmoor Bus Co's customers and its competitors, and assess whether the overall impact on Larkmoor Bus Co is likely to be positive or negative. Refer to the case evidence, including £0.65; 26%, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Larkmoor Bus Co [k]. For competitors, it may prompt a similar response or make Larkmoor Bus Co more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Larkmoor Bus Co is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the fuel subsidy cut on Larkmoor Bus Co Ltd.",
+        "model_answer": "Point 1: Operating costs rise [k]. Diesel up 26% hits all 180 buses on every route [app], so the cost of each of the 24,000,000 journeys rises while fares are capped [an].\n\nPoint 2: Service cuts become likely [k]. With fares fixed and revenue at £15,600,000, Larkmoor may withdraw 20 buses [app], reducing frequency and losing passengers who find other transport [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Operating costs rise",
+            "Service reductions likely"
           ],
           "application_max_2": [
-            "larkmoor bus co",
-            "customers",
-            "larkmoor bus co"
+            "Diesel up 26% across 180 buses",
+            "Revenue £15,600,000 with fares capped"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Cost per journey rises",
+            "Lost passengers may not return"
           ]
         },
         "qwen_marking_keys": {
@@ -2420,21 +2404,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Veritydown Dairy may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £0.42; £780,000, in your answer.",
-        "model_answer": "A risk Veritydown Dairy may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£0.42; £780,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the pollution fine may affect Veritydown Dairy Ltd.",
+        "model_answer": "Point 1: Profit is reduced directly [k]. The £780,000 fine comes out of £40,320,000 of milk sales [app], and with farm subsidies falling 12% next year there is less money to absorb it, so the margin on every litre falls [an].\n\nPoint 2: Investment in cleaner processing is forced forward [k]. A £4,800,000 biogas plant would turn waste into energy and avoid repeat fines [app], tying up capital that the 340 supplying farmers may need for their own farms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Fine reduces profit",
+            "Cleaner investment becomes necessary"
           ],
           "application_max_2": [
-            "veritydown dairy",
-            "cash flow",
-            "veritydown dairy"
+            "£780,000 fine on £40,320,000 of sales",
+            "£4,800,000 biogas plant"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Subsidies fall 12% next year",
+            "Capital is diverted from farmers"
           ]
         },
         "qwen_marking_keys": {
@@ -2544,21 +2527,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Saltmarsh Rice may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider saltmarsh, public in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (£520; 35%) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the trade bloc on Saltmarsh Rice plc.",
+        "model_answer": "Point 1: Tariff-free access to member markets grows sales [k]. Rice sold inside the bloc avoids the 35% external tariff that protects local millers [app], so Saltmarsh can sell more of its 130,000 tonnes in Mali without a price disadvantage [an].\n\nPoint 2: Exporting to Europe means facing external barriers [k]. European buyers apply their own tariffs and quality standards on rice from Senegal [app], so the £520 tonne price must absorb extra costs before Saltmarsh can compete there [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Tariff-free access inside the bloc",
+            "External markets face barriers"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "saltmarsh rice"
+            "35% external tariff removed inside the bloc",
+            "130,000 tonnes at £520"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Mali offers protected access",
+            "Europe requires extra cost absorption"
           ]
         },
         "qwen_marking_keys": {
@@ -2669,21 +2651,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Northcote Instruments could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider northcote, instruments in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Northcote Instruments [k]. If the case figures (£610; 8%; 12%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including northcote and instruments [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the tax rise and the depreciation on Northcote Instruments Ltd.",
+        "model_answer": "Point 1: Domestic demand may fall [k]. Consumption tax rising from 8% to 12% adds to the price of a £610 balance [app], so Japanese laboratories delay orders on some of the 84,000 units [an].\n\nPoint 2: Imported components become cheaper [k]. A 14% fall in the yen lowers the cost of imported sensors and glass [app], protecting the margin even if prices are cut by 5% to £579.50, and freeing cash to repay the £7,000,000 loan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£610; 8%; 12%)",
-            "Point two: Management can limit the exposure"
+            "Domestic demand falls",
+            "Imported components cheaper"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "northcote instruments ltd"
+            "Tax rises from 8% to 12%",
+            "Yen down 14%, price cut to £579.50"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "84,000 units face weaker demand",
+            "Lower input costs protect margin"
           ]
         },
         "qwen_marking_keys": {
@@ -2794,21 +2775,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Gloamford Dyeing in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 5,600 tonnes; £1,340, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Gloamford Dyeing but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (5,600 tonnes; £1,340) to target a clearer improvement [k]. Given Gloamford Dyeing's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the new discharge limit may affect Gloamford Dyeing Ltd.",
+        "model_answer": "Point 1: Production must change to comply [k]. Cooling and filtering waste to reach 40 milligrams a litre requires a £1,250,000 system [app], a large cost against £7,504,000 of revenue that must be recovered from 5,600 tonnes at £1,340 [an].\n\nPoint 2: Non-compliance risks closure [k]. The agency can suspend the licence of a plant whose waste raises river temperatures [app], and clothing brands would then move orders elsewhere, so the penalty is far bigger than the equipment cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Production must change",
+            "Non-compliance risks closure"
           ],
           "application_max_2": [
-            "gloamford dyeing",
-            "costs",
-            "gloamford dyeing"
+            "40 milligram limit requires £1,250,000 system",
+            "£7,504,000 revenue on 5,600 tonnes"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Cost must be recovered from a fixed price",
+            "Brands would switch supplier"
           ]
         },
         "qwen_marking_keys": {
@@ -2920,21 +2900,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Pierhead Containers? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £3,150; 70%, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Pierhead Containers's position in the case (£3,150; 70%) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Pierhead Containers can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 10% duty on Pierhead Containers plc.",
+        "model_answer": "Point 1: Each container costs more in Germany [k]. A 10% duty adds £315 to a £3,150 container [app], so the 70% of output sold there becomes less competitive against German-made boxes [an].\n\nPoint 2: Location decisions are affected [k]. A German plant would avoid the duty but face higher wages than Hungary [app], and with freight up 19% the saving on transport would partly offset the higher labour cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Export price rises",
+            "Location decision reconsidered"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "pierhead containers"
+            "£315 on every £3,150 container",
+            "Freight up 19% on 70% of output"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "German buyers may switch supplier",
+            "Higher wages offset duty saving"
           ]
         },
         "qwen_marking_keys": {
@@ -3046,21 +3025,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Alderney Textiles's customers and its competitors, and assess whether the overall impact on Alderney Textiles is likely to be positive or negative. Refer to the case evidence, including 640 staff; 6.2%, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Alderney Textiles [k]. For competitors, it may prompt a similar response or make Alderney Textiles more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Alderney Textiles is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the wage rise on Alderney Textiles Ltd.",
+        "model_answer": "Point 1: Labour costs increase [k]. A 9% rise adds 4,140,000 quetzals to a wage bill of 46,000,000 [app], which must be paid from 210,000,000 quetzals of revenue, so the margin on every metre of cloth falls [an].\n\nPoint 2: Automation becomes more attractive [k]. Looms costing £8,300,000 replace labour, and the 5% depreciation of the quetzal makes pound-priced machines dearer [app], so the decision depends on whether savings exceed the higher import cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Labour costs rise",
+            "Automation becomes attractive"
           ],
           "application_max_2": [
-            "alderney textiles",
-            "customers",
-            "alderney textiles"
+            "4,140,000 quetzals added to the wage bill",
+            "£8,300,000 looms dearer after 5% depreciation"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Margin per metre falls",
+            "Import cost rises with the exchange rate"
           ]
         },
         "qwen_marking_keys": {
@@ -3171,21 +3149,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Swallowgate Catering may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £3.40; 60%, in your answer.",
-        "model_answer": "A risk Swallowgate Catering may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£3.40; 60%) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the new food rules may affect Swallowgate Catering Ltd.",
+        "model_answer": "Point 1: Food costs rise [k]. Organic food costs 24% more and the sugar tax adds £0.28 a litre to drinks [app], so the cost of each of the 9,600,000 meals rises just as schools hold budgets tight [an].\n\nPoint 2: Contracts may be won or lost on compliance [k]. Schools buying at £3.40 a meal will check that 60% of food is organic [app], so complying protects 240 contracts while failing could end them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Food costs rise",
+            "Contracts depend on compliance"
           ],
           "application_max_2": [
-            "swallowgate catering",
-            "cash flow",
-            "swallowgate catering"
+            "Organic food 24% dearer",
+            "Sugar tax of £0.28 a litre"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Schools resist price rises",
+            "240 contracts are at stake"
           ]
         },
         "qwen_marking_keys": {
@@ -3295,21 +3272,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Tealbrook Software is likely to face when applying this approach, and explain how it could affect the business. Recommend how Tealbrook Software should respond. Justify your recommendation. Refer to the case evidence, including £12,800,000; 1,900 clients, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Tealbrook Software's short-term profit margin [k]. The business should weigh this against the figures in the case (£12,800,000; 1,900 clients) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Tealbrook Software to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the multinational's entry on Tealbrook Software plc.",
+        "model_answer": "Point 1: Price competition reduces revenue per client [k]. A rival charging 25% less threatens the income from 1,900 clients that produced £12,800,000 [app], so Tealbrook may have to cut licence fees to keep them [an].\n\nPoint 2: Costs rise at the same time [k]. The 18% depreciation adds £252,000 to imported server costs [app], so the business faces lower prices and higher costs together, squeezing the margin on every licence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Price competition reduces revenue",
+            "Import costs rise"
           ],
           "application_max_2": [
-            "tealbrook software",
-            "profit",
-            "tealbrook software"
+            "Rival charges 25% less",
+            "18% depreciation adds £252,000"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "1,900 clients generate £12,800,000",
+            "Lower prices and higher costs combine"
           ]
         },
         "qwen_marking_keys": {
@@ -3421,21 +3397,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Millrace Joinery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £118; 11.5%, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Millrace Joinery's customers may respond differently to the change (£118; 11.5%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Millrace Joinery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 11.5% interest rate on Millrace Joinery Ltd.",
+        "model_answer": "Point 1: Borrowing for the kiln is costly [k]. A £2,200,000 loan at 11.5% costs £253,000 a year [app], while buying kiln-dried timber instead adds £19 to each of 76,000 frames, or £1,444,000 [an].\n\nPoint 2: Customers who build houses borrow less [k]. Indonesian developers facing 11.5% rates postpone projects [app], so window frame orders fall just as timber costs rise 14% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Borrowing is expensive",
+            "Construction demand falls"
           ],
           "application_max_2": [
-            "millrace joinery",
-            "customers",
-            "millrace joinery"
+            "£253,000 annual interest",
+            "£19 extra on 76,000 frames"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Kiln loan costs less than dried timber",
+            "Higher rates delay building projects"
           ]
         },
         "qwen_marking_keys": {
@@ -3546,21 +3521,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Coppersedge Plating? Weigh the possible costs against the benefits and reach a justified conclusion. Consider coppersedge, plating in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Coppersedge Plating's position in the case, including coppersedge and plating [k]. That can raise revenue beyond the current figures (£2.75; £0.40; £310,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the contaminated groundwater may affect Coppersedge Plating Ltd.",
+        "model_answer": "Point 1: A new charge raises costs [k]. Paying £0.40 a part on 640,000 parts costs £256,000 a year [app], which is almost half the £310,000 needed to seal the plant, so the bill recurs every year until the waste stops [an].\n\nPoint 2: Reputation with industrial customers suffers [k]. Manufacturers buying plated parts audit their suppliers' environmental records [app], so a pollution case could lose contracts worth far more than £2.75 a part [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Recurring charge",
+            "Reputation with customers"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "coppersedge plating ltd"
+            "£256,000 a year on 640,000 parts",
+            "£310,000 sealing cost"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cost repeats every year",
+            "Buyers audit environmental records"
           ]
         },
         "qwen_marking_keys": {
@@ -3671,21 +3645,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Windhover Airlines? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £74; 18%, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Windhover Airlines's position in the case (£74; 18%) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Windhover Airlines can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the rival's fare cut may affect Windhover Airlines plc.",
+        "model_answer": "Point 1: Passengers switch to the cheaper airline [k]. Fares fall to £60.68 against Windhover's £74 [app], so price-sensitive travellers on the busiest routes move, cutting revenue from 3,900,000 passengers [an].\n\nPoint 2: Matching the cut squeezes margins further [k]. Fuel is already up 23% after the carbon levy [app], so a fare of £60.68 leaves very little to cover the cost of each seat [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Passengers switch to the rival",
+            "Matching cuts margins"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "windhover airlines"
+            "£60.68 against £74",
+            "Fuel up 23%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Busiest routes lose volume",
+            "Seat cost leaves little margin"
           ]
         },
         "qwen_marking_keys": {
@@ -3796,21 +3769,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Fennick Appliances's customers and its competitors, and assess whether the overall impact on Fennick Appliances is likely to be positive or negative. Refer to the case evidence, including 190,000 units; £430, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Fennick Appliances [k]. For competitors, it may prompt a similar response or make Fennick Appliances more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Fennick Appliances is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the sales tax and higher interest rates may affect Fennick Appliances Ltd.",
+        "model_answer": "Point 1: Refrigerators become dearer [k]. The 15% tax adds £64.50 to a £430 unit [app], and with household incomes down 3% buyers postpone replacement, so fewer of the 190,000 units sell [an].\n\nPoint 2: Credit purchases fall [k]. Interest rates at 10.25% make loans for appliances expensive [app], so customers who would buy on credit delay, cutting demand further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Price rises",
+            "Credit demand falls"
           ],
           "application_max_2": [
-            "fennick appliances",
-            "customers",
-            "fennick appliances"
+            "£64.50 on a £430 unit",
+            "Interest rates of 10.25%"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Incomes down 3% weakens demand",
+            "Higher repayments postpone purchases"
           ]
         },
         "qwen_marking_keys": {
@@ -3922,21 +3894,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Hollowdean Creamery may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 6,800 tonnes; £7,100, in your answer.",
-        "model_answer": "A risk Hollowdean Creamery may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (6,800 tonnes; £7,100) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the palm oil allegation may affect Hollowdean Creamery Ltd.",
+        "model_answer": "Point 1: A major customer may withdraw [k]. The supermarket chain represents 22% of sales, worth about £10,621,600 of the £48,280,000 total [app], so losing it would cut volume sharply [an].\n\nPoint 2: Costs rise if suppliers are changed [k]. Certified sustainable oil costs 16% more [app], so butter margins fall on 6,800 tonnes unless the price to shoppers rises, which may reduce demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Customer withdrawal",
+            "Input costs rise"
           ],
           "application_max_2": [
-            "hollowdean creamery",
-            "cash flow",
-            "hollowdean creamery"
+            "22% of sales is about £10,621,600",
+            "Certified oil costs 16% more"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Lost volume raises unit costs",
+            "Higher prices may reduce demand"
           ]
         },
         "qwen_marking_keys": {
@@ -4046,21 +4017,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Oakharrow Furniture is likely to face when applying this approach, and explain how it could affect the business. Recommend how Oakharrow Furniture should respond. Justify your recommendation. Refer to the case evidence, including £740; 45%, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Oakharrow Furniture's short-term profit margin [k]. The business should weigh this against the figures in the case (£740; 45%) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Oakharrow Furniture to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 20% tariff on Oakharrow Furniture plc.",
+        "model_answer": "Point 1: American buyers pay more [k]. The tariff adds £148 to a £740 table [app], so the 45% of output sold in the United States becomes less competitive against local makers [an].\n\nPoint 2: The weaker peso softens the blow [k]. A 13% depreciation lowers the pound cost of Mexican labour and oak [app], giving room to absorb part of the £148 without losing the whole margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Export price rises",
+            "Weaker peso offsets partly"
           ],
           "application_max_2": [
-            "oakharrow furniture",
-            "profit",
-            "oakharrow furniture"
+            "£148 on every £740 table",
+            "Peso down 13%"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "45% of output is exposed",
+            "Cost advantage can absorb part of the tariff"
           ]
         },
         "qwen_marking_keys": {
@@ -4171,21 +4141,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Stonewick Pottery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £16.50; 12.4%, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Stonewick Pottery's customers may respond differently to the change (£16.50; 12.4%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Stonewick Pottery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the electricity price rise on Stonewick Pottery Ltd.",
+        "model_answer": "Point 1: Firing costs rise sharply [k]. Electricity is up 31% while inflation is 12.4% [app], so each of the 410,000 plates costs more to produce, and a 9% price rise to £17.99 does not cover the gap [an].\n\nPoint 2: Investment in a gas kiln becomes worthwhile [k]. A £560,000 gas-fired kiln would reduce reliance on electricity [app], but the 6.5% interest rate makes any borrowing to fund it a fixed cost every year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Firing costs rise",
+            "Investment in a gas kiln considered"
           ],
           "application_max_2": [
-            "stonewick pottery",
-            "customers",
-            "stonewick pottery"
+            "Electricity up 31%",
+            "£560,000 kiln at 6.5% interest"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Price rise to £17.99 does not cover costs",
+            "Borrowing adds a fixed annual cost"
           ]
         },
         "qwen_marking_keys": {
@@ -4296,21 +4265,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Ravensholt Vet Clinics in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £28; 21%, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Ravensholt Vet Clinics but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£28; 21%) to target a clearer improvement [k]. Given Ravensholt Vet Clinics's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the boycott campaign may affect Ravensholt Vet Clinics Ltd.",
+        "model_answer": "Point 1: Client numbers may fall [k]. A charity urging pet owners to avoid clinics using the supplier's drugs threatens the 210,000 visits at £28 each [app], so revenue across 34 clinics could drop [an].\n\nPoint 2: Switching suppliers raises costs [k]. A 21% higher drug bill adds £336,000 a year to £1,600,000 [app], cutting profit unless visit prices rise, which risks losing more clients [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Clients may stay away",
+            "Switching raises costs"
           ],
           "application_max_2": [
-            "ravensholt vet clinics",
-            "costs",
-            "ravensholt vet clinics"
+            "210,000 visits at £28",
+            "£336,000 added to the drug bill"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Revenue falls across 34 clinics",
+            "Higher prices risk further losses"
           ]
         },
         "qwen_marking_keys": {
@@ -4422,21 +4390,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Brindlemoor Pumps? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £1,280; 38%, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Brindlemoor Pumps's position in the case (£1,280; 38%) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Brindlemoor Pumps can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 22% tariff on Brindlemoor Pumps plc.",
+        "model_answer": "Point 1: Indian sales become expensive [k]. A 22% tariff adds £281.60 to a £1,280 pump [app], and with a local rival 30% cheaper the 38% of output sold in India is hard to defend [an].\n\nPoint 2: Licensing avoids the tariff [k]. Local production by the Indian firm would face no import duty [app], but Brindlemoor would lose control of quality and receive only a fee instead of the full sale price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Export price rises",
+            "Licensing avoids the duty"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "brindlemoor pumps"
+            "£281.60 on every £1,280 pump",
+            "Rival is 30% cheaper"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "38% of output is exposed",
+            "Quality control is lost"
           ]
         },
         "qwen_marking_keys": {
@@ -4547,21 +4514,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Cobaltfen Batteries's customers and its competitors, and assess whether the overall impact on Cobaltfen Batteries is likely to be positive or negative. Refer to the case evidence, including £96; 40%, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Cobaltfen Batteries [k]. For competitors, it may prompt a similar response or make Cobaltfen Batteries more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Cobaltfen Batteries is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the grant cut on Cobaltfen Batteries Ltd.",
+        "model_answer": "Point 1: Less external finance is available [k]. The 40% cut removes part of the support for research on 540,000 battery packs a year [app], so Cobaltfen must fund more of the work from its own resources [an].\n\nPoint 2: Costs rise elsewhere at the same time [k]. Electricity duty is up 18% on a business that charges batteries [app], so lower grant income and higher energy costs together reduce the cash available for the £4,600,000 laboratory [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Reduced external finance",
+            "Other costs rise"
           ],
           "application_max_2": [
-            "cobaltfen batteries",
-            "customers",
-            "cobaltfen batteries"
+            "40% cut in research support",
+            "Electricity duty up 18%"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "More must come from own funds",
+            "Cash for the laboratory shrinks"
           ]
         },
         "qwen_marking_keys": {
@@ -4671,21 +4637,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Yarrowfield Tea may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 8,200 tonnes; £2,050, in your answer.",
-        "model_answer": "A risk Yarrowfield Tea may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (8,200 tonnes; £2,050) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the forest law may affect Yarrowfield Tea Ltd.",
+        "model_answer": "Point 1: Expansion onto woodland is blocked [k]. The ban removes the cheapest way to add hectarage beyond the 1,400 hectares already farmed [app], so output of 8,200 tonnes cannot grow that way [an].\n\nPoint 2: Certification becomes the better route to growth [k]. The fair-trade buyer pays £287 more a tonne [app], and although certification costs £260,000, the premium applies to every certified tonne sold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Woodland expansion blocked",
+            "Certification offers growth"
           ],
           "application_max_2": [
-            "yarrowfield tea",
-            "cash flow",
-            "yarrowfield tea"
+            "1,400 hectares cannot expand onto woodland",
+            "£287 a tonne premium for £260,000"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Output cannot grow by clearing land",
+            "Premium applies to all certified tonnes"
           ]
         },
         "qwen_marking_keys": {
@@ -4795,21 +4760,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Clovermead Poultry is likely to face when applying this approach, and explain how it could affect the business. Recommend how Clovermead Poultry should respond. Justify your recommendation. Refer to the case evidence, including 210,000 tonnes; £2,480, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Clovermead Poultry's short-term profit margin [k]. The business should weigh this against the figures in the case (210,000 tonnes; £2,480) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Clovermead Poultry to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the trade agreement on Clovermead Poultry plc.",
+        "model_answer": "Point 1: Rivals become cheaper [k]. Removing the 16% tariff cuts Brazilian costs by £396.80 a tonne [app], so Gulf buyers may switch from Clovermead's £2,480 chicken [an].\n\nPoint 2: Investment in cold storage becomes a way to compete [k]. A £38,000,000 facility would improve quality and delivery reliability on 210,000 tonnes [app], but it cannot close a £396.80 price gap on its own [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Rivals become cheaper",
+            "Quality investment cannot close the gap"
           ],
           "application_max_2": [
-            "clovermead poultry",
-            "profit",
-            "clovermead poultry"
+            "£396.80 a tonne advantage",
+            "£38,000,000 cold storage"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Gulf buyers may switch supplier",
+            "Price gap remains after investment"
           ]
         },
         "qwen_marking_keys": {
@@ -4920,21 +4884,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Marlinspur Marine's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £310,000; 25%, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Marlinspur Marine's customers may respond differently to the change (£310,000; 25%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Marlinspur Marine should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the drought on Marlinspur Marine Ltd.",
+        "model_answer": "Point 1: Fewer ships need repairing [k]. Canal traffic is down 25%, so refits fall below the 240 a year at £310,000 [app], leaving docks and engineers idle [an].\n\nPoint 2: Fixed costs are spread over fewer jobs [k]. Port dues are up 12% and interest rates at 7.5% add to borrowing costs [app], so the cost per refit rises just as revenue falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Fewer refits",
+            "Unit fixed costs rise"
           ],
           "application_max_2": [
-            "marlinspur marine",
-            "customers",
-            "marlinspur marine"
+            "25% less canal traffic",
+            "Port dues up 12%, rates 7.5%"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Capacity is idle",
+            "Cost per refit rises"
           ]
         },
         "qwen_marking_keys": {
@@ -5046,21 +5009,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Thistledown Wool? Weigh the possible costs against the benefits and reach a justified conclusion. Consider thistledown, private in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Thistledown Wool's position in the case, including thistledown and private [k]. That can raise revenue beyond the current figures (£9,600; £95; £470,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the landfill tax may affect Thistledown Wool Ltd.",
+        "model_answer": "Point 1: Waste disposal becomes a cost [k]. At £95 a tonne on 320 tonnes Thistledown pays £30,400 a year [app], which reduces the margin on 2,300 tonnes of wool sold at £9,600 [an].\n\nPoint 2: Recycling equipment becomes more attractive [k]. A £470,000 recycling line would cut taxable waste [app], but the saving of £30,400 a year takes many years to recover the outlay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Waste costs rise",
+            "Recycling becomes more attractive"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "thistledown wool ltd"
+            "£30,400 a year at £95 a tonne",
+            "£470,000 recycling line"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Margin on 2,300 tonnes falls",
+            "Saving is small against the outlay"
           ]
         },
         "qwen_marking_keys": {
@@ -5174,21 +5136,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Glenvane Pharma? Weigh the possible costs against the benefits and reach a justified conclusion. Consider glenvane, pharma in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Glenvane Pharma's position in the case, including glenvane and pharma [k]. That can raise revenue beyond the current figures (£0.11; 30%; 12%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of India's import duty on Glenvane Pharma plc.",
+        "model_answer": "Point 1: Indian sales become less profitable [k]. A 12% duty reduces the margin on 25,200,000 tablets worth £2,772,000 [app], and generic medicines compete almost entirely on price [an].\n\nPoint 2: Local production becomes more attractive [k]. A plant in India would avoid the duty and the stricter inspections at the border [app], but it requires capital and may be opposed by Indian manufacturers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Margin on exports falls",
+            "Local production becomes attractive"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "glenvane pharma"
+            "12% duty on £2,772,000 of sales",
+            "Border inspections add delay"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Generics compete on price",
+            "Plant needs capital and approval"
           ]
         },
         "qwen_marking_keys": {
@@ -5554,21 +5515,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kingsholm Tile could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider kingsholm, public in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Kingsholm Tile [k]. If the case figures (£6.40; 26%; 21%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including kingsholm and public [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the devaluation on Kingsholm Tile plc.",
+        "model_answer": "Point 1: Egyptian buyers pay much more [k]. A 21% fall in the pound plus a 15% tariff adds £0.96 to a £6.40 tile [app], so the 26% of output sold in Egypt becomes hard to shift [an].\n\nPoint 2: Cutting the pound price protects volume but not margin [k]. Reducing the price would offset part of the devaluation [app], yet with 9,200,000 square metres to sell, the loss per tile multiplies across the whole Egyptian order [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£6.40; 26%; 21%)",
-            "Point two: Management can limit the exposure"
+            "Egyptian demand falls",
+            "Price cut reduces margin"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "kingsholm tile"
+            "21% devaluation plus 15% tariff",
+            "£0.96 on every £6.40 tile"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "26% of output is affected",
+            "Loss per tile multiplies across volume"
           ]
         },
         "qwen_marking_keys": {
@@ -5809,21 +5769,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Sorrelbank Print in this situation and judge which one is better supported by the case evidence. Consider sorrelbank, print in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Sorrelbank Print if the case evidence (£1,520; £28; 100%) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the certification scheme may affect Sorrelbank Print Ltd.",
+        "model_answer": "Point 1: Uncertified paper becomes costly [k]. The £28 charge on 46,000 tonnes would total £1,288,000 a year [app], which is larger than the whole margin on paper sold at £1,520 a tonne [an].\n\nPoint 2: Certified paper raises input prices [k]. Buying certified stock costs 9% more [app], but it keeps the retail client that wants 100% recycled material by 2027, protecting long-term orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Charge on uncertified paper",
+            "Certified stock costs more"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "sorrelbank print ltd"
+            "£1,288,000 a year at £28 a tonne",
+            "Certified paper 9% dearer"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Charge exceeds the margin per tonne",
+            "Client contract is protected"
           ]
         },
         "qwen_marking_keys": {
@@ -5937,21 +5896,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Verdanthorpe Cocoa could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider verdanthorpe, cocoa in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Verdanthorpe Cocoa [k]. If the case figures (£3,300; 62%; 24%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including verdanthorpe and cocoa [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the quota cut on Verdanthorpe Cocoa plc.",
+        "model_answer": "Point 1: European sales are reduced [k]. Losing 4,588 tonnes of the 45,880 tonnes allowed [app] means 62% of output can no longer be sold freely, so unsold cocoa must be diverted or stored [an].\n\nPoint 2: The weaker naira softens the loss [k]. A 24% depreciation makes Nigerian cocoa cheaper in pounds [app], so Verdanthorpe can compete harder for the remaining quota, though it cannot create extra quota [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£3,300; 62%; 24%)",
-            "Point two: Management can limit the exposure"
+            "European volume falls",
+            "Weaker currency improves price"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "verdanthorpe cocoa"
+            "4,588 tonnes lost from 45,880",
+            "Naira down 24%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "62% of output is affected",
+            "Price advantage cannot create quota"
           ]
         },
         "qwen_marking_keys": {
@@ -6065,21 +6023,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Larchmont Bikes's customers and its competitors, and assess whether the overall impact on Larchmont Bikes is likely to be positive or negative. Refer to the case evidence, including 128,000 bikes; £290, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Larchmont Bikes [k]. For competitors, it may prompt a similar response or make Larchmont Bikes more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Larchmont Bikes is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 18% interest rate on Larchmont Bikes Ltd.",
+        "model_answer": "Point 1: Borrowing for stock becomes expensive [k]. Interest at 18% makes any loan for steel and components costly [app], so the business must finance 128,000 bikes from its own cash [an].\n\nPoint 2: Customers buy fewer bikes on credit [k]. Ukrainian households facing 18% rates and 15.8% inflation postpone large purchases [app], so demand falls while steel costs are up 21% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Borrowing costs rise",
+            "Consumer credit demand falls"
           ],
           "application_max_2": [
-            "larchmont bikes",
-            "customers",
-            "larchmont bikes"
+            "18% interest on stock finance",
+            "Inflation 15.8%, steel up 21%"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Cash must fund 128,000 bikes",
+            "Large purchases are postponed"
           ]
         },
         "qwen_marking_keys": {
@@ -6192,21 +6149,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Sablecove Hotels in this situation and judge which one is better supported by the case evidence. Consider sablecove, hotels in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Sablecove Hotels if the case evidence (£11,400,000; 6%; £640,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the water levy may affect Sablecove Hotels Ltd.",
+        "model_answer": "Point 1: Operating costs rise [k]. The 6% levy adds £38,400 to a £640,000 water bill [app], and desert resorts cannot reduce water use much without upsetting guests, so the cost must be absorbed from £11,400,000 of room revenue [an].\n\nPoint 2: Investment in water meters becomes worthwhile [k]. Meters would show where the 260 rooms waste water [app], and the £380,000 outlay also buys refillable bottles that answer guests' complaints about plastic [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Operating costs rise",
+            "Water meters and bottles become worthwhile"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "sablecove hotels ltd"
+            "£38,400 added to the water bill",
+            "£380,000 for meters and bottles"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Water use cannot easily be cut",
+            "Guests expect environmental action"
           ]
         },
         "qwen_marking_keys": {
@@ -6319,21 +6275,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Veltrix Components is likely to face when applying this approach, and explain how it could affect the business. Recommend how Veltrix Components should respond. Justify your recommendation. Refer to the case evidence, including 180 staff; £6,400,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Veltrix Components's short-term profit margin [k]. The business should weigh this against the figures in the case (180 staff; £6,400,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Veltrix Components to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 11.5% interest rate on Veltrix Components.",
+        "model_answer": "Point 1: Servicing the loan becomes expensive [k]. Borrowing £1,800,000 at 11.5% costs £207,000 a year [app], and that cash must be found before the moulding machines earn any revenue, squeezing the £6,400,000 turnover [an].\n\nPoint 2: Appliance makers delay their own investment [k]. Higher rates raise the cost of the credit they use to refit factories [app], so orders for plastic housings may fall just as Veltrix adds capacity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Borrowing and loan servicing become more costly",
+            "Customer demand financed by credit declines"
           ],
           "application_max_2": [
-            "veltrix components",
-            "profit",
-            "veltrix components"
+            "£1,800,000 at 11.5% costs £207,000 a year",
+            "£240,000 rental alternative"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Interest must be paid before the machines generate profit",
+            "Fewer housing orders leave new capacity underused"
           ]
         },
         "qwen_marking_keys": {
@@ -6445,21 +6400,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Halvorsen Fjord Salmon's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 2,400 tonnes; 95 staff, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Halvorsen Fjord Salmon's customers may respond differently to the change (2,400 tonnes; 95 staff) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Halvorsen Fjord Salmon should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Halvorsen Fjord Salmon of buying the electric barge.",
+        "model_answer": "Point 1: It removes the carbon tax [k]. The diesel fleet emits 3,200 tonnes at £24, costing £76,800 a year [app], so the saving improves cash flow and protects the £21,000,000 revenue from future tax rises [an].\n\nPoint 2: The 15% subsidy lowers the capital cost [k]. It reduces the £1,600,000 price by £240,000 to £1,360,000 [app], making the investment easier for a partnership with only 95 staff to finance and improving its environmental reputation with Norwegian buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Avoids carbon tax payments",
+            "Subsidy reduces the purchase cost"
           ],
           "application_max_2": [
-            "halvorsen fjord salmon",
-            "customers",
-            "halvorsen fjord salmon"
+            "Saves £76,800 a year on 3,200 tonnes at £24",
+            "15% of £1,600,000 is £240,000"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Lower operating costs improve margins",
+            "Green reputation supports sales and finance access"
           ]
         },
         "qwen_marking_keys": {
@@ -6572,21 +6526,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Nimara Garments in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 1,300 staff; £14,400,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Nimara Garments but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (1,300 staff; £14,400,000) to target a clearer improvement [k]. Given Nimara Garments's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why passing the audit may benefit Nimara Garments.",
+        "model_answer": "Point 1: Tariff-free entry cuts a major cost [k]. The 9% tariff currently costs £1,296,000 a year on £14,400,000 of exports [app], so passing the £180,000 audit saves far more and lets Nimara price shirts competitively in Europe [an].\n\nPoint 2: The certificate signals acceptable labour and safety standards [k]. European brands increasingly check suppliers before ordering [app], so approved status can win new contracts and protect the jobs of 1,300 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Avoids the 9% tariff",
+            "Certification proves acceptable standards to buyers"
           ],
           "application_max_2": [
-            "nimara garments",
-            "costs",
-            "nimara garments"
+            "£1,296,000 tariff against £180,000 audit",
+            "1,300 staff and £14,400,000 revenue"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Lower landed price raises competitiveness",
+            "Approved supplier status attracts long-term contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -6699,21 +6652,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Orinoco Cocoa? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 8,000 tonnes; £3,600,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Orinoco Cocoa's position in the case (8,000 tonnes; £3,600,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Orinoco Cocoa can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 13.0% interest rate on Orinoco Cocoa.",
+        "model_answer": "Point 1: The roasting line becomes costly to finance [k]. A £2,000,000 loan at 13.0% adds £260,000 of annual interest [app], which must be covered before the line processes a single bean, reducing the surplus shared with 320 farmers [an].\n\nPoint 2: Farmers face dearer credit for their own farms [k]. Higher rates make loans for seedlings and equipment expensive [app], so member output may fall and Orinoco's 8,000-tonne supply could shrink [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Investment finance becomes more expensive",
+            "Member farmers face higher borrowing costs"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "orinoco cocoa"
+            "£2,000,000 at 13.0% costs £260,000 a year",
+            "320 member farmers and 8,000 tonnes"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Interest reduces the surplus available to members",
+            "Weaker farm investment threatens bean supply"
           ]
         },
         "qwen_marking_keys": {
@@ -6825,21 +6777,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Sundarban Rice Mills's customers and its competitors, and assess whether the overall impact on Sundarban Rice Mills is likely to be positive or negative. Refer to the case evidence, including 60,000 tonnes; 240 staff, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Sundarban Rice Mills [k]. For competitors, it may prompt a similar response or make Sundarban Rice Mills more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Sundarban Rice Mills is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Sundarban Rice Mills of installing the briquetting plant.",
+        "model_answer": "Point 1: It avoids landfill levy payments [k]. Recycling 40% of 5,000 tonnes saves £70,000 a year immediately, and processing all husks would remove the full £175,000 bill [app], lowering costs on £27,000,000 of revenue [an].\n\nPoint 2: Briquettes create a saleable product from waste [k]. The plant converts husks into fuel blocks that can be sold to brick kilns and boilers [app], diversifying income beyond rice and improving the firm's standing with regulators [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Reduces landfill levy",
+            "Creates a new revenue stream from waste"
           ],
           "application_max_2": [
-            "sundarban rice mills",
-            "customers",
-            "sundarban rice mills"
+            "£70,000 saved on 2,000 tonnes at £35",
+            "Full levy would be £175,000"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower waste costs improve margin",
+            "Compliance protects the operating licence"
           ]
         },
         "qwen_marking_keys": {
@@ -6951,21 +6902,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Kilimani Freight may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £16,800,000; 12%, in your answer.",
-        "model_answer": "A risk Kilimani Freight may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£16,800,000; 12%) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Kilimani Freight of joining the trade bloc.",
+        "model_answer": "Point 1: Parts become cheaper [k]. Removing the 12% tariff on £3,200,000 of imports saves £384,000 a year [app], and even after the £95,000 certificates the firm gains £289,000, which can fund fleet maintenance [an].\n\nPoint 2: Membership eases cross-border journeys [k]. Common paperwork and recognised emissions certificates reduce delays at frontiers [app], helping 210 trucks complete more trips and raise revenue above £16,800,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Tariff-free components lower costs",
+            "Simpler rules speed up cross-border transport"
           ],
           "application_max_2": [
-            "kilimani freight",
-            "cash flow",
-            "kilimani freight"
+            "£384,000 saving against £95,000 cost",
+            "210 trucks and £16,800,000 revenue"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Net £289,000 improves cash flow",
+            "Faster turnarounds raise vehicle utilisation"
           ]
         },
         "qwen_marking_keys": {
@@ -7078,21 +7028,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Marisol Ceramics is likely to face when applying this approach, and explain how it could affect the business. Recommend how Marisol Ceramics should respond. Justify your recommendation. Refer to the case evidence, including 78 staff; £2,184,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Marisol Ceramics's short-term profit margin [k]. The business should weigh this against the figures in the case (78 staff; £2,184,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Marisol Ceramics to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of falling unemployment on Marisol Ceramics.",
+        "model_answer": "Point 1: Skilled labour becomes scarce [k]. With unemployment at 5.4%, the partnership must pay 7.5% more, adding £163,800 to a £2,184,000 wage bill [app], which reduces profit on £6,720,000 of sales unless prices rise [an].\n\nPoint 2: Local demand for home tiles strengthens [k]. More employed households renovate their homes [app], so Marisol may sell more than 240,000 tiles a year, but only if it can staff a second kiln [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Labour shortages push up wages",
+            "Higher employment raises consumer demand"
           ],
           "application_max_2": [
-            "marisol ceramics",
-            "profit",
-            "marisol ceramics"
+            "5.4% unemployment and a 7.5% wage rise",
+            "£163,800 added to a £2,184,000 wage bill"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Rising wage costs squeeze margins",
+            "Capacity limits the ability to meet extra demand"
           ]
         },
         "qwen_marking_keys": {
@@ -7204,21 +7153,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Tarkine Timber's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 160 staff; £32,400,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Tarkine Timber's customers may respond differently to the change (160 staff; £32,400,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Tarkine Timber should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Tarkine Timber of building the pellet plant.",
+        "model_answer": "Point 1: It turns a levy into a saving [k]. The plant would process offcuts instead of paying £6 per cubic metre, and the £360,000 annual levy could be avoided on the logs redirected to pellets [app], improving margin on £32,400,000 of revenue [an].\n\nPoint 2: It meets the new reuse standard [k]. Reusing 30% of offcuts keeps Tarkine compliant and avoids fines or lost certification [app], which matters to builders who check the environmental credentials of their timber suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Avoids biodiversity levy",
+            "Achieves the 30% reuse standard"
           ],
           "application_max_2": [
-            "tarkine timber",
-            "customers",
-            "tarkine timber"
+            "£360,000 levy on 60,000 cubic metres at £6",
+            "30% offcut reuse requirement"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Lower charges improve profitability",
+            "Certification protects sales to ethical builders"
           ]
         },
         "qwen_marking_keys": {
@@ -7330,21 +7278,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Sahil Electronics in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 620 staff; £45,000,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Sahil Electronics but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (620 staff; £45,000,000) to target a clearer improvement [k]. Given Sahil Electronics's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 300,000-unit quota on Sahil Electronics.",
+        "model_answer": "Point 1: Sales inside the bloc are capped [k]. Planned exports of 380,000 units are cut by 80,000 [app], leaving finished boxes unsold and spreading fixed costs over 500,000 units instead of the planned volume, which lowers profit on £45,000,000 of revenue [an].\n\nPoint 2: Scarcity may support higher prices [k]. With only 300,000 units admitted, Sahil can charge distributors more per box [app], partly offsetting lost volume but risking customers switching to local rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Export volume is restricted",
+            "Limited supply can support higher prices"
           ],
           "application_max_2": [
-            "sahil electronics",
-            "costs",
-            "sahil electronics"
+            "80,000 units below the 380,000 plan",
+            "Quota of 300,000 units"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Unsold output raises average fixed cost",
+            "Higher prices may lose buyers to competitors"
           ]
         },
         "qwen_marking_keys": {
@@ -7456,21 +7403,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Zebulon Dairy? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 340 staff; £108,000,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Zebulon Dairy's position in the case (340 staff; £108,000,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Zebulon Dairy can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 8.75% interest rate on Zebulon Dairy.",
+        "model_answer": "Point 1: The bottling plant becomes cheaper to finance than leasing [k]. Interest on £14,000,000 at 8.75% is £1,225,000, which is £675,000 below the £1,900,000 lease [app], so borrowing frees cash for marketing or staff [an].\n\nPoint 2: A large fixed interest bill raises financial risk [k]. The £1,225,000 must be paid even if milk sales fall, and with profit of £9,000,000 already taxed at 23% [app], a bad year would hit retained earnings hard [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Borrowing is cheaper than the lease alternative",
+            "Fixed interest increases financial risk"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "zebulon dairy"
+            "£1,225,000 interest against £1,900,000 lease",
+            "£9,000,000 profit taxed at 23%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower annual cost improves cash flow",
+            "Fixed commitment reduces resilience in a downturn"
           ]
         },
         "qwen_marking_keys": {
@@ -7582,21 +7528,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Coralline Cosmetics's customers and its competitors, and assess whether the overall impact on Coralline Cosmetics is likely to be positive or negative. Refer to the case evidence, including 4,000,000 bottles; 260 staff, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Coralline Cosmetics [k]. For competitors, it may prompt a similar response or make Coralline Cosmetics more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Coralline Cosmetics is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Coralline Cosmetics of installing refill stations.",
+        "model_answer": "Point 1: Fewer new bottles mean a lower levy [k]. Cutting bottle use by half would reduce the £160,000 annual charge to £80,000 [app], saving cash that can fund product development on £18,000,000 of revenue [an].\n\nPoint 2: Refill stations meet retailer expectations [k]. Shops want 50% of bottles refillable by 2028 [app], so early action protects shelf space and appeals to environmentally aware shoppers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Reduces packaging levy",
+            "Satisfies retailer and consumer environmental demands"
           ],
           "application_max_2": [
-            "coralline cosmetics",
-            "customers",
-            "coralline cosmetics"
+            "£160,000 levy falling to £80,000",
+            "50% refillable target"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Cost savings improve margin",
+            "Retail access and brand image improve"
           ]
         },
         "qwen_marking_keys": {
@@ -7708,21 +7653,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Mapocho Wines may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 2,400,000 bottles; 190 staff, in your answer.",
-        "model_answer": "A risk Mapocho Wines may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (2,400,000 bottles; 190 staff) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 10% appreciation of the peso on Mapocho Wines.",
+        "model_answer": "Point 1: Exports become dearer abroad [k]. Pound buyers need more of their currency for each bottle, and European orders worth £6,000,000 may fall 15%, losing £900,000 [app], which lowers revenue below £21,600,000 [an].\n\nPoint 2: Imported inputs become cheaper [k]. Bottles, corks and labels bought from abroad cost less in pesos [app], partly offsetting the export loss and protecting margin if volumes hold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Export prices rise in foreign currency",
+            "Imported materials become cheaper"
           ],
           "application_max_2": [
-            "mapocho wines",
-            "cash flow",
-            "mapocho wines"
+            "£900,000 lost from a 15% fall in £6,000,000 of orders",
+            "10% appreciation of the peso"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Falling export sales reduce revenue",
+            "Cheaper imports cushion the margin"
           ]
         },
         "qwen_marking_keys": {
@@ -7834,21 +7778,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ardvale Engineering is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ardvale Engineering should respond. Justify your recommendation. Refer to the case evidence, including 430 staff; £58,000,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ardvale Engineering's short-term profit margin [k]. The business should weigh this against the figures in the case (430 staff; £58,000,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ardvale Engineering to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 8% cut in infrastructure spending on Ardvale Engineering.",
+        "model_answer": "Point 1: Orders fall sharply [k]. Expected work drops by £4,640,000 out of £58,000,000 of revenue [app], leaving the 430-strong workforce and casting capacity underused [an].\n\nPoint 2: Cash flow comes under pressure [k]. Fewer government contracts mean slower payments and less cash to service equipment [app], just as corporation tax rises to 25%, cutting the £7,000,000 profit further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Demand from public projects declines",
+            "Revenue and cash flow weaken"
           ],
           "application_max_2": [
-            "ardvale engineering",
-            "profit",
-            "ardvale engineering"
+            "£4,640,000 of orders lost",
+            "Profit of £7,000,000 taxed at 25%"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Underused capacity raises unit costs",
+            "Combined tax and order cuts squeeze retained profit"
           ]
         },
         "qwen_marking_keys": {
@@ -7960,21 +7903,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Mopane Safari Lodges's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 280 staff; £24,000,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Mopane Safari Lodges's customers may respond differently to the change (280 staff; £24,000,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Mopane Safari Lodges should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 4% conservation levy on Mopane Safari Lodges.",
+        "model_answer": "Point 1: A 4% price rise may reduce bookings [k]. Adding £960,000 to room prices makes Botswana trips dearer than rival destinations [app], so price-sensitive guests may choose elsewhere and revenue could fall below £24,000,000 [an].\n\nPoint 2: Absorbing the levy cuts funds for community projects [k]. The £960,000 would have to come from the community fund or profit [app], weakening the ethical story that guests value and risking criticism from campaigners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Higher prices may deter guests",
+            "Absorbing the levy reduces community spending"
           ],
           "application_max_2": [
-            "mopane safari lodges",
-            "customers",
-            "mopane safari lodges"
+            "£960,000 levy on £24,000,000 revenue",
+            "12 camps and 280 staff"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Price rises may reduce bookings and revenue",
+            "Ethical reputation affects repeat bookings"
           ]
         },
         "qwen_marking_keys": {
@@ -8086,21 +8028,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Hikurangi Seafood in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 18,000 tonnes; 240 staff, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Hikurangi Seafood but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (18,000 tonnes; 240 staff) to target a clearer improvement [k]. Given Hikurangi Seafood's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of relying on one multinational retailer for 40% of output.",
+        "model_answer": "Point 1: Revenue becomes vulnerable to one buyer [k]. The contract covers 40% of £36,000,000, or £14,400,000 [app], so a decision to switch suppliers would remove nearly half of Hikurangi's sales overnight [an].\n\nPoint 2: Bargaining power shifts to the retailer [k]. It can demand a 12% price cut, costing £1,728,000 [app], and exclusive supply would stop Hikurangi selling to other chains that might pay more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Concentration risk from one large buyer",
+            "Buyer gains bargaining power"
           ],
           "application_max_2": [
-            "hikurangi seafood",
-            "costs",
-            "hikurangi seafood"
+            "40% equals £14,400,000 of revenue",
+            "12% cut costs £1,728,000"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Loss of the buyer threatens survival",
+            "Exclusivity blocks alternative customers"
           ]
         },
         "qwen_marking_keys": {
@@ -8213,21 +8154,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Larkspur Confectionery? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 310 staff; £15,000,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Larkspur Confectionery's position in the case (310 staff; £15,000,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Larkspur Confectionery can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of rising sugar prices on Larkspur Confectionery.",
+        "model_answer": "Point 1: Costs rise faster than prices [k]. Sugar is 18% dearer and total costs are up £540,000 [app], so each £2.50 bar earns less margin unless Larkspur reformulates or raises prices [an].\n\nPoint 2: A fixed-price contract becomes risky [k]. Accepting £2.30 for two years while inflation runs at 5.6% [app] locks in a low price even if sugar climbs again, squeezing the £15,000,000 revenue base [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Higher input costs reduce margins",
+            "Fixed prices become unprofitable during inflation"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "larkspur confectionery"
+            "Sugar up 18% and costs up £540,000",
+            "5.6% inflation and £2.30 fixed price"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Margin compression threatens profit",
+            "Two-year lock-in transfers cost risk to Larkspur"
           ]
         },
         "qwen_marking_keys": {
@@ -8339,21 +8279,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Vistula Furniture's customers and its competitors, and assess whether the overall impact on Vistula Furniture is likely to be positive or negative. Refer to the case evidence, including 420 staff; £54,000,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Vistula Furniture [k]. For competitors, it may prompt a similar response or make Vistula Furniture more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Vistula Furniture is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Vistula Furniture of certifying all its timber supplies.",
+        "model_answer": "Point 1: Certification keeps the business legal [k]. The new law bans uncertified timber, and with 15% of oak from unclear sources [app], Vistula risks fines, seized stock and lost sales on £54,000,000 of revenue [an].\n\nPoint 2: It protects relationships with ethical buyers [k]. The £260,000 fee adds only £2.89 per table [app], a small cost that lets Vistula reassure retailers and avoid damage to its brand from campaigner claims [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Compliance with the new law",
+            "Protects reputation with buyers"
           ],
           "application_max_2": [
-            "vistula furniture",
-            "customers",
-            "vistula furniture"
+            "15% of oak from unclear sources",
+            "£260,000 cost is £2.89 per table"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Non-compliance risks fines and lost trade",
+            "Low unit cost makes certification affordable"
           ]
         },
         "qwen_marking_keys": {
@@ -8465,21 +8404,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Altiplano Quinoa may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 12,000 tonnes; £30,000,000, in your answer.",
-        "model_answer": "A risk Altiplano Quinoa may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (12,000 tonnes; £30,000,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Altiplano Quinoa of building the processing plant.",
+        "model_answer": "Point 1: Processed quinoa escapes the 6% tariff on unprocessed grain [k]. That tariff would cost £1,800,000 on £30,000,000 of exports [app], so milling and packing before shipment could keep far more value in Peru [an].\n\nPoint 2: Processing raises the price per tonne [k]. Members currently sell 12,000 tonnes raw and pay £96,000 for testing [app], but flour and flakes earn more and create skilled work for the 640 farming families [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Avoids tariff on unprocessed grain",
+            "Adds value before export"
           ],
           "application_max_2": [
-            "altiplano quinoa",
-            "cash flow",
-            "altiplano quinoa"
+            "6% tariff equals £1,800,000",
+            "Testing costs £96,000 on 12,000 tonnes"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Higher export value improves member incomes",
+            "Processing creates employment and skills"
           ]
         },
         "qwen_marking_keys": {
@@ -8591,21 +8529,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Sablewave Audio is likely to face when applying this approach, and explain how it could affect the business. Recommend how Sablewave Audio should respond. Justify your recommendation. Refer to the case evidence, including 520 staff; £64,000,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Sablewave Audio's short-term profit margin [k]. The business should weigh this against the figures in the case (520 staff; £64,000,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Sablewave Audio to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 9% appreciation of the won on Sablewave Audio.",
+        "model_answer": "Point 1: Export prices rise in pounds [k]. A 9% stronger won makes each speaker cost more abroad [app], so distributors may order fewer than 800,000 units and revenue could fall below £64,000,000 [an].\n\nPoint 2: Cutting prices to stay competitive squeezes margin [k]. Matching the 9% appreciation with a 9% price cut protects volume [app], but leaves less profit to cover the £1,300,000 interest on any new loan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Exports become less price competitive",
+            "Price cuts reduce unit margin"
           ],
           "application_max_2": [
-            "sablewave audio",
-            "profit",
-            "sablewave audio"
+            "9% appreciation and 800,000 units",
+            "£1,300,000 interest at 6.5%"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Lower volume reduces revenue",
+            "Margin sacrifice limits funds for investment"
           ]
         },
         "qwen_marking_keys": {
@@ -8717,21 +8654,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Tazara Coffee's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 5,000 tonnes; £22,500,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Tazara Coffee's customers may respond differently to the change (5,000 tonnes; £22,500,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Tazara Coffee should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Tazara Coffee of joining the fair-trade scheme.",
+        "model_answer": "Point 1: Income becomes higher and more stable [k]. The 14% premium adds £3,150,000 a year on £22,500,000 of revenue [app], cushioning 1,800 farmers against world price swings and supporting replanting [an].\n\nPoint 2: The scheme builds skills and reputation [k]. The £150,000 training programme teaches safer, chemical-light methods [app], improving bean quality and opening access to ethical buyers who pay promptly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Guaranteed premium raises farmer income",
+            "Training improves quality and sustainability"
           ],
           "application_max_2": [
-            "tazara coffee",
-            "customers",
-            "tazara coffee"
+            "14% adds £3,150,000",
+            "£150,000 training programme"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Stable income reduces poverty and risk",
+            "Better practices raise long-run yields"
           ]
         },
         "qwen_marking_keys": {
@@ -8843,21 +8779,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Rivenhall Pumps in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 350 staff; £48,000,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Rivenhall Pumps but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (350 staff; £48,000,000) to target a clearer improvement [k]. Given Rivenhall Pumps's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 10% tariff and weaker pound on Rivenhall Pumps.",
+        "model_answer": "Point 1: Imported motors cost more [k]. The 10% tariff adds £900,000 to a £9,000,000 bill [app], and the 7% weaker pound raises euro-priced parts further, pushing up the cost of each of 40,000 pumps [an].\n\nPoint 2: Local suppliers gain bargaining power [k]. With imports dearer, the English supplier can charge 15% more, or £1,350,000 extra [app], leaving Rivenhall facing higher costs whichever source it chooses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Imported components become dearer",
+            "Domestic suppliers gain pricing power"
           ],
           "application_max_2": [
-            "rivenhall pumps",
-            "costs",
-            "rivenhall pumps"
+            "£900,000 tariff on £9,000,000",
+            "Local option costs £1,350,000 more"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Higher input costs reduce margin",
+            "Limited substitutes weaken buyer power"
           ]
         },
         "qwen_marking_keys": {
@@ -8969,21 +8904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Palembang Pulp? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 300,000 tonnes; 2,100 staff, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Palembang Pulp's position in the case (300,000 tonnes; 2,100 staff) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Palembang Pulp can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 8.5% minimum wage rise on Palembang Pulp.",
+        "model_answer": "Point 1: Labour costs jump [k]. The wage bill rises by £2,142,000 to £27,342,000 [app], which is hard to absorb when paper prices are already falling 3% on £120,000,000 of revenue [an].\n\nPoint 2: Automation becomes more attractive [k]. Higher wages widen the saving from a £6,000,000 finishing line [app], but the firm may need fewer of its 2,100 staff, raising redundancy costs and local criticism [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Wage costs increase",
+            "Incentive to substitute machinery for labour grows"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "palembang pulp"
+            "£2,142,000 added to the wage bill",
+            "£6,000,000 automation cost"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Rising costs coincide with falling prices",
+            "Automation saves labour but creates redundancy costs"
           ]
         },
         "qwen_marking_keys": {
@@ -9095,21 +9029,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Oaxaca Tiles's customers and its competitors, and assess whether the overall impact on Oaxaca Tiles is likely to be positive or negative. Refer to the case evidence, including 480 staff; £42,000,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Oaxaca Tiles [k]. For competitors, it may prompt a similar response or make Oaxaca Tiles more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Oaxaca Tiles is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the new water rules on Oaxaca Tiles.",
+        "model_answer": "Point 1: Operating costs rise [k]. The plant costs £2,400,000, while fines already total £720,000 a year [app], reducing funds for kiln upgrades and marketing on £42,000,000 of revenue [an].\n\nPoint 2: Relocation carries its own risks [k]. Moving to a looser region disrupts 480 staff and local supply links [app], and campaigners may publicise the move, damaging the reputation of a firm selling to builders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Compliance costs increase",
+            "Relocation disrupts operations and reputation"
           ],
           "application_max_2": [
-            "oaxaca tiles",
-            "customers",
-            "oaxaca tiles"
+            "£2,400,000 plant versus £720,000 annual fines",
+            "480 staff affected"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Capital spending reduces other investment",
+            "Reputational damage can cut sales"
           ]
         },
         "qwen_marking_keys": {
@@ -9221,21 +9154,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Benbulben Pharma may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 900 staff; £240,000,000, in your answer.",
-        "model_answer": "A risk Benbulben Pharma may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (900 staff; £240,000,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the labelling rule and quota on Benbulben Pharma.",
+        "model_answer": "Point 1: Labelling adds a fixed cost per pack [k]. At £0.03 on 60,000,000 packs, the rule costs £1,800,000 a year [app], which is small per pack but large in total and delays shipments while artwork is approved [an].\n\nPoint 2: The quota caps sales [k]. Exports are limited to 54,000,000 packs, 6,000,000 below current output [app], so the extra production must be sold elsewhere or left idle, raising average cost on £240,000,000 of revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Technical rules raise compliance costs",
+            "Quota restricts export volume"
           ],
           "application_max_2": [
-            "benbulben pharma",
-            "cash flow",
-            "benbulben pharma"
+            "£1,800,000 labelling cost",
+            "6,000,000 packs blocked by the quota"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Approval delays disrupt supply",
+            "Unsold output raises average fixed cost"
           ]
         },
         "qwen_marking_keys": {
@@ -9347,21 +9279,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Kavango Breweries is likely to face when applying this approach, and explain how it could affect the business. Recommend how Kavango Breweries should respond. Justify your recommendation. Refer to the case evidence, including 620 staff; £81,000,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Kavango Breweries's short-term profit margin [k]. The business should weigh this against the figures in the case (620 staff; £81,000,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Kavango Breweries to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 11% excise duty rise on Kavango Breweries.",
+        "model_answer": "Point 1: Costs rise and prices may follow [k]. The duty adds £1,620,000 [app], and if Kavango passes it on, a higher beer price may reduce sales across 90,000,000 litres [an].\n\nPoint 2: Profit margins come under pressure [k]. Absorbing the duty would cut into returns on £81,000,000 of revenue [app], leaving less to service the £1,110,000 interest on a canning line [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Tax increases production and selling costs",
+            "Margin or sales volume is squeezed"
           ],
           "application_max_2": [
-            "kavango breweries",
-            "profit",
-            "kavango breweries"
+            "£1,620,000 added cost",
+            "£1,110,000 interest at 9.25%"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Price rises may reduce demand",
+            "Absorbing tax limits investment capacity"
           ]
         },
         "qwen_marking_keys": {
@@ -9473,21 +9404,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Selenge Cashmere's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 800 tonnes; 240 staff, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Selenge Cashmere's customers may respond differently to the change (800 tonnes; 240 staff) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Selenge Cashmere should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Selenge Cashmere of certifying its fibre.",
+        "model_answer": "Point 1: The ethical premium raises income [k]. A 25% premium adds £7,000,000 to £28,000,000 of revenue [app], helping partners absorb the 20% fall in member supply [an].\n\nPoint 2: Certification protects the grassland resource [k]. Limiting herds now prevents overgrazing and keeps future fibre flowing [app], safeguarding the livelihood of 240 staff and the partnership's long-term name [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Price premium increases revenue",
+            "Protects long-term supply of fibre"
           ],
           "application_max_2": [
-            "selenge cashmere",
-            "customers",
-            "selenge cashmere"
+            "25% premium equals £7,000,000",
+            "20% cut in member supply"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Premium offsets lower volume",
+            "Conservation sustains future production"
           ]
         },
         "qwen_marking_keys": {
@@ -9599,21 +9529,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Marmara Auto Parts in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 560 staff; £72,000,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Marmara Auto Parts but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (560 staff; £72,000,000) to target a clearer improvement [k]. Given Marmara Auto Parts's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Marmara Auto Parts of paying for EU safety testing.",
+        "model_answer": "Point 1: Tariff-free access cuts a major cost [k]. European sales of £32,400,000 currently carry 9%, or £2,916,000 [app], so testing at £1,400,000 returns more than double its cost [an].\n\nPoint 2: The certificate proves quality [k]. EU approval signals reliable safety to car makers across 45% of revenue [app], supporting long contracts and protecting 560 jobs from rival suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Removes the 9% tariff",
+            "Certification signals quality to buyers"
           ],
           "application_max_2": [
-            "marmara auto parts",
-            "costs",
-            "marmara auto parts"
+            "£2,916,000 saving against £1,400,000 cost",
+            "45% of £72,000,000 revenue"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Net saving improves margin",
+            "Approval strengthens long-term contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -9725,21 +9654,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Ostrova Glassworks? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 280 staff; £19,600,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Ostrova Glassworks's position in the case (280 staff; £19,600,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Ostrova Glassworks can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the recession on Ostrova Glassworks as orders for its 14,000,000 glass bottles are expected to fall 12%.",
+        "model_answer": "Point 1: Demand falls [k]. Orders are expected to drop 12%, cutting revenue by £2,352,000 from £19,600,000 [app], leaving 14,000,000 bottles of capacity underused [an].\n\nPoint 2: Unemployment weakens household spending further [k]. With unemployment up from 6.1% to 8.3% [app], drink makers order fewer bottles, so the downturn reinforces itself and price cutting becomes likely [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Falling demand reduces output",
+            "Rising unemployment cuts consumer spending"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ostrova glassworks"
+            "12% fall equals £2,352,000",
+            "Unemployment 6.1% to 8.3%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Underused capacity raises unit costs",
+            "Weak demand encourages price competition"
           ]
         },
         "qwen_marking_keys": {
@@ -9851,21 +9779,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Zambezi Sugar's customers and its competitors, and assess whether the overall impact on Zambezi Sugar is likely to be positive or negative. Refer to the case evidence, including 250,000 tonnes; 3,200 staff, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Zambezi Sugar [k]. For competitors, it may prompt a similar response or make Zambezi Sugar more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Zambezi Sugar is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Zambezi Sugar of investing in bagasse power.",
+        "model_answer": "Point 1: It cuts both energy costs and the carbon levy [k]. Burning bagasse instead of coal could avoid the £216,000 annual levy on 18,000 tonnes [app], lowering costs on £110,000,000 of revenue [an].\n\nPoint 2: It improves ethical standing after the labour audit [k]. Cleaner power and action on unpaid overtime answer the criticisms [app], protecting contracts with buyers who check supplier standards and the jobs of 3,200 staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Reduces carbon levy and fuel costs",
+            "Improves ethical reputation"
           ],
           "application_max_2": [
-            "zambezi sugar",
-            "customers",
-            "zambezi sugar"
+            "£216,000 levy on 18,000 tonnes",
+            "£900,000 investment"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Lower energy costs raise margin",
+            "Ethical credibility protects buyer contracts"
           ]
         },
         "qwen_marking_keys": {
@@ -9977,21 +9904,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Mekelle Leather may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 700 staff; £15,000,000, in your answer.",
-        "model_answer": "A risk Mekelle Leather may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (700 staff; £15,000,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the global brand's offer on Mekelle Leather.",
+        "model_answer": "Point 1: Revenue per bag falls [k]. Selling 180,000 bags at £38 rather than £50 loses £2,160,000 [app], which is hard to absorb on £15,000,000 of revenue and with a 15% export tax [an].\n\nPoint 2: Training and market access build capability [k]. Design skills and entry to 20 countries could raise quality and future orders [app], reducing dependence on a few local buyers and protecting 700 jobs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Lower unit price reduces revenue",
+            "Access to skills and export markets grows"
           ],
           "application_max_2": [
-            "mekelle leather",
-            "cash flow",
-            "mekelle leather"
+            "£2,160,000 lost on 180,000 bags",
+            "15% export tax and 20 countries"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Margin loss threatens short-term profit",
+            "Capability building supports long-term growth"
           ]
         },
         "qwen_marking_keys": {
@@ -11311,21 +11237,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Chao Phraya Rubber and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider phraya, rubber in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Chao Phraya Rubber [k]. Whether that outweighs the spending depends on the case figures (£96,000,000; £1,800,000; £9) [k]. Point two: Rivals may copy the move or undercut Chao Phraya Rubber in response, changing the competitive balance described in the case, including phraya and rubber [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the new effluent rules on Chao Phraya Rubber.",
+        "model_answer": "Point 1: Costs rise immediately [k]. The levy is £360,000 a year, or the system costs £1,800,000 [app], reducing funds for rubber processing on £96,000,000 of revenue [an].\n\nPoint 2: Reputation with buyers is at stake [k]. Untreated discharge could be publicised by campaigners [app], leading tyre and glove makers to switch to cleaner suppliers and threatening 860 jobs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Compliance raises costs",
+            "Pollution damages reputation"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "chao phraya rubber"
+            "£360,000 levy versus £1,800,000 system",
+            "40,000 tonnes of waste water"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher costs reduce profit",
+            "Buyers may avoid polluted suppliers"
           ]
         },
         "qwen_marking_keys": {

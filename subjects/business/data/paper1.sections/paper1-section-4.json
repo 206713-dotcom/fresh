@@ -1636,34 +1636,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of the job enrichment proposal for this hotel.",
-        "model_answer": "Benefit 1: Higher room standards and fewer complaints [k], as quality captains inspect rooms, mentor new housekeepers and join weekly briefings [app], directly answering the guest reviews criticising room cleanliness and late turndown service [an]. Benefit 2: Stronger motivation through added responsibility [k], as senior housekeepers gain ownership of quality and mentoring supported by the £9,600 training budget [app], reducing the 31% housekeeper turnover [an].",
+        "question_text": "Explain two ways job enrichment could motivate the housekeepers at Seabreeze Grand Hotel.",
+        "model_answer": "Point 1: Job enrichment gives housekeepers more responsibility [k], because quality captains would inspect rooms and join weekly operations briefings [app], which makes the work more varied and increases their pride in room standards [an]. Point 2: Recognition as a quality captain acts as a motivator [k], as 46 housekeepers could see senior colleagues promoted and mentored with the £9,600 budget [app], so fewer of the staff behind the 31% turnover would leave [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "higher standards through responsibility and mentoring",
-            "motivation through job enrichment"
+            "Job enrichment adds responsibility and challenge",
+            "Recognition and mentoring motivate staff"
           ],
           "application_max_2": [
-            "quality captains",
-            "room cleanliness reviews",
-            "late turndown service",
-            "£9,600 training budget",
-            "31% turnover"
+            "Quality captains inspect rooms and join weekly briefings",
+            "£9,600 budget for 46 housekeepers with 31% turnover"
           ],
           "analysis_max_2": [
-            "reduces cleanliness complaints and protects reputation",
-            "cuts turnover and recruitment costs"
+            "Varied, responsible work raises motivation and pride",
+            "Recognition reduces the 31% housekeeper turnover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Seabreeze Grand Hotel",
             "quality captains",
-            "turndown service",
             "£9,600",
-            "31%",
-            "inspect rooms",
-            "weekly operations briefings",
-            "120-room"
+            "46 housekeepers",
+            "31% turnover",
+            "weekly operations briefings"
           ]
         }
       },
@@ -1956,17 +1952,17 @@
   {
     "scenario_id": "P1_U5_SET_53",
     "unit": "Unit 5: Financial Information and Decisions",
-    "scenario_stem": "Ashwick Garments Ltd is a private limited company making school uniforms for retail chains, employing 110 workers, with annual credit sales of £2.4 million. Customers take 75 days to pay, leaving £480,000 owed by debtors and causing cash-flow problems paying suppliers.\n\nThe Managing Director compares factoring, which advances 85% of debts (£408,000) for a 3% fee of £14,400 a year, with a £350,000 bank loan over 3 years at 10%, costing £35,000 yearly and £105,000 in total interest.",
+    "scenario_stem": "Ashwick Garments Ltd is a private limited company making school uniforms for retail chains, employing 110 workers, with annual credit sales of £2.4 million. Customers take 75 days to pay, leaving £480,000 owed by trade receivables and causing cash-flow problems paying suppliers.\n\nThe Managing Director compares offering a 2% early-settlement discount to customers who pay within 10 days, which would cost £48,000 a year if every customer took it, with a £350,000 bank loan over 3 years at 10%, costing £35,000 yearly and £105,000 in total interest.",
     "questions": [
       {
         "part": "a",
         "mark_value": 2,
-        "question_text": "Define 'factoring of debts' as a source of finance.",
-        "model_answer": "Factoring of debts is when a business sells its outstanding customer invoices (debtors) to a specialist factoring company for immediate cash, usually at a discount. It is a short-term external source of finance that improves cash flow without waiting for customers to pay. [2]",
+        "question_text": "Define 'working capital'.",
+        "model_answer": "Working capital is the finance a business needs for its day-to-day operations, calculated as current assets minus current liabilities, such as the cash Ashwick needs to pay suppliers while it waits for customers to pay. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling outstanding invoices/debts to a factoring company",
-            "Cash received immediately, usually at a discount; improves cash flow"
+            "finance needed for day-to-day operations",
+            "current assets minus current liabilities"
           ]
         },
         "qwen_marking_keys": {
@@ -1976,101 +1972,96 @@
       {
         "part": "b",
         "mark_value": 4,
-        "question_text": "Explain two advantages of factoring the £480,000 of debts rather than taking the bank loan.",
-        "model_answer": "First advantage: factoring would release £408,000 immediately (85% of the £480,000 owed) [k], so the business can pay its suppliers on time and avoid running short of cash while customers take 75 days to settle [app]. Second advantage: the factor takes on the task of chasing and collecting payment from debtors [k], saving management time and letting the 110 workers focus on producing uniforms rather than debt collection [app].",
+        "question_text": "Explain two advantages of offering the 2% early-settlement discount rather than taking the bank loan.",
+        "model_answer": "Advantage 1: Cash arrives much sooner [k], because customers pay within 10 days instead of 75 days, so Ashwick receives the £480,000 it is owed far earlier and can pay its suppliers on time [app]. Advantage 2: It adds no debt [k], so the business avoids the £35,000 a year interest and does not have to repay the £350,000 loan [app].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Immediate access to cash tied up in debtors; improves liquidity",
-            "Factor handles credit control/collection, releasing management time"
+            "cash is collected faster from customers",
+            "avoids interest and repayment on a bank loan"
           ],
           "application_max_2": [
-            "£408,000 = 85% of the £480,000 owed",
-            "Customers take 75 days to pay",
-            "Credit sales of £2.4 million per year"
+            "payment within 10 days instead of 75 days",
+            "£480,000 owed / £35,000 interest a year / £350,000 loan"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£480,000",
-            "£408,000",
-            "85%",
-            "75 days",
             "£2.4 million",
-            "110 workers"
+            "£480,000",
+            "75 days",
+            "10 days",
+            "2%",
+            "£48,000",
+            "£350,000",
+            "£35,000"
           ]
         }
       },
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of factoring the £480,000 of debts.",
-        "model_answer": "First disadvantage: factoring is expensive, with a fee of 3% of invoice value, about £14,400 a year, plus the 15% discount on the £480,000 of debts [k], so the business keeps only £408,000 of what it is owed, reducing profit from £2.4 million of credit sales [app], and this cost persists year after year while the factoring arrangement continues [an]. Second disadvantage: customers know their debt has been sold to a factor and may resent being chased by a third party [k], which could damage relationships with the uniform-chain buyers who place regular large orders [app], risking lost contracts and weakening Ashwick's reputation as a reliable supplier [an].",
+        "question_text": "Explain two disadvantages of offering the 2% early-settlement discount.",
+        "model_answer": "Point 1: The discount is expensive [k], because if all customers take it the 2% costs £48,000 a year on £2.4 million of credit sales [app], which is £13,000 more than the £35,000 annual interest on the bank loan [an]. Point 2: It raises no new finance [k], because the discount only speeds up payment of the £480,000 owed by uniform-chain buyers [app], so Ashwick loses 2% of revenue on sales it would have made anyway [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring is costly; fees and discounts reduce income received",
-            "Customer relationships and goodwill may be damaged by third-party collection"
+            "the discount reduces revenue on every sale",
+            "it only speeds up collection and raises no new finance"
           ],
           "application_max_2": [
-            "3% fee = about £14,400 per year",
-            "Receives £408,000 of £480,000 owed (15% discount)",
-            "Uniform-chain buyers place regular orders"
+            "2% of £2.4 million = £48,000 a year",
+            "£480,000 owed / 75 days / £35,000 loan interest"
           ],
           "analysis_max_2": [
-            "Ongoing fees reduce profit year after year",
-            "Strained customer relationships lead to lost orders and weaker goodwill"
+            "cost is £13,000 more than the loan interest",
+            "loses margin on sales that would have been made anyway"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£480,000",
-            "£408,000",
-            "£14,400",
-            "3%",
             "£2.4 million",
+            "£480,000",
             "75 days",
-            "85%"
+            "2%",
+            "£48,000",
+            "£350,000",
+            "£35,000"
           ]
         }
       },
       {
         "part": "d",
         "mark_value": 8,
-        "question_text": "Do you think Ashwick Garments Ltd should use factoring rather than a bank loan to solve its cash-flow problem? Justify your answer.",
-        "model_answer": "Factoring would give the business £408,000 immediately without adding loan repayments, and the fee of about £14,400 a year is lower than the bank loan's £35,000 annual interest [k], and it would cover the gap created by customers taking 75 days to pay on £2.4 million of credit sales [app], relieving cash flow within weeks rather than after a lengthy loan application [an]. However, factoring costs 3% of every invoice (£14,400 a year) plus the 15% discount on the £480,000 debts, so over 3 years the total fees would exceed the £105,000 interest on a £350,000 bank loan [k], and the factor's control over debt collection could harm relationships with uniform-chain buyers who currently wait 75 days [app], which may matter more than the short-term saving on interest [an]. Overall, I think Ashwick should use factoring for its short-term cash-flow problem because the speed and lower annual cost outweigh the fee, provided customer relationships survive the handover to the factor [eval]. If the debt problem is long term, the bank loan at 10% would be cheaper over 3 years (£105,000) and would keep debt collection in-house [eval].",
+        "question_text": "Do you think Ashwick Garments Ltd should offer the 2% early-settlement discount rather than take the bank loan to solve its cash-flow problem? Justify your answer.",
+        "model_answer": "Offering the discount tackles the cause of the problem [k]: customers would pay within 10 days instead of 75, releasing the £480,000 owed by trade receivables much sooner so Ashwick can pay its suppliers [app], and it adds no debt or interest [an]. However, the discount costs 2% of £2.4 million, which is £48,000 a year if every customer takes it [k] [app], compared with £35,000 a year interest on the £350,000 bank loan, and over 3 years the discount could cost £144,000 against £105,000 of loan interest [an]. The loan also provides £350,000 of new cash immediately, which a discount cannot. Overall, I think Ashwick should take the bank loan [eval], because £105,000 of interest over three years is less than the up to £144,000 cost of the discount and the £350,000 gives the business enough cash to pay its suppliers at once [eval]. The discount could be offered later alongside the loan if slow payers continue [eval].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Factoring provides immediate cash but charges fees and a discount",
-            "Bank loan adds fixed interest and repayments but is cheaper long term"
+            "discount speeds up collection but cuts revenue",
+            "loan raises new finance but adds interest and repayment"
           ],
           "application_max_2": [
-            "£408,000 received immediately vs £350,000 loan option",
-            "£14,400 fee per year vs £35,000 interest per year and £105,000 total",
-            "Customers take 75 days to pay; £2.4 million credit sales"
+            "2% of £2.4 million = £48,000 a year vs £35,000 interest",
+            "£350,000 loan / £105,000 interest over 3 years / 75 days"
           ],
           "analysis_max_2": [
-            "Factoring acts within weeks, closing the gap created by slow payers",
-            "Cumulative fees exceed loan interest over 3 years; collection handover harms relationships"
+            "discount costs £144,000 over 3 years against £105,000 interest",
+            "loan gives immediate £350,000 and does not reduce margin"
           ],
           "evaluation_max_2": [
-            "Clear justified recommendation weighing speed and cost against fees",
-            "Acknowledges when the other option would be preferable"
+            "clear justified recommendation",
+            "weighs the cost and the speed of each option"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£408,000",
-            "£14,400",
-            "£35,000",
-            "£105,000",
-            "75 days",
             "£2.4 million",
             "£480,000",
-            "£350,000"
-          ],
-          "deterministic_rules": {
-            "if_app_words_missing": "Cap AO2 Application score at 0",
-            "if_no_eval_word": "Cap AO4 Evaluation score at 0"
-          }
+            "75 days",
+            "2%",
+            "£48,000",
+            "£350,000",
+            "£35,000",
+            "£105,000"
+          ]
         }
       }
     ],
@@ -3462,7 +3453,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of micro-finance for Mwangaza Weavers Ltd.",
+        "question_text": "Explain two disadvantages of a £45,000 micro-finance loan at 12% for Mwangaza Weavers Ltd's two new looms.",
         "model_answer": "First disadvantage: the micro-finance loan adds fixed repayments of £5,400 of interest per year for 3 years (£16,200 in total) [k], which is heavy for a business with sales of only £210,000 and members' savings of £9,000 [app], so a fall in orders could put the looms and the private limited company's future at risk [an]. Second disadvantage: £45,000 is still a small sum, so Mwangaza cannot use micro-finance to fund much larger expansion or exporting later [k], meaning that if the two looms succeed and output reaches 180 pieces a month, the private limited company will soon outgrow this source of finance [app], limiting its ability to scale up production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -3824,34 +3815,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of option two for Horizon Travel Agency.",
-        "model_answer": "Benefit 1: Clearer career path and stronger loyalty [k], as two senior consultant posts give ambitious consultants a reason to stay [app], reducing the 22% staff turnover and associated recruitment costs [an]. Benefit 2: Better customer advice and higher conversion [k], as fortnightly sales and product training deepen package knowledge across the 2 branches [app], increasing customer confidence and closing more of the £38,000 annual package sales per consultant [an].",
+        "question_text": "Explain two benefits to Horizon Travel Agency of creating senior consultant posts for its 14 consultants.",
+        "model_answer": "Point 1: A clearer career path improves retention [k], because two senior consultant posts give ambitious staff a reason to stay with Horizon Travel Agency [app], which could reduce the 22% staff turnover and the cost of recruiting replacements against three rivals [an].\n\nPoint 2: Product training improves advice and sales [k], as training across the 2 branches deepens knowledge of holiday packages [app], so consultants close more of the £38,000 of yearly sales each and earn 2.5% commission [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "career progression drives loyalty",
-            "training improves sales capability"
+            "Career progression motivates staff",
+            "Training improves knowledge and sales"
           ],
           "application_max_2": [
-            "senior consultant posts",
-            "22% staff turnover",
-            "fortnightly sales and product training",
-            "2 branches",
-            "£38,000"
+            "Two senior consultant posts across 2 branches",
+            "22% staff turnover and £38,000 sales each"
           ],
           "analysis_max_2": [
-            "reduces turnover and recruitment costs",
-            "raises customer confidence and sales conversion"
+            "Retention cuts recruitment costs against rivals",
+            "Better advice raises conversion and commission"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "senior consultant posts",
-            "22%",
-            "product training",
-            "2 branches",
+            "14 consultants",
+            "22% turnover",
             "£38,000",
-            "promotion",
-            "6 months"
+            "2 branches",
+            "£1,400",
+            "6,400 household records"
           ]
         }
       },
@@ -6020,33 +6007,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of option two for Greenfield Community Pharmacy.",
-        "model_answer": "Benefit 1: Greater flexibility across the pharmacy [k], as job rotation between dispensary, counter and home-delivery duties lets technicians cover each other [app], cutting the 12-minute counter waiting times [an]. Benefit 2: Higher competence and loyalty [k], as training technicians as pharmacy accuracy checkers with a pay step motivates them to qualify [app], lowering errors and reducing the 24% turnover [an].",
+        "question_text": "Explain two benefits to Greenfield Community Pharmacy of introducing job rotation and weekly huddles for its technicians.",
+        "model_answer": "Point 1: More flexible, multi-skilled technicians [k], because rotating the 7 dispensing technicians between dispensary, counter and home-delivery widens their skills [app], so the pharmacy can cover absences and reduce waits of 12 minutes [an].\n\nPoint 2: Better communication and accuracy [k], as weekly huddles and training as accuracy checkers let staff raise problems and check prescriptions [app], which can cut errors and lower the 24% turnover of technicians [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "rotation creates flexible multi-skilled cover",
-            "training and qualification motivate and raise competence"
+            "Job rotation creates flexible multi-skilled staff",
+            "Weekly huddles improve staff communication"
           ],
           "application_max_2": [
-            "job rotation",
-            "dispensary, counter and home-delivery",
-            "12-minute waiting times",
-            "pharmacy accuracy checkers",
-            "24% turnover"
+            "7 dispensing technicians rotate across three areas",
+            "Waits of 12 minutes and 24% turnover"
           ],
           "analysis_max_2": [
-            "shorter queues at the counter",
-            "fewer errors and lower turnover"
+            "Cover for absence reduces waiting times",
+            "Involvement and training lower turnover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "job rotation",
-            "dispensary",
-            "home-delivery",
+            "7 dispensing technicians",
             "12 minutes",
-            "pharmacy accuracy checkers",
-            "24%"
+            "24% turnover",
+            "job rotation",
+            "weekly huddles",
+            "accuracy checkers",
+            "£14 per hour"
           ]
         }
       },
@@ -6389,7 +6374,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two disadvantages of crowdfunding for Wrenfield Tablewares Ltd.",
+        "question_text": "Explain two disadvantages of crowdfunding for Wrenfield Tablewares Ltd as it seeks £120,000 for a heritage mug range.",
         "model_answer": "First disadvantage: the campaign might fail to reach the £120,000 target, in which case the mugs may never be produced and backers are repaid [k], leaving the business with unmet plans and its 24 workers with no new product to sell [app], delaying the range and letting competitors reach tourist shops first [an]. Second disadvantage: crowdfunding makes the business idea public, so competitors can copy the 'heritage' design before Wrenfield launches [k], and rewards such as 10% discounts and early mugs reduce the margin on every unit sold in the launch [app], squeezing profit in a business with revenue of only £950,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6876,21 +6861,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Saltmarsh Cove Hotel could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider saltmarsh, hotel in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Saltmarsh Cove Hotel [k]. If the case figures (38%; 25%; £160) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including saltmarsh and hotel [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Saltmarsh Cove Hotel of dynamic pricing for the off-season.",
+        "model_answer": "Advantage 1: Maximises weekend revenue [k], as weekends priced at £260 capture high-demand leisure breaks while midweeks at £130 widen weekday appeal [app], raising yield per available room [an]. Advantage 2: Day-before discounts fill unsold rooms [k], as rates from £90 at short notice monetise rooms that would otherwise stand empty [app], lifting occupancy toward 60% above the £640,000 baseline [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (38%; 25%; £160)",
-            "Point two: Management can limit the exposure"
+            "raises yield by charging more on high-demand dates",
+            "short-notice discounting fills rooms that would otherwise be empty"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "saltmarsh cove hotel"
+            "£260 weekends and £130 midweeks; £90 day-before rates",
+            "forecast 60% occupancy versus £640,000 last year and 38% occupancy"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "lifts yield per room across the trading week",
+            "fills unsold rooms and lifts revenue above the £640,000 baseline"
           ]
         },
         "qwen_marking_keys": {
@@ -9181,30 +9165,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two ways the board could use a break-even chart to present the options.",
-        "model_answer": "Way 1: the chart's total revenue line (units sold x £450) and total cost line show exactly where they cross for each option [k]; the machine option's cost line starts at £1,050,000 and rises less steeply (variable cost £240 vs £270), so the crossing moves from 4,500 to 5,000 units, and directors can see the shift at a glance [app][an]. Way 2: the vertical gap between the two lines at 6,000 units shows profit and margin of safety [k]; the current set-up shows a profit of £270,000 at 6,000 units against £210,000 with the machine, and the loss zone above 5,000 units is visible immediately, making the comparison persuasive to shareholders [app][an].",
+        "question_text": "Explain two effects of the automated cutting line on Silverline Window Frames' break-even output and costs.",
+        "model_answer": "Point 1: The automated line raises fixed costs [k], because fixed costs rise from £810,000 to £1,050,000 [app], so break-even output moves up from 4,500 units to 5,000 units, meaning sales must stay above 5,000 to avoid a loss [an].\n\nPoint 2: The line cuts variable cost per unit [k], as variable cost falls from £270 to £240 [app], raising contribution per window from £180 to £210, so each sale above break-even adds more profit and capacity rises to 7,500 units [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Break-even chart plots total revenue and total cost against output",
-            "The intersection shows break-even output; the gap shows profit or loss"
+            "Higher fixed costs raise break-even output",
+            "Lower variable cost raises unit contribution"
           ],
           "application_max_2": [
-            "Applies figures: revenue line £450 per unit, cost line rising £240 vs £270 per unit",
-            "Applies figures: profit £270,000 current vs £210,000 with machine at 6,000 units"
+            "Fixed costs rise from £810,000 to £1,050,000",
+            "Variable cost falls from £270 to £240"
           ],
           "analysis_max_2": [
-            "Explains why the flatter cost line moves the intersection right to 5,000 units",
-            "Explains that the chart makes profit differences visible to non-financial directors"
+            "Break-even shifts from 4,500 to 5,000 units",
+            "Higher contribution raises profit above break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£450",
-            "£270 per unit",
-            "£240 per unit",
-            "6,000 units",
+            "£270",
+            "£810,000",
             "£1,050,000",
-            "£810,000"
+            "£240",
+            "6,000 units",
+            "7,500 units"
           ]
         }
       },
@@ -10639,30 +10624,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two limitations of relying only on break-even analysis for this decision.",
-        "model_answer": "Limitation 1: break-even analysis assumes costs behave in straight lines [k]; the cheaper clay adds a flat £45,000 for transport and storage regardless of volume, and clay, diesel or wage costs could jump mid-contract, so the 5,400-pack break-even would no longer hold and RedRock could face losses at output it believed was safe [app][an]. Limitation 2: break-even analysis assumes all output is sold at a single constant price [k]; the supply deal locks 9,500 packs at £170, but builders may squeeze the price at renewal or order less in a housing slump, and last year's actual sales of 8,000 packs might already have been uneven across the year, so margin-of-safety figures flatter or misstate the risk [app][an].",
+        "question_text": "Explain two ways RedRock Brickworks could lower the break-even output for its 500-brick packs.",
+        "model_answer": "Point 1: Cutting variable cost per pack [k], because cheaper clay would lower variable cost from £120 to £105 a pack [app], raising contribution from £60 to £75 so fewer than 6,000 packs cover the £360,000 fixed costs [an].\n\nPoint 2: Reducing fixed costs [k], as the £360,000 a year covers the kiln and plant [app], so a lower fixed cost figure would cut break-even output even if the £180 price and variable cost stayed the same [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Break-even assumes linear costs and revenue",
-            "Break-even assumes constant price and single-product sales"
+            "Lower variable cost raises unit contribution",
+            "Lower fixed costs reduce break-even output"
           ],
           "application_max_2": [
-            "Applies figures: flat £45,000 transport/storage and cost jumps undermining 5,400-pack break-even",
-            "Applies figures: £170 per pack contract price may be cut at renewal; 8,000 packs sold unevenly"
+            "Cheaper clay cuts variable cost from £120 to £105",
+            "Fixed costs £360,000 a year"
           ],
           "analysis_max_2": [
-            "Explains non-linear costs push true break-even above the calculated 5,400 packs",
-            "Explains price and volume risk makes margins of safety over-optimistic"
+            "Contribution rises from £60 to £75 per pack",
+            "Break-even falls below 6,000 packs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£45,000",
-            "£170 per pack",
-            "9,500 packs",
+            "£180 per pack",
+            "£120 variable cost",
+            "£105 variable cost",
+            "£360,000 fixed costs",
             "8,000 packs",
-            "£120 per pack",
-            "£180"
+            "£45,000 transport",
+            "9,500 packs",
+            "£170 per pack"
           ]
         }
       },

@@ -116,7 +116,7 @@
       '.biz-chrome-footer{padding:10px 16px;border-top:1px solid var(--line);background:var(--glass);text-align:center;font-size:13px;color:var(--ink-2)}',
       '.biz-chrome-footer p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:center}',
       '.biz-chrome-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;color:var(--accent);text-decoration:underline}',
-      '.biz-chrome-footer small{font-size:11px;color:var(--muted,var(--ink-3));margin-left:4px}',
+      '.biz-chrome-footer small{font-size:11px;color:var(--ink-2);margin-left:4px}',
       '.biz-chrome-footer strong{color:var(--ink);font-weight:500}'
     ].join('\n');
     var style = document.createElement('style');

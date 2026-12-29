@@ -524,6 +524,22 @@ html.dark:root body .case-nav .chip.is-on { background: var(--green); border-col
 
 /* 7. .sheet-block header gradients and .sh-table heads that are near-white (covered above) */
 
+/* 8. Review mark scheme cards (.bt-scheme) and My progress saved-answer cards
+   (.bt-rec): follow the dark card surface instead of the daylight cream /
+   translucent white fills. Grade badges: A/A* keep the theme --good on dark. */
+html.dark:root body .bt-scheme { background: var(--card); color: var(--ink-2); }
+html.dark:root body .bt-scheme b { color: var(--ink); }
+html.dark:root body .bt-rec { background: var(--card); color: var(--ink); border-color: var(--line); }
+/* The practice answer card's mark scheme and result panel: same daylight cream / lime gradient, so they follow the dark card too. */
+html.dark:root body .wq-scheme { background: var(--card); }
+html.dark:root body .wr { background: var(--card); }
+html.dark:root body .bt-grade[data-g="A"],
+html.dark:root body .bt-grade[data-g="A*"] { color: var(--good); }
+
+/* Blueprint: links/tab labels that sit directly on the blue page wash. */
+html[data-theme="blueprint"] .bt-anchors a { color: var(--accent-2); }
+html[data-theme="blueprint"] .seg.bt-tabs button:not(.is-on) { color: var(--ink); }
+
 /* ---------- top bar: the Fresh subject strip (its own file is outside this folder) ---------- */
 html.dark:root body .fresh-subject-bar { background: var(--paper); border-bottom-color: var(--line); color: var(--ink); }
 

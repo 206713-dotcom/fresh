@@ -26,12 +26,14 @@ for (const bank of BANKS) {
       'index counts add up to the full bank');
     let concatenated = [];
     idx.sections.forEach((sec, i) => {
-      const expected = i === idx.sections.length - 1
-        ? mono.length - (idx.sections.length - 1) * size : size;
-      assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
       const file = `data/${prefix}.sections/${prefix}-section-${sec.n}.json`;
       const arr = readJSON(file);
-      assert.equal(arr.length, expected, `${file} holds ${expected} cases`);
+      assert.equal(sec.count, arr.length, `chunk ${sec.n} has the size the index says`);
+      if (p === 1) {
+        const expected = i === idx.sections.length - 1
+          ? mono.length - (idx.sections.length - 1) * size : size;
+        assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
+      }
       concatenated = concatenated.concat(arr);
     });
     assert.deepEqual(concatenated, mono, 'every case is present exactly once, in original order');
@@ -251,23 +253,29 @@ test('study site maps a section index to the right global case', async () => {
   assert.notEqual(first.scenario_id, last.scenario_id);
 });
 
-test('study site loads a Paper 2 chunk only, then prefetches the next near its end', async () => {
+test('study site opens Paper 2 on the new cases chunk, never fetches the hidden old chunks, and offers 300 cases', async () => {
   const p2 = readJSON('data/paper2-index.json');
-  const sec = p2.sections[1];
-  const at = sec.end - 5;
-  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { p2: at } }) });
+  const oldChunk = /paper2-section-(?:[1-9]|[1-4]\d|5[0-5])\.json/;
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: {} }) });
   const resp = await h.api.lazyBank(2);
   assert.equal(resp.ok, true);
   const bank = await resp.json();
   await flush();
   const chunkFetches = h.fetched.filter(u => /paper2\.sections\/paper2-section-\d+\.json/.test(u));
   assert.equal(chunkFetches.length, 1, 'exactly one Paper 2 chunk is fetched initially');
-  assert.equal(bank.section, 2);
-  assert.equal(bank.total, 3000);
-  assert.equal(bank.length, sec.count, 'the lazy bank holds only the current chunk');
-  bank.filter(() => true);
-  await flush();
-  assert.ok(h.fetched.some(u => /paper2\.sections\/paper2-section-3\.json/.test(u)),
-    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.equal(bank.section, 56, 'the first chunk of written cases is the one opened');
+  assert.equal(bank.total, 3300, 'the bank holds the 3,000 old cases and the 300 written ones');
+  assert.equal(bank.leftOut.size, 3000, 'the old machine-made cases are left out');
+  const kept = bank.kept('1');
+  assert.equal(kept.length, 300, 'the 300 written cases are the ones on offer');
   assert.ok(!h.fetched.some(u => /paper2\.json/.test(u)), 'the monolithic bank is never fetched');
+  assert.ok(!h.fetched.some(u => oldChunk.test(u)), 'no old machine-made chunk is fetched');
+  const first = await bank.caseAt('1', kept[0]);
+  const last = await bank.caseAt('1', kept[kept.length - 1]);
+  assert.equal(first.scenario_id, 'P2_SET_3001', 'the first offered case is the first written one');
+  assert.equal(last.scenario_id, 'P2_SET_3300', 'the last offered case is the last written one');
+  assert.equal(p2.sections[p2.sections.length - 1].end, 3300);
+  await bank.loadAll();
+  assert.equal(bank.filter(() => true).length, 300, 'a search only sees the written cases');
+  assert.ok(!h.fetched.some(u => oldChunk.test(u)), 'loading the whole bank for a search still skips the hidden chunks');
 });

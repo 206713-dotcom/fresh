@@ -3,7 +3,7 @@
  * The distractor-repair pass (tools/audit-mcq-distractors.mjs) rewrites the
  * short wrong options in 64 questions so their length no longer gives the
  * answer away. That pass must not touch the question, the correctOption or the
- * correctAnswer. This test pins all 12,000 keys with a single SHA-256 so any
+ * correctAnswer. This test pins all 11,965 keys with a single SHA-256 so any
  * future edit to a key, or a key that drifts out of step with its option text,
  * fails loudly.
  *
@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 /* Recorded before the distractor repair and unchanged after it. */
-const BASELINE_HASH = 'a11c7cb6286d9a1c2ad8577e5781e2c8a59d76381a44d723d4bfe1520ee09a4c';
+const BASELINE_HASH = 'cb64f595bdde19f462de3d077b2935e0982f125d35cf39e7c3059e6ccd4902b0';
 
 const SECTIONS = [1, 2, 3, 4, 5, 6];
 const banks = SECTIONS.map(n =>
@@ -31,15 +31,15 @@ const keyPayload = qs =>
   qs.map(q => `${q.id}\u0000${q.correctOption}\u0000${q.correctAnswer}`).join('\n');
 
 /* Questions were rechapthered across the section banks, so the counts are no
- * longer 2,000 each; the bank still holds all 12,000 keys. */
-const EXPECTED_PER_SECTION = [2013, 2000, 2010, 2166, 2000, 1811];
+ * longer 2,000 each; after the duplicate texts were removed it holds 11,965 keys. */
+const EXPECTED_PER_SECTION = [2007, 2000, 2008, 2165, 1991, 1794];
 
-test('all 12,000 questions are present across the six banks', () => {
+test('all 11,965 questions are present across the six banks', () => {
   assert.equal(banks.length, 6, 'six section banks');
   for (let i = 0; i < banks.length; i++) {
     assert.equal(banks[i].length, EXPECTED_PER_SECTION[i], `section ${SECTIONS[i]} has ${EXPECTED_PER_SECTION[i]} questions`);
   }
-  assert.equal(questions.length, 12000, '12,000 questions in total');
+  assert.equal(questions.length, 11965, '11,965 questions in total');
 });
 
 test('every correctAnswer equals its options[correctOption]', () => {

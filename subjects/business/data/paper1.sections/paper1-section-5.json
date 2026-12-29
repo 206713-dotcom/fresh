@@ -660,30 +660,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two effects the redesigned spring unit would have on Maplewood's costs and break-even output.",
-        "model_answer": "Effect 1: variable cost per mattress falls from £190 to £160 [k]; each sale then contributes £160 instead of £130, so a larger share of every order goes towards the £880,000 fixed costs and profit, meaning each additional mattress beyond break-even is worth £30 more to the business [app][an]. Effect 2: break-even output falls from 6,000 to 5,500 mattresses (£880,000 / £160) [k]; Owen's risk of losses at weak demand shrinks, the margin of safety doubles to 1,000 mattresses, and profit at 6,500 mattresses rises from £65,000 (6,500 x £130 - £780,000) to £160,000 (6,500 x £160 - £880,000), although the £100,000 extra fixed cost must be paid whatever sales do [app][an].",
+        "question_text": "Explain two effects of the £65,000 marketing campaign on Maplewood Mattress Co.",
+        "model_answer": "Point 1: The campaign raises fixed costs [k], because spending £65,000 would lift fixed costs from £780,000 to £845,000 [app], so with a £130 contribution per mattress break-even output would rise from 6,000 to 6,500 mattresses [an].\n\nPoint 2: Higher sales would raise profit [k], since the campaign aims to lift sales from 6,500 to 7,200 mattresses at £320 each [app], and the extra 700 sales add £91,000 of contribution, more than the £65,000 cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Redesigned unit lowers variable cost per unit, raising contribution",
-            "Break-even output = fixed costs / contribution per unit"
+            "Campaign adds to fixed costs",
+            "Higher sales volume raises contribution and profit"
           ],
           "application_max_2": [
-            "Applies figures: contribution £160 vs £130; £880,000 fixed costs",
-            "Applies figures: break-even 5,500; profit £160,000 vs £65,000 at 6,500 mattresses"
+            "£65,000 raises fixed costs to £845,000",
+            "Sales target of 7,200 mattresses at £320"
           ],
           "analysis_max_2": [
-            "Explains each extra sale contributes £30 more after the redesign",
-            "Explains lower break-even deepens safety but the £100,000 fixed cost is unavoidable"
+            "Break-even rises from 6,000 to 6,500 mattresses",
+            "Extra 700 sales add £91,000 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£190 per mattress",
-            "£160 per mattress",
-            "redesigned spring unit",
-            "£780,000",
-            "6,500 mattresses",
-            "£100,000"
+            "£65,000",
+            "7,200 mattresses",
+            "£320",
+            "£190",
+            "6,500 mattresses"
           ]
         }
       },
@@ -983,16 +982,11 @@
         "part": "a",
         "mark_value": 2,
         "question_text": "Define 'business objectives'.",
-        "model_answer": "A business objective is a goal that a business aims to achieve, such as profit maximisation, growth or customer service. [k] [app] [an]",
+        "model_answer": "A business objective is a goal that a business aims to achieve, such as profit maximisation, growth or customer service. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a goal that a business aims to achieve"
-          ],
-          "application_max_2": [
-            "statesea"
-          ],
-          "analysis_max_2": [
-            "states why it matters to the business"
+            "a goal that a business aims to achieve",
+            "e.g. profit maximisation, growth or customer service"
           ]
         },
         "qwen_marking_keys": {
@@ -2073,7 +2067,7 @@
         }
       }
     ],
-    "chapter": "3.4 Marketing strategy"
+    "chapter": "3.3.6 Marketing strategy"
   },
   {
     "scenario_id": "P1_U4_SET_70",
@@ -6390,16 +6384,11 @@
         "part": "a",
         "mark_value": 2,
         "question_text": "Define 'distribution'.",
-        "model_answer": "Distribution is the process of getting a product from the producer to the final customer through channels such as retailers, wholesalers or direct selling. [k] [app] [an]",
+        "model_answer": "Distribution is the process of getting a product from the producer to the final customer through channels such as retailers, wholesalers or direct selling. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the process of getting a product from the producer to the final customer through channels such as retailers"
-          ],
-          "application_max_2": [
-            "citybasket grocery"
-          ],
-          "analysis_max_2": [
-            "states why it matters to the business"
+            "the process of getting a product from the producer to the final customer",
+            "through channels such as retailers, wholesalers or direct selling"
           ]
         },
         "qwen_marking_keys": {
@@ -10484,7 +10473,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems Suncrest Olive Estate might face if it chooses Option A.",
+        "question_text": "Explain two problems Suncrest Olive Estate might face if it chooses Option A and cuts its Country W price to £8.10.",
         "model_answer": "First, cutting the price by 10% reduces the revenue earned on every Country W bottle [k]. At £8.10 instead of £9, Suncrest loses 90 pence on each of its 240,000 Country W bottles, which is £216,000 a year less export revenue [app]. If volumes do not rise enough to replace this, profit falls and less money is available to reinvest in groves and bottling lines [an]. Second, a lower export price can trigger a price war with Country W rivals [k]. Rival producers may match the £8.10 offer to keep their supermarket listings, so Suncrest gains little extra shelf space [app]. Margins then stay permanently lower across a market that takes 60% of sales, making the business less able to absorb future cost rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11079,7 +11068,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of using the current ratio alone for this decision.",
+        "question_text": "Explain two limitations of using the current ratio alone when deciding whether to take the 90-day bank loan to pay the supplier early.",
         "model_answer": "Limitation 1: the current ratio treats all current assets as equally quick to convert into cash [k]; Halvern holds £150,000 of inventories, the slowest asset, so excluding them (the acid test ratio) gives a more cautious picture of (£286,000 minus £150,000) divided by £104,000, about 1.31:1 [app][an]. Limitation 2: the current ratio is a single snapshot at 30 June and ignores timing [k]; if £96,000 of trade receivables pay slowly, Halvern may not have the £60,000 in cash even though the 2.75:1 ratio looks strong, so cash-flow timing must also be checked [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11196,7 +11185,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems Foxglove Denim Co might face if it chooses Option B.",
+        "question_text": "Explain two problems Foxglove Denim Co might face if it chooses Option B and holds its wholesale jeans price at £45.",
         "model_answer": "First, absorbing the increase squeezes profit margins on every pair of jeans [k]. The extra £216,000 a year must come out of the margin on jeans sold at £45, leaving less for repairs, machinery or wages at the Glendale mill [app]. Lower retained profit means less money available for future investment, such as replacing weaving looms, which weakens competitiveness [an]. Second, Foxglove cannot know when cotton costs will fall back [k]. If the pound keeps depreciating beyond 15%, the £138,000 monthly cotton bill could rise further, so a fixed £45 price leaves the firm exposed to open-ended cost growth [app]. Continued absorption would eventually push certain lines into loss-making months, forcing emergency price changes or borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11794,7 +11783,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of using ROCE for this decision.",
+        "question_text": "Explain two limitations of using ROCE when deciding whether to build the third venue.",
         "model_answer": "Limitation 1: ROCE is based on historic figures and profit only, not on how long the £400,000 takes to recover [k]; the venue adds only £52,000 in its first year, giving a first-year ROCE of about 17.8% on capital employed of £1,300,000, so early years dilute the ratio before the full benefit appears [app][an]. Limitation 2: ROCE ignores the other factors affecting the 2 existing venues [k]; occupancy, local competition and the £60,000 dividend expectation do not appear in the ratio, so customer demand and team capacity must also guide the board [app][an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11911,7 +11900,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems Ridgemont Electronics Ltd might face if it chooses Option B.",
+        "question_text": "Explain two problems Ridgemont Electronics Ltd might face at its Darnwell factory if it chooses Option B and keeps paying €90,000 a month for Country W circuit boards.",
         "model_answer": "First, the import cost is unpredictable month to month [k]. If the pound weakens past £1.45 per euro, the €90,000 payment will exceed the current £130,500 and could approach the £135,000 charged by the Country X supplier [app]. Open-ended cost growth makes it hard to quote firm prices to customers, risking lost orders [an]. Second, continued importing keeps Ridgemont dependent on one foreign supplier and its lead times [k]. Any delay or disruption at the Country W factory would halt the Darnwell line that employs 85 workers [app]. A line stoppage would push up costs and damage reputation with accessory customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [

@@ -6183,21 +6183,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Esterholt Escapes could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider esterholt, escapes in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Esterholt Escapes [k]. If the case figures (£780; 14%; £22) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including esterholt and escapes [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why interviews may be better than the questionnaire for understanding cancellations.",
+        "model_answer": "Point 1: Interviews allow follow-up questions when an answer is unclear. If a canceller says the £780 price was too high, the researcher can ask what would have been acceptable. That detail explains the 14% cancellation rise far better than a ticked box.\n\nPoint 2: Interviews can uncover reasons the researcher had not expected. A canceller may mention a changed airport transfer that no fixed-choice question covered. Esterholt can then fix the real problem instead of guessing from 400 short replies.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£780; 14%; £22)",
-            "Point two: Management can limit the exposure"
+            "Interviews allow follow-up questions when an answer is unclear.",
+            "Interviews can uncover reasons the researcher had not expected."
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "esterholt escapes ltd"
+            "If a canceller says the £780 price was too high, the researcher can ask what would have been acceptable.",
+            "A canceller may mention a changed airport transfer that no fixed-choice question covered."
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "That detail explains the 14% cancellation rise far better than a ticked box.",
+            "Esterholt can then fix the real problem instead of guessing from 400 short replies."
           ]
         },
         "qwen_marking_keys": {
@@ -6308,7 +6307,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competition from rival sellers may affect Ashcombe Pottery Ltd.",
+        "question_text": "Explain two ways competition from a larger rival selling at £13.20 may affect Ashcombe Pottery Ltd's stoneware mugs.",
         "model_answer": "Point 1: Rivals limit the price Ashcombe Pottery Ltd can charge [k]. A larger rival now sells a comparable item at £13.20, below Ashcombe Pottery Ltd's £14.50, so price-sensitive customers may switch and the 4.9% share could slip [app]. To hold sales the business would have to accept thinner margins or spend the planned £3,200 on promotion simply to defend existing volume [an].\n\nPoint 2: Competition forces Ashcombe Pottery Ltd to differentiate rather than compete on price [k]. With about 146,900 units bought in the market each year, a small firm cannot outspend national brands, so it must rely on quality, service or a pottery workshop for customers to justify £14.50 [app]. If it fails, lost repeat orders reduce output, spreading fixed costs over fewer units and raising average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6428,7 +6427,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks to Bellwether Foods Ltd of relying on the national report instead of its own survey.",
+        "question_text": "Explain two drawbacks to Bellwether Foods Ltd of relying on the £850 national report instead of its own survey of 400 shoppers.",
         "model_answer": "Point 1: The report may not answer Bellwether Foods Ltd's specific question [k]. It covers the whole country, not demand for a chilled ready-meal range at £6.40 in this region, so conclusions may be too general [app]. Spending £12,000 on the launch without local evidence raises the risk of poor sales [an].\n\nPoint 2: The data may be out of date or collected for another purpose [k]. Although it costs only £850 against £3,040 for the survey, its definitions and sample may differ from Bellwether Foods Ltd's customers [app]. Decisions based on stale figures can misprice the product relative to the rival's £5.63 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6549,17 +6548,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Corran Outdoor Gear Ltd should consider when choosing between the promotion and the price cut.",
+        "question_text": "Explain two factors Corran Outdoor Gear Ltd should weigh when choosing between the £10,240 promotion and a 12% price cut.",
         "model_answer": "Point 1: The responsiveness of its customers to price [k]. If buyers are highly price-sensitive, a cut to £75.24 may win volume quickly; if they value quality, the £10,240 promotion will work better at £85.50 [app]. Evidence from past seasons and the rival's £72.67 should guide the choice [an].\n\nPoint 2: The cost and risk of each option [k]. The promotion adds £10,240 to fixed costs before any extra sale, while a 12% cut gives away £8,721 on current volume of 850 units [app]. The firm should compare each against the extra contribution needed and its limited cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Customers' price sensitivity affects the choice",
+            "Cost and risk of each option must be weighed"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "Price cut to £75.24 against the rival's £72.67",
+            "£10,240 promotion and £8,721 given away by a 12% cut"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Price-sensitive buyers may respond quickly to a cut",
+            "Each option is compared with the extra contribution needed"
           ]
         },
         "qwen_marking_keys": {
@@ -6790,7 +6792,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits to Elmbank Furnishings Ltd of targeting a narrower market segment.",
+        "question_text": "Explain two benefits to Elmbank Furnishings Ltd of targeting a narrower market segment for its oak shelving units after the rival cut its price to £33.18.",
         "model_answer": "Point 1: A narrower segment lets Elmbank Furnishings Ltd match customer needs more closely [k]. Buyers who want oak shelving units for a specific use will pay £42 rather than the rival's £33.18, because the product fits their needs better [app]. That supports loyalty and protects the 6.3% share without a price war [an].\n\nPoint 2: Promotion becomes more efficient [k]. Spending £7,500 on messages aimed at one group, plus a free design service, reaches likely buyers instead of a mass audience [app]. Response rates rise, so the cost per sale falls and the owner can charge a premium that covers higher unit costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6910,7 +6912,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Fenwick Marine Supplies could improve the accuracy of its market research.",
+        "question_text": "Explain two ways Fenwick Marine Supplies could improve the accuracy of its market research before launching braided mooring rope at £12.75.",
         "model_answer": "Point 1: Use a larger, genuinely random sample [k]. Raising the sample above 250 and checking that the list covers all shopper types would reduce sampling error in the estimate of demand at £12.75 [app]. More reliable results make the £8,000 promotion budget safer [an].\n\nPoint 2: Pilot the questionnaire before the full survey [k]. Testing questions on a small group removes ambiguous wording and leading questions, so 190 replies can be coded consistently [app]. Accurate data also lets Fenwick Marine Supplies compare its offer with the rival's £9.69 and adjust price or features before launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -7152,21 +7154,17 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Halden Streetwear's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £2,450,000; £38.50, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Halden Streetwear's customers may respond differently to the change (£2,450,000; £38.50) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Halden Streetwear should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Halden Streetwear Ltd of entering the own website channel.",
+        "model_answer": "Point 1: It reaches customers beyond the current market [k]. With only a 7.2% share, growth from existing outlets is limited, so the own website route lets Halden Streetwear Ltd sell printed hoodies to buyers who never visit its current outlets [app]. Extra sales spread fixed costs and can lift revenue well above the £2,450,000 earned last year [an].\n\nPoint 2: The channel provides useful customer data and lower overheads than new premises [k]. Orders and enquiries show what buyers want, allowing quicker changes to printed hoodies at £38.50 [app]. The £65,000 promotion can then be targeted, improving the return on marketing spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Two relevant points identified"
           ],
           "application_max_2": [
-            "halden streetwear",
-            "customers",
-            "halden streetwear"
+            "Points applied to the named business and its figures"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Consequences developed for the business"
           ]
         },
         "qwen_marking_keys": {
@@ -7396,21 +7394,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Jarrowdale Bakery in this situation and judge which one is better supported by the case evidence. Consider jarrowdale, bakery in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Jarrowdale Bakery if the case evidence (£3.20; 8.6%; £2.72) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Jarrowdale Bakery of using a random sample of 600 shoppers before spending £5,400 promoting sourdough loaves.",
+        "model_answer": "Point 1: Random selection reduces bias [k]. Every shopper on the list has an equal chance of being asked, so the 468 replies should reflect the wider market rather than the views of convenient customers [app]. That makes the forecast for sourdough loaves at £3.20 more reliable [an].\n\nPoint 2: Results can be projected onto the whole market [k]. If 468 of 600 shoppers reply at a cost of £3,042, the findings can be scaled to estimate demand and justify the £5,400 launch budget [app]. Better estimates reduce the risk of over-stocking and of wasting promotion money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Random selection reduces bias",
+            "Results can be projected onto the whole market"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "jarrowdale bakery"
+            "468 replies from 600 shoppers at £3,042",
+            "Forecast demand for sourdough loaves at £3.20"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Reliable forecast for the £5,400 launch",
+            "Lower risk of over-stocking and wasted promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -7762,7 +7759,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competition from rival sellers may affect Marrowgate Hardware.",
+        "question_text": "Explain two ways competition from a larger rival selling at £42.18 may affect Marrowgate Hardware's cordless tool kits.",
         "model_answer": "Point 1: Rivals limit the price Marrowgate Hardware can charge [k]. A larger rival now sells a comparable item at £42.18, below Marrowgate Hardware's £55.50, so price-sensitive customers may switch and the 9.1% share could slip [app]. To hold sales the business would have to accept thinner margins or spend the planned £6,400 on promotion simply to defend existing volume [an].\n\nPoint 2: Competition forces Marrowgate Hardware to differentiate rather than compete on price [k]. With about 125,300 units bought in the market each year, a small firm cannot outspend national brands, so it must rely on quality, service or a trade discount card to justify £55.50 [app]. If it fails, lost repeat orders reduce output, spreading fixed costs over fewer units and raising average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -7882,7 +7879,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks to Netherby Sports of relying on the national report instead of its own survey.",
+        "question_text": "Explain two drawbacks to Netherby Sports of relying on the £1,400 national report instead of its own survey of 300 shoppers.",
         "model_answer": "Point 1: The report may not answer Netherby Sports' specific question [k]. It covers the whole country, not demand for trail running shoes at £68.50 in this region, so conclusions may be too general [app]. Spending £25,000 on the launch without local evidence raises the risk of poor sales [an].\n\nPoint 2: The data may be out of date or collected for another purpose [k]. Although it costs only £1,400 against £3,480 for the survey, its definitions and sample may differ from Netherby Sports's customers [app]. Decisions based on stale figures can misprice the product relative to the rival's £64.39 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8003,17 +8000,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Oakhaven Interiors Ltd should consider when choosing between the promotion and the price cut.",
+        "question_text": "Explain two factors Oakhaven Interiors Ltd should weigh when choosing between the £14,530 promotion and an 8% price cut on its designer table lamps.",
         "model_answer": "Point 1: The responsiveness of its customers to price [k]. If buyers are highly price-sensitive, a cut to £42.78 may win volume quickly; if they value quality, the £14,530 promotion will work better at £46.50 [app]. Evidence from past seasons and the rival's £42.32 should guide the choice [an].\n\nPoint 2: The cost and risk of each option [k]. The promotion adds £14,530 to fixed costs before any extra sale, while an 8% cut gives away £9,858 on current volume of 2,650 units [app]. The firm should compare each against the extra contribution needed and its limited cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Customers' price sensitivity affects the choice",
+            "Cost and risk of each option must be weighed"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "Price cut to £42.78 against the rival's £42.32",
+            "£14,530 promotion and £9,858 given away by an 8% cut"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Price-sensitive buyers may respond quickly to a cut",
+            "Each option is compared with the extra contribution needed"
           ]
         },
         "qwen_marking_keys": {
@@ -8244,7 +8244,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits to Quarryside Timber Ltd of targeting a narrower market segment.",
+        "question_text": "Explain two benefits to Quarryside Timber Ltd of targeting a narrower market segment for its decking boards after the rival cut its price to £14.03.",
         "model_answer": "Point 1: A narrower segment lets Quarryside Timber Ltd match customer needs more closely [k]. Buyers who want decking boards for a specific use will pay £16.50 rather than the rival's £14.03, because the product fits their needs better [app]. That supports loyalty and protects the 10.5% share without a price war [an].\n\nPoint 2: Promotion becomes more efficient [k]. Spending £5,300 on messages aimed at one group, plus a landscaper referral scheme, reaches likely buyers instead of a mass audience [app]. Response rates rise, so the cost per sale falls and the owner can charge a premium that covers higher unit costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8364,7 +8364,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Rossiter Cycles could improve the accuracy of its market research.",
+        "question_text": "Explain two ways Rossiter Cycles could improve the accuracy of its market research before spending £17,500 promoting its £50 commuter helmets.",
         "model_answer": "Point 1: Use a larger, genuinely random sample [k]. Raising the sample above 480 and checking that the list covers all shopper types would reduce sampling error in the estimate of demand at £50 [app]. More reliable results make the £17,500 promotion budget safer [an].\n\nPoint 2: Pilot the questionnaire before the full survey [k]. Testing questions on a small group removes ambiguous wording and leading questions, so 372 replies can be coded consistently [app]. Accurate data also lets Rossiter Cycles compare its offer with the rival's £41 and adjust price or features before launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8606,21 +8606,17 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Thornfield Packaging's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £3,600,000; £2.40, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Thornfield Packaging's customers may respond differently to the change (£3,600,000; £2.40) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Thornfield Packaging should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Thornfield Packaging Ltd of entering the trade website channel.",
+        "model_answer": "Point 1: It reaches customers beyond the current market [k]. With only a 11.5% share, growth from existing outlets is limited, so the trade website route lets Thornfield Packaging Ltd sell cardboard gift boxes to buyers who never visit its current outlets [app]. Extra sales spread fixed costs and can lift revenue well above the £3,600,000 earned last year [an].\n\nPoint 2: The channel provides useful customer data and lower overheads than new premises [k]. Orders and enquiries show what buyers want, allowing quicker changes to cardboard gift boxes at £2.40 [app]. The £55,000 promotion can then be targeted, improving the return on marketing spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Two relevant points identified"
           ],
           "application_max_2": [
-            "thornfield packaging",
-            "customers",
-            "thornfield packaging"
+            "Points applied to the named business and its figures"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Consequences developed for the business"
           ]
         },
         "qwen_marking_keys": {
@@ -8850,21 +8846,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Vantry Press in this situation and judge which one is better supported by the case evidence. Consider vantry, press in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Vantry Press if the case evidence (£9.30; 13.7%; £8.46) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Vantry Press of using a random sample of 350 shoppers before spending £6,500 promoting literary paperbacks.",
+        "model_answer": "Point 1: Random selection reduces bias [k]. Every shopper on the list has an equal chance of being asked, so the 280 replies should reflect the wider market rather than the views of convenient customers [app]. That makes the forecast for literary paperbacks at £9.30 more reliable [an].\n\nPoint 2: Results can be projected onto the whole market [k]. If 280 of 350 shoppers reply at a cost of £2,352, the findings can be scaled to estimate demand and justify the £6,500 launch budget [app]. Better estimates reduce the risk of over-stocking and of wasting promotion money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Random selection reduces bias",
+            "Results can be projected onto the whole market"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "vantry press"
+            "280 replies from 350 shoppers at £2,352",
+            "Forecast demand for literary paperbacks at £9.30"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Reliable forecast for the £6,500 launch",
+            "Lower risk of over-stocking and wasted promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -9216,7 +9211,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competition from rival sellers may affect Zellick Games Ltd.",
+        "question_text": "Explain two ways competition from a larger rival selling at £26.73 may affect Zellick Games Ltd's strategy board games.",
         "model_answer": "Point 1: Rivals limit the price Zellick Games Ltd can charge [k]. A larger rival now sells a comparable item at £26.73, below Zellick Games Ltd's £32.60, so price-sensitive customers may switch and the 13.3% share could slip [app]. To hold sales the business would have to accept thinner margins or spend the planned £8,600 on promotion simply to defend existing volume [an].\n\nPoint 2: Competition forces Zellick Games Ltd to differentiate rather than compete on price [k]. With about 126,300 units bought in the market each year, a small firm cannot outspend national brands, so it must rely on quality, service or sponsorship of a gaming fair to justify £32.60 [app]. If it fails, lost repeat orders reduce output, spreading fixed costs over fewer units and raising average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9336,7 +9331,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks to Brantmoor Kitchens of relying on the national report instead of its own survey.",
+        "question_text": "Explain two drawbacks to Brantmoor Kitchens of relying on the £2,100 national report instead of its own survey of 200 shoppers.",
         "model_answer": "Point 1: The report may not answer Brantmoor Kitchens' specific question [k]. It covers the whole country, not demand for fitted kitchen units at £105.50 in this region, so conclusions may be too general [app]. Spending £34,000 on the launch without local evidence raises the risk of poor sales [an].\n\nPoint 2: The data may be out of date or collected for another purpose [k]. Although it costs only £2,100 against £3,198 for the survey, its definitions and sample may differ from Brantmoor Kitchens's customers [app]. Decisions based on stale figures can misprice the product relative to the rival's £83.34 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9457,17 +9452,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Cobblewright Tiles should consider when choosing between the promotion and the price cut.",
+        "question_text": "Explain two factors Cobblewright Tiles should weigh when choosing between the £8,050 promotion and a 9% price cut on its porcelain floor tiles.",
         "model_answer": "Point 1: The responsiveness of its customers to price [k]. If buyers are highly price-sensitive, a cut to £19.20 may win volume quickly; if they value quality, the £8,050 promotion will work better at £21.10 [app]. Evidence from past seasons and the rival's £16.04 should guide the choice [an].\n\nPoint 2: The cost and risk of each option [k]. The promotion adds £8,050 to fixed costs before any extra sale, while a 9% cut gives away £9,500 on current volume of 5,000 units [app]. The firm should compare each against the extra contribution needed and its limited cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Customers' price sensitivity affects the choice",
+            "Cost and risk of each option must be weighed"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "Price cut to £19.20 against the rival's £16.04",
+            "£8,050 promotion and £9,500 given away by a 9% cut"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Price-sensitive buyers may respond quickly to a cut",
+            "Each option is compared with the extra contribution needed"
           ]
         },
         "qwen_marking_keys": {
@@ -9698,7 +9696,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits to Everleigh Linens of targeting a narrower market segment.",
+        "question_text": "Explain two benefits to Everleigh Linens of targeting a narrower market segment for its cotton bed sheets after the rival cut its price to £40.27.",
         "model_answer": "Point 1: A narrower segment lets Everleigh Linens match customer needs more closely [k]. Buyers who want cotton bed sheets for a specific use will pay £44.25 rather than the rival's £40.27, because the product fits their needs better [app]. That supports loyalty and protects the 14.7% share without a price war [an].\n\nPoint 2: Promotion becomes more efficient [k]. Spending £9,200 on messages aimed at one group, plus a hotel supply contract, reaches likely buyers instead of a mass audience [app]. Response rates rise, so the cost per sale falls and the owner can charge a premium that covers higher unit costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9818,7 +9816,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Fallowfield Pet Foods could improve the accuracy of its market research.",
+        "question_text": "Explain two ways Fallowfield Pet Foods could improve the accuracy of its market research before launching grain-free dog food at £7.15.",
         "model_answer": "Point 1: Use a larger, genuinely random sample [k]. Raising the sample above 520 and checking that the list covers all shopper types would reduce sampling error in the estimate of demand at £7.15 [app]. More reliable results make the £9,300 promotion budget safer [an].\n\nPoint 2: Pilot the questionnaire before the full survey [k]. Testing questions on a small group removes ambiguous wording and leading questions, so 416 replies can be coded consistently [app]. Accurate data also lets Fallowfield Pet Foods compare its offer with the rival's £6.29 and adjust price or features before launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10293,17 +10291,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages to Juniper Row Cosmetics of using a random sample for this research.",
+        "question_text": "Explain two advantages to Juniper Row Cosmetics of using a random sample of 450 shoppers before spending £21,000 promoting mineral lipsticks.",
         "model_answer": "Point 1: Random selection reduces bias [k]. Every shopper on the list has an equal chance of being asked, so the 351 replies should reflect the wider market rather than the views of convenient customers [app]. That makes the forecast for mineral lipsticks at £15.35 more reliable [an].\n\nPoint 2: Results can be projected onto the whole market [k]. If 351 of 450 shoppers reply at a cost of £3,510, the findings can be scaled to estimate demand and justify the £21,000 launch budget [app]. Better estimates reduce the risk of over-stocking and of wasting promotion money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Random selection reduces bias",
+            "Results can be projected onto the whole market"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "351 replies from 450 shoppers at £3,510",
+            "Forecast demand for mineral lipsticks at £15.35"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Reliable forecast for the £21,000 launch",
+            "Lower risk of over-stocking and wasted promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -10649,7 +10650,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competition from rival sellers may affect Mossgrove Nurseries.",
+        "question_text": "Explain two ways competition from a larger rival selling at £17.56 may affect Mossgrove Nurseries' hardy garden shrubs.",
         "model_answer": "Point 1: Rivals limit the price Mossgrove Nurseries can charge [k]. A larger rival now sells a comparable item at £17.56, below Mossgrove Nurseries' £19.95, so price-sensitive customers may switch and the 17.5% share could slip [app]. To hold sales the business would have to accept thinner margins or spend the planned £3,700 on promotion simply to defend existing volume [an].\n\nPoint 2: Competition forces Mossgrove Nurseries to differentiate rather than compete on price [k]. With about 126,900 units bought in the market each year, a small firm cannot outspend national brands, so it must rely on quality, service or a garden-design service to justify £19.95 [app]. If it fails, lost repeat orders reduce output, spreading fixed costs over fewer units and raising average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10767,7 +10768,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks to Northcote Watches of relying on the national report instead of its own survey.",
+        "question_text": "Explain two drawbacks to Northcote Watches of relying on the £1,900 national report instead of its own survey of 280 shoppers.",
         "model_answer": "Point 1: The report may not answer Northcote Watches' specific question [k]. It covers the whole country, not demand for automatic wristwatches at £99.25 in this region, so conclusions may be too general [app]. Spending £28,000 on the launch without local evidence raises the risk of poor sales [an].\n\nPoint 2: The data may be out of date or collected for another purpose [k]. Although it costs only £1,900 against £3,808 for the survey, its definitions and sample may differ from Northcote Watches's customers [app]. Decisions based on stale figures can misprice the product relative to the rival's £84.36 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10886,17 +10887,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Orchardgate Cider should consider when choosing between the promotion and the price cut.",
+        "question_text": "Explain two factors Orchardgate Cider should weigh when choosing between the £5,670 promotion and a 16% price cut on its dry cider cases.",
         "model_answer": "Point 1: The responsiveness of its customers to price [k]. If buyers are highly price-sensitive, a cut to £5.80 may win volume quickly; if they value quality, the £5,670 promotion will work better at £6.90 [app]. Evidence from past seasons and the rival's £5.66 should guide the choice [an].\n\nPoint 2: The cost and risk of each option [k]. The promotion adds £5,670 to fixed costs before any extra sale, while a 16% cut gives away £8,140 on current volume of 7,400 units [app]. The firm should compare each against the extra contribution needed and its limited cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Customers' price sensitivity affects the choice",
+            "Cost and risk of each option must be weighed"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "Price cut to £5.80 against the rival's £5.66",
+            "£5,670 promotion and £8,140 given away by a 16% cut"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Price-sensitive buyers may respond quickly to a cut",
+            "Each option is compared with the extra contribution needed"
           ]
         },
         "qwen_marking_keys": {
@@ -11123,7 +11127,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two benefits to Redmoss Textiles of targeting a narrower market segment.",
+        "question_text": "Explain two benefits to Redmoss Textiles of targeting a narrower market segment for its wool blankets after the rival cut its price to £30.97.",
         "model_answer": "Point 1: A narrower segment lets Redmoss Textiles match customer needs more closely [k]. Buyers who want wool blankets for a specific use will pay £40.75 rather than the rival's £30.97, because the product fits their needs better [app]. That supports loyalty and protects the 18.9% share without a price war [an].\n\nPoint 2: Promotion becomes more efficient [k]. Spending £6,800 on messages aimed at one group, plus a mill shop, reaches likely buyers instead of a mass audience [app]. Response rates rise, so the cost per sale falls and the owner can charge a premium that covers higher unit costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11241,7 +11245,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways Stanbury Umbrellas could improve the accuracy of its market research.",
+        "question_text": "Explain two ways Stanbury Umbrellas could improve the accuracy of its market research before launching windproof umbrellas at £17.65.",
         "model_answer": "Point 1: Use a larger, genuinely random sample [k]. Raising the sample above 560 and checking that the list covers all shopper types would reduce sampling error in the estimate of demand at £17.65 [app]. More reliable results make the £4,700 promotion budget safer [an].\n\nPoint 2: Pilot the questionnaire before the full survey [k]. Testing questions on a small group removes ambiguous wording and leading questions, so 448 replies can be coded consistently [app]. Accurate data also lets Stanbury Umbrellas compare its offer with the rival's £16.59 and adjust price or features before launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -11715,17 +11719,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two advantages to Whitlock Stationery of using a random sample for this research.",
+        "question_text": "Explain two advantages to Whitlock Stationery of using a random sample of 380 shoppers before spending £5,800 promoting hardback notebooks.",
         "model_answer": "Point 1: Random selection reduces bias [k]. Every shopper on the list has an equal chance of being asked, so the 304 replies should reflect the wider market rather than the views of convenient customers [app]. That makes the forecast for hardback notebooks at £10.45 more reliable [an].\n\nPoint 2: Results can be projected onto the whole market [k]. If 304 of 380 shoppers reply at a cost of £2,128, the findings can be scaled to estimate demand and justify the £5,800 launch budget [app]. Better estimates reduce the risk of over-stocking and of wasting promotion money [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Two relevant points identified"
+            "Random selection reduces bias",
+            "Results can be projected onto the whole market"
           ],
           "application_max_2": [
-            "Points applied to the named business and its figures"
+            "304 replies from 380 shoppers at £2,128",
+            "Forecast demand for hardback notebooks at £10.45"
           ],
           "analysis_max_2": [
-            "Consequences developed for the business"
+            "Reliable forecast for the £5,800 launch",
+            "Lower risk of over-stocking and wasted promotion"
           ]
         },
         "qwen_marking_keys": {
@@ -12071,7 +12078,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two ways competition from rival sellers may affect Beckworth Hosiery.",
+        "question_text": "Explain two ways competition from a larger rival selling at £7.43 may affect Beckworth Hosiery's merino socks.",
         "model_answer": "Point 1: Rivals limit the price Beckworth Hosiery can charge [k]. A larger rival now sells a comparable item at £7.43, below Beckworth Hosiery's £7.90, so price-sensitive customers may switch and the 21.7% share could slip [app]. To hold sales the business would have to accept thinner margins or spend the planned £2,600 on promotion simply to defend existing volume [an].\n\nPoint 2: Competition forces Beckworth Hosiery to differentiate rather than compete on price [k]. With about 127,200 units bought in the market each year, a small firm cannot outspend national brands, so it must rely on quality, service or a subscription sock service to justify £7.90 [app]. If it fails, lost repeat orders reduce output, spreading fixed costs over fewer units and raising average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -12189,7 +12196,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks to Cliffside Surfwear of relying on the national report instead of its own survey.",
+        "question_text": "Explain two drawbacks to Cliffside Surfwear of relying on the £1,650 national report instead of its own survey of 320 shoppers.",
         "model_answer": "Point 1: The report may not answer Cliffside Surfwear's specific question [k]. It covers the whole country, not demand for neoprene wetsuits at £86.50 in this region, so conclusions may be too general [app]. Spending £24,000 on the launch without local evidence raises the risk of poor sales [an].\n\nPoint 2: The data may be out of date or collected for another purpose [k]. Although it costs only £1,650 against £4,032 for the survey, its definitions and sample may differ from Cliffside Surfwear's customers [app]. Decisions based on stale figures can misprice the product relative to the rival's £78.72 [an].",
         "mark_scheme": {
           "knowledge_max_2": [

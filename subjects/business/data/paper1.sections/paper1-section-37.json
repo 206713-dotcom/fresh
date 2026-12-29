@@ -426,7 +426,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits of forming a partnership for Oaxaca Tamales.",
-        "model_answer": "Point 1: Shared work [k]. A partner could cover the 18 stalls when she is ill, so income continues [k]. Point 2: More capital [app]. The £2,800 could buy equipment beyond the £2,200 steamer, raising capacity [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Shared work [k]. A partner could cover the 18 stalls when she is ill [app], so income continues [an].\n\nPoint 2: More capital [k]. The £2,800 could buy equipment beyond the £2,200 steamer [app], raising capacity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Work shared",
@@ -548,7 +548,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Marrakech Carpet Co.",
+        "question_text": "Explain two stakeholder conflicts at Marrakech Carpet Co after its 7% price cut lifted sales to 3,800 rugs a month but cut profit to £21,000.",
         "model_answer": "Point 1: Shareholders versus customers [k]. The 7% price cut helped buyers but profit fell to £21,000 [app], upsetting owners [an].\n\nPoint 2: Suppliers versus workers [k]. Prompt payment for wool suppliers competes with stable hours for 36 weavers [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -672,7 +672,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Braga Ceramics Ltd could add value to its tiles.",
-        "model_answer": "Point 1: Better controls [k]. Improved kiln controls could cut the 410 cracked tiles, raising quality [k]. Point 2: Skilled tasks [app]. If the 40 workers specialise, tile quality improves, winning orders from builders [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Better controls [k]. Improved kiln controls could cut the 410 cracked tiles [app], raising quality [an].\n\nPoint 2: Skilled tasks [k]. If the 40 workers specialise, tile quality improves [app], winning orders from builders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Better controls reduce faults",
@@ -795,7 +795,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of outsourcing delivery at Wuhan Steel Works.",
-        "model_answer": "Point 1: Focus [k]. The 180 workers could concentrate on five rolling mills, cutting the 252 rejected tonnes [k]. Point 2: Sector shift [app]. Delivery moves to tertiary work, so 22 drivers may transfer [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Focus [k]. The 180 workers could concentrate on five rolling mills [app], cutting the 252 rejected tonnes [an].\n\nPoint 2: Sector shift [k]. Delivery moves to tertiary work [app], so 22 drivers may transfer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Focus on manufacturing",
@@ -1163,7 +1163,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Wellington Coffee Roasters Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Wellington Coffee Roasters Ltd over its £46,000 second roastery loan and growth objective.",
         "model_answer": "Point 1: Lenders versus workers [k]. Repaying the £46,000 loan competes with fair pay for 38 workers [app], limiting wages [an].\n\nPoint 2: Cafés versus owners [k]. Prompt delivery of 5,600 bags raises costs [app], squeezing the £17,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -1287,7 +1287,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Cebu Weaving Co could add value to its mats.",
-        "model_answer": "Point 1: Better thread [k]. Stronger thread could cut the 190 frayed mats, raising quality [k]. Point 2: Skilled tasks [app]. If the 36 workers specialise, mat quality improves, winning orders from hotels in Manila [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Better thread [k]. Stronger thread could cut the 190 frayed mats [app], raising quality [an].\n\nPoint 2: Skilled tasks [k]. If the 36 workers specialise, mat quality improves [app], winning orders from hotels in Manila [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Better materials reduce faults",
@@ -1532,21 +1532,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Dhaka Garments is likely to face when applying this approach, and explain how it could affect the business. Recommend how Dhaka Garments should respond. Justify your recommendation. Refer to the case evidence, including £2.4m; £180,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Dhaka Garments's short-term profit margin [k]. The business should weigh this against the figures in the case (£2.4m; £180,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Dhaka Garments to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of opening a second factory for Dhaka Garments.",
+        "model_answer": "Point 1: More capacity [k]. A second factory could raise shirt output for three export brands [app], using the £180,000 profit [an].\n\nPoint 2: Control [k]. Keeping the 130 workers under current management protects skills [app], unlike a takeover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "dhaka garments",
-            "profit",
-            "dhaka garments"
+            "Three brands and £180,000",
+            "130 workers and skills"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "More orders met",
+            "Skills preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -1779,7 +1778,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Galle Cinnamon Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Galle Cinnamon Ltd after its 6% price cut left profit at £25,000.",
         "model_answer": "Point 1: Shareholders versus customers [k]. The 6% cut helped buyers but profit fell to £25,000 [app], upsetting owners [an].\n\nPoint 2: Farmers versus graders [k]. Prompt payment for farmers competes with stable hours for 42 graders [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -1903,7 +1902,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Oshawa Bicycle Works could add value to its bikes.",
-        "model_answer": "Point 1: Better parts [k]. Improved brake parts could cut the 56 returns, protecting the brand [k]. Point 2: Skilled tasks [app]. If the 48 workers specialise on three lines, assembly quality improves, boosting spring sales [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Better parts [k]. Improved brake parts could cut the 56 returns [app], protecting the brand [an].\n\nPoint 2: Skilled tasks [k]. If the 48 workers specialise on three lines, assembly quality improves [app], boosting spring sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Better materials reduce faults",
@@ -2026,7 +2025,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of building a smelter at Tucson Copper Mine.",
-        "model_answer": "Point 1: Higher value [k]. Refining ore into copper earns more, offsetting the drop to 1,157 tonnes [k]. Point 2: New work [app]. The 92 workers would need smelting skills, beyond the four excavators [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Higher value [k]. Refining ore into copper earns more [app], offsetting the drop to 1,157 tonnes [an].\n\nPoint 2: New work [k]. The 92 workers would need smelting skills [app], beyond the four excavators [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Processing adds value",
@@ -2148,21 +2147,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Windhoek Bottled Water in this situation and judge which one is better supported by the case evidence. Consider windhoek, bottled in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Windhoek Bottled Water if the case evidence (£12,000; £76,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of a second bottling line for Windhoek Bottled Water.",
+        "model_answer": "Point 1: More output [k]. A second line could supply more than 640 shops [app], serving three regions [an].\n\nPoint 2: Local control [k]. Using £76,000 of savings keeps the 30 workers under founder control [app], unlike a franchise deal [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "windhoek bottled water"
+            "640 shops and three regions",
+            "£76,000 and 30 workers"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Demand met",
+            "Local roots kept"
           ]
         },
         "qwen_marking_keys": {
@@ -2272,8 +2270,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks of the private limited company structure at Kandy Tea Growers Ltd.",
-        "model_answer": "Point 1: Slow decisions [k]. Committee votes delay the 300 tonnes by three days, risking the £34,000 contract [k]. Point 2: Shared funds [app]. Sales of £260,000 split among 84 smallholders limit money for new machinery [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "question_text": "Explain two drawbacks of the cooperative structure at Kandy Tea Growers Cooperative.",
+        "model_answer": "Point 1: Slow decisions [k]. Committee votes delay the 300 tonnes by three days [app], risking the £34,000 contract [an].\n\nPoint 2: Shared funds [k]. Sales of £260,000 split among 84 smallholders [app] limit money for new machinery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Decisions are slow",
@@ -2395,7 +2393,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Tbilisi Wine Cellars.",
+        "question_text": "Explain two stakeholder conflicts at Tbilisi Wine Cellars as it ages 640,000 litres of wine for export.",
         "model_answer": "Point 1: Lenders versus workers [k]. Repaying the £55,000 loan competes with fair pay for 40 workers [app], limiting wages [an].\n\nPoint 2: Buyers versus owners [k]. Steady supply of 640,000 litres raises storage costs [app], squeezing the £28,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -2642,7 +2640,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of outsourcing warehouse storage at Pune Auto Components.",
-        "model_answer": "Point 1: Focus [k]. The 150 workers could focus on six presses, cutting the 672 rejected parts [k]. Point 2: Sector shift [app]. Storage moves to tertiary work, so 20 storekeepers may transfer [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Focus [k]. The 150 workers could focus on six presses [app], cutting the 672 rejected parts [an].\n\nPoint 2: Sector shift [k]. Storage moves to tertiary work [app], so 20 storekeepers may transfer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Focus on manufacturing",
@@ -2764,21 +2762,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Luanda Boat Builders's customers and its competitors, and assess whether the overall impact on Luanda Boat Builders is likely to be positive or negative. Refer to the case evidence, including £1.8m; £130,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Luanda Boat Builders [k]. For competitors, it may prompt a similar response or make Luanda Boat Builders more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Luanda Boat Builders is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a second moulding shed for Luanda Boat Builders.",
+        "model_answer": "Point 1: More capacity [k]. A second shed could build more boats for four fishing companies [app], using the £130,000 profit [an].\n\nPoint 2: Family control [k]. Keeping the 66 workers under family management protects boat quality [app], unlike a takeover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "luanda boat builders",
-            "customers",
-            "luanda boat builders"
+            "Four companies and £130,000",
+            "66 workers and quality"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "More boats built",
+            "Quality preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -2888,21 +2885,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Seoul Electronics could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider seoul, electronics in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Seoul Electronics [k]. If the case figures (£8m) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including seoul and electronics [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages Seoul Electronics plc gains from being publicly listed.",
+        "model_answer": "Point 1: Raising finance [k]. Selling shares built £8m of capital [app], funding 1,200 employees making circuit boards [an].\n\nPoint 2: Prestige [k]. Listing raises the firm's profile with phone makers [app], supporting circuit board sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£8m) are not",
-            "Point two: Management can limit the exposure"
+            "Shares raise capital",
+            "Higher profile"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "seoul electronics"
+            "£8m and 1,200 employees",
+            "Circuit boards sales"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Investment available",
+            "Sales supported"
           ]
         },
         "qwen_marking_keys": {
@@ -3012,7 +3008,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Malang Coffee Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Malang Coffee Ltd after its 9% price cut and profit fall to £23,000.",
         "model_answer": "Point 1: Shareholders versus customers [k]. The 9% cut helped buyers but profit fell to £23,000 [app], upsetting owners [an].\n\nPoint 2: Growers versus workers [k]. Fair prices for growers compete with stable shifts for 54 workers [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -3259,7 +3255,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of building a processing plant at Bergen Fish Farming.",
-        "model_answer": "Point 1: Higher value [k]. Smoking salmon earns more, offsetting the drop to 312.8 tonnes [k]. Point 2: New work [app]. The 58 workers would need processing skills, beyond the 24 pens [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Higher value [k]. Smoking salmon earns more [app], offsetting the drop to 312.8 tonnes [an].\n\nPoint 2: New work [k]. The 58 workers would need processing skills [app], beyond the 24 pens [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Processing adds value",
@@ -3381,21 +3377,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Amman Food Processing? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £15,000; 480 shops, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Amman Food Processing's position in the case (£15,000; 480 shops) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Amman Food Processing can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a second freezer for Amman Food Processing.",
+        "model_answer": "Point 1: More output [k]. A second freezer could supply more than 480 shops [app], serving three cities [an].\n\nPoint 2: Founder control [k]. Using £62,000 of savings keeps the 34 workers under the chefs' control [app], unlike a franchise deal [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "amman food processing"
+            "480 shops and three cities",
+            "£62,000 and 34 workers"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Demand met",
+            "Control preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -3997,21 +3992,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Kampala Organic Fertiliser in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £5,500; 16 staff, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Kampala Organic Fertiliser but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£5,500; 16 staff) to target a clearer improvement [k]. Given Kampala Organic Fertiliser's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a second mixer for Kampala Organic Fertiliser.",
+        "model_answer": "Point 1: More output [k]. A second mixer would serve unmet demand from 90 farms [app], increasing sales across three districts [an].\n\nPoint 2: Control [k]. Reinvesting profits keeps organic standards with the 16 staff [app], unlike a takeover by a larger firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Higher output",
+            "Retain control"
           ],
           "application_max_2": [
-            "kampala organic fertiliser",
-            "costs",
-            "kampala organic fertiliser"
+            "90 farms and three districts",
+            "16 staff and organic focus"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Sales rise",
+            "Standards preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -4244,7 +4238,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Larissa Olive Oil Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Larissa Olive Oil Ltd after its 7% price cut reduced profit to £18,000.",
         "model_answer": "Point 1: Shareholders versus customers [k]. The 7% price cut pleased buyers but reduced profit to £18,000 [app], upsetting owners [an].\n\nPoint 2: Growers versus workers [k]. Paying growers more would cut funds for the 42 workers' secure hours [app], forcing a trade-off [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -4367,21 +4361,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Fes Leather Goods may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including 240 bags, in your answer.",
-        "model_answer": "A risk Fes Leather Goods may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (240 bags) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of specialisation for Fes Leather Goods.",
+        "model_answer": "Point 1: Better quality [k]. If each of the 38 artisans masters one stitch, the 30 returned bags could fall [app], raising quality [an].\n\nPoint 2: Faster output [k]. Repeating tasks on the 12 sewing machines speeds work [app], helping meet orders for the Casablanca fair [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Quality improves",
+            "Output speeds up"
           ],
           "application_max_2": [
-            "fes leather goods",
-            "cash flow",
-            "fes leather goods"
+            "38 artisans and 30 returns",
+            "12 machines and Casablanca fair"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Fewer returns",
+            "Orders met faster"
           ]
         },
         "qwen_marking_keys": {
@@ -4614,21 +4607,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Antananarivo Textiles's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £120,000; £1.4m, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Antananarivo Textiles's customers may respond differently to the change (£120,000; £1.4m) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Antananarivo Textiles should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of organic growth for Antananarivo Textiles.",
+        "model_answer": "Point 1: Control [k]. Reinvesting £120,000 keeps the 110 workers under family management [app], preserving their skills [an].\n\nPoint 2: Steady progress [k]. Growing from 15 workers already worked [app], so sales of £1.4m can rise gradually without takeover disruption [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Keep control",
+            "Steady expansion"
           ],
           "application_max_2": [
-            "antananarivo textiles",
-            "customers",
-            "antananarivo textiles"
+            "£120,000 and 110 workers",
+            "15 workers and £1.4m"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Skills preserved",
+            "No disruption"
           ]
         },
         "qwen_marking_keys": {
@@ -4861,7 +4853,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Kofu Fruit Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Kofu Fruit Ltd after a 6% rise in packaging costs led directors to delay the bonus for 34 packers.",
         "model_answer": "Point 1: Owners versus packers [k]. Delaying the bonus protects the £52,000 target [app], but the 34 packers may lose motivation [an].\n\nPoint 2: Customers versus growers [k]. Supermarkets want lower peach prices while growers want quicker payment [app], squeezing the same funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -5467,7 +5459,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Nyeri Coffee Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Nyeri Coffee Ltd after the 10% fall in world coffee prices and the pay freeze.",
         "model_answer": "Point 1: Farmers versus exporters [k]. Farmers want higher cherry prices while exporters want lower costs after the 10% fall [app], squeezing the £68,000 target [an].\n\nPoint 2: Shareholders versus workers [k]. Dividends compete with pay for 55 workers [app], forcing a difficult choice [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -5951,8 +5943,8 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two drawbacks of the private limited company structure at Graz Woodworkers Private limited company.",
-        "model_answer": "Point 1: Slow decisions [k]. Full votes delay buying timber, risking the £30,000 discount [k]. Point 2: Limited capital [app]. With sales of £420,000 split among 24 members, funds for new machinery are limited [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "question_text": "Explain two drawbacks of the cooperative structure at Graz Woodworkers Cooperative.",
+        "model_answer": "Point 1: Slow decisions [k]. Full votes delay buying timber [app], risking the £30,000 discount [an].\n\nPoint 2: Limited capital [k]. With sales of £420,000 split among 24 members [app], funds for new machinery are limited [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Decisions are slow",
@@ -6072,7 +6064,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Trujillo Textiles.",
+        "question_text": "Explain two stakeholder conflicts at Trujillo Textiles after it borrowed £40,000 to open a second workshop.",
         "model_answer": "Point 1: Lenders versus workers [k]. Repayments on the £40,000 loan compete with job security for 64 workers [app], limiting wage rises [an].\n\nPoint 2: Buyers versus owners [k]. Buyers want on-time delivery of 9,000 shirts [app], but meeting this may cost more than the £21,000 profit allows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -6677,7 +6669,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Thessaloniki Olive Packers Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Thessaloniki Olive Packers Ltd after its 8% price cut left profit at £16,000.",
         "model_answer": "Point 1: Shareholders versus customers [k]. The 8% cut helps buyers but profit fell to £16,000 [app], disappointing owners [an].\n\nPoint 2: Growers versus workers [k]. Fair prices for growers compete with stable shifts for 39 workers [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -7524,21 +7516,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Khabarovsk Seafood Processing's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 90 tonnes; 5%, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Khabarovsk Seafood Processing's customers may respond differently to the change (90 tonnes; 5%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Khabarovsk Seafood Processing should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of outsourcing delivery at Khabarovsk Seafood Processing.",
+        "model_answer": "Point 1: Focus [k]. The 70 workers could concentrate on the eight freezers [app], handling 94.5 tonnes more efficiently [an].\n\nPoint 2: Sector shift [k]. Delivery moves to the tertiary sector [app], so 18 drivers may lose their jobs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Focus on processing",
+            "Jobs move sector"
           ],
           "application_max_2": [
-            "khabarovsk seafood processing",
-            "customers",
-            "khabarovsk seafood processing"
+            "70 workers and eight freezers",
+            "94.5 tonnes and 18 drivers"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Efficiency rises",
+            "Drivers affected"
           ]
         },
         "qwen_marking_keys": {
@@ -7888,7 +7879,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Damietta Textiles.",
+        "question_text": "Explain two stakeholder conflicts at Damietta Textiles after its £50,000 loan lifted output to 7,200 sheets a month.",
         "model_answer": "Point 1: Lenders versus workers [k]. Repaying the £50,000 loan competes with fair pay for 58 workers [app], limiting wages [an].\n\nPoint 2: Buyers versus owners [k]. On-time delivery of 7,200 sheets raises costs [app], squeezing the £19,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8131,7 +8122,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of adding vineyard tours at Adelaide Wine Estates.",
-        "model_answer": "Point 1: New income [k]. Tours bring tertiary-sector revenue, offsetting the drop to 211,200 litres [k]. Point 2: Staff changes [app]. The 64 workers would need guiding skills, away from the 12 fermentation tanks [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: New income [k]. Tours bring tertiary-sector revenue [app], offsetting the drop to 211,200 litres [an].\n\nPoint 2: Staff changes [k]. The 64 workers would need guiding skills [app], away from the 12 fermentation tanks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Extra service revenue",
@@ -8493,7 +8484,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at El Ejido Tomato Growers Ltd.",
+        "question_text": "Explain two stakeholder conflicts at El Ejido Tomato Growers Ltd after its 7% price cut left profit at £24,000.",
         "model_answer": "Point 1: Shareholders versus supermarkets [k]. The 7% cut helped buyers but left £24,000 profit [app], upsetting owners [an].\n\nPoint 2: Growers versus workers [k]. Prompt payment for growers competes with stable hours for 66 workers [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -8736,7 +8727,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of buying the container repair workshop at Durban Container Services.",
-        "model_answer": "Point 1: Extra income [k]. Repairing containers adds secondary-sector work, using the 14 trucks more fully [k]. Point 2: New skills [app]. The 96 workers know driving, not repair, so training would be needed [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Extra income [k]. Repairing containers adds secondary-sector work [app], using the 14 trucks more fully [an].\n\nPoint 2: New skills [k]. The 96 workers know driving, not repair [app], so training would be needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "New revenue stream",
@@ -9098,7 +9089,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Toyama Seafood Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Toyama Seafood Ltd after a 6% rise in fuel costs cut profit to £22,000 despite its 94% on-time record.",
         "model_answer": "Point 1: Owners versus customers [k]. Keeping the 94% on-time record costs fuel [app], leaving profit of £22,000 [an].\n\nPoint 2: Fishers versus workers [k]. Fair prices for fishers compete with secure hours for 46 workers after the 6% cost rise [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9341,7 +9332,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of outsourcing collection at Ghent Fibre Recovery.",
-        "model_answer": "Point 1: Focus [k]. The 44 workers could focus on the three sorting lines, cutting the 15 contaminated tonnes [k]. Point 2: Sector shift [app]. Collection moves to the tertiary sector, so 14 drivers may transfer [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Focus [k]. The 44 workers could focus on the three sorting lines [app], cutting the 15 contaminated tonnes [an].\n\nPoint 2: Sector shift [k]. Collection moves to the tertiary sector [app], so 14 drivers may transfer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Focus on processing",
@@ -9583,7 +9574,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits the franchise gives Lilongwe Parcel Express.",
-        "model_answer": "Point 1: Brand [k]. Customers trust the delivery name, helping four depots handle 2,600 parcels a week [k]. Point 2: Support [app]. Systems from the franchisor help the 30 staff, justifying the £12,000 fee [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Brand [k]. Customers trust the delivery name [app], helping four depots handle 2,600 parcels a week [an].\n\nPoint 2: Support [k]. Systems from the franchisor help the 30 staff [app], justifying the £12,000 fee [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Known brand",
@@ -9703,7 +9694,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two stakeholder conflicts at Phuket Pearl Farm Ltd.",
+        "question_text": "Explain two stakeholder conflicts at Phuket Pearl Farm Ltd after its 6% price rise cut sales to 3,100 pearls a month.",
         "model_answer": "Point 1: Owners versus jewellers [k]. The 6% price rise helps the £44,000 profit [app], but jewellers want lower prices [an].\n\nPoint 2: Divers versus shareholders [k]. Fair pay for 40 divers competes with growth demands [app], especially after sales fell to 3,100 pearls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -9949,7 +9940,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two effects of building a processing plant at Salta Lithium.",
-        "model_answer": "Point 1: Higher value [k]. Refining brine into lithium carbonate earns more, offsetting the drop to 720 tonnes [k]. Point 2: New work [app]. The 55 workers would need processing skills, beyond three wells [app]. Therefore the business should weigh the extra benefit against the additional cost before deciding [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Higher value [k]. Refining brine into lithium carbonate earns more [app], offsetting the drop to 720 tonnes [an].\n\nPoint 2: New work [k]. The 55 workers would need processing skills [app], beyond three wells [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Processing adds value",
@@ -10194,21 +10185,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Bogot may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £88,000; £22,000, in your answer.",
-        "model_answer": "A risk Bogot may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£88,000; £22,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of accepting the £22,000 charity funding at Bogotá Eco Recyclers.",
+        "model_answer": "Point 1: More jobs [k]. The £22,000 could employ more than the current 32 people [app], helping those formerly homeless [an].\n\nPoint 2: More collection [k]. Extra trucks could raise the £88,000 income [app], funding the social mission [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "More people employed",
+            "Higher income possible"
           ],
           "application_max_2": [
-            "bogot",
-            "cash flow",
-            "bogot"
+            "£22,000 and 32 people",
+            "£88,000 and trucks"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Social impact widens",
+            "Mission funded"
           ]
         },
         "qwen_marking_keys": {
@@ -10318,21 +10308,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Nuwara Eliya Tea is likely to face when applying this approach, and explain how it could affect the business. Recommend how Nuwara Eliya Tea should respond. Justify your recommendation. Refer to the case evidence, including 8%; £19,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Nuwara Eliya Tea's short-term profit margin [k]. The business should weigh this against the figures in the case (8%; £19,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Nuwara Eliya Tea to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Nuwara Eliya Tea Ltd after its 8% price cut left profit at £19,000.",
+        "model_answer": "Point 1: Shareholders versus customers [k]. The 8% cut helped buyers but profit fell to £19,000 [app], upsetting owners [an].\n\nPoint 2: Growers versus workers [k]. Prompt payment for growers competes with fair pay for 50 workers [app], stretching funds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Owners conflict with buyers",
+            "Suppliers conflict with staff"
           ],
           "application_max_2": [
-            "nuwara eliya tea",
-            "profit",
-            "nuwara eliya tea"
+            "8% cut and £19,000 profit",
+            "50 workers and prompt payment"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Returns fell",
+            "Funds stretched"
           ]
         },
         "qwen_marking_keys": {
@@ -10565,21 +10554,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Colombo Tea Brokers in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 38 staff; 1,400 tonnes, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Colombo Tea Brokers but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (38 staff; 1,400 tonnes) to target a clearer improvement [k]. Given Colombo Tea Brokers's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of adding a packaging line at Colombo Tea Brokers.",
+        "model_answer": "Point 1: New work [k]. Packaging tea would add secondary-sector activity [app], earning fees from the 1,400 tonnes [an].\n\nPoint 2: Staff impact [k]. The 38 staff are brokers, not packers [app], so four departures would be harder to cover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "New activity added",
+            "Skills differ"
           ],
           "application_max_2": [
-            "colombo tea brokers",
-            "costs",
-            "colombo tea brokers"
+            "1,400 tonnes and packaging",
+            "38 staff and four departures"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Fees earned",
+            "Staffing pressure"
           ]
         },
         "qwen_marking_keys": {
@@ -10689,21 +10677,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Suva Island Tours? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 26 staff; £720,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Suva Island Tours's position in the case (26 staff; £720,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Suva Island Tours can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a fourth boat for Suva Island Tours.",
+        "model_answer": "Point 1: More visitors [k]. A fourth boat could carry more than 5,400 visitors [app], raising the £720,000 revenue [an].\n\nPoint 2: Local control [k]. Using £90,000 of savings keeps the 26 staff under local management [app], retaining character [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "suva island tours"
+            "5,400 visitors and £720,000",
+            "£90,000 and 26 staff"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Revenue rises",
+            "Character preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -10813,21 +10800,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Essaouira Fishing Private limited company's customers and its competitors, and assess whether the overall impact on Essaouira Fishing Private limited company is likely to be positive or negative. Refer to the case evidence, including 260 tonnes; £310,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Essaouira Fishing Private limited company [k]. For competitors, it may prompt a similar response or make Essaouira Fishing Private limited company more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Essaouira Fishing Private limited company is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two drawbacks of the cooperative structure at Essaouira Fishing Cooperative.",
+        "model_answer": "Point 1: Slow sales [k]. Committee votes delay the 260 tonnes by two days [app], risking the £40,000 contract [an].\n\nPoint 2: Shared funds [k]. Sales of £310,000 split among 90 owners [app] limit money for ice and storage [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Decisions are slow",
+            "Capital is limited"
           ],
           "application_max_2": [
-            "essaouira fishing private limited company",
-            "customers",
-            "essaouira fishing private limited company"
+            "260 tonnes and £40,000",
+            "£310,000 and 90 owners"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Contract at risk",
+            "Investment constrained"
           ]
         },
         "qwen_marking_keys": {
@@ -10937,21 +10923,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Antalya Holiday Tours may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £60,000; £33,000,, in your answer.",
-        "model_answer": "A risk Antalya Holiday Tours may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£60,000; £33,000,) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Antalya Holiday Tours Ltd as it expands to serve 6,200 tourists a year.",
+        "model_answer": "Point 1: Lenders versus workers [k]. Repaying the £60,000 loan competes with fair pay for 36 staff [app], limiting wages [an].\n\nPoint 2: Hotels versus owners [k]. Prompt payment to hotels after growth competes with the £33,000 profit [app], squeezing returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Lenders conflict with workers",
+            "Suppliers conflict with owners"
           ],
           "application_max_2": [
-            "antalya holiday tours",
-            "cash flow",
-            "antalya holiday tours"
+            "£60,000 and 36 staff",
+            "Hotels and £33,000 profit"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Wages constrained",
+            "Returns squeezed"
           ]
         },
         "qwen_marking_keys": {
@@ -11184,28 +11169,27 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Krak's costs, revenue and employees. Which effect is likely to be the most significant, and why?",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Krak's customers may respond differently to the change (14%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Krak should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of hiring four more testers at Kraków Testing Labs.",
+        "model_answer": "Point 1: Fewer bugs [k]. Extra testers could cut the 17 programs with missed bugs [app], protecting bank clients [an].\n\nPoint 2: Higher costs [k]. Four salaries add to costs for the 34 specialists [app], reducing funds for scanners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "More testing reduces bugs",
+            "Wages increase costs"
           ],
           "application_max_2": [
-            "krak",
-            "customers",
-            "krak"
+            "17 programs and bank clients",
+            "34 specialists and scanners"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Service improves",
+            "Fewer funds for tools"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "17",
             "34 specialists",
-            "120 programmes",
+            "120 programs",
             "testers"
           ]
         }
@@ -11308,21 +11292,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Skopje Kitchens in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £1.9m; £150,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Skopje Kitchens but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£1.9m; £150,000) to target a clearer improvement [k]. Given Skopje Kitchens's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a second workshop for Skopje Kitchens.",
+        "model_answer": "Point 1: More capacity [k]. A second workshop could raise output for three building firms [app], using the £150,000 profit [an].\n\nPoint 2: Control [k]. Keeping the 62 workers under current management protects skills [app], unlike a takeover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Higher capacity",
+            "Retain control"
           ],
           "application_max_2": [
-            "skopje kitchens",
-            "costs",
-            "skopje kitchens"
+            "Three firms and £150,000",
+            "62 workers and skills"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "More orders met",
+            "Skills preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -11432,21 +11415,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Kumasi Cocoa? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 1,800 employees; £6m, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Kumasi Cocoa's position in the case (1,800 employees; £6m) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Kumasi Cocoa can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages Kumasi Cocoa plc gains from being publicly listed.",
+        "model_answer": "Point 1: Raising finance [k]. Selling shares built £6m of capital [app], funding cocoa processing for 1,800 employees [an].\n\nPoint 2: Prestige [k]. Listing raises the firm's profile with buyers [app], supporting sales of cocoa butter [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Shares raise capital",
+            "Higher profile"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "kumasi cocoa"
+            "£6m and 1,800 employees",
+            "Cocoa butter sales"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Investment available",
+            "Sales supported"
           ]
         },
         "qwen_marking_keys": {
@@ -11556,21 +11538,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Kochi Spice Traders's customers and its competitors, and assess whether the overall impact on Kochi Spice Traders is likely to be positive or negative. Refer to the case evidence, including 9%; £58,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Kochi Spice Traders [k]. For competitors, it may prompt a similar response or make Kochi Spice Traders more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Kochi Spice Traders is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Kochi Spice Traders Ltd after a 9% fall in world pepper and cardamom prices.",
+        "model_answer": "Point 1: Farmers versus buyers [k]. Farmers want better prices while buyers want lower costs after the 9% fall [app], squeezing the £58,000 target [an].\n\nPoint 2: Shareholders versus workers [k]. Dividends compete with pay for 48 workers [app], forcing a trade-off [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Suppliers conflict with customers",
+            "Owners conflict with workers"
           ],
           "application_max_2": [
-            "kochi spice traders",
-            "customers",
-            "kochi spice traders"
+            "9% fall and £58,000 target",
+            "48 workers and dividends"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Margin squeezed",
+            "Trade-off between groups"
           ]
         },
         "qwen_marking_keys": {
@@ -11680,21 +11661,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Cusco Knitwear may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk.",
-        "model_answer": "A risk Cusco Knitwear may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case () [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Cusco Knitwear could add value to its jumpers.",
+        "model_answer": "Point 1: Fibre treatment [k]. Treating alpaca fibre could cut the 66 shrinking jumpers [app], improving quality [an].\n\nPoint 2: Skilled tasks [k]. If the 36 workers specialise, knitting quality improves [app], supporting sales to tourists [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Better material reduces faults",
+            "Skill improves quality"
           ],
           "application_max_2": [
-            "cusco knitwear",
-            "cash flow",
-            "cusco knitwear"
+            "66 returns and alpaca fibre",
+            "36 workers and tourists"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Fewer returns",
+            "Sales supported"
           ]
         },
         "qwen_marking_keys": {
@@ -11804,21 +11784,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Ventspils Transit is likely to face when applying this approach, and explain how it could affect the business. Recommend how Ventspils Transit should respond. Justify your recommendation. Refer to the case evidence, including 1,800 tonnes, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Ventspils Transit's short-term profit margin [k]. The business should weigh this against the figures in the case (1,800 tonnes) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Ventspils Transit to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of buying the grain-drying facility at Ventspils Transit.",
+        "model_answer": "Point 1: Extra income [k]. Drying grain adds secondary-sector work [app], using the 11 trucks more fully [an].\n\nPoint 2: New skills [k]. The 78 workers know transport, not drying [app], so training would be needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "New revenue stream",
+            "Skills must change"
           ],
           "application_max_2": [
-            "ventspils transit",
-            "profit",
-            "ventspils transit"
+            "11 trucks and drying",
+            "78 workers training"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Idle capacity used",
+            "Training cost"
           ]
         },
         "qwen_marking_keys": {
@@ -11928,21 +11907,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Podgorica Bakery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including 44 staff; £640,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Podgorica Bakery's customers may respond differently to the change (44 staff; £640,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Podgorica Bakery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of buying a third oven for Podgorica Bakery.",
+        "model_answer": "Point 1: More output [k]. A third oven could raise the 14,000 weekly loaves [app], supplying two supermarket chains better [an].\n\nPoint 2: Control [k]. Using £80,000 of savings keeps the 44 staff under family management [app], protecting quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Higher output",
+            "Retain control"
           ],
           "application_max_2": [
-            "podgorica bakery",
-            "customers",
-            "podgorica bakery"
+            "14,000 loaves and two chains",
+            "£80,000 and 44 staff"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "More loaves",
+            "Quality preserved"
           ]
         },
         "qwen_marking_keys": {
@@ -12052,21 +12030,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Gaborone Metalworks in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including 26 staff; £380,000, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Gaborone Metalworks but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (26 staff; £380,000) to target a clearer improvement [k]. Given Gaborone Metalworks's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of the current private company structure for Gaborone Metalworks Ltd.",
+        "model_answer": "Point 1: Limited liability [k]. The three shareholders protect personal assets [app], important with a £30,000 upgrade planned [an].\n\nPoint 2: Local control [k]. The family directs 26 staff and £380,000 sales [app], unlike a larger engineering buyer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Limited liability",
+            "Local control"
           ],
           "application_max_2": [
-            "gaborone metalworks",
-            "costs",
-            "gaborone metalworks"
+            "Three shareholders and £30,000",
+            "26 staff and £380,000"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Assets protected",
+            "Control retained"
           ]
         },
         "qwen_marking_keys": {
@@ -12176,21 +12153,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Da Lat Flowers? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including 7%; £36,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Da Lat Flowers's position in the case (7%; £36,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Da Lat Flowers can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholder conflicts at Da Lat Flowers Ltd after its 7% price rise cut sales to 2,800 bunches a month.",
+        "model_answer": "Point 1: Owners versus exporters [k]. The 7% rise helps the £36,000 profit [app], but exporters want lower prices [an].\n\nPoint 2: Workers versus shareholders [k]. Fair pay for 44 divers competes with growth demands [app], especially after sales fell to 2,800 bunches [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Owners conflict with customers",
+            "Workers conflict with owners"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "da lat flowers ltd"
+            "7% rise and £36,000 profit",
+            "44 workers and 2,800 bunches"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Buyers may leave",
+            "Pay constrained"
           ]
         },
         "qwen_marking_keys": {

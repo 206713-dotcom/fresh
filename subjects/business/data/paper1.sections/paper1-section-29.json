@@ -1155,21 +1155,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Draycott Sports Gear in this situation and judge which one is better supported by the case evidence. Consider draycott, sports in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Draycott Sports Gear if the case evidence (£450,000; £58,500; £67,500) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Draycott Sports Gear Ltd could increase its ROCE above 15.0% on £450,000 of capital employed.",
+        "model_answer": "Point 1: Raise operating profit [k]. Selling more kit to schools at the same £940,000 of revenue base would add profit [app], lifting the £67,500 return on £450,000 of capital [an].\n\nPoint 2: Reduce capital employed [k]. Selling unused machinery would shrink the capital base [app], so the same operating profit would produce a higher percentage return [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Increase operating profit",
+            "Reduce capital employed"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "draycott sports gear ltd"
+            "£67,500 operating profit",
+            "£450,000 capital employed"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit raises the percentage",
+            "Smaller capital base raises the ratio"
           ]
         },
         "qwen_marking_keys": {
@@ -1521,21 +1520,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Elderbrook Brewing and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider elderbrook, brewing in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Elderbrook Brewing [k]. Whether that outweighs the spending depends on the case figures (£720,000,; £432,000; £198,000) [k]. Point two: Rivals may copy the move or undercut Elderbrook Brewing in response, changing the competitive balance described in the case, including elderbrook and brewing [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Elderbrook Brewing Ltd could increase its gross profit margin.",
+        "model_answer": "Point 1: Raise selling prices [k]. Increasing the price per barrel, if pubs still buy, lifts revenue above £720,000 while £432,000 of cost of sales stays the same [app], widening the 40.0% margin [an].\n\nPoint 2: Buy ingredients more cheaply [k]. Negotiating lower hop and malt prices would cut the £432,000 cost of sales [app], so more of each sale is kept as gross profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Raise prices",
+            "Reduce cost of sales"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "elderbrook brewing ltd"
+            "Revenue of £720,000",
+            "Cost of sales of £432,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher prices widen the margin",
+            "Cheaper inputs leave more gross profit"
           ]
         },
         "qwen_marking_keys": {
@@ -2376,7 +2374,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two possible reasons why Tarnbeck Optics' profit margin fell this year.",
-        "model_answer": "Point 1: Higher costs of production [k]. Cost of sales rose to £150,000 on revenue of £250,000, leaving gross profit of only £100,000, so less is left after £70,000 of operating expenses [k]. Point 2: Lower prices for lenses [app]. Opticians may have negotiated discounts, so revenue grew by only £30,000, while operating expenses rose from £64,000 to £70,000, cutting operating profit from £46,000 to £30,000 [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Higher costs of production [k]. Cost of sales rose to £150,000 on revenue of £250,000, leaving gross profit of only £100,000 [app], so less is left after £70,000 of operating expenses [an].\n\nPoint 2: Lower prices for lenses [k]. Opticians may have negotiated discounts, so revenue grew by only £30,000 [app], while operating expenses rose from £64,000 to £70,000 [an], cutting operating profit from £46,000 to £30,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rising cost of sales",
@@ -2619,21 +2617,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Heron Pool Aquatics? Weigh the possible costs against the benefits and reach a justified conclusion. Consider heron, aquatics in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Heron Pool Aquatics's position in the case, including heron and aquatics [k]. That can raise revenue beyond the current figures (£36,000; £4,000; £12,600) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Heron Pool Aquatics could use its July cash flow forecast.",
+        "model_answer": "Point 1: To plan the £3,000 van repair [k]. The forecast shows a £10,800 surplus, so the sole trader can book the repair without borrowing [app], avoiding interest charges [an].\n\nPoint 2: To decide how much stock to hold [k]. With £12,600 planned for stock and a £5,600 opening balance [app], the business can judge how much extra equipment it can afford [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Plan for known payments",
+            "Decide how much stock to buy"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "heron pool aquatics"
+            "£3,000 van repair",
+            "£12,600 for stock"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Avoids borrowing and interest",
+            "Prevents overstocking and cash shortages"
           ]
         },
         "qwen_marking_keys": {
@@ -3594,21 +3591,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Larchwood Fitness and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider larchwood, fitness in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Larchwood Fitness [k]. Whether that outweighs the spending depends on the case figures (£600,000,; £330,000; £240,000) [k]. Point two: Rivals may copy the move or undercut Larchwood Fitness in response, changing the competitive balance described in the case, including larchwood and fitness [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Larchwood Fitness Ltd could raise its ROCE.",
+        "model_answer": "Point 1: Raise membership income [k]. Filling spare capacity at the three gyms would lift revenue above £660,000 without adding capital [app], so £85,800 of operating profit would grow [an].\n\nPoint 2: Control costs [k]. Reducing the £270,600 of operating expenses, for example energy bills, would raise operating profit while capital employed stays at £600,000 [app], improving the 14.3% return [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Increase revenue/profit",
+            "Reduce operating costs"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "larchwood fitness ltd"
+            "£660,000 revenue",
+            "£270,600 operating expenses"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit raises ROCE",
+            "Lower costs raise the return on £600,000"
           ]
         },
         "qwen_marking_keys": {
@@ -3960,21 +3956,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Stonebury Poultry and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider stonebury, poultry in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Stonebury Poultry [k]. Whether that outweighs the spending depends on the case figures (£280,000; £182,000; £63,000) [k]. Point two: Rivals may copy the move or undercut Stonebury Poultry in response, changing the competitive balance described in the case, including stonebury and poultry [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Stonebury Poultry Ltd could increase its ROCE from 17.5% on £200,000 of capital employed.",
+        "model_answer": "Point 1: Raise the price of eggs [k]. Higher prices would lift revenue above £280,000 while £182,000 of cost of sales stays similar [app], raising operating profit and the 17.5% return [an].\n\nPoint 2: Reduce feed costs [k]. Feed is the main part of the £182,000 cost of sales, so buying in bulk would cut it [app], improving profit without extra capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Raise prices/revenue",
+            "Reduce cost of sales"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "stonebury poultry ltd"
+            "£280,000 revenue",
+            "£182,000 cost of sales"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit raises the return on £200,000",
+            "Lower feed costs improve profit"
           ]
         },
         "qwen_marking_keys": {
@@ -5568,21 +5563,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Yarrowfield Rail in this situation and judge which one is better supported by the case evidence. Consider yarrowfield, maintains in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Yarrowfield Rail if the case evidence (£360,000; £60,000; £40,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Yarrowfield Rail Ltd could fund the remaining £60,000.",
+        "model_answer": "Point 1: Sell more old equipment [k]. Two machines raised £40,000, so further unused plant could be sold [app], reducing the £60,000 gap without borrowing [an].\n\nPoint 2: Use a short-term bank loan [k]. A loan could cover £60,000 while the robot starts saving labour [app], then be repaid from the £95,000 annual saving [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Sell unused assets",
+            "Short-term borrowing"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "yarrowfield rail ltd"
+            "£40,000 from two machines",
+            "£60,000 gap"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Asset sales avoid borrowing",
+            "Loan repaid from labour savings"
           ]
         },
         "qwen_marking_keys": {
@@ -5946,21 +5940,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Ember Lane Clothiers in this situation and judge which one is better supported by the case evidence. Consider ember, clothiers in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Ember Lane Clothiers if the case evidence (£260,000,; £64,000,; £38,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Ember Lane Clothiers Ltd could reduce its trade receivables.",
+        "model_answer": "Point 1: Offer an early payment discount [k]. A small discount could bring in part of the £38,000 sooner [app], improving the £8,000 cash balance [an].\n\nPoint 2: Invoice promptly and chase debts [k]. Accurate invoicing to hotels would shorten the wait for the £38,000 [app], reducing the need for an overdraft [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Early payment discount",
+            "Prompt invoicing and credit control"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "ember lane clothiers ltd"
+            "£38,000 of receivables",
+            "£8,000 cash balance"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash arrives sooner",
+            "Less need for an overdraft"
           ]
         },
         "qwen_marking_keys": {
@@ -6450,21 +6443,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Kestrelwood Furniture and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider kestrelwood, furniture in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Kestrelwood Furniture [k]. Whether that outweighs the spending depends on the case figures (£640,000; £384,000; £198,000,) [k]. Point two: Rivals may copy the move or undercut Kestrelwood Furniture in response, changing the competitive balance described in the case, including kestrelwood and furniture [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Kestrelwood Furniture Ltd could increase its gross profit in 2026.",
+        "model_answer": "Way 1: Reduce the cost of sales [k], because a cheaper timber supplier would lower the £384,000 paid for materials and raise gross profit above £256,000 even if sales volumes stay the same [app], improving the 40% gross margin on revenue of £640,000 [an].\n\nWay 2: Raise selling prices or sell more furniture [k], so that revenue rises while materials cost per table is unchanged [app], which adds directly to gross profit and helps cover the £198,000 of expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Lower the direct cost of materials",
+            "Raise revenue through price or volume"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "kestrelwood furniture ltd"
+            "£384,000 of cost of sales reduced by a cheaper supplier",
+            "£256,000 gross profit on £640,000 revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower material costs widen the gross margin",
+            "Higher revenue adds to gross profit before expenses"
           ]
         },
         "qwen_marking_keys": {
@@ -6576,21 +6568,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Oakhampton Kitchens? Weigh the possible costs against the benefits and reach a justified conclusion. Consider oakhampton, kitchens in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Oakhampton Kitchens's position in the case, including oakhampton and kitchens [k]. That can raise revenue beyond the current figures (£64,000,; £38,000,; £18,000,) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Oakhampton Kitchens Ltd could improve its working capital.",
+        "model_answer": "Way 1: Collect trade receivables faster [k], because £38,000 is owed by customers and earlier payment would raise cash without affecting the £75,000 owed to suppliers [app], increasing working capital above £45,000 [an].\n\nWay 2: Reduce inventory [k], since £64,000 of kitchen components is held and a tighter ordering system would free cash while sales grow by 6% a year [app], which also lowers storage costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Speed up collection from customers",
+            "Reduce the amount of inventory held"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "oakhampton kitchens ltd"
+            "£38,000 of trade receivables",
+            "£64,000 of inventory"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster collection increases cash",
+            "Lower inventory releases cash for other uses"
           ]
         },
         "qwen_marking_keys": {
@@ -6829,21 +6820,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Marlowe Street Bakery may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £46,000; £18,000, in your answer.",
-        "model_answer": "A risk Marlowe Street Bakery may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£46,000; £18,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why a bank might be unwilling to lend £28,000 to Marlowe Street Bakery.",
+        "model_answer": "Reason 1: The owner has unlimited liability [k], so the bank may demand a personal guarantee over her house or savings before lending to a sole trader [app], which puts her £18,000 of savings at risk if the shop fails [an].\n\nReason 2: The business made a loss of £4,500 last year [k], so its ability to service a £2,520 interest bill is unproven [app], and a bank will judge that weekly sales of £6,400 may not cover both interest and repayments [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Sole traders carry unlimited liability",
+            "Lenders assess ability to repay from past profit"
           ],
           "application_max_2": [
-            "marlowe street bakery",
-            "cash flow",
-            "marlowe street bakery"
+            "Personal guarantee over £18,000 of savings",
+            "A loss of £4,500 last year against interest of £2,520"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Owner's own money is at risk if repayments are missed",
+            "Weak profit record makes the loan look high risk"
           ]
         },
         "qwen_marking_keys": {
@@ -7207,21 +7197,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Fairlop Hardware in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £96,000,; £58,000,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Fairlop Hardware but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£96,000,; £58,000,) to target a clearer improvement [k]. Given Fairlop Hardware's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Fairlop Hardware Ltd needs adequate working capital.",
+        "model_answer": "Reason 1: It must pay suppliers and wages every week [k], and with sales of £740,000 a year the shops face regular bills before customers pay [app], so a shortage would stop stock arriving on the shelves [an].\n\nReason 2: The business holds little cash because customers pay by card [k], meaning money reaches the bank slowly, so £32,000 of working capital covers the gap between paying for stock and receiving sales income [app], protecting it from a temporary shortage [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Day-to-day bills must be paid",
+            "Cash arrives later than costs are incurred"
           ],
           "application_max_2": [
-            "fairlop hardware",
-            "costs",
-            "fairlop hardware"
+            "£740,000 of annual sales",
+            "£32,000 of working capital"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Without working capital stock cannot be bought",
+            "A cushion covers the timing gap"
           ]
         },
         "qwen_marking_keys": {
@@ -7458,21 +7447,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Tarnfield Coachworks and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider tarnfield, coachworks in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Tarnfield Coachworks [k]. Whether that outweighs the spending depends on the case figures (£250,000; £95,000; £60,000) [k]. Point two: Rivals may copy the move or undercut Tarnfield Coachworks in response, changing the competitive balance described in the case, including tarnfield and coachworks [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems for Tarnfield Coachworks of a £95,000 shortfall in the finance for the workshop.",
+        "model_answer": "Problem 1: The workshop cannot be finished as planned [k], because £250,000 is needed but only £95,000 of retained profit and a £60,000 loan are available, leaving a £95,000 gap [app], so the partners may have to build a smaller bay and keep repairing buses in the open yard [an].\n\nProblem 2: The partners must find expensive extra finance [k], and any further lender is likely to demand personal guarantees because the partnership has unlimited liability [app], which puts the brothers' own homes at risk against a business earning only £54,000 a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Project cannot be completed as planned",
+            "Extra finance must be found, possibly at higher cost"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "tarnfield coachworks"
+            "£250,000 needed against £95,000 plus £60,000, a gap of £95,000",
+            "Personal guarantees required from the partners"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "A smaller bay limits the work the business can win",
+            "Personal assets are exposed when profit is only £54,000"
           ]
         },
         "qwen_marking_keys": {
@@ -7711,21 +7699,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Aldersgate Digital? Weigh the possible costs against the benefits and reach a justified conclusion. Consider aldersgate, digital in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Aldersgate Digital's position in the case, including aldersgate and digital [k]. That can raise revenue beyond the current figures (£1,250,000; £500,000; £310,000,) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Aldersgate Digital Ltd could use its profit for the year of £190,000.",
+        "model_answer": "Way 1: Keep it as retained profit [k], so the £190,000 can fund new software and more developers as demand for websites grows [app], which should raise revenue above £1,250,000 next year [an].\n\nWay 2: Repay part of the bank loan [k], because £60,000 of the £310,000 expenses is interest [app], and clearing the loan would remove that charge and increase future profit for the year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Retain profit to fund expansion",
+            "Repay borrowing to cut interest"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "aldersgate digital ltd"
+            "£190,000 available after £310,000 of expenses",
+            "£60,000 of interest within expenses"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Retained profit funds growth without borrowing",
+            "Repaying the loan reduces future interest"
           ]
         },
         "qwen_marking_keys": {
@@ -7837,21 +7824,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Beaconhill Hotels in this situation and judge which one is better supported by the case evidence. Consider beaconhill, hotels in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Beaconhill Hotels if the case evidence (£2,400,000,; £380,000,; £260,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the value of Beaconhill Hotels Ltd's non-current assets might fall during the year.",
+        "model_answer": "Reason 1: Depreciation of fixtures and fittings [k], because furniture and equipment wear out as guests use the rooms all year [app], reducing the £2,400,000 of non-current assets in the statement of financial position [an].\n\nReason 2: A hotel may be sold or revalued downwards [k], and with winter occupancy at only 58% one site could be worth less than its book value [app], which lowers net assets and makes the company look weaker to lenders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Depreciation of equipment and fittings",
+            "Revaluation or disposal of property"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "beaconhill hotels ltd"
+            "£2,400,000 of non-current assets",
+            "Occupancy of 58% in winter"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Depreciation reduces asset values each year",
+            "Low occupancy lowers property values"
           ]
         },
         "qwen_marking_keys": {
@@ -7963,21 +7949,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Dunmore Plastics in this situation and judge which one is better supported by the case evidence. Consider dunmore, plastics in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Dunmore Plastics if the case evidence (£240,000; £1,600,000; £40,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Dunmore Plastics Ltd could increase its ROCE above the current 15% on its £1,600,000 capital employed.",
+        "model_answer": "Way 1: Raise operating profit without adding capital [k], for example by charging food producers more for containers or cutting waste [app], so the £240,000 rises while capital employed stays at £1,600,000 [an].\n\nWay 2: Reduce capital employed [k], by selling a machine that is no longer needed and using the money to repay borrowing [app], which lowers the £1,600,000 base and lifts the percentage return [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Increase operating profit",
+            "Reduce the capital employed"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "dunmore plastics ltd"
+            "£240,000 of operating profit",
+            "£1,600,000 of capital employed"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Higher profit lifts the percentage return",
+            "A smaller capital base raises ROCE"
           ]
         },
         "qwen_marking_keys": {
@@ -8089,21 +8074,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Quillhaven Print Studio and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider quillhaven, print in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Quillhaven Print Studio [k]. Whether that outweighs the spending depends on the case figures (£320,000,; £24,000; £36,000) [k]. Point two: Rivals may copy the move or undercut Quillhaven Print Studio in response, changing the competitive balance described in the case, including quillhaven and print [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Quillhaven Print Studio Ltd of issuing 60,000 new shares at £2.50 rather than taking a bank loan.",
+        "model_answer": "Advantage 1: Share capital never has to be repaid [k], so the 60,000 shares raising £150,000 become permanent finance for a press costing £320,000 [app], which eases pressure on cash while the order book is being worked through [an].\n\nAdvantage 2: There is no interest to pay [k], so the £150,000 raised adds nothing to monthly costs the way a bank loan would [app], and the £36,000 of extra working capital is kept free for ink and paper as the full order book is supplied [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Share capital does not have to be repaid",
+            "No interest is charged on share capital"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "quillhaven print studio ltd"
+            "£150,000 raised from 60,000 shares at £2.50",
+            "£320,000 press funded without extra interest"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash is kept free for working capital",
+            "Lower fixed costs help while orders are completed"
           ]
         },
         "qwen_marking_keys": {
@@ -8467,21 +8451,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Silverdale Optics? Weigh the possible costs against the benefits and reach a justified conclusion. Consider silverdale, optics in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Silverdale Optics's position in the case, including silverdale and optics [k]. That can raise revenue beyond the current figures (£740,000; £310,000; £180,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Silverdale Optics Ltd could raise the £150,000 for the grinding machines.",
+        "model_answer": "Way 1: Use retained profit [k], because £250,000 is already held in equity and spending £150,000 of it avoids any interest charge [app], although it uses most of the company's internal reserve [an].\n\nWay 2: Take a bank loan [k], so the £150,000 is spread over several years and the reserve of £250,000 is kept for glass bought at prices 9% higher than last year [app], protecting working capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Use retained profit",
+            "Borrow from a bank"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "silverdale optics ltd"
+            "£250,000 of retained profit against £150,000 needed",
+            "Glass prices up 9%"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Retained profit avoids interest",
+            "A loan preserves the reserve for working capital"
           ]
         },
         "qwen_marking_keys": {
@@ -8718,21 +8701,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Ormesby Dairy Farms in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £80,000; 11%, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Ormesby Dairy Farms but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£80,000; 11%) to target a clearer improvement [k]. Given Ormesby Dairy Farms's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two drawbacks for Ormesby Dairy Farms Ltd of relying on an overdraft to pay for winter feed.",
+        "model_answer": "Drawback 1: The overdraft is repayable on demand [k], so the bank could ask for the £60,000 back before spring milk sales arrive [app], leaving a business with revenue of £1,450,000 short of cash for feed and wages [an].\n\nDrawback 2: Overdraft interest is usually dearer than a loan [k], with 11% a year costing £3,300 for the six months [app], which is more than a five-year loan at 6% would charge and so reduces profit for the year of £96,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Overdrafts can be recalled on demand",
+            "Overdraft interest rates are relatively high"
           ],
           "application_max_2": [
-            "ormesby dairy farms",
-            "costs",
-            "ormesby dairy farms"
+            "£60,000 overdrawn for six months at 11%",
+            "£3,300 of interest against a 6% loan offer"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "Repayment on demand threatens liquidity before milk income arrives",
+            "Higher interest reduces profit of £96,000"
           ]
         },
         "qwen_marking_keys": {
@@ -8845,21 +8827,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Northgate Pet Supplies? Weigh the possible costs against the benefits and reach a justified conclusion. Consider northgate, supplies in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Northgate Pet Supplies's position in the case, including northgate and supplies [k]. That can raise revenue beyond the current figures (£9,000; £4,500; £2,300) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Northgate Pet Supplies Ltd's cash flow might worsen during the refit of two shops.",
+        "model_answer": "Reason 1: Refitting means heavy payments before any benefit [k], so the £4,500 net outflow in quarter two must be paid to builders and shopfitters before the new layouts attract customers [app], reducing the cash built up from £9,000 in quarter one [an].\n\nReason 2: Sales may fall while shops are closed [k], so receipts of pet food and accessories drop just as costs rise [app], and the bank's 9% interest on an overdraft would add a further charge if the opening balance of £7,000 is used up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Refitting requires large payments up front",
+            "Trading is disrupted while work takes place"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "northgate pet supplies ltd"
+            "A £4,500 net outflow in quarter two",
+            "Interest at 9% on any overdraft"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash built up in quarter one is used for the refit",
+            "Lost sales plus interest deepen the outflow"
           ]
         },
         "qwen_marking_keys": {
@@ -9098,21 +9079,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Grimscoate Marine may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £52,000,; £44,000,, in your answer.",
-        "model_answer": "A risk Grimscoate Marine may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£52,000,; £44,000,) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems for Grimscoate Marine Ltd caused by customers disputing their invoices.",
+        "model_answer": "Problem 1: Cash is delayed [k], because £44,000 of trade receivables cannot be collected while the disputes continue [app], leaving working capital of only £17,000 to fund four months of boat building [an].\n\nProblem 2: The overdraft may grow [k], since wages and materials must still be paid on an order book worth £420,000 [app], and interest on the £18,000 overdraft adds to costs and reduces profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Receivables are not collected on time",
+            "The business may need more borrowing"
           ],
           "application_max_2": [
-            "grimscoate marine",
-            "cash flow",
-            "grimscoate marine"
+            "£44,000 of disputed receivables",
+            "£18,000 overdraft and £17,000 of working capital"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Delayed cash starves a long production cycle",
+            "More overdraft means more interest"
           ]
         },
         "qwen_marking_keys": {
@@ -9224,21 +9204,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Cranleigh Optics in this situation and judge which one is better supported by the case evidence. Consider cranleigh, optics in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Cranleigh Optics if the case evidence (£900,000,; £585,000; £207,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Cranleigh Optics Ltd could respond to the competitor's 10% lower price.",
+        "model_answer": "Way 1: Cut its own costs to justify a lower price [k], since administration savings of £45,000 would help fund a discount without losing the 12.0% margin [app], which protects sales to 240 opticians [an].\n\nWay 2: Compete on quality and speed instead of price [k], because lens technology changes quickly and opticians may pay more for a better product [app], so revenue of £900,000 is defended by service rather than discounts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Reduce costs to fund a price cut",
+            "Compete on quality and service"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "cranleigh optics ltd"
+            "£45,000 of administration savings",
+            "A 10% lower rival price"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cost cuts allow a competitive price",
+            "Differentiation avoids a price war"
           ]
         },
         "qwen_marking_keys": {
@@ -9350,21 +9329,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Sablefern Interiors and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider sablefern, interiors in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Sablefern Interiors [k]. Whether that outweighs the spending depends on the case figures (£36,000; £9,000; £1,250) [k]. Point two: Rivals may copy the move or undercut Sablefern Interiors in response, changing the competitive balance described in the case, including sablefern and interiors [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages for Sablefern Interiors of using hire purchase rather than paying the £36,000 cash price.",
+        "model_answer": "Advantage 1: Only £9,000 is needed at the start [k], so the sole trader keeps cash back while customers take 30 days to pay [app], which protects the business from a temporary shortage of money [an].\n\nAdvantage 2: The machine can be used straight away [k], so it earns revenue from the start and the 24 payments of £1,250 can be met out of income from jobs [app], spreading the £39,000 total cost across two years of trading [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Small initial outlay",
+            "Use of the asset while paying for it"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "sablefern interiors"
+            "Deposit of only £9,000 against a £36,000 cash price",
+            "24 payments of £1,250 spread over two years"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cash is preserved while customers pay late",
+            "The machine generates income to cover instalments"
           ]
         },
         "qwen_marking_keys": {
@@ -9602,21 +9580,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Cottisloe Engineering? Weigh the possible costs against the benefits and reach a justified conclusion. Consider cottisloe, engineering in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Cottisloe Engineering's position in the case, including cottisloe and engineering [k]. That can raise revenue beyond the current figures (£880,000; £616,000; £198,000,) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Cottisloe Engineering Ltd could respond to the customer's request for a 4% price reduction.",
+        "model_answer": "Way 1: Reduce its own costs to protect the margin [k], because the £616,000 of cost of sales could be trimmed by buying metal in larger batches [app], so a 4% price cut need not reduce the 30.0% gross margin [an].\n\nWay 2: Accept the cut but fill spare capacity [k], since orders are 12% below capacity and extra volume would spread the £198,000 of expenses over more units [app], lowering the cost per part and preserving profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Cut costs to offset the lower price",
+            "Use spare capacity to lower unit costs"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "cottisloe engineering ltd"
+            "£616,000 of cost of sales",
+            "Orders 12% below capacity"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Cost savings keep the gross margin at 30.0%",
+            "Higher volume spreads fixed expenses"
           ]
         },
         "qwen_marking_keys": {
@@ -9729,21 +9706,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Elmbridge Studios's customers and its competitors, and assess whether the overall impact on Elmbridge Studios is likely to be positive or negative. Refer to the case evidence, including £560,000,; £150,000,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Elmbridge Studios [k]. For competitors, it may prompt a similar response or make Elmbridge Studios more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Elmbridge Studios is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Elmbridge Studios Ltd might need to increase its working capital.",
+        "model_answer": "Reason 1: Demand from streaming companies is strong [k], so more filming means higher spending on electricity, staff and rig maintenance before customers pay [app], and current assets of £150,000 against £95,000 of current liabilities leave only £55,000 to fund this [an].\n\nReason 2: Selling a studio for £180,000 may disrupt bookings [k], so cash receipts could dip while the sale is completed [app], making extra working capital necessary to pay wages during the changeover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Expansion raises day-to-day spending",
+            "Disruption reduces short-term receipts"
           ],
           "application_max_2": [
-            "elmbridge studios",
-            "customers",
-            "elmbridge studios"
+            "£150,000 current assets and £95,000 current liabilities",
+            "A studio sale worth £180,000"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Growth consumes cash before receipts arrive",
+            "A sale can interrupt income"
           ]
         },
         "qwen_marking_keys": {
@@ -9855,21 +9831,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Wealdham Furniture may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £255,000,; £120,000,, in your answer.",
-        "model_answer": "A risk Wealdham Furniture may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£255,000,; £120,000,) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Wealdham Furniture Ltd's current ratio might fall after it starts the hotel contract.",
+        "model_answer": "Reason 1: Extra fabric must be bought in February [k], so cash falls or the £40,000 overdraft rises while inventory of £120,000 grows [app], which changes the mix of current assets without increasing their total [an].\n\nReason 2: The hotel chain may pay on long credit terms [k], so trade receivables rise and cash stays low after delivery [app], leaving a current ratio below 1.70 : 1 while £150,000 of current liabilities still fall due [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Stock must be bought before the contract earns cash",
+            "Credit customers pay later"
           ],
           "application_max_2": [
-            "wealdham furniture",
-            "cash flow",
-            "wealdham furniture"
+            "£120,000 of inventory and a £40,000 overdraft",
+            "£150,000 of current liabilities"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Buying stock reduces cash",
+            "Slow payment by the hotel lowers liquidity"
           ]
         },
         "qwen_marking_keys": {
@@ -10225,21 +10200,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Marden Vale Winery and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider marden, winery in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Marden Vale Winery [k]. Whether that outweighs the spending depends on the case figures (£540,000; £450,000; £297,000) [k]. Point two: Rivals may copy the move or undercut Marden Vale Winery in response, changing the competitive balance described in the case, including marden and winery [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Marden Vale Winery Ltd could maintain its gross profit margin of 45.0% if it starts exporting.",
+        "model_answer": "Way 1: Keep transport costs out of cost of sales [k], by charging overseas customers for delivery [app], so the £60,000 of extra transport does not reduce the £243,000 gross profit on £540,000 of revenue [an].\n\nWay 2: Raise export prices to cover the extra cost [k], because foreign buyers may pay more for English sparkling wine [app], which would protect the 45.0% margin even if revenue rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Pass delivery costs to the customer",
+            "Set higher export prices"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "marden vale winery ltd"
+            "£60,000 of extra transport costs",
+            "£243,000 gross profit on £540,000 revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Keeping costs out of cost of sales protects the margin",
+            "Higher prices cover extra distribution costs"
           ]
         },
         "qwen_marking_keys": {
@@ -10348,21 +10322,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Culverstone Bakeries in this situation and judge which one is better supported by the case evidence. Consider culverstone, bakeries in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Culverstone Bakeries if the case evidence (£131,000,; £46,000,; £88,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two effects of the 12% rise in flour prices on Culverstone Bakery Ltd's working capital.",
+        "model_answer": "Effect 1: More cash is tied up in inventory [k], because £46,000 of stock now buys less flour than before and the company may hold more to protect supplies to 90 shops [app], so current assets of £131,000 include a larger, slower-moving stock figure [an].\n\nEffect 2: Trade payables may rise [k], since suppliers charge more and the company may take longer to pay [app], increasing the £88,000 of current liabilities and reducing working capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Higher material prices increase money tied up in stock",
+            "Payables to suppliers may increase"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "culverstone bakeries ltd"
+            "12% rise in flour prices on £46,000 of inventory",
+            "£131,000 of current assets and £88,000 of liabilities"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "More cash is absorbed by stock",
+            "Larger payables reduce working capital"
           ]
         },
         "qwen_marking_keys": {
@@ -10473,21 +10446,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Brandreth Marine's customers and its competitors, and assess whether the overall impact on Brandreth Marine is likely to be positive or negative. Refer to the case evidence, including £105,000; £750,000,, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Brandreth Marine [k]. For competitors, it may prompt a similar response or make Brandreth Marine more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Brandreth Marine is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Brandreth Marine Ltd's ROCE might fall after buying the travel lift.",
+        "model_answer": "Reason 1: Capital employed would rise by the full £200,000 [k], taking it from £750,000 to £950,000, while operating profit rises by only £24,000 [app], so the percentage return falls below 14.0% [an].\n\nReason 2: The lift is used mainly from April to September [k], so for half the year it earns nothing while interest on the extra borrowing is still charged [app], which reduces profit in the winter months [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Capital employed increases by the whole investment",
+            "Seasonal use limits the extra profit"
           ],
           "application_max_2": [
-            "brandreth marine",
-            "customers",
-            "brandreth marine"
+            "£200,000 added to £750,000 of capital",
+            "Extra profit of only £24,000"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "A larger capital base dilutes ROCE",
+            "Winter interest has no matching income"
           ]
         },
         "qwen_marking_keys": {
@@ -10597,21 +10569,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Nettlebed Toys may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £135,000; £4,500, in your answer.",
-        "model_answer": "A risk Nettlebed Toys may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£135,000; £4,500) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages for Nettlebed Toys Ltd of leasing the laser cutter rather than buying it.",
+        "model_answer": "Advantage 1 of leasing: no large payment is needed up front [k], so the £60,000 of retained profit stays in the business and the £4,500 monthly cost is met from revenue of £820,000 [app], which keeps working capital available for wood and packaging [an].\n\nAdvantage 2: Maintenance and repairs are usually included [k], so the company avoids unexpected bills on a £135,000 machine [app], and it can upgrade to a newer model after three years when laser technology has moved on [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "No large capital outlay",
+            "Servicing and updating are included"
           ],
           "application_max_2": [
-            "nettlebed toys",
-            "cash flow",
-            "nettlebed toys"
+            "£4,500 a month instead of £135,000 up front",
+            "£60,000 of retained profit kept in the business"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Working capital stays available",
+            "Technology can be replaced without loss"
           ]
         },
         "qwen_marking_keys": {
@@ -10844,21 +10815,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Thistlebank Outdoor's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £1,280,000; £1,600,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Thistlebank Outdoor's customers may respond differently to the change (£1,280,000; £1,600,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Thistlebank Outdoor should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Thistlebank Outdoor Ltd could increase its profit for the year in 2026.",
+        "model_answer": "Way 1: Raise the gross profit margin [k], because gross profit rose to £512,000 on £1,600,000 of revenue, about 32%, and cheaper buying or higher prices could push this up [app], adding to the £160,000 profit for the year [an].\n\nWay 2: Control the expenses that grew fastest [k], since expenses jumped from £250,000 to £352,000, including £96,000 of warehouse rent [app], so renegotiating rent or moving to a smaller site would protect profit even if revenue levels off [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Improve the gross margin",
+            "Reduce the growth in expenses"
           ],
           "application_max_2": [
-            "thistlebank outdoor",
-            "customers",
-            "thistlebank outdoor"
+            "£512,000 gross profit on £1,600,000 revenue",
+            "Expenses rising from £250,000 to £352,000"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "A better margin increases profit",
+            "Controlling overheads stops profit being squeezed"
           ]
         },
         "qwen_marking_keys": {
@@ -10969,21 +10939,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Ravensmoor Clinics and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider ravensmoor, clinics in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Ravensmoor Clinics [k]. Whether that outweighs the spending depends on the case figures (£1,240,000; £465,000; £300,000) [k]. Point two: Rivals may copy the move or undercut Ravensmoor Clinics in response, changing the competitive balance described in the case, including ravensmoor and clinics [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Ravensmoor Clinics Ltd could finance the £400,000 clinic.",
+        "model_answer": "Way 1: Borrow through a further bank loan [k], because £300,000 is already borrowed long term and lenders may lend again to a company with equity of £775,000 [app], spreading the £400,000 over many years while patient numbers grow by 15% [an].\n\nWay 2: Issue new shares [k], so the £400,000 is raised without interest and total liabilities stay lower [app], although existing owners must give up some control and future dividends [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Further long-term borrowing",
+            "Issue new shares"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "ravensmoor clinics ltd"
+            "£400,000 cost against £775,000 of equity",
+            "Existing £300,000 loan"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "A loan keeps ownership but adds interest",
+            "Shares avoid interest but dilute control"
           ]
         },
         "qwen_marking_keys": {
@@ -11216,21 +11185,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Harrowgate Physiotherapy Clinic in this situation and judge which one is better supported by the case evidence. Consider harrowgate, physiotherapy in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Harrowgate Physiotherapy Clinic if the case evidence (£90,000; £18,000,; 6.5%) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two risks for Harrowgate Physiotherapy Clinic of borrowing £90,000 as a partnership.",
+        "model_answer": "Risk 1: The partners have unlimited liability [k], so if the second clinic fails they must repay the £90,000 from their own savings and property [app], which is a heavy exposure beside profit of only £34,000 a year [an].\n\nRisk 2: Fixed repayments must be met every year [k], with £23,850 due in year one whether or not patients attend [app], so a clinic forecasting revenue of £260,000 must fill appointments quickly or the partners' drawings will fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Unlimited liability falls on partners",
+            "Loan repayments are a fixed commitment"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "harrowgate physiotherapy clinic"
+            "£90,000 borrowed by partners with unlimited liability",
+            "£23,850 payable in the first year"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Personal assets are at risk",
+            "Fixed payments pressure cash if patient numbers are low"
           ]
         },
         "qwen_marking_keys": {
@@ -11341,21 +11309,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Rowanhill Bistro may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £2,400; £3,100, in your answer.",
-        "model_answer": "A risk Rowanhill Bistro may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£2,400; £3,100) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems for Rowanhill Bistro of a negative closing balance in January.",
+        "model_answer": "Problem 1: Suppliers and staff cannot be paid on time [k], because the bistro is £700 short before February's £2,800 arrives [app], which may lead to lost credit terms or unhappy employees [an].\n\nProblem 2: The owner may be forced to use personal savings [k], and although £5,000 is available she does not want to risk it [app], so the deficit could threaten the survival of a sole trader with unlimited liability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Payments to suppliers and staff are delayed",
+            "Owner may have to use personal money"
           ],
           "application_max_2": [
-            "rowanhill bistro",
-            "cash flow",
-            "rowanhill bistro"
+            "A £700 deficit before £2,800 arrives in February",
+            "£5,000 of personal savings the owner wishes to keep"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Late payment damages supplier relationships",
+            "Unlimited liability puts personal savings at risk"
           ]
         },
         "qwen_marking_keys": {
@@ -11464,21 +11431,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Wrenfield Care Homes is likely to face when applying this approach, and explain how it could affect the business. Recommend how Wrenfield Care Homes should respond. Justify your recommendation. Refer to the case evidence, including £84,000; £30,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Wrenfield Care Homes's short-term profit margin [k]. The business should weigh this against the figures in the case (£84,000; £30,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Wrenfield Care Homes to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Wrenfield Care Homes Ltd could finance the £120,000 refurbishment.",
+        "model_answer": "Way 1: Use retained profit [k], because £54,000 is kept in the business this year and can be added to reserves from earlier years [app], reducing the amount that must be borrowed for the £120,000 project [an].\n\nWay 2: Take a bank loan [k], so the whole £120,000 is available at once and the cost is spread over several years [app], which suits a company whose three homes are full and whose income is steady [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Use retained profit",
+            "Borrow from a bank"
           ],
           "application_max_2": [
-            "wrenfield care homes",
-            "profit",
-            "wrenfield care homes"
+            "£54,000 of retained profit",
+            "£120,000 renovation cost"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Retained profit reduces borrowing",
+            "A loan provides the full amount immediately"
           ]
         },
         "qwen_marking_keys": {
@@ -11587,21 +11553,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Longmead Sports's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £90,000,; £80,000,, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Longmead Sports's customers may respond differently to the change (£90,000,; £80,000,) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Longmead Sports should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Longmead Sports Ltd's working capital changes during the year.",
+        "model_answer": "Reason 1: Sales peak in spring [k], so inventory of £90,000 is built up before the season and then sold, turning stock into cash [app], which changes the mix of current assets month by month [an].\n\nReason 2: Trade receivables of £80,000 rise after the peak [k], because retailers buy on credit and pay later [app], so cash of £40,000 falls just as the £140,000 of current liabilities must be settled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Seasonal stock building and selling",
+            "Receivables rise after the selling season"
           ],
           "application_max_2": [
-            "longmead sports",
-            "customers",
-            "longmead sports"
+            "£90,000 of inventory and £80,000 of receivables",
+            "£140,000 of current liabilities"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Stock is converted into cash in the season",
+            "Late payment by retailers reduces cash"
           ]
         },
         "qwen_marking_keys": {
@@ -11711,21 +11676,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two possible options available to Tollgate Music in this situation and judge which is more appropriate given the case evidence. Support your judgement with data from the case. Refer to the case evidence, including £85,000,; £65,000,, in your answer.",
-        "model_answer": "Option 1 retains the existing approach, which avoids immediate disruption for Tollgate Music but may leave the underlying problem unresolved [k]. Option 2 introduces the proposed change, using the case figures (£85,000,; £65,000,) to target a clearer improvement [k]. Given Tollgate Music's stated objectives, Option 2 is more appropriate if the extra benefit exceeds the cost, because it addresses the cause rather than only the symptom [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Tollgate Music Ltd could improve its acid test ratio.",
+        "model_answer": "Way 1: Collect trade receivables faster [k], because £65,000 is owed by credit customers and quicker payment would raise cash, which counts in the acid test [app], taking the ratio above 0.72 : 1 [an].\n\nWay 2: Reduce current liabilities [k], for instance by repaying part of the overdraft contained in the £125,000 [app], which lowers the denominator and improves the ratio without needing more sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "retains the existing approach",
-            "introduces the proposed change"
+            "Speed up collection of receivables",
+            "Reduce current liabilities"
           ],
           "application_max_2": [
-            "tollgate music",
-            "costs",
-            "tollgate music"
+            "£65,000 of trade receivables",
+            "£125,000 of current liabilities"
           ],
           "analysis_max_2": [
-            "may leave the underlying problem unresolved",
-            "addresses the cause rather than only the symptom"
+            "More cash raises the ratio",
+            "Lower liabilities improve the ratio"
           ]
         },
         "qwen_marking_keys": {
@@ -11835,21 +11799,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Draycott Woodcraft? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £64,000; £40,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Draycott Woodcraft's position in the case (£64,000; £40,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Draycott Woodcraft can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages for Draycott Woodcraft Ltd of using retained profit for part of the finance.",
+        "model_answer": "Advantage 1: Retained profit costs nothing [k], so the £40,000 reduces the loan to £24,000 and the 12% interest to about £2,880 a year [app], which protects profit for the year of £41,000 [an].\n\nAdvantage 2: No lender needs to be involved [k], so the directors can buy the spray booth as soon as it is available and keep control of the business [app], which matters because two rivals have already installed similar equipment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Retained profit carries no interest",
+            "No external lender means faster decisions and control"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "draycott woodcraft ltd"
+            "£40,000 of the £64,000 reduces the loan to £24,000",
+            "Interest at 12% on the smaller loan"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower interest protects profit",
+            "Speed matters against rival firms"
           ]
         },
         "qwen_marking_keys": {
@@ -11960,21 +11923,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Vernham Skate Park's customers and its competitors, and assess whether the overall impact on Vernham Skate Park is likely to be positive or negative. Refer to the case evidence, including £5,000,; £1,200, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Vernham Skate Park [k]. For competitors, it may prompt a similar response or make Vernham Skate Park more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Vernham Skate Park is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two actions Vernham Skate Park Ltd could take in April to ensure it can pay the £12,000 owed to the ramp builder.",
+        "model_answer": "Action 1: Chase money owed by customers [k], because faster collection of party booking debts would raise the £6,400 opening balance before the £12,000 falls due [app], giving the company enough cash without new borrowing [an].\n\nAction 2: Arrange an overdraft or short loan [k], so that a forecast shortfall of £5,000 turning into an actual -£1,200 is covered [app], which protects the company's reputation with a builder it may need again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Collect receivables faster",
+            "Arrange short-term finance"
           ],
           "application_max_2": [
-            "vernham skate park",
-            "customers",
-            "vernham skate park"
+            "£6,400 opening balance against £12,000 owed",
+            "Forecast £5,000 against actual -£1,200"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Faster collection closes the cash gap",
+            "Borrowing protects the supplier relationship"
           ]
         },
         "qwen_marking_keys": {
@@ -12085,21 +12047,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Stowborough Cycle Works may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £350,000,; £196,000, in your answer.",
-        "model_answer": "A risk Stowborough Cycle Works may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£350,000,; £196,000) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways the £70,000 machine could improve the profit of Stowborough Cycle Works.",
+        "model_answer": "Way 1: It cuts cost of sales [k], because £21,000 a year would be saved on wheels, lifting gross profit from £154,000 without any change in revenue of £350,000 [app], which flows straight into profit for the year [an].\n\nWay 2: It allows more wheels to be built in the same time [k], so the owner could take on extra repair and assembly work [app], raising revenue above £350,000 while the £98,000 of expenses stays much the same [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Lower cost of sales",
+            "Higher output from the same labour"
           ],
           "application_max_2": [
-            "stowborough cycle works",
-            "cash flow",
-            "stowborough cycle works"
+            "£21,000 saved a year",
+            "Revenue held at £350,000 with expenses of £98,000"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Savings add directly to profit",
+            "Extra capacity allows more sales"
           ]
         },
         "qwen_marking_keys": {
@@ -12210,21 +12171,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Priorsfield Vineyard in this situation and judge which one is better supported by the case evidence. Consider priorsfield, vineyard in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Priorsfield Vineyard if the case evidence (£980,000,; £120,000; £150,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two problems for Priorsfield Vineyard Ltd of having negative working capital of £30,000.",
+        "model_answer": "Problem 1: Short-term debts exceed available resources [k], because current liabilities of £150,000 are greater than current assets of £120,000 [app], so the vineyard may be unable to pay harvest workers and suppliers on time [an].\n\nProblem 2: The bank wants the £70,000 overdraft repaid within six months [k], and repaying it would cut current liabilities but drain the cash that arrives from November and December sales [app], leaving nothing for next year's harvest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Short-term debts are greater than short-term assets",
+            "Pressure from the bank to repay the overdraft"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "priorsfield vineyard ltd"
+            "£150,000 of liabilities against £120,000 of assets",
+            "£70,000 overdraft repayable in six months"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Bills may go unpaid, risking insolvency",
+            "Repaying the overdraft uses seasonal cash"
           ]
         },
         "qwen_marking_keys": {
@@ -12334,21 +12294,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Wexley Ridge Hotels's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £180,000; £1,200,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Wexley Ridge Hotels's customers may respond differently to the change (£180,000; £1,200,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Wexley Ridge Hotels should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Wexley Ridge Hotels Ltd's ROCE rose from 2024 to 2025.",
+        "model_answer": "Reason 1: Operating profit grew faster than capital employed [k], rising by £36,000 while capital employed rose by only £150,000 [app], so each pound of capital now earns a higher return than before [an].\n\nReason 2: Occupancy of 74% means existing rooms are used better [k], so the same buildings and staff generate more profit without large new investment [app], which lifts ROCE to 16.0% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Profit rose faster than capital",
+            "Existing assets are used more intensively"
           ],
           "application_max_2": [
-            "wexley ridge hotels",
-            "customers",
-            "wexley ridge hotels"
+            "£36,000 more profit on £150,000 more capital",
+            "Occupancy of 74%"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Higher profit per pound of capital raises ROCE",
+            "Better occupancy improves efficiency"
           ]
         },
         "qwen_marking_keys": {

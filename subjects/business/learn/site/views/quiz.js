@@ -1234,9 +1234,9 @@
           '<div><h3>' + (isCorrect ? 'Senior Examiner Assessment: Full Marks (+' + bonus + ' Coins)'
             : 'Senior Examiner Assessment &amp; Mark Scheme') + '</h3>' +
           '<p class="hm-note">' + (isCorrect
-            ? 'Flawless active recall under timed conditions. You matched the Cambridge mark scheme.'
-            : 'Time expired or a distractor was selected. Study the official mark scheme phrasing below.') + '</p>' +
-          '</div></div><div class="qz-scheme"><b>Official Cambridge Mark Scheme</b>' +
+            ? 'Flawless active recall under timed conditions. You matched the mark scheme.'
+            : 'Time expired or a distractor was selected. Study the answer below.') + '</p>' +
+          '</div></div><div class="qz-scheme"><b>Model answer</b>' +
           e(st.challengeQ.correctAnswer) + '</div>' +
           '<div class="qz-actions"><div class="hm-row">' +
           '<button type="button" class="btn small" data-act="go" data-go="study-space">' + ico('coins') +

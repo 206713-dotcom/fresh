@@ -1030,21 +1030,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Millbrook Catering? Weigh the possible costs against the benefits and reach a justified conclusion. Consider millbrook, catering in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Millbrook Catering's position in the case, including millbrook and catering [k]. That can raise revenue beyond the current figures (£620,000; £96,000,; £40,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages for Millbrook Catering of admitting the fourth friend as a partner.",
+        "model_answer": "Point 1: Extra capital [k], because the £40,000 could pay for a delivery van or cover the six months when one partner cannot work [app], keeping lunches supplied to nine schools [an].\n\nPoint 2: More labour and skills [k], as a fourth partner adds someone to cook, drive and manage orders [app], so the workload is shared and the business can bid for new school contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "New partner brings additional capital",
+            "Extra partner adds labour and skills"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "millbrook catering"
+            "£40,000 capital to cover the ill partner's absence",
+            "A fourth person to serve nine schools"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Capital maintains service during illness",
+            "Shared workload allows expansion"
           ]
         },
         "qwen_marking_keys": {
@@ -1275,21 +1274,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Coldharbour Cycle Works could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider coldharbour, cycle in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Coldharbour Cycle Works [k]. If the case figures (£280) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including coldharbour and cycle [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Coldharbour Cycle Works of introducing division of labour.",
+        "model_answer": "Point 1: Higher output per worker [k], because each of the 12 workers repeats one fitting task and becomes faster, lifting output from 60 to 84 bikes a month [app], which spreads fixed factory costs over more bicycles [an].\n\nPoint 2: Less training and supervision needed [k], as a new worker only has to learn one component rather than a whole bike [app], cutting training time and reducing errors that waste parts costing money on every £280 bike [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£280) are not",
-            "Point two: Management can limit the exposure"
+            "Workers become faster through repetition",
+            "Training is shorter and simpler"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "coldharbour cycle works"
+            "Output rises from 60 to 84 bikes a month",
+            "Each of the 12 workers learns one component"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Fixed costs spread over more bikes lowers unit cost",
+            "Fewer errors reduce waste and raise quality"
           ]
         },
         "qwen_marking_keys": {
@@ -1642,21 +1640,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Silverdale Clinics's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £4,000,000; £6,800,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Silverdale Clinics's customers may respond differently to the change (£4,000,000; £6,800,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Silverdale Clinics should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Silverdale Clinics of becoming a public limited company.",
+        "model_answer": "Point 1: Large-scale capital raising [k], because selling 1,000,000 new shares at £4 each would provide the £4,000,000 needed for four practices [app], which a small family firm could not borrow easily [an].\n\nPoint 2: Limited liability and public profile [k], as the company's owners are protected if debts grow and listing raises its reputation with patients and lenders [app], supporting growth from £6,800,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Can raise capital by selling shares publicly",
+            "Limited liability protects shareholders"
           ],
           "application_max_2": [
-            "silverdale clinics",
-            "customers",
-            "silverdale clinics"
+            "1,000,000 shares at £4 raises £4,000,000",
+            "Six existing practices and £6,800,000 revenue"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Share capital funds expansion without heavy borrowing",
+            "Public listing raises profile and spreads risk"
           ]
         },
         "qwen_marking_keys": {
@@ -1765,21 +1762,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Stowford Footwear in this situation and judge which one is better supported by the case evidence. Consider stowford, footwear in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Stowford Footwear if the case evidence (30%; £1,200,000; £150,000,) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Stowford Footwear's objectives may differ from those of a private limited company.",
+        "model_answer": "Point 1: Social aims come first [k], because Stowford donates 30% of profit, whereas a private limited company would normally distribute profit to shareholders [app], so £45,000 goes to the charity instead of owners [an].\n\nPoint 2: Employment aims [k], as Stowford employs 28 staff including long-term unemployed people, while a private company might cut jobs to raise profit [app], so its decisions protect jobs even when costs rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Social enterprise prioritises social aims over owner profit",
+            "Employment and community aims may override cost cutting"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "stowford footwear"
+            "30% of profit, £45,000, donated to charity",
+            "28 staff including long-term unemployed"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Less profit available for owners",
+            "Jobs are protected rather than cut for efficiency"
           ]
         },
         "qwen_marking_keys": {
@@ -1888,21 +1884,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Bramblehurst Dairy? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £780,000; £195,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Bramblehurst Dairy's position in the case (£780,000; £195,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Bramblehurst Dairy can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Bramblehurst Dairy meets the needs of its customers.",
+        "model_answer": "Point 1: Providing a basic necessity [k], because milk is a need for families in Switzerland, and the dairy supplies 60 local shops so households can buy it nearby [app], which builds regular custom [an].\n\nPoint 2: Meeting health and environmental preferences [k], as £195,000 of revenue comes from organic yogurt in recyclable pots [app], satisfying customers who want healthier food and less waste [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Supplies an essential product, milk",
+            "Offers organic and recyclable options"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "bramblehurst dairy"
+            "60 local shops supplied",
+            "£195,000 organic yogurt in recyclable pots"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Local availability builds repeat custom",
+            "Health and environmental features attract loyal buyers"
           ]
         },
         "qwen_marking_keys": {
@@ -2255,21 +2250,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Tarnsworth Recycling is likely to face when applying this approach, and explain how it could affect the business. Recommend how Tarnsworth Recycling should respond. Justify your recommendation. Refer to the case evidence, including £480,000; £64,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Tarnsworth Recycling's short-term profit margin [k]. The business should weigh this against the figures in the case (£480,000; £64,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Tarnsworth Recycling to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to the members of operating Tarnsworth Recycling as a co-operative.",
+        "model_answer": "Point 1: Democratic control [k], because each of the 40 members has one vote at monthly meetings [app], so decisions about the £210,000 contract are shared rather than imposed by one owner [an].\n\nPoint 2: Shared surplus [k], as the £64,000 is divided equally among members [app], giving each person £1,600 and motivating them to collect from the 320 households efficiently [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Members have equal voting rights",
+            "Surplus is shared among members"
           ],
           "application_max_2": [
-            "tarnsworth recycling",
-            "profit",
-            "tarnsworth recycling"
+            "40 members vote at monthly meetings",
+            "£64,000 surplus shared equally"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Decisions reflect members' interests",
+            "Shared reward motivates effort"
           ]
         },
         "qwen_marking_keys": {
@@ -2378,21 +2372,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Ravensworth Pharmaceuticals's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £48,000,000; £6,000,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Ravensworth Pharmaceuticals's customers may respond differently to the change (£48,000,000; £6,000,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Ravensworth Pharmaceuticals should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible benefits to Ravensworth Pharmaceuticals of funding the malaria programme.",
+        "model_answer": "Point 1: Improved reputation [k], because supporting a health cause in poorer countries builds public trust [app], which can protect the £48,000,000 revenue if hospitals and governments prefer its medicines [an].\n\nPoint 2: Motivated staff [k], as 900 scientists have campaigned for the programme and may work harder for an employer whose values they share [app], reducing recruitment costs and improving research output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Better reputation with customers and governments",
+            "Higher staff motivation and loyalty"
           ],
           "application_max_2": [
-            "ravensworth pharmaceuticals",
-            "customers",
-            "ravensworth pharmaceuticals"
+            "£48,000,000 revenue depends on public trust",
+            "900 scientists campaigned for the programme"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Reputation supports future sales",
+            "Motivated scientists improve research and retention"
           ]
         },
         "qwen_marking_keys": {
@@ -2745,21 +2738,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on customers, staff and finance. Which single consequence matters most for Grindlewood Furniture, and why? Consider grindlewood, furniture in your answer.",
-        "model_answer": "Point one: The main consequence for customers may be a change in value or choice, which affects repeat purchases from Grindlewood Furniture [k]. A fall in demand would weaken revenue against the case figures (£350,; £100,000; £420) [k]. Point two: Competitors may respond with their own offers or price changes, given the market position described in the case, including grindlewood and furniture [app]. That response could reduce the lasting benefit of the decision [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Grindlewood Furniture's average cost per table falls when output rises to 500.",
+        "model_answer": "Point 1: Fixed costs are spread over more tables [k], because the £100,000 of fixed costs is shared across 500 rather than 400 units [app], lowering the fixed cost carried by each table [an].\n\nPoint 2: Bulk buying of oak [k], as ordering timber for 500 tables may earn supplier discounts [app], cutting the variable cost below £100 a table and raising the margin on the £420 price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fall in demand would weaken revenue",
-            "Point two: Competitors may respond with their"
+            "Fixed costs spread over larger output",
+            "Bulk buying reduces material cost per unit"
           ],
           "application_max_2": [
-            "That response could reduce the lasting benefit",
-            "This follows from the evidence given in",
-            "grindlewood furniture"
+            "£100,000 spread over 500 tables",
+            "Timber for 500 tables may be discounted"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower fixed cost per unit reduces average cost",
+            "Cheaper materials widen the margin at £420"
           ]
         },
         "qwen_marking_keys": {
@@ -2868,21 +2860,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Inglemere Orchards could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider inglemere, orchards in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Inglemere Orchards [k]. If the case figures (£540,000; £72,000; £60,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including inglemere and orchards [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Inglemere Orchards of buying the franchise rather than setting up its own juice brand.",
+        "model_answer": "Point 1: Instant brand recognition [k], because the national brand is already known to shoppers [app], so juice sales may reach the forecast £300,000 faster than an unknown label would [an].\n\nPoint 2: Support with equipment and recipes [k], as the franchisor supplies the press, methods and advertising [app], reducing the risk and cost of which a 30 hectare orchard has no experience [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£540,000; £72,000; £60,000)",
-            "Point two: Management can limit the exposure"
+            "Established brand attracts customers quickly",
+            "Franchisor provides equipment, training and promotion"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "inglemere orchards"
+            "Forecast £300,000 of juice sales",
+            "Orchard's 30 hectares and lack of juicing experience"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Faster sales reduce launch risk",
+            "Support lowers start-up cost and mistakes"
           ]
         },
         "qwen_marking_keys": {
@@ -3235,21 +3226,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Wrenfield Textiles? Weigh the possible costs against the benefits and reach a justified conclusion. Consider wrenfield, textiles in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Wrenfield Textiles's position in the case, including wrenfield and textiles [k]. That can raise revenue beyond the current figures (£5,400,000; £140,000; 25%) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the government might give Wrenfield Textiles a grant.",
+        "model_answer": "Point 1: To protect manufacturing jobs [k], because the mill employs 120 workers and has already made 30 redundant [app], and new machines could secure the remaining posts in Peru [an].\n\nPoint 2: To encourage investment and competitiveness [k], as the £100,000 grant lowers the cost of modern equipment [app], helping the firm compete with cheaper imported cloth and raise its £140,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Safeguard local employment",
+            "Encourage investment and competitiveness"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "wrenfield textiles"
+            "120 workers, 30 already redundant",
+            "£100,000 towards £400,000 machines"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Jobs preserved support the local economy",
+            "Lower investment cost helps the firm compete with imports"
           ]
         },
         "qwen_marking_keys": {
@@ -3358,21 +3348,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent do you think this is the best decision for Saltcoats Marine? Weigh the benefits against the drawbacks and reach a justified conclusion. Refer to the case evidence, including £1,440,000; £210,000, in your answer.",
-        "model_answer": "The benefits include higher added value or stronger customer appeal, supported by Saltcoats Marine's position in the case (£1,440,000; £210,000) [k]. The drawbacks are additional cost and the risk of implementation problems, which could lower profit if demand does not rise [k]. On balance, the decision is justified only if Saltcoats Marine can cover those costs and sustain the advantage, so the judgement depends on the reliability of the case evidence [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Saltcoats Marine of merging with Kylebay Boats.",
+        "model_answer": "Point 1: A larger market share [k], because the combined firm would control 45% of the local market with 28 yachts [app], giving it more power over prices and booking agents [an].\n\nPoint 2: Cost savings [k], as administration would fall by £90,000 a year [app], raising combined profit from £290,000 and allowing investment in the fleet [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drawbacks are additional cost and the",
-            "On balance, the decision is justified only"
+            "Market share increases",
+            "Duplicated costs can be removed"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "saltcoats marine"
+            "28 yachts and 45% market share",
+            "£90,000 annual administration saving"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Greater market power supports pricing",
+            "Savings raise profit for reinvestment"
           ]
         },
         "qwen_marking_keys": {
@@ -3481,21 +3470,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Brackenholt Cameras? Weigh the possible costs against the benefits and reach a justified conclusion. Consider brackenholt, cameras in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Brackenholt Cameras's position in the case, including brackenholt and cameras [k]. That can raise revenue beyond the current figures (£1,900,000; £240,000; £150,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the directors want to retain £150,000 rather than pay it as dividends.",
+        "model_answer": "Point 1: To fund expansion without borrowing [k], because £150,000 retained would pay much of the cost of a fifth shop [app], avoiding interest and keeping the £1,900,000 revenue growing [an].\n\nPoint 2: To keep a financial reserve [k], as camera shops face falling demand when new phone models improve [app], so retained profit protects the business without asking the three shareholders for more capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Finance expansion internally",
+            "Build a reserve against future risks"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "brackenholt cameras"
+            "£150,000 towards a fifth shop",
+            "Cameras compete with improved phones"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Avoids interest and keeps control",
+            "Reserve protects against falling demand"
           ]
         },
         "qwen_marking_keys": {
@@ -3604,21 +3592,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Deepdale Nurseries in this situation and judge which one is better supported by the case evidence. Consider deepdale, nurseries in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Deepdale Nurseries if the case evidence (£2,240,000; £3,000,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible conflicts between Deepdale Nurseries' shareholders and its other stakeholders.",
+        "model_answer": "Point 1: Land for housing versus public access [k], because shareholders want the £3,000,000 from selling the woodland while the council and 4,000 local residents want it kept open [app], so only one use of the 40 hectares can win [an].\n\nPoint 2: Profit versus jobs [k], as a housing sale could raise shareholder returns but threaten the 32 staff who fear redundancy [app], creating tension between owners and employees [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Owners want land value; community wants access",
+            "Sale may raise returns but threaten jobs"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "deepdale nurseries"
+            "£3,000,000 housing offer and 4,000 signatures",
+            "32 staff fear job losses"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Only one use of the land is possible",
+            "Owner returns conflict directly with job security"
           ]
         },
         "qwen_marking_keys": {
@@ -3727,21 +3714,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Trevose Interiors is likely to face when applying this approach, and explain how it could affect the business. Recommend how Trevose Interiors should respond. Justify your recommendation. Refer to the case evidence, including £680,000; £260,000, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Trevose Interiors's short-term profit margin [k]. The business should weigh this against the figures in the case (£680,000; £260,000) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Trevose Interiors to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Trevose Interiors of specialising in office flooring.",
+        "model_answer": "Point 1: Faster work and lower costs [k], because painters and fitters repeat the same flooring tasks instead of switching between trades [app], so the partnership can complete more than 40 contracts a year [an].\n\nPoint 2: A reputation for expertise [k], as customers seeking office flooring know Trevose specialises in it [app], which supports winning the 25 contracts worth £450,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "Repetition raises speed and efficiency",
+            "Specialist reputation attracts customers"
           ],
           "application_max_2": [
-            "trevose interiors",
-            "profit",
-            "trevose interiors"
+            "More than the current 40 contracts a year",
+            "25 contracts worth £450,000"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "Higher output per worker lowers cost per contract",
+            "Expertise supports pricing and repeat business"
           ]
         },
         "qwen_marking_keys": {
@@ -3850,21 +3836,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Pellowbeck Brewery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £2,600,000; £310,000, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Pellowbeck Brewery's customers may respond differently to the change (£2,600,000; £310,000) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Pellowbeck Brewery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Pellowbeck Brewery of owning more pubs.",
+        "model_answer": "Point 1: Higher added value from service [k], because a pub sells meals and tasting events alongside beer [app], so the brewery keeps the retail margin that it currently leaves to 90 independent pubs [an].\n\nPoint 2: A direct market for its ale [k], as its own pubs must stock Pellowbeck beer [app], protecting sales of the £2,600,000 revenue when supermarkets push own-label brands [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Service activities add value to the product",
+            "Own outlets guarantee a market for output"
           ],
           "application_max_2": [
-            "pellowbeck brewery",
-            "customers",
-            "pellowbeck brewery"
+            "Pub meals and tasting events",
+            "90 wholesale pubs and supermarket own-label competition"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Retail margin is kept in-house",
+            "Secure outlets protect sales from supermarket brands"
           ]
         },
         "qwen_marking_keys": {
@@ -3973,21 +3958,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Calloway Coachworks may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider calloway, coachworks in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (£1,350,000; £400,000; £650,000) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Calloway Coachworks of growing by opening a second depot rather than buying the rival's depot.",
+        "model_answer": "Point 1: Lower cost [k], because the new depot costs £400,000 against £650,000 for the rival's [app], leaving £250,000 for tools and the six extra mechanics [an].\n\nPoint 2: Control over methods and staff [k], as the company can design the depot around its own repair system instead of inheriting a rival's practices [app], which should keep quality consistent across both sites [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Cheaper than buying an existing business",
+            "The firm controls how the new site operates"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "calloway coachworks"
+            "£400,000 against £650,000",
+            "Six extra mechanics and one manager to recruit"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Saved capital funds equipment and staff",
+            "Consistent systems protect service quality"
           ]
         },
         "qwen_marking_keys": {
@@ -4096,21 +4080,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " To what extent is this the right choice for Hollowdean Builders? Weigh the possible costs against the benefits and reach a justified conclusion. Consider hollowdean, builders in your answer.",
-        "model_answer": "Point one: The clearest benefit is stronger added value or better customer appeal, supported by Hollowdean Builders's position in the case, including hollowdean and builders [k]. That can raise revenue beyond the current figures (£860,000; £64,000; £120,000) [k]. Point two: The main counterweight is the initial outlay and the risk of implementation problems, which are also evident from the case [app]. On balance the choice is sound only if those costs can be covered [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why a bank loan may be more suitable than an overdraft for buying the vans.",
+        "model_answer": "Point 1: The loan is cheaper [k], because 9% interest is below the 14% overdraft rate [app], saving the company money over the five years it uses the vans [an].\n\nPoint 2: Vans are long-term assets [k], so spreading the £120,000 over five years matches the repayment to the life of the equipment [app], unlike an overdraft that the bank can demand back at short notice [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "That can raise revenue beyond the current",
-            "Point two: The main counterweight is the"
+            "Loan interest is lower than overdraft interest",
+            "Long-term finance matches long-term assets"
           ],
           "application_max_2": [
-            "On balance the choice is sound only",
-            "This follows from the evidence given in",
-            "hollowdean builders"
+            "9% against 14% on £120,000",
+            "Five-year repayment on vans and tools"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Lower interest reduces total cost",
+            "Repayment certainty avoids sudden recall"
           ]
         },
         "qwen_marking_keys": {
@@ -4219,21 +4202,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Foxlease Salons's customers and its competitors, and assess whether the overall impact on Foxlease Salons is likely to be positive or negative. Refer to the case evidence, including £1,760,000; £132,000, in your answer.",
-        "model_answer": "For customers, the change may improve choice, quality or value, encouraging repeat purchases from Foxlease Salons [k]. For competitors, it may prompt a similar response or make Foxlease Salons more attractive by comparison, which could shift market share [k]. Taking both sides together, the overall impact on Foxlease Salons is likely to be positive only if the improvement is valued enough to offset the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two possible conflicts between customers and stylists at Foxlease Salons.",
+        "model_answer": "Point 1: Price versus wages [k], because customers want affordable cuts after a 9% rise, while stylists want higher pay [app], and the £132,000 profit cannot fund both without cutting margins [an].\n\nPoint 2: Appointment time versus earnings [k], as customers want longer appointments and attention, but stylists earn £11.50 an hour and want more clients per day [app], so service quality and pay conflict directly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "effect on customer choice, quality or value",
-            "competitive response"
+            "Customers want low prices; staff want higher pay",
+            "Customers want time; staff want more clients"
           ],
           "application_max_2": [
-            "foxlease salons",
-            "customers",
-            "foxlease salons"
+            "Prices up 9% and £132,000 profit",
+            "44 stylists on £11.50 an hour"
           ],
           "analysis_max_2": [
-            "could shift market share",
-            "positive only if benefit offsets extra cost"
+            "Raising wages or prices reduces the other group's gain",
+            "Longer appointments raise quality but cut earnings"
           ]
         },
         "qwen_marking_keys": {
@@ -4342,21 +4324,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk Oxholme Mining may not have considered and analyse its consequences for the business. Suggest how management could reduce that risk. Refer to the case evidence, including £900,000,; £45, in your answer.",
-        "model_answer": "A risk Oxholme Mining may have overlooked is a mismatch between the plan and actual market conditions, especially given the figures in the case (£900,000,; £45) [k]. If demand is weaker or costs rise, cash flow and profit could suffer, forcing cuts elsewhere [k]. Management can reduce this risk by testing demand on a small scale and reviewing costs regularly, which limits the downside while keeping the option open [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways Oxholme Mining combines factors of production.",
+        "model_answer": "Point 1: Capital and land [k], because six excavators costing £900,000 each extract iron ore from the ground [app], turning a natural resource into 1.2 million tonnes of saleable output [an].\n\nPoint 2: Labour and enterprise [k], as 260 miners operate the equipment under managers who decide how output is sold at £45 a tonne [app], so human effort and risk taking generate the £54,000,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "mismatch between plan and market conditions",
-            "testing demand on a small scale"
+            "Capital equipment extracts land-based resources",
+            "Labour and enterprise organise production"
           ],
           "application_max_2": [
-            "oxholme mining",
-            "cash flow",
-            "oxholme mining"
+            "Six excavators at £900,000 each",
+            "260 miners and managers selling at £45 a tonne"
           ],
           "analysis_max_2": [
-            "cash flow and profit could suffer",
-            "limits the downside while keeping the option open"
+            "Combining inputs turns ore into saleable output",
+            "Management decisions generate revenue"
           ]
         },
         "qwen_marking_keys": {
@@ -4465,21 +4446,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Rosslare Optics and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider rosslare, optics in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Rosslare Optics [k]. Whether that outweighs the spending depends on the case figures (£7,500,000; £1,500,000) [k]. Point two: Rivals may copy the move or undercut Rosslare Optics in response, changing the competitive balance described in the case, including rosslare and optics [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the government might provide eye tests through a public clinic rather than a private company.",
+        "model_answer": "Point 1: Equal access for all [k], because a public clinic can test pensioners who cannot afford private fees [app], whereas a company such as Rosslare Optics must cover costs from its £7,500,000 revenue [an].\n\nPoint 2: Control over standards and cost [k], as the government can set waiting times and prices directly instead of negotiating with two private bidders [app], avoiding the profit margin a company would add [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Public provision ensures access regardless of income",
+            "Government controls standards and charges"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "rosslare optics"
+            "Pensioners using a public clinic",
+            "Two private rivals bidding for the contract"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Access improves for low-income patients",
+            "No private profit margin and direct control of service"
           ]
         },
         "qwen_marking_keys": {
@@ -4588,21 +4568,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Eveninghill Pottery's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £6.40; £7.10, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Eveninghill Pottery's customers may respond differently to the change (£6.40; £7.10) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Eveninghill Pottery should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two causes of diseconomies of scale at Eveninghill Pottery.",
+        "model_answer": "Point 1: A crowded workshop [k], because a second kiln and 12 more staff in the same space slow movement and cause delays [app], adding to the cost of each of the 6,000 mugs [an].\n\nPoint 2: Poorer coordination and communication [k], as more workers and a larger kiln need more supervision [app], so mistakes and idle time raise average cost from £6.40 to £7.10 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "Overcrowded premises reduce efficiency",
+            "Coordination and communication become harder"
           ],
           "application_max_2": [
-            "eveninghill pottery",
-            "customers",
-            "eveninghill pottery"
+            "Second kiln and 12 extra staff",
+            "Average cost rises from £6.40 to £7.10"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "Delays add to unit cost",
+            "Mistakes and supervision raise cost per mug"
           ]
         },
         "qwen_marking_keys": {
@@ -4711,21 +4690,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Skerrymore Water could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider skerrymore, water in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Skerrymore Water [k]. If the case figures (£96,000,000; £88,000,000; £120,000,000) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including skerrymore and water [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why the government set up Skerrymore Water as a public corporation.",
+        "model_answer": "Point 1: To guarantee an essential service [k], because 240,000 homes need reliable water that private firms might not supply in remote areas [app], so the government accepts low returns to keep supply universal [an].\n\nPoint 2: To fund large-scale investment [k], as only the state could raise the £120,000,000 spent upgrading pipes [app], which private owners may avoid because it takes years to repay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£96,000,000; £88,000,000; £120,000,000)",
-            "Point two: Management can limit the exposure"
+            "Ensure universal provision of an essential service",
+            "Fund investment too large or slow for private firms"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "skerrymore water"
+            "240,000 homes supplied",
+            "£120,000,000 spent on pipes"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Service continues where profit is low",
+            "State funding supports long-term infrastructure"
           ]
         },
         "qwen_marking_keys": {
@@ -4734,7 +4712,7 @@
             "240,000 homes",
             "£120,000,000",
             "£88,000,000",
-            "public sector organisation"
+            "public corporation"
           ]
         }
       },
@@ -4834,21 +4812,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Yarrowbank Publishing and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider yarrowbank, publishing in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Yarrowbank Publishing [k]. Whether that outweighs the spending depends on the case figures (£3,400,000; £170,000; 12%) [k]. Point two: Rivals may copy the move or undercut Yarrowbank Publishing in response, changing the competitive balance described in the case, including yarrowbank and publishing [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two reasons why Yarrowbank Publishing's shareholders may oppose printing free revision guides.",
+        "model_answer": "Point 1: Lower profit and dividends [k], because free guides earn no revenue while paper already costs 12% more [app], so the £170,000 profit available to shareholders would fall [an].\n\nPoint 2: Risk of further demands [k], as agreeing once may lead schools and government to expect more free books [app], reducing sales to 300 schools and threatening the £3,400,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Free books reduce profit available for dividends",
+            "May create an expectation of continuing free provision"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "yarrowbank publishing"
+            "£170,000 profit and 12% paper rise",
+            "300 school customers and £3,400,000 revenue"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Owners' returns fall",
+            "Commercial sales could be displaced"
           ]
         },
         "qwen_marking_keys": {
@@ -8467,16 +8444,11 @@
         "part": "a",
         "mark_value": 2,
         "question_text": "Define 'business objectives'.",
-        "model_answer": "A business objective is a goal that a business aims to achieve, such as profit maximisation, growth or customer service. [k] [app] [an]",
+        "model_answer": "A business objective is a goal that a business aims to achieve, such as profit maximisation, growth or customer service. [2]",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a goal that a business aims to achieve"
-          ],
-          "application_max_2": [
-            "milldale community transport"
-          ],
-          "analysis_max_2": [
-            "states why it matters to the business"
+            "a goal that a business aims to achieve",
+            "e.g. profit maximisation, growth or customer service"
           ]
         },
         "qwen_marking_keys": {
@@ -11010,21 +10982,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Nantwich Nurseries and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider nantwich, nurseries in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Nantwich Nurseries [k]. Whether that outweighs the spending depends on the case figures (£4.5; £310,000; 8%) [k]. Point two: Rivals may copy the move or undercut Nantwich Nurseries in response, changing the competitive balance described in the case, including nantwich and nurseries [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two stakeholders affected by the decision to open on Sundays at Nantwich Nurseries. [6]",
+        "model_answer": "Point 1: The 20 staff asked to work Sundays [k]. Double pay costs £95,000 a year, but individual employees lose family time and may refuse the shifts [app], so managers must persuade enough of the 64 staff to cover weekends [an].\n\nPoint 2: Customers and the owners [k]. Weekend shoppers gain convenient opening, and 8% more sales would add £360,000 to revenue [app], but the owners see £95,000 of that eaten by extra wages, leaving less of the £310,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "Staff who must work weekends",
+            "Customers and owners gain and lose differently"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "nantwich nurseries ltd"
+            "20 staff on double pay costing £95,000",
+            "8% more sales worth £360,000"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Employees lose leisure time and may refuse shifts",
+            "£95,000 of extra revenue goes on wages"
           ]
         },
         "qwen_marking_keys": {

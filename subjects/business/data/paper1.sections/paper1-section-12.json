@@ -171,21 +171,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two drawbacks of moving the factory to the capital.",
-        "model_answer": "Drawback 1: Rent would rise from £15,000 to £46,000 a year [app], increasing the factory's fixed costs [k], which would squeeze profit margins on chilled pasta [an]. Drawback 2: Farm deliveries would stretch from 15 km to 110 km [app], so fresh cream and basil would travel much further [k], risking delays and a shorter shelf life for salads [an].",
+        "question_text": "Explain two drawbacks for Westvale Chilled Foods Ltd of moving its fresh pasta and salad factory to the capital.",
+        "model_answer": "Point 1: Higher rent raises fixed costs [k]. Moving to the capital lifts rent from £15,000 to £46,000 a year [app], so the £2.1 million revenue must carry far more overhead and profit on fresh pasta is squeezed [an].\n\nPoint 2: Longer farm deliveries risk spoilage [k]. Cream and basil would travel 110 km instead of 15 km to the factory [app], which could delay production and leave packs unable to reach shelves within 18 hours [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "higher fixed costs/rent",
-            "raw materials travel further/reduced freshness"
+            "Higher rent increases fixed costs",
+            "Longer supply lines risk late deliveries of perishable inputs"
           ],
           "application_max_2": [
-            "rent rise from £15,000 to £46,000 a year",
-            "farm deliveries stretch to 110 km",
-            "cream and basil"
+            "Rent rises from £15,000 to £46,000 a year",
+            "Farm deliveries stretch from 15 km to 110 km"
           ],
           "analysis_max_2": [
-            "squeezes profit margins",
-            "risking delays/shorter shelf life"
+            "Higher overheads squeeze profit on £2.1 million revenue",
+            "Fresh cream and basil may miss the 18-hour shelf deadline"
           ]
         },
         "qwen_marking_keys": {
@@ -194,8 +193,9 @@
             "£46,000",
             "110 km",
             "15 km",
-            "cream",
-            "rent"
+            "18 hours",
+            "£2.1 million",
+            "8 supermarket chains"
           ]
         }
       },
@@ -909,31 +909,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of the suburban medical centre site.",
-        "model_answer": "Benefit 1: The suburban medical centre offers 40 free parking spaces [app], so patients with limited mobility can attend easily [k], encouraging repeat bookings and word-of-mouth recommendations [an]. Benefit 2: Rent is £9,000 a year compared with £21,000 in the town centre [app], saving the clinic £12,000 a year [k], which could fund better equipment or outreach marketing [an].",
+        "question_text": "Explain two drawbacks for Maplehurst Physiotherapy Clinic of moving to the suburban medical centre.",
+        "model_answer": "Point 1: Lower footfall reduces new patients [k], because the suburban unit is 4 km from the town centre with less passing trade than the 2,200 passersby a week near the bus station [app], so fewer people will notice the clinic and book appointments [an]. Point 2: Some patients may struggle to reach the new site [k], as the town-centre site is a five-minute walk from the bus station [app], which could reduce repeat visits among the 1,400 patients treated each year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "convenient parking encourages attendance",
-            "lower rent reduces fixed costs"
+            "Lower footfall reduces enquiries from new patients",
+            "Patients without cars may lose easy access"
           ],
           "application_max_2": [
-            "40 free parking spaces",
-            "rent of £9,000 a year",
-            "£21,000 in the town centre"
+            "4 km from town centre with less passing trade",
+            "Five-minute walk from bus station and 1,400 patients"
           ],
           "analysis_max_2": [
-            "encouraging repeat bookings/word-of-mouth",
-            "saving £12,000 a year funds equipment/marketing"
+            "Fewer passersby means fewer new bookings",
+            "Poor access may cut repeat visits and revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "suburban medical centre",
-            "40 free parking",
-            "£9,000",
-            "£21,000",
+            "Maplehurst Physiotherapy Clinic",
             "4 km",
-            "medical centre"
+            "2,200 passersby",
+            "1,400 patients",
+            "bus station",
+            "£380,000"
           ]
         }
       },
@@ -1649,31 +1648,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of the Oakfield retail park unit.",
-        "model_answer": "Benefit 1: The retail park records 9,500 weekly footfall led by the anchor supermarket [app], so far more shoppers pass the store [k], raising the chance of converting browsing into formalwear sales [an]. Benefit 2: The unit offers 120 free parking spaces and rent of £22,000 a year [app], £14,000 below the high-street rent [k], lowering fixed costs while staying convenient for car-driving customers [an].",
+        "question_text": "Explain two reasons why the Oakfield retail park unit could suit Thornhollow Boutique.",
+        "model_answer": "Point 1: Higher footfall could raise sales [k], because the Oakfield unit sits where 9,500 shoppers pass each week, drawn by the anchor supermarket [app], so more browsing could convert into women's formalwear sales than at the high-street shop with 3,800 weekly footfall [an].\n\nPoint 2: Lower rent cuts fixed costs [k], as the retail park unit costs £22,000 a year instead of £36,000 [app], saving £14,000 that can absorb the loss of town-centre shoppers during the 55% of sales made between October and January [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "higher footfall/anchor draws shoppers",
-            "lower rent reduces fixed costs"
+            "Higher footfall raises potential sales",
+            "Lower rent reduces fixed costs"
           ],
           "application_max_2": [
-            "9,500 weekly footfall led by the anchor supermarket",
-            "120 free parking spaces",
-            "rent of £22,000 a year"
+            "9,500 weekly footfall at Oakfield",
+            "Rent of £22,000 instead of £36,000"
           ],
           "analysis_max_2": [
-            "raises conversion of browsing into sales",
-            "lower fixed costs/convenient for car-driving customers"
+            "More passing shoppers raise conversion",
+            "£14,000 saving offsets loss of loyal town shoppers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "retail park",
-            "9,500",
-            "anchor supermarket",
-            "£22,000",
-            "120 free parking",
-            "Oakfield"
+            "9,500 weekly footfall",
+            "£22,000 rent",
+            "£36,000 rent",
+            "120 free parking spaces",
+            "£520,000 sales",
+            "55%"
           ]
         }
       },
@@ -2389,31 +2387,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two risks of choosing Shop A near the university.",
-        "model_answer": "Risk 1: Two rival delis and a discount supermarket already trade near Shop A [app], so the delicatessen faces intense competition for students [k], which could force price cuts and reduce profit margins [an]. Risk 2: Shop A's rent is £17,500 a year [app], nearly double Shop B's £9,200 [k], so the business carries higher fixed costs before selling a single basket [an].",
+        "question_text": "Explain two reasons why Shop B on the suburban estate may be a suitable location for Bramble Row Delicatessen.",
+        "model_answer": "Point 1: No local competition [k], because Shop B on the suburban estate has no rival delis or discount supermarket nearby [app], so Bramble Row could attract the 900 households without cutting its prices [an].\n\nPoint 2: Lower rent reduces fixed costs [k], as Shop B costs £9,200 a year rather than £17,500 for Shop A [app], saving £8,300 that protects the margin on £260,000 of annual sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "competition forces price cuts/margin erosion",
-            "higher fixed costs/rent"
+            "No local competition at Shop B",
+            "Lower rent reduces fixed costs"
           ],
           "application_max_2": [
-            "two rival delis and a discount supermarket",
-            "rent is £17,500 a year",
-            "Shop B's £9,200"
+            "Shop B has 900 households and no competition",
+            "Rent £9,200 versus £17,500"
           ],
           "analysis_max_2": [
-            "could force price cuts and reduce profit margins",
-            "higher fixed costs before selling a single basket"
+            "Fewer rivals allow higher sales and prices",
+            "£8,300 saving improves profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Shop A",
-            "two rival delis",
-            "discount supermarket",
-            "£17,500",
-            "£9,200",
-            "footfall"
+            "900 households",
+            "£9,200 rent",
+            "£17,500 rent",
+            "no competition",
+            "70% retired couples",
+            "footfall 1,400",
+            "£260,000 sales"
           ]
         }
       },
@@ -3009,7 +3007,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two limitations of relying on the secondary research report for this decision.",
+        "question_text": "Explain two limitations of relying on the secondary research report when deciding whether to buy it instead of running the in-store quota sample.",
         "model_answer": "Limitation 1: The report is national, not local [k], so its findings on 2,000 consumers may not reflect the customers of Harbour & Circuit's 3 stores [app], making the recommendation less relevant to the trade-in scheme's prospects [an]. Limitation 2: The report is already a year old [k], so it may miss this year's Christmas trading patterns in a market where the quarter brings 30% of sales [app], meaning the data could be out of date when Rowan makes the decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -3130,31 +3128,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of Site A on the Eastgate Industrial Estate.",
-        "model_answer": "Benefit 1: Site A has mains drainage [app], so wastewater from electroplating can be discharged legally [k], avoiding fines and protecting the firm's licence to operate [an]. Benefit 2: Site A includes a £50,000 green relocation grant [app], which offsets one-third of the £150,000 compliance cost [k], reducing the financial burden of the move [an].",
+        "question_text": "Explain two disadvantages of the rural Site B for Kessler Metal Finishing Ltd.",
+        "model_answer": "Point 1: No mains drainage [k], so wastewater from electroplating steel components could not be discharged legally at the rural depot [app], which risks fines and losing the licence to operate within the 18-month deadline [an].\n\nPoint 2: Site B is 40 km from most customers [k], and Kessler serves 40 trade customers [app], so fuel and delivery costs for heavy plated components would rise and service would slow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "legal/safe wastewater discharge avoids fines",
-            "grant reduces relocation cost burden"
+            "Lack of mains drainage prevents legal discharge",
+            "Greater distance from customers raises transport costs"
           ],
           "application_max_2": [
-            "mains drainage",
-            "£50,000 green relocation grant",
-            "£150,000 filtration system"
+            "No mains drainage at the rural depot",
+            "Site B is 40 km from most customers"
           ],
           "analysis_max_2": [
-            "avoids fines/protects licence to operate",
-            "reduces financial burden of the move"
+            "Risk of fines or losing licence to operate",
+            "Higher delivery costs and slower service for 40 trade customers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Site A",
-            "mains drainage",
-            "Eastgate Industrial Estate",
-            "£50,000",
-            "£150,000",
-            "grant"
+            "Site B",
+            "40 km",
+            "rural depot",
+            "£11,000",
+            "18 months"
           ]
         }
       },
@@ -3870,31 +3866,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of relocating production to Country V.",
-        "model_answer": "Benefit 1: Country V offers machinists at £3.10 per hour against £5.40 in Country X [app], cutting labour costs per unit [k], which could improve competitiveness and profit margins [an]. Benefit 2: The £200,000 investment grant [app] would provide capital to modernise the dairy plant [k], funding new equipment without heavy borrowing [an].",
+        "question_text": "Explain two drawbacks Aldercott Dairy Foods Ltd would face if it moved production to Country V outside the trade bloc.",
+        "model_answer": "Point 1: A tariff would apply to exports [k]. Country V is outside the Austral Trade Bloc, so a 12% tariff would fall on cheese and yoghurt sent to the bloc that takes 60% of £3,400,000 sales [app], raising prices for bloc customers or cutting Aldercott's profit margin [an].\n\nPoint 2: Relocation would disrupt output and absorb capital [k]. The £200,000 grant covers only part of building and equipping a new dairy plant [app], so sales of £3.4 million could be lost while production is transferred to Country V [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "cheaper labour reduces unit costs",
-            "grant provides capital for investment"
+            "A tariff applies outside the trade bloc",
+            "Relocation disrupts output and absorbs capital"
           ],
           "application_max_2": [
-            "£3.10 per hour against £5.40 in Country X",
-            "£200,000 investment grant",
-            "machinists"
+            "12% tariff on 60% of £3,400,000 sales",
+            "£200,000 grant against the cost of a new plant"
           ],
           "analysis_max_2": [
-            "improves competitiveness and profit margins",
-            "funding new equipment without heavy borrowing"
+            "Tariff raises prices or cuts margins in the bloc",
+            "Sales lost while production is transferred"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Country V",
-            "£3.10",
-            "£5.40",
-            "£200,000",
-            "grant",
-            "machinists"
+            "12% tariff",
+            "60% of sales",
+            "£3.4 million",
+            "£200,000 grant",
+            "£3.10 an hour",
+            "£5.40 an hour",
+            "Austral Trade Bloc"
           ]
         }
       },
@@ -4610,31 +4606,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two risks of relocating to Country Z.",
-        "model_answer": "Risk 1: Yarn would travel 1,900 km from domestic mills [app], so the factory faces longer supply lines and higher transport costs [k], risking delays to an established production schedule [an]. Risk 2: Country Z levies an 8% duty on fabric exports [app], adding cost to every shipment bound for Country Y [k], which could erode the £5.2 million revenue base [an].",
+        "question_text": "Explain two risks for Garrick Technical Textiles Ltd of relocating its fire-retardant fabric factory to Country Z.",
+        "model_answer": "Point 1: Longer supply lines raise transport costs [k]. Yarn from the two domestic mills would travel 1,900 km to Country Z [app], so deliveries could arrive late and interrupt production of fire-retardant fabric for Country Y [an].\n\nPoint 2: Export duty adds cost [k]. Fabric sent to Country Y would pay an 8% duty and £52 per pallet freight instead of £38 [app], which could erode the £5.2 million revenue and delay repayment of the investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "longer supply lines increase cost/delay risk",
-            "export duty adds cost to shipments"
+            "Distant suppliers lengthen the supply chain",
+            "Export duties raise the cost of selling abroad"
           ],
           "application_max_2": [
-            "yarn would travel 1,900 km",
-            "8% duty on fabric exports",
-            "bound for Country Y"
+            "Yarn travels 1,900 km from domestic mills",
+            "8% duty and £52 per pallet freight"
           ],
           "analysis_max_2": [
-            "longer supply lines/higher transport costs",
-            "could erode the £5.2 million revenue base"
+            "Late yarn deliveries interrupt fabric production",
+            "Higher export costs erode the £5.2 million revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "1,900 km",
+            "£52",
+            "£38",
             "8%",
+            "£5.2 million",
             "Country Z",
-            "Country Y",
-            "duty",
-            "£5.2 million"
+            "Country Y"
           ]
         }
       },

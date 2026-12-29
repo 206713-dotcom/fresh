@@ -680,21 +680,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Lumen Skincare in this situation and judge which one is better supported by the case evidence. Consider lumen, skincare in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Lumen Skincare if the case evidence (£24; £2.16m; £45) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits to Lumen Skincare of using focus groups before launching the SPF range.",
+        "model_answer": "Point 1: A focus group allows detailed discussion [k], so Lumen can hear why customers aged 45 and over want particular SPF strengths and packaging [app], giving insights a simple survey cannot provide [an].\n\nPoint 2: The moderator can probe unexpected answers and show prototype jars [k], so reactions to the £24 product are tested before production [app], reducing the risk of an expensive launch failure in a £2.16m business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "allows detailed discussion and probing",
+            "tests reactions before production"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "lumen skincare"
+            "customers aged 45 and over",
+            "SPF range",
+            "prototype jars",
+            "£24"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "gives insights a survey cannot",
+            "reduces the risk of launch failure"
           ]
         },
         "qwen_marking_keys": {
@@ -1179,21 +1180,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Thistle could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider thistle, thread in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Thistle [k]. If the case figures (£68; 24%) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including thistle and thread [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of using an emailed questionnaire to research why baskets are abandoned.",
+        "model_answer": "Point 1: Many customers ignore marketing emails [k], so the owner may receive few replies from the 1,800 past customers [app], making the findings unreliable and unrepresentative [an].\n\nPoint 2: Customers may not remember or admit why they left the checkout [k], so answers about the 24% abandonment may be inaccurate [app], leading the owner to change the wrong part of the website [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£68; 24%) are",
-            "Point two: Management can limit the exposure"
+            "low response rates reduce reliability",
+            "respondents may not recall or admit true reasons"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "thistle"
+            "1,800 past customers",
+            "24% abandonment",
+            "checkout",
+            "website"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "findings may be unrepresentative",
+            "may lead to changing the wrong thing"
           ]
         },
         "qwen_marking_keys": {
@@ -1375,7 +1377,7 @@
     "scenario_id": "P1_SET_2012",
     "section": "3",
     "unit": "Unit 3: Marketing",
-    "chapter": "3.4 Marketing strategy",
+    "chapter": "3.3.6 Marketing strategy",
     "scenario_stem": "Kinetic Skate Park is a private limited company selling 18,000 visits a year at £9 each, giving revenue of £162,000. About 60% of visits are made by people aged 11 to 17. Managers want to attract more teenagers and are deciding whether to offer a half-price Friday night for under-16s or a family ticket at £25.",
     "questions": [
       {
@@ -2300,21 +2302,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Trailhead Backpacks could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider trailhead, backpacks in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Trailhead Backpacks [k]. If the case figures (£70,; £3.85m; £45) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including trailhead and backpacks [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of using the existing Trailhead brand on the children's packs.",
+        "model_answer": "Point 1: Parents already recognise Trailhead as a maker of sturdy rucksacks [k], so the children's packs at £45 inherit that reputation [app], which builds trust and speeds up acceptance in stores [an].\n\nPoint 2: Using one brand avoids the cost of launching and advertising a new name [k], so more of the revenue from 8,000 packs can support production [app], and shops are more willing to stock a brand their customers know [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£70,; £3.85m; £45)",
-            "Point two: Management can limit the exposure"
+            "parents already recognise and trust the brand",
+            "avoids the cost of launching a new name"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "trailhead backpacks"
+            "Trailhead name",
+            "children's packs",
+            "£45",
+            "8,000 packs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "inherits reputation and speeds acceptance",
+            "shops stock a known brand more readily"
           ]
         },
         "qwen_marking_keys": {
@@ -2371,7 +2374,7 @@
     "scenario_id": "P1_SET_2020",
     "section": "3",
     "unit": "Unit 3: Marketing",
-    "chapter": "3.4 Marketing strategy",
+    "chapter": "3.3.6 Marketing strategy",
     "scenario_stem": "Rustic Root Farm Shop is a private limited company with revenue of £520,000 and 12 staff. Local produce provides 35% of sales and the shop claims all its meat is organic. Managers are deciding between a radio campaign costing £2,000 and a social media campaign with a local food blogger costing £3,500 to promote local produce.",
     "questions": [
       {
@@ -3675,21 +3678,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Evaluate the likely effects of this decision on Beacon Print Works's costs, revenue and employees. Which effect is likely to be the most significant, and why? Refer to the case evidence, including £640,000; 9%, in your answer.",
-        "model_answer": "The main effect on revenue is a change in customer demand, as Beacon Print Works's customers may respond differently to the change (£640,000; 9%) [k]. On the cost side, extra spending or staff time may be needed, which raises unit costs in the short run [k]. Overall the effect depends on whether the extra revenue outweighs the extra cost, so Beacon Print Works should compare the two carefully before deciding [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two drawbacks of using postal questionnaires for Beacon Print Works.",
+        "model_answer": "Point 1: Postal questionnaires often get a low response [k], and only 12% of 500 local firms is 60 replies [app], which may be too few to judge demand for the design service reliably [an].\n\nPoint 2: Nobody is present to explain unclear questions [k], so owners of small firms may skip questions about the design service [app], leaving gaps that weaken the partnership's decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "change in customer demand",
-            "extra spending or staff time"
+            "low response rates",
+            "no one present to clarify questions"
           ],
           "application_max_2": [
-            "beacon print works",
-            "customers",
-            "beacon print works"
+            "12% of 500",
+            "60 replies",
+            "design service",
+            "small firms"
           ],
           "analysis_max_2": [
-            "raises unit costs in the short run",
-            "depends on whether extra revenue outweighs extra cost"
+            "too few replies for a reliable judgement",
+            "gaps in answers weaken the decision"
           ]
         },
         "qwen_marking_keys": {
@@ -4174,21 +4178,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Explain how this change could affect Coral Reef Dive Centre and its rivals, then assess whether the overall impact is likely to be positive or negative. Consider coral, centre in your answer.",
-        "model_answer": "Point one: A customer-focused consequence is better service, quality or availability, which could encourage loyalty towards Coral Reef Dive Centre [k]. Whether that outweighs the spending depends on the case figures (£75; £82,500; £45) [k]. Point two: Rivals may copy the move or undercut Coral Reef Dive Centre in response, changing the competitive balance described in the case, including coral and centre [app]. The overall effect is therefore uncertain rather than guaranteed [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two limitations of the tourism authority report for Coral Reef Dive Centre.",
+        "model_answer": "Point 1: The report was published three years ago [k], so it may not reflect current demand for snorkelling trips at £45 [app], leading managers to forecast the wrong number of 600 trips [an].\n\nPoint 2: A national tourism report covers the whole industry rather than one dive centre [k], so it says little about local rivals and customer preferences [app], reducing its usefulness for a private limited company making a local decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Whether that outweighs the spending depends on",
-            "Point two: Rivals may copy the move"
+            "the data is three years old",
+            "the report covers the whole industry not one business"
           ],
           "application_max_2": [
-            "The overall effect is therefore uncertain rather",
-            "This follows from the evidence given in",
-            "coral reef dive centre"
+            "three years ago",
+            "snorkelling trips",
+            "£45",
+            "600 trips"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "may lead to a wrong forecast",
+            "says little about local rivals and preferences"
           ]
         },
         "qwen_marking_keys": {
@@ -4298,21 +4303,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Nordic Nest Homeware is likely to face when applying this approach, and explain how it could affect the business. Recommend how Nordic Nest Homeware should respond. Justify your recommendation. Refer to the case evidence, including 22,000 orders; £85,, in your answer.",
-        "model_answer": "One significant problem is increased costs or operational disruption, which could reduce Nordic Nest Homeware's short-term profit margin [k]. The business should weigh this against the figures in the case (22,000 orders; £85,) before committing, because unexpected costs can erase the expected benefit [k]. Managerial action such as phasing the change or checking demand first reduces the risk, allowing Nordic Nest Homeware to protect cash flow while still pursuing the opportunity [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of opening a showroom for Nordic Nest Homeware.",
+        "model_answer": "Point 1: Customers can see and touch furniture before buying [k], which reduces the risk of returns on £85 average orders [app], and builds confidence in an online-only brand [an].\n\nPoint 2: A city centre showroom raises awareness among shoppers who have never used the website [k], so it can attract new customers as well as serve existing ones [app], helping justify the £95,000 annual cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "increased costs or operational disruption",
-            "phasing the change or checking demand first"
+            "customers can inspect products before buying",
+            "a visible store raises brand awareness"
           ],
           "application_max_2": [
-            "nordic nest homeware",
-            "profit",
-            "nordic nest homeware"
+            "showroom",
+            "£85 average orders",
+            "£95,000 annual cost",
+            "city centre"
           ],
           "analysis_max_2": [
-            "reduced short-term profit margin",
-            "protects cash flow while pursuing the opportunity"
+            "reduces returns and builds confidence",
+            "attracts new customers to justify the cost"
           ]
         },
         "qwen_marking_keys": {
@@ -4923,21 +4929,22 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Analyse one problem Tinker Tech Repairs could face when putting this plan into practice and explain how it might affect the business. Recommend how management should respond, justifying your advice. Consider tinker, repairs in your answer.",
-        "model_answer": "Point one: A serious drawback is operational disruption or unexpected extra spending, which could lower short-term profit for Tinker Tech Repairs [k]. If the case figures (£65,; £31,200; £85) are not achieved, cash flow will come under pressure [k]. Point two: Management can limit the exposure by testing demand on a small scale before committing fully, using the evidence in the case, including tinker and repairs [app]. This protects resources while still leaving the option open [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two benefits of having a unique selling point for a sole trader like Tinker Tech Repairs.",
+        "model_answer": "Point 1: A same-day service at £85 gives customers a reason to choose Tinker Tech instead of the new rival [k], so the owner can compete on speed rather than cutting the £65 price [app], protecting revenue from 480 repairs a year [an].\n\nPoint 2: A clear selling point is easy to advertise by word of mouth [k], which suits a sole trader with a small budget [app], and it can justify the higher price to customers who need a quick repair [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If the case figures (£65,; £31,200; £85)",
-            "Point two: Management can limit the exposure"
+            "differentiates the business from the new rival",
+            "easy to promote by word of mouth"
           ],
           "application_max_2": [
-            "This protects resources while still leaving the",
-            "This follows from the evidence given in",
-            "tinker tech repairs"
+            "same-day service",
+            "£85",
+            "£65 rival",
+            "480 repairs"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "competes on speed rather than price",
+            "justifies the higher price"
           ]
         },
         "qwen_marking_keys": {
@@ -6298,21 +6305,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Thistlebank Trout Smokery in this situation and judge which one is better supported by the case evidence. Consider thistlebank, trout in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Thistlebank Trout Smokery if the case evidence (£6.50; £4.20; £9,000) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two ways competition from supermarket brands may affect Thistlebank Trout Smokery.",
+        "model_answer": "Point 1: Competition forces a business to justify a higher price [k]. The supermarket brands sell smoked trout at £4.20 while Thistlebank charges £6.50 [app], so shoppers who compare prices may switch, which helps explain eight months of falling sales [an]. Thistlebank must then promote quality or freshness to protect its premium position.\n\nPoint 2: Rivals reduce the sales volume a small producer can sell [k]. Thistlebank's 2,400 packs a month may fall further because supermarket brands are stocked in large outlets [app], so its revenue and the income of the partners are at risk [an]. This may also make farm shops less willing to give shelf space to a slow-selling brand.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Competition puts pressure on price and market share",
+            "Rivals may take sales volume away from a small producer"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "thistlebank trout smokery"
+            "£6.50 versus £4.20 per pack",
+            "2,400 packs a month sold through farm shops"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Price-sensitive shoppers switch, explaining falling sales",
+            "Lower volume reduces revenue and partner income"
           ]
         },
         "qwen_marking_keys": {
@@ -8008,7 +8014,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages to Velvetfern of using quota sampling rather than random sampling for this test.",
-        "model_answer": "Point 1: Quota sampling guarantees that every age group is represented [k]. With 100 customers from each of four age groups, Velvetfern can compare how a £29 night cream is received by younger and older buyers, which random selection might not deliver in a sample of 400 [k]. Point 2: Quotas can be filled quickly and cheaply from the customer list [app]. Researchers simply approach customers until each quota is full, so the test can start sooner and a small sample of 400 still covers all four groups [app]. That speed matters when rivals launch creams frequently [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Quota sampling guarantees that every age group is represented [k]. With 100 customers from each of four age groups, Velvetfern can compare how a £29 night cream is received by younger and older buyers, which random selection might not deliver in a sample of 400 [an].\n\nPoint 2: Quotas can be filled quickly and cheaply from the customer list [k]. Researchers simply approach customers until each quota is full, so the test can start sooner and a small sample of 400 still covers all four groups [an]. That speed matters when rivals launch creams frequently.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Quota sampling ensures each chosen group is represented",
@@ -8130,7 +8136,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages to Dunhollow of buying the national drinks report.",
-        "model_answer": "Point 1: The report covers the whole low-alcohol segment, not just Dunhollow's own pubs [k]. It can show how fast the segment is growing nationally, so the partners can judge whether 240,000 litres of existing ale output gives them a base to enter it [k]. Point 2: Ready-made data saves time and is independent [app]. For £2,500 the partners receive figures immediately instead of spending weeks telephoning 60 landlords, and an independent report is less likely to be shaped by their own hopes for the new ale [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: The report covers the whole low-alcohol segment, not just Dunhollow's own pubs [k]. It can show how fast the segment is growing nationally, so the partners can judge whether 240,000 litres of existing ale output gives them a base to enter it [an].\n\nPoint 2: Ready-made data saves time and is independent [k]. For £2,500 the partners receive figures immediately instead of spending weeks telephoning 60 landlords, and an independent report is less likely to be shaped by their own hopes for the new ale [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Secondary data gives a broad view of the whole market",
@@ -8983,21 +8989,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Identify a risk that Morwenna Seaweed Snacks may have overlooked and analyse its consequences. Suggest how the firm could reduce that risk. Consider morwenna, seaweed in your answer.",
-        "model_answer": "Point one: One overlooked risk is a gap between the plan and actual market conditions, especially given the figures in the case (£1.65; £297,000) [k]. If demand disappoints, cash flow and profit could both suffer [k]. Point two: A phased rollout with regular cost reviews reduces that risk, using the case evidence to set a clear trigger [app]. It caps the downside while preserving the opportunity [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Morwenna of quota sampling at the food fair.",
+        "model_answer": "Point 1: Quotas make sure each age band is covered [k]. With 50 visitors from each of three age bands, Morwenna can see whether teenagers or older shoppers prefer seaweed crisps [app], which matters for a product selling 180,000 packs a year [an]. A random sample of 150 might miss a whole group.\n\nPoint 2: Quotas are quick to fill at a busy event [k]. Researchers simply approach visitors until each group reaches 50 [app], so the company gets 150 usable responses during the fair without needing the entrance list [an]. That speed keeps research costs low at a launch event.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "If demand disappoints, cash flow and profit",
-            "Point two: A phased rollout with regular"
+            "Quotas guarantee coverage of each chosen group",
+            "Quota samples are quick and simple to collect"
           ],
           "application_max_2": [
-            "It caps the downside while preserving the",
-            "This follows from the evidence given in",
-            "morwenna seaweed snacks ltd"
+            "50 visitors from each of three age bands",
+            "150 visitors questioned at the food fair"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "Age comparisons show which group likes the snack",
+            "Fast fieldwork keeps costs low and fits the event"
           ]
         },
         "qwen_marking_keys": {
@@ -9595,7 +9600,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages to Gorsefield of selling directly online rather than through specialist shops.",
-        "model_answer": "Point 1: Gorsefield would keep the whole selling price instead of losing a 45% margin [k]. At £112 online it receives £40.50 more per jacket than the £71.50 it gets from a shop selling at £130, so each of the 9,000 jackets earns more [k]. Point 2: Direct selling gives the partners control of the customer relationship [app]. They can collect emails, learn which sizes sell and promote new jackets themselves, rather than depending on 22 shops to push the brand [app]. That information supports better stock decisions [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Gorsefield would keep the whole selling price instead of losing a 45% margin [k]. At £112 online it receives £40.50 more per jacket than the £71.50 it gets from a shop selling at £130, so each of the 9,000 jackets earns more [an].\n\nPoint 2: Direct selling gives the partners control of the customer relationship [k]. They can collect emails, learn which sizes sell and promote new jackets themselves, rather than depending on 22 shops to push the brand [an]. That information supports better stock decisions.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Direct selling removes the retailer's margin",
@@ -9839,7 +9844,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways adding photo albums might extend the life of Wexley's product range.",
-        "model_answer": "Point 1: Albums create a second sale from the same customer [k]. A couple buying stationery at £95 could return after the wedding for a £140 album, so each wedding generates more revenue and the range stays relevant for longer [k]. Point 2: Albums compete with the online design services that caused the 18% fall [app]. Couples may design a card on a screen but still want a printed album they can hold, so Wexley offers something the websites handle less well [app]. That gives the business a new reason for customers to visit [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Albums create a second sale from the same customer [k]. A couple buying stationery at £95 could return after the wedding for a £140 album, so each wedding generates more revenue and the range stays relevant for longer [an].\n\nPoint 2: Albums compete with the online design services that caused the 18% fall [k]. Couples may design a card on a screen but still want a printed album they can hold, so Wexley offers something the websites handle less well [an]. That gives the business a new reason for customers to visit.",
         "mark_scheme": {
           "knowledge_max_2": [
             "New products can generate repeat sales from existing customers",
@@ -10087,7 +10092,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages to Willowby of sponsoring the food festival.",
-        "model_answer": "Point 1: The festival puts the hampers in front of people who already enjoy local food [k]. Visitors can see and taste the summer picnic hamper, so the £30,000 reaches an audience interested in exactly that kind of product [k]. Point 2: Being named as a sponsor builds local credibility [app]. A partnership selling 7,200 hampers a year gains trust when the festival advertises its support, and local press may mention the name at no extra cost [app]. That reputation helps during the quiet summer months, when orders are far below December levels [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: The festival puts the hampers in front of people who already enjoy local food [k]. Visitors can see and taste the summer picnic hamper, so the £30,000 reaches an audience interested in exactly that kind of product [an].\n\nPoint 2: Being named as a sponsor builds local credibility [k]. A partnership selling 7,200 hampers a year gains trust when the festival advertises its support, and local press may mention the name at no extra cost [an]. That reputation helps during the quiet summer months, when orders are far below December levels.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Sponsorship puts products before a relevant audience",
@@ -10211,7 +10216,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why a 14-week waiting time may damage Thornleigh Garden Rooms.",
-        "model_answer": "Point 1: Long waits cause cancellations and lost revenue [k]. Nine customers have already cancelled, which at £31,000 each means £279,000 of work lost, and customers who stay may demand discounts to accept the delay [k]. Point 2: Bad word of mouth damages a premium brand [app]. A buyer paying £31,000 for a garden office tells neighbours about the experience, so a 14-week wait and cancelled orders can put off the next customer before the showroom even sees them [app]. Repeat and recommended business then falls [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Long waits cause cancellations and lost revenue [k]. Nine customers have already cancelled, which at £31,000 each means £279,000 of work lost, and customers who stay may demand discounts to accept the delay [an].\n\nPoint 2: Bad word of mouth damages a premium brand [k]. A buyer paying £31,000 for a garden office tells neighbours about the experience, so a 14-week wait and cancelled orders can put off the next customer before the showroom even sees them [an]. Repeat and recommended business then falls.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Delays lead to cancellations and lost sales",
@@ -10588,7 +10593,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two advantages to Fenlow of the email campaign to past buyers.",
-        "model_answer": "Point 1: The message goes to people who already know the brand [k]. 40,000 past buyers have ridden or considered a Fenlow bike, so an email about a new model is far more likely to be read than an advert seen by strangers [k]. Point 2: It is cheap per customer and easy to measure [app]. At £85,000 for 40,000 buyers the cost is about £2.13 each, well below the magazine option, and Fenlow can count how many open the email or click through [app]. That evidence shows whether the money worked [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: The message goes to people who already know the brand [k]. 40,000 past buyers have ridden or considered a Fenlow bike, so an email about a new model is far more likely to be read than an advert seen by strangers [an].\n\nPoint 2: It is cheap per customer and easy to measure [k]. At £85,000 for 40,000 buyers the cost is about £2.13 each, well below the magazine option, and Fenlow can count how many open the email or click through [an]. That evidence shows whether the money worked.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Existing customers are more receptive than cold audiences",
@@ -10713,21 +10718,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": " Compare two alternative courses of action available to Quillane Kitchens in this situation and judge which one is better supported by the case evidence. Consider quillane, kitchens in your answer.",
-        "model_answer": "Point one: Keeping the existing approach avoids immediate cost and disruption, which suits Quillane Kitchens if the case evidence (£9,400,; £1,222,000; £5,900) is uncertain [k]. However, it may leave the underlying issue unresolved [k]. Point two: Introducing the proposed change tackles the cause directly, as the case describes, but only pays off if the extra revenue covers the extra cost [app]. Management should therefore compare the expected benefit with the additional risk before committing [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "question_text": "Explain two advantages to Quillane of the local press coverage and open days.",
+        "model_answer": "Point 1: Press coverage is more trusted than a paid advert [k]. A newspaper story about a local firm launching a £5,900 budget range reads as news, so readers may believe it more than a magazine page the partners paid for [an]. Trust matters when a kitchen costs thousands.\n\nPoint 2: Open days let customers see and touch the kitchens [k]. Visitors can compare finishes and ask about fitting, which is important for a purchase averaging £9,400, and the partners can collect names for follow-up [an]. That converts interest into quotations.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "However, it may leave the underlying issue",
-            "Point two: Introducing the proposed change tackles"
+            "Editorial coverage carries more credibility than paid space",
+            "Open days allow customers to inspect the product"
           ],
           "application_max_2": [
-            "Management should therefore compare the expected benefit",
-            "This follows from the evidence given in",
-            "quillane kitchens"
+            "£18,000 for a PR consultant",
+            "Kitchens average £9,400 and the budget range is £5,900"
           ],
           "analysis_max_2": [
-            "The figures in the case help to",
-            "explains a consequence of the decision"
+            "News coverage is trusted because it is not bought",
+            "Seeing the product supports a high-value purchase decision"
           ]
         },
         "qwen_marking_keys": {
@@ -10841,7 +10845,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why winter demand for Rowancliff's courses is lower.",
-        "model_answer": "Point 1: Cold, wet and icy weather makes outdoor climbing unpleasant and unsafe [k]. Many customers will not book a course when rock faces are slippery, and daylight is short, so bookings fall by 60% between October and March [k]. Point 2: Customers choose other leisure activities in winter [app]. Families and groups spend their money on indoor sports, holidays or Christmas, so the 3,600 bookings a year cluster in the warmer months when climbing is a natural day out [app]. The owner's income is therefore uneven [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Cold, wet and icy weather makes outdoor climbing unpleasant and unsafe [k]. Many customers will not book a course when rock faces are slippery, and daylight is short, so bookings fall by 60% between October and March [an].\n\nPoint 2: Customers choose other leisure activities in winter [k]. Families and groups spend their money on indoor sports, holidays or Christmas, so the 3,600 bookings a year cluster in the warmer months when climbing is a natural day out [an]. The owner's income is therefore uneven.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Weather conditions make outdoor activity unattractive",
@@ -11220,7 +11224,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways the email with recipes and £4 vouchers could improve customer retention at Saffronwell Health Foods.",
-        "model_answer": "Point 1: A monthly email reminds lapsed members that the shop exists [k]. Many of the 900 customers may simply have forgotten Saffronwell rather than chosen a rival, so a recipe and a £4 voucher give them a reason to return [k]. Point 2: Recipes show how to use the products, which increases their value [app]. If customers learn new ways to cook with health foods they buy more of them, and the voucher lowers the cost of the next visit [app]. Regular contact builds a habit that keeps them away from supermarkets [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: A monthly email reminds lapsed members that the shop exists [k]. Many of the 900 customers may simply have forgotten Saffronwell rather than chosen a rival, so a recipe and a £4 voucher give them a reason to return [an].\n\nPoint 2: Recipes show how to use the products, which increases their value [k]. If customers learn new ways to cook with health foods they buy more of them, and the voucher lowers the cost of the next visit [an]. Regular contact builds a habit that keeps them away from supermarkets.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Regular contact reminds customers to return",
@@ -11472,7 +11476,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why selling to nurseries and schools could raise Northfield's sales.",
-        "model_answer": "Point 1: Nurseries and schools buy in larger orders than a single family [k]. One nursery may need several climbing frames for its garden, so a handful of contracts could add substantially to the 210 jobs completed each year [k]. Point 2: Institutional buyers often reorder and replace equipment regularly [app]. A school that is pleased with an installation may come back as new classes grow, giving Northfield repeat business that does not depend on finding new families [app]. That makes revenue more predictable [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Nurseries and schools buy in larger orders than a single family [k]. One nursery may need several climbing frames for its garden, so a handful of contracts could add substantially to the 210 jobs completed each year [an].\n\nPoint 2: Institutional buyers often reorder and replace equipment regularly [k]. A school that is pleased with an installation may come back as new classes grow, giving Northfield repeat business that does not depend on finding new families [an]. That makes revenue more predictable.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Organisations place larger orders than households",
@@ -11598,7 +11602,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why social media videos might attract more private clients to Verity Home Care than leaflets.",
-        "model_answer": "Point 1: Care is a service that must be trusted, and video shows people rather than claims [k]. Families choosing support for a parent can see staff speaking warmly and demonstrating what a visit involves, which builds confidence that a leaflet cannot [k]. Point 2: The decision is often made by adult children who spend time online [app]. Verity currently relies on GP referrals, but social media reaches family members who research care options themselves and may share the videos with relatives [app]. The reach does not depend on a single local delivery round [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Care is a service that must be trusted, and video shows people rather than claims [k]. Families choosing support for a parent can see staff speaking warmly and demonstrating what a visit involves, which builds confidence that a leaflet cannot [an].\n\nPoint 2: The decision is often made by adult children who spend time online [k]. Verity currently relies on GP referrals, but social media reaches family members who research care options themselves and may share the videos with relatives [an]. The reach does not depend on a single local delivery round.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Video builds trust by showing real service delivery",
@@ -11724,7 +11728,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways refurbishing the boats could improve Windermere's brand image.",
-        "model_answer": "Point 1: Newer interiors remove the visible gap with the rival [k]. If the rival's boats look newer and charge £1,700, refreshed boats help customers see Windermere as a quality choice rather than the cheaper option [k]. Point 2: Refurbishment justifies a higher weekly price [app]. Raising the price by £250 to £1,700 matches the rival and signals improved quality, so guests expect more and reviews are likely to mention the updated boats [app]. Better reviews then support future bookings [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Newer interiors remove the visible gap with the rival [k]. If the rival's boats look newer and charge £1,700, refreshed boats help customers see Windermere as a quality choice rather than the cheaper option [an].\n\nPoint 2: Refurbishment justifies a higher weekly price [k]. Raising the price by £250 to £1,700 matches the rival and signals improved quality, so guests expect more and reviews are likely to mention the updated boats [an]. Better reviews then support future bookings.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Improved appearance raises perceived quality",
@@ -11850,7 +11854,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why selling online to Australia buyers could increase Yarrowfield's sales.",
-        "model_answer": "Point 1: Australia's market is growing, so there are more buyers each year [k]. A market worth £2,400,000 growing 9% adds £216,000 of value annually, and Yarrowfield currently relies on 4,800 local sales [k]. Point 2: An export website removes the limit of one shop's footfall [app]. Buyers in Australia can browse the full stock of used lenses without travelling, so the owner can sell to customers who would never visit the shop [app]. More potential buyers should mean more sales from the same stock [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Australia's market is growing, so there are more buyers each year [k]. A market worth £2,400,000 growing 9% adds £216,000 of value annually, and Yarrowfield currently relies on 4,800 local sales [an].\n\nPoint 2: An export website removes the limit of one shop's footfall [k]. Buyers in Australia can browse the full stock of used lenses without travelling, so the owner can sell to customers who would never visit the shop [an]. More potential buyers should mean more sales from the same stock.",
         "mark_scheme": {
           "knowledge_max_2": [
             "A growing market offers more potential customers",
@@ -12102,7 +12106,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why attracting school groups could benefit Penhale.",
-        "model_answer": "Point 1: School trips fill seats on weekdays when families are at work or school [k]. The £19 rate would bring 3,000 passengers into otherwise empty places, adding £57,000 of revenue without needing a second boat [k]. Point 2: Schools and wildlife clubs book in groups and often return each year [app]. A successful trip can lead to repeat visits and recommendations to other schools, which broadens Penhale's customer base beyond the families who provide 70% of bookings [app]. That reduces dependence on one type of customer [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: School trips fill seats on weekdays when families are at work or school [k]. The £19 rate would bring 3,000 passengers into otherwise empty places, adding £57,000 of revenue without needing a second boat [an].\n\nPoint 2: Schools and wildlife clubs book in groups and often return each year [k]. A successful trip can lead to repeat visits and recommendations to other schools, which broadens Penhale's customer base beyond the families who provide 70% of bookings [an]. That reduces dependence on one type of customer.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Group bookings fill off-peak capacity",
@@ -12228,7 +12232,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways the open days and local adverts could fill Skylark's empty places.",
-        "model_answer": "Point 1: Open days let parents see the nursery before choosing [k]. Parents decide childcare on trust, so visiting the rooms and meeting staff is more convincing than a leaflet, and twelve empty places could be filled by families who see the setting [k]. Point 2: Local adverts reach families before the new nursery opens in March [app]. Being visible while parents are comparing options helps Skylark win bookings first, and a £9,500 campaign is far cheaper than losing fee income from 96 places [app]. This follows from the evidence given in the case [an]. The figures in the case help to support this point [an].",
+        "model_answer": "Point 1: Open days let parents see the nursery before choosing [k]. Parents decide childcare on trust, so visiting the rooms and meeting staff is more convincing than a leaflet, and twelve empty places could be filled by families who see the setting [an].\n\nPoint 2: Local adverts reach families before the new nursery opens in March [k]. Being visible while parents are comparing options helps Skylark win bookings first, and a £9,500 campaign is far cheaper than losing fee income from 96 places [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Open days build trust through direct experience",
@@ -12354,7 +12358,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why author evenings might increase Greyfriars' sales.",
-        "model_answer": "Point 1: Events bring customers into the shop who might otherwise buy online [k]. A reader who comes to hear an author is already in the store and may buy the featured book at £11.50 as well as something else [k]. Point 2: Signed copies and personal contact make the shop memorable [app]. Twenty evenings a year create local word of mouth that a chain or website cannot match, so new customers discover Greyfriars and return when new titles are published [app]. That supports sales of books beyond the second-hand stock [an]. This follows from the evidence given in the case [an].",
+        "model_answer": "Point 1: Events bring customers into the shop who might otherwise buy online [k]. A reader who comes to hear an author is already in the store and may buy the featured book at £11.50 as well as something else [an].\n\nPoint 2: Signed copies and personal contact make the shop memorable [k]. Twenty evenings a year create local word of mouth that a chain or website cannot match, so new customers discover Greyfriars and return when new titles are published [an]. That supports sales of books beyond the second-hand stock.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Events attract customers into the shop",

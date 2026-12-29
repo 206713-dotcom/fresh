@@ -285,7 +285,7 @@
         'resource. Always check the official syllabus and mark scheme.</div>' +
       block('What is official and what is practice', bullets([
         'The verified archive links to inspected Cambridge and Cambridge-branded PDFs and records where each item came from. It holds 189 verified questions and 31 verified case studies, each with syllabus, year, series, paper and question number plus source and mark-scheme status fields. This is the closest thing to the real exam in the app.',
-        'The large practice banks — 12,000 MCQs, over 4,000 Paper 1 cases and 3,000 Paper 2 cases — are Cambridge-style questions written for revision. They follow the syllabus, command words and mark-scheme shape, but they are not past papers and should not be quoted as official. Most of this content was generated with Gemini using Cambridge model answers as the basis, then structured, checked and edited.',
+        'The large practice banks — 11,965 MCQs, over 4,000 Paper 1 cases and 300 Paper 2 case studies (50 for each syllabus section) — are Cambridge-style questions written for revision. They follow the syllabus, command words and mark-scheme shape, but they are not past papers and should not be quoted as official. Most of this content was generated with Gemini using Cambridge model answers as the basis, then structured, checked and edited.',
         'The AI examiner produces practice feedback, not an official grade. It can be harsh, generous or wrong: use the mark scheme, the model answer and your teacher’s judgement. Marking and the fixed rule scans run on your device.',
         'Lesson, glossary and chapter-summary material is original teaching copy mapped to the 0264 syllabus and the Sixth Edition textbook sequence. It is a study aid, not a replacement for the textbook or your teacher.',
         'Question flags and notes you add are local notes for you on this device.'
@@ -405,7 +405,7 @@
       ])) +
       block('Command words', commandWordHtml()) +
       block('4. Drill and revisit', bullets([
-        'MCQ drill: filter the 12,000 MCQs by section and sub-topic, pick 3/5/10/20 questions, and reshuffle whenever you like. For ten questions on one section, use Quick quiz.',
+        'MCQ drill: filter the 11,965 MCQs by section and sub-topic, pick 3/5/10/20 questions, and reshuffle whenever you like. For ten questions on one section, use Quick quiz.',
         'Wrong Only: missed questions go into a review bank. A question leaves it only after a correct answer on two different days.',
         'MCQ challenge: one timed 60-second question, with daily and weekly challenges and unlimited practice rounds.',
         'Mistake review: Boss Battle errors can be reviewed against the mark scheme and pushed into MCQ Wrong Only.',
@@ -454,7 +454,7 @@
         'Guided lessons and one-page sheets you can read and rate.',
         'Live models you can change and watch update.',
         'Key terms and flashcards for quick recall.',
-        'Paper 1 and Paper 2 practice: over 4,000 Paper 1 cases, 3,000 Paper 2 case studies and 12,000 multiple-choice questions.',
+        'Paper 1 and Paper 2 practice: over 4,000 Paper 1 cases, 300 Paper 2 case studies and 11,965 multiple-choice questions.',
         'Mock exams, the syllabus checklist and a diagnostic test to find gaps.',
         'Progress saved on this device, and Boss Battle for drilling questions as a game.'
       ])) +

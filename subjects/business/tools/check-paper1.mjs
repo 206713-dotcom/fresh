@@ -152,8 +152,10 @@ console.log(`\n${NEW.length} new cases (data/new-cases-p1.json): ${bad.length ? 
 if (bad.length) process.exitCode = 1;
 if (process.argv.includes('--write')) {
   const pos = bank.flatMap((c, i) => out.has(c.scenario_id) ? [i + 1] : []);
-  const f = data('paper1-index.json'), was = readFileSync(f, 'utf8').replace(/^  "left_out": .*\n/m, '');
+  const f = data('paper1-index.json'), raw = readFileSync(f, 'utf8');
+  const eol = raw.includes('\r\n') ? '\r\n' : '\n';
+  const was = raw.replace(/^  "left_out": [^\r\n]*\r?\n/m, '');
   /* one line, by place in the bank (1 = first) */
-  writeFileSync(f, was.replace(/^  "chunkSize": .*\n/m, l => `${l}  "left_out": [${pos}],\n`));
+  writeFileSync(f, was.replace(/^  "chunkSize": [^\r\n]*\r?\n/m, l => `${l}  "left_out": [${pos}],${eol}`));
   console.log(`Wrote left_out in data/paper1-index.json (${pos.length} cases).`);
 }

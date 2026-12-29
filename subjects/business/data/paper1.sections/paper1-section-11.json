@@ -10258,7 +10258,7 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two problems Ravensworth Creamery might face if it chooses Option A.",
+        "question_text": "Explain two problems Ravensworth Creamery might face if it cuts its export price to £12 a kilogram.",
         "model_answer": "First, cutting the price shrinks the revenue earned on every kilogram [k]. At £12 instead of £15, Ravensworth forgoes £3 per kilogram across 420,000 kilograms, about £1,260,000 a year of lost revenue [app]. That leaves less cash to repay the £500,000 bank loans this year, raising the risk of refinancing at worse terms or missing repayments [an]. Second, a sharp price cut can provoke rival suppliers into cutting prices too [k]. Country W rivals may match the €9.60 shelf price to defend their own listings [app]. Margins then stay permanently lower across the category, so Ravensworth struggles to fund the two maturing rooms and its 38 workers even after winning orders back [an].",
         "mark_scheme": {
           "knowledge_max_2": [
@@ -10755,31 +10755,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two advantages of Site 2 for Oakhanger Furniture Co.",
-        "model_answer": "Advantage 1: Site 2 sits beside the motorway [app], so deliveries to furniture customers are 35 km shorter [k], reducing fuel costs and delivery times for bulky tables [an]. Advantage 2: Site 2 is on a national industrial estate [app], giving reliable access to grid power and services [k], which lowers the risk of production stoppages compared with a private substation [an].",
+        "question_text": "Explain two financial advantages of Site 1 for Oakhanger Furniture Co.",
+        "model_answer": "Point 1: Cheaper electricity [k], because Site 1 gets power from the sawmill's private substation at £0.09 per kWh [app], so its 480,000 kWh a year would cost £43,200 instead of £67,200 at Site 2's £0.14 rate, saving £24,000 a year [an].\n\nPoint 2: Lower rent [k], as Site 1 costs £9,000 a year compared with £26,000 on the industrial estate at Site 2 [app], which saves a further £17,000 a year and lowers the fixed costs the firm must cover from its £744,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "better transport links/shorter delivery to customers",
-            "reliable grid power/services on industrial estate"
+            "Cheaper power from the private substation",
+            "Lower annual rent at Site 1"
           ],
           "application_max_2": [
-            "beside the motorway",
-            "35 km shorter deliveries",
-            "national industrial estate"
+            "£0.09 per kWh against £0.14 at Site 2",
+            "Rent of £9,000 against £26,000"
           ],
           "analysis_max_2": [
-            "reduces fuel costs and delivery times",
-            "lowers risk of production stoppages"
+            "480,000 kWh costs £24,000 less each year",
+            "Lower fixed costs raise the margin on £744,000 revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Site 2",
-            "motorway",
-            "35 km",
-            "industrial estate",
-            "Oakhanger",
-            "kWh"
+            "Site 1",
+            "£0.09 per kWh",
+            "£9,000",
+            "480,000 kWh",
+            "£744,000"
           ]
         }
       },
@@ -11494,31 +11492,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse two benefits of choosing Bramford.",
-        "model_answer": "Benefit 1: Bramford has 40 trained machinists seeking work [app], so the factory can fill the 30 planned posts quickly [k], avoiding production delays and idle machines [an]. Benefit 2: Bramford is only 45 minutes from the capital [app], so the 70% of output dispatched to retail chains can arrive same-day [k], reducing transport costs and tightening delivery times [an].",
+        "question_text": "Explain two factors Netherby Garments should weigh when choosing between Tarrin and Bramford for its new school uniform factory.",
+        "model_answer": "Point 1: Lower wage costs [k]. Tarrin offers machinists at £4.10 an hour against the £4.80 paid to its 96 sewing machinists [app], so wages for existing staff and 30 new recruits would fall, lowering unit costs and allowing competitive prices for school uniforms [an].\n\nPoint 2: Nearness to the market [k]. Bramford is 45 minutes from the capital by motorway, where 70% of output is dispatched by road to retailers [app], so delivery times and transport costs would fall and orders would reach shops more reliably [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "skilled workforce available locally",
-            "proximity to market/retail chains"
+            "Lower wage costs at Tarrin",
+            "Nearness to the market at Bramford"
           ],
           "application_max_2": [
-            "40 trained machinists seeking work",
-            "45 minutes from the capital",
-            "70% of output by road to retail chains"
+            "£4.10 an hour against £4.80",
+            "45 minutes from the capital and 70% of output by road"
           ],
           "analysis_max_2": [
-            "avoids production delays/idle machines",
-            "reduces transport costs and tightens delivery times"
+            "Lower wage bill cuts unit costs",
+            "Shorter delivery times and lower transport costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bramford",
-            "40 trained machinists",
-            "45 minutes",
-            "70%",
+            "£4.10 an hour",
+            "£4.80 an hour",
+            "96 sewing machinists",
             "30 more machinists",
-            "machinists"
+            "70% of output",
+            "45 minutes",
+            "40 trained machinists"
           ]
         }
       },
