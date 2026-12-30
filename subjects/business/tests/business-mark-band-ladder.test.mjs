@@ -141,7 +141,9 @@ test('explicit level band schemes use their own level wording and highlight by l
   assert.ok(ladder && ladder.kind === 'level');
   assert.equal(ladder.rungs.length, 3);
   const html = MV.bandLadderHtml(q, { totalScore: 6 });
-  assert.ok(html.includes(escapeHtml(q.mark_scheme.level_2_5_to_8)));
+  const level2 = [].concat(q.mark_scheme.level_2_5_to_8);
+  assert.equal(level2.length, 3, 'level 2 carries its three Cambridge parts');
+  for (const t of level2) assert.ok(html.includes(escapeHtml(t)), 'level 2 wording appears: ' + t);
   // score 6 is inside level_2_5_to_8 (index 1)
   const highlighted = MV.bandLadderHtml(q, { totalScore: 6 });
   assert.match(highlighted, /data-bm-band-rung data-band-mark="Level 2[^>]*data-reached="true"/);

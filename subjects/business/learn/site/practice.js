@@ -740,7 +740,7 @@
   /* Mark it myself (../../../self-mark.js): one part per assessment objective, with its points to tick or, where the
      scheme only describes them, the marks to choose. A levels scheme is shown as it is, with one mark for the answer.
      Cambridge past papers (pastpapers.js) hold no scheme here, so the student opens the official one. */
-  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis' };
+  const PART = { knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis', evaluation: 'Evaluation', application_analysis: 'Application and analysis', points: 'Points identified', identification: 'Identification', explanation: 'Explanation', working: 'Method and working', answer: 'Result / answer' };
   function schemeName(k) {
     const m = /^(.*)_max_(\d+)$/.exec(k);
     if (m) return (PART[m[1]] || m[1].replace(/_/g, ' ')) + ' (up to ' + m[2] + (m[2] === '1' ? ' mark)' : ' marks)');
@@ -761,7 +761,7 @@
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
-    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
+    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: ((q.mark_scheme || {}).points_max_2 || (q.mark_scheme || {}).identification_max_4 || (q.mark_scheme || {}).identification_max_2 || (q.mark_scheme || {}).knowledge_max_2 || []) };
   }
   // wire the questions inside root; find(id) returns [scenario, question, paper]
   function wire(root, find, onMarked) {
