@@ -3547,7 +3547,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Dendron Glass Ltd of a 3% rejection rate.",
-        "model_answer": "Rejected bottles waste glass, energy and furnace time already spent [k]. Dendron Glass produces 16,000 bottles a day and rejects 3% for bubbles, costing £1 each in materials [app]. Every smashed bottle loses its £1 material cost and the £2 contribution a good bottle earns [an].\n\nPoor quality also risks losing drink company contracts [k]. A drinks company has already rejected a Dendron shipment for bubbles [app]. Loss of trust may prompt buyers to order from rival bottle makers, cutting future sales [an].",
+        "model_answer": "Rejected bottles waste glass, energy and furnace time already spent [k]. Dendron Glass produces 16,000 bottles a day and rejects 3% for bubbles, costing £1 each in materials [app]. Every smashed bottle loses its £1 material cost and the £2 contribution a good bottle earns [an].\n\nPoor quality also risks losing drink company contracts [k]. A drinks company has rejected a shipment, and 3% of its 16,000 daily bottles are smashed for bubbles [app]. Loss of trust may prompt buyers to order from rival bottle makers, cutting future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rejected bottles waste glass, energy and furnace time",
@@ -3555,7 +3555,7 @@
           ],
           "application_max_2": [
             "16,000 bottles a day with 3% rejected for bubbles at £1 materials each",
-            "Drinks company rejected a shipment; £2 contribution per good bottle"
+            "A drinks company has rejected a shipment, and 3% of its 16,000 daily bottles are smashed for bubbles"
           ],
           "analysis_max_2": [
             "Each smashed bottle loses £1 material and £2 contribution",
@@ -4797,7 +4797,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits for Okehampton Wind Ltd of roof solar.",
-        "model_answer": "Solar panels generate electricity on site, reducing the need to buy grid power for production [k]. Okehampton Wind currently spends £30,000 a year on grid electricity to make turbine blade sections [app]. Roof solar could lower that energy bill and cut exposure to rising electricity prices [an].\n\nRenewable energy also improves a manufacturer's environmental reputation with buyers [k]. Okehampton Wind supplies turbine blades while local councils favour suppliers with strong environmental records [app]. Lower emissions and green credentials may help it win or keep council-linked contracts [an].",
+        "model_answer": "Solar panels generate electricity on site, reducing the need to buy grid power for production [k]. Okehampton Wind currently spends £30,000 a year on grid electricity to make turbine blade sections [app]. Roof solar could lower that energy bill and cut exposure to rising electricity prices [an].\n\nRenewable energy also improves a manufacturer's environmental reputation with buyers [k]. Local councils favour strong environmental records, while the plant wastes 12% of its resin during curing [app]. Lower emissions and green credentials may help it win or keep council-linked contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Solar panels generate on-site electricity and reduce grid purchases",
@@ -4805,7 +4805,7 @@
           ],
           "application_max_2": [
             "£30,000 a year spent on grid electricity for turbine blade sections",
-            "Local councils favour suppliers with strong environmental records"
+            "Local councils favour strong environmental records, while the plant wastes 12% of its resin during curing"
           ],
           "analysis_max_2": [
             "Roof solar lowers energy bills and exposure to price rises",
@@ -11231,19 +11231,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Yarmouth Nets Ltd might be making a loss from 250 nets a year.",
-        "model_answer": "Profit depends on total contribution covering fixed costs [k]. Yarmouth Nets sells 250 nets a year at £260 with variable cost £140 and fixed costs £50,000 [app]. Each net contributes £120, giving £30,000 total, which is £20,000 short of fixed costs [an].\n\nA business can reduce a loss by raising contribution per unit or increasing sales volume [k]. The 12 net-makers currently complete 250 custom nets a year [app]. More nets or a higher price would shrink the loss, while unchanged output leaves it exposed [an].",
+        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nA loss continues unless contribution rises enough to cover fixed costs [k]. Yarmouth needs about 417 nets at £120 to break even, but 12 net-makers produce 250 a year [app]. Selling more nets or raising contribution per net would reduce the loss, while 250 leaves a shortfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit depends on total contribution covering fixed costs",
-            "A loss can be reduced by raising contribution per unit or sales volume"
+            "250 custom nets bring £30,000 contribution against £50,000 fixed costs",
+            "A loss continues unless contribution rises enough to cover fixed costs"
           ],
           "application_max_2": [
-            "250 nets a year at £260 with variable cost £140",
-            "Fixed costs of £50,000 and 12 net-makers"
+            "Each £260 net costs £140 in materials and labour, leaving £120",
+            "12 net-makers produce 250 nets a year against 417 needed to break even"
           ],
           "analysis_max_2": [
-            "£120 contribution per net gives £30,000, £20,000 short of fixed costs",
-            "More nets or a higher price would shrink the loss"
+            "Contribution falls £20,000 short, so Yarmouth makes a £20,000 loss",
+            "More nets or higher contribution would reduce the loss"
           ]
         },
         "qwen_marking_keys": {

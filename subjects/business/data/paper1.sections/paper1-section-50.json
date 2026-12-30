@@ -5239,19 +5239,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Harbourside sells 4,500 packs at £140 with variable cost £55 and fixed costs £289,000 [app]. Each pack contributes £85, giving £382,500 total contribution and £93,500 annual profit [an].\n\nBreak-even shows the sales volume needed before profit starts [k]. Harbourside freezes white fish in Aberdeen with a modern cold store [app]. Selling 4,500 packs is 1,100 packs above its 3,400-pack break-even, so sales can fall before a loss [an].",
+        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProfit is exposed because the £289,000 fixed costs must be covered before any gain arises [k]. Harbourside needs 3,400 packs to break even, so 4,500 packs give only a 1,100-pack cushion [app]. Losing those 1,100 packs would remove the entire £93,500 profit while fixed cold-store costs continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Break-even shows the sales volume needed before profit starts"
+            "Harbourside earns £85 contribution from each of 4,500 frozen packs",
+            "The £289,000 fixed costs must be covered before any gain arises"
           ],
           "application_max_2": [
-            "4,500 packs at £140 with variable cost £55",
-            "Fixed costs £289,000 and modern cold store in Aberdeen"
+            "4,500 packs at £140 with £55 variable cost",
+            "3,400 packs needed to break even, leaving a 1,100-pack cushion"
           ],
           "analysis_max_2": [
-            "£85 contribution gives £382,500 total and £93,500 profit",
-            "Output is 1,100 packs above the 3,400-pack break-even"
+            "£382,500 total contribution leaves £93,500 profit after fixed costs",
+            "Losing 1,100 packs would remove the entire £93,500 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -7021,19 +7021,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Trentside Engineering Ltd's profit is affected by its fixed costs and output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Trentside sells 8,400 brackets at £60 with variable cost £20 and fixed costs £264,000 [app]. Each bracket contributes £40, giving £336,000 total contribution and £72,000 annual profit [an].\n\nFixed costs create risk because they remain payable if output falls [k]. Trentside Engineering produces metal brackets in Derby on a £264,000 fixed cost base [app]. A fall of 1,000 brackets removes £40,000 contribution, sharply reducing that profit [an].",
+        "model_answer": "Trentside's 8,400 brackets each earn £40 contribution, giving £336,000 before fixed costs [k]. The brackets sell for £60 and cost £20 in variable costs, while fixed costs are £264,000 [app]. That leaves £72,000 annual profit after the £264,000 fixed costs [an].\n\nDesign errors also reduce profit because faulty drawings lead to wasted brackets and rework [k]. About 3% of Trentside's drawings contain errors reaching the workshop [app]. That rework uses variable cost and capacity without earning fresh revenue, cutting the £72,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs create risk because they remain payable if output falls"
+            "Trentside earns £40 contribution from each of its 8,400 brackets, giving £336,000 before fixed costs",
+            "Design errors reduce profit because faulty drawings cause wasted brackets and rework"
           ],
           "application_max_2": [
-            "8,400 brackets at £60 with variable cost £20",
-            "Fixed costs of £264,000 in Derby"
+            "Brackets sell for £60 with £20 variable cost and £264,000 fixed costs",
+            "About 3% of drawings contain errors reaching the workshop"
           ],
           "analysis_max_2": [
-            "£40 contribution per bracket gives £336,000 total and £72,000 profit",
-            "A fall of 1,000 brackets removes £40,000 contribution"
+            "That leaves £72,000 annual profit after the £264,000 fixed costs",
+            "Rework uses variable cost and capacity, cutting the £72,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8025,19 +8025,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lonsdale Print Ltd's profit is affected by producing 3,900 brochures a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Lonsdale sells 3,900 brochures at £200 with variable cost £78 and fixed costs £353,800 [app]. Each brochure contributes £122, giving £475,800 total contribution and £122,000 annual profit [an].\n\nSpare capacity can allow more contribution without adding fixed costs [k]. Lonsdale's press runs 90% of the time in Preston [app]. Winning extra orders would add £122 contribution per brochure and raise profit, while idle time leaves opportunity unused [an].",
+        "model_answer": "Lonsdale's 3,900 brochures generate £475,800 of contribution against fixed costs of £353,800 [k]. Each £200 brochure leaves £122 after £78 of variable printing cost [app]. The resulting annual profit is £122,000 [an].\n\nThe press's spare capacity offers a way to raise profit without extra fixed costs [k]. Lonsdale's press runs at 90% of capacity, leaving room for more orders [app]. Every additional brochure won would add £122 contribution, whereas leaving that capacity idle forfeits potential profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Spare capacity can allow more contribution without adding fixed costs"
+            "3,900 brochures generate £475,800 contribution against £353,800 fixed costs",
+            "Spare capacity offers a way to raise profit without extra fixed costs"
           ],
           "application_max_2": [
-            "3,900 brochures at £200 with variable cost £78",
-            "Fixed costs £353,800 and a press running 90% of the time"
+            "Each £200 brochure leaves £122 after £78 variable printing cost",
+            "Press runs at 90% of capacity, leaving room for more orders"
           ],
           "analysis_max_2": [
-            "£122 contribution gives £475,800 total and £122,000 profit",
-            "Extra orders add £122 contribution each while idle time leaves opportunity unused"
+            "Annual profit is £122,000",
+            "Every additional brochure adds £122 contribution while idle capacity forfeits profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8400,19 +8400,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "Contribution per loaf is the selling price minus variable cost, and it must cover fixed costs [k]. Lindenvale sells loaves at £150 with a variable cost of £58 and fixed costs of £303,600 [app]. Each loaf contributes £92, giving £395,600 from 4,300 loaves and an annual profit of £92,000 [an].\n\nProfit is sensitive to changes in output because fixed costs stay the same [k]. Lindenvale supplies 30 shop accounts from its Leeds bakery [app]. If output falls, each lost loaf removes £92 contribution, quickly turning profit into a loss [an].",
+        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nFixed costs make that £92 contribution essential for reaching break-even [k]. Lindenvale needs 3,300 loaves to cover £303,600 fixed costs, so its 4,300 output gives a 1,000-loaf margin [app]. Losing 1,000 sales would wipe out the £92,000 profit, showing how sensitive profit is to price and cost changes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Contribution per loaf is selling price minus variable cost and must cover fixed costs",
-            "Profit is sensitive to output changes because fixed costs stay the same"
+            "£92 difference between £150 price and £58 variable cost is contribution per loaf",
+            "Fixed costs make the £92 contribution essential for reaching break-even"
           ],
           "application_max_2": [
-            "Selling price £150, variable cost £58 and fixed costs £303,600",
-            "4,300 loaves a year and 30 shop accounts"
+            "4,300 loaves give £395,600 towards £303,600 fixed costs",
+            "3,300 loaves needed to break even, leaving a 1,000-loaf margin"
           ],
           "analysis_max_2": [
-            "£92 contribution per loaf gives £395,600 total and £92,000 profit",
-            "Each lost loaf removes £92 contribution and can turn profit into a loss"
+            "After fixed costs, annual profit is £92,000",
+            "Losing 1,000 sales would wipe out the £92,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10147,19 +10147,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how producing 2,500 jars a year at £300 affects Fennmore Glass Ltd's profit.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Fennmore Glass sells 2,500 jars at £300 with variable cost £130 and fixed costs £323,000 [app]. Each jar contributes £170, giving £425,000 total contribution and £102,000 profit [an].\n\nHigh fixed costs make the business sensitive to changes in output and waste [k]. The Wroclaw plant makes glass jars while 25% of glass is discarded as broken pieces [app]. Each jar not sold loses £170 contribution, so reducing waste helps protect profit [an].",
+        "model_answer": "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000 towards costs [k]. Each jar sells for £300 with £130 of variable cost, and fixed costs are £323,000 [app]. After £323,000 fixed costs, annual profit is £102,000 [an].\n\nWaste raises cost per saleable jar because broken glass earns no revenue [k]. Fennmore discards 25% of its glass as broken pieces during production [app]. That waste adds variable cost without raising output, reducing the £102,000 profit unless fewer jars are broken [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "High fixed costs make profit sensitive to output and waste"
+            "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000",
+            "Waste raises cost per saleable jar because broken glass earns no revenue"
           ],
           "application_max_2": [
-            "2,500 jars at £300 with variable cost £130",
-            "Fixed costs £323,000 and 25% of glass discarded"
+            "2,500 jars at £300 with £130 variable cost and £323,000 fixed costs",
+            "25% of glass discarded as broken pieces during production"
           ],
           "analysis_max_2": [
-            "£170 contribution per jar gives £425,000 total and £102,000 profit",
-            "Each jar not sold loses £170 contribution so reducing waste protects profit"
+            "After £323,000 fixed costs, annual profit is £102,000",
+            "Waste adds variable cost without raising output, reducing the £102,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -10401,19 +10401,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Ripon Foods Ltd's output of 6,000 jars affects its annual profit.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Ripon Foods sells 6,000 jars at £90 with variable cost £36 and fixed costs £259,200 [app]. Each jar contributes £54, giving £324,000 total contribution and £64,800 annual profit [an].\n\nFixed costs make profit sensitive to changes in sauce output [k]. Ripon produces chilled sauces for supermarkets from its Ripon factory [app]. A fall in output would reduce contribution by £54 a jar while fixed costs remain [an].",
+        "model_answer": "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars [k]. The £90 selling price less £36 variable cost leaves £54 per jar against £259,200 fixed costs [app]. Annual profit is therefore £64,800 [an].\n\nQuality failures such as mislabelled or recalled jars reduce the profit earned from that output [k]. About 8% of Ripon's jars are mislabelled and 12 batches were recalled last year [app]. Recall costs and lost sales cut into the £64,800 profit and can reduce future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs make profit sensitive to changes in output"
+            "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars",
+            "Quality failures such as mislabelled or recalled jars reduce profit"
           ],
           "application_max_2": [
-            "6,000 jars at £90 with variable cost £36",
-            "Fixed costs £259,200 for chilled sauces"
+            "6,000 jars at £90 with £36 variable cost and £259,200 fixed costs",
+            "About 8% of jars mislabelled and 12 batches recalled last year"
           ],
           "analysis_max_2": [
-            "£54 contribution gives £324,000 total and £64,800 profit",
-            "A fall in output reduces contribution by £54 a jar while fixed costs remain"
+            "Annual profit is £64,800",
+            "Recall costs and lost sales cut into the £64,800 profit and can reduce future orders"
           ]
         },
         "qwen_marking_keys": {

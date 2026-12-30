@@ -2356,7 +2356,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the 6.5% bank rate might affect Tarnbrook Catering Ltd.",
-        "model_answer": "A higher bank rate increases the cost of borrowing and can reduce demand [k]. Tarnbrook Catering faces a bank rate of 6.5% while supplying 4,000,000 school meals a year [app]. Borrowing to cover rising food costs would carry higher interest, reducing profit [an].\n\nHigher interest rates also affect clients and household spending [k]. Tarnbrook's current contract fixes its meal price for three years in India [app]. With its meal price fixed for three years, added finance charges would squeeze the margin further [an].",
+        "model_answer": "A higher bank rate increases the cost of borrowing and can reduce demand [k]. Tarnbrook Catering faces a bank rate of 6.5% while supplying 4,000,000 school meals a year [app]. Borrowing to cover rising food costs would carry higher interest, reducing profit [an].\n\nHigher interest rates also affect clients and household spending [k]. Its contract fixes the meal price for 3 years on 4,000,000 school meals a year [app]. With its meal price fixed for three years, added finance charges would squeeze the margin further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A higher bank rate increases the cost of borrowing",
@@ -2364,7 +2364,7 @@
           ],
           "application_max_2": [
             "Bank rate of 6.5% while supplying 4,000,000 school meals a year",
-            "Current contract fixes meal price for three years in India"
+            "Its contract fixes the meal price for 3 years on 4,000,000 school meals a year"
           ],
           "analysis_max_2": [
             "Borrowing to cover rising food costs carries higher interest, reducing profit",
@@ -2867,7 +2867,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why a reliable paper supply is important for Greyfriars Publishing Ltd.",
-        "model_answer": "A printer needs a steady supply of paper to keep production running [k]. Greyfriars Publishing uses 12,000 tonnes of paper a year in the Philippines [app]. At £600 a tonne this costs £7,200,000 annually and any shortage could halt textbook printing [an].\n\nConsistent paper quality also affects print clarity and book durability [k]. Greyfriars prints school textbooks for buyers who need reliable copies [app]. Poor quality or late deliveries could delay orders and upset schools [an].",
+        "model_answer": "A printer needs a steady supply of paper to keep production running [k]. Greyfriars Publishing uses 12,000 tonnes of paper a year in the Philippines [app]. At £600 a tonne this costs £7,200,000 annually and any shortage could halt textbook printing [an].\n\nConsistent paper quality also affects print clarity and book durability [k]. Greyfriars uses 12,000 tonnes of paper a year to print school textbooks that need durable copies [app]. Poor quality or late deliveries could delay orders and upset schools [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A printer needs a steady supply of paper to keep production running",
@@ -2875,7 +2875,7 @@
           ],
           "application_max_2": [
             "12,000 tonnes of paper a year at £600 a tonne",
-            "School textbooks printed in the Philippines"
+            "Greyfriars uses 12,000 tonnes of paper a year to print school textbooks that need durable copies"
           ],
           "analysis_max_2": [
             "Paper costs £7,200,000 annually and shortages could halt printing",

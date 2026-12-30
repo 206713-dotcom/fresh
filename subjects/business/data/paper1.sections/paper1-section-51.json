@@ -673,19 +673,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lavenham Logistics Ltd's contract price of £18 affects its profit.",
-        "model_answer": "A fixed contract price sets the contribution earned from each consignment [k]. Lavenham Logistics handles 12,000 consignments at £18 with variable cost £9 and fixed costs £60,000 [app]. Each consignment contributes £9, giving £108,000 total contribution and £48,000 annual profit [an].\n\nFixed prices limit the firm's ability to pass higher delivery costs to retailers [k]. Lavenham's £18 price is set by contract while packing and delivery cost £9 a unit [app]. If fuel or wage costs rise, the £9 contribution falls and profit shrinks unless costs are controlled [an].",
+        "model_answer": "A fixed £18 per consignment sets Lavenham's contribution and profit [k]. Each of its 12,000 consignments costs £9 in packing and delivery, leaving £9 contribution [app]. That gives £108,000, covering £60,000 fixed costs and leaving £48,000 annual profit [an].\n\nLinking the £18 price in a contract stops Lavenham passing higher delivery costs to retailers [k]. Packing and delivery already absorb £9 of the £18 price [app]. If packing and delivery costs rise, the £9 contribution shrinks and the £48,000 profit falls unless retailers pay more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price sets contribution earned per consignment",
-            "Fixed prices limit the firm's ability to pass higher costs to retailers"
+            "A fixed contract price sets Lavenham contribution and profit per consignment",
+            "Linking the £18 price in a contract stops Lavenham passing higher delivery costs to retailers"
           ],
           "application_max_2": [
-            "12,000 consignments at £18 with variable cost £9",
-            "Fixed costs £60,000 and three dispatch bays in Rotterdam"
+            "12,000 consignments at £18 with £9 packing and delivery cost",
+            "Packing and delivery consume £9 of the £18 price"
           ],
           "analysis_max_2": [
-            "£9 contribution gives £108,000 total and £48,000 profit",
-            "If fuel or wage costs rise the £9 contribution and profit fall"
+            "£9 contribution gives £108,000, leaving £48,000 profit after £60,000 fixed costs",
+            "Rising packing and delivery costs shrink contribution and reduce the £48,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -3891,19 +3891,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Cramlington Sensors Ltd makes a profit from 40,000 sensors a year.",
-        "model_answer": "Profit is total contribution after variable costs minus fixed costs [k]. Cramlington Sensors sells 40,000 sensors at £7.50 with variable cost £3.75 and fixed costs £100,000 [app]. Each sensor contributes £3.75, giving £150,000 total contribution and £50,000 annual profit [an].\n\nFixed costs mean output must stay above break-even to avoid a loss [k]. Cramlington runs three lines producing 40,000 units a year in Seoul [app]. Break-even is about 26,667 sensors, so falling sales would quickly squeeze profit [an].",
+        "model_answer": "Cramlington makes a £3.75 contribution on every sensor, giving £150,000 from 40,000 units [k]. Sensors sell for £7.50 and cost £3.75 each in silicon and casings [app]. After £100,000 fixed costs, the firm earns £50,000 annual profit [an].\n\nFixed costs mean profit only begins once output passes a break-even threshold [k]. Cramlington needs about 26,667 sensors to cover £100,000, so 40,000 units give a 13,333-sensor cushion [app]. Each lost sensor removes £3.75 contribution, so a fall of 13,333 units would wipe out the £50,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit is total contribution after variable costs minus fixed costs",
-            "Fixed costs mean output must stay above break-even to avoid a loss"
+            "Cramlington makes £3.75 contribution on every sensor, giving £150,000 from 40,000 units",
+            "Fixed costs mean profit begins only once output passes break-even"
           ],
           "application_max_2": [
-            "40,000 sensors at £7.50 with variable cost £3.75",
-            "Fixed costs of £100,000 and three production lines"
+            "40,000 sensors at £7.50 with £3.75 variable cost",
+            "About 26,667 sensors needed to cover £100,000 fixed costs, leaving a 13,333-sensor cushion"
           ],
           "analysis_max_2": [
-            "£3.75 contribution per sensor gives £150,000 total and £50,000 profit",
-            "Break-even is about 26,667 sensors so falling sales squeeze profit"
+            "After £100,000 fixed costs, the firm earns £50,000 annual profit",
+            "A fall of 13,333 units would wipe out the £50,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -4018,19 +4018,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how selling 150,000 shirts a year at £2.80 affects Dunbar Textiles Ltd's profit.",
-        "model_answer": "Profit is total contribution after variable costs less fixed costs [k]. Dunbar Textiles sells 150,000 shirts at £2.80 with variable cost £1.40 and fixed costs £105,000 [app]. Each shirt contributes £1.40, giving £210,000 total contribution and £105,000 annual profit [an].\n\nA low selling price means small cost changes strongly affect profit [k]. Dunbar dyes cotton shirts in Dhaka using three washing lines [app]. If water or dye costs rise by a small amount per shirt, the £105,000 profit could be quickly reduced [an].",
+        "model_answer": "Profit comes from contribution on each shirt sold, less annual fixed costs [k]. Dunbar sells 150,000 shirts at £2.80 with a £1.40 variable cost and £105,000 fixed costs [app]. Each shirt leaves £1.40, giving £210,000 contribution and £105,000 annual profit [an].\n\nA thin contribution margin makes profit sensitive to small changes in variable cost [k]. Dunbar's £2.80 price is only twice the £1.40 cost of cotton and dye for each shirt [app]. Any rise in cotton or dye cost would absorb much of the £105,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit is total contribution after variable costs less fixed costs",
-            "A low selling price means small cost changes strongly affect profit"
+            "Profit comes from contribution earned on each shirt sold, less annual fixed costs",
+            "A thin contribution margin makes profit sensitive to small changes in variable cost"
           ],
           "application_max_2": [
-            "150,000 shirts at £2.80 with variable cost £1.40",
-            "Fixed costs £105,000 and three washing lines"
+            "150,000 shirts at £2.80 with £1.40 variable cost and £105,000 fixed costs",
+            "£2.80 price is only twice the £1.40 cotton and dye cost per shirt"
           ],
           "analysis_max_2": [
             "£1.40 contribution per shirt gives £210,000 total and £105,000 profit",
-            "Small rises in water or dye costs per shirt could quickly reduce profit"
+            "Any rise in cotton or dye cost would absorb a large share of profit"
           ]
         },
         "qwen_marking_keys": {
@@ -5741,19 +5741,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Rossendale Footwear Ltd's profit is affected by its fixed costs and 70,000-unit output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Rossendale sells 70,000 shoes at £5.40 with variable cost £2.70 and fixed costs £108,000 [app]. Each shoe contributes £2.70, giving £189,000 total contribution and £81,000 annual profit [an].\n\nLow selling prices mean faulty stitching can quickly reduce profit [k]. Rossendale stitches leather shoes on two lines in Florence [app]. Each faulty shoe that cannot be sold loses £2.70 contribution, so quality directly affects the £81,000 profit [an].",
+        "model_answer": "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000 in total [k]. Each shoe sells for £5.40 and costs £2.70 in leather and soles, while fixed costs are £108,000 [app]. Annual profit is £81,000 once fixed costs are paid [an].\n\nMargin of safety shows how far output can fall before a loss appears [k]. Rossendale needs 40,000 shoes to cover £108,000 fixed costs, so 70,000 output provides a 30,000-shoe cushion [app]. A fall of 30,000 sales would remove £81,000 contribution and leave only break-even output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Low selling prices mean faulty stitching can quickly reduce profit"
+            "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000",
+            "Margin of safety shows how far output can fall before a loss appears"
           ],
           "application_max_2": [
-            "70,000 shoes at £5.40 with variable cost £2.70",
-            "Fixed costs £108,000 on two lines in Florence"
+            "70,000 shoes at £5.40 with £2.70 variable cost and £108,000 fixed costs",
+            "40,000 shoes needed to cover £108,000 fixed costs, giving a 30,000-shoe cushion"
           ],
           "analysis_max_2": [
-            "£2.70 contribution gives £189,000 total and £81,000 profit",
-            "Each unsold faulty shoe loses £2.70 contribution"
+            "Annual profit is £81,000 once fixed costs are paid",
+            "A fall of 30,000 sales would remove £81,000 contribution and leave break-even output"
           ]
         },
         "qwen_marking_keys": {
@@ -11733,19 +11733,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Tavistock Tours Ltd's profit is affected by carrying 26,000 passengers a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Tavistock Tours carries 26,000 passengers at £13 with variable cost £6.50 and fixed costs £84,500 [app]. Each ticket contributes £6.50, giving £169,000 total contribution and £84,500 annual profit [an].\n\nFixed costs create a break-even level that passenger numbers must exceed [k]. Tavistock runs coach tours from one depot in Durban [app]. Break-even is 13,000 passengers, so its 26,000 passengers give a 13,000-passenger safety margin [an].",
+        "model_answer": "Tavistock collects £6.50 from each of its 26,000 passengers after paying fuel and guide costs [k]. Tickets cost £13 and variable cost is £6.50, yielding £169,000 total contribution [app]. After £84,500 fixed costs, annual profit is £84,500 [an].\n\nBecause fixed costs are fixed, the first 13,000 passengers only cover them [k]. Tavistock's 26,000 passengers lie 13,000 above its break-even number [app]. The extra 13,000 passengers each add £6.50 profit, so losing any sales reduces the £84,500 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs create a break-even level that passenger numbers must exceed"
+            "Tavistock collects £6.50 from each of its 26,000 passengers after fuel and guide costs",
+            "The first 13,000 passengers only cover fixed costs"
           ],
           "application_max_2": [
-            "26,000 passengers at £13 with variable cost £6.50",
-            "Fixed costs £84,500 for coach tours in Durban"
+            "26,000 passengers at £13 with £6.50 variable cost yielding £169,000 contribution",
+            "26,000 passengers lie 13,000 above break-even"
           ],
           "analysis_max_2": [
-            "£6.50 contribution gives £169,000 total and £84,500 profit",
-            "13,000-passenger break-even gives a 13,000-passenger safety margin"
+            "After £84,500 fixed costs, annual profit is £84,500",
+            "The extra 13,000 passengers each add £6.50 profit, so losing sales reduces the £84,500 profit"
           ]
         },
         "qwen_marking_keys": {

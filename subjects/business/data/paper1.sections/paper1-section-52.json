@@ -1080,7 +1080,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Nelson Eco Packaging Ltd of supply shortages in recycled paper.",
-        "model_answer": "A shortage of recycled paper forces a manufacturer to buy costlier or less sustainable raw material [k]. Nelson Eco Packaging makes 500,000 cartons a year and uses 18% virgin fibre due to supply shortages [app]. Buying extra virgin fibre raises environmental impact and may lift material costs [an].\n\nSupply uncertainty also threatens production continuity for a large carton maker [k]. Nelson produces cartons from recycled paper in New Zealand [app]. If recycled paper runs short, output could slow and customers might wait or switch suppliers [an].",
+        "model_answer": "A shortage of recycled paper forces a manufacturer to buy costlier or less sustainable raw material [k]. Nelson Eco Packaging makes 500,000 cartons a year and uses 18% virgin fibre due to supply shortages [app]. Buying extra virgin fibre raises environmental impact and may lift material costs [an].\n\nSupply uncertainty also threatens production continuity for a large carton maker [k]. Its 500,000-carton annual output depends on a steady supply of recycled paper [app]. If recycled paper runs short, output could slow and customers might wait or switch suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A shortage of recycled paper forces the use of costlier or less sustainable material",
@@ -1088,7 +1088,7 @@
           ],
           "application_max_2": [
             "500,000 cartons a year and 18% virgin fibre due to shortages",
-            "Cardboard cartons made from recycled paper in New Zealand"
+            "Its 500,000-carton annual output depends on a steady supply of recycled paper"
           ],
           "analysis_max_2": [
             "Extra virgin fibre raises environmental impact and may lift material costs",
@@ -1209,19 +1209,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Porto Footwear sells 20,000 pairs at £85 with variable cost £45 and fixed costs £640,000 [app]. Each pair contributes £40, giving £800,000 total contribution and £160,000 annual profit [an].\n\nFixed costs require enough sales volume to reach break-even [k]. Porto makes leather shoes in Portugal on a £640,000 fixed cost base [app]. Break-even is 16,000 pairs, so current output provides a 4,000-pair buffer before losses begin [an].",
+        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe heavy £640,000 fixed cost base makes profit vulnerable to a fall in output [k]. Porto needs 16,000 pairs to break even, so current output is only 4,000 pairs above that level [app]. Losing 4,000 pairs of sales would remove £160,000 contribution and erase the entire profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs require enough sales volume to reach break-even"
+            "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
+            "The heavy £640,000 fixed cost base makes profit vulnerable to a fall in output"
           ],
           "application_max_2": [
-            "20,000 pairs at £85 with variable cost £45",
-            "Fixed costs £640,000 for leather shoes in Portugal"
+            "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
+            "16,000 pairs needed to break even, leaving a 4,000-pair cushion"
           ],
           "analysis_max_2": [
-            "£40 contribution gives £800,000 total and £160,000 profit",
-            "16,000-pair break-even leaves a 4,000-pair buffer before losses"
+            "The remaining annual profit is £160,000",
+            "Losing 4,000 pairs would remove £160,000 contribution and erase profit"
           ]
         },
         "qwen_marking_keys": {
@@ -2359,7 +2359,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Chittagong Garments Ltd benefits from running three flow lines.",
-        "model_answer": "Flow production spreads fixed costs over large volumes and raises output per machine [k]. Chittagong Garments runs three flow lines with 150 sewing machines producing 60,000 shirts a month [app]. High output supports export orders and can lower average cost per T-shirt [an].\n\nMass production also depends on consistent products and reliable scheduling [k]. The factory makes cotton T-shirts for export using specialised flow lines [app]. Disruptions or varied designs slow the line, so stable orders protect output and delivery dates [an].",
+        "model_answer": "Flow production spreads fixed costs over large volumes and raises output per machine [k]. Chittagong Garments runs three flow lines with 150 sewing machines producing 60,000 shirts a month [app]. High output supports export orders and can lower average cost per T-shirt [an].\n\nMass production also depends on consistent products and reliable scheduling [k]. A new order for 10,000 differently coloured shirts would require frequent line changes on those flow lines [app]. Disruptions or varied designs slow the line, so stable orders protect output and delivery dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Flow production spreads fixed costs over volume and raises output per machine",
@@ -2367,7 +2367,7 @@
           ],
           "application_max_2": [
             "Three flow lines with 150 sewing machines",
-            "60,000 cotton T-shirts a month for export"
+            "A new order for 10,000 differently coloured shirts would require frequent line changes on those flow lines"
           ],
           "analysis_max_2": [
             "High output supports export orders and lowers average cost per T-shirt",
