@@ -5259,19 +5259,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nA Reykjavik base would raise transport costs because London is far away [k]. Harbourside sells 4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port [app]. Those extra freight costs would cut the £93,500 profit unless fresher fish offsets them [an].",
+        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProducing 4,500 packs spreads the fixed costs over a large number of units [k]. At 4,500 packs, the £289,000 fixed costs add about £64 to each pack [app]. Producing fewer packs would leave a higher fixed cost on each one and reduce the £93,500 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Harbourside earns £85 contribution from each of 4,500 frozen packs",
-            "A Reykjavik base would raise transport costs because London is far away"
+            "Producing 4,500 packs spreads fixed costs over a large number of units"
           ],
           "application_max_2": [
             "4,500 packs at £140 with £55 variable cost",
-            "4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port"
+            "At 4,500 packs, £289,000 fixed costs add about £64 to each pack"
           ],
           "analysis_max_2": [
             "£382,500 total contribution leaves £93,500 profit after fixed costs",
-            "Extra freight costs would cut the £93,500 profit unless fresher fish offsets them"
+            "Fewer packs would leave a higher fixed cost on each one and reduce the £93,500 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8433,19 +8433,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nSlow dough preparation leaves spare oven capacity at night [k]. Lindenvale bakes 4,300 loaves a year in four ovens while dough preparation slows the line [app]. Buying pre-mixed dough could fill that spare capacity, spreading the £303,600 fixed costs and lifting profit even if the £58 variable cost rises [an].",
+        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nThe £58 variable cost is paid on every loaf, so total costs rise directly with output [k]. At 4,300 loaves, variable costs total £249,400 while the £150 price brings in £645,000 of sales [app]. Any rise in the £58 cost or cut in price would cut the £92,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "£92 difference between £150 price and £58 variable cost is contribution per loaf",
-            "Slow dough preparation leaves spare oven capacity at night"
+            "The £58 variable cost is paid on every loaf, so total costs rise with output"
           ],
           "application_max_2": [
             "4,300 loaves give £395,600 towards £303,600 fixed costs",
-            "4,300 loaves a year in four ovens while dough preparation slows the line"
+            "4,300 loaves have variable costs of £249,400 against £645,000 of sales at £150"
           ],
           "analysis_max_2": [
             "After fixed costs, annual profit is £92,000",
-            "Pre-mixed dough could fill spare capacity, spreading £303,600 fixed costs and lifting profit"
+            "Any rise in the £58 cost or cut in price would cut the £92,000 profit"
           ]
         },
         "qwen_marking_keys": {
