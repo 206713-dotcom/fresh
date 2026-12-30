@@ -6194,19 +6194,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
-        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nHigh fixed costs create operating gearing, so a fall in orders hits profit sharply [k]. Pellow must sell 500 hulls to cover £1,750,000 fixed costs, leaving a 120-hull cushion [app]. Losing those 120 orders would wipe out the £420,000 profit, leaving fixed costs only just covered [an].",
+        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nFixed costs are paid even when output falls, and a CAD system would raise them further [k]. Pellow makes 620 hulls a year while the proposed system costs £150,000 [app]. Unless it cuts hand-drawing errors or raises output, the extra cost will cut the £420,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Profit depends on the contribution from each hull covering the fixed cost base",
-            "High fixed costs create operating gearing, so a fall in orders hits profit sharply"
+            "Fixed costs are paid even when output falls, and a CAD system would raise them further"
           ],
           "application_max_2": [
             "620 hulls at £9,600 each with a £6,100 variable cost",
-            "500 hulls needed to cover £1,750,000 fixed costs, leaving a 120-hull cushion"
+            "620 hulls a year and the proposed CAD system costs £150,000"
           ],
           "analysis_max_2": [
             "£3,500 contribution per hull gives £2,170,000 total and £420,000 profit",
-            "Losing 120 orders would wipe out the £420,000 profit"
+            "The extra cost cuts profit unless CAD reduces design errors or raises output"
           ]
         },
         "qwen_marking_keys": {

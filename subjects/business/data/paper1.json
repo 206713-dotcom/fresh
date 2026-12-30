@@ -300202,19 +300202,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
-        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nHigh fixed costs create operating gearing, so a fall in orders hits profit sharply [k]. Pellow must sell 500 hulls to cover £1,750,000 fixed costs, leaving a 120-hull cushion [app]. Losing those 120 orders would wipe out the £420,000 profit, leaving fixed costs only just covered [an].",
+        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nFixed costs are paid even when output falls, and a CAD system would raise them further [k]. Pellow makes 620 hulls a year while the proposed system costs £150,000 [app]. Unless it cuts hand-drawing errors or raises output, the extra cost will cut the £420,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Profit depends on the contribution from each hull covering the fixed cost base",
-            "High fixed costs create operating gearing, so a fall in orders hits profit sharply"
+            "Fixed costs are paid even when output falls, and a CAD system would raise them further"
           ],
           "application_max_2": [
             "620 hulls at £9,600 each with a £6,100 variable cost",
-            "500 hulls needed to cover £1,750,000 fixed costs, leaving a 120-hull cushion"
+            "620 hulls a year and the proposed CAD system costs £150,000"
           ],
           "analysis_max_2": [
             "£3,500 contribution per hull gives £2,170,000 total and £420,000 profit",
-            "Losing 120 orders would wipe out the £420,000 profit"
+            "The extra cost cuts profit unless CAD reduces design errors or raises output"
           ]
         },
         "qwen_marking_keys": {
@@ -308632,19 +308632,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Penhallow Fish Processors Ltd's profit is affected by 240,000 packs a year.",
-        "model_answer": "At 240,000 packs, total contribution is £552,000, or £2.30 per pack [k]. Each pack sells for £5.50 and costs £3.20 in fish and ice, leaving £2.30 [app]. After £460,000 fixed costs for quay lease and chillers, annual profit is £92,000 [an].\n\nThe slim £2.30 contribution means profit is easily eroded by higher fish or ice prices [k]. Penhallow buys fish and ice for 240,000 packs while supermarkets pay £5.50 per pack [app]. Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin [an].",
+        "model_answer": "At 240,000 packs, total contribution is £552,000, or £2.30 per pack [k]. Each pack sells for £5.50 and costs £3.20 in fish and ice, leaving £2.30 [app]. After £460,000 fixed costs for quay lease and chillers, annual profit is £92,000 [an].\n\nProfit is sensitive because output sits close to the level needed to cover the £460,000 fixed costs [k]. At 240,000 packs, Penhallow lies only 40,000 above its 200,000-pack break-even point [app]. Losing those 40,000 packs would remove £92,000 contribution and wipe out the annual profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "At 240,000 packs, total contribution is £552,000 from £2.30 per pack",
-            "The slim £2.30 contribution means profit is easily eroded by higher variable costs"
+            "Profit is sensitive because output sits close to the level needed to cover the £460,000 fixed costs"
           ],
           "application_max_2": [
             "240,000 packs at £5.50 with £3.20 fish and ice cost",
-            "240,000 packs a year sold to supermarkets at £5.50 per pack"
+            "240,000 packs lies only 40,000 above the 200,000-pack break-even point"
           ],
           "analysis_max_2": [
             "£552,000 total contribution less £460,000 fixed costs leaves £92,000 profit",
-            "Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin"
+            "Losing 40,000 packs would remove £92,000 contribution and wipe out annual profit"
           ]
         },
         "qwen_marking_keys": {
@@ -327549,19 +327549,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why fixed supply contracts at £13.40 matter to Selworth Metals.",
-        "model_answer": "A fixed supply contract lets Selworth plan its contribution and profit with confidence [k]. Selworth sells 55,000 brackets at £13.40 while steel and cutting gas cost £6.40 each [app]. The £7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs [an].\n\nA fixed price also means the £7 contribution must cover fixed costs through sales volume [k]. Selworth needs 42,000 brackets to cover £294,000 fixed costs, leaving a 13,000-bracket cushion [app]. Each bracket lost removes £7 profit, so a 13,000-unit fall would erase the £91,000 profit [an].",
+        "model_answer": "A fixed supply contract lets Selworth plan its contribution and profit with confidence [k]. Selworth sells 55,000 brackets at £13.40 while steel and cutting gas cost £6.40 each [app]. The £7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs [an].\n\nA fixed contract price also stops Selworth passing higher input costs on to buyers [k]. Steel and cutting gas cost £6.40 per bracket while the selling price stays at £13.40 [app]. If those input costs rise, Selworth must absorb them and its £91,000 profit falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A fixed supply contract lets Selworth plan contribution and profit with confidence",
-            "A fixed price means the £7 contribution must cover fixed costs through sales volume"
+            "A fixed contract price stops Selworth passing higher input costs on to buyers"
           ],
           "application_max_2": [
             "55,000 brackets at £13.40 with steel and cutting gas at £6.40",
-            "42,000 brackets needed to cover £294,000 fixed costs, leaving a 13,000-bracket cushion"
+            "Steel and cutting gas cost £6.40 per bracket while the price stays at £13.40"
           ],
           "analysis_max_2": [
             "£7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs",
-            "A fall of 13,000 units would erase the £91,000 profit"
+            "If input costs rise, Selworth absorbs them and its £91,000 profit falls"
           ]
         },
         "qwen_marking_keys": {
@@ -455932,7 +455932,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Redclay Roof Tiles of rising clay costs.",
-        "model_answer": "Clay is a direct material, so higher prices raise cost of sales and cut gross profit [k]. Redclay spends £15,000 a month on clay while monthly tile sales reach £52,000 [app]. Higher clay costs squeeze the margin unless partners raise prices or find cheaper clay [an].\n\nRising input costs can also leave less cash for wages and other monthly bills [k]. Redclay's 20 workers split into 8 moulding and 12 firing and packing tiles [app]. More spending on clay may leave less cash for those workers and other costs [an].",
+        "model_answer": "Clay is a direct material, so higher prices raise cost of sales and cut gross profit [k]. Redclay spends £15,000 a month on clay while monthly tile sales reach £52,000 [app]. Higher clay costs squeeze the margin unless partners raise prices or find cheaper clay [an].\n\nRising input costs can also leave less cash for wages and other bills [k]. Clay takes £15,000 of Redclay's £52,000 monthly sales, leaving £37,000 for 20 workers [app]. More clay spending would leave even less cash for those workers and other costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Clay is a direct material, so a higher price raises cost of sales and reduces gross profit",
@@ -455940,7 +455940,7 @@
           ],
           "application_max_2": [
             "£15,000 a month on clay while monthly tile sales reach £52,000",
-            "20 workers split into eight moulding and twelve firing and packing tiles"
+            "Clay takes £15,000 of £52,000 monthly sales, leaving £37,000 for 20 workers"
           ],
           "analysis_max_2": [
             "Higher clay costs squeeze the margin unless prices rise or cheaper clay is found",
@@ -603508,19 +603508,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Yarmouth Nets Ltd might be making a loss from 250 nets a year.",
-        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nA loss continues unless contribution rises enough to cover fixed costs [k]. Yarmouth needs about 417 nets at £120 to break even, but 12 net-makers produce 250 a year [app]. Selling more nets or raising contribution per net would reduce the loss, while 250 leaves a shortfall [an].",
+        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nCustom nets made one at a time prevent batch production and keep output low [k]. Yarmouth's 12 net-makers complete only 250 nets a year, each sized for a particular vessel [app]. Without standard runs, the firm cannot spread its £50,000 fixed costs over more nets [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "250 custom nets bring £30,000 contribution against £50,000 fixed costs",
-            "A loss continues unless contribution rises enough to cover fixed costs"
+            "Custom nets made one at a time prevent batch production and keep output low"
           ],
           "application_max_2": [
             "Each £260 net costs £140 in materials and labour, leaving £120",
-            "12 net-makers produce 250 nets a year against 417 needed to break even"
+            "12 net-makers complete only 250 nets a year, each sized for a particular vessel"
           ],
           "analysis_max_2": [
             "Contribution falls £20,000 short, so Yarmouth makes a £20,000 loss",
-            "More nets or higher contribution would reduce the loss"
+            "Without standard runs, fixed costs of £50,000 cannot be spread over more nets"
           ]
         },
         "qwen_marking_keys": {
@@ -609959,19 +609959,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProfit is exposed because the £289,000 fixed costs must be covered before any gain arises [k]. Harbourside needs 3,400 packs to break even, so 4,500 packs give only a 1,100-pack cushion [app]. Losing those 1,100 packs would remove the entire £93,500 profit while fixed cold-store costs continue [an].",
+        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nA Reykjavik base would raise transport costs because London is far away [k]. Harbourside sells 4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port [app]. Those extra freight costs would cut the £93,500 profit unless fresher fish offsets them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Harbourside earns £85 contribution from each of 4,500 frozen packs",
-            "The £289,000 fixed costs must be covered before any gain arises"
+            "A Reykjavik base would raise transport costs because London is far away"
           ],
           "application_max_2": [
             "4,500 packs at £140 with £55 variable cost",
-            "3,400 packs needed to break even, leaving a 1,100-pack cushion"
+            "4,500 packs a year to London supermarkets, 800 km farther from a Reykjavik port"
           ],
           "analysis_max_2": [
             "£382,500 total contribution leaves £93,500 profit after fixed costs",
-            "Losing 1,100 packs would remove the entire £93,500 profit"
+            "Extra freight costs would cut the £93,500 profit unless fresher fish offsets them"
           ]
         },
         "qwen_marking_keys": {
@@ -613120,19 +613120,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nFixed costs make that £92 contribution essential for reaching break-even [k]. Lindenvale needs 3,300 loaves to cover £303,600 fixed costs, so its 4,300 output gives a 1,000-loaf margin [app]. Losing 1,000 sales would wipe out the £92,000 profit, showing how sensitive profit is to price and cost changes [an].",
+        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nSlow dough preparation leaves spare oven capacity at night [k]. Lindenvale bakes 4,300 loaves a year in four ovens while dough preparation slows the line [app]. Buying pre-mixed dough could fill that spare capacity, spreading the £303,600 fixed costs and lifting profit even if the £58 variable cost rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "£92 difference between £150 price and £58 variable cost is contribution per loaf",
-            "Fixed costs make the £92 contribution essential for reaching break-even"
+            "Slow dough preparation leaves spare oven capacity at night"
           ],
           "application_max_2": [
             "4,300 loaves give £395,600 towards £303,600 fixed costs",
-            "3,300 loaves needed to break even, leaving a 1,000-loaf margin"
+            "4,300 loaves a year in four ovens while dough preparation slows the line"
           ],
           "analysis_max_2": [
             "After fixed costs, annual profit is £92,000",
-            "Losing 1,000 sales would wipe out the £92,000 profit"
+            "Pre-mixed dough could fill spare capacity, spreading £303,600 fixed costs and lifting profit"
           ]
         },
         "qwen_marking_keys": {
@@ -621194,19 +621194,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Cramlington Sensors Ltd makes a profit from 40,000 sensors a year.",
-        "model_answer": "Cramlington makes a £3.75 contribution on every sensor, giving £150,000 from 40,000 units [k]. Sensors sell for £7.50 and cost £3.75 each in silicon and casings [app]. After £100,000 fixed costs, the firm earns £50,000 annual profit [an].\n\nFixed costs mean profit only begins once output passes a break-even threshold [k]. Cramlington needs about 26,667 sensors to cover £100,000, so 40,000 units give a 13,333-sensor cushion [app]. Each lost sensor removes £3.75 contribution, so a fall of 13,333 units would wipe out the £50,000 profit [an].",
+        "model_answer": "Cramlington makes a £3.75 contribution on every sensor, giving £150,000 from 40,000 units [k]. Sensors sell for £7.50 and cost £3.75 each in silicon and casings [app]. After £100,000 fixed costs, the firm earns £50,000 annual profit [an].\n\nAutomated test benches reduce faulty sensors, so fewer units are wasted before sale [k]. Cramlington runs 40,000 units a year on three lines and is considering a robot cell for testing [app]. Better testing cuts the cost of rejects and protects the £50,000 profit from faulty returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Cramlington makes £3.75 contribution on every sensor, giving £150,000 from 40,000 units",
-            "Fixed costs mean profit begins only once output passes break-even"
+            "Automated test benches reduce faulty sensors, so fewer units are wasted"
           ],
           "application_max_2": [
             "40,000 sensors at £7.50 with £3.75 variable cost",
-            "About 26,667 sensors needed to cover £100,000 fixed costs, leaving a 13,333-sensor cushion"
+            "40,000 units a year on three lines with a robot cell being considered for testing"
           ],
           "analysis_max_2": [
             "After £100,000 fixed costs, the firm earns £50,000 annual profit",
-            "A fall of 13,333 units would wipe out the £50,000 profit"
+            "Better testing cuts reject costs and protects the £50,000 profit from returns"
           ]
         },
         "qwen_marking_keys": {
@@ -621321,19 +621321,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how selling 150,000 shirts a year at £2.80 affects Dunbar Textiles Ltd's profit.",
-        "model_answer": "Profit comes from contribution on each shirt sold, less annual fixed costs [k]. Dunbar sells 150,000 shirts at £2.80 with a £1.40 variable cost and £105,000 fixed costs [app]. Each shirt leaves £1.40, giving £210,000 contribution and £105,000 annual profit [an].\n\nA thin contribution margin makes profit sensitive to small changes in variable cost [k]. Dunbar's £2.80 price is only twice the £1.40 cost of cotton and dye for each shirt [app]. Any rise in cotton or dye cost would absorb much of the £105,000 profit [an].",
+        "model_answer": "Profit comes from contribution on each shirt sold, less annual fixed costs [k]. Dunbar sells 150,000 shirts at £2.80 with a £1.40 variable cost and £105,000 fixed costs [app]. Each shirt leaves £1.40, giving £210,000 contribution and £105,000 annual profit [an].\n\nProfit is sensitive because £105,000 fixed costs absorb half of the £210,000 contribution [k]. Dunbar sells 150,000 shirts at £2.80, leaving £1.40 each towards those fixed costs [app]. Any rise in cotton or dye costs therefore falls straight on the £105,000 profit because fixed costs cannot fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Profit comes from contribution earned on each shirt sold, less annual fixed costs",
-            "A thin contribution margin makes profit sensitive to small changes in variable cost"
+            "Profit is sensitive because £105,000 fixed costs absorb half of the £210,000 contribution"
           ],
           "application_max_2": [
             "150,000 shirts at £2.80 with £1.40 variable cost and £105,000 fixed costs",
-            "£2.80 price is only twice the £1.40 cotton and dye cost per shirt"
+            "150,000 shirts at £2.80 leave £1.40 each towards fixed costs"
           ],
           "analysis_max_2": [
             "£1.40 contribution per shirt gives £210,000 total and £105,000 profit",
-            "Any rise in cotton or dye cost would absorb a large share of profit"
+            "Any rise in cotton or dye costs falls straight on the £105,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -623044,19 +623044,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Rossendale Footwear Ltd's profit is affected by its fixed costs and 70,000-unit output.",
-        "model_answer": "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000 in total [k]. Each shoe sells for £5.40 and costs £2.70 in leather and soles, while fixed costs are £108,000 [app]. Annual profit is £81,000 once fixed costs are paid [an].\n\nMargin of safety shows how far output can fall before a loss appears [k]. Rossendale needs 40,000 shoes to cover £108,000 fixed costs, so 70,000 output provides a 30,000-shoe cushion [app]. A fall of 30,000 sales would remove £81,000 contribution and leave only break-even output [an].",
+        "model_answer": "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000 in total [k]. Each shoe sells for £5.40 and costs £2.70 in leather and soles, while fixed costs are £108,000 [app]. Annual profit is £81,000 once fixed costs are paid [an].\n\nFaulty stitching wastes leather and soles, raising variable cost per shoe [k]. Rossendale makes 70,000 shoes on two lines and wants to cut faulty stitching [app]. Fewer faults reduce wastage and rework, so the same output costs less and the £81,000 profit rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000",
-            "Margin of safety shows how far output can fall before a loss appears"
+            "Faulty stitching wastes leather and soles, raising variable cost per shoe"
           ],
           "application_max_2": [
             "70,000 shoes at £5.40 with £2.70 variable cost and £108,000 fixed costs",
-            "40,000 shoes needed to cover £108,000 fixed costs, giving a 30,000-shoe cushion"
+            "70,000 shoes on two lines and the manager wants to cut faulty stitching"
           ],
           "analysis_max_2": [
             "Annual profit is £81,000 once fixed costs are paid",
-            "A fall of 30,000 sales would remove £81,000 contribution and leave break-even output"
+            "Fewer faults reduce wastage and rework, so the same output costs less and profit rises"
           ]
         },
         "qwen_marking_keys": {
@@ -629036,19 +629036,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Tavistock Tours Ltd's profit is affected by carrying 26,000 passengers a year.",
-        "model_answer": "Tavistock collects £6.50 from each of its 26,000 passengers after paying fuel and guide costs [k]. Tickets cost £13 and variable cost is £6.50, yielding £169,000 total contribution [app]. After £84,500 fixed costs, annual profit is £84,500 [an].\n\nBecause fixed costs are fixed, the first 13,000 passengers only cover them [k]. Tavistock's 26,000 passengers lie 13,000 above its break-even number [app]. The extra 13,000 passengers each add £6.50 profit, so losing any sales reduces the £84,500 profit [an].",
+        "model_answer": "Tavistock collects £6.50 from each of its 26,000 passengers after paying fuel and guide costs [k]. Tickets cost £13 and variable cost is £6.50, yielding £169,000 total contribution [app]. After £84,500 fixed costs, annual profit is £84,500 [an].\n\nA depot nearer the hotels would shorten coach journeys and cut fuel and guide costs [k]. Tavistock carries 26,000 passengers a year from one depot, paying £6.50 each for fuel and guides [app]. Lower running costs per passenger would raise the £84,500 profit without changing the £13 ticket price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Tavistock collects £6.50 from each of its 26,000 passengers after fuel and guide costs",
-            "The first 13,000 passengers only cover fixed costs"
+            "A depot nearer the hotels would shorten coach journeys and cut fuel and guide costs"
           ],
           "application_max_2": [
             "26,000 passengers at £13 with £6.50 variable cost yielding £169,000 contribution",
-            "26,000 passengers lie 13,000 above break-even"
+            "26,000 passengers a year from one depot, paying £6.50 each for fuel and guides"
           ],
           "analysis_max_2": [
             "After £84,500 fixed costs, annual profit is £84,500",
-            "The extra 13,000 passengers each add £6.50 profit, so losing sales reduces the £84,500 profit"
+            "Lower running costs per passenger would raise the £84,500 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -630812,19 +630812,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe heavy £640,000 fixed cost base makes profit vulnerable to a fall in output [k]. Porto needs 16,000 pairs to break even, so current output is only 4,000 pairs above that level [app]. Losing 4,000 pairs of sales would remove £160,000 contribution and erase the entire profit [an].",
+        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nPorto can take the retailer's 5,000-pair order without adding fixed costs [k]. The offer pays £60 a pair against a £45 variable cost, while current output is 20,000 pairs a year [app]. Accepting uses spare capacity and adds £75,000 to profit, raising it from £160,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
-            "The heavy £640,000 fixed cost base makes profit vulnerable to a fall in output"
+            "Porto can take the retailer's 5,000-pair order without adding fixed costs"
           ],
           "application_max_2": [
             "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
-            "16,000 pairs needed to break even, leaving a 4,000-pair cushion"
+            "Offer pays £60 a pair against £45 variable cost, with current output of 20,000 pairs"
           ],
           "analysis_max_2": [
             "The remaining annual profit is £160,000",
-            "Losing 4,000 pairs would remove £160,000 contribution and erase profit"
+            "Accepting uses spare capacity and adds £75,000 to profit from £160,000"
           ]
         },
         "qwen_marking_keys": {

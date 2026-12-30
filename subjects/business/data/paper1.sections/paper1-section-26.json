@@ -2133,19 +2133,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Penhallow Fish Processors Ltd's profit is affected by 240,000 packs a year.",
-        "model_answer": "At 240,000 packs, total contribution is £552,000, or £2.30 per pack [k]. Each pack sells for £5.50 and costs £3.20 in fish and ice, leaving £2.30 [app]. After £460,000 fixed costs for quay lease and chillers, annual profit is £92,000 [an].\n\nThe slim £2.30 contribution means profit is easily eroded by higher fish or ice prices [k]. Penhallow buys fish and ice for 240,000 packs while supermarkets pay £5.50 per pack [app]. Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin [an].",
+        "model_answer": "At 240,000 packs, total contribution is £552,000, or £2.30 per pack [k]. Each pack sells for £5.50 and costs £3.20 in fish and ice, leaving £2.30 [app]. After £460,000 fixed costs for quay lease and chillers, annual profit is £92,000 [an].\n\nProfit is sensitive because output sits close to the level needed to cover the £460,000 fixed costs [k]. At 240,000 packs, Penhallow lies only 40,000 above its 200,000-pack break-even point [app]. Losing those 40,000 packs would remove £92,000 contribution and wipe out the annual profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "At 240,000 packs, total contribution is £552,000 from £2.30 per pack",
-            "The slim £2.30 contribution means profit is easily eroded by higher variable costs"
+            "Profit is sensitive because output sits close to the level needed to cover the £460,000 fixed costs"
           ],
           "application_max_2": [
             "240,000 packs at £5.50 with £3.20 fish and ice cost",
-            "240,000 packs a year sold to supermarkets at £5.50 per pack"
+            "240,000 packs lies only 40,000 above the 200,000-pack break-even point"
           ],
           "analysis_max_2": [
             "£552,000 total contribution less £460,000 fixed costs leaves £92,000 profit",
-            "Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin"
+            "Losing 40,000 packs would remove £92,000 contribution and wipe out annual profit"
           ]
         },
         "qwen_marking_keys": {
