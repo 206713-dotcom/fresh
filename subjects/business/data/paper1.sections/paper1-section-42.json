@@ -559,29 +559,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairmount Textiles in deciding whether it should introduce a team-based bonus instead of job rotation.",
-        "model_answer": "Point 1: [k] Group rewards can quickly lift effort across a workforce [app] A team bonus at Fairmount Textiles rewards the 130 machinists for hitting output targets [an] It could recover production lost to 11% absence and raise morale across all 130 workers.\n\nPoint 2: [k] Shared bonuses can allow free-riding [app] Some of the 130 machinists at Fairmount Textiles could rely on others while keeping the bonus [an] Meanwhile rotation would tackle the repetitive tasks that caused the low morale in the survey.\n\nConclusion: Adopt job rotation first to address boredom and the repetitive tasks behind low morale Add a team-based bonus later once workers are multi-skilled and the £9.4 million output is stable.",
+        "question_text": "Explain why low morale and repetitive work may lower Fairmount Textiles' output.",
+        "model_answer": "Doing one repetitive task all day reduces concentration and willingness to work hard [k]. Fairmount Textiles employs 130 machinists weaving denim on repetitive work [app]. Bored workers produce fewer metres and make more errors, lowering output per hour [an].\n\nLow morale also shows up as higher absence from the workplace [k]. Absenteeism has risen to 11% and the staff survey reported low morale [app]. Eleven per cent of 130 machinists missing means less production time and more coverage cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Group rewards can quickly lift effort across a workforce",
-            "Shared bonuses can allow free-riding"
+            "Repetitive work reduces concentration and willingness to work hard",
+            "Low morale raises absenteeism"
           ],
           "application_max_2": [
-            "A team bonus rewards 130 machinists at Fairmount Textiles for hitting output targets",
-            "Rotation would tackle the repetitive tasks behind the survey's low morale"
+            "130 machinists on repetitive denim weaving",
+            "Absenteeism at 11% and survey showing low morale"
           ],
           "analysis_max_2": [
-            "The bonus could recover 11% absence losses but may let some free-ride",
-            "Rotation addresses the root cause of boredom among the 130 workers"
+            "Bored workers produce fewer metres and more errors",
+            "Missing machinists reduce production time and raise cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fairmount Textiles",
-            "£9.4 million",
+            "130 machinists",
+            "denim",
             "11%",
-            "job rotation",
-            "morale"
+            "low morale",
+            "repetitive",
+            "Fairmount Textiles"
           ]
         }
       },
@@ -2931,29 +2932,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hexham Radios in deciding whether it should use printed handouts rather than an intranet.",
-        "model_answer": "Point 1: [k] Printed handouts reach staff without relying on computer access and stay visible. [app] At Hexham Radios they could be pinned near machines so all 58 assembly workers see specifications. [an] Constant reminders may cut the six assembly errors, supporting £5.9 million of sales.\n\nPoint 2: [k] An intranet stores the latest version and cannot be lost or outdated. [app] The six wrongly assembled radios at Hexham Radios came from missed email attachments, a problem paper updates could repeat. [an] A single controlled source keeps every worker on current specifications.",
+        "question_text": "Explain why email attachments have failed as a communication method for Hexham Radios.",
+        "model_answer": "A message has to be opened and understood before it can guide production work [k]. Hexham Radios emails specifications as attachments that many of its 58 assembly workers never open [app]. Unread instructions leave workers guessing, so they fit parts the wrong way [an].\n\nOne-way email offers no immediate chance for workers to check understanding [k]. Six radios were assembled incorrectly from specifications sent this way [app]. Errors then need costly rework and may delay orders worth part of £5,900,000 sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Printed handouts reach staff without computers and stay visible",
-            "Intranet stores latest version and cannot be lost"
+            "Messages must be opened and understood to guide work",
+            "One-way email gives no feedback to check understanding"
           ],
           "application_max_2": [
-            "Handouts pinned near machines for 58 Hexham Radios workers",
-            "Six wrong radios from missed attachments at Hexham Radios"
+            "Specification emails ignored by many of 58 assembly workers",
+            "Six radios assembled incorrectly from specifications"
           ],
           "analysis_max_2": [
-            "Constant reminders may cut six errors and support £5.9 million",
-            "Single controlled source keeps workers on current specs"
+            "Unread instructions cause wrong assembly",
+            "Errors cause rework and delayed orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Hexham Radios",
-            "£5.9 million",
+            "email attachments",
+            "specifications",
+            "58 assembly workers",
             "six radios",
-            "intranet",
-            "printed handouts"
+            "£5,900,000",
+            "Hexham Radios"
           ]
         }
       },
@@ -3179,29 +3181,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yewtree Publishing in deciding whether it should hire another director rather than appoint team leaders.",
-        "model_answer": "Point 1: [k] A second director brings senior experience and shares the workload. [app] At Yewtree Publishing this would help manage the five editorial teams behind £4.5 million of sales. [an] Senior judgement could improve decisions and relieve the overloaded managing director.\n\nPoint 2: [k] Team leaders widen management capacity at lower cost and stay close to staff. [app] Splitting five teams between two leaders gives about three and two teams each, supporting the 40 employees directly. [an] Closer daily guidance beats a distant director for the Oxford team.",
+        "question_text": "Explain why weak support from one managing director may harm Yewtree Publishing.",
+        "model_answer": "Team leaders need support and clear priorities from above to work effectively [k]. At Yewtree Publishing five editorial teams report directly to a managing director who cannot support them all [app]. Without guidance, editors face unclear priorities and delayed decisions on local history books [an].\n\nOverloading one manager widens the span of control and slows decisions [k]. The managing director already carries five teams and 40 staff at Yewtree [app]. Problems stay unnoticed while approvals queue, lowering editorial quality and sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Second director brings senior experience and shares workload",
-            "Team leaders widen capacity cheaply and stay close to staff"
+            "Team leaders need managerial support and clear priorities",
+            "Overloading a manager widens span of control and slows decisions"
           ],
           "application_max_2": [
-            "Managing five editorial teams and £4.5 million of sales",
-            "Splitting five teams between two leaders for 40 Oxford employees"
+            "Five editorial teams reporting directly to one managing director",
+            "Managing director carrying five teams and 40 staff"
           ],
           "analysis_max_2": [
-            "Senior judgement improves decisions and relieves overload",
-            "Closer daily guidance beats a distant director"
+            "Unclear priorities delay decisions on books",
+            "Queued approvals lower editorial quality and sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Yewtree Publishing",
-            "£4.5 million",
             "five editorial teams",
-            "team leaders",
-            "spans of control"
+            "managing director",
+            "40 staff",
+            "local history books",
+            "Yewtree Publishing",
+            "Oxford"
           ]
         }
       },
@@ -3548,29 +3551,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakridge Hardware in deciding whether it should offer flexible working hours instead of a sales bonus.",
-        "model_answer": "Point 1: [k] Flexible hours improve work-life balance and can lift morale at little cost. [app] The 38 staff at Oakridge Hardware in Bristol would gain from better balance without a bonus payment. [an] Higher morale may reduce turnover and support steady service.\n\nPoint 2: [k] A bonus directly rewards the effort needed to raise sales. [app] Assistants at Oakridge Hardware stopped suggesting improvements because pay ignores effort, an issue linked to £2.9 million of sales. [an] Linking pay to results gives a clear reason to help customers and propose ideas.",
+        "question_text": "Explain why suggestions from shop staff are valuable to Oakridge Hardware.",
+        "model_answer": "Frontline staff see customer problems and practical fixes that managers may miss [k]. At Oakridge Hardware several assistants stopped suggesting improvements [app]. Those lost ideas leave service, stock and layout problems unresolved [an].\n\nShop floor ideas can improve efficiency and protect sales [k]. The 38 staff serve customers behind £2,900,000 of annual sales [app]. Without their input, the shop loses low cost improvements that rivals may copy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flexible hours improve work-life balance and morale",
-            "Bonus directly rewards effort and results"
+            "Frontline staff see customer problems and practical fixes",
+            "Shop floor ideas improve efficiency and protect sales"
           ],
           "application_max_2": [
-            "38 Bristol staff gaining balance without bonus cost",
-            "Unrewarded effort at Oakridge Hardware linked to £2.9 million of sales"
+            "Several assistants stopped suggesting improvements",
+            "38 shop staff behind £2,900,000 annual sales"
           ],
           "analysis_max_2": [
-            "Higher morale may cut turnover and steady service",
-            "Pay-linked results motivate customer help and ideas"
+            "Lost ideas leave service and stock problems unresolved",
+            "Shop loses low cost improvements rivals may copy"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "38 shop staff",
+            "suggesting improvements",
+            "£2,900,000",
+            "shop floor",
             "Oakridge Hardware",
-            "£2.9 million",
-            "same pay",
-            "sales bonus",
-            "flexible working hours"
+            "Bristol"
           ]
         }
       },
@@ -4411,29 +4415,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kettering Adhesives in deciding whether it should use training talks rather than plain-language posters.",
-        "model_answer": "Point 1: [k] Training talks let workers ask questions and show understanding. [app] At Kettering Adhesives they would directly tackle the two minor accidents and language barriers among 57 workers. [an] Two-way explanation corrects misunderstanding faster than a poster.\n\nPoint 2: [k] Posters are cheap, permanent and reach everyone. [app] Plain-language posters at Kettering Adhesives would stay on the shop floor without interrupting £5.5 million of production. [an] Constant reminders reinforce safety rules long after a talk ends.\n\nConclusion: Posters are the better foundation because they are permanent and reach all 57 staff. Kettering Adhesives should install posters as a constant guide and use short talks to explain them, improving safety communication and protecting £5.5 million.",
+        "question_text": "Explain why the two minor accidents are costly for Kettering Adhesives.",
+        "model_answer": "Workplace accidents impose direct costs through injury, absence and disrupted output [k]. Two minor accidents occurred at Kettering Adhesives after safety notices were misunderstood [app]. Covering injured staff and stopping work while the cause is checked adds expense [an].\n\nSafety failures also expose an employer to legal scrutiny and reputational damage [k]. The Kettering plant employs 57 workers and relies on £5,500,000 of annual sales [app]. Fines or doubts about its safety record could unsettle customers and raise insurance costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training talks allow questions and check understanding",
-            "Posters are cheap, permanent and reach everyone"
+            "Workplace accidents cause direct costs through injury, absence and disruption",
+            "Safety failures damage reputation and invite legal scrutiny"
           ],
           "application_max_2": [
-            "Tackling two accidents and language barriers among 57 workers",
-            "Posters on shop floor without interrupting £5.5 million production"
+            "Two minor accidents at Kettering plant",
+            "57 workers and £5,500,000 annual sales"
           ],
           "analysis_max_2": [
-            "Two-way explanation corrects misunderstanding fast",
-            "Constant reminders reinforce rules after talks"
+            "Cover and stopped work add expense",
+            "Fines and safety doubts unsettle customers and raise insurance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "two minor accidents",
+            "57 plant workers",
+            "safety notices",
+            "£5,500,000",
             "Kettering Adhesives",
-            "£5.5 million",
-            "technical language",
-            "plain-language posters",
-            "language barriers"
+            "Northampton"
           ]
         }
       },
@@ -4534,29 +4539,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingswood Plastics in deciding whether it should offer a team-based reward rather than job enlargement.",
-        "model_answer": "Point 1: [k] A team reward gives all staff a shared goal and can raise output quickly. [app] At Kingswood Plastics it could motivate the 84 operators and protect £8.8 million of components. [an] Cooperation around a common target may lift short-term results.\n\nPoint 2: [k] Job enlargement changes the repetitive work itself. [app] Boredom from one task all day caused three operators to leave at Kingswood Plastics, a cause a reward ignores. [an] More variety addresses the root cause and builds flexible skills.\n\nConclusion: Job enlargement is the better choice because it tackles boredom directly. Kingswood Plastics should introduce variety first, then add a team-based reward once the workforce is more flexible and stable, protecting £8.8 million.",
+        "question_text": "Explain why three operators leaving last month is costly for Kingswood Plastics.",
+        "model_answer": "Replacing departing staff requires advertising, selection and training that cost money [k]. Three operators left Kingswood Plastics last month out of 84 machine operators [app]. Covering their shifts adds overtime or temporary labour while their replacements learn [an].\n\nExperienced machine operators work faster and with fewer defects than newcomers [k]. The firm's 84 operators generate £8,800,000 of output each year [app]. Losing trained staff slows moulding and reduces the output each worker contributes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team reward gives shared goal and raises output",
-            "Job enlargement changes repetitive work itself"
+            "Turnover imposes recruitment and training costs",
+            "Experienced operators work faster with fewer defects than newcomers"
           ],
           "application_max_2": [
-            "Motivating 84 operators to protect £8.8 million of components",
-            "Three operators leaving due to boredom at Kingswood Plastics"
+            "Three operators left out of 84 machine operators",
+            "84 operators generating £8,800,000 output"
           ],
           "analysis_max_2": [
-            "Cooperation may lift short-term results",
-            "Variety addresses root cause and builds flexibility"
+            "Overtime or temporary cover needed while replacements learn",
+            "Loss of trained staff slows moulding and cuts output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "three operators",
+            "84 machine operators",
+            "£8,800,000",
+            "boredom",
             "Kingswood Plastics",
-            "£8.8 million",
-            "three left last month",
-            "job enlargement",
-            "team-based reward"
+            "Wolverhampton"
           ]
         }
       },
@@ -5028,29 +5034,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashford Packaging in deciding whether it should offer empowerment instead of fringe benefits.",
-        "model_answer": "Point 1: [k] Empowerment gives staff control over work methods and ownership. [app] At Ashford Packaging it could raise motivation among the 72 workers at little direct cost. [an] Greater responsibility may improve commitment and initiative.\n\nPoint 2: [k] Fringe benefits improve the terms staff actually cited. [app] Exit interviews at Ashford Packaging blamed poor terms for four workers leaving to competitors. [an] Better benefits directly tackle that stated cause and aid retention.\n\nConclusion: Fringe benefits are the better first choice because poor terms drove the four leavers. Ashford Packaging should introduce targeted benefits first, then extend empowerment, so staff gain better terms and more responsibility while protecting £7.1 million.",
+        "question_text": "Explain why exit interviews showing poor terms matter to Ashford Packaging.",
+        "model_answer": "Exit interviews give managers direct evidence about why employees resign [k]. Four experienced workers left Ashford Packaging for competitors and cited poor terms at their exit interviews [app]. Their answers point to terms and benefits rather than personal reasons [an].\n\nPersistent poor terms will keep pushing skilled staff towards rival employers [k]. Ashford gives its 72 factory workers no extra benefits despite £7,100,000 of annual contracts [app]. Ignoring that evidence risks further resignations and harder recruitment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Empowerment gives control and ownership at low cost",
-            "Fringe benefits improve the terms staff cited"
+            "Exit interviews give direct evidence about reasons for resigning",
+            "Persistent poor terms push skilled staff to rival employers"
           ],
           "application_max_2": [
-            "Motivating 72 Ashford Packaging workers cheaply",
-            "Poor terms cited by four leavers to competitors"
+            "Four experienced workers left citing poor terms",
+            "72 factory workers with no extra benefits and £7,100,000 contracts"
           ],
           "analysis_max_2": [
-            "Responsibility may improve commitment",
-            "Better benefits tackle stated cause and retention"
+            "Answers point to terms and benefits",
+            "Ignoring evidence risks further resignations and recruitment difficulty"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ashford Packaging",
-            "£7.1 million",
+            "exit interviews",
             "four experienced workers",
-            "fringe benefits",
-            "empowerment"
+            "poor terms",
+            "72 factory workers",
+            "£7,100,000",
+            "Ashford Packaging",
+            "Maidstone"
           ]
         }
       },
@@ -5151,29 +5159,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cloverdale Care in deciding whether it should adopt a laissez-faire style rather than a transactional style.",
-        "model_answer": "Point 1: [k] Laissez-faire lets experienced carers use their judgement. [app] At Cloverdale Care it could allow skilled staff to tailor care in three homes. [an] Freedom may improve quality where carers are competent.\n\nPoint 2: [k] Transactional leadership sets clear standards and regular contact. [app] Supervisors rarely visit the three homes and two carers resigned, so staff are unsupported. [an] Defined targets and reviews would reduce inconsistency across £9.8 million of fees.\n\nConclusion: A transactional style is the better choice because staff currently lack support. Cloverdale Care should set clear standards and visit homes regularly, allowing more freedom only once consistency improves and £9.8 million of fees are secure.",
+        "question_text": "Explain why consistent care standards across three homes matter to Cloverdale Care.",
+        "model_answer": "Care homes must keep quality and safety consistent wherever residents live [k]. Cloverdale Care runs three homes with 120 care workers and £9,800,000 in annual fees [app]. Uneven standards between homes could lead to complaints, inspection failures and lost residents [an].\n\nSupervisors who rarely visit cannot see poor practice or support struggling staff [k]. In Cloverdale's homes supervisors rarely visit, staff feel unsupported and two resigned [app]. Unnoticed problems can grow into neglect or safety failures that damage trust [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Laissez-faire lets experienced staff use judgement",
-            "Transactional sets clear standards and contact"
+            "Care homes must keep quality and safety consistent across sites",
+            "Supervisors who rarely visit cannot spot poor practice or support staff"
           ],
           "application_max_2": [
-            "Tailoring care in three Cloverdale Care homes",
-            "Rare supervisor visits and two resignations across £9.8 million"
+            "Three homes with 120 care workers and £9,800,000 fees",
+            "Supervisors rarely visit and two staff resigned"
           ],
           "analysis_max_2": [
-            "Freedom may improve quality where competent",
-            "Targets and reviews cut inconsistency"
+            "Uneven standards risk complaints and inspection failure",
+            "Unnoticed problems grow into neglect or safety failures"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cloverdale Care",
-            "£9.8 million",
             "three homes",
-            "laissez-faire leadership style",
-            "transactional style"
+            "120 care workers",
+            "£9,800,000",
+            "supervisors rarely visit",
+            "two resigned",
+            "Cloverdale Care",
+            "Exeter"
           ]
         }
       },
@@ -6014,29 +6024,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cedarpoint Optics in deciding whether it should offer a performance bonus instead of flexible working hours.",
-        "model_answer": "Point 1: [k] A performance bonus rewards output and can raise productivity. [app] At Cedarpoint Optics it could motivate the 56 technicians and help recover losses linked to £5.8 million of contracts. [an] Pay linked to results may lift short-term output.\n\nPoint 2: [k] Flexible hours solve the work-life problem behind departures. [app] Three parents left fixed early shifts at Cedarpoint Optics citing poor balance, which a bonus ignores. [an] Better balance cuts absence and addresses the root cause.\n\nConclusion: Flexible working hours are the better choice because they tackle the cause of leaving. Cedarpoint Optics should offer flexibility first, then add a modest performance bonus once staffing is stable, protecting £5.8 million.",
+        "question_text": "Explain why three parents leaving is costly for Cedarpoint Optics.",
+        "model_answer": "Replacing departing staff requires advertising, interviews and training time [k]. Three parents left Cedarpoint Optics last quarter out of 56 technicians on fixed shifts [app]. Covering shifts and training replacements absorbs money and reduces output [an].\n\nExperienced technicians handle lens work efficiently and maintain quality standards [k]. The 56 technicians support £5,800,000 of annual contracts [app]. Their departure slows production and may weaken delivery promises to buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bonus rewards output and raises productivity",
-            "Flexible hours solve work-life problems behind departures"
+            "Turnover forces spending on recruitment and training",
+            "Experienced technicians work efficiently and maintain quality"
           ],
           "application_max_2": [
-            "Motivating 56 technicians on £5.8 million of contracts",
-            "Three parents leaving fixed early shifts at Cedarpoint Optics"
+            "Three parents left out of 56 technicians",
+            "56 technicians supporting £5,800,000 of contracts"
           ],
           "analysis_max_2": [
-            "Pay-linked results may lift short-term output",
-            "Better balance cuts absence and root cause"
+            "Cover and training consume money and cut output",
+            "Departure slows production and weakens delivery promises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "three parents",
+            "56 technicians",
+            "£5,800,000",
+            "fixed shifts",
+            "technicians",
             "Cedarpoint Optics",
-            "£5.8 million",
-            "three parents left",
-            "flexible working hours",
-            "performance bonus"
+            "Reading"
           ]
         }
       },
@@ -6505,29 +6517,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmwood Toys in deciding whether it should use team working rather than job enrichment.",
-        "model_answer": "Point 1: [k] Team working gives staff social contact and shared goals. [app] At Elmwood Toys it could support the 62 workers and reduce isolation cheaply. [an] Group goals can improve cooperation and morale.\n\nPoint 2: [k] Job enrichment adds responsibility to individual jobs. [app] Workers at Elmwood Toys are told only what to do and three left citing low motivation. [an] Meaningful tasks tackle the root cause team working may miss.\n\nConclusion: Job enrichment is the better choice because it addresses the lack of purpose directly. Elmwood Toys should enrich jobs first, then organise enriched roles into teams, protecting £4.4 million of sales with both changes.",
+        "question_text": "Explain why three assembly workers leaving last quarter disrupted Elmwood Toys' production.",
+        "model_answer": "Production depends on each assembly stage feeding the next without gaps [k]. Three of Elmwood Toys' 62 assembly workers left last quarter [app]. Missing people create bottlenecks because remaining staff must fill several stations [an].\n\nReplacement workers need time to learn tasks, during which errors and delays rise [k]. Elmwood makes wooden toys with workers told only what to do and never why [app]. Low understanding slows training and reduces output behind £4,400,000 of sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team working gives social contact and shared goals",
-            "Job enrichment adds individual responsibility"
+            "Assembly depends on each stage feeding the next",
+            "Replacement workers need time to learn tasks, raising errors"
           ],
           "application_max_2": [
-            "Supporting 62 Elmwood Toys workers and cutting isolation",
-            "Three leavers and 'told only what to do' at Elmwood Toys"
+            "Three of 62 assembly workers left last quarter",
+            "Workers told only what to do and never why"
           ],
           "analysis_max_2": [
-            "Group goals improve cooperation and morale",
-            "Meaningful tasks tackle root cause"
+            "Missing staff create bottlenecks across stations",
+            "Slow learning cuts output behind sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "three assembly workers",
+            "62 assembly workers",
+            "last quarter",
+            "told only what to do",
+            "£4,400,000",
             "Elmwood Toys",
-            "£4.4 million",
-            "three left last quarter",
-            "job enrichment",
-            "team working"
+            "Nottingham"
           ]
         }
       },
@@ -6999,29 +7013,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foxglove Sports in deciding whether it should use a team bonus rather than piece-rate pay.",
-        "model_answer": "Point 1: [k] A team bonus encourages all staff to cooperate toward a shared goal. [app] At Foxglove Sports it could unite the 76 workers and avoid rivalry piece rates can create. [an] Cooperation may improve overall output.\n\nPoint 2: [k] Piece-rate pay rewards individual effort and skill. [app] Paying the fastest and slowest the same caused resentment and three stitchers to leave at Foxglove Sports. [an] A shared bonus repeats that unfairness by rewarding all equally.\n\nConclusion: Piece-rate pay is the better choice because unfair equal pay drove the resentment. Foxglove Sports should use piece rates for individual stitching output and add a modest team bonus for overall targets, protecting £6.7 million while keeping cooperation.",
+        "question_text": "Explain why three skilled stitchers leaving is costly for Foxglove Sports.",
+        "model_answer": "Skilled stitchers can handle demanding football stitching that newcomers cannot yet match [k]. Three skilled stitchers left Foxglove Sports last quarter [app]. Remaining workers must cover stitching, slowing production behind £6,700,000 of sales [an].\n\nRecruiting and training replacements consumes time and money [k]. The factory's 76 workers produce football equipment for £6,700,000 of annual sales [app]. Training newcomers while demand continues raises unit cost and risks poor quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team bonus encourages cooperation",
-            "Piece-rate rewards individual effort and skill"
+            "Skilled stitchers handle demanding work newcomers cannot yet match",
+            "Recruiting and training replacements consumes time and money"
           ],
           "application_max_2": [
-            "Uniting 76 Foxglove Sports workers",
-            "Equal pay causing resentment and three stitchers leaving"
+            "Three skilled stitchers left",
+            "76 workers producing football equipment behind annual sales"
           ],
           "analysis_max_2": [
-            "Cooperation may improve overall output",
-            "Shared bonus repeats unfairness of equal rewards"
+            "Remaining workers cover stitching and slow production",
+            "Training newcomers raises unit cost and risks poor quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Foxglove Sports",
-            "£6.7 million",
             "three skilled stitchers",
-            "piece-rate pay scheme",
-            "team bonus"
+            "76 factory workers",
+            "£6,700,000",
+            "stitching",
+            "Foxglove Sports"
           ]
         }
       },
@@ -8247,29 +8261,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rothesay Creamery in deciding whether it should recruit a qualified technician rather than train an existing worker.",
-        "model_answer": "Point 1: [k] External recruitment can bring immediate, qualified expertise [app] a qualified technician would bring testing skills to fix the mislabelled batch problem at Rothesay Creamery [an] expertise is available quickly, reducing the risk of further errors in £3.5 million of cheese sales.\n\nPoint 2: [k] Recruitment is costly and an outsider may take time to fit into the team [app] a trained existing worker already knows the 37-worker creamery on the Isle of Bute [an] on-the-job training builds internal skill and morale without the cost and risk of hiring someone unsuitable.",
+        "question_text": "Explain why one mislabelled batch is a serious quality failure for Rothesay Creamery.",
+        "model_answer": "A mislabelled cheese batch can mislead buyers about ingredients or use-by dates [k]. Rothesay Creamery mislabelled one batch while two new lab technicians lacked testing skills [app]. That breach exposes the creamery to recalls, regulatory action and lost customer confidence [an].\n\nRecalling or scrapping a faulty batch wastes production and disrupts orders [k]. The Isle of Bute firm employs 37 workers and sells £3,500,000 of cheese annually [app]. Replacing spoiled stock and investigating the error adds cost while trust erodes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External recruitment brings immediate qualified expertise",
-            "Recruitment is costly and outsiders may take time to fit in"
+            "Mislabelling can mislead buyers about ingredients or dates",
+            "Recalling or scrapping a faulty batch wastes production"
           ],
           "application_max_2": [
-            "A qualified technician could fix the mislabelled batch at Rothesay Creamery",
-            "An existing worker knows the 37-worker creamery on the Isle of Bute"
+            "One mislabelled batch and two new lab technicians lacking testing skills",
+            "37 workers and £3,500,000 annual cheese sales"
           ],
           "analysis_max_2": [
-            "Expertise reduces the risk of errors in £3.5 million of cheese sales",
-            "Training builds internal skill and morale without recruitment cost"
+            "Breach exposes firm to recalls and lost confidence",
+            "Replacing stock and investigating adds cost as trust erodes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Rothesay Creamery",
-            "£3.5 million",
-            "one batch was mislabelled",
-            "on-the-job training",
-            "qualified technician"
+            "mislabelled batch",
+            "two new lab technicians",
+            "testing skills",
+            "37 workers",
+            "£3,500,000",
+            "Isle of Bute",
+            "Rothesay Creamery"
           ]
         }
       },
@@ -8372,29 +8388,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowmarket Abrasives in deciding whether it should hold a monthly team meeting instead of keeping a feedback log.",
-        "model_answer": "Point 1: [k] Meetings allow staff to discuss problems and generate solutions together [app] the 46 workers at Stowmarket Abrasives could discuss the three recurring sandpaper complaints [an] shared discussion can produce ideas quickly and make staff feel involved in fixing problems.\n\nPoint 2: [k] Discussions are not recorded and can be forgotten, unlike a written log [app] feedback collected by different staff was never shared, which a monthly meeting alone would not fully solve [an] without a permanent record, issues can recur and £2.9 million of sales remain at risk.",
+        "question_text": "Explain why three recurring complaints are damaging for Stowmarket Abrasives.",
+        "model_answer": "When the same complaint keeps returning, it shows the underlying quality fault is still there [k]. Stowmarket Abrasives has three recurring complaints despite £2,900,000 of annual sales [app]. Customers experience the same failure twice, so trust in the sandpaper falls [an].\n\nRepeated faults encourage buyers to test rival suppliers and move orders [k]. It employs 46 workers in Suffolk making sandpaper for industrial buyers [app]. Lost accounts would cut sales and leave the recurring issue unrepaired [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meetings allow discussion and joint problem-solving",
-            "Discussions may be forgotten without a written record"
+            "Recurring complaints show the underlying quality fault remains",
+            "Repeated faults encourage buyers to test rivals and move orders"
           ],
           "application_max_2": [
-            "The 46 workers could discuss the three recurring sandpaper complaints",
-            "Feedback collected by different staff was never shared"
+            "Three recurring complaints despite £2,900,000 sales",
+            "46 workers making sandpaper in Suffolk"
           ],
           "analysis_max_2": [
-            "Discussion generates ideas quickly and involves staff",
-            "Without a permanent record the problems can recur, risking £2.9 million of sales"
+            "Customers experience same failure twice and trust falls",
+            "Lost accounts cut sales and issue remains"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stowmarket Abrasives",
-            "£2.9 million",
             "three recurring complaints",
-            "shared feedback log",
-            "monthly team meeting"
+            "£2,900,000",
+            "46 workers",
+            "sandpaper",
+            "Stowmarket Abrasives"
           ]
         }
       },
@@ -8497,29 +8513,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Juniper Aviation in deciding whether it should use a profit-sharing scheme instead of job enrichment.",
-        "model_answer": "Point 1: [k] Profit sharing gives employees a financial stake in the business's success [app] the 57 staff at Juniper Aviation could share in the £9.1 million of contracts [an] this may match competitors' pay and encourage staff to stay.\n\nPoint 2: [k] Profit sharing does not change the nature of the work itself [app] the repetitive fitting task caused low morale and three technicians left for competitors [an] job enrichment tackles boredom at source, whereas a financial share leaves the job unchanged.\n\nConclusion: Low morale stems from repetitive work, so job design should be addressed first Juniper Aviation should enrich jobs first, then add profit sharing so staff gain both satisfaction and a share of success.",
+        "question_text": "Explain why three technicians leaving for competitors is especially costly for Juniper Aviation.",
+        "model_answer": "Training skilled technicians creates knowledge that walks out with them when they join a rival [k]. Three Juniper Aviation technicians left for competitors last quarter [app]. The rival gains proven fitting skills without paying to develop them, while Juniper loses that know-how [an].\n\nFilling technical vacancies requires recruitment and retraining that take time [k]. Juniper's 57 technicians support £9,100,000 of annual contracts [app]. Vacancies slow fitting work and raise the cost per completed interior [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit sharing gives staff a financial stake in success",
-            "Profit sharing does not change the repetitive nature of work"
+            "Skilled staff take training and experience to a rival",
+            "Replacing technical staff requires recruitment and retraining time"
           ],
           "application_max_2": [
-            "The 57 staff could share in £9.1 million of contracts",
-            "Repetitive fitting work caused low morale and three departures"
+            "Three technicians left for competitors last quarter",
+            "57 technicians supporting £9,100,000 of contracts"
           ],
           "analysis_max_2": [
-            "A financial stake may match competitors' pay and aid retention",
-            "Job enrichment tackles boredom that profit sharing leaves unchanged"
+            "Rival gains skills without paying to develop them",
+            "Vacancies slow fitting work and raise cost per interior"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Juniper Aviation",
-            "£9.1 million",
-            "three left for competitors",
-            "job enrichment",
-            "profit-sharing scheme"
+            "three technicians",
+            "competitors",
+            "57 technicians",
+            "£9,100,000",
+            "aircraft interiors",
+            "Juniper Aviation"
           ]
         }
       },
@@ -8622,29 +8639,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkhill Quarrying in deciding whether it should keep safety decisions at head office rather than delegate.",
-        "model_answer": "Point 1: [k] Central control enforces consistent safety rules and careful checks [app] head office could set uniform safety standards across the £7.8 million of stone operations [an] consistency reduces the risk of different teams applying rules differently.\n\nPoint 2: [k] Distant decisions can delay responses to hazards on the ground [app] two hazards were reported late because decisions were far from the quarry face [an] delays risk accidents for the 62 workers and disruption that delegation to team leaders would avoid.\n\nConclusion: Speed at the quarry face matters more for hazards, but standards still need consistency Larkhill Quarrying should delegate immediate hazard authority to team leaders while head office sets standards and reviews reports.",
+        "question_text": "Explain why two hazards being reported late is dangerous for Larkhill Quarrying.",
+        "model_answer": "Safety systems rely on hazards being reported promptly so action can follow [k]. Two hazards at Larkhill Quarrying were reported late even though the firm employs 62 workers [app]. While warnings wait, the danger remains active at the quarry face [an].\n\nDelayed reporting also weakens managers' ability to investigate near misses and learn [k]. With safety decisions made far from the face, reports reach decision makers slowly [app]. Lessons from those hazards are missed, so similar risks reappear elsewhere [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Central control gives consistent rules and careful checks",
-            "Distant decisions can delay responses to local hazards"
+            "Hazards must be reported promptly so action can follow",
+            "Delayed reporting weakens investigation and learning from near misses"
           ],
           "application_max_2": [
-            "Head office could set uniform standards across £7.8 million of operations",
-            "Two hazards were reported late, far from the quarry face"
+            "Two hazards reported late at 62-worker quarry",
+            "Safety decisions made far from quarry face"
           ],
           "analysis_max_2": [
-            "Consistency prevents different teams applying rules differently",
-            "Delays risk accidents for the 62 workers and disruption"
+            "Danger remains active while warnings wait",
+            "Missed lessons allow similar risks to reappear"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Larkhill Quarrying",
-            "£7.8 million",
-            "two hazards were reported late",
-            "delegating safety authority",
-            "head office"
+            "two hazards",
+            "reported late",
+            "62 workers",
+            "quarry face",
+            "safety decisions",
+            "Larkhill Quarrying"
           ]
         }
       },
@@ -9126,29 +9144,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Moorland Energy in deciding whether it should adopt a matrix structure rather than single line managers.",
-        "model_answer": "Point 1: [k] A matrix structure lets specialists advise several teams and share expertise [app] technical solar experts at Moorland Energy could advise all crews [an] wider specialist input could improve the quality of installations across the 41 installers.\n\nPoint 2: [k] Matrix structures involve dual reporting which can create conflicting instructions [app] two managers already caused conflicting instructions and two delays [an] adding more reporting lines could worsen confusion and risk £4.7 million of contracts.\n\nConclusion: The current problem is caused by dual authority, so more dual reporting is risky Moorland Energy should appoint one line manager per crew for clear authority, with specialists as advisers rather than managers, protecting £4.7 million of contracts.",
+        "question_text": "Explain why two delayed installation jobs are costly for Moorland Energy.",
+        "model_answer": "Work that overruns keeps crews and equipment occupied without producing completed revenue [k]. Two solar installation jobs were delayed at Moorland Energy's 41-installer firm [app]. The backlog pushes later jobs back and spreads fixed costs over fewer finished installations [an].\n\nLate completion disappoints customers and may hold up payment or recommendations [k]. Moorland manages £4,700,000 of annual contracts built on dependable installation dates [app]. Customers facing delay may withhold payment or choose another installer next time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A matrix structure shares specialist expertise across teams",
-            "Dual reporting in a matrix can cause conflicting instructions"
+            "Overrunning jobs tie up crews and equipment without completed revenue",
+            "Late completion disappoints customers and delays payment or referrals"
           ],
           "application_max_2": [
-            "Solar specialists could advise all crews",
-            "Two managers already caused conflicting instructions and delays"
+            "Two installation jobs delayed at 41-installer firm",
+            "£4,700,000 of annual contracts depending on dependable dates"
           ],
           "analysis_max_2": [
-            "Specialist input could improve installation quality",
-            "More reporting lines could worsen confusion and risk £4.7 million of contracts"
+            "Backlog pushes later jobs back and spreads fixed costs",
+            "Customers may withhold payment or switch installer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Moorland Energy",
-            "£4.7 million",
-            "two managers",
-            "matrix structure",
-            "line manager"
+            "two delayed",
+            "41 installers",
+            "£4,700,000",
+            "solar panels",
+            "installation",
+            "Moorland Energy"
           ]
         }
       },
@@ -9251,29 +9270,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thurso Iceworks in deciding whether it should write a detailed job description rather than run an induction programme.",
-        "model_answer": "Point 1: [k] A job description sets out clear duties for new starters [app] the five starters at Thurso Iceworks would know exactly what is expected [an] clear roles reduce confusion about responsibilities in the iceworks.\n\nPoint 2: [k] A written description does not teach practical safety procedures [app] two recruits made freezer-safety mistakes, the direct cause of problems threatening £2.4 million of sales [an] induction actively explains safety rules, which a description alone cannot do.\n\nConclusion: The mistakes were safety-related, so practical training is more urgent than paperwork Thurso Iceworks should run an induction covering freezer safety first, then provide a written job description for reference, protecting workers and £2.4 million of sales.",
+        "question_text": "Explain why freezer-safety mistakes are costly for Thurso Iceworks.",
+        "model_answer": "Workplace injuries create compensation, absence and stoppage costs for an employer [k]. Two recruits at Thurso Iceworks made freezer-safety mistakes without written guidance [app]. An injury would halt packing and invite legal checks while morale suffers [an].\n\nMistakes that spoil block ice also waste production already paid for [k]. The Caithness supplier employs 32 workers earning £2,400,000 in annual sales [app]. Lost stock and downtime add cost while customers wait for replacement deliveries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A job description sets out clear duties",
-            "A description does not teach practical safety procedures"
+            "Injuries create compensation, absence and stoppage costs",
+            "Spoiled stock wastes production already paid for"
           ],
           "application_max_2": [
-            "Five starters would know what is expected at Thurso Iceworks",
-            "Two freezer-safety mistakes threaten £2.4 million of sales"
+            "Two recruits made freezer-safety mistakes",
+            "32 workers earning £2,400,000 in annual sales"
           ],
           "analysis_max_2": [
-            "Clear roles reduce confusion about responsibilities",
-            "Induction explains safety that a description cannot"
+            "Injury halts packing and invites legal checks",
+            "Lost stock and downtime add cost while customers wait"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Thurso Iceworks",
-            "£2.4 million",
-            "two made freezer-safety mistakes",
-            "job description",
-            "induction programme"
+            "freezer-safety mistakes",
+            "two recruits",
+            "32 workers",
+            "£2,400,000",
+            "block ice",
+            "Thurso Iceworks"
           ]
         }
       },
@@ -9376,29 +9396,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Uttoxeter Saddlery in deciding whether it should use a shared noticeboard instead of weekly briefings.",
-        "model_answer": "Point 1: [k] A noticeboard gives a permanent, cheap record visible to everyone [app] all 34 workers at Uttoxeter Saddlery could check the latest saddle patterns at any time [an] a visible record reduces reliance on staff remembering verbal messages.\n\nPoint 2: [k] Notices can be overlooked or go unread [app] design changes stayed in the office, causing two saddles to be made to old patterns [an] passive notices may not actively inform the workshop, so errors could recur and £2.6 million of sales remain at risk.",
+        "question_text": "Explain why two saddles made to old patterns are costly for Uttoxeter Saddlery.",
+        "model_answer": "A saddle built to an obsolete pattern will not match what customers now expect [k]. Two saddles at Uttoxeter Saddlery were made to old patterns after design changes stayed in the office [app]. Those items cannot sell at full value and may be scrapped or discounted [an].\n\nRemaking the order uses fresh leather and skilled labour that were not planned [k]. The firm employs 34 leather workers making £2,600,000 of saddles a year [app]. Rework delays delivery and absorbs capacity for customer orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A noticeboard is a cheap, permanent visible record",
-            "Notices can be overlooked or go unread"
+            "Obsolete patterns no longer match what customers expect",
+            "Remaking uses fresh leather and unplanned skilled labour"
           ],
           "application_max_2": [
-            "All 34 workers could check saddle patterns at any time",
-            "Design changes stayed in the office, causing two wrong-pattern saddles"
+            "Two saddles made to old patterns",
+            "34 leather workers and £2,600,000 annual sales"
           ],
           "analysis_max_2": [
-            "A visible record reduces reliance on memory",
-            "Notices may not actively inform the workshop, so errors could recur"
+            "Items sell below full value or are scrapped",
+            "Rework delays delivery and absorbs capacity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Uttoxeter Saddlery",
-            "£2.6 million",
             "two saddles",
-            "weekly briefing",
-            "shared noticeboard"
+            "old patterns",
+            "34 leather workers",
+            "£2,600,000",
+            "design changes",
+            "Uttoxeter Saddlery"
           ]
         }
       },
@@ -9501,29 +9522,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ivybridge Marine in deciding whether it should offer flexible start times instead of an award.",
-        "model_answer": "Point 1: [k] Flexible start times give employees more control over work-life balance [app] the 43 metalworkers at Ivybridge Marine could adjust start times around commitments [an] better balance can lift morale and may reduce frustration.\n\nPoint 2: [k] Flexible hours do not recognise good work [app] surveys cite low morale from no feedback and three workers left last quarter [an] an award directly provides the recognition that is missing, while flexible hours leave it unaddressed.\n\nConclusion: The survey points to lack of feedback, not working hours, as the cause Ivybridge Marine should introduce the award first to tackle low morale, then offer flexible start times where production allows, protecting £3.9 million of sales.",
+        "question_text": "Explain why three metalworkers leaving last quarter is costly for Ivybridge Marine.",
+        "model_answer": "Each resignation creates costs for advertising, interviewing and training a successor [k]. Three metalworkers left Ivybridge Marine last quarter out of 43 staff [app]. Covering vacancies adds overtime or temporary labour while replacements learn [an].\n\nExperienced metalworkers produce accurate fittings that protect quality [k]. The Plymouth firm employs 43 metalworkers with annual sales of £3,900,000 [app]. Losing their skill slows production and raises the risk of costly defects [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flexible hours improve work-life balance",
-            "Flexible hours do not recognise good work"
+            "Resignations create advertising, interview and training costs",
+            "Experienced metalworkers produce accurate fittings that protect quality"
           ],
           "application_max_2": [
-            "The 43 metalworkers could adjust start times",
-            "Surveys cite no feedback and three departures"
+            "Three metalworkers left out of 43 staff last quarter",
+            "43 metalworkers with £3,900,000 annual sales"
           ],
           "analysis_max_2": [
-            "Better balance may lift morale",
-            "An award directly provides the missing recognition"
+            "Covering vacancies adds overtime while replacements learn",
+            "Losing skill slows production and raises defect risk"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ivybridge Marine",
-            "£3.9 million",
-            "three left last quarter",
-            "employee of the month award",
-            "flexible start times"
+            "three metalworkers",
+            "43 metalworkers",
+            "last quarter",
+            "£3,900,000",
+            "boat fittings",
+            "Ivybridge Marine"
           ]
         }
       },
@@ -9751,29 +9773,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ullapool Smokehouse in deciding whether it should use a probation period rather than take up references.",
-        "model_answer": "Point 1: [k] Probation allows the employer to observe new staff working on real tasks [app] the owner could watch new smokers at Ullapool Smokehouse and act quickly if standards slip [an] problems can be corrected with supervision before a hire becomes permanent.\n\nPoint 2: [k] Probation is after hiring, so damage may already occur [app] one damaged salmon batch shows the risk to £2.5 million of sales [an] references screen applicants before they join the 29-worker team, preventing unsuitable hires earlier.\n\nConclusion: Damage can happen during probation, so prevention through screening is preferable Ullapool Smokehouse should take up references first and keep probation as a final check, protecting £2.5 million of smoked fish sales.",
+        "question_text": "Explain why a damaged batch of salmon is costly for Ullapool Smokehouse.",
+        "model_answer": "A damaged batch wastes salmon and the smoking time already spent on it [k]. One batch of salmon was damaged after two new smokers were hired without references [app]. That loss hits revenue directly and reduces the stock available for orders [an].\n\nFood quality failures worry buyers who depend on safe, consistent supplies [k]. The small Ross-shire firm employs 29 workers and sells £2,500,000 a year [app]. If buyers doubt hygiene standards, repeat orders and reputation suffer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Probation allows observation of new staff on real tasks",
-            "Probation happens after hiring, so damage may already occur"
+            "Spoiled stock wastes raw materials and processing labour",
+            "Food quality failures worry buyers dependent on safe supplies"
           ],
           "application_max_2": [
-            "The owner could supervise new smokers at Ullapool Smokehouse",
-            "One damaged salmon batch threatens £2.5 million of sales"
+            "One batch of salmon damaged by new smokers hired without references",
+            "29 workers and £2,500,000 annual sales in Ross-shire"
           ],
           "analysis_max_2": [
-            "Problems can be corrected before a hire is permanent",
-            "References screen applicants before joining the 29-worker team"
+            "Loss cuts revenue and available stock",
+            "Doubt over hygiene harms repeat orders and reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ullapool Smokehouse",
-            "£2.5 million",
-            "one damaged a batch",
-            "take up references",
-            "probation period"
+            "damaged batch",
+            "salmon",
+            "two new smokers",
+            "references",
+            "29 workers",
+            "£2,500,000",
+            "Ullapool Smokehouse"
           ]
         }
       },
@@ -9876,29 +9900,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wadebridge Tackle in deciding whether it should use a weekly email rather than written order confirmations.",
-        "model_answer": "Point 1: [k] Regular emails keep customers informed and can promote products [app] a weekly email from Wadebridge Tackle could support £2.8 million of fishing tackle sales [an] ongoing contact builds relationships and may encourage repeat orders.\n\nPoint 2: [k] Emails sent after an order do not check details before dispatch [app] three orders were shipped to wrong addresses because phone orders were unconfirmed [an] without a confirmation step the same delivery errors will recur despite better customer communication.\n\nConclusion: The immediate problem is wrong addresses, so error prevention comes first Wadebridge Tackle should use written confirmations to prevent errors and a weekly email to build relationships, linking both external communication tools.",
+        "question_text": "Explain why three wrong deliveries are costly for Wadebridge Tackle.",
+        "model_answer": "Sending goods to the wrong address forces the seller to collect, reship or refund them [k]. Three Wadebridge Tackle orders reached wrong addresses after phone details were misheard [app]. Those extra journeys and returns add expense without earning any new sale [an].\n\nRepeated delivery errors make customers doubt the firm's reliability [k]. The 36-worker supplier sells fishing tackle behind £2,800,000 of annual sales [app]. Disappointed buyers may cancel future orders or recommend rivals instead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Weekly emails inform customers and can promote products",
-            "Emails after an order do not verify details before dispatch"
+            "Wrong deliveries force collection, reshipping or refunds",
+            "Repeated delivery errors make customers doubt reliability"
           ],
           "application_max_2": [
-            "A weekly email could support £2.8 million of tackle sales",
-            "Three orders went to wrong addresses after phone orders"
+            "Three orders reached wrong addresses",
+            "36-worker supplier behind £2,800,000 sales"
           ],
           "analysis_max_2": [
-            "Ongoing contact builds relationships and repeat orders",
-            "Without confirmation the delivery errors will recur"
+            "Extra journeys add expense without new sales",
+            "Disappointed buyers cancel future orders or recommend rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wadebridge Tackle",
-            "£2.8 million",
-            "three were shipped",
-            "written order confirmation",
-            "weekly email"
+            "three orders",
+            "wrong addresses",
+            "36 workers",
+            "£2,800,000",
+            "fishing tackle",
+            "Wadebridge Tackle"
           ]
         }
       },
@@ -10255,29 +10280,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wigtown Bookbinders in deciding whether it should use a job advertisement rather than a skills test.",
-        "model_answer": "Point 1: [k] An advertisement attracts a wider pool of applicants [app] a job advertisement could draw more candidates to the 27-person team at Wigtown Bookbinders [an] a larger choice increases the chance of finding a skilled binder for £2.1 million of orders.\n\nPoint 2: [k] Advertising alone does not test whether applicants can do the job [app] two binders hired after a casual chat lacked finishing skills and delayed three orders [an] without a test, unsuitable hires could recur despite more applicants.\n\nConclusion: More applicants are useful only if ability is then checked Wigtown Bookbinders should advertise to attract candidates and then use a skills test to select, combining reach with ability checks.",
+        "question_text": "Explain why three delayed special-edition orders are costly for Wigtown Bookbinders.",
+        "model_answer": "Promised delivery dates build customer trust, so lateness risks losing repeat orders [k]. Three special-edition orders were delayed because new binders lacked finishing skills [app]. Buyers may cancel or demand discounts, reducing sales behind £2,100,000 revenue [an].\n\nBindings that lack finishing skills need correction before they can be delivered [k]. Two new binders lacked those skills at the 27-craftspeople firm [app]. Rework ties up craft labour and pushes later orders further behind [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An advertisement attracts a wider pool of applicants",
-            "Advertising does not test practical ability"
+            "Late delivery risks cancellation and lost repeat orders",
+            "Poorly finished bindings need correction before delivery"
           ],
           "application_max_2": [
-            "More candidates could join the 27-person team",
-            "Two casual hires lacked finishing skills and delayed three orders"
+            "Three special-edition orders delayed",
+            "Two new binders lacking skills at 27-craftspeople firm"
           ],
           "analysis_max_2": [
-            "A larger pool raises the chance of finding a skilled binder",
-            "Without testing, poor hires could recur"
+            "Buyers cancel or demand discounts",
+            "Rework ties up craft labour and delays other orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wigtown Bookbinders",
-            "£2.1 million",
-            "three orders",
-            "job advertisement",
-            "skills test"
+            "three special-edition orders",
+            "new binders",
+            "finishing skills",
+            "27 craftspeople",
+            "£2,100,000",
+            "Wigtown Bookbinders"
           ]
         }
       },
@@ -11012,29 +11038,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchardvale Hotels in deciding whether it should use job enrichment instead of a recognition scheme.",
-        "model_answer": "Point 1: [k] Job enrichment gives staff more responsibility over their work [app] the 94 staff at Orchardvale Hotels could take more ownership of guest services [an] greater responsibility can improve satisfaction at its source and service quality.\n\nPoint 2: [k] Job enrichment does not provide thanks for handling difficult guests [app] surveys cite low morale from no recognition and three receptionists left [an] a recognition scheme addresses the identified cause directly and cheaply, which enrichment does not.\n\nConclusion: The surveys point to lack of thanks as the main cause of low morale Orchardvale Hotels should launch recognition first, then enrich roles once staff feel valued, protecting £10.8 million of revenue.",
+        "question_text": "Explain why three receptionists leaving is costly for Orchardvale Hotels.",
+        "model_answer": "Each departed receptionist must be replaced through advertising, interviews and training [k]. Three receptionists left Orchardvale Hotels from a 94-strong workforce [app]. Covering the desk meanwhile adds overtime or temporary staff costs [an].\n\nNew receptionists take time to learn hotel procedures and guest expectations [k]. The hotel group earns £10,800,000 from annual revenue across its properties [app]. During learning, check-in slows and guests meet less familiar faces, weakening bookings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Job enrichment gives staff more responsibility",
-            "Job enrichment does not provide direct recognition"
+            "Replacing receptionists requires advertising, interviews and training",
+            "New receptionists need time to learn procedures and standards"
           ],
           "application_max_2": [
-            "The 94 staff could own more guest services",
-            "Surveys cite no recognition and three receptionists leaving"
+            "Three receptionists left from 94 staff",
+            "£10,800,000 annual revenue across hotel group"
           ],
           "analysis_max_2": [
-            "Responsibility can improve satisfaction and service",
-            "Recognition addresses the surveyed cause directly"
+            "Covering desk adds overtime or temporary staff cost",
+            "Slow check-in and unfamiliar faces weaken bookings"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Orchardvale Hotels",
-            "£10.8 million",
-            "three receptionists left",
-            "recognition scheme",
-            "job enrichment"
+            "three receptionists",
+            "94 staff",
+            "£10,800,000",
+            "reception",
+            "hotel",
+            "Orchardvale Hotels"
           ]
         }
       },
@@ -11137,29 +11164,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarryfield Waste in deciding whether it should use a matrix structure rather than a single national structure.",
-        "model_answer": "Point 1: [k] A matrix structure lets specialists work across regions and share knowledge [app] specialists at Quarryfield Waste could advise teams across the 67-worker business [an] wider expertise could improve route planning and service quality.\n\nPoint 2: [k] Matrix structures create dual reporting that can cause conflicting decisions [app] two regional offices already set conflicting routes and three clients complained [an] more reporting lines would repeat the confusion and risk £6.9 million of contracts.\n\nConclusion: The complaints were caused by split authority, so unity is more urgent Quarryfield Waste should adopt a national structure for clear route authority, using specialist teams as advisers to keep expertise without confusion.",
+        "question_text": "Explain why three client complaints are damaging for Quarryfield Waste.",
+        "model_answer": "Clients who complain about missed collections may question whether the contract is worth renewing [k]. Three Quarryfield Waste clients complained while the firm manages £6,900,000 of contracts [app]. Losing a contract would reduce regular revenue and leave crews with less work [an].\n\nCorrecting failed collections adds fuel, driving time and management effort [k]. Conflicting routes from two regional offices send crews over the same ground [app]. That duplication wastes capacity while dissatisfied clients wait for service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A matrix shares specialist knowledge across regions",
-            "Dual reporting can cause conflicting decisions"
+            "Complaints make clients question renewing contracts",
+            "Correcting failed collections adds fuel, time and management effort"
           ],
           "application_max_2": [
-            "Specialists could advise across the 67-worker business",
-            "Two regional offices set conflicting routes and three clients complained"
+            "Three clients complained with £6,900,000 of contracts",
+            "Conflicting routes from two regional offices"
           ],
           "analysis_max_2": [
-            "Wider expertise could improve route planning",
-            "More reporting lines would repeat confusion and risk £6.9 million of contracts"
+            "Losing a contract cuts regular revenue",
+            "Duplication wastes capacity while clients wait"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Quarryfield Waste",
-            "£6.9 million",
-            "three clients complained",
-            "national structure",
-            "matrix structure"
+            "three clients",
+            "£6,900,000",
+            "contracts",
+            "conflicting routes",
+            "two regional offices",
+            "Quarryfield Waste"
           ]
         }
       },
@@ -11262,29 +11290,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zennor Pottery in deciding whether it should use a person specification rather than a fuller job description.",
-        "model_answer": "Point 1: [k] A person specification identifies the skills and qualities needed for the role [app] it could help select suitable potters for £2.3 million of ceramic tableware orders [an] clearer criteria improve the match between applicant and job.\n\nPoint 2: [k] A person specification does not tell applicants about pay and hours [app] two applicants withdrew at interview because this information was missing [an] without a fuller description, the withdrawals will continue and vacancies remain unfilled.\n\nConclusion: The withdrawals were caused by missing basic information, so the description comes first Zennor Pottery should rewrite the job description first, then add a person specification to improve selection quality.",
+        "question_text": "Explain why job adverts omitting pay and hours led two applicants to withdraw at Zennor Pottery.",
+        "model_answer": "Applicants need clear information on pay and hours before investing time in an interview [k]. Zennor Pottery advertises roles without listing pay or hours [app]. Two applicants withdrew at interview once they discovered the missing terms [an].\n\nWithdrawals waste managers' time and can leave pottery vacancies unfilled [k]. The 31-potters firm sells £2,300,000 of ceramic tableware each year [app]. Unfilled roles limit tableware production and force existing potters to cover extra work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A person specification identifies needed skills and qualities",
-            "It does not provide pay and hours information"
+            "Applicants need clear pay and hours before interview",
+            "Withdrawals waste management time and leave vacancies unfilled"
           ],
           "application_max_2": [
-            "It could help select potters for £2.3 million of orders",
-            "Two applicants withdrew over missing pay and hours"
+            "Adverts without pay or hours",
+            "Two applicants withdrew at interview at 31-potters firm"
           ],
           "analysis_max_2": [
-            "Clearer criteria improve applicant-job fit",
-            "Without a fuller description the withdrawals continue"
+            "Applicants withdraw after discovering missing terms",
+            "Unfilled roles limit production and add cover workload"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Zennor Pottery",
-            "£2.3 million",
-            "two applicants withdrew",
-            "job description",
-            "person specification"
+            "pay or hours",
+            "two applicants",
+            "withdrew",
+            "31 potters",
+            "£2,300,000",
+            "ceramic tableware",
+            "Zennor Pottery"
           ]
         }
       },
@@ -11387,29 +11417,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashburton Coppers in deciding whether it should hold a weekly team briefing instead of keeping a shared register.",
-        "model_answer": "Point 1: [k] Briefings let staff discuss complaints and agree solutions together [app] the 39 workers at Ashburton Coppers could discuss the two unanswered complaints [an] shared discussion can generate solutions quickly and involve staff in service improvement.\n\nPoint 2: [k] Discussions are not permanently recorded and can be missed [app] complaints logged by different staff meant two were never answered [an] without a register, complaints can be lost again and £3.0 million of sales remain at risk.\n\nConclusion: The problem is complaints being lost, so a permanent record is essential Ashburton Coppers should maintain the register and use briefings to act on it, linking internal discussion with external feedback.",
+        "question_text": "Explain why two unanswered customer complaints are costly for Ashburton Coppers.",
+        "model_answer": "A customer whose complaint receives no reply feels ignored and may take future orders elsewhere [k]. Two complaints at Ashburton Coppers were never answered [app]. Those buyers may cancel orders or warn other firms against the copper pipe supplier [an].\n\nPoor complaint handling spreads negative word of mouth among trade buyers [k]. The 39-worker firm depends on £3,000,000 of annual copper pipe sales [app]. Lost referrals and damaged reputation would reduce sales and make recovery harder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Briefings allow joint discussion of complaints",
-            "Discussions are not permanently recorded"
+            "Unanswered complaints make customers feel ignored and consider switching",
+            "Poor complaint handling spreads negative word of mouth"
           ],
           "application_max_2": [
-            "The 39 workers could discuss two unanswered complaints",
-            "Complaints logged by different staff were never answered"
+            "Two complaints never answered",
+            "39 workers and £3,000,000 copper pipe sales"
           ],
           "analysis_max_2": [
-            "Discussion generates solutions and involves staff",
-            "Without a register complaints can be lost, risking £3.0 million of sales"
+            "Buyers may cancel orders or warn other firms",
+            "Lost referrals and damaged reputation cut sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ashburton Coppers",
-            "£3.0 million",
-            "two were never answered",
-            "shared complaint register",
-            "weekly team briefing"
+            "two complaints",
+            "never answered",
+            "39 workers",
+            "£3,000,000",
+            "copper pipes",
+            "Ashburton Coppers"
           ]
         }
       },
@@ -11763,29 +11794,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alnwick Ironworks in deciding whether it should use an external safety course rather than a mentor.",
-        "model_answer": "Point 1: [k] An external course provides qualified training and certification [app] after a minor injury, recruits at Alnwick Ironworks could gain formal lifting-safety qualifications [an] certification ensures a standard level of competence is verified.\n\nPoint 2: [k] A mentor is cheaper and available daily on the shop floor [app] the 36 foundry workers at Alnwick Ironworks could get continuous guidance, unlike a short course [an] daily supervision prevents unsafe lifting before another injury disrupts £3.7 million of sales.\n\nConclusion: Both formal competence and daily guidance are valuable here Alnwick Ironworks should appoint a mentor for daily support and send staff on an external course for certification, protecting £3.7 million of sales.",
+        "question_text": "Explain why one minor injury caused by poor lifting skills is costly for Alnwick Ironworks.",
+        "model_answer": "Poor lifting technique creates strain and crush risks that can injure workers [k]. One of two recruits at Alnwick Ironworks caused a minor injury through unsafe lifting [app]. Even a minor hurt can keep a foundry worker off the floor while recovery takes place [an].\n\nInjuries bring compensation claims, investigations and lost production for employers [k]. The 36 foundry workers cast metal gates behind £3,700,000 of annual sales [app]. Cover costs and legal checks raise expenses while orders wait for replacement output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An external course gives qualified, certified training",
-            "A mentor is cheaper and available daily"
+            "Poor lifting technique creates strain and crush risks",
+            "Injuries bring compensation, investigation and lost production costs"
           ],
           "application_max_2": [
-            "A course could certify lifting safety after a minor injury",
-            "The 36 foundry workers could get daily guidance"
+            "One of two recruits caused a minor injury",
+            "36 foundry workers and £3,700,000 annual sales"
           ],
           "analysis_max_2": [
-            "Certification verifies a standard of competence",
-            "Daily supervision prevents injuries that disrupt £3.7 million of sales"
+            "Injured worker stays off foundry floor during recovery",
+            "Cover and legal checks raise cost while orders wait"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Alnwick Ironworks",
-            "£3.7 million",
+            "two recruits",
+            "lifting-safety skills",
             "minor injury",
-            "external safety course",
-            "mentor"
+            "36 foundry workers",
+            "£3,700,000",
+            "Alnwick Ironworks"
           ]
         }
       },
@@ -11888,29 +11920,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Billingshurst Brushes in deciding whether it should use a noticeboard instead of email bulletins.",
-        "model_answer": "Point 1: [k] A noticeboard reaches all staff, including those without email [app] all 42 workers at Billingshurst Brushes could see changes on the shop floor [an] a visible board does not depend on staff reading email.\n\nPoint 2: [k] Notices can become outdated, the very problem being faced [app] outdated posters led to two batches with old bristle types [an] without fresh weekly information, wrong batches could recur and £2.9 million of sales remain at risk.\n\nConclusion: The problem is stale information, so regular fresh updates are needed Billingshurst Brushes should send weekly bulletins and keep the noticeboard updated from them, protecting £2.9 million of sales.",
+        "question_text": "Explain why two batches using old bristle types were costly for Billingshurst Brushes.",
+        "model_answer": "A batch made with outdated materials fails to match the current product specification [k]. Two batches at Billingshurst Brushes used old bristle types [app]. They cannot be sold as ordered, so the materials and processing are wasted [an].\n\nRemaking the batches uses fresh bristles and extra worker hours [k]. The 42-worker firm sells paint brushes behind £2,900,000 of annual sales [app]. Those extra costs and delayed deliveries squeeze margins and annoy buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A noticeboard reaches all staff including non-email users",
-            "Notices can become outdated"
+            "Outdated materials fail to match the current specification",
+            "Remaking uses fresh bristles and extra worker hours"
           ],
           "application_max_2": [
-            "All 42 workers could see changes on the shop floor",
-            "Outdated posters caused two old-bristle batches"
+            "Two batches used old bristle types",
+            "42 workers behind £2,900,000 annual sales"
           ],
           "analysis_max_2": [
-            "A board does not depend on email access",
-            "Stale information could recur, risking £2.9 million of sales"
+            "Batches cannot be sold as ordered so materials wasted",
+            "Extra costs and delays squeeze margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Billingshurst Brushes",
-            "£2.9 million",
-            "outdated posters",
-            "weekly email bulletin",
-            "noticeboard"
+            "two batches",
+            "old bristle types",
+            "42 workers",
+            "£2,900,000",
+            "paint brushes",
+            "Billingshurst Brushes"
           ]
         }
       },
@@ -12013,29 +12046,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quinceleaf Cafes in deciding whether it should offer a recognition award instead of job rotation.",
-        "model_answer": "Point 1: [k] A recognition award praises good work and lifts morale cheaply [app] the 61 baristas at Quinceleaf Cafes could be recognised for good service [an] praise can improve satisfaction and encourage better customer service.\n\nPoint 2: [k] An award does not change repetitive tasks [app] surveys cite boredom and three baristas left last month [an] job rotation addresses the repetitive work directly, which an award leaves unchanged.\n\nConclusion: Boredom from repetition is the cause identified in surveys Quinceleaf Cafes should rotate tasks first, then add a recognition award to celebrate good work, protecting £5.4 million of sales.",
+        "question_text": "Explain why three baristas leaving last month is costly for Quinceleaf Cafes.",
+        "model_answer": "Replacing baristas costs advertising, interviews and time training newcomers [k]. Three baristas left Quinceleaf Cafes last month from a 61-strong team [app]. Covering shifts adds overtime while new staff slowly learn the coffee routine [an].\n\nExperienced baristas serve customers faster and maintain consistent drink quality [k]. The firm earns £5,400,000 from sales across its city cafes [app]. During any staffing gap, queues lengthen and customers may choose another cafe [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A recognition award praises good work",
-            "An award does not change repetitive tasks"
+            "Replacing baristas costs recruitment and training time",
+            "Experienced baristas serve faster and maintain drink quality"
           ],
           "application_max_2": [
-            "The 61 baristas could be recognised for service",
-            "Surveys cite boredom and three departures"
+            "Three baristas left last month from 61 staff",
+            "61 baristas and £5,400,000 annual sales"
           ],
           "analysis_max_2": [
-            "Praise can lift morale and improve service",
-            "Rotation tackles the repetition an award leaves unchanged"
+            "Overtime cover while new staff learn routine",
+            "Staffing gaps lengthen queues and push customers away"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Quinceleaf Cafes",
-            "£5.4 million",
-            "three left last month",
-            "job rotation",
-            "recognition award"
+            "three baristas",
+            "last month",
+            "61 baristas",
+            "£5,400,000",
+            "city cafes",
+            "Quinceleaf Cafes"
           ]
         }
       },
@@ -12138,29 +12172,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Springwood Orchards in deciding whether it should use a transactional style rather than democratic leadership.",
-        "model_answer": "Point 1: [k] A transactional style sets clear targets and rewards meeting them [app] clear targets for the 55 seasonal workers could speed apple packing during harvest [an] defined goals can raise output when time is short.\n\nPoint 2: [k] A transactional style offers little involvement in decisions [app] two supervisors left because staff had no say in packing [an] democratic leadership gives a voice, which targets alone do not provide.\n\nConclusion: Clear targets and involvement both have value in this orchard Springwood Orchards should consult staff on methods but keep clear output targets, blending both styles to protect £3.8 million of sales.",
+        "question_text": "Explain why losing two supervisors during harvest is serious for Springwood Orchards.",
+        "model_answer": "Harvest creates a concentrated workload that needs experienced people to organise packing [k]. Springwood Orchards runs with 55 seasonal workers and two supervisors have left [app]. Losing them during picking leaves fewer people to direct fruit packing at the busiest time [an].\n\nWhen supervisors resign, their knowledge and authority disappear with them [k]. The remaining manager already makes every packing decision alone [app]. Extra duties slow decisions and worsen the sense that staff have no say [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A transactional style sets clear targets and rewards",
-            "A transactional style offers little involvement"
+            "Harvest workload needs experienced supervisors to organise packing",
+            "Resigning supervisors take their knowledge and authority with them"
           ],
           "application_max_2": [
-            "Targets could speed packing for 55 seasonal workers",
-            "Two supervisors left over no say in packing"
+            "55 seasonal workers with two supervisors left",
+            "Manager already makes every packing decision alone"
           ],
           "analysis_max_2": [
-            "Defined goals can raise output during harvest",
-            "Democratic leadership gives the voice targets lack"
+            "Fewer people direct packing at busiest time",
+            "Extra duties slow decisions and reinforce lack of staff voice"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "two supervisors",
+            "harvest",
+            "55 seasonal workers",
+            "packing decisions",
             "Springwood Orchards",
-            "£3.8 million",
-            "two supervisors left",
-            "democratic leadership style",
-            "transactional style"
+            "Kent"
           ]
         }
       },
@@ -12388,29 +12423,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corby Castings in deciding whether it should rely on a daily briefing rather than text alerts.",
-        "model_answer": "Point 1: [k] A daily briefing lets staff discuss quality issues and ask questions [app] the 64 workers at Corby Castings could discuss the three defective batches [an] discussion helps everyone understand quality problems and how to avoid them.\n\nPoint 2: [k] A briefing happens only once a day, unlike instant alerts [app] quality alerts on a noticeboard were missed by some workers, leading to three defective shipments [an] urgent defects need immediate warnings, so waiting for a briefing risks £5.6 million of sales.\n\nConclusion: Urgent quality issues need immediate alerts, but discussion also adds value Corby Castings should send text alerts for urgent issues and use the daily briefing for discussion, protecting £5.6 million of sales.",
+        "question_text": "Explain why three defective batches are costly for Corby Castings.",
+        "model_answer": "Castings that fail quality checks consume metal and worker time without earning revenue [k]. Three defective batches were shipped from Corby Castings' 64-worker plant [app]. Scrapping or reworking them adds cost while original materials cannot be recovered [an].\n\nCustomers who receive defective parts may return them and demand replacements [k]. The firm relies on £5,600,000 of annual sales of metal castings [app]. Returns add freight and production cost, and repeated faults weaken trust [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A briefing allows discussion of quality issues",
-            "A briefing happens once a day unlike instant alerts"
+            "Defective castings consume materials and labour without revenue",
+            "Defective parts trigger returns and replacement demands"
           ],
           "application_max_2": [
-            "The 64 workers could discuss three defective batches",
-            "Noticeboard alerts were missed, causing three defective shipments"
+            "Three defective batches from 64-worker plant",
+            "£5,600,000 annual sales of metal castings"
           ],
           "analysis_max_2": [
-            "Discussion helps staff understand and avoid defects",
-            "Urgent defects need immediate warnings or £5.6 million of sales is at risk"
+            "Scrapping or reworking adds cost with unrecovered materials",
+            "Returns add freight and production cost and weaken trust"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Corby Castings",
-            "£5.6 million",
             "three defective batches",
-            "text-message alerts",
-            "daily briefing"
+            "64 workers",
+            "£5,600,000",
+            "metal castings",
+            "Corby Castings"
           ]
         }
       },

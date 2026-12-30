@@ -2755,29 +2755,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowby Hampers in deciding whether it should spend £14,500 on new packaging and branding.",
-        "model_answer": "Point 1: Corporate buyers have already said the current boxes look tired, so the design answers a known complaint [k]. The extra packaging is £10,530 a year on 3,900 hampers at £52, and a modest rise in orders would cover it [app]. A stronger brand supports future prices [an].\n\nPoint 2: £14,500 plus £10,530 a year is a heavy commitment for 3,900 hampers [k]. Buyers may accept the new box without ordering more, leaving sales unchanged [app]. The money could fund samples and sales visits to corporate clients instead [an].",
+        "question_text": "Explain how the new packaging would raise Marlowby Hampers' costs.",
+        "model_answer": "[k] Packaging is a variable cost that rises with every hamper produced. [app] The proposed rigid box costs £8.90 a hamper against £6.20 now, an extra £2.70. [an] Over 3,900 hampers a year, it adds £10,530 to costs and cuts margin unless prices rise.\n\n[k] Design and printing of a refreshed brand is a one-off fixed cost. [app] The designer quotes £14,500 for design and printing of the new packaging. [an] First-year spending is £25,030, so the new hampers must sell well to recover it.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New design answers a known complaint about tired boxes",
-            "High combined cost on only 3,900 hampers"
+            "Packaging is a variable cost that rises with every hamper produced",
+            "Design and printing of a refreshed brand is a one-off fixed cost"
           ],
           "application_max_2": [
-            "£14,500 design plus £10,530 annual packaging on 3,900 hampers at £52",
-            "Complaints from corporate buyers"
+            "£8.90 a hamper against £6.20 now, an extra £2.70",
+            "£14,500 quoted for design and printing"
           ],
           "analysis_max_2": [
-            "Better presentation could win orders and support future prices",
-            "Money might be better spent on direct selling to corporate clients"
+            "Across 3,900 hampers the extra £2.70 adds £10,530 to annual costs",
+            "First-year spending is £25,030, so new gifts must sell well to recover it"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£52",
+            "Marlowby Hampers",
             "£8.90",
             "£6.20",
-            "3,900 gift hampers",
-            "corporate buyers"
+            "£2.70",
+            "3,900 hampers",
+            "£10,530",
+            "£14,500",
+            "£25,030"
           ]
         }
       },
@@ -8262,28 +8265,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nancarrow Nursery Ltd in deciding whether it should observe visitors.",
-        "model_answer": "Point 1: Observation shows whether visitors linger and use the 40 seats, which decides cafe demand [k]. Counting 400 visitors over four weekends gives real behaviour at the site [app]. It costs little and can use existing staff [an].\n\nPoint 2: Observation cannot show what customers would pay for a coffee [k]. The 300 loyalty-card holders visit often and would use a cafe regularly, and the £1,100 survey can ask about prices [app]. Four weekends may not represent quieter months [an].",
+        "question_text": "Explain how a cafe could add revenue at Nancarrow Nursery Ltd.",
+        "model_answer": "[k] A complementary service can encourage visitors to stay longer and spend more. [app] Nancarrow sells 14,000 garden plants a year at £9, and the cafe would have 40 seats. [an] Plant buyers may also purchase refreshments, adding income without growing more plants.\n\n[k] A cafe can attract visitors who would not otherwise come to a plant nursery. [app] The cafe would sit beside the plant sales area selling 14,000 plants a year. [an] New visitors drawn by food and drink may also buy plants, raising sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Observation shows real use of the 40 seats",
-            "A survey can reveal what buyers would pay"
+            "A complementary service can encourage visitors to stay longer and spend more",
+            "A cafe can attract visitors who would not otherwise come to a plant nursery"
           ],
           "application_max_2": [
-            "400 visitors counted over four weekends",
-            "300 loyalty-card holders and a £1,100 survey"
+            "14,000 garden plants a year at £9 with a 40-seat cafe",
+            "Cafe beside plant sales area selling 14,000 plants a year"
           ],
           "analysis_max_2": [
-            "Observation is cheap but gives no price evidence",
-            "Four weekends may not reflect other months"
+            "Plant buyers may also buy refreshments, adding income without extra plant production",
+            "New visitors drawn by food and drink may then buy plants too"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "400 visitors",
-            "300",
-            "£1,100",
-            "40 seats"
+            "Nancarrow Nursery",
+            "14,000 garden plants",
+            "£9",
+            "40 seats",
+            "cafe"
           ]
         }
       },
@@ -9762,28 +9766,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sithney Sofas Ltd in deciding whether it should visit 40 customers.",
-        "model_answer": "Point 1: Forty visits show how sofas are used and where fabric fails, which claims cannot [k]. Managers can question owners of £850 sofas and identify a design fault [app]. The goodwill from visiting complaining customers protects the brand [an].\n\nPoint 2: 40 visits are a small sample of 720 buyers [k]. The 158 claims are free to analyse and put about £18,960 of repair cost on the problem [app]. Claims cover far more cases than 40 visits [an].\n\nConclusion: Overall, Sithney should analyse the 158 claims first. They are free, quantify the £18,960 cost, and visits can then investigate causes.",
+        "question_text": "Explain how fabric wear is raising Sithney Sofas Ltd's costs and threatening sales.",
+        "model_answer": "[k] Product failures create warranty repair costs that reduce profit. [app] Each repair costs £120 and 22% of last year's 720 sofas were returned, about 158 sofas. [an] Repairing those sofas costs about £18,960, cutting directly into the profit from sales at £850 each.\n\n[k] Complaints about quality damage reputation and future demand. [app] Complaints about fabric wear have risen across the 720 sofas made each year. [an] New customers may hear of the problem and buy from rivals, so sales and revenue fall further.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Visits reveal how fabric fails in use",
-            "Warranty claims cover more cases at no cost"
+            "Product failures create warranty repair costs that reduce profit",
+            "Complaints about quality damage reputation and future demand"
           ],
           "application_max_2": [
-            "40 customers owning £850 sofas",
-            "158 claims and repairs costing £120"
+            "£120 a repair and 22% of 720 sofas returned, about 158 sofas",
+            "Complaints about fabric wear across 720 sofas made each year"
           ],
           "analysis_max_2": [
-            "A design fault may be found quickly",
-            "Claims quantify about £18,960 of cost"
+            "Repairing about 158 sofas costs £18,960, cutting into profit at £850 each",
+            "New customers may hear of the problem and buy from rivals, cutting revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "158",
-            "40",
+            "Sithney Sofas",
             "£120",
-            "£850"
+            "22%",
+            "720 sofas",
+            "158 sofas",
+            "£18,960",
+            "£850",
+            "fabric wear"
           ]
         }
       },
@@ -11762,28 +11770,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ruan Ropes Ltd in deciding whether it should buy the £550 export data.",
-        "model_answer": "Point 1: The data costs only £550 and covers more countries than the three served [k]. It shows whether the market is growing before spending on a stronger rope [app]. Against £88,200 revenue, the saving is useful [an].\n\nPoint 2: The data cannot say whether boatyards would pay £3.40 [k]. Phoning 80 randomly chosen boatyards gives direct answers on price, strength and standards [app]. Buyer answers matter when changing 42,000 metres of output [an].\n\nConclusion: Overall, Ruan should phone the 80 boatyards. Only buyers can confirm £3.40 demand, and 80 calls cost less than a failed change.",
+        "question_text": "Explain how selling a stronger rope at £3.40 a metre could affect Ruan Ropes Ltd's revenue.",
+        "model_answer": "[k] A higher selling price per unit raises revenue if sales volume is maintained. [app] Ruan Ropes sells 42,000 metres at £2.10 and a stronger rope would sell at £3.40, £1.30 more. [an] Selling all 42,000 metres at £3.40 would raise revenue from £88,200 to £142,800.\n\n[k] Raising a price can reduce the quantity demanded if cheaper substitutes exist. [app] Ruan Ropes sells to boatyards in three countries where cheaper rope costs £2.10. [an] Boatyards may stay with the cheaper rope, so fewer metres sell and base revenue falls.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The £550 data covers many countries",
-            "Calls answer the £3.40 price question"
+            "A higher selling price per unit raises revenue if sales volume is maintained",
+            "Raising a price can reduce the quantity demanded if cheaper substitutes exist"
           ],
           "application_max_2": [
-            "Three countries and £88,200 revenue",
-            "80 boatyards and a £2.10 price"
+            "42,000 metres at £2.10 and stronger rope at £3.40, £1.30 more",
+            "Boatyards in three countries; £3.40 against £2.10"
           ],
           "analysis_max_2": [
-            "Market growth can be checked cheaply",
-            "Buyer reasons matter before changing 42,000 metres"
+            "All 42,000 metres at £3.40 would raise revenue from £88,200 to £142,800",
+            "Boatyards may stay with cheaper rope, reducing sales below the £88,200 base"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£550",
-            "80 boatyards",
+            "Ruan Ropes",
+            "42,000 metres",
+            "£2.10",
             "£3.40",
-            "42,000 metres"
+            "£1.30",
+            "£88,200",
+            "£142,800",
+            "three countries"
           ]
         }
       },

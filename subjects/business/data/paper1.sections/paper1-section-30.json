@@ -305,29 +305,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrymoss Brewing Ltd in deciding whether it should use crowdfunding rather than a bank loan.",
-        "model_answer": "Point 1: Crowdfunding avoids interest and can build a customer base [k]. The £4,000 fee is small compared with years of loan interest [app], and the 640 backers may become loyal buyers of the canned beer [an].\n\nPoint 2: A campaign may fail and rewards can dilute control [k]. If the £80,000 is not raised [app], the £65,000 canning line stays unfunded, and rewards or shares given to backers reduce the founders' control [an].\n\nConclusion: Use crowdfunding if the target is realistic. It builds a customer base as well as funds, but a bank loan is safer if the full £80,000 is needed quickly.",
+        "question_text": "Explain how the 5% platform fee affects Quarrymoss Brewing Ltd's £80,000 crowdfunding.",
+        "model_answer": "Platform fees are deducted from funds raised, reducing net proceeds [k]. Five percent of £80,000 is £4,000, leaving £76,000 toward the £65,000 canning line and £15,000 stock [app]. The firm would still be £4,000 short of the £80,000 it planned to spend [an].\n\nReaching the funding target depends on enough backers contributing [k]. The campaign has 640 backers, an average of £125 each toward the £80,000 [app]. More backers or other finance would be needed to cover the fee and spending plan [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Crowdfunding avoids interest and can build a customer base",
-            "A campaign may fail and rewards can dilute control"
+            "Platform fees are deducted from funds raised, reducing net proceeds",
+            "Reaching the funding target depends on enough backers contributing"
           ],
           "application_max_2": [
-            "£4,000 fee versus years of interest; 640 backers may buy canned beer",
-            "The £65,000 canning line depends on reaching £80,000"
+            "5% of £80,000 target is £4,000, leaving £76,000 toward £65,000 canning line and £15,000 stock",
+            "640 backers give average £125 each toward £80,000"
           ],
           "analysis_max_2": [
-            "Repeat sales from backers may exceed the fee",
-            "Failure to reach the target leaves the line unfunded"
+            "Firm would be £4,000 short of planned spending",
+            "More backers or finance needed to cover fee and spending"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Quarrymoss Brewing Ltd",
+            "5%",
             "£80,000",
-            "640 backers",
             "£4,000",
-            "canning line",
-            "crowdfunding"
+            "£76,000",
+            "£65,000 canning line",
+            "£15,000 stock",
+            "640 backers",
+            "£125"
           ]
         }
       },
@@ -429,28 +433,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverdyke Fisheries in deciding whether the owner of Silverdyke Fisheries should take the loan for a second boat.",
-        "model_answer": "Point 1: Extra capacity can raise landings and income [k]. A second boat allows the owner to fish different grounds [app], and the £75,000 loan is spread over five years, so if crab prices recover the extra catch could easily cover £6,750 of interest [an].\n\nPoint 2: Falling catches make loan payments harder to afford [k]. Catches are already 12% lower [app], the £45,000 of savings would not cover many payments, and the boat may be repossessed if the owner defaults [an].",
+        "question_text": "Explain how using £45,000 savings and a £75,000 loan affects Silverdyke Fisheries' financial risk.",
+        "model_answer": "Borrowing gives the lender a claim ahead of the owner's funds [k]. The £120,000 second boat uses £45,000 savings and a £75,000 five-year loan at 9% [app]. Fixed repayments must be met even if extra capacity is unused [an].\n\nAs a sole trader the owner bears personal liability for business debts [k]. Catches have fallen 12% this season, while the loan interest is about £6,750 a year [app]. A weak season could leave the owner meeting payments from personal assets [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity can raise landings and income",
-            "Falling catches make loan payments harder to afford"
+            "Borrowing increases the lender's claim on the business relative to the owner's funds",
+            "As a sole trader the owner bears personal liability for business debts"
           ],
           "application_max_2": [
-            "£75,000 spread over five years; £6,750 interest if crab prices recover",
-            "Catches down 12%; £45,000 of savings and the boat as security"
+            "£120,000 second boat uses £45,000 savings and £75,000 five-year loan at 9%",
+            "Catches fallen 12% this season while loan interest is about £6,750 a year"
           ],
           "analysis_max_2": [
-            "New grounds could land enough crab and lobster to cover interest",
-            "A poor season could lead to repossession of the vessel"
+            "Fixed repayments must be met from catches even if extra capacity unused",
+            "Weak season could leave owner struggling to meet payments from personal assets"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,750",
+            "Silverdyke Fisheries",
+            "£120,000 second boat",
+            "£45,000 savings",
+            "£75,000 loan",
+            "9%",
             "12%",
-            "£75,000",
-            "five-year loan",
+            "£6,750",
             "sole trader"
           ]
         }
@@ -553,29 +560,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pennard Hill Dairy in deciding whether it should borrow £57,000 at 7% for the pasteuriser and cold storage.",
-        "model_answer": "Point 1: New equipment can improve quality and extend sales [k]. The pasteuriser should improve milk quality [app] and let the partners sell cheese for longer, while the grant and partners' capital reduce the sum needed to £57,000 at about £3,990 interest [an].\n\nPoint 2: Unlimited liability makes debt personally risky for partners [k]. Each of the three farmers has unlimited liability [app], so default on £57,000 could threaten their farms as well as the dairy [an].\n\nConclusion: Borrowing is reasonable. The grant and partners' capital limit the debt, but the partners should first agree a debt limit and confirm cheese orders.",
+        "question_text": "Explain how disagreement among the three partners could affect Pennard Hill Dairy's investment plans.",
+        "model_answer": "Partnership decisions require agreement among all owners, so disputes can delay projects [k]. Three partners disagree about how much debt Pennard Hill Dairy should carry for the £105,000 project [app]. Delay could leave milk and cheese without the pasteuriser and cold storage [an].\n\nUnresolved disagreement can weaken commitment to a shared business [k]. The bank loan needed is £57,000 at 7% after £30,000 partner funds and an £18,000 grant [app]. A partner unwilling to accept that debt may refuse to sign or contribute [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can improve quality and extend sales",
-            "Unlimited liability makes debt personally risky for partners"
+            "Partnership decisions require agreement among all owners, so disputes can delay projects",
+            "Unresolved disagreement can weaken commitment to a shared business"
           ],
           "application_max_2": [
-            "£57,000 loan after £30,000 partners' capital and £18,000 grant; about £3,990 interest",
-            "Three partners with unlimited liability could lose their farms"
+            "Three partners disagree about debt for the £105,000 project",
+            "Bank loan needed is £57,000 at 7% after £30,000 partner funds and £18,000 grant"
           ],
           "analysis_max_2": [
-            "Longer-lasting cheese could increase income to service the loan",
-            "A default could threaten personal farms as well as the business"
+            "Delay could leave milk and cheese without pasteuriser and cold storage",
+            "Partner unwilling to accept debt may refuse to sign or contribute"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
+            "Pennard Hill Dairy",
+            "three partners",
+            "£105,000",
+            "£90,000 pasteuriser",
+            "£15,000 cold storage",
+            "£30,000 partner funds",
+            "£18,000 grant",
             "£57,000",
-            "7%",
-            "grant",
-            "pasteuriser"
+            "7%"
           ]
         }
       },
@@ -930,29 +941,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Organics in deciding whether it should delay the refrigerated store until it has raised the full £28,000.",
-        "model_answer": "Point 1: Delaying avoids taking on debt [k]. Waiting avoids the £6,000 interest-free loan from a supporter [app], and members could run another appeal to reduce the shortfall without any debt [an].\n\nPoint 2: Poor storage causes waste and lost sales [k]. Without refrigeration up to a third of winter vegetables may be wasted [app], and the £6,000 loan is small beside the £28,000 project, so delay may cost more than it saves [an].\n\nConclusion: Build now and use the loan. Avoiding waste protects sales, but members should agree a clear repayment plan for the supporter.",
+        "question_text": "Explain why a refrigerated store matters to Wrenfield Organics' vegetable sales.",
+        "model_answer": "Perishable produce deteriorates quickly without cold storage [k]. Wrenfield Organics needs a £28,000 refrigerated store before this autumn's harvest [app]. Without it, vegetables may spoil before they reach buyers [an].\n\nCold storage extends shelf life and reduces waste [k]. A £10,000 grant and £12,000 crowdfunding cover £22,000, with a £6,000 supporter loan for the £28,000 store [app]. Having the store ready would let vegetables be held and sold later rather than wasted in warm weather [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying avoids taking on debt",
-            "Poor storage causes waste and lost sales"
+            "Perishable produce deteriorates quickly without cold storage",
+            "Cold storage extends shelf life and reduces waste"
           ],
           "application_max_2": [
-            "A £6,000 interest-free loan could be avoided by waiting",
-            "Up to a third of winter vegetables wasted without the £28,000 store"
+            "£28,000 refrigerated store needed before this autumn's harvest",
+            "£10,000 grant and £12,000 crowdfunding cover £22,000 with £6,000 supporter loan for £28,000 store"
           ],
           "analysis_max_2": [
-            "Another appeal could reduce the shortfall",
-            "Lost produce may cost more than the small loan"
+            "Without it vegetables may spoil before reaching buyers",
+            "Store ready would let vegetables be held and sold later rather than wasted"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10,000",
-            "£12,000",
+            "Wrenfield Organics",
+            "£28,000",
+            "£10,000 grant",
+            "£12,000 crowdfunding",
             "£22,000",
-            "grant",
-            "crowdfunding"
+            "£6,000 supporter loan",
+            "autumn",
+            "members' allotments"
           ]
         }
       },
@@ -1178,29 +1192,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harlowe Furnishings in deciding whether it should buy the cutting machine now.",
-        "model_answer": "Point 1: Growing demand justifies extra capacity [k]. Demand has risen 15% since the rival closed [app], and the machine should raise output and consistency while only £15,000 needs borrowing at 7.5% [an].\n\nPoint 2: Using all internal funds removes the cash reserve [k]. The £30,000 of internal funds would be used up [app], leaving no reserve for wood or wages if demand slips back and the partners hold a specialised machine and a £15,000 debt [an].\n\nConclusion: Buy now because demand is proven. The loan is small, but keep part of the £22,000 of retained profit as a reserve rather than spending it all.",
+        "question_text": "Explain how the closure of a rival workshop could affect Harlowe Furnishings' sales and pricing.",
+        "model_answer": "Less competition usually reduces the downward pressure on prices [k]. Demand for Harlowe Furnishings' chairs has grown 15% since the rival workshop closed [app]. The partnership can therefore raise or hold prices and still win customers [an].\n\nStronger demand only raises sales when enough cutting capacity exists [k]. The £45,000 cutting machine would be funded by an £8,000 van sale, £22,000 retained profit and a £15,000 bank loan [app]. Without that capacity, extra orders would go unsold and the chance to gain share would be lost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growing demand justifies extra capacity",
-            "Using all internal funds removes the cash reserve"
+            "Less competition reduces downward pressure on prices",
+            "Stronger demand only raises sales when enough cutting capacity exists"
           ],
           "application_max_2": [
-            "Demand up 15% since the rival closed; £15,000 loan at 7.5%",
-            "£30,000 of internal funds spent, leaving no reserve for wood or wages"
+            "Demand grew 15% since the rival workshop closed",
+            "£45,000 cutting machine funded by £8,000 van sale, £22,000 retained profit and £15,000 bank loan"
           ],
           "analysis_max_2": [
-            "The machine helps meet extra orders quickly",
-            "A demand fall would leave debt with little cash"
+            "Partnership can raise or hold prices and still win customers",
+            "Without capacity extra orders go unsold and market share is lost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8,000",
-            "£15,000",
-            "7.5%",
+            "Harlowe Furnishings",
             "15%",
-            "retained profit"
+            "rival workshop",
+            "£45,000",
+            "£8,000 van",
+            "£22,000 retained profit",
+            "£15,000 bank loan",
+            "7.5%"
           ]
         }
       },
@@ -1302,29 +1319,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brambleton Bakery in deciding whether the owner of Brambleton Bakery should arrange an overdraft before April.",
-        "model_answer": "Point 1: An overdraft can cover a forecast cash gap [k]. The forecast shows a net outflow of £3,500 against an opening balance of £4,200 [app], so a facility would let her pay flour suppliers on time, which is cheaper than losing supplies [an].\n\nPoint 2: Overdraft interest and refusal risk make it less attractive [k]. If April starts a seasonal downturn the balance could stay negative [app], and the bank may refuse an overdraft or the £9,000 repayment could be renegotiated instead [an].",
+        "question_text": "Explain why Brambleton Bakery's £9,000 loan repayment creates a cash timing problem in April.",
+        "model_answer": "Loan repayments are fixed cash outflows on a set date, unlike sales receipts [k]. The £9,000 repayment falls in April against an opening balance of £4,200 [app]. The repayment alone is more than twice the cash the shop starts with [an].\n\nInflows and outflows rarely arrive in the same pattern [k]. Sales inflows of £38,000 must cover outflows of £41,500 for flour, wages and rent [app]. Even £4,200 plus those inflows could leave little room for the loan payment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft can cover a forecast cash gap",
-            "Overdraft interest and refusal risk make it less attractive"
+            "Loan repayments are fixed cash outflows on a set date, unlike sales receipts",
+            "Inflows and outflows rarely arrive in the same pattern"
           ],
           "application_max_2": [
-            "A £3,500 outflow against a £4,200 opening balance in April",
-            "The £9,000 loan repayment could be cut; the bank may refuse an overdraft"
+            "£9,000 repayment falls in April against £4,200 opening balance",
+            "£38,000 sales inflows must cover £41,500 outflows for flour, wages and rent"
           ],
           "analysis_max_2": [
-            "Paying suppliers on time avoids lost credit",
-            "A continuing deficit would make the facility expensive or unavailable"
+            "Repayment alone is more than twice opening cash",
+            "Even £4,200 plus inflows could leave little room for loan payment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£9,000",
-            "£38,000",
-            "loan repayment",
+            "Brambleton Bakery",
+            "£9,000 loan repayment",
             "April",
-            "overdraft"
+            "£4,200",
+            "£38,000",
+            "£41,500",
+            "flour",
+            "wages",
+            "rent"
           ]
         }
       },
@@ -1426,29 +1447,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhurst Nursery in deciding whether it should buy the £20,000 polytunnel in July.",
-        "model_answer": "Point 1: A polytunnel can extend the season and raise sales [k]. The £11,500 May closing balance plus June [app] and July sales may cover much of the £20,000 cost, with borrowing repaid from higher summer revenue [an].\n\nPoint 2: Spending beyond the cash balance risks a shortage [k]. The £11,500 balance is below £20,000 [app], so buying in July would leave almost no cash for compost, pots and wages, and a dry summer could force expensive borrowing [an].\n\nConclusion: Buy only if the £8,500 gap is financed and a reserve kept. Otherwise wait until autumn when plant sales have been collected.",
+        "question_text": "Explain how the £47,000 May outflows affect Oakhurst Nursery's cash position.",
+        "model_answer": "Cash outflows for stock, wages and heating reduce the closing balance [k]. May outflows of £47,000 cover compost, pots, wages and heating [app]. That spending absorbs most of the £52,000 from plant sales [an].\n\nThe opening balance gives a buffer when inflows only just exceed outflows [k]. Opening cash of £6,500 plus net inflow of £5,000 leaves £11,500 at month end [app]. That modest gain leaves little spare cash for seasonal costs or new equipment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A polytunnel can extend the season and raise sales",
-            "Spending beyond the cash balance risks a shortage"
+            "Cash outflows for stock, wages and heating reduce the closing balance",
+            "The opening balance gives a buffer when inflows only just exceed outflows"
           ],
           "application_max_2": [
-            "£11,500 closing balance against a £20,000 cost, an £8,500 gap",
-            "Compost, pots and wages must be paid from the remaining cash"
+            "May outflows £47,000 cover compost, pots, wages and heating",
+            "Opening £6,500 plus net inflow £5,000 leaves £11,500 at month end"
           ],
           "analysis_max_2": [
-            "Higher summer plant sales could repay borrowing",
-            "A dry summer could leave the partnership short of cash"
+            "Spending absorbs most of £52,000 from plant sales",
+            "Modest gain leaves little spare cash for seasonal costs or equipment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
+            "Oakhurst Nursery",
+            "£47,000",
+            "£52,000",
+            "£6,500",
+            "£5,000",
             "£11,500",
-            "polytunnel",
-            "July",
-            "forecast"
+            "compost",
+            "pots",
+            "heating",
+            "May"
           ]
         }
       },
@@ -1929,29 +1955,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashvale Pharmacy in deciding whether the owner of Ashvale Pharmacy should delay paying suppliers by 30 days to build cash.",
-        "model_answer": "Point 1: Delaying payments temporarily increases cash [k]. Delaying £61,200 of outflows by 30 days would raise the closing balance well above £5,200 [app], giving a larger cushion after the £4,000 tax bill and cash for busy-period stock [an].\n\nPoint 2: Late payment can damage supplier relationships and credit [k]. Medicine suppliers could refuse deliveries to the high-street pharmacy [app], and losing trade credit might cost more than the cash gain [an].\n\nConclusion: Do not delay suppliers routinely. The £5,200 balance already covers the tax bill, so negotiate longer credit only for a genuine emergency.",
+        "question_text": "Calculate Ashvale Pharmacy's expected closing balance before and after the £4,000 tax bill.",
+        "model_answer": "Closing balance equals opening cash plus inflows minus outflows [k]. Opening cash of £2,400 plus £64,000 inflows minus £61,200 outflows gives £5,200 before tax [app]. The forecast therefore shows a small positive balance of £5,200 before the tax bill [an].\n\nPlanned payments such as tax must be deducted to show cash actually left [k]. Paying the £4,000 tax bill leaves £1,200 at month end [app]. A small fall in prescription sales could then push the sole trader into overdraft [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying payments temporarily increases cash",
-            "Late payment can damage supplier relationships and credit"
+            "Closing balance equals opening cash plus inflows minus outflows",
+            "Planned payments such as tax must be deducted to show cash actually left"
           ],
           "application_max_2": [
-            "£61,200 of outflows delayed by 30 days against a £4,000 tax bill",
-            "Medicine suppliers could refuse deliveries to a high-street pharmacy"
+            "£2,400 opening plus £64,000 inflows minus £61,200 outflows gives £5,200",
+            "Paying £4,000 tax bill leaves £1,200 at month end"
           ],
           "analysis_max_2": [
-            "A larger cushion helps after the tax bill",
-            "Lost credit terms could cost more than the cash benefit"
+            "Forecast shows small positive balance before tax",
+            "A small fall in prescription sales could push sole trader into overdraft"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4,000",
+            "Ashvale Pharmacy",
+            "£2,400",
+            "£64,000",
+            "£61,200",
             "£5,200",
+            "£4,000 tax bill",
             "£1,200",
-            "tax bill",
-            "forecast"
+            "high street"
           ]
         }
       },
@@ -2053,29 +2082,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinetor Rooftops Ltd in deciding whether it should delay paying its suppliers to solve the cash shortage.",
-        "model_answer": "Point 1: Delaying payments improves short-term cash [k]. Keeping cash in the business would help cover the -£11,000 net cash flow [app] and the £20,000 loan repayment, and suppliers of tiles may accept 60 days without interest [an].\n\nPoint 2: Late payment risks supplies and credit terms [k]. Delaying may lead to stopped deliveries or higher prices [app], and with a £20,000 loan already due, suppliers may refuse credit after repeated late payment [an].\n\nConclusion: Delay suppliers only for part of the £11,000 gap. Mainly collect deposits and renegotiate the loan date instead.",
+        "question_text": "Explain why Pinetor Rooftops Ltd can be short of cash despite completing £120,000 of jobs.",
+        "model_answer": "Cash flow depends on when money is received and paid, not just sales completed [k]. Quarter inflows are £120,000 against £131,000 outflows, with £15,000 opening cash leaving £4,000 [app]. The company is therefore barely ahead in cash despite a busy quarter of completed jobs [an].\n\nA large loan repayment needs planning because it falls outside normal trading flow [k]. A £20,000 loan repayment is promised next quarter [app]. That payment exceeds the £4,000 forecast balance by £16,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying payments improves short-term cash",
-            "Late payment risks supplies and credit terms"
+            "Cash flow depends on when money is received and paid, not just sales completed",
+            "A large loan repayment needs planning because it falls outside normal trading flow"
           ],
           "application_max_2": [
-            "An £11,000 deficit and £20,000 loan due; tiles suppliers may accept 60 days",
-            "Repeated late payment could stop deliveries of materials"
+            "Quarter inflows £120,000 against £131,000 outflows with £15,000 opening cash leaves £4,000",
+            "£20,000 loan repayment is promised next quarter"
           ],
           "analysis_max_2": [
-            "Keeping cash covers the loan repayment",
-            "Stopped deliveries would delay flat-roof jobs"
+            "Barely ahead despite a busy quarter",
+            "Payment exceeds £4,000 forecast balance by £16,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Pinetor Rooftops Ltd",
+            "£120,000",
             "£131,000",
-            "£11,000",
-            "deposit",
-            "credit",
-            "suppliers"
+            "£15,000",
+            "£4,000",
+            "£20,000",
+            "£16,000",
+            "loan repayment",
+            "flat roofs"
           ]
         }
       },
@@ -2300,29 +2333,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mereworth Studios in deciding whether it should buy the £9,000 camera kit now.",
-        "model_answer": "Point 1: Better equipment can raise fees and income [k]. A new kit could improve wedding photographs [app] and justify higher fees, and with £2,200 of cash plus a £1,000 monthly surplus a £6,800 loan could be repaid in wedding season [an].\n\nPoint 2: Spending the cash balance risks day-to-day costs [k]. Buying now would use almost all the £2,200 balance [app] and leave nothing for rent or wages, while equipment dates quickly in a quiet winter [an].\n\nConclusion: Wait until spring to buy. Buy early only if a specific booking requires the kit and the fee covers the extra cost.",
+        "question_text": "Explain why Mereworth Studios holds only £2,200 cash at month end despite £44,000 inflows.",
+        "model_answer": "Net cash flow is cash inflows minus cash outflows [k]. Inflows of £44,000 less outflows of £43,000 leave only £1,000 net [app]. Added to the £1,200 opening balance, that gives a closing balance of only £2,200 [an].\n\nMonthly studio costs such as rent and wages continue even in a quiet month [k]. Outflows of £43,000 cover studio rent, wages and printing [app]. That leaves the partnership far short of cash for planned purchases without new finance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better equipment can raise fees and income",
-            "Spending the cash balance risks day-to-day costs"
+            "Net cash flow is cash inflows minus cash outflows",
+            "Monthly studio costs such as rent and wages continue even in a quiet month"
           ],
           "application_max_2": [
-            "£2,200 balance plus a £1,000 surplus; £6,800 loan for the £9,000 kit",
-            "Wedding deposits arrive in spring, not in the quiet month"
+            "Inflows £44,000 less outflows £43,000 leave £1,000 net",
+            "Outflows £43,000 cover studio rent, wages and printing"
           ],
           "analysis_max_2": [
-            "Higher fees could repay a small loan",
-            "A quiet winter could make repayments hard for the partners"
+            "£1,200 opening plus £1,000 gives only £2,200 closing balance",
+            "Leaves partnership far short of cash for planned purchases without new finance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£9,000",
-            "£2,200",
+            "Mereworth Studios",
             "£44,000",
-            "camera kit",
-            "deposit"
+            "£43,000",
+            "£1,000",
+            "£1,200",
+            "£2,200",
+            "studio rent",
+            "wages",
+            "printing"
           ]
         }
       },
@@ -3926,29 +3963,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beckingdale Interiors in deciding whether it should take a five-year loan to repay its £55,000 of current liabilities.",
-        "model_answer": "Point 1: Replacing current liabilities with a five-year loan would raise working capital from £25,000 to £80,000 [k]. The partnership would then have cash to buy materials and pay fitters for the £120,000 office contract [app]. Repayments spread over five years are easier to plan than £55,000 due soon [an].\n\nPoint 2: A five-year loan adds interest and turns a short-term obligation into a long commitment [k]. If the office contract is delayed, repayments continue while the £40,000 of receivables remain uncollected [app]. Interest would reduce the partners' capital of £205,000 over time [an].",
+        "question_text": "Calculate Beckingdale Interiors' working capital and explain how the £120,000 contract may change it.",
+        "model_answer": "Working capital is found by subtracting current liabilities from current assets [k]. Inventories £30,000, receivables £40,000 and cash £10,000 total £80,000 against £55,000 current liabilities, giving £25,000 [app]. That £25,000 is the short-term cushion available before taking the contract [an].\n\nLarge contracts usually need more stock and credit, which can absorb working capital [k]. The new office contract is worth £120,000, nearly five times the £25,000 working capital [app]. Without extra finance the partnership could run short while fitting the offices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A long-term loan replaces short-term liabilities",
-            "Long-term borrowing adds interest and commitment"
+            "Working capital is found by subtracting current liabilities from current assets",
+            "Large contracts usually need more stock and credit, which can absorb working capital"
           ],
           "application_max_2": [
-            "Working capital rising from £25,000 to £80,000 for the £120,000 contract",
-            "The £40,000 receivables and £205,000 partners' capital"
+            "Inventories £30,000, receivables £40,000 and cash £10,000 total £80,000 against £55,000 liabilities",
+            "£120,000 contract is nearly five times £25,000 working capital"
           ],
           "analysis_max_2": [
-            "Cash becomes available for materials and fitters",
-            "Repayments continue even if the contract is delayed"
+            "£25,000 is short-term cushion before taking contract",
+            "Without extra finance partnership could run short while fitting offices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
+            "Beckingdale Interiors",
+            "£30,000 inventories",
+            "£40,000 receivables",
+            "£10,000 cash",
+            "£80,000",
+            "£55,000 current liabilities",
             "£25,000",
-            "£55,000",
-            "working capital",
-            "receivables"
+            "£120,000 contract",
+            "£205,000 capital"
           ]
         }
       },
@@ -4052,29 +4093,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Claverton Hotels Ltd in deciding whether it should sell one of its hotels to solve its liquidity problem.",
-        "model_answer": "Point 1: Selling a hotel would raise far more than the £20,000 shortfall and could clear the £40,000 overdraft [k]. The company would hold cash through the winter in January when bookings are lowest [app]. It would also remove the pressure of £120,000 of current liabilities falling due soon [an].\n\nPoint 2: A sale would remove future revenue from a £900,000 asset base and may be difficult in a weak property market [k]. The gap is only £20,000, which could be closed by collecting the £45,000 of receivables instead [app]. Losing a hotel would reduce the business's capacity to recover when bookings return [an].",
+        "question_text": "Calculate Claverton Hotels Ltd's working capital and explain why it is negative.",
+        "model_answer": "Working capital measures the difference between current assets and current liabilities [k]. Inventories £25,000, receivables £45,000 and cash £30,000 total £100,000 against current liabilities of £120,000, giving minus £20,000 [app]. The negative figure shows short-term liabilities exceed short-term assets [an].\n\nSeasonal falls in bookings drain cash while debts still fall due [k]. The £120,000 current liabilities include a £40,000 overdraft before the low-booking winter season [app]. Claverton Hotels must arrange more liquidity before January arrives [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling an asset can raise cash to clear short-term debts",
-            "Selling a hotel removes future income"
+            "Working capital measures the difference between current assets and current liabilities",
+            "Seasonal falls in bookings drain cash while debts still fall due"
           ],
           "application_max_2": [
-            "The £20,000 shortfall, £40,000 overdraft and £900,000 asset base",
-            "The £45,000 of receivables and winter drop in bookings"
+            "Inventories £25,000, receivables £45,000 and cash £30,000 total £100,000 against £120,000 liabilities",
+            "£120,000 current liabilities include a £40,000 overdraft"
           ],
           "analysis_max_2": [
-            "Cash held through January protects liquidity",
-            "Lost revenue weakens recovery when bookings return"
+            "Negative figure shows short-term liabilities exceed short-term assets",
+            "Must arrange more liquidity before January arrives"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
-            "£45,000",
-            "£120,000",
-            "working capital",
-            "overdraft"
+            "Claverton Hotels Ltd",
+            "£25,000 inventories",
+            "£45,000 receivables",
+            "£30,000 cash",
+            "£100,000",
+            "£120,000 current liabilities",
+            "£20,000 negative",
+            "£40,000 overdraft",
+            "January"
           ]
         }
       },
@@ -4555,29 +4600,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Garford Textiles Ltd in deciding whether it should sell its obsolete stock at a discount.",
-        "model_answer": "Point 1: Obsolete cloth will not sell at full price and ties up part of the £70,000 of inventories [k]. Selling it for cash improves liquidity against the £82,000 of current liabilities and clears space for new designs [app]. Cash released could help fund the new loom [an].\n\nPoint 2: A deep discount may lower the price customers expect to pay for cloth in future [k]. If the stock is not truly obsolete, the company loses profit on the £70,000 of inventories unnecessarily [app]. Revenue could fall below the level needed to support the £82,000 of liabilities [an].",
+        "question_text": "Calculate Garford Textiles Ltd's total current assets and acid test ratio.",
+        "model_answer": "Current assets sum inventories, trade receivables and cash [k]. Inventories of £70,000, receivables of £55,000 and cash of £12,000 give total current assets of £137,000 [app]. Those assets cover £82,000 current liabilities by a comfortable margin [an].\n\nThe acid test measures whether liquid assets alone cover current liabilities [k]. Excluding the £70,000 stock leaves £67,000 against £82,000 liabilities, an acid test of 0.82:1 [app]. Liquidity therefore relies heavily on converting the stock into cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Obsolete stock can be sold for cash rather than full price",
-            "Deep discounts can damage future selling prices"
+            "Current assets sum inventories, trade receivables and cash",
+            "Acid test measures whether liquid assets alone cover current liabilities"
           ],
           "application_max_2": [
-            "The £70,000 of cloth inventories and £82,000 of current liabilities",
-            "The new loom that extra cash could help fund"
+            "Inventories £70,000, receivables £55,000 and cash £12,000 give £137,000 current assets",
+            "Excluding £70,000 stock leaves £67,000 against £82,000 liabilities"
           ],
           "analysis_max_2": [
-            "Cash release improves liquidity and frees space",
-            "Lost margin weakens revenue and profit"
+            "Assets cover £82,000 current liabilities by comfortable margin",
+            "Liquidity relies heavily on converting stock into cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£70,000",
-            "£55,000",
-            "£82,000",
-            "current assets",
-            "inventories"
+            "Garford Textiles Ltd",
+            "£70,000 inventories",
+            "£55,000 receivables",
+            "£12,000 cash",
+            "£137,000",
+            "£82,000 current liabilities",
+            "£67,000",
+            "0.82:1"
           ]
         }
       },
@@ -5689,29 +5737,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penrose Hotels Ltd in deciding whether it should sell one underused hotel to improve its return on capital employed.",
-        "model_answer": "Point 1: Selling the hotel would reduce capital employed below £500,000, so the 12.4% return would rise even if operating profit stayed at £62,000 [k]. The proceeds could repay debt and cut interest costs for the four city hotels [app]. A smaller asset base would be easier to manage [an].\n\nPoint 2: The underused hotel still contributes to the £620,000 revenue, so a sale would lower operating profit [k]. Selling in a weak property market could destroy value and leave the company smaller [app]. Lost revenue may not be replaced by the remaining hotels [an].",
+        "question_text": "Explain how Penrose Hotels Ltd's £124,000 operating expenses reduce its gross profit.",
+        "model_answer": "Operating expenses are deducted from gross profit to reach operating profit [k]. Gross profit of £620,000 less £434,000 cost of sales is £186,000, leaving £62,000 operating profit after £124,000 expenses [app]. The expenses therefore absorb two thirds of the gross profit [an].\n\nFixed operating costs can make profit fall sharply if revenue drops [k]. Operating profit is only 10% of £620,000 revenue across four city hotels [app]. A modest fall in bookings would leave less to cover those fixed expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling assets reduces capital employed and can raise ROCE",
-            "A sold hotel may still contribute revenue and profit"
+            "Operating expenses are deducted from gross profit to reach operating profit",
+            "Fixed operating costs can make profit fall sharply if revenue drops"
           ],
           "application_max_2": [
-            "The £500,000 capital employed and 12.4% ROCE of Penrose Hotels Ltd",
-            "The £620,000 revenue and £62,000 operating profit"
+            "£620,000 revenue less £434,000 cost of sales is £186,000, leaving £62,000 after £124,000 expenses",
+            "Operating profit is only 10% of £620,000 revenue across four hotels"
           ],
           "analysis_max_2": [
-            "Debt repayment cuts interest costs",
-            "Lost revenue may not be replaced by other hotels"
+            "Expenses absorb two thirds of gross profit",
+            "Modest fall in bookings would leave less to cover fixed expenses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Penrose Hotels Ltd",
             "£620,000",
+            "£434,000",
+            "£186,000",
             "£62,000",
-            "£500,000",
-            "12.4%",
-            "occupancy"
+            "£124,000",
+            "10%",
+            "four city hotels"
           ]
         }
       },
@@ -5814,29 +5865,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quayside Marine Ltd in deciding whether the bank should increase Quayside Marine Ltd's overdraft for a larger showroom.",
-        "model_answer": "Point 1: A current ratio of 2.00 : 1 shows current assets of £180,000 are double the £90,000 of liabilities [k]. Quayside Marine Ltd could take on more short-term debt to fit out a larger showroom in spring [app]. Cash of £24,000 could cover early interest payments [an].\n\nPoint 2: Much of the strength comes from £84,000 of inventories that may sell slowly [k]. An overdraft is repayable on demand while a showroom is a long-term investment, better funded by a loan [app]. The £72,000 of receivables may also be slow to collect [an].",
+        "question_text": "Calculate Quayside Marine Ltd's working capital and acid test ratio.",
+        "model_answer": "Working capital is the surplus of current assets over current liabilities [k]. Inventories £84,000, receivables £72,000 and cash £24,000 total £180,000 against £90,000 liabilities, giving £90,000 [app]. That surplus shows short-term assets comfortably exceed short-term debts [an].\n\nLiquid assets exclude stock when testing short-term solvency [k]. Without the £84,000 stock, £96,000 liquid assets against £90,000 liabilities give 1.07:1 [app]. Most of the margin of safety in working capital therefore depends on selling stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A current ratio of 2 : 1 suggests short-term debts are well covered",
-            "An overdraft is repayable on demand"
+            "Working capital is the surplus of current assets over current liabilities",
+            "Liquid assets exclude stock when testing short-term solvency"
           ],
           "application_max_2": [
-            "The 2.00 : 1 ratio, £180,000 assets and £90,000 liabilities",
-            "The £84,000 inventories and £72,000 receivables"
+            "Inventories £84,000, receivables £72,000 and cash £24,000 total £180,000 against £90,000 liabilities",
+            "Without £84,000 stock, £96,000 liquid assets against £90,000 liabilities give 1.07:1"
           ],
           "analysis_max_2": [
-            "Cash can cover early interest on the showroom debt",
-            "Slow stock and receivables weaken the real liquidity"
+            "Surplus shows short-term assets comfortably exceed short-term debts",
+            "Margin of safety depends on selling stock"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£84,000",
+            "Quayside Marine Ltd",
+            "£84,000 stock",
+            "£72,000 receivables",
+            "£24,000 cash",
             "£180,000",
-            "£90,000",
-            "1.07",
-            "acid-test ratio"
+            "£90,000 liabilities",
+            "£90,000 working capital",
+            "£96,000",
+            "1.07:1"
           ]
         }
       },
@@ -5940,29 +5995,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rookwood Timber Ltd in deciding whether it should raise prices by 6% to cover higher transport costs next year.",
-        "model_answer": "Point 1: A 6% rise would add about £18,000 to revenue if sales hold at £300,000, more than covering the extra transport cost [k]. With a 35.0% gross margin, customers already pay a premium for treated timber [app]. The £105,000 gross profit would rise further [an].\n\nPoint 2: Builders can switch to rival sawmills, so a 6% rise could cut revenue below £300,000 [k]. Operating profit is only £21,000, and a small loss of sales would reduce it sharply [app]. The £195,000 cost of sales may also rise with transport [an].",
+        "question_text": "Calculate Rookwood Timber Ltd's gross profit margin and return on capital employed.",
+        "model_answer": "Gross profit margin expresses gross profit as a proportion of sales revenue [k]. Revenue of £300,000 less £195,000 cost of sales gives £105,000 gross profit, a 35% margin [app]. That shows 35p from each pound of sales remains before overheads [an].\n\nROCE expresses operating profit as a percentage of the capital employed in the business [k]. Operating profit of £21,000 on £210,000 capital employed gives a 10% return [app]. With operating margin only 7%, a small cost rise could reduce that return sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can cover higher transport costs",
-            "Customers may switch to rival suppliers after a price rise"
+            "Gross profit margin expresses gross profit as a proportion of sales revenue",
+            "ROCE expresses operating profit as a percentage of the capital employed in the business"
           ],
           "application_max_2": [
-            "The £300,000 revenue and 6% price rise at Rookwood Timber Ltd",
-            "The £21,000 operating profit and £195,000 cost of sales"
+            "£300,000 revenue less £195,000 cost of sales gives £105,000 gross profit, a 35% margin",
+            "Operating profit £21,000 on £210,000 capital employed gives 10% return"
           ],
           "analysis_max_2": [
-            "Extra revenue lifts gross and operating profit",
-            "Lost sales sharply reduce the thin operating profit"
+            "35p from each pound of sales remains before overheads",
+            "With operating margin only 7%, small cost rise could reduce return sharply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£105,000",
+            "Rookwood Timber Ltd",
             "£300,000",
             "£195,000",
-            "7.0%",
-            "operating profit"
+            "£105,000",
+            "35% margin",
+            "£21,000",
+            "£210,000",
+            "10% return",
+            "7% operating margin"
           ]
         }
       },
@@ -6444,29 +6503,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnbeck Brewery Ltd in deciding whether it should delay the £15,000 chiller until later in the year.",
-        "model_answer": "Point 1: April ends with only £11,000 of cash despite £98,000 of inflows, so postponing the £15,000 chiller protects a thin buffer and avoids an overdraft [k]. The money could be spent once pub sales are stronger later in the year [app]. The £9,000 opening balance would be preserved [an].\n\nPoint 2: Without extra cooling, cask ale for 34 pubs may spoil in warm weather [k]. That would damage the £86,000 of monthly pub sales and possibly lose listings [app]. A loss of listings would cost far more than the £15,000 saved [an].",
+        "question_text": "Explain how the £12,000 sale of old equipment affects Tarnbeck Brewery Ltd's April cash position.",
+        "model_answer": "Asset sales bring a one-off cash inflow rather than trading income [k]. Selling old equipment adds £12,000 to April inflows of £86,000 from pub sales [app]. That £12,000 helps turn the month into a net cash inflow [an].\n\nWithout the sale, trading outflows would exceed trading inflows [k]. April outflows are £54,000 malt, £19,000 wages, £8,000 rent and £15,000 chiller, totalling £96,000 [app]. Against £86,000 pub receipts and £9,000 opening cash, the brewery would end April overdrawn [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying a purchase preserves cash and avoids an overdraft",
-            "Ale may spoil without adequate cooling"
+            "Asset sales bring a one-off cash inflow rather than trading income",
+            "Without the sale, trading outflows would exceed trading inflows"
           ],
           "application_max_2": [
-            "The £11,000 April closing balance after £98,000 of inflows",
-            "Cask ale supplied to 34 pubs with £86,000 of sales"
+            "Selling old equipment adds £12,000 to April inflows of £86,000 from pub sales",
+            "April outflows are £54,000 malt, £19,000 wages, £8,000 rent and £15,000 chiller, totalling £96,000"
           ],
           "analysis_max_2": [
-            "Cash is preserved for stronger trading later",
-            "Spoilage and lost listings would cost more than £15,000"
+            "£12,000 helps turn month into net cash inflow",
+            "Against £86,000 receipts and £9,000 opening cash, brewery would end April overdrawn"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15,000",
+            "Tarnbeck Brewery Ltd",
+            "£12,000",
+            "old equipment",
+            "£86,000",
             "£54,000",
             "£19,000",
-            "April",
-            "£2,000"
+            "£8,000",
+            "£15,000 chiller",
+            "£96,000",
+            "£9,000",
+            "34 pubs"
           ]
         }
       },
@@ -7195,29 +7260,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Farlowgate Coffee Roasters in deciding whether the owner should spend £15,000 on a second roaster.",
-        "model_answer": "Point 1: A 15% rise in output could add about £47,250 of revenue if the 22 cafes take the extra beans [k]. The £15,000 cost is small beside £315,000 of revenue, so net profit of £29,000 could rise [app]. Lower cost per kilogram would improve margins [an].\n\nPoint 2: Demand from only 22 cafes may not absorb 15% more output [k]. The roaster would then be idle while the £15,000 still has to be financed [app]. Extra wages or electricity would add to the £97,000 of expenses [an].",
+        "question_text": "Explain why Farlowgate Coffee Roasters' £7,000 depreciation charge does not reduce its cash.",
+        "model_answer": "Depreciation spreads an asset's cost over its useful life as a non-cash expense [k]. The £7,000 charge appears among expenses alongside £48,000 wages and £21,000 rent [app]. It lowers reported profit without any cash leaving the business in that year [an].\n\nCash must still be set aside to replace equipment when it wears out [k]. The owner plans to spend £15,000 on a second roaster to raise output by 15% [app]. Depreciation reminds the sole trader that replacement needs funding from cash or loans [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output can raise revenue if customers buy it",
-            "Unsold output leaves new capacity idle"
+            "Depreciation spreads the cost of an asset over its useful life as a non-cash expense",
+            "Cash must still be set aside to replace equipment when it wears out"
           ],
           "application_max_2": [
-            "The 22 cafes and £315,000 revenue at Farlowgate Coffee Roasters",
-            "The £15,000 roaster against £29,000 net profit"
+            "£7,000 charge appears among expenses alongside £48,000 wages and £21,000 rent",
+            "Owner plans to spend £15,000 on second roaster to raise output by 15%"
           ],
           "analysis_max_2": [
-            "Extra revenue lifts profit and lowers unit costs",
-            "Idle capacity and extra expenses reduce profit"
+            "Lowers reported profit without cash leaving business that year",
+            "Depreciation reminds sole trader replacement needs funding from cash or loans"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£189,000",
-            "£126,000",
-            "£97,000",
-            "£15,000",
-            "15%"
+            "Farlowgate Coffee Roasters",
+            "£7,000 depreciation",
+            "£48,000 wages",
+            "£21,000 rent",
+            "£15,000 roaster",
+            "15%",
+            "£315,000 revenue",
+            "£189,000 cost of sales"
           ]
         }
       },
@@ -7947,29 +8015,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelsall Marine Ltd in deciding whether it should reduce its inventories of £92,000 to raise cash.",
-        "model_answer": "Point 1: Releasing cash tied up in stock improves working capital [k]; the £92,000 of part-built yachts is tied up for five months, so cutting it would lift cash above the current £53,000 [app]. That would make the £104,000 of current liabilities easier to pay [an].\n\nPoint 2: Work in progress is needed to deliver finished yachts and maintain sales [k]; each yacht takes five months, so reducing the £92,000 of inventories could leave workers idle and delay revenue [app]. With £680,000 fixed in non-current assets, fewer boats in progress would raise unit costs [an].",
+        "question_text": "Explain why Kelsall Marine Ltd holds such a large proportion of its current assets as inventory.",
+        "model_answer": "Work in progress builds up during a long production cycle [k]. Each yacht takes five months to finish, and inventory of £92,000 is 59% of £157,000 current assets [app]. Much of the company's short-term wealth sits in part-built boats not yet saleable [an].\n\nStock held for months ties up cash that could meet short-term debts [k]. Cash is only £18,000 against £104,000 current liabilities [app]. The firm therefore depends on completing and selling yachts to improve liquidity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Releasing cash from stock improves working capital",
-            "Work in progress is needed to finish and sell yachts"
+            "Work in progress builds up during a long production cycle",
+            "Stock held for months ties up cash that could meet short-term debts"
           ],
           "application_max_2": [
-            "The £92,000 of part-built yachts is tied up for five months",
-            "Cash of £18,000 against £104,000 of current liabilities"
+            "Each yacht takes five months, and inventory £92,000 is 59% of £157,000 current assets",
+            "Cash is only £18,000 against £104,000 current liabilities"
           ],
           "analysis_max_2": [
-            "More cash would make current liabilities easier to pay",
-            "Fewer boats in progress could idle workers and delay revenue"
+            "Short-term wealth sits in part-built boats not yet saleable",
+            "Depends on completing and selling yachts to improve liquidity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£92,000",
-            "£47,000",
-            "£104,000",
-            "£53,000",
-            "five months"
+            "Kelsall Marine Ltd",
+            "five months",
+            "£92,000 inventory",
+            "£157,000 current assets",
+            "£47,000 receivables",
+            "£18,000 cash",
+            "£104,000 current liabilities",
+            "Poland",
+            "yachts"
           ]
         }
       },
@@ -8324,29 +8396,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrowby Toys Ltd in deciding whether it should delay the £20,000 cutting machine until March.",
-        "model_answer": "Point 1: A business with a forecast deficit should avoid extra outflows [k]; January already ends £2,000 short and the £20,000 machine would make borrowing necessary [app]. Postponing it keeps the balance positive and avoids overdraft interest [an].\n\nPoint 2: Production equipment is needed to keep supplying customers [k]; the old machine may break and halt toys for 40 nursery shops, risking the £70,000 of January sales [app]. The £20,000 is a one-off cost that will be needed anyway [an].",
+        "question_text": "Explain how the December cash shortfall affects Marrowby Toys Ltd's January plans.",
+        "model_answer": "The closing balance carries forward as next month's opening balance [k]. December opening cash of £31,000 plus £72,000 inflows minus £95,000 outflows leaves only £8,000 [app]. That weak starting point limits what January can fund [an].\n\nEven a month with positive net cash flow may not cover a large equipment purchase [k]. January inflows of £70,000 against other outflows of £60,000 give £10,000 net, taking cash to £18,000 before the £20,000 cutter [app]. The cutting machine would leave the company about £2,000 short [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A firm with a deficit should avoid new outflows",
-            "Production equipment is needed to keep supplying customers"
+            "The closing cash balance carries forward as the next month's opening balance",
+            "Even a month with positive net cash flow may not cover a large equipment purchase"
           ],
           "application_max_2": [
-            "January ends £2,000 short before the £20,000 machine",
-            "A breakdown would halt supplies to 40 nursery shops"
+            "December opening £31,000 plus £72,000 inflows minus £95,000 outflows leaves £8,000",
+            "January inflows £70,000 against £60,000 outflows give £10,000 net and £18,000 before £20,000 cutter"
           ],
           "analysis_max_2": [
-            "Delaying keeps the balance positive and avoids interest",
-            "Lost sales and damaged relationships could outweigh the saving"
+            "Weak starting point limits what January can fund",
+            "Cutting machine would leave company about £2,000 short"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
-            "-£2,000",
+            "Marrowby Toys Ltd",
+            "£31,000",
+            "£72,000",
+            "£95,000",
+            "£8,000",
             "£70,000",
             "£60,000",
-            "40 nursery shops"
+            "£10,000",
+            "£18,000",
+            "£20,000 cutter",
+            "£2,000 short"
           ]
         }
       },
@@ -9078,29 +9156,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brantwood Furniture Ltd in deciding whether it should cut expenses by £40,000 using cheaper materials and fewer staff.",
-        "model_answer": "Point 1: Lower costs raise net profit [k]; saving £40,000 would lift net profit from £96,000 to £136,000 on £720,000 of revenue [app]. The rival's lower costs make savings urgent [an].\n\nPoint 2: Cheaper materials can reduce quality and fewer staff can slow output [k]; the 1,800 sofas at £400 depend on quality, and the £288,000 gross profit could fall [app]. A saving that loses sales is self-defeating [an].\n\nConclusion: The company should cut overheads rather than materials and staff; protecting the £288,000 gross profit matters more than a quick £40,000 saving.",
+        "question_text": "Explain how the rival's lower cost threatens Brantwood Furniture Ltd's £160 gross profit per sofa.",
+        "model_answer": "Gross profit per unit is selling price minus the cost of sales per unit [k]. The £400 average price against £432,000 cost of sales on 1,800 sofas leaves £240 cost and £160 gross profit [app]. That £160 depends on keeping the £400 price [an].\n\nA rival with lower costs can charge less and still cover its expenses [k]. The rival makes a similar sofa cheaper while Brantwood Furniture Ltd carries £180,000 expenses and £12,000 interest [app]. To match a lower price Brantwood would accept less gross profit per sofa [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower costs increase net profit",
-            "Quality and staffing affect sales and gross profit"
+            "Gross profit per unit is selling price minus the cost of sales per unit",
+            "A rival with lower costs can charge less and still cover its expenses"
           ],
           "application_max_2": [
-            "Saving £40,000 would raise net profit to £136,000",
-            "1,800 sofas at £400 produce £288,000 gross profit"
+            "Average £400 price on 1,800 sofas against £432,000 cost of sales leaves £240 cost and £160 gross profit",
+            "Rival makes similar sofa at lower cost while Brantwood faces £180,000 expenses and £12,000 interest"
           ],
           "analysis_max_2": [
-            "A rival's lower costs create pressure to save",
-            "Lost sales would wipe out the saving"
+            "£160 gives room to absorb costs but depends on keeping £400 price",
+            "To match lower price Brantwood would accept less gross profit per sofa"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
-            "£96,000",
-            "1,800 sofas",
+            "Brantwood Furniture Ltd",
+            "£160",
             "£400",
-            "£288,000"
+            "1,800 sofas",
+            "£432,000 cost of sales",
+            "£240",
+            "£180,000 expenses",
+            "£12,000 interest",
+            "rival"
           ]
         }
       },
@@ -10214,29 +10296,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rothbury Removals Ltd in deciding whether it should arrange a £15,000 overdraft before May.",
-        "model_answer": "Point 1: An agreed overdraft protects against late receipts [k]; May closes at £9,000 after a net outflow of £8,000, so a delay in the £38,000 of receipts could wipe out the balance [app]. Arranging it early is cheaper than emergency borrowing [an].\n\nPoint 2: Borrowing facilities can encourage unnecessary spending and interest is charged on use [k]; April closes at £17,000 and June at £9,000 [app]. The company may manage without it [an].\n\nConclusion: The company should arrange a smaller overdraft as insurance; £9,000 is a thin buffer against £46,000 of monthly outflows.",
+        "question_text": "Explain why May is the tightest cash month for Rothbury Removals Ltd despite the spring bookings.",
+        "model_answer": "Outflows above inflows reduce the opening cash balance [k]. May inflows of £38,000 against outflows of £46,000 create an £8,000 net outflow, cutting the £17,000 April closing balance to £9,000 [app]. That leaves the lowest balance of the three spring months [an].\n\nStrong later receipts can rebuild cash after a weak month [k]. June inflows of £51,000 against outflows of £42,000 add £9,000 and lift the closing balance to £18,000 [app]. May still needs careful cost control before the June recovery arrives [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft protects against late receipts",
-            "Overdrafts may encourage spending and charge interest when used"
+            "A month with outflows above inflows reduces the opening cash balance",
+            "Strong later receipts can rebuild cash after a weak month"
           ],
           "application_max_2": [
-            "May closes at £9,000 after an £8,000 net outflow",
-            "April closes at £17,000 with £46,000 of May outflows"
+            "May inflows £38,000 against £46,000 outflows create £8,000 net outflow, cutting £17,000 April closing to £9,000",
+            "June inflows £51,000 against £42,000 outflows add £9,000 and lift closing balance to £18,000"
           ],
           "analysis_max_2": [
-            "Early arrangement is cheaper than emergency borrowing",
-            "The business may manage without borrowing"
+            "Leaves lowest balance of three spring months",
+            "May still needs careful cost control before June recovery arrives"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Rothbury Removals Ltd",
+            "May",
             "£38,000",
             "£46,000",
-            "£51,000",
             "£8,000",
-            "June"
+            "£17,000",
+            "£9,000",
+            "June",
+            "£51,000",
+            "£42,000",
+            "£18,000",
+            "900 households"
           ]
         }
       },
@@ -10340,29 +10429,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmow Pianos Ltd in deciding whether it should spend £210,000 on new machinery now.",
-        "model_answer": "Point 1: New machinery can cut waste and improve quality against cheaper imports [k]; £210,000 is close to the £180,000 already invested, and old equipment may break down [app]. Better pianos could protect £608,000 of revenue [an].\n\nPoint 2: £210,000 is more than twice the £88,000 net profit [k]; it would need a loan, adding interest to the £9,000 already paid [app]. Cheaper imports may keep prices under pressure [an].\n\nConclusion: The directors should not replace the machinery yet; £210,000 is far beyond £88,000 of profit while imports threaten prices.",
+        "question_text": "Explain how a price cut forced by cheaper imports could affect Dunmow Pianos Ltd's profit.",
+        "model_answer": "A price cut lowers the gross profit on every piano sold [k]. A 10% cut removes £60,800 from £608,000 revenue while costs stay at £365,000 [app]. Depreciation of £18,000 and £9,000 interest then absorb most of the £88,000 profit [an].\n\nPrice-sensitive customers may switch to cheaper rivals, so lower prices need not raise sales enough [k]. Expenses before depreciation already total £128,000 while a rival imports cheaper pianos [app]. Losing sales anyway would shrink the margin without rebuilding market share [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery can improve quality and reduce waste",
-            "Large spending may require borrowing and add interest"
+            "Lower selling price cuts gross profit per piano",
+            "Price-sensitive customers may switch to cheaper rivals"
           ],
           "application_max_2": [
-            "£210,000 cost against £88,000 profit and £9,000 interest",
-            "£180,000 already invested in old machinery"
+            "A 10% cut removes £60,800 from £608,000 revenue",
+            "Expenses of £128,000 alongside cheaper rival imports"
           ],
           "analysis_max_2": [
-            "Better quality could defend £608,000 of revenue",
-            "Interest would reduce already thin profit"
+            "Depreciation £18,000 and interest £9,000 absorb net profit",
+            "Losing sales shrinks margin without gaining share"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
-            "£18,000",
+            "£60,800",
+            "£608,000",
+            "£365,000",
             "£88,000",
-            "10%",
-            "machinery"
+            "£128,000",
+            "£180,000",
+            "£9,000"
           ]
         }
       },
@@ -11100,29 +11191,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosslare Studios Ltd in deciding whether it should borrow a further £120,000 for studio cameras.",
-        "model_answer": "Point 1: More cameras can raise output and win work [k]; 15% more output could win contracts from streaming companies, and the loan would rise to £430,000, still below equity of £602,000 [app]. The bank should therefore agree [an].\n\nPoint 2: Extra debt raises interest and risk on top of £310,000 [k]; if output does not rise, £120,000 still has to be repaid from cash of just £17,000 [app]. Working capital of £22,000 would be squeezed [an].\n\nConclusion: The company should borrow only with a confirmed contract; £22,000 of working capital is too small for another £120,000 of debt without new sales.",
+        "question_text": "Explain why collecting Rosslare Studios Ltd's £33,000 trade receivables would improve liquidity faster than selling machinery.",
+        "model_answer": "Trade receivables are amounts customers owe for goods already supplied [k]. Rosslare Studios Ltd has £33,000 receivables, £17,000 cash and £74,000 current liabilities [app]. Collecting the £33,000 would lift cash to £50,000, covering two-thirds of those liabilities [an].\n\nMachinery is a non-current asset used in production and not held for resale [k]. Its non-current assets total £890,000, far above the £33,000 receivables [app]. Selling machinery could take time and reduce the output needed to serve streaming companies [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can increase output and sales",
-            "More debt increases interest and repayment risk"
+            "Trade receivables are amounts customers owe for goods already supplied",
+            "Machinery is a non-current asset used in production and not held for resale"
           ],
           "application_max_2": [
-            "15% more output for streaming companies against £602,000 equity",
-            "Cash of £17,000 and working capital of £22,000"
+            "£33,000 receivables, £17,000 cash, £74,000 current liabilities",
+            "Non-current assets total £890,000 against £33,000 receivables"
           ],
           "analysis_max_2": [
-            "Lenders may approve as equity still exceeds loans",
-            "Repayments would strain limited working capital"
+            "Collecting £33,000 lifts cash to £50,000, covering two-thirds of liabilities",
+            "Selling machinery could delay production of television sets"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£602,000",
-            "£310,000",
-            "£986,000",
-            "£384,000",
-            "£74,000"
+            "£33,000",
+            "£17,000",
+            "£74,000",
+            "£50,000",
+            "£890,000",
+            "two-thirds",
+            "television sets"
           ]
         }
       },
@@ -11730,28 +11823,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanbury Confectionery Ltd in deciding whether it should cut inventories from £88,000 to £60,000.",
-        "model_answer": "Point 1: Releasing cash improves short-term liquidity [k]; cutting stock by £28,000 would lift working capital from £62,000 to £90,000 [app]. It also reduces the risk of stock losing value [an].\n\nPoint 2: Rising cocoa prices make existing stock cheaper than future purchases [k]; running short could halt production of chocolate bars and lose sales [app]. That would damage the £342,000 of equity [an].\n\nConclusion: The company should keep some extra cocoa stock but reduce slow lines; a full cut to £60,000 is risky while prices rise.",
+        "question_text": "Explain how a sustained rise in cocoa prices could affect Stanbury Confectionery Ltd's working capital.",
+        "model_answer": "Rising raw material prices increase the cash needed to replenish stock [k]. Stanbury Confectionery Ltd holds £88,000 inventory and £16,000 cash against £96,000 current liabilities [app]. Restocking at higher cocoa prices would shrink the £62,000 buffer or need extra borrowing [an].\n\nWorking capital can be funded by retained profit, trade credit or short-term borrowing [k]. Only £16,000 is cash while £88,000 sits in inventory and cocoa prices rise [app]. Squeezed profits would make supplier credit or an overdraft essential for stocking [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Releasing cash improves liquidity",
-            "Rising input prices make holding stock attractive"
+            "Rising raw material prices raise cash needed for stock",
+            "Working capital can be funded by profit or short-term credit"
           ],
           "application_max_2": [
-            "£28,000 released lifts working capital to £90,000",
-            "Rising cocoa prices and £342,000 of equity"
+            "£88,000 inventory and £16,000 cash against £96,000 liabilities",
+            "Only £16,000 cash while £88,000 is tied in inventory"
           ],
           "analysis_max_2": [
-            "Less cash is tied up in stock",
-            "A stock-out could halt chocolate production"
+            "Restocking shrinks the £62,000 working capital buffer",
+            "Squeezed profits make credit or overdraft essential"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£62,000",
             "£88,000",
-            "£54,000",
+            "£16,000",
             "£96,000",
+            "£62,000",
+            "£460,000",
             "cocoa"
           ]
         }
@@ -12108,29 +12202,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nettlefold Farm Shop in deciding whether the owner should keep a cash reserve of £15,000 for quiet winter months.",
-        "model_answer": "Point 1: January falls from £22,000 to £10,000 [k], so a £15,000 reserve covers the £12,000 net outflow and leaves cash for stock [app]. A sole trader has no shareholders to raise more cash [an].\n\nPoint 2: Idle cash earns little and could buy stock for December's £52,000 of sales [k]; the reserve can be built from the £22,000 December balance rather than held all year [app]. It ties up working capital [an].\n\nConclusion: The owner should build towards a £15,000 reserve; January's £12,000 outflow shows how quickly cash disappears after Christmas.",
+        "question_text": "Explain why a cash flow forecast is more useful than a profit and loss account for Nettlefold Farm Shop's winter planning.",
+        "model_answer": "A cash flow forecast tracks cash timing, not earned income [k]. Nettlefold Farm Shop expects £5,000 and £11,000 surpluses before January's £12,000 deficit [app]. That pattern lets the owner arrange finance before January even if trade is profitable overall [an].\n\nA profitable business can still run short of cash when inflows and outflows are mistimed [k]. January inflows of £21,000 fall below £33,000 outflows as sales fall after Christmas [app]. Missing that gap could leave Nettlefold Farm Shop unable to pay bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A reserve protects a business with no shareholders",
-            "Idle cash could be used to buy stock"
+            "Cash flow forecast tracks timing of cash, not earned income",
+            "Profit does not prevent a cash shortage when timing differs"
           ],
           "application_max_2": [
-            "January closes at £10,000 after a £12,000 net outflow",
-            "December closes at £22,000 with £52,000 of sales"
+            "Surpluses of £5,000 and £11,000 before £12,000 January deficit",
+            "January inflows £21,000 below £33,000 outflows"
           ],
           "analysis_max_2": [
-            "A sole trader needs cash protection",
-            "Building the reserve gradually avoids tying up capital"
+            "Pattern lets owner arrange finance before January",
+            "Missing the gap leaves bills unpaid"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£52,000",
+            "£5,000",
+            "£11,000",
+            "£12,000",
             "£21,000",
             "£33,000",
-            "£12,000",
-            "January"
+            "£34,000",
+            "£52,000",
+            "£6,000"
           ]
         }
       },

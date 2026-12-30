@@ -2155,28 +2155,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverthorn Optics Ltd in deciding whether it should buy a second grinding machine for £120,000.",
-        "model_answer": "Point 1: [k] Extra capacity allows more output. [app] A second machine would spread the £180,000 of expenses over more spectacle lenses. [an] Higher sales above £750,000 could raise profit beyond the current 40% margin.\n\nPoint 2: [k] The purchase uses cash. [app] £120,000 is three times the £40,000 already spent on the first machine. [an] Waste reduction and price rises could improve the margin without this spending.\n\nConclusion: Improving the existing margin is safer first. Buy the second machine only if demand exceeds current capacity.",
+        "question_text": "Explain the difference between Silverthorn Optics Ltd's gross profit and its net profit.",
+        "model_answer": "Gross profit deducts only cost of sales, while net profit also deducts operating expenses [k]. Silverthorn Optics Ltd earns £300,000 gross profit from £750,000 revenue after £450,000 cost of sales [app]. After £180,000 expenses, net profit falls to £120,000 [an].\n\nExpense control therefore determines how much gross profit survives as net profit [k]. Expenses include £40,000 for a grinding machine that cuts waste by 3% [app]. That machine must save more than its annual cost to lift net profit above £120,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Additional capacity can increase output and spread fixed costs",
-            "Capital spending uses cash that could be used elsewhere"
+            "Gross profit deducts cost of sales; net profit also deducts expenses",
+            "Expense control determines how much gross profit becomes net profit"
           ],
           "application_max_2": [
-            "£120,000 machine against £180,000 expenses and £750,000 revenue",
-            "The existing £40,000 machine targeting 3% waste"
+            "£300,000 gross profit from £750,000 revenue less £450,000",
+            "Expenses include £40,000 grinding machine cutting waste 3%"
           ],
           "analysis_max_2": [
-            "More lenses could lower average costs and raise profit",
-            "Waste cuts and price rises are cheaper ways to improve margin"
+            "Net profit falls to £120,000 after £180,000 expenses",
+            "Machine must save more than its cost to raise net profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Silverthorn",
+            "£300,000",
+            "£750,000",
             "£450,000",
-            "3%",
-            "40%"
+            "£180,000",
+            "£120,000",
+            "£40,000",
+            "3%"
           ]
         }
       },
@@ -2783,28 +2786,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornbeck Footwear Ltd in deciding whether it should cut prices by 5%.",
-        "model_answer": "Point 1: [k] Lower prices can raise sales volume. [app] More walking boots sold could spread the £274,000 of expenses over more pairs. [an] If volume rises enough, the £49,000 revenue loss could be recovered.\n\nPoint 2: [k] The loss of revenue is immediate. [app] Profit would fall from £118,000 to about £69,000 on the 12.0% margin. [an] The board would have less to invest if extra sales do not materialise.\n\nConclusion: Reject the cut for now because the £49,000 loss is certain. Reconsider only with firm evidence of higher demand.",
+        "question_text": "Explain what Thornbeck Footwear Ltd's margin of safety shows if fixed expenses of £274,000 must be covered.",
+        "model_answer": "The margin of safety is current sales minus break-even sales, the cushion before loss [k]. At a 40% gross margin, covering £274,000 expenses needs £685,000 revenue [app]. Its £980,000 revenue gives a £295,000 cushion, or a 30% sales drop [an].\n\nBreak-even depends on contribution per sale, so a thinner gross margin needs more revenue [k]. Cost of sales of £588,000 leaves £0.40 contribution from each £1 of revenue [app]. If those costs rise, break-even moves above £685,000 and the cushion shrinks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices may increase sales volume",
-            "An immediate revenue loss reduces profit"
+            "Margin of safety is current sales minus break-even sales",
+            "Break-even depends on contribution per sale and gross margin"
           ],
           "application_max_2": [
-            "£274,000 expenses spread over more pairs of boots",
-            "Net profit dropping from £118,000 to £69,000"
+            "40% gross margin needs £685,000 revenue against £274,000 expenses",
+            "Cost of sales £588,000 leaves £0.40 per £1 revenue"
           ],
           "analysis_max_2": [
-            "Higher volume could recover the £49,000",
-            "A thinner margin reduces funds for investment"
+            "£295,000 cushion means sales can fall 30% before loss",
+            "Higher costs push break-even above £685,000 and shrink cushion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Thornbeck",
-            "£49,000",
-            "£931,000",
-            "7.4%"
+            "£685,000",
+            "£274,000",
+            "£980,000",
+            "£295,000",
+            "£588,000",
+            "40%",
+            "30%"
           ]
         }
       },
@@ -2906,28 +2912,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsdyke Builders Ltd in deciding whether it should buy the £200,000 crane or continue hiring.",
-        "model_answer": "Point 1: [k] An owned crane becomes an asset. [app] £200,000 buys a crane, while hiring costs £48,000 a year or £144,000 over three years. [an] Beyond three years, ownership avoids further hire charges on house-building projects.\n\nPoint 2: [k] Buying uses cash immediately. [app] The £200,000 is most of the £260,000 of current assets. [an] With £150,000 of current liabilities to pay, cash may be needed for wages and materials.\n\nConclusion: Buying pays off if the crane is used regularly on houses. Hire instead if work is irregular and cash is tight.",
+        "question_text": "Explain what Grimsdyke Builders Ltd's working capital of £110,000 indicates about its short-term finances.",
+        "model_answer": "Positive working capital means current assets exceed current liabilities, allowing short-term debts to be paid [k]. Grimsdyke Builders Ltd has £260,000 current assets against £150,000 liabilities, a 1.73 ratio [app]. That £110,000 buffer can cover wages while house sales are still being completed [an].\n\nWorking capital measures short-term liquidity, while machinery is a long-term asset used for years [k]. Machinery is valued at £450,000 after £90,000 depreciation [app]. Cash tied in equipment cannot settle daily bills if current liabilities rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Purchased equipment becomes a business asset",
-            "Buying uses cash that may be needed elsewhere"
+            "Positive working capital shows current assets cover current liabilities",
+            "Working capital measures liquidity unlike non-current assets"
           ],
           "application_max_2": [
-            "£200,000 purchase versus £48,000 a year hiring",
-            "£260,000 current assets and £150,000 current liabilities"
+            "£260,000 current assets against £150,000 current liabilities",
+            "Machinery £450,000 after £90,000 depreciation"
           ],
           "analysis_max_2": [
-            "Ownership ends hire payments after purchase",
-            "Large cash outflow could strain working capital"
+            "£110,000 buffer covers wages and supplier bills",
+            "Long-term equipment cannot settle daily bills if liabilities rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Grimsdyke",
-            "£90,000",
+            "£260,000",
+            "£150,000",
+            "£110,000",
             "£450,000",
-            "profit"
+            "£90,000",
+            "£200,000"
           ]
         }
       },
@@ -4154,28 +4162,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Irongate Studios Ltd in deciding whether it should accept the £600,000 investment for a 25% share.",
-        "model_answer": "Point 1: [k] The offer values the business highly. [app] £600,000 for 25% implies a total value of £2,400,000, far above £870,000 of equity. [an] The cash can fund a new video game title without adding debt.\n\nPoint 2: [k] A stake means sharing ownership. [app] 25% gives the investor influence over a company with £500,000 of share capital. [an] Future profits from the new title would be shared, which may be worth more than £600,000.\n\nConclusion: The high valuation makes the offer attractive. Accept only if the directors are willing to give up some control.",
+        "question_text": "Explain why Irongate Studios Ltd's equity of £870,000 is not the same as cash available to spend.",
+        "model_answer": "Equity is assets minus liabilities, representing owners' claim rather than spendable cash [k]. Irongate Studios Ltd has £1,350,000 assets and £480,000 liabilities, giving £870,000 equity [app]. Most wealth sits in game-making assets, not cash for the new title [an].\n\nRetained earnings are past profits reinvested in the business, not cash kept in the bank [k]. Share capital is £500,000 and retained earnings £370,000, yet £600,000 is still sought [app]. Earlier profits may already have bought equipment, leaving little liquid money for development [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A high valuation benefits existing shareholders",
-            "Selling a stake reduces control and future profit share"
+            "Equity is assets minus liabilities, the owners' claim not cash",
+            "Retained earnings are reinvested past profits, not bank cash"
           ],
           "application_max_2": [
-            "£600,000 for 25% values the firm at £2,400,000 versus £870,000 equity",
-            "A 25% stake in a business with £500,000 share capital"
+            "£1,350,000 assets minus £480,000 liabilities gives £870,000 equity",
+            "Share capital £500,000 and retained earnings £370,000"
           ],
           "analysis_max_2": [
-            "Cash funds a new game without borrowing",
-            "Future title profits would be shared with the investor"
+            "Most wealth sits in operating assets, not cash for new title",
+            "Earlier profits may be spent on equipment, leaving little liquid money"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Irongate",
             "£1,350,000",
             "£480,000",
-            "£870,000"
+            "£870,000",
+            "£500,000",
+            "£370,000",
+            "£600,000"
           ]
         }
       },
@@ -4278,28 +4288,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanbury Alarms Ltd in deciding whether it should spend £50,000 on the marketing campaign.",
-        "model_answer": "Point 1: [k] Marketing can repeat past growth. [app] The campaign could help net profit repeat the 25% rise from £96,000 to £120,000. [an] Extra security system installations would cover the £50,000 cost.\n\nPoint 2: [k] The cost is large relative to recent gains. [app] £50,000 is more than double the £24,000 profit increase. [an] Sales would need to grow far more than last year to justify the spending.\n\nConclusion: Do not spend the full £50,000 without evidence. A smaller campaign tied to expected sales growth is safer.",
+        "question_text": "Explain what the change in Stanbury Alarms Ltd's net profit margin tells the directors.",
+        "model_answer": "Net profit margin divides net profit by revenue, showing profit per pound of sales [k]. Net profit rose from £96,000 to £120,000 on revenue up from £800,000 to £960,000 [app]. The margin moved from 12% to 12.5%, keeping more of each sales pound [an].\n\nSales growth alone does not show whether extra revenue is profitable [k]. Revenue increased £160,000 while net profit increased only £24,000 [app]. Only about 15p of each extra pound reached profit, so future growth needs cost control [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Marketing can stimulate sales and profit",
-            "Campaign cost should be weighed against likely profit gains"
+            "Net profit margin expresses net profit as a percentage of revenue",
+            "Sales growth alone does not show profitable growth"
           ],
           "application_max_2": [
-            "25% growth from £96,000 to £120,000",
-            "£50,000 cost versus the £24,000 profit increase"
+            "Net profit £96,000 to £120,000; revenue £800,000 to £960,000",
+            "Revenue up £160,000 against profit up £24,000"
           ],
           "analysis_max_2": [
-            "More installations could cover the campaign",
-            "Sales must exceed last year's growth to break even"
+            "Margin rose from 12% to 12.5%, keeping more per pound",
+            "Only 15p per extra pound reached profit, so costs must be controlled"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stanbury",
+            "£96,000",
+            "£120,000",
+            "£800,000",
+            "£960,000",
+            "£160,000",
+            "£24,000",
             "12%",
             "12.5%",
-            "£960,000"
+            "£50,000"
           ]
         }
       },
@@ -4527,28 +4542,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millrace Brewing Ltd in deciding whether it should accept the new pub contract.",
-        "model_answer": "Point 1: [k] The contract increases business. [app] It adds £12,000 to both inflows and outflows, leaving net cash flow unchanged. [an] More ale sales can raise profit while the £24,000 May balance offers a cushion.\n\nPoint 2: [k] Timing of cash can cause problems. [app] Late payment from the pub could leave the extra £12,000 of outflows unpaid. [an] The bank monitors balances monthly, so a temporary dip could worry it.\n\nConclusion: Accept the contract because the £24,000 cushion covers timing risk. Monitor the pub's payments closely.",
+        "question_text": "Explain why adding £12,000 to both inflows and outflows leaves Millrace Brewing Ltd's closing cash balance unchanged.",
+        "model_answer": "Net cash flow is inflows minus outflows, so equal rises on both sides cancel [k]. Adding £12,000 monthly to both sides leaves net cash flow unchanged [app]. Closing balance follows May's £24,000 path after a £7,500 surplus [an].\n\nA forecast must track payment timing as well as net cash flow [k]. The bank monitors Millrace Brewing Ltd's cash balance monthly while the contract starts in June [app]. If pub costs are paid before receipts arrive, a temporary overdraft could arise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra sales can increase profit",
-            "Late receipts can create temporary cash problems"
+            "Net cash flow is unaffected when inflows and outflows rise equally",
+            "Forecast must track payment timing as well as net cash flow"
           ],
           "application_max_2": [
-            "£12,000 added to both inflows and outflows",
-            "£24,000 May closing balance and monthly bank monitoring"
+            "£12,000 added monthly to both inflows and outflows",
+            "May opening £16,500, inflows £87,000, outflows £79,500"
           ],
           "analysis_max_2": [
-            "Net cash flow is unchanged, so the contract is low risk",
-            "Late payment could still reduce the balance"
+            "Closing balance stays on path at £24,000 after £7,500 surplus",
+            "Costs paid before receipts could cause a temporary overdraft"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Millrace",
-            "£24,000",
             "£12,000",
-            "bank"
+            "£16,500",
+            "£87,000",
+            "£79,500",
+            "£24,000",
+            "£7,500"
           ]
         }
       },
@@ -6380,28 +6397,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windrow Garden Centre in deciding whether the owner should buy the £18,000 glasshouse in July.",
-        "model_answer": "Point 1: [k] The forecast shows enough cash to pay for it. [app] The closing balance at 30 June is £20,000, so the £18,000 glasshouse needs no borrowing. [an] It would extend the growing season and add sales in later years.\n\nPoint 2: [k] July sales fall sharply. [app] Spending £18,000 would leave only £2,000 of the June balance. [an] A poor autumn or a breakdown would force the owner into an overdraft.\n\nConclusion: Wait until next spring to buy the glasshouse. A £2,000 cushion is too thin for a business whose sales collapse after June.",
+        "question_text": "Explain why Windrow Garden Centre's cash balance rises by only £8,000 between April and June.",
+        "model_answer": "Net cash flow is inflows minus outflows each month [k]. Windrow Garden Centre records surpluses of £4,000, £2,000 and £2,000 from April to June [app]. Those small surpluses lift opening £12,000 to only £20,000 by June's end [an].\n\nSeasonal trading makes inflows and outflows uneven through the year [k]. Spring inflows rise from £34,000 in April to £41,000 in June, with outflows reaching £39,000 [app]. The modest summer cushion may leave little cash for unexpected repairs or stock before winter [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A forecast surplus can fund capital spending",
-            "Seasonal declines create cash risk"
+            "Net cash flow is monthly inflows minus outflows",
+            "Seasonal trading makes inflows and outflows uneven"
           ],
           "application_max_2": [
-            "£20,000 closing balance at 30 June",
-            "£18,000 glasshouse leaving only £2,000"
+            "Monthly surpluses of £4,000, £2,000 and £2,000",
+            "Inflows £34,000 to £41,000; outflows £30,000 to £39,000"
           ],
           "analysis_max_2": [
-            "A longer growing season could add sales",
-            "A poor autumn would force borrowing"
+            "Opening £12,000 rises only to £20,000 by June",
+            "Modest cushion leaves little cash for repairs before winter"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£38,000",
+            "£4,000",
+            "£2,000",
+            "£12,000",
             "£20,000",
-            "£18,000",
-            "£39,000"
+            "£34,000",
+            "£41,000",
+            "£39,000",
+            "£18,000"
           ]
         }
       },
@@ -7122,28 +7143,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartsmere Brewing Co in deciding whether the partners should switch to the cheaper malt supplier.",
-        "model_answer": "Point 1: [k] Lower costs raise profit and margin. [app] Saving £24,000 would lift gross profit from £217,000 to £241,000, useful when £40,000 is owed on a tank. [an] The margin would rise from 35% to about 38.9%.\n\nPoint 2: [k] Craft ale depends on taste and reputation. [app] Cheaper malt could lose pub and festival contracts and push revenue below £620,000. [an] A 5% price rise would add £31,000 without changing the product.\n\nConclusion: Do not switch malt supplier. A higher margin is worthless if drinkers reject the ale, so use the price rise instead.",
+        "question_text": "Explain why the £40,000 owed on Hartsmere Brewing Co's tank is a personal risk for its partners.",
+        "model_answer": "Partners have unlimited liability, so business debts can be pursued against personal assets [k]. Hartsmere Brewing Co is a partnership that owes £40,000 on a brewing tank [app]. If brewing profits cannot cover that debt, lenders may claim partners' homes or savings [an].\n\nPartnership profits are shared, so large drawings can leave less cash in the firm [k]. The business earned £93,000 after £124,000 expenses on £620,000 revenue [app]. Large drawings would weaken the buffer against the £40,000 obligation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower input costs increase profit",
-            "Quality and reputation protect sales"
+            "Partners have unlimited liability for business debts",
+            "Shared profits and drawings reduce cash retained in partnership"
           ],
           "application_max_2": [
-            "£24,000 saving lifting gross profit to £241,000",
-            "£40,000 owed on a brewing tank"
+            "Partnership owes £40,000 on the brewing tank",
+            "£93,000 profit after £124,000 expenses on £620,000 revenue"
           ],
           "analysis_max_2": [
-            "Margin rises from 35% to about 38.9%",
-            "Lost contracts would cut revenue below £620,000"
+            "Lenders may claim partners' homes or savings",
+            "Large drawings weaken buffer against £40,000 obligation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£403,000",
-            "£24,000",
+            "£40,000",
+            "£93,000",
+            "£124,000",
             "£620,000",
-            "35%"
+            "£403,000"
           ]
         }
       },
@@ -7368,28 +7390,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrowgate Motors Ltd in deciding whether it should cut its prices further.",
-        "model_answer": "Point 1: [k] Matching a rival protects sales. [app] The rival has already cut prices, so a further cut could stop customers switching and clear stock that is 40% older than average. [an] Revenue could stay near £960,000.\n\nPoint 2: [k] Margin is already squeezed. [app] Gross profit margin has fallen from 27.5% to 25.0% and operating profit is only £96,000. [an] Another cut would reduce the £240,000 of gross profit, and older stock may need replacing rather than discounting.\n\nConclusion: Do not cut prices further. A 25.0% margin and £96,000 of operating profit cannot absorb another reduction.",
+        "question_text": "Explain what Marrowgate Motors Ltd's ROCE of 12% in 2025 tells the directors.",
+        "model_answer": "Return on capital employed divides operating profit by capital employed, expressed as a percentage [k]. Marrowgate Motors Ltd earned £96,000 operating profit on £800,000 capital employed in 2025 [app]. That 12% return is below 2024's 13.2% and may trail borrowing costs [an].\n\nROCE reflects operating margin and how efficiently capital generates sales [k]. Revenue was £960,000 against £800,000 capital employed, while used-car stock is 40% older than average [app]. Ageing stock ties up capital and slows turnover, dragging the return down further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching competitors can protect sales",
-            "Further price cuts reduce profit"
+            "ROCE is operating profit divided by capital employed",
+            "ROCE reflects operating margin and capital efficiency"
           ],
           "application_max_2": [
-            "Stock 40% older than average",
-            "Margin down from 27.5% to 25.0%"
+            "£96,000 operating profit on £800,000 capital employed",
+            "Revenue £960,000 with used-car stock 40% older than average"
           ],
           "analysis_max_2": [
-            "Revenue could be maintained near £960,000",
-            "Gross profit of £240,000 would shrink further"
+            "12% return is below 2024's 13.2% and may trail borrowing cost",
+            "Ageing stock ties up capital and slows turnover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "27.5%",
-            "25.0%",
-            "£80,000",
-            "40%"
+            "£96,000",
+            "£800,000",
+            "12%",
+            "13.2%",
+            "£960,000",
+            "40%",
+            "£240,000",
+            "£105,600"
           ]
         }
       },
@@ -8603,28 +8629,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmcourt Hotels Ltd in deciding whether the directors should spend £250,000 on the bedroom upgrade.",
-        "model_answer": "Point 1: [k] Better rooms can lift occupancy. [app] A rival has refurbished and occupancy is only 58%, so an upgrade could move towards the 70% local average. [an] Revenue above £2,000,000 and profit above £120,000 could follow.\n\nPoint 2: [k] More capital raises the target profit. [app] Capital employed would rise from £1,500,000 to £1,750,000, needing profit above £140,000 to hold 8.0% ROCE. [an] Occupancy has fallen for three years, so demand may stay weak.\n\nConclusion: Upgrade only part of the hotels. A £250,000 spend would lower ROCE unless it lifts profit above £140,000.",
+        "question_text": "Explain why Elmcourt Hotels Ltd's operating profit fell by more than its revenue.",
+        "model_answer": "High fixed costs make a small revenue fall produce a larger operating profit fall [k]. Revenue fell £200,000 to £2,000,000 while operating profit fell £56,000 to £120,000 [app]. Fixed staffing and heating made a 9% revenue fall become a 32% profit drop [an].\n\nLower occupancy spreads fixed hotel costs over fewer guests, raising cost per room [k]. Occupancy is 58% against a local average of 70% and has fallen for three years [app]. That gap weakens profitability against the rival's refurbished rooms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Refurbishment can improve occupancy",
-            "Extra capital raises the profit needed"
+            "High fixed costs magnify revenue falls into larger profit falls",
+            "Lower occupancy spreads fixed hotel costs over fewer guests"
           ],
           "application_max_2": [
-            "Occupancy of 58% against a 70% local average",
-            "£250,000 spend on capital employed of £1,500,000"
+            "Revenue fell £200,000 to £2,000,000; profit fell £56,000 to £120,000",
+            "Occupancy 58% against local average 70%"
           ],
           "analysis_max_2": [
-            "Revenue and profit could recover",
-            "Profit above £140,000 is needed to hold ROCE"
+            "9% revenue fall became 32% profit drop",
+            "Occupancy gap weakens profitability against refurbished rival"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11.7%",
-            "8.0%",
+            "£200,000",
+            "£2,000,000",
+            "£56,000",
+            "£120,000",
+            "9%",
+            "32%",
             "58%",
-            "70%"
+            "70%",
+            "£250,000"
           ]
         }
       },
@@ -8849,28 +8880,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldercombe Surf School in deciding whether the owner should buy the six boards for £9,000 in May.",
-        "model_answer": "Point 1: [k] The forecast shows rising surpluses. [app] May's £5,000 and June's £7,000 surplus take the balance to £19,000. [an] That comfortably covers the £9,000 and leaves cash for summer wages.\n\nPoint 2: [k] Buying early weakens the cushion. [app] Paying £9,000 in May would cut the balance to about £3,000 before the June rush. [an] A wet fortnight could leave nothing for insurance or repairs.\n\nConclusion: Wait until June to buy the boards. £19,000 is only reached after June's surplus, so a May purchase leaves too thin a cushion.",
+        "question_text": "Explain how the seasonal pattern of Aldercombe Surf School's receipts could affect its cash planning.",
+        "model_answer": "Seasonal businesses receive uneven inflows and must build reserves for quieter months [k]. Aldercombe Surf School expects inflows to rise from £18,000 in April to £31,000 in June [app]. The summer surplus must cover winter months when lessons and board rental slow [an].\n\nForecast reliability depends on weather and booking demand, which can change quickly [k]. The school starts April with £5,500 and faces £7,000 insurance that month [app]. A wet start could cut receipts and force an overdraft despite busy summer ahead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Forecast surpluses can fund spending",
-            "Early spending weakens the cash cushion"
+            "Seasonal inflows require reserves for quieter months",
+            "Weather and booking demand make forecasts uncertain"
           ],
           "application_max_2": [
-            "A £19,000 closing balance by June",
-            "£9,000 for six boards in May"
+            "Inflows £18,000 in April rising to £31,000 in June",
+            "Opening £5,500 with £7,000 insurance due in April"
           ],
           "analysis_max_2": [
-            "Cash remains for summer wages",
-            "A wet period could exhaust the balance"
+            "Summer surplus must cover slower winter months",
+            "Wet start could force overdraft despite busy summer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£18,000",
+            "£31,000",
             "£5,500",
-            "£9,000",
-            "£21,000"
+            "£7,000",
+            "£26,000",
+            "£9,000"
           ]
         }
       },
@@ -9464,28 +9497,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Crowmere Bike Repairs Ltd repairs and services bicycles from two workshops. In June it expects receipts of £72,000 from repairs and £8,000 from accessory sales, against payments of £65,500 for parts, wages and rent. May closed with £14,000 in the bank. A parts bill of £25,000 could be paid early for a 4% discount, but a £10,000 loan instalment in deciding whether Crowmere Bike Repairs Ltd should pay the £25,000 parts bill early to obtain the 4% discount.",
-        "model_answer": "Point 1: [k] The discount saves money. [app] 4% of £25,000 is £1,000, which is useful alongside a £14,500 net cash flow in June. [an] The £14,000 May balance means the money is available.\n\nPoint 2: [k] It leaves little for July. [app] Paying £25,000 would leave about £3,500 before the £10,000 loan instalment. [an] An overdraft might be needed, and its interest could cancel the £1,000 saving.\n\nConclusion: Do not pay early. The £1,000 saving is not worth leaving only £3,500 before a £10,000 payment falls due.",
+        "question_text": "Calculate Crowmere Bike Repairs Ltd's expected June closing cash balance and explain why its repair receipts matter.",
+        "model_answer": "Closing balance is opening cash plus inflows minus outflows for the month [k]. Crowmere Bike Repairs Ltd opens June at £14,000 with £80,000 receipts and £65,500 payments [app]. That leaves £28,500, enough to cover the £10,000 July loan instalment [an].\n\nRelying on one main income stream is risky if that work slows [k]. Repairs bring £72,000 of June receipts, while accessory sales add only £8,000 [app]. A fall in repair demand would cut cash far more sharply than a drop in accessories [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Settlement discounts reduce costs",
-            "Early payment reduces available cash"
+            "Closing balance is opening cash plus net cash flow",
+            "Over-reliance on one main income stream is risky"
           ],
           "application_max_2": [
-            "£1,000 saving on a £25,000 bill",
-            "£14,000 May balance and £14,500 June net flow"
+            "£14,000 opening plus £80,000 receipts less £65,500 payments",
+            "Repairs £72,000 against accessories £8,000"
           ],
           "analysis_max_2": [
-            "Cash is available in June",
-            "Only £3,500 would remain before July"
+            "£28,500 closing balance covers £10,000 July loan instalment",
+            "Repair downturn cuts cash more sharply than accessory drop"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10,000",
-            "£14,500",
             "£14,000",
-            "£25,000"
+            "£80,000",
+            "£65,500",
+            "£28,500",
+            "£10,000",
+            "£72,000",
+            "£8,000"
           ]
         }
       },
@@ -9710,28 +9746,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sutton Wake Furniture Ltd in deciding whether it should sell surplus machinery for £30,000.",
-        "model_answer": "Point 1: [k] Selling raises working capital. [app] £30,000 would lift working capital from £23,000 to £53,000 and give cash to pay the £41,000 of current liabilities. [an] That stabilises the business after £25,000 of orders were cancelled.\n\nPoint 2: [k] Machinery may be needed later. [app] It makes the sofas and beds, and replacing it could cost more than £30,000. [an] Selling assets does not fix the slow delivery that lost the orders.\n\nConclusion: Sell the surplus machinery. £23,000 of working capital against £41,000 owed is too tight, and the cash buys time to fix deliveries.",
+        "question_text": "Explain why Sutton Wake Furniture Ltd's £90,000 mortgage increases the risk facing the business.",
+        "model_answer": "A mortgage is a long-term secured liability requiring regular interest and capital payments [k]. Sutton Wake Furniture Ltd has a £90,000 mortgage against £180,000 non-current assets [app]. If furniture sales slow, those fixed repayments continue and could threaten the business [an].\n\nSecured lenders rank ahead of owners and can seize assets if payments stop [k]. Two retailers cancelled £25,000 of orders and the bank wants a repayment plan [app]. That pressure leaves less room to absorb lost orders before mortgage security is enforced [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Asset sales can improve working capital",
-            "Key assets may be needed later"
+            "Mortgage is a long-term secured liability with fixed repayments",
+            "Secured lenders rank ahead of owners and can seize assets"
           ],
           "application_max_2": [
-            "Working capital rising from £23,000 to £53,000",
-            "£41,000 of current liabilities"
+            "£90,000 mortgage against £180,000 non-current assets",
+            "£25,000 orders cancelled and bank wants repayment plan"
           ],
           "analysis_max_2": [
-            "Cash stabilises the business",
-            "The cause of lost orders is not addressed"
+            "Fixed repayments continue if furniture sales slow",
+            "Lost orders leave less room before security is enforced"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4,000",
+            "£90,000",
+            "£180,000",
+            "£25,000",
             "£41,000",
-            "£12,000",
-            "£33,000"
+            "£33,000",
+            "£27,000"
           ]
         }
       },
@@ -10684,28 +10722,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marshgate Pet Supplies Ltd in deciding whether it should use its December cash to take the supplier's 5% discount on the £30,000 bill.",
-        "model_answer": "Point 1: A 5% saving on the £30,000 stock bill is £1,500, which would add to profit on pet food and accessories [k]. The forecast shows a £26,000 closing balance in December, apparently enough to pay the bill and still plan for the £22,000 January tax [app]. Cheaper stock would improve margins on December sales [an].\n\nPoint 2: Paying £30,000 early would use more than the whole £26,000 balance, leaving nothing for the £22,000 tax due in January [k]. The company would then need an overdraft at short notice for tax and wages [app]. The £1,500 saving is small beside the risk of a cash shortage in January [an].",
+        "question_text": "Explain how Marshgate Pet Supplies Ltd's cash balance builds between October and December.",
+        "model_answer": "Positive monthly net cash flow accumulates into a higher closing balance [k]. Marshgate Pet Supplies Ltd starts November with £11,000, gaining £6,000 in November and £9,000 in December [app]. That lifts the balance to £26,000, a useful buffer against later cash outflows [an].\n\nSeasonal demand raises December sales and therefore cash receipts [k]. Inflows rise from £64,000 in November to £88,000 in December as outflows rise to £79,000 [app]. Stronger December demand explains the larger surplus despite higher stock payments [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early-payment discounts reduce purchase costs",
-            "A forecast must cover known future commitments first"
+            "Positive net cash flow accumulates into higher closing balance",
+            "Seasonal demand raises sales and cash receipts"
           ],
           "application_max_2": [
-            "£1,500 saving on a £30,000 bill against a £26,000 December balance",
-            "£22,000 corporation tax due in January"
+            "£11,000 opening, £6,000 November gain, £9,000 December gain",
+            "Inflows £64,000 to £88,000; outflows £58,000 to £79,000"
           ],
           "analysis_max_2": [
-            "Cheaper stock raises the margin on pet food and accessories",
-            "Paying early risks an overdraft for January tax and wages"
+            "Balance reaches £26,000 as a buffer for later outflows",
+            "Larger December surplus despite higher payments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£11,000",
+            "£6,000",
+            "£9,000",
             "£26,000",
-            "£22,000",
-            "£4,000",
-            "£30,000"
+            "£64,000",
+            "£88,000",
+            "£79,000",
+            "£30,000",
+            "£22,000"
           ]
         }
       },
@@ -12143,28 +12186,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cragmoor Outdoor Centre Ltd in deciding whether it should borrow to cover the shortfall caused by late school payments.",
-        "model_answer": "Point 1: The £18,000 owed by schools should arrive eventually, so borrowing now allows instructors and food suppliers to be paid and courses to continue [k]. With £11,000 cash and a £6,000 overdraft, extra short-term finance would bridge the gap [app]. Protecting the school reputation matters for future bookings [an].\n\nPoint 2: The centre already has a £6,000 overdraft and a £200,000 mortgage, and summer bookings are down 12% [k]. More debt adds interest at a time when income is falling [app]. The late payment may not arrive before more costs are due [an].",
+        "question_text": "Explain how the 12% fall in summer bookings could affect Cragmoor Outdoor Centre Ltd's cash flow.",
+        "model_answer": "Fewer bookings reduce future cash inflows while fixed costs such as mortgage payments remain [k]. Summer bookings are down 12% and the company still carries a £200,000 mortgage [app]. Lower visitor numbers could strain cash even though £51,000 current assets exceed £34,000 liabilities [an].\n\nOutdoor centres hold stock and equipment that become wasted if visitor demand falls [k]. Inventories of £16,000 cover equipment and food for residential trips [app]. Unsold supplies tie up cash and raise cost per guest, squeezing the centre's margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Short-term borrowing can bridge a timing gap",
-            "Existing debt and falling income make more borrowing risky"
+            "Fewer bookings cut future inflows while fixed costs remain",
+            "Stock and equipment become wasteful when visitor demand falls"
           ],
           "application_max_2": [
-            "£18,000 late from schools with £11,000 cash and £6,000 overdraft",
-            "£200,000 mortgage and summer bookings down 12%"
+            "Summer bookings down 12% with £200,000 mortgage",
+            "Inventories of £16,000 for equipment and food"
           ],
           "analysis_max_2": [
-            "Courses continue and relations with schools are protected",
-            "Interest adds to costs while bookings are falling"
+            "£51,000 current assets against £34,000 liabilities may still strain",
+            "Unsold supplies tie up cash and raise cost per guest"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
+            "12%",
+            "£200,000",
+            "£51,000",
+            "£34,000",
+            "£16,000",
+            "£24,000",
             "£11,000",
-            "£6,000",
-            "£200,000"
+            "£18,000"
           ]
         }
       },

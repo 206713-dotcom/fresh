@@ -233,7 +233,8 @@ test('study site loads all of Paper 1 for a search, and finds every case the sec
   await flush();
   assert.equal(new Set(h.fetched.filter(u => /paper1-section-\d+\.json/.test(u))).size, p1.sections.length);
   const offered = unit.filter(g => !out.has(g)).length;
-  assert.ok(offered > 0 && offered < unit.length);
+  assert.ok(offered > 0);
+  if (out.size) assert.ok(offered < unit.length);
   assert.equal(bank.filter(s => String(s.unit).startsWith('Unit 1:')).length, offered);
   assert.equal(bank.kept('1').length, offered);
   assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');

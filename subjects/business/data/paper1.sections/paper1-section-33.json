@@ -185,30 +185,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brancock Bakery Ltd in deciding whether it should switch to biodegradable bags at £0.09 each.",
-        "model_answer": "Point 1: The switch removes the 8% levy from every bag and answers concern about plastic litter in Kenya [k]. A greener image could lift sales above 1,800,000 loaves and protect the 14 bakery shops from further regulation [app]. That may offset the extra cost through loyalty and higher volume [an].\n\nPoint 2: Biodegradable bags at £0.09 instead of £0.04 add £90,000 a year [k]. With inflation of 6.5% raising flour prices, passing this on through the £1.20 loaf risks losing price-sensitive customers to rival bakeries [app]. The margin on each loaf is thin [an].",
+        "question_text": "Explain how inflation of 6.5% could affect Brancock Bakery Ltd's costs and prices.",
+        "model_answer": "Inflation raises input costs, squeezing margins if selling prices stay fixed [k]. Brancock Bakery Ltd faces 6.5% inflation on flour while selling 1,800,000 loaves at £1.20 [app]. Keeping the loaf price unchanged would reduce real contribution as flour costs rise [an].\n\nHigher prices can protect profit but may reduce demand if customers' incomes lag [k]. 6.5% inflation would need the £1.20 price to reach about £1.28 to stand still [app]. Price rises of that size could deter shoppers and reduce bakery sales volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching avoids the levy and improves the green image",
-            "Higher bag cost of £90,000 a year"
+            "Inflation raises input costs and squeezes fixed-price margins",
+            "Higher prices can protect profit but may reduce demand"
           ],
           "application_max_2": [
-            "8% levy removed; greener image across 14 Kenya shops",
-            "£0.09 vs £0.04; 6.5% inflation; £1.20 loaf price"
+            "6.5% inflation pushing up flour for 1,800,000 loaves at £1.20",
+            "£1.20 price needs about £1.28 to stand still"
           ],
           "analysis_max_2": [
-            "Loyalty and higher volume may offset the extra cost",
-            "Passing the cost on risks losing price-sensitive loaf buyers"
+            "Unchanged price reduces real contribution as flour costs rise",
+            "Price rise could deter shoppers and cut sales volume"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
+            "6.5%",
             "1,800,000",
+            "£1.20",
+            "£1.28",
+            "8%",
             "£0.09",
-            "£0.04",
-            "£90,000",
-            "Brancock Bakery Ltd"
+            "£0.04"
           ]
         }
       },
@@ -313,29 +314,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornvale Textiles plc in deciding whether it should quote the next order in dollars rather than dong.",
-        "model_answer": "Point 1: A dollar quote gives the European buyer a fixed price and removes their currency risk [k]. At 25,100 dong per dollar the $36,000 order is worth 903,600,000 dong, helping win repeat orders from European retailers [app]. Certainty makes Thornvale easier to deal with [an].\n\nPoint 2: If the dong falls further, the same dollars buy fewer dong while 900 workers must still be paid in dong [k]. Quoting in dong would let Thornvale share in any further gain from the 8% fall [app]. Dollar quotes keep all the currency risk with the Vietnamese firm [an].",
+        "question_text": "Explain how Thornvale Textiles plc's 900 workers affect its flexibility when export orders fall.",
+        "model_answer": "A large workforce creates semi-fixed wage costs that are hard to cut quickly [k]. Thornvale Textiles plc employs 900 workers making T-shirts to earn $14,000,000 revenue [app]. If European orders fall, wages continue while revenue drops, squeezing profit [an].\n\nLabour-intensive production also limits how fast output can be adjusted to demand [k]. Revenue works out at about $15,556 per worker across those 900 staff [app]. Redundancy payments and lower morale make sudden cuts expensive, so flexibility is constrained [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dollar quotes remove the buyer's currency risk",
-            "Dollar quotes leave exchange-rate risk with the exporter"
+            "Large workforce creates semi-fixed wage costs hard to cut",
+            "Labour-intensive production limits output adjustment"
           ],
           "application_max_2": [
-            "25,100 dong per dollar; $36,000 = 903,600,000 dong",
-            "900 workers paid in dong; dong already down 8%"
+            "900 workers earning $14,000,000 revenue",
+            "About $15,556 revenue per worker"
           ],
           "analysis_max_2": [
-            "Price certainty wins repeat orders from European retailers",
-            "Further dong falls would cut the dong available for wages"
+            "Export order fall leaves wages continuing while revenue drops",
+            "Redundancy costs and morale constrain sudden cuts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "dong",
+            "900",
             "$14,000,000",
-            "Thornvale Textiles plc",
-            "Vietnam"
+            "$15,556",
+            "8%",
+            "$36,000"
           ]
         }
       },
@@ -440,29 +441,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakmere Ceramics Ltd in deciding whether it should raise tile prices by 6%.",
-        "model_answer": "Point 1: A 6% rise adds about £1.62 to the £27.00 cost per square metre, more than covering the £0.92 wage increase [k]. With inflation at 5.2% customers expect prices to move, and the extra revenue protects the margin on 4,200,000 square metres [app]. Costs are recovered quickly [an].\n\nPoint 2: Builders and retailers in Poland are price-sensitive and imports remain available [k]. A 6% rise could lose volume on those 4,200,000 square metres, leaving fixed costs spread over fewer tiles [app]. Lost sales would wipe out the gain [an].",
+        "question_text": "Explain how Oakmere Ceramics Ltd could measure whether its 210 staff are productive.",
+        "model_answer": "Labour productivity measures output per worker [k]. Oakmere Ceramics Ltd makes 4,200,000 square metres with 210 staff, 20,000 each [app]. If output per worker falls, the £8.40 labour cost per square metre will rise [an].\n\nUnit labour cost over time shows whether wage rises are offset by output [k]. Wages rise 11% against 5.2% inflation, with labour £8.40 of the £27.00 cost [app]. Each worker must produce about 11% more to hold unit labour cost at £8.40 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 6% price rise covers the wage cost increase",
-            "Price-sensitive customers may switch to imports"
+            "Labour productivity measures output per worker",
+            "Comparing unit labour cost shows if wages are offset by output"
           ],
           "application_max_2": [
-            "£1.62 added to £27.00 covers the £0.92 wage rise; 5.2% inflation",
-            "4,200,000 square metres; Polish builders and retailers; imports"
+            "4,200,000 square metres from 210 staff, about 20,000 each",
+            "£8.40 labour within £27.00 unit cost; wages up 11%"
           ],
           "analysis_max_2": [
-            "Extra revenue protects the margin and recovers costs quickly",
-            "Lost volume spreads fixed costs over fewer tiles"
+            "Falling output per worker pushes £8.40 unit labour cost up",
+            "Each worker must produce 11% more to hold unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11%",
+            "4,200,000",
+            "210",
+            "20,000",
             "£8.40",
-            "£27.00",
-            "£9.32",
-            "Oakmere Ceramics Ltd"
+            "11%",
+            "5.2%",
+            "£27.00"
           ]
         }
       },
@@ -567,29 +570,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunrobin Brewing Co Ltd in deciding whether it should spend £1,200,000 refitting the line now.",
-        "model_answer": "Point 1: Refitting meets the 2028 law early and avoids the £390,000 annual levy, so the £1,200,000 outlay is recovered in about three years [k]. Refillable glass also cuts bottle purchases and strengthens the brand with Portuguese bars [app]. Early compliance protects listings [an].\n\nPoint 2: The refit ties up £1,200,000 during uncertain trading [k]. A craft brewer selling 6,500,000 bottles may struggle to reach 70% refillables if customers return few bottles, and waiting lets the technology improve [app]. Returns may be lower than assumed [an].",
+        "question_text": "Calculate Dunrobin Brewing Co Ltd's annual levy bill if every bottle stays one-way and explain why the figure matters.",
+        "model_answer": "A per-bottle levy is an indirect tax on quantity [k]. 6,500,000 bottles at £0.06 each give Dunrobin Brewing Co Ltd a £390,000 bill [app]. That recurring cost cuts profit unless passed to drinkers through higher prices [an].\n\nPer-unit taxes are variable costs that rise whenever production increases [k]. Every extra 1,000,000 one-way bottles would add £60,000 to the bill [app]. The company must absorb the charge or cut bottle use [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early compliance avoids the £390,000 annual levy",
-            "Large upfront cost with uncertain bottle return rates"
+            "Per-bottle levy is indirect tax: quantity multiplied by rate",
+            "Per-unit taxes are variable costs rising with output"
           ],
           "application_max_2": [
-            "£1,200,000 refit; 2028 law; 70% target",
-            "6,500,000 bottles; Portuguese bars and customers returning bottles"
+            "6,500,000 bottles at £0.06 gives £390,000 levy",
+            "Every extra 1,000,000 bottles adds £60,000"
           ],
           "analysis_max_2": [
-            "Levy saving recovers the cost in about three years and protects listings",
-            "Low return rates could leave the 70% target unmet"
+            "Recurring £390,000 cost cuts profit unless passed on",
+            "Company must absorb charge or cut bottle use"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "70%",
             "6,500,000",
-            "£390,000",
             "£0.06",
-            "Dunrobin Brewing Co Ltd"
+            "£390,000",
+            "1,000,000",
+            "£60,000",
+            "70%",
+            "£1,200,000"
           ]
         }
       },
@@ -694,29 +699,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenwick Dairy Ltd in deciding whether it should cut its export price to £2,100 a tonne.",
-        "model_answer": "Point 1: Cutting to £2,100 offsets most of the £360 tariff and keeps the landed price near £2,415, close to the pre-tariff level [k]. That protects relationships with Chinese buyers and keeps 9,000 tonnes of capacity in use [app]. Stable orders help cover fixed costs [an].\n\nPoint 2: A £300 cut on 9,000 tonnes removes £2,700,000 of revenue [k]. A 7% weaker peso raises imported feed and packaging costs, leaving little margin to pay Chilean dairy farmers [app]. Profit per tonne could turn negative [an].",
+        "question_text": "Explain how the 7% fall in the Chilean peso affects Fenwick Dairy Ltd's export receipts.",
+        "model_answer": "Depreciation raises the home-currency value of export receipts [k]. Fenwick Dairy Ltd exports 9,000 tonnes at £2,400 while the peso fell 7% [app]. Each pound buys 7% more pesos, easing China's 15% tariff [an].\n\nA weaker currency only cheapens exports if price is cut [k]. At £2,400 a tonne, buyers still pay the same price plus tariff [app]. Keeping the price gains margin but may not recover sales volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price cut offsets the tariff and protects orders",
-            "A deep price cut removes substantial revenue"
+            "Depreciation raises home-currency value of export receipts",
+            "Weaker currency only cheapens exports if price is cut"
           ],
           "application_max_2": [
-            "£2,100 keeps the landed price near £2,415 on 9,000 tonnes",
-            "£300 cut = £2,700,000; 7% weaker peso raises input costs"
+            "9,000 tonnes at £2,400 worth £21,600,000; peso down 7%",
+            "£2,400 a tonne leaves Chinese buyers paying same price plus tariff"
           ],
           "analysis_max_2": [
-            "Keeping capacity busy helps cover fixed costs",
-            "Lower margin plus higher input costs may cause losses"
+            "Pounds convert to 7% more pesos, easing 15% tariff pressure",
+            "Keeping pound price gains margin but may not recover volume"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
+            "9,000",
             "£2,400",
-            "£2,760",
-            "9,000 tonnes",
-            "Fenwick Dairy Ltd"
+            "£21,600,000",
+            "7%",
+            "15%",
+            "£2,100"
           ]
         }
       },
@@ -1206,29 +1212,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selby Fashion Ltd in deciding whether it should borrow 60,000,000 pounds for a new factory now.",
-        "model_answer": "Point 1: Inflation of 28% erodes the real value of a fixed loan, so repaying 60,000,000 pounds later costs less in real terms [k]. A new factory would raise output and spread the 240,000,000 pounds of revenue over more garments [app]. Greater capacity supports growth [an].\n\nPoint 2: Interest at 19.25% is 11,550,000 pounds a year, found before any profit [k]. With costs rising 28% and customers resisting a 15% price rise, the business could run short of cash [app]. Debt service would strain liquidity [an].",
+        "question_text": "Explain how a 19.25% lending rate affects the cost of Selby Fashion Ltd's 60,000,000 pound loan.",
+        "model_answer": "Annual interest multiplies loan principal by the lending rate [k]. Selby Fashion Ltd's 60,000,000 pound loan at 19.25% costs 11,550,000 yearly [app]. That finance cost absorbs almost 5% of its 240,000,000 pound revenue [an].\n\nWhen inflation exceeds the interest rate, real borrowing cost is negative [k]. Inflation is 28%, so 19.25% interest is below inflation by 8.75 percentage points [app]. Repaying in devalued pounds cuts real burden, though nominal interest needs cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inflation reduces the real burden of a fixed loan",
-            "High nominal interest creates a large annual charge"
+            "Annual interest equals loan principal multiplied by lending rate",
+            "Real borrowing cost is negative when inflation exceeds interest"
           ],
           "application_max_2": [
-            "60,000,000 pounds loan; 240,000,000 revenue; 28% inflation",
-            "19.25% = 11,550,000 pounds; 15% price rise resistance"
+            "19.25% on 60,000,000 pound loan equals 11,550,000 yearly",
+            "Inflation 28% against 19.25% interest gives 8.75 point gap"
           ],
           "analysis_max_2": [
-            "More capacity spreads revenue over more garments",
-            "Debt service plus rising costs could cause a cash shortage"
+            "Finance cost absorbs almost 5% of 240,000,000 pound revenue",
+            "Repaying in devalued pounds cuts real burden but nominal interest needs cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "28%",
-            "320 staff",
+            "19.25%",
+            "60,000,000",
+            "11,550,000",
             "240,000,000",
-            "Selby Fashion Ltd",
-            "Egypt"
+            "28%",
+            "8.75",
+            "320"
           ]
         }
       },
@@ -1333,29 +1341,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pilmuir Toys Ltd in deciding whether it should raise the toy price by £3.",
-        "model_answer": "Point 1: The safety test adds £2.50 and cardboard adds £0.80, so costs rise by £3.30 a unit [k]. A £3 rise recovers almost all of that across 400,000 toys and keeps the £14 price near rivals [app]. Most of the extra cost is covered [an].\n\nPoint 2: The rise leaves £0.30 a unit, or £120,000 a year, uncovered [k]. Mexican parents buying wooden toys at £14 may resist a jump to £17 and switch to cheaper plastic imports [app]. Volume could fall below 400,000 [an].",
+        "question_text": "Calculate the total annual cost of the toy-safety test and cardboard packaging for Pilmuir Toys Ltd.",
+        "model_answer": "Total compliance cost is the per-unit cost multiplied by annual output [k]. Pilmuir Toys Ltd makes 400,000 units, so £2.50 testing plus £0.80 packaging gives £3.30 each [app]. That totals £1,320,000 a year, equal to 23.6% of its £5,600,000 revenue [an].\n\nExtra unit costs can be recovered only by selling more units or widening the margin [k]. At £14 a unit, covering £1,320,000 needs about 94,000 additional sales [app]. Unless output rises that far, the extra cost must come out of profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A £3 rise nearly covers the £3.30 cost increase",
-            "The rise still leaves a £0.30 per-unit shortfall"
+            "Total compliance cost is unit cost times annual output",
+            "Extra unit costs need higher volume or wider margin"
           ],
           "application_max_2": [
-            "£2.50 test plus £0.80 cardboard = £3.30 over 400,000 toys",
-            "£14 to £17 price; Mexican parents; £120,000 gap"
+            "400,000 units at £2.50 plus £0.80 gives £3.30 each",
+            "£1,320,000 needs about 94,000 extra sales at £14"
           ],
           "analysis_max_2": [
-            "Most of the cost increase is recovered, protecting margin",
-            "A higher price may cut volume below 400,000 units"
+            "£1,320,000 equals 23.6% of £5,600,000 revenue",
+            "Unless output grows, extra cost comes out of profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "400,000",
+            "£2.50",
             "£0.80",
-            "cardboard",
-            "Pilmuir Toys Ltd",
-            "Mexico"
+            "£3.30",
+            "£1,320,000",
+            "23.6%",
+            "£5,600,000",
+            "£14",
+            "94,000"
           ]
         }
       },
@@ -1460,30 +1472,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Sports Ltd in deciding whether it should spend £4,000,000 on a factory in Vietnam.",
-        "model_answer": "Point 1: A Vietnamese plant escapes the 20% US tariff and cuts the landed price from £21.60 towards £18 [k]. That could restore US orders across 1,200,000 shirts and reduce reliance on Indonesian trade policy [app]. More stable orders protect revenue [an].\n\nPoint 2: £4,000,000 is a large commitment when the rupiah has fallen 6%, which already makes Indonesian costs cheaper [k]. Building abroad means managing a new workforce and risks losing quality control [app]. The outlay is high relative to current margins [an].",
+        "question_text": "Explain how the 20% US tariff could affect Wrenfield Sports Ltd's revenue from its 1,200,000 shirts.",
+        "model_answer": "A tariff raises import prices or must be absorbed by exporters [k]. Wrenfield Sports Ltd exports 1,200,000 shirts at £18; 20% tariff is £3.60 each [app]. If US buyers refuse that £3.60 increase, sales volume and revenue will fall [an].\n\nAbsorbing a tariff protects volume but cuts margin on every unit [k]. The tariff would cost £4,320,000 a year on exports worth £21,600,000 [app]. That 20% hit dwarfs the 6% rupiah benefit and risks losses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A Vietnam factory avoids the 20% US tariff",
-            "A weaker rupiah already lowers Indonesian costs"
+            "Tariff raises import price or is absorbed by exporter",
+            "Absorbing tariff protects volume but cuts margin"
           ],
           "application_max_2": [
-            "£21.60 to £18 landed price; 1,200,000 shirts",
-            "£4,000,000 cost; 6% weaker rupiah; new workforce"
+            "1,200,000 shirts at £18; 20% tariff is £3.60 each",
+            "Tariff costs £4,320,000 on exports worth £21,600,000"
           ],
           "analysis_max_2": [
-            "Restored US orders protect revenue",
-            "New-site management may damage quality and is costly"
+            "Refusal of £3.60 rise cuts volume and revenue",
+            "20% tariff dwarfs 6% rupiah benefit and risks losses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20%",
-            "£21.60",
             "1,200,000",
-            "£4,000,000",
-            "Vietnam",
-            "Indonesia"
+            "£18",
+            "20%",
+            "£3.60",
+            "£4,320,000",
+            "£21,600,000",
+            "6%",
+            "£4,000,000"
           ]
         }
       },
@@ -1588,29 +1602,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Cycles Ltd in deciding whether it should borrow £1,800,000 for the assembly line.",
-        "model_answer": "Point 1: At 4.5% the loan costs £81,000 a year, while importing 12,000 frames at £640 costs £7,680,000 [k]. Assembling in Norway cuts freight and import exposure and gives control over quality and delivery [app]. Local assembly could reduce total frame costs [an].\n\nPoint 2: GDP growth of 0.8% and inflation of 3.2% suggest cautious buyers, so 12,000 sales at £1,450 are not guaranteed [k]. A fixed interest charge and a large loan could strain cash if demand dips [app]. Unsold capacity would add to costs [an].",
+        "question_text": "Explain how slow GDP growth of 0.8% could affect demand for Ashcombe Cycles Ltd's e-bikes.",
+        "model_answer": "Slow economic growth reduces household incomes and confidence, weakening demand for expensive durables [k]. Ashcombe Cycles Ltd sells 12,000 e-bikes at £1,450 while GDP grows only 0.8% [app]. Buyers may delay purchases, putting its £17,400,000 revenue at risk and leaving stock unsold [an].\n\nInflation eroding real incomes adds to pressure on discretionary spending [k]. Inflation is 3.2% against GDP growth of 0.8%, squeezing household budgets [app]. Lower real spending could reduce e-bike sales and force discounts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan interest is small relative to frame import costs",
-            "Weak growth creates demand risk for e-bikes"
+            "Slow economic growth weakens demand for expensive durables",
+            "Inflation erodes real incomes and discretionary spending"
           ],
           "application_max_2": [
-            "£81,000 interest vs £7,680,000 for 12,000 frames at £640",
-            "GDP growth 0.8%; inflation 3.2%; 12,000 sales at £1,450"
+            "12,000 e-bikes at £1,450 while GDP grows 0.8%",
+            "Inflation 3.2% against GDP growth 0.8%"
           ],
           "analysis_max_2": [
-            "Local assembly cuts freight and may lower total costs",
-            "Fixed interest on unsold capacity raises unit costs"
+            "Delayed purchases put £17,400,000 revenue at risk",
+            "Lower real spending cuts e-bike sales and forces discounts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "12,000",
+            "£1,450",
+            "0.8%",
+            "£17,400,000",
+            "3.2%",
             "4.5%",
             "£1,800,000",
-            "£81,000",
-            "£1,450",
-            "0.8%"
+            "£640"
           ]
         }
       },
@@ -1844,29 +1861,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saltire Marine Ltd in deciding whether it should invoice US clients in dollars.",
-        "model_answer": "Point 1: Invoicing in dollars matches the customer's own currency and removes their exchange-rate risk [k]. With $1,200,000 of US orders, winning repeat business matters more than protecting each euro receipt [app]. Simpler quotes help retain US clients [an].\n\nPoint 2: Dollar invoicing leaves Saltire exposed [k]. The 10% rise has already cut the euro value of $1,200,000 to EUR 1,000,000, and a further dollar fall would reduce euro income while Italian wages and materials stay in euros [app]. Costs are fixed in euros [an].",
+        "question_text": "Explain how Italian inflation of 2.9% could affect Saltire Marine Ltd's competitiveness against US producers.",
+        "model_answer": "Higher domestic inflation makes exports less price competitive [k]. Saltire Marine Ltd earns $1,200,000 of US orders while Italian inflation is 2.9% [app]. If euro costs outpace US rivals, Saltire must charge more or cut margins [an].\n\nProductivity gains can offset rising domestic costs without raising export prices [k]. Saltire Marine Ltd would need productivity growth near 2.9% to neutralise inflation [app]. Without that, its $1,200,000 US order book looks dearer than rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dollar invoicing suits the customer and removes their risk",
-            "It leaves the exporter exposed to currency movements"
+            "Higher domestic inflation reduces export price competitiveness",
+            "Productivity gains can offset rising domestic costs"
           ],
           "application_max_2": [
-            "$1,200,000 orders; repeat US business",
-            "10% rise; EUR 1,000,000; Italian wages and materials in euros"
+            "$1,200,000 US orders with Italian inflation at 2.9%",
+            "Productivity near 2.9% needed to neutralise inflation"
           ],
           "analysis_max_2": [
-            "Simpler quotes help retain US clients",
-            "Euro-denominated costs stay fixed as dollar receipts fall"
+            "Euro costs outpacing US rivals mean higher prices or thinner margins",
+            "Without productivity gain, $1,200,000 order book looks dearer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "$1,200,000",
-            "$1.20",
-            "EUR 1,000,000",
+            "2.9%",
             "10%",
-            "Saltire Marine Ltd"
+            "$1.20"
           ]
         }
       },
@@ -1971,29 +1987,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nordhaven Logistics Ltd in deciding whether it should borrow £6,000,000 to replace 30 lorries with electric models.",
-        "model_answer": "Point 1: Electric lorries would remove diesel duty from 30 vehicles, saving a share of the £216,000 annual bill and shielding the firm from future duty rises [k]. At a 5.25% bank rate finance cost is predictable, and the vehicles cut emissions for green clients [app]. Savings grow as duty rises [an].\n\nPoint 2: £6,000,000 is heavy debt for a haulier [k]. Electric lorries have limited range on long Canadian routes, and charging points and driver retraining add cost before savings appear [app]. Cost recovery is slow [an].",
+        "question_text": "Calculate Nordhaven Logistics Ltd's extra annual fuel duty bill and explain why fuel efficiency now matters more.",
+        "model_answer": "Fuel duty equals litres consumed multiplied by the duty rate [k]. Nordhaven Logistics Ltd uses 2,400,000 litres, so 9 pence extra adds £216,000 [app]. That equals £1,200 per lorry across 180 vehicles [an].\n\nFuel efficiency measures litres used per kilometre or per parcel carried [k]. Each lorry uses about 13,333 litres a year on average across the 180 vehicles [app]. Higher-consuming lorries face the biggest duty rise, so cutting fuel saves most [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric lorries cut diesel duty and future exposure",
-            "High debt and limited range are significant drawbacks"
+            "Indirect fuel tax equals litres times duty rate",
+            "Fuel efficiency measures litres used per kilometre or parcel"
           ],
           "application_max_2": [
-            "30 vehicles; £216,000 duty; 5.25% bank rate",
-            "£6,000,000; Canadian routes; charging points and retraining"
+            "2,400,000 litres at 9 pence extra adds £216,000 yearly",
+            "180 lorries average about 13,333 litres each"
           ],
           "analysis_max_2": [
-            "Savings increase if duty rises further",
-            "Range and infrastructure delays reduce real savings"
+            "£1,200 per lorry raises operating cost per vehicle",
+            "Higher-consuming lorries face largest duty rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9 pence",
             "2,400,000",
+            "9",
             "£216,000",
-            "180 lorries",
-            "Nordhaven Logistics Ltd"
+            "£1,200",
+            "180",
+            "13,333",
+            "5.25%",
+            "£6,000,000"
           ]
         }
       },
@@ -2098,29 +2117,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quillmark Couriers Ltd in deciding whether it should spend £4,800,000 on 120 electric vans.",
-        "model_answer": "Point 1: Electric vans cut emissions at source rather than paying £3,150,000 a year for offsets [k]. Over time the vans lower running costs and give Quillmark a genuine green service Australian clients can advertise [app]. Real emissions cuts strengthen the offer [an].\n\nPoint 2: £4,800,000 is a large outlay against a £3,150,000 annual offset bill, and at 4.35% the finance charge is significant [k]. Van range and charging time may disrupt 9,000,000 deliveries a year from six depots [app]. Operations could suffer [an].",
+        "question_text": "Explain how charging £0.35 per parcel for carbon offsets could affect Quillmark Couriers Ltd's costs and reputation.",
+        "model_answer": "Carbon offsetting adds a per-parcel cost that can be absorbed or passed to clients [k]. Quillmark Couriers Ltd delivers 9,000,000 parcels, so £0.35 each would cost £3,150,000 yearly [app]. Passing that charge to business clients preserves margin but may make quotes less competitive [an].\n\nOffsets compensate for emissions rather than reducing them at source [k]. Business clients ask for carbon-neutral delivery across 9,000,000 parcels from six depots [app]. Offsets may satisfy clients now, yet rising scrutiny could demand lower actual emissions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vans cut emissions at source and lower running costs",
-            "Large outlay and range concerns create operational risk"
+            "Carbon offsetting adds a per-parcel cost that can be passed on",
+            "Offsets compensate for emissions rather than reducing them at source"
           ],
           "application_max_2": [
-            "£3,150,000 offsets; £4,800,000 vans; 4.35% rate",
-            "9,000,000 parcels from six depots; charging time"
+            "9,000,000 parcels at £0.35 costs £3,150,000 yearly",
+            "Clients request carbon-neutral delivery across 9,000,000 parcels"
           ],
           "analysis_max_2": [
-            "A genuine green service strengthens the client offering",
-            "Range and charging may disrupt daily deliveries"
+            "Passing charge on preserves margin but weakens quotes",
+            "Offsets satisfy clients now but scrutiny may demand lower emissions"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "9,000,000",
             "£0.35",
-            "Australia",
-            "Quillmark Couriers Ltd",
-            "carbon-neutral"
+            "£3,150,000",
+            "4.35%",
+            "£4,800,000",
+            "120"
           ]
         }
       },
@@ -2485,29 +2505,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrow Cafes Ltd in deciding whether it should become fair-trade certified.",
-        "model_answer": "Point 1: Certification gives 38 shops a clear ethical story and may justify a higher cup price [k]. Paying the 18% premium, about £367,200 a year, also helps secure supply while world coffee prices have risen 24% [app]. Supply security protects sales [an].\n\nPoint 2: Total cost is £367,200 plus £45,000 certification, over £412,000 a year [k]. Nigerian customers may care more about price than ethics, and cheaper blends would protect margins in a cost-of-living squeeze [app]. Volume could fall at higher prices [an].",
+        "question_text": "Explain how the 24% rise in world coffee prices could affect Yarrow Cafes Ltd's profit.",
+        "model_answer": "Coffee beans are a direct cost, so price rises cut gross profit [k]. Yarrow Cafes Ltd sells 2,400,000 cups with beans costing £0.85 a cup [app]. A 24% rise adds about £0.20 a cup, or nearly £490,000 across annual sales [an].\n\nRaising menu prices recovers inflation but may reduce demand [k]. Its 38 coffee shops face competition while coffee prices have risen 24% [app]. Price rises could lose regulars and leave costs partly covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification supports a higher price and secure supply",
-            "Total cost exceeds £412,000 a year"
+            "Coffee beans are direct cost reducing gross profit if prices fixed",
+            "Raising menu prices can recover cost inflation but may cut demand"
           ],
           "application_max_2": [
-            "38 shops; 18% premium = £367,200; coffee +24%",
-            "£45,000 fee; Nigerian price sensitivity; £0.85 beans"
+            "2,400,000 cups with beans costing £0.85 a cup",
+            "38 coffee shops facing world coffee prices up 24%"
           ],
           "analysis_max_2": [
-            "Supply security protects 2,400,000 cups of sales",
-            "Higher prices may reduce volume in a cost-of-living squeeze"
+            "24% rise adds about £0.20 a cup, nearly £490,000 yearly",
+            "Price rises could lose regulars and leave costs partly covered"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "38 shops",
             "2,400,000",
-            "18%",
+            "£0.85",
             "24%",
-            "Yarrow Cafes Ltd"
+            "£0.20",
+            "£490,000",
+            "38",
+            "£45,000",
+            "18%"
           ]
         }
       },
@@ -2612,29 +2635,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Software Ltd in deciding whether it should raise local salaries by 30%.",
-        "model_answer": "Point 1: A 30% rise takes a 1,400,000 peso salary to 1,820,000 pesos, closer to restoring its pound value and helping retain the 120 developers whose skills drive £2,400,000 of sales [k]. Losing programmers would delay projects and damage client relations [app]. Retention protects revenue [an].\n\nPoint 2: A 30% rise adds 420,000 pesos a month per developer and pushes up costs when inflation is already 35% [k]. The devaluation has made pound revenue more valuable, so profits can absorb only so much [app]. A blanket rise would cut sharply into margin [an].",
+        "question_text": "Explain why 35% inflation puts pressure on Cobalt Software Ltd's pay bill.",
+        "model_answer": "Inflation raises living costs, so employees seek higher wages [k]. Cobalt Software Ltd has 120 developers; inflation is 35% and the peso fell 40% [app]. Workers whose pay lags prices become worse off and may leave [an].\n\nLabour is a major cost, so pay awards squeeze margins [k]. A 30% salary rise still lags 35% inflation by 5 points [app]. Even that costly award leaves real pay falling and risks departures [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 30% rise helps retain skilled developers",
-            "A blanket rise greatly increases the wage bill"
+            "Inflation raises living costs and drives wage demands",
+            "Labour is a major cost for software firms"
           ],
           "application_max_2": [
-            "1,400,000 to 1,820,000 pesos; 120 developers; £2,400,000 sales",
-            "420,000 pesos extra monthly per developer; 35% inflation"
+            "120 developers with inflation 35% and peso devaluation 40%",
+            "30% salary rise still lags 35% inflation by 5 points"
           ],
           "analysis_max_2": [
-            "Losing programmers delays projects and harms clients",
-            "Higher wages erode the devaluation gain in profit"
+            "Real pay falls if rises trail prices, prompting departures",
+            "Costly award still cuts real pay and risks staff leaving"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "120",
+            "35%",
             "40%",
-            "1,400",
-            "1,400,000 pesos",
-            "£1,000",
-            "120 developers"
+            "30%",
+            "5",
+            "£2,400,000"
           ]
         }
       },
@@ -3378,29 +3402,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunnyside Care Ltd in deciding whether it should switch to local suppliers at 20% more.",
-        "model_answer": "Point 1: Imported supplies now cost R4,924,800, while a 20% local premium on the old R4,320,000 bill is about R5,184,000, only slightly more [k]. Local supply removes exposure to further rand weakness and shortens delivery for 16 care homes [app]. Shorter supply chains reduce risk [an].\n\nPoint 2: The local option is still about R259,200 a year dearer than importing [k]. Quality or range may not match European products, and care homes cannot risk shortages of essential supplies [app]. Patient care depends on reliability [an].",
+        "question_text": "Explain why Sunnyside Care Ltd might want a fixed-price contract for its medical supplies.",
+        "model_answer": "A contract fixing the rand price locks supply costs and removes currency risk [k]. Sunnyside Care Ltd spends £240,000 yearly on European supplies as the rand fell 14% [app]. Fixing the rand price lets 16 care homes budget reliably [an].\n\nSuppliers charge a premium or limit contract length for exchange risk [k]. Local suppliers charge 20% more; the rand moved from R18.00 to R20.52 [app]. A fixed deal may cost more or expire while risk remains [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local supply removes currency risk and shortens delivery",
-            "The local option is still dearer and may lack quality or range"
+            "Contract fixing rand price locks supply costs and removes currency risk",
+            "Suppliers charge premium or limit length for exchange risk"
           ],
           "application_max_2": [
-            "R4,924,800 imports vs R5,184,000 local; R18.00 to R20.52",
-            "R259,200 extra; 16 care homes; essential supplies"
+            "£240,000 yearly European supplies; rand fell 14%",
+            "Rand moved R18.00 to R20.52; local suppliers charge 20% more"
           ],
           "analysis_max_2": [
-            "A shorter supply chain lowers exposure to rand movements",
-            "Quality problems or shortages could harm patient care"
+            "Fixing rand price lets 16 care homes budget reliably",
+            "Fixed deal may cost more or expire while risk remains"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£240,000",
             "14%",
+            "16",
+            "20%",
             "R18.00",
-            "R20.52",
-            "R4,924,800",
-            "£240,000"
+            "R20.52"
           ]
         }
       },
@@ -3505,29 +3530,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ironbridge Fitness Ltd in deciding whether it should raise membership fees by 15%.",
-        "model_answer": "Point 1: A 15% rise takes the monthly fee from 180 to 207 lei, adding about 2,916,000 lei a year across 9,000 members if numbers hold [k]. That easily covers the 144,000 lei energy rise and protects profit with inflation at 5.1% [app]. Margin is restored [an].\n\nPoint 2: A 15% rise is nearly three times inflation and may drive price-sensitive members to cheaper gyms [k]. Losing even 10% of the 9,000 members would cost more than the energy increase [app]. Lost members are hard to replace [an].",
+        "question_text": "Explain how Ironbridge Fitness Ltd's membership income compares with its energy costs.",
+        "model_answer": "Comparing costs with revenue shows which expenses threaten profit most [k]. Ironbridge Fitness Ltd earns 19,440,000 lei from 9,000 members at 180 lei [app]. Its 480,000 lei energy bill is only 2.5% of revenue [an].\n\nSmall member losses can outweigh a percentage rise in a minor cost [k]. Losing 1% of members cuts 194,400 lei, more than the 144,000 lei energy rise [app]. Retaining members protects profit more than energy savings alone [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 15% rise more than covers the energy increase",
-            "The rise is far above inflation and risks losing members"
+            "Comparing costs with revenue shows which expenses threaten profit",
+            "Small changes in member numbers can outweigh minor cost rises"
           ],
           "application_max_2": [
-            "180 to 207 lei; 2,916,000 lei; 144,000 lei energy; 5.1% inflation",
-            "9,000 members; 10% loss; 12 gyms in Romania"
+            "19,440,000 lei from 9,000 members at 180 lei monthly",
+            "1% members lost cuts 194,400 lei against 144,000 lei energy rise"
           ],
           "analysis_max_2": [
-            "Higher fees restore the margin lost to energy",
-            "A large rise could trigger membership losses"
+            "480,000 lei energy is only 2.5% of revenue",
+            "Retaining members protects profit more than energy savings alone"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "19,440,000",
+            "9,000",
+            "180",
+            "480,000",
+            "2.5%",
+            "194,400",
+            "144,000",
             "30%",
-            "480,000 lei",
-            "144,000 lei",
-            "9,000 members",
-            "180 lei"
+            "12",
+            "15%"
           ]
         }
       },
@@ -3888,29 +3918,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsdale Mining plc in deciding whether it should mothball the mine.",
-        "model_answer": "Point 1: At £77.90 a tonne the mine may not cover its costs, and mothballing preserves equipment and ore reserves until prices recover [k]. It stops the cash loss on 4,000,000 tonnes a year while inflation adds 2.0% to costs [app]. Cash is conserved [an].\n\nPoint 2: Mothballing still costs maintenance and security, and skilled miners may leave [k]. Restarting is expensive, so Grimsdale could lose market share permanently [app]. A closed mine earns nothing [an].\n\nConclusion: Keep operating at reduced output rather than mothball. Maintaining a smaller workforce protects the ability to restart quickly when prices rise above £77.90.",
+        "question_text": "Explain how inflation of 2.0% and a 3.75% bank rate add to Grimsdale Mining plc's difficulties.",
+        "model_answer": "Inflation raises costs, so a nominal price fall cuts real revenue further [k]. Iron ore prices fell 18% while inflation is 2.0% on 4,000,000 tonnes at £95 [app]. Costs rising 2% as prices fall 18% leaves a real squeeze near 20% [an].\n\nA positive real interest rate makes borrowing to cover losses expensive [k]. The bank rate is 3.75% against 2.0% inflation, a 1.75% real rate [app]. Any loan keeping the mine running adds real finance costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mothballing stops losses and preserves reserves",
-            "Mothballing has ongoing costs and restart risks"
+            "Inflation raises costs so nominal price falls cut real revenue further",
+            "Positive real interest rate makes loss-covering borrowing costly"
           ],
           "application_max_2": [
-            "£77.90 per tonne; 4,000,000 tonnes; 2.0% inflation",
-            "Maintenance, security, skilled miners; restart costs in Sweden"
+            "Prices down 18% with 2.0% inflation on 4,000,000 tonnes at £95",
+            "Bank rate 3.75% against 2.0% inflation gives 1.75% real"
           ],
           "analysis_max_2": [
-            "Mothballing conserves cash until ore prices improve",
-            "Losing workers and share makes a restart harder"
+            "Costs up 2% while prices fall 18% gives 20% real squeeze",
+            "Loan to keep mine running adds real finance costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "2.0%",
+            "3.75%",
             "18%",
+            "4,000,000",
             "£95",
-            "£77.90",
-            "4,000,000 tonnes",
-            "2.0%"
+            "20%",
+            "1.75%"
           ]
         }
       },
@@ -4015,29 +4047,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellworth Energy Ltd in deciding whether it should buy electric service vessels for 90,000,000 kroner.",
-        "model_answer": "Point 1: Electric vessels would cut the emissions behind the 3,150,000 kroner tax bill and strengthen Pellworth's position with wind-farm clients demanding low-carbon servicing [k]. They also protect the firm from future tax rises and support the 90% blade recycling rule [app]. Green credentials win more work [an].\n\nPoint 2: 90,000,000 kroner is almost 29 times the annual tax bill, so the saving alone cannot justify the purchase [k]. Electric vessels have limited range and need charging points at Danish ports [app]. Cost recovery is very slow [an].",
+        "question_text": "Calculate Pellworth Energy Ltd's carbon tax and explain how the 90% recycling rule differs as a policy.",
+        "model_answer": "Carbon tax is charged per tonne, so total equals emissions multiplied by rate [k]. Pellworth Energy Ltd emits 4,200 tonnes, giving 3,150,000 kroner at 750 kroner a tonne [app]. That is about 0.4% of 780,000,000 kroner revenue [an].\n\nA recycling standard forces a minimum proportion of blades to be recycled [k]. The rule requires 90% of replaced blades to be recycled [app]. Compliance is compulsory and may require new suppliers or processes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric vessels cut emissions and protect against tax rises",
-            "The cost is huge relative to the tax saving"
+            "Carbon tax equals emissions multiplied by rate per tonne",
+            "Recycling standard forces a minimum proportion regardless of cost"
           ],
           "application_max_2": [
-            "3,150,000 kroner tax; 90% blade recycling rule; 240 engineers",
-            "90,000,000 kroner; range and Danish port charging"
+            "4,200 tonnes at 750 kroner gives 3,150,000 kroner tax",
+            "Rule requires 90% of replaced blades recycled"
           ],
           "analysis_max_2": [
-            "Green credentials help win wind-farm client work",
-            "Limited range and slow cost recovery reduce returns"
+            "Tax equals about 0.4% of 780,000,000 kroner revenue",
+            "Compliance is compulsory and may need new suppliers or processes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "750 kroner",
-            "4,200 tonnes",
-            "3,150,000 kroner",
+            "4,200",
+            "750",
+            "3,150,000",
+            "0.4%",
+            "780,000,000",
             "90%",
-            "Pellworth Energy Ltd"
+            "240",
+            "90,000,000"
           ]
         }
       },
@@ -4142,29 +4177,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sundial Solar Ltd in deciding whether it should build the £9,000,000 cell plant.",
-        "model_answer": "Point 1: A Finnish plant would escape the £308,000 annual tariff and secure cell supply as EU rules tighten [k]. It also supports the green image by shortening transport distances for 5,000,000 watts of cells [app]. Supply security reduces dependence on imports [an].\n\nPoint 2: £9,000,000 would take many years to recover from a £308,000 annual saving, and European cell production may cost more per watt even with the tariff [k]. Technology changes could make the plant obsolete [app]. Returns are uncertain [an].",
+        "question_text": "Calculate the tariff cost per watt on Sundial Solar Ltd's imported cells and explain why volume matters.",
+        "model_answer": "A percentage tariff is calculated by multiplying the import price by the tariff rate [k]. At £0.28 a watt, the EU's 22% tariff adds £0.0616 per watt [app]. Across 5,000,000 watts this becomes £308,000 extra annual cost [an].\n\nSmall per-unit cost changes multiply into large total costs at high volume [k]. Sundial Solar Ltd imports 5,000,000 watts a year, so each penny per watt costs £50,000 [app]. The tariff therefore raises working capital needs and may force higher panel prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A plant avoids the annual tariff and secures supply",
-            "High cost and technology change create risk"
+            "Percentage tariff equals import price multiplied by tariff rate",
+            "Small per-unit changes multiply into large total costs"
           ],
           "application_max_2": [
-            "£308,000 saving vs £9,000,000; 5,000,000 watts",
-            "Finnish production costs; EU rules; green image"
+            "£0.28 a watt with 22% tariff adds £0.0616 per watt",
+            "5,000,000 watts at one penny per watt equals £50,000"
           ],
           "analysis_max_2": [
-            "Secure local supply reduces import dependence",
-            "Slow cost recovery and obsolescence risk the investment"
+            "5,000,000 watts turns £0.0616 into £308,000 yearly",
+            "Tariff raises working capital needs and panel prices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22%",
             "£0.28",
-            "5,000,000 watts",
+            "22%",
+            "£0.0616",
+            "5,000,000",
             "£308,000",
-            "Sundial Solar Ltd"
+            "£50,000",
+            "£9,000,000"
           ]
         }
       },
@@ -4398,29 +4435,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Clearsight Waste Ltd in deciding whether it should build the £7,000,000 sorting plant.",
-        "model_answer": "Point 1: The plant would recover 80% of 60,000 tonnes, leaving 12,000 tonnes taxed at £95, a bill of £1,140,000 instead of £5,700,000 [k]. That saving of £4,560,000 a year recovers the £7,000,000 cost in under two years [app]. Large savings build quickly [an].\n\nPoint 2: The plant needs reliable waste volumes and skilled staff, and recovered materials may sell at low prices [k]. A £7,000,000 commitment is large for a collection business facing rising costs [app]. Revenue from materials is uncertain [an].",
+        "question_text": "Calculate Clearsight Waste Ltd's annual landfill tax bill and explain why it reflects an external cost.",
+        "model_answer": "Landfill tax equals tonnage multiplied by the rate per tonne [k]. Clearsight Waste Ltd sends 60,000 tonnes at £95 a tonne, costing £5,700,000 yearly [app]. That adds £95 to every tonne disposed of and recurs annually [an].\n\nAn external cost is pollution borne by third parties, not the producer [k]. Taxing 60,000 tonnes at £95 makes the firm account for £5,700,000 impact [app]. That internalises a cost previously borne by residents near the landfill [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The plant cuts the tax bill by £4,560,000 a year",
-            "Material sales and volumes are uncertain"
+            "Landfill tax equals tonnage multiplied by rate per tonne",
+            "External costs are pollution borne by third parties"
           ],
           "application_max_2": [
-            "12,000 tonnes at £95 = £1,140,000; £7,000,000 cost",
-            "80% recovery of 60,000 tonnes; Belgian reprocessors"
+            "60,000 tonnes at £95 gives £5,700,000 annual bill",
+            "Taxing 60,000 tonnes at £95 reflects £5,700,000 impact"
           ],
           "analysis_max_2": [
-            "The saving recovers the outlay in under two years",
-            "Low material prices could reduce net benefits"
+            "Bill adds £95 to every tonne and recurs annually",
+            "Tax internalises cost previously borne by nearby residents"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "60,000",
             "£95",
-            "60,000 tonnes",
             "£5,700,000",
             "80%",
-            "Clearsight Waste Ltd"
+            "£7,000,000"
           ]
         }
       },
@@ -4525,29 +4562,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Humblebee Nurseries Ltd in deciding whether it should give the 4% discount.",
-        "model_answer": "Point 1: A 4% discount takes EUR 10,000 off the EUR 250,000 order but keeps Swiss garden centres buying [k]. Plants are perishable, so unsold stock has no value and losing the Swiss route would hit the nursery [app]. Retaining orders protects greenhouse use [an].\n\nPoint 2: The franc has already risen 8.5%, so Humblebee receives CHF 255,000 for EUR 250,000 of plants [k]. Giving away 4% reduces a margin already exposed to weather and transport costs [app]. The discount cuts revenue [an].",
+        "question_text": "Explain why a 4% discount requires a rise of more than 4% in sales volume to leave revenue unchanged.",
+        "model_answer": "Discounts cut unit revenue, so volume must rise more than the discount [k]. A 4% discount on EUR 250,000 Swiss sales costs EUR 10,000 [app]. Revenue falls to EUR 240,000, needing 4.17% more volume to recover [an].\n\nDiscounting lowers contribution per plant and can reduce profit despite higher sales [k]. Swiss buyers seek 4% after the franc rose 8.5% to CHF 1.02 [app]. Unless costs fall or volume jumps further, the discount squeezes margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A discount retains orders for perishable stock",
-            "The stronger franc already benefits the nursery"
+            "Discounts cut unit revenue so volume must rise more than discount",
+            "Discounting lowers contribution per plant sold"
           ],
           "application_max_2": [
-            "4% = EUR 10,000 off EUR 250,000; CHF 255,000",
-            "8.5% franc rise; weather and transport costs"
+            "4% on EUR 250,000 Swiss sales costs EUR 10,000",
+            "Swiss buyers seek 4% after franc rose 8.5% to CHF 1.02"
           ],
           "analysis_max_2": [
-            "Keeping orders avoids worthless unsold plants",
-            "An extra discount reduces an already fragile margin"
+            "EUR 240,000 needs 4.17% more volume to regain EUR 250,000",
+            "Unless costs fall, discount squeezes nursery margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "CHF 1.02",
-            "EUR 250,000",
-            "CHF 255,000",
             "4%",
-            "Humblebee Nurseries Ltd"
+            "EUR 250,000",
+            "EUR 10,000",
+            "EUR 240,000",
+            "4.17%",
+            "8.5%",
+            "CHF 1.02"
           ]
         }
       },
@@ -4652,29 +4691,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windrow Orchards Ltd in deciding whether it should borrow CHF 1,200,000 for the bottling line.",
-        "model_answer": "Point 1: Interest of CHF 21,000 a year is tiny compared with the CHF 240,000 lease, so the line saves CHF 219,000 annually and repays its cost in about six years [k]. It gives control over bottling quality and timing [app]. Ownership builds an asset [an].\n\nPoint 2: Borrowing CHF 1,200,000 adds fixed debt as inflation of 1.2% raises other costs [k]. If apple harvests are poor, the company still pays interest and principal on equipment it cannot fully use [app]. A poor harvest strains cash [an].",
+        "question_text": "Explain why 1.2% inflation may have only a small effect on Windrow Orchards Ltd's pricing.",
+        "model_answer": "Low inflation means general prices and input costs rise modestly [k]. Windrow Orchards Ltd earns CHF 6,400,000 with 1.2% inflation and 1.75% bank rate [app]. A 1.2% price adjustment would change revenue by roughly CHF 76,800 [an].\n\nGeneral inflation does not mean a firm's own input prices rise equally [k]. Windrow Orchards Ltd presses apples into juice, so harvest prices could outpace 1.2% inflation [app]. If apple costs rise faster than 1.2%, margins fall despite low inflation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ownership saves CHF 219,000 a year versus leasing",
-            "Fixed debt remains if harvests are poor"
+            "Low inflation means general prices and input costs rise modestly",
+            "General inflation does not mean firm-specific input prices match"
           ],
           "application_max_2": [
-            "CHF 21,000 interest vs CHF 240,000 lease; CHF 1,200,000",
-            "1.2% inflation; apple harvests in Switzerland"
+            "CHF 6,400,000 revenue with 1.2% inflation and 1.75% bank rate",
+            "Apple harvest prices could outpace 1.2% inflation"
           ],
           "analysis_max_2": [
-            "The saving repays the cost in about six years and builds an asset",
-            "A poor harvest leaves unused equipment and debt"
+            "1.2% price adjustment changes revenue by about CHF 76,800",
+            "Apple costs outpacing 1.2% cuts margins despite low inflation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "CHF 6,400,000",
+            "1.2%",
             "1.75%",
+            "CHF 76,800",
             "CHF 1,200,000",
-            "CHF 21,000",
-            "CHF 240,000",
-            "Windrow Orchards Ltd"
+            "CHF 240,000"
           ]
         }
       },
@@ -5035,29 +5075,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cockerell Poultry Ltd in deciding whether it should spend £2,400,000 on automated deboning machines.",
-        "model_answer": "Point 1: Machines cost £2,400,000 once, while 60 workers at £28,000 cost £1,680,000 every year [k]. Automation removes exposure to wage inflation and improves consistency for Singapore's food-safety standards [app]. Annual labour savings soon exceed the outlay [an].\n\nPoint 2: The machines cost £720,000 more upfront than a year of wages and may need maintenance and retraining [k]. Hiring 60 workers keeps flexibility if demand for chicken falls [app]. Fixed automation is harder to scale down [an].\n\nConclusion: Buy the machines. Although £720,000 more upfront, the wage bill repeats yearly, so automation pays back quickly and protects margins as feed costs rise.",
+        "question_text": "Explain why Cockerell Poultry Ltd's feed bill rising 15% is a bigger problem than 2.8% inflation.",
+        "model_answer": "A commodity price rise is a relative price change that can exceed general inflation [k]. Cockerell Poultry Ltd uses 4,000,000 kg of feed at £1.10 a kg [app]. That £4,400,000 bill rising 15% adds £660,000, against £123,200 from 2.8% inflation [an].\n\nFeed is a major variable cost, so its price directly affects unit margin [k]. Feed costs already equal £4,400,000 while inflation is only 2.8% [app]. Rising feed prices therefore squeeze profit far more than general inflation suggests [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machines replace a recurring annual wage bill",
-            "High upfront cost and reduced flexibility are drawbacks"
+            "Commodity price rise is a relative change that can exceed inflation",
+            "Feed is a major variable cost affecting unit margin"
           ],
           "application_max_2": [
-            "£2,400,000 vs 60 x £28,000 = £1,680,000 a year",
-            "Singapore food-safety standards; wage inflation 3.5%"
+            "4,000,000 kg of feed at £1.10 a kg",
+            "£4,400,000 feed bill against 2.8% inflation"
           ],
           "analysis_max_2": [
-            "Annual labour savings recover the one-off cost",
-            "Fixed automation is less flexible if demand falls"
+            "15% rise adds £660,000 against £123,200 from 2.8% inflation",
+            "Feed price rise squeezes profit more than general inflation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
+            "4,000,000",
+            "£1.10",
             "£4,400,000",
+            "15%",
             "£660,000",
-            "4,000,000 kilograms",
-            "Cockerell Poultry Ltd"
+            "£123,200",
+            "2.8%",
+            "£2,400,000",
+            "60",
+            "£28,000"
           ]
         }
       },
@@ -5784,29 +5829,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinnacle Electronics plc in deciding whether it should borrow £900,000 for a second line.",
-        "model_answer": "Point 1: Investment pays if savings exceed finance costs [k]. Interest of £40,500 replaces £180,000 of overtime, saving £139,500 a year [app], and owning the line gives control over schedules instead of relying on tired staff [an].\n\nPoint 2: New fixed costs are risky if demand falls [k]. With inflation at 4.1%, hospital orders for medical monitors in Croatia may slow [app], and rising wages and components would reduce the overtime saving [an].\n\nConclusion: Borrow for the line because the £139,500 saving is large and repeatable. A 4.5% rate is manageable for a firm with £38,000,000 of revenue.",
+        "question_text": "Explain how 4.1% inflation could affect Pinnacle Electronics plc's staffing costs and revenue.",
+        "model_answer": "Inflation raises wage expectations and other operating costs over time [k]. Pinnacle Electronics plc has 260 staff and £38,000,000 revenue while inflation is 4.1% [app]. Matching inflation would add about 4.1% to pay demands, squeezing profit if prices hold [an].\n\nTo preserve real revenue, money sales must grow by at least the inflation rate [k]. At £38,000,000, 4.1% inflation requires roughly £1,558,000 more revenue [app]. Without that increase, real revenue falls and fixed costs feel heavier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment is worthwhile when savings exceed finance costs.",
-            "New fixed costs are risky if demand falls."
+            "Inflation raises wage expectations and operating costs",
+            "Real revenue requires money sales growth at inflation rate"
           ],
           "application_max_2": [
-            "£40,500 interest against £180,000 overtime saves £139,500.",
-            "Inflation of 4.1% may slow hospital orders in Croatia."
+            "260 staff and £38,000,000 revenue with 4.1% inflation",
+            "£38,000,000 needs roughly £1,558,000 more at 4.1%"
           ],
           "analysis_max_2": [
-            "Owning the line gives control over production schedules.",
-            "Rising wages and components reduce the saving."
+            "Matching inflation adds 4.1% to pay demands",
+            "Without growth real revenue falls and costs feel heavier"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "260",
+            "£38,000,000",
+            "4.1%",
+            "£1,558,000",
             "4.5%",
             "£900,000",
-            "£40,500",
-            "£180,000",
-            "Pinnacle Electronics plc"
+            "£180,000"
           ]
         }
       },
@@ -6160,29 +6207,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hearthstone Kitchens Ltd in deciding whether it should borrow £600,000 for the cutting machine.",
-        "model_answer": "Point 1: Replacing a lease with owned equipment can save money [k]. Interest of £51,000 is £45,000 below the £96,000 lease [app], and computer-controlled cutting reduces waste and improves precision [an].\n\nPoint 2: A large loan is a fixed commitment if demand falls [k]. At 8.5%, with inflation of 6.2%, homeowners in Ecuador may postpone kitchens [app], and interest and principal would still be due [an].\n\nConclusion: Borrow, but only with a fixed interest rate. The £45,000 annual saving is worthwhile if rate risk is controlled.",
+        "question_text": "Explain how 6.2% inflation affects Hearthstone Kitchens Ltd's real cost of borrowing at 8.5%.",
+        "model_answer": "The real interest rate is the nominal rate minus inflation and shows true borrowing cost [k]. Hearthstone Kitchens Ltd faces 8.5% interest and 6.2% inflation, a real rate of 2.3% [app]. Inflation erodes debt value, but borrowing still costs 2.3% in real terms [an].\n\nInflation also raises replacement and operating costs the loan must help cover [k]. The cutting machine costs £600,000 while revenue is £3,600,000 [app]. At 6.2% inflation, delaying purchase makes the machine more expensive in real terms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owning equipment can be cheaper than leasing.",
-            "A large loan is a fixed commitment if demand falls."
+            "Real interest rate equals nominal rate minus inflation",
+            "Inflation raises replacement and operating costs"
           ],
           "application_max_2": [
-            "£51,000 interest versus £96,000 lease saves £45,000 a year.",
-            "Inflation of 6.2% and 8.5% rates may deter homeowners in Ecuador."
+            "8.5% interest against 6.2% inflation gives 2.3% real rate",
+            "Cutting machine costs £600,000 on £3,600,000 revenue"
           ],
           "analysis_max_2": [
-            "Precision cutting reduces waste and improves designs.",
-            "If orders fall, interest and principal are still owed."
+            "Inflation erodes debt value but real cost remains 2.3%",
+            "At 6.2% inflation, delaying purchase raises real machine cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "6.2%",
             "8.5%",
+            "2.3%",
             "£600,000",
-            "£51,000",
-            "£96,000",
-            "Hearthstone Kitchens Ltd"
+            "£3,600,000",
+            "£96,000"
           ]
         }
       },
@@ -6407,29 +6455,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pemberly Confectionery Ltd in deciding whether it should raise the price of each bar to £1.35.",
-        "model_answer": "Point 1: Rising input costs push firms to raise prices [k]. Cocoa is up 18% and inflation is 7.4%, so £1.35 protects the margin on 4,000,000 bars [app], and strong brand loyalty means many shoppers will accept the 15 pence rise [an].\n\nPoint 2: Powerful retailers can block price rises [k]. Two supermarkets want unchanged £1.20 shelf prices and rivals may hold £1.20 [app], so a 12.5% rise could cut volume and lose shelf space [an].\n\nConclusion: Raise the price only if both supermarkets accept it. Losing shelf space would cost more than the extra margin from £1.35 bars.",
+        "question_text": "Explain why rising cocoa costs squeeze Pemberly Confectionery Ltd's margins when supermarkets resist price rises.",
+        "model_answer": "Cost-push inflation raises input costs and reduces margin when selling prices are held [k]. Pemberly Confectionery Ltd sells 4,000,000 bars at £1.20 while cocoa costs are up 18% [app]. Each bar keeps the same revenue while its cocoa cost rises, shrinking gross profit [an].\n\nStrong supermarket buyers can block price increases and force suppliers to absorb costs [k]. Two supermarkets press for unchanged shelf prices as inflation reaches 7.4% [app]. The firm must absorb the 18% cocoa rise within its existing margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rising input costs justify a higher price.",
-            "Large retailers can block price increases."
+            "Cost-push inflation lowers margin when selling prices are held",
+            "Supermarket buyer power can block price increases"
           ],
           "application_max_2": [
-            "Cocoa up 18% and inflation 7.4% support £1.35 on 4,000,000 bars.",
-            "Two supermarkets press for unchanged £1.20 shelf prices."
+            "4,000,000 bars at £1.20 with cocoa costs up 18%",
+            "Two supermarkets press for unchanged shelf prices as inflation is 7.4%"
           ],
           "analysis_max_2": [
-            "Brand loyalty means many shoppers accept a small price rise.",
-            "A 12.5% rise risks losing listings to rivals."
+            "Same bar revenue with higher cocoa cost shrinks gross profit",
+            "Firm must absorb 18% cocoa rise within existing margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£3,000,000",
-            "£60,000",
+            "4,000,000",
+            "£1.20",
             "18%",
-            "4,000,000 bars",
-            "Pemberly Confectionery Ltd"
+            "7.4%",
+            "£3,000,000",
+            "£1.35"
           ]
         }
       },
@@ -6658,28 +6707,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bellhaven Shipping Ltd in deciding whether it should cut freight rates by 6%.",
-        "model_answer": "Point 1: Cutting price can protect volume and spread fixed costs [k]. A 6% cut offsets much of the 9% appreciation for Bellhaven Shipping Ltd's 180,000 containers [app], keeping pound quotes steady so fixed ship costs are spread over each container [an].\n\nPoint 2: A price cut is risky when costs are rising [k]. Fuel is 30% of £24,000,000 and forecast to rise 12%, and an 18% tariff on steel parts in Germany squeezes margins [app], while rivals may match the cut [an].",
+        "question_text": "Calculate the effect of the forecast 12% rise in fuel costs on Bellhaven Shipping Ltd's annual costs.",
+        "model_answer": "A percentage cost increase is applied to the fuel component of total costs [k]. Fuel is 30% of Bellhaven Shipping Ltd's £24,000,000 costs, so £7,200,000 a year [app]. A 12% fuel rise adds £864,000, increasing annual costs to about £24,864,000 [an].\n\nFuel volatility creates operating risk because it is hard to pass on quickly [k]. The firm moves 180,000 containers a year, so £864,000 equals £4.80 per container [app]. Higher fuel costs squeeze margins unless freight rates or efficiency improve [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price cut can protect volume and spread fixed costs.",
-            "Cutting price is risky when costs are rising."
+            "Percentage cost increase applies to the fuel cost component",
+            "Fuel volatility creates risk because costs are hard to pass on"
           ],
           "application_max_2": [
-            "A 6% cut offsets much of the 9% appreciation on 180,000 containers.",
-            "Fuel is 30% of £24,000,000 and rising 12%; German tariff is 18%."
+            "30% of £24,000,000 costs is £7,200,000 fuel",
+            "180,000 containers makes £864,000 equal £4.80 each"
           ],
           "analysis_max_2": [
-            "Steady pound quotes protect volume for fixed-cost coverage.",
-            "A cut plus the tariff would squeeze margins twice."
+            "12% rise adds £864,000, lifting costs to £24,864,000",
+            "Fuel rise squeezes margins unless rates or efficiency improve"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
-            "180,000 containers",
+            "12%",
+            "30%",
             "£24,000,000",
-            "European"
+            "£7,200,000",
+            "£864,000",
+            "£24,864,000",
+            "180,000",
+            "£4.80",
+            "18%",
+            "9%"
           ]
         }
       },
@@ -7028,29 +7083,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coppervale Electronics Ltd in deciding whether it should cut its pound price to £30.",
-        "model_answer": "Point 1: A lower price can restore competitiveness after a tariff [k]. The 12% tariff lifts a £34 chip to about £38 and rivals have cut 5%, so £30 protects the 70% of output exported to Japan [app], and the weaker won keeps a workable margin [an].\n\nPoint 2: Cutting price loses revenue on every unit [k]. Dropping to £30 loses £4 a chip, or £252,000 a month on 63,000 chips [app], and dearer imported components squeeze profit too [an].",
+        "question_text": "Calculate Coppervale Electronics Ltd's monthly export revenue from Japan and explain the 12% tariff burden.",
+        "model_answer": "Export revenue equals monthly output multiplied by export share and price [k]. Coppervale Electronics Ltd makes 90,000 chips monthly, exporting 70% at £34 each [app]. That gives 63,000 chips worth £2,142,000 of monthly Japanese exports [an].\n\nA tariff raises import charges, adding a percentage to the shipment value [k]. At 12%, the tariff adds £257,040 monthly or £4.08 on each chip [app]. Buyers may resist that charge, threatening sales concentrated in one market [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price can restore competitiveness after a tariff.",
-            "A price cut reduces revenue on every unit."
+            "Export revenue equals output times export share times price",
+            "Tariff adds a percentage to shipment value"
           ],
           "application_max_2": [
-            "12% tariff lifts £34 to about £38; rivals cut 5%.",
-            "£4 less on 63,000 chips loses £252,000 a month."
+            "90,000 chips monthly, 70% exported at £34 each",
+            "12% tariff adds £257,040 monthly or £4.08 per chip"
           ],
           "analysis_max_2": [
-            "A £30 price protects 70% export volume to Japan.",
-            "Dearer components and lower price squeeze profit together."
+            "63,000 chips give £2,142,000 monthly export revenue",
+            "Buyers may resist charge, threatening concentrated sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "won",
-            "1,265",
+            "90,000",
+            "70%",
             "£34",
-            "90,000 chips",
-            "Japan"
+            "63,000",
+            "£2,142,000",
+            "12%",
+            "£257,040",
+            "£4.08",
+            "1,265",
+            "1,100"
           ]
         }
       },
@@ -7405,29 +7465,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Driftwood Furniture Ltd in deciding whether it should open a factory in China.",
-        "model_answer": "Point 1: Producing inside a market avoids import quotas [k]. A Chinese factory would avoid the 18,000 table quota and the 16% freight rise for Driftwood Furniture Ltd [app], keeping access to its main market [an].\n\nPoint 2: A new factory is a large, hard-to-reverse commitment [k]. The dong's 7% depreciation already makes Vietnamese costs lower than Chinese costs [app], so a new plant may be uncompetitive [an].\n\nConclusion: Test Australian buyers before committing to a factory. A fixed investment is risky while the quota may change and the weaker dong supports exports.",
+        "question_text": "Explain how a 7% dong fall and 16% freight rise affect Driftwood Furniture Ltd's export margins.",
+        "model_answer": "Currency depreciation can lower export prices, while higher freight adds costs [k]. Driftwood Furniture Ltd sells 24,000 tables, 80% exported at £150 each [app]. A 7% dong fall gives 7% cost relief, smaller than the 16% freight rise [an].\n\nWhen cost inflation exceeds currency benefit, profit margins are squeezed [k]. The dong fell 7% but freight rose 16%, a net cost disadvantage near 9% [app]. Export margins fall unless Driftwood raises prices or finds cheaper transport [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production avoids import quotas.",
-            "A new factory is a costly, hard-to-reverse commitment."
+            "Currency depreciation lowers export prices while freight adds costs",
+            "Cost inflation above currency benefit squeezes margins"
           ],
           "application_max_2": [
-            "A factory avoids the 18,000 table quota and 16% freight rise.",
-            "The dong has depreciated 7% against the pound."
+            "24,000 tables, 80% exported at £150 each",
+            "Dong fell 7% against freight up 16%"
           ],
           "analysis_max_2": [
-            "Local production keeps access to the main Chinese market.",
-            "The new plant may cost more to run than Vietnam."
+            "7% dong relief is smaller than 16% freight rise",
+            "Export margins fall without higher prices or cheaper transport"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30,000",
-            "18,000",
-            "£180,000",
+            "7%",
             "16%",
-            "£150"
+            "24,000",
+            "80%",
+            "£150",
+            "9%",
+            "30,000",
+            "18,000"
           ]
         }
       },
@@ -7904,29 +7967,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistledown Bakeries Ltd in deciding whether it should raise the price to £0.70 a loaf.",
-        "model_answer": "Point 1: Rising input costs justify a higher price [k]. Wheat is up 28% and the wage bill has risen £24,480 a month, so £0.70 adds about £9,000 daily on 90,000 loaves [app], and bread is a staple with steady demand [an].\n\nPoint 2: Powerful retailers can refuse price increases [k]. Two chains refuse above £0.65 in Kenya, so £0.70 could lose listings and leave loaves unsold [app], while smaller loaves avoid a price rise [an].\n\nConclusion: Raise the price for independent shops but keep £0.65 for supermarkets. Losing two chains would cost more than the extra margin from £0.70.",
+        "question_text": "Calculate how the 12% minimum wage increase affects Thistledown Bakeries Ltd's monthly wage bill.",
+        "model_answer": "A wage rise increases the monthly wage bill by that percentage [k]. Thistledown Bakeries Ltd pays £204,000 monthly to 340 staff, so 12% adds £24,480 [app]. The new monthly bill reaches £228,480, or about £293,760 extra over a year [an].\n\nSpreading the wage rise across output shows its effect per loaf [k]. At 90,000 loaves a day, the extra monthly cost is under one penny per loaf [app]. That small amount still cuts margin when wheat and other costs also rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rising input costs justify higher prices.",
-            "Powerful retailers can block price rises."
+            "Wage rise increases monthly wage bill by that percentage",
+            "Spreading wage rise over output shows cost per loaf"
           ],
           "application_max_2": [
-            "Wheat up 28% and wages up £24,480 monthly support £0.70.",
-            "Two chains refuse above £0.65 in Kenya."
+            "£204,000 monthly for 340 staff; 12% adds £24,480",
+            "90,000 loaves daily makes extra cost under one penny each"
           ],
           "analysis_max_2": [
-            "Bread is a staple with steady demand.",
-            "A £0.70 price risks losing listings and leaving stock unsold."
+            "New bill is £228,480, about £293,760 extra yearly",
+            "Even small per-loaf cost cuts margin alongside wheat rises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "28%",
-            "90,000 loaves",
-            "£0.60",
-            "£0.65",
-            "wheat"
+            "12%",
+            "£204,000",
+            "340",
+            "£24,480",
+            "£228,480",
+            "£293,760",
+            "90,000",
+            "800",
+            "700"
           ]
         }
       },
@@ -8028,28 +8095,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millbrook Poultry Ltd in deciding whether it should build the £5,400,000 treatment plant.",
-        "model_answer": "Point 1: Investing to comply can stop a recurring fine [k]. Six years of £900,000 fines equal the £5,400,000 plant cost for Millbrook Poultry Ltd [app], and it ends the pollution that triggered the boycott by 3 restaurant chains [an].\n\nPoint 2: A large outlay may need costly borrowing [k]. The £5,400,000 plant is a big fixed cost when a longer compliance period might be negotiated [app], easing cash pressure [an].\n\nConclusion: Build the plant. The fine matches the cost within six years while the boycott threatens 15,000,000 portions of sales now.",
+        "question_text": "Explain why the polluted river is a social cost even though Millbrook Poultry Ltd did not pay for it at first.",
+        "model_answer": "An external cost is harm to third parties not included in the producer's accounts [k]. Millbrook Poultry Ltd processes 15,000,000 portions yearly while its effluent polluted a nearby river [app]. Local people and wildlife bear that pollution cost until regulation or fines impose it [an].\n\nRegulation can force a polluter to internalise its external costs [k]. A £900,000 fine and boycott by 3 restaurant chains followed the pollution [app]. Those penalties now raise Millbrook's private costs and damage its reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Compliance can stop a recurring fine.",
-            "A large outlay may need costly borrowing."
+            "External cost is harm to third parties outside producer accounts",
+            "Regulation can force polluter to internalise external costs"
           ],
           "application_max_2": [
-            "Six £900,000 fines equal the £5,400,000 plant cost.",
-            "The boycott by 3 chains threatens 15,000,000 portions in Paraguay."
+            "15,000,000 portions yearly with effluent polluting nearby river",
+            "£900,000 fine and boycott by 3 restaurant chains"
           ],
           "analysis_max_2": [
-            "The plant ends the pollution that caused the boycott.",
-            "Borrowing adds interest while compliance time could be negotiated."
+            "Local people and wildlife bear cost until fines impose it",
+            "Penalties raise private costs and damage reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3 restaurant chains",
+            "15,000,000",
             "£900,000",
-            "£5,400,000",
-            "15,000,000 chicken portions"
+            "3",
+            "£5,400,000"
           ]
         }
       },
@@ -8151,29 +8218,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foxglove Fashion Ltd in deciding whether it should accept the contract and build a factory in France.",
-        "model_answer": "Point 1: A long-term contract gives guaranteed volume [k]. The French quota cut removes 360,000 dresses worth £6,480,000, while a factory in France secures 500,000 dresses a year for five years [app], avoiding quota risk [an].\n\nPoint 2: Building abroad is costly and hard to reverse [k]. The dirham's 19% depreciation keeps Moroccan costs low [app], and Spanish buyers could be won without a new factory [an].\n\nConclusion: Accept the contract and build in France. Guaranteed volume for five years cannot be matched quickly by a new market.",
+        "question_text": "Calculate how many dresses Foxglove Fashion Ltd can no longer export to France after the 25% quota cut.",
+        "model_answer": "A quota limits quantity exported, so a percentage cut removes that share of volume [k]. Foxglove Fashion Ltd makes 2,400,000 dresses, exporting 60% to France [app]. That is 1,440,000 exported dresses, so a 25% quota cut removes 360,000 [an].\n\nLost export volume reduces sales revenue even if production capacity remains [k]. At £18 each, 360,000 dresses represent £6,480,000 of lost French sales [app]. The firm must find new buyers or cut output, leaving unused capacity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A long-term contract gives guaranteed sales volume.",
-            "Building abroad is costly and hard to reverse."
+            "Quota limits export quantity, so percentage cut removes volume share",
+            "Lost export volume cuts revenue even if capacity remains"
           ],
           "application_max_2": [
-            "Quota cut removes 360,000 dresses worth £6,480,000; contract offers 500,000 yearly.",
-            "The dirham has depreciated 19%."
+            "2,400,000 dresses with 60% exported to France",
+            "360,000 dresses at £18 each equals £6,480,000"
           ],
           "analysis_max_2": [
-            "A French factory avoids quota risk and locks in demand.",
-            "Spain could be won without the cost of a factory."
+            "1,440,000 exported means 25% cut removes 360,000",
+            "Firm must find buyers or cut output, leaving unused capacity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "19%",
-            "£18",
             "25%",
             "2,400,000",
-            "Spain"
+            "60%",
+            "1,440,000",
+            "360,000",
+            "£18",
+            "£6,480,000",
+            "19%",
+            "500,000"
           ]
         }
       },
@@ -8275,29 +8346,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ulverton Textiles Ltd in deciding whether it should switch production to medical uniforms.",
-        "model_answer": "Point 1: Hospital demand is more stable than fashion retail [k]. It is publicly funded and less sensitive to 8.3% unemployment, so switching can fill capacity left by 18% cancelled orders [app], and medical contracts are long term [an].\n\nPoint 2: Switching products needs new machinery and retraining [k]. Strict hospital standards require investment while 1,400 workers need retraining and revenue is £17,280,000 lower [app], adding cost at a weak time [an].\n\nConclusion: Switch part of production to medical uniforms. This reduces dependence on recession-hit retail while keeping some fashion output for recovery.",
+        "question_text": "Explain how the 18% of orders cancelled affects Ulverton Textiles Ltd's capacity use.",
+        "model_answer": "Cancelled orders lower sales volume and leave productive capacity underused [k]. Ulverton Textiles Ltd earned £96,000,000 revenue as retail buyers cancelled 18% of orders [app]. Up to £17,280,000 of revenue is at risk while fixed production costs remain [an].\n\nLower output raises average cost per metre when fixed costs do not fall [k]. The factory wove 30,000,000 metres with 1,400 employees [app]. Underused labour and equipment make each metre more expensive to produce [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hospital demand is stable and long term.",
-            "Switching products needs machinery and retraining."
+            "Cancelled orders lower volume and leave capacity underused",
+            "Lower output raises average cost when fixed costs remain"
           ],
           "application_max_2": [
-            "Hospital demand is less sensitive to 8.3% unemployment; 18% of orders cancelled.",
-            "1,400 workers need retraining while revenue is £17,280,000 lower."
+            "£96,000,000 revenue with 18% of orders cancelled",
+            "30,000,000 metres woven by 1,400 employees"
           ],
           "analysis_max_2": [
-            "Medical contracts can fill spare capacity.",
-            "New machinery and training add costs during weak revenue."
+            "£17,280,000 revenue at risk while fixed costs remain",
+            "Underused labour and equipment raise cost per metre"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8.3%",
-            "1.8%",
             "18%",
             "£96,000,000",
-            "30,000,000 metres"
+            "£17,280,000",
+            "30,000,000",
+            "1,400",
+            "1.8%",
+            "8.3%",
+            "2.5%"
           ]
         }
       },
@@ -8400,29 +8474,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northbury Packaging Ltd in deciding whether it should reformulate to 35% recycled content.",
-        "model_answer": "Point 1: Avoiding a tax can offset higher material costs [k]. The £320 per tonne tax costs £1,280,000 a year on 4,000 tonnes [app], and keeping 400,000,000 tray sales as retailers demand recyclable packaging by 2027 also builds an ethical reputation [an].\n\nPoint 2: An alternative material could meet retailer demands [k]. Recycled plastic costs 24% more across 4,000 tonnes [app], while paperboard might satisfy retailers and avoid plastic rules altogether [an].\n\nConclusion: Reformulate to 35% recycled content. The £1,280,000 saving offsets much of the 24% premium and keeps the core tray business viable.",
+        "question_text": "Explain how Northbury Packaging Ltd's 10 grams per tray adds up to 4,000 tonnes of plastic.",
+        "model_answer": "Total material use equals the quantity multiplied by material per unit [k]. Northbury Packaging Ltd makes 400,000,000 trays from 4,000 tonnes of plastic, about 10 grams each [app]. A small weight per tray still creates 4,000 tonnes of plastic waste annually [an].\n\nPackaging regulations use thresholds so small content changes affect tax liability [k]. The £320 per tonne tax applies because only 12% recycled content is below 30% [app]. With 88% virgin plastic, the firm faces a £1,280,000 annual tax bill [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Avoiding a tax can offset higher material costs.",
-            "An alternative material could meet retailer demands."
+            "Total material use equals quantity times material per unit",
+            "Packaging thresholds make recycled content affect tax liability"
           ],
           "application_max_2": [
-            "£1,280,000 tax on 4,000 tonnes versus 24% higher recycled plastic cost.",
-            "Retailers demand recyclable trays by 2027 in the United Kingdom."
+            "400,000,000 trays from 4,000 tonnes, about 10 grams each",
+            "£320 per tonne tax applies as 12% recycled is below 30%"
           ],
           "analysis_max_2": [
-            "Reformulating protects 400,000,000 sales and reputation.",
-            "Paperboard could avoid plastic rules entirely."
+            "Small weight per tray creates 4,000 tonnes of waste yearly",
+            "88% virgin plastic leaves £1,280,000 annual tax bill"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "35%",
+            "10",
+            "400,000,000",
+            "4,000",
+            "£320",
+            "12%",
             "30%",
+            "88%",
             "£1,280,000",
-            "400,000,000 trays",
-            "2027"
+            "24%"
           ]
         }
       },
@@ -8775,29 +8853,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhurst Vineyards Ltd in deciding whether it should invest £1,900,000 in drip irrigation.",
-        "model_answer": "Point 1: Investing in efficiency can cut ongoing water costs [k]. Drip irrigation helps Oakhurst Vineyards Ltd live within a 30% smaller allocation and avoid buying at £0.65 per 1,000 litres [app], while certification keeps the supermarket buying 3,200,000 bottles [an].\n\nPoint 2: Buying water may be cheaper if the shortage is temporary [k]. The £1,900,000 outlay comes while it already pays a £720,000 levy [app], so short-term cash is tight [an].\n\nConclusion: Invest in drip irrigation. Certification is a condition of sales and the allocation cut is unlikely to be reversed.",
+        "question_text": "Calculate Oakhurst Vineyards Ltd's annual water levy and explain its cost per bottle.",
+        "model_answer": "Annual water levy equals water used divided by 1,000 litres, multiplied by the rate [k]. Oakhurst Vineyards Ltd uses 18,000,000 litres, so £40 per 1,000 litres gives £720,000 [app]. Across 3,200,000 bottles, that levy adds 22.5 pence to the cost of each bottle [an].\n\nWater intensity measures litres used per bottle and shows efficiency [k]. Using 18,000,000 litres for 3,200,000 bottles means 5.625 litres per bottle [app]. High water use per bottle raises certification and supermarket supply risk in drought [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Efficiency investment can cut ongoing water costs.",
-            "Buying water may be cheaper if shortage is temporary."
+            "Annual water levy equals volume units times rate",
+            "Water intensity measures litres used per bottle"
           ],
           "application_max_2": [
-            "Drip irrigation helps live within a 30% smaller allocation in Chile.",
-            "£1,900,000 outlay plus a £720,000 levy."
+            "18,000,000 litres at £40 per 1,000 litres gives £720,000",
+            "18,000,000 litres over 3,200,000 bottles is 5.625 each"
           ],
           "analysis_max_2": [
-            "Certification keeps 3,200,000 bottles of supermarket sales.",
-            "Buying water is cheaper until the drought eases."
+            "Levy adds 22.5 pence to each of 3,200,000 bottles",
+            "High water use threatens certification and supermarket supply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "18,000,000 litres",
-            "£0.65",
+            "18,000,000",
+            "£40",
             "£720,000",
-            "3,200,000 bottles"
+            "3,200,000",
+            "22.5",
+            "5.625",
+            "30%",
+            "£1,900,000",
+            "£0.65"
           ]
         }
       },
@@ -8899,29 +8981,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ironbridge Tools Ltd in deciding whether it should accept the distributor's price of £35.",
-        "model_answer": "Point 1: A large order can spread fixed factory costs [k]. Some 300,000 drills at £35 guarantee £10,500,000, replacing sales lost to the 20% tariff and 6% appreciation [app], and extra volume spreads fixed costs [an].\n\nPoint 2: Discounting can force lower prices on other sales [k]. At £7 below £42, revenue falls £2,100,000 on 300,000 drills [app], and the other 585,000 exported drills may also be discounted [an].\n\nConclusion: Accept £35 only as a separate own-brand contract. A general £35 price would destroy margin across the whole export range.",
+        "question_text": "Explain how the US tariff rising from 8% to 20% threatens Ironbridge Tools Ltd's American sales.",
+        "model_answer": "A tariff raises the import price or cuts the exporter's margin if absorbed [k]. Ironbridge Tools Ltd exports 65% of 900,000 drills to America at £42 each [app]. Raising the tariff from 8% to 20% adds £5.04 per drill, making exports dearer [an].\n\nSales concentrated in one export market increase vulnerability to trade barriers [k]. Some 585,000 of its 900,000 drills go to America each year [app]. If American buyers switch suppliers, most of the firm's output loses its market [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large order can spread fixed factory costs.",
-            "Discounting can force lower prices on other sales."
+            "Tariff raises import price or cuts exporter margin if absorbed",
+            "Concentrated export sales increase vulnerability to trade barriers"
           ],
           "application_max_2": [
-            "300,000 drills at £35 yield £10,500,000 with a 20% tariff.",
-            "£7 cut on 300,000 drills loses £2,100,000."
+            "65% of 900,000 drills exported at £42 each",
+            "585,000 of 900,000 drills go to America"
           ],
           "analysis_max_2": [
-            "Extra volume replaces sales lost to the tariff.",
-            "A general discount would erode export margin."
+            "Tariff rise from 8% to 20% adds £5.04 per drill",
+            "Buyers switching suppliers would strand most output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6%",
-            "£42",
-            "900,000",
+            "8%",
+            "20%",
             "65%",
-            "America"
+            "900,000",
+            "£42",
+            "£5.04",
+            "585,000",
+            "300,000",
+            "£35"
           ]
         }
       },
@@ -9274,29 +9360,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jasmine Bay Resorts Ltd in deciding whether it should cut room rates by 8% to match the Vietnam rival.",
-        "model_answer": "Point 1: Matching a rival can protect occupancy [k]. An 8% cut matches the Vietnamese rival, and with the baht 11% weaker euro prices are €100 a night [app], so undercutting could fill 950 rooms and spread fixed resort costs [an].\n\nPoint 2: A price cut loses revenue if occupancy is unchanged [k]. It would cut about £3,680,000 from £46,000,000 [app], while a £3,200,000 spa would attract higher-spending guests [an].\n\nConclusion: Invest in the spa instead of cutting rates. The weaker baht already makes it cheaper than Vietnam without giving away room revenue.",
+        "question_text": "Explain how the 50% cut in tourist visa fees could affect demand for Jasmine Bay Resorts Ltd's rooms.",
+        "model_answer": "Lower travel costs can raise inbound tourism demand from overseas visitors [k]. Jasmine Bay Resorts Ltd has 950 rooms across 4 resorts earning £46,000,000 mostly from Europeans [app]. Halving visa fees reduces the total cost of a holiday, potentially increasing bookings [an].\n\nRoom capacity limits how much extra demand can be turned into revenue [k]. Its 950 rooms provide up to 346,750 room nights a year [app]. Higher demand can lift occupancy and revenue per room without building new rooms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching a rival's price can protect occupancy.",
-            "A price cut loses revenue if occupancy is unchanged."
+            "Lower travel costs can raise inbound tourism demand",
+            "Room capacity limits extra demand converted into revenue"
           ],
           "application_max_2": [
-            "8% cut matches Vietnam; €100 a night with an 11% weaker baht.",
-            "£3,680,000 lost from £46,000,000 versus a £3,200,000 spa."
+            "950 rooms across 4 resorts earning £46,000,000",
+            "950 rooms give up to 346,750 room nights yearly"
           ],
           "analysis_max_2": [
-            "Filling 950 rooms spreads fixed costs of 4 resorts.",
-            "A spa attracts guests who spend more."
+            "Halving visa fees cuts holiday cost and may raise bookings",
+            "Higher demand lifts occupancy per room without new rooms"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "€111",
-            "€100",
-            "950 rooms",
+            "50%",
+            "950",
+            "4",
             "£46,000,000",
-            "50%"
+            "346,750",
+            "11%",
+            "44",
+            "48.84",
+            "100",
+            "111"
           ]
         }
       },
@@ -9398,29 +9489,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowfield Dairy Ltd in deciding whether it should reduce the farmgate price paid to its 40 supplier farms.",
-        "model_answer": "Point 1: Cutting input prices protects profit when revenue falls [k]. A 5% price cut loses £9,000,000 while input costs are up 17% [app], so lower farmgate prices protect profit and the dividend [an].\n\nPoint 2: Suppliers may leave if paid less [k]. The 40 farms could switch to rival processors [app], reducing the 120,000,000 litres supplied and raising average costs [an].\n\nConclusion: Cut the dividend first rather than the farmgate price. Secure supply of 120,000,000 litres matters more than one year's payout.",
+        "question_text": "Explain how the 17% rise in farm input costs affects Yarrowfield Dairy Ltd's margin if supermarket buyers demand a 5% price cut.",
+        "model_answer": "If input costs rise while selling prices fall, profit margin is squeezed from both sides [k]. Yarrowfield Dairy Ltd earns £180,000,000 from 120,000,000 litres at £1.50 a litre [app]. A 5% price cut removes £9,000,000 revenue while farm input costs rise 17% [an].\n\nLow margins leave less cash to pay suppliers and maintain quality [k]. The business relies on 40 supplier farms producing 120,000,000 litres [app]. Falling returns could push farms to cut output or leave, threatening milk supply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting input prices protects profit when revenue falls.",
-            "Suppliers may leave if paid less, threatening supply."
+            "Rising input costs with falling prices squeeze margin both ways",
+            "Low margins leave less cash for suppliers and quality"
           ],
           "application_max_2": [
-            "£9,000,000 lost on a 5% cut while inputs cost 17% more.",
-            "40 farms supply 120,000,000 litres in New Zealand."
+            "£180,000,000 revenue from 120,000,000 litres at £1.50",
+            "40 supplier farms produce 120,000,000 litres"
           ],
           "analysis_max_2": [
-            "Lower farmgate prices protect the dividend.",
-            "Losing farms would cut supply and raise average costs."
+            "5% price cut removes £9,000,000 as input costs rise 17%",
+            "Falling returns may push farms to cut output or leave"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.2%",
-            "6.4%",
             "17%",
             "5%",
-            "40 supplier farms"
+            "£180,000,000",
+            "120,000,000",
+            "£1.50",
+            "£9,000,000",
+            "40",
+            "6.4%",
+            "1.8%"
           ]
         }
       },
@@ -9773,28 +9868,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zephyrline Couriers Ltd in deciding whether it should add a 6% fuel surcharge.",
-        "model_answer": "Point 1: A surcharge can recover a specific rising cost [k]. A 6% charge raises about £3,600,000 on £60,000,000, close to the £3,864,000 fuel increase [app], and customers facing VAT at 19% may understand a visible fuel charge [an].\n\nPoint 2: Adding charges can push customers to switch [k]. Two online retailers are reviewing contracts in Peru [app], and cutting marketing to absorb costs could reduce future parcel volumes [an].\n\nConclusion: Add the fuel surcharge. It recovers costs temporarily and can be removed when fuel prices fall, unlike losing retailers permanently.",
+        "question_text": "Explain how raising VAT from 16% to 19% could affect Zephyrline Couriers Ltd's retailer contracts.",
+        "model_answer": "VAT is an indirect tax on delivery charges that raises customer prices [k]. Zephyrline Couriers Ltd delivers 14,000,000 parcels earning £60,000,000 revenue [app]. A 3 percentage point rise raises charges unless absorbed, potentially deterring retailers [an].\n\nOnline retailers reviewing contracts will compare delivery costs closely [k]. Two large online retailers are reviewing contracts while VAT moves from 16% to 19% [app]. They may switch couriers or negotiate lower rates, cutting future volumes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A surcharge can recover a specific rising cost.",
-            "Adding charges can push customers to switch."
+            "VAT is indirect tax on delivery charges raising prices",
+            "Retailers reviewing contracts compare delivery costs closely"
           ],
           "application_max_2": [
-            "6% raises about £3,600,000 against a £3,864,000 fuel rise.",
-            "VAT is 19% and two retailers review contracts in Peru."
+            "14,000,000 parcels earning £60,000,000 revenue",
+            "Two large online retailers review contracts as VAT rises to 19%"
           ],
           "analysis_max_2": [
-            "A visible fuel charge is easier to explain to customers.",
-            "Cutting marketing could reduce future volumes."
+            "3 point rise raises charges unless absorbed, deterring retailers",
+            "Retailers may switch couriers or negotiate lower rates"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£3,864,000",
+            "16%",
+            "19%",
+            "14,000,000",
             "£60,000,000",
-            "14,000,000 parcels",
-            "23%"
+            "3",
+            "£16,800,000",
+            "23%",
+            "5.4%"
           ]
         }
       },
@@ -10022,28 +10121,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Software Ltd in deciding whether it should cut its price to £8,100.",
-        "model_answer": "Point 1: A lower price can retain customers facing a rival's discount [k]. A 10% cut responds to the US rival's 12% reduction and 9% appreciation [app], helping keep 2,800 customers [an].\n\nPoint 2: A price cut permanently reduces revenue available for investment [k]. Cutting to £8,100 loses £2,520,000 while corporation tax rises to 26% [app], leaving less for new features [an].\n\nConclusion: Keep £9,000 and invest £1,600,000 in new features. Competing on value avoids a price war while the rival's discount is only 12%.",
+        "question_text": "Explain how Larkspur Software Ltd's 2,800 subscriptions provide predictable revenue.",
+        "model_answer": "Subscription revenue recurs each year and is more predictable than one-off sales [k]. Larkspur Software Ltd serves 2,800 firms at £9,000 a year, giving £25,200,000 revenue [app]. Recurring fees support predictable cash flow for wages and development [an].\n\nHigh renewal rates are essential because losing subscribers quickly cuts recurring revenue [k]. A US rival has cut prices 12% while the shekel appreciated 9% [app]. Customers may switch if value slips, so renewals face competitive pressure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price can retain customers facing a rival's discount.",
-            "A price cut permanently reduces revenue for investment."
+            "Subscription revenue recurs yearly and is predictable",
+            "High renewal rates protect recurring revenue"
           ],
           "application_max_2": [
-            "£8,100 loses £2,520,000 while tax rises to 26%.",
-            "US rival cut 12% and shekel appreciated 9%."
+            "2,800 firms at £9,000 yearly gives £25,200,000",
+            "US rival cut prices 12% while shekel appreciated 9%"
           ],
           "analysis_max_2": [
-            "A 10% cut helps keep 2,800 customers.",
-            "Investing in features adds value without cutting price."
+            "Recurring fees support predictable cash flow",
+            "If value slips customers switch, pressuring renewals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
-            "£9,000",
             "2,800",
-            "12%"
+            "£9,000",
+            "£25,200,000",
+            "12%",
+            "9%",
+            "23%",
+            "26%",
+            "£8,100",
+            "£1,600,000"
           ]
         }
       },

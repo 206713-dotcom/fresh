@@ -1900,29 +1900,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Reddicliffe Motors in deciding whether it should go ahead with the £90,000 workshop expansion.",
-        "model_answer": "Point 1: More workshop bays would allow the business to service more cars [k]. Even with bookings down 10%, extra capacity could raise profit above £58,000 on revenue of £740,000 [app]. Interest of £6,300 a year is small in proportion to that revenue [an].\n\nPoint 2: A rival has cut servicing prices by 15% and bookings are expected to fall 10% [k]. Spending £90,000 may add capacity that stands empty while the five-year repayments continue [app]. Used car sales could also be affected [an].",
+        "question_text": "Explain why a 10% fall in servicing bookings could harm Reddicliffe Motors beyond lost workshop revenue.",
+        "model_answer": "Servicing existing cars builds customer relationships that support repeat purchases [k]. Reddicliffe Motors sells used cars as well as servicing them in its workshop [app]. Fewer workshop visits could weaken loyalty and send future car buyers to rivals [an].\n\nA fall in servicing bookings cuts workshop revenue while rent and wages remain payable [k]. A nearby dealership cut servicing prices 15%, and bookings are expected to fall 10% [app]. With workshop costs unchanged, lost revenue falls straight onto the £58,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More capacity can increase servicing revenue",
-            "Expansion adds debt when demand is falling"
+            "Servicing existing cars builds customer relationships that support repeat purchases",
+            "A fall in servicing bookings cuts workshop revenue while rent and wages remain payable"
           ],
           "application_max_2": [
-            "£90,000 expansion and £6,300 interest against £740,000 revenue and £58,000 profit",
-            "Rival's 15% price cut and bookings expected down 10%"
+            "Sells used cars and services them in its workshop",
+            "Rival cut servicing prices 15% with bookings expected down 10%"
           ],
           "analysis_max_2": [
-            "Extra bays could service more cars and raise profit",
-            "Empty capacity would still require five years of repayments"
+            "Fewer workshop visits could weaken loyalty and send future car buyers elsewhere",
+            "Lost revenue falls onto £58,000 profit as workshop costs continue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,300",
-            "£740,000",
-            "£58,000",
+            "Reddicliffe Motors",
+            "used cars",
+            "servicing",
+            "15%",
             "10%",
-            "cash flow forecast"
+            "£58,000"
           ]
         }
       },
@@ -2269,29 +2270,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nettlefold Sports Ltd in deciding whether it should cut its shoe prices by 10% to match the rival.",
-        "model_answer": "Point 1: Online sales grew 22%, showing that price and convenience matter [k]. Matching the 10% cut could defend market share and clear the £150,000 of inventories [app]. Turning stock into cash would help pay the £95,000 owed to suppliers [an].\n\nPoint 2: A 10% cut reduces the margin on every pair of shoes [k]. If the rival cuts again, the company would have given away profit without a lasting advantage [app]. Net assets of £400,000 give room to compete on service instead [an].",
+        "question_text": "Explain what Nettlefold Sports Ltd's net assets of £400,000 show about its financial strength.",
+        "model_answer": "Net assets are total assets minus total liabilities, equal to shareholders' equity [k]. Nettlefold Sports Ltd has £690,000 assets and £290,000 liabilities, leaving net assets of £400,000 [app]. That equity buffer is larger than liabilities, giving a cushion if trading deteriorates [an].\n\nNet assets show long-term strength, not short-term liquidity [k]. Cash is only £22,000, while inventory is £150,000 and suppliers are owed £95,000 [app]. Stock must sell quickly to pay suppliers despite the strong balance sheet [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price cuts can defend share and clear stock",
-            "Price wars reduce margin without lasting gain"
+            "Net assets equal total assets minus total liabilities",
+            "Net assets show long-term strength, not short-term liquidity"
           ],
           "application_max_2": [
-            "10% rival cut, online sales up 22% and £150,000 inventories",
-            "£95,000 due to suppliers and £400,000 net assets"
+            "£690,000 assets and £290,000 liabilities give £400,000",
+            "£22,000 cash, £150,000 inventory, £95,000 supplier debts"
           ],
           "analysis_max_2": [
-            "Selling old stock creates cash for suppliers",
-            "Cutting all shoes would erode profit if the rival responds"
+            "Equity buffer larger than liabilities cushions trading decline",
+            "Stock must sell quickly to pay suppliers despite strong balance sheet"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
+            "£690,000",
+            "£290,000",
+            "£400,000",
             "£22,000",
-            "£95,000",
-            "10%",
-            "inventories"
+            "£150,000",
+            "£95,000"
           ]
         }
       },
@@ -2391,29 +2393,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashcombe Laundry in deciding whether it should accept the hotels' request for a 12% discount.",
-        "model_answer": "Point 1: Hotels provide regular contract work, and keeping them protects revenue of £680,000 [k]. With operating profit of only £34,000, steady volume helps cover the cost of the £60,000 of linen stock [app]. Longer contracts could make the discount worthwhile [an].\n\nPoint 2: A 12% cut would remove about £81,600 of revenue if volumes do not rise [k]. That is far more than the £34,000 profit, so the business could make a loss [app]. With £96,000 of current liabilities, weaker profit would make debts harder to pay [an].",
+        "question_text": "Explain why Ashcombe Laundry's operating profit margin of 5% leaves little room for error.",
+        "model_answer": "Operating profit margin divides operating profit by revenue, showing profit per pound [k]. Ashcombe Laundry earned £34,000 operating profit on £680,000 revenue, a 5% margin [app]. A £6,800 revenue fall would wipe out 20% of profit if costs stay unchanged [an].\n\nA laundry carries high fixed costs for staff and equipment that continue when demand drops [k]. It holds £240,000 current assets, including £60,000 inventory, against £680,000 revenue [app]. Lost hotel contracts would reduce revenue faster than costs, narrowing the margin further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Regular hotel contracts support steady revenue",
-            "A large discount on thin profit risks a loss"
+            "Operating profit margin divides operating profit by revenue",
+            "Laundry has high fixed staff and equipment costs"
           ],
           "application_max_2": [
-            "12% discount request from two hotels on £680,000 revenue",
-            "£34,000 operating profit, £60,000 linen stock and £96,000 current liabilities"
+            "£34,000 operating profit on £680,000 revenue is 5%",
+            "£240,000 current assets including £60,000 inventory"
           ],
           "analysis_max_2": [
-            "Longer contracts could offset a smaller discount",
-            "An £81,600 revenue loss would exceed annual profit"
+            "£6,800 revenue fall wipes out 20% of profit",
+            "Lost hotel contracts cut revenue faster than costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.5 : 1",
-            "£60,000",
+            "£34,000",
+            "£680,000",
+            "5%",
+            "£6,800",
             "£240,000",
-            "£96,000",
-            "12%"
+            "£60,000",
+            "£96,000"
           ]
         }
       },
@@ -6977,29 +6981,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldergrove Nurseries Ltd in deciding whether it should delay the £15,000 loan repayment due in May.",
-        "model_answer": "Point 1: April already produces a net outflow of £14,500 [k], so delaying £15,000 until June would keep the closing balance positive while seasonal sales build [app], protecting liquidity [an].\n\nPoint 2: Missing a repayment may breach the loan agreement [k], add penalty interest and damage the nursery's credit record [app] when it next needs finance, especially with £102,500 of April outflows [an].\n\nConclusion: Aldergrove should not delay if it can avoid it, because the May repayment is small relative to £88,000 of April inflows and cash is better solved by spreading sales.",
+        "question_text": "Explain why Aldergrove Nurseries Ltd's April forecast shows negative net cash flow although sales are strong.",
+        "model_answer": "Net cash flow is inflows minus outflows, so purchases can create a deficit [k]. Aldergrove Nurseries Ltd expects £88,000 inflows against £102,500 outflows, including £34,000 stock [app]. The £14,500 deficit cuts its opening £26,000 balance to £11,500 [an].\n\nSeasonal firms often buy stock ahead of their peak selling season [k]. Sixty per cent of annual revenue comes between April and June [app]. That narrow £11,500 cushion could vanish if garden centres pay late or sales miss forecast [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying repayment protects short-term cash",
-            "Missing repayment damages credit"
+            "Net cash flow can be negative when purchases precede sales",
+            "Seasonal firms buy stock ahead of peak selling season"
           ],
           "application_max_2": [
-            "£14,500 April outflow versus £15,000 repayment at Aldergrove Nurseries Ltd",
-            "£88,000 inflows and £102,500 outflows"
+            "£88,000 inflows against £102,500 outflows including £34,000 stock",
+            "60% of annual revenue earned between April and June"
           ],
           "analysis_max_2": [
-            "Keeps balance positive until seasonal sales build",
-            "Penalty interest and credit damage"
+            "£14,500 deficit cuts £26,000 opening balance to £11,500",
+            "Narrow cushion could vanish if payments are late"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "60%",
             "£88,000",
+            "£102,500",
             "£34,000",
-            "£15,000",
-            "Aldergrove Nurseries Ltd"
+            "£14,500",
+            "£26,000",
+            "£11,500",
+            "60%",
+            "£15,000"
           ]
         }
       },
@@ -10815,29 +10822,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ellerbeck Games Ltd develops mobile games and earns revenue from in-app purchases and adverts. Last year revenue in deciding whether Ellerbeck Games Ltd should spend £70,000 on advertising again next year.",
-        "model_answer": "Point 1: Advertising built the game earning 55% of revenue [k], so defending it protects £252,000 of gross profit [app] [an], keeping cash flowing from in-app purchases.\n\nPoint 2: Spending on one game leaves less for new titles [k], and with a copycat rival, £70,000 could be wasted if players switch [app] [an], leaving revenue of £420,000 exposed.\n\nConclusion: Split the £70,000 between defending the main game and new titles; because relying on 55% of revenue is too risky. In this case, Operating expenses were £192,000, including £70,000 on advertising, leaving profit for the year of £60,000.",
+        "question_text": "Explain why Ellerbeck Games Ltd's £192,000 of operating expenses needs £320,000 of revenue to be covered.",
+        "model_answer": "Server fees and developer royalties are variable costs tied to player activity [k]. Ellerbeck Games Ltd's £168,000 cost of sales leaves £252,000 contribution from £420,000 revenue [app]. That means 60p from every extra sales pound is available for overheads [an].\n\nMoney left after variable costs must cover overheads before profit appears [k]. Covering £192,000 operating expenses at 60p per pound needs £320,000 revenue [app]. At £420,000 revenue the firm sells £100,000 above break-even, giving some protection if demand falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising defends an existing revenue source",
-            "Overspending on one product limits new products"
+            "Server fees and developer royalties are variable costs tied to player activity",
+            "Money left after variable costs must cover overheads before profit appears"
           ],
           "application_max_2": [
-            "55% of revenue and £252,000 gross profit",
-            "£70,000 advertising with a copycat rival"
+            "£168,000 cost of sales leaves £252,000 contribution from £420,000 revenue",
+            "£192,000 operating expenses at 60p per pound needs £320,000 revenue"
           ],
           "analysis_max_2": [
-            "Protecting the game sustains in-app revenue",
-            "Players may switch, wasting the spend"
+            "Each extra £1 sales gives 60p for overheads",
+            "£420,000 revenue sits £100,000 above break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "55%",
+            "£168,000",
+            "£252,000",
             "£420,000",
-            "£231,000",
-            "£70,000",
-            "copycat"
+            "60p",
+            "£192,000",
+            "£320,000",
+            "£100,000",
+            "£60,000"
           ]
         }
       },
@@ -11682,29 +11692,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Colburn Chemicals Ltd in deciding whether it should offer the disputing customer a 10% discount to settle the £45,000 invoice.",
-        "model_answer": "Point 1: A discount can secure quick cash [k], and settling £45,000 for £40,500 would improve the acid test ratio from 1.00 : 1 [app] [an], giving cash to pay the supplier on delivery.\n\nPoint 2: A discount sacrifices revenue and may encourage disputes [k], and losing £4,500 could prompt other customers to dispute invoices [app] [an], reducing the £108,000 operating profit.\n\nConclusion: Offer the 10% discount because cash is needed for the supplier; and £4,500 is small against £45,000 tied up.",
+        "question_text": "Explain why the £45,000 disputed invoice matters more for Colburn Chemicals Ltd's profit than for its revenue.",
+        "model_answer": "A bad debt dents profit more than revenue when the profit margin is thin [k]. The £45,000 disputed invoice is 3.1% of £1,440,000 revenue but 41.7% of £108,000 profit [app]. Losing that payment would therefore wipe out nearly half its operating profit [an].\n\nSelling to many separate customers limits damage from one dispute [k]. Its cleaning fluids go to 85 factories, making one £45,000 invoice a small revenue share [app]. Spread customer risk protects turnover, though the cash shortfall still strains liquidity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A discount can bring in cash quickly",
-            "Discounts may encourage more disputes"
+            "A bad debt dents profit more than revenue when the profit margin is thin",
+            "Selling to many separate customers limits damage from one dispute"
           ],
           "application_max_2": [
-            "£45,000 settled for £40,500 and acid test 1.00 : 1",
-            "£4,500 cost against £108,000 profit"
+            "£45,000 equals 3.1% of £1,440,000 revenue but 41.7% of £108,000 profit",
+            "85 factories make one £45,000 invoice a small revenue share"
           ],
           "analysis_max_2": [
-            "Cash helps pay the supplier on delivery",
-            "Other customers may dispute to get reductions"
+            "Losing £45,000 wipes out nearly half operating profit",
+            "Spread customer risk protects turnover but cash shortfall strains liquidity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.40 : 1",
-            "£168,000",
-            "1.00 : 1",
             "£45,000",
-            "£96,000"
+            "£1,440,000",
+            "£108,000",
+            "3.1%",
+            "41.7%",
+            "85",
+            "cleaning fluids",
+            "factories"
           ]
         }
       },
@@ -11931,29 +11944,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rillbank Fisheries Ltd in deciding whether it should delay the £22,000 engine overhaul.",
-        "model_answer": "Point 1: Delaying the overhaul preserves cash [k], and with a closing balance of £7,600 after the nine-day closure, keeping £22,000 helps pay diesel and crew wages [app] [an].\n\nPoint 2: Engine failure at sea is dangerous [k], and with four trawlers and 30 fish merchants relying on them, repairs could cost far more than £22,000 [app] [an].\n\nConclusion: Do not delay the overhaul because safety and reliability matter; but arrange finance to spread the £22,000 cost. In this case, Its cash flow forecast for February shows an opening balance of £5,400, inflows of £31,800 and outflows of £29,600, including £9,700 for diesel and £6,200 for crew wages.",
+        "question_text": "Explain how Rillbank Fisheries Ltd's diesel and crew wage costs affect its cash flow sensitivity.",
+        "model_answer": "Fuel is a variable cost, so price changes alter monthly outflows directly [k]. Rillbank Fisheries Ltd spends £9,700 on diesel out of £29,600 February outflows [app]. A 10% diesel rise adds £970, nearly half the £2,200 net flow [an].\n\nCrew wages are semi-fixed costs that must be paid even when catches are poor [k]. Crew wages are £6,200 monthly while two trawlers closed for nine days [app]. Diesel and wages over half of February payments leave little slack for storms [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying spending preserves cash",
-            "Engine failure risks safety and larger costs"
+            "Fuel is a variable cost sensitive to price changes",
+            "Crew wages are semi-fixed and paid when catches are poor"
           ],
           "application_max_2": [
-            "£7,600 closing balance and £22,000 overhaul after a nine-day closure",
-            "Four trawlers supplying 30 fish merchants"
+            "£9,700 diesel out of £29,600 February outflows",
+            "£6,200 crew wages with two trawlers closed nine days"
           ],
           "analysis_max_2": [
-            "Cash kept for diesel and wages",
-            "A failure could cost more than the overhaul"
+            "10% diesel rise adds £970, nearly half £2,200 net flow",
+            "Diesel and wages consume over half of payments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "nine days",
+            "£9,700",
+            "£29,600",
+            "£970",
+            "£2,200",
+            "£6,200",
             "£31,800",
-            "£22,000",
-            "30 fish merchants",
-            "March"
+            "£5,400"
           ]
         }
       },
@@ -12180,29 +12195,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenhurst Metals Ltd cuts and presses steel components for 40 engineering firms. Its statement of financial position shows non-current assets of £860,000, inventories of £138,000, trade receivables of £72,000 and cash of £12,000. Current liabilities in deciding whether Brackenhurst Metals Ltd should agree to the 90-day credit request.",
-        "model_answer": "Point 1: The order adds revenue [k], and £55,000 of work would use spare capacity and build a relationship with a key customer among 40 engineering firms [app] [an], even with steel prices down 7%.\n\nPoint 2: Waiting 90 days ties up cash [k], and with £156,000 of current liabilities and only £12,000 cash, late payment could turn the £55,000 into a bad debt [app] [an].\n\nConclusion: Agree only for part of the order; because the revenue is welcome but 90 days is too long given the cash position.",
+        "question_text": "Explain what Brackenhurst Metals Ltd's gearing shows about its long-term loan.",
+        "model_answer": "Gearing compares long-term debt with capital employed and shows reliance on borrowing [k]. Brackenhurst Metals Ltd's £300,000 loan against £626,000 net assets gives 32% gearing [app]. That level is moderate, but fixed interest must still be paid yearly [an].\n\nGearing also matters because lenders rank before shareholders if profits fall [k]. Cash is £12,000; steel prices fell 7% with a 90-day credit request [app]. Low liquidity makes loan commitments harder if credit weakens cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large order adds revenue and relationships",
-            "Long credit ties up cash and risks bad debts"
+            "Gearing compares long-term debt with capital employed",
+            "Lenders rank before shareholders when profits fall"
           ],
           "application_max_2": [
-            "£55,000 order among 40 engineering firms with steel down 7%",
-            "£12,000 cash and £156,000 current liabilities"
+            "£300,000 loan against £626,000 net assets gives 32% gearing",
+            "Cash £12,000; steel prices down 7%"
           ],
           "analysis_max_2": [
-            "Spare capacity can be used profitably",
-            "Late payment could become a bad debt"
+            "Fixed interest must be paid from annual operating profit",
+            "Low liquidity makes loan commitments harder to meet"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "90 days",
-            "£72,000",
-            "£156,000",
-            "£55,000",
-            "7%"
+            "£300,000",
+            "£626,000",
+            "32%",
+            "£12,000",
+            "7%",
+            "£860,000",
+            "£138,000",
+            "£72,000"
           ]
         }
       },

@@ -5379,28 +5379,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hanoi Crafts Ltd in deciding whether it should link a bonus to reducing waste.",
-        "model_answer": "Point 1: A financial reward tied to a target can raise effort [k]. A bonus for the team that cuts waste most would give the 92 workers at Hanoi Crafts Ltd a reason to reduce the current 6% waste of materials [app]. With only two improvement ideas last year, the bonus could also encourage staff to suggest better lacquering methods, saving materials further [an].\n\nPoint 2: A bonus based only on waste can harm quality [k]. Teams at the Vietnam lacquerware firm might skimp on materials or rush, lowering the quality of the 6% waste target's output [app]. A few fast teams could win every week, which may demotivate the other workers and reduce the 92 workers' overall effort [an].",
+        "question_text": "Explain why a 9% absence rate is costly for Hanoi Crafts Ltd.",
+        "model_answer": "Absence removes workers from production while wages remain payable [k]. Hanoi Crafts has 92 workers, so 9% absence means about eight are missing [app]. That lost labour slows lacquerware output and reduces the output each paid hour delivers [an].\n\nCovering absent staff requires overtime or replacements that add cost without raising output [k]. At £10 an hour, covering eight missing workers costs about £80 per hour [app]. Those extra payments raise the cost of each finished item and squeeze profit margins [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A reward tied to a target can raise effort",
-            "A single measure can encourage poor quality and demotivate others"
+            "Absence removes workers from production while wages remain payable",
+            "Covering absent staff adds overtime or replacement costs"
           ],
           "application_max_2": [
-            "A waste bonus would give 92 workers at Hanoi Crafts Ltd a reason to cut 6% waste",
-            "Teams might skimp on materials and lower lacquerware quality"
+            "92 workers with 9% absence means about eight missing",
+            "£10 an hour wage and eight absent workers cost about £80 an hour"
           ],
           "analysis_max_2": [
-            "The bonus could generate more ideas and save materials",
-            "Rushing to win could reduce quality and demotivate other workers"
+            "Lost labour slows lacquerware output",
+            "Extra cover payments raise unit cost and squeeze margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6%",
-            "two improvement ideas",
             "92 workers",
-            "£10"
+            "9%",
+            "£10 an hour",
+            "absence",
+            "Hanoi Crafts Ltd"
           ]
         }
       },
@@ -6114,28 +6115,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harare Timber Ltd in deciding whether it should use a two-day induction before hiring joiners.",
-        "model_answer": "Point 1: Induction teaches new staff workplace rules and safety [k]. A two-day induction at Harare Timber Ltd would teach the six new joiners the workshop rules for its twelve machines and may cut the two failures [app]. Better-prepared joiners should produce higher-quality furniture and use the twelve machines safely [an].\n\nPoint 2: Induction costs paid time before any work is done [k]. Two paid days for the six joiners delay use of the twelve machines and add cost at the Zimbabwe furniture firm [app]. Long induction may also put off applicants when only 11 applied for six posts [an].",
+        "question_text": "Explain why the workshop's twelve machines depend on recruiting six joiners at Harare Timber Ltd.",
+        "model_answer": "Capital equipment produces nothing unless skilled labour is available to operate it [k]. Harare Timber has twelve machines but needs six joiners, with only 11 people applying [app]. Unfilled posts leave machines idle while their costs continue, lowering output per workshop [an].\n\nA thin applicant pool makes selecting suitable skilled workers harder [k]. Last year two new joiners failed, and training each joiner costs £210 [app]. Poor selection wastes that training money and leaves the furniture workshop short of hands [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction teaches workplace rules and safety",
-            "Induction costs paid time before work begins"
+            "Capital equipment needs skilled labour to operate it",
+            "A thin applicant pool makes selecting suitable workers harder"
           ],
           "application_max_2": [
-            "Two days would teach six joiners workshop rules for twelve machines at Harare Timber Ltd",
-            "Two paid days delay use of the twelve machines with only 11 applicants"
+            "Twelve machines and six joiner vacancies",
+            "Only 11 applicants, two failed joiners and £210 training cost"
           ],
           "analysis_max_2": [
-            "Prepared joiners improve furniture quality and safety",
-            "Delays and costs may deter the limited applicants"
+            "Unfilled posts leave machines idle while costs continue",
+            "Poor selection wastes training money and leaves workshop short"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11",
+            "twelve machines",
             "six joiners",
-            "two",
-            "woodworking test"
+            "11 applicants",
+            "£210",
+            "two new joiners",
+            "Harare Timber Ltd"
           ]
         }
       },
@@ -6356,28 +6359,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zomba Tea Ltd in deciding whether it should use thank-you letters instead of cash rewards.",
-        "model_answer": "Point 1: Recognition can motivate without large cost [k]. A monthly thank-you letter at Zomba Tea Ltd gives praise that supervisors rarely offer and can lift morale among the 96 workers [app]. A small gift for the most helpful team could also raise the four ideas suggested last year [an].\n\nPoint 2: Cash may be valued more on low pay [k]. On a £7 hourly wage, workers at the Malawi tea firm may prefer cash to a letter, so recognition alone may not cut the 8% absence [app]. Non-cash rewards can also feel unfair if only one team is chosen [an].",
+        "question_text": "Explain why paying £7 an hour may lead to low morale and higher absence at Zomba Tea Ltd.",
+        "model_answer": "Pay that workers see as unfair weakens willingness to work hard [k]. Zomba Tea pays 96 workers £7 an hour while absence reaches 8% [app]. Workers who feel undervalued may take more time off, leaving packing teams short [an].\n\nAbsenteeism adds cost because tea still has to be packed by remaining staff [k]. With 96 workers and 8% absence, roughly eight are missing from packing each day [app]. Covering their work slows output and raises the effective cost of every packed bag [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recognition can motivate at low cost",
-            "Cash may be valued more on low wages"
+            "Unfair pay weakens motivation and effort",
+            "Absenteeism adds cost because remaining staff must cover the work"
           ],
           "application_max_2": [
-            "A thank-you letter gives praise rarely offered at Zomba Tea Ltd",
-            "On £7 an hour, workers may prefer cash over a letter"
+            "£7 an hour paid to 96 workers",
+            "8% absence among 96 workers means roughly eight missing"
           ],
           "analysis_max_2": [
-            "Letters and gifts can lift morale and raise the four ideas",
-            "Recognition alone may not cut 8% absence"
+            "Undervalued workers take more time off",
+            "Covering absent work slows output and raises unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "four ideas",
+            "£7 an hour",
             "96 workers",
-            "thank-you letter"
+            "8% absence",
+            "Zomba Tea Ltd",
+            "Malawi"
           ]
         }
       },
@@ -6477,28 +6481,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maseru Wool Ltd in deciding whether it should let shift coordinators amend orders.",
-        "model_answer": "Point 1: Delegation speeds up decisions [k]. Shift coordinators at Maseru Wool Ltd could end the four-day wait for an order change and cut the 10 orders packed wrongly last month [app]. Quicker changes keep the 132 employees producing blankets that match customer orders [an].\n\nPoint 2: Delegation without checks can miss errors [k]. A quick change made after only a team check could miss faults that five management layers once caught at the Lesotho blanket firm [app]. More wrong packs would raise the 10 orders packed wrongly and waste materials [an].",
+        "question_text": "Explain why ten wrongly packed orders and four-day change delays harm Maseru Wool Ltd.",
+        "model_answer": "Packing mistakes force rework or replacement and damage customer trust [k]. Maseru Wool packed ten orders wrongly last month while employing 132 staff [app]. Each error wastes labour and materials and may cost future blanket orders [an].\n\nSlow order changes increase lead time and test customer patience [k]. At Maseru Wool an order change currently takes four days through five management layers [app]. Retailers needing quick changes may place their blanket orders with faster rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds up decisions",
-            "Delegation without checks can miss errors"
+            "Packing errors cause rework, replacement and lost trust",
+            "Slow order changes lengthen lead time and test customers"
           ],
           "application_max_2": [
-            "Coordinators could end the four-day wait and cut 10 wrong packs at Maseru Wool Ltd",
-            "Changes may miss faults caught by five management layers"
+            "Ten orders packed wrongly last month",
+            "Four-day order change through five management layers"
           ],
           "analysis_max_2": [
-            "Faster changes keep 132 employees aligned to orders",
-            "Missed faults could increase wrong packs and waste"
+            "Errors waste labour and materials and lose future orders",
+            "Customers may switch to faster rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Five management layers",
+            "ten orders",
+            "132 staff",
             "four days",
-            "10 orders",
-            "shift coordinators"
+            "five management layers",
+            "Maseru Wool Ltd",
+            "Lesotho"
           ]
         }
       },
@@ -6843,28 +6849,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quito Flowers Ltd in deciding whether it should introduce profit sharing.",
-        "model_answer": "Point 1: Profit sharing gives staff a stake in success [k]. Linking the £8 wage to export profits would motivate the 110 workers at Quito Flowers Ltd and may reduce the 10% absence [app]. With only five ideas last year, staff may also suggest fixes after the two delivery delays to protect their share [an].\n\nPoint 2: Profit sharing pay is variable and uncertain [k]. Flower export profits at the Ecuador firm change with seasons, so extra pay may be small and unpredictable for workers on £8 an hour [app]. Unpredictable rewards may not change behaviour and the 10% absence could remain [an].",
+        "question_text": "Explain why two late deliveries and absence of 10% threaten Quito Flowers Ltd.",
+        "model_answer": "Perishable flowers lose quality quickly, so delayed shipments may arrive unsellable [k]. Quito Flowers suffered two delivery delays last month while exporting cut flowers [app]. Buyers may reject spoiled stems, cutting revenue and damaging export relationships [an].\n\nAbsence reduces the labour available for harvesting, grading and packing [k]. Quito employs 110 workers, so 10% absence removes about eleven from work each day [app]. Remaining staff must cover the gaps, slowing packing and raising labour cost per bunch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit sharing gives staff a stake in success",
-            "Profit-related pay is variable and uncertain"
+            "Perishable flowers spoil if shipments are delayed",
+            "Absence reduces labour available for harvesting and packing"
           ],
           "application_max_2": [
-            "Linking the £8 wage to exports would motivate 110 workers at Quito Flowers Ltd",
-            "Seasonal profits make rewards small for workers on £8 an hour"
+            "Two delivery delays last month",
+            "110 workers with 10% absence meaning about eleven missing"
           ],
           "analysis_max_2": [
-            "A stake may cut 10% absence and prompt ideas after two delays",
-            "Unpredictable pay may fail to change behaviour"
+            "Rejected stems cut revenue and damage export relationships",
+            "Remaining staff cover gaps and raise labour cost per bunch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "five ideas",
             "two delivery delays",
-            "£8"
+            "cut flowers",
+            "110 workers",
+            "10% absence",
+            "£8 an hour",
+            "Quito Flowers Ltd",
+            "Ecuador"
           ]
         }
       },
@@ -6964,28 +6973,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tirana Cement Ltd in deciding whether it should let depot staff reschedule deliveries.",
-        "model_answer": "Point 1: Delegation brings decisions closer to the problem [k]. Depot staff at Tirana Cement Ltd could end the five-day wait for a delivery change and cut the 14 loads sent late last month [app]. Consulting drivers uses their road knowledge, so gate waits for the 180 employees could also fall [an].\n\nPoint 2: Local decisions can ignore the wider plan [k]. Rescheduling without central planning at the Albanian cement firm could send trucks on inefficient routes [app]. That could raise fuel costs and still leave the 14 late loads if depot staff lack the full picture [an].",
+        "question_text": "Explain why fourteen late loads and drivers waiting at the gate are wasteful for Tirana Cement Ltd.",
+        "model_answer": "Drivers waiting idle represent wasted labour and vehicle time that still incur cost [k]. At Tirana Cement drivers wait at the gate while seven layers slow delivery changes [app]. Queuing lengthens turnaround, so fewer loads move per day and transport cost per load rises [an].\n\nLate deliveries undermine reliability, which customers value when ordering construction materials [k]. Fourteen loads reached customers late last month while a delivery change took five days [app]. Builders may switch suppliers or impose penalties, reducing future cement revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation brings decisions closer to the problem",
-            "Local decisions can ignore the wider plan"
+            "Waiting drivers waste labour and vehicle time that still cost money",
+            "Late deliveries undermine reliability valued by construction customers"
           ],
           "application_max_2": [
-            "Depot staff could end the five-day wait and cut 14 late loads at Tirana Cement Ltd",
-            "Without central planning, trucks may take inefficient routes"
+            "Drivers wait at the gate through seven management layers",
+            "Fourteen late loads and a five-day change delay"
           ],
           "analysis_max_2": [
-            "Driver knowledge could cut gate waits among 180 employees",
-            "Poor routes could raise costs and keep 14 late loads"
+            "Queuing raises turnaround and transport cost per load",
+            "Customers may switch or impose penalties"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seven management layers",
+            "drivers wait at the gate",
+            "seven management layers",
+            "fourteen loads",
             "five days",
-            "14 loads",
-            "depot staff"
+            "Tirana Cement Ltd",
+            "Albania"
           ]
         }
       },
@@ -7085,28 +7096,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sucre Chocolate Ltd in deciding whether it should use a practical tasting task.",
-        "model_answer": "Point 1: A practical task tests job-relevant skill [k]. A tasting task at Sucre Chocolate Ltd reveals a feel for chocolate that interviews miss and could reduce the two workers who failed last year [app]. With 16 applicants for seven posts, it also helps pick suitable candidates and saves the £230 training cost per failure [an].\n\nPoint 2: Practical tasks take time and resources [k]. Tasting 16 applicants at the Bolivian chocolate firm uses manager time among just 50 staff [app]. A tasting task may also favour confident tasters rather than reliable production workers, so the two failures could still happen [an].",
+        "question_text": "Explain why seven vacancies and only sixteen applicants create a selection problem for Sucre Chocolate Ltd.",
+        "model_answer": "A limited number of applicants restricts the choice available during selection [k]. Sucre Chocolate has seven production vacancies but only 16 people applied [app]. Choosing seven workers from so small a pool increases the risk of a poor match [an].\n\nSelecting unsuitable staff wastes training investment and disrupts production [k]. Two new workers failed last year, and training each recruit costs £230 [app]. That wasted money and lower output add cost to every chocolate bar made [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A practical task tests job-relevant skill",
-            "Practical tasks take time and resources"
+            "A small applicant pool restricts selection choice",
+            "Unsuitable hires waste training investment and disrupt production"
           ],
           "application_max_2": [
-            "Tasting reveals chocolate skills and may cut two failures at Sucre Chocolate Ltd",
-            "Tasting 16 applicants takes manager time among 50 staff"
+            "Seven production vacancies and only 16 applicants",
+            "Two failed recruits and £230 training cost each"
           ],
           "analysis_max_2": [
-            "Better picks save £230 per failed worker",
-            "Time cost and bias may still allow two failures"
+            "Small pool raises risk of poor match",
+            "Wasted training and lower output raise unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "16",
-            "seven production vacancies",
-            "two",
-            "tasting task"
+            "seven vacancies",
+            "16 applicants",
+            "two new workers",
+            "£230",
+            "Sucre Chocolate Ltd",
+            "Bolivia"
           ]
         }
       },
@@ -7569,28 +7582,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nassau Marine Ltd in deciding whether it should use a one-week induction.",
-        "model_answer": "Point 1: Induction teaches new staff safety and procedures [k]. A week of induction would teach the nine new mechanics the marina safety rules and may cut the three failures, saving £260 per recruit [app]. With the marina busy in winter, well-prepared mechanics can service boats sooner [an].\n\nPoint 2: A long induction costs working time [k]. A whole week loses mechanic time at the Bahamas marina when it is busy in winter and 56 staff are needed on boats [app]. Time in induction may also delay the nine mechanics' contribution and fail to prevent the three failures [an].",
+        "question_text": "Explain why the busy winter season makes staffing at Nassau Marine Ltd critical.",
+        "model_answer": "Seasonal peaks concentrate demand, so enough mechanics must be available [k]. Nassau Marine services boats through a busy winter with only 56 staff and nine mechanic vacancies [app]. Short staffing in that season means delayed repairs, lost fees and dissatisfied boat owners [an].\n\nPoor hiring wastes training money and removes productive capacity exactly when demand peaks [k]. Three new mechanics failed last year after training costing £260 each [app]. Repeated failure forces managers to recruit again during winter rather than repair boats [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction teaches safety and procedures",
-            "A long induction costs working time"
+            "Seasonal demand peaks require enough staff to provide service capacity",
+            "Poor hiring wastes training money and removes capacity at peak season"
           ],
           "application_max_2": [
-            "A week would teach nine mechanics marina rules and may save £260 per recruit",
-            "The busy winter marina loses mechanic time among 56 staff"
+            "Busy winter, 56 staff and nine mechanic vacancies",
+            "Three failed mechanics with £260 training each"
           ],
           "analysis_max_2": [
-            "Prepared mechanics service boats sooner in winter",
-            "Lost time may not prevent the three failures"
+            "Short staffing causes delayed repairs and lost fees",
+            "Repeated recruitment diverts effort from repairing boats"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18",
+            "busy winter",
+            "56 staff",
             "nine mechanics",
-            "three",
-            "engine test"
+            "three new mechanics",
+            "£260",
+            "Nassau Marine Ltd",
+            "Bahamas"
           ]
         }
       },
@@ -8419,28 +8435,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tashkent Textiles Ltd in deciding whether it should let operators adjust machine settings.",
-        "model_answer": "Point 1: Delegation uses the knowledge of those closest to the work [k]. Operators at Tashkent Textiles Ltd know the machines best, so local adjustments within guidelines would end the three-day wait and cut the nine delayed orders [app]. Faster changes keep the 190 employees spinning cotton without stopping [an].\n\nPoint 2: Uncontrolled changes can damage equipment [k]. Adjustments outside guidelines at the Uzbek cotton firm could ruin cotton or damage machines [app]. Repairs and waste could then delay more than nine orders and offset any saving from fewer layers [an].",
+        "question_text": "Explain why nine delayed orders threaten Tashkent Textiles Ltd's customer relationships.",
+        "model_answer": "Delivery reliability is central to customer service, so late orders disappoint buyers [k]. Tashkent Textiles delayed nine orders last month while a machine change took three days [app]. Buyers depending on cotton yarn may reduce order sizes or demand compensation [an].\n\nLosing confidence leads customers to switch suppliers or cancel future contracts [k]. Tashkent employs 190 people producing spun cotton for buyers who expect dependable dates [app]. Each cancelled order leaves capacity idle and makes it harder to rebuild the relationship [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation uses the knowledge of those closest to the work",
-            "Uncontrolled changes can damage equipment"
+            "Delivery reliability is central to customer service",
+            "Loss of confidence makes customers switch or cancel contracts"
           ],
           "application_max_2": [
-            "Operators know machines and could end the three-day wait and nine delays at Tashkent Textiles Ltd",
-            "Changes outside guidelines could ruin cotton among 190 employees"
+            "Nine delayed orders last month",
+            "Three-day machine setting change with 190 employees"
           ],
           "analysis_max_2": [
-            "Faster changes keep 190 employees spinning",
-            "Damage and waste could raise delays beyond nine orders"
+            "Buyers may reduce orders or demand compensation",
+            "Cancelled orders leave capacity idle and damage relationships"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Five management layers",
+            "nine orders delayed",
             "three days",
-            "nine orders",
-            "operators"
+            "190 employees",
+            "cotton",
+            "Tashkent Textiles Ltd",
+            "Uzbekistan"
           ]
         }
       },
@@ -9035,28 +9053,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Paramaribo Rice Ltd in deciding whether it should use a structured interview.",
-        "model_answer": "Point 1: A structured interview asks the same questions of everyone [k]. With the practical sieve test, it would give fair comparison of the 11 applicants for five posts and may cut the two failures, saving £210 each [app]. Consistent questions suit a night plant with 58 staff [an].\n\nPoint 2: Interviews take manager time [k]. Questioning 11 applicants at the Suriname rice plant uses time at night when 58 staff are polishing rice [app]. Fixed questions may miss night-shift practical skill, so the two failures could still happen [an].",
+        "question_text": "Explain why Paramaribo Rice Ltd needs a person specification for its five vacancies.",
+        "model_answer": "[k] A person specification lists the skills, experience and qualities a candidate needs for the job. Paramaribo Rice is filling five vacancies from 11 applicants at a plant that runs at night [app]. Against those requirements, the eleven can be screened logically before interview [an].\n\nClear criteria also reduce the risk of hiring someone who cannot do the work [k]. Two new workers failed last year and training each cost £210 [app]. Better matching should cut wasted training money and repeated recruitment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A structured interview asks the same questions of everyone",
-            "Interviews take manager time"
+            "Person specification lists skills, experience and qualities required",
+            "Clear selection criteria reduce unsuitable hires"
           ],
           "application_max_2": [
-            "Fair comparison of 11 applicants for five posts with the sieve test at Paramaribo Rice Ltd",
-            "Interviewing takes manager time at a night plant with 58 staff"
+            "Five vacancies and 11 applicants at a night plant",
+            "Two failed workers with £210 training cost each"
           ],
           "analysis_max_2": [
-            "Consistent questions may save £210 per failed recruit",
-            "Fixed questions may miss night-shift skill"
+            "Applicants screened logically against requirements",
+            "Better matching cuts wasted training and recruitment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11",
             "five vacancies",
-            "two",
-            "sieve test"
+            "11 applicants",
+            "night",
+            "two new workers",
+            "£210",
+            "Paramaribo Rice Ltd"
           ]
         }
       },
@@ -9277,28 +9297,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingston Rum Ltd in deciding whether it should introduce an attendance bonus.",
-        "model_answer": "Point 1: An attendance bonus rewards reliable attendance [k]. At Kingston Rum Ltd it could cut the 11% absence among 132 workers on £10 an hour and protect output [app]. Combined with flexible start times, it could raise effort and help stop the two casks lost last month [an].\n\nPoint 2: An attendance bonus can reward the wrong behaviour [k]. Staff may attend while ill or rush on fixed early shifts, risking the two cask losses at the Jamaica rum firm [app]. Paying for attendance alone may not improve the four ideas suggested last year [an].",
+        "question_text": "Explain why absenteeism and cask losses damage Kingston Rum Ltd.",
+        "model_answer": "Absenteeism takes paid labour out of production and lowers output [k]. Kingston Rum has 132 workers with 11% absence at £10 an hour [app]. That missing capacity slows rum handling and forces others to cover, lifting cost per task [an].\n\nLosing casks also destroys stock that has already absorbed ageing costs [k]. Two casks were lost last month while the firm ages rum in Jamaica [app]. Replacing them requires cash and time, and the lost spirit earns no future revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An attendance bonus rewards reliable attendance",
-            "It can reward the wrong behaviour"
+            "Absenteeism removes paid labour from production",
+            "Stock losses destroy value already invested in ageing"
           ],
           "application_max_2": [
-            "A bonus could cut 11% absence among 132 workers on £10 an hour at Kingston Rum Ltd",
-            "Rushing may risk the two lost casks"
+            "132 workers with 11% absence at £10 an hour",
+            "Two casks lost last month"
           ],
           "analysis_max_2": [
-            "It could raise effort and protect output",
-            "Attending while ill may not improve four ideas"
+            "Missing capacity slows handling and raises cover cost",
+            "Replacement needs cash while lost spirit earns nothing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11%",
-            "two casks",
             "132 workers",
-            "fixed early shifts"
+            "11% absence",
+            "£10 an hour",
+            "two casks",
+            "Jamaica",
+            "Kingston Rum Ltd"
           ]
         }
       },
@@ -9522,28 +9544,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bridgetown Sugar Ltd in deciding whether it should use one-day inductions.",
-        "model_answer": "Point 1: Induction prepares new staff before work begins [k]. A one-day induction would prepare the seven new staff at Bridgetown Sugar Ltd for refinery work before the January harvest [app]. Better preparation may stop the two workers who failed last year and save the £220 training cost for each [an].\n\nPoint 2: One day may be too short for refinery safety [k]. Among 64 staff at the Barbados sugar firm, a single day may not cover all safety rules [app]. Rushing seven staff into harvest work could repeat the two failures and waste £220 each [an].",
+        "question_text": "Explain why harvest season beginning in January makes quick recruitment important for Bridgetown Sugar Ltd.",
+        "model_answer": "Harvest demand arrives on a fixed timetable, so vacancies must be filled before peak starts [k]. Bridgetown Sugar needs seven staff before the season begins in January [app]. Leaving posts open into the harvest would cut crushing capacity and delay cane processing [an].\n\nHiring in a hurry raises the chance of choosing people who cannot do the job [k]. Last year two new workers failed, with training costing £220 each [app]. Replacing them during harvest would waste money and interrupt refining [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction prepares new staff before work",
-            "One day may be too short for refinery safety"
+            "Seasonal harvest demand requires vacancies filled before peak starts",
+            "Rushed selection raises the chance of unsuitable hires"
           ],
           "application_max_2": [
-            "One-day induction prepares seven new staff before January harvest at Bridgetown Sugar Ltd",
-            "A single day may miss safety rules among 64 staff"
+            "Seven vacancies before harvest begins in January",
+            "Two failed workers with £220 training cost each"
           ],
           "analysis_max_2": [
-            "Preparation may cut two failures and save £220 each",
-            "Rushing into harvest could repeat failures"
+            "Unfilled posts cut crushing capacity during harvest",
+            "Replacing failed hires interrupts refining at peak time"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15",
+            "harvest",
+            "January",
             "seven vacancies",
-            "two",
-            "structured interview"
+            "two new workers",
+            "£220",
+            "Bridgetown Sugar Ltd"
           ]
         }
       },
@@ -9889,28 +9913,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing N'Djamena Leather Ltd in deciding whether it should let supervisors order chemicals within a set budget.",
-        "model_answer": "Point 1: [k] Delegation pushes decisions closer to the people doing the work [app] At N'Djamena Leather Ltd supervisors ordering directly would end the five-day wait for chemicals [an] Tanners would no longer wait at the gate and fewer than 12 batches would be delayed, speeding the tanning of hides.\n\nPoint 2: [k] Delegated decisions can lead to overspending if limits are unclear [app] Orders placed outside the set budget could raise chemical costs for the 150 employees [an] Higher costs would reduce the money available for hides and cut profit.",
+        "question_text": "Explain why chemical supplies are critical to production at N'Djamena Leather Ltd.",
+        "model_answer": "Tanning cannot continue without the chemicals that process hides, so supply gaps stop work [k]. At N'Djamena Leather an order takes five days and twelve batches were delayed last month [app]. Each late delivery leaves tanners waiting at the gate and work in progress unfinished [an].\n\nBecause replenishment takes several days, holding enough chemical stock prevents stoppages [k]. With six management layers, chemical orders move slowly through the plant [app]. Running out would idle the tanners and damage delivery promises to leather buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation pushes decisions closer to the people doing the work",
-            "Delegated decisions can overspend if spending limits are unclear"
+            "Tanning requires chemicals, so shortages halt production",
+            "Long replenishment lead times make stock control essential"
           ],
           "application_max_2": [
-            "Supervisors at N'Djamena Leather Ltd could end the five-day chemical wait and 12 delayed batches",
-            "Orders outside the set budget could raise chemical costs for the 150 employees"
+            "Chemical order takes five days",
+            "Twelve batches delayed last month at 150-employee plant"
           ],
           "analysis_max_2": [
-            "Faster chemical orders mean tanners do not wait at the gate and fewer batches are delayed",
-            "Overspending on chemicals reduces funds for hides and lowers profit"
+            "Late delivery leaves tanners waiting and work unfinished",
+            "Running out idles tanners and damages delivery promises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Six management layers",
+            "chemicals",
             "five days",
-            "12 batches",
-            "set budget"
+            "twelve batches",
+            "six management layers",
+            "tanners",
+            "N'Djamena Leather Ltd"
           ]
         }
       },
@@ -10750,28 +10776,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dili Coffee Ltd in deciding whether it should link the bonus to waste and punctuality.",
-        "model_answer": "Point 1: [k] Targets tied to pay focus workers on key goals [app] A bonus for keeping waste below 5% at Dili Coffee Ltd gives the 80 workers a clear aim [an] This may cut the two late shipments and the 12% absence, protecting output on £7 wages.\n\nPoint 2: [k] Tight targets can encourage harmful shortcuts [app] Teams at Dili Coffee Ltd might skip quality checks to cut waste below 5% [an] Poor bean quality could then rise, hurting the coffee and losing customers despite the bonus.",
+        "question_text": "Explain why only four staff ideas is a concern for Dili Coffee Ltd.",
+        "model_answer": "Staff suggestions give managers practical ideas for improving daily work [k]. Only four ideas came from Dili Coffee's 80 workers last year [app]. That thin flow leaves few solutions for cutting waste and late shipments [an].\n\nA shortage of ideas can also signal disengaged staff [k]. The firm has 12% absence and wants waste kept below 5% [app]. Unengaged workers may let standards slip, keeping waste and delays high [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Targets tied to pay focus workers on key goals",
-            "Tight targets can encourage harmful shortcuts"
+            "Employee suggestions provide practical ways to improve processes",
+            "Few suggestions indicate low engagement that worsens waste and punctuality"
           ],
           "application_max_2": [
-            "A bonus for waste below 5% gives the 80 workers at Dili Coffee Ltd a clear aim",
-            "Teams might skip quality checks to cut waste, hurting coffee quality"
+            "Only four ideas from 80 workers last year",
+            "12% absence and waste target below 5%"
           ],
           "analysis_max_2": [
-            "The bonus may cut the two late shipments and 12% absence",
-            "Skipping checks could raise poor quality and lose customers"
+            "Few solutions for cutting waste and late shipments",
+            "Disengaged workers let standards slip"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5%",
-            "two shipments",
             "four ideas",
-            "£7"
+            "80 workers",
+            "12% absence",
+            "5%",
+            "waste",
+            "Dili Coffee Ltd"
           ]
         }
       },
@@ -11857,28 +11885,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dodoma Hardware Ltd in deciding whether it should let supervisors approve tool changes after a quick check.",
-        "model_answer": "Point 1: [k] Delegation speeds decisions nearer production [app] At Dodoma Hardware Ltd supervisors approving tools would end the six-day wait and cut the 13 delayed orders [an] Customers needing faster delivery would be served sooner among the 170 employees.\n\nPoint 2: [k] Rushed approvals can cause quality problems [app] Tool changes checked only by supervisors at Dodoma Hardware Ltd may produce faulty tools [an] Faulty tools would cause rework and more delays, hurting the 13 orders.\n\nConclusion: Let supervisors approve small tool changes after a recorded quick check Keep the check so the six-day wait falls without producing faulty tools.",
+        "question_text": "Explain why a six-day tool change delays production at Dodoma Hardware Ltd.",
+        "model_answer": "Changing tools stops machines making saleable output, so every changeover consumes capacity [k]. At Dodoma Hardware a tool change takes six days while 170 employees wait for work [app]. Six days without output per change adds to unit cost and leaves customer orders queued [an].\n\nSlow changeovers stretch delivery lead times and test customer patience [k]. Thirteen orders arrived late last month because customers needed faster delivery than the plant gave [app]. Rivals able to switch tools quicker may win future tool orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds decisions nearer production",
-            "Rushed approvals can cause quality problems"
+            "Tool changeovers are lost production time",
+            "Slow changeovers lengthen lead times and test customers"
           ],
           "application_max_2": [
-            "Supervisors could end the six-day wait and 13 delayed orders at Dodoma Hardware Ltd",
-            "Checks by supervisors only may allow faulty tools among 170 employees"
+            "Six-day tool change with 170 employees",
+            "Thirteen orders delayed last month"
           ],
           "analysis_max_2": [
-            "Faster tool changes would serve customers needing quicker delivery",
-            "Faulty tools would cause rework and more delays"
+            "Lost output raises unit cost and queues orders",
+            "Faster rivals may win future orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seven management layers",
+            "tool change",
             "six days",
-            "13 orders",
-            "supervisors"
+            "170 employees",
+            "thirteen orders",
+            "Dodoma Hardware Ltd"
           ]
         }
       },

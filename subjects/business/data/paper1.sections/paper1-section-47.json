@@ -4745,20 +4745,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Peppercorn Research Ltd in deciding whether it should use mostly closed questions.",
-        "model_answer": "Point 1: With 100 replies from 400 invitations, quick counting helps deliver results [k]. Peppercorn Research Ltd can analyse consistent options with fewer errors in Accra [app]. Closed questions keep the survey cheap and simple to report [an].\n\nPoint 2: Closed questions cannot reveal why a quarter of users chose a network [k]. Kwame Mensah worries the format may hide reasons in Accra [app]. The 25% response already limits depth, so closed answers add little insight [an].\n\nConclusion: Use closed questions for the main counts, but add one open question to capture reasons without slowing analysis.",
+        "question_text": "Explain why relying mainly on closed questions could limit Peppercorn Research Ltd's findings.",
+        "model_answer": "Closed questions produce answers from fixed categories and can miss reasons [k]. Peppercorn Research invited 400 people and received 100 replies using mostly closed questions [app]. The survey may show what mobile users think but not why they think it [an].\n\nClosed questions may also force answers that do not fit a respondent's view [k]. Researcher Kwame Mensah worries the format could hide reasons for answers [app]. Clients may then receive a shallow picture that misleads their decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closed questions are quick and consistent",
-            "They cannot explain reasons for answers"
+            "Closed questions use fixed categories and can miss reasons",
+            "Closed questions can force answers that do not fit a respondent's view"
           ],
           "application_max_2": [
-            "100 replies from 400 invitations in Accra",
-            "Hiding why users chose a network"
+            "400 invited and 100 replies using mostly closed questions",
+            "Kwame Mensah's worry that the format hides reasons"
           ],
           "analysis_max_2": [
-            "Simple analysis suits fast reporting",
-            "The 25% response leaves little depth anyway"
+            "Survey shows what users think but not why",
+            "Clients may receive a shallow picture that misleads decisions"
           ]
         },
         "qwen_marking_keys": {
@@ -4767,7 +4767,13 @@
             "Accra",
             "400",
             "100",
-            "closed questions"
+            "closed questions",
+            "Accra, Ghana",
+            "mobile phone users",
+            "400 people",
+            "100 replies",
+            "25%",
+            "Kwame Mensah"
           ]
         }
       },
@@ -5376,20 +5382,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lumenwave Audio Ltd in deciding whether it should keep its £180 launch price or cut to the £120 rival.",
-        "model_answer": "Point 1: Cutting price can attract price-sensitive buyers and still leave a contribution [k] even at the rival's £120, Lumenwave Audio Ltd's £70 cost leaves £50 per pair in Seoul [app] more buyers could raise total contribution despite the lower unit margin [an].\n\nPoint 2: A high price supports a premium image and a bigger margin per sale [k] the £180 price earns £110 per pair of the firm's wireless headphones [app] an early cut could make the product look ordinary and lose the quality signal Ji-woo Park wants [an].",
+        "question_text": "Explain why demand for Lumenwave Audio's headphones might be price sensitive.",
+        "model_answer": "Demand is more price sensitive when close substitutes are available [k]. Lumenwave Audio sets £180 against a rival's £120 headphones in Seoul [app]. Buyers may switch to the cheaper rival if they see the headphones as similar [an].\n\nThe product is new, so buyers may lack established brand loyalty [k]. Founder Ji-woo Park fears buyers will choose the cheaper option despite a £70 production cost [app]. A price above rivals could therefore limit sales volume at launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices attract price-sensitive buyers",
-            "A high price supports a premium image and margin"
+            "Demand is more price sensitive when close substitutes are available",
+            "New products may lack established brand loyalty"
           ],
           "application_max_2": [
-            "At £120 the £70 cost still leaves £50 per pair in Seoul",
-            "At £180 Lumenwave earns £110 per pair of wireless headphones"
+            "£180 launch price against a rival's £120 in Seoul",
+            "Ji-woo Park's fear of buyers choosing the cheaper option"
           ],
           "analysis_max_2": [
-            "More buyers could raise total contribution despite a lower margin",
-            "An early cut could lose the premium quality signal"
+            "Buyers may switch to the cheaper rival if products seem similar",
+            "A price above rivals could limit launch sales volume"
           ]
         },
         "qwen_marking_keys": {
@@ -5398,7 +5404,9 @@
             "Seoul",
             "£180",
             "£120",
-            "£70"
+            "£70",
+            "wireless headphones",
+            "Ji-woo Park"
           ]
         }
       },
@@ -5751,20 +5759,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harvestline Research Ltd in deciding whether the extra interviews were worth the cost for Harvestline Research Ltd.",
-        "model_answer": "Point 1: Interviews reveal motives that surveys cannot capture [k] the 100 interviews explain why Kampala respondents prefer certain coffee, which the 300 survey answers cannot [app] confirming preferences before the launch reduces the risk of a costly wrong product [an].\n\nPoint 2: Interviews add cost and are a small share of total responses [k] the 100 interviews are only 25% of the 400 views gathered in Kampala [app] if the survey already gave a clear answer, the extra spending may not be justified [an].",
+        "question_text": "Explain why the sample of 400 views might not represent coffee drinkers in Kampala.",
+        "model_answer": "A sample represents a population only if the people chosen reflect its mix [k]. Harvestline Research combined 300 survey answers with 100 interviews for coffee preferences in Kampala [app]. Those 400 views may come from a narrow group of drinkers [an].\n\nSample size also limits how far findings can be trusted [k]. Only 100 interviews were added to the 300 surveys [app]. Advice to beverage firms may miss smaller drinker segments and weaken the launch decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews reveal motives surveys cannot capture",
-            "Interviews add cost relative to the responses gathered"
+            "A sample represents a population only if the people chosen reflect its mix",
+            "Sample size limits how far findings can be trusted"
           ],
           "application_max_2": [
-            "100 interviews explaining coffee preferences behind 300 survey answers in Kampala",
-            "Interviews are 25% of the 400 views"
+            "300 survey answers and 100 interviews in Kampala",
+            "Only 100 interviews added to 300 surveys"
           ],
           "analysis_max_2": [
-            "Confirming preferences reduces risk of a costly wrong launch",
-            "If the survey sufficed, extra spending may not be justified"
+            "400 views may come from a narrow group of drinkers",
+            "Advice may miss smaller segments and weaken launch decisions"
           ]
         },
         "qwen_marking_keys": {
@@ -5773,7 +5781,12 @@
             "Kampala",
             "300",
             "100",
-            "coffee preferences"
+            "coffee preferences",
+            "300 survey",
+            "100 interviews",
+            "Samuel Okello",
+            "beverage",
+            "400"
           ]
         }
       },
@@ -5876,20 +5889,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Granite Peak Equipment Ltd in deciding whether it should expand its sales team rather than fund a catalogue.",
-        "model_answer": "Point 1: A proven sales method can be scaled up to raise total sales [k] the 12 salespeople closed 240 orders in Denver, 20 each [app] adding more sellers could lift those 240 orders further and speed growth [an].\n\nPoint 2: A catalogue reaches many buyers at a fixed cost [k] a catalogue could reach far more Denver climbers than 20 orders per seller [app] extra salespeople also bring salary and training costs that a catalogue avoids [an].\n\nConclusion: Fund a catalogue first to generate leads in Denver add sellers only if the 240 orders rise enough to pay for their costs.",
+        "question_text": "Explain why the average of 20 orders per salesperson is useful information for Granite Peak Equipment Ltd.",
+        "model_answer": "Sales productivity measures the output achieved by each member of a sales team [k]. Granite Peak Equipment's 12 salespeople closed 240 orders last year, an average of 20 each [app]. The owner can compare individual performance against that company average [an].\n\nPerformance data also supports target setting and motivation [k]. Ryan Brooks wants faster growth from the Denver team [app]. Challenging each seller to beat the 20 order average could raise total orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A proven selling method can be expanded",
-            "A catalogue reaches many buyers at a fixed cost"
+            "Sales productivity measures output achieved by each salesperson",
+            "Performance data supports target setting and motivation"
           ],
           "application_max_2": [
-            "12 salespeople closed 240 orders in Denver at 20 each",
-            "A catalogue reaching more climbers than 20 orders per seller"
+            "12 salespeople closed 240 orders last year, 20 each",
+            "Ryan Brooks wants faster growth from the Denver team"
           ],
           "analysis_max_2": [
-            "More sellers could lift the 240 orders and speed growth",
-            "Extra sellers bring salary and training costs a catalogue avoids"
+            "Owner can compare individual performance against the average",
+            "Challenging sellers to beat the average could raise total orders"
           ]
         },
         "qwen_marking_keys": {
@@ -5898,7 +5911,12 @@
             "Denver",
             "12",
             "240",
-            "catalogue"
+            "catalogue",
+            "climbing gear",
+            "12 salespeople",
+            "240 orders",
+            "20 orders",
+            "Ryan Brooks"
           ]
         }
       },
@@ -6251,20 +6269,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowmere Surveys Ltd in deciding whether it should change its approach before advising clients.",
-        "model_answer": "Point 1: A biased sample weakens the reliability of advice [k] with 1,000 replies clustered in one Liverpool neighbourhood, the 20% rate hides local bias [app] a new approach that reaches other areas would give fairer advice to clients [an].\n\nPoint 2: Re-surveying costs time and money [k] re-contacting all 5,000 Liverpool shoppers would add cost for Willowmere [app] the existing replies still show how one area feels, which may be useful on its own [an].\n\nConclusion: Keep the 1,000 replies but supplement them with interviews in other Liverpool areas this fixes the bias without discarding useful data.",
+        "question_text": "Explain why biased results could harm Willowmere Surveys' relationship with its clients.",
+        "model_answer": "Clients rely on research firms to provide accurate evidence for decisions [k]. Willowmere Surveys sent 5,000 invitations and got 1,000 replies, many from one Liverpool neighbourhood [app]. Clients may make poor choices based on a sample that over-represents that area [an].\n\nRepeated errors can damage a research firm's reputation and trust [k]. Researcher Oliver Grant already worries about local bias before advising clients [app]. Losing credibility could cause clients to take their business elsewhere [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A biased sample weakens advice reliability",
-            "Re-surveying costs time and money"
+            "Clients rely on research firms to provide accurate evidence for decisions",
+            "Repeated errors can damage a research firm's reputation and trust"
           ],
           "application_max_2": [
-            "1,000 replies clustered in one Liverpool neighbourhood with a 20% rate",
-            "Re-contacting all 5,000 Liverpool shoppers adds cost"
+            "5,000 invitations and 1,000 replies, many from one neighbourhood",
+            "Oliver Grant's worry about local bias before advising clients"
           ],
           "analysis_max_2": [
-            "Reaching other areas would give fairer client advice",
-            "Existing replies still show one area's views"
+            "Clients may make poor choices from an over-representative sample",
+            "Lost credibility could send clients elsewhere"
           ]
         },
         "qwen_marking_keys": {
@@ -6273,7 +6291,9 @@
             "Liverpool",
             "5,000",
             "1,000",
-            "neighbourhood"
+            "neighbourhood",
+            "20%",
+            "Oliver Grant"
           ]
         }
       },
@@ -6376,20 +6396,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foundry Lane Hardware Ltd in deciding whether it should lower its markup to compete with imports.",
-        "model_answer": "Point 1: A lower price can help a local product compete against imports [k] a smaller markup would cut the £50 price of Foundry Lane's Sheffield doorstops [app] more Sheffield buyers might choose the local doorstop, raising volume [an].\n\nPoint 2: Reducing the markup shrinks the margin earned on each unit [k] cutting the 25% markup reduces the £10 margin per doorstop [app] extra sales may not replace the income lost on each sale [an].\n\nConclusion: Hold the 25% markup and stress local quality cut price only if imports are clearly taking the £50 doorstop sales in Sheffield.",
+        "question_text": "Explain why imports pose a pricing challenge for Foundry Lane Hardware Ltd.",
+        "model_answer": "Imported substitutes increase price competition in a market [k]. Foundry Lane casts doorstops at £40 each and adds a 25% markup to set its price [app]. The firm may have to lower its markup to keep price-sensitive buyers [an].\n\nCost-plus pricing can set a price above what buyers will pay when imports are cheaper [k]. The current £50 price follows a £40 unit cost plus the 25% margin [app]. Unsold stock could build up unless costs fall or the price is adjusted [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price helps compete against imports",
-            "A smaller markup reduces the per-unit margin"
+            "Imported substitutes increase price competition in a market",
+            "Cost-plus pricing can set a price above what buyers will pay"
           ],
           "application_max_2": [
-            "A smaller markup cutting the £50 Sheffield doorstop price",
-            "Cutting 25% reduces the £10 margin per doorstop"
+            "£40 unit cost and 25% markup",
+            "£50 current price derived from cost plus margin"
           ],
           "analysis_max_2": [
-            "More buyers may choose the local doorstop, raising volume",
-            "Extra sales may not replace lost income per unit"
+            "Firm may lower markup to keep price-sensitive buyers",
+            "Unsold stock may build unless costs fall or price changes"
           ]
         },
         "qwen_marking_keys": {
@@ -6398,7 +6418,11 @@
             "Sheffield",
             "£40",
             "25%",
-            "markup"
+            "markup",
+            "doorstop",
+            "£50",
+            "David Naylor",
+            "£10"
           ]
         }
       },
@@ -7254,20 +7278,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkvale Creamery Ltd in deciding whether it should change the recipe based on these comments.",
-        "model_answer": "Point 1: Direct comments give reasons that guide product changes [k] comments from 60 Galway sessions give direct flavour feedback [app] these may guide a new cheese better than past sales figures alone [an].\n\nPoint 2: A small base of comments can be unrepresentative [k] only four comments per session were recorded across the 60 Galway sessions [app] a few strong opinions could dominate the 240 views and mislead a recipe change [an].\n\nConclusion: Use the comments to shortlist changes and test again do not rewrite the recipe until more tasters confirm the 240 views.",
+        "question_text": "Explain why the tasting comments might give a biased picture for Larkvale Creamery Ltd.",
+        "model_answer": "A self-selecting sample can over-represent people with strong views [k]. Larkvale Creamery held 60 tasting sessions and recorded 240 written comments in Galway [app]. Shoppers who chose to attend may not reflect quieter cheese buyers [an].\n\nUnstructured comments are subjective and harder to analyse consistently [k]. The 240 views are personal remarks about flavour rather than measured sales data [app]. Managers could overreact to unusual complaints and change a recipe that suits most customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct comments give reasons that guide product changes",
-            "A small base of comments can be unrepresentative"
+            "A self-selecting sample can over-represent people with strong views",
+            "Unstructured comments are subjective and harder to analyse consistently"
           ],
           "application_max_2": [
-            "Comments from 60 Galway tasting sessions on flavour",
-            "Only four comments per session across 60 sessions"
+            "60 tasting sessions and 240 written comments in Galway",
+            "240 personal remarks on flavour rather than sales data"
           ],
           "analysis_max_2": [
-            "Comments may guide a new cheese better than past sales",
-            "A few strong opinions could dominate 240 views"
+            "Attendees may not reflect quieter cheese buyers",
+            "Managers could overreact and change a recipe that suits most"
           ]
         },
         "qwen_marking_keys": {
@@ -7276,7 +7300,11 @@
             "Galway",
             "60",
             "240",
-            "flavour"
+            "flavour",
+            "cheese",
+            "60 tasting sessions",
+            "comments",
+            "Sean O'Malley"
           ]
         }
       },
@@ -7633,20 +7661,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverlake Hotels Ltd in deciding whether it should improve service rather than cut room rates.",
-        "model_answer": "Point 1: Service improvements address the cause of complaints [k] faster check-in addresses why 600 of 3,000 Geneva guests complained [app] good service can win repeat bookings without losing room revenue [an].\n\nPoint 2: Lower prices can fill rooms quickly [k] cutting rates at the Geneva hotel could attract bookings faster [app] service changes require staff training and time before they affect occupancy [an].\n\nConclusion: Fix check-in first because the 20% complaint rate has a clear cause reduce rates only if occupancy still falls afterwards.",
+        "question_text": "Explain why the 600 check-in complaints matter for Silverlake Hotels Ltd.",
+        "model_answer": "Complaints are a signal of service failure that can spread through word of mouth [k]. Silverlake Hotels hosted 3,000 guests last year and received 600 complaints about slow check-in [app]. Unhappy guests may leave poor reviews and choose a different hotel next time [an].\n\nComplaints also provide useful feedback for improving processes [k]. The slow check-in problem arises in Geneva where the owner wants repeat visitors [app]. Analysing the causes could help staff redesign arrival procedures and protect bookings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Service improvements address the cause of complaints",
-            "Lower prices can fill rooms quickly"
+            "Complaints signal service failure and can spread by word of mouth",
+            "Complaints provide useful feedback for improving processes"
           ],
           "application_max_2": [
-            "600 of 3,000 Geneva guests complained about check-in",
-            "Cutting rates at the Geneva hotel to attract bookings"
+            "3,000 guests last year and 600 complaints about slow check-in",
+            "Geneva hotel owner wants repeat visitors"
           ],
           "analysis_max_2": [
-            "Good service wins repeat bookings without losing revenue",
-            "Service changes need staff training and time"
+            "Unhappy guests may leave poor reviews and choose another hotel",
+            "Analysing causes can help redesign arrival procedures"
           ]
         },
         "qwen_marking_keys": {
@@ -7655,7 +7683,10 @@
             "Geneva",
             "3,000",
             "600",
-            "check-in"
+            "check-in",
+            "complaints",
+            "Marc Dubois",
+            "room rates"
           ]
         }
       },
@@ -7758,20 +7789,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bluestone Research Ltd in deciding whether it can trust this map before advising its client.",
-        "model_answer": "Point 1: A structured map gives a clear view of competitors [k] covering eight Tallinn shops and 48 lines gives a structured view that highlights gaps [app] raw data alone would hide the gap the client wants to exploit [an].\n\nPoint 2: A map may omit important competitors and factors [k] eight Tallinn rivals may miss key shops, and 48 lines average six per shop [app] service or quality differences could be missed, weakening the advice [an].\n\nConclusion: Use the map as a guide for the Tallinn client add checks on other shops and factors before the client spends money on the gap.",
+        "question_text": "Explain why price and product range alone may not show a real market gap in Tallinn.",
+        "model_answer": "A competitor map records only the dimensions chosen by the researcher [k]. Bluestone Research mapped eight competing shops across 48 product lines using price and product range [app]. A gap on those two measures may disappear once service or location is considered [an].\n\nDifferent customer segments value different features in a product [k]. The analyst believes the map reveals a gap in Tallinn [app]. Advising a client to enter it without checking customer priorities could lead to a poor launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A structured map gives a clear competitor view",
-            "A map may omit competitors and important factors"
+            "A competitor map records only the dimensions chosen by the researcher",
+            "Different customer segments value different product features"
           ],
           "application_max_2": [
-            "Eight Tallinn shops and 48 lines highlighting gaps",
-            "Six lines per shop may miss service or quality"
+            "Eight competing shops across 48 product lines using price and range",
+            "The map appears to reveal a gap in Tallinn"
           ],
           "analysis_max_2": [
-            "The map reveals a gap raw data would hide",
-            "Missing shops or factors could weaken advice"
+            "Gap may disappear once service or location is considered",
+            "Entering without checking customer priorities could fail"
           ]
         },
         "qwen_marking_keys": {
@@ -7780,7 +7811,13 @@
             "Tallinn",
             "eight",
             "48",
-            "price"
+            "price",
+            "eight competing shops",
+            "48 product lines",
+            "Kertu Saar",
+            "gaps",
+            "product lines",
+            "gap"
           ]
         }
       },
@@ -7883,20 +7920,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redwood Coffee Ltd in deciding whether it should raise its price to match the £4.50 rival.",
-        "model_answer": "Point 1: A higher price can increase margin and signal quality [k] moving to £4.50 lifts the £1.50 contribution to £2.00 per bag in Addis Ababa [app] it would also match the rival's quality signal [an].\n\nPoint 2: Price-sensitive buyers may switch if price rises [k] buyers who chose the £4 bag may leave for cheaper options [app] the £2.50 cost already leaves £1.50, so Redwood can compete on price instead [an].\n\nConclusion: Hold the £4 price unless demand proves insensitive the £1.50 margin covers costs, and a rise could lose price-sensitive buyers in Addis Ababa.",
+        "question_text": "Explain why a £1.50 margin per bag gives Redwood Coffee some flexibility.",
+        "model_answer": "Contribution is the amount left from each sale after variable costs [k]. Redwood Coffee sells a bag at £4 with a production cost of £2.50, leaving £1.50 [app]. That margin gives some room to absorb a discount or cost increase [an].\n\nA positive margin can also fund marketing and brand building [k]. The rival charges £4.50 while Redwood prices at £4 in Addis Ababa [app]. Spending on promotion could strengthen loyalty without matching the higher rival price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher price can increase margin and signal quality",
-            "Price-sensitive buyers may switch if price rises"
+            "Contribution is the amount left from each sale after variable costs",
+            "A positive margin can fund marketing and brand building"
           ],
           "application_max_2": [
-            "At £4.50 contribution rises from £1.50 to £2.00 in Addis Ababa",
-            "Buyers of the £4 bag may switch away"
+            "£4 price with £2.50 production cost leaving £1.50",
+            "Rival's £4.50 price against Redwood's £4"
           ],
           "analysis_max_2": [
-            "Matching the rival may improve the quality signal",
-            "£2.50 cost leaves £1.50, allowing price competition"
+            "Margin gives room to absorb a discount or cost increase",
+            "Promotion could build loyalty without matching the rival"
           ]
         },
         "qwen_marking_keys": {
@@ -7905,7 +7942,9 @@
             "Addis Ababa",
             "£4",
             "£4.50",
-            "£2.50"
+            "£2.50",
+            "beans",
+            "Daniel Bekele"
           ]
         }
       },
@@ -8261,20 +8300,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Opal Coast Surveys Ltd in deciding whether it should rely on this questionnaire before advising the retailer.",
-        "model_answer": "Point 1: A usable sample size gives reliable patterns [k] 500 replies from 2,000 questionnaires is a usable Busan sample, with a 25% rate [app] it can show shopper patterns for the retailer cheaply [an].\n\nPoint 2: A quarter response may exclude some shoppers [k] the 25% return in Busan may miss shoppers with less interest [app] questionnaires also cannot explain motives, limiting the advice [an].\n\nConclusion: Use the 500 replies for patterns in Busan add a few interviews before final advice, since 25% is workable but not complete.",
+        "question_text": "Explain why a 25% return rate may weaken Opal Coast Surveys Ltd's findings.",
+        "model_answer": "A low response rate can make a sample unrepresentative of the population [k]. Opal Coast sent 2,000 questionnaires and gained 500 replies, a 25% return [app]. People who did not reply may have different shopping habits from those who did [an].\n\nLow returns also raise the cost and time per usable answer [k]. Researcher Min-ji Kim worries about the 25% return before advising a retailer in Busan [app]. Chasing replies could erode the cost advantage of questionnaires over interviews [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A usable sample gives reliable patterns",
-            "A low return may exclude some shoppers and motives"
+            "A low response rate can make a sample unrepresentative",
+            "Low returns raise the cost and time per usable answer"
           ],
           "application_max_2": [
-            "500 replies from 2,000 Busan questionnaires at 25%",
-            "25% return may miss less-interested Busan shoppers"
+            "2,000 questionnaires and 500 replies, a 25% return",
+            "Min-ji Kim's worry before advising a retailer in Busan"
           ],
           "analysis_max_2": [
-            "Patterns can be shown cheaply for the retailer",
-            "Missing shoppers and motives limit the advice"
+            "Non-respondents may have different shopping habits",
+            "Chasing replies could erode the questionnaire cost advantage"
           ]
         },
         "qwen_marking_keys": {
@@ -8283,7 +8322,10 @@
             "Busan",
             "2,000",
             "500",
-            "questionnaire"
+            "questionnaire",
+            "questionnaires",
+            "25%",
+            "Min-ji Kim"
           ]
         }
       },
@@ -8386,20 +8428,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marblearch Interiors Ltd in deciding whether it should repeat the mailing rather than use social media ads.",
-        "model_answer": "Point 1: A proven response justifies repeating a channel [k] the 15% response from 3,000 Adelaide homes shows the mailing works [app] a repeat can reuse the same list and earn more curtain orders [an].\n\nPoint 2: Social media can reach more buyers cheaply [k] social media ads may cost less as Adelaide ad prices rise [app] they can reach buyers beyond the 3,000 homes that the mailing cannot [an].\n\nConclusion: Repeat the mailing once with a revised offer compare it with a small social media test, using the 15% rate as the benchmark.",
+        "question_text": "Explain why the 450 orders from Marblearch Interiors' mailing could have value beyond immediate revenue.",
+        "model_answer": "A mailing that reaches 3,000 homes can start ongoing relationships with buyers [k]. Marblearch Interiors received 450 orders from 3,000 mailed offers [app]. Those customers could be contacted again for curtains or other home furnishings [an].\n\nDirect response also gives the firm data on which households buy [k]. It knows 450 Adelaide homes responded while advertising costs are rising [app]. A targeted list may make future promotion cheaper than untargeted local advertising [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A proven response justifies repeating the channel",
-            "Social media can reach more buyers cheaply"
+            "A mailing can start ongoing customer relationships",
+            "Direct response gives the firm data on which households buy"
           ],
           "application_max_2": [
-            "15% response from 3,000 Adelaide homes",
-            "Rising Adelaide ad prices favour cheaper social media"
+            "450 orders from 3,000 mailed offers",
+            "450 Adelaide homes responded while ad costs rise"
           ],
           "analysis_max_2": [
-            "A repeat can reuse the list and win more orders",
-            "Social media reaches buyers beyond the 3,000 homes"
+            "Customers could be contacted again for more furnishings",
+            "Targeted list may make future promotion cheaper"
           ]
         },
         "qwen_marking_keys": {
@@ -8408,7 +8450,10 @@
             "Adelaide",
             "3,000",
             "450",
-            "mailing"
+            "mailing",
+            "curtains",
+            "15%",
+            "Chloe Bennett"
           ]
         }
       },
@@ -9139,20 +9184,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hazelwood Care Ltd in deciding whether it should build relationships rather than offer a fee discount.",
-        "model_answer": "Point 1: Relationships address the reasons families make contact [k] the 300 families who contacted staff in Perth signal a need for better communication [app] lasting trust may keep all 1,200 residents without cutting fees [an].\n\nPoint 2: A discount gives immediate financial relief [k] a one-off fee discount could help paying families in Perth [app] relationship building takes staff time and may not satisfy families as quickly [an].\n\nConclusion: Improve regular contact first because the 25% rate signals a need use discounts only for families facing real difficulty.",
+        "question_text": "Explain why 300 family contacts are valuable feedback for Hazelwood Care Ltd.",
+        "model_answer": "Feedback from service users and relatives helps a business identify problems [k]. At Hazelwood Care, 300 families contacted staff out of 1,200 residents last year [app]. Reviewing those contacts could reveal weaknesses in care that need urgent attention [an].\n\nFamily concerns can also affect a care home's reputation through word of mouth [k]. Manager Eileen Fraser wants lasting trust with families in Perth [app]. Ignoring their worries could lead families to move residents elsewhere [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Relationships address why families make contact",
-            "A discount gives immediate financial relief"
+            "Feedback from service users and relatives helps identify problems",
+            "Family concerns can affect a care home's reputation by word of mouth"
           ],
           "application_max_2": [
-            "300 families contacting staff in Perth",
-            "A one-off fee discount for paying families"
+            "300 families contacted staff out of 1,200 residents",
+            "Eileen Fraser wants lasting trust with families in Perth"
           ],
           "analysis_max_2": [
-            "Trust may keep 1,200 residents without cutting fees",
-            "Relationship building takes staff time"
+            "Contacts could reveal care weaknesses needing urgent attention",
+            "Ignoring worries could lead families to move residents"
           ]
         },
         "qwen_marking_keys": {
@@ -9161,7 +9206,10 @@
             "Perth",
             "1,200",
             "300",
-            "relationships"
+            "relationships",
+            "care home",
+            "families",
+            "Eileen Fraser"
           ]
         }
       },
@@ -9264,20 +9312,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ivorygate Research Ltd in deciding whether it should follow up non-respondents rather than accept the 20% sample.",
-        "model_answer": "Point 1: Follow-up reduces non-response bias [k] chasing missing names could make the 400-person sample reflect all 2,000 Riga residents [app] the retail study would then be more reliable for the client [an].\n\nPoint 2: A 20% random sample is already reasonable [k] the 400 names are a fair 20% of the Riga list [app] follow-up calls cost time and money for little extra gain [an].\n\nConclusion: Make one cheap follow-up to the missing names in Riga if it adds few replies, report the 20% limit openly.",
+        "question_text": "Explain why non-response could undermine Ivorygate Research's random sample.",
+        "model_answer": "Random sampling gives every person an equal chance of selection [k]. Ivorygate selected 400 names randomly from a list of 2,000 in Riga [app]. If many selected people do not reply, the achieved group is no longer truly random [an].\n\nNon-response bias occurs when non-respondents differ systematically from respondents [k]. Researcher Aija Berzina worries about accepting only the 20% sample [app]. Those who respond may hold views unlike the people who stayed silent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Follow-up reduces non-response bias",
-            "A 20% random sample is already reasonable"
+            "Random sampling gives every person an equal chance of selection",
+            "Non-response bias occurs when non-respondents differ from respondents"
           ],
           "application_max_2": [
-            "Chasing missing names to reflect all 2,000 Riga residents",
-            "400 names are a fair 20% of the Riga list"
+            "400 names randomly selected from a list of 2,000 in Riga",
+            "Accepting only the 20% sample"
           ],
           "analysis_max_2": [
-            "A more reflective sample improves the retail study",
-            "Follow-up calls cost time with little extra gain"
+            "Many non-replies make the achieved group not truly random",
+            "Respondents may hold views unlike silent non-respondents"
           ]
         },
         "qwen_marking_keys": {
@@ -9286,7 +9334,11 @@
             "Riga",
             "400",
             "2,000",
-            "randomly"
+            "randomly",
+            "20%",
+            "random",
+            "Aija Berzina",
+            "non-response"
           ]
         }
       },
@@ -9389,20 +9441,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riverside Furniture Ltd in deciding whether it should open a direct shop rather than rely on dealers.",
-        "model_answer": "Point 1: Direct selling keeps the full margin and buyer contact [k] a Kyoto shop would keep the margin on chairs and let Kenji Sato meet buyers [app] this could improve on the 900 dealer sales [an].\n\nPoint 2: High fixed costs can erase the extra margin [k] high Kyoto rents could wipe out the margin gained from direct sales [app] dealers already provide a 25% channel with no fixed costs [an].\n\nConclusion: Keep dealers and test direct selling online first open a Kyoto shop only if the 900-unit dealer channel cannot grow further.",
+        "question_text": "Explain why selling through dealers may limit Riverside Furniture Ltd's customer insight.",
+        "model_answer": "An intermediary stands between a producer and the final buyer, reducing direct contact [k]. Riverside Furniture sells 900 of its 3,600 chairs a year through dealers in Kyoto [app]. The owner may therefore learn little about why customers choose its chairs [an].\n\nLimited customer feedback can make it harder to tailor future products and promotion [k]. Kenji Sato wants to know which channel earns more for the business [app]. Without dealer data on buyer preferences, that comparison may be incomplete [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct selling keeps the full margin and buyer contact",
-            "High fixed costs can erase the extra margin"
+            "An intermediary reduces direct contact between producer and buyer",
+            "Limited customer feedback makes it harder to tailor products and promotion"
           ],
           "application_max_2": [
-            "Kyoto shop keeping margin and meeting buyers beyond 900 dealer sales",
-            "High Kyoto rents versus a 25% dealer channel with no fixed costs"
+            "900 of 3,600 chairs a year through dealers in Kyoto",
+            "Kenji Sato wants to know which channel earns more"
           ],
           "analysis_max_2": [
-            "Direct selling could improve on 900 dealer sales",
-            "Rent could wipe out the extra margin dealers avoid"
+            "Owner may learn little about why customers choose chairs",
+            "Preference comparison may be incomplete without dealer data"
           ]
         },
         "qwen_marking_keys": {
@@ -9411,7 +9463,9 @@
             "Kyoto",
             "3,600",
             "900",
-            "dealers"
+            "dealers",
+            "wooden chairs",
+            "Kenji Sato"
           ]
         }
       },
@@ -9763,20 +9817,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stellarpoint Research Ltd in deciding whether it should use field research rather than a survey for the snack launch.",
-        "model_answer": "Point 1: Observation reveals real choices before a launch [k] observing 250 shoppers in Guadalajara shows real snack choices [app] a survey might not show what people actually pick [an].\n\nPoint 2: Observers may change behaviour and reach fewer people [k] the five observers may alter how Guadalajara shoppers act [app] a survey could ask far more than 250 people about reasons for choices [an].\n\nConclusion: Use field research to spot behaviour in Guadalajara add a short survey to explain motives, since five observers give depth but not reasons.",
+        "question_text": "Explain why the presence of researchers might make field research data unreliable for Stellarpoint Research Ltd.",
+        "model_answer": "The observer effect occurs when people change behaviour because they are watched [k]. Stellarpoint Research sent five researchers to watch 250 shoppers in Guadalajara [app]. Shoppers may act differently under observation than they would normally [an].\n\nObservation also records actions rather than the reasons behind them [k]. The study watches store choices before a client launches a snack [app]. The data may show where people paused but not why they chose a product [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Observation reveals real choices before launch",
-            "Observers may change behaviour and reach fewer people"
+            "The observer effect occurs when people change behaviour because they are watched",
+            "Observation records actions rather than the reasons behind them"
           ],
           "application_max_2": [
-            "Observing 250 shoppers in Guadalajara",
-            "Five observers possibly altering behaviour versus a larger survey"
+            "Five researchers watched 250 shoppers in Guadalajara",
+            "Watching store choices before a snack launch"
           ],
           "analysis_max_2": [
-            "Real choices may differ from survey claims",
-            "A survey could reach more people on reasons"
+            "Shoppers may act differently under observation",
+            "Data shows where people paused but not why they chose"
           ]
         },
         "qwen_marking_keys": {
@@ -9785,7 +9839,11 @@
             "Guadalajara",
             "250",
             "five",
-            "shoppers"
+            "shoppers",
+            "supermarkets",
+            "five researchers",
+            "snack",
+            "Lucia Ramirez"
           ]
         }
       },
@@ -10015,20 +10073,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowcrest Dairy Ltd in deciding whether it should reposition the whole brand upmarket.",
-        "model_answer": "Point 1: A premium share shows willingness to pay more [k] 1,800 of 9,000 pots in Luxembourg are the new premium line, a 20% share [app] one clear upmarket image could raise revenue across all pots [an].\n\nPoint 2: A full shift risks losing value buyers [k] the other 7,200 buyers in Luxembourg choose the yoghurt for value [app] moving the whole brand upmarket could drive away most of the customer base [an].\n\nConclusion: Keep a value line and grow the premium range separately 20% is promising but not strong enough to replace 7,200 value sales in Luxembourg.",
+        "question_text": "Explain why the 7,200 value buyers are important to Willowcrest Dairy's sales.",
+        "model_answer": "Existing customers provide the revenue base on which a business depends [k]. Willowcrest Dairy sells 9,000 pots but only 1,800 are the new premium line [app]. The remaining 7,200 value buyers account for most of its sales volume [an].\n\nValue buyers are often sensitive to price increases [k]. The premium line costs more while owner Clara Weber fears losing buyers who choose the brand for value [app]. A price rise could push those shoppers toward cheaper competitors and cut volume sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A premium share shows willingness to pay more",
-            "A full upmarket shift risks losing value buyers"
+            "Existing customers provide the revenue base a business depends on",
+            "Value buyers are often sensitive to price increases"
           ],
           "application_max_2": [
-            "1,800 of 9,000 Luxembourg pots are premium (20%)",
-            "7,200 buyers choose the yoghurt for value"
+            "9,000 pots sold with only 1,800 premium",
+            "Clara Weber's fear of losing buyers who choose value"
           ],
           "analysis_max_2": [
-            "One upmarket image could raise revenue across pots",
-            "A full shift could lose most of the customer base"
+            "Remaining 7,200 value buyers account for most volume",
+            "A price rise could push them to cheaper competitors"
           ]
         },
         "qwen_marking_keys": {
@@ -10037,7 +10095,10 @@
             "Luxembourg",
             "9,000",
             "1,800",
-            "premium"
+            "premium",
+            "fruit yoghurt",
+            "7,200",
+            "Clara Weber"
           ]
         }
       },

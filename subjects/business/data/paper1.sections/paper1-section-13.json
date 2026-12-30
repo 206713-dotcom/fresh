@@ -1030,29 +1030,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millbrook Catering in deciding whether the partners should admit the fourth friend.",
-        "model_answer": "Point 1: [k] Capital and labour help during a shortage [app] the £40,000 covers the six months when one partner cannot work, and an extra person protects the £620,000 revenue from nine schools [an] letting the business keep contracts and bid for more.\n\nPoint 2: [k] Profit is shared among more owners [app] the £96,000 would be split five ways instead of three [an] and a new, inexperienced partner may slow decisions and cause disagreement over the 2:2:1 ratio.\n\nConclusion: Admit the friend because capital and labour are needed during the illness but only with a written agreement on how profit will be split.",
+        "question_text": "Explain why the 2:2:1 profit-sharing ratio could cause tension within Millbrook Catering.",
+        "model_answer": "[k] A profit-sharing ratio sets each partner's share of distributed profit. [app] Millbrook's £96,000 split 2:2:1 pays two partners £38,400 each and the third £19,200. [an] If effort differs, the partner with the smallest share may feel undervalued and cooperate less.\n\n[k] Unequal rewards can weaken a partner's incentive to take extra duties. [app] The partner on one fifth may refuse to cover the ill partner's work for six months. [an] The others then carry heavier work without matching reward, so trust may erode.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capital and labour ease a shortage",
-            "More owners dilute profit and can slow decisions"
+            "A profit-sharing ratio sets each partner's proportion of distributed profit",
+            "Unequal rewards weaken a partner's incentive to take on extra duties"
           ],
           "application_max_2": [
-            "£40,000 covering six months' illness",
-            "£96,000 split five ways under the 2:2:1 ratio"
+            "£96,000 split 2:2:1 gives £38,400, £38,400 and £19,200",
+            "The partner on one fifth of profit covering six months of illness"
           ],
           "analysis_max_2": [
-            "Protects nine-school contracts and revenue",
-            "Inexperience may cause disagreement"
+            "The lower-paid partner feels undervalued and cooperates less closely",
+            "The remaining partners carry heavier work without matching reward, eroding trust"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Millbrook Catering",
-            "£40,000",
-            "nine schools",
-            "£620,000",
-            "six months"
+            "£96,000",
+            "2:2:1",
+            "£38,400",
+            "£19,200",
+            "six months",
+            "nine schools"
           ]
         }
       },
@@ -1274,29 +1276,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coldharbour Cycle Works in deciding whether it should introduce the production line.",
-        "model_answer": "Point 1: [k] Division of labour raises output [app] output could rise by 40% from 60 to 84 bikes a month [an] giving more £280 bikes to sell and spreading factory overheads over a larger volume.\n\nPoint 2: [k] Repetitive work can harm morale and quality [app] the 12 workers may be bored and the two whose fitting skills are wasted may leave [an] while idle capacity appears if demand stays at 60 bikes.\n\nConclusion: Introduce the line only after confirming orders for the extra 24 bikes without demand the higher output adds cost and discontent rather than profit.",
+        "question_text": "Explain how the fears of Coldharbour Cycle Works' two workers could damage the business.",
+        "model_answer": "[k] Employees who feel their skills are wasted may lose motivation. [app] Two workers at Coldharbour fear their fitting skills will be unused when each fits one component. [an] Lower morale can increase absenteeism or resignations, so the output rise may not be achieved.\n\n[k] Skilled workers hold knowledge that helps a firm maintain quality. [app] All 12 workers currently build whole bicycles, so each can spot faults across assembly. [an] If the two experienced workers leave, Coldharbour must train replacements and may suffer defects.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation increases output and lowers average cost",
-            "Repetition can lower morale and quality"
+            "Employees who feel their skills are wasted may lose motivation and commitment",
+            "Skilled workers hold knowledge that helps maintain quality"
           ],
           "application_max_2": [
-            "60 to 84 bikes, 40% more, at £280",
-            "Two skilled workers whose fitting skills are wasted"
+            "Two workers fear their fitting skills will be unused on one component",
+            "All 12 workers currently build whole bicycles"
           ],
           "analysis_max_2": [
-            "Spreads overheads over more bikes",
-            "Boredom and idle capacity raise costs"
+            "Lower morale increases absenteeism or resignations, limiting the output rise",
+            "Losing experienced workers means training replacements and more defects"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Coldharbour Cycle Works",
+            "two workers",
+            "fitting skills",
             "12 workers",
-            "60 bikes",
-            "84 bikes",
-            "production line"
+            "one component"
           ]
         }
       },
@@ -1640,29 +1642,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverdale Clinics in deciding whether it should become a public limited company.",
-        "model_answer": "Point 1: [k] A flotation raises capital without bank debt [app] £4,000,000 from 1,000,000 new shares at £4 funds four practices [an] and a listed firm can raise more later as it grows beyond £6,800,000 revenue.\n\nPoint 2: [k] Ownership is diluted and listing costs money [app] the families' stake falls from 100% to two thirds, and new shareholders may demand dividends from the £850,000 profit [an] while listing fees divert funds from patient care.\n\nConclusion: Float, because two thirds still gives the families control and £4,000,000 funds four practices without bank debt.",
+        "question_text": "Explain why the proposed flotation may weaken the founding families' control of Silverdale Clinics.",
+        "model_answer": "[k] Selling new shares to outside investors dilutes the founders' ownership stake. [app] Two families own all 2,000,000 shares and the flotation adds 1,000,000 at £4 each. [an] Their voting strength falls from complete control to two thirds, so outsiders can outvote them on some matters.\n\n[k] Public shareholders expect directors to account for decisions and returns. [app] New investors provide £4,000,000 towards opening four practices beyond the current six. [an] The founders must consult outsiders and justify expansion plans, reducing their freedom to act quickly.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flotation raises large capital without debt",
-            "Ownership diluted and listing costs arise"
+            "Issuing new shares to outsiders dilutes the founders' ownership stake",
+            "Public shareholders expect directors to account for decisions and returns"
           ],
           "application_max_2": [
-            "£4,000,000 from 1,000,000 shares at £4",
-            "Stake falls to two thirds and £850,000 profit is shared"
+            "Two families own 2,000,000 shares and 1,000,000 new shares are issued at £4",
+            "£4,000,000 raised to open four practices beyond the current six"
           ],
           "analysis_max_2": [
-            "Future capital easier to raise",
-            "Less control and less cash for care"
+            "Voting strength falls from complete control to two thirds",
+            "Founders must consult outsiders and justify plans, reducing freedom to act"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Silverdale Clinics",
-            "£4,000,000",
+            "2,000,000 shares",
             "1,000,000",
-            "£6,800,000",
-            "public limited company"
+            "£4",
+            "£4,000,000",
+            "four practices",
+            "six"
           ]
         }
       },
@@ -1762,29 +1766,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowford Footwear in deciding whether it should accept the rival's £900,000 offer.",
-        "model_answer": "Point 1: [k] A sale provides a large one-off sum [app] £900,000 is six times the £150,000 annual profit [an] which could fund a charitable trust and secure the social mission without trading risk.\n\nPoint 2: [k] A buyer may drop the social goals [app] the 30% donation worth £45,000 a year and jobs for the 28 staff may end [an] destroying the purpose for which the enterprise was founded despite £1,200,000 revenue.\n\nConclusion: Reject the offer unless the buyer guarantees the donation and jobs a one-off payment cannot replace the ongoing social benefit.",
+        "question_text": "Explain how Stowford Footwear's social aims may affect its costs and finances.",
+        "model_answer": "[k] Employing people who have been out of work can require extra training and supervision. [app] Some of Stowford's 28 staff were long-term unemployed before joining the shoe maker. [an] Managers may spend more time supporting them, which raises unit costs until their skills develop.\n\n[k] Giving away part of profit reduces the retained earnings available for the business. [app] Stowford donates 30% of its £150,000 profit, which is £45,000, to a children's charity. [an] Less money remains for new machinery or stock, so growth must rely on other finance.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sale gives capital for a trust",
-            "Buyer may end social aims and jobs"
+            "Employing people who were out of work requires extra training and supervision",
+            "Donating part of profit reduces retained earnings available to the business"
           ],
           "application_max_2": [
-            "£900,000 equals six times £150,000 profit",
-            "£45,000 donation and 28 staff at risk"
+            "Some of Stowford's 28 staff were long-term unemployed",
+            "30% of £150,000 profit, £45,000, goes to a children's charity"
           ],
           "analysis_max_2": [
-            "Trust secures the mission without trading risk",
-            "Purpose lost despite £1,200,000 revenue"
+            "Extra support raises unit costs until skills develop",
+            "Less money remains for machinery or stock, so growth needs other finance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Stowford Footwear",
-            "30%",
-            "£45,000",
             "28 staff",
-            "children's charity"
+            "long-term unemployed",
+            "30%",
+            "£150,000",
+            "£45,000"
           ]
         }
       },
@@ -1884,29 +1889,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramblehurst Dairy in deciding whether the partners should borrow £120,000 for the filling machine.",
-        "model_answer": "Point 1: [k] New equipment helps meet buyer requirements [app] the machine would cut packaging waste by 15% and fill the larger pots supermarkets now demand [an] helping keep the £780,000 revenue as requirements tighten.\n\nPoint 2: [k] Borrowing adds interest and liability risk [app] £120,000 is a large loan for a family partnership with unlimited liability [an] and a 15% waste cut may not repay it if the 60 local shops do not order the new pots.\n\nConclusion: Borrow only after a supermarket chain confirms orders the machine protects revenue only when customers buy the larger pots.",
+        "question_text": "Explain why Bramblehurst Dairy's reliance on organic yogurt makes it vulnerable to supermarket demands.",
+        "model_answer": "[k] A supplier facing a few powerful buyers has little bargaining power over product specifications. [app] Supermarkets now demand larger pots and longer shelf life from Bramblehurst's organic yogurt. [an] The dairy may need to alter production or packaging to keep listings, raising costs.\n\n[k] Concentrating revenue in one product increases the risk of a sudden fall in income. [app] Organic yogurt sold in recyclable pots provides £195,000 of Bramblehurst's £780,000 revenue. [an] If supermarkets switch suppliers, the business loses a quarter of its revenue.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment helps meet customer requirements",
-            "Loans add interest and liability risk"
+            "Suppliers facing powerful buyers have little bargaining power over specifications",
+            "Concentrating revenue in one product increases the risk of falling income"
           ],
           "application_max_2": [
-            "15% less waste and larger pots for supermarkets",
-            "£120,000 loan and 60 local shops"
+            "Supermarkets demand larger pots and longer shelf life",
+            "£195,000 of £780,000 revenue comes from organic yogurt"
           ],
           "analysis_max_2": [
-            "Protects £780,000 revenue",
-            "Debt may not be repaid without orders"
+            "Altering production or packaging to keep listings raises costs",
+            "Losing supermarket orders removes a quarter of revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Bramblehurst Dairy",
-            "60 local shops",
+            "supermarkets",
+            "organic yogurt",
             "£195,000",
-            "recyclable pots",
-            "Switzerland"
+            "£780,000",
+            "recyclable pots"
           ]
         }
       },
@@ -2375,29 +2381,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensworth Pharmaceuticals in deciding whether it should fund the £2,000,000 malaria programme.",
-        "model_answer": "Point 1: [k] The firm can afford the donation [app] £2,000,000 still leaves the £4,000,000 dividend shareholders expect [an] and goodwill may raise long-term sales above £48,000,000.\n\nPoint 2: [k] Shareholders expect a return on their ownership [app] spending £2,000,000 of the £6,000,000 profit on charity may reduce future investment [an] and critics may call it publicity rather than genuine social responsibility.\n\nConclusion: Fund the programme, since it uses one third of profit while preserving the expected dividend the goodwill among 900 proud scientists outweighs the risk.",
+        "question_text": "Explain why Ravensworth Pharmaceuticals' board may face conflicting stakeholder pressures.",
+        "model_answer": "[k] Shareholders want a financial return while employees may value social responsibility. [app] Shareholders expect £4,000,000 in dividends while 900 scientists and staff campaigned for the £2,000,000 malaria programme. [an] Funding the programme may please staff but leave too little profit to meet dividend expectations.\n\n[k] Workers may be more loyal to an employer whose values match their own. [app] Many of Ravensworth's 900 scientists backed the campaign for the malaria programme. [an] Refusing the charity could prompt disappointed staff to leave, increasing recruitment costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An affordable donation builds goodwill",
-            "Shareholders may resent spending on charity"
+            "Shareholders want financial returns while employees may value social responsibility",
+            "Workers may be more loyal to an employer whose values match their own"
           ],
           "application_max_2": [
-            "£2,000,000 leaves the £4,000,000 dividend",
-            "£6,000,000 profit and 900 scientists"
+            "£4,000,000 dividends expected while staff campaigned for the £2,000,000 programme",
+            "900 scientists backed the malaria campaign"
           ],
           "analysis_max_2": [
-            "Goodwill may lift £48,000,000 sales",
-            "Less profit reinvested and publicity criticism"
+            "Pleasing staff leaves too little profit to meet dividend expectations",
+            "Disappointed staff may leave, increasing recruitment costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ravensworth Pharmaceuticals",
-            "£48,000,000",
+            "£4,000,000",
+            "dividends",
             "900 scientists",
-            "malaria programme",
-            "£2,000,000"
+            "£2,000,000",
+            "malaria programme"
           ]
         }
       },
@@ -2741,29 +2748,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grindlewood Furniture in deciding whether it should rent the adjoining unit for £10,000 a year.",
-        "model_answer": "Point 1: [k] More output adds contribution [app] an extra 100 tables would bring £42,000 of revenue against about £10,000 of variable cost [an] covering the £10,000 rent and adding around £22,000 while average cost falls to £320.\n\nPoint 2: [k] Orders may not repeat next year [app] the 500-table orders may disappear [an] leaving the firm paying £10,000 rent and £100,000 fixed costs on only 400 tables, pushing average cost above £350.\n\nConclusion: Rent the unit, but on a short lease the extra contribution is worthwhile while demand lasts, but a long lease would be risky.",
+        "question_text": "Explain why the bank's approval is important to Grindlewood Furniture's plan to expand.",
+        "model_answer": "[k] External finance is only available when a lender trusts the borrower's plan. [app] Grindlewood must obtain bank approval for the £10,000-a-year lease on the adjoining unit. [an] Without approval it stays at 400 tables despite orders for 500.\n\n[k] Lenders assess whether future sales can cover new fixed costs. [app] The £100,000 fixed costs are spread over 400 tables, and the lease adds £10,000 a year. [an] The bank may refuse if it doubts the extra orders will cover the rent.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra output increases contribution",
-            "Demand may not persist"
+            "External finance is available only when a lender trusts the borrower's plan",
+            "Lenders assess whether future sales can cover new fixed costs"
           ],
           "application_max_2": [
-            "100 extra tables, £42,000 revenue and £10,000 rent",
-            "Orders of 500 may fall back to 400"
+            "Bank approval needed for the lease on the adjoining unit at £10,000 a year",
+            "£100,000 fixed costs spread over 400 tables against orders for 500"
           ],
           "analysis_max_2": [
-            "Average cost falls to £320",
-            "An idle unit raises average cost above £350"
+            "Without approval output stays at 400 tables and 100 orders go unfilled",
+            "The bank may refuse or impose conditions if extra orders seem doubtful"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Grindlewood Furniture",
+            "bank",
+            "£10,000",
+            "400 tables",
+            "500",
             "£100,000",
-            "500 tables",
-            "£420",
-            "400 units"
+            "£350",
+            "£420"
           ]
         }
       },
@@ -2863,29 +2873,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inglemere Orchards in deciding whether the partners should buy the franchise.",
-        "model_answer": "Point 1: [k] A franchise can add a new revenue stream [app] £300,000 of juice sales would diversify beyond the £540,000 apple business [an] and the £84,000 of fees still leaves a margin once the franchisor's equipment and advertising are counted.\n\nPoint 2: [k] Fees can exceed current profit [app] the £84,000 of first-year payments is more than the whole £72,000 profit [an] and the 8% royalty continues while partners cannot change recipes or prices freely.\n\nConclusion: Do not buy yet the first-year fees exceed current profit, so test demand for bottled juice before committing to a national brand.",
+        "question_text": "Explain why Inglemere Orchards' franchise could strain its finances.",
+        "model_answer": "[k] A franchisee must usually pay a large initial fee before trading begins. [app] Inglemere would pay £60,000 upfront to the national brand before earning juice sales. [an] That fee is almost as large as the orchard's £72,000 profit, stretching cash reserves.\n\n[k] Continuing royalties take a share of sales and reduce the franchisee's margin. [app] The brand charges 8% of juice sales, which on £300,000 forecast sales equals £24,000. [an] Inglemere keeps less from each bottle, so production costs must stay low for profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A franchise diversifies revenue with support",
-            "Fees and royalties reduce profit and control"
+            "A franchisee pays a large initial fee before trading begins",
+            "Continuing royalties take a share of sales and reduce the franchisee's margin"
           ],
           "application_max_2": [
-            "£300,000 juice versus £540,000 apples",
-            "£84,000 of fees exceed £72,000 profit"
+            "£60,000 upfront fee to the national brand",
+            "8% royalty on forecast juice sales of £300,000 equals £24,000"
           ],
           "analysis_max_2": [
-            "A new margin once support is counted",
-            "An ongoing 8% royalty and restrictions"
+            "The fee is almost the size of the £72,000 profit, stretching cash reserves",
+            "Less is kept per bottle, so production costs must stay low for profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Inglemere Orchards",
+            "franchise",
+            "£60,000",
+            "£72,000",
+            "8%",
             "£300,000",
-            "30 hectares",
-            "£540,000",
-            "national brand"
+            "£24,000"
           ]
         }
       },
@@ -3229,29 +3241,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Textiles in deciding whether the directors should invest in the new machines or close the mill.",
-        "model_answer": "Point 1: [k] Modern equipment can cut costs [app] with the £100,000 grant the firm needs only £300,000, and new machines could compete with imported cloth [an] protecting £5,400,000 of revenue and the jobs of 120 workers.\n\nPoint 2: [k] Investment may be unaffordable and replace labour [app] profit is only £140,000, so finding £300,000 would strain the firm [an] and the machines may replace more of the 120 workers while imports stay cheaper.\n\nConclusion: Invest, because closing would end 120 jobs and the grant reduces the risk but only if the machines lower unit costs enough to win back retailer orders.",
+        "question_text": "Explain how the redundancies at Wrenfield Textiles may affect the remaining workforce.",
+        "model_answer": "[k] Job cuts can make survivors feel insecure about their own positions. [app] Wrenfield has made 30 of its 120 workers redundant this year. [an] The remaining workers may focus on keeping their jobs rather than suggesting improvements, lowering productivity.\n\n[k] Redundancies remove experienced staff and the skills they hold. [app] With 30 weavers gone, the mill relies on 90 workers to weave fabric as cheaper imports cut revenue to £5,400,000. [an] Rebuilding lost expertise costs time and money if orders recover.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machines can restore competitiveness",
-            "Investment strains finances and may cut jobs"
+            "Job cuts can make remaining staff feel insecure about their positions",
+            "Redundancies remove experienced staff and the skills they hold"
           ],
           "application_max_2": [
-            "£300,000 needed after a £100,000 grant",
-            "£140,000 profit and 120 workers"
+            "30 of 120 workers made redundant this year",
+            "90 workers remain as cheaper imports cut revenue to £5,400,000"
           ],
           "analysis_max_2": [
-            "Protects revenue and jobs",
-            "Debt and further redundancies while imports stay cheaper"
+            "Insecure workers may resist suggesting improvements, lowering productivity",
+            "Rebuilding lost expertise costs time and money if orders recover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wrenfield Textiles",
-            "120 workers",
-            "30 redundant",
-            "£100,000",
-            "£140,000"
+            "30 of 120 workers",
+            "redundant",
+            "90 workers",
+            "£5,400,000",
+            "imported cloth"
           ]
         }
       },
@@ -3351,20 +3364,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saltcoats Marine in deciding whether it should merge with Kylebay Boats.",
-        "model_answer": "Point 1: [k] A merger increases scale and cuts costs [app] the combined firm would have 28 yachts and 45% of the market while saving £90,000 [an] lifting combined profit well above £290,000 and strengthening prices.\n\nPoint 2: [k] Mergers cause job losses and integration problems [app] six staff would lose their jobs, hurting morale among crews who deal with tourists [an] and combining two fleets and booking systems takes time.\n\nConclusion: Merge, because the market position and £90,000 saving are hard to achieve alone but redeploy the six staff to the enlarged fleet.",
+        "question_text": "Explain how merging with Kylebay Boats could harm Saltcoats Marine's customers and staff.",
+        "model_answer": "[k] A merger that raises market concentration can reduce price competition. [app] The combined business would own 28 yachts and hold 45% of the local yacht hire market. [an] Tourists would have fewer rival operators, so hire prices could rise.\n\n[k] Combining workforces often creates uncertainty and job losses. [app] The merger would make six staff redundant while saving £90,000 a year in administration. [an] Remaining employees may fear further cuts, damaging morale and customer service.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A merger gives scale and savings",
-            "Mergers cause job losses and integration issues"
+            "A merger that raises market concentration can reduce price competition",
+            "Combining workforces often creates uncertainty and job losses"
           ],
           "application_max_2": [
-            "28 yachts, 45% market and £90,000 saved",
-            "Six staff at risk and £210,000 plus £80,000 profit"
+            "Combined business would own 28 yachts with 45% of the local market",
+            "Six staff would lose their jobs while £90,000 is saved in administration"
           ],
           "analysis_max_2": [
-            "Profit above £290,000 and stronger pricing",
-            "Low morale and slow integration"
+            "Fewer rival operators could allow hire prices to rise",
+            "Remaining staff fear further cuts, damaging morale and service"
           ]
         },
         "qwen_marking_keys": {
@@ -3373,7 +3386,9 @@
             "Kylebay Boats",
             "28 yachts",
             "45%",
-            "£90,000"
+            "six staff",
+            "£90,000",
+            "18 sailing yachts"
           ]
         }
       },
@@ -3847,28 +3862,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellowbeck Brewery in deciding whether it should buy five more pubs for £1,800,000.",
-        "model_answer": "Point 1: [k] More pubs increase service revenue [app] eight pubs could push revenue well beyond the £325,000 from three [an] and give secure outlets as own-label beer takes trade from independent pubs.\n\nPoint 2: [k] A large purchase creates heavy debt [app] £1,800,000 is almost six times the £310,000 profit [an] and pubs need staff and refurbishment, so debt could outweigh the extra margin if eating-out demand falls.\n\nConclusion: Buy fewer pubs, perhaps two the service strategy is sound but £1,800,000 exposes a brewer of this size to too much debt.",
+        "question_text": "Explain why Pellowbeck Brewery's wholesale sales may be at risk.",
+        "model_answer": "[k] Selling through a channel that customers can bypass exposes a seller to lost outlets. [app] Pellowbeck depends on wholesale ale sales to 90 pubs worth £2,600,000 revenue. [an] If pubs cut orders or delist the ale, much of that revenue disappears quickly.\n\n[k] Changing consumer tastes can shift spending away from a firm's core product. [app] Supermarket own-label beer is taking sales while pub meals and tasting events become more popular. [an] Pellowbeck could lose drinkers to cheaper alternatives unless it adapts its offer.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More pubs increase service revenue",
-            "A large purchase creates heavy debt"
+            "Selling through outlets that customers can bypass exposes a seller to lost orders",
+            "Changing consumer tastes can shift spending away from a firm's core product"
           ],
           "application_max_2": [
-            "Eight pubs beyond £325,000",
-            "£1,800,000 versus £310,000 profit"
+            "Wholesale ale sales to 90 pubs worth £2,600,000 revenue",
+            "Supermarket own-label beer taking sales while pub meals and tasting events grow"
           ],
           "analysis_max_2": [
-            "Secure outlets as own-label grows",
-            "Staff costs and debt if demand falls"
+            "Pubs cutting orders or delisting removes much of that revenue quickly",
+            "Drinkers move to cheaper alternatives unless the offer adapts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Pellowbeck Brewery",
-            "£2,600,000",
             "90 pubs",
-            "three pubs",
+            "£2,600,000",
+            "supermarket own-label beer",
             "tasting events"
           ]
         }
@@ -4218,29 +4233,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Foxlease Salons in deciding whether it should raise wages by 5% rather than raise prices again.",
-        "model_answer": "Point 1: [k] Higher pay retains skilled staff [app] a 5% rise costs about £46,000 of the £920,000 wage bill [an] which is affordable from £132,000 profit and may stop the three stylists leaving for better pay.\n\nPoint 2: [k] Another price rise protects the margin [app] customers already faced a 9% rise [an] so a second increase could fund wages without cutting profit, though it may lose price-sensitive customers.\n\nConclusion: Raise wages keeping 44 trained stylists protects the £1,760,000 revenue, while another price rise risks losing customers in a competitive market.",
+        "question_text": "Explain how Foxlease Salons' pay rates affect its costs and staffing.",
+        "model_answer": "[k] Total wage cost depends on the pay rate multiplied by hours worked. [app] Foxlease's 44 stylists work 80,000 hours a year at £11.50 an hour, giving a wage bill of £920,000. [an] A 5% pay rise would add £46,000 to costs, pressing on the £132,000 profit.\n\n[k] Paying less than local rivals encourages employees to leave. [app] Three stylists at Foxlease have already left for a rival paying more. [an] Each replacement needs training, so the salons face extra recruitment costs and weaker service.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay rises retain skilled staff",
-            "Price rises protect profit but may lose customers"
+            "Total wage cost depends on the pay rate multiplied by hours worked",
+            "Paying less than local rivals encourages employees to leave"
           ],
           "application_max_2": [
-            "5% equals about £46,000 of £920,000 wages",
-            "A 9% prior rise and £132,000 profit"
+            "80,000 hours at £11.50 an hour gives a wage bill of £920,000",
+            "Three stylists have left for a rival paying more"
           ],
           "analysis_max_2": [
-            "Affordable and reduces departures",
-            "A second rise may drive customers away"
+            "A 5% rise adds £46,000 to costs, pressing on £132,000 profit",
+            "Replacing leavers requires training and extra recruitment cost, weakening service"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Foxlease Salons",
-            "9%",
+            "80,000 hours",
+            "£11.50",
+            "£920,000",
+            "three stylists",
             "£132,000",
-            "44 stylists",
-            "£11.50"
+            "44 stylists"
           ]
         }
       },
@@ -4715,29 +4732,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerrymore Water in deciding whether the government should sell Skerrymore Water to private shareholders.",
-        "model_answer": "Point 1: [k] Private ownership can bring investment and efficiency [app] private owners could run the 700 staff more efficiently and invest without competing for tax money [an] while the sale would raise funds the government could spend on hospitals.\n\nPoint 2: [k] A monopoly may raise prices for consumers [app] a private supplier serving 240,000 homes could raise prices, as the unions fear [an] and profit would go to shareholders instead of into the £120,000,000 pipe network.\n\nConclusion: Do not sell water is essential and a private owner would face little competition, so regulation would have to replace the discipline that competition normally provides.",
+        "question_text": "Explain why Skerrymore Water may depend on government funding for investment.",
+        "model_answer": "[k] Water networks need costly long-lived infrastructure that takes years to pay back. [app] The government spent £120,000,000 upgrading pipes serving Skerrymore's 240,000 homes. [an] A private owner may delay such spending to protect profit, so upgrades depend on public money.\n\n[k] A public sector body often earns only a small surplus from its charges. [app] Skerrymore earns £96,000,000 revenue against £88,000,000 costs, leaving an £8,000,000 surplus. [an] This is small beside the £120,000,000 pipe programme, so further investment needs taxes or borrowing.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Private ownership can bring investment and efficiency",
-            "A monopoly may raise prices for consumers"
+            "Water networks need costly long-lived infrastructure that takes years to repay",
+            "A public sector body often earns only a small surplus from its charges"
           ],
           "application_max_2": [
-            "700 staff and sale funds for hospitals",
-            "240,000 homes and the £120,000,000 pipes"
+            "£120,000,000 spent upgrading pipes for 240,000 homes",
+            "£96,000,000 revenue against £88,000,000 costs leaves an £8,000,000 surplus"
           ],
           "analysis_max_2": [
-            "More investment without tax money",
-            "Higher prices and profit leaving the network"
+            "A private owner may delay spending to protect profit, so upgrades need public money",
+            "The surplus is small beside the pipe programme, so investment needs taxes or borrowing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Skerrymore Water",
-            "240,000 homes",
             "£120,000,000",
+            "240,000 homes",
+            "£96,000,000",
             "£88,000,000",
-            "public sector organisation"
+            "£8,000,000",
+            "700 staff"
           ]
         }
       },

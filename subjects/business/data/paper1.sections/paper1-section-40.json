@@ -8056,29 +8056,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairwind Yachts Ltd in deciding whether it should merge with the rival.",
-        "model_answer": "Point 1: A merger [k] would let the two firms share a shipyard and cut the £2,500,000 cost base in Auckland [app], lifting the £1,420,000 gross profit [an] as overheads are spread.\n\nPoint 2: Merging [k] could bring job cuts and loss of design control over the 140 yachts sold at £28,000 [app], and a weaker design could damage the brand behind £3,920,000 of sales [an].\n\nConclusion: The merger is worthwhile only if design independence is protected, because the brand's reputation supports the £28,000 price; job losses should also be managed carefully.",
+        "question_text": "Explain what Fairwind Yachts Ltd's revenue and material costs show about the margin on each yacht.",
+        "model_answer": "Gross profit is sales revenue minus the direct cost of materials used in production [k]. Fairwind Yachts Ltd sold 140 yachts at £28,000 each, earning £3,920,000 while hulls and sails cost £2,500,000 [app]. Labour, overheads and profit must be met from that £1,420,000 [an].\n\nMaterial cost per yacht equals total material spending divided by units produced [k]. The £2,500,000 hull and sail bill across 140 boats averages about £17,857 each [app]. Each £28,000 sale therefore contributes roughly £10,143 towards wages and yard costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sharing facilities after a merger reduces costs",
-            "A merger can bring job cuts and loss of control"
+            "Gross profit is revenue minus direct material cost",
+            "Material cost per unit equals total material cost divided by output"
           ],
           "application_max_2": [
-            "Shared shipyard cutting £2,500,000 costs in Auckland",
-            "Job cuts and design control over 140 yachts at £28,000"
+            "140 yachts at £28,000 earning £3,920,000",
+            "Hulls and sails cost £2,500,000 for 140 yachts"
           ],
           "analysis_max_2": [
-            "Lower overheads raise the £1,420,000 gross profit",
-            "Loss of design control could damage the £3,920,000 brand"
+            "£1,420,000 left before labour and overheads",
+            "Each sale contributes about £10,143 towards yard costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,500,000",
-            "£1,420,000",
-            "140",
+            "140 yachts",
             "£28,000",
-            "Auckland"
+            "£3,920,000",
+            "£2,500,000",
+            "Fairwind Yachts Ltd",
+            "hulls and sails"
           ]
         }
       },
@@ -9429,29 +9430,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Goldcrest Farms in deciding whether it should make profit maximisation its only objective.",
-        "model_answer": "Point 1: Maximising the £860,000 profit [k] could fund better seed and machinery [app], securing the 8,000 tonnes of wheat and jobs near Winnipeg [an] for the family business.\n\nPoint 2: Ignoring neighbours and buyers [k] could cause noise disputes and lost sales at £320 a tonne [app], threatening the £2,560,000 revenue [an] the farm depends on.\n\nConclusion: A single profit objective is too narrow, because good relations with neighbours and buyers protect the revenue that sustains the farm; the board should balance several objectives.",
+        "question_text": "Explain why a fall in wheat prices would threaten Goldcrest Farms' profit.",
+        "model_answer": "A lower price per tonne reduces revenue unless extra tonnes are sold [k]. Goldcrest Farms sells 8,000 tonnes at £320 a tonne, earning £2,560,000 [app]. Every £10 cut in price removes £80,000 of revenue across 8,000 tonnes [an].\n\nProfit is revenue minus costs, so lower revenue with unchanged costs squeezes profit [k]. Seed and machinery for Goldcrest cost £1,700,000, while revenue reaches £2,560,000 [app]. With £860,000 left before other costs, a modest price fall could slice deeply into profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit maximisation funds reinvestment and jobs",
-            "Ignoring stakeholders can cause disputes and lost sales"
+            "Lower selling price reduces revenue unless volume rises",
+            "Profit falls when revenue drops while costs stay unchanged"
           ],
           "application_max_2": [
-            "£860,000 profit funding machinery for 8,000 tonnes near Winnipeg",
-            "Noise disputes and lost sales at £320 a tonne against £2,560,000 revenue"
+            "8,000 tonnes at £320 a tonne earning £2,560,000",
+            "Seed and machinery costs of £1,700,000"
           ],
           "analysis_max_2": [
-            "Reinvestment secures output and employment",
-            "Lost sales and disputes threaten revenue"
+            "Each £10 price fall removes £80,000 revenue",
+            "£860,000 surplus exposed to price fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£860,000",
-            "Winnipeg",
+            "8,000 tonnes",
             "£320",
             "£2,560,000",
-            "neighbours"
+            "£1,700,000",
+            "Goldcrest Farms",
+            "Winnipeg"
           ]
         }
       },
@@ -9678,29 +9680,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Metrocycle Couriers in deciding whether the state should hand postal routes to Metrocycle Couriers.",
-        "model_answer": "Point 1: The contract [k] would let Metrocycle use its £450,000 gross profit and efficient 200,000-parcel operation [app] to cut the state's losses in Bratislava [an], saving public money.\n\nPoint 2: Remote deliveries at £9 [k] might be dropped by a profit-focused firm [app], and postal jobs could be lost [an], leaving some residents without service.\n\nConclusion: A transfer is sensible only if the contract requires service to all areas, because efficiency should not leave remote residents without deliveries; job losses must also be considered.",
+        "question_text": "Explain what Metrocycle Couriers' cost per parcel shows about its operating efficiency.",
+        "model_answer": "Unit cost is total cost divided by the number of units produced or delivered [k]. Metrocycle Couriers spends £1,350,000 on wages and vehicles to carry 200,000 parcels [app]. That is £6.75 a parcel, leaving £2.25 of the £9 price towards other costs and profit [an].\n\nHigher efficiency lowers the resources used per parcel, cutting average cost [k]. The 200,000 parcels bring Bratislava-based Metrocycle £1,800,000 revenue at £9 each [app]. If parcel numbers fall, the unit cost rises and that margin narrows [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Private efficiency can reduce state losses",
-            "Remote routes and jobs may be lost under private delivery"
+            "Unit cost equals total cost divided by output",
+            "Efficiency lowers resources used per parcel"
           ],
           "application_max_2": [
-            "£450,000 gross profit on 200,000 parcels in Bratislava",
-            "Remote £9 deliveries and postal jobs at risk"
+            "£1,350,000 wages and vehicles for 200,000 parcels",
+            "200,000 parcels at £9 generating £1,800,000"
           ],
           "analysis_max_2": [
-            "Lower costs save public money",
-            "Dropped routes and job losses harm residents"
+            "£6.75 per parcel leaves £2.25 margin",
+            "Falling parcel volumes raise unit cost and narrow margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£450,000",
-            "200,000",
+            "£1,350,000",
+            "200,000 parcels",
             "£9",
-            "Bratislava",
-            "public"
+            "£1,800,000",
+            "£6.75",
+            "Metrocycle Couriers",
+            "Bratislava"
           ]
         }
       },
@@ -9929,28 +9933,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlow Engineering Ltd in deciding whether it should form the partnership with the German firm.",
-        "model_answer": "Point 1: The partnership [k] could bring shared technology and German markets [app], growing the £2,000,000 revenue [an] and improving the 80,000 gears sold at £25 for the Birmingham firm.\n\nPoint 2: Sharing control of designs [k] could lose valuable expertise [app], reducing the £700,000 gross profit if factory orders shift to the partner [an].\n\nConclusion: The partnership is worthwhile only if design rights are protected, because the £25 gears depend on the firm's own technology; the benefits of new markets should be weighed against this risk.",
+        "question_text": "Explain what Marlow Engineering Ltd's £700,000 value added represents.",
+        "model_answer": "Value added is sales revenue minus the cost of bought-in steel and components [k]. Marlow Engineering earns £2,000,000 from 80,000 gears while steel and machining cost £1,300,000 [app]. Wages and overheads must be paid from that £700,000 of value added [an].\n\nValue added excludes bought-in material costs to avoid counting a supplier's output twice [k]. The £1,300,000 steel and machining bill is therefore left out when calculating Marlow's £700,000 contribution [app]. Counting all £2,000,000 would exaggerate what Marlow's factory adds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Partnerships share technology and market access",
-            "Sharing designs risks losing control and orders"
+            "Value added equals sales revenue minus bought-in material costs",
+            "Bought-in materials are excluded to avoid double counting"
           ],
           "application_max_2": [
-            "German markets and technology growing £2,000,000 revenue",
-            "Design control and £700,000 gross profit at risk"
+            "£2,000,000 revenue from 80,000 gears",
+            "£1,300,000 spent on steel and machining"
           ],
           "analysis_max_2": [
-            "New markets and better gears raise revenue",
-            "Loss of designs could cut the £700,000 profit"
+            "£700,000 covers wages and overheads",
+            "Counting full revenue overstates the firm's own contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "80,000",
-            "£25",
-            "£700,000",
             "£2,000,000",
+            "80,000 gears",
+            "£1,300,000",
+            "£700,000",
+            "Marlow Engineering",
             "Birmingham"
           ]
         }
@@ -10300,29 +10305,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brightline Rail in deciding whether Stockholm should take train services into public hands.",
-        "model_answer": "Point 1: Public control [k] could add trains for the 1,400,000 passengers [app], easing crowding in Stockholm [an] and putting service ahead of the £4,200,000 profit.\n\nPoint 2: Brightline Rail [k] earns £4,200,000 on £19,600,000 of work [app], and public operation may be less efficient [an] at running the £14 service.\n\nConclusion: The contract should stay private with tougher crowding targets, because changing ownership alone does not guarantee more carriages; the government should set clear service standards. In this case, It carried 1,400,000 passengers at £14 each last year, giving £19,600,000 revenue, with staff and trains costing £15,400,000.",
+        "question_text": "Explain why passenger numbers of 1,400,000 matter to Brightline Rail's surplus.",
+        "model_answer": "Fare revenue is passenger numbers multiplied by the average ticket price [k]. Brightline Rail carries 1,400,000 passengers at £14 each, earning £19,600,000 last year [app]. Losing a tenth of passengers would remove £1,960,000 revenue unless fares rose [an].\n\nTrain operators carry heavy fixed costs for staff and rolling stock that do not shrink with fewer passengers [k]. Staff and trains cost Brightline £15,400,000 against £19,600,000 fare income [app]. With only £4,200,000 surplus before other costs, a fall in passengers would squeeze that margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public control can ease crowding",
-            "The private firm has an efficient cost record"
+            "Fare revenue equals passengers times average ticket price",
+            "High fixed costs of staff and trains must be covered"
           ],
           "application_max_2": [
-            "1,400,000 passengers and £4,200,000 profit in Stockholm",
-            "£19,600,000 of work and the £14 fare"
+            "1,400,000 passengers at £14 earning £19,600,000",
+            "Staff and trains cost £15,400,000"
           ],
           "analysis_max_2": [
-            "More trains would reduce crowding",
-            "Public operation may raise costs"
+            "10% fewer passengers removes £1,960,000 revenue",
+            "£4,200,000 surplus squeezed by passenger fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1,400,000",
-            "Stockholm",
-            "£4,200,000",
+            "1,400,000 passengers",
+            "£14",
             "£19,600,000",
-            "public"
+            "£15,400,000",
+            "Brightline Rail",
+            "Stockholm"
           ]
         }
       },
@@ -11179,29 +11185,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashgrove Medical Ltd in deciding whether it should use a franchise for the new clinic.",
-        "model_answer": "Point 1: A franchise [k] could add revenue beyond £1,520,000 [app], expanding care in Nottingham without large capital [an] from the owners.\n\nPoint 2: Franchise fees [k] would cut the £470,000 gross profit [app], and poor clinical standards could damage the trust of 16,000 patients at £95 [an].\n\nConclusion: A franchise is worthwhile only with strict clinical oversight, because the £95 service depends on a reputation a poor franchisee could harm; fees must be weighed against the added revenue. In this case, It treated 16,000 patients at £95 each last year, giving £1,520,000 revenue, with therapist pay and rooms costing £1,050,000.",
+        "question_text": "Explain what Ashgrove Medical Ltd's £1,520,000 revenue and £1,050,000 costs show about its margin per patient.",
+        "model_answer": "The margin on each patient is the fee charged minus the average cost of treating them [k]. From 16,000 treatments at £95, Ashgrove Medical earns £1,520,000 while therapist pay and rooms cost £1,050,000 [app]. After those costs, £470,000 remains, roughly £29.38 per patient towards further overheads [an].\n\nPatient volume spreads fixed costs such as clinic rooms across more treatments [k]. Across 16,000 patients, therapist pay and rooms absorb £1,050,000 [app]. Fewer patients would push that average cost up and thin the surplus [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchising expands care with less capital",
-            "Fees and clinical standards are risks"
+            "Margin per patient equals revenue per patient minus average cost per patient",
+            "Patient volume spreads fixed room costs across more treatments"
           ],
           "application_max_2": [
-            "Revenue beyond £1,520,000 in Nottingham",
-            "Fees cutting £470,000 gross profit and 16,000 patients at £95"
+            "16,000 patients at £95 earning £1,520,000",
+            "£1,050,000 therapist pay and rooms for 16,000 patients"
           ],
           "analysis_max_2": [
-            "More clinics expand care without capital",
-            "Poor standards could undermine patient trust"
+            "£470,000 left before other expenses",
+            "Falling patient numbers raise average cost per treatment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nottingham",
-            "16,000",
+            "16,000 patients",
             "£95",
-            "£470,000",
-            "franchise"
+            "£1,520,000",
+            "£1,050,000",
+            "Ashgrove Medical",
+            "Nottingham"
           ]
         }
       },
@@ -11303,29 +11310,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hillcrest Foods in deciding whether it should make profit maximisation its only objective.",
-        "model_answer": "Point 1: Maximising the £600,000 profit [k] could fund new mills [app], securing the 90,000 bags of flour and jobs in Kampala [an] for the family firm.\n\nPoint 2: Ignoring customer prices [k] may lose 90,000 bags to the rival [app], and cutting the £1,200,000 costs would harm workers' job security [an].\n\nConclusion: A single profit objective is too narrow, because the firm must balance price and jobs to protect the £1,800,000 revenue that sustains it; the board should set several objectives. In this case, It sold 90,000 bags at £20 each last year, giving £1,800,000 revenue, with maize and milling costing £1,200,000.",
+        "question_text": "Explain why Hillcrest Foods' maize flour faces steady but price-sensitive demand.",
+        "model_answer": "Staple foods meet a basic need, so demand is relatively inelastic [k]. Hillcrest Foods sells 90,000 bags of maize flour in local Kampala markets [app]. Households must still eat in hard times, so sales volumes hold up [an].\n\nLocal markets let buyers compare flour prices between competing sellers [k]. Hillcrest still charges £20 for each of its 90,000 bags after a competitor cut prices [app]. That price gap can pull buyers away, reducing volume and £1,800,000 revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit maximisation funds reinvestment and jobs",
-            "Ignoring customers and workers risks sales and jobs"
+            "Staple foods meet a basic need, so demand is relatively inelastic",
+            "Local markets let buyers compare flour prices between competing sellers"
           ],
           "application_max_2": [
-            "£600,000 profit funding new mills for 90,000 bags in Kampala",
-            "Rival price cuts and £1,200,000 cost cuts threatening jobs"
+            "90,000 bags of maize flour sold in local Kampala markets",
+            "Hillcrest charges £20 for 90,000 bags after a competitor cut prices"
           ],
           "analysis_max_2": [
-            "Reinvestment secures output and employment",
-            "Lost sales and job cuts harm the business"
+            "Sales volumes hold up in hard times",
+            "Price gap pulls buyers away, reducing volume and revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£600,000",
-            "£1,200,000",
+            "Hillcrest Foods",
+            "90,000 bags",
+            "maize flour",
             "Kampala",
             "£20",
-            "£1,800,000"
+            "£1,800,000",
+            "competitor"
           ]
         }
       },
@@ -11680,28 +11689,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lavender Lane Soaps in deciding whether it should hire a helper and open a shop.",
-        "model_answer": "Point 1: A helper and shop [k] could raise the £330,000 revenue and £235,000 added value [app], growing the soap brand in Marseille [an] above 22,000 bars at £15.\n\nPoint 2: Wages and rent [k] are fixed costs [app], and 22,000 bars at £15 may not rise enough to cover them [an] in a sole trader business.\n\nConclusion: Expansion is justified if local demand is proven, because fixed costs must be met even when bar sales are slow; she should test the shop's sales first.",
+        "question_text": "Explain what Lavender Lane Soaps' £330,000 revenue and £95,000 material costs reveal about its contribution per bar.",
+        "model_answer": "Gross profit equals revenue minus direct material costs [k]. Lavender Lane Soaps sells 22,000 bars at £15 each, earning £330,000 while oils and moulds cost £95,000 [app]. Wages, rent and other workshop costs in Marseille must be funded from that £235,000 [an].\n\nContribution per unit equals selling price minus variable cost per unit [k]. With £95,000 of materials spread over 22,000 bars, each bar costs roughly £4.32 in materials [app]. Each sale therefore contributes roughly £10.68 towards fixed costs and profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A helper and shop can grow sales",
-            "Wages and rent are fixed costs to cover"
+            "Gross profit equals revenue minus direct material cost",
+            "Contribution per unit equals selling price minus variable cost per unit"
           ],
           "application_max_2": [
-            "£330,000 revenue and £235,000 added value in Marseille",
-            "Fixed wages and rent against 22,000 bars at £15"
+            "22,000 bars at £15 earning £330,000",
+            "£95,000 oils and moulds for 22,000 bars"
           ],
           "analysis_max_2": [
-            "More capacity and direct sales grow the brand",
-            "Slow sales would leave fixed costs uncovered"
+            "£235,000 left before wages and rent",
+            "About £10.68 per bar towards fixed costs and profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22,000",
+            "22,000 bars",
             "£15",
-            "£235,000",
             "£330,000",
+            "£95,000",
+            "oils and moulds",
+            "Lavender Lane Soaps",
             "Marseille"
           ]
         }
@@ -11926,29 +11937,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marina Bay Charters in deciding whether it should prioritise shareholder profit over residents' concerns.",
-        "model_answer": "Point 1: Prioritising profit [k] from 16,000 tickets at £85 benefits shareholders and local jobs [app], supporting Valletta's economy [an] and the £410,000 gross profit.\n\nPoint 2: More noisy trips [k] could turn residents against the charters in Valletta [app], threatening the £1,360,000 revenue [an] from tourists.\n\nConclusion: Profit should not come at any cost; quieter boats and set sailing times can protect both income and community support; the manager should balance the two groups. In this case, It sold 16,000 tickets at £85 last year, giving £1,360,000 revenue, with boats and crew costing £950,000.",
+        "question_text": "Explain what Marina Bay Charters' revenue and boat costs reveal about its profit per ticket.",
+        "model_answer": "Profit per ticket is the fare minus average cost per trip [k]. Its 16,000 tickets at £85 produce £1,360,000 income, against £950,000 spent on boats and crew [app]. Roughly £26 per ticket is left before other expenses, a total of £410,000 [an].\n\nFilling spare places spreads boat and crew costs over more ticket sales [k]. Across 16,000 tickets in Valletta, boat and crew costs average about £59 each [app]. Selling more seats on those boats cuts average cost and widens margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher profit benefits shareholders and jobs",
-            "Noise can turn residents against the business"
+            "Profit per ticket equals price minus average operating cost",
+            "Filling spare capacity spreads boat and crew costs"
           ],
           "application_max_2": [
-            "16,000 tickets at £85 supporting Valletta's economy",
-            "Harbour noise threatening £1,360,000 revenue"
+            "16,000 tickets at £85 earning £1,360,000",
+            "£950,000 boat and crew costs for 16,000 tickets"
           ],
           "analysis_max_2": [
-            "Profit supports jobs and the local economy",
-            "Resident opposition threatens tourist revenue"
+            "£410,000 left before other expenses",
+            "More ticket sales lower average cost per passenger"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£410,000",
-            "Valletta",
+            "16,000 tickets",
             "£85",
             "£1,360,000",
-            "residents"
+            "£950,000",
+            "Marina Bay Charters",
+            "Valletta"
           ]
         }
       },
@@ -12050,29 +12062,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlstone Quarry Ltd in deciding whether it should buy cutting equipment for garden stone.",
-        "model_answer": "Point 1: Cutting equipment [k] could turn some of the 140,000 tonnes into garden stone [app], raising the £1,140,000 gross profit [an] and creating a new line in Bath.\n\nPoint 2: The equipment [k] costs capital and buyers may pay little above £26 a tonne [app], so the £2,500,000 quarrying business may gain little [an].\n\nConclusion: The equipment is worthwhile if a premium price is achievable, because extra value would lift profit; a small trial would limit the risk. In this case, It sold 140,000 tonnes at £26 a tonne last year, giving £3,640,000 revenue, with quarrying and transport costing £2,500,000.",
+        "question_text": "Explain what Marlstone Quarry Ltd's £3,640,000 revenue and £2,500,000 costs show about its surplus per tonne.",
+        "model_answer": "Margin per tonne equals selling price less average extraction cost [k]. With 140,000 tonnes at £26, Marlstone Quarry receives £3,640,000 and spends £2,500,000 on quarrying and transport [app]. Roughly £8 per tonne is left before other expenses, a total of £1,140,000 [an].\n\nSpreading extraction and haulage costs over higher output lowers cost per tonne [k]. Across 140,000 tonnes from the Bath quarry, quarrying and transport average about £18 per tonne [app]. Lower output would lift average cost per tonne and narrow the surplus [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can create a higher-value product",
-            "Equipment costs and weak premium demand are risks"
+            "Margin per tonne equals selling price minus average extraction cost",
+            "Higher output spreads extraction and haulage costs"
           ],
           "application_max_2": [
-            "Turning 140,000 tonnes into garden stone lifting £1,140,000 gross profit in Bath",
-            "Buyers paying little above £26 against £2,500,000 costs"
+            "140,000 tonnes at £26 earning £3,640,000",
+            "£2,500,000 quarrying and transport costs"
           ],
           "analysis_max_2": [
-            "Premium stone raises profit and adds a new line",
-            "Weak demand would leave the equipment unused"
+            "£1,140,000 left before other expenses",
+            "Falling output raises average cost per tonne"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "140,000 tonnes",
             "£26",
-            "140,000",
-            "£1,140,000",
-            "Bath",
-            "garden"
+            "£3,640,000",
+            "£2,500,000",
+            "Marlstone Quarry",
+            "Bath"
           ]
         }
       },
@@ -12174,29 +12187,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aurora Grid Co in deciding whether Finland should take the electricity grid into public ownership.",
-        "model_answer": "Point 1: Public ownership [k] could cut outages for 300,000 customers in Helsinki [app], improving service after storms [an] rather than prioritising the £16,000,000 profit.\n\nPoint 2: Aurora Grid Co [k] earns £16,000,000 on £72,000,000 of work [app], and state provision may be less efficient at the £20 service [an].\n\nConclusion: The firm should stay private with stronger investment targets, because changing ownership alone does not guarantee fewer outages; the government should set clear resilience standards. In this case, It served 300,000 customers at £20 a month last year, giving £72,000,000 revenue, with crews and equipment costing £56,000,000.",
+        "question_text": "Explain what Aurora Grid Co's £72,000,000 revenue and £56,000,000 costs reveal about its margin per customer.",
+        "model_answer": "Average yearly revenue per customer less average cost gives the customer margin [k]. Serving 300,000 customers at £20 a month yields £72,000,000, against £56,000,000 for crews and equipment [app]. About £53 per customer per year remains, £16,000,000 altogether [an].\n\nNetwork and crew costs are largely fixed, so more customers spread them more thinly [k]. Across 300,000 households, crews and equipment cost about £187 per customer each year [app]. Winning more households on existing lines cuts average cost and strengthens the surplus [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public ownership can improve service after storms",
-            "The private firm has a clear efficiency and cost record"
+            "Margin per customer compares yearly revenue with average cost to serve",
+            "Fixed network and crew costs are spread over more customers"
           ],
           "application_max_2": [
-            "300,000 customers and fewer outages in Helsinki",
-            "£16,000,000 on £72,000,000 of work and the £20 charge"
+            "300,000 customers at £20 a month earning £72,000,000",
+            "£56,000,000 crews and equipment for 300,000 households"
           ],
           "analysis_max_2": [
-            "Investment in resilience improves service",
-            "State provision may raise costs"
+            "£16,000,000 left before other expenses",
+            "More customers lower average cost per household"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "300,000",
-            "Helsinki",
-            "£16,000,000",
-            "£20",
-            "public ownership"
+            "300,000 customers",
+            "£20 a month",
+            "£72,000,000",
+            "£56,000,000",
+            "Aurora Grid Co",
+            "Helsinki"
           ]
         }
       },
@@ -12298,29 +12312,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wickerwell Baskets in deciding whether it should hire weavers and rent a larger workshop.",
-        "model_answer": "Point 1: Extra weavers and space [k] could raise the £306,000 revenue and £216,000 added value [app], growing the basket business in Gdansk [an] beyond 8,500 baskets at £36.\n\nPoint 2: Wages and rent [k] are fixed costs [app], and 8,500 baskets at £36 may not rise enough to cover them [an] in a sole trader business.\n\nConclusion: Expansion is justified if orders are secure, because fixed costs must be paid even when basket sales are slow; she should confirm orders before committing. In this case, She sold 8,500 baskets at £36 each last year, giving £306,000 revenue, with willow and dyes costing £90,000.",
+        "question_text": "Explain why Wickerwell Baskets would be classed as a small business.",
+        "model_answer": "Business size can be judged by output, revenue or employee numbers [k]. Wickerwell Baskets is a sole trader selling 8,500 baskets at £36 each for £306,000 revenue [app]. Those output and revenue values suggest a modest independent operation [an].\n\nA sole trader relies on personal savings and decisions, limiting growth [k]. Its owner runs the Gdansk workshop alone with willow and dyes costing £90,000 [app]. Limited capital and one decision maker make sudden expansion harder to finance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra labour and space can grow sales",
-            "Wages and rent are fixed costs to cover"
+            "Business size is measured by output, revenue or employees",
+            "Sole traders rely on personal finance and decisions, limiting growth"
           ],
           "application_max_2": [
-            "£306,000 revenue and £216,000 added value in Gdansk",
-            "Fixed wages and rent against 8,500 baskets at £36"
+            "8,500 baskets at £36 earning £306,000",
+            "£90,000 spent on willow and dyes in Gdansk"
           ],
           "analysis_max_2": [
-            "More weavers and space raise output and added value",
-            "Slow sales would leave fixed costs uncovered"
+            "Modest output and revenue suggest a small operation",
+            "Limited capital restricts expansion and competitiveness"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8,500",
+            "8,500 baskets",
             "£36",
-            "£216,000",
             "£306,000",
-            "Gdansk"
+            "£90,000",
+            "sole trader",
+            "Gdansk",
+            "willow and dyes"
           ]
         }
       },

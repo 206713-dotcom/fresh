@@ -9948,20 +9948,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carthage Ceramics in deciding whether it should move beside the quarry at a cost of £160,000.",
-        "model_answer": "Point 1: A quarry site would cut the haulage of clay, lowering the £4.25 variable cost and raising the £4.50 contribution on tiles sold at £8.75 [k]. Lower costs help a sole trader with £180,000 of fixed costs [app]. Faster supply of clay reduces delays [an].\n\nPoint 2: The £160,000 move is heavy for a business earning £58,500 [k]. The new site may be far from customers buying at £8.75, raising outward delivery costs [app]. Moving also interrupts production [an].",
+        "question_text": "Explain how Carthage Ceramics' variable cost affects its contribution per unit and profit.",
+        "model_answer": "Contribution per unit is selling price minus variable cost [k]. The £8.75 price less £4.25 variable cost leaves £4.50 per tile [app]. Across 53,000 tiles that gives £238,500 to cover costs [an].\n\nCost rises at a held price come straight out of contribution [k]. The price has been held at £8.75 for a year while variable costs are £4.25 a tile [app]. Any rise in clay, glaze or transport costs cuts profit below the £58,500 now earned after £180,000 fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A quarry site cuts inward transport of clay",
-            "The move is costly and may increase delivery to customers"
+            "Contribution per unit is selling price minus variable cost",
+            "Cost rises at a held price come straight out of contribution"
           ],
           "application_max_2": [
-            "Clay hauled 40 km with a £4.25 cost and £8.75 price",
-            "The £160,000 move against £58,500 profit and £180,000 fixed costs"
+            "£8.75 price less £4.25 variable cost leaves £4.50 per tile",
+            "Price held at £8.75 for a year while variable costs are £4.25"
           ],
           "analysis_max_2": [
-            "A lower variable cost raises the £4.50 contribution",
-            "Higher outward freight and disruption can offset the saving"
+            "53,000 tiles give £238,500 to cover costs",
+            "Cost rise cuts profit below £58,500 earned after £180,000 fixed costs"
           ]
         },
         "qwen_marking_keys": {
@@ -9969,8 +9969,11 @@
             "Carthage Ceramics",
             "£8.75",
             "£4.25",
-            "£180,000",
-            "53,000 units"
+            "£4.50",
+            "53,000 tiles",
+            "£238,500",
+            "£58,500",
+            "£180,000"
           ]
         }
       },
@@ -11291,29 +11294,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosario Farm Implements in deciding whether it should spend £280,000 on a pressure test line.",
-        "model_answer": "Point 1: Pressure testing would catch leaking valves before sale, protecting dealers' confidence and the £24.00 contribution at £43.00 [k]. With 5% leaking, fewer returns protect 33,000 units of sales [app]. It also reduces field warranty costs [an].\n\nPoint 2: The £280,000 outlay is large beside the £216,000 profit [k]. Rejected valves still carry their full £19.00 cost, and break-even is 24,000 units [app]. Testing does not fix the leak at source [an].\n\nConclusion: Invest if dealers demand zero-leak delivery. Otherwise better machining of the seat removes the fault more cheaply.",
+        "question_text": "Explain how Rosario Farm Implements' £43 price above imports affects its margin and sales.",
+        "model_answer": "A premium price only holds if buyers believe the quality justifies it [k]. Rosario Farm Implements sells at £43 against £19 variable cost, leaving £24 contribution [app]. Buyers paying more than import prices will switch if leaks persist [an].\n\nHigher contribution helps cover the large fixed costs of the factory [k]. Fixed costs of £576,000 need 24,000 valves at £24 contribution against 33,000 made [app]. Losing sales over the 5% leak rate would push output toward break-even [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Testing prevents leaking valves reaching dealers",
-            "The line is costly and does not fix the cause"
+            "A premium price only holds if buyers believe the quality justifies it",
+            "Higher contribution helps cover the large fixed costs of the factory"
           ],
           "application_max_2": [
-            "A 5% leak rate at £43.00 with a £24.00 contribution",
-            "The £280,000 cost against £216,000 profit and 24,000 break-even"
+            "Sells at £43 against £19 variable cost leaving £24 contribution",
+            "£576,000 fixed costs need 24,000 valves at £24 contribution against 33,000 made"
           ],
           "analysis_max_2": [
-            "Fewer returns protect dealer confidence and profit",
-            "Rejects still waste £19.00 per valve"
+            "Buyers paying more than imports will switch if leaks persist",
+            "Losing sales over 5% leak rate pushes output toward break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Rosario Farm Implements",
-            "£43.00",
-            "£19.00",
+            "£43",
+            "£19",
+            "£24 contribution",
             "£576,000",
-            "33,000 units"
+            "24,000 valves",
+            "33,000 units",
+            "5% leak rate"
           ]
         }
       },

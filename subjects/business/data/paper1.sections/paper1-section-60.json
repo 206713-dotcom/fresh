@@ -56,28 +56,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennimore Spices Ltd in deciding whether it should raise all prices by 6% or absorb the £210,000 cost increase to protect its supermarket contracts.",
-        "model_answer": "Point 1: [k] Raising prices increases revenue on every sale and can restore profit lost to inflation [app], so a 6% rise on £3.6 million would bring in £216,000, more than covering the £210,000 packaging and freight increase for Fennimore Spices Ltd [an], protecting margins on pepper sales.\n\nPoint 2: [k] A price rise during inflation can lose volume and important contracts [app], and with Indian shoppers price sensitive and inflation at 5.2%, a 6% increase could push buyers to cheaper mills [an], threatening the supermarket contracts Fennimore Spices Ltd wants to protect.",
+        "question_text": "Calculate the extra revenue from a 6% price rise at Fennimore Spices Ltd and compare it with the £210,000 cost increase.",
+        "model_answer": "A percentage price rise increases revenue by that percentage of current sales if volume holds [k]. Fennimore earns £3,600,000 a year and a 6% rise would add £216,000 [app]. That only exceeds the £210,000 extra costs by £6,000, so the gain is tiny [an].\n\nA price rise only improves profit if sales volume does not fall much [k]. Inflation is 5.2% and packaging and freight costs add £210,000 [app]. Any fall in supermarket orders would wipe out the £6,000 surplus, so absorbing costs may better protect contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise raises revenue and can recover higher costs",
-            "Higher prices in inflation can lose volume and contracts"
+            "Percentage price rise increases revenue by that percentage of sales",
+            "Price rise improves profit only if volume holds"
           ],
           "application_max_2": [
-            "A 6% rise yields £216,000 against a £210,000 cost rise",
-            "Price-sensitive buyers and 5.2% inflation in Kochi"
+            "6% of £3,600,000 revenue equals £216,000",
+            "£210,000 extra costs and 5.2% inflation"
           ],
           "analysis_max_2": [
-            "A 6% rise covers the cost increase and restores profit",
-            "Lost sales to cheaper mills could outweigh the gain"
+            "£216,000 exceeds costs by only £6,000",
+            "Any fall in supermarket orders wipes out surplus"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5.2%",
+            "6%",
+            "£3,600,000",
+            "£216,000",
             "£210,000",
-            "India",
-            "Fennimore Spices Ltd",
+            "£6,000",
+            "5.2%",
             "inflation"
           ]
         }
@@ -179,29 +181,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunwister Textiles Ltd in deciding whether it should install the £600,000 filter or keep paying the £85,000 fine.",
-        "model_answer": "Point 1: [k] A filter stops the pollution that causes fines and reputational damage [app], so ending the 12,000 litres of daily effluent would stop the £85,000 penalty and protect Dunwister Textiles Ltd's standing with Guadalajara fashion buyers [an], securing its licence and its £4.8 million of orders.\n\nPoint 2: [k] A large cash outlay may not pay off if the fine is not repeated [app], because £600,000 is heavy for a firm on £4.8 million revenue [an], and if penalties end, that money could instead buy new dyeing machines.",
+        "question_text": "Calculate the payback period on Dunwister Textiles Ltd's £600,000 filter and explain the result.",
+        "model_answer": "Payback period divides initial investment by annual net cash saving [k]. The filter costs £600,000 and avoiding the £85,000 annual fine saves that amount each year [app]. Payback is £600,000 divided by £85,000, about 7.1 years [an].\n\nPayback shows how long an investment takes to repay itself but ignores later flows and qualitative factors [k]. The filter would take over seven years to recover its cost from fine savings alone [app]. Reputation damage with local fashion buyers and 12,000 litres of daily effluent add pressure that payback ignores [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A filter ends fines and protects reputation and licence",
-            "The outlay may exceed the fines if they are not repeated"
+            "Payback period divides initial investment by annual net cash saving",
+            "Payback ignores cash flows after payback and qualitative factors"
           ],
           "application_max_2": [
-            "Ending 12,000 litres of effluent stops an £85,000 fine",
-            "A £600,000 filter against £4.8 million revenue at Dunwister Textiles Ltd"
+            "£600,000 filter against £85,000 annual fine saving",
+            "12,000 litres of warm effluent daily and local fashion buyers"
           ],
           "analysis_max_2": [
-            "Protecting fashion buyers secures the £4.8 million orders",
-            "The £600,000 could otherwise fund new dyeing machines"
+            "Payback is about 7.1 years",
+            "Reputation and pollution pressures are excluded from payback"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£85,000",
-            "£4,800,000",
             "£600,000",
-            "Guadalajara",
-            "Dunwister Textiles Ltd"
+            "£85,000",
+            "7.1 years",
+            "12,000 litres",
+            "£4,800,000",
+            "fashion buyers"
           ]
         }
       },
@@ -425,29 +428,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensby Joinery Ltd in deciding whether it should borrow £480,000 now for the sanding line or delay expansion.",
-        "model_answer": "Point 1: [k] Cheap borrowing can fund expansion and lower unit costs [app], so at 3.75% the £480,000 loan costs only £18,000 a year, and with cheaper Riga labour Ravensby Joinery Ltd could expand while rivals hold back [an], improving efficiency on the £1.2 million order book.\n\nPoint 2: [k] Weak local demand makes new debt risky if orders fall [app], and with 7.4% unemployment the £1.2 million order book could shrink, leaving the partnership servicing an £18,000 annual interest cost on idle machinery [an], having already refused two similar loans.",
+        "question_text": "Explain why Ravensby Joinery Ltd's £1.2 million order book may not persuade lenders to approve a £480,000 loan.",
+        "model_answer": "Lenders assess creditworthiness through repayment history and reliable income [k]. Ravensby has a £1.2 million order book but already turned down two similar loans in the past year [app]. Past rejections signal weak creditworthiness despite the healthy order book [an].\n\nAn order book is not guaranteed cash if customers cancel or delay [k]. Unemployment is 7.4% and the central bank rate is 3.75%, so demand for joinery may weaken [app]. Lenders may doubt £1.2 million of orders will convert to cash to repay £480,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheap borrowing can fund efficiency-enhancing expansion",
-            "Weak demand makes new debt risky if orders fall"
+            "Lenders assess creditworthiness through repayment history and reliable income",
+            "An order book is not guaranteed cash if customers cancel"
           ],
           "application_max_2": [
-            "A 3.75% loan on £480,000 costs £18,000 a year",
-            "7.4% unemployment threatens the £1,200,000 order book in Riga"
+            "£1.2 million order book after two refused loans",
+            "Unemployment at 7.4% and central bank rate 3.75%"
           ],
           "analysis_max_2": [
-            "Expansion could lower costs while rivals hesitate",
-            "Idle machinery would still incur interest if orders shrink"
+            "Past refusals signal weak creditworthiness",
+            "Lenders doubt orders will convert to cash to repay £480,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7.4%",
             "£1,200,000",
-            "Riga",
-            "Latvia",
-            "Ravensby Joinery Ltd"
+            "£480,000",
+            "two similar loans",
+            "7.4%",
+            "3.75%",
+            "unemployment",
+            "central bank rate"
           ]
         }
       },
@@ -919,29 +924,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverthorn Chemicals Ltd in deciding whether it should build the £950,000 treatment plant or keep paying fines and water charges.",
-        "model_answer": "Point 1: [k] A plant ends the waste that causes fines and community anger [app], so it would stop the £140,000 penalty and protect Silverthorn Chemicals Ltd's £7.1 million turnover and its licence in Antofagasta [an], removing a recurring threat to the business.\n\nPoint 2: [k] Water charges will rise regardless, so savings may be slow [app], and £950,000 is a large sum for a solvent maker whose water bill rises 9% to £654,000 anyway [an], delaying any recovery of the investment.",
+        "question_text": "Calculate the treatment plant cost as a share of Silverthorn Chemicals Ltd's turnover and explain its significance.",
+        "model_answer": "An investment ratio expresses project cost as a percentage of turnover [k]. The treatment plant costs £950,000 against turnover of £7,100,000 [app]. That equals 13.4% of one year's sales, while the firm was fined £140,000 and water charges rise 9% [an].\n\nComparing capital cost with annual fines shows how long recovery takes [k]. The plant equals almost seven years of £140,000 fines [app]. Recurring fines and rising water charges make the plant attractive, though £950,000 is a large commitment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A plant ends fines and protects the licence to operate",
-            "Savings may be slow because water charges rise anyway"
+            "Investment ratio expresses project cost as a percentage of turnover",
+            "Comparing capital cost with annual fines shows recovery time"
           ],
           "application_max_2": [
-            "Ending the £140,000 fine protects £7.1 million turnover in Antofagasta",
-            "A £950,000 plant against a 9% rise to £654,000 in water charges"
+            "£950,000 plant against £7,100,000 turnover",
+            "£140,000 fine and 9% water charge rise"
           ],
           "analysis_max_2": [
-            "Removing waste ends a recurring threat to the business",
-            "Rising charges delay recovery of the outlay"
+            "Plant equals 13.4% of annual sales",
+            "Plant equals almost seven years of fines"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£950,000",
+            "£7,100,000",
+            "13.4%",
             "£140,000",
             "9%",
-            "£7,100,000",
-            "Antofagasta",
-            "Silverthorn Chemicals Ltd"
+            "six to seven years",
+            "£6,800,000"
           ]
         }
       },
@@ -1661,29 +1668,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Otterbeck Fisheries Ltd in deciding whether it should buy the £720,000 fishmeal plant or keep paying the levy and dumping offal.",
-        "model_answer": "Point 1: [k] A fishmeal plant ends the levy and creates a saleable by-product [app], so Otterbeck Fisheries Ltd would stop paying the £95,000 levy and could sell fishmeal while ending the dumping of 1,300 tonnes of offal near Bergen [an], adding revenue and protecting the environment.\n\nPoint 2: [k] The outlay is high and fishmeal prices may not cover running costs [app], so £720,000 is steep for a firm with £4.4 million of exports [an], and if Norwegian fishmeal prices are low the plant may not earn enough to justify it.",
+        "question_text": "Calculate Otterbeck Fisheries Ltd's annual fish offal and explain why the £95,000 waste levy matters.",
+        "model_answer": "Annual waste tonnage is weekly tonnage multiplied by 52 weeks [k]. Otterbeck throws away 26 tonnes of fish offal a week, which is 1,352 tonnes a year [app]. The £95,000 levy adds a recurring cost on that waste, equal to about £70 a tonne if charged annually [an].\n\nA recurring waste levy reduces profit every year [k]. The firm exports £4,400,000, so £95,000 equals about 2.2% of export revenue [app]. The levy is modest against exports yet recurring, so its cumulative cost grows each year waste continues [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fishmeal plant ends the levy and adds by-product sales",
-            "The outlay is high and fishmeal prices may be low"
+            "Annual waste tonnage is weekly tonnage multiplied by 52",
+            "A recurring waste levy reduces profit every year"
           ],
           "application_max_2": [
-            "Ending a £95,000 levy and selling fishmeal on £4.4 million of exports",
-            "The £720,000 plant at Otterbeck Fisheries Ltd in Bergen"
+            "26 tonnes weekly gives 1,352 tonnes a year",
+            "£95,000 levy against £4,400,000 exports"
           ],
           "analysis_max_2": [
-            "New fishmeal income and avoided levy improve profit",
-            "Low fishmeal prices could delay recovery of £720,000"
+            "Levy equals about £70 per tonne if annual",
+            "Levy is 2.2% of exports but recurs each year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£95,000",
-            "£4,400,000",
             "26 tonnes",
-            "Bergen",
-            "Otterbeck Fisheries Ltd"
+            "1,352 tonnes",
+            "£95,000",
+            "£70",
+            "£4,400,000",
+            "2.2%",
+            "£720,000",
+            "weekly"
           ]
         }
       },
@@ -1784,29 +1794,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Samarkand Silk Ltd in deciding whether it should shift sales to Kazakhstan or lower prices to hold Turkish buyers after the 14% tariff.",
-        "model_answer": "Point 1: [k] A tariff-free market avoids this trade restriction and can replace lost sales [app], so the £385,000 tariff makes Turkey expensive, and Kazakhstan has no such duty, allowing Samarkand Silk Ltd to replace its £2.75 million of lost sales [an], diversifying away from a single buyer.\n\nPoint 2: [k] A new market brings new pricing and currency challenges [app], and with the sum 5% weaker, Samarkand Silk Ltd's buying power for imported materials falls [an], while Kazakh buyers may also demand cheap silk, squeezing margins.",
+        "question_text": "Explain why a 14% tariff is harder to absorb than a 5% currency depreciation for Samarkand Silk Ltd.",
+        "model_answer": "A tariff is a tax on imports, whereas currency depreciation lowers export prices [k]. Samarkand sells £2,750,000 to Turkey yearly, and Turkey imposed a 14% tariff while the sum weakened 5% [app]. The tariff adds about £385,000 of cost, nearly triple the 5% currency advantage [an].\n\nA tariff must be paid to government or absorbed in margin [k]. That £385,000 burden cannot be recovered by exchange-rate movements [app]. Even with the weaker sum making silk 5% cheaper in lira, about 9 points of cost pressure remain, squeezing margins [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A tariff-free market avoids trade restrictions and replaces sales",
-            "New markets bring pricing and currency challenges"
+            "Tariff is a tax on imports whereas depreciation lowers export prices",
+            "A tariff must be paid to government or absorbed in margin"
           ],
           "application_max_2": [
-            "A £385,000 tariff on £2.75 million of Turkish silk sales",
-            "The sum weakened 5%, raising imported material costs"
+            "£2,750,000 Turkish sales with 14% tariff",
+            "14% tariff adds about £385,000 against 5% weaker sum"
           ],
           "analysis_max_2": [
-            "Kazakhstan reduces reliance on tariff-hit Turkey",
-            "A weaker sum limits buying power for materials"
+            "Tariff cost is nearly triple the 5% currency gain",
+            "About 9 points of cost pressure remain squeezing margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£2,750,000",
             "14%",
-            "£385,000",
             "5%",
+            "£385,000",
+            "9 percentage points",
             "Turkey",
-            "Samarkand Silk Ltd"
+            "Kazakhstan",
+            "sum",
+            "lira"
           ]
         }
       },
@@ -1907,29 +1921,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Windermere Tools Ltd in deciding whether it should buy the £880,000 press to automate two lines or raise drill prices by 5%.",
-        "model_answer": "Point 1: [k] Automation cuts dependence on scarce, expensive labour [app], so the £880,000 press would reduce Windermere Tools Ltd's exposure to 4.2% wage pressure in Melbourne and lower unit costs permanently [an], easing the cost squeeze on £3.1 million of drills.\n\nPoint 2: [k] A press is costly to finance while a price rise brings quick revenue [app], and at 4.25% interest the £880,000 is expensive, whereas a 5% price rise yields £155,000 at once with no outlay [an], improving cash immediately.",
+        "question_text": "Calculate how much extra revenue a 5% drill price rise would add for Windermere Tools Ltd, and explain the risk if sales fall.",
+        "model_answer": "A price rise adds revenue equal to the percentage rise times current sales if volume holds [k]. Windermere sells £3,100,000 of drills a year, so a 5% rise adds £155,000 [app]. That helps cover rising wages, but depends on customers still buying [an].\n\nA higher price may reduce quantity demanded, especially for price-sensitive buyers [k]. The bank rate is 4.25% and wage costs are rising, squeezing margins unless revenue grows [app]. If a 5% rise pushes buyers to rivals, the £155,000 gain could vanish [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation reduces reliance on costly scarce labour",
-            "A price rise brings quick revenue without capital outlay"
+            "Price rise adds revenue equal to percentage increase times sales",
+            "Higher prices may reduce quantity demanded"
           ],
           "application_max_2": [
-            "The £880,000 press against 4.2% wage pressure in Melbourne",
-            "A 5% rise yields £155,000 with 4.25% borrowing costs"
+            "£3,100,000 annual sales and a 5% rise adds £155,000",
+            "Bank rate 4.25% and wages rising with unemployment at 4.2%"
           ],
           "analysis_max_2": [
-            "The press permanently lowers unit costs",
-            "The price rise improves cash without financing costs"
+            "Gain depends on customers still buying",
+            "Volume loss could erase the £155,000 gain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4.2%",
+            "5%",
             "£3,100,000",
-            "Melbourne",
-            "Australia",
-            "Windermere Tools Ltd"
+            "£155,000",
+            "4.2%",
+            "4.25%",
+            "£880,000",
+            "unemployment",
+            "bank rate"
           ]
         }
       },
@@ -2030,29 +2047,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kirkstall Bricks Ltd in deciding whether it should fit the £1,400,000 kiln filters or keep paying the carbon tax.",
-        "model_answer": "Point 1: [k] Filters cut emissions, ending the tax and improving the firm's image [app], so fitting them would remove the 1,800 tonnes of emissions and the £86,400 tax while boosting Kirkstall Bricks Ltd's standing with UK builders [an], protecting sales on £5.6 million of bricks.\n\nPoint 2: [k] The filters cost far more than one year's tax [app], so £1.4 million is a huge sum compared with the £86,400 annual bill, and the £5.6 million revenue may not fund such a large project [an], straining cash.",
+        "question_text": "Calculate Kirkstall Bricks Ltd's annual carbon tax and explain why the £1,400,000 filter may be hard to justify on cost alone.",
+        "model_answer": "Carbon tax equals emissions multiplied by the tax per tonne [k]. Kirkstall emits 1,800 tonnes of CO2 a year at £48 per tonne [app]. Its annual carbon tax is £86,400, while the kiln filters cost £1,400,000 [an].\n\nPayback compares a project's cost with the annual cash saving it creates [k]. Even if filters removed the entire tax, recovering £1,400,000 from £86,400 a year would take about 16 years [app]. The filters are costly upfront, so reputation and possible future tax rises must justify the investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filters end emissions, tax and improve image with builders",
-            "The filter cost greatly exceeds one year's tax"
+            "Carbon tax equals emissions multiplied by tax per tonne",
+            "Payback compares project cost with annual cash saving"
           ],
           "application_max_2": [
-            "Removing 1,800 tonnes and an £86,400 tax at Kirkstall Bricks Ltd",
-            "A £1,400,000 filter against £5.6 million of revenue"
+            "1,800 tonnes of CO2 at £48 per tonne",
+            "£86,400 annual tax against £1,400,000 filters"
           ],
           "analysis_max_2": [
-            "Better image protects brick sales to UK builders",
-            "A large outlay strains the firm's cash"
+            "Annual carbon tax is £86,400",
+            "Recovering filter cost takes about 16 years"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£86,400",
-            "£5,600,000",
-            "£48",
             "1,800 tonnes",
-            "Leeds"
+            "£48",
+            "£86,400",
+            "£1,400,000",
+            "16 years",
+            "£5,600,000",
+            "carbon tax"
           ]
         }
       },
@@ -2404,29 +2423,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Diani Beach Resorts Ltd in deciding whether it should install the £450,000 recycling unit or keep paying cleanup costs and fines.",
-        "model_answer": "Point 1: [k] Recycling cuts waste and protects the tourism appeal that drives sales [app], so handling 168 tonnes of plastic a year would end the £70,000 fine and keep Zanzibar beaches clean for the three hotels [an], protecting the £3.8 million revenue that depends on the resort's image.\n\nPoint 2: [k] A large outlay for three hotels may not pay off if the fine is not repeated [app], so £450,000 is a big investment relative to a £70,000 penalty that may not recur [an], leaving less cash for other hotel improvements.",
+        "question_text": "Calculate Diani Beach Resorts Ltd's annual plastic waste and explain the financial effect of the threatened £70,000 fine.",
+        "model_answer": "Annual waste is monthly waste multiplied by twelve months [k]. Diani's three hotels generate 14 tonnes of plastic waste monthly, or 168 tonnes a year [app]. That volume underlines the scale of disposal, while the council has threatened a £70,000 fine [an].\n\nA fine is a financial penalty that reduces profit and cash [k]. The £70,000 fine equals about 1.8% of annual revenue of £3,800,000 [app]. One fine is modest against turnover, but repeated fines and cleanup costs would accumulate and hurt reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling cuts waste and protects tourism revenue",
-            "The outlay may exceed fines if they are not repeated"
+            "Annual waste is monthly waste multiplied by twelve months",
+            "A fine is a financial penalty reducing profit and cash"
           ],
           "application_max_2": [
-            "Handling 168 tonnes of plastic to end a £70,000 fine at three hotels",
-            "The £450,000 unit against £3.8 million of revenue in Zanzibar"
+            "14 tonnes monthly across three hotels gives 168 tonnes yearly",
+            "£70,000 fine against £3,800,000 revenue"
           ],
           "analysis_max_2": [
-            "Clean beaches protect the £3.8 million booking base",
-            "A non-recurring fine weakens the case for the outlay"
+            "Fine equals about 1.8% of annual revenue",
+            "Repeated fines and cleanup costs damage profit and reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "14 tonnes",
+            "168 tonnes",
+            "three",
             "£70,000",
             "£3,800,000",
-            "14 tonnes",
-            "Zanzibar",
-            "Diani Beach Resorts Ltd"
+            "1.8%",
+            "£450,000",
+            "monthly"
           ]
         }
       },
@@ -3142,29 +3164,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bluefin Canning Ltd in deciding whether it should buy the £640,000 fishmeal drier.",
-        "model_answer": "Point 1: The drier ends the £110,000 levy and creates saleable fishmeal [k], stopping 2,000 tonnes of offal a year harming waters near Port Louis [app]; the £3,900,000 tuna trade also gains a greener reputation [an].\n\nPoint 2: £640,000 is large against £3,900,000 of exports [k], and fishmeal prices may not cover running costs [app]; demand from Mauritian farms is uncertain, so repayment could take years [an].\n\nConclusion: Buy the drier; the £110,000 annual saving plus fishmeal sales and environmental benefit make £640,000 realistic to recover.",
+        "question_text": "Calculate Bluefin Canning Ltd's annual offal tonnage and the size of the proposed drier relative to its exports.",
+        "model_answer": "Annual tonnage is weekly tonnage multiplied by 52 weeks [k]. Bluefin dumps 40 tonnes of fish offal weekly, totalling 2,080 tonnes a year [app]. The £640,000 fishmeal drier equals 16.4% of annual exports of £3,900,000, while the disposal levy is £110,000 or 2.8% of exports [an].\n\nComparing capital cost with recurring charges shows the scale of investment [k]. Avoiding the £110,000 levy alone would repay the £640,000 drier in about 5.8 years [app]. Receiving fishmeal sales would shorten payback, but the £640,000 outlay remains large against exports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The drier removes the levy and creates fishmeal",
-            "The £640,000 cost is large relative to exports"
+            "Annual tonnage is weekly tonnage multiplied by 52 weeks",
+            "Comparing capital cost with recurring charges shows investment scale"
           ],
           "application_max_2": [
-            "Ends the £110,000 levy on 2,000 tonnes yearly",
-            "Fishmeal demand in Mauritius is uncertain"
+            "40 tonnes weekly gives 2,080 tonnes a year",
+            "£640,000 drier against £3,900,000 exports and £110,000 levy"
           ],
           "analysis_max_2": [
-            "Greener reputation supports the £3,900,000 tuna trade",
-            "Repayment could take several years"
+            "Drier equals 16.4% of exports and levy 2.8%",
+            "Levy savings alone repay drier in about 5.8 years"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£110,000",
-            "£3,900,000",
             "40 tonnes",
-            "Port Louis",
-            "Bluefin Canning Ltd"
+            "2,080 tonnes",
+            "£640,000",
+            "£3,900,000",
+            "16.4%",
+            "£110,000",
+            "2.8%",
+            "5.8 years"
           ]
         }
       },
@@ -4248,29 +4273,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nordkapp Seafoods Ltd in deciding whether it should invest £700,000 in the fishmeal plant.",
-        "model_answer": "Point 1: The plant ends the £125,000 levy and sells fishmeal [k], stopping 1,750 tonnes of waste near Hammerfest [app]; the £5,100,000 cod trade also gains from cleaner seas [an].\n\nPoint 2: £700,000 is substantial against £5,100,000 of exports [k], and fishmeal demand in Norway may be uncertain [app]; that money could fund other processing capacity [an].\n\nConclusion: Invest in the plant; the £125,000 annual levy plus fishmeal income should recover £700,000, and cleaner seas protect the cod trade. In this case, It discards 35 tonnes of fish by-products weekly and faces a £125,000 waste levy.",
+        "question_text": "Explain why discarding 35 tonnes of fish by-products weekly is an environmental issue for Nordkapp Seafoods Ltd.",
+        "model_answer": "Waste disposal creates external environmental costs when discarded material pollutes land or water [k]. Nordkapp discards 35 tonnes of fish by-products weekly, or 1,820 tonnes a year, while exporting £5,100,000 [app]. That volume of waste can harm the marine environment and attract regulatory scrutiny [an].\n\nSustainable waste practices protect a firm's reputation with buyers and regulators [k]. A £125,000 waste levy already applies to the discarded by-products [app]. Rising environmental expectations could lead to tighter rules or lost export orders unless the waste is reduced or recycled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The plant ends the levy and sells fishmeal",
-            "Demand for fishmeal may be uncertain"
+            "Waste disposal creates external environmental costs when material is discarded",
+            "Sustainable waste practices protect reputation with buyers and regulators"
           ],
           "application_max_2": [
-            "Ends £125,000 levy on 1,750 tonnes yearly",
-            "£700,000 could fund other capacity"
+            "35 tonnes weekly, or 1,820 tonnes a year",
+            "£125,000 waste levy against £5,100,000 exports"
           ],
           "analysis_max_2": [
-            "Cleaner seas support the £5,100,000 cod trade",
-            "New revenue stream may take time to grow"
+            "Discarded waste can harm the marine environment and draw scrutiny",
+            "Tighter rules or lost export orders may follow unless waste is reduced"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "35 tonnes",
+            "1,820 tonnes",
             "£125,000",
             "£5,100,000",
-            "35 tonnes",
+            "£700,000",
+            "weekly",
             "Hammerfest",
-            "Nordkapp Seafoods Ltd"
+            "by-products"
           ]
         }
       },
@@ -4617,29 +4645,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunflower Agri Ltd in deciding whether it should buy the £310,000 precision sprayers.",
-        "model_answer": "Point 1: Sprayers save 4,960 kg of fertiliser and avoid the £64,000 fine [k], protecting Ukrainian soil near Odesa [app]; lower input waste also raises margins on £2,950,000 of sales [an].\n\nPoint 2: £310,000 is a big outlay for a farm on £2,950,000 sales [k], and heavy rain may still wash nutrients away [app]; neighbouring farms show the problem is widespread, so results may vary [an].\n\nConclusion: Buy the sprayers; fertiliser savings and avoided fines should repay £310,000, and healthier soil secures future harvests.",
+        "question_text": "Calculate the threatened £64,000 fine as a percentage of Sunflower Agri Ltd's sales and explain its impact.",
+        "model_answer": "A fine as a percentage of sales shows its burden on the business [k]. The threatened fine is £64,000 against sales of £2,950,000 [app]. That equals 2.2% of sales, with 6,200 kg of fertiliser reaching soil each season [an].\n\nA recurring fine is an expense that reduces net profit every year [k]. Repeating the fine each season would cost far more, and the precision sprayers cost £310,000 [app]. One fine looks small against sales, but repeated penalties and soil damage threaten production and reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sprayers cut loss and avoid fines",
-            "The outlay is large for the farm"
+            "Fine as a percentage of sales shows its burden on the business",
+            "A recurring fine reduces net profit every year"
           ],
           "application_max_2": [
-            "Save 4,960 kg; avoid £64,000 near Odesa",
-            "Rain may still wash nutrients away"
+            "£64,000 fine against £2,950,000 sales",
+            "6,200 kg fertiliser runoff and £310,000 sprayers"
           ],
           "analysis_max_2": [
-            "Lower waste raises margin on £2,950,000",
-            "Widespread problem may limit results"
+            "Fine equals about 2.2% of annual sales",
+            "Repeated fines and soil damage threaten production and reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£64,000",
             "£2,950,000",
-            "4,960 kg",
-            "Odesa",
-            "Sunflower Agri Ltd"
+            "2.2%",
+            "6,200 kg",
+            "£310,000",
+            "season",
+            "Odesa"
           ]
         }
       },
@@ -5724,29 +5754,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Evergreen Plastics Ltd in deciding whether it should buy the £430,000 grinder.",
-        "model_answer": "Point 1: The grinder ends the £76,000 levy and reuses 55 tonnes of scrap [k], cutting material bills in Manila [app]; the council's landfill warning makes recycling more urgent [an].\n\nPoint 2: £430,000 is large for a firm with £3,780,000 sales [k], and scrap resale value may be low [app]; savings may take years to cover the outlay [an].\n\nConclusion: Buy the grinder; avoided levies and cheaper raw material should recover £430,000, while keeping plastic out of Philippine landfill. In this case, Evergreen Plastics Ltd is a private limited company moulding containers in Manila, Philippines, with sales of £3,780,000.",
+        "question_text": "Calculate Evergreen Plastics Ltd's waste levy per tonne of plastic scrap and explain the pressure to reduce landfill.",
+        "model_answer": "Levy per tonne equals the total levy divided by the tonnage of waste [k]. Evergreen sends 55 tonnes of plastic scrap to landfill yearly and faces a £76,000 levy [app]. That equals about £1,381.82 per tonne, making dumping expensive [an].\n\nThe council has warned that landfill space is running out [k]. Evergreen's annual sales are £3,780,000 and the £430,000 grinder could recycle scrap instead [app]. Rising disposal cost and limited landfill capacity make continued dumping risky, so recycling protects both profit and access to disposal [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The grinder ends the levy and reuses scrap",
-            "The cost is large and resale value low"
+            "Levy per tonne equals total levy divided by waste tonnage",
+            "Landfill capacity can run out and make disposal risky"
           ],
           "application_max_2": [
-            "£76,000 levy and 55 tonnes of scrap",
-            "£430,000 against £3,780,000 sales"
+            "55 tonnes yearly against £76,000 levy",
+            "Council warning, £3,780,000 sales and £430,000 grinder"
           ],
           "analysis_max_2": [
-            "Landfill shortage raises urgency",
-            "Savings may take years to accumulate"
+            "Levy equals about £1,381.82 per tonne",
+            "High disposal cost makes recycling protect profit and access"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£76,000",
-            "£3,780,000",
             "55 tonnes",
-            "Manila",
-            "Evergreen Plastics Ltd"
+            "£76,000",
+            "£1,381.82",
+            "£3,780,000",
+            "£430,000",
+            "yearly",
+            "landfill"
           ]
         }
       },
@@ -7079,29 +7111,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rio Grande Ceramics Ltd in deciding whether it should buy the £610,000 presses rather than raise prices.",
-        "model_answer": "Point 1: Presses cut dependence on scarce Monterrey labour [k], lowering unit costs under 3.8% wage pressure [app]; imported tiles are already cheaper, so cost control matters [an].\n\nPoint 2: With 6.7% inflation, a 7% price rise yields £276,500 at once [k], while £610,000 is a large outlay [app]; the revenue arrives sooner [an].\n\nConclusion: Raise prices 7% now and revisit presses later; the £276,500 gain offsets inflation quickly, whereas automation can wait. In this case, Rio Grande Ceramics Ltd is a private limited company making tiles in Monterrey, Mexico, with revenue of £3,950,000.",
+        "question_text": "Calculate Rio Grande Ceramics Ltd's nominal revenue gain from a 7% price rise and explain its real value after 6.7% inflation.",
+        "model_answer": "A nominal price rise increases money revenue, while real value adjusts for inflation [k]. Rio Grande earns £3,950,000 a year and a 7% price rise adds £276,500 [app]. After 6.7% inflation the real gain is only 0.3%, leaving little improvement [an].\n\nHigher prices must be weighed against the risk of losing buyers [k]. Builders in Monterrey buy cheaper imported tiles, while 3.8% unemployment pushes wages higher [app]. Any fall in sales volume would erase the £276,500 nominal gain, so the real benefit is even smaller [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Presses reduce labour dependence",
-            "A price rise yields immediate revenue"
+            "Nominal revenue rise is adjusted for inflation to give real value",
+            "Higher prices risk losing buyers to cheaper imports"
           ],
           "application_max_2": [
-            "3.8% wage pressure in Monterrey",
-            "7% rise yields £276,500 at once"
+            "£3,950,000 sales and 7% price rise adds £276,500",
+            "6.7% inflation, 3.8% unemployment and cheap imported tiles"
           ],
           "analysis_max_2": [
-            "Cost control counters cheaper imports",
-            "Price revenue arrives sooner"
+            "Real gain is only about 0.3% after inflation",
+            "Volume loss would erase the £276,500 nominal gain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3.8%",
-            "6.7%",
             "£3,950,000",
+            "7%",
+            "£276,500",
+            "6.7%",
+            "0.3%",
+            "3.8%",
+            "£610,000",
             "Monterrey",
-            "Rio Grande Ceramics Ltd"
+            "inflation"
           ]
         }
       },
@@ -7202,29 +7238,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silver Lake Hotels Ltd in deciding whether it should install the £490,000 composting plant.",
-        "model_answer": "Point 1: Composting 252 tonnes of waste a year ends the £82,000 fine and cuts charges [k], protecting lakeside resorts in Rotorua [app]; a greener image attracts New Zealand tourists [an].\n\nPoint 2: £490,000 is large against £4,420,000 revenue [k], and the fine may not be repeated [app]; disposal charges may stay manageable [an].\n\nConclusion: Install the plant; avoided fines, lower charges and a greener image justify £490,000 over time. In this case, Silver Lake Hotels Ltd is a private limited company running five lakeside resorts in Rotorua, New Zealand, with revenue of £4,420,000.",
+        "question_text": "Calculate Silver Lake Hotels Ltd's annual waste tonnage and the threatened fine as a share of revenue.",
+        "model_answer": "Annual tonnage is monthly tonnage multiplied by 12 months [k]. Silver Lake's five resorts produce 21 tonnes of general waste monthly, totalling 252 tonnes a year [app]. The threatened £82,000 fine equals about 1.9% of £4,420,000 revenue [an].\n\nA fine recurs if the problem continues, and reputation also matters [k]. The proposed composting plant costs £490,000, almost six times one £82,000 fine [app]. That fine is nearly 2% of revenue, and repeated penalties or disposal charges would add up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Composting ends fines and charges",
-            "The cost is large and fines uncertain"
+            "Annual tonnage is monthly tonnage multiplied by twelve",
+            "Fines and reputation costs affect the true cost of waste"
           ],
           "application_max_2": [
-            "252 tonnes yearly; £82,000 fine in Rotorua",
-            "£490,000 against £4,420,000 revenue"
+            "21 tonnes monthly across five resorts gives 252 tonnes yearly",
+            "£82,000 fine against £4,420,000 revenue and £490,000 plant"
           ],
           "analysis_max_2": [
-            "Greener image supports tourism",
-            "Disposal charges may remain low"
+            "Fine equals about 1.9% of annual revenue",
+            "Repeated penalties and disposal charges accumulate over time"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "21 tonnes",
+            "252 tonnes",
+            "five resorts",
             "£82,000",
             "£4,420,000",
-            "252 tonnes",
-            "Rotorua",
-            "Silver Lake Hotels Ltd"
+            "1.9%",
+            "£490,000",
+            "monthly"
           ]
         }
       },

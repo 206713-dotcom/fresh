@@ -7985,32 +7985,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensholt Logistics in deciding whether it should replace six lorries before granting the drivers' pay rise.",
-        "model_answer": "Point 1: [k] Replacing old assets can protect revenue and reduce future breakdown costs. [app] Six lorries at £95,000 cost £570,000, and the 28-lorry fleet serves 12 supermarket suppliers on £3.6 million of revenue. [an] Newer lorries are less likely to break down, so chilled deliveries stay on time and contracts are protected.\n\nPoint 2: [k] Employees are stakeholders whose pay and morale affect service quality. [app] Drivers want a 5% pay rise and profit is only £360,000 after £3,240,000 of fuel, wages and maintenance. [an] Refusing the rise while spending £570,000 could lose experienced drivers and disrupt deliveries.",
+        "question_text": "Explain how pressure from two major clients could squeeze Ravensholt Logistics' profit.",
+        "model_answer": "[k] Demands for lower rates reduce revenue without necessarily lowering costs. [app] Ravensholt earns £3,600,000 revenue against costs of £3,240,000, leaving a profit of £360,000. [an] A small cut in rates for major clients would take a large share of that thin £360,000 margin.\n\n[k] Dependence on a few large customers gives those buyers bargaining power. [app] Ravensholt serves 12 supermarket suppliers and two of them are major clients. [an] Losing one client could leave some of the 28 lorries idle while fuel and wage costs continue.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New assets can reduce breakdowns and protect revenue",
-            "Employee pay and morale affect service quality"
+            "Demands for lower rates reduce revenue without necessarily lowering costs",
+            "Dependence on a few large customers gives those buyers bargaining power"
           ],
           "application_max_2": [
-            "Six lorries at £95,000 cost £570,000 for 12 supermarket suppliers",
-            "£360,000 profit after £3,240,000 costs and a 5% pay claim"
+            "£3,600,000 revenue and £3,240,000 costs leave £360,000 profit",
+            "12 supermarket suppliers, two of them major clients, served by 28 lorries"
           ],
           "analysis_max_2": [
-            "Reliable chilled deliveries protect £3.6 million of revenue",
-            "Losing drivers would disrupt the 28-lorry operation"
+            "A small rate cut takes a large share of the thin £360,000 margin",
+            "Losing one client leaves lorries idle while fuel and wage costs continue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ravensholt Logistics",
-            "partnership",
-            "Vietnam",
-            "28 lorries",
             "£3,600,000",
             "£3,240,000",
-            "5%",
-            "£95,000"
+            "£360,000",
+            "12 supermarket suppliers",
+            "two major clients",
+            "28 lorries"
           ]
         }
       },
@@ -9305,32 +9304,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penhallow Creamery Ltd in deciding whether the directors of Penhallow Creamery should spend £120,000 on automated filling.",
-        "model_answer": "Point 1: [k] Automation cuts unit labour costs and raises efficiency. [app] A £120,000 filling machine would remove eight of 46 jobs at Penhallow Creamery, where £11.20 an hour is below the local average. [an] Fewer staff and less reliance on the 12 who left could improve the £144,000 profit and service 30 hotels more consistently.\n\nPoint 2: [k] Technology needs capital and can harm staff morale and quality. [app] The £120,000 uses most of the £144,000 profit, and eight redundancies among 46 staff may affect clotted cream supplied to 8 wholesalers. [an] Lower morale could raise errors and cost more than the wages saved.",
+        "question_text": "Explain why low pay may be costly for Penhallow Creamery Ltd.",
+        "model_answer": "[k] Paying below the local market rate encourages staff to leave. [app] Penhallow pays its 46 staff £11.20 an hour, below the local average, and 12 left in a year. [an] Recruiting and training replacements costs money and interrupts cream production for 30 hotels and 8 wholesalers.\n\n[k] Low pay can reduce effort and care at work. [app] Staff receive £11.20 an hour while the company earns £1,440,000 revenue. [an] Demotivated workers may make more mistakes in filling cream, raising waste and harming customer satisfaction.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation can lower unit labour costs",
-            "Redundancies can damage morale and product quality"
+            "Paying below the local market rate encourages staff to leave",
+            "Low pay can reduce effort and care at work"
           ],
           "application_max_2": [
-            "£120,000 machine cuts eight of 46 jobs paid £11.20 an hour",
-            "£144,000 profit and clotted cream for 30 hotels and 8 wholesalers"
+            "46 staff paid £11.20 an hour, below local average, with 12 leaving in a year",
+            "Staff paid £11.20 an hour while revenue is £1,440,000"
           ],
           "analysis_max_2": [
-            "Improved efficiency raises profit and service consistency",
-            "Poor morale may raise costs and reduce quality"
+            "Replacing and training staff costs money and interrupts cream production",
+            "Demotivated workers make more mistakes, raising waste and harming customer satisfaction"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Penhallow Creamery",
-            "private limited company",
-            "Peru",
-            "30 hotels",
-            "£1,440,000",
-            "£1,296,000",
             "46 staff",
-            "£11.20"
+            "£11.20",
+            "12 left",
+            "30 hotels",
+            "8 wholesalers",
+            "£1,440,000"
           ]
         }
       },
@@ -9831,30 +9829,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelstowe Marine in deciding whether the board of Kelstowe Marine should accept the joint venture.",
-        "model_answer": "Point 1: [k] Sharing a project reduces the capital at risk and opens new markets. [app] The £2.4 million design project would be split with a Kenyan shipyard, giving Kelstowe access to customers beyond its two governments. [an] Revenue above £9.6 million could follow without building a new sales team.\n\nPoint 2: [k] Sharing technology can create a future competitor. [app] Kelstowe must share its patrol boat design and split profits equally on revenue of £9.6 million. [an] The partner could learn valuable technology and compete in the same defence market later.",
+        "question_text": "Explain why sharing technology with the Kenyan shipyard could be risky for Kelstowe Marine.",
+        "model_answer": "[k] A firm's proprietary technology can be its main source of competitive advantage. [app] Kelstowe would share its boat technology with the Kenyan shipyard on a £2,400,000 design project. [an] The partner could use those designs to win future patrol boat contracts for itself.\n\n[k] Defence work demands strict protection of sensitive information. [app] Kelstowe builds patrol boats for two governments on £9,600,000 revenue. [an] A leak through the joint venture could lose government trust and future orders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shared investment lowers risk and opens markets",
-            "Shared technology can create a rival"
+            "Proprietary technology can be a firm's main source of competitive advantage",
+            "Defence work demands strict protection of sensitive information"
           ],
           "application_max_2": [
-            "£2.4 million design cost split with a Kenyan shipyard",
-            "£9.6 million revenue and only two government customers"
+            "Sharing boat technology on a £2,400,000 design project",
+            "Patrol boats for two governments on £9,600,000 revenue"
           ],
           "analysis_max_2": [
-            "New customers could lift revenue without a sales team",
-            "The partner may become a competitor in patrol boats"
+            "The partner could use the designs to win future contracts for itself",
+            "A leak could lose government trust and future orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Kelstowe Marine",
-            "private limited company",
-            "Vietnam",
-            "£9.6",
-            "£8.64",
-            "£2.4"
+            "Kenyan shipyard",
+            "technology",
+            "£2,400,000",
+            "two governments",
+            "£9,600,000",
+            "patrol boats"
           ]
         }
       },

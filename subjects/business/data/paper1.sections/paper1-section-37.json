@@ -1532,28 +1532,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dhaka Garments in deciding whether it should accept the foreign group's takeover.",
-        "model_answer": "Point 1: [k] A takeover brings finance and new markets. [app] The foreign group could sell shirts beyond three export brands. [an] Sales could rise above £2.4m faster than with retained profit alone.\n\nPoint 2: [k] Owners lose control of the firm and its workforce. [app] The 130 skilled workers built from 20 may face changes under new owners. [an] Job losses or lower quality could follow a takeover.\n\nConclusion: Open the second factory with £180,000 to keep control. Accept the offer only if the 130 workers and their skills are protected.",
+        "question_text": "Explain how a takeover by the foreign group could affect Dhaka Garments' 130 workers.",
+        "model_answer": "Takeovers can bring investment but may also rationalise jobs [k]. The firm grew from 20 to 130 workers and sells £2,400,000 a year to three brands [app]. A foreign owner may merge roles or cut costs, so some workers face redundancy while others gain equipment [an].\n\nOwnership change also creates uncertainty that affects morale [k]. The owner prefers a second factory with £180,000 of retained profit [app]. While that plan is pending, workers may worry about job security and lose motivation or leave [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Takeover provides capital and market access",
-            "Takeover risks jobs and owner control"
+            "Takeovers can bring investment and job rationalisation",
+            "Ownership change creates uncertainty and affects morale"
           ],
           "application_max_2": [
-            "Foreign group reaching markets beyond three brands",
-            "130 workers grown from 20 with £2.4m sales"
+            "Grew from 20 to 130 workers with £2,400,000 sales to three brands",
+            "Owner prefers a second factory using £180,000 retained profit"
           ],
           "analysis_max_2": [
-            "Faster sales growth above £2.4m",
-            "Job losses may harm the skilled workforce"
+            "Foreign owner may merge roles or invest, creating redundancy and equipment changes",
+            "Uncertainty may lower motivation or push workers to leave"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
+            "Dhaka Garments",
+            "20",
             "130 workers",
+            "£2,400,000",
             "three export brands",
-            "second factory"
+            "£180,000"
           ]
         }
       },
@@ -3385,28 +3387,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amman Food Processing in deciding whether it should take the franchise deal instead of buying a freezer.",
-        "model_answer": "Point 1: [k] A franchise offers brand support and reach. [app] The large retailer could help reach more than 480 shops in three cities cheaply. [an] Faster growth may meet demand before rivals do.\n\nPoint 2: [k] Franchising reduces control. [app] The two chefs who invested £15,000 may lose control over 34 workers and recipes. [an] Retailer rules could limit the founders' decisions.\n\nConclusion: Buy the second freezer with £62,000 to keep control. Take the franchise only if demand in three cities cannot be met alone.",
+        "question_text": "Explain how demand exceeding capacity in three cities could affect Amman Food Processing.",
+        "model_answer": "Capacity constraints limit a firm's ability to satisfy customer orders [k]. Demand in three cities exceeds capacity at a business supplying 480 shops with 34 workers [app]. Shops that cannot receive full orders may turn to rival suppliers, limiting growth despite strong demand [an].\n\nOverstretched production may harm quality and delay deliveries [k]. The founders started with £15,000 and now have £62,000 of savings [app]. Rushing output through existing capacity risks quality slips and late deliveries, damaging the brand as it seeks to grow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Franchise brings brand and market reach",
-            "Franchise reduces owner control"
+            "Capacity constraints cap satisfied orders",
+            "Overstretched output harms quality and delivery"
           ],
           "application_max_2": [
-            "Retailer reaching beyond 480 shops in three cities",
-            "Two chefs' £15,000 and control of 34 workers"
+            "Demand in three cities exceeds capacity, supplying 480 shops with 34 workers",
+            "Started with £15,000 and now has £62,000 of savings"
           ],
           "analysis_max_2": [
-            "Quick expansion captures demand",
-            "External rules may restrict the founders"
+            "Unmet orders may send shops to rivals and limit growth",
+            "Rushed output risks quality failures and late deliveries that harm the brand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£62,000",
-            "34 workers",
+            "Amman Food Processing",
             "three cities",
-            "second freezer"
+            "480 shops",
+            "34 workers",
+            "£15,000",
+            "£62,000"
           ]
         }
       },
@@ -4372,26 +4376,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fes Leather Goods in deciding whether it should buy stronger thread instead of introducing specialisation.",
-        "model_answer": "Point 1: [k] Better materials can fix faults at source. [app] Stronger thread could cut the 30 returned bags and add value before the Casablanca fair. [an] Higher quality protects the export reputation.\n\nPoint 2: [k] Weak stitching may be a skill problem. [app] If the 38 artisans lack training, better thread alone may not reduce the 12.5% return rate. [an] Specialisation builds lasting skill.\n\nConclusion: Introduce specialisation first if the 30 returns are due to skill. Buy stronger thread if faults continue after the 38 artisans are trained.",
+        "question_text": "Explain why the 30 returned bags matter to Fes Leather Goods' plan to add value.",
+        "model_answer": "Added value depends on product quality and reliability [k]. 30 of 240 bags a month were returned for weak stitching [app]. That 12.5% return rate reduces the premium buyers will pay, undermining plans to add value before the Casablanca fair [an].\n\nReturns create rework costs and waste materials and labour [k]. Its workshop uses 38 artisans and 12 sewing machines, and aims to cut returns [app]. Reworking returned bags ties up artisan hours and may deter fair buyers who expect consistent stitching [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stronger materials reduce faults",
-            "Skill affects stitching quality"
+            "Added value depends on quality and reliability",
+            "Returns raise rework costs and harm reputation"
           ],
           "application_max_2": [
-            "30 returned bags out of 240 monthly",
-            "38 artisans and 12 sewing machines"
+            "30 of 240 bags returned for weak stitching",
+            "38 artisans and 12 sewing machines before the Casablanca fair"
           ],
           "analysis_max_2": [
-            "Quality protects export reputation",
-            "Specialisation fixes the 12.5% return rate"
+            "Return rate reduces willingness to pay a premium",
+            "Rework ties up artisan hours and deters buyers at the fair"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "38 artisans",
+            "Fes Leather Goods",
             "30",
+            "240 bags",
+            "weak stitching",
+            "38 artisans",
             "12 sewing machines",
             "Casablanca"
           ]
@@ -4618,28 +4625,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antananarivo Textiles in deciding whether it should accept the foreign group's offer.",
-        "model_answer": "Point 1: [k] A buyer brings machinery and new markets. [app] The foreign group could sell cloth beyond the current four buyers. [an] Sales could rise above £1.4m faster than with £120,000 alone.\n\nPoint 2: [k] Takeover threatens family control and jobs. [app] The 110 workers grown from 15 may be replaced or reshaped by new owners. [an] Skilled weavers could leave, harming quality.\n\nConclusion: Reinvest the £120,000 to keep the family workforce. Sell only if the buyer guarantees the 110 workers and their skills. In this case, The owner wants to preserve the family's skilled workforce and is comparing the offer with organic growth funded by £120,000 of retained profit.",
+        "question_text": "Explain why selling to only four buyers is risky for Antananarivo Textiles.",
+        "model_answer": "A small customer base concentrates revenue risk [k]. It sells £1,400,000 a year to just four buyers [app]. Losing one buyer could cut a large share of sales and endanger the jobs of 110 workers [an].\n\nFirms can reduce risk by diversifying their customer base [k]. The family firm grew from 15 to 110 workers in seven years [app]. Finding new buyers takes time and spending, while the owner's £120,000 of retained profit is also wanted for organic growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Takeover brings machinery and markets",
-            "Takeover risks family control and skills"
+            "Small customer base concentrates revenue risk",
+            "Diversifying customers takes time and money"
           ],
           "application_max_2": [
-            "Foreign group reaching beyond four buyers",
-            "110 workers grown from 15 with £1.4m sales"
+            "£1,400,000 sales to just four buyers",
+            "Grew from 15 to 110 workers with £120,000 retained profit"
           ],
           "analysis_max_2": [
-            "Faster sales growth",
-            "Skilled weavers may leave"
+            "Losing one buyer could endanger jobs",
+            "New buyers need spending that competes with organic growth"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£120,000",
-            "110 workers",
+            "Antananarivo Textiles",
+            "£1,400,000",
             "four buyers",
-            "£1.4m"
+            "15",
+            "110 workers",
+            "£120,000"
           ]
         }
       },
@@ -10199,28 +10208,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bogotá Eco Recyclers in deciding whether it should accept the £22,000 charity funding if it must change its legal structure.",
-        "model_answer": "Point 1: [k] Funding can expand the social mission. [app] The £22,000 could create jobs beyond the 32 people at Bogotá Eco Recyclers. [an] More collectors would raise waste collected and the £88,000 income reinvested in the mission.\n\nPoint 2: [k] A new legal structure can dilute the original purpose. [app] Trustees fear new rules could weaken the social mission built around 20 formerly homeless workers. [an] Losing that focus could turn the enterprise into a conventional business.\n\nConclusion: Accept only if trustees keep control of the mission. The funding helps while the goal of reinvesting income rather than paying dividends stays central.",
+        "question_text": "Explain why employing 20 formerly homeless people creates value for Bogotá's community.",
+        "model_answer": "Social enterprises create social value by tackling exclusion and unemployment [k]. It employs 32 people, 20 of them formerly homeless, and reinvests its £88,000 annual income [app]. Steady work helps those 20 people rebuild income and housing, easing pressure on local services [an].\n\nInclusive employment can build trust and reputation with donors and customers [k]. A charity offers £22,000 to expand and reinvestment replaces dividend payments [app]. That goodwill makes it easier to attract volunteers and funding, supporting expansion without paying dividends [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Funding can expand the social mission",
-            "A changed structure can dilute the original purpose"
+            "Social enterprises create value by tackling exclusion and unemployment",
+            "Inclusive employment builds trust and support"
           ],
           "application_max_2": [
-            "£22,000 creating jobs beyond 32 people",
-            "20 formerly homeless workers at Bogotá Eco Recyclers"
+            "32 employees, 20 formerly homeless, reinvesting £88,000 income",
+            "Charity offers £22,000 with no dividends paid"
           ],
           "analysis_max_2": [
-            "More collectors raise reinvested income",
-            "Losing focus could make it a conventional business"
+            "Steady work helps 20 people rebuild income and eases local service pressure",
+            "Goodwill attracts volunteers and funding for expansion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£22,000",
-            "32 people",
+            "Bogotá Eco Recyclers",
+            "32",
+            "20 formerly homeless",
             "£88,000",
-            "social mission"
+            "£22,000",
+            "dividends"
           ]
         }
       },
@@ -10568,28 +10579,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Colombo Tea Brokers in deciding whether it should add a packaging line rather than offer storage through the warehouse firm.",
-        "model_answer": "Point 1: [k] Packaging captures more value from the tea handled. [app] A packaging line could earn fees from the 1,400 tonnes at Colombo Tea Brokers. [an] It would add secondary-sector income to the existing brokerage service.\n\nPoint 2: [k] Storage fits the existing service skills better. [app] The 38 staff are brokers and four left last year, so storage needs little new training. [an] Reaching new work with fewer staff could weaken client service.\n\nConclusion: Offer storage first because it matches current skills. Consider packaging once staffing recovers after the four departures.",
+        "question_text": "Explain how the loss of four brokers could affect Colombo Tea Brokers.",
+        "model_answer": "Skilled staff carry knowledge and client relationships in service firms [k]. Four brokers left last year at a firm with 38 staff [app]. Departures can interrupt grower and buyer links, and replacing experienced brokers takes time and money [an].\n\nOverwork among remaining staff can reduce service quality [k]. The remaining team must handle 1,400 tonnes of tea a month for overseas buyers [app]. Fatigue and stress increase mistakes and may drive further resignations, worsening the shortage [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Packaging captures more value from tea handled",
-            "Storage fits existing service skills better"
+            "Skilled staff carry client relationships",
+            "Overwork reduces service quality and retention"
           ],
           "application_max_2": [
-            "1,400 tonnes of tea at Colombo Tea Brokers",
-            "38 staff after four brokers left"
+            "Four brokers left at a firm with 38 staff",
+            "Remaining team handles 1,400 tonnes of tea a month"
           ],
           "analysis_max_2": [
-            "Adds secondary-sector income to brokerage",
-            "New work with fewer staff could weaken service"
+            "Departures interrupt grower and buyer links and cost time to replace",
+            "Fatigue increases mistakes and further resignations"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "packaging line",
-            "1,400 tonnes",
+            "Colombo Tea Brokers",
+            "four brokers",
             "38 staff",
-            "secondary-sector"
+            "1,400 tonnes",
+            "overseas buyers"
           ]
         }
       },
@@ -10691,28 +10703,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Suva Island Tours in deciding whether it should sell to the hotel group instead of buying a fourth boat with £90,000 of savings.",
-        "model_answer": "Point 1: [k] A larger group can bring more customers. [app] The hotel group could supply guests beyond the three boats at Suva Island Tours. [an] Extra guests could grow the £720,000 revenue faster than one more boat.\n\nPoint 2: [k] Selling can change the business's character. [app] The 26 staff built the tour service from one boat locally. [an] New owners may replace local management and reduce service quality.\n\nConclusion: Buy the fourth boat with £90,000 rather than selling. Growth from one boat shows the local model works.",
+        "question_text": "Explain why a hotel group might want to buy Suva Island Tours.",
+        "model_answer": "Buyers acquire established firms to gain customers, staff, and local knowledge [k]. Suva carries 5,400 visitors a year on three boats and earns £720,000 [app]. The hotel group could fill its guests onto those trips at once, raising revenue without a new tour business [an].\n\nAcquisitions can also add capacity and reduce competition [k]. It grew from one boat to 26 staff, and the owner prefers a fourth boat costing £90,000 [app]. The group gains trained guides and boats, but standardising may weaken the local appeal that attracts visitors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A larger group can bring more customers",
-            "Selling can change the business's character"
+            "Buyers acquire established firms for customers, staff and local knowledge",
+            "Acquisitions add capacity and reduce competition but risk local character"
           ],
           "application_max_2": [
-            "Hotel group guests beyond three boats at Suva Island Tours",
-            "26 staff who built the business from one boat"
+            "5,400 visitors a year on three boats with £720,000 revenue",
+            "Grew from one boat to 26 staff with £90,000 savings"
           ],
           "analysis_max_2": [
-            "Extra guests grow revenue faster",
-            "New owners may reduce local service quality"
+            "Hotel group can fill trips with its guests immediately",
+            "Trained guides and boats gained, but standardising may weaken local appeal"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£90,000",
-            "26 staff",
+            "Suva Island Tours",
             "5,400 visitors",
-            "fourth boat"
+            "three boats",
+            "£720,000",
+            "26 staff",
+            "£90,000"
           ]
         }
       },
@@ -11186,28 +11200,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kraków Testing Labs in deciding whether it should buy automated scanners rather than hire four more testers.",
-        "model_answer": "Point 1: [k] Machines can check work quickly and consistently. [app] Scanners could cut the 14% of bugs missed at Kraków Testing Labs. [an] Routine checks would be faster, reducing the 17 affected programmes.\n\nPoint 2: [k] Expert judgement is still needed. [app] The 34 specialists must interpret results for bank clients. [an] Over-reliance on scanners could miss complex faults in the 120 programmes.\n\nConclusion: Use scanners for routine checks but keep testers for difficult cases. This reduces missed bugs while protecting bank clients. In this case, It belongs to the quaternary part of the tertiary sector, with 34 specialists testing 120 programmes a month, but 14% of bugs are missed.",
+        "question_text": "Explain how missing 14% of bugs could affect Kraków Testing Labs' contracts with banks.",
+        "model_answer": "Accuracy is central to specialist testing contracts [k]. Its 34 specialists test 120 programmes a month, but 14% of bugs are missed [app]. Banks that suffer software failures may demand compensation or move work to rival labs [an].\n\nErrors also create rework and extra supervisory costs [k]. The firm belongs to the quaternary sector and is weighing four more testers or automated scanners [app]. More inspection might prevent errors, but slows throughput and leaves fewer fee-earning programmes per month [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machines can check work quickly and consistently",
-            "Expert judgement is still needed"
+            "Accuracy is central to specialist testing contracts",
+            "Errors create rework and supervision costs"
           ],
           "application_max_2": [
-            "14% of bugs missed at Kraków Testing Labs",
-            "34 specialists serving bank clients"
+            "34 specialists test 120 programmes a month with 14% of bugs missed",
+            "Quaternary firm weighing four testers or automated scanners"
           ],
           "analysis_max_2": [
-            "Faster routine checks cut affected programmes",
-            "Complex faults may be missed by scanners alone"
+            "Bank software failures could lead to cancelled contracts or compensation",
+            "Extra checks cut throughput and fee-earning programmes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "17",
+            "Kraków Testing Labs",
             "34 specialists",
-            "120 programs",
-            "testers"
+            "120 programmes",
+            "14%",
+            "banks",
+            "quaternary",
+            "four testers",
+            "scanners"
           ]
         }
       },
@@ -11309,27 +11327,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skopje Kitchens in deciding whether it should accept the rival's takeover rather than buy a second workshop with £150,000 of profit.",
-        "model_answer": "Point 1: [k] A takeover brings funds and contacts. [app] The rival could open markets beyond the three building firms. [an] More orders could grow the £1.9m sales faster than one workshop.\n\nPoint 2: [k] Takeover risks losing control of the team. [app] The 62 workers and their skills built Skopje Kitchens. [an] New owners may change management and weaken the skilled team.\n\nConclusion: Buy the second workshop with £150,000 instead. Control of the skilled team has driven the growth so far. In this case, The owner wants to buy a second workshop with £150,000 of profit.",
+        "question_text": "Explain why keeping control of its skilled team may matter to Skopje Kitchens' owner.",
+        "model_answer": "Owner control allows decisions that protect craft quality and company culture [k]. The firm grew to 62 workers with £1,900,000 of sales [app]. Retaining control lets the owner avoid rushed changes that could dilute the quality behind those sales [an].\n\nA sale can break up a skilled team and its shared craft knowledge [k]. A rival offers a takeover while the owner has £150,000 of profit to buy a second workshop [app]. If senior cabinetmakers leave after a sale, rebuilding that team takes years, even with new investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A takeover brings funds and contacts",
-            "Takeover risks losing control of the team"
+            "Owner control protects craft quality and culture",
+            "A sale can break up a skilled team and craft knowledge"
           ],
           "application_max_2": [
-            "Markets beyond three building firms",
-            "62 skilled workers at Skopje Kitchens"
+            "Grew to 62 workers with £1,900,000 sales",
+            "Rival takeover offer against £150,000 of profit for a second workshop"
           ],
           "analysis_max_2": [
-            "More orders could grow sales faster",
-            "New owners may weaken the team"
+            "Control avoids rushed changes that dilute quality",
+            "Departing cabinetmakers would take years to replace"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
+            "Skopje Kitchens",
             "62 workers",
-            "three building firms",
+            "£1,900,000",
+            "rival",
+            "£150,000",
             "second workshop"
           ]
         }
@@ -11558,28 +11578,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kochi Spice Traders Ltd in deciding whether it should pursue direct sales to overseas shops rather than focus on survival.",
-        "model_answer": "Point 1: [k] Cutting out intermediaries can recover margins. [app] Direct sales to overseas shops could recover the 9% price fall and the £58,000 profit target. [an] Higher margins would give funds beyond survival.\n\nPoint 2: [k] Growth needs cash the firm lacks. [app] The board froze pay for 48 workers while the £58,000 target is at risk. [an] Spending on direct sales could weaken staff morale and stability.\n\nConclusion: Secure survival first, then move to direct sales when prices recover. Stability for the 48 workers comes before expansion.",
+        "question_text": "Explain how a 9% fall in world spice prices could affect Kochi Spice Traders Ltd's profit target.",
+        "model_answer": "Falling world commodity prices reduce export revenue if costs stay fixed [k]. A 9% fall in world prices hurt its £58,000 profit target [app]. With export prices fixed by world markets, the firm must cut costs to protect that target [an].\n\nCost cutting can shift the burden onto workers, farmers, or quality [k]. The board froze pay for 48 workers while farmers want better prices and shareholders want dividends [app]. Keeping profit near target through a wage freeze risks disputes and weaker motivation, while paying farmers more raises costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting out intermediaries can recover margins",
-            "Growth needs cash the firm lacks"
+            "Falling commodity prices reduce export revenue",
+            "Cost cutting shifts burden onto stakeholders"
           ],
           "application_max_2": [
-            "9% price fall and £58,000 target at Kochi Spice Traders Ltd",
-            "Frozen pay for 48 workers"
+            "9% fall in world prices hit a £58,000 profit target",
+            "Pay frozen for 48 workers, farmers want higher prices and shareholders dividends"
           ],
           "analysis_max_2": [
-            "Higher margins fund more than survival",
-            "Spending could weaken morale and stability"
+            "With world prices fixed, costs must fall to protect profit",
+            "Wage freeze risks disputes and motivation while higher farm prices raise costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Kochi Spice Traders Ltd",
+            "9%",
             "£58,000",
             "48 workers",
             "farmers",
-            "9%"
+            "shareholders"
           ]
         }
       },
@@ -11681,25 +11703,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cusco Knitwear in deciding whether it should treat its alpaca fibre rather than train its workers.",
-        "model_answer": "Point 1: [k] Better materials can fix the fault at source. [app] Treating alpaca fibre could stop shrinking and cut the 66 returns. [an] Fewer returns protect the 880 jumpers sold to tourists.\n\nPoint 2: [k] Poor skill can cause faults despite good materials. [app] If the 36 workers rush on eight knitting machines, faults may persist. [an] The 7.5% return rate may be a training issue rather than a fibre issue.\n\nConclusion: Train workers first, then treat the fibre if returns continue. The likely cause should be addressed before spending on treatment.",
+        "question_text": "Explain how the shrinking problem affects Cusco Knitwear's productivity.",
+        "model_answer": "Rework and returns waste labour and materials [k]. 66 of 880 jumpers a month were returned for shrinking [app]. That 7.5% loss means 36 workers' time and wool go into items earning no revenue, raising cost per saleable jumper [an].\n\nPoor quality also lowers customer confidence and repeat orders [k]. The workshop uses eight knitting machines and aims to cut returns before selling to tourists [app]. Tourists who receive shrunken jumpers may not buy again or recommend the brand, limiting future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better materials can fix the fault at source",
-            "Poor skill can cause faults despite good materials"
+            "Rework and returns waste labour and materials",
+            "Poor quality lowers customer confidence and repeat orders"
           ],
           "application_max_2": [
-            "66 shrinking jumpers at Cusco Knitwear",
-            "36 workers on eight knitting machines"
+            "66 of 880 jumpers a month returned for shrinking",
+            "Eight knitting machines aiming to cut returns before selling to tourists"
           ],
           "analysis_max_2": [
-            "Fewer returns protect tourist sales",
-            "Returns may stem from skill not fibre"
+            "7.5% loss raises cost per saleable jumper",
+            "Tourists may not return or recommend the brand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Cusco Knitwear",
             "66",
+            "880 jumpers",
+            "shrinking",
             "36 workers",
             "eight knitting machines",
             "tourists"
@@ -11804,28 +11829,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ventspils Transit in deciding whether it should buy the grain-drying facility rather than hire drivers for the two idle trucks.",
-        "model_answer": "Point 1: [k] Processing can create extra income. [app] A grain-drying facility adds secondary-sector work beyond moving 1,800 tonnes. [an] It could use the 11 trucks more fully and diversify revenue.\n\nPoint 2: [k] Existing idle capacity is cheaper to use. [app] Hiring drivers for two trucks needs no new skills for the 78 workers. [an] Focusing on transport avoids training costs and risk.\n\nConclusion: Hire drivers first to use the idle trucks. Consider the facility once the core service is stable. In this case, It belongs to the tertiary sector, with 78 workers and 11 trucks shifting 1,800 tonnes a month, but two trucks idle.",
+        "question_text": "Explain how having two idle trucks could affect Ventspils Transit's costs.",
+        "model_answer": "Idle assets still incur fixed costs such as insurance and depreciation [k]. Two of its 11 trucks sit idle while the firm shifts 1,800 tonnes of grain a month [app]. Those trucks' fixed costs are spread over less haulage, so each tonne costs more to move [an].\n\nUnderused assets carry an opportunity cost [k]. Ventspils employs 78 workers and is offered a grain-drying facility adding secondary work [app]. Every idle month, the yard forgoes haulage income that could pay for drivers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Processing can create extra income",
-            "Existing idle capacity is cheaper to use"
+            "Idle assets still incur fixed costs",
+            "Underused assets carry an opportunity cost"
           ],
           "application_max_2": [
-            "Grain-drying facility beyond 1,800 tonnes at Ventspils Transit",
-            "Two idle trucks and 78 workers"
+            "Two of 11 trucks idle while shifting 1,800 tonnes a month",
+            "78 workers with a grain-drying facility offer"
           ],
           "analysis_max_2": [
-            "Drying diversifies revenue using trucks",
-            "Hiring drivers avoids training costs"
+            "Fixed costs spread over less haulage raise cost per tonne",
+            "Idle trucks forgo income that could pay for drivers or equipment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "grain-drying facility",
+            "Ventspils Transit",
+            "two",
             "11 trucks",
+            "1,800 tonnes",
             "78 workers",
-            "secondary-sector"
+            "grain-drying facility"
           ]
         }
       },
@@ -12054,28 +12081,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gaborone Metalworks Ltd in deciding whether it should sell to the larger engineering firm.",
-        "model_answer": "Point 1: [k] A buyer can fund needed investment. [app] The engineering firm could fund the £30,000 upgrade and recover the 6% sales fall. [an] Extra funds could protect £380,000 of sales.\n\nPoint 2: [k] Selling loses family control. [app] Three family shareholders would give up decisions over 26 staff. [an] The buyer may change how the firm is run.\n\nConclusion: Keep private status and agree on the upgrade. The family can trade at £380,000 without selling. In this case, Three family shareholders own it, with 26 staff and £380,000 sales, but profits fell 6% and they disagree on a £30,000 upgrade.",
+        "question_text": "Explain why Gaborone Metalworks Ltd's owners may worry about the 6% profit fall.",
+        "model_answer": "Profit is the return owners receive for risking capital [k]. Gaborone's profits fell 6%, cutting returns to its three family shareholders [app]. Lower profit means less income and weaker share value, so owners may leave less cash in the firm [an].\n\nA sustained profit fall can signal rising costs or weaker sales [k]. It employs 26 staff on £380,000 of sales [app]. Managers must find whether costs or demand caused the decline before margins erode further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A buyer can fund needed investment",
-            "Selling loses family control"
+            "Profit is the return owners receive for risking capital",
+            "A sustained profit fall signals rising costs or weaker sales"
           ],
           "application_max_2": [
-            "£30,000 upgrade and 6% sales fall at Gaborone Metalworks Ltd",
-            "Three shareholders and 26 staff"
+            "Profits fell 6% for three family shareholders",
+            "26 staff and £380,000 of sales"
           ],
           "analysis_max_2": [
-            "Extra funds could protect sales",
-            "Buyer may change how the firm is run"
+            "Lower profit means less owner income and weaker share value",
+            "Managers must act on cost or demand causes before margins erode"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£30,000",
+            "Gaborone Metalworks Ltd",
+            "6%",
+            "three family shareholders",
             "26 staff",
-            "£380,000",
-            "private company"
+            "£380,000"
           ]
         }
       },

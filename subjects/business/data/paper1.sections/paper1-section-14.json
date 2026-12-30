@@ -4562,29 +4562,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Underhill Engineering in deciding whether it should spend £900,000 expanding its design unit.",
-        "model_answer": "Point 1: Expansion would add service revenue to the £8.4m total [k], and design work carries higher margins than steel parts [app], matching the government's wish for high-value services in Dornavia [an].\n\nPoint 2: Expansion costs £900,000 [k], and manufacturing still provides 84% of revenue from 130 employees [app], so money spent on designers could starve the factory of investment [an].\n\nConclusion: The company should expand in stages as contracts are won, because services protect the manufacturing base but £900,000 is large upfront.",
+        "question_text": "Explain why Underhill Engineering is mainly a secondary sector business despite its design unit.",
+        "model_answer": "[k] The secondary sector covers firms that manufacture physical goods from raw materials. [app] Manufacturing steel parts for wind turbines accounts for 84% of Underhill's £8,400,000 revenue. [an] Since most turnover comes from making components, the company's main activity is secondary.\n\n[k] The tertiary sector provides services rather than manufactured goods. [app] Twenty-six of Underhill's 130 employees work in a design unit advising customers. [an] That service uses only a fifth of the workforce, so it supports rather than replaces manufacturing.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "service expansion raises high-margin revenue",
-            "spending may neglect core manufacturing"
+            "The secondary sector covers firms that manufacture physical goods from raw materials",
+            "The tertiary sector provides services rather than manufactured goods"
           ],
           "application_max_2": [
-            "£8.4m revenue and 26 of 130 staff in design",
-            "84% of revenue still from manufacturing"
+            "Manufacturing accounts for 84% of £8,400,000 revenue",
+            "26 of 130 employees work in the design unit advising customers"
           ],
           "analysis_max_2": [
-            "higher margins and government backing",
-            "factory investment could suffer"
+            "Most turnover comes from making components so the main activity is secondary",
+            "Design service uses a fifth of the workforce and supports rather than replaces manufacturing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8.4m",
+            "Underhill Engineering",
             "84%",
+            "£8.4m",
+            "£8,400,000",
+            "130 employees",
+            "26",
             "design unit",
             "wind turbines",
-            "customers"
+            "steel parts"
           ]
         }
       },
@@ -5926,29 +5930,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hearthstone Stoves in deciding whether it should buy the installation firm.",
-        "model_answer": "Point 1: The firm would add £700,000 to the £2.8m revenue [k], and controlling installation stops customers being lost to rival fitters [app], protecting stove sales [an].\n\nPoint 2: The £450,000 price is more than twice the £196,000 profit [k], and managing installers differs from running a factory [app], stretching the managers of 35 employees [an].\n\nConclusion: The company should buy it if installer contracts are kept, because £700,000 of revenue and control outweigh the management challenge. In this case, Revenue last year was £2.8m and profit £196,000, with 35 employees.",
+        "question_text": "Explain why buying the installation firm could create management problems for Hearthstone Stoves.",
+        "model_answer": "[k] Vertical integration into a new activity requires management skills the firm may lack. [app] Hearthstone employs 35 factory workers and would also have to manage installers. [an] Managers without installation experience may cause delays and complaints.\n\n[k] Combining two types of work can create clashes over working practices. [app] Stove making happens in a factory, while chimney installation takes place in customers' homes. [an] Supervisors must coordinate factory output with home visits, or stoves may wait and extra sales revenue be delayed.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "more revenue and control of installation",
-            "a high price and management difficulty"
+            "Vertical integration into a new activity requires management skills the firm may lack",
+            "Combining different types of work can create clashes over working practices"
           ],
           "application_max_2": [
-            "£700,000 added to £2.8m revenue",
-            "£450,000 price against £196,000 profit with 35 staff"
+            "35 factory workers plus installers to manage",
+            "Factory stove production versus chimney installation in customers' homes"
           ],
           "analysis_max_2": [
-            "protects stove sales from rival fitters",
-            "management is stretched across two workforces"
+            "Managers inexperienced in scheduling installations cause delays and complaints",
+            "Coordination failure leaves stoves waiting and delays extra revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Hearthstone Stoves",
+            "35 employees",
+            "installation firm",
+            "£450,000",
             "£700,000",
-            "£2.8m",
-            "£196,000",
-            "installation",
-            "stoves"
+            "chimney installation"
           ]
         }
       },
@@ -8495,28 +8500,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sandhaven Sea Salt in deciding whether it should agree to the joint venture.",
-        "model_answer": "Point 1: [k] A joint venture can raise profit through access to new markets [app], and Sandhaven's half of a projected £90,000 profit is £45,000, more than its present £27,000, while the £60,000 cost is shared [an].\n\nPoint 2: [k] Profits and control must be shared with the partner [app], and giving up half of the venture's profit plus bearing £30,000 of costs is risky if the European launch fails [an].\n\nConclusion: The venture is worthwhile because the projected £45,000 share exceeds current profit. The partners should sign a clear agreement on branding and how losses are shared before committing.",
+        "question_text": "Explain how the joint venture could reduce the profit Sandhaven Sea Salt keeps from European sales.",
+        "model_answer": "[k] A joint venture shares profit with its partner according to the agreement. [app] Any European profit would be split equally with the French distributor. [an] Sandhaven keeps only half the overseas gain despite harvesting the salt.\n\n[k] Launching in a new market requires upfront spending before sales begin. [app] The £60,000 launch cost leaves Sandhaven to find £30,000 against its annual profit of £27,000. [an] This exceeds a year's profit, so overseas sales must grow quickly to avoid a cash shortage.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A joint venture can increase profit by entering new markets",
-            "Profit and control are shared with the other party"
+            "A joint venture shares profit with its partner according to the agreement",
+            "Launching in a new market requires upfront spending before sales begin"
           ],
           "application_max_2": [
-            "half of £90,000 projected profit is £45,000 vs £27,000 today",
-            "half of the £60,000 launch cost is £30,000"
+            "European profit split equally with the French distributor",
+            "£60,000 launch cost means £30,000 for Sandhaven against £27,000 profit"
           ],
           "analysis_max_2": [
-            "European sales could raise earnings well above current levels",
-            "loss of control and half the profit if the launch fails is a real risk"
+            "Sandhaven keeps only half the overseas gain despite doing the harvesting",
+            "The outlay exceeds annual profit, so sales must grow fast to avoid a cash shortage"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Sandhaven Sea Salt",
-            "French distributor",
+            "joint venture",
             "£60,000",
-            "Europe"
+            "£30,000",
+            "£27,000",
+            "£150,000",
+            "French distributor"
           ]
         }
       },
@@ -8616,28 +8624,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tyrell Tiny Homes in deciding whether the board should cut prices by 10% to attract first-time buyers.",
-        "model_answer": "Point 1: [k] A lower price can stimulate demand and spread fixed costs [app], and a 10% cut reduces the average home price by £3,400 from £34,000, which could lift sales above 20 homes and protect jobs [an].\n\nPoint 2: [k] A price cut reduces the margin on each sale [app], and profit is only £1,700 per home, so a £3,400 discount would make each home sold at a loss unless costs fall or sales rise sharply [an].\n\nConclusion: The board should not cut prices by 10% because the discount is double the current profit per home. A smaller price reduction or help with deposits would protect both sales and the thin margin.",
+        "question_text": "Explain why cutting prices by 10% could seriously reduce Tyrell Tiny Homes' profit.",
+        "model_answer": "[k] A price cut lowers revenue per unit unless sales volume rises enough to compensate. [app] Tyrell's average price is £34,000 a home, so 10% off removes £3,400 against only £1,700 profit a home. [an] Selling the same number of homes would turn the £34,000 profit into a loss.\n\n[k] Price cuts only raise demand when buyers respond to price. [app] Sales have already fallen 40% since interest rates rose. [an] Buyers worried by higher mortgage repayments may not return, leaving lower prices and fewer sales together.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices can increase demand and spread fixed costs",
-            "A price cut reduces profit per unit when margins are thin"
+            "A price cut lowers revenue per unit unless sales volume rises enough",
+            "Price cuts only raise demand when buyers respond to price"
           ],
           "application_max_2": [
-            "10% cut is £3,400 off a £34,000 average home price",
-            "profit of £1,700 per home on 20 homes and £680,000 revenue"
+            "Average price £34,000 a home; 10% cut removes £3,400 against £1,700 profit a home",
+            "Sales already fallen 40% since interest rates rose"
           ],
           "analysis_max_2": [
-            "more sales could cover workshop costs and save nine jobs",
-            "each discounted home loses about £1,700 unless volume rises enough"
+            "Same sales volume would turn the £34,000 profit into a loss",
+            "Buyers worried by mortgage costs may not return, leaving lower prices and fewer sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tyrell Tiny Homes",
-            "40%",
+            "10%",
+            "£680,000",
             "£34,000",
-            "nine people"
+            "20 homes",
+            "40%",
+            "interest rates",
+            "£34,000 profit"
           ]
         }
       },
@@ -10556,20 +10568,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redmarley Riding School in deciding whether the owner should borrow £130,000 to build an indoor arena.",
-        "model_answer": "Point 1: [k] An indoor arena allows lessons to continue in bad weather [app], protecting the £180,000 revenue and attracting clients who cancel outdoor bookings, so the school could serve more than 300 clients [an].\n\nPoint 2: [k] Borrowing creates interest and repayment obligations [app], and £130,000 is large for a sole trader with unlimited liability, while the arena may be empty in summer when riders prefer hacks [an].\n\nConclusion: The arena is worth building only if bookings are currently lost to bad weather. Without that evidence, borrowing £130,000 could burden a business earning £180,000.",
+        "question_text": "Explain why bad weather poses a financial risk to Redmarley Riding School.",
+        "model_answer": "[k] Services cannot be stored, so capacity lost when a lesson is cancelled is gone forever. [app] Redmarley gives riding lessons and hacks to 300 clients a year, earning £180,000 revenue outdoors. [an] Wet weather cancels sessions and the income cannot be recovered later.\n\n[k] Costs for animals and supplies continue even when lessons stop. [app] Feed and hay cost £40,000 and vets and farriers £20,000 a year. [an] The owner still pays £60,000 for the horses' care while rain keeps riders away, squeezing the business's cash.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Indoor facilities protect lessons from weather-related cancellations",
-            "Borrowing adds interest and repayment risk for a sole trader"
+            "Services cannot be stored, so lost lesson capacity is gone forever",
+            "Costs for animals and supplies continue even when lessons stop"
           ],
           "application_max_2": [
-            "£180,000 revenue and 300 clients at risk in bad weather",
-            "£130,000 loan and unlimited liability"
+            "Riding lessons and hacks for 300 clients earning £180,000 revenue",
+            "Feed and hay £40,000 plus vets and farriers £20,000 a year"
           ],
           "analysis_max_2": [
-            "more all-weather lessons raise revenue beyond current levels",
-            "unused arena in summer still brings loan costs"
+            "Cancelled sessions cannot be recovered later",
+            "£60,000 animal care continues while rain keeps riders away, squeezing cash"
           ]
         },
         "qwen_marking_keys": {
@@ -10577,7 +10589,10 @@
             "Redmarley Riding School",
             "300 clients",
             "£180,000",
-            "riding lessons"
+            "£40,000",
+            "£20,000",
+            "feed and hay",
+            "vets and farriers"
           ]
         }
       },
@@ -11165,28 +11180,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yardley Yarn Studio in deciding whether the partners should raise the price from £52 to £58 a skein.",
-        "model_answer": "Point 1: [k] A higher price can increase revenue and cover rising costs [app], and £6 extra on 3,000 skeins adds £18,000 if sales hold, lifting profit without new equipment [an].\n\nPoint 2: [k] A price rise can reduce demand when customers are price-sensitive [app], and craft shops warn buyers are sensitive, so sales could fall below 3,000 skeins and leave unsold stock [an].\n\nConclusion: The price rise is justified only if the studio tests it with a few shops first. Losing even a small share of 3,000 skeins could cancel the £18,000 gain.",
+        "question_text": "Explain why raising the price to £58 may fail to raise Yardley Yarn Studio's revenue.",
+        "model_answer": "[k] Price-sensitive customers reduce purchases when prices rise. [app] The rise from £52 to £58 adds £6 a skein, and local craft shops say buyers are price-sensitive. [an] Customers may switch to cheaper yarn, so the higher price earns less overall.\n\n[k] Revenue depends on both price and quantity sold together. [app] Selling 3,000 skeins at £52 gives £156,000, and 2,690 skeins at £58 would be needed to match it. [an] A fall of just a tenth in sales would leave Yardley no better off.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher price raises revenue if demand holds",
-            "Price-sensitive customers may buy less after a rise"
+            "Price-sensitive customers reduce purchases when prices rise",
+            "Revenue depends on both price and quantity sold together"
           ],
           "application_max_2": [
-            "£6 rise on 3,000 skeins would add £18,000",
-            "craft shops say customers are price-sensitive"
+            "£6 increase from £52 to £58 a skein",
+            "3,000 skeins at £52 give £156,000; 2,690 at £58 match it"
           ],
           "analysis_max_2": [
-            "extra revenue covers costs without new equipment",
-            "falling sales and unsold stock erase the gain"
+            "Customers may switch or buy fewer, so higher price earns less overall",
+            "A fall of about a tenth in sales leaves Yardley no better off"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Yardley Yarn Studio",
-            "£36,000",
+            "£52",
+            "£58",
+            "£6",
             "3,000 skeins",
-            "hand-dyes"
+            "£156,000",
+            "price-sensitive",
+            "2,690"
           ]
         }
       },
@@ -11286,20 +11305,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornbury Ice Cream in deciding whether the directors should open a fifth parlour costing £120,000.",
-        "model_answer": "Point 1: [k] More retail outlets can raise high-margin sales [app], and the four parlours already earn £504,000 of the £840,000 revenue, so a busy seaside town could add retail sales and spread dairy and marketing costs over five outlets [an].\n\nPoint 2: [k] A new parlour is a large outlay with seasonal demand [app], and £120,000 exceeds the £100,800 profit, so a seaside shop may be busy only in summer while rent and staff are paid all year [an].\n\nConclusion: The fifth parlour should open only if the town has customers outside the summer season. Given £120,000 exceeds annual profit, a purely seasonal site may not repay the investment.",
+        "question_text": "Explain why Thornbury Ice Cream could be vulnerable if its parlours attract fewer customers.",
+        "model_answer": "[k] A business earning most revenue from one operation is exposed to a downturn there. [app] Thornbury's four parlours bring in £504,000 of its £840,000 revenue. [an] Losing parlour customers would cut the largest income stream and reduce the £100,800 profit.\n\n[k] Fixed operating costs continue when retail sales fall. [app] The directors plan to open a fifth parlour costing £120,000 in a busy seaside town. [an] Running costs remain payable in quiet periods, so a small sales drop can hit profit sharply.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More outlets can add high-margin retail revenue",
-            "Seasonal demand and a large outlay create risk"
+            "A business earning most of its revenue from one part of operations is exposed to a downturn there",
+            "Fixed operating costs continue when retail sales fall"
           ],
           "application_max_2": [
-            "£504,000 of £840,000 revenue from four parlours",
-            "£120,000 vs £100,800 profit in a seaside town"
+            "Four parlours bring in £504,000 of £840,000 revenue",
+            "Fifth parlour would cost £120,000 in a busy seaside town"
           ],
           "analysis_max_2": [
-            "extra retail sales spread dairy and marketing costs",
-            "winter idleness while rent and wages continue"
+            "Losing parlour customers cuts the largest income stream and reduces £100,800 profit",
+            "Running costs remain in quiet periods, so a small sales drop hits profit sharply"
           ]
         },
         "qwen_marking_keys": {
@@ -11307,7 +11326,10 @@
             "Thornbury Ice Cream",
             "four own parlours",
             "£504,000",
-            "wholesalers"
+            "£840,000",
+            "£100,800",
+            "£120,000",
+            "fifth parlour"
           ]
         }
       },
@@ -12258,28 +12280,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowby Baskets in deciding whether the partners should borrow £50,000 to expand the workshop.",
-        "model_answer": "Point 1: [k] Expansion can raise revenue and lower average costs [app], so a larger workshop and six extra weavers could win garden-centre orders beyond the £96,000 revenue and protect the 20% margin [an].\n\nPoint 2: [k] Borrowing is costly and quality may suffer [app], and £50,000 is more than twice the £19,200 profit, while training six new weavers takes time and loan interest must be paid [an].\n\nConclusion: The expansion is justified only if garden centres have already shown interest. A £50,000 loan is a heavy burden on £19,200 profit and poor-quality baskets would damage the reputation.",
+        "question_text": "Explain why Willowby Baskets' current workshop and workforce may limit its growth.",
+        "model_answer": "[k] Premises and equipment restrict how much a business can produce. [app] The workshop is run by two partners and four staff making baskets for craft shops on £96,000 revenue. [an] Without more space and weavers, Willowby cannot fill garden centre orders.\n\n[k] Extra workers need training before they produce work of the same quality. [app] The partners plan to train six more weavers alongside renting a larger workshop. [an] If trainees take time to reach standard, quality may suffer and output may arrive late.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion can raise revenue and spread fixed costs",
-            "Borrowing adds interest and rapid training can hurt quality"
+            "Premises and equipment restrict how much a business can produce",
+            "Extra workers need training before they produce work of the same quality"
           ],
           "application_max_2": [
-            "£50,000 loan vs £19,200 profit on £96,000 revenue",
-            "six new weavers and garden-centre customers"
+            "Workshop run by two partners and four staff on £96,000 revenue",
+            "Plan to train six more weavers and rent a larger workshop"
           ],
           "analysis_max_2": [
-            "bulk orders from garden centres lower average cost",
-            "interest is due even if few orders arrive; quality may slip"
+            "Without more space and weavers, orders from garden centres cannot be filled",
+            "Trainees may produce lower quality or late output while learning"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Willowby Baskets",
-            "£96,000",
+            "two partners",
             "four staff",
-            "workshop"
+            "£96,000",
+            "six more weavers",
+            "£50,000",
+            "garden centres"
           ]
         }
       },

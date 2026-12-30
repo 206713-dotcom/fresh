@@ -309,29 +309,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marigrove Textiles Ltd in deciding whether it should install the £140,000 solar panels.",
-        "model_answer": "Point 1: [k] Lower energy bills reduce fixed costs and break-even [app], so lower bills would reduce the £360,000 annual fixed costs at Marigrove Textiles Ltd [an], lowering the 1,200-bag break-even and raising profit on 1,800 bags.\n\nPoint 2: [k] The outlay is large and does not solve material waste [app], so £140,000 is high for a firm selling 1,800 bags and the panels leave the 8% fabric waste untreated [an].\n\nConclusion: Install the panels only if a grant covers half the cost; otherwise tackle fabric waste first, because waste reduction gives a quicker return than solar.",
+        "question_text": "Explain why European retailers might prefer to buy from a sustainable producer such as Marigrove Textiles Ltd.",
+        "model_answer": "[k] Retailers face consumer pressure to cut the environmental impact of products they sell. [app] Marigrove makes organic cotton tote bags for European retailers in a dyehouse using 900 litres a batch. [an] Choosing a lower-waste supplier protects the retailer's brand and avoids criticism from shoppers.\n\n[k] Sustainable production can reduce a supplier's environmental risks and protect long-term supply. [app] Marigrove discards 8% of fabric as offcuts and is considering £140,000 of solar panels. [an] Retailers sourcing from firms cutting waste are less exposed to reputation damage and resource costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower energy bills reduce fixed costs and break-even output",
-            "A large outlay may not address other sources of waste"
+            "Consumer pressure encourages retailers to choose green suppliers",
+            "Sustainable suppliers reduce environmental risk and protect supply"
           ],
           "application_max_2": [
-            "Marigrove Textiles Ltd aims to cut the £360,000 fixed costs",
-            "The £140,000 panels do not fix the 8% fabric waste"
+            "Organic cotton tote bags for European retailers",
+            "900 litres per batch and 8% fabric offcuts at Marigrove Textiles Ltd"
           ],
           "analysis_max_2": [
-            "Cheaper energy lowers break-even and increases profit",
-            "Offcuts remain waste, so savings from panels are limited"
+            "Lower-waste sourcing protects retailer brand and avoids criticism",
+            "Lower exposure to reputation damage and resource costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8% offcuts",
+            "900 litres",
+            "8%",
             "£140,000",
             "£360,000",
-            "900 litres",
-            "£300"
+            "£250",
+            "Marigrove Textiles Ltd"
           ]
         }
       },
@@ -560,29 +561,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brambleton Ceramics Ltd in deciding whether it should replace final inspection with in-process checks.",
-        "model_answer": "Point 1: [k] Prevention is cheaper than rejection and reduces lost output [app], so fewer cracked mugs would lift sales past the 3,000-mug break-even (£450,000 divided by £150) [an], raising profit on the 4,800 mugs and cutting the 140 monthly returns.\n\nPoint 2: [k] Checking at each stage needs trained staff and may slow output [app], so in-process checks could slow Brambleton's 4,800-mug production and some faults may still escape [an].\n\nConclusion: Add in-process checks at the kiln only, keeping a final visual check, because prevention and detection work best together and the 6% loss needs tackling.",
+        "question_text": "Explain the difference between quality control and quality assurance for Brambleton Ceramics Ltd.",
+        "model_answer": "[k] Quality control detects faults after production, usually by inspecting finished mugs. [app] Brambleton relies on final inspection and 140 mugs a month are returned with glaze faults. [an] Rejecting mugs at the end lets some defects reach customers, so returns and wasted value continue.\n\n[k] Quality assurance prevents faults by building standards into every production stage. [app] The manager proposes in-process checks for 4,800 mugs a year, where 6% crack in the kiln. [an] Checking earlier stops faults before more value is added, but requires process discipline throughout.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Prevention is cheaper than rejecting faulty output",
-            "Checking at each stage needs trained staff and can slow production"
+            "Quality control detects faults after production",
+            "Quality assurance prevents faults at each stage"
           ],
           "application_max_2": [
-            "Brambleton Ceramics Ltd has a 3,000-mug break-even and makes 4,800 mugs",
-            "The 6% kiln loss and 140 monthly returns drive the proposal"
+            "140 mugs a month returned with glaze faults at Brambleton Ceramics Ltd",
+            "In-process checks for 4,800 mugs with 6% kiln cracking"
           ],
           "analysis_max_2": [
-            "Fewer rejects raise sales above break-even and protect profit",
-            "Extra checks may slow output and miss some faults"
+            "End inspection lets defects reach customers and waste value",
+            "Early prevention stops faults before more value is added"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% loss",
-            "140 monthly returns",
+            "6%",
+            "140 mugs",
+            "£80",
             "£230",
-            "£150",
-            "in-process checks"
+            "4,800 mugs",
+            "Brambleton Ceramics Ltd"
           ]
         }
       },
@@ -686,29 +688,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fjordhaven Seafoods Ltd in deciding whether it should move to Gdansk.",
-        "model_answer": "Point 1: [k] Lower wages cut costs and raise profit above break-even [app], so with lower costs the 1,200-pack break-even (£120,000 divided by £100) could be beaten more comfortably [an] on the 1,700 packs sold.\n\nPoint 2: [k] Greater distance from fresh fish raises costs and risks spoilage [app], so 1,400 km of extra chilled transport could raise variable costs and delay deliveries to supermarkets [an], erasing the wage saving.\n\nConclusion: Stay in Bergen unless a Polish cold-chain partner can guarantee freshness, because proximity to fish matters more than wage savings for smoked salmon.",
+        "question_text": "Explain how moving to Gdansk could affect the local community around Fjordhaven Seafoods Ltd's Bergen plant.",
+        "model_answer": "[k] Closing a local plant removes jobs and reduces spending in the surrounding community. [app] Fjordhaven's Bergen smokehouse handles 1,700 packs a year beside the harbour. [an] Losing those wages can reduce demand for local shops and services, creating community hostility.\n\n[k] Relocating weakens relationships with local fishermen who supply fresh raw material. [app] Moving to Gdansk adds 1,400 kilometres for fresh fish and wages there are 30% lower. [an] Local suppliers may lose business and be less willing to guarantee premium catches, damaging the supply base.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower wages reduce costs and increase profit above break-even",
-            "Greater distance from raw materials raises costs and spoilage risk"
+            "Plant closure removes local jobs and spending",
+            "Relocation weakens ties with local raw-material suppliers"
           ],
           "application_max_2": [
-            "Fjordhaven Seafoods Ltd has a 1,200-pack break-even on 1,700 packs",
-            "Fresh fish would travel 1,400 km farther to Gdansk"
+            "1,700 packs a year at the Bergen smokehouse",
+            "1,400 extra kilometres and 30% lower wages in Gdansk"
           ],
           "analysis_max_2": [
-            "Cheaper labour improves the margin on each pack",
-            "Long chilled transport could push costs up and delay deliveries"
+            "Lost wages reduce local demand and create hostility",
+            "Local fishermen may withhold reliable premium supply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "1,400 km",
             "30% lower",
-            "£60 variable cost",
-            "£100 contribution",
             "£120,000",
-            "1,400 km"
+            "£60",
+            "1,700 packs",
+            "Fjordhaven Seafoods Ltd"
           ]
         }
       },
@@ -812,29 +815,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Dairy Ltd in deciding whether it should replace its flow line with work cells.",
-        "model_answer": "Point 1: [k] Cells can remove a bottleneck and raise output past break-even [app], so fixing the filling head could lift sales beyond the 4,800-pot break-even (£288,000 divided by £60) [an], raising profit from the 6,000 pots currently made.\n\nPoint 2: [k] Retraining workers and losing flow-line speed can reduce output [app], so training 12 casual workers and losing the speed of three shifts could cut production [an] before the cells are efficient.\n\nConclusion: Trial cells on one product line first, because a full switch risks output before the team is skilled and the bottleneck needs testing.",
+        "question_text": "Explain how division of labour on Larkspur Dairy Ltd's flow line raises productivity.",
+        "model_answer": "[k] Division of labour lets each worker repeat one task, increasing speed and skill. [app] Larkspur runs a flow line over three shifts, with 12 casual workers trained for the new layout. [an] Faster repetition raises output per worker and can lower the labour cost of each pot.\n\n[k] Specialised tasks let equipment and workers match closely at each stage. [app] The filling head limits output to 6,000 pots a year despite three shifts. [an] Focused stages expose bottlenecks quickly, so managers can lift output without spreading workers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cells can remove bottlenecks and raise output past break-even",
-            "Retraining and slower flow can reduce output"
+            "Division of labour speeds up repetition and skill",
+            "Specialised stages allow close matching of tasks and equipment"
           ],
           "application_max_2": [
-            "Larkspur Dairy Ltd has a 4,800-pot break-even and makes 6,000 pots",
-            "Twelve casual workers are being trained for the new layout"
+            "12 casual workers training for the new layout at Larkspur Dairy Ltd",
+            "Filling head bottleneck limiting output to 6,000 pots"
           ],
           "analysis_max_2": [
-            "Removing the bottleneck raises sales and profit",
-            "Training time and lost speed reduce output in the short term"
+            "Speed raises output per worker and lowers labour cost per pot",
+            "Exposed bottlenecks can be fixed to lift output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12 workers",
+            "12 casual workers",
+            "three shifts",
             "6,000 pots",
-            "£288,000",
             "£36",
-            "£60"
+            "£96",
+            "Larkspur Dairy Ltd"
           ]
         }
       },
@@ -937,29 +941,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Solsticeprint Graphics Ltd in deciding whether it should buy the £120,000 digital press.",
-        "model_answer": "Point 1: [k] Faster changeovers allow more short-run orders and profit [app], so a 10-minute reset would push sales past the 1,400-order break-even (£210,000 divided by £150) [an], raising profit on 2,100 orders and winning new clients.\n\nPoint 2: [k] A high price and idle capacity are risks [app], so the £120,000 press would be costly if orders stay near 2,100 at Solsticeprint Graphics Ltd [an], leaving extra capacity unused.\n\nConclusion: Buy only after short-run orders exceed 700 above break-even, because the 10-minute reset is valuable only with enough demand.",
+        "question_text": "Explain why Solsticeprint Graphics Ltd's staff might resist moving to a digital press.",
+        "model_answer": "[k] Staff may fear unfamiliar technology and possible job losses from automation. [app] The £120,000 digital press resets in 10 minutes rather than 90 minutes on the offset press. [an] Worried workers may slow changeover or refuse new equipment, delaying benefits.\n\n[k] Lack of consultation and training increases resistance to new working methods. [app] The Tallinn firm handles 2,100 label orders a year, and its staff currently run the offset press. [an] Involving employees early and training them builds acceptance, while ignoring concerns can lower morale.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster changeovers allow more orders and higher profit",
-            "A high price risks idle capacity if demand is low"
+            "Fear of technology and job loss creates staff resistance",
+            "Weak consultation and training increase resistance to change"
           ],
           "application_max_2": [
-            "Solsticeprint Graphics Ltd has a 1,400-order break-even on 2,100 orders",
-            "The £120,000 digital press compares with 90-minute setup on the offset press"
+            "£120,000 digital press with 10-minute reset at Solsticeprint Graphics Ltd",
+            "2,100 orders a year handled by offset-press staff"
           ],
           "analysis_max_2": [
-            "More short orders raise contribution and cover fixed costs",
-            "Idle capacity would not repay the high purchase price"
+            "Worried workers may delay implementation and benefits",
+            "Early involvement builds acceptance while ignored concerns lower morale"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10-minute reset",
+            "£120,000",
             "90 minutes",
+            "10 minutes",
             "2,100 orders",
             "£90",
-            "£150"
+            "Solsticeprint Graphics Ltd"
           ]
         }
       },
@@ -1701,29 +1706,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinehurst Precision Ltd in deciding whether it should buy the £60,000 laser system.",
-        "model_answer": "Point 1: [k] Fewer rejects raise sales past break-even and profit [app], so cutting the 5% rejects could lift sales past the 3,000-shaft break-even (£75,000 divided by £25) [an], raising profit on 3,800 shafts.\n\nPoint 2: [k] The cost is high and calibration may disrupt production [app], so £60,000 is a large outlay for Pinehurst and skilled calibration could interrupt output [an].\n\nConclusion: Buy only if reject rates stay above 5%, because the 800-shaft margin of safety is thin and the system must pay for itself through fewer faults.",
+        "question_text": "Explain how automated laser inspection could improve Pinehurst Precision Ltd's quality records.",
+        "model_answer": "[k] Automated inspection records a consistent result for every shaft, creating reliable quality data. [app] The £60,000 laser system would measure all 3,800 shafts a year instead of manual checks. [an] Managers can trace when and where rejects occurred, giving customers confidence in consistency.\n\n[k] Analysing inspection data shows patterns that manual sampling hides. [app] Manual checking leaves 5% rejects on 3,800 motor shafts for appliance makers. [an] Identifying recurring faults lets Pinehurst correct the grinding process rather than just reject output.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales above break-even and profit",
-            "A high cost and calibration can disrupt production"
+            "Automated inspection gives complete consistent quality data",
+            "Analysis of inspection data reveals defect patterns"
           ],
           "application_max_2": [
-            "Pinehurst Precision Ltd has a 3,000-shaft break-even on 3,800 shafts",
-            "The £60,000 system replaces hand checks with 5% rejects"
+            "Measuring all 3,800 shafts with the £60,000 laser",
+            "5% rejects from manual checks at Pinehurst Precision Ltd"
           ],
           "analysis_max_2": [
-            "More saleable shafts increase contribution and profit",
-            "Calibration time and cost reduce the net benefit"
+            "Traceable records build customer confidence",
+            "Defect patterns allow process correction rather than rejection"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% manual rejects",
+            "£60,000",
+            "3,800 shafts",
+            "5%",
             "£12",
             "£37",
-            "£25",
-            "£60,000"
+            "Pinehurst Precision Ltd"
           ]
         }
       },
@@ -2076,29 +2082,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe Fabrics Ltd in deciding whether it should adopt the rival's inspection routine.",
-        "model_answer": "Point 1: [k] Fewer defects raise sales past break-even and profit [app], so cutting the 4% stitch failures could push sales past the 1,600-pair break-even (£248,000 divided by £155) [an], raising profit and avoiding further returned batches.\n\nPoint 2: [k] A rival's routine may not suit a different factory and extra checks slow output [app], so benchmarking may copy practices for a larger factory at Marlowe Fabrics Ltd [an] and slow the 2,500 pairs.\n\nConclusion: Trial the routine on one sewing line, because the 900-pair margin of safety gives room but a full copy could waste effort and resources.",
+        "question_text": "Explain why stitch-strength failures matter for Marlowe Fabrics Ltd's construction customers.",
+        "model_answer": "[k] Protective work gloves are safety equipment, so weak stitching can fail during use. [app] Around 4% of Marlowe's gloves fail the stitch test, and two batches were returned this year. [an] Gloves that split on site could injure wearers and expose the firm to compensation claims.\n\n[k] Quality failures damage trust with buyers who supply construction crews. [app] Marlowe makes 2,500 pairs a year for construction crews, at £250 with £155 contribution. [an] Lost confidence could cost repeat contracts and far more sales than the faulty pairs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer defects raise sales above break-even and profit",
-            "A rival's practices may not suit and extra checks slow output"
+            "Protective gloves are safety equipment needing strong stitching",
+            "Quality failures damage buyer trust"
           ],
           "application_max_2": [
-            "Marlowe Fabrics Ltd has a 1,600-pair break-even on 2,500 pairs",
-            "Four per cent of gloves fail the stitch-strength test"
+            "4% stitch-strength failures and two returned batches at Marlowe Fabrics Ltd",
+            "2,500 pairs a year at £250 with £155 contribution"
           ],
           "analysis_max_2": [
-            "Better inspection protects sales and avoids returned batches",
-            "Copying and extra checks could reduce efficiency"
+            "Split gloves could injure wearers and trigger compensation claims",
+            "Lost buyer confidence risks repeat contracts and sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4% stitch failures",
+            "4%",
             "two batches",
+            "2,500 pairs",
+            "£250",
             "£95",
-            "£155",
-            "benchmarking"
+            "Marlowe Fabrics Ltd"
           ]
         }
       },
@@ -2331,20 +2338,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tansyvale Preserves Ltd in deciding whether it should adopt mass production for the supermarket order.",
-        "model_answer": "Point 1: [k] Extra output lifts sales past break-even and profit [app], so a new line could push sales past the 800-jar break-even (£280,000 divided by £350) [an], lifting profit on the supermarket order and spreading fixed costs.\n\nPoint 2: [k] Standard output may lose the hand-made image and staff may resist [app], so the appeal that wins farm-shop customers could be lost and 14 staff may resist line work [an].\n\nConclusion: Use a separate line for the supermarket jars while keeping small batches for farm shops, because the 400-jar margin of safety is small and the image protects existing sales.",
+        "question_text": "Explain how labour-intensive production limits Tansyvale Preserves Ltd's ability to meet large orders.",
+        "model_answer": "[k] Labour-intensive production depends on workers' time and speed, which caps output. [app] Tansyvale's 14 staff fill jars by hand, reaching only 1,200 jars a year. [an] A supermarket order larger than that hand-filled capacity could not be supplied without new equipment or staff.\n\n[k] Small-scale hand production cannot earn bulk discounts on fruit and jars. [app] Tansyvale buys fruit and jars in small quantities for its 1,200 jars a year. [an] Paying full price keeps the £200 variable cost high, making a lower-priced supermarket order hard to serve.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output raises sales above break-even and profit",
-            "Standardisation may lose the hand-made image and meet staff resistance"
+            "Labour-intensive output is capped by worker time and speed",
+            "Small-scale buying misses bulk discounts on inputs"
           ],
           "application_max_2": [
-            "Tansyvale Preserves Ltd has an 800-jar break-even and sells through 60 shops",
-            "Fourteen staff currently fill 1,200 jars by hand"
+            "14 staff hand-filling 1,200 jars a year at Tansyvale Preserves Ltd",
+            "Small-quantity fruit and jar purchases for 1,200 jars"
           ],
           "analysis_max_2": [
-            "The supermarket order adds sales above break-even",
-            "Losing the hand-made appeal could reduce farm-shop sales"
+            "Large orders exceed hand-filled capacity without new equipment",
+            "Full-price inputs keep £200 variable cost high"
           ]
         },
         "qwen_marking_keys": {
@@ -2353,7 +2360,8 @@
             "1,200 jars",
             "£280,000",
             "£200",
-            "£350"
+            "£550",
+            "Tansyvale Preserves Ltd"
           ]
         }
       },
@@ -2457,29 +2465,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lumenworks Lighting Ltd in deciding whether it should buy the £70,000 insertion machine.",
-        "model_answer": "Point 1: [k] Faster, steadier output lifts sales past break-even and profit [app], so more bulbs would push sales past the 2,500-bulb break-even (£175,000 divided by £70) [an], raising profit on 3,500 bulbs and cutting the 3% failed bulbs.\n\nPoint 2: [k] A high cost and breakdown risk can halt production [app], so £70,000 is a large outlay at Lumenworks Lighting Ltd and a breakdown could stop the whole line [an].\n\nConclusion: Buy after a maintenance contract is agreed, because the 1,000-bulb margin of safety is healthy but downtime would be costly and the machine must stay running.",
+        "question_text": "Explain how a £70,000 insertion machine could change work at Lumenworks Lighting Ltd.",
+        "model_answer": "[k] Mechanisation replaces repetitive manual insertion with machine operation. [app] Workers currently insert LED components by hand at Lumenworks Lighting Ltd. [an] Fewer manual tasks reduce physical repetition and let output depend on machine pace rather than hand speed.\n\n[k] Using automated equipment requires new technical skills among staff. [app] The £70,000 machine would be installed alongside a workforce making 3,500 bulbs a year. [an] Operators must be trained to monitor faults and maintain the machine, or downtime and errors will rise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster, steadier output raises sales above break-even and profit",
-            "High cost and breakdowns risk stopping production"
+            "Mechanisation replaces repetitive manual insertion",
+            "Automated equipment requires new technical skills"
           ],
           "application_max_2": [
-            "Lumenworks Lighting Ltd has a 2,500-bulb break-even on 3,500 bulbs",
-            "The £70,000 machine replaces hand insertion where 3% of bulbs fail"
+            "Hand insertion replaced by a £70,000 machine at Lumenworks Lighting Ltd",
+            "3,500 bulbs a year made by the existing workforce"
           ],
           "analysis_max_2": [
-            "More saleable bulbs increase contribution and profit",
-            "A breakdown would halt output and lose sales"
+            "Output depends on machine pace instead of hand speed",
+            "Training is needed to prevent downtime and errors"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3% failed bulbs",
+            "£70,000",
+            "3%",
+            "3,500 bulbs",
             "£40",
-            "£70",
-            "£175,000",
-            "3,500 bulbs"
+            "£110",
+            "Lumenworks Lighting Ltd"
           ]
         }
       },
@@ -2960,29 +2969,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redcroft Textiles Ltd in deciding whether it should move production to Tirana.",
-        "model_answer": "Point 1: Wages 35% lower in Tirana would cut the £55 variable cost [k]. On 4,300 jumpers at £150 this raises the £95 contribution and profit above the 3,200-jumper break-even (£304,000 ÷ £95) [app]. The saving widens the margin of safety on each jumper [an].\n\nPoint 2: Most buyers are in London, 1,600 km from Tirana [k]. The Leicester factory sits beside a rail freight terminal that keeps deliveries cheap and fast to fashion chains [app]. Slower delivery could lose orders and cancel the wage saving [an].",
+        "question_text": "Explain how moving production to Tirana could affect Redcroft Textiles Ltd's Leicester workers.",
+        "model_answer": "[k] Relocating production threatens local jobs and creates uncertainty for staff. [app] Redcroft's Leicester factory employs workers to knit 4,300 wool jumpers a year. [an] Fear of redundancy can lower morale and productivity before any move takes place.\n\n[k] Losing experienced employees removes skills the firm has built up. [app] Tirana offers wages 35% lower, but Leicester workers already make the £55-cost jumpers beside a rail freight terminal. [an] Replacing experienced knitters would raise recruitment and training costs and risk quality problems.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower wages cut variable cost per jumper",
-            "Distance from buyers raises delivery cost and slows service"
+            "Relocation threatens local jobs and staff morale",
+            "Losing experienced workers removes built-up skills"
           ],
           "application_max_2": [
-            "35% lower wages in Tirana raise the £95 contribution on 4,300 jumpers",
-            "London buyers are 1,600 km away and Leicester has a rail freight terminal"
+            "4,300 wool jumpers made a year at Redcroft Textiles Ltd",
+            "35% lower wages in Tirana against Leicester's rail freight terminal"
           ],
           "analysis_max_2": [
-            "A higher contribution lifts profit above the 3,200-jumper break-even",
-            "Lost fashion-chain orders would erase the wage saving"
+            "Job uncertainty lowers morale and productivity",
+            "Replacing knitters raises recruitment and training costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "35% lower",
-            "£55 variable cost",
-            "£95 contribution",
+            "£55",
+            "£304,000",
+            "4,300 jumpers",
             "1,600 km",
-            "£304,000"
+            "Redcroft Textiles Ltd"
           ]
         }
       },
@@ -3086,29 +3096,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldercrest Furniture Ltd in deciding whether it should use a flow line for the large order.",
-        "model_answer": "Point 1: A flow line lets the 20 workers specialise [k]. Output beyond 5,600 shelves at £75 each would spread the £220,000 fixed costs and beat the 4,400-shelf break-even [app]. Unit costs fall and profit rises on the large order [an].\n\nPoint 2: Three product sizes compete for machine time [k]. Switching the flow line between sizes wastes setup time and the current batches of 100 keep flexibility for DIY stores [app]. Demand may end when the order finishes, leaving the line idle [an].",
+        "question_text": "Explain why producing extra bookshelves for stock could harm Aldercrest Furniture Ltd's cash flow.",
+        "model_answer": "[k] Holding stock ties up working capital in unsold materials and finished goods. [app] Each bookshelf carries a £25 variable cost and sells at £75 across 5,600 annual sales. [an] Cash tied up in shelves cannot pay wages, machine time or other bills until sales occur.\n\n[k] Stored finished goods can be damaged or become unwanted, forcing discounts. [app] Aldercrest makes three product sizes in batches of 100 for DIY stores. [an] If a size goes out of fashion, prices may fall below £75 or stock is written off.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow production raises output through specialisation",
-            "Switching between product sizes causes lost setup time"
+            "Stock ties up working capital in materials and goods",
+            "Stored finished goods risk damage or obsolescence"
           ],
           "application_max_2": [
-            "20 workers could push shelves past the 4,400-shelf break-even",
-            "Three product sizes need batches of 100 for DIY stores"
+            "£25 variable cost and 5,600 shelves a year at Aldercrest Furniture Ltd",
+            "Three product sizes made in batches of 100"
           ],
           "analysis_max_2": [
-            "Spreading £220,000 fixed costs over more shelves lowers unit cost",
-            "Idle flow capacity after the order would waste the investment"
+            "Tied-up cash cannot cover wages or other bills",
+            "Unwanted stock may be discounted below £75 or written off"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "20 workers",
+            "batches of 100",
             "5,600 shelves",
-            "£220,000",
-            "three product sizes",
-            "£50-contribution"
+            "£25",
+            "£75",
+            "Aldercrest Furniture Ltd"
           ]
         }
       },
@@ -3467,29 +3478,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmore Hosiery Ltd in deciding whether it should stop expanding.",
-        "model_answer": "Point 1: Halting growth avoids diseconomies of scale [k]. With four machines already causing coordination problems, the £224,400 fixed costs and 1,700-pair break-even could stabilise [app]. Protecting the 700-pair margin of safety avoids further cost rises [an].\n\nPoint 2: Better supervision and a new shift system could solve the coordination problems [k]. At Dunmore Hosiery Ltd the spare capacity of four machines could then raise output beyond 2,400 pairs [app]. Stopping growth could lose supermarket orders [an].\n\nConclusion: Pause expansion until the four machines run smoothly. With break-even at 1,700 pairs and waste continuing, fix coordination before adding more machines.",
+        "question_text": "Explain how Dunmore Hosiery Ltd could overcome its coordination problems.",
+        "model_answer": "[k] Clearer communication and reporting lines help managers coordinate more machines. [app] Dunmore has grown from two to four machines and average costs are rising through coordination problems. [an] Regular production updates and clear responsibilities reduce confusion and idle time.\n\n[k] Delegating to supervisors and training staff can ease the management burden as output grows. [app] The firm makes 2,400 pairs of cotton socks a year with fixed costs of £224,400. [an] Better supervision should lift machine use and lower average cost, restoring the benefit of scale.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stopping growth avoids diseconomies of scale",
-            "Better supervision can resolve coordination problems"
+            "Clear communication and reporting improve coordination",
+            "Delegation and supervisor training ease management burden"
           ],
           "application_max_2": [
-            "Four machines push the £224,400 fixed costs higher at Dunmore Hosiery Ltd",
-            "A new shift system could lift output beyond 2,400 pairs"
+            "Four machines after growth from two at Dunmore Hosiery Ltd",
+            "2,400 pairs a year with £224,400 fixed costs"
           ],
           "analysis_max_2": [
-            "A stable cost base protects the 700-pair margin of safety",
-            "Lost supermarket orders would reduce contribution"
+            "Fewer idle time and confusion lower unit costs",
+            "Better supervision restores economies of scale"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Four machines",
+            "four machines",
+            "2,400 pairs",
             "£224,400",
-            "1,700-pair break-even",
             "£88",
-            "£132"
+            "£220",
+            "Dunmore Hosiery Ltd"
           ]
         }
       },
@@ -3593,29 +3605,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakvale Toys Ltd in deciding whether it should choose a supplier audit over cheaper paint.",
-        "model_answer": "Point 1: An audit tackles the 2% chipped paint [k]. At Oakvale Toys Ltd that saves the £20 variable cost on returns and protects the £30 contribution on 9,500 toys [app]. Fewer defects push sales past the 7,000-toy break-even (£210,000 ÷ £30) and raise profit [an].\n\nPoint 2: Cheaper paint would cut the £20 variable cost [k]. But it may worsen chipping and the 30 returns from unhappy parents [app]. Saving a little per toy could cost more in returns and damage trust with gift shops [an].",
+        "question_text": "Explain why toy safety and quality standards matter for Oakvale Toys Ltd.",
+        "model_answer": "[k] Toys must meet safety regulations, especially for paint and small parts used by children. [app] Oakvale makes wooden stacking toys and 2% have chipped paint, with 30 returns a month from parents. [an] Paint that chips could expose children to hazards and trigger recalls or legal penalties.\n\n[k] Gift shops and parents expect durable safe products, so quality faults damage trust. [app] Oakvale sells 9,500 toys a year at £50 to gift shops. [an] Returns and complaints can lead shops to stop ordering, cutting sales and contribution.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Audits prevent defects at source",
-            "Cheaper materials lower unit cost but may reduce quality"
+            "Toys must comply with safety regulations",
+            "Parents and gift shops expect safe durable products"
           ],
           "application_max_2": [
-            "An audit saves the £20 variable cost on the 2% chipped toys",
-            "Cheaper paint could worsen the 30 monthly returns at Oakvale Toys Ltd"
+            "2% chipped paint and 30 monthly returns at Oakvale Toys Ltd",
+            "9,500 wooden stacking toys a year sold at £50"
           ],
           "analysis_max_2": [
-            "Fewer returns push sales past the 7,000-toy break-even",
-            "Poorer paint would raise returns and harm gift-shop orders"
+            "Chipped paint risks hazards, recalls and penalties",
+            "Returns can make gift shops switch suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2% chipped paint",
-            "30 monthly returns",
+            "2%",
+            "30 returns",
+            "9,500 toys",
             "£20",
             "£50",
-            "£30"
+            "Oakvale Toys Ltd"
           ]
         }
       },
@@ -3719,29 +3732,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sableford Chemicals Ltd in deciding whether it should move to Rotterdam.",
-        "model_answer": "Point 1: A quicker environmental permit would bring output forward [k]. With drums at £400 the £250 contribution would cover the £325,000 fixed costs at the 1,300-drum break-even sooner [app]. Earlier production raises profit and widens the 700-drum margin of safety [an].\n\nPoint 2: Moving adds 90 km to deliveries to German customers [k]. The Antwerp plant uses the port to import solvents cheaply [app]. Losing that access and longer deliveries raise the £150 variable cost and could erase the benefit [an].",
+        "question_text": "Explain why an environmental permit is important to Sableford Chemicals Ltd's operations.",
+        "model_answer": "[k] An environmental permit is a legal licence setting limits on emissions and waste. [app] Sableford blends industrial cleaners in Antwerp and uses the port to import solvents. [an] Operating without a valid permit could lead to fines or closure of the plant.\n\n[k] Meeting permit conditions requires monitoring and investment in pollution controls. [app] Sableford handles 2,000 drums a year at £400 each with £150 variable cost. [an] Failing limits could stop production and lose customer contracts, so compliance protects steady output.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A faster permit allows earlier production",
-            "Greater distance and lost port access raise costs"
+            "Environmental permits set legal emission and waste limits",
+            "Compliance requires monitoring and pollution control investment"
           ],
           "application_max_2": [
-            "A quicker permit reaches the 1,300-drum break-even sooner",
-            "90 km extra delivery from Rotterdam raises costs on 2,000 drums"
+            "Industrial cleaners blended in Antwerp by Sableford Chemicals Ltd",
+            "2,000 drums a year at £400 with £150 variable cost"
           ],
           "analysis_max_2": [
-            "Earlier output lifts profit above break-even",
-            "Higher logistics costs reduce the £250 contribution"
+            "Operating without a permit risks fines or closure",
+            "Breaching limits stops output and loses contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "faster permit",
-            "£325,000",
-            "1,300-drum break-even",
+            "Antwerp",
+            "Rotterdam",
             "90 km",
-            "£150 variable cost"
+            "£325,000",
+            "150 drums",
+            "Sableford Chemicals Ltd"
           ]
         }
       },
@@ -4098,29 +4112,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornfield Laundry Ltd in deciding whether it should install the £90,000 water-recycling system.",
-        "model_answer": "Point 1: Recycling would cut the 60 litres used per kilogram [k]. Lower water bills reduce fixed costs at Thornfield Laundry Ltd, helping cover the £214,500 costs [app]. Profit rises above the 1,100-load break-even (£214,500 ÷ £195) on 1,600 loads [an].\n\nPoint 2: The system costs £90,000 [k]. Hospitals may demand even stricter washing standards [app]. The 25% heat loss still needs attention, so spending on water alone may not solve all waste [an].\n\nConclusion: Install the system if water charges keep rising. With a limited 500-load margin of safety, also plan to replace the heat-losing dryers.",
+        "question_text": "Explain why hospitals might demand high environmental standards from their laundry supplier.",
+        "model_answer": "[k] Hospitals are increasingly assessed on their environmental footprint and supply chain. [app] Thornfield washes uniforms for hospitals in Amsterdam and its machines use 60 litres of water per kilogram. [an] Choosing a water- and energy-efficient laundry helps hospitals meet sustainability targets and protect their reputation.\n\n[k] Hospitals also require strict hygiene and reliable service from contractors. [app] Thornfield Laundry Ltd handles 1,600 loads a year for hospitals, where clean uniforms are essential. [an] A supplier investing in efficiency and quality shows commitment, reducing the risk of contract loss.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Water recycling cuts usage and bills",
-            "High capital cost and other waste need attention"
+            "Hospitals face environmental footprint assessments",
+            "Hospitals require strict hygiene and reliable contractors"
           ],
           "application_max_2": [
-            "Lower water bills help cover the £214,500 fixed costs on 1,600 loads",
-            "The £90,000 outlay competes with the 25% heat loss"
+            "60 litres of water per kilogram at Thornfield Laundry Ltd",
+            "25% heat lost from dryers over 1,600 loads"
           ],
           "analysis_max_2": [
-            "Profit rises above the 1,100-load break-even",
-            "Unaddressed heat loss limits the overall saving"
+            "Efficient laundry helps hospitals meet sustainability targets",
+            "Efficiency investment shows commitment and protects contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "60 litres",
             "25%",
-            "£214,500",
-            "£195",
-            "water-recycling system"
+            "1,600 loads",
+            "£105",
+            "£300",
+            "Thornfield Laundry Ltd"
           ]
         }
       },
@@ -4224,29 +4239,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinegrove Furniture Ltd in deciding whether it should expand output to gain economies of scale.",
-        "model_answer": "Point 1: More chairs spread the £211,200 fixed costs [k]. With 8,000 chairs at £55 the £33 contribution covers costs at the 6,400-chair break-even [app]. Greater volume widens the 1,600-chair margin of safety and raises profit [an].\n\nPoint 2: 8,000 chairs already rely on distributor orders [k]. Extra output could leave unsold stock at Pinegrove Furniture Ltd [app]. Holding stock would tie up cash and could force discounting [an].\n\nConclusion: Expand only with firm distributor contracts. The 1,600-chair margin of safety is moderate, and scale helps only when demand exists.",
+        "question_text": "Explain why expanding Pinegrove Furniture Ltd too quickly could raise average costs.",
+        "model_answer": "[k] As output grows, coordinating more production can create communication delays and inefficiency. [app] Pinegrove already makes 8,000 office chairs a year on its assembly line. [an] Slower decisions and idle time can make each chair cost more despite higher volume.\n\n[k] Extra management and supervision layers add fixed overheads without adding output. [app] The firm carries £211,200 fixed costs and a £22 variable cost per chair. [an] Added supervisory salaries raise fixed costs, so scale may stop lowering unit cost.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher volume spreads fixed costs",
-            "Extra output without demand creates unsold stock"
+            "Coordination and communication delays arise as output grows",
+            "Extra management layers add fixed overheads"
           ],
           "application_max_2": [
-            "8,000 chairs spread the £211,200 fixed costs",
-            "Distributor orders at Pinegrove Furniture Ltd limit safe expansion"
+            "8,000 office chairs a year at Pinegrove Furniture Ltd",
+            "£211,200 fixed costs and £22 variable cost per chair"
           ],
           "analysis_max_2": [
-            "Wider margin of safety raises profit",
-            "Unsold chairs tie up cash and force discounts"
+            "Idle time and slower decisions raise cost per chair",
+            "Supervisory salaries can stop scale lowering unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£211,200",
             "8,000 chairs",
-            "6,400-chair break-even",
+            "£211,200",
             "£22",
-            "£33"
+            "£55",
+            "£33",
+            "Pinegrove Furniture Ltd"
           ]
         }
       },
@@ -4479,29 +4495,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glenhaven Textiles Ltd in deciding whether it should move to Fes.",
-        "model_answer": "Point 1: Wages 40% lower in Fes would cut the £48 variable cost [k]. On 4,500 towels at £120 the £72 contribution would lift profit above the 3,500-towel break-even (£252,000 ÷ £72) [app]. The saving widens the 1,000-towel margin of safety [an].\n\nPoint 2: Most customers are in Dublin, 2,200 km farther away [k]. The present mill is near a motorway that keeps freight cheap [app]. Longer delivery to hotels could lose orders and cancel the wage saving [an].\n\nConclusion: Stay in Galway because quick delivery to hotel customers matters more for towels. The 1,000-towel margin of safety does not justify the freight risk.",
+        "question_text": "Explain why Glenhaven Textiles Ltd might need to train new workers if it moves to Fes.",
+        "model_answer": "[k] Workers in a new location may lack the weaving skills used in existing mills. [app] Glenhaven currently weaves cotton towels in Galway, where wages are 40% higher than in Fes. [an] Cheaper labour in Fes may need training before workers match the existing standard.\n\n[k] Training teaches quality standards and safe machine use. [app] The firm makes 4,500 towels a year selling at £120 with a £48 variable cost. [an] Training adds short-term cost and slows output while learners gain speed, delaying wage savings.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower wages cut unit cost",
-            "Greater distance from customers raises freight costs"
+            "Local labour may lack mill-specific weaving skills",
+            "Training teaches quality standards and machine safety"
           ],
           "application_max_2": [
-            "40% lower wages in Fes raise the £72 contribution on 4,500 towels",
-            "The Galway mill near a motorway serves Dublin 2,200 km closer"
+            "Wages 40% lower in Fes than Galway for Glenhaven Textiles Ltd",
+            "4,500 towels a year at £120 with £48 variable cost"
           ],
           "analysis_max_2": [
-            "Profit rises above the 3,500-towel break-even",
-            "Lost hotel orders would erase the wage saving"
+            "Training is needed before output meets the existing standard",
+            "Training costs and slow learning delay wage savings"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "40% lower",
-            "£48 variable cost",
-            "£72 contribution",
+            "4,500 towels",
+            "£48",
+            "£120",
             "2,200 km",
-            "£252,000"
+            "Glenhaven Textiles Ltd"
           ]
         }
       },
@@ -4605,29 +4622,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowfield Engineering Ltd in deciding whether it should switch to cellular layouts.",
-        "model_answer": "Point 1: Cells bring the five machines together and cut movement [k]. Faster flow could clear the two-week backlog and raise output beyond 4,000 gearboxes at £150 each [app]. Sales past the 2,800-gearbox break-even (£252,000 ÷ £90) would widen the 1,200-gearbox margin of safety [an].\n\nPoint 2: Reorganising five machines costs time [k]. Small teams may duplicate tools at Harrowfield Engineering Ltd [app]. Disruption could delay gearboxes for farm machinery and reduce short-term output [an].\n\nConclusion: Trial one cell before a full switch. The 1,200-gearbox margin of safety is healthy, but a full change risks disrupting current orders.",
+        "question_text": "Explain the benefits of Harrowfield Engineering Ltd's existing process layout.",
+        "model_answer": "[k] A process layout groups similar machines together, so each department handles one type of operation. [app] Harrowfield has five machines grouped by process, making 4,000 gearboxes a year for farm machinery. [an] The arrangement can handle varied gearbox designs because each operation is accessed separately.\n\n[k] Grouping similar machines lets specialist supervisors share equipment and skills. [app] The Coventry firm's two-week order backlog shows work moving between stations. [an] Keeping machines together supports flexibility and machine utilisation even though movement adds time.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cells reduce movement and speed flow",
-            "Reorganisation causes disruption and duplicated tools"
+            "Process layout groups similar machines by operation",
+            "Grouping machines enables specialist supervision and shared equipment"
           ],
           "application_max_2": [
-            "Five machines could clear the two-week backlog",
-            "Tool duplication at Harrowfield Engineering Ltd adds cost"
+            "Five machines grouped by process at Harrowfield Engineering Ltd",
+            "4,000 gearboxes a year and a two-week backlog"
           ],
           "analysis_max_2": [
-            "Higher output lifts profit past the 2,800-gearbox break-even",
-            "Disruption could delay farm machinery orders"
+            "Varied designs can be handled flexibly",
+            "Flexibility and utilisation remain despite movement time"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "five machines",
-            "two-week backlog",
             "4,000 gearboxes",
+            "two-week backlog",
             "£60",
-            "£90"
+            "£150",
+            "Harrowfield Engineering Ltd"
           ]
         }
       },
@@ -4986,29 +5004,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelvingrove Labels Ltd in deciding whether it should match the rival's price cut.",
-        "model_answer": "Point 1: Matching would help keep sales of 6,500 self-adhesive labels [k]. That revenue covers the £218,400 fixed costs at Kelvingrove Labels Ltd [app]. Holding volume may protect relationships with food producers [an].\n\nPoint 2: A lower £60 price cuts the £42 contribution [k]. The 5,200-roll break-even rises and the 1,300-roll margin of safety shrinks [app]. A price war with the rival could reduce profit across all labels [an].\n\nConclusion: Do not match fully; offer a small discount on large rolls only. The thin 1,300-roll margin of safety means protect contribution rather than chase the rival.",
+        "question_text": "Explain how Kelvingrove Labels Ltd could compete without cutting its price.",
+        "model_answer": "[k] Non-price competition uses quality, reliability and service to win customers instead of lower prices. [app] Kelvingrove sells 6,500 rolls of self-adhesive labels a year at £60 with a £42 contribution. [an] Reliable printing quality gives food producers a reason to stay without matching the rival's discount.\n\n[k] Building close customer relationships and dependable delivery encourages loyalty. [app] Kelvingrove already supplies food producers who need labels to keep production running. [an] Offering fast reorders and consistent lead times can protect sales while preserving the £42 margin.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching a price cut can retain volume",
-            "A price cut reduces contribution and raises break-even"
+            "Non-price competition uses quality and service",
+            "Customer relationships and dependable delivery build loyalty"
           ],
           "application_max_2": [
-            "Matching protects 6,500 rolls covering £218,400 fixed costs",
-            "A lower £60 price pushes the 5,200-roll break-even up"
+            "6,500 rolls a year at £60 with £42 contribution at Kelvingrove Labels Ltd",
+            "Food producers needing reliable label supply"
           ],
           "analysis_max_2": [
-            "Retained sales keep food producers loyal",
-            "A price war would erode profit on all rolls"
+            "Quality gives food producers reason to stay without discounting",
+            "Fast reorders protect sales while keeping £42 margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£60 price",
-            "£42 contribution",
-            "5,200-roll break-even",
-            "£18 variable cost",
-            "1,300-roll margin of safety"
+            "6,500 rolls",
+            "£60",
+            "£18",
+            "£42",
+            "£218,400",
+            "Kelvingrove Labels Ltd"
           ]
         }
       },
@@ -5112,29 +5131,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlbrook Gloves Ltd in deciding whether it should replace sampling with 100% electronic testing.",
-        "model_answer": "Point 1: 100% testing would catch the 3% leaking gloves [k]. At Marlbrook Gloves Ltd that protects the £135 contribution on 3,300 boxes and avoids the two rejected consignments [app]. Fewer defects push sales past the 2,400-box break-even (£324,000 ÷ £135) and raise profit [an].\n\nPoint 2: Testing every box needs equipment [k]. It may slow the 3,300 boxes for hospitals [app]. With a 900-box margin of safety, delays could threaten supply contracts [an].\n\nConclusion: Adopt 100% testing for hospital orders. The modest margin of safety and serious safety defects justify the cost.",
+        "question_text": "Explain why product reliability is critical for Marlbrook Gloves Ltd's hospital customers.",
+        "model_answer": "[k] Surgical gloves are medical products where a leak can expose patients and staff to infection. [app] About 3% of Marlbrook's gloves fail the leak test and two consignments were rejected last month. [an] Defective gloves could cause harm and expose the firm to legal claims.\n\n[k] Hospitals require guaranteed quality from medical suppliers and audit their performance. [app] Marlbrook produces 3,300 boxes a year selling at £225 for hospital use. [an] Repeated rejections erode hospital confidence and can lose contracts worth more than the faulty boxes.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Full testing catches more faulty gloves",
-            "Testing every box needs equipment and time"
+            "Surgical gloves are medical safety products",
+            "Hospitals demand guaranteed quality and audit suppliers"
           ],
           "application_max_2": [
-            "Protect the £135 contribution on 3,300 boxes for hospitals",
-            "Equipment costs at Marlbrook Gloves Ltd may slow output"
+            "3% leak-test failures and two rejected consignments at Marlbrook Gloves Ltd",
+            "3,300 boxes a year sold at £225"
           ],
           "analysis_max_2": [
-            "Fewer leaks push sales past the 2,400-box break-even",
-            "Slower testing could risk hospital supply"
+            "Leaks risk patient harm and legal claims",
+            "Rejections erode confidence and risk hospital contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3% leaking gloves",
-            "two rejected consignments",
+            "3%",
+            "two consignments",
+            "3,300 boxes",
             "£90",
-            "£135",
-            "100% electronic testing"
+            "£225",
+            "Marlbrook Gloves Ltd"
           ]
         }
       },
@@ -5367,20 +5387,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunsmuir Weaving Ltd in deciding whether it should group orders by colour.",
-        "model_answer": "Point 1: Grouping by colour cuts the three-hour changeovers [k]. The six looms on two shifts could produce more than 1,200 metres of denim at £600 each [app]. Sales past the 850-metre break-even (£272,000 ÷ £320) would raise profit [an].\n\nPoint 2: Holding orders until a shade is large enough may delay deliveries to jeans brands [k]. Dunsmuir Weaving Ltd keeps only a 350-metre margin of safety [app]. Late deliveries could lose customers and erase the productivity gain [an].\n\nConclusion: Group orders only when delivery dates allow. With a narrow 350-metre margin of safety, protect jeans-brand deadlines first.",
+        "question_text": "Explain why colour consistency matters to Dunsmuir Weaving Ltd's jeans-brand customers.",
+        "model_answer": "[k] Jeans brands need every denim metre to match in shade so garments look consistent. [app] Dunsmuir's six looms switch between shades, with changeovers taking three hours. [an] Variation between runs could make a brand's jeans differ and force the denim to be rejected.\n\n[k] Consistent fabric quality protects the weaving firm's reputation with large buyers. [app] Dunsmuir produces 1,200 metres of denim a year at £600 per metre for jeans brands. [an] A faulty shade run risks losing repeat contracts and wasting material, so quality control supports sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grouping orders reduces changeover downtime",
-            "Holding orders can delay customer deliveries"
+            "Garment brands need consistent denim shade across runs",
+            "Consistent fabric quality protects reputation with buyers"
           ],
           "application_max_2": [
-            "Six looms gain time from cutting three-hour changeovers",
-            "A 350-metre margin of safety limits risk at Dunsmuir Weaving Ltd"
+            "Six looms switching shades with three-hour changeovers at Dunsmuir Weaving Ltd",
+            "1,200 metres a year at £600 per metre"
           ],
           "analysis_max_2": [
-            "Higher output lifts profit past the 850-metre break-even",
-            "Late orders to jeans brands could cut sales"
+            "Shade variation makes jeans differ and denim get rejected",
+            "Faulty shade runs risk repeat contracts and wasted material"
           ]
         },
         "qwen_marking_keys": {
@@ -5388,8 +5408,9 @@
             "three hours",
             "six looms",
             "1,200 metres",
-            "£272,000",
-            "£280"
+            "£280",
+            "£600",
+            "Dunsmuir Weaving Ltd"
           ]
         }
       },
@@ -5493,29 +5514,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Engineering Ltd in deciding whether it should buy the £80,000 robotic cell.",
-        "model_answer": "Point 1: Robotic finishing would remove the 5% sharp edges [k]. At Cobalt Engineering Ltd that protects the £39 contribution on 7,300 parts and helps beat the 5,800-part break-even (£226,200 ÷ £39) [app]. Fewer rejects and faster work raise profit [an].\n\nPoint 2: The cell costs £80,000 [k]. Reprogramming for different engine parts takes time [app]. With a 1,500-part margin of safety, lost flexibility could hurt if product mixes change [an].\n\nConclusion: Buy if the same part stays in production. The healthy margin of safety supports it, but check that reprogramming will not be frequent.",
+        "question_text": "Explain how a robotic finishing cell could improve health and safety at Cobalt Engineering Ltd.",
+        "model_answer": "[k] Robots can take over repetitive hazardous tasks, reducing workers' exposure to injury. [app] Manual deburring leaves sharp edges on 5% of parts at Cobalt Engineering Ltd. [an] Using a robotic cell would remove workers from handling sharp aluminium edges by hand.\n\n[k] Programmed machine movements make hazardous finishing more controlled than manual work. [app] The £80,000 cell would handle finishing for 7,300 engine parts a year. [an] Fewer cuts and handling accidents lower compensation costs and absenteeism, raising productivity.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robotic finishing cuts defects and saves labour",
-            "Reprogramming reduces flexibility"
+            "Robots take over hazardous repetitive tasks",
+            "Programmed machine movements improve control and safety"
           ],
           "application_max_2": [
-            "Cutting 5% sharp edges protects the £39 contribution on 7,300 parts",
-            "Different engine parts need time to reprogramme"
+            "Sharp edges on 5% of parts from manual deburring at Cobalt Engineering Ltd",
+            "£80,000 cell finishing 7,300 engine parts a year"
           ],
           "analysis_max_2": [
-            "Higher output lifts profit past the 5,800-part break-even",
-            "Frequent reprogramming would reduce the benefit"
+            "Workers avoid handling sharp aluminium edges by hand",
+            "Fewer accidents cut compensation and absenteeism"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% sharp edges",
-            "£26",
-            "£39",
+            "5%",
+            "£80,000",
             "7,300 parts",
-            "£226,200"
+            "£26",
+            "£65",
+            "Cobalt Engineering Ltd"
           ]
         }
       },
@@ -5619,29 +5641,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Verdant Growers Ltd in deciding whether it should install drip lines and solar pumps.",
-        "model_answer": "Point 1: Drip lines cut the 30% water loss and solar pumps cut power costs [k]. At Verdant Growers Ltd that helps cover the £259,000 fixed costs on 2,000 crates [app]. Savings lift profit above the 1,400-crate break-even (£259,000 ÷ £185) and widen the 600-crate margin of safety [an].\n\nPoint 2: The outlay is £75,000 [k]. Solar output falls on cloudy days at Almeria [app]. Unreliable power could leave the greenhouse short when tomatoes need irrigation [an].\n\nConclusion: Install drip lines first. The 600-crate margin of safety is modest and water saving is more certain than solar power.",
+        "question_text": "Explain why water scarcity is a major risk for Verdant Growers Ltd.",
+        "model_answer": "[k] Greenhouse tomatoes need reliable irrigation, so a water shortage directly limits output. [app] Older channels at Verdant Growers Ltd lose 30% of water before reaching the vines. [an] In dry periods the farm may not have enough water for all 2,000 crates of tomatoes.\n\n[k] Water scarcity raises the cost of supply and invites stricter regulation. [app] The Almeria grower uses water for 2,000 crates selling at £300 each with £115 variable cost. [an] Higher water charges or limits would squeeze the £185 contribution, making drip lines valuable.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Drip lines and solar power cut resource costs",
-            "Solar output depends on weather"
+            "Irrigation water is essential to greenhouse output",
+            "Scarcity raises water costs and brings regulation"
           ],
           "application_max_2": [
-            "Water and power savings help cover £259,000 on 2,000 crates",
-            "Cloudy days at Almeria limit solar pumps"
+            "30% water lost before reaching vines at Verdant Growers Ltd",
+            "2,000 crates at £300 with £115 variable cost"
           ],
           "analysis_max_2": [
-            "Profit rises above the 1,400-crate break-even",
-            "Variable solar power could disrupt irrigation"
+            "Dry periods limit water for all 2,000 crates",
+            "Higher charges squeeze £185 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30% water loss",
-            "£259,000",
-            "solar pumps",
-            "£185",
-            "drip lines"
+            "30%",
+            "£75,000",
+            "2,000 crates",
+            "£115",
+            "£300",
+            "Verdant Growers Ltd"
           ]
         }
       },
@@ -6128,20 +6151,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramleigh Foods Ltd in deciding whether it should buy a second labeller.",
-        "model_answer": "Point 1: A second labeller would ease the bottleneck [k]. The three shifts could raise output beyond 4,100 meals at £180 each and beat the 3,100-meal break-even (£334,800 ÷ £108) [app]. Extra capacity widens the 1,000-meal margin of safety as supermarket orders rise [an].\n\nPoint 2: The labeller adds fixed costs to the £334,800 total [k]. At Bramleigh Foods Ltd meals may not grow if supermarket orders fall [app]. Idle equipment would raise the break-even and reduce profit [an].\n\nConclusion: Buy once a supermarket contract confirms volume. A healthy 1,000-meal margin of safety supports it, but extra capacity must be used.",
+        "question_text": "Explain how Bramleigh Foods Ltd could reduce the effect of its labelling bottleneck without buying a second labeller.",
+        "model_answer": "[k] Improving maintenance and staffing at the bottleneck can raise its effective capacity. [app] A slow labelling station holds back three shifts producing 4,100 chilled ready meals a year. [an] Preventive servicing and overtime at labelling could release extra meals without new capital equipment.\n\n[k] Reducing label changes and standardising pack sizes cuts downtime at the bottleneck. [app] The Norwich line makes meals selling at £180 with a £72 variable cost. [an] Faster changeovers let the three shifts use the labeller more fully while supermarket orders rise.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Removing a bottleneck raises output",
-            "New equipment adds fixed costs"
+            "Better maintenance and staffing raise bottleneck capacity",
+            "Fewer label changes and standard packs cut downtime"
           ],
           "application_max_2": [
-            "Three shifts could push output past the 3,100-meal break-even",
-            "A second labeller raises the £334,800 fixed costs"
+            "Slow labelling station holding back three shifts at Bramleigh Foods Ltd",
+            "4,100 meals a year at £180 with £72 variable cost"
           ],
           "analysis_max_2": [
-            "More meals widen the 1,000-meal margin of safety",
-            "Unused capacity would lift break-even and cut profit"
+            "Servicing and overtime release meals without new equipment",
+            "Faster changeovers use labeller capacity more fully"
           ]
         },
         "qwen_marking_keys": {
@@ -6150,7 +6173,8 @@
             "4,100 meals",
             "£334,800",
             "£72",
-            "£108"
+            "£180",
+            "Bramleigh Foods Ltd"
           ]
         }
       },
@@ -6254,29 +6278,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelweave Fabrics Ltd in deciding whether it should buy the £65,000 software.",
-        "model_answer": "Point 1: Automatic tension could cut the 4% weave faults [k]. At Kestrelweave Fabrics Ltd that protects the £52 contribution on 7,000 rolls and helps beat the 5,400-roll break-even (£280,800 ÷ £52) [app]. Fewer faults and stoppages raise profit [an].\n\nPoint 2: The software costs £65,000 [k]. Operators need training to use the sensor data [app]. Without training the software may not reduce faults on technical fabrics [an].\n\nConclusion: Buy after training staff. The 1,600-roll margin of safety is healthy, but technology only pays off if workers act on readings.",
+        "question_text": "Explain why technical fabrics for outdoor gear demand high quality standards.",
+        "model_answer": "[k] Outdoor gear relies on fabric strength and weather resistance, which depend on a fault-free weave. [app] At Kestrelweave 4% of rolls still have weave faults despite sensors logging stoppages. [an] A weak or flawed roll could fail in use, causing returns and damaging outdoor brands' trust.\n\n[k] Technical buyers specify tight tolerances, so rejected fabric raises supply-chain costs. [app] Kestrelweave supplies 7,000 rolls a year at £80 each to outdoor gear makers. [an] Losing a roll means wasted £28 variable cost and possible delayed orders, reducing profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tension software reduces faults",
-            "Training is needed to use data effectively"
+            "Outdoor fabrics need fault-free strength and weather resistance",
+            "Technical buyers specify tight quality tolerances"
           ],
           "application_max_2": [
-            "Cutting 4% faults protects the £52 contribution on 7,000 rolls",
-            "Operators at Kestrelweave Fabrics Ltd need training"
+            "4% of rolls with weave faults at Kestrelweave Fabrics Ltd",
+            "7,000 rolls a year at £80 each"
           ],
           "analysis_max_2": [
-            "Higher output lifts profit past the 5,400-roll break-even",
-            "Without training faults may persist"
+            "Flawed fabric fails in use and damages brand trust",
+            "Rejected rolls waste £28 variable cost and delay orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4% weave faults",
-            "£28",
-            "£52",
+            "4%",
             "7,000 rolls",
-            "£280,800"
+            "£28",
+            "£80",
+            "£65,000",
+            "Kestrelweave Fabrics Ltd"
           ]
         }
       },
@@ -6637,29 +6662,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Springvale Bottlers Ltd in deciding whether it should add automatic fill-level checks.",
-        "model_answer": "Point 1: Automatic checks would cut the 2% underfilled bottles [k]. At Springvale Bottlers Ltd that protects the £56 contribution on 5,500 bottles and cuts the £34 waste [app]. Fewer rejects push sales past the 4,300-bottle break-even (£240,800 ÷ £56) [an].\n\nPoint 2: The checks need equipment [k]. They may slow the line at Springvale Bottlers Ltd [app]. With a 1,200-bottle margin of safety, a slower line could limit output [an].\n\nConclusion: Add the checks because underfilled bottles risk legal trouble. The healthy 1,200-bottle margin of safety can absorb any small slowdown.",
+        "question_text": "Explain why underfilled bottles are a serious problem for Springvale Bottlers Ltd.",
+        "model_answer": "[k] Selling bottles below the stated volume breaks weights and measures law. [app] About 2% of Springvale's bottles are underfilled and 25 complaints arrived last month. [an] Trading standards action could bring fines and force costly recalls from supermarket shelves.\n\n[k] Consumers and supermarkets expect accurate quantities, so short fills damage trust. [app] Springvale sells 5,500 bottles of sparkling water a year at £90 each to supermarkets. [an] Repeated complaints risk delisting, cutting sales and the £56 contribution per bottle.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fill checks reduce defective bottles",
-            "Equipment and slower lines are drawbacks"
+            "Short measures breach weights and measures law",
+            "Consumers and supermarkets expect accurate quantities"
           ],
           "application_max_2": [
-            "Cutting 2% underfilled bottles protects the £56 contribution",
-            "Equipment cost at Springvale Bottlers Ltd may slow output"
+            "2% underfilled bottles and 25 monthly complaints at Springvale Bottlers Ltd",
+            "5,500 bottles a year at £90 each"
           ],
           "analysis_max_2": [
-            "Sales rise past the 4,300-bottle break-even",
-            "A slower line could reduce total bottles filled"
+            "Fines and recalls could follow trading standards action",
+            "Delisting risk cuts sales and the £56 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2% underfilled bottles",
+            "2%",
             "25 complaints",
+            "5,500 bottles",
             "£34",
-            "£56",
-            "automatic fill-level checks"
+            "£90",
+            "Springvale Bottlers Ltd"
           ]
         }
       },
@@ -7149,29 +7175,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glenmoor Fisheries Ltd in deciding whether it should buy the £70,000 digester.",
-        "model_answer": "Point 1: A digester would use the 16% offal and cut disposal costs [k]. Biogas would replace gas for dryers, cutting costs on 1,350 trays [app]. Savings lift profit above the 950-tray break-even (£261,250 ÷ £275) [an].\n\nPoint 2: The digester costs £70,000 [k]. Offal collection needs hygiene care at Glenmoor Fisheries Ltd [app]. With a thin 400-tray margin of safety, savings may be uncertain [an].\n\nConclusion: Install only if gas prices stay high. The 400-tray margin of safety is thin, so uncertain savings do not justify the outlay.",
+        "question_text": "Explain why restaurants might prefer to buy fish from a processor that reduces its environmental impact.",
+        "model_answer": "[k] Restaurants face customer and regulatory pressure to show sustainable sourcing. [app] Glenmoor processes fish fillets for restaurants and 16% of each catch becomes offal. [an] Choosing a processor that turns waste into biogas helps restaurants reduce their environmental footprint.\n\n[k] Restaurants protect their brand from suppliers with poor waste practices. [app] Glenmoor handles 1,350 trays a year selling at £450 with a £275 contribution. [an] A greener supplier lowers the risk of criticism, helping Glenmoor keep contracts and prices.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digester cuts waste and fuel costs",
-            "Outlay and hygiene needs are drawbacks"
+            "Restaurants face pressure to show sustainable sourcing",
+            "Restaurants protect brand from poor supplier waste practices"
           ],
           "application_max_2": [
-            "16% offal and gas costs at Glenmoor Fisheries Ltd",
-            "The £70,000 digester needs careful offal handling"
+            "16% of each catch becomes offal at Glenmoor Fisheries Ltd",
+            "1,350 trays a year at £450 with £275 contribution"
           ],
           "analysis_max_2": [
-            "Profit rises above the 950-tray break-even",
-            "Uncertain savings limit the benefit"
+            "Biogas from waste helps restaurants cut environmental footprint",
+            "Greener supply protects contracts and prices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "16% offal",
-            "£261,250",
-            "biogas",
-            "£275",
-            "digester"
+            "16%",
+            "1,350 trays",
+            "£175",
+            "£450",
+            "£70,000",
+            "Glenmoor Fisheries Ltd"
           ]
         }
       },
@@ -7275,29 +7302,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollybank Pharmaceuticals Ltd in deciding whether it should use larger batches.",
-        "model_answer": "Point 1: Larger runs cut the £355,200 overheads per bottle [k]. The 3,700-bottle break-even falls and output of 5,000 at £160 raises the £96 contribution [app]. Average cost falls and profit rises [an].\n\nPoint 2: Two products share the line at Hollybank Pharmaceuticals Ltd [k]. Longer runs may leave one vitamin out of stock for chemists [app]. Stockouts could lose sales despite lower unit costs [an].\n\nConclusion: Increase batch size only for the faster-selling product. The 1,300-bottle margin of safety is moderate, so supply must stay balanced.",
+        "question_text": "Explain why strict cleaning between batches matters for Hollybank Pharmaceuticals Ltd's quality.",
+        "model_answer": "[k] Cleaning between batches prevents traces of one vitamin contaminating the next product. [app] Hollybank makes vitamin tablets for chemists with two products sharing the line. [an] Residue from one tablet type could spoil a batch and make it unsafe for chemists to sell.\n\n[k] Pharmaceutical production must meet strict hygiene and quality standards, with batch traceability. [app] The Basel firm produces 5,000 bottles a year selling at £160 with £64 variable cost. [an] A contaminated batch could trigger a recall, regulatory action and loss of chemist trust.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Larger batches lower unit costs",
-            "Shared line risks stockouts"
+            "Cleaning prevents cross-contamination between products",
+            "Pharmaceutical batches must meet hygiene and traceability standards"
           ],
           "application_max_2": [
-            "Larger runs lower the 3,700-bottle break-even",
-            "Two products share the line at Hollybank Pharmaceuticals Ltd"
+            "Two vitamin products sharing the line at Hollybank Pharmaceuticals Ltd",
+            "5,000 bottles a year at £160 with £64 variable cost"
           ],
           "analysis_max_2": [
-            "Lower average cost raises profit",
-            "Stockouts of one tablet lose chemist sales"
+            "Residue could spoil a batch and make it unsafe",
+            "Contamination could cause recall, regulatory action and lost trust"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£355,200",
-            "3,700-bottle break-even",
+            "two products",
+            "5,000 bottles",
             "£64",
-            "£96",
-            "5,000 bottles"
+            "£160",
+            "£355,200",
+            "Hollybank Pharmaceuticals Ltd"
           ]
         }
       },
@@ -7401,29 +7429,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Briarwood Furniture Ltd in deciding whether it should add frame life-testing.",
-        "model_answer": "Point 1: Life-testing would cut the 5% frame faults [k]. At Briarwood Furniture Ltd that saves the £44 variable cost and protects the £76 contribution on 5,200 sofas [app]. Fewer warranty claims push sales past the 4,100-sofa break-even (£311,600 ÷ £76) [an].\n\nPoint 2: Testing every frame adds time and cost to 5,200 sofas [k]. At Briarwood Furniture Ltd this could delay deliveries to furniture stores [app]. With a 1,100-sofa margin of safety, extra cost must be controlled [an].\n\nConclusion: Test every frame while claims are high. The 1,100-sofa margin of safety is healthy, but returns damage trust with stores.",
+        "question_text": "Explain why warranty claims are costly for Briarwood Furniture Ltd beyond replacing faulty sofas.",
+        "model_answer": "[k] A warranty obliges the seller to repair or replace faulty goods, creating extra service costs. [app] Warranty claims have doubled at Briarwood Furniture Ltd, where 5% of sofa frames develop faults. [an] Collecting, repairing and replacing sofas consumes labour and transport spending beyond the £44 variable cost.\n\n[k] Repeated claims signal poor reliability and can damage relationships with furniture stores. [app] Briarwood sells 5,200 fabric sofas a year at £120 to furniture stores. [an] Stores may switch to more reliable suppliers, cutting orders and damaging the firm's reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Frame testing reduces faults and claims",
-            "Testing adds time and cost"
+            "Warranties create repair and replacement costs",
+            "Repeated claims signal poor reliability to retailers"
           ],
           "application_max_2": [
-            "Cutting 5% faults protects the £76 contribution on 5,200 sofas",
-            "Testing delays deliveries to furniture stores"
+            "Doubled warranty claims and 5% frame faults at Briarwood Furniture Ltd",
+            "5,200 sofas a year sold at £120"
           ],
           "analysis_max_2": [
-            "Fewer claims push sales past the 4,100-sofa break-even",
-            "Added testing cost narrows the margin"
+            "Servicing claims adds labour and transport cost",
+            "Stores may switch suppliers, cutting orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% faults",
-            "warranty claims",
+            "5%",
+            "5,200 sofas",
             "£44",
             "£120",
-            "life-test"
+            "£311,600",
+            "Briarwood Furniture Ltd"
           ]
         }
       },
@@ -7527,29 +7556,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsford Plastics Ltd in deciding whether it should move to Tallinn.",
-        "model_answer": "Point 1: Tax incentives in Tallinn would cut the £288,000 fixed costs [k]. With boxes at £260 the £160 contribution would lift profit above the 1,800-box break-even (£288,000 ÷ £160) [app]. Lower fixed costs widen the 700-box margin of safety [an].\n\nPoint 2: Most customers are in Stockholm, 600 km away [k]. The Tampere plant is near a resin supplier that keeps the £100 variable cost low [app]. Moving raises freight and risks slower service to telecom firms [an].\n\nConclusion: Stay in Tampere unless the tax deal includes freight support. The 700-box margin of safety cannot absorb higher delivery costs.",
+        "question_text": "Explain why Kingsford Plastics Ltd should treat Tallinn's tax incentives with caution.",
+        "model_answer": "[k] Tax incentives are often temporary or conditional on investment and employment targets. [app] Tallinn offers tax incentives to Kingsford Plastics Ltd, which faces £288,000 fixed costs. [an] If the incentive ends, fixed costs rise and the 1,800-box break-even increases.\n\n[k] Government tax policy can change, making future savings uncertain. [app] The firm makes 2,500 boxes at £260 with £100 variable cost near its Tampere resin supplier. [an] Relying on incentives to justify relocation leaves the firm exposed if policy shifts.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tax incentives lower fixed costs",
-            "Distance and lost supplier proximity raise costs"
+            "Tax incentives may be temporary or conditional",
+            "Future tax policy is uncertain for long-term plans"
           ],
           "application_max_2": [
-            "Tallinn tax savings lower the 1,800-box break-even",
-            "Stockholm is 600 km away and Tampere is near resin"
+            "Tax incentives offered in Tallinn to Kingsford Plastics Ltd",
+            "£288,000 fixed costs and 2,500 boxes a year"
           ],
           "analysis_max_2": [
-            "Profit rises above break-even with lower fixed costs",
-            "Higher freight erodes the £160 contribution"
+            "Withdrawal raises fixed costs and the 1,800-box break-even",
+            "Reliance on incentives exposes the firm to policy change"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "tax incentives",
+            "Tallinn",
             "£288,000",
-            "1,800-box break-even",
-            "600 km",
-            "£100 variable cost"
+            "2,500 boxes",
+            "£100",
+            "£260",
+            "Kingsford Plastics Ltd"
           ]
         }
       },
@@ -8151,29 +8181,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fairfield Dairy Ltd in deciding whether it should introduce quicker lab checks.",
-        "model_answer": "Point 1: Fewer failed batches would push sales past the 7,200-tub break-even (£259,200 ÷ £36) [k] [app], so the 1,800-tub margin of safety would add profit on 9,000 tubs [an].\n\nPoint 2: Faster tests may be less thorough than the taste panel, and lab equipment costs money [k] [app], so a missed fault could reach the 40 retail customers and damage the brand [an].\n\nConclusion: add quick checks alongside the existing taste panel, because the 1,800-tub margin of safety is healthy but accuracy matters for grocery chains. Replace the panel only if checks prove equally reliable.",
+        "question_text": "Explain why consistent taste matters for Fairfield Dairy Ltd's sales to grocery chains.",
+        "model_answer": "[k] Shoppers expect the same taste each time, so consistency protects branded butter sales. [app] About 3% of Fairfield's batches fail the taste test and it supplies 40 retail customers. [an] Irregular batches could make customers switch brands and reduce repeat purchases.\n\n[k] Grocery chains manage shelf space and will delist suppliers with inconsistent quality. [app] Fairfield makes 9,000 tubs a year selling at £60 with £36 contribution per tub. [an] A serious quality failure could cost a chain listing and reduce output below the 7,200-tub break-even.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "Faster tests may be less thorough and cost money"
+            "Consistent taste protects repeat brand purchases",
+            "Grocery chains delist inconsistent suppliers"
           ],
           "application_max_2": [
-            "7,200-tub break-even on 9,000 tubs",
-            "40 retail customers and the taste panel"
+            "3% of batches failing taste tests at Fairfield Dairy Ltd",
+            "40 retail customers and 9,000 tubs a year"
           ],
           "analysis_max_2": [
-            "Extra tubs beyond break-even create profit",
-            "A missed fault could harm the brand"
+            "Irregular batches push shoppers to switch brands",
+            "Losing a listing cuts output below the 7,200-tub break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3% failed batches",
+            "3%",
             "40 retail customers",
+            "9,000 tubs",
             "£24",
-            "£36",
-            "lab checks"
+            "£60",
+            "Fairfield Dairy Ltd"
           ]
         }
       },
@@ -8275,29 +8306,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashgrove Pharmaceuticals Ltd in deciding whether it should move from Copenhagen to Warsaw.",
-        "model_answer": "Point 1: Lower wages in Warsaw would cut the £190 variable cost and lift profit above the 820-carton break-even (£254,200 ÷ £310) [k] [app], so savings on 1,200 cartons would improve margins [an].\n\nPoint 2: Skilled packers are scarce in Warsaw, and clinics in Stockholm are 500 km closer from Copenhagen [k] [app], so packing quality and service to clinics could suffer [an].\n\nConclusion: stay in Copenhagen, because reliable packing and closeness to clinics matter more than wage savings for medical supplies. The 820-carton break-even is easily met already, so relocation offers little gain.",
+        "question_text": "Explain why careful packing is important for medical supplies sent to clinics.",
+        "model_answer": "[k] Medical supplies need clean, accurate packing to prevent contamination and damage. [app] Ashgrove packs 1,200 cartons a year for clinics, with cartons selling at £500 each. [an] Poor packing could make supplies unusable and force clinics to reject consignments.\n\n[k] Clinics rely on correctly labelled medical packs so staff use the right items safely. [app] The Copenhagen firm supplies 1,200 cartons a year to clinics, mostly in Stockholm. [an] A labelling or packing error could lead to wrong use and lose clinic contracts.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower wages raise profit",
-            "Skills scarcity and distance harm service"
+            "Medical packing must be clean and accurate",
+            "Correct labels help clinic staff use supplies safely"
           ],
           "application_max_2": [
-            "Wages cutting £190 cost past the 820-carton break-even",
-            "Scarce packers in Warsaw and clinics 500 km closer"
+            "1,200 cartons a year at £500 each from Ashgrove Pharmaceuticals Ltd",
+            "Clinics mostly in Stockholm supplied from Copenhagen"
           ],
           "analysis_max_2": [
-            "Cost savings improve margins",
-            "Quality and delivery to clinics suffer"
+            "Poor packing makes supplies unusable and rejected",
+            "Labelling errors risk wrong use and lost clinic contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lower wages",
-            "£190 variable cost",
-            "£310 contribution",
+            "Copenhagen",
+            "Warsaw",
+            "1,200 cartons",
+            "£190",
+            "£500",
             "500 km",
-            "Skilled packers"
+            "Ashgrove Pharmaceuticals Ltd"
           ]
         }
       },
@@ -8649,29 +8682,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernhill Textiles Ltd in deciding whether it should buy the £95,000 low-water dye machine.",
-        "model_answer": "Point 1: Less water and a greener brand would lift profit beyond the 2,100-garment break-even (£378,000 ÷ £180) [k] [app], so the 800-garment margin of safety could grow [an].\n\nPoint 2: The £95,000 cost is high, and buyers may not pay more for eco-friendly knitwear [k] [app], so the brand benefit may not translate into extra sales [an].\n\nConclusion: buy if a green retail contract is signed, because the 800-garment margin of safety is modest and demand must follow. Without such a contract, delay the purchase.",
+        "question_text": "Explain why chemical runoff is a regulatory and reputational risk for Fernhill Textiles Ltd.",
+        "model_answer": "[k] Chemical runoff can pollute local water and breach environmental regulations. [app] Fernhill dyes organic cotton knitwear in Bilbao and chemical runoff is a concern. [an] Tighter enforcement could bring fines, clean-up costs or limits on production.\n\n[k] A polluted local environment damages a textile firm's green reputation with buyers. [app] The dyehouse uses 28% more water than modern equipment across 2,900 garments a year. [an] Buyers of organic knitwear may avoid a supplier linked to pollution, reducing sales and the £300 price.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower water bills and greener brand raise profit",
-            "High cost and uncertain green demand"
+            "Runoff can pollute water and breach environmental rules",
+            "Pollution damages green reputation with buyers"
           ],
           "application_max_2": [
-            "2,100-garment break-even on 2,900 garments",
-            "£95,000 cost and eco-friendly knitwear buyers"
+            "Chemical runoff concern at Fernhill Textiles Ltd's Bilbao dyehouse",
+            "28% more water used across 2,900 garments a year"
           ],
           "analysis_max_2": [
-            "Profit could rise beyond break-even",
-            "Brand benefit may not increase sales"
+            "Enforcement brings fines, clean-up costs or output limits",
+            "Pollution-linked suppliers may lose organic buyers and £300 sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "28% extra water",
-            "£378,000",
-            "£300 price",
-            "£180",
-            "low-water dye machine"
+            "28%",
+            "2,900 garments",
+            "£120",
+            "£300",
+            "£95,000",
+            "Fernhill Textiles Ltd"
           ]
         }
       },
@@ -8773,29 +8807,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ashbury Metals Ltd in deciding whether it should run a third shift.",
-        "model_answer": "Point 1: A third shift would raise output, spreading the £266,600 fixed costs and lifting profit beyond the 6,200-profile break-even [k] [app], so the 1,700-profile margin of safety could widen [an].\n\nPoint 2: A third shift adds wage costs, and electricity may be bought at peak rates [k] [app], so the extra £27 variable cost per profile could offset the benefit [an].\n\nConclusion: add the shift only for committed orders, because the 1,700-profile margin of safety is healthy but the extra costs must be covered. Without firm demand, keep two shifts.",
+        "question_text": "Explain why clear handovers between shifts matter at Ashbury Metals Ltd's extrusion plant.",
+        "model_answer": "[k] Shift handover transfers machine settings and unfinished work from outgoing to incoming teams. [app] Ashbury Metals Ltd runs two shifts producing 7,900 aluminium profiles a year. [an] Misunderstood settings can make the next team spoil profiles or halt the press.\n\n[k] Operators can pass on early warning signs so the next shift prevents a breakdown. [app] At Swansea, £266,600 of fixed costs must be met, while each profile adds £27 of variable cost. [an] Acting on those warnings avoids a stoppage that cuts saleable output and raises unit cost.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output spreads fixed costs",
-            "Extra wages and peak electricity costs"
+            "Shift handover transfers machine settings and unfinished work",
+            "Early warnings passed between shifts help prevent breakdowns"
           ],
           "application_max_2": [
-            "6,200-profile break-even and two shifts in Swansea",
-            "Third shift wages and £27 variable cost"
+            "Two shifts producing 7,900 aluminium profiles a year at Ashbury Metals Ltd",
+            "£266,600 fixed costs and £27 variable cost per profile at Swansea"
           ],
           "analysis_max_2": [
-            "Wider margin of safety raises profit",
-            "Higher costs could cancel the gain"
+            "Misunderstood settings can spoil profiles or halt the press",
+            "Acting on warnings avoids stoppages that cut saleable output and unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£266,600",
+            "two shifts",
             "7,900 profiles",
-            "6,200-profile break-even",
-            "£27 variable cost",
-            "£43 contribution"
+            "£27",
+            "£70",
+            "£266,600",
+            "Ashbury Metals Ltd"
           ]
         }
       },
@@ -9024,29 +9059,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunluce Ceramics Ltd in deciding whether it should move from Limerick to Kaunas.",
-        "model_answer": "Point 1: Lower rent would cut the £294,000 fixed costs and lift profit above the 2,800-tile break-even (£294,000 ÷ £105) [k] [app], improving returns on 3,500 tiles [an].\n\nPoint 2: The move puts builders in Belfast 700 km farther away, and the cheap rail siding in Limerick would be lost [k] [app], so freight costs and delivery times would rise [an].\n\nConclusion: stay in Limerick, because the rail siding and proximity to customers outweigh cheaper rent. The 700 km extra distance would erode the rent saving.",
+        "question_text": "Explain how moving to Kaunas could affect Dunluce Ceramics Ltd's service to Belfast builders.",
+        "model_answer": "[k] A site farther from customers lengthens delivery lead times and reduces reliability. [app] Dunluce's biggest customers are in Belfast, 700 kilometres farther from Kaunas than Limerick. [an] Builders expecting regular tile supplies could face late deliveries that delay projects.\n\n[k] Construction firms order materials to match project schedules, so reliability affects supplier choice. [app] Dunluce produces 3,500 ceramic floor tiles a year at £170 with a £105 contribution. [an] Late or uncertain deliveries may lead builders to switch suppliers, losing repeat orders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower rent raises profit",
-            "Greater distance and lost rail link raise freight costs"
+            "Greater distance lengthens lead times and cuts reliability",
+            "Builders choose suppliers by delivery reliability"
           ],
           "application_max_2": [
-            "£294,000 fixed costs and 2,800-tile break-even",
-            "700 km to Belfast and the Limerick rail siding"
+            "Belfast customers 700 kilometres farther from Kaunas than Limerick",
+            "3,500 tiles a year at £170 with £105 contribution"
           ],
           "analysis_max_2": [
-            "Profit on 3,500 tiles improves",
-            "Freight costs and delivery times increase"
+            "Late tile deliveries delay building projects",
+            "Uncertain deliveries push builders to switch suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lower rent",
-            "£294,000",
-            "2,800-tile break-even",
+            "Kaunas",
             "700 km",
-            "rail siding"
+            "3,500 tiles",
+            "£65",
+            "£170",
+            "Dunluce Ceramics Ltd"
           ]
         }
       },
@@ -9148,29 +9184,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Briarhill Joinery Ltd in deciding whether it should switch from craft methods to standard modules.",
-        "model_answer": "Point 1: Higher output would push sales past the 2,400-unit break-even (£300,000 ÷ £125) [k] [app], so the 800-unit margin of safety would lift profit on 3,200 units [an].\n\nPoint 2: Bespoke staircases earn a premium, and the 12 joiners may resist repetitive work [k] [app], so the craft brand and skills could be lost [an].\n\nConclusion: make standard modules for the developer's 3,200-unit order but keep bespoke work, because the 800-unit margin of safety is modest. A mixed approach protects both profit and the premium brand.",
+        "question_text": "Explain how standard modules could affect the quality of Briarhill Joinery Ltd's stairs.",
+        "model_answer": "[k] Standardisation makes every part identical, so each staircase should fit together the same way. [app] The developer wants 3,200 identical units and Briarhill's 12 joiners currently build each staircase by hand. [an] Identical modules reduce variation and defects compared with hand-built units.\n\n[k] Pre-making modules in batches allows checking before delivery and easier site assembly. [app] Briarhill produces 3,200 units a year selling at £200 with £75 variable cost. [an] Damaged modules can be replaced quickly, but one design fault would repeat across many units.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output raises profit past break-even",
-            "Premium brand and workforce resistance"
+            "Standardisation gives identical interchangeable parts",
+            "Batch-made modules can be checked before assembly"
           ],
           "application_max_2": [
-            "2,400-unit break-even on 3,200 units in Stirling",
-            "12 joiners and bespoke staircases"
+            "12 joiners and 3,200 identical units at Briarhill Joinery Ltd",
+            "3,200 units a year at £200 with £75 variable cost"
           ],
           "analysis_max_2": [
-            "More units beyond break-even create profit",
-            "Craft premium and skills could be lost"
+            "Identical modules reduce variation and defects",
+            "Replacement is easy but a design fault repeats"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "12 joiners",
             "3,200 units",
-            "£300,000",
             "£75",
-            "£125"
+            "£200",
+            "£300,000",
+            "Briarhill Joinery Ltd"
           ]
         }
       },
@@ -9272,29 +9309,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernbank Electronics Ltd in deciding whether it should buy the £60,000 test rig.",
-        "model_answer": "Point 1: Fewer faults would lift sales past the 5,800-hub break-even (£290,000 ÷ £50) [k] [app], so the 1,200-hub margin of safety would add profit on 7,000 hubs [an].\n\nPoint 2: The £60,000 cost is high, and the rig cannot check every fault type [k] [app], so some faulty hubs could still reach computer firms [an].\n\nConclusion: buy after a trial, because the 1,200-hub margin of safety is healthy but manual checks must remain for complex faults. Keep inspectors for the fault types the rig misses.",
+        "question_text": "Explain why staff training is important before Fernbank Electronics Ltd uses its new test rig.",
+        "model_answer": "[k] Automated equipment only works well when operators know how to programme criteria and read results. [app] Fernbank plans a £60,000 test rig for 7,000 hubs, while manual testing leaves 7% faulty. [an] Untrained staff may misread faults or overlook failures, letting poor hubs reach computer firms.\n\n[k] Training helps staff maintain the rig and respond to breakdowns quickly. [app] The Wolverhampton plant would rely on the rig to check each hub automatically. [an] Well-trained operators reduce downtime and keep output above 7,000 hubs, protecting the £50 contribution.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults raise sales past break-even",
-            "High cost and limited fault detection"
+            "Operators must programme and interpret automated tests",
+            "Training enables maintenance and faster breakdown response"
           ],
           "application_max_2": [
-            "5,800-hub break-even on 7,000 hubs",
-            "£60,000 rig and computer firms"
+            "£60,000 test rig for 7,000 hubs at Fernbank Electronics Ltd",
+            "7% faulty units from manual testing"
           ],
           "analysis_max_2": [
-            "More good hubs increase profit",
-            "Some faults could still reach customers"
+            "Untrained staff may let faulty hubs reach customers",
+            "Trained operators cut downtime and protect £50 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7% faulty hubs",
-            "£30",
-            "£50",
+            "£60,000",
             "7,000 hubs",
-            "£290,000"
+            "7%",
+            "£30",
+            "£80",
+            "Fernbank Electronics Ltd"
           ]
         }
       },
@@ -9522,29 +9560,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harrowvale Mills Ltd in deciding whether it should expand output to cut unit costs.",
-        "model_answer": "Point 1: More blankets would spread the £352,800 fixed costs and lift profit beyond the 4,200-blanket break-even [k] [app], widening the 1,300-blanket margin of safety [an].\n\nPoint 2: Hotel demand may not absorb extra output, and overbuying fibre ties up cash [k] [app], so unsold blankets could raise costs instead [an].\n\nConclusion: expand only with hotel contracts, because the 1,300-blanket margin of safety is healthy but scale needs demand. Without orders, bulk buying alone is not enough. In this case, Fixed costs are £352,800 a year, variable cost is £56 a blanket and the selling price is £140, with output of 5,500 blankets a year.",
+        "question_text": "Explain why bulk buying fibre could strengthen Harrowvale Mills Ltd's bargaining position with suppliers.",
+        "model_answer": "[k] Bulk orders give a buyer more bargaining power to negotiate lower prices. [app] Harrowvale buys fibre for 5,500 blankets a year with a £56 variable cost per blanket. [an] A lower fibre price raises the £84 contribution on each blanket towards £352,800 fixed costs.\n\n[k] Larger orders make the firm a more important customer, encouraging reliable supply and priority service. [app] The Northampton mill runs its looms at 85% capacity and sells blankets at £140 each. [an] Dependable fibre deliveries reduce loom downtime and protect output for hotel orders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output lowers unit cost and raises profit",
-            "Demand risk and cash tied in stock"
+            "Bulk orders strengthen bargaining power for lower prices",
+            "Large orders encourage reliable priority supply"
           ],
           "application_max_2": [
-            "4,200-blanket break-even and 85% loom use",
-            "Hotel customers and fibre purchases"
+            "5,500 blankets a year with £56 fibre cost at Harrowvale Mills Ltd",
+            "Looms at 85% capacity and £140 selling price"
           ],
           "analysis_max_2": [
-            "Wider margin of safety increases profit",
-            "Unsold stock could raise costs"
+            "Lower fibre price lifts £84 contribution towards £352,800 fixed costs",
+            "Reliable deliveries cut downtime and protect hotel output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "bulk buying",
             "£56",
-            "£84",
-            "4,200-blanket break-even",
-            "85% capacity"
+            "£140",
+            "5,500 blankets",
+            "£352,800",
+            "85%",
+            "Harrowvale Mills Ltd"
           ]
         }
       },
@@ -9646,29 +9685,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nuremberg Tools Ltd in deciding whether it should add in-process gauging.",
-        "model_answer": "Point 1: Fewer rejects would push sales past the 4,100-bit break-even (£295,200 ÷ £72) [k] [app], so the 900-bit margin of safety would add profit on 5,000 bits [an].\n\nPoint 2: Gauges must be calibrated and slow the line [k] [app], so output to engineering firms could fall while checks are set up [an].\n\nConclusion: add gauging on the hardness step, because the 900-bit margin of safety is modest and faults are caught early. Calibrate regularly to avoid delays. In this case, Fixed costs are £295,200 a year, variable cost is £48 a bit and the selling price is £120, with output of 5,000 bits a year.",
+        "question_text": "Explain why tolerance and hardness matter for drill bits sold to engineering firms.",
+        "model_answer": "[k] Tolerance defines the permitted variation in a drill bit's dimensions, so accurate size ensures clean holes. [app] About 5% of Nuremberg's bits fail a tolerance and hardness test. [an] Bits outside tolerance may drill inaccurate holes and be rejected by engineering customers.\n\n[k] Correct hardness gives strength to cut metal without breaking or wearing rapidly. [app] Nuremberg Tools Ltd sells 5,000 bits a year at £120 with £48 variable cost. [an] Soft or brittle bits fail in use, causing returns and damaging relationships with engineering firms.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "Calibration needs and slower line"
+            "Tolerance sets permitted dimensional variation",
+            "Hardness gives cutting strength and durability"
           ],
           "application_max_2": [
-            "4,100-bit break-even on 5,000 bits",
-            "Gauging on the hardness test in Nuremberg"
+            "5% failing tolerance and hardness tests at Nuremberg Tools Ltd",
+            "5,000 bits a year at £120 with £48 variable cost"
           ],
           "analysis_max_2": [
-            "More good bits increase profit",
-            "Slower output could reduce deliveries"
+            "Out-of-tolerance bits drill inaccurate holes and are rejected",
+            "Soft or brittle bits cause returns and damage relationships"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% faulty bits",
+            "5%",
+            "5,000 bits",
             "£48",
-            "£72",
+            "£120",
             "£295,200",
-            "in-process gauging"
+            "Nuremberg Tools Ltd"
           ]
         }
       },
@@ -9897,29 +9937,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Banbury Snacks Ltd in deciding whether it should add a second shift.",
-        "model_answer": "Point 1: More packs would push sales past the 8,000-pack break-even (£280,000 ÷ £35) [k] [app], so the 1,500-pack margin of safety would become extra profit on rising orders [an].\n\nPoint 2: Night wages are higher, and 9,500 packs may already meet demand [k] [app], so extra output could go unsold and add cost [an].\n\nConclusion: add the second shift only for confirmed orders, because the 1,500-pack margin of safety is healthy but extra wages must be covered. Without rising orders, keep one shift.",
+        "question_text": "Explain how Banbury Snacks Ltd could measure and use labour productivity.",
+        "model_answer": "[k] Labour productivity measures output produced per worker or per hour worked. [app] Banbury's 10 workers produce 9,500 packs of biscuits a year, equal to 950 packs per worker. [an] Comparing this figure over time shows whether changes actually raise efficiency.\n\n[k] Managers use productivity data to target training, equipment or process improvements. [app] The firm sells packs for £60 with a £25 variable cost and is considering a second shift. [an] If output per worker rises, spread of £280,000 fixed costs improves and unit cost falls.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output raises profit past break-even",
-            "Higher night wages and uncertain demand"
+            "Labour productivity measures output per worker or hour",
+            "Productivity data guides training and process improvement"
           ],
           "application_max_2": [
-            "8,000-pack break-even on 9,500 packs",
-            "10 workers and night wages in Banbury"
+            "10 workers producing 9,500 packs a year at Banbury Snacks Ltd",
+            "£60 price and £25 variable cost per pack"
           ],
           "analysis_max_2": [
-            "Extra packs beyond break-even increase profit",
-            "Unsold output adds cost"
+            "Tracking output per worker shows whether efficiency improves",
+            "Higher output per worker spreads £280,000 fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10 workers",
             "9,500 packs",
-            "£280,000",
+            "10 workers",
             "£25",
-            "£35"
+            "£60",
+            "£280,000",
+            "Banbury Snacks Ltd"
           ]
         }
       },
@@ -10527,29 +10568,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsby Packaging Ltd in deciding whether it should move from Grimsby to Lodz.",
-        "model_answer": "Point 1: Cheaper labour would cut the £95 variable cost and lift profit above the 2,000-carton break-even (£310,000 ÷ £155) [k] [app], improving returns on 2,700 cartons [an].\n\nPoint 2: Customers in Manchester are 200 km farther from Lodz, and the motorway junction in Grimsby would be lost [k] [app], so freight costs and delivery times would rise [an].\n\nConclusion: stay in Grimsby, because the motorway junction and proximity to customers matter more than wage savings. The 200 km extra distance would cancel the labour saving.",
+        "question_text": "Explain why food firms need reliable, fast delivery of cardboard cartons from Grimsby Packaging Ltd.",
+        "model_answer": "[k] Food producers need cartons delivered on schedule to keep packing lines running. [app] Grimsby Packaging makes cardboard cartons for food firms and sells 2,700 a year at £250. [an] A late delivery could stop a customer's production line and lose future orders.\n\n[k] Cartons are bulky, so customers prefer frequent reliable deliveries rather than large stored stocks. [app] The Grimsby plant sits beside a motorway junction, while Lodz is 200 kilometres farther from Manchester customers. [an] Shorter, dependable journeys reduce stockholding for buyers and protect Grimsby's relationships.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper labour raises profit",
-            "Greater distance and lost motorway link raise costs"
+            "Food packers need cartons on time to keep lines running",
+            "Bulky cartons discourage customers from holding large stocks"
           ],
           "application_max_2": [
-            "2,000-carton break-even and £95 cost in Lodz",
-            "200 km to Manchester and Grimsby motorway junction"
+            "2,700 cartons a year at £250 from Grimsby Packaging Ltd",
+            "Motorway junction location against Lodz 200 kilometres farther"
           ],
           "analysis_max_2": [
-            "Better margins on 2,700 cartons",
-            "Freight costs and delays increase"
+            "Late delivery stops a customer line and loses orders",
+            "Reliable short journeys cut buyer stockholding"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lower labour costs",
-            "£95 variable cost",
-            "£155 contribution",
+            "2,700 cartons",
+            "£95",
+            "£250",
+            "£310,000",
             "200 km",
-            "motorway junction"
+            "Grimsby Packaging Ltd"
           ]
         }
       },
@@ -10899,29 +10941,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Braga Weaving Ltd in deciding whether it should buy the £150,000 ozone dye system.",
-        "model_answer": "Point 1: Lower bills would lift profit above the 1,000-towel break-even (£290,000 ÷ £290) [k] [app], so the 350-towel margin of safety could grow on 1,350 towels [an].\n\nPoint 2: The £150,000 cost is high, and buyers may not pay more for green towels [k] [app], so the brand benefit may not raise sales [an].\n\nConclusion: buy if a retailer signs a green contract, because the 350-towel margin of safety is thin and demand must follow. Without a contract, delay the purchase.",
+        "question_text": "Explain why hotels might prefer to buy towels from a water-efficient supplier.",
+        "model_answer": "[k] Hotels face pressure from guests and regulators to reduce their water footprint. [app] Braga Weaving's dye house uses 35% more water than modern plant to supply organic cotton towels. [an] Buying from a water-efficient supplier helps hotels show responsible water use to guests.\n\n[k] Hotels also want reliable quality and a supply chain that protects their reputation. [app] Braga makes 1,350 towels a year selling at £500 with a £290 contribution. [an] A water-efficient, low-chemical supplier reduces reputational risk, helping Braga win hotel contracts.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower bills raise profit",
-            "High cost and uncertain green demand"
+            "Hotels face pressure to reduce water footprint",
+            "Hotels want reliable quality and reputational protection"
           ],
           "application_max_2": [
-            "1,000-towel break-even on 1,350 towels",
-            "£150,000 cost and hotels in Braga"
+            "35% more water used at Braga Weaving's dye house",
+            "1,350 towels a year at £500 with £290 contribution"
           ],
           "analysis_max_2": [
-            "Reduced bills increase profit",
-            "Green brand may not increase sales"
+            "Water-efficient supply helps hotels show responsible water use",
+            "Lower reputational risk helps win hotel contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "35% extra water",
-            "£290,000",
-            "£500 price",
-            "£290",
-            "ozone dye system"
+            "35%",
+            "1,350 towels",
+            "£210",
+            "£500",
+            "£150,000",
+            "Braga Weaving Ltd"
           ]
         }
       },
@@ -11023,29 +11066,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ellesmere Metals Ltd in deciding whether it should seek bulk discounts or raise output.",
-        "model_answer": "Point 1: Cheaper aluminium would raise the £47 contribution and lower the 7,000-lid break-even [k] [app], so the 1,800-lid margin of safety would add profit on 8,800 lids [an].\n\nPoint 2: Raising output only spreads fixed costs past the 7,000-lid break-even if buyers exist [k] [app], so extra lids could go unsold [an].\n\nConclusion: secure discounts first, because the 1,800-lid margin of safety is healthy but extra output needs buyers. Expand only when drinks-can orders are confirmed. In this case, Fixed costs are £329,000 a year, variable cost is £33 a lid and the selling price is £80.",
+        "question_text": "Explain why the accuracy of Ellesmere Metals Ltd's stamped lids matters to drinks-can makers.",
+        "model_answer": "[k] A drinks-can lid must form an airtight seal to keep its contents fresh and fizzy. [app] Ellesmere Metals Ltd stamps 8,800 aluminium lids a year, each destined for drinks cans. [an] A leaking lid lets carbonation escape and spoils the drink, so buyers reject it.\n\n[k] Lids must match the can rim closely so customers' sealing machines avoid jams. [app] Each lid uses £33 of variable cost at the Ellesmere Port plant. [an] A misfitting lid jams a canning line, wasting material and risking the repeat contract.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulk discounts raise contribution",
-            "Extra output needs demand"
+            "Airtight lids preserve carbonation and prevent leaks",
+            "Precise lid dimensions prevent jams in customers' sealing machines"
           ],
           "application_max_2": [
-            "£47 contribution and 7,000-lid break-even",
-            "8,800 lids and drinks-can buyers"
+            "8,800 lids a year for drinks cans from Ellesmere Metals Ltd",
+            "£33 variable cost per lid at the Ellesmere Port plant"
           ],
           "analysis_max_2": [
-            "Higher margin of safety increases profit",
-            "Unsold lids add cost"
+            "Leaking lids spoil drinks and cause buyer rejection",
+            "Misfitting lids jam canning lines and risk repeat contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£329,000",
-            "8,800 lids",
-            "7,000-lid break-even",
             "£33",
-            "£47"
+            "£80",
+            "8,800 lids",
+            "aluminium lids",
+            "Ellesmere Metals Ltd"
           ]
         }
       },
@@ -11147,29 +11191,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plovdiv Dairy Ltd in deciding whether it should add automated viscosity testing.",
-        "model_answer": "Point 1: Fewer rejects would push sales past the 4,500-pot break-even (£351,000 ÷ £78) [k] [app], so the 1,000-pot margin of safety would add profit on 5,500 pots [an].\n\nPoint 2: The testing kit costs money and slows the 5,500 pots [k] [app], so supermarket deliveries could be delayed [an].\n\nConclusion: add the testing, because the 1,000-pot margin of safety is healthy but consistency drives repeat sales. The reduction in complaints justifies the cost. In this case, Fixed costs are £351,000 a year, variable cost is £52 a pot and the selling price is £130, with output of 5,500 pots a year.",
+        "question_text": "Explain how customer complaints can help Plovdiv Dairy Ltd improve quality.",
+        "model_answer": "[k] Complaints give direct evidence of where products fail customer expectations. [app] Plovdiv received 18 complaints last month while 4% of pots fail a texture check. [an] Reviewing complaints helps managers find whether texture problems come from ingredients or processing.\n\n[k] Recording and analysing complaint trends shows whether corrective action works. [app] Plovdiv Dairy Ltd produces 5,500 pots a year selling at £130 with £52 variable cost. [an] Tracking complaint numbers after changes measures improvement and prevents repeat defects reaching supermarkets.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "Kit cost and slower line"
+            "Complaints show where products fail expectations",
+            "Complaint trends measure corrective action"
           ],
           "application_max_2": [
-            "4,500-pot break-even on 5,500 pots",
-            "18 complaints and supermarkets in Plovdiv"
+            "18 complaints last month and 4% texture failures at Plovdiv Dairy Ltd",
+            "5,500 pots a year at £130 with £52 variable cost"
           ],
           "analysis_max_2": [
-            "More good pots increase profit",
-            "Slower line could delay deliveries"
+            "Complaint review traces texture causes to ingredients or process",
+            "Tracking trends prevents repeat defects reaching supermarkets"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4% failed pots",
             "18 complaints",
+            "4%",
+            "5,500 pots",
             "£52",
-            "£78",
-            "£351,000"
+            "£130",
+            "Plovdiv Dairy Ltd"
           ]
         }
       },
@@ -11271,29 +11316,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Athlone Timber Ltd in deciding whether it should move from Athlone to Vilnius.",
-        "model_answer": "Point 1: Tax savings would cut the £315,000 fixed costs and lift profit above the 1,500-plank break-even (£315,000 ÷ £210) [k] [app], improving returns on 2,000 planks [an].\n\nPoint 2: Customers in Dublin are 130 km farther away and the forest supply would be lost [k] [app], so the £140 variable cost could rise and deliveries slow [an].\n\nConclusion: stay in Athlone, because raw material access and proximity to customers matter more than tax savings. The 130 km extra distance and lost forest supply would erase the gain.",
+        "question_text": "Explain why lower taxes in Vilnius may offer Athlone Timber Ltd only a limited benefit.",
+        "model_answer": "[k] Tax is charged on profit, so its value depends on profit made. [app] Athlone's 2,000 planks at £350 with £140 variable cost leave £105,000 profit after fixed costs. [an] A lower tax rate saves only part of £105,000, small beside transport and material costs.\n\n[k] Moving costs and higher delivery charges are cash costs a tax saving may not cover. [app] Vilnius puts Dublin customers 130 kilometres farther away from the mill. [an] Extra transport cuts the £210 contribution per plank, while tax saves only on profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tax savings raise profit",
-            "Lost raw materials and greater distance raise costs"
+            "Tax applies to profit, so savings depend on profit size",
+            "Relocation costs can outweigh a tax saving"
           ],
           "application_max_2": [
-            "1,500-plank break-even and £315,000 fixed costs",
-            "130 km to Dublin and forest supply in Athlone"
+            "£315,000 fixed costs leaving £105,000 profit at Athlone Timber Ltd",
+            "Dublin customers 130 kilometres farther from Vilnius"
           ],
           "analysis_max_2": [
-            "Lower fixed costs improve profit",
-            "Material and freight costs increase"
+            "Lower tax saves only a share of £105,000",
+            "Extra transport cuts £210 contribution while tax saves only on profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lower taxes",
             "£315,000",
-            "1,500-plank break-even",
-            "£140 variable cost",
-            "130 km"
+            "£140",
+            "£350",
+            "2,000 planks",
+            "130 km",
+            "Athlone Timber Ltd"
           ]
         }
       },
@@ -11395,29 +11441,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selby Woodcraft Ltd in deciding whether it should switch from job production to batch runs.",
-        "model_answer": "Point 1: Higher output would push sales past the 4,000-bowl break-even (£300,000 ÷ £75) [k] [app], so the 1,000-bowl margin of safety would lift profit on 5,000 bowls [an].\n\nPoint 2: Hand-turned bowls sell at a premium, and the 8 craftspeople may dislike repetition [k] [app], so the gift-shop brand could be weakened [an].\n\nConclusion: use batches for the retailer's 5,000-bowl order but keep hand-turned lines, because the 1,000-bowl margin of safety is modest. A mixed approach protects the premium brand. In this case, Fixed costs are £300,000 a year, variable cost is £45 a bowl and the selling price is £120, with output of 5,000 bowls a year.",
+        "question_text": "Explain why quality checks are important for Selby Woodcraft Ltd's hand-turned bowls.",
+        "model_answer": "[k] Hand-turned products vary between pieces, so inspection is needed to confirm consistent standards. [app] Selby's eight craftspeople turn each of 5,000 wooden bowls individually. [an] Checking bowls for flaws prevents uneven pieces reaching gift shops and protects the hand-crafted reputation.\n\n[k] Gift shops charge premium prices and expect attractive, undamaged products. [app] Selby Woodcraft Ltd sells bowls at £120 with a £45 variable cost. [an] Rejecting poor bowls avoids returns and lost shop orders, though it raises waste costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output raises profit past break-even",
-            "Premium brand and dislike of repetition"
+            "Hand-made pieces vary and need inspection",
+            "Gift shops expect attractive premium products"
           ],
           "application_max_2": [
-            "4,000-bowl break-even on 5,000 bowls",
-            "8 craftspeople and gift shops in Selby"
+            "Eight craftspeople turning 5,000 bowls individually at Selby Woodcraft Ltd",
+            "£120 price with £45 variable cost"
           ],
           "analysis_max_2": [
-            "More bowls beyond break-even create profit",
-            "Premium brand could be weakened"
+            "Checking prevents uneven pieces reaching gift shops",
+            "Rejecting poor bowls avoids returns but raises waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "8 craftspeople",
             "5,000 bowls",
-            "£300,000",
             "£45",
-            "£75"
+            "£120",
+            "£300,000",
+            "Selby Woodcraft Ltd"
           ]
         }
       },
@@ -11519,29 +11566,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rotherham Alloys Ltd in deciding whether it should buy the £80,000 digital measuring system.",
-        "model_answer": "Point 1: Fewer rejects would lift sales past the 3,400-rim break-even (£306,000 ÷ £90) [k] [app], so the 900-rim margin of safety would add profit on 4,300 rims [an].\n\nPoint 2: The £80,000 cost is high, and operators need training [k] [app], so readings may be misused until staff are trained [an].\n\nConclusion: buy after training, because the 900-rim margin of safety is healthy but people must act on the readings. Budget for operator training before purchase. In this case, Fixed costs are £306,000 a year, variable cost is £60 a rim and the selling price is £150, with output of 4,300 rims a year.",
+        "question_text": "Explain why rim precision is important to Rotherham Alloys Ltd's bicycle-firm customers.",
+        "model_answer": "[k] Bicycle rims must match precise dimensions so tyres fit and brakes work safely. [app] About 6% of Rotherham's rims are off-spec from manual checks. [an] Off-spec rims could fail on bicycles and expose customers to injury and recall costs.\n\n[k] Bicycle firms rely on suppliers meeting specification to protect their own brand. [app] Rotherham Alloys Ltd makes 4,300 rims a year selling at £150 with £60 variable cost. [an] Repeated defects could make bicycle firms switch suppliers, losing orders and contribution.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "High cost and training needs"
+            "Precise rim dimensions ensure tyre fit and braking safety",
+            "Bicycle firms rely on suppliers meeting specification"
           ],
           "application_max_2": [
-            "3,400-rim break-even on 4,300 rims",
-            "£80,000 system and bicycle firms in Rotherham"
+            "6% of rims off-spec from manual checks at Rotherham Alloys Ltd",
+            "4,300 rims a year at £150 with £60 variable cost"
           ],
           "analysis_max_2": [
-            "More good rims increase profit",
-            "Misused readings could keep faults high"
+            "Off-spec rims risk injury and recall costs",
+            "Repeated defects may make bicycle firms switch suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% off-spec rims",
-            "£60",
-            "£90",
+            "6%",
             "4,300 rims",
-            "£306,000"
+            "£60",
+            "£150",
+            "£80,000",
+            "Rotherham Alloys Ltd"
           ]
         }
       },
@@ -11643,29 +11691,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cartagena Canning Ltd in deciding whether it should install the £120,000 solar thermal system.",
-        "model_answer": "Point 1: Cheaper power would lift profit above the 2,300-tin break-even (£322,000 ÷ £140) [k] [app], so the 700-tin margin of safety would grow on 3,000 tins [an].\n\nPoint 2: The £120,000 cost is high, and solar output varies by season [k] [app], so grid electricity may still be needed in cloudy months [an].\n\nConclusion: install if a fishmeal buyer is found, because the 700-tin margin of safety is modest and two changes share the cost. Without a buyer for waste, install solar alone only if the savings are sure.",
+        "question_text": "Explain why supermarkets might prefer canned sardines from a producer that reduces waste and energy use.",
+        "model_answer": "[k] Supermarkets are pressured by consumers and regulators to reduce waste and emissions in their supply chains. [app] Cartagena trims 15% of fish as waste and buys grid electricity to heat cans. [an] A canner reducing waste and using solar heat helps supermarkets meet sustainability targets.\n\n[k] Supermarket suppliers must document environmental practices in procurement audits. [app] Cartagena Canning Ltd sells 3,000 tins a year to supermarkets at £240 each. [an] Failing such checks could lose listings, while waste recovery and solar heat strengthen its position.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper power raises profit",
-            "High cost and variable solar output"
+            "Supermarkets face pressure to cut supply-chain waste and emissions",
+            "Suppliers must document environmental practice in supermarket audits"
           ],
           "application_max_2": [
-            "2,300-tin break-even on 3,000 tins",
-            "£120,000 system and 15% fish waste"
+            "15% fish waste and grid electricity at Cartagena Canning Ltd",
+            "3,000 tins a year supplied to auditing supermarkets"
           ],
           "analysis_max_2": [
-            "Lower power costs increase profit",
-            "Seasonal shortfall keeps grid bills"
+            "Waste and solar heat help supermarkets meet targets",
+            "Failed audits could lose listings; waste recovery strengthens position"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "solar thermal system",
-            "£322,000",
-            "2,300-tin break-even",
-            "15% fish waste",
-            "£140"
+            "15%",
+            "3,000 tins",
+            "£100",
+            "£240",
+            "£120,000",
+            "Cartagena Canning Ltd"
           ]
         }
       },
@@ -11767,29 +11816,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wakefield Castings Ltd in deciding whether it should seek cheaper power or raise prices.",
-        "model_answer": "Point 1: Cheaper off-peak power would raise the £57 contribution and lower the 6,000-fitting break-even [k] [app], so the 1,300-fitting margin of safety would widen [an].\n\nPoint 2: Raising the £95 price could lift contribution further only if water firms accept it [k] [app], so a price rise could lose contracts [an].\n\nConclusion: switch to off-peak power first, because the 1,300-fitting margin of safety is healthy but a price rise risks losing water-firm contracts. Consider price rises only after costs are controlled.",
+        "question_text": "Explain how full-cost information could help Wakefield Castings Ltd set its prices.",
+        "model_answer": "[k] Full cost adds fixed costs to variable costs, showing total outlay per fitting. [app] Wakefield has £342,000 fixed and £38 variable cost on 7,300 fittings, total £619,400. [an] Average cost is about £84.85 per fitting, the minimum price to avoid a loss.\n\n[k] Full cost helps managers judge whether price rises or cost savings are needed. [app] The current price is £95 for fittings made at 75% capacity. [an] The firm therefore earns about £10.15 per fitting above cost, leaving a narrow margin for profit.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper power improves contribution",
-            "Price rises depend on customer acceptance"
+            "Full cost combines fixed and variable costs per unit",
+            "Full cost guides pricing and cost-saving decisions"
           ],
           "application_max_2": [
-            "£57 contribution and 6,000-fitting break-even",
-            "£95 price and water firms in Wakefield"
+            "£342,000 fixed and £38 variable over 7,300 fittings at Wakefield Castings Ltd",
+            "£95 price at 75% capacity"
           ],
           "analysis_max_2": [
-            "Wider margin of safety increases profit",
-            "Lost contracts would reduce sales"
+            "Average cost £84.85 is the minimum price to avoid loss",
+            "About £10.15 above cost leaves a narrow margin for profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£342,000",
             "£38",
-            "£57",
-            "6,000-fitting break-even",
-            "75% capacity",
-            "£342,000"
+            "7,300 fittings",
+            "£95",
+            "75%",
+            "Wakefield Castings Ltd"
           ]
         }
       },
@@ -12017,29 +12067,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Drogheda Paper Ltd in deciding whether it should move from Drogheda to Riga.",
-        "model_answer": "Point 1: Lower rent would cut the £324,000 fixed costs and lift profit above the 1,200-ream break-even (£324,000 ÷ £270) [k] [app], improving returns on 1,600 reams [an].\n\nPoint 2: Limited labour in Riga could raise the £180 variable cost, and Liverpool buyers are 190 km farther away [k] [app], so costs and delivery times would rise [an].\n\nConclusion: stay in Drogheda, because port access and customer proximity matter more than rent savings. The 190 km extra distance and labour shortage would erase the gain.",
+        "question_text": "Explain why labour availability is important for Drogheda Paper Ltd's operations.",
+        "model_answer": "[k] A paper mill needs enough suitable workers to operate equipment. [app] In Riga labour availability is limited, while the Drogheda mill makes 1,600 reams a year. [an] Recruitment shortages could leave machines short-staffed and reduce production below 1,600 reams.\n\n[k] Limited labour supply can raise wage costs and force firms to use less skilled workers. [app] Drogheda Paper Ltd sells reams at £450 with a £180 variable cost from its port-side site. [an] Higher wages or slower training squeeze the £270 contribution and reduce competitiveness.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower rent raises profit",
-            "Labour shortage and greater distance raise costs"
+            "Operations need enough suitable workers",
+            "Labour shortages raise wages and reduce skill levels"
           ],
           "application_max_2": [
-            "1,200-ream break-even and £324,000 fixed costs",
-            "190 km to Liverpool and the Drogheda port"
+            "Limited labour availability in Riga compared with Drogheda Paper Ltd's 1,600 reams",
+            "£450 price with £180 variable cost"
           ],
           "analysis_max_2": [
-            "Lower fixed costs improve profit",
-            "Higher labour and freight costs"
+            "Shortages can leave machines short-staffed and cut output",
+            "Higher wages squeeze the £270 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cheaper rent",
+            "1,600 reams",
+            "£180",
+            "£450",
             "£324,000",
-            "1,200-ream break-even",
-            "£180 variable cost",
-            "190 km"
+            "190 km",
+            "Drogheda Paper Ltd"
           ]
         }
       },
@@ -12267,29 +12318,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gothenburg Sensors Ltd in deciding whether it should buy the £85,000 auto-calibration rig.",
-        "model_answer": "Point 1: Fewer rejects would lift sales past the 3,000-sensor break-even (£345,000 ÷ £115) [k] [app], so the 900-sensor margin of safety would add profit on 3,900 sensors [an].\n\nPoint 2: The £85,000 cost is high, and the rig needs expert servicing [k] [app], so breakdowns could delay supply to factories [an].\n\nConclusion: buy after a trial, because the 900-sensor margin of safety is healthy but servicing must be reliable. Secure a service contract before purchase. In this case, Fixed costs are £345,000 a year, variable cost is £85 a sensor and the selling price is £200, with output of 3,900 sensors a year.",
+        "question_text": "Explain why calibration accuracy matters to Gothenburg Sensors Ltd's factory customers.",
+        "model_answer": "[k] Industrial sensors control factory processes, so inaccurate calibration produces false readings. [app] Manual calibration leaves 5% of Gothenburg's sensors off-spec. [an] A wrong reading could make a customer's production line overheat or produce faulty goods.\n\n[k] Factory buyers reject unreliable instruments to protect their own quality and safety. [app] Gothenburg Sensors Ltd makes 3,900 sensors a year selling at £200 with £85 variable cost. [an] Repeated off-spec sensors lead to returns and lost factory contracts, reducing contribution.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "High cost and expert servicing needs"
+            "Inaccurate calibration gives false process readings",
+            "Factory buyers reject unreliable instruments"
           ],
           "application_max_2": [
-            "3,000-sensor break-even on 3,900 sensors",
-            "£85,000 rig and factories in Gothenburg"
+            "5% off-spec sensors from manual calibration at Gothenburg Sensors Ltd",
+            "3,900 sensors a year at £200 with £85 variable cost"
           ],
           "analysis_max_2": [
-            "More good sensors increase profit",
-            "Breakdowns could delay deliveries"
+            "Wrong readings can overheat lines or spoil customer goods",
+            "Off-spec sensors cause returns and lost contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5% off-spec sensors",
-            "£85",
-            "£115",
+            "5%",
             "3,900 sensors",
-            "£345,000"
+            "£85",
+            "£200",
+            "£85,000",
+            "Gothenburg Sensors Ltd"
           ]
         }
       },
@@ -12391,29 +12443,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salzburg Plastics Ltd in deciding whether it should buy the £100,000 dust collection and pelletising line.",
-        "model_answer": "Point 1: Recovered flakes would lift profit above the 1,750-bale break-even (£315,000 ÷ £180) [k] [app], so the 550-bale margin of safety would grow on 2,300 bales [an].\n\nPoint 2: The £100,000 cost is high, and dust may still be hard to collect fully [k] [app], so savings could be smaller than expected [an].\n\nConclusion: install dust collection first, because the 550-bale margin of safety is thin and pelletising can wait. Add pelletising once recovery is proven. In this case, Fixed costs are £315,000 a year, variable cost is £120 a bale and the selling price is £300, with output of 2,300 bales a year.",
+        "question_text": "Explain why packaging firms might value recycled PET from a producer that recovers waste.",
+        "model_answer": "[k] Packaging firms face customer and regulatory pressure to use recycled content. [app] Salzburg recycles PET flakes for packaging firms but loses 20% of flakes as dust. [an] Recovering that dust increases usable recycled output and helps buyers meet green commitments.\n\n[k] Reliable quality and supply of recycled flakes matter to packaging producers. [app] Salzburg Plastics Ltd sells bales at £300 with a £120 variable cost across 2,300 bales a year. [an] Cleaner recovered material reduces contamination risk and supports long-term supply contracts.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recovered material raises profit",
-            "High cost and incomplete dust collection"
+            "Packaging firms face pressure to use recycled content",
+            "Reliable quality and supply of recycled material matters"
           ],
           "application_max_2": [
-            "1,750-bale break-even on 2,300 bales",
-            "£100,000 line and 20% dust loss"
+            "20% of flakes lost as dust at Salzburg Plastics Ltd",
+            "2,300 bales a year at £300 with £120 variable cost"
           ],
           "analysis_max_2": [
-            "More recovered flakes increase profit",
-            "Partial recovery limits savings"
+            "Recovered dust raises usable output for green commitments",
+            "Cleaner material cuts contamination and supports supply contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20% of flakes",
+            "20%",
+            "2,300 bales",
             "£120",
-            "£180",
+            "£300",
             "£315,000",
-            "dust collection"
+            "Salzburg Plastics Ltd"
           ]
         }
       },
@@ -12515,29 +12568,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halifax Alloys Ltd in deciding whether it should expand output to cut unit costs.",
-        "model_answer": "Point 1: More fittings would spread the £327,600 fixed costs and lift profit beyond the 5,200-fitting break-even [k] [app], widening the 1,300-fitting margin of safety [an].\n\nPoint 2: Plumbing demand may not grow, and extra stock would tie up cash [k] [app], so unsold fittings could raise costs [an].\n\nConclusion: expand only with distributor orders, because the 1,300-fitting margin of safety is healthy but scale needs demand. Without orders, keep output at 6,500 fittings. In this case, Fixed costs are £327,600 a year, variable cost is £42 a fitting and the selling price is £105.",
+        "question_text": "Explain why Halifax Alloys Ltd's profit is sensitive to changes in sales.",
+        "model_answer": "[k] Once break-even is reached, each lost sale removes its contribution from profit while fixed costs remain. [app] Halifax has £327,600 fixed costs and earns £63 contribution on each of 6,500 fittings. [an] Current profit is £81,900, so losing 650 sales would cut about £40,950 of profit.\n\n[k] High fixed costs create operating gearing, making profit more volatile than sales. [app] The Halifax Alloys Ltd plant must cover £327,600 whether it makes 6,500 fittings or fewer. [an] A 10% sales fall would nearly halve profit, so stable plumbing demand matters.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output lowers unit cost and raises profit",
-            "Demand risk and cash tied in stock"
+            "Lost sales remove contribution while fixed costs stay",
+            "High fixed costs create operating gearing"
           ],
           "application_max_2": [
-            "5,200-fitting break-even and 6,500 fittings",
-            "Plumbing firms and bulk metal deal in Halifax"
+            "£327,600 fixed costs and £63 contribution over 6,500 fittings at Halifax Alloys Ltd",
+            "Profit of £81,900 at current output"
           ],
           "analysis_max_2": [
-            "Wider margin of safety increases profit",
-            "Unsold fittings add cost"
+            "650 fewer sales cut profit by about £40,950",
+            "A 10% sales fall nearly halves profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£327,600",
-            "6,500 fittings",
-            "5,200-fitting break-even",
             "£42",
-            "£63"
+            "£105",
+            "6,500 fittings",
+            "5,200 fittings",
+            "Halifax Alloys Ltd"
           ]
         }
       },

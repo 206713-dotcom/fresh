@@ -5654,28 +5654,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sonata Software Services in deciding whether it should automate testing with the £140,000 system rather than hire five developers.",
-        "model_answer": "Point 1: Automating testing for £140,000 could let the 25 developers build more accounting software [k], raising the £900,000 value added without the permanent wage costs of new staff in Bratislava, Slovakia [app], so more of the £1,200,000 revenue could be retained [an].\n\nPoint 2: Hiring five developers adds skills and creativity [k], and a testing system may miss bugs that human testers catch [app], so software quality behind the £300,000 cloud and licence investment could suffer and disappoint clients [an].",
+        "question_text": "Explain how Sonata Software Services' £300,000 of cloud hosting and licensed tools contribute to its value added.",
+        "model_answer": "Value added is revenue minus bought-in inputs and services [k]. Sonata earns £1,200,000 of revenue and pays £300,000 for cloud hosting and licensed tools [app]. Deducting those inputs leaves £900,000 of value added to pay 25 developers and profit [an].\n\nSkilled developers use tools to turn inputs into higher-value software [k]. Peter Novak compares hiring five more developers with a £140,000 testing system [app]. If automation lets each developer build more software without more inputs, value added per worker rises and funds pay or reinvestment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation raises output without permanent wage costs",
-            "Human developers add skills and catch errors"
+            "Value added equals revenue minus bought-in inputs",
+            "Developer productivity raises value added per worker"
           ],
           "application_max_2": [
-            "£140,000 system with 25 developers in Bratislava, Slovakia",
-            "Five developers protect quality behind £1,200,000 revenue"
+            "£1,200,000 revenue with £300,000 cloud hosting and licensed tools",
+            "Five more developers compared with a £140,000 testing system"
           ],
           "analysis_max_2": [
-            "More software raises value added and revenue retention",
-            "Missed bugs could damage client trust"
+            "£900,000 value added pays 25 developers and profit",
+            "Automation raising output per developer lifts value added per worker"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25 developers",
+            "Sonata Software Services",
             "£1,200,000",
             "£300,000",
-            "Bratislava, Slovakia"
+            "£900,000",
+            "25 developers",
+            "£140,000",
+            "Peter Novak"
           ]
         }
       },
@@ -5777,28 +5780,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bluestone Bottling in deciding whether it should spend £350,000 on a glass-recycling unit.",
-        "model_answer": "Point 1: Recycling glass would cut material costs on 4,000,000 bottles [k], and the Edinburgh, UK plant would produce less waste while protecting the £800,000 revenue [app], improving the private limited company's margins and environmental image [an].\n\nPoint 2: The £350,000 unit is a large cost relative to the £800,000 revenue [k], and recycled glass may not meet the quality standards of the soft-drink brands [app], so customers could reject bottles and demand could fall [an].\n\nConclusion: Callum should invest only if the drink brands accept recycled glass, because the environmental and cost benefits are clear but the £350,000 must earn a reliable return.",
+        "question_text": "Explain why Bluestone Bottling is sensitive to changes in glass costs.",
+        "model_answer": "With a low price per bottle, a small input cost change has a large effect on margin [k]. Bluestone fills 4,000,000 bottles a year at £0.20 each [app]. Even a few pence more for glass can erase the profit on each bottle because the selling price is low [an].\n\nRecycling materials can reduce input costs over time [k]. It earns £800,000 of revenue and considers a £350,000 glass-recycling unit [app]. The unit must save enough on glass to repay that outlay, otherwise margins stay exposed to supplier prices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling cuts material costs and waste",
-            "The £350,000 cost is large and recycled glass may fail quality standards"
+            "Low unit price makes margins sensitive to input costs",
+            "Recycling can cut material costs but needs investment"
           ],
           "application_max_2": [
-            "4,000,000 bottles and £800,000 revenue in Edinburgh, UK",
-            "Soft-drink brands' quality standards for recycled glass"
+            "4,000,000 bottles a year at £0.20 each",
+            "£800,000 revenue with a £350,000 glass-recycling unit considered"
           ],
           "analysis_max_2": [
-            "Lower costs and less waste improve margins and image",
-            "Rejected bottles would reduce demand"
+            "A few pence more for glass can erase profit per bottle",
+            "Recycling must save enough on glass to repay £350,000 or margins stay exposed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bluestone Bottling",
+            "4,000,000 bottles",
+            "£0.20",
             "£800,000",
-            "4,000,000 drinks bottles",
-            "Edinburgh, UK",
-            "glass"
+            "£350,000",
+            "glass-recycling unit"
           ]
         }
       },
@@ -6023,28 +6028,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hillcrest Honey in deciding whether Tendai Moyo should form a private limited company.",
-        "model_answer": "Point 1: Incorporation gives limited liability and a formal image [k], helping Hillcrest Honey supply the supermarket chain and protect the £30,000 revenue in Harare, Zimbabwe [app], while the £18,000 equipment raises output beyond 6,000 jars [an].\n\nPoint 2: Company paperwork and sharing ownership with her daughter reduce Tendai's independence [k], and the £18,000 could be spent on equipment alone if she stayed a sole trader [app], keeping all decisions and profits to herself [an].\n\nConclusion: Tendai should form the company if the supermarket contract depends on it, because credibility and protection support growth provided the paperwork is manageable.",
+        "question_text": "Explain how an £18,000 investment in extraction equipment could affect Hillcrest Honey's output.",
+        "model_answer": "New equipment raises capacity and productivity [k]. Hillcrest sells 6,000 jars at £5 each for £30,000 revenue and considers £18,000 of extraction equipment [app]. The equipment could lift jars per hour and help meet supermarket volumes, but capacity pays only if buyers order extra jars [an].\n\nCapital investment raises fixed costs and break-even output [k]. It would help supply a supermarket chain requiring formal invoices and larger volumes [app]. Because £18,000 is 60% of current revenue, Hillcrest must win large orders to cover the outlay and avoid cash strain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Incorporation offers limited liability and credibility",
-            "Paperwork and shared ownership reduce independence"
+            "Equipment raises capacity and productivity",
+            "Capital investment raises fixed costs and break-even output"
           ],
           "application_max_2": [
-            "£30,000 revenue and £18,000 equipment in Harare, Zimbabwe",
-            "Sharing ownership with her daughter as second shareholder"
+            "6,000 jars at £5 each for £30,000 revenue with £18,000 equipment",
+            "Supermarket chain requires formal invoices and larger volumes"
           ],
           "analysis_max_2": [
-            "Formal image wins the supermarket contract and raises output",
-            "Sole trader status keeps full control and profit"
+            "Higher jars per hour help only if buyers order extra output",
+            "£18,000 is 60% of revenue so large orders are needed to cover outlay"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
+            "Hillcrest Honey",
+            "6,000 jars",
+            "£5",
             "£30,000",
-            "private limited company",
-            "Harare, Zimbabwe"
+            "£18,000",
+            "supermarket chain",
+            "Tendai Moyo"
           ]
         }
       },
@@ -6147,28 +6155,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Delta Dock Repairs in deciding whether it should prioritise expansion over dividends.",
-        "model_answer": "Point 1: A larger dry dock could raise the £1,400,000 revenue [k], and the private limited company in Rotterdam, Netherlands could then pay bigger dividends later while reducing the port authority's delays [app], benefiting both owners and clients [an].\n\nPoint 2: Withholding dividends from the £140,000 profit may upset shareholders [k], and the 26 engineers need new safety gear now in Rotterdam, Netherlands [app], so spending on expansion first could harm morale and safety [an].\n\nConclusion: Sven should fund safety gear first, then expand gradually, because skilled engineers and reliable service protect revenue better than an early dividend.",
+        "question_text": "Explain how Delta Dock Repairs' 26 engineers affect its ability to reduce delays.",
+        "model_answer": "Skilled engineers diagnose and repair ships faster [k]. Delta employs 26 engineers to service cargo ships and earns £1,400,000 [app]. Experienced staff can spot faults quickly and finish repairs sooner, helping meet the port authority's demand for fewer delays [an].\n\nEngineer shortages or low morale slow work and create backlogs [k]. It makes £140,000 of profit at a 10% margin, and engineers want new safety gear [app]. Proper gear and training reduce accidents and downtime, though the cost competes with shareholder dividends and expansion plans [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion can raise revenue and future dividends",
-            "Delaying dividends and safety gear harms shareholders and staff"
+            "Skilled engineers speed diagnosis and repair",
+            "Shortages or low morale slow work; safety gear improves reliability"
           ],
           "application_max_2": [
-            "£1,400,000 revenue and £140,000 profit in Rotterdam, Netherlands",
-            "26 engineers needing safety gear and the port authority's delay targets"
+            "26 engineers servicing cargo ships with £1,400,000 revenue",
+            "£140,000 profit at 10% margin with engineers wanting safety gear"
           ],
           "analysis_max_2": [
-            "More dock capacity lifts revenue and cuts delays",
-            "Neglected safety and payouts damage morale and support"
+            "Experienced staff finish repairs sooner, meeting fewer-delay demands",
+            "Safety gear and training cut downtime but compete with dividends and expansion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£140,000",
+            "Delta Dock Repairs",
             "26 engineers",
-            "Rotterdam, Netherlands",
-            "10%"
+            "£1,400,000",
+            "£140,000",
+            "10%",
+            "safety gear",
+            "port authority"
           ]
         }
       },
@@ -6896,28 +6907,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stone Pine Carpentry in deciding whether Marko Kovac should introduce division of labour.",
-        "model_answer": "Point 1: Specialisation could lift output above 2,000 tables [k], raising the £360,000 revenue and the £240,000 value added for the sole trader in Split, Croatia [app], so more tables could be sold from the same workshop [an].\n\nPoint 2: Repetitive tasks in Split, Croatia may bore skilled carpenters [k], and custom tables may not suit rigid specialisation [app], so craftsmanship could fall and damage the £180 price customers pay [an].\n\nConclusion: Marko should introduce a flexible rotation of tasks, because the productivity gain is useful but preserving craftsmanship protects the £180 price and value added.",
+        "question_text": "Explain why careful use of Stone Pine Carpentry's timber affects the margin on each table.",
+        "model_answer": "Each table's price must cover the timber used to make it [k]. Stone Pine buys £120,000 of wood and sells 2,000 tables at £180 each [app]. Wood takes a third of each sale, so waste or price rises cut the margin left for wages [an].\n\nUsing timber efficiently lowers the material cost per table [k]. Marko Kovac's saws cut the boards for tables made in his Split workshop [app]. Better cutting means fewer boards are discarded, leaving more of each sale to cover Marko Kovac's labour and overheads [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation raises output and value added",
-            "Repetition can harm craftsmanship and suit custom work poorly"
+            "Each table's price must cover its timber cost",
+            "Efficient use of timber lowers material cost per table"
           ],
           "application_max_2": [
-            "2,000 tables and £240,000 value added in Split, Croatia",
-            "Custom £180 tables needing skilled carpenters"
+            "£120,000 of wood for 2,000 tables sold at £180 each",
+            "Marko Kovac's saws cut boards in the Split workshop"
           ],
           "analysis_max_2": [
-            "More tables raise revenue from the workshop",
-            "Lost craftsmanship could lower the price"
+            "Wood takes a third of each sale, so waste or price rises cut margin",
+            "Less board waste leaves more margin for labour and overheads"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Stone Pine Carpentry",
+            "£120,000",
+            "2,000 tables",
             "£180",
-            "2,000 timber tables",
-            "Split, Croatia",
-            "division of labour"
+            "Marko Kovac",
+            "saws",
+            "Split"
           ]
         }
       },
@@ -7019,28 +7033,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coral Reef Aquariums in deciding whether it should use only certified sustainable suppliers.",
-        "model_answer": "Point 1: Certified fish protect the reefs [k], supporting the tourism that brings the £600,000 revenue in Honolulu, USA [app], so healthy oceans secure the 4,000 animals and the hotels' displays for the long term [an].\n\nPoint 2: Certified suppliers may charge more [k], squeezing margins for 16 staff and raising prices for hotels in Honolulu, USA [app], so costs could rise without an immediate increase in revenue [an].\n\nConclusion: Lani should switch to certified suppliers, because the aquarium's reputation depends on healthy reefs and any extra cost can be passed to customers who value sustainability.",
+        "question_text": "Explain how Coral Reef Aquariums' 16 staff affect its service quality.",
+        "model_answer": "Service quality depends on staff knowledge and care [k]. Coral Reef keeps 4,000 marine animals and employs 16 staff [app]. With many animals per worker, mistakes in feeding or tank care can harm livestock and damage reputation [an].\n\nLow pay or poor conditions cause turnover and lost expertise [k]. It earns £600,000 of revenue supplying hotels and shops [app]. Hotels and shops expecting healthy animals and sound advice will return to aquariums whose staff are reliable, so retention protects sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certified fish protect reefs and tourism",
-            "Certified suppliers may cost more"
+            "Service quality depends on staff knowledge and care",
+            "Turnover loses expertise and customer trust"
           ],
           "application_max_2": [
-            "£600,000 revenue and 4,000 animals in Honolulu, USA",
-            "16 staff and hotel customers facing higher prices"
+            "4,000 marine animals with 16 staff",
+            "£600,000 revenue supplying hotels and shops"
           ],
           "analysis_max_2": [
-            "Healthy reefs sustain long-term displays",
-            "Higher costs may not raise revenue immediately"
+            "Many animals per worker means care mistakes can harm livestock and reputation",
+            "Reliable staff keep repeat hotel and shop customers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£600,000",
+            "Coral Reef Aquariums",
             "4,000 marine animals",
-            "Honolulu, USA",
-            "16 staff"
+            "16 staff",
+            "£600,000",
+            "hotels",
+            "shops",
+            "Lani Kahele"
           ]
         }
       },
@@ -7394,28 +7411,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quartz Quilting in deciding whether it should prioritise sales growth over dividends.",
-        "model_answer": "Point 1: Higher sales could raise the £420,000 revenue [k], letting the private limited company in Porto, Portugal pay larger dividends later and fund fair pay for 14 quilters [app], so growth serves several stakeholders over time [an].\n\nPoint 2: Shareholders expecting returns from the 15% margin may resist [k], and the 14 quilters in Porto, Portugal need fair pay now [app], so delaying dividends and wages could damage goodwill and output [an].\n\nConclusion: Ana should grow sales through better marketing rather than lower prices and keep a modest dividend, because sustainable revenue growth serves stakeholders better than an immediate payout.",
+        "question_text": "Explain how Quartz Quilting's 15% profit margin could be affected by a drive to grow sales.",
+        "model_answer": "Profit margin measures profit earned per pound of sales [k]. It earns £420,000 of revenue and £63,000 profit at a 15% margin [app]. Discounting quilts below £105 each lifts volume only if enough buyers switch, while £63,000 profit grows more slowly [an].\n\nGrowing sales can spread fixed costs and raise total profit even as margin falls [k]. Ana wants to grow sales while shareholders want dividends and 14 quilters want fair pay [app]. Higher volume might cover fixed costs, but discounting risks upsetting shareholders expecting dividends from current margins [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sales growth can raise future dividends and wages",
-            "Stakeholders may want returns now"
+            "Profit margin measures profit per pound of sales",
+            "Sales growth can lower margin but raise total profit"
           ],
           "application_max_2": [
-            "£420,000 revenue and 15% margin in Porto, Portugal",
-            "14 quilters needing fair pay and shareholders wanting dividends"
+            "£420,000 revenue and £63,000 profit at 15% margin",
+            "14 quilters want fair pay while shareholders want dividends"
           ],
           "analysis_max_2": [
-            "Growth spreads benefits across stakeholders over time",
-            "Delaying payouts harms goodwill and output"
+            "Discounting below £105 per quilt lowers margin while profit grows slowly",
+            "Higher volume may cover fixed costs but discounting risks shareholder returns"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Quartz Quilting",
+            "£420,000",
             "£63,000",
+            "15%",
+            "£105",
             "14 quilters",
-            "Porto, Portugal",
-            "4,000 quilts"
+            "Ana Ribeiro"
           ]
         }
       },
@@ -7642,28 +7662,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lighthouse Linens in deciding whether it should import cheaper flax.",
-        "model_answer": "Point 1: Cheaper flax would cut input costs [k], raising the margin on 40,000 napkins and the £280,000 revenue in Galway, Ireland [app], so the private limited company could earn more per napkin [an].\n\nPoint 2: Local flax supports Galway, Ireland farmers and may be a selling point [k], while imported fibre could reduce quality [app], so the £7-per-napkin price and hotel relationships could suffer [an].\n\nConclusion: Orla should keep local flax if hotels value the Irish story, because the £7 price depends on quality and provenance that imports might undermine.",
+        "question_text": "Explain why Lighthouse Linens' locally grown flax could be a selling point to hotels.",
+        "model_answer": "Local provenance can differentiate a product from cheaper alternatives [k]. Lighthouse makes 40,000 linen napkins a year from locally grown flax and earns £280,000 [app]. Hotels wanting Irish linen with a clear local story may pay more or choose Lighthouse over imports [an].\n\nA local supply chain can reduce transport costs and delivery lead times [k]. Lighthouse employs 12 workers and sells to hotels and restaurants in Galway [app]. Buying nearby flax cuts freight and waiting time, helping fill hotel orders quickly, though local prices may exceed imports [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper imports cut costs",
-            "Local flax supports farmers and may signal quality"
+            "Local provenance differentiates products",
+            "Local supply cuts transport costs and lead times"
           ],
           "application_max_2": [
-            "40,000 napkins and £280,000 revenue in Galway, Ireland",
-            "Hotel customers valuing local Irish flax"
+            "40,000 linen napkins from locally grown flax with £280,000 revenue",
+            "12 workers selling to hotels and restaurants in Galway"
           ],
           "analysis_max_2": [
-            "Lower input costs raise margin per napkin",
-            "Lower quality could harm price and relationships"
+            "Hotels may pay more for Irish linen with a clear local story",
+            "Nearby flax cuts freight and waiting time though local prices may be higher"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Lighthouse Linens",
+            "40,000",
+            "locally grown flax",
             "£280,000",
-            "40,000 linen napkins",
-            "Galway, Ireland",
-            "12 workers"
+            "12 workers",
+            "hotels",
+            "Galway",
+            "Orla Byrne"
           ]
         }
       },
@@ -7766,28 +7790,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chestnut Cycle Hire in deciding whether it should borrow £90,000 to double its fleet.",
-        "model_answer": "Point 1: Doubling to 10,000 bikes could add £150,000 of revenue at £30 each [k], lifting sales in Bordeaux, France [app] and spreading the £90,000 cost over more rentals to raise profit [an].\n\nPoint 2: The £90,000 loan is large for a firm with £150,000 revenue [k], and 9 employees in Bordeaux, France may struggle to maintain 10,000 bicycles [app], so the fleet could deteriorate and repairs rise [an].\n\nConclusion: Emil should expand in stages, because the extra revenue is attractive but the loan and maintenance burden could overwhelm a small private limited company.",
+        "question_text": "Explain how doubling the fleet to 10,000 bicycles could affect Chestnut Cycle Hire's costs.",
+        "model_answer": "Doubling assets raises fixed costs such as depreciation, storage, and maintenance [k]. A £90,000 loan would double its fleet from 5,000 to 10,000 bicycles [app]. If hire demand does not grow, 10,000 bikes sit unused while upkeep and loan interest still fall due [an].\n\nMore bicycles can spread fixed premises and marketing over higher revenue [k]. It earns £150,000 with nine employees, and each rental currently brings £30 [app]. Doubling rentals would double revenue without doubling staff, lowering average cost if demand appears [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Doubling the fleet adds revenue and spreads costs",
-            "A large loan and maintenance strain a small firm"
+            "Doubling assets raises fixed operating costs",
+            "Higher utilisation spreads fixed costs over more revenue"
           ],
           "application_max_2": [
-            "10,000 bikes adding £150,000 at £30 in Bordeaux, France",
-            "£90,000 loan versus £150,000 revenue with 9 employees"
+            "£90,000 loan doubles fleet from 5,000 to 10,000 bicycles",
+            "£150,000 revenue with nine employees and £30 per rental"
           ],
           "analysis_max_2": [
-            "Spreading the loan over more rentals raises profit",
-            "Poor maintenance could raise repair costs"
+            "Idle bikes still require upkeep and loan interest",
+            "Doubling rentals doubles revenue without doubling staff if demand appears"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
+            "Chestnut Cycle Hire",
             "£90,000",
-            "5,000 bicycles",
-            "Bordeaux, France"
+            "5,000",
+            "10,000",
+            "£150,000",
+            "nine employees",
+            "£30",
+            "Emil Laurent"
           ]
         }
       },
@@ -8014,28 +8042,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riverbend Rice in deciding whether it should prioritise exports over domestic shoppers.",
-        "model_answer": "Point 1: Exports could lift the £1,000,000 revenue [k], raising profit for shareholders and allowing better paddy prices for farmers in Kuching, Malaysia [app], so the 200,000-bag mill could grow [an].\n\nPoint 2: Local shoppers rely on £5 rice [k], and diverting 200,000 bags abroad could raise local prices in Kuching, Malaysia [app], hurting the community that supports the mill [an].\n\nConclusion: Amira should expand exports gradually while keeping a domestic allocation, because growth should not abandon the shoppers who support the mill at home.",
+        "question_text": "Explain how Riverbend Rice could strengthen its relationship with paddy farmers.",
+        "model_answer": "Fair payment on time encourages supplier loyalty and dependable supply [k]. Riverbend processes 200,000 bags a year while farmers want higher paddy prices [app]. Better payment lowers the risk of farmers selling to rival millers, protecting milling volume [an].\n\nLong-term contracts and support can give farmers confidence to invest [k]. The business makes £100,000 profit on £1,000,000 of rice sales [app]. Guaranteed contracts or advice on yields cost money now but secure reliable supply and protect sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Exports raise revenue and farmer prices",
-            "Export diversion can raise local prices"
+            "Fair reliable payment builds supplier loyalty",
+            "Long-term contracts and support secure supply"
           ],
           "application_max_2": [
-            "£1,000,000 revenue and 200,000 bags in Kuching, Malaysia",
-            "Shoppers relying on £5 rice"
+            "200,000 bags a year and farmers wanting higher paddy prices",
+            "£100,000 profit on £1,000,000 of rice sales"
           ],
           "analysis_max_2": [
-            "More sales grow the mill and shareholder returns",
-            "Higher local prices hurt the community"
+            "Better payment reduces risk of farmers selling to rival millers",
+            "Support costs money now but secures reliable supply and sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Riverbend Rice",
+            "200,000 bags",
+            "farmers",
+            "paddy prices",
             "£100,000",
-            "£5",
-            "Kuching, Malaysia",
-            "200,000 bags"
+            "£1,000,000"
           ]
         }
       },
@@ -8265,28 +8295,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunflower Seed Oils in deciding whether it should sell directly to consumers.",
-        "model_answer": "Point 1: Direct sales could capture the retail margin on 90,000 litres [k], raising the £360,000 revenue for the private limited company in Kharkiv, Ukraine [app], so more of the final price would come to the press [an].\n\nPoint 2: Bottling and marketing in Kharkiv, Ukraine need new skills [k], and food manufacturers provide large steady orders [app], so a consumer channel could distract from the bulk buyers behind the £360,000 revenue [an].\n\nConclusion: Olena should keep manufacturers as the main channel and test a small consumer range, because a new channel adds margin without risking the bulk orders that pay for the press.",
+        "question_text": "Explain how the ownership structure of Sunflower Seed Oils affects Olena Kovalenko's control and risk.",
+        "model_answer": "A private limited company gives its owners limited liability for business debts [k]. Sunflower Seed Oils is a private limited company earning £360,000 from 90,000 litres [app]. That shield means Olena Kovalenko risks only her invested capital if the firm fails [an].\n\nOwnership of a private limited company rests with its shareholders, who control major decisions [k]. Olena Kovalenko is named as the owner of Sunflower Seed Oils [app]. She therefore keeps the power to approve changes without seeking outside shareholders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct sales capture the retail margin",
-            "New channels need skills and may disrupt bulk orders"
+            "Private limited companies give owners limited liability",
+            "Shareholders own and control a private limited company"
           ],
           "application_max_2": [
-            "90,000 litres and £360,000 revenue in Kharkiv, Ukraine",
-            "Food manufacturers' large steady orders"
+            "Private limited company with £360,000 revenue from 90,000 litres",
+            "Olena Kovalenko named owner in Kharkiv, Ukraine"
           ],
           "analysis_max_2": [
-            "More of the final price retained",
-            "Distraction from bulk buyers could reduce sales"
+            "Personal assets protected from business debts",
+            "Owner keeps decision power without outside shareholders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "private limited company",
             "£360,000",
             "90,000 litres",
-            "Kharkiv, Ukraine",
-            "farms"
+            "Olena Kovalenko",
+            "Kharkiv"
           ]
         }
       },
@@ -8388,28 +8419,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pelican Printing in deciding whether it should buy the £40,000 digital press.",
-        "model_answer": "Point 1: Colour work could raise revenue beyond £120,000 [k], spreading the £40,000 cost over more cards in Montevideo, Uruguay [app], so profits from the £2 cards would grow [an].\n\nPoint 2: A sole trader in Montevideo, Uruguay bears all the debt risk [k], and 60,000 cards a year may not grow enough to cover two new wages [app], so the press could strain the £120,000 business [an].\n\nConclusion: Valentina should buy the press only after winning colour orders, because the £40,000 becomes worthwhile when demand is confirmed rather than hoped for.",
+        "question_text": "Explain the advantages Valentina Rossi gains from operating Pelican Printing as a sole trader.",
+        "model_answer": "A sole trader keeps all profits once business costs are covered [k]. Pelican Printing sells 60,000 business cards at £2 each for £120,000 revenue [app]. No partner takes a share, so Valentina Rossi keeps the full reward for her work [an].\n\nSole ownership also allows decisions to be made without consulting anyone else [k]. Valentina Rossi runs Pelican Printing alone in Montevideo's competitive local card market [app]. She can adjust quickly to rivals rather than waiting for agreement, protecting her £120,000 revenue stream [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Colour work raises revenue and spreads costs",
-            "Debt and new wages are risky without demand"
+            "Sole traders keep all profits after costs",
+            "Sole traders decide without consulting partners"
           ],
           "application_max_2": [
-            "£120,000 revenue and £40,000 press in Montevideo, Uruguay",
-            "60,000 cards and two new wages"
+            "60,000 cards at £2 each yielding £120,000",
+            "Valentina Rossi runs the business alone in a competitive local market"
           ],
           "analysis_max_2": [
-            "More cards lower unit cost and raise profit",
-            "Unconfirmed demand risks covering wages"
+            "Full reward for effort stays with the owner",
+            "Quick response to rivals protects revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
+            "sole trader",
+            "60,000",
+            "£2",
             "£120,000",
-            "Montevideo, Uruguay",
-            "sole trader"
+            "Valentina Rossi",
+            "competitive local market"
           ]
         }
       },
@@ -8511,28 +8544,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornfield Thriving Plants in deciding whether it should buy out its multinational parent.",
-        "model_answer": "Point 1: Independence would keep more of the £400,000 revenue in Melbourne, Australia [k], letting local managers tailor the 80,000 plants to Australian demand [app], so the private limited company could respond faster to customers [an].\n\nPoint 2: A buyout is expensive [k], and the Singapore parent provides brand, expertise and bulk buying that a standalone firm would lose [app], raising costs for the £5 plants [an].\n\nConclusion: The managers should not buy out yet, because the parent's resources support the £5 plant price; they should negotiate more local autonomy instead of full independence.",
+        "question_text": "Explain what the 80,000 potted plants and £400,000 revenue indicate about the size of Thornfield Thriving Plants.",
+        "model_answer": "Business size can be judged by annual output and sales revenue [k]. Thornfield Thriving Plants sells 80,000 potted plants a year for £400,000 revenue in Melbourne [app]. Those figures confirm substantial output, yet revenue says nothing about costs or profit [an].\n\nSelling 80,000 plants gives the company room to spread growing and distribution costs [k]. Its £400,000 sales come from selling 80,000 plants across Australia [app]. Higher volume can lower average cost per plant, while turnover alone does not prove profitability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Independence keeps profit and allows local tailoring",
-            "A buyout is costly and loses parent resources"
+            "Business size can be measured by output and sales revenue",
+            "Higher volume allows costs to be spread over more units"
           ],
           "application_max_2": [
-            "£400,000 revenue and 80,000 plants in Melbourne, Australia",
-            "Singapore parent's brand and bulk buying for £5 plants"
+            "80,000 potted plants and £400,000 revenue",
+            "Melbourne grower selling 80,000 plants"
           ],
           "analysis_max_2": [
-            "Faster response to local customers",
-            "Loss of support could raise costs"
+            "Output confirms scale but revenue omits costs and profit",
+            "Higher volume may lower average cost per plant"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£400,000",
             "80,000 potted plants",
-            "Melbourne, Australia",
-            "multinational"
+            "£400,000",
+            "Melbourne",
+            "Thornfield Thriving Plants"
           ]
         }
       },
@@ -8764,28 +8797,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tamarack Timber in deciding whether Sophie Tremblay should divide tasks among her workers.",
-        "model_answer": "Point 1: Specialising in cutting, drying and grading could raise output above 20,000 planks [k], increasing the £300,000 value added for the sole trader in Thunder Bay, Canada [app], so more timber could be sold [an].\n\nPoint 2: Repetitive work in Thunder Bay, Canada may reduce satisfaction [k], and small batches may not suit rigid division of labour [app], so the £25 plank quality could suffer if skilled workers lose interest [an].\n\nConclusion: Sophie should use flexible task rotation, because the productivity gain helps but preserving skill and morale protects the £25 plank quality.",
+        "question_text": "Explain how Tamarack Timber uses different factors of production to turn logs into planks.",
+        "model_answer": "Capital includes man-made equipment such as saws and a kiln used in production [k]. Tamarack Timber depends on its saws and kiln to dry and cut 20,000 planks a year [app]. Without that equipment logs could not become £25 planks earning £500,000 revenue [an].\n\nEnterprise is the factor that organises the others and carries business risk [k]. Sophie Tremblay runs Tamarack Timber as a sole trader and spends £200,000 buying logs [app]. She alone bears any loss if plank demand disappoints [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation raises output and value added",
-            "Repetition can harm morale and suit small batches poorly"
+            "Capital equipment such as saws and a kiln is used to process logs",
+            "Enterprise organises factors and bears business risk"
           ],
           "application_max_2": [
-            "20,000 planks and £300,000 value added in Thunder Bay, Canada",
-            "Skilled workers and the £25 plank quality"
+            "Saws and kiln produce 20,000 planks a year",
+            "£200,000 spent on logs by sole trader Sophie Tremblay"
           ],
           "analysis_max_2": [
-            "More planks raise value added",
-            "Lost skill could lower quality"
+            "Equipment turns logs into £25 planks earning £500,000",
+            "Owner bears losses personally"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "saws",
+            "kiln",
+            "20,000 planks",
             "£25",
-            "Thunder Bay, Canada",
+            "£500,000",
             "£200,000",
-            "20,000 planks"
+            "Sophie Tremblay",
+            "sole trader"
           ]
         }
       },
@@ -9272,28 +9309,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Drift Net Fisheries in deciding whether it should put sustainability before fleet expansion.",
-        "model_answer": "Point 1: Sustainable catches protect fish stocks in Busan, South Korea [k], securing the £1,200,000 revenue for years and keeping the harbour community supportive [app], so the 600-tonne fishery can continue [an].\n\nPoint 2: Shareholders want growth in the 10% margin [k], and fewer fish could reduce the £120,000 profit now [app], so limiting catches may disappoint owners seeking dividends [an].\n\nConclusion: Jisoo should prioritise sustainability, because the fishing business depends on stocks surviving and steady catches protect long-term profit better than a short-lived expansion.",
+        "question_text": "Explain how a fall in the price of fish would affect Drift Net Fisheries' revenue and profit.",
+        "model_answer": "Revenue equals selling price multiplied by quantity sold [k]. Drift Net Fisheries sells 600 tonnes at £2,000 a tonne, giving £1,200,000 revenue [app]. A 10% price cut would reduce revenue by £120,000 at the same catch [an].\n\nProfit is the surplus left once all costs have been deducted from revenue [k]. Drift Net Fisheries earns £120,000 profit on its 600 tonnes sold at £2,000 each [app]. That is exactly the current profit, so costs would need cutting to avoid a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sustainability secures long-term fish stocks and revenue",
-            "Owners want growth and current profit"
+            "Revenue equals price multiplied by quantity sold",
+            "Profit is revenue minus costs"
           ],
           "application_max_2": [
-            "£1,200,000 revenue and 600 tonnes in Busan, South Korea",
-            "£120,000 profit and a 10% margin"
+            "600 tonnes at £2,000 a tonne giving £1,200,000",
+            "£120,000 profit on 600 tonnes sold at £2,000"
           ],
           "analysis_max_2": [
-            "Healthy stocks support lasting revenue",
-            "Lower catches may cut short-term profit"
+            "10% price cut reduces revenue by £120,000",
+            "Profit wiped out unless costs are cut"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£120,000",
             "600 tonnes",
-            "Busan, South Korea",
-            "shareholders"
+            "£2,000",
+            "£1,200,000",
+            "£120,000",
+            "Drift Net Fisheries"
           ]
         }
       },
@@ -9396,28 +9434,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmwood Event Tents in deciding whether it should buy the £55,000 washing machine.",
-        "model_answer": "Point 1: Faster cleaning could turn around more than 1,200 marquees a year [k], raising the £300,000 revenue and £190,000 value added for the sole trader in Calgary, Canada [app], so more events could be served [an].\n\nPoint 2: The £55,000 cost in Calgary, Canada is high for one owner [k], and demand for events may be seasonal [app], so the machine could sit idle while the investment remains unpaid [an].\n\nConclusion: Chloe should buy only if bookings show enough extra rentals to cover £55,000, because the machine helps only when higher turnover is realistic.",
+        "question_text": "Explain how renting marquees as a service allows Elmwood Event Tents to earn its £300,000 revenue.",
+        "model_answer": "Renting marquees is a service, selling temporary use rather than ownership [k]. Elmwood Event Tents rents 1,200 marquees at £250 each, earning £300,000 revenue [app]. Each marquee returns after an event, so repeat hires multiply income from the same canvas [an].\n\nService revenue depends on asset utilisation, because an idle marquee earns nothing [k]. Elmwood holds £110,000 of canvas and poles in its warehouse between rentals [app]. Every unbooked weekend leaves that stock standing unused while costs continue, lowering return on investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster cleaning raises turnover and value added",
-            "High cost and seasonal demand limit returns"
+            "Renting equipment sells temporary use rather than ownership",
+            "Service revenue depends on asset utilisation"
           ],
           "application_max_2": [
-            "1,200 marquees, £300,000 revenue and £190,000 value added in Calgary, Canada",
-            "£55,000 machine for the sole trader"
+            "1,200 marquees at £250 each earning £300,000",
+            "£110,000 of canvas and poles stored in warehouse"
           ],
           "analysis_max_2": [
-            "More events raise revenue",
-            "Idle machine wastes the investment"
+            "Repeat hires multiply income from same canvas",
+            "Unused stock lowers return on investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "1,200 marquees",
             "£250",
-            "Calgary, Canada",
+            "£300,000",
             "£110,000",
-            "1,200 marquees"
+            "canvas and poles",
+            "warehouse"
           ]
         }
       },
@@ -9644,28 +9684,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amber Ale Brewery in deciding whether it should buy the £450,000 fermentation tank.",
-        "model_answer": "Point 1: Output could rise from 400,000 to 600,000 litres [k], adding £600,000 of revenue at £3 a litre in Prague, Czechia [app], lowering average cost for the 24 workers [an].\n\nPoint 2: The £450,000 tank is costly [k], and coordinating 24 workers at higher output in Prague, Czechia may cause diseconomies if sales stall [app], leaving expensive capacity unused [an].\n\nConclusion: Lukas should buy the tank only with orders for the extra 200,000 litres, because scale saves money only when the beer is actually sold.",
+        "question_text": "Explain how Amber Ale Brewery's 24 workers contribute to labour productivity.",
+        "model_answer": "Labour productivity measures output per worker over a given period [k]. Amber Ale Brewery's 24 staff brew 400,000 litres of beer annually [app]. That is about 16,667 litres each, and producing more per worker lowers labour cost per litre [an].\n\nRising productivity spreads the wage bill over more litres of beer [k]. Those 24 employees generate £1,200,000 revenue from 400,000 litres sold at £3 [app]. If they lift output without extra pay, average costs fall and profit margins widen [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher output adds revenue and lowers average cost",
-            "High cost and coordination problems if sales stall"
+            "Labour productivity measures output per worker",
+            "Higher productivity spreads wage costs over more output"
           ],
           "application_max_2": [
-            "400,000 to 600,000 litres adding £600,000 at £3 in Prague, Czechia",
-            "£450,000 tank and 24 workers"
+            "24 workers brewing 400,000 litres a year",
+            "400,000 litres at £3 generating £1,200,000"
           ],
           "analysis_max_2": [
-            "Spreading cost over more litres cuts unit cost",
-            "Unsold capacity raises average costs"
+            "About 16,667 litres per worker lowers labour cost per litre",
+            "Higher output per worker lowers average costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£450,000",
-            "600,000 litres",
+            "24 workers",
+            "400,000 litres",
             "£3",
-            "Prague, Czechia"
+            "£1,200,000",
+            "Amber Ale Brewery"
           ]
         }
       },
@@ -9894,28 +9935,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Copper Coast Cartography in deciding whether it should prioritise digital expansion over dividends.",
-        "model_answer": "Point 1: Digital maps could raise the £280,000 revenue [k], giving shareholders larger returns later and funding cartographer training in Lima, Peru [app], so the 20,000-map business could modernise [an].\n\nPoint 2: Withholding dividends from the 10% margin may upset investors [k], and 20,000 printed maps for schools still need support in Lima, Peru [app], so current owners and customers could feel neglected [an].\n\nConclusion: Rosa should fund digital expansion from a small share of profit while keeping a modest dividend, because growth secures the company's future without ignoring current owners.",
+        "question_text": "Explain what Copper Coast Cartography's £28,000 profit reveals about its costs and financial cushion.",
+        "model_answer": "Profit is the surplus remaining after total costs are subtracted from revenue [k]. Copper Coast Cartography earns £280,000 from 20,000 maps and keeps £28,000 profit [app]. Its costs are therefore £252,000, so any extra expense bites directly into that surplus [an].\n\nProfit margin measures profit as a percentage of revenue, showing the safety cushion [k]. The £28,000 profit is only 10% of the £280,000 sales income [app]. A 10% drop in sales could erase that surplus, leaving little internal funding for new equipment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digital expansion raises future returns and funds training",
-            "Withholding dividends and neglecting print upset stakeholders"
+            "Profit equals revenue minus total costs",
+            "Profit margin measures profit as a percentage of revenue"
           ],
           "application_max_2": [
-            "£280,000 revenue and £28,000 profit in Lima, Peru",
-            "20,000 printed maps for schools and cartographer training"
+            "£280,000 revenue and £28,000 profit from 20,000 maps",
+            "£28,000 profit is 10% of £280,000 revenue"
           ],
           "analysis_max_2": [
-            "Modernising raises revenue and skills",
-            "Ignoring owners and schools harms support"
+            "Costs total £252,000 so extra expense cuts surplus",
+            "A 10% sales fall could erase the surplus"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£280,000",
             "£28,000",
-            "£14",
-            "Lima, Peru",
-            "20,000 maps"
+            "20,000 maps",
+            "£252,000",
+            "Copper Coast Cartography"
           ]
         }
       },
@@ -11014,28 +11056,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cedar Cask Cooperage in deciding whether it should form a private limited company.",
-        "model_answer": "Point 1: A private limited company offers limited liability and access to new capital [k], so the £30,000 offered by the investor could fund equipment while protecting the partners [app], helping the £270,000 revenue from 3,000 barrels to grow [an].\n\nPoint 2: The investor would share the £52,000 profit and take a stake in decisions [k], and company paperwork in Speyside, UK adds administration [app], making the simple partnership slower to run [an].\n\nConclusion: The partners should incorporate if the £30,000 buys essential equipment, provided they agree how profit and control are shared with the investor.",
+        "question_text": "Explain how the £30,000 investor offer could change Cedar Cask Cooperage's ownership and capital.",
+        "model_answer": "An outside investor supplies capital without requiring partners to borrow [k]. The £30,000 offer buys a share of Cedar Cask Cooperage, which earned £52,000 profit [app]. That cash could buy stock or equipment, easing strain on the two coopers' funds [an].\n\nA share gives the investor ownership rights and a claim on future profits [k]. The £30,000 stake would entitle the investor to dividends and a vote alongside the coopers [app]. The partners would dilute control and keep only part of profit growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability and access to capital",
-            "Investor shares profit and adds paperwork"
+            "Outside investment supplies capital without borrowing",
+            "Share ownership gives rights to profits and votes"
           ],
           "application_max_2": [
-            "The £30,000 investment and £270,000 revenue",
-            "Company paperwork in Speyside, UK and the £52,000 profit"
+            "£30,000 offered for a share",
+            "£52,000 profit earned by the partnership"
           ],
           "analysis_max_2": [
-            "Equipment can help revenue grow",
-            "Profit shared and decisions slowed"
+            "Cash can fund stock without personal borrowing",
+            "Founding partners dilute control and share future profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£26,000",
             "£30,000",
-            "Speyside, UK",
-            "unlimited liability"
+            "£52,000",
+            "investor",
+            "share",
+            "Cedar Cask Cooperage",
+            "partners"
           ]
         }
       },
@@ -11264,28 +11308,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Frost Moss Flowers in deciding whether Astrid Lind should buy the £22,000 cooler.",
-        "model_answer": "Point 1: A better cooler would reduce spoilage [k], so fewer of the 12,000 bouquets would be wasted and the £120,000 value added of the sole trader could rise [app], increasing earnings [an].\n\nPoint 2: The £22,000 cooler is a large cost in Akureyri, Iceland [k], and the saving depends on how much waste is actually avoided [app], so the money might not be recovered [an].\n\nConclusion: Astrid should buy the cooler only if waste records show savings approaching £22,000, because the investment pays off only when spoilage falls measurably.",
+        "question_text": "Explain why careful stock management matters for Frost Moss Flowers' bought-in flowers.",
+        "model_answer": "Fresh flowers are perishable and lose value quickly [k]. Frost Moss Flowers spends £60,000 a year on flowers for 12,000 bouquets [app]. Unsold blooms become waste, turning materials into lost cost rather than revenue [an].\n\nMoney tied up in stock cannot be spent elsewhere in a small business [k]. The £60,000 of flowers bought in Akureyri must be paid before the 12,000 bouquets sell [app]. Buying too much ties up cash and raises waste, while buying too little misses sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less waste raises value added",
-            "The £22,000 cost may not be recovered"
+            "Perishable stock loses value quickly",
+            "Stock ties up cash that could be used elsewhere"
           ],
           "application_max_2": [
-            "Fewer wasted bouquets among 12,000 and the £120,000 value added",
-            "The £22,000 cooler in Akureyri, Iceland"
+            "£60,000 spent on flowers for 12,000 bouquets",
+            "£60,000 of flowers bought in Akureyri"
           ],
           "analysis_max_2": [
-            "Higher value added increases earnings",
-            "Uncertain savings may not repay the cost"
+            "Unsold blooms become waste and lost cost",
+            "Excess stock ties up cash while shortages miss sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15",
-            "Akureyri, Iceland",
             "£60,000",
-            "12,000 bouquets"
+            "12,000 bouquets",
+            "Akureyri",
+            "flowers and foliage",
+            "Frost Moss Flowers"
           ]
         }
       },
@@ -11388,28 +11433,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Golden Gate Garments in deciding whether it should open a retail outlet.",
-        "model_answer": "Point 1: Opening a shop lets the firm keep the retail margin [k], so sales of the 100,000 shirts could generate revenue above the current £1,200,000 [app], raising profit for the private limited company [an].\n\nPoint 2: Retailing in Ho Chi Minh City, Vietnam needs new skills [k], and the clothing brands that buy the shirts may reduce orders if the factory competes with them [app], putting existing sales at risk [an].\n\nConclusion: Linh should test demand with a small outlet first, because a new channel helps only if it does not jeopardise the brand orders behind £1,200,000 revenue.",
+        "question_text": "Explain how Golden Gate Garments earns revenue from converting cotton fabric into 100,000 shirts.",
+        "model_answer": "Manufacturing adds value by turning bought-in fabric into finished shirts [k]. Golden Gate Garments sews 100,000 shirts a year and sells them at £12 each [app]. That conversion earns more than the cotton cost, covering sewing wages and leaving a margin [an].\n\nRevenue equals the price per shirt multiplied by the number sold [k]. Selling 100,000 shirts at £12 brings Golden Gate Garments £1,200,000 revenue [app]. Losing 10,000 sales would remove £120,000 income, so volume strongly affects the firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A retail outlet captures the retail margin",
-            "Retailing needs new skills and may upset existing buyers"
+            "Manufacturing adds value by converting fabric into shirts",
+            "Revenue equals price per unit times quantity sold"
           ],
           "application_max_2": [
-            "100,000 shirts and the £1,200,000 revenue",
-            "Competing with clothing brands in Ho Chi Minh City, Vietnam"
+            "100,000 shirts at £12 each",
+            "Ho Chi Minh City garment maker selling 100,000 shirts"
           ],
           "analysis_max_2": [
-            "Higher revenue and profit",
-            "Existing orders could be lost"
+            "Conversion income covers cotton and wages",
+            "10,000 fewer sales remove £120,000 revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,200,000",
             "100,000 shirts",
-            "Ho Chi Minh City, Vietnam",
-            "cotton"
+            "£12",
+            "£1,200,000",
+            "cotton fabric",
+            "Golden Gate Garments",
+            "Ho Chi Minh City"
           ]
         }
       },

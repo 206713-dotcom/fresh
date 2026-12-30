@@ -682,28 +682,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexley Row Florists in deciding whether it should open a fourth shop.",
-        "model_answer": "Point 1: A fourth shop would spread buying power over more outlets and raise sales of flowers and plants [k]. With 24 staff organised into shops and 2 managers taking responsibility, the model has worked, and promotion could reduce the 21% turnover [app]. Growth offers staff progression [an].\n\nPoint 2: The owner already divides attention between 3 shops and 2 vacancies remain [k]. A sole trader faces unlimited liability, so a new lease and stock add risk, and 5 days' absence suggests the team is not yet stable [app]. Supervision would stretch further [an].",
+        "question_text": "Explain how turnover and absence may raise costs at Bexley Row Florists.",
+        "model_answer": "[k] High staff turnover increases recruitment and training costs. [app] Labour turnover at Bexley Row is 21% across 24 staff, with two posts vacant. [an] The owner must repeatedly find and train replacements, which uses money and time that could go into the flower shops.\n\n[k] Absence reduces the effective labour available to serve customers. [app] Absence averages 5 days per employee across the three shops. [an] Florists on duty must cover extra work, so arranging orders and serving customers may be rushed or delayed.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "expansion spreads costs and offers progression",
-            "expansion stretches a sole trader"
+            "High staff turnover increases recruitment and training costs",
+            "Absence reduces the effective labour available to serve customers"
           ],
           "application_max_2": [
-            "24 staff and 2 managers across 3 shops with 21% turnover",
-            "2 vacancies and unlimited liability"
+            "Labour turnover of 21% across 24 staff with two posts vacant",
+            "Absence averages 5 days per employee"
           ],
           "analysis_max_2": [
-            "more sales and staff progression",
-            "risk to existing shops"
+            "Finding and training replacements uses money and time needed in the shops",
+            "Covering extra work makes arranging orders and serving customers rushed or delayed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Bexley Row Florists",
+            "21%",
             "24 staff",
-            "3 flower shops",
-            "2 posts"
+            "5 days",
+            "two posts vacant",
+            "three flower shops"
           ]
         }
       },
@@ -3686,28 +3688,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Nuts in deciding whether it should add an extra management layer at £48,000 a year.",
-        "model_answer": "Point 1: An extra layer could coordinate the 4 departments [k]. The operations manager currently oversees 8 supervisors across 120 staff [app]. Better planning could reduce duplicated work and support supervisors, helping cut 17% turnover and fill 6 vacancies [an].\n\nPoint 2: More layers distance directors from staff and slow decisions [k]. The current span of 15 is already narrow with 6 vacancies and 5 days' absence [app]. £48,000 is a permanent cost better spent on supervisor training or pay [an].",
+        "question_text": "Explain why unfilled posts are affecting Netherby Nuts' production.",
+        "model_answer": "[k] Short-staffing forces existing workers to take on extra tasks, causing fatigue and errors. [app] Netherby has 6 posts vacant, and absence averages 5 days per employee. [an] Tired workers may pack nuts slowly or inaccurately, lowering output quality.\n\n[k] When vacancies persist, supervisors spend their time covering work and recruiting rather than managing. [app] Four departments each rely on 2 supervisors to oversee 120 staff. [an] Supervision weakens and production problems are spotted later, increasing waste.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra layer can improve coordination across departments",
-            "More layers slow decisions and increase cost"
+            "Short-staffing forces existing workers to take on extra tasks, causing fatigue and errors",
+            "Vacancies distract supervisors into covering work and recruiting rather than managing"
           ],
           "application_max_2": [
-            "one operations manager overseeing 8 supervisors across 4 departments at Netherby Nuts",
-            "span of 15 with 6 vacancies and 5 days' absence"
+            "6 posts vacant with absence averaging 5 days per employee",
+            "Four departments each with 2 supervisors overseeing 120 staff"
           ],
           "analysis_max_2": [
-            "Coordination could reduce duplication and 17% turnover",
-            "A permanent £48,000 cost may not improve a manageable span"
+            "Tired workers pack nuts slowly or inaccurately, lowering output quality",
+            "Weaker supervision means production problems are spotted later, increasing waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Netherby Nuts",
-            "15 subordinates",
+            "6 posts vacant",
+            "5 days",
             "120 staff",
-            "17%"
+            "4 departments",
+            "2 supervisors"
           ]
         }
       },
@@ -4315,28 +4319,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sedgefield Saddlery in deciding whether it should end college day release and train its 2 apprentices only in the workshop.",
-        "model_answer": "Point 1: Workshop training lets the 2 apprentices make saleable saddles every day [k]. With only 16 staff and 1 vacancy, losing a day a week reduces output [app]. Ending day release saves £7,200 and teaches the owner's own methods, which suits a craft business [an].\n\nPoint 2: The owner may lack time to teach theory and new materials [k]. Without a qualification, the 2 apprentices may leave, worsening 12% turnover [app]. College also covers safety standards a single workshop cannot provide [an].",
+        "question_text": "Explain why day release creates costs for Sedgefield Saddlery.",
+        "model_answer": "[k] Off-the-job training carries direct fees a small firm must pay itself. [app] Sedgefield pays £7,200 a year for two of its 16 staff to attend college day release. [an] That money is spent before extra saddles are sold, reducing cash for materials or tools.\n\n[k] Sending apprentices to college means their production time is lost. [app] Two apprentices are away from the workshop on college days while others make saddles. [an] Output falls unless others work longer, so the owner faces higher wage costs or delayed orders.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Workshop training increases productive time and saves cost",
-            "College provides theory, qualifications and safety standards"
+            "Off-the-job training carries direct fees paid from the firm's own funds",
+            "Sending apprentices to college means their production time is lost"
           ],
           "application_max_2": [
-            "2 apprentices losing a day a week in a 16-staff workshop with 1 vacancy",
-            "£7,200 total, or £3,600 each, with 12% turnover"
+            "£7,200 a year for two of 16 staff on college day release",
+            "Two apprentices away from the workshop on college days"
           ],
           "analysis_max_2": [
-            "More saddle-making days offset day-release costs",
-            "No qualification could raise turnover and lower quality"
+            "Money is spent before extra saddles are sold, reducing cash for materials or tools",
+            "Output falls unless others work longer, raising wage costs or delaying orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Sedgefield Saddlery",
-            "2 apprentices",
             "£7,200",
-            "1 post"
+            "two apprentices",
+            "16 staff",
+            "college day release"
           ]
         }
       },
@@ -4690,28 +4695,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vantryck Vending in deciding whether it should let its 6 regional managers set local prices.",
-        "model_answer": "Point 1: Local pricing lets managers react to competitors [k]. The 6 managers know their areas while directors set all prices [app]. Extra sales could cover £33,000 and greater responsibility could cut 18% turnover and help fill 5 vacancies [an].\n\nPoint 2: Losing £33,000 of discounts reduces profit directly [k]. Managers may cut prices unnecessarily across 84 staff with 5 vacancies [app]. Central pricing protects margins and a consistent brand, which the directors oversee [an].\n\nConclusion: Delegate pricing only within a minimum margin set by directors. This gives local speed without surrendering all £33,000 of discounts.",
+        "question_text": "Explain why high labour turnover may be costly for Vantryck Vending.",
+        "model_answer": "[k] Replacing leavers requires advertising, interviewing and training new staff. [app] Turnover at Vantryck is 18% among 84 staff, with 5 posts already vacant. [an] Managers must spend time and money recruiting replacements, while new workers need months to become fully effective.\n\n[k] Experienced staff take knowledge of local machines and customers with them when they leave. [app] Six regional managers each look after one area while serving vending customers. [an] New staff take time to learn those routes and contacts, so service delays may lose sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local pricing can respond to competition and raise sales",
-            "Lost discounts and inconsistent pricing reduce margin"
+            "Replacing leavers requires advertising, interviewing and training new staff",
+            "Experienced staff take knowledge of local machines and customers when they leave"
           ],
           "application_max_2": [
-            "6 regional managers and £33,000 in lost discounts at Vantryck Vending",
-            "84 staff with 18% turnover and 5 vacancies"
+            "Turnover of 18% among 84 staff with 5 posts vacant",
+            "Six regional managers each look after one area"
           ],
           "analysis_max_2": [
-            "Higher local sales may offset the discount loss",
-            "Price cuts could damage brand and profit"
+            "New workers need months to become fully effective, adding cost",
+            "New staff take time to learn routes and contacts, so service delays may lose sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Vantryck Vending",
-            "6 regional managers",
             "18%",
-            "5 posts"
+            "84 staff",
+            "5 posts vacant",
+            "6 regional managers"
           ]
         }
       },
@@ -5943,28 +5949,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartsmere Horology in deciding whether it should appoint a customer service administrator at £33,000.",
-        "model_answer": "Point 1: A dedicated administrator would answer emails and send repair updates [k]. 12 of 30 staff currently handle customers alongside antique clock repairs [app]. Better communication could protect reputation and win repeat business, helping cover 2 vacancies [an].\n\nPoint 2: £33,000 is a large salary for a partnership of 30 [k]. A simple rule of one weekly email per client would cost little [app]. The money could buy tools or training instead [an].\n\nConclusion: Set a clear routine for weekly updates first. Appoint the administrator only if enquiries keep growing.",
+        "question_text": "Explain why unanswered customer emails and repair updates are damaging Hartsmere Horology.",
+        "model_answer": "[k] Poor external communication creates customer dissatisfaction and damages trust. [app] Clients complain that emails and repair updates at Hartsmere go unanswered, and 12 of 30 staff deal directly with customers. [an] Owners of valuable antique clocks may take them to rival repairers, losing future fees.\n\n[k] Skilled technicians who answer queries lose productive repair time. [app] Hartsmere repairs antique clocks with 30 staff, yet 2 posts are vacant and absence averages 4 days per employee. [an] Every interruption slows repairs and lengthens backlogs, making customers wait even longer.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A dedicated administrator improves client communication",
-            "A simple email routine is a cheaper alternative"
+            "Poor external communication creates customer dissatisfaction and damages trust",
+            "Skilled technicians who answer queries lose productive repair time"
           ],
           "application_max_2": [
-            "12 of 30 staff splitting customer duties with 2 vacancies",
-            "£33,000 salary versus a weekly update rule at Hartsmere Horology"
+            "12 of 30 staff deal directly with customers and updates go unanswered",
+            "Two posts vacant and absence averages 4 days per employee"
           ],
           "analysis_max_2": [
-            "Better replies could protect reputation and repeat work",
-            "A low-cost routine may solve most complaints"
+            "Owners of valuable clocks may go to rivals, losing future fees",
+            "Interruptions slow repairs and lengthen backlogs, increasing customer waits"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hartsmere Horology",
-            "12 staff",
-            "30 staff",
-            "2 posts"
+            "12 of 30 staff",
+            "emails",
+            "repair updates",
+            "2 posts vacant",
+            "4 days"
           ]
         }
       },
@@ -6193,28 +6201,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Junipergate Juice in deciding whether it should appoint 2 assistant managers at a total cost of £57,000.",
-        "model_answer": "Point 1: The operations manager oversees 5 team leaders and 150 staff [k]. 2 assistants could coordinate production and cover absence with 8 vacancies [app]. Better supervision could cut quality failures and 18% turnover, recovering part of £57,000 [an].\n\nPoint 2: Five team leaders already exist and 2 more managers add layers [k]. £57,000 could fill the 8 vacancies or raise pay [app]. A weekly team leaders' meeting could improve coordination almost free [an].\n\nConclusion: Appoint one assistant manager first and review. Two appointments may overcomplicate a 150-staff business.",
+        "question_text": "Explain why Junipergate Juice's operations manager may be under pressure.",
+        "model_answer": "[k] A manager with many direct reports has limited time for each team. [app] One operations manager oversees 5 production teams and 150 staff. [an] Problems and decisions may wait while the manager deals with other teams, slowing juice production.\n\n[k] Managers also carry responsibility for staffing problems such as turnover and vacancies. [app] Turnover is 18%, 8 posts are vacant and absence averages 5 days per employee. [an] Recruiting and arranging cover uses the manager's time, leaving less for planning and quality control.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Assistant managers can support coordination and cover absence",
-            "Extra layers and cost may not be necessary"
+            "A manager with many direct reports has limited time for each team",
+            "Managers also carry responsibility for staffing problems such as turnover and vacancies"
           ],
           "application_max_2": [
-            "one operations manager over 5 team leaders and 150 staff with 8 vacancies",
-            "£57,000 for 2 assistant managers at Junipergate Juice"
+            "One operations manager oversees 5 production teams and 150 staff",
+            "Turnover 18%, 8 posts vacant and absence averages 5 days"
           ],
           "analysis_max_2": [
-            "Support could reduce quality failures and 18% turnover",
-            "Filling vacancies may tackle the problem more directly"
+            "Decisions wait while the manager deals with other teams, slowing production",
+            "Recruiting and cover leaves less time for planning and quality control"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Junipergate Juice",
+            "5 production teams",
             "150 staff",
-            "8 posts",
-            "18%"
+            "one operations manager",
+            "18%",
+            "8 posts vacant",
+            "5 days"
           ]
         }
       },
@@ -6319,29 +6330,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brightloom Textiles Ltd in deciding whether it should introduce a £1.20 per metre piece rate.",
-        "model_answer": "Point 1: Paying £1.20 per metre rewards the 14 metres woven each day [k]. 120 production staff earn £9 an hour and 18 left last year [app]. Higher earnings could lift daily cloth output and reduce the impact of 2,400 working days lost through absence [an].\n\nPoint 2: Weavers may rush and lower cloth quality [k]. When a loom breaks they earn less through no fault of their own [app]. 8 supervisors would face disputes and a piece rate may not address the 2,400 lost days [an].",
+        "question_text": "Explain why high absence is costly for Brightloom Textiles Ltd.",
+        "model_answer": "[k] Absence reduces the labour available, so output falls unless the work is covered. [app] Brightloom lost 2,400 working days through absence, with output averaging 14 metres per worker each day. [an] That lost time equals 33,600 metres of cloth not produced, reducing sales and revenue.\n\n[k] Absent workers disrupt team production and force costly cover arrangements. [app] The company employs 120 production staff and has already lost 2,400 working days this year. [an] Supervisors must rearrange teams or pay overtime, raising wage costs while output quality may slip.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Piece rate links pay to output and can raise effort",
-            "Piece rate can harm quality and cause disputes"
+            "Absence reduces the labour available, so output falls unless work is covered",
+            "Absent workers disrupt team production and force costly cover arrangements"
           ],
           "application_max_2": [
-            "£1.20 per metre for 14 metres a day with £9 hourly pay at Brightloom Textiles",
-            "18 leavers and 2,400 working days lost through absence"
+            "2,400 working days lost with output of 14 metres per worker each day",
+            "120 production staff and 2,400 working days lost"
           ],
           "analysis_max_2": [
-            "More metres could offset lost production days",
-            "Broken looms and speed pressure may reduce quality"
+            "Losing 2,400 days equals 33,600 metres not produced, cutting revenue",
+            "Rearranging teams or paying overtime raises wage costs while quality may slip"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8",
-            "£9",
-            "14",
-            "18",
-            "2,400"
+            "Brightloom Textiles",
+            "2,400 working days",
+            "14 metres",
+            "120 production staff",
+            "absence",
+            "33,600 metres"
           ]
         }
       },
@@ -11971,29 +11983,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Seafield Fisheries Ltd in deciding whether Seafield Fisheries Ltd's owner should give skippers a fixed crew budget.",
-        "model_answer": "Point 1: Delegation speeds up decisions [k]. At Seafield Fisheries Ltd, a fixed budget would let skippers hire replacements so boats avoid the 3-day wait and £27,000 loss [app]. Responsibility may reduce the 31% turnover [an].\n\nPoint 2: Delegation can lead to poor spending control [k]. Skippers may hire friends or spend the whole budget while the owner loses control of pay across 3 trawlers [app]. Costs could rise by more than the £27,000 saved [an].\n\nConclusion: The owner should give skippers a fixed crew budget with spending audits. The owner cannot manage 45 crew from the office.",
+        "question_text": "Explain how idle boats are costing Seafield Fisheries Ltd.",
+        "model_answer": "[k] Idle capital equipment earns no revenue while it could be in productive use. [app] Two of Seafield's three trawlers stayed in port for 3 days at £4,500 a day at sea. [an] That cost about £27,000 in lost income that cannot be recovered.\n\n[k] Fixed costs continue while a boat sits in port. [app] Seafield owns 3 trawlers and employs 45 crew whose pay the owner controls. [an] Crew wages and vessel upkeep still have to be paid with no catch being landed, so cash flow weakens.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds up decisions",
-            "Delegation can lead to poor spending control"
+            "Idle capital equipment earns no revenue while it could be in productive use",
+            "Fixed costs continue while a boat sits in port"
           ],
           "application_max_2": [
-            "A three-day wait costing £27,000 and 31% crew turnover",
-            "Fixed budgets for skippers of three trawlers"
+            "Two of three trawlers stayed in port 3 days at £4,500 a day when at sea",
+            "3 trawlers and 45 crew whose pay the owner controls"
           ],
           "analysis_max_2": [
-            "Boats would sail sooner and retain crew",
-            "Unchecked hiring could raise costs beyond the saving"
+            "The delay cost about £27,000 in income that cannot be recovered",
+            "Crew wages and vessel upkeep continue with no catch landed, weakening cash flow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "45",
-            "2",
-            "£4,500",
-            "31%",
-            "Seafield Fisheries"
+            "Seafield Fisheries",
+            "2 boats",
+            "3 days",
+            "£4,500 a day",
+            "£27,000",
+            "3 trawlers",
+            "45 crew"
           ]
         }
       },

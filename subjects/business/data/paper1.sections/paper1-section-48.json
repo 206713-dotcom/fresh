@@ -2424,29 +2424,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vellumridge Publishing Ltd in deciding whether it should pursue penetration rather than write new titles.",
-        "model_answer": "Point 1: Penetration uses the existing product [k] reaching 8,800 sales needs no new writing cost and the £22 guide already sells in Edinburgh tourist shops [app] so extra advertising is cheaper than developing a new product [an].\n\nPoint 2: A flat market may not respond to price cuts [k] sales have been flat for three years, so cutting the £22 price on 8,000 guides may simply reduce revenue [app] while new titles could open a fresh segment among Edinburgh visitors [an].\n\nConclusion: Try a limited price promotion aimed at 8,800 sales first if the three-year flatness continues, invest in a new title rather than cutting £22 further under Fiona MacLeod.",
+        "question_text": "Explain why flat sales over three years are a concern for Vellumridge Publishing Ltd.",
+        "model_answer": "Stagnant sales can signal that a product is maturing in its life cycle [k]. Vellumridge Publishing has sold 8,000 books a year at £22 for three flat years [app]. Without growth the title may slip into decline as visitor interest fades [an].\n\nA business needs rising revenue to fund costs and investment [k]. Sales are made through tourist shops in Edinburgh where competition for attention is strong [app]. Staying flat may leave the publisher unable to afford new titles or promotion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Penetration uses the existing product",
-            "A flat market may not respond to price cuts"
+            "Stagnant sales can signal a product maturing in its life cycle",
+            "A business needs rising revenue to fund costs and investment"
           ],
           "application_max_2": [
-            "8,800 target and £22 guides in Edinburgh shops",
-            "Three years of flat sales"
+            "8,000 books a year at £22 across three flat years",
+            "Tourist shops in Edinburgh"
           ],
           "analysis_max_2": [
-            "Advertising is cheaper than a new product",
-            "Price cuts may reduce revenue"
+            "Title may slip into decline as visitor interest fades",
+            "Flat revenue may leave no funds for new titles or promotion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£22",
+            "market penetration",
             "8,000",
-            "8,800",
+            "existing products",
+            "Vellumridge Publishing",
             "Edinburgh",
-            "Vellumridge Publishing"
+            "£22",
+            "8,800",
+            "Fiona MacLeod",
+            "new titles"
           ]
         }
       },
@@ -3300,29 +3304,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Frostvale Ice Cream Ltd in deciding whether it should add the two new flavours.",
-        "model_answer": "Point 1: [k] A wider mix can raise total sales [app] two flavours may add £60,000 and please the supermarket chain in Montreal [an] this could strengthen the 60,000-tub business without changing the £8 price.\n\nPoint 2: [k] Launch costs can exceed early sales [app] the £90,000 total launch cost is greater than £60,000 first-year sales and shelf space may be lost [an] the £480,000 revenue from current flavours could fall if one is dropped.\n\nConclusion: Launch one flavour first rather than risking £90,000 at once add the second only if the £30,000 forecast is beaten or margins are strong.",
+        "question_text": "Explain why the supermarket chain has bargaining power over Frostvale Ice Cream Ltd.",
+        "model_answer": "A large buyer can influence terms because it controls access to many customers [k]. One supermarket chain wants two new Frostvale flavours and sells 60,000 tubs a year [app]. The retailer may push the firm to invest in flavours or risk losing shelf space [an].\n\nSupplier dependence on a few retail customers increases this pressure [k]. Each new flavour needs £45,000 of launch cost but may add only £30,000 of first-year sales [app]. Accepting both could strain finances while refusing may lose valuable distribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extending the mix can increase sales",
-            "Launch costs may exceed early sales"
+            "A large buyer can influence terms through control of customer access",
+            "Supplier dependence on a few retailers increases pressure"
           ],
           "application_max_2": [
-            "Two flavours may add £60,000 for the Montreal supermarket",
-            "£90,000 launch cost exceeds £60,000 and risks £480,000 revenue"
+            "One supermarket chain wants two new flavours from 60,000 annual tub sales",
+            "£45,000 launch cost against £30,000 first-year sales per flavour"
           ],
           "analysis_max_2": [
-            "Extra flavours can grow the 60,000-tub base",
-            "Dropping a flavour could reduce existing revenue"
+            "Retailer may force investment or risk lost shelf space",
+            "Accepting both strains finances while refusing loses distribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "product mix",
+            "three flavours",
+            "dairy-free",
+            "Frostvale Ice Cream",
+            "Montreal",
+            "60,000",
+            "£8",
             "£45,000",
             "£30,000",
+            "Olivier Tremblay",
             "£480,000",
-            "Montreal",
-            "Frostvale Ice Cream"
+            "£90,000",
+            "supermarket"
           ]
         }
       },
@@ -4053,29 +4065,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Gifts Ltd in deciding whether it should target gift buyers rather than everyone.",
-        "model_answer": "Point 1: [k] Focused messages convert better [app] most of the 26,000 orders are presents, so tailoring the £24 mug to gift occasions should raise conversion in Melbourne [an] marketing spend works harder than a broad 'for everyone' approach.\n\nPoint 2: [k] A narrow target can exclude buyers [app] the broad message currently fills 26,000 orders and £624,000 revenue [an] defining the target too tightly may miss other uses and future buyers.\n\nConclusion: Lead with gift buyers but keep a general fallback message the 26,000 orders show a strong gift pattern without proving other buyers do not exist.",
+        "question_text": "Explain why personalised gifts can command a premium price at Larkspur Gifts Ltd.",
+        "model_answer": "Personalisation adds emotional value that standard products cannot match [k]. Larkspur Gifts sells personalised photo mugs at £24 and fulfils 26,000 orders a year [app]. Buyers choosing presents for relatives may pay more for a unique keepsake [an].\n\nCustomisation also adds production complexity that limits mass production [k]. Most buyers are purchasing gifts for relatives across those 26,000 annual orders [app]. Errors or slow delivery could damage the gift experience and the firm's reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Focused targeting can raise conversion",
-            "A narrow target may exclude other buyers"
+            "Personalisation adds emotional value that standard products cannot match",
+            "Customisation adds production complexity that limits mass production"
           ],
           "application_max_2": [
-            "Most of 26,000 orders are presents in Melbourne",
-            "Broad message underpins 26,000 orders and £624,000"
+            "Personalised photo mugs at £24 and 26,000 annual orders",
+            "Most buyers purchasing presents for relatives"
           ],
           "analysis_max_2": [
-            "Tailored ads use spend more effectively",
-            "Narrow focus could miss non-gift buyers"
+            "Buyers may pay more for a unique keepsake",
+            "Errors or slow delivery could damage the gift experience"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "target market",
             "26,000",
-            "£24",
-            "£624,000",
+            "gift buyers",
+            "Larkspur Gifts",
             "Melbourne",
-            "Larkspur Gifts"
+            "£24",
+            "presents for relatives",
+            "Mia Torres",
+            "£624,000",
+            "presents"
           ]
         }
       },
@@ -4179,28 +4196,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mossbank Mushrooms Ltd in deciding whether it should commit £40,000 if it gets 120 replies.",
-        "model_answer": "Point 1: [k] Meeting the threshold supports a decision [app] 120 expected replies beat the 100 needed and give a view from 400 customers before spending £40,000 in Perth [an] this reduces uncertainty about the new packs.\n\nPoint 2: [k] Responses may be biased [app] a 30% response may favour enthusiasts and twelve leading questions could overstate demand [an] the £40,000 could be spent on packs that most buyers do not want.\n\nConclusion: Proceed only if replies are honest and above 100 pilot the questionnaire first and release £40,000 once 120 replies confirm demand.",
+        "question_text": "Explain why surveying wholesale customers is appropriate for Mossbank Mushrooms' new packaging research.",
+        "model_answer": "Business customers influence whether a product reaches shelves and sells [k]. Mossbank Mushrooms plans to survey its 400 wholesale customers about a new packaging design [app]. Their views can show whether retailers will accept and stock the new packs [an].\n\nWholesalers also understand the preferences of end buyers in their areas [k]. The firm needs at least 100 replies before committing £40,000 [app]. This channel knowledge can reduce the risk of spending on packaging that shops reject [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hitting the reply threshold gives a basis to decide",
-            "Biased responses can mislead the decision"
+            "Business customers influence whether a product reaches shelves and sells",
+            "Wholesalers understand the preferences of end buyers in their areas"
           ],
           "application_max_2": [
-            "120 replies exceed the 100 threshold from 400 customers in Perth",
-            "30% response and 12 leading questions may overstate demand"
+            "Survey of 400 wholesale customers about new packaging",
+            "At least 100 replies before committing £40,000"
           ],
           "analysis_max_2": [
-            "More replies reduce uncertainty about new packs",
-            "Enthusiast bias could waste £40,000"
+            "Views show whether retailers will accept and stock new packs",
+            "Channel knowledge reduces risk of packaging that shops reject"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12",
+            "questionnaire",
+            "12 questions",
             "400",
-            "120",
-            "Perth"
+            "Mossbank Mushrooms",
+            "Perth",
+            "12",
+            "30%",
+            "100",
+            "£40,000",
+            "Liam O'Connor",
+            "120"
           ]
         }
       },
@@ -5062,29 +5086,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornfield Herbs Ltd dries medicinal herbs in Dakar, Senegal, and in deciding whether Thornfield Herbs should target the wider wellness market.",
-        "model_answer": "Point 1: [k] Growth momentum supports expansion [app] sales doubled from 16,500 to 33,000 sachets, so the £5 product has appeal beyond its current base [an] reaching more buyers across West Africa could lift sales further.\n\nPoint 2: [k] A wider market brings rivals and dilution [app] the herbal tea niche in Dakar is understood, while a broad wellness market may dilute the brand [an] resources could be spread too thin.\n\nConclusion: Expand gradually after researching the wider market keep the niche that produced 33,000 sales while testing one West African segment.",
+        "question_text": "Explain why sales doubling in two years suggests Thornfield Herbs has a strong niche.",
+        "model_answer": "A niche is a small market segment with specialised needs [k]. Thornfield Herbs sells 33,000 sachets a year at £5 and has doubled sales in two years [app]. That growth suggests loyal demand among herbal tea drinkers in Dakar [an].\n\nServing a niche lets a firm specialise and build expertise [k]. The business serves a narrow group of herbal tea drinkers across West Africa [app]. Focused knowledge of those customers could support a strong brand before wider expansion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong growth can support expansion",
-            "Broad markets bring competition and dilution"
+            "A niche is a small market segment with specialised needs",
+            "Serving a niche lets a firm specialise and build expertise"
           ],
           "application_max_2": [
-            "Sales doubled to 33,000 sachets in Dakar",
-            "The £5 niche brand may be diluted in West Africa"
+            "33,000 sachets at £5 with sales doubled in two years",
+            "Narrow group of herbal tea drinkers in Dakar and West Africa"
           ],
           "analysis_max_2": [
-            "Momentum could carry sales to new buyers",
-            "Resources and brand focus could suffer"
+            "Growth suggests loyal demand among herbal tea drinkers",
+            "Customer knowledge could build a brand before wider expansion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "16,500",
-            "33,000",
+            "customer needs",
             "£5",
+            "33,000",
+            "Thornfield Herbs",
             "Dakar",
-            "Thornfield Herbs"
+            "16,500",
+            "herbal tea",
+            "wellness",
+            "Amina Diallo",
+            "wellness market",
+            "West Africa"
           ]
         }
       },
@@ -5442,29 +5472,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zenith Office Supplies Ltd in deciding whether it should switch to email marketing.",
-        "model_answer": "Point 1: [k] Email cuts cost and adds measurement [app] saving £14,000 on 5,000 customers and tracking opens makes the £6,000 spend more accountable than catalogues [an] the budget could be used more effectively.\n\nPoint 2: [k] Print still has advantages [app] some Kampala businesses may not read email and a catalogue can be passed around an office [an] losing reach could cost more than the saving.\n\nConclusion: Switch most of the £20,000 budget to email keep a small print run for key accounts so the £14,000 saving does not cost reach.",
+        "question_text": "Explain how email tracking could help Zenith Office Supplies understand its business customers.",
+        "model_answer": "Tracking which emails are opened shows what content attracts interest [k]. Zenith Office Supplies would email 5,000 business customers instead of mailing printed catalogues [app]. The firm could see which products prompt opens and then tailor follow-up offers to each customer [an].\n\nDigital contact can also build an ongoing relationship with buyers [k]. The company currently spends £20,000 a year on catalogues [app]. Regular relevant emails may increase repeat orders at lower cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email is cheaper and measurable",
-            "Print media can still reach customers"
+            "Tracking which emails are opened shows what content attracts interest",
+            "Digital contact can build an ongoing relationship with buyers"
           ],
           "application_max_2": [
-            "£14,000 saving on 5,000 customers in Kampala",
-            "Some firms may not read email; catalogues circulate"
+            "5,000 business customers to be emailed",
+            "£20,000 a year spent on printed catalogues"
           ],
           "analysis_max_2": [
-            "Savings and tracking improve accountability",
-            "Lost reach could outweigh savings"
+            "Firm could tailor follow-up offers to products that attract opens",
+            "Regular relevant emails may increase repeat orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5,000",
-            "£14,000",
+            "e-marketing",
+            "email",
+            "£6,000",
+            "Zenith Office Supplies",
             "Kampala",
+            "5,000",
+            "£20,000",
+            "£14,000",
             "catalogues",
-            "Zenith Office Supplies"
+            "Grace Nakato"
           ]
         }
       },
@@ -5823,29 +5858,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunlin Dining Ltd in deciding whether it should build the website.",
-        "model_answer": "Point 1: [k] Direct selling removes commission [app] saving £2 on 700 weekly orders yields £72,800 a year, quickly covering the £24,000 build [an] online orders could also cut agency dependence.\n\nPoint 2: [k] Uptake is uncertain [app] the estimate assumes every Amman order moves online, which may not happen if customers like the phone line [an] the £24,000 may not be recovered if few switch.\n\nConclusion: Build the website while keeping the phone option review after three months whether enough of the 700 orders moved to justify £24,000.",
+        "question_text": "Explain why the £2 commission per order matters to Dunlin Dining Ltd.",
+        "model_answer": "A commission is a variable cost paid for each order handled by an agent [k]. Dunlin Dining pays £2 on each of its 700 weekly phone orders, which is £1,400 a week [app]. That charge reduces the contribution from every order and lowers profit [an].\n\nDirect selling would also give the firm ownership of customer data [k]. Orders currently pass through an agency phone line [app]. A website could collect customer details for repeat marketing and loyalty offers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Removing agents saves commission",
-            "Customers may resist the new channel"
+            "A commission is a variable cost paid for each agent-handled order",
+            "Direct selling gives the firm ownership of customer data"
           ],
           "application_max_2": [
-            "£2 on 700 weekly orders gives £72,800 versus £24,000",
-            "Amman customers may keep phoning"
+            "£2 on 700 weekly phone orders gives £1,400 a week",
+            "Orders currently pass through an agency phone line"
           ],
           "analysis_max_2": [
-            "Savings cover cost and reduce dependence",
-            "Low uptake could leave cost unrecovered"
+            "Charge reduces contribution from every order and lowers profit",
+            "Website could collect details for repeat marketing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£72,800",
-            "£24,000",
-            "700",
+            "direct selling",
+            "website",
+            "£2",
+            "Dunlin Dining",
             "Amman",
-            "Dunlin Dining"
+            "700",
+            "£24,000",
+            "£72,800",
+            "Omar Haddad",
+            "phone"
           ]
         }
       },
@@ -5949,29 +5989,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Evergrove Organics Ltd in deciding whether it should compete through unique recipes rather than low prices.",
-        "model_answer": "Point 1: [k] Differentiation can win distribution [app] local-fruit recipes give the supermarket a competitive advantage to promote and protect the £7 price and £112,000 revenue [an] rivals cannot copy the recipes exactly.\n\nPoint 2: [k] Price competition is powerful [app] large brands can cut prices further in Beirut, and developing recipes costs money for only 16,000 jars [an] the £112,000 base may not grow enough to repay development.\n\nConclusion: Choose unique recipes but keep costs close to £7 run a small recipe trial in the chain before expecting the £112,000 base to grow.",
+        "question_text": "Explain why winning the supermarket chain's listing could be important for Evergrove Organics Ltd.",
+        "model_answer": "A supermarket listing gives a producer access to many shoppers at once [k]. Evergrove Organics sells 16,000 jars a year at £7 and a large chain offers to stock them [app]. Wider distribution could raise sales volume beyond its current Lebanese outlets [an].\n\nRetail shelf space also increases brand visibility and customer awareness [k]. The chain will stock the jars only if a clear competitive advantage is shown [app]. Strong visibility could build trust among parents and support future growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Differentiation supports premium pricing",
-            "Large rivals can compete hard on price"
+            "A supermarket listing gives access to many shoppers at once",
+            "Retail shelf space increases brand visibility and awareness"
           ],
           "application_max_2": [
-            "Local-fruit recipes protect £7 and £112,000",
-            "Big brands can cut prices in Beirut"
+            "16,000 jars a year at £7 and a supermarket offer",
+            "Chain requires a clear competitive advantage"
           ],
           "analysis_max_2": [
-            "Unique recipes are hard to copy",
-            "Development costs may not be recovered on 16,000 jars"
+            "Wider distribution could raise sales beyond current outlets",
+            "Visibility could build trust among parents and support growth"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "competitive advantage",
             "£7",
-            "£112,000",
-            "Beirut",
             "local fruit",
-            "Evergrove Organics"
+            "Evergrove Organics",
+            "Beirut",
+            "16,000",
+            "£112,000",
+            "unique recipes",
+            "Rana Khoury",
+            "supermarket"
           ]
         }
       },
@@ -7215,29 +7260,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Opal Skincare Ltd in deciding whether it should approve the £120,000 campaign after the product test.",
-        "model_answer": "Point 1: [k] Product testing lowers launch risk [app] an 80% completion rate from 250 volunteers gives useful feedback before the £120,000 campaign [an] positive results can support a confident launch.\n\nPoint 2: [k] Short tests may miss problems [app] four weeks and 200 finishers may miss side effects or wider preferences in Chiang Mai [an] the campaign could fail if reactions appear later.\n\nConclusion: Approve a small campaign first and extend only if results stay positive add a longer follow-up before committing all £120,000. In this case, It plans product testing with 250 volunteers, and 200 of them are expected to complete the four-week trial.",
+        "question_text": "Explain how product testing could benefit Opal Skincare Ltd before its national launch.",
+        "model_answer": "Product testing checks whether users accept a new formula before launch [k]. Opal Skincare plans to test with 250 volunteers, of whom 200 should complete the four-week trial [app]. Feedback from those users could reveal irritation or texture problems early [an].\n\nTesting also reduces the risk of backing a product that fails in the market [k]. The company is deciding whether to approve a £120,000 campaign after the test [app]. A weak result could save the firm from a costly national failure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Product testing lowers launch risk",
-            "Short tests may miss problems"
+            "Product testing checks whether users accept a new formula before launch",
+            "Testing reduces the risk of backing a product that fails"
           ],
           "application_max_2": [
-            "80% of 250 volunteers completed in Chiang Mai",
-            "Four weeks and 200 finishers may miss side effects"
+            "250 volunteers with 200 expected to complete four weeks",
+            "Decision on a £120,000 campaign after the test"
           ],
           "analysis_max_2": [
-            "Feedback supports a launch decision",
-            "Late reactions could undermine the campaign"
+            "Feedback could reveal irritation or texture problems early",
+            "Weak result could avoid a costly national failure"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "product testing",
             "250",
-            "200",
-            "£120,000",
+            "four-week",
+            "Opal Skincare",
             "Chiang Mai",
-            "Opal Skincare"
+            "200",
+            "80%",
+            "four weeks",
+            "£120,000",
+            "Nok Chai"
           ]
         }
       },
@@ -7341,29 +7391,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pioneer Paints Ltd in deciding whether it should cut its price to £19.",
-        "model_answer": "Point 1: [k] Near-rival pricing can defend sales [app] £19 is close to the rival's £18 and could protect 40,000 tins in Da Nang, with £8 contribution still left [an] the eco feature can support the price.\n\nPoint 2: [k] Price cuts reduce margin and invite retaliation [app] the £3 cut reduces contribution from £11 to £8, and the rival could cut again [an] a price war could damage both firms.\n\nConclusion: Cut to £19 for a short period and track the 40,000 sales return to £22 and stress the eco feature if volume does not rise.",
+        "question_text": "Explain how Pioneer Paints' eco image could help it compete with the £18 rival.",
+        "model_answer": "Environmental differentiation gives buyers a reason to pay more than a cheaper rival [k]. Pioneer Paints produces eco paints priced at £22 against a rival's £18 tin [app]. Customers who value low environmental impact may accept the £4 premium [an].\n\nGreen claims must be credible to sustain trust [k]. The firm sells 40,000 tins a year in Da Nang [app]. If the eco benefits are clear and genuine, the brand can avoid competing only on price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Near-rival pricing can defend sales",
-            "Price cuts reduce margin and invite retaliation"
+            "Environmental differentiation gives buyers a reason to pay more",
+            "Green claims must be credible to sustain trust"
           ],
           "application_max_2": [
-            "£19 versus £18 rival on 40,000 tins in Da Nang",
-            "Contribution falls from £11 to £8"
+            "£22 eco paint against the rival's £18 tin",
+            "40,000 tins sold a year in Da Nang"
           ],
           "analysis_max_2": [
-            "Share can be held with the eco feature",
-            "A price war could hurt both firms"
+            "Customers valuing low impact may accept the £4 premium",
+            "Clear genuine benefits let the brand avoid a price war"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "competitive pricing",
             "£19",
-            "£8",
-            "40,000",
+            "£18",
+            "Pioneer Paints",
             "Da Nang",
-            "Pioneer Paints"
+            "40,000",
+            "£22",
+            "£11",
+            "£8",
+            "Minh Tran",
+            "eco"
           ]
         }
       },
@@ -8692,29 +8748,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cloudberry Cosmetics Ltd in deciding whether it should sample across the whole of Manila.",
-        "model_answer": "Point 1: Wider coverage improves representation [k]. Drawing the 1,200 from several districts makes the 300 processed responses more representative of Manila's lip balm buyers [app], strengthening the new product findings [an].\n\nPoint 2: A city-wide list costs more [k]. Building a 1,200 list across Manila and travelling between districts takes time and money [app], which may not suit the project [an].\n\nConclusion: Draw the 1,200 from several districts rather than one. Keeping 300 for analysis then gives 25% of a wider, fairer pool.",
+        "question_text": "Explain why Cloudberry Cosmetics should match its survey size to its processing capacity.",
+        "model_answer": "A firm should choose a sample size it can analyse properly [k]. Cloudberry plans to survey 1,200 shoppers but can process only 300 responses [app]. Extra replies beyond capacity could go unused and waste research effort [an].\n\nRushed analysis of too much data may reduce insight quality [k]. Researcher Marco Diaz worries findings may be weakened for the new lip balm [app]. A manageable sample helps ensure careful interpretation before the launch decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Wider sampling improves representativeness",
-            "City-wide sampling costs more time and money"
+            "A firm should choose a sample size it can analyse properly",
+            "Rushed analysis of too much data may reduce insight quality"
           ],
           "application_max_2": [
-            "1,200 drawn across districts of Manila, 300 processed",
-            "Travel between districts and 25% analysed"
+            "1,200 shoppers planned but only 300 responses processable",
+            "Marco Diaz's worry about weakened findings for the lip balm"
           ],
           "analysis_max_2": [
-            "Findings apply to more lip balm buyers",
-            "Extra cost and time may not be justified"
+            "Extra replies beyond capacity could go unused",
+            "Manageable sample helps careful interpretation before launch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
+            "random sampling",
+            "1,200",
             "300",
+            "Cloudberry Cosmetics",
             "Manila",
-            "district",
-            "Cloudberry Cosmetics"
+            "1,200 shoppers",
+            "25%",
+            "Marco Diaz",
+            "district"
           ]
         }
       },
@@ -9062,29 +9122,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fjord Foods Ltd in deciding whether it should adopt a market orientation.",
-        "model_answer": "Point 1: Flat sales suggest a change is needed [k]. Asking the 22,000 buyers could reveal why the £308,000 has stalled in Helsinki [app], guiding a range that meets real needs [an].\n\nPoint 2: Research costs money and customers may be unsure [k]. Surveying buyers of the £14 pack uses resources [app], and customers may not articulate what they will buy next [an].\n\nConclusion: Adopt a market orientation gradually. Combine customer views with production data before changing the £14 range.",
+        "question_text": "Explain why Fjord Foods' production orientation may have helped keep costs low.",
+        "model_answer": "A production orientation prioritises efficient operations and high volumes [k]. Fjord Foods has always focused on production efficiency for 22,000 packs a year [app]. Standardised processes can reduce waste and lower the cost per pack [an].\n\nSelling 22,000 packs a year gives scale to spread fixed costs [k]. The smoked fish sells at £14 a pack [app]. Steady volume helps keep average cost low even while sales remain flat [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Market orientation reveals needs behind flat sales",
-            "Research cost and unclear responses are limits"
+            "A production orientation prioritises efficient operations and high volumes",
+            "Selling 22,000 packs a year gives scale to spread fixed costs"
           ],
           "application_max_2": [
-            "22,000 packs, £308,000 flat sales in Helsinki",
-            "£14 pack and production-efficiency focus"
+            "Production efficiency focus for 22,000 packs a year",
+            "Smoked fish selling at £14 a pack"
           ],
           "analysis_max_2": [
-            "Findings can revive sales",
-            "Views may not predict purchases"
+            "Standardised processes reduce waste and lower cost per pack",
+            "Steady volume keeps average cost low while sales stay flat"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£308,000",
-            "22,000",
-            "Helsinki",
             "market orientation",
-            "Fjord Foods"
+            "22,000",
+            "£14",
+            "Fjord Foods",
+            "Helsinki",
+            "22,000 packs",
+            "£308,000",
+            "Aino Virtanen"
           ]
         }
       },
@@ -9554,29 +9617,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jasmine Juices Ltd bottles fruit juice in Warsaw, Poland, and in deciding whether Jasmine Juices should launch the loyalty app.",
-        "model_answer": "Point 1: An app can defend the repeat base [k]. Rewarding the 16,000 repeat buyers could protect 25% of 64,000 bottles when the rival discounts in Warsaw [app], protecting sales of the £4 juice [an].\n\nPoint 2: App costs may not pay on a cheap product [k]. Development money on a £4 bottle is significant [app], and some buyers may ignore the app [an].\n\nConclusion: Pilot the app with the 16,000 repeat customers. Roll out only if bottle sales rise enough to cover the cost.",
+        "question_text": "Explain how a clear sales target could help Jasmine Juices Ltd counter the rival.",
+        "model_answer": "A specific target gives the owner a measurable aim for marketing effort [k]. At £4 a bottle, annual volume reaches 64,000 bottles, while a rival's discount campaign approaches Polish supermarkets [app]. Setting a clear volume goal would focus the response [an].\n\nSales figures measured against the target reveal early whether the response works [k]. Watching the 16,000 repeat buyers as sales unfold gives an early warning about loyalty [app]. Action could then adjust promotions before lost buyers permanently switch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty rewards protect repeat sales",
-            "App cost may be high relative to product price"
+            "A specific target gives the owner a measurable aim for marketing effort",
+            "Sales figures measured against the target reveal early whether the response works"
           ],
           "application_max_2": [
-            "16,000 repeat buyers, 25% of 64,000 bottles in Warsaw",
-            "£4 juice and rival discount threat"
+            "£4 a bottle and 64,000 bottles annual volume with rival campaign approaching",
+            "16,000 repeat buyers watched as sales unfold"
           ],
           "analysis_max_2": [
-            "Rewards defend sales against the rival",
-            "Low price limits return on app spend"
+            "Setting a volume goal focuses the response",
+            "Promotions can adjust before lost buyers permanently switch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "repeat purchase",
             "16,000",
-            "25%",
             "£4",
+            "Jasmine Juices",
             "Warsaw",
-            "Jasmine Juices"
+            "64,000 bottles",
+            "25%",
+            "Piotr Nowak"
           ]
         }
       },
@@ -9925,29 +9991,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Meadowfield Meats Ltd in deciding whether it should develop the spicy sausage.",
-        "model_answer": "Point 1: The forecast suggests a return [k]. About two years of £28,000 sales would recover the £55,000 cost [app], and a new variant could grow the 30,000-pack business in Arusha [an].\n\nPoint 2: Demand is unproven and may cannibalise [k]. The £28,000 is only a forecast [app], and the spicy line may take buyers from the £8 core range so total sales barely rise [an].\n\nConclusion: Launch a small trial batch first. Commit the full £55,000 only if £28,000 is achieved without reducing original sausage sales.",
+        "question_text": "Explain why a spicy variant could help Meadowfield Meats widen its appeal.",
+        "model_answer": "Extending a product range gives customers more choice and can attract new buyers [k]. Meadowfield Meats sells 30,000 packs a year at £8, and the spicy variant would join the original in local shops [app]. Shoppers who want stronger flavour may buy from the firm instead of rivals [an].\n\nNew variants can also increase brand visibility on shop shelves [k]. The new line would sit alongside the original in Arusha shops [app]. Greater shelf presence may encourage trial and repeat purchases [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New variant can grow sales",
-            "Forecast risk and cannibalisation"
+            "Extending a product range gives customers more choice and can attract new buyers",
+            "New variants can increase brand visibility on shop shelves"
           ],
           "application_max_2": [
-            "£28,000 sales vs £55,000 cost; 30,000 packs",
-            "£8 core range in Arusha"
+            "30,000 packs a year at £8 with spicy variant alongside original",
+            "New line sold alongside original in local shops"
           ],
           "analysis_max_2": [
-            "Growth if forecast achieved",
-            "May merely shift sales between lines"
+            "Shoppers wanting stronger flavour may switch from rivals",
+            "Greater shelf presence may encourage trial and repeat purchases"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£28,000",
-            "£55,000",
-            "Arusha",
+            "new product development",
             "30,000",
-            "Meadowfield Meats"
+            "£8",
+            "Meadowfield Meats",
+            "Arusha",
+            "30,000 packs",
+            "£55,000",
+            "£28,000",
+            "Joseph Mwangi"
           ]
         }
       },
@@ -10173,29 +10243,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Olivebranch Oils Ltd in deciding whether it should launch the product after the focus groups.",
-        "model_answer": "Point 1: Focus groups give rich detail [k]. The 32 chefs can reveal themes surveys missed [app], useful for guiding a £75,000 restaurant launch in Tunis [an].\n\nPoint 2: The evidence is narrow [k]. Four sessions with 8 chefs each may be dominated by one view [app], and no other customer types are covered before the £75,000 spend [an].\n\nConclusion: Use the focus groups to design a wider survey first. Treat the 32 chefs as a first signal, not final proof for £75,000.",
+        "question_text": "Explain how focus group discussions could help Olivebranch Oils understand chefs' buying behaviour.",
+        "model_answer": "Focus groups use guided discussion to uncover detailed opinions and reasons [k]. Olivebranch Oils will hold four sessions with eight chefs in each [app]. Group discussion could reveal why chefs choose particular oil suppliers [an].\n\nA focused group of chefs matches the target customer segment [k]. The firm wants to understand chefs before launching a product for restaurants [app]. Relevant participants may produce themes that a broad survey missed, though they may not represent all chefs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Focus groups provide detailed insight",
-            "Small, biased groups give weak evidence"
+            "Focus groups use guided discussion to uncover detailed opinions and reasons",
+            "A focused group matching the target segment gives relevant insights"
           ],
           "application_max_2": [
-            "32 chefs in 4 sessions in Tunis",
-            "£75,000 launch for restaurants"
+            "Four sessions with eight chefs each",
+            "Understanding chefs before a restaurant product launch"
           ],
           "analysis_max_2": [
-            "Detail can improve launch decisions",
-            "Dominant views may mislead the £75,000 decision"
+            "Discussion could reveal why chefs choose particular suppliers",
+            "Relevant themes may be missed by broad surveys but not generalisable"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "32",
-            "8",
-            "£75,000",
+            "focus group",
+            "8 chefs",
+            "4 sessions",
+            "Olivebranch Oils",
             "Tunis",
-            "Olivebranch Oils"
+            "4 separate sessions",
+            "32",
+            "£75,000",
+            "Leila Benali",
+            "8"
           ]
         }
       },
@@ -10541,29 +10616,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosewood Resorts Ltd in deciding whether it should offer discounts to returning guests.",
-        "model_answer": "Point 1: Discounts could restore repeat bookings [k]. Returning-guest offers may reverse the fall among 12,000 guests and protect £2,160,000 revenue in Phuket [app], encouraging loyalty [an].\n\nPoint 2: Discounts cut margin [k]. Cheaper £180 stays reduce income per guest [app], and personal thank-you messages might rebuild relationships at lower cost [an].\n\nConclusion: Try thank-you messages first. Add a small discount for loyal guests only if repeat bookings do not recover. In this case, Rosewood Resorts Ltd runs boutique hotels in Phuket, Thailand, with 12,000 guest stays a year at £180 each, down slightly this year.",
+        "question_text": "Explain why falling repeat bookings should worry Rosewood Resorts Ltd.",
+        "model_answer": "Repeat customers provide reliable future revenue and lower promotion costs [k]. Rosewood Resorts has 12,000 guest stays a year at £180, down slightly, with repeat bookings falling sharply [app]. Losing returning guests could make future occupancy harder and costlier to fill [an].\n\nDeclining repeat bookings can signal customer dissatisfaction [k]. Manager Nok Srisai wants to improve relationships after the fall [app]. Unless service or rewards improve, more guests may choose competing hotels instead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discounts can stimulate repeat bookings",
-            "Discounts reduce revenue per stay"
+            "Repeat customers provide reliable future revenue and lower promotion costs",
+            "Declining repeat bookings can signal customer dissatisfaction"
           ],
           "application_max_2": [
-            "12,000 stays, £2,160,000 revenue in Phuket",
-            "£180 stays and thank-you messages"
+            "12,000 guest stays at £180 with repeat bookings falling sharply",
+            "Nok Srisai wants to improve relationships after the fall"
           ],
           "analysis_max_2": [
-            "Discounts may protect revenue",
-            "Lower margin and cheaper alternatives"
+            "Losing returning guests makes occupancy harder and costlier",
+            "More guests may choose competing hotels unless service improves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "customer relationship",
             "12,000",
             "£180",
-            "£2,160,000",
+            "Rosewood Resorts",
             "Phuket",
-            "Rosewood Resorts"
+            "12,000 guest stays",
+            "£2,160,000",
+            "Nok Srisai"
           ]
         }
       },
@@ -11279,29 +11357,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Acacia Apparel Ltd in deciding whether it should match the rival's £26 price.",
-        "model_answer": "Point 1: Matching could defend sales [k]. A £26 price could keep 28,000 shirts in Medellín against the new rival [app], keeping boutiques stocking the brand [an].\n\nPoint 2: A cut costs revenue [k]. Holding £32 preserves the £896,000 revenue [app], and a cheaper second line can reach bargain buyers without cutting the core [an].\n\nConclusion: Do not match £26 across the range. Add a cheaper line, keep the £32 shirt, and review if 28,000 sales fall. In this case, Acacia Apparel Ltd makes linen shirts in Medellín, Colombia, and sells 28,000 shirts a year at £32 each through boutiques.",
+        "question_text": "Explain why selling through boutiques supports Acacia Apparel Ltd's premium positioning.",
+        "model_answer": "A specialist retail channel can shape customer perceptions of a brand [k]. Acacia sells its £32 linen shirts through selected boutiques in Medellín [app]. Boutique surroundings encourage shoppers to expect higher quality, exclusivity and personal service [an].\n\nA premium image needs a clear difference from cheaper rivals [k]. A rival has launched a similar shirt at £26 [app]. Clear design and service differences must justify the £32 price to loyal boutique customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price matching can defend volume",
-            "A price cut reduces revenue and a second line is an alternative"
+            "A specialist retail channel can shape customer perceptions of a brand",
+            "A premium image needs a clear difference from cheaper rivals"
           ],
           "application_max_2": [
-            "£26 vs £32 on 28,000 shirts in Medellín",
-            "£896,000 revenue at stake"
+            "£32 linen shirts sold through Medellín boutiques",
+            "Rival's similar shirt at £26"
           ],
           "analysis_max_2": [
-            "Matching protects sales and distribution",
-            "Revenue falls without a second line"
+            "Boutique surroundings encourage expectations of quality and exclusivity",
+            "Design and service differences must justify the £32 price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£896,000",
-            "£26",
-            "Medellín",
+            "pricing strategy",
             "£32",
-            "Acacia Apparel"
+            "£26",
+            "Acacia Apparel",
+            "Medellín",
+            "28,000 shirts",
+            "boutiques",
+            "Camila Restrepo",
+            "£896,000"
           ]
         }
       },
@@ -11766,29 +11848,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Estrella Electronics Ltd in deciding whether it should add the £22 model.",
-        "model_answer": "Point 1: The numbers look positive [k]. The £85,000 forecast exceeds the £60,000 launch cost [app], and a £22 model widens the mix for the retailer in Puebla [an].\n\nPoint 2: It may cannibalise [k]. Cheap headphones may take buyers from the £35 range [app], reducing the £2,170,000 base [an].\n\nConclusion: Add the model with a limited launch. Expand only if £35 sales hold and total revenue grows by £85,000. In this case, Director, Javier Lopez, estimates it would add £85,000 in sales but cost around £60,000 to launch.",
+        "question_text": "Explain how adding a £22 model could affect Estrella Electronics' brand image.",
+        "model_answer": "Brand image is the impression customers hold of a company's products and price level [k]. Estrella sells its headphones at £35 and a retailer wants a cheaper £22 model [app]. A lower-priced line could make buyers see the brand as discount rather than premium [an].\n\nA clear position helps customers understand how products in a range differ [k]. The firm already offers two headphone models and sells 62,000 units a year [app]. Without obvious differences, the £22 product could blur the range and confuse shoppers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Forecast gain justifies the launch",
-            "Risk of cannibalising existing sales"
+            "Brand image is the impression customers hold of products and price level",
+            "A clear position helps customers understand how range products differ"
           ],
           "application_max_2": [
-            "£85,000 sales vs £60,000 launch cost",
-            "£35 range generating £2,170,000 in Puebla"
+            "£35 headphones and a requested cheaper £22 model",
+            "Two existing headphone models and 62,000 annual units"
           ],
           "analysis_max_2": [
-            "Wider mix and net gain",
-            "Loss on core range could offset gains"
+            "Lower-priced line could make the brand seem discount rather than premium",
+            "Without obvious differences the £22 product could blur the range"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "product mix",
+            "£35",
+            "£22",
+            "Estrella Electronics",
+            "Puebla",
+            "62,000",
             "£85,000",
             "£60,000",
-            "Puebla",
-            "£22",
-            "Estrella Electronics"
+            "Javier Lopez"
           ]
         }
       },
@@ -12014,29 +12100,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Girasol Goods Ltd in deciding whether it should keep its niche or target the wider local market.",
-        "model_answer": "Point 1: The niche is profitable [k]. The 7,500 pairs and £195,000 show tourists value fair-trade sandals [app], a position cheap local sandals cannot match [an].\n\nPoint 2: Growth is capped [k]. The Havana niche may be too small to expand [app], and local buyers may choose much cheaper sandals [an].\n\nConclusion: Keep the £26 niche and add a small cheaper line only if separate. Protect the £195,000 fair-trade core from dilution. In this case, Girasol Goods Ltd makes handmade sandals in Havana, Cuba, and sells 7,500 pairs a year at £26 each.",
+        "question_text": "Explain how emphasising local workmanship could build loyalty for Girasol Goods Ltd.",
+        "model_answer": "An authentic brand story can create an emotional connection with buyers [k]. Girasol Goods makes handmade sandals in Havana with local workmanship [app]. Tourists may feel they are supporting real artisans rather than buying mass-produced goods [an].\n\nFair-trade values can build trust and repeat custom when customers share them [k]. Its £26 sandals appeal to tourists who value fair-trade crafts [app]. Loyal buyers may recommend the brand to other travellers and return for more pairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Niche gives differentiation and profit",
-            "Niche limits growth and faces cheap rivals"
+            "An authentic brand story can create an emotional connection with buyers",
+            "Fair-trade values can build trust and repeat custom when customers share them"
           ],
           "application_max_2": [
-            "7,500 pairs, £195,000, fair-trade tourists in Havana",
-            "£26 niche vs cheaper local sandals"
+            "Handmade sandals made with local workmanship in Havana",
+            "£26 sandals appealing to tourists who value fair-trade crafts"
           ],
           "analysis_max_2": [
-            "Premium position is defensible",
-            "Wider market may need new marketing"
+            "Tourists may feel they support real artisans over mass production",
+            "Loyal buyers may recommend the brand and return for more pairs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£195,000",
+            "niche marketing",
             "7,500",
+            "£26",
+            "Girasol Goods",
             "Havana",
+            "7,500 pairs",
             "fair-trade",
-            "Girasol Goods"
+            "Elena Perez",
+            "£195,000"
           ]
         }
       },
@@ -12137,29 +12227,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hurricane Hardware Ltd in deciding whether it should fund the £25,000 change after 240 replies.",
-        "model_answer": "Point 1: The target is met [k]. The 240 expected replies beat the 200 needed from 600 buyers [app], giving a clear view before spending £25,000 [an].\n\nPoint 2: The replies may be biased [k]. A 40% response may favour annoyed customers in Santo Domingo [app], and leading questions could distort the £25,000 decision [an].\n\nConclusion: Proceed only if replies exceed 200 and wording is neutral. Pilot the 10 questions first to protect the £25,000. In this case, Manager, Pedro Santos, expects a 40% response rate and needs at least 200 replies before funding a £25,000 service change.",
+        "question_text": "Explain why closed questions may not fully explain why customers return items to Hurricane Hardware.",
+        "model_answer": "Closed questions limit respondents to fixed choices and can miss their reasons [k]. Hurricane Hardware plans 10 closed questions for 600 recent buyers about returns [app]. The survey may show categories of fault but not the underlying causes [an].\n\nFixed answer options can also impose the researcher's assumptions on customers [k]. Manager Pedro Santos needs at least 200 replies before funding a £25,000 service change [app]. Misunderstood reasons could lead to spending on the wrong service fix [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Response above target supports a decision",
-            "Biased questions and responders distort data"
+            "Closed questions limit respondents to fixed choices and can miss reasons",
+            "Fixed answer options can impose the researcher's assumptions on customers"
           ],
           "application_max_2": [
-            "240 replies vs 200 needed from 600 buyers",
-            "40% rate and 10 questions in Santo Domingo"
+            "10 closed questions for 600 recent buyers about returns",
+            "200 replies needed before a £25,000 service change"
           ],
           "analysis_max_2": [
-            "Enough data to guide £25,000",
-            "Annoyed responders may exaggerate faults"
+            "Survey may show categories of fault but not underlying causes",
+            "Misunderstood reasons could lead to the wrong service fix"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "240",
-            "200",
-            "£25,000",
+            "questionnaire",
+            "600",
+            "10 questions",
+            "Hurricane Hardware",
             "Santo Domingo",
-            "Hurricane Hardware"
+            "10 closed questions",
+            "40%",
+            "response rate",
+            "£25,000",
+            "Pedro Santos",
+            "240",
+            "200"
           ]
         }
       },
@@ -12382,29 +12479,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jacaranda Jewellery Ltd in deciding whether it should compete on design rather than price.",
-        "model_answer": "Point 1: Design protects the premium [k]. Unique Brazilian designs can justify £42 and the £546,000 revenue [app], being harder to copy than a discount in São Paulo [an].\n\nPoint 2: Price-focused shoppers may leave [k]. Buyers in São Paulo may choose the rival's lower price [app], and design work itself costs money [an].\n\nConclusion: Compete on design but add a smaller lower-priced range. Keep the £42 core while answering the rival's discount in São Paulo. In this case, Jacaranda Jewellery Ltd makes silver rings in São Paulo, Brazil, and sells 13,000 a year at £42 each.",
+        "question_text": "Explain why the nearby rival store creates pressure on Jacaranda Jewellery Ltd.",
+        "model_answer": "A nearby rival makes it easy for customers to compare products directly [k]. A rival has opened a nearby São Paulo store and cut prices against Jacaranda's £42 rings [app]. Buyers may switch unless Jacaranda gives a clear reason to stay [an].\n\nLocal rivalry can also increase promotional costs and reduce footfall [k]. Jacaranda sells 13,000 silver rings a year and faces the new store [app]. The firm may need to spend more on marketing or unique designs to protect sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Differentiation sustains premium prices",
-            "Price shoppers and design costs are risks"
+            "A nearby rival makes it easy for customers to compare products directly",
+            "Local rivalry can increase promotional costs and reduce footfall"
           ],
           "application_max_2": [
-            "13,000 rings, £546,000 at £42 in São Paulo",
-            "Rival discount vs unique Brazilian designs"
+            "Nearby rival opened and cut prices against £42 rings",
+            "13,000 silver rings a year facing the new store"
           ],
           "analysis_max_2": [
-            "Design is harder to copy than price cuts",
-            "Some buyers may still switch"
+            "Buyers may switch unless Jacaranda gives a clear reason",
+            "Firm may need more marketing or unique designs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£546,000",
+            "competitive strategy",
+            "£42",
             "13,000",
+            "Jacaranda Jewellery",
             "São Paulo",
             "Brazilian designs",
-            "Jacaranda Jewellery"
+            "Beatriz Lima",
+            "£546,000"
           ]
         }
       },

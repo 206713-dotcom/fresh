@@ -1708,29 +1708,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Bakery in deciding whether it should spend £1,800 on 120 face-to-face interviews rather than an online survey.",
-        "model_answer": "Point 1: Interviews at £15 each let Wrenfield probe why buyers leave for Crust & Co's £4.50 loaf and free coffee [k]. Detailed reasons are more useful than a short online form for a sole trader selling 5,400 loaves a month at £5.80 [app]. Interviewers can also watch reactions to price changes [an].\n\nPoint 2: Only 120 shoppers can be interviewed for £1,800, and they may not represent all 5,400 monthly loaf buyers [k]. An online survey could reach far more people for the same budget and allow quick comparison [app]. The bakery's 8% share needs broad evidence, not a small local group [an].",
+        "question_text": "Explain how Crust & Co's offer could affect Wrenfield Bakery's sales.",
+        "model_answer": "[k] A lower-priced rival can attract price-sensitive customers. [app] Crust & Co charges £4.50 against Wrenfield's £5.80 and offers free coffee with two loaves. [an] Wrenfield may lose shoppers at its market stall and local shops, cutting 5,400 monthly loaf sales.\n\n[k] A premium baker can defend sales by emphasising quality and distinctiveness. [app] Wrenfield bakes sourdough and rye loaves and holds 8% of the town's speciality bread market. [an] Customers who value artisan bread may accept the higher price, protecting revenue and margin.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews give detailed explanatory answers",
-            "Small samples limit representativeness versus wider surveys"
+            "A rival selling at a lower price can attract price-sensitive customers",
+            "A premium baker can defend sales by emphasising product quality and distinctiveness"
           ],
           "application_max_2": [
-            "£1,800 for 120 interviews at £15 each",
-            "5,400 loaves at £5.80 and 8% share against Crust & Co at £4.50"
+            "Crust & Co charges £4.50 against £5.80 and gives free coffee",
+            "Sourdough and rye loaves with 8% of the speciality bread market"
           ],
           "analysis_max_2": [
-            "Probed reasons guide changes to range and price",
-            "Small sample may miss broader buyer views"
+            "Wrenfield may lose shoppers, cutting sales from 5,400 loaves a month",
+            "Customers valuing artisan bread may accept the higher price, protecting revenue and margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wrenfield Bakery",
-            "8%",
+            "Crust & Co",
+            "£4.50",
             "£5.80",
+            "free coffee",
             "5,400 loaves",
-            "Crust & Co"
+            "8%",
+            "sourdough"
           ]
         }
       },
@@ -2468,29 +2471,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollybank Nursery in deciding whether it should spend £6,000 on a customer loyalty app rather than a spring television advert.",
-        "model_answer": "Point 1: An app can remind the 2,100 weekly buyers when to feed and replant, bringing them back before Greenway's buy-five-get-one-free promotion [k]. Repeat visits raise sales of the £7.50 plants and protect the 13% local share [app]. Loyalty data can also show which customers return each spring [an].\n\nPoint 2: £6,000 is a large sum for a nursery and many gardeners may ignore an app [k]. A spring television advert could reach more new customers than existing buyers, while Greenway's £5.90 prices still attract bargain hunters [app]. Without promotion in-store, the app may be unused [an].",
+        "question_text": "Explain how Greenway's offer could threaten Hollybank Nursery's market share.",
+        "model_answer": "[k] A lower-priced rival offer can pull price-sensitive customers away from a firm. [app] Greenway charges £5.90 against Hollybank's average £7.50 and runs a buy-five-get-one-free offer. [an] Hollybank could lose some of its 2,100 weekly plant sales and see its 13% market share fall.\n\n[k] Market share can be defended through quality and expert advice rather than price cuts. [app] Hollybank grows bedding plants, shrubs and small trees for local gardeners. [an] Offering healthy plants and gardening guidance may keep loyal customers who value quality over the cheapest price.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty apps can prompt repeat purchases",
-            "Apps may be ignored and reach fewer new buyers"
+            "A lower-priced rival offer can pull price-sensitive customers away from a firm",
+            "Market share can be defended through quality and expert advice rather than price cuts"
           ],
           "application_max_2": [
-            "£6,000 app for 2,100 weekly buyers at £7.50",
-            "Greenway at £5.90 with buy-five-get-one-free and a 13% share"
+            "Greenway charges £5.90 against £7.50 with buy-five-get-one-free",
+            "Bedding plants, shrubs and small trees for local gardeners"
           ],
           "analysis_max_2": [
-            "Reminders bring gardeners back before rival promotions",
-            "Unused app or wider TV reach affects the return on spend"
+            "Hollybank could lose some of its 2,100 weekly sales and see its 13% share fall",
+            "Healthy plants and gardening guidance may keep customers who value quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hollybank Nursery",
-            "13%",
+            "Greenway",
+            "£5.90",
             "£7.50",
             "2,100 plants",
-            "Greenway"
+            "13%",
+            "buy-five-get-one-free"
           ]
         }
       },
@@ -8682,29 +8687,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Milbourne Hearing Care in deciding how Milbourne Hearing Care should spend its £30,000 marketing budget.",
-        "model_answer": "Point 1: Under-40s are an untapped group that could reduce reliance on one age band [k]. Social media reaches them cheaply, and younger patients may replace premium aids more often, raising revenue above the current £2,320,000 [app]. Early treatment can also build loyalty for decades [an].\n\nPoint 2: Over-65s are the proven market, making up most of the 1,600 fittings a year [k]. Leaflets and clinic talks reach them directly and produce near-term sales at £1,450, whereas under-40s are few and may be reluctant to buy [app]. Spending the full £30,000 on a small segment is risky [an].",
+        "question_text": "Explain why the over-65 patients remain important to Milbourne Hearing Care's sales.",
+        "model_answer": "[k] Demand for hearing aids is linked to age-related hearing loss. [app] Most of Milbourne's patients are over 65, and it fits 1,600 hearing aids a year at £1,450 each. [an] The full 1,600 fittings are worth £2,320,000, so older patients generate most of that revenue.\n\n[k] Older customers may respond best to familiar information channels and personal contact. [app] Milbourne can target over-65s through printed leaflets and clinic talks. [an] Maintaining those links keeps the core group loyal and protects sales while younger marketing is tested.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Younger customers offer future growth",
-            "Older customers are the proven market"
+            "Demand for hearing aids is linked to age-related hearing loss",
+            "Older customers may respond best to familiar information channels and personal contact"
           ],
           "application_max_2": [
-            "1,600 fittings at £1,450 generate £2,320,000",
-            "The £30,000 budget funds social media or leaflets"
+            "Most patients over 65 with 1,600 aids fitted at £1,450",
+            "Targeting over-65s through printed leaflets and clinic talks"
           ],
           "analysis_max_2": [
-            "Younger patients may buy repeatedly over time",
-            "A small segment may not repay the full spend"
+            "1,600 fittings are worth £2,320,000, mostly from older patients",
+            "Maintaining links keeps the core group loyal while younger marketing is tested"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Milbourne Hearing Care",
-            "under-40s",
+            "over 65",
             "1,600 hearing aids",
             "£1,450",
-            "over-65s"
+            "£2,320,000",
+            "printed leaflets",
+            "clinic talks"
           ]
         }
       },
@@ -9173,29 +9180,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexcombe Travel Agency in deciding how Wexcombe Travel Agency should spend its £26,000 marketing budget.",
-        "model_answer": "Point 1: Cruise demand is rising while package holidays are flat [k]. Retired customers can afford bookings above the £1,240 average and respond to newspaper adverts and talks the partners can run cheaply [app]. Targeting them puts the budget where sales are already moving [an].\n\nPoint 2: Younger city-break travellers book more often and are cheaper to reach through social media [k]. They may become long-term customers, whereas retired cruise passengers are a more limited group [app]. Social campaigns can be tested and measured at low cost [an].",
+        "question_text": "Explain why a flat package holiday market is a problem for Wexcombe Travel Agency.",
+        "model_answer": "[k] A stagnant market offers little growth, so a firm must win sales from rivals or new segments. [app] Package holidays are flat while Wexcombe handles 1,850 bookings a year at an average of £1,240. [an] To raise revenue above £2,294,000, it needs rising cruise enquiries or a larger share.\n\n[k] In a flat market competitors fight for the same customers through price and promotion. [app] Wexcombe has a £26,000 marketing budget in a flat package holiday market. [an] Without targeted marketing it may discount, reducing value per booking.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cruises are a growing segment",
-            "City breaks offer long-term potential"
+            "A stagnant market offers little natural growth, so a firm must win sales from rivals or new segments",
+            "In a flat market competitors fight for the same customers, often through price and promotion"
           ],
           "application_max_2": [
-            "£26,000 budget and 1,850 bookings at £1,240 average",
-            "Rising cruise enquiries versus flat package holidays"
+            "Package holidays flat against 1,850 bookings at £1,240 each",
+            "£26,000 marketing budget with steady package holiday demand"
           ],
           "analysis_max_2": [
-            "Growth demand makes the budget more effective",
-            "Younger travellers may be cheaper to reach and retain"
+            "Raising revenue above £2,294,000 needs cruise growth or a larger share",
+            "Without targeted marketing, discounts reduce value per booking"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wexcombe Travel Agency",
-            "cruise passengers",
-            "£1,240",
             "1,850 bookings",
-            "£26,000"
+            "£1,240",
+            "£2,294,000",
+            "£26,000",
+            "package holidays",
+            "cruise"
           ]
         }
       },
@@ -9295,28 +9304,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Barrowden Brewery in deciding how Barrowden Brewery should respond to the two delistings and cheaper supermarket own-label lager.",
-        "model_answer": "Point 1: Contract brewing fills unused capacity and brings steady orders [k]. Supermarkets buy in large volumes, so the brewery can spread fixed costs and protect jobs even while its own brand is weak in pubs after two delistings [app]. Regular payments improve cash flow through quiet months [an].\n\nPoint 2: Own-label work earns low margins and gives the supermarket the power [k]. Barrowden would brew beer carrying someone else's brand, so it cannot charge a premium or build loyalty among its 380 pubs [app]. A premium cask range could restore the 4.2% share of a £90,000,000 market [an].",
+        "question_text": "Explain why Barrowden Brewery's 4.2% market share is a weakness.",
+        "model_answer": "[k] A small market share gives a firm little influence over market prices and buyers. [app] Barrowden holds 4.2% of a £90,000,000 regional beer market, equal to about £3,780,000 of sales. [an] Supermarkets and pubs buy from larger rivals, so Barrowden struggles to resist cheaper lager and delistings.\n\n[k] A small share limits the scale needed to spread costs. [app] Barrowden sells cask ale to 380 pubs and holds only 4.2% of the £90,000,000 region. [an] Barrowden therefore cannot match supermarket lager prices without selling at a loss.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Contract brewing gives steady volume",
-            "Own-label work offers low margins and no brand loyalty"
+            "A small market share gives a firm little influence over market prices and buyers",
+            "A small share limits the scale needed to spread costs"
           ],
           "application_max_2": [
-            "Two pub delistings and 380 pub accounts",
-            "4.2% share of a £90,000,000 regional market"
+            "4.2% of a £90,000,000 market equals about £3,780,000",
+            "Sells cask ale to 380 pubs with only 4.2% of the region"
           ],
           "analysis_max_2": [
-            "Large orders spread fixed costs and support cash flow",
-            "Owning the brand is needed to protect margins"
+            "Supermarkets and pubs buy from larger rivals, so Barrowden resists price pressure poorly",
+            "Barrowden cannot match supermarket lager prices without selling at a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Barrowden Brewery",
-            "380 pubs",
             "4.2%",
-            "£3,780,000"
+            "£90,000,000",
+            "£3,780,000",
+            "380 pubs",
+            "cask ale"
           ]
         }
       },
@@ -9904,30 +9915,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhanger Soft Drinks in deciding how Oakhanger Soft Drinks should test a new recipe.",
-        "model_answer": "Point 1: The paid test gives a representative view of existing customers [k]. With 180 tasters chosen at random from 6,000, the partners can trust reactions before committing 46,000 bottles a month to a new recipe [app]. The £2,700 is small beside the cost of a failed change [an].\n\nPoint 2: The fete is free and reaches about 250 people, more tasters than the paid test [k]. Children and parents are exactly the family buyers the drink targets, and sampling builds local goodwill [app]. The £2,700 could instead fund extra production [an].",
+        "question_text": "Explain why testing at the school fete might give misleading feedback for Oakhanger Soft Drinks.",
+        "model_answer": "[k] A sample must represent the target market for findings to be reliable. [app] The school fete would offer free samples to about 250 children and parents. [an] Their views may not reflect adult drinkers who normally buy elderflower presse.\n\n[k] Children's taste preferences differ from those of paying customers. [app] Oakhanger produces 46,000 bottles of elderflower presse a month. [an] Feedback from children could lead the firm to change the recipe in a way that fails to please actual buyers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A random test is representative of customers",
-            "A fete gives free sampling and goodwill"
+            "A sample must represent the target market for findings to be reliable",
+            "Children's taste preferences differ from those of paying customers"
           ],
           "application_max_2": [
-            "180 random tasters from 6,000 names for £2,700",
-            "250 people at the fete and 46,000 bottles a month"
+            "Free samples for about 250 children and parents at the school fete",
+            "46,000 bottles of elderflower presse a month"
           ],
           "analysis_max_2": [
-            "Reliable evidence protects a large production run",
-            "A free event adds reach but is biased"
+            "Views of fete visitors may not reflect adult drinkers who buy the drink",
+            "Children's feedback could lead to a recipe change that fails with real buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Oakhanger Soft Drinks",
-            "random sample",
-            "180 customers",
-            "6,000",
+            "school fete",
+            "250 children and parents",
             "46,000 bottles",
-            "£2,700"
+            "elderflower presse"
           ]
         }
       },
@@ -10027,29 +10037,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkfield Opticians in deciding how Larkfield Opticians should improve access for its patients.",
-        "model_answer": "Point 1: The van removes the travel barrier for the over-70 patients who make up half the list [k]. Visiting care homes protects 7,600 eye tests a year at £95 and may add residents who cannot reach the town centre [app]. The £38,000 buys an asset usable for years [an].\n\nPoint 2: Refurbishment and evening appointments cost only £12,000 [k]. A better waiting room and later opening help working-age patients who may buy frames, while the van adds fuel, insurance and staff time [app]. The saving could fund promotion to younger customers [an].",
+        "question_text": "Explain why Larkfield Opticians cannot afford to lose its over-70 patients.",
+        "model_answer": "[k] Older patients often need regular eye checks and ongoing care, giving repeat business. [app] Half of Larkfield's 7,600 eye tests a year are for patients over 70, each priced at £95. [an] That group accounts for about £361,000 of test revenue, so losing them would severely cut income.\n\n[k] Access difficulties can stop older customers attending appointments. [app] Many patients over 70 struggle to travel to Larkfield's town-centre practice. [an] If tests are missed, the clinic loses fees and may lose patients to providers that come to them.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A van removes the travel barrier",
-            "Cheaper refurbishment can improve the customer experience"
+            "Older patients often need regular eye checks and ongoing care, giving repeat business",
+            "Access difficulties can stop older customers attending appointments"
           ],
           "application_max_2": [
-            "Half of patients are over 70; 7,600 tests at £95",
-            "£38,000 van versus £12,000 for refurbishment"
+            "Half of 7,600 eye tests for patients over 70 at £95 each",
+            "Many patients over 70 struggle to travel to the town-centre practice"
           ],
           "analysis_max_2": [
-            "The van is a long-term asset but has running costs",
-            "Evening appointments may attract frame sales"
+            "The over-70 group accounts for about £361,000 of test revenue",
+            "Missed tests lose fees and may lose patients to providers who visit them"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Larkfield Opticians",
-            "£38,000",
             "7,600 eye tests",
+            "over 70",
             "£95",
-            "care homes"
+            "£361,000",
+            "town-centre practice"
           ]
         }
       },
@@ -10394,29 +10405,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenbury Cider in deciding how Wrenbury Cider should research a lower-alcohol version.",
-        "model_answer": "Point 1: Licensees control what appears in pubs, so their views matter most [k]. For £900 the partners learn whether pubs would stock a lower-alcohol cider and at what price, leaving money for brewing trials [app]. Their views suit the 5,600 cases sold to independent pubs [an].\n\nPoint 2: Twelve licensees cannot represent the drinkers who ultimately buy the cider [k]. A random sample of 400 gives reliable evidence on taste across the market [app]. A small group may be dominated by one strong opinion [an].",
+        "question_text": "Explain why independent pubs are important to Wrenbury Cider's sales.",
+        "model_answer": "[k] Intermediary buyers such as pubs decide which products are stocked and offered to drinkers. [app] Wrenbury sells 5,600 cases a year at £46 to independent pubs, giving £257,600 revenue. [an] Unless licensees stock the lower-alcohol version, customers cannot buy it and the product fails.\n\n[k] Pub customers' tastes decide whether a cider sells through the bar. [app] Wrenbury can survey 400 drinkers on the taste and likely price of the lower-alcohol version. [an] Even if licensees stock it, drinkers must enjoy the taste and accept the price for repeat sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Trade buyers know what pubs will stock",
-            "A larger sample represents final consumers"
+            "Intermediary buyers such as pubs decide which products are stocked and offered to drinkers",
+            "Pub customers' tastes determine whether a cider sells through the bar"
           ],
           "application_max_2": [
-            "12 licensees for £900 versus 400 drinkers for £4,200",
-            "5,600 cases a year at £46"
+            "5,600 cases a year at £46 gives £257,600 revenue",
+            "Survey of 400 drinkers on taste and likely price"
           ],
           "analysis_max_2": [
-            "Cheap trade feedback leaves funds for trials",
-            "A small group may be unrepresentative"
+            "Unless licensees stock the new version, customers cannot buy it",
+            "Drinkers must enjoy taste and accept price for repeat sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wrenbury Cider",
-            "focus group",
+            "5,600 cases",
+            "£46",
+            "£257,600",
+            "independent pubs",
             "12 licensees",
-            "£900",
-            "£4,200"
+            "lower-alcohol",
+            "400 drinkers"
           ]
         }
       },
@@ -10516,30 +10530,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornleigh Chocolates in deciding whether it should accept the supermarket's 200-gram box.",
-        "model_answer": "Point 1: The supermarket offers larger orders and national reach [k]. More volume spreads making and packing costs across 12,000 boxes and reduces reliance on independent shops [app]. Holding the £18 price protects revenue per box while cocoa costs rise [an].\n\nPoint 2: The smaller pack quietly raises the price per 100 grams to £9.00 [k]. Customers who notice may feel cheated, damaging the brand that independent shops value at £18 for 250 grams [app]. Losing those shops would leave Thornleigh dependent on one powerful buyer [an].",
+        "question_text": "Explain why Thornleigh Chocolates should value its independent shop customers.",
+        "model_answer": "[k] Existing retail customers provide a regular base of sales. [app] Thornleigh sells 12,000 boxes a year at £18 for 250g through independent shops. [an] If they stop stocking Thornleigh because it supplies a different pack to supermarkets, the firm loses part of that regular income.\n\n[k] Relying on one large buyer can give that buyer bargaining power. [app] A supermarket wants a 200g box at £18 and a larger order, while independents want 250g unchanged. [an] The supermarket could then demand further changes or lower prices, leaving Thornleigh weaker.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A large order can lower unit costs",
-            "A smaller pack can damage perceived value"
+            "Existing retail customers provide a regular base of sales",
+            "Relying on one large buyer can give that buyer bargaining power"
           ],
           "application_max_2": [
-            "£9.00 per 100 grams versus £7.20 for 250 grams",
-            "12,000 boxes a year and a supermarket order"
+            "12,000 boxes a year at £18 for 250g through independent shops",
+            "Supermarket wants 200g at £18 while independents want 250g unchanged"
           ],
           "analysis_max_2": [
-            "Volume reduces dependence on small shops",
-            "Hidden price rises can harm the brand"
+            "Upset independents may stop stocking, losing part of regular income",
+            "The supermarket could demand further changes or lower prices, weakening Thornleigh"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thornleigh Chocolates",
-            "200-gram box",
-            "£18",
             "12,000 boxes",
-            "£9.00",
-            "£7.20"
+            "£18",
+            "250g",
+            "200g",
+            "supermarket",
+            "independent shops"
           ]
         }
       },
@@ -11373,29 +11388,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Farlow & Sons Butchers in deciding how Farlow & Sons Butchers should research its new chilled ready-meal range.",
-        "model_answer": "Point 1: The survey covers 260 customers chosen at random from 3,100 [k]. It gives a dependable estimate of how many of the 5,200 annual customers would buy ready meals and at what price [app]. The £1,300 is modest for a decision affecting the whole business [an].\n\nPoint 2: Twelve interviews cost nothing and allow deep questioning [k]. Regular customers can explain how they would use ready meals and what they would pay, and samples can be tested in the conversation [app]. This gives detail a questionnaire cannot [an].",
+        "question_text": "Explain how a new chilled ready-meal range could raise sales at Farlow & Sons Butchers.",
+        "model_answer": "[k] Extending a product range can attract new customers and increase spending by existing ones. [app] Farlow & Sons serves 5,200 customers a year and is considering a chilled ready-meal range. [an] Shoppers who visit for meat may add meals to their basket, increasing average spending.\n\n[k] A firm can use its existing customer contacts to promote new products cheaply. [app] The partnership holds a 3,100-name email list of local customers. [an] Emailing them about the new meals could build trial without expensive advertising, raising sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A survey gives reliable breadth",
-            "Interviews give depth at no direct cost"
+            "Extending a product range can attract new customers and increase spending by existing ones",
+            "A firm can use its existing customer contacts to promote new products cheaply"
           ],
           "application_max_2": [
-            "260 of 3,100 customers for £1,300",
-            "Twelve interviews and 5,200 customers a year"
+            "5,200 customers a year and a chilled ready-meal range",
+            "3,100-name email list of local customers"
           ],
           "analysis_max_2": [
-            "Numbers support a launch decision",
-            "Regulars may not represent all buyers"
+            "Visitors buying meat may add meals, increasing average spending",
+            "Emailing customers could build trial without expensive advertising"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Farlow & Sons Butchers",
-            "260 local customers",
-            "3,100",
-            "£1,300",
-            "twelve"
+            "5,200 customers",
+            "chilled ready-meal",
+            "3,100-name email list"
           ]
         }
       },
@@ -12359,29 +12373,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Winstone Sauce Co in deciding how Winstone Sauce Co should test a milder recipe.",
-        "model_answer": "Point 1: The survey gives a representative view of the 1,900 grocers who already sell the sauce [k]. For £1,960 Winstone learns whether they would stock a milder recipe and at what price [app]. It saves £1,540 against the stand [an].\n\nPoint 2: The trade show lets about 150 buyers actually taste the sauce [k]. Taste reactions are hard to capture in a survey, and a stand can win new stockists beyond the existing 1,900 grocers [app]. The £3,500 may be recovered through new orders [an].",
+        "question_text": "Explain why Winstone Sauce Co's 1,900 independent grocers matter to its sales.",
+        "model_answer": "[k] Stockists control whether a product reaches shoppers' shelves. [app] Winstone sells 3,600 cases a year at £28 to 1,900 independent grocers, earning £100,800. [an] If grocers refuse to stock the milder recipe, it never reaches customers and sales fail.\n\n[k] Selling through many small retailers spreads the risk of losing any one customer. [app] 1,900 independent grocers buy the sauce, and Winstone plans to survey a sample of 280. [an] Even if some grocers reject the new recipe, the wide network offers many remaining outlets for sales.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A survey gives broad representative evidence",
-            "A trade show allows tasting and new contacts"
+            "Stockists control whether a product reaches shoppers' shelves",
+            "Selling through many small retailers spreads the risk of losing any one customer"
           ],
           "application_max_2": [
-            "£1,960 survey of 280 grocers versus £3,500 stand",
-            "3,600 cases a year at £28 to 1,900 grocers"
+            "3,600 cases a year at £28 to 1,900 grocers gives £100,800",
+            "1,900 independent grocers with a survey sample of 280"
           ],
           "analysis_max_2": [
-            "Comparable answers guide the recipe",
-            "Tasting may open new stockists"
+            "If grocers reject the milder recipe, it never reaches shoppers",
+            "Some grocers may reject it, but a wide network leaves many outlets"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Winstone Sauce Co",
-            "280 grocers",
-            "1,900",
-            "£1,960",
-            "£3,500"
+            "3,600 cases",
+            "£28",
+            "1,900 independent grocers",
+            "£100,800",
+            "280"
           ]
         }
       },

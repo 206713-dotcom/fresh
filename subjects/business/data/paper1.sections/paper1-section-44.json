@@ -179,29 +179,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Osaka Precision Ltd in deciding whether it should delayer its hierarchy.",
-        "model_answer": "Point 1: Delayering would cut the 11 signatures to a handful, so Osaka Precision could respond as quickly as rivals and save managers pay across 320 staff [k]. An order above £500 would no longer wait for the chief executive [app]. Faster approval helps win more machine tool orders [an].\n\nPoint 2: With wider spans, the 6 layers cannot supervise close precision work, so quality might slip [k]. At Osaka Precision Ltd, 320 workers making machine tools need close checks [app]. Experienced managers could leave if their roles are removed, losing skill [an].",
+        "question_text": "Explain why the tall hierarchy may demotivate managers at Osaka Precision Ltd.",
+        "model_answer": "Narrow spans of control leave middle managers with little authority to decide even routine matters [k]. Osaka Precision has 6 management layers, and the chief executive approves all purchases above £500 [app]. Managers who must always seek approval feel distrusted and stop showing initiative [an].\n\nLong approval chains frustrate staff because routine requests wait behind many signatures [k]. A single order can require 11 signatures, while rivals decide similar matters in two steps [app]. Managers spend time chasing paperwork instead of improving production, so morale and effort fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering speeds decisions and cuts management cost",
-            "Wider spans may weaken supervision and quality"
+            "Narrow spans leave managers with little authority",
+            "Long approval chains frustrate staff"
           ],
           "application_max_2": [
-            "Cutting 11 signatures at Osaka Precision Ltd",
-            "320 workers and 6 layers making machine tools in Osaka"
+            "6 management layers with chief executive approval above £500",
+            "11 signatures per order against two steps at rivals"
           ],
           "analysis_max_2": [
-            "Quicker approvals win tool orders",
-            "Lost supervision risks defects and manager exits"
+            "Managers feel distrusted and stop taking initiative",
+            "Time wasted chasing paperwork lowers effort"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Osaka Precision",
-            "320",
-            "6",
+            "Osaka Precision Ltd",
+            "span of control",
+            "tall hierarchy",
+            "11 signatures",
             "£500",
-            "11"
+            "6 layers"
           ]
         }
       },
@@ -302,29 +303,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hanoi Coffee Co. roasts and packages beans in Hanoi, Vietnam, and in deciding whether Hanoi Coffee Co. should run the induction programme before the contract begins.",
-        "model_answer": "Point 1: Structured induction should cut the 9-in-30 quit rate and prepare the 12 packers for the 40-cafe contract quickly [k]. Replacing the two-hour tour with real training gives new staff clarity [app]. Keeping more of the 12 packers avoids repeated hiring [an].\n\nPoint 2: Designing induction costs money and delays packing, and some recruits may still leave [k]. With only six weeks before the contract, time spent training reduces packing time in Hanoi [app]. The 40 cafes may not be supplied on time if training runs long [an].",
+        "question_text": "Explain two consequences of high early turnover for Hanoi Coffee Co.",
+        "model_answer": "High labour turnover raises recruitment and training costs because vacant posts must be filled again [k]. Last year 9 of 30 recruits left within three months, while 12 packers are needed in six weeks [app]. Repeated hiring diverts managers' time and threatens the contract to supply 40 cafes [an].\n\nLosing new staff quickly removes the little knowledge they gained and burdens colleagues [k]. New employees currently receive only a two-hour tour before starting packing work [app]. Remaining staff cover the gaps, slowing packing and raising errors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction improves retention and readiness",
-            "Training costs time and may delay the contract"
+            "Turnover raises repeated recruitment and training costs",
+            "Leavers take learned skills and burden remaining staff"
           ],
           "application_max_2": [
-            "9 of 30 recruits left at Hanoi Coffee Co.",
-            "Six-week deadline for the 40-cafe contract in Hanoi"
+            "9 of 30 recruits left within three months and 12 packers needed in six weeks",
+            "New staff receive only a two-hour tour"
           ],
           "analysis_max_2": [
-            "Better retention reduces repeated recruitment",
-            "Training time risks late supply to 40 cafes"
+            "Manager time diverted and 40-cafe contract at risk",
+            "Slower packing and more errors"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Hanoi Coffee",
-            "40",
-            "12",
-            "two-hour",
-            "9"
+            "Hanoi Coffee Co",
+            "40 cafes",
+            "12 packing staff",
+            "induction programme",
+            "Hanoi",
+            "two-hour tour"
           ]
         }
       },
@@ -425,29 +427,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lisbon Support Ltd in deciding whether it should replace the noticeboard with an intranet page.",
-        "model_answer": "Point 1: An intranet page can be updated instantly and read by all 85 agents, so the 14 missed messages problem would disappear and complaints could fall from 60 [k]. At Lisbon Support Ltd, agents could check the page between calls [app]. Faster updates reduce wrong information given during 3,000 daily calls [an].\n\nPoint 2: Some agents may not check the page during a busy shift, and without a briefing there is no immediate feedback [k]. The 14 agents who ignored the noticeboard might also ignore an intranet page [app]. Confirmation of understanding is lost, so errors may continue [an].",
+        "question_text": "Explain two effects of the missed opening-hours change on Lisbon Support Ltd.",
+        "model_answer": "A communication failure leaves some staff unaware of new rules, so customers receive wrong information [k]. 14 agents missed the opening-hours change at a call centre handling 3,000 calls a day [app]. Misadvised callers complain, and complaints have already risen to 60 a week [an].\n\nManagers then spend time correcting errors instead of running normal service [k]. Instructions are sent by a single weekly noticeboard to 85 agents [app]. Correcting mistakes damages trust in future notices and lowers team confidence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Intranet gives instant updates to all agents",
-            "A page alone lacks feedback and may be ignored"
+            "Staff unaware of changes give customers wrong information",
+            "Managers spend time correcting errors"
           ],
           "application_max_2": [
-            "85 agents reading the intranet page at Lisbon Support Ltd",
-            "14 agents who missed the noticeboard hours change"
+            "14 agents missed the opening-hours change among 3,000 daily calls",
+            "Single weekly noticeboard for 85 agents"
           ],
           "analysis_max_2": [
-            "Faster updates cut wrong information during calls",
-            "No confirmation means errors may persist"
+            "Complaints rise to 60 a week",
+            "Trust in future notices falls"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lisbon Support",
-            "85",
-            "3,000",
-            "14",
-            "60"
+            "Lisbon Support Ltd",
+            "85 agents",
+            "3,000 calls",
+            "noticeboard",
+            "intranet",
+            "60 complaints"
           ]
         }
       },
@@ -674,29 +677,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Krakow Software Ltd develops accounting apps in Krakow, Poland, with 60 developers split into four product teams. All budget decisions in deciding whether Krakow Software Ltd should decentralise budget decisions.",
-        "model_answer": "Point 1: Teams could spend up to £1,000 without the 8-day delay, keeping 60 developers working and speeding apps to market [k]. At Krakow Software Ltd, approval of £200 spending would no longer wait for headquarters [app]. Less idle time raises output of accounting apps [an].\n\nPoint 2: Losing headquarters control of the £1.5 million budget risks inconsistent choices and overspending by four separate teams [k]. The four product teams at Krakow may each buy different licences [app]. Poor coordination could waste funds and slow the apps [an].",
+        "question_text": "Explain two effects of organising 60 developers into four product teams at Krakow Software Ltd.",
+        "model_answer": "Small product teams focus specialists on one product, building knowledge and faster solutions [k]. Krakow Software splits 60 developers into four teams, each working on accounting apps [app]. Team members learn their product deeply, which can improve app quality and customer response [an].\n\nSplitting staff into teams can duplicate work and create competition for shared resources [k]. Four teams must share one headquarters budget process, with spending over £200 waiting 8 days [app]. Teams become frustrated and may compete for cash, slowing development across the company [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Decentralisation removes delays",
-            "It risks overspending and inconsistency"
+            "Product teams build focused expertise",
+            "Team structure duplicates work and competes for shared resources"
           ],
           "application_max_2": [
-            "60 developers waiting 8 days at Krakow Software Ltd",
-            "Four teams sharing the £1.5 million budget"
+            "60 developers split into four accounting app teams",
+            "Spending over £200 waits 8 days at headquarters"
           ],
           "analysis_max_2": [
-            "Less idle time speeds apps to market",
-            "Inconsistent purchases can waste budget"
+            "Deeper product knowledge improves quality",
+            "Frustration and competition for cash slow development"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Krakow Software",
-            "60",
-            "four",
-            "8",
-            "£1,000"
+            "Krakow Software Ltd",
+            "60 developers",
+            "four product teams",
+            "accounting apps",
+            "£200",
+            "8 days"
           ]
         }
       },
@@ -797,29 +801,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nairobi Dairy Co. in deciding whether it should use only structured interviews.",
-        "model_answer": "Point 1: Structured interviews ask all 10 candidates the same 8 questions, which should reduce the 22% failure rate among the 6 new inspectors [k]. At Nairobi Dairy Co., a common set of questions makes choices fairer [app]. Comparing answers helps select the best of 48 applicants [an].\n\nPoint 2: Structured interviews can feel impersonal and may miss practical skills that a work test would reveal [k]. A 15-minute chat may be used instead, but neither shows quality-inspection ability in Nairobi [app]. A strong practical candidate could be rejected [an].",
+        "question_text": "Explain why careful shortlisting is important when selecting quality inspectors at Nairobi Dairy Co.",
+        "model_answer": "Shortlisting filters applicants against job requirements before expensive interviews begin [k]. Nairobi Dairy receives 48 applications for 6 inspector posts and shortlists 10 people [app]. A smaller shortlist saves managers' time and keeps interview costs under control [an].\n\nClear selection criteria help identify candidates who can spot quality problems in milk [k]. Managers want to cut a 22% failure rate among new inspectors during their first year [app]. Choosing applicants carefully should reduce early failures and improve inspection accuracy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Structured interviews are fair and consistent",
-            "They may miss practical skills"
+            "Shortlisting filters applicants before interviews",
+            "Clear criteria identify candidates with required ability"
           ],
           "application_max_2": [
-            "10 candidates and 8 questions at Nairobi Dairy Co.",
-            "22% first-year failure rate among 6 inspectors in Nairobi"
+            "48 applications and 10 shortlisted for 6 inspector posts",
+            "22% first-year failure rate among new inspectors"
           ],
           "analysis_max_2": [
-            "Fair comparison improves selection quality",
-            "Practical ability may be overlooked"
+            "Saves manager time and interview costs",
+            "Cuts early failures and improves inspection accuracy"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nairobi Dairy",
-            "6",
-            "48",
-            "10",
-            "8"
+            "Nairobi Dairy Co",
+            "48 applications",
+            "6 quality inspectors",
+            "structured interview",
+            "22% failure rate",
+            "Nairobi"
           ]
         }
       },
@@ -920,29 +925,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Melbourne Freight Ltd in deciding whether it should issue a monthly external newsletter.",
-        "model_answer": "Point 1: A monthly newsletter keeps clients informed about the 7 depots and new services, supporting the 500 daily confirmations with fuller information [k]. At Melbourne Freight Ltd, the newsletter can highlight improvements across the fleet [app]. Better-informed clients may trust the service more [an].\n\nPoint 2: Clients may ignore a newsletter, and it cannot replace the 500 real-time confirmations [k]. It does nothing to fix the grapevine that sent 16 drivers to the wrong depot [app]. Cost may be added without reducing internal errors at Melbourne Freight Ltd [an].",
+        "question_text": "Explain how inaccurate schedule information can harm Melbourne Freight Ltd's delivery service.",
+        "model_answer": "Inaccurate internal messages send drivers to the wrong place and waste time and fuel [k]. 16 of 130 drivers reached the wrong depot last month after word-of-mouth changes [app]. Deliveries arrive late, and the firm faces extra fuel costs and customer complaints [an].\n\nUnreliable dispatch information threatens the 500 delivery confirmations promised daily [k]. Melbourne Freight sends 500 delivery confirmations daily to customers across 7 depots [app]. A missed or late delivery breaks that promise, weakening client confidence and future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Newsletters inform clients about services",
-            "Newsletters do not solve internal communication errors"
+            "Inaccurate messages send drivers to the wrong place",
+            "Unreliable dispatch threatens daily delivery confirmations"
           ],
           "application_max_2": [
-            "7 depots and 500 daily confirmations at Melbourne Freight Ltd",
-            "16 drivers sent to the wrong depot in Melbourne"
+            "16 of 130 drivers reached the wrong depot last month",
+            "500 daily delivery confirmations across 7 depots"
           ],
           "analysis_max_2": [
-            "Better client information builds trust",
-            "Internal errors remain without a messaging app"
+            "Late deliveries, extra fuel and complaints",
+            "A missed delivery breaks the promise and weakens client confidence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Melbourne Freight",
-            "130",
-            "7",
-            "16",
-            "500"
+            "Melbourne Freight Ltd",
+            "130 drivers",
+            "7 depots",
+            "grapevine",
+            "messaging app",
+            "500 confirmation"
           ]
         }
       },
@@ -1043,29 +1049,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sao Paulo Bakeries Ltd in deciding whether it should introduce the £25 recognition award instead of job rotation.",
-        "model_answer": "Point 1: A £25 weekly award is cheap and could lift morale among the 110 bakers, encouraging the most improved worker and reducing the 7 leavers [k]. At Sao Paulo Bakeries Ltd, a small reward is easy to run across 6 bakeries [app]. Recognising effort may raise motivation quickly [an].\n\nPoint 2: An award rewards only one person and does not tackle the 42% bored by repetitive 8-hour shifts [k]. The 110 bakers still repeat dough mixing for 8 hours in Sao Paulo [app]. Monotony and the 7 monthly leavers may continue [an].",
+        "question_text": "Explain two effects of monotonous work on Sao Paulo Bakeries Ltd.",
+        "model_answer": "Repetitive tasks reduce job satisfaction, so staff are more likely to resign [k]. A survey found 42% of the 110 bakers find their work monotonous, and 7 left last month [app]. The firm then pays again to recruit and train replacements for the six bakeries [an].\n\nBoredom lowers concentration, which increases mistakes and wasted materials [k]. Each baker repeats the same dough-mixing task throughout a fixed 8-hour shift [app]. Careless mixing can spoil batches, raising costs and lowering bread quality for customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A small award can raise morale cheaply",
-            "An award does not fix monotonous work"
+            "Repetitive work lowers job satisfaction",
+            "Boredom lowers concentration"
           ],
           "application_max_2": [
-            "£25 award among 110 bakers at Sao Paulo Bakeries Ltd",
-            "42% bored by 8-hour shifts in Sao Paulo"
+            "42% of 110 bakers find work monotonous and 7 left last month",
+            "Same dough-mixing task in a fixed 8-hour shift"
           ],
           "analysis_max_2": [
-            "Quick motivation at low cost",
-            "Boredom and turnover persist for most staff"
+            "Repeated recruitment and training costs",
+            "Spoiled batches raise costs and lower quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sao Paulo Bakeries",
-            "6",
-            "110",
-            "8-hour",
-            "42%"
+            "Sao Paulo Bakeries Ltd",
+            "110 bakers",
+            "6 bakeries",
+            "job rotation",
+            "42%",
+            "dough-mixing"
           ]
         }
       },
@@ -1292,29 +1299,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jakarta Garments Ltd sews uniforms in Jakarta, Indonesia, and employs 200 machinists, 30 of whom in deciding whether Jakarta Garments Ltd should pay the £15 training allowance.",
-        "model_answer": "Point 1: The £15 allowance could help retain the 12 apprentices who leave, saving the cost of recruiting and training replacements [k]. At Jakarta Garments Ltd, 30 apprentices would gain extra support through a weekly payment [app]. Keeping apprentices protects the 3-year training investment [an].\n\nPoint 2: It costs £23,400 a year and mentors may already support the 30 apprentices without extra pay [k]. The money might be better spent on machines for the 200 machinists in Jakarta [app]. Paying apprentices may not stop dropouts caused by other factors [an].",
+        "question_text": "Explain two consequences of losing 12 apprentices a year at Jakarta Garments Ltd.",
+        "model_answer": "High trainee dropout leaves the firm short of skilled machinists as trained workers leave early [k]. Jakarta Garments employs 200 machinists and loses 12 of its 30 apprentices each year [app]. The company must recruit and train replacements, raising costs and reducing uniform output [an].\n\nDropout wastes the time and money invested in off-the-job college training [k]. Each apprentice follows a 3-year course with 2 days a week at college [app]. Unfinished training produces no return, while mentors and college places are used repeatedly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Allowance can improve apprentice retention",
-            "The allowance is costly and may not cut dropouts"
+            "Dropout leaves a shortage of skilled machinists",
+            "Wasted investment in college training"
           ],
           "application_max_2": [
-            "£15 for 30 apprentices at Jakarta Garments Ltd",
-            "£23,400 a year cost in Jakarta"
+            "200 machinists with 12 of 30 apprentices lost yearly",
+            "3-year apprenticeship with 2 college days a week"
           ],
           "analysis_max_2": [
-            "Retention saves replacement training costs",
-            "Funds may be better used on equipment"
+            "Higher recruitment costs and lower output",
+            "No return on training with resources used repeatedly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Jakarta Garments",
-            "200",
-            "30",
-            "3",
-            "12"
+            "Jakarta Garments Ltd",
+            "30 apprentices",
+            "200 machinists",
+            "mentor",
+            "£15 allowance",
+            "Jakarta"
           ]
         }
       },
@@ -1415,29 +1423,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cape Town Safaris Ltd offers wildlife tours in Cape Town, South Africa, using 24 guides and 8 vehicles. Guests receive a single leaflet at booking, and 11 complained last month that pickup times in deciding whether Cape Town Safaris Ltd should use a short video message rather than brochures.",
-        "model_answer": "Point 1: A video can show pickup points to the 11 confused guests and reach 30 agents vividly, which a leaflet cannot do [k]. At Cape Town Safaris Ltd, video can show the 8 vehicles and tour routes clearly [app]. Visual detail helps guests understand pickup times [an].\n\nPoint 2: Videos cost more to make and some guests may not watch them, so printed brochures remain useful [k]. The single leaflet at booking is familiar, and 24 guides can explain it in person [app]. Without a printed backup, some guests may still miss details [an].",
+        "question_text": "Explain two problems caused by unclear pickup information for Cape Town Safaris Ltd.",
+        "model_answer": "Unclear customer instructions lead guests to miss pickups and ruin their tour experience [k]. 11 guests complained last month that pickup times in the single booking leaflet were unclear [app]. The firm may lose bookings and face refund requests from disappointed visitors [an].\n\nGuides and vehicles waste time searching for guests, disrupting other tours in the schedule [k]. Cape Town Safaris operates 24 guides and 8 vehicles for its wildlife tours [app]. Delays ripple through the day, raising costs and reducing the number of tours completed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Video shows visual detail clearly",
-            "Video costs more and may not be watched"
+            "Unclear instructions lead guests to miss pickups",
+            "Guides and vehicles waste time searching for guests"
           ],
           "application_max_2": [
-            "Video showing pickup points to 11 guests in Cape Town",
-            "24 guides explaining leaflets at Cape Town Safaris Ltd"
+            "11 complaints over unclear pickup times in the single booking leaflet",
+            "24 guides and 8 vehicles"
           ],
           "analysis_max_2": [
-            "Visual information improves understanding",
-            "Some guests need printed backup"
+            "Lost bookings and refund requests",
+            "Delays raise costs and reduce tours completed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cape Town Safaris",
-            "24",
-            "8",
-            "11",
-            "30"
+            "Cape Town Safaris Ltd",
+            "24 guides",
+            "8 vehicles",
+            "wildlife tours",
+            "leaflet",
+            "Cape Town"
           ]
         }
       },
@@ -1664,29 +1673,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Austin Fitness Ltd in deciding whether it should move to a flat structure.",
-        "model_answer": "Point 1: A flat structure lets 3 managers act on 12 complaints quickly and gives 75 trainers more responsibility [k]. At Austin Fitness Ltd, a manager could change a class using the £2,000 budget [app]. Faster decisions and trust should raise trainer motivation [an].\n\nPoint 2: The owner may lose control of £6,000 in spending, and inexperienced managers could make poor timetable choices [k]. At Austin, bad decisions could empty classes and lose members [app]. Losing control of £35 purchases may worry the owner [an].",
+        "question_text": "Explain why trainers at Austin Fitness Ltd may feel untrusted by the current management style.",
+        "model_answer": "Autocratic control gives trainers no say in decisions that affect their daily work [k]. The owner sets every class timetable and even approves equipment buys worth only £35 [app]. Trainers feel untrusted, so morale drops and some may look for jobs elsewhere [an].\n\nBlocking staff from answering customer complaints makes their expertise seem worthless [k]. Trainers cannot change a class even when 12 members complain [app]. Members whose complaints are ignored may leave, cutting gym membership income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flat structure speeds response and motivates",
-            "Delegation risks poor choices and loss of control"
+            "Autocratic control removes employee input",
+            "Staff blocked from answering complaints feel undervalued"
           ],
           "application_max_2": [
-            "3 managers and 12 complaints at Austin Fitness Ltd",
-            "£6,000 delegated across 3 gyms in Austin"
+            "Owner decides every timetable and £35 equipment buys",
+            "Trainers cannot change a class for 12 complaining members"
           ],
           "analysis_max_2": [
-            "Quicker changes raise satisfaction",
-            "Bad timetables may drive members away"
+            "Lower morale and staff look elsewhere",
+            "Ignored complaints lead members to leave and cut income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Austin Fitness",
-            "3",
-            "75",
-            "12",
-            "£2,000"
+            "Austin Fitness Ltd",
+            "75 trainers",
+            "3 gyms",
+            "delegation",
+            "£2,000 budget",
+            "flat structure"
           ]
         }
       },
@@ -2039,29 +2049,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Queretaro Motors Ltd in deciding whether it should introduce profit sharing.",
-        "model_answer": "Point 1: Sharing £200,000 could raise commitment among 260 workers and cut the 24 leavers, supporting the 6% productivity rise [k]. At Queretaro Motors Ltd, staff would benefit from the £4 million profit they help create [app]. Shared gains may encourage harder work [an].\n\nPoint 2: If profit falls, payouts shrink and workers may be disappointed, while £200,000 could fund wage rises instead [k]. At Queretaro, a dip in profit after the 6% rise would cut rewards [app]. Workers may prefer guaranteed pay to uncertain bonuses [an].",
+        "question_text": "Explain why the departure of 24 workers may concern Queretaro Motors Ltd.",
+        "model_answer": "Losing trained staff forces a firm to spend money recruiting and training replacements [k]. 24 of its 260 workers left this year, even though productivity rose 6% [app]. Those replacement costs reduce the gain from higher productivity and delay assembly work [an].\n\nUnresolved pay dissatisfaction can continue to drive resignations and lower effort [k]. The board is weighing a 5% profit share worth about £200,000 against other wage rises [app]. If the reward feels small beside a £4 million profit, staff may remain disengaged or leave [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit sharing raises commitment and retention",
-            "Payouts vary and could replace wage rises"
+            "Turnover adds recruitment and training costs",
+            "Pay dissatisfaction drives further resignations"
           ],
           "application_max_2": [
-            "£200,000 for 260 workers at Queretaro Motors Ltd",
-            "6% productivity rise in Queretaro"
+            "24 of 260 workers left despite 6% productivity growth",
+            "5% profit share worth about £200,000 against a £4 million profit"
           ],
           "analysis_max_2": [
-            "Shared profit motivates higher effort",
-            "Uncertain payouts may disappoint staff"
+            "Replacement costs cut productivity gains and delay assembly",
+            "Disengaged staff may leave later"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Queretaro Motors",
-            "260",
+            "Queretaro Motors Ltd",
+            "260 workers",
             "£4 million",
-            "5%",
-            "6%"
+            "5% profit share",
+            "£200,000",
+            "profit sharing"
           ]
         }
       },
@@ -2287,29 +2298,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Accra Pharma Ltd in deciding whether it should recruit externally despite the £2,000 agency fee.",
-        "model_answer": "Point 1: External advertising could bring 60 applicants for 8 posts, far more than the 5 qualified internal staff [k]. At Accra Pharma Ltd, a large pool raises the chance of finding good lab technicians [app]. Better hiring improves medicine testing [an].\n\nPoint 2: The £2,000 fee leaves only £1,000 of the £3,000 budget, and external hires need longer induction [k]. Internal candidates at Accra Pharma already know the firm and need little induction [app]. A cheaper advert could attract applicants without the fee [an].",
+        "question_text": "Explain how the £3,000 recruitment budget constrains Accra Pharma Ltd's hiring of 8 lab technicians.",
+        "model_answer": "A fixed recruitment budget forces managers to trade off reach against cost per method [k]. External advertising may attract 60 applicants, but agency fees take £2,000 of the £3,000 budget [app]. Only £1,000 remains for advertising and selection, so other spending must be controlled [an].\n\nAgency fees are fixed costs, so cost per hire depends on how many appointments succeed [k]. The £2,000 fee covers 8 technician posts, making each appointment costly if candidates fail [app]. Poor screening would waste part of the budget and leave qualified vacancies unfilled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External recruitment gives a wider pool",
-            "Agency fees use much of the budget"
+            "Fixed budget forces a trade-off between reach and cost",
+            "Agency fees are fixed costs per successful hire"
           ],
           "application_max_2": [
-            "60 applicants for 8 posts at Accra Pharma Ltd",
-            "£2,000 fee from a £3,000 budget in Accra"
+            "60 expected applicants with £2,000 agency fees from a £3,000 budget",
+            "£2,000 fee covering 8 lab technician posts"
           ],
           "analysis_max_2": [
-            "More applicants improve hire quality",
-            "Induction costs and budget limits reduce savings"
+            "Only £1,000 left for advertising and selection",
+            "Weak screening wastes budget and leaves vacancies"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Accra Pharma",
-            "8",
-            "£3,000",
-            "60",
-            "£2,000"
+            "Accra Pharma Ltd",
+            "8 lab technicians",
+            "£3,000 budget",
+            "£2,000 agency",
+            "external recruitment",
+            "internal recruitment"
           ]
         }
       },
@@ -2410,29 +2422,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dublin Press Ltd publishes regional newspapers in Dublin, Ireland, with 70 editorial staff and 12 sales staff. Reporters say instructions arrive late, and 9 articles in deciding whether Dublin Press Ltd should replace printed notes with a digital platform.",
-        "model_answer": "Point 1: A platform lets 70 staff comment on drafts, which should cut the 9 monthly errors and speed responses to 200 readers [k]. At Dublin Press Ltd, editors and journalists can share feedback instantly [app]. Faster review improves article accuracy [an].\n\nPoint 2: Not all staff may be confident with new software, and printed notes still work for the 12 sales staff away from desks [k]. At Dublin, some of the 70 editorial staff may prefer paper notes [app]. A sudden switch could delay work while staff learn [an].",
+        "question_text": "Explain two consequences of late instructions at Dublin Press Ltd.",
+        "model_answer": "Late briefings leave writers little time to check facts, so errors slip into print [k]. 9 articles were printed with errors last month among 70 editorial staff [app]. Readers notice mistakes and may buy rival newspapers instead [an].\n\nStaff waiting for instructions waste paid time and miss publication deadlines [k]. Reporters say instructions arrive late while 12 sales staff need finished articles [app]. Delayed pages disrupt advertising schedules and raise the cost of each issue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Platform improves draft review",
-            "Staff may struggle with new software"
+            "Late briefings reduce fact-checking time so errors reach print",
+            "Waiting for instructions wastes paid time and delays deadlines"
           ],
           "application_max_2": [
-            "70 staff and 9 errors at Dublin Press Ltd",
-            "12 sales staff using printed notes in Dublin"
+            "9 error-strewn articles with 70 editorial staff",
+            "Late instructions with 12 sales staff waiting for finished articles"
           ],
           "analysis_max_2": [
-            "Faster feedback raises accuracy",
-            "Training time may slow work initially"
+            "Readers switch to rivals",
+            "Advertising schedules disrupted and issue costs rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Dublin Press",
-            "70",
-            "12",
-            "9",
-            "200"
+            "Dublin Press Ltd",
+            "70 editorial staff",
+            "12 sales staff",
+            "digital platform",
+            "9 articles",
+            "Dublin"
           ]
         }
       },
@@ -3156,29 +3169,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Leeds Print Ltd in deciding whether it should delayer from 7 levels to 3.",
-        "model_answer": "Point 1: Cutting from 7 levels to 3 would shorten the 9 approvals and the 6-day turnaround [k]. Leeds Print Ltd could then match the 3 levels used by city rivals [app]. Faster small print jobs would help win more work for the 240 staff [an].\n\nPoint 2: Supervisors used to managing only 5 workers would face much wider spans [k]. The 240 workers might get less guidance on £250 design changes [app]. Quality and staff support could suffer as layers are removed [an].",
+        "question_text": "Explain how the tall structure at Leeds Print Ltd could affect staff motivation.",
+        "model_answer": "Close supervision with narrow spans can make staff feel watched and take no initiative [k]. Supervisors at Leeds Print manage only 5 workers each across 7 management levels [app]. Workers may simply follow orders, offering no ideas to improve the 6-day turnaround [an].\n\nSeveral management levels create visible promotion steps that can encourage ambitious staff to stay [k]. A workforce of 240 people spread under 7 levels gives employees a ladder to aim for [app]. Ambitious printers can work towards promotion, which may improve retention and effort [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering speeds decisions",
-            "Wider spans reduce supervision"
+            "Narrow spans and close supervision discourage initiative",
+            "Multiple levels offer visible promotion steps"
           ],
           "application_max_2": [
-            "Cutting 7 levels to 3 shortens the 9 approvals and 6-day turnaround",
-            "240 staff supervised in groups of 5 face wider spans"
+            "Supervisors manage 5 workers across 7 levels",
+            "240 staff spread under 7 management levels"
           ],
           "analysis_max_2": [
-            "Matching rivals' 3 levels helps win print work",
-            "Less guidance may harm quality on £250 changes"
+            "Staff offer no ideas to improve 6-day turnaround",
+            "Promotion prospects may improve retention and effort"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Leeds Print",
-            "240",
-            "7",
-            "5",
-            "9"
+            "Leeds Print Ltd",
+            "240 staff",
+            "7 management levels",
+            "5 workers",
+            "9 approvals",
+            "delayering"
           ]
         }
       },
@@ -3785,29 +3799,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Amman Weaving Ltd in deciding whether it should choose the £150 course over on-the-job coaching.",
-        "model_answer": "Point 1: A structured 2-day course can train 12 operators thoroughly before the loom is due in 8 weeks [k]. Only 3 operators currently have the skill, so formal training spreads it faster [app]. A course gives consistent teaching to all 12 [an].\n\nPoint 2: The course costs £1,800 for 12 staff at £150 each [k]. Last year 6 staff left after training, so courses may not improve retention [app]. Coaching by the 3 skilled operators avoids that cost [an].",
+        "question_text": "Explain two reasons why Amman Weaving Ltd must train operators before the new digital loom arrives.",
+        "model_answer": "New machinery needs operators with new skills before it can run productively [k]. Only 3 of 90 loom operators can use the digital loom, which arrives in 8 weeks [app]. Without training, the new loom may sit idle while carpets fall behind schedule [an].\n\nUntrained staff using unfamiliar equipment risk damaging the machine or making faulty carpets [k]. The new digital loom arrives in 8 weeks, leaving little time to correct mistakes [app]. Costly repairs and rejected carpets would add expense just as production needs to rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A course trains staff thoroughly before the loom is due",
-            "Courses are costly and may not aid retention"
+            "New machines require new operator skills",
+            "Untrained operators risk damage and faulty output"
           ],
           "application_max_2": [
-            "12 staff trained at £150 each before the 8-week deadline",
-            "6 staff left after training last year"
+            "Only 3 of 90 operators can use the digital loom arriving in 8 weeks",
+            "Digital loom arriving in 8 weeks leaves little time"
           ],
           "analysis_max_2": [
-            "Formal teaching reaches all 12 consistently",
-            "Coaching avoids the £1,800 fee"
+            "Loom idle and carpet production falls behind",
+            "Costly repairs and rejected carpets add expense"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Amman Weaving",
-            "90",
-            "3",
-            "12",
-            "6"
+            "Amman Weaving Ltd",
+            "90 loom operators",
+            "3 skilled operators",
+            "digital loom",
+            "8 weeks",
+            "£150 course"
           ]
         }
       },
@@ -3911,29 +3926,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cork Seafoods Ltd smokes fish in Cork, Ireland, with 70 factory staff and 6 managers. Recipes in deciding whether Cork Seafoods Ltd should replace phone orders with an email form.",
-        "model_answer": "Point 1: An email form confirms order details in writing for 18 restaurants [k]. It reduces mistakes and disputes compared with phone orders [app]. Written orders also survive staff changes better among 70 factory staff [an].\n\nPoint 2: Some chefs may prefer phoning urgent changes [k]. Emails can be missed if the 6 managers are busy [app]. The 9 wrong-batch problem came from internal recipes, not phone orders [an].\n\nConclusion: The email form is justified as the standard for routine orders. Phones should remain for urgent changes, because 18 restaurants need both clarity and speed.",
+        "question_text": "Explain two consequences of the wrong brine mixes for Cork Seafoods Ltd.",
+        "model_answer": "Inconsistent brine mixes change the taste of smoked fish, so batches fail quality checks [k]. 9 batches used the wrong brine mix last month among 70 factory staff [app]. Wasted fish and rework raise costs, reducing the margin on sales to 18 restaurants [an].\n\nRepeat mistakes damage the firm's reputation for reliable seafood among restaurant buyers [k]. Cork Seafoods supplies 18 restaurants that depend on consistent taste and safe food [app]. A restaurant may cancel orders after a bad batch, costing future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written orders confirm details",
-            "Phones suit urgent changes"
+            "Inconsistent brine causes batches to fail quality checks",
+            "Repeated mistakes damage reputation with buyers"
           ],
           "application_max_2": [
-            "Email form confirms details for 18 restaurants",
-            "6 managers may miss emails among 70 factory staff"
+            "9 batches with wrong brine mix among 70 factory staff",
+            "Supplies 18 restaurants relying on consistent taste"
           ],
           "analysis_max_2": [
-            "Written orders reduce disputes and survive staff changes",
-            "The 9 wrong batches began internally, not with phones"
+            "Wasted fish and rework cut margins",
+            "Restaurants cancel orders and future sales fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cork Seafoods",
-            "70",
-            "6",
-            "9",
-            "18"
+            "Cork Seafoods Ltd",
+            "70 factory staff",
+            "6 managers",
+            "9 batches",
+            "brine mix",
+            "18 restaurants"
           ]
         }
       },
@@ -4036,29 +4052,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Guadalajara Tiles Ltd in deciding whether it should use the £25 bonus rather than job enrichment.",
-        "model_answer": "Point 1: A £25 weekly bonus is easy to run and could lift morale across 75 workers quickly [k]. It rewards quality at Guadalajara Tiles Ltd without changing the production process [app]. Cash rewards can be introduced before the next quarter [an].\n\nPoint 2: A bonus does not change the repetitive 8-hour tasks behind the 35% boredom [k]. Ten workers left last quarter, and pay alone may not fix low interest [app]. Without variety, the same causes of leaving remain [an].",
+        "question_text": "Explain why single-task working creates problems for Guadalajara Tiles Ltd.",
+        "model_answer": "Repeating one movement throughout a shift can cause physical strain and fatigue [k]. Each of the 75 workers repeats a single task for an 8-hour shift [app]. Tired staff may take sick leave, leaving fewer people to make tiles [an].\n\nTraining workers for only one task makes production vulnerable to absence [k]. With all 75 staff limited to one step, nobody can cover another stage [app]. One missing worker halts that stage, delaying finished decorative tiles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bonus is quick and easy to run",
-            "Bonus does not fix repetitive work"
+            "Repeating one movement causes physical strain and fatigue",
+            "Single-task training makes production vulnerable to absence"
           ],
           "application_max_2": [
-            "£25 bonus covers 75 workers at Guadalajara Tiles Ltd",
-            "35% bored and 10 leavers remain unaddressed"
+            "75 workers repeating one task in an 8-hour shift",
+            "All 75 staff limited to one step with no cover"
           ],
           "analysis_max_2": [
-            "Cash can be introduced quickly",
-            "The root cause of leaving stays without variety"
+            "Tired staff take sick leave and reduce tile labour",
+            "One absence halts that stage and delays finished tiles"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Guadalajara Tiles",
-            "75",
-            "8-hour",
+            "Guadalajara Tiles Ltd",
+            "75 workers",
+            "8-hour shift",
             "35%",
-            "£25"
+            "10 workers",
+            "job enrichment",
+            "£25 bonus"
           ]
         }
       },
@@ -4410,29 +4428,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wellington Walks Ltd in deciding whether it should use a partner portal instead of emails for the 12 hotels.",
-        "model_answer": "Point 1: A portal gives 12 hotels current trail updates at any time [k]. It reduces repeated emails from the 9 office staff [app]. Hotels can check the latest information whenever guests ask [an].\n\nPoint 2: Hotels may forget to check a portal [k]. An email comes directly, and building a portal costs money [app]. The 14 guests who went to the wrong meeting point show messages need to be active, not passive [an].\n\nConclusion: A portal is justified for routine trail updates with email alerts for changes. The 12 hotels need reliable access without losing direct notifications.",
+        "question_text": "Explain why wrong meeting points disrupt Wellington Walks Ltd's guided hikes.",
+        "model_answer": "Guests sent to the wrong meeting point delay the start of guided tours and upset customers [k]. 14 guests arrived at the wrong point last month despite a confirmation email [app]. Refunds and lost repeat bookings are likely from those disappointed visitors [an].\n\nGuides then spend time searching for missing guests instead of leading hikes [k]. Wellington Walks uses 32 guides and 9 office staff to run its tours [app]. Late starts reduce the number of hikes completed and increase each guide's working costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Portal gives continuous access to updates",
-            "Users may forget to check a portal"
+            "Wrong meeting points delay tour starts and upset guests",
+            "Guides spend time searching for missing guests"
           ],
           "application_max_2": [
-            "Portal serves 12 hotels and cuts emails from 9 office staff",
-            "14 guests went to the wrong meeting point"
+            "14 guests at the wrong point last month despite an email",
+            "32 guides and 9 office staff"
           ],
           "analysis_max_2": [
-            "Hotels can check information at any time",
-            "Direct emails are less likely to be missed"
+            "Refunds and lost repeat bookings",
+            "Late starts reduce hikes completed and raise costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wellington Walks",
-            "32",
-            "9",
-            "14",
-            "12"
+            "Wellington Walks Ltd",
+            "32 guides",
+            "9 office staff",
+            "14 guests",
+            "meeting point",
+            "partner portal"
           ]
         }
       },
@@ -5165,29 +5184,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rotterdam Installations Ltd fits port equipment in Rotterdam, Netherlands, with 170 engineers in 4 client contract teams. Engineers report to both a technical manager and a contract leader, and conflicts over priorities now delay 8 jobs a month. Managers in deciding whether Rotterdam Installations Ltd should adopt a project structure.",
-        "model_answer": "Point 1: Single leaders would remove the two-boss conflict behind 8 delayed jobs [k]. Work could speed up for 170 engineers across 4 teams [app]. Clear authority helps clients get quicker installations [an].\n\nPoint 2: Four leaders may hoard specialists [k]. Duplicate managers across 4 teams raise costs for the firm [app]. Sharing 170 engineers could become harder [an].\n\nConclusion: The project structure is justified if engineers are shared across the 4 teams. Cutting 8 monthly delays is worth more than extra management.",
+        "question_text": "Explain how dual reporting affects engineers at Rotterdam Installations Ltd.",
+        "model_answer": "Two managers can give conflicting priorities, leaving engineers unsure which instruction to follow [k]. 170 engineers report to both a technical manager and a contract leader, delaying 8 jobs monthly [app]. Jobs fall behind schedule and engineers feel blamed for delays they cannot control [an].\n\nShared accountability makes it hard to trace who is responsible when a job goes wrong [k]. Engineers work across 4 client contract teams fitting port equipment [app]. Owners can pass problems between technical and contract managers, slowing repairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Project structure gives clear authority",
-            "It can duplicate managers and hoard staff"
+            "Dual reporting creates conflicting priorities",
+            "Shared accountability obscures responsibility"
           ],
           "application_max_2": [
-            "One leader per team could end 8 delayed jobs for 170 engineers",
-            "Four separate leaders may hoard specialists"
+            "170 engineers reporting to two managers with 8 delayed jobs monthly",
+            "Engineers across 4 client contract teams"
           ],
           "analysis_max_2": [
-            "Clients get quicker installations",
-            "Sharing engineers across 4 teams may be harder"
+            "Delays and engineers blamed for uncontrollable problems",
+            "Problems passed between managers and repairs slow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Rotterdam Installations",
-            "170",
-            "4",
-            "8",
-            "12"
+            "Rotterdam Installations Ltd",
+            "170 engineers",
+            "4 client contract teams",
+            "8 jobs",
+            "project structure",
+            "port equipment"
           ]
         }
       },
@@ -5289,29 +5309,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lviv Kitchens Ltd in deciding whether it should add the £90 role-play.",
-        "model_answer": "Point 1: A role-play could cut the 5 of 9 poor customer-service hires [k]. It could reduce reinstallation costs for the 6 posts [app]. Better-matched installers improve customer satisfaction [an].\n\nPoint 2: Each session costs £90 [k]. The 30-minute written test may already cover technical ability, so the extra stage lengthens hiring [app]. More stages may deter applicants [an].\n\nConclusion: The role-play is justified if it prevents even one bad hire. Reinstallation costs for one installer exceed £90, so the £90 is worth paying.",
+        "question_text": "Explain why poor customer service by installers may cost Lviv Kitchens Ltd money.",
+        "model_answer": "Unhappy customers may cancel orders or demand compensation, reducing kitchen sales revenue [k]. 5 of the last 9 installers hired struggled with customer service [app]. Complaints and costly reinstallations cut the profit earned on each fitted kitchen [an].\n\nInstallers work inside customers' homes, so poor manners damage the firm's reputation [k]. Fitted kitchens are installed in customers' homes by the six new installers [app]. Bad word of mouth reduces referrals from satisfied neighbours, making future sales harder to win [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Role-play tests customer skills",
-            "It adds cost and time to hiring"
+            "Unhappy customers cancel orders or seek compensation",
+            "Installers in customers' homes damage reputation"
           ],
           "application_max_2": [
-            "Role-play targets 5 of 9 poor hires for 6 posts",
-            "Each session costs £90"
+            "5 of last 9 installers struggled with customer service",
+            "Six installers fitting kitchens in customers' homes"
           ],
           "analysis_max_2": [
-            "Better-matched installers cut reinstallations",
-            "Extra stages may deter applicants"
+            "Complaints and reinstallations cut profit",
+            "Bad word of mouth reduces future referrals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lviv Kitchens",
-            "6",
-            "30-minute",
-            "5",
-            "2"
+            "Lviv Kitchens Ltd",
+            "6 installers",
+            "9 hires",
+            "aptitude test",
+            "£90 role-play",
+            "fitted kitchens"
           ]
         }
       },
@@ -5540,29 +5561,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salvador Bakes Ltd in deciding whether it should offer free meals rather than pay rises.",
-        "model_answer": "Point 1: Free meals suit the 45% who value benefits and may cut the 20 leavers [k]. The survey of 105 staff supports this choice [app]. Morale may rise before two more bakeries open [an].\n\nPoint 2: Some workers may prefer higher wages to meals [k]. Benefits cost money without raising the £9 hourly rate [app]. Pay rises would reward all 105 staff [an].\n\nConclusion: Free meals are justified because 47 staff prefer them. A small pay rise should also be considered for those who want cash.",
+        "question_text": "Explain why the 20 departures matter as Salvador Bakes Ltd plans to open two more bakeries.",
+        "model_answer": "Expansion needs enough trained bakers ready to staff each new branch [k]. With 105 staff across 7 bakeries, the firm still lost 20 workers last year [app]. Short staffing could leave the two new bakeries unable to meet daily bread demand [an].\n\nTurnover removes experienced bakers whose skills help train newer colleagues [k]. The 20 leavers took baking experience that normally trains newer staff [app]. Constant replacement makes quality harder to keep consistent across the chain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fringe benefits match staff preferences",
-            "Some workers prefer higher cash pay"
+            "Expansion requires enough trained bakers for new branches",
+            "Turnover removes experienced staff who train others"
           ],
           "application_max_2": [
-            "45% of 105 staff value benefits, targeting 20 leavers",
-            "Benefits do not raise the £9 hourly rate"
+            "105 staff across 7 bakeries with 20 leavers last year",
+            "20 leavers taking baking experience that trains newer staff"
           ],
           "analysis_max_2": [
-            "Morale may rise before two more bakeries open",
-            "Pay rises would reward all 105 staff"
+            "New bakeries may be short-staffed and miss demand",
+            "Quality harder to keep consistent across the chain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Salvador Bakes",
-            "7",
-            "105",
-            "£9",
-            "45%"
+            "Salvador Bakes Ltd",
+            "7 bakeries",
+            "105 staff",
+            "20 workers",
+            "£9 an hour",
+            "45%",
+            "fringe benefits"
           ]
         }
       },
@@ -5795,29 +5818,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kigali Coffee Ltd washes in deciding whether Kigali Coffee Ltd should pay the £25 monthly allowance.",
-        "model_answer": "Point 1: A £25 allowance could cut the 6 apprentice dropouts [k]. It could prepare 10 workers for the harvest in 5 months [app]. Extra pay may make the 9-month training more attractive [an].\n\nPoint 2: It costs £250 a month for 10 apprentices [k]. Apprentices already earn £6 a day, so the firm may not afford it [app]. Money could be spent on equipment instead [an].\n\nConclusion: The allowance is justified if even one of the 6 dropouts stays. Training a replacement costs more than £250 a month across 9 months.",
+        "question_text": "Explain why apprentice dropout threatens Kigali Coffee Ltd before the harvest.",
+        "model_answer": "Trainees who quit leave the firm without enough skilled workers for peak processing [k]. 6 of 12 apprentices quit last year, and the next harvest begins in 5 months [app]. Washing and grading beans may slow, leaving fruit unprocessed at the busiest time [an].\n\nMoney paid to apprentices and mentors is lost when trainees quit early [k]. Apprentices earn £6 a day and train with a mentor for 9 months [app]. Managers must spend again to train replacements while the harvest deadline approaches [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Allowance improves retention before harvest",
-            "Allowance adds monthly cost"
+            "Dropout leaves too few skilled workers for peak processing",
+            "Apprentice wages and mentoring investment lost when trainees quit"
           ],
           "application_max_2": [
-            "£25 allowance targets 6 dropouts among 10 apprentices",
-            "Costs £250 a month while apprentices earn £6 a day"
+            "6 of 12 apprentices quit with harvest in 5 months",
+            "Apprentices earn £6 a day and train 9 months with a mentor"
           ],
           "analysis_max_2": [
-            "Extra pay makes 9-month training attractive",
-            "Funds could go to equipment instead"
+            "Bean processing slows at the busiest time",
+            "Training must restart as the harvest deadline nears"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kigali Coffee",
-            "70",
-            "10",
-            "9",
-            "6"
+            "Kigali Coffee Ltd",
+            "70 workers",
+            "10 apprentices",
+            "6 of 12",
+            "£6 a day",
+            "£25 allowance",
+            "harvest"
           ]
         }
       },
@@ -6172,28 +6197,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tbilisi Cellars Ltd in deciding whether it should adopt democratic leadership.",
-        "model_answer": "Point 1: Consulting 85 staff should cut the 14 leavers [k]. A suggestion scheme gathers ideas at Tbilisi Cellars Ltd [app]. Workers who feel valued may stay through harvest [an].\n\nPoint 2: Meetings take time during harvest [k]. Six managers argue firm control keeps 85 workers disciplined [app]. Slow decisions could disrupt the wine-making schedule [an].\n\nConclusion: Democratic leadership is justified outside harvest. A mixed style suits Tbilisi Cellars best, with faster manager decisions at harvest. In this case, Tbilisi Cellars Ltd produces wine in Tbilisi, Georgia, with 85 staff and 6 managers.",
+        "question_text": "Explain why six supervisors are valued during harvest at Tbilisi Cellars Ltd.",
+        "model_answer": "Peak periods need close supervision to keep many staff working to schedule [k]. The 85 staff report to 6 managers, and harvest is the busiest time for wine production [app]. A supervisor on hand can correct slow work quickly, protecting wine quality and output [an].\n\nClear reporting lines make instructions easy to pass down and accountability easy to trace [k]. Each worker reports to one manager, giving the owner a direct chain of command [app]. During harvest, fewer managers would blur who answers for targets and mistakes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consultation improves morale and ideas",
-            "Meetings slow decisions at harvest"
+            "Peak periods need close supervision to stay on schedule",
+            "Clear reporting lines ease instructions and accountability"
           ],
           "application_max_2": [
-            "Consulting 85 staff targets the 14 leavers",
-            "6 managers rely on firm control at harvest"
+            "85 staff reporting to 6 managers in harvest",
+            "Each worker reporting to one manager"
           ],
           "analysis_max_2": [
-            "Valued workers may stay through harvest",
-            "Slow decisions disrupt wine-making"
+            "Supervisors correct slow work and protect wine quality",
+            "Fewer managers blur accountability for targets and mistakes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tbilisi Cellars",
-            "85",
-            "6",
-            "14",
+            "Tbilisi Cellars Ltd",
+            "85 staff",
+            "6 managers",
+            "democratic leadership",
+            "suggestion scheme",
             "harvest"
           ]
         }
@@ -6295,29 +6321,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kampala Fabrics Ltd weaves in deciding whether Kampala Fabrics Ltd should spend £12 and 2 days per reference for the 7 posts.",
-        "model_answer": "Point 1: Checks costing £12 over 2 days could prevent the 5 of 9 bad hires [k]. They protect the new loom investment at Kampala Fabrics Ltd [app]. Reliable operators reduce early turnover [an].\n\nPoint 2: The 7 posts may be filled too slowly [k]. Previous employers may give biased references [app]. Waiting 2 days each could delay the new loom [an].\n\nConclusion: Checking is justified because £108 total is far less than replacing 5 hires. Managers should read references critically before offers.",
+        "question_text": "Explain how early departures of new operators affected Kampala Fabrics Ltd last year.",
+        "model_answer": "Early leavers waste the recruitment and training effort spent preparing them [k]. 5 of 9 hires left quickly last year, while 7 machine operators were needed [app]. Supervisors must repeat advertising and induction instead of preparing for the new loom [an].\n\nHigh turnover drains morale among staff who must cover the missing operators [k]. Kampala Fabrics weaves cloth and lost 5 of 9 new hires within a short time [app]. Remaining workers face heavier schedules, which can lower cloth quality and increase fatigue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "References prevent bad hires",
-            "Checks take time and may be biased"
+            "Early leavers waste recruitment and training effort",
+            "High turnover lowers morale of remaining staff"
           ],
           "application_max_2": [
-            "£12 and 2-day checks target the 5 of 9 bad hires for 7 posts",
-            "£108 total protects the new loom"
+            "5 of 9 hires left quickly among 7 operator posts",
+            "Kampala Fabrics lost 5 of 9 new hires quickly"
           ],
           "analysis_max_2": [
-            "Reliable operators reduce early turnover",
-            "Biased references can mislead"
+            "Advertising and induction repeat before the new loom",
+            "Heavier schedules lower cloth quality and raise fatigue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kampala Fabrics",
-            "7",
-            "5",
-            "9",
-            "£12"
+            "Kampala Fabrics Ltd",
+            "7 machine operators",
+            "5 of 9 hires",
+            "£12",
+            "2 days",
+            "references",
+            "new loom"
           ]
         }
       },
@@ -6420,29 +6448,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pattaya Resorts Ltd in deciding whether it should replace paper maps with QR codes.",
-        "model_answer": "Point 1: QR codes could cut the 21 lost guests and be updated quickly across 4 hotels [k]. The 300 staff can point guests to one digital guide [app]. Codes are cheaper to change than printed maps [an].\n\nPoint 2: Some guests may lack smartphones [k]. The 40 tour operators still rely on emailed details [app]. Paper maps still help guests without phones [an].\n\nConclusion: QR codes are justified as an addition rather than a full replacement. Paper maps still help guests without phones while codes reduce confusion.",
+        "question_text": "Explain how 21 guests getting lost affected Pattaya Resorts Ltd last month.",
+        "model_answer": "Lost guests need staff escorts or directions, pulling employees away from other duties [k]. 21 guests got lost on resort paths last month across 4 beach hotels [app]. Service slows for other visitors and labour costs rise while staff guide them [an].\n\nA confusing arrival experience lowers satisfaction and encourages poor online reviews [k]. Guests receive only a paper map at check-in for sprawling resort paths [app]. Bad reviews can deter future bookings across the four hotels, cutting revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "QR codes give clear, updatable directions",
-            "Some guests lack smartphones"
+            "Lost guests pull staff away from other duties",
+            "Confusing arrival lowers satisfaction and reviews"
           ],
           "application_max_2": [
-            "Codes target the 21 lost guests across 4 hotels",
-            "40 tour operators still use email"
+            "21 guests lost on paths across 4 beach hotels",
+            "Paper map at check-in only"
           ],
           "analysis_max_2": [
-            "300 staff can share one digital guide",
-            "Paper maps serve guests without phones"
+            "Slower service and higher labour costs",
+            "Bad reviews reduce future bookings and revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Pattaya Resorts",
-            "4",
-            "300",
-            "21",
-            "40"
+            "Pattaya Resorts Ltd",
+            "4 beach hotels",
+            "300 staff",
+            "21 guests",
+            "paper map",
+            "QR codes"
           ]
         }
       },
@@ -6546,29 +6575,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bilbao Forge Ltd in deciding whether it should use the £70 bonus rather than team symbols.",
-        "model_answer": "Point 1: A £70 bonus directly rewards 8 teams for reaching 40 beams [k]. It may raise output for the major contract [app]. Money gives a clear incentive to the 3 weak teams [an].\n\nPoint 2: Money alone does not fix the 30% who feel no pride [k]. Helmets are cheaper and lasting at Bilbao Forge Ltd [app]. Symbols can build belonging among 160 workers [an].\n\nConclusion: Both are justified: the bonus drives output while coloured helmets build identity. The 160 workers need reward and belonging.",
+        "question_text": "Explain how three underperforming teams could affect Bilbao Forge Ltd.",
+        "model_answer": "Teams below target reduce total output, forcing the firm to pay overtime or lose orders [k]. Three of 8 teams fall short of the 40 beams a shift expected from them [app]. The major construction contract may be delayed and costs rise as extra shifts are needed [an].\n\nPressure to cover the gap can cause other teams to rush, raising errors and fatigue [k]. Its 160 workers form 8 teams making steel beams [app]. Defective beams cause rework and waste, while tired staff take more sick leave [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bonus rewards output",
-            "Symbols build pride and identity"
+            "Underperforming teams reduce output and require overtime",
+            "Pressure on other teams causes rushing and fatigue"
           ],
           "application_max_2": [
-            "£70 bonus for 8 teams reaching 40 beams",
-            "30% feel no pride among 160 workers"
+            "3 of 8 teams short of 40 beams a shift",
+            "160 workers across 8 teams"
           ],
           "analysis_max_2": [
-            "Money motivates the 3 weak teams",
-            "Helmets build lasting belonging"
+            "Construction contract delayed and costs rise",
+            "Defective beams cause rework and tired staff take sick leave"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bilbao Forge",
-            "160",
-            "8",
-            "40",
-            "£70"
+            "Bilbao Forge Ltd",
+            "160 workers",
+            "8 teams",
+            "40 beams",
+            "3 teams",
+            "team identity",
+            "£70 bonus"
           ]
         }
       },
@@ -6926,29 +6957,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nice Residences Ltd manages 5 apartment blocks in Nice, France, with 95 maintenance staff. Work orders in deciding whether Nice Residences Ltd should email 600 residents monthly.",
-        "model_answer": "Point 1: A monthly email keeps 600 residents informed about repairs across 5 blocks [k]. It is cheap and reaches many people at once [app]. Regular updates reduce complaints [an].\n\nPoint 2: Some residents may ignore emails [k]. Urgent faults need faster notice than a monthly update [app]. The 18 missed jobs show internal communication is also weak [an].\n\nConclusion: The email is justified for general news. Urgent messages should use texts or notices, because 600 residents need both regular and immediate information.",
+        "question_text": "Explain two consequences of passing work orders verbally at Nice Residences Ltd.",
+        "model_answer": "Spoken work orders are easily forgotten or misheard, so important maintenance tasks go undone [k]. 18 maintenance jobs were missed last month among 95 staff [app]. Delayed repairs annoy residents and may allow damp or damage to spread in apartments [an].\n\nWithout a written record, nobody can confirm who accepted a job or when it was promised [k]. Orders cover maintenance across 5 apartment blocks housing 600 residents [app]. Disputes and repeat visits waste staff time and raise maintenance costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Monthly email informs residents cheaply",
-            "Emails can be ignored and are too slow for urgencies"
+            "Verbal orders are forgotten or misheard",
+            "No written record of who accepted a job"
           ],
           "application_max_2": [
-            "Email reaches 600 residents across 5 blocks",
-            "18 missed jobs show communication is weak"
+            "18 missed jobs among 95 maintenance staff",
+            "Maintenance across 5 blocks for 600 residents"
           ],
           "analysis_max_2": [
-            "Regular updates reduce complaints",
-            "Urgent faults need faster notice"
+            "Delayed repairs annoy residents and damage spreads",
+            "Disputes and repeat visits waste time and money"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nice Residences",
-            "5",
-            "95",
-            "18",
-            "600"
+            "Nice Residences Ltd",
+            "5 apartment blocks",
+            "95 staff",
+            "18 jobs",
+            "600 residents",
+            "digital job log"
           ]
         }
       },
@@ -7178,29 +7210,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brno Engineering Ltd in deciding whether it should cut from 6 levels to 4.",
-        "model_answer": "Point 1: Four levels would cut 8 signatures and save management pay across 200 employees [k]. £300 design changes would be faster [app]. Pump orders can be filled sooner [an].\n\nPoint 2: Removing supervisors could harm the 30 new engineers who need close guidance [k]. Spans of 16 leave less time for training [app]. Mistakes may rise if experienced staff go [an].\n\nConclusion: Cutting to 4 levels is justified only with mentors for the 30 engineers. Speed gains are lost if training quality falls.",
+        "question_text": "Explain why the 30 new engineers may need close guidance at Brno Engineering Ltd.",
+        "model_answer": "New engineers lack experience, so they depend on supervisors to check designs and techniques [k]. 30 new engineers are joining while each supervisor currently manages only 6 staff [app]. Without close guidance, designs for industrial pumps may contain costly errors [an].\n\nClose supervision helps new staff learn quality standards and safety rules quickly [k]. Experienced supervisors pass on pump-making know-how under the present 6 management levels [app]. Slower learning raises rework and delays projects while new engineers gain confidence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting levels speeds decisions and saves pay",
-            "It harms training for new engineers"
+            "New engineers depend on supervisors to check their work",
+            "Close supervision passes on quality and safety standards"
           ],
           "application_max_2": [
-            "4 levels cut 8 signatures for £300 changes across 200 staff",
-            "30 new engineers need close guidance"
+            "30 new engineers with supervisors managing 6 staff each",
+            "Experienced supervisors and 6 management levels"
           ],
           "analysis_max_2": [
-            "Pump orders can be filled sooner",
-            "Mistakes may rise without supervisors"
+            "Costly errors in industrial pump designs",
+            "Slower learning raises rework and delays projects"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Brno Engineering",
-            "200",
-            "6",
-            "8",
-            "£300"
+            "Brno Engineering Ltd",
+            "200 employees",
+            "6 management levels",
+            "30 new engineers",
+            "spans of 16",
+            "industrial pumps"
           ]
         }
       },
@@ -7927,29 +7960,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Davao Produce Ltd in deciding whether it should rely on a weekly internal notice to reach its 130 workers.",
-        "model_answer": "Point 1: A weekly notice can give the 130 workers consistent updates at little cost [k]. It keeps all farm workers informed of general standards alongside the supplier portal [app]. Regular written updates reduce confusion about routine information [an].\n\nPoint 2: A weekly channel is too slow for daily packing changes and some workers may ignore notices [k]. With 9 consignments already rejected last month, delays matter [app]. Slow or missed updates can keep causing rejected fruit [an].\n\nConclusion: A weekly notice is justified for general information only. Urgent quality changes need faster texts or briefings because 9 consignments were already rejected.",
+        "question_text": "Explain how late quality standards harmed Davao Produce Ltd last month.",
+        "model_answer": "Suppliers who receive standards late cannot prepare fruit to the required grade [k]. 9 consignments were rejected last month after quality standards reached suppliers late [app]. Rejected fruit wastes growing costs and reduces export revenue for the firm [an].\n\nRepeated rejections damage trust with overseas buyers who expect reliable quality [k]. Davao Produce exports fruit with 130 farm workers and 12 office staff, leaving it exposed to buyer loss [app]. Buyers may choose other suppliers, cutting future orders and farm income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A weekly notice gives consistent low-cost updates",
-            "A weekly channel is slow and may be ignored"
+            "Late standards stop suppliers meeting the required grade",
+            "Repeated rejections damage buyer trust"
           ],
           "application_max_2": [
-            "130 workers and 12 office staff receive general standards",
-            "9 consignments rejected last month at Davao Produce Ltd"
+            "9 consignments rejected after late standards",
+            "Exports fruit with 130 farm workers and 12 office staff"
           ],
           "analysis_max_2": [
-            "Regular updates reduce routine confusion",
-            "Slow or missed notices keep causing rejected fruit"
+            "Wasted growing costs and lower export revenue",
+            "Buyers switch suppliers and future orders fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Davao Produce",
-            "130",
-            "12",
-            "9",
-            "suppliers"
+            "Davao Produce Ltd",
+            "130 farm workers",
+            "12 office staff",
+            "9 consignments",
+            "supplier portal",
+            "weekly notice"
           ]
         }
       },
@@ -8172,29 +8206,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Memphis Distribution Ltd in deciding whether it should give depot managers £1,500 spending authority.",
-        "model_answer": "Point 1: Delegation ends the 6-day repair wait and should cut the 11 complaints [k]. Authority up to £1,500 lets depot managers act on a £400 repair locally [app]. Quicker repairs improve service for the 240 staff's customers [an].\n\nPoint 2: Head office may lose control of the 240 staff and poor local decisions could raise costs [k]. Without checks, separate depots could spend inconsistently [app]. Weak control may damage the reliability the firm promises [an].\n\nConclusion: Delegation is justified if it includes weekly spending reports. Across 4 depots, 24 depot-days of delay cost more than controlled local decisions.",
+        "question_text": "Explain how weekly spending reports could support delegation at Memphis Distribution Ltd.",
+        "model_answer": "Spending reports let senior managers check local decisions against agreed limits [k]. The review proposes weekly reports alongside authority up to £1,500 for depot managers [app]. Overspending can be spotted early and corrected before losses accumulate [an].\n\nRegular reporting keeps head office informed without waiting for routine approval [k]. At present even a £400 repair waits 6 days for head-office consent [app]. Weekly reports allow faster local decisions while central control is preserved [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation cuts the 6-day repair delay",
-            "Head office may lose control of 240 staff"
+            "Spending reports let senior managers check decisions against limits",
+            "Regular reporting keeps head office informed without routine approval"
           ],
           "application_max_2": [
-            "£1,500 authority on a £400 repair and 11 complaints",
-            "4 depots waiting 6 days for repairs"
+            "Weekly reports alongside £1,500 authority for depot managers",
+            "£400 repair waiting 6 days for head-office consent"
           ],
           "analysis_max_2": [
-            "Faster repairs improve customer service",
-            "Inconsistent local spending could damage reliability"
+            "Overspending spotted early and corrected before losses grow",
+            "Faster local decisions while central control is preserved"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Memphis Distribution",
-            "240",
-            "£400",
-            "6",
-            "£1,500"
+            "Memphis Distribution Ltd",
+            "240 staff",
+            "£400 repair",
+            "6 days",
+            "£1,500",
+            "weekly spending reports",
+            "delegation"
           ]
         }
       },
@@ -8546,29 +8582,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maracaibo Services Ltd in deciding whether it should pay the £50 safety bonus.",
-        "model_answer": "Point 1: A £50 bonus could cut the 14 incidents and the 18 leavers among 200 technicians [k]. Rewarding incident-free teams gives staff a clear safety goal [app]. Fewer accidents protect workers and support the new drilling contract [an].\n\nPoint 2: Teams may hide incidents to keep the bonus, making safety data less honest [k]. A maximum of 10 teams receiving £50 costs £500 a month [app]. Hidden incidents could make risks worse rather than better [an].\n\nConclusion: The bonus is justified alongside near-miss reporting. Rewarding honesty as well as results helps prevent the 14 incidents being concealed.",
+        "question_text": "Explain why technicians might hesitate to report near misses at Maracaibo Services Ltd.",
+        "model_answer": "Staff may stay silent about small hazards if they fear blame or punishment [k]. The proposed near-miss scheme would rely on 200 technicians admitting hazards they noticed [app]. If they stay quiet, small faults can grow into serious accidents that hurt colleagues [an].\n\nA reporting system works only when it is quick and simple for busy staff to use [k]. With 14 incidents last quarter and a new drilling contract ahead, staff time is tight [app]. If reporting takes too long, warnings go unlogged and hazards stay hidden [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A safety bonus may cut incidents and turnover",
-            "Teams may hide incidents to keep the bonus"
+            "Fear of blame or punishment keeps staff silent about hazards",
+            "Reporting works only when quick and simple for busy staff"
           ],
           "application_max_2": [
-            "14 incidents and 18 leavers among 200 technicians",
-            "Up to 10 teams at £50 costs £500 a month"
+            "Near-miss scheme relying on 200 technicians admitting hazards",
+            "14 incidents last quarter and a new drilling contract ahead"
           ],
           "analysis_max_2": [
-            "Fewer accidents protect the new drilling contract",
-            "Concealed incidents could worsen safety risks"
+            "Small faults grow into serious accidents injuring colleagues",
+            "Warnings go unlogged and hazards stay hidden"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Maracaibo Services",
-            "200",
-            "14",
-            "18",
-            "£50"
+            "Maracaibo Services Ltd",
+            "200 technicians",
+            "14 incidents",
+            "18 technicians",
+            "£50 safety bonus",
+            "near-miss reporting",
+            "drilling contract"
           ]
         }
       },
@@ -8795,29 +8833,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaohsiung Optics Ltd in deciding whether it should use the £65 work sample test for the 5 inspector posts.",
-        "model_answer": "Point 1: A £65 test predicting skill could cut the 6 of 10 inspectors who missed defects [k]. Spotting 8 faults in 20 minutes matches the real job [app]. Better hires mean fewer costly errors in the 5 posts [an].\n\nPoint 2: Preparing 5 tests costs £325 and practical tests may favour practiced candidates [k]. The 20-minute exercise may not reflect every part of inspection [app]. A limited test could still select the wrong people [an].\n\nConclusion: The test is justified because £325 is small compared with the cost of defects from 6 poor hires. The 8-fault standard must be fair and relevant to the job.",
+        "question_text": "Explain why missed defects by quality inspectors may be costly for Kaohsiung Optics Ltd.",
+        "model_answer": "Faulty lenses reaching customers create returns, refunds and costly rework for the manufacturer [k]. 6 of 10 inspectors hired last year missed defects during checks [app]. The firm must pay again to inspect and replace lenses, which cuts into its profit margins [an].\n\nPoor inspection lets defects spread through later production stages, wasting expensive lens materials [k]. The firm needs 5 quality inspectors to catch defects before lenses reach customers [app]. Defective lenses discovered late increase scrap and delay orders for customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The test predicts real inspection skill",
-            "Tests cost money and may favour practiced candidates"
+            "Faulty lenses reaching customers create returns and rework",
+            "Poor inspection lets defects spread and waste materials"
           ],
           "application_max_2": [
-            "£65 test and 5 posts costing £325",
-            "6 of 10 inspectors missed defects and 8 faults in 20 minutes"
+            "6 of 10 inspectors missed defects last year",
+            "Spotting 8 faults in a batch within 20 minutes"
           ],
           "analysis_max_2": [
-            "Better hires reduce costly defects",
-            "A limited test could still pick the wrong people"
+            "Reinspection and replacement cut margins",
+            "Late discovery increases scrap and delays orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kaohsiung Optics",
-            "5",
-            "8",
+            "Kaohsiung Optics Ltd",
+            "5 quality inspectors",
+            "8 faults",
             "20 minutes",
-            "£65"
+            "£65",
+            "work sample test"
           ]
         }
       },
@@ -9170,29 +9209,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zaragoza Motors Ltd in deciding whether it should delegate £2,000 authority to its 5 supervisors.",
-        "model_answer": "Point 1: Delegation ends the 9-day delay and develops 5 supervisors for the 260 staff [k]. A £500 tool order can be approved locally [app]. Production keeps running and the owner saves 45 manager-days [an].\n\nPoint 2: The owner may lose control and inconsistent decisions could harm production [k]. Five separate supervisors might choose different suppliers [app]. Poor decisions could disrupt the 260 staff [an].\n\nConclusion: Delegation is justified with written guidelines. The 45 manager-days saved outweigh the risk when 5 supervisors follow agreed rules.",
+        "question_text": "Explain why the owner worries about inconsistent decisions from five supervisors at Zaragoza Motors Ltd.",
+        "model_answer": "Different managers interpret rules differently, so staff may face unequal or unfair treatment [k]. The owner fears 5 supervisors giving inconsistent decisions to a 260-strong workforce [app]. Workers may resent favouritism, lowering morale and effort across the car component plant [an].\n\nVaried purchasing choices can reduce standardisation in car component production [k]. Managers want authority to approve spending up to £2,000 each [app]. Uneven standards raise rework and make product quality harder to control [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds decisions and develops staff",
-            "The owner may lose control and consistency"
+            "Different managers interpret rules differently",
+            "Varied purchasing choices reduce standardisation"
           ],
           "application_max_2": [
-            "£500 tools and 9 days across 260 staff",
-            "5 supervisors could make inconsistent decisions"
+            "5 supervisors giving decisions to 260 staff",
+            "Authority to approve spending up to £2,000"
           ],
           "analysis_max_2": [
-            "Production keeps running and time is saved",
-            "Different supplier choices could disrupt production"
+            "Resentment lowers morale and effort",
+            "Uneven standards raise rework and quality becomes harder to control"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Zaragoza Motors",
-            "260",
-            "5",
-            "9",
-            "£2,000"
+            "Zaragoza Motors Ltd",
+            "260 staff",
+            "5 managers",
+            "£500 tool order",
+            "9 days",
+            "£2,000",
+            "delegation"
           ]
         }
       },
@@ -9293,29 +9334,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fianarantsoa Crafts Ltd in deciding whether it should use coaching instead of the £120 course.",
-        "model_answer": "Point 1: Coaching by the 3 skilled workers avoids the £2,400 course cost and may cut the 9 trained leavers [k]. Existing skills are used to train 20 workers [app]. Coaching can be tailored and may improve retention [an].\n\nPoint 2: Three coaches may struggle with 20 workers while a 3-day course is structured and quick [k]. Coaching may slow the 3 experts' own work [app]. Inconsistent coaching could leave gaps in machine skills [an].\n\nConclusion: Coaching is justified if the 3 experts can cover 20 workers. It uses existing skills and may improve retention more than a £120 course.",
+        "question_text": "Explain why only three skilled machine operators is a risk for Fianarantsoa Crafts Ltd.",
+        "model_answer": "Key skills concentrated in a few staff create dependence on those individuals [k]. Just 3 of 100 workers can operate the new packing machine [app]. If one is absent or leaves, packing stalls and production targets slip [an].\n\nToo few skilled operators limits how quickly the remaining 20 staff can be trained [k]. 20 staff need training and the 3 skilled workers are the only in-house coaches [app]. Training bottlenecks slow use of the new machine and raise unit costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Coaching uses existing skills and avoids course costs",
-            "Three coaches may struggle with 20 workers"
+            "Key skills concentrated in a few staff create dependence",
+            "Few skilled operators limit training capacity"
           ],
           "application_max_2": [
-            "3 skilled workers coach 20 staff instead of a £2,400 course",
-            "9 trained staff left last year at Fianarantsoa Crafts Ltd"
+            "Only 3 of 100 workers can use the new packing machine",
+            "20 staff needing training coached by 3 skilled workers"
           ],
           "analysis_max_2": [
-            "Coaching can be tailored and aid retention",
-            "Gaps in skills may appear with inconsistent coaching"
+            "Absence or departure stalls packing and targets slip",
+            "Training bottlenecks slow machine use and raise unit costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fianarantsoa Crafts",
-            "100",
-            "3",
-            "20",
-            "£120"
+            "Fianarantsoa Crafts Ltd",
+            "100 workers",
+            "3 skilled workers",
+            "20 staff",
+            "£120 course",
+            "training needs analysis"
           ]
         }
       },
@@ -9416,29 +9458,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kotka Paper Ltd in deciding whether it should email its 22 newspapers weekly.",
-        "model_answer": "Point 1: A weekly email gives 22 newspapers consistent delivery notices, reducing confusion [k]. It is cheaper than post and reaches all 22 at once [app]. Regular notices help the newspapers plan [an].\n\nPoint 2: Urgent changes need faster messages than a weekly email, and some editors may ignore it [k]. The 16 wrong-shift errors show how quickly information can fail [app]. Missed delivery notices could annoy customers [an].\n\nConclusion: The email is justified for routine notices. Texts should cover urgent changes because 22 customers need both regular information and quick alerts.",
+        "question_text": "Explain how verbal shift changes caused confusion at Kotka Paper Ltd.",
+        "model_answer": "Verbal messages are easily misheard or forgotten when shifts change quickly [k]. 16 staff arrived for the wrong shift last month among 185 mill workers [app]. Production gaps force supervisors to find urgent cover and pay extra overtime [an].\n\nWorkers cannot check shift times when changes are only spoken [k]. Shift changes are announced verbally to 9 supervisors across the mill [app]. Disputes over instructions waste management time and weaken staff confidence in future notices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A weekly email gives consistent notices cheaply",
-            "Urgent changes need faster messages than email"
+            "Verbal messages are misheard or forgotten",
+            "No written notice means workers cannot check shifts"
           ],
           "application_max_2": [
-            "22 newspapers receive delivery notices",
-            "16 wrong-shift errors show the cost of failed messages"
+            "16 staff at the wrong shift among 185 mill workers",
+            "Verbal shift changes to 9 supervisors"
           ],
           "analysis_max_2": [
-            "Regular notices help customers plan",
-            "Missed notices could damage service"
+            "Production gaps require cover and overtime",
+            "Disputes waste time and weaken confidence in notices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kotka Paper",
-            "185",
-            "9",
-            "16",
-            "22"
+            "Kotka Paper Ltd",
+            "185 mill workers",
+            "9 supervisors",
+            "16 staff",
+            "22 newspapers",
+            "digital noticeboard"
           ]
         }
       },
@@ -9539,29 +9582,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nicosia Bakes Ltd in deciding whether it should pay the £30 bonus instead of enriching jobs.",
-        "model_answer": "Point 1: A £30 bonus is quick to introduce and could lift morale across 110 workers [k]. It rewards quality in the 5 bakeries immediately [app]. Workers may respond fast to a cash incentive [an].\n\nPoint 2: It leaves the 40% boredom from repetitive 8-hour tasks unchanged, so the 12 leavers may stay [k]. Variety is missing before two new branches open [app]. Paying without changing jobs ignores the cause of boredom [an].\n\nConclusion: Enrichment is the better choice because it tackles the cause of boredom. The £30 should be a supplement, not the main solution, for the 110 staff.",
+        "question_text": "Explain two effects of low interest in the work at Nicosia Bakes Ltd.",
+        "model_answer": "Boring jobs reduce motivation, so employees resign more often [k]. 40% of the 110 staff say their jobs lack interest, and 12 left last year [app]. The firm must recruit and train replacements just as two new branches open [an].\n\nLack of interest encourages careless work, lowering product quality and output [k]. Every baker repeats one task during an 8-hour shift in all 5 bakeries [app]. Customers receive inconsistent baked goods, which may reduce repeat sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cash bonus is quick and raises morale",
-            "A bonus does not fix repetitive boring tasks"
+            "Boring jobs reduce motivation and raise resignations",
+            "Lack of interest encourages careless work"
           ],
           "application_max_2": [
-            "£30 bonus across 110 workers and 5 bakeries",
-            "40% boredom in 8-hour shifts and 12 leavers"
+            "40% of 110 staff lack interest and 12 left last year",
+            "One task repeated in an 8-hour shift across 5 bakeries"
           ],
           "analysis_max_2": [
-            "Workers respond quickly to cash",
-            "Boredom and turnover remain unaddressed"
+            "Recruitment and training needed before two new branches open",
+            "Inconsistent baked goods may reduce repeat sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nicosia Bakes",
-            "110",
-            "8-hour",
+            "Nicosia Bakes Ltd",
+            "5 bakeries",
+            "110 staff",
             "40%",
-            "£30"
+            "12 left",
+            "£30 bonus",
+            "job enrichment"
           ]
         }
       },
@@ -9662,29 +9707,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Changchun Auto Ltd in deciding whether it should cut from 7 levels to 4.",
-        "model_answer": "Point 1: Four levels would cut 8 signatures and save manager pay across 310 workers [k]. A £450 tooling change could be approved in 3 steps [app]. Faster decisions help the model changeover [an].\n\nPoint 2: The 25 new technicians may need the close supervision that 7 levels provide during changeover [k]. Spans of 15 give each supervisor less time per person [app]. More mistakes could delay the changeover [an].\n\nConclusion: Cutting to 4 levels is justified with mentors for the 25 technicians. Speed helps only if quality holds during the model changeover.",
+        "question_text": "Explain two reasons why the model changeover raises training needs at Changchun Auto Ltd.",
+        "model_answer": "A new model brings changed production methods that workers must learn before launch [k]. 310 workers face a major model changeover with 7 management levels in place [app]. Untrained staff may fit parts incorrectly, causing delays and costly rework [an].\n\nNew technicians arriving during the changeover need basic skills and safety induction [k]. 25 new technicians rely on close supervision while supervisors manage 6 staff each [app]. Without that guidance, defects rise and the launch schedule slips [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer levels cut approval steps and costs",
-            "New technicians may lose needed supervision"
+            "New models bring changed methods needing training",
+            "New technicians need basic skills and safety induction"
           ],
           "application_max_2": [
-            "8 signatures to 3 for £450 changes across 310 workers",
-            "25 new technicians and spans of 15 during changeover"
+            "310 workers facing a major model changeover under 7 levels",
+            "25 new technicians with 6 staff per supervisor"
           ],
           "analysis_max_2": [
-            "Faster approvals speed the changeover",
-            "Less guidance could raise mistakes"
+            "Incorrect fitting causes delays and costly rework",
+            "Defects rise and launch schedule slips"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Changchun Auto",
-            "310",
-            "7",
-            "8",
-            "£450"
+            "Changchun Auto Ltd",
+            "310 workers",
+            "7 levels",
+            "6 staff",
+            "25 new technicians",
+            "£450 tooling change",
+            "span of control"
           ]
         }
       },
@@ -9911,29 +9958,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaunas Haulage Ltd moves goods from Kaunas, Lithuania, with 120 drivers and 8 planners. Delivery windows in deciding whether Kaunas Haulage Ltd should use email instead of post for its 30 clients.",
-        "model_answer": "Point 1: Email confirmations reach 30 clients faster than post and are easier to check [k]. The 8 planners can send updates at once [app]. Faster notice helps clients plan and cuts missed slots [an].\n\nPoint 2: Some clients may prefer signed paperwork and emails can be missed among daily messages [k]. Posted documents feel more formal for 30 business clients [app]. Missed emails could cause disputes [an].\n\nConclusion: Email is justified for routine windows. Posted documents should stay for formal contracts because 30 clients need both speed and formality.",
+        "question_text": "Explain how the 19 missed delivery slots harmed Kaunas Haulage Ltd.",
+        "model_answer": "Missed time windows upset business clients and can trigger penalty payments or cancelled orders [k]. 19 of 120 drivers missed a delivery slot last month [app]. Lost goodwill and penalties reduce profit and may cost the haulage firm valuable contracts [an].\n\nPlanners must spend extra time rearranging routes and apologising when drivers miss their slots [k]. 8 planners schedule 120 drivers while delivery windows are given by phone [app]. Rescheduling adds fuel and wage costs and delays later deliveries [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email is faster and easier to check than post",
-            "Some clients prefer formal paperwork"
+            "Missed time windows upset clients and may trigger penalties",
+            "Planners spend time rearranging routes"
           ],
           "application_max_2": [
-            "30 clients and 8 planners send confirmations",
-            "19 drivers missed slots after unclear phone windows"
+            "19 of 120 drivers missed a delivery slot",
+            "8 planners scheduling 120 drivers by phone"
           ],
           "analysis_max_2": [
-            "Faster confirmations help clients plan",
-            "Missed emails could cause disputes"
+            "Lost goodwill and penalties cut profit and contracts",
+            "Rescheduling adds fuel and wage costs and delays deliveries"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kaunas Haulage",
-            "120",
-            "8",
-            "19",
-            "30"
+            "Kaunas Haulage Ltd",
+            "120 drivers",
+            "8 planners",
+            "19 drivers",
+            "30 business clients",
+            "driver app"
           ]
         }
       },
@@ -10538,29 +10586,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kandy Tea Ltd packs tea in Kandy, Sri Lanka, with 130 workers. Staff earn £10 a day and pack 18 boxes each, but 28 left last year. A survey shows 44% value free transport and meals over pay rises. Managers in deciding whether Kandy Tea Ltd should offer fringe benefits instead of pay rises.",
-        "model_answer": "Point 1: Free transport and meals suit the 44% who value them and may cut the 28 leavers [k]. About 57 of 130 workers prefer benefits to cash [app]. Better morale can raise output before the tourist season [an].\n\nPoint 2: Some workers may prefer cash and benefits do not raise the £10 daily wage [k]. Staff packing 18 boxes may want higher pay [app]. Ignoring pay preferences could keep the 28 leavers [an].\n\nConclusion: Benefits are justified because about 57 staff prefer them. A small pay rise should also be offered to those who want higher wages.",
+        "question_text": "Explain why losing 28 workers a year is costly for Kandy Tea Ltd.",
+        "model_answer": "Staff turnover forces a firm to pay again for recruitment and induction [k]. 28 of its 130 workers left last year, each packing 18 boxes a day [app]. Replacing them diverts money that could raise pay or improve equipment [an].\n\nExperienced packers who leave take speed and quality habits with them [k]. Workers earn £10 a day, and a survey shows 44% value free transport and meals [app]. New staff need time to reach 18 boxes, so output and consistency may fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fringe benefits match worker preferences",
-            "Some workers prefer higher cash pay"
+            "Turnover repeats recruitment and induction costs",
+            "Experienced packers take speed and quality habits"
           ],
           "application_max_2": [
-            "44% of 130 workers value benefits; 28 left",
-            "£10 daily wage and 18 boxes packed"
+            "28 of 130 workers left while packing 18 boxes a day",
+            "£10 a day with 44% valuing free transport and meals"
           ],
           "analysis_max_2": [
-            "Better morale can raise peak-season output",
-            "Ignoring pay needs may sustain turnover"
+            "Money diverted from pay rises or equipment",
+            "New staff take time to reach 18 boxes and output may fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kandy Tea",
-            "130",
-            "£10",
-            "18",
-            "£20"
+            "Kandy Tea Ltd",
+            "130 workers",
+            "28 left",
+            "£10 a day",
+            "18 boxes",
+            "44%",
+            "fringe benefits"
           ]
         }
       },
@@ -10661,29 +10711,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Curitiba Fixtures Ltd in deciding whether it should move to 5 supervisors.",
-        "model_answer": "Point 1: Five supervisors with £1,400 authority would end 5-day material waits and save salary costs [k]. A £350 order no longer needs 6 signatures [app]. Jobs finish sooner for 175 workers [an].\n\nPoint 2: Spans of 35 risk rework on fittings, which could cost more than the savings [k]. Seven supervisors currently manage 25 staff each with closer checks [app]. Poor quality could lose customers [an].\n\nConclusion: The change is justified only with digital quality checklists. The 175 workers need speed without raising costly rework.",
+        "question_text": "Explain how the slow approval process affects production at Curitiba Fixtures Ltd.",
+        "model_answer": "Waiting for signatures leaves skilled workers idle and delays work on customer orders [k]. A £350 material order needs 6 signatures and takes 5 days [app]. Shop fittings arrive late, so orders slip and customers may cancel or demand discounts [an].\n\nSupervisors spend time chasing paperwork instead of checking fitting quality on the factory floor [k]. Seven supervisors oversee 175 workers producing shop fittings [app]. Weak floor checks let defects through, increasing costly rework [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer supervisors with spending power speed buying",
-            "Wider spans risk quality and rework"
+            "Waiting for signatures leaves workers idle",
+            "Supervisors chase paperwork instead of checking work"
           ],
           "application_max_2": [
-            "5 supervisors and £1,400 authority end 5-day waits",
-            "Span of 35 versus 25 for 175 workers"
+            "£350 material order needing 6 signatures and 5 days",
+            "7 supervisors overseeing 175 workers"
           ],
           "analysis_max_2": [
-            "Faster materials speed jobs",
-            "Rework could cost more than savings"
+            "Late fittings delay orders and risk cancellations",
+            "Defects pass through and rework costs rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Curitiba Fixtures",
-            "175",
-            "7",
-            "6",
-            "£1,400"
+            "Curitiba Fixtures Ltd",
+            "175 workers",
+            "7 supervisors",
+            "£350 order",
+            "6 signatures",
+            "5 days",
+            "span of control"
           ]
         }
       },
@@ -10784,29 +10836,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Fabrics Ltd in deciding whether it should pay the £1,500 agency fee.",
-        "model_answer": "Point 1: The £1,500 fee can supply candidates for the 4 posts that 3 internal applicants cannot fill [k]. It widens the pool for 7 sales roles [app]. More candidates raise the chance of good hires [an].\n\nPoint 2: Local advertising may be cheaper and agency candidates may lack local buyer knowledge [k]. The £1,500 could be saved if 4 posts fill locally [app]. Unknown candidates may need more training [an].\n\nConclusion: The agency is justified as a backup only if cheaper advertising fails. The 4 remaining posts need candidates with local contacts.",
+        "question_text": "Explain why Ghent Fabrics Ltd may struggle to recruit 7 sales representatives.",
+        "model_answer": "A small pool of internal applicants cannot fill several specialist sales posts [k]. Internal recruitment drew only 3 applicants for 7 sales representative posts [app]. Managers must advertise outside or pay an agency, adding time and cost [an].\n\nAn agency may send candidates who do not understand local curtain buyers [k]. The agency charges £1,500 but may lack knowledge of local buyers in Ghent [app]. Poor matches sell little and may leave, wasting the fee [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An agency fills posts that internal recruitment cannot",
-            "Local advertising is cheaper and candidates know buyers"
+            "Limited internal applicants cannot fill several sales posts",
+            "Agency candidates may lack local buyer knowledge"
           ],
           "application_max_2": [
-            "£1,500 agency for 4 posts after 3 applicants",
-            "7 sales roles need local buyer knowledge"
+            "Only 3 internal applicants for 7 sales posts",
+            "£1,500 agency may lack knowledge of local buyers"
           ],
           "analysis_max_2": [
-            "A wider pool improves hiring chances",
-            "Unknown candidates may need extra training"
+            "External advertising or agency adds time and cost",
+            "Poor matches sell little and leave, wasting the fee"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ghent Fabrics",
-            "7",
-            "3",
-            "£1,500",
-            "agency"
+            "Ghent Fabrics Ltd",
+            "7 sales representatives",
+            "3 applicants",
+            "£1,500 agency",
+            "internal recruitment",
+            "local buyers"
           ]
         }
       },
@@ -10907,29 +10960,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halifax Marine Ltd repairs ships in Halifax, Canada, with 160 engineers and 11 foremen. Safety bulletins reach staff late, and 17 missed a new lifting rule. The firm also reports to 14 shipping regulators who need clear records. Managers in deciding whether Halifax Marine Ltd should email its 14 regulators monthly.",
-        "model_answer": "Point 1: A monthly email gives 14 regulators consistent records quickly and saves paper [k]. All 14 receive the same report at once [app]. Regular reports show ongoing compliance [an].\n\nPoint 2: Regulators may require formal reports and emails can be missed [k]. With 14 regulators, a formal document may be essential [app]. Missing records could cause problems [an].\n\nConclusion: The email is justified for routine updates. Formal reports should be retained because 14 regulators need official documentation. In this case, Halifax Marine Ltd repairs ships in Halifax, Canada, with 160 engineers and 11 foremen.",
+        "question_text": "Explain two risks to Halifax Marine Ltd when 17 staff miss a new lifting rule.",
+        "model_answer": "Unsafe lifting can seriously injure engineers or damage expensive ships and equipment [k]. 17 staff missed the new lifting rule among 160 engineers [app]. An accident would bring compensation claims, lost working days and costly repair bills [an].\n\nRegulators expect safety rules to be followed and recorded accurately [k]. Halifax Marine reports to 14 shipping regulators who need clear records [app]. Inspectors could fine the firm or restrict its ship repair work until safety improves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email gives quick consistent records",
-            "Regulators may need formal reports"
+            "Unsafe lifting can injure workers or damage ships",
+            "Regulators expect safety rules followed and recorded"
           ],
           "application_max_2": [
-            "14 shipping regulators receive monthly email updates",
-            "17 engineers missed a rule through late bulletins"
+            "17 staff missed new lifting rule among 160 engineers",
+            "Reports to 14 shipping regulators needing clear records"
           ],
           "analysis_max_2": [
-            "Regular reports show compliance",
-            "Missing records could cause regulatory issues"
+            "Compensation, lost days and repair bills",
+            "Fines or restricted ship repair work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Halifax Marine",
-            "160",
-            "11",
-            "17",
-            "14"
+            "Halifax Marine Ltd",
+            "160 engineers",
+            "11 foremen",
+            "17 staff",
+            "lifting rule",
+            "14 regulators",
+            "toolbox talks"
           ]
         }
       },
@@ -11030,29 +11085,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plovdiv Foods Ltd in deciding whether it should use the £25 voucher as well as the board.",
-        "model_answer": "Point 1: A £25 gift adds tangible reward and may cut the 12 leavers among 145 staff [k]. The board targets the 39% who feel unnoticed [app]. A reward makes praise more meaningful [an].\n\nPoint 2: One winner a month cannot reach the 39% who feel unnoticed, and vouchers cost money [k]. Only 5 staff received praise last year [app]. Limited winners may demotivate others [an].\n\nConclusion: The voucher is justified if the board celebrates several staff. About 57 workers feel unnoticed, so one winner is not enough alone.",
+        "question_text": "Explain two effects of staff feeling unnoticed at Plovdiv Foods Ltd.",
+        "model_answer": "Lack of recognition lowers morale and weakens staff commitment to their daily work [k]. 39% say their work goes unnoticed, and only 5 staff received praise last year [app]. Disengaged staff put in less effort, reducing snack output and quality [an].\n\nUnrecognised workers may leave for employers that value them [k]. 12 of the 145 production staff left last quarter [app]. Replacing them costs money and delays preparation for the new product launch [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A voucher strengthens recognition",
-            "One winner reaches too few and costs money"
+            "Lack of recognition lowers morale and commitment",
+            "Unrecognised workers leave for employers that value them"
           ],
           "application_max_2": [
-            "£25 voucher and 12 leavers among 145 staff",
-            "39% feel unnoticed and only 5 praised last year"
+            "39% feel unnoticed with only 5 praised last year",
+            "12 of 145 production staff left last quarter"
           ],
           "analysis_max_2": [
-            "Tangible rewards make praise meaningful",
-            "Few winners may demotivate others"
+            "Less effort lowers snack output and quality",
+            "Replacement costs delay new product launch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Plovdiv Foods",
-            "145",
+            "Plovdiv Foods Ltd",
+            "145 production staff",
             "39%",
-            "12",
-            "£25"
+            "5 praised",
+            "12 left",
+            "£25 voucher",
+            "recognition"
           ]
         }
       },
@@ -11278,29 +11335,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Irbid Plastics Ltd in deciding whether it should spend £1,260 on induction.",
-        "model_answer": "Point 1: Induction and mentoring could cut 13 errors and 10 leavers among 110 workers [k]. The 3-day course teaches safety and machine rules to 18 new staff [app]. Better starts reduce mistakes and turnover [an].\n\nPoint 2: The £1,260 cost and 3 days of production time are significant for 18 staff [k]. Mentoring for 2 weeks also uses experienced workers' time [app]. Savings may not cover the cost [an].\n\nConclusion: Spending is justified if fewer errors and leavers result. Replacing 10 operators and fixing 13 mistakes costs more than £1,260.",
+        "question_text": "Explain how the 13 first-month errors affected Irbid Plastics Ltd.",
+        "model_answer": "Operator mistakes spoil bottles and force materials to be scrapped or reworked [k]. 13 new operators caused errors in their first month without any induction [app]. Wasted plastic and machine time raise costs and delay bottle orders [an].\n\nUnfamiliarity with machine rules increases the risk of damage or injury [k]. A planned 3-day induction would cover safety and machine rules for 18 new staff [app]. Repair bills or a safety incident would add further expense [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction may cut errors and turnover",
-            "Induction costs money and production time"
+            "Operator mistakes spoil bottles and waste materials",
+            "Unfamiliarity with machine rules risks damage or injury"
           ],
           "application_max_2": [
-            "13 errors and 10 leavers among 110 workers",
-            "£1,260 and 3 days for 18 new staff"
+            "13 new operators made first-month errors without induction",
+            "3-day induction covering safety and machine rules for 18 staff"
           ],
           "analysis_max_2": [
-            "Better starts reduce mistakes and turnover",
-            "Time costs may offset savings"
+            "Wasted plastic and machine time raise costs and delay orders",
+            "Repair bills or a safety incident add expense"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Irbid Plastics",
-            "110",
-            "13",
-            "18",
-            "£70"
+            "Irbid Plastics Ltd",
+            "110 workers",
+            "13 errors",
+            "18 new staff",
+            "£70 each",
+            "£1,260",
+            "induction"
           ]
         }
       },
@@ -11653,29 +11712,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kosice Motors Ltd in deciding whether it should remove 2 levels.",
-        "model_answer": "Point 1: Four levels would cut 7 approvals to 3 and save manager pay across 230 workers [k]. A £400 machine stop no longer waits for 7 signatures [app]. Faster fixes keep engines moving [an].\n\nPoint 2: Spans of 16 may weaken engine quality during the new model launch [k]. Supervisors currently manage only 7 staff [app]. Faulty engines could damage reputation [an].\n\nConclusion: Delayering is justified with quality checklists. Three fewer approvals save time only if 230 workers keep engine standards high.",
+        "question_text": "Explain why quality checks matter during the new model launch at Kosice Motors Ltd.",
+        "model_answer": "New engine designs bring different specifications that small faults can easily spoil [k]. 230 workers are preparing engines for a new model launch at Kosice Motors [app]. Unchecked faults reach customers as breakdowns, warranty claims and costly recalls [an].\n\nEarly production requires supervisors to correct poor habits before they become routine [k]. Each supervisor currently manages 7 staff under 6 management levels [app]. Close checking at launch prevents repeated defects and protects the firm's hard-won reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering cuts approvals and saves pay",
-            "Wider spans risk quality during launch"
+            "New engine designs have specifications that faults can spoil",
+            "Early production needs supervisors to correct habits quickly"
           ],
           "application_max_2": [
-            "7 to 3 approvals for £400 stops across 230 workers",
-            "Spans of 16 versus 7 during the new model launch"
+            "230 workers preparing engines for a new model launch",
+            "Supervisors managing 7 staff under 6 levels"
           ],
           "analysis_max_2": [
-            "Faster fixes keep production moving",
-            "Faults could harm reputation"
+            "Faults reach customers as breakdowns and costly recalls",
+            "Close checking prevents repeated defects and protects reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kosice Motors",
-            "230",
-            "6",
-            "7",
-            "£400"
+            "Kosice Motors Ltd",
+            "230 workers",
+            "6 levels",
+            "7 staff",
+            "£400 machine stop",
+            "7 approvals",
+            "delayering"
           ]
         }
       },
@@ -11776,29 +11837,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Almaty Foods Ltd in deciding whether it should keep spending £3,000 until evaluation finishes.",
-        "model_answer": "Point 1: Two months of data from 15 staff gives a fair basis before changing courses [k]. Scores before and after will show if training works [app]. Decisions can then be based on evidence [an].\n\nPoint 2: A 50% pass rate suggests the £3,000 may be wasted already [k]. Only half of trainees pass the hygiene test [app]. Continuing could waste more money [an].\n\nConclusion: Spending should continue on a reduced trial. Evaluating 15 staff for 2 months is cheaper than discarding training that may help 125 workers.",
+        "question_text": "Explain two consequences of only 50% of trainees passing the hygiene test at Almaty Foods Ltd.",
+        "model_answer": "Staff who fail hygiene training may contaminate dairy products during processing and packing [k]. Only 50% of trainees pass the hygiene test at a dairy products maker [app]. Poor hygiene risks food poisoning, costly product recalls and legal penalties for the firm [an].\n\nFailed courses waste training money without improving workforce skills [k]. Almaty Foods spends £3,000 a year on training for 125 staff [app]. The firm gets weak value from its training budget and still struggles with hygiene standards [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Evaluation gives an evidence base before changes",
-            "A 50% pass rate suggests training may be wasted"
+            "Staff failing hygiene training may contaminate dairy products",
+            "Failed courses waste training money"
           ],
           "application_max_2": [
-            "15 staff tracked for 2 months on hygiene scores",
-            "£3,000 spending and a 50% pass rate among 125 staff"
+            "Only 50% of trainees pass the hygiene test",
+            "£3,000 annual training spend for 125 staff"
           ],
           "analysis_max_2": [
-            "Evidence improves decisions",
-            "Continuing unchanged may waste funds"
+            "Food poisoning risk, recalls and legal penalties",
+            "Weak value from budget and hygiene still weak"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Almaty Foods",
-            "125",
+            "Almaty Foods Ltd",
+            "125 staff",
             "£3,000",
-            "50%",
-            "15"
+            "50% pass",
+            "15 staff",
+            "training evaluation"
           ]
         }
       },
@@ -11899,29 +11961,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Montevideo Dairy Ltd in deciding whether it should use a customer form instead of phone calls for 40 supermarkets.",
-        "model_answer": "Point 1: A form gives structured feedback from 40 supermarkets that managers can analyse [k]. Written comments are easier to track than phone calls [app]. Patterns in complaints can be spotted [an].\n\nPoint 2: Phone calls allow immediate detail and a form may miss urgent complaints [k]. Supermarkets may not return forms, leaving gaps [app]. Slow feedback could repeat the 14 faults [an].\n\nConclusion: The form is justified for trends with phone contact kept for urgent issues. The 40 supermarkets need both structure and speed.",
+        "question_text": "Explain two effects of having no formal route for staff suggestions at Montevideo Dairy Ltd.",
+        "model_answer": "Unheard ideas let recurring faults continue because workers have no way to report them [k]. 14 recurring faults were reported last month with no formal suggestion route for 105 workers [app]. Repeated faults waste milk and disrupt processing lines, raising daily operating costs [an].\n\nWorkers who feel ignored become less willing to raise problems with managers [k]. The plant employs 105 staff who currently have no suggestion box [app]. Managers lose early warnings and face much larger repair costs later on [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A form gives structured analysable feedback",
-            "Phone calls allow immediacy a form may lack"
+            "Unheard ideas let recurring faults continue",
+            "Workers who feel ignored stop raising problems"
           ],
           "application_max_2": [
-            "40 supermarkets provide feedback by form",
-            "14 recurring faults and phone complaints at the dairy"
+            "14 recurring faults with no formal route for 105 workers",
+            "105 staff with no suggestion box"
           ],
           "analysis_max_2": [
-            "Patterns in complaints can be identified",
-            "Slow feedback could repeat faults"
+            "Repeated faults waste milk and disrupt lines",
+            "Managers lose early warnings and face larger repair costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Montevideo Dairy",
-            "105",
-            "14",
-            "40",
-            "box"
+            "Montevideo Dairy Ltd",
+            "105 plant workers",
+            "14 faults",
+            "40 supermarkets",
+            "suggestion box",
+            "feedback form"
           ]
         }
       },
@@ -12022,29 +12085,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bengaluru Apps Ltd in deciding whether it should offer the £40 allowance as well as flexible hours.",
-        "model_answer": "Point 1: The £40 allowance supports 2 remote days and may cut the 20 leavers among 130 developers [k]. It targets the 32% with poor balance [app]. Trust and autonomy can raise morale [an].\n\nPoint 2: Remote work may slow collaboration before a major app release, and allowances cost money [k]. Fixed 9-hour days exist for team coordination [app]. Slower teamwork could delay the release [an].\n\nConclusion: The allowance is justified with clear team meeting days. Flexibility targets 42 unhappy staff without harming the major app release.",
+        "question_text": "Explain why 20 developers leaving last year is costly for Bengaluru Apps Ltd.",
+        "model_answer": "Losing skilled developers delays app projects and adds significant recruitment and training costs [k]. 20 of its 130 developers left last year before a major app release [app]. The release may slip, and hiring replacements takes time and money away from development [an].\n\nDeparting staff take project knowledge that remaining colleagues must rebuild from scratch [k]. 32% of developers report poor work-life balance after fixed 9-hour days [app]. Overloaded colleagues may also leave, spreading the shortage further through the firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The allowance supports flexibility and retention",
-            "Remote work may slow collaboration and cost money"
+            "Losing developers delays projects and adds recruitment costs",
+            "Departing staff take project knowledge with them"
           ],
           "application_max_2": [
-            "£40 allowance and 2 remote days for 130 developers",
-            "32% poor balance and a major app release"
+            "20 of 130 developers left before a major app release",
+            "32% report poor work-life balance on 9-hour days"
           ],
           "analysis_max_2": [
-            "Trust raises morale",
-            "Slower teamwork could delay the release"
+            "Release slips and hiring replacements takes time and money",
+            "Overloaded colleagues may leave and spread shortage"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bengaluru Apps",
-            "130",
-            "9-hour",
+            "Bengaluru Apps Ltd",
+            "130 developers",
+            "20 left",
             "32%",
-            "£40"
+            "9-hour days",
+            "£40 allowance",
+            "flexible working"
           ]
         }
       },
@@ -12145,29 +12210,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nantes Beauty Ltd in deciding whether it should decentralise spending to its 5 managers.",
-        "model_answer": "Point 1: Five managers with £1,600 authority would end 8-day delays and help the 12 late orders [k]. A £400 pack change can be approved locally [app]. Faster response improves customer service [an].\n\nPoint 2: Control over 190 staff and brand consistency may weaken across 5 sites [k]. Different managers may choose different suppliers [app]. Inconsistent branding could confuse customers [an].\n\nConclusion: Decentralisation is justified with brand guidelines. The 40 site-days of delay cost more than controlled local decisions. In this case, Senior managers fear losing control of 190 staff and inconsistent branding across 5 sites, but 12 customer orders were delayed last month.",
+        "question_text": "Explain why consistent branding matters for Nantes Beauty Ltd's five sites.",
+        "model_answer": "Consistent logos, packs and colours build recognition and customer trust [k]. The skincare firm sells across 5 sites, and £1,600 local budgets could alter packs [app]. Different packs across branches confuse buyers and weaken the brand [an].\n\nLocal variations make stock control and quality assurance more complex across sites [k]. A £400 pack change is currently handled centrally for 190 staff [app]. Managers may spend more time fixing mismatches, raising costs and delaying orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Decentralisation speeds response to customers",
-            "Control and branding may weaken"
+            "Consistent branding builds recognition and trust",
+            "Local variations complicate stock control and quality assurance"
           ],
           "application_max_2": [
-            "5 managers with £1,600 authority and 12 late orders",
-            "190 staff across 5 sites at risk of inconsistent branding"
+            "5 sites with £1,600 local budgets that could alter packs",
+            "£400 pack change handled centrally for 190 staff"
           ],
           "analysis_max_2": [
-            "Faster approvals improve service",
-            "Inconsistent branding could confuse customers"
+            "Different packs confuse buyers and weaken the brand",
+            "Managers fix mismatches, raising costs and delaying orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nantes Beauty",
-            "190",
-            "£400",
-            "8",
-            "£1,600"
+            "Nantes Beauty Ltd",
+            "190 staff",
+            "5 sites",
+            "£400 pack change",
+            "8 days",
+            "£1,600",
+            "decentralisation"
           ]
         }
       },
@@ -12268,29 +12335,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lobamba Crafts Ltd in deciding whether it should spend £1,000 on assessment centres for 4 posts.",
-        "model_answer": "Point 1: Centres costing £1,000 could cut the 6 of 9 designers who left among 4 posts [k]. A design exercise shows real skill for the roles [app]. Better hires reduce early turnover [an].\n\nPoint 2: Two centres are costly for 4 posts and good candidates may dislike long exercises [k]. The £500 per centre adds up quickly [app]. Strong candidates may withdraw [an].\n\nConclusion: Assessment centres are justified if they keep even one extra designer. Replacing 6 of 9 leavers costs more than £1,000.",
+        "question_text": "Explain why a high failure rate among new designers may be costly for Lobamba Crafts Ltd.",
+        "model_answer": "Designers who leave soon force the firm to repeat recruitment and selection [k]. 6 of 9 designers left within a year for 4 posts [app]. Each departure adds hiring costs and leaves jewellery projects unfinished [an].\n\nLost designers take creative ideas and product knowledge with them [k]. Four designers are required for Lobamba's jewellery work, and each £500 assessment centre tests them [app]. New replacements need time to learn styles, slowing collections and sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Assessment centres predict success and cut turnover",
-            "Centres are costly and may deter candidates"
+            "Early designer departures repeat recruitment and selection costs",
+            "Lost designers take creative ideas and product knowledge"
           ],
           "application_max_2": [
-            "£1,000 for 2 centres and 4 posts",
-            "6 of 9 designers left within a year"
+            "6 of 9 designers left within a year for 4 posts",
+            "4 designer posts tested by £500 assessment centres"
           ],
           "analysis_max_2": [
-            "Better hires reduce turnover costs",
-            "Candidate withdrawal may reduce choice"
+            "Hiring costs rise and jewellery projects remain unfinished",
+            "Replacements take time to learn styles and slow collections"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lobamba Crafts",
-            "4",
-            "3",
-            "£500",
-            "6"
+            "Lobamba Crafts Ltd",
+            "4 designers",
+            "6 of 9",
+            "£500 assessment centre",
+            "£1,000",
+            "Mbabane"
           ]
         }
       },
@@ -12391,29 +12459,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sapporo Stays Ltd manages 7 hotels in Sapporo, Japan, with 260 staff. Policy updates in deciding whether Sapporo Stays Ltd should email its 35 travel agents monthly.",
-        "model_answer": "Point 1: A bulletin gives 35 agents consistent room availability and saves postage [k]. All 35 receive the same monthly update [app]. Regular information helps agents sell rooms [an].\n\nPoint 2: Urgent availability changes need faster messages, and agents may ignore a monthly email [k]. The 24 staff who missed a rule show how messages fail [app]. Missed updates could lose bookings [an].\n\nConclusion: The bulletin is justified for routine updates. Instant alerts should cover changes because 35 agents need both regular information and speed.",
+        "question_text": "Explain two consequences of missing the new check-in rule at Sapporo Stays Ltd.",
+        "model_answer": "Inconsistent check-in procedures give guests different service standards and cause delays at reception [k]. 24 employees missed the new rule across 7 hotels employing 260 staff members [app]. Guests face confusion on arrival, lowering satisfaction scores and generating poor online reviews [an].\n\nRetraining staff and checking compliance consume valuable management time across seven hotels [k]. Policy updates are posted only in staff rooms [app]. Repeat mistakes waste management time and weaken staff confidence in future policy notices [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A monthly email gives consistent information cheaply",
-            "Urgent changes need faster messages"
+            "Inconsistent check-in procedures cause delays and unequal service",
+            "Retraining and compliance checks consume management time"
           ],
           "application_max_2": [
-            "35 travel agents receive the monthly bulletin",
-            "24 staff missed a posted check-in rule"
+            "24 employees missed rule across 7 hotels with 260 staff",
+            "Policy posted only in staff rooms"
           ],
           "analysis_max_2": [
-            "Regular updates help agents sell rooms",
-            "Missed messages could lose bookings"
+            "Guest confusion lowers satisfaction and reviews",
+            "Repeat mistakes waste manager time and weaken trust in notices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Sapporo Stays",
-            "7",
-            "260",
-            "24",
-            "35"
+            "Sapporo Stays Ltd",
+            "7 hotels",
+            "260 staff",
+            "24 employees",
+            "35 travel agents",
+            "internal app"
           ]
         }
       },

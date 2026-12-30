@@ -1155,29 +1155,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Sports Gear Ltd in deciding whether a 15.0% ROCE shows that Draycott Sports Gear Ltd is performing well.",
-        "model_answer": "Point 1: The return rose from 13.0% to 15.0% [k], which is above what a bank might pay and shows the £450,000 of capital working harder [app], so investors should be satisfied with the trend [an].\n\nPoint 2: A single ratio hides problems [k], and rising material costs could cut the £67,500 operating profit next year [app], especially as revenue only grew from £900,000 to £940,000 [an].\n\nConclusion: 15.0% looks healthy but only if the trend continues; rising material costs threaten the improvement in ROCE.",
+        "question_text": "Explain why Draycott Sports Gear Ltd's ROCE improved while material costs were rising.",
+        "model_answer": "ROCE measures operating profit as a percentage of capital employed [k]. Operating profit rose from £58,500 to £67,500 on the same £450,000 capital employed, lifting ROCE from 13.0% to 15.0% [app]. The firm earned more from each pound invested than the year before [an].\n\nRevenue growth can raise profit even when costs are rising [k]. Revenue grew from £900,000 to £940,000 while operating profit rose £9,000 [app]. If material costs keep climbing, the improvement may not continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rising ROCE above bank rates suggests improving performance.",
-            "A single ratio does not reveal underlying problems such as rising costs."
+            "ROCE measures operating profit as a percentage of capital employed",
+            "Revenue growth can raise profit even when costs are rising"
           ],
           "application_max_2": [
-            "ROCE improving from 13.0% to 15.0% on £450,000 of capital.",
-            "Revenue growth from £900,000 to £940,000 and rising material costs."
+            "Profit rose from £58,500 to £67,500 on £450,000 capital employed, lifting ROCE from 13.0% to 15.0%",
+            "Revenue grew from £900,000 to £940,000"
           ],
           "analysis_max_2": [
-            "More profit from the same capital should satisfy investors.",
-            "Higher material costs could reduce operating profit next year."
+            "Earned more from each pound invested",
+            "If material costs keep climbing improvement may not continue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Draycott Sports Gear Ltd",
+            "£58,500",
             "£67,500",
             "£450,000",
+            "13.0%",
+            "15.0%",
+            "£900,000",
             "£940,000",
-            "Draycott Sports Gear Ltd",
-            "capital employed"
+            "material costs"
           ]
         }
       },
@@ -1520,29 +1524,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elderbrook Brewing Ltd in deciding whether it should launch the bottled lager next year.",
-        "model_answer": "Point 1: Festival demand has grown by 20% [k], and a bottled lager could spread the £198,000 of operating expenses over more sales [app], raising operating profit above the current level [an].\n\nPoint 2: Launching a product needs money for bottling and marketing [k], and pub orders are flat while £18,000 of interest must still be paid [app], which could squeeze the existing profit [an].\n\nConclusion: Launch only after a small trial; 20% festival growth supports demand, but bottling costs could exceed the extra profit.",
+        "question_text": "Calculate Elderbrook Brewing Ltd's operating profit margin and return on capital employed.",
+        "model_answer": "Operating profit margin is operating profit divided by revenue [k]. Revenue of £720,000 less £432,000 cost of sales and £198,000 expenses leaves £90,000 operating profit, a 12.5% margin [app]. Interest of £18,000 is deducted after operating profit, leaving £72,000 net profit [an].\n\nReturn on capital employed compares operating profit with the capital invested [k]. Operating profit of £90,000 on capital employed of £540,000 gives a 16.7% return [app]. That return shows the brewery earns more than a typical savings rate [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new product can spread fixed operating expenses over more sales.",
-            "Launching a new product brings extra costs and flat existing sales."
+            "Operating profit margin is operating profit divided by revenue",
+            "Return on capital employed compares operating profit with the capital invested"
           ],
           "application_max_2": [
-            "20% festival demand growth and £198,000 operating expenses at Elderbrook Brewing Ltd.",
-            "Flat pub orders and £18,000 of interest on the loan."
+            "£720,000 revenue less £432,000 cost of sales and £198,000 expenses leaves £90,000 operating profit",
+            "£90,000 operating profit on £540,000 capital employed gives 16.7%"
           ],
           "analysis_max_2": [
-            "More lager sales raise operating profit by spreading overheads.",
-            "Bottling and marketing costs could outweigh gains from flat pub trade."
+            "Interest of £18,000 leaves £72,000 net profit",
+            "Return shows brewery earns more than a typical savings rate on invested capital"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Elderbrook Brewing Ltd",
             "£720,000",
             "£432,000",
-            "40.0%",
-            "Elderbrook Brewing Ltd",
-            "cost of sales"
+            "£198,000",
+            "£90,000",
+            "12.5%",
+            "£18,000",
+            "£72,000",
+            "£540,000",
+            "16.7%"
           ]
         }
       },
@@ -2617,29 +2626,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Heron Pool Aquatics in deciding whether it should keep its forecast closing balance of £16,400 as a cash reserve.",
-        "model_answer": "Point 1: A reserve covers late payments from the garden centre [k], and £16,400 would pay more than a month of stock at £12,600 [app], protecting the business from a seasonal slump [an].\n\nPoint 2: Cash in a bank earns little interest [k], and the trader could invest in extra stock before the summer peak [app], raising online sales and profit [an].\n\nConclusion: Keep at least £10,800 as a reserve; invest the remainder in stock while online sales are uncertain.",
+        "question_text": "Explain how Heron Pool Aquatics' July cash outflows affect its closing balance.",
+        "model_answer": "Closing cash balance equals opening balance plus inflows minus outflows [k]. Outflows of £29,200 include £12,600 stock and £8,400 postage against inflows of £40,000 and opening cash £5,600 [app]. That leaves a forecast closing balance of £16,400 [an].\n\nLarge payments made before receipts arrive can create a temporary shortfall [k]. The £12,600 stock payment is the largest July outflow before online receipts clear [app]. Heron Pool Aquatics could need extra cash if customers pay later than planned [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cash reserve protects against unexpected shortfalls.",
-            "Holding cash means forgoing investment opportunities."
+            "Closing cash balance equals opening balance plus inflows minus outflows",
+            "Large payments made before receipts arrive can create a temporary shortfall"
           ],
           "application_max_2": [
-            "The £16,400 closing balance and £12,600 stock bill at Heron Pool Aquatics.",
-            "The £4,000 garden centre receipt and £10,800 net cash flow."
+            "Outflows £29,200 including £12,600 stock and £8,400 postage against £40,000 inflows and £5,600 opening",
+            "£12,600 stock payment is largest July outflow"
           ],
           "analysis_max_2": [
-            "The reserve covers stock and late receipts in a slump.",
-            "Spending on stock before the peak could raise sales."
+            "Leaves forecast closing balance of £16,400",
+            "Could need extra cash if customers pay later than planned"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£3,000",
-            "£10,800",
+            "Heron Pool Aquatics",
+            "£29,200",
             "£12,600",
+            "£8,400",
+            "£40,000",
             "£5,600",
-            "Heron Pool Aquatics"
+            "£16,400",
+            "stock",
+            "postage"
           ]
         }
       },
@@ -3591,29 +3604,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larchwood Fitness Ltd in deciding whether Larchwood Fitness Ltd's return of 14.3% is satisfactory.",
-        "model_answer": "Point 1: 14.3% exceeds the owner's target of 12% [k], and revenue rose from £600,000 to £660,000 [app], so the gyms are growing [an].\n\nPoint 2: ROCE fell from 15.0% to 14.3% and members complain about worn equipment [k], so future income may fall if equipment is not replaced [app], threatening the return [an].\n\nConclusion: Satisfactory for now; the downward trend means investment is needed to protect the 14.3% return. In this case, Last year revenue was £600,000, gross profit £330,000 and operating expenses £240,000.",
+        "question_text": "Calculate Larchwood Fitness Ltd's gross profit margin and operating profit margin for both years.",
+        "model_answer": "Gross profit margin divides gross profit by revenue and expresses it as a percentage [k]. Gross profit was £330,000 on £600,000 revenue and £356,400 on £660,000, near 54% [app]. Gross margin held near 54% while revenue grew 10% [an].\n\nOperating profit margin deducts operating expenses from gross profit before comparing with revenue [k]. Operating profit fell from £90,000 to £85,800 as expenses rose to £270,600, cutting margin from 15% to 13% [app]. Cost growth outpaced sales, so gyms kept less profit per pound [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A return above the owner's target suggests satisfactory performance.",
-            "A falling ROCE and worn equipment threaten future returns."
+            "Gross profit margin divides gross profit by revenue and expresses it as a percentage",
+            "Operating profit margin deducts operating expenses from gross profit before comparing with revenue"
           ],
           "application_max_2": [
-            "ROCE of 14.3% against a 12% target and revenue rise to £660,000.",
-            "Member complaints about worn equipment at the three gyms."
+            "Gross profit £330,000 on £600,000 revenue and £356,400 on £660,000",
+            "Operating profit fell from £90,000 to £85,800 as expenses rose to £270,600"
           ],
           "analysis_max_2": [
-            "Growth in memberships supports the current return.",
-            "Worn equipment could drive members away and cut income."
+            "Gross margin held near 54% while revenue grew 10%",
+            "Cost growth outpaced sales so gyms kept less profit per pound"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Larchwood Fitness Ltd",
+            "£330,000",
+            "£600,000",
+            "£356,400",
             "£660,000",
-            "£270,600",
+            "£90,000",
             "£85,800",
-            "14.3%",
-            "Larchwood Fitness Ltd"
+            "£270,600",
+            "15%",
+            "13%"
           ]
         }
       },
@@ -3956,29 +3974,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonebury Poultry Ltd in deciding whether it is earning an acceptable return.",
-        "model_answer": "Point 1: 17.5% is more than double the 8% available on a bank deposit [k], and the business made £35,000 of operating profit [app], so the capital is being used well [an].\n\nPoint 2: The return depends on egg prices and feed costs [k], which rose sharply in the spring [app], so 17.5% may not last [an].\n\nConclusion: Acceptable, because 17.5% clearly beats 8%, but the directors should keep feed costs under control. In this case, Revenue last year was £280,000 and cost of sales was £182,000.",
+        "question_text": "Calculate Stonebury Poultry Ltd's gross and net profit margins.",
+        "model_answer": "Gross profit margin is gross profit divided by revenue [k]. Revenue of £280,000 minus £182,000 cost of sales gives £98,000 gross profit, a 35% margin [app]. That leaves 35p from each pound of sales before expenses [an].\n\nNet profit margin deducts operating expenses and interest before dividing by revenue [k]. Deducting £63,000 expenses and £5,000 interest leaves £30,000 profit, a 10.7% net margin [app]. Feed cost rises would cut this margin unless egg prices can rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A return well above the bank rate suggests capital is used well.",
-            "Returns based on volatile input costs may not be sustainable."
+            "Gross profit margin is gross profit divided by revenue",
+            "Net profit margin deducts operating expenses and interest before dividing by revenue"
           ],
           "application_max_2": [
-            "ROCE of 17.5% versus 8% on a bank deposit.",
-            "Sharply rising feed costs within the £182,000 cost of sales."
+            "£280,000 revenue minus £182,000 cost of sales gives £98,000 gross profit, a 35% margin",
+            "Deducting £63,000 expenses and £5,000 interest leaves £30,000 profit, a 10.7% net margin"
           ],
           "analysis_max_2": [
-            "The £35,000 profit shows the £200,000 capital is productive.",
-            "Higher feed costs could reduce the return next year."
+            "Leaves 35p from each pound of sales before expenses",
+            "Feed cost rises would cut margin unless egg prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Stonebury Poultry Ltd",
             "£280,000",
             "£182,000",
-            "17.5%",
-            "Stonebury Poultry Ltd",
-            "cost of sales"
+            "£98,000",
+            "35%",
+            "£63,000",
+            "£5,000",
+            "£30,000",
+            "10.7%"
           ]
         }
       },
@@ -5563,28 +5585,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowfield Rail Ltd maintains freight wagons. The company needs £360,000 for a new welding robot. It in deciding whether Yarrowfield Rail Ltd should buy the £360,000 welding robot.",
-        "model_answer": "Point 1: The robot would cut labour costs by £95,000 a year [k], so the £360,000 cost is recovered in under four years [app], and weld quality on freight wagons should improve [an].\n\nPoint 2: The company still must find £60,000 after the loan and asset sale [k], and 8% interest on the £200,000 bank loan over five years adds cost [app], reducing the net saving from the robot [an].\n\nConclusion: Buy the robot, because £95,000 a year easily covers 8% interest on £200,000 and the £60,000 gap can be funded from savings.",
+        "question_text": "Explain how Yarrowfield Rail's funding mix affects its cash flow and interest burden.",
+        "model_answer": "Retained profit and asset sales raise cash without adding debt or interest [k]. £60,000 retained profit and £40,000 machine sales cover £100,000 of the £360,000 robot [app]. That reduces the amount the directors must borrow for the project [an].\n\nA bank loan adds fixed interest payments that must be met each year [k]. The £200,000 loan at 8% costs about £16,000 a year against £95,000 labour savings [app]. The robot still generates cash but interest reduces the net benefit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Labour-saving investment can pay for itself through lower costs.",
-            "Borrowing adds interest that reduces the benefit of an investment."
+            "Retained profit and asset sales raise cash without adding debt or interest",
+            "A bank loan adds fixed interest payments that must be met each year"
           ],
           "application_max_2": [
-            "The welding robot saves £95,000 a year against a £360,000 price for Yarrowfield Rail Ltd.",
-            "A £200,000 loan at 8% for five years plus a £60,000 gap must be funded."
+            "£60,000 retained profit and £40,000 machine sales cover £100,000 of £360,000 robot",
+            "£200,000 loan at 8% costs about £16,000 a year against £95,000 labour savings"
           ],
           "analysis_max_2": [
-            "Savings of £95,000 a year would recover the £360,000 cost in under four years.",
-            "Interest on £200,000 at 8% lowers the yearly benefit and adds repayment pressure."
+            "Reduces amount directors must borrow",
+            "Robot still generates cash but interest reduces net benefit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Yarrowfield Rail Ltd",
             "£60,000",
             "£40,000",
-            "£95,000",
-            "Yarrowfield Rail Ltd"
+            "£100,000",
+            "£360,000",
+            "£200,000",
+            "8%",
+            "£16,000",
+            "£95,000"
           ]
         }
       },
@@ -5940,28 +5967,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ember Lane Clothiers Ltd in deciding whether it should increase its long-term borrowings to pay suppliers.",
-        "model_answer": "Point 1: Extra long-term borrowing would give cash to reduce the £80,000 of current liabilities [k], lifting the current ratio above 1.38 : 1 [app], so suppliers keep delivering uniforms as hotel orders grow [an].\n\nPoint 2: Long-term borrowings are already £140,000 [k], and interest would be paid for years to settle short-term bills [app], reducing the £150,000 of owners' equity and straining the nearly reached overdraft [an].\n\nConclusion: Do not borrow more for suppliers; collect the £38,000 of receivables instead, since existing debt of £140,000 is already high.",
+        "question_text": "Explain why Ember Lane Clothiers' working capital is under pressure despite growing orders.",
+        "model_answer": "Growing sales usually absorb cash into inventories and trade receivables [k]. The company holds £64,000 of inventories and £38,000 of trade receivables [app]. Cash needed for uniforms and hotel credit terms is tied up before payment arrives [an].\n\nShort-term liabilities must be settled from cash and near-cash assets [k]. Current liabilities are £80,000 against cash of only £8,000, with the overdraft nearly reached [app]. Payables pressure leaves little headroom for a late hotel payment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Long-term borrowing can provide cash to pay short-term debts.",
-            "Using long-term debt for working capital creates interest costs over many years."
+            "Growing sales usually absorb cash into inventories and trade receivables",
+            "Short-term liabilities must be settled from cash and near-cash assets"
           ],
           "application_max_2": [
-            "Ember Lane Clothiers Ltd already has £140,000 of long-term borrowings and £150,000 of equity.",
-            "Current liabilities of £80,000 and only £8,000 cash are straining the overdraft limit."
+            "Holds £64,000 inventories and £38,000 trade receivables",
+            "Current liabilities £80,000 against cash of £8,000 with overdraft nearly reached"
           ],
           "analysis_max_2": [
-            "Paying suppliers from a new loan would improve the 1.38 : 1 current ratio but add years of interest.",
-            "Collecting the £38,000 owed by hotels would ease the pressure without new debt."
+            "Cash for uniforms and hotel credit tied up before payment arrives",
+            "Payables pressure leaves little headroom for late hotel payment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£38,000",
-            "£8,000",
             "Ember Lane Clothiers Ltd",
-            "trade receivables"
+            "£64,000 inventories",
+            "£38,000 receivables",
+            "£80,000 current liabilities",
+            "£8,000 cash",
+            "£140,000 borrowings",
+            "overdraft"
           ]
         }
       },
@@ -6571,29 +6601,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhampton Kitchens Ltd fits kitchens in new houses. Its statement of financial position at 31 December shows stock of £64,000, trade receivables of £38,000, cash of £18,000, trade payables of £75,000 and a bank loan of £200,000 repayable in 2029. The directors in deciding whether Oakhampton Kitchens Ltd should use its £45,000 of working capital to reduce the trade payables.",
-        "model_answer": "Point 1: Paying the £75,000 of trade payables early would improve supplier relationships [k], and with sales rising by 6% a year suppliers may offer discounts [app], helping the company secure components as kitchen orders grow [an].\n\nPoint 2: Using all £45,000 of working capital would leave almost no buffer [k], while the £38,000 of receivables is still outstanding and wages and rent must be paid [app], leaving the firm exposed if customers pay late [an].\n\nConclusion: Pay only part of the payables, and only after the £38,000 of receivables is collected, because £45,000 is a thin cushion.",
+        "question_text": "Explain why Oakhampton Kitchens' £200,000 bank loan is treated as a non-current liability.",
+        "model_answer": "Non-current liabilities are debts not due for repayment within one year [k]. The £200,000 bank loan is repayable in 2029, several years after the statement date [app]. It is therefore excluded from current liabilities when working capital is calculated [an].\n\nLong-term debt still carries future repayment risk for the business [k]. The £200,000 loan is large beside the £45,000 working capital from £64,000 stock, £38,000 receivables and £18,000 cash [app]. Oakhampton Kitchens must generate enough future cash to repay it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early payment of payables can earn discounts and improve supplier relations.",
-            "Using working capital to pay debts removes the cash buffer for day-to-day costs."
+            "Non-current liabilities are debts not due for repayment within one year",
+            "Long-term debt still carries future repayment risk for the business"
           ],
           "application_max_2": [
-            "Oakhampton Kitchens Ltd holds £64,000 of stock and £38,000 of receivables against £75,000 of payables.",
-            "Sales are rising by 6% a year, so more components are needed."
+            "£200,000 bank loan repayable in 2029",
+            "£200,000 loan beside £45,000 working capital from £64,000 stock, £38,000 receivables and £18,000 cash"
           ],
           "analysis_max_2": [
-            "Good supplier relations could protect the supply of kitchen components as demand grows.",
-            "Spending the £45,000 cushion could cause a cash shortage before the £38,000 is collected."
+            "Excluded from current liabilities when calculating working capital",
+            "Must generate enough future cash to repay it"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£38,000",
-            "£64,000",
-            "£45,000",
-            "£75,000",
-            "6%"
+            "Oakhampton Kitchens Ltd",
+            "£200,000",
+            "2029",
+            "£45,000 working capital",
+            "£64,000 stock",
+            "£38,000 receivables",
+            "£18,000 cash",
+            "£75,000 payables"
           ]
         }
       },
@@ -6823,29 +6856,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe Street Bakery in deciding whether the owner should take the £28,000 bank loan now or save for longer before buying the oven and van.",
-        "model_answer": "Point 1: The second oven and van could raise output and allow deliveries [k], turning weekly sales of £6,400 into enough profit to cover £2,520 of interest [app], so the bakery can grow before rivals win the delivery trade [an].\n\nPoint 2: The shop lost £4,500 last year [k], and adding £2,520 of interest before the new equipment earns anything could deepen the loss [app], putting the owner's £18,000 of savings at risk [an].\n\nConclusion: Borrow only for the oven first, because £2,520 of interest is affordable if sales rise, but the van should wait until the £4,500 loss is reversed.",
+        "question_text": "Explain why the £28,000 bank loan at 9% would add to Marlowe Street Bakery's financial risk.",
+        "model_answer": "Interest is a fixed cost payable whether or not the business earns profit [k]. At 9% the £28,000 loan costs about £2,520 a year in interest [app]. That payment would deepen the £4,500 loss made last year unless sales improve [an].\n\nBorrowing increases the share of the business funded by external lenders [k]. The £28,000 loan makes up over half of the £46,000 needed for the oven and van [app]. A slow month could make repayments harder for the sole trader [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing allows investment before the business has saved the full amount.",
-            "Adding debt when a business is already loss-making increases financial risk."
+            "Interest is a fixed cost payable whether or not the business earns profit",
+            "Borrowing increases the share of the business funded by external lenders"
           ],
           "application_max_2": [
-            "Marlowe Street Bakery wants £46,000 for an oven and van but has only £18,000 saved.",
-            "Weekly sales average £6,400 and last year's loss was £4,500."
+            "9% of £28,000 loan costs about £2,520 a year in interest",
+            "£28,000 loan makes up over half of £46,000 needed for oven and van"
           ],
           "analysis_max_2": [
-            "New equipment could generate extra sales to service the £28,000 loan.",
-            "Interest of £2,520 would worsen the existing £4,500 loss if sales do not improve."
+            "Payment would deepen £4,500 loss unless sales improve",
+            "A slow month could make repayments harder for the sole trader"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Marlowe Street Bakery",
             "£28,000",
-            "£4,500",
-            "£18,000",
+            "9%",
             "£2,520",
-            "sole trader"
+            "£4,500 loss",
+            "£46,000",
+            "£18,000 savings",
+            "bank loan"
           ]
         }
       },
@@ -7708,28 +7744,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aldersgate Digital Ltd in deciding whether it should repay the bank loan early or keep the £190,000 in the business.",
-        "model_answer": "Point 1: Clearing the loan would remove the £60,000 of interest inside the £310,000 expenses [k], raising profit above £190,000 and reducing risk if demand for websites slows [app], with cost of sales already at £750,000 [an].\n\nPoint 2: Demand for websites is growing [k], so spending £190,000 on developers and software could lift revenue well above £1,250,000 [app], earning more than the £60,000 of interest saved [an].\n\nConclusion: Keep the profit in the business, because growth should earn more than repaying a loan that costs £60,000 a year in interest.",
+        "question_text": "Explain how Aldersgate Digital Ltd's £60,000 interest charge affects its profit.",
+        "model_answer": "Interest is a finance cost deducted before net profit [k]. Gross profit of £500,000 less £250,000 other expenses gives £250,000 operating profit before the £60,000 interest [app]. Deducting interest leaves the £190,000 profit for the year [an].\n\nA heavy interest charge reduces the profit available for retained earnings and investment [k]. Aldersgate Digital Ltd earned £190,000 overall on £1,250,000 revenue, with £750,000 spent on cost of sales [app]. Keeping the loan adds fixed annual cost even if website projects slow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repaying debt removes interest charges and lowers financial risk.",
-            "Retained profit can be invested to grow revenue and profit."
+            "Interest is a finance cost deducted from operating profit to reach net profit",
+            "A heavy interest charge reduces the profit available for retained earnings and investment"
           ],
           "application_max_2": [
-            "Aldersgate Digital Ltd earned £500,000 gross profit on £1,250,000 revenue and has £190,000 profit.",
-            "Interest of £60,000 is part of the £310,000 expenses."
+            "£500,000 gross profit less £250,000 other expenses gives £250,000 before £60,000 interest",
+            "£190,000 profit on £1,250,000 revenue with £750,000 cost of sales"
           ],
           "analysis_max_2": [
-            "Removing interest would lift profit for the year and reduce exposure if demand falls.",
-            "Investment in developers could add more than £60,000 to future profit."
+            "Deducting interest leaves £190,000 profit for the year",
+            "Keeping the loan adds fixed annual cost even if projects slow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£190,000",
+            "Aldersgate Digital Ltd",
             "£60,000",
-            "£310,000",
-            "£1,250,000"
+            "£500,000",
+            "£250,000",
+            "£190,000",
+            "£1,250,000",
+            "£750,000",
+            "cost of sales"
           ]
         }
       },
@@ -8463,28 +8503,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverdale Optics Ltd in deciding whether it should buy the grinding machines now.",
-        "model_answer": "Point 1: The grinding machines could raise output and cut costs [k], and the £250,000 of retained profit means the £150,000 need not be borrowed [app], so profit from lenses for opticians would grow without interest [an].\n\nPoint 2: Spending £150,000 leaves only £100,000 of retained profit [k], and glass prices have already risen 9% [app], which may force the company to borrow for everyday supplies [an].\n\nConclusion: Buy the machines but fund part with a loan, because £100,000 is too small a reserve against a 9% rise in material costs.",
+        "question_text": "Calculate Silverdale Optics Ltd's retained profit and explain why it matters for funding the grinding machines.",
+        "model_answer": "Equity is total assets minus total liabilities in the statement of financial position [k]. Assets of £740,000 minus liabilities of £310,000 give equity of £430,000 [app]. Subtracting £180,000 share capital therefore leaves retained profit of £250,000 [an].\n\nRetained profit is internal finance available without borrowing or interest [k]. The £250,000 retained profit is more than the £150,000 cost of the grinding machines [app]. Using it would avoid debt and interest but leaves less cushion for working capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery can raise output and efficiency without borrowing.",
-            "Keeping too little reserve can force borrowing for routine costs."
+            "Equity is total assets minus total liabilities in the statement of financial position",
+            "Retained profit is internal finance available without borrowing or interest"
           ],
           "application_max_2": [
-            "Silverdale Optics Ltd has £250,000 of retained profit and wants £150,000 grinding machines.",
-            "Glass prices have risen by 9% this year."
+            "Assets £740,000 minus liabilities £310,000 give equity £430,000",
+            "£250,000 retained profit is more than £150,000 grinding machines"
           ],
           "analysis_max_2": [
-            "Using retained profit avoids interest and adds to profit from lens sales.",
-            "A £100,000 reserve may not cover dearer glass, leading to short-term borrowing."
+            "Subtracting £180,000 share capital leaves retained profit £250,000",
+            "Using it avoids debt and interest but leaves less cushion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
+            "Silverdale Optics Ltd",
+            "£740,000",
+            "£310,000",
+            "£430,000",
+            "£180,000",
             "£250,000",
-            "9%",
-            "Silverdale Optics Ltd"
+            "£150,000",
+            "grinding machines",
+            "9% glass prices"
           ]
         }
       },
@@ -8713,29 +8758,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ormesby Dairy Farms Ltd in deciding whether it should take the five-year loan at 6% instead of using the overdraft.",
-        "model_answer": "Point 1: The 6% loan is fixed for five years and cannot be recalled [k], so the farm can plan winter feed purchases against revenue of £1,450,000 [app], avoiding the risk of the £80,000 overdraft limit being withdrawn [an].\n\nPoint 2: The overdraft is used for only six months at a cost of £3,300 [k], whereas a loan charges interest all year [app], and with profit of £96,000 the extra interest on £60,000 may not be worthwhile [an].\n\nConclusion: Take the five-year loan, because certainty at 6% is safer than an 11% overdraft that can be recalled.",
+        "question_text": "Explain why Ormesby Dairy Farms Ltd faces a cash shortage in winter despite earning revenue all year.",
+        "model_answer": "Cash inflow timing can differ from when costs must be paid [k]. The farm expects to be overdrawn by £60,000 for six months while paying for winter feed [app]. Revenue from milk arrives steadily but feed bills create a large seasonal gap [an].\n\nProfit on paper does not guarantee cash available at the right moment [k]. Annual revenue is £1,450,000 and profit is £96,000, yet the overdraft limit is £80,000 [app]. A cash flow forecast helps plan when to borrow and repay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A term loan gives certainty of repayment and cannot be recalled.",
-            "An overdraft is flexible and may cost less if used briefly."
+            "Cash inflow timing can differ from when costs must be paid",
+            "Profit on paper does not guarantee cash available at the right moment"
           ],
           "application_max_2": [
-            "Ormesby Dairy Farms Ltd could be £60,000 overdrawn for six months at 11%, costing £3,300.",
-            "A five-year loan at 6% is available against annual revenue of £1,450,000."
+            "Overdrawn £60,000 for six months while paying for winter feed",
+            "Annual revenue £1,450,000, profit £96,000, overdraft limit £80,000"
           ],
           "analysis_max_2": [
-            "Fixed borrowing removes the risk of the bank demanding repayment before spring.",
-            "Using credit for only six months keeps interest below a full-year loan charge."
+            "Revenue arrives steadily but feed bills create a seasonal gap",
+            "Cash flow forecast helps plan when to borrow and repay"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Ormesby Dairy Farms Ltd",
             "£60,000",
-            "11%",
-            "£3,300",
+            "six months",
+            "winter feed",
+            "£1,450,000",
             "£96,000",
-            "overdraft"
+            "£80,000 overdraft",
+            "400 cows"
           ]
         }
       },
@@ -9221,28 +9269,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cranleigh Optics Ltd in deciding whether it should cut administration costs by £45,000.",
-        "model_answer": "Point 1: The saving would raise operating profit from £108,000 to £153,000 [k], lifting the margin from 12.0% to 17.0% on unchanged revenue of £900,000 [app], giving room to respond to the rival [an].\n\nPoint 2: Administration cuts may reduce the service that keeps 240 opticians loyal [k], just as a rival offers a lens 10% cheaper [app], risking lost orders [an].\n\nConclusion: Cut the costs, because the higher margin gives scope to defend sales without damaging lens quality. In this case, Revenue in 2025 was £900,000, cost of sales £585,000 and expenses £207,000.",
+        "question_text": "Explain how rapidly changing lens technology affects Cranleigh Optics Ltd's product life cycle and investment.",
+        "model_answer": "Fast-moving technology shortens product life cycles and forces frequent redesign [k]. Cranleigh Optics serves 240 opticians in a market where lens technology changes quickly [app]. Lenses can become outdated before their development costs are recovered from opticians [an].\n\nContinuous updating requires spending even when margins are tight [k]. Cost of sales is £585,000 on £900,000 revenue, leaving a 35% gross margin [app]. That margin must fund research or the firm risks losing opticians to rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cost savings increase profit and margin on unchanged revenue.",
-            "Cutting support staff can harm customer service and loyalty."
+            "Fast-moving technology shortens product life cycles and forces frequent redesign",
+            "Continuous updating requires spending even when margins are tight"
           ],
           "application_max_2": [
-            "Cranleigh Optics Ltd has £900,000 revenue and £207,000 of expenses to reduce by £45,000.",
-            "A rival lens is 10% cheaper and the firm supplies 240 opticians."
+            "Serves 240 opticians where lens technology changes quickly",
+            "Cost of sales £585,000 on £900,000 revenue leaves 35% gross margin"
           ],
           "analysis_max_2": [
-            "Profit would rise to £153,000 and the margin to 17.0%, creating a price buffer.",
-            "Poorer service could push opticians towards the cheaper competitor."
+            "Lenses can become outdated before development costs are recovered",
+            "Margin must fund research or risk losing opticians to rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "£45,000",
+            "Cranleigh Optics Ltd",
+            "240 opticians",
+            "lens technology",
+            "£585,000",
             "£900,000",
-            "12.0%"
+            "35% gross margin",
+            "10% lower price"
           ]
         }
       },
@@ -9601,29 +9652,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cottisloe Engineering Ltd in deciding whether it should accept the 4% price reduction.",
-        "model_answer": "Point 1: Refusing risks losing the main customer [k], so accepting 4% keeps orders for metal parts [app], and with orders 12% below capacity extra volume could offset the £35,200 revenue loss [an].\n\nPoint 2: Four per cent of £880,000 is about £35,200 [k], which would cut profit for the year from £66,000 to about £30,800 [app], and the £38,000 of interest still has to be paid [an].\n\nConclusion: Accept only if the customer guarantees higher volumes, because £35,200 is over half the £66,000 profit and spare capacity may offset it.",
+        "question_text": "Explain how Cottisloe Engineering Ltd's £38,000 interest charge affects its profit.",
+        "model_answer": "Interest is a finance cost deducted from operating profit [k]. Revenue of £880,000 less £616,000 cost of sales gives £264,000 gross profit, and after £198,000 expenses profit is £66,000 [app]. The £38,000 interest takes over half of that £66,000 profit [an].\n\nFixed interest must be paid even when orders fall below capacity [k]. Orders are currently 12% below capacity while the interest bill remains £38,000 [app]. A fall in sales would squeeze the cash available to service that debt [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Keeping a major customer protects sales and future orders.",
-            "A price cut reduces revenue and profit when margins stay the same."
+            "Interest is a finance cost deducted from operating profit",
+            "Fixed interest must be paid even when orders fall below capacity"
           ],
           "application_max_2": [
-            "Cottisloe Engineering Ltd's main customer wants 4% off £880,000 of metal parts.",
-            "Profit for the year is £66,000 and interest is £38,000."
+            "£880,000 revenue less £616,000 cost of sales gives £264,000 gross profit and £66,000 profit after £198,000 expenses",
+            "Orders 12% below capacity while interest is £38,000"
           ],
           "analysis_max_2": [
-            "A 4% cut could cost £35,200, over half of the £66,000 profit.",
-            "Filling the 12% spare capacity could recover the lost revenue through volume."
+            "£38,000 interest takes over half of £66,000 profit",
+            "Fall in sales would squeeze cash available to service debt"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Cottisloe Engineering Ltd",
+            "£38,000",
+            "£880,000",
             "£616,000",
-            "4%",
-            "12%",
-            "30.0%",
-            "£198,000"
+            "£264,000",
+            "£198,000",
+            "£66,000",
+            "12% below capacity",
+            "4% price reduction"
           ]
         }
       },
@@ -9727,28 +9782,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmbridge Studios Ltd rents out film studios and lighting rigs. At 31 December non-current assets in deciding whether Elmbridge Studios Ltd should sell the studio for £180,000.",
-        "model_answer": "Point 1: The £180,000 could reduce the £200,000 of non-current liabilities [k], cutting interest while net assets of £415,000 remain healthy [app], which strengthens the balance sheet [an].\n\nPoint 2: The studio earns income from strong streaming demand [k], so selling trades a steady asset for a one-off sum [app], and the changeover may disrupt bookings [an].\n\nConclusion: Keep the studio, because demand is strong and £415,000 of net assets already supports the £200,000 of liabilities. In this case, At 31 December non-current assets were £560,000, current assets £150,000, current liabilities £95,000 and non-current liabilities £200,000.",
+        "question_text": "Calculate Elmbridge Studios Ltd's working capital and retained profit.",
+        "model_answer": "Working capital is current assets minus current liabilities [k]. Current assets of £150,000 less current liabilities of £95,000 give working capital of £55,000 [app]. That positive balance shows short-term assets cover short-term debts [an].\n\nRetained profit is the equity left after deducting share capital from total equity [k]. Total assets of £710,000 less liabilities of £295,000 give equity of £415,000, so retained profit is £115,000 [app]. These accumulated reserves could help fund future investment without borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling assets can reduce long-term debt and interest.",
-            "Selling an income-earning asset may reduce future profit."
+            "Working capital is current assets minus current liabilities",
+            "Retained profit is the equity left after deducting share capital from total equity"
           ],
           "application_max_2": [
-            "Elmbridge Studios Ltd has £200,000 of non-current liabilities and net assets of £415,000.",
-            "A studio could be sold for £180,000 while streaming demand is strong."
+            "£150,000 current assets less £95,000 current liabilities gives £55,000 working capital",
+            "£710,000 assets less £295,000 liabilities gives £415,000 equity and £115,000 retained profit"
           ],
           "analysis_max_2": [
-            "Debt repayment would lower interest and strengthen the financial position.",
-            "Losing a studio could reduce the income that covers the remaining liabilities."
+            "Positive balance shows short-term assets cover short-term debts",
+            "Accumulated reserves could fund future investment without borrowing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Elmbridge Studios Ltd",
             "£150,000",
             "£95,000",
-            "£180,000",
-            "£55,000"
+            "£55,000",
+            "£560,000 non-current assets",
+            "£300,000 share capital",
+            "£115,000 retained profit"
           ]
         }
       },
@@ -10352,29 +10410,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Culverstone Bakeries Ltd in deciding whether it should hold a larger flour stock to guard against further price rises.",
-        "model_answer": "Point 1: Buying flour ahead can fix input costs before further rises [k]. Flour has already risen 12% since January [app], so a larger stock could protect the cost of bread supplied to 90 shops [an].\n\nPoint 2: Extra stock ties up cash needed for short-term debts [k]. Stock is already £46,000 of £131,000 of current assets [app] while £88,000 of current liabilities fall due, so holding more flour reduces working capital of £43,000 [an].\n\nConclusion: Do not hold much more flour. With only £43,000 of working capital and flour being perishable, the bakery should buy enough for continuity but not speculate.",
+        "question_text": "Calculate Culverstone Bakeries Ltd's current ratio and acid test ratio.",
+        "model_answer": "Current ratio divides current assets by current liabilities [k]. Current assets of £131,000 against current liabilities of £88,000 give a current ratio of 1.49:1 [app]. That suggests the bakery can cover short-term debts with short-term assets [an].\n\nAcid test ratio excludes stock because it may take time to sell [k]. Removing £46,000 stock leaves £85,000 assets against £88,000 liabilities, an acid test of 0.97:1 [app]. Liquidity therefore depends on selling bread stock quickly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Buying ahead can fix input costs before further price rises",
-            "More stock ties up cash needed for current liabilities"
+            "Current ratio divides current assets by current liabilities",
+            "Acid test ratio excludes stock because it may take time to sell"
           ],
           "application_max_2": [
-            "Flour up 12% since January; stock of £46,000 protects supply to 90 shops",
-            "£46,000 of £131,000 assets and £88,000 due leave £43,000 working capital"
+            "£131,000 current assets against £88,000 current liabilities gives 1.49:1",
+            "Removing £46,000 stock leaves £85,000 assets against £88,000 liabilities"
           ],
           "analysis_max_2": [
-            "A larger stock avoids paying even higher flour prices",
-            "Extra stock reduces the £43,000 working capital available for bills"
+            "Suggests bakery can cover short-term debts with short-term assets",
+            "Liquidity depends on selling bread stock quickly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "£46,000",
+            "Culverstone Bakeries Ltd",
             "£131,000",
             "£88,000",
-            "flour"
+            "1.49:1",
+            "£46,000 stock",
+            "£85,000",
+            "0.97:1",
+            "£60,000 van loan",
+            "90 shops"
           ]
         }
       },
@@ -10602,29 +10664,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nettlebed Toys Ltd in deciding whether it should lease the laser cutter or buy it.",
-        "model_answer": "Point 1: Leasing spreads the cost and keeps cash in the business [k]. The total of £162,000 over three years is dearer than the £135,000 purchase price but carries no interest [app], and the £60,000 of retained profit stays intact when profit for the year is only £72,000 [an].\n\nPoint 2: Buying leaves the company owning an asset it can later sell [k]. The £135,000 purchase with a £75,000 loan at 8% costs about £6,000 a year in interest [app], far less than £162,000 of lease payments [an].",
+        "question_text": "Explain how borrowing £75,000 at 8% would affect Nettlebed Toys Ltd's interest cost and profit.",
+        "model_answer": "Loan interest is an expense that reduces net profit [k]. The £135,000 cutter less £60,000 retained profit needs a £75,000 loan, costing £6,000 a year at 8% [app]. That interest would cut the £72,000 profit unless the cutter raises sales or saves costs [an].\n\nInterest must still be paid if the machine does not quickly raise sales [k]. Revenue is £820,000 and profit £72,000, so £6,000 interest equals over 8% of profit [app]. A slow start would make the loan burden heavier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing spreads payments but totals more than the purchase price",
-            "Buying creates an asset the business owns and can sell"
+            "Loan interest is an expense that reduces net profit",
+            "Interest must still be paid if the machine does not quickly raise output"
           ],
           "application_max_2": [
-            "£162,000 of leasing versus a £135,000 purchase with £60,000 retained profit kept",
-            "A £75,000 loan at 8% costs about £6,000 a year versus £162,000 of leasing"
+            "£135,000 cutter less £60,000 retained profit needs £75,000 loan costing £6,000 a year at 8%",
+            "Revenue £820,000 and profit £72,000, so £6,000 interest is over 8% of profit"
           ],
           "analysis_max_2": [
-            "Keeping the £60,000 reserve protects a business with £72,000 profit",
-            "Ownership after three years outweighs the higher upfront cost"
+            "Interest would cut £72,000 profit unless cutter raises sales or saves costs",
+            "Slow start would make loan burden heavier on cash flow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4,500 a month",
+            "Nettlebed Toys Ltd",
             "£135,000",
             "£60,000",
+            "£75,000",
+            "8%",
+            "£6,000",
+            "£72,000",
             "£820,000",
-            "leasing"
+            "laser cutter",
+            "£4,500 a month"
           ]
         }
       },
@@ -10848,29 +10915,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistlebank Outdoor Ltd in deciding whether Thistlebank Outdoor Ltd's growth between 2024 and 2025 has improved the business.",
-        "model_answer": "Point 1: Growth in revenue and gross profit indicates a stronger business [k]. Revenue grew by 25% to £1,600,000 [app] and gross profit rose from £384,000 to £512,000, so the £96,000 warehouse rent is covered more easily [an].\n\nPoint 2: Rising expenses can absorb the benefit of higher sales [k]. Expenses rose from £250,000 to £352,000 [app], so profit for the year only improved from £134,000 to £160,000 despite £320,000 of extra sales [an].\n\nConclusion: Growth has helped but is inefficient. Only £26,000 of extra profit from £320,000 of extra revenue means costs must be controlled before further expansion.",
+        "question_text": "Calculate Thistlebank Outdoor Ltd's net profit and net profit margin for 2024 and 2025.",
+        "model_answer": "Net profit is gross profit minus expenses [k]. Gross profit of £384,000 less £250,000 expenses gives £134,000 in 2024, and £512,000 less £352,000 gives £160,000 in 2025 [app]. Profit rose by about £26,000 over the two years while revenue grew strongly [an].\n\nNet profit margin divides net profit by revenue [k]. That gives 10.5% on £1,280,000 revenue in 2024 and 10.0% on £1,600,000 in 2025 [app]. Revenue grew faster than profit, so the margin slipped despite higher sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Growth in revenue and gross profit shows a stronger business",
-            "Rising expenses can absorb the benefit of higher sales"
+            "Net profit is gross profit minus expenses",
+            "Net profit margin divides net profit by revenue"
           ],
           "application_max_2": [
-            "Revenue up 25% to £1,600,000; gross profit from £384,000 to £512,000",
-            "Expenses from £250,000 to £352,000; profit only £134,000 to £160,000"
+            "£384,000 gross profit less £250,000 expenses gives £134,000 in 2024 and £512,000 less £352,000 gives £160,000 in 2025",
+            "10.5% on £1,280,000 revenue in 2024 and 10.0% on £1,600,000 in 2025"
           ],
           "analysis_max_2": [
-            "Fixed rent of £96,000 is covered more easily by higher sales",
-            "£320,000 of extra revenue produced only £26,000 of extra profit"
+            "Profit rose about £26,000 while revenue grew strongly",
+            "Revenue grew faster than profit so margin slipped"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£512,000",
-            "£1,600,000",
+            "Thistlebank Outdoor Ltd",
+            "£384,000",
             "£250,000",
+            "£134,000",
+            "£512,000",
             "£352,000",
-            "£96,000"
+            "£160,000",
+            "£1,280,000",
+            "£1,600,000",
+            "10.5%",
+            "10.0%"
           ]
         }
       },
@@ -11722,28 +11795,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tollgate Music Ltd in deciding whether it should reduce its £85,000 stock to improve liquidity.",
-        "model_answer": "Point 1: Reducing stock releases cash and improves liquidity [k]. Stock of £85,000 is nearly half of the £175,000 of current assets [app], and selling it would improve the 0.72 : 1 acid test while the bank reviews the overdraft [an].\n\nPoint 2: A retailer needs stock on display to make sales [k]. The new fifth shop needed £60,000 of stock to open [app], and the four established shops rely on stock to generate sales [an].\n\nConclusion: Reduce only slow-selling lines. Liquidity is tight at 0.72 : 1, but stock is essential to a retailer with four established shops.",
+        "question_text": "Calculate Tollgate Music Ltd's current ratio and acid test ratio.",
+        "model_answer": "Current ratio includes stock in current assets [k]. Current assets of £85,000 stock, £65,000 receivables and £25,000 cash total £175,000 against £125,000 liabilities, a 1.4:1 ratio [app]. On the face of it short-term assets comfortably exceed short-term debts [an].\n\nAcid test removes stock because it is harder to turn into cash quickly [k]. Without the £85,000 stock, £90,000 of liquid assets against £125,000 liabilities give 0.72:1 [app]. Liquidity therefore depends heavily on selling the stock from the new fifth shop [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reducing stock releases cash and improves liquidity",
-            "A retailer needs stock on display to make sales"
+            "Current ratio includes stock in current assets",
+            "Acid test removes stock because it is harder to turn into cash quickly"
           ],
           "application_max_2": [
-            "£85,000 stock is nearly half of £175,000 assets with a 0.72 : 1 acid test",
-            "The fifth shop needed £60,000 of stock to open"
+            "£85,000 stock, £65,000 receivables and £25,000 cash total £175,000 against £125,000 liabilities",
+            "Without £85,000 stock, £90,000 liquid assets against £125,000 liabilities give 0.72:1"
           ],
           "analysis_max_2": [
-            "Selling stock would raise cash before the bank review",
-            "Too little stock would reduce sales in the four shops"
+            "Short-term assets comfortably exceed short-term debts",
+            "Liquidity depends heavily on selling stock from fifth shop"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£65,000",
-            "£125,000",
-            "0.72 : 1",
-            "trade receivables"
+            "Tollgate Music Ltd",
+            "£85,000 stock",
+            "£65,000 receivables",
+            "£25,000 cash",
+            "£175,000",
+            "£125,000 liabilities",
+            "1.4:1",
+            "£90,000",
+            "0.72:1",
+            "fifth shop"
           ]
         }
       },
@@ -11845,29 +11924,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Woodcraft Ltd in deciding whether it should buy the £64,000 spray booth now or wait a year.",
-        "model_answer": "Point 1: Early investment can protect sales against competitors [k]. Two rivals already have similar equipment [app], so a better finish could protect revenue of £380,000, and using £40,000 of retained profit keeps the loan at £24,000 with modest interest [an].\n\nPoint 2: Large spending with modest profit reduces cash and adds interest [k]. Spending £64,000 [app] when profit is £41,000 leaves little spare cash, and the 12% interest adds about £2,880 a year before the booth has won an order [an].",
+        "question_text": "Explain how the £24,000 bank loan at 12% would affect Draycott Woodcraft Ltd's annual profit.",
+        "model_answer": "Interest on a bank loan is a finance cost that reduces profit [k]. The £64,000 spray booth less £40,000 retained profit leaves a £24,000 loan costing £2,880 a year at 12% [app]. That would lower the £41,000 profit unless the booth adds enough sales [an].\n\nFixed interest payments raise the sales needed to stay profitable [k]. The £2,880 payment equals about 7% of the £41,000 profit earned on £380,000 revenue [app]. A quiet year would leave less cover for that fixed commitment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early investment can protect sales against competitors",
-            "Large spending with modest profit reduces cash and adds interest"
+            "Interest on a bank loan is a finance cost that reduces profit",
+            "Fixed interest payments raise the sales needed to stay profitable"
           ],
           "application_max_2": [
-            "Two rivals have similar equipment; revenue of £380,000 is at stake",
-            "£64,000 spend against £41,000 profit plus £2,880 of interest"
+            "£64,000 spray booth less £40,000 retained profit leaves £24,000 loan costing £2,880 a year at 12%",
+            "£2,880 payment equals about 7% of £41,000 profit on £380,000 revenue"
           ],
           "analysis_max_2": [
-            "A better finish helps keep customers from rivals",
-            "Interest is paid before the booth generates orders"
+            "Would lower £41,000 profit unless booth adds enough sales",
+            "Quiet year would leave less cover for fixed commitment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
-            "£24,000",
+            "Draycott Woodcraft Ltd",
+            "£24,000 loan",
             "12%",
+            "£64,000",
+            "£40,000",
+            "£2,880",
             "£41,000",
-            "retained profit"
+            "£380,000",
+            "spray booth"
           ]
         }
       },
@@ -11969,28 +12052,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vernham Skate Park Ltd in deciding whether it should reduce its forecast figures for the summer months.",
-        "model_answer": "Point 1: Lower forecasts reduce the risk of cash shortages [k]. March's actual net cash flow of -£1,200 was £6,200 below the £5,000 forecast [app], so summer figures may also be too optimistic [an].\n\nPoint 2: Seasonal factors can justify keeping forecasts high [k]. Summer weather [app] and school holidays usually raise visitor numbers, so cutting forecasts could cause needless borrowing and interest even though March was hit by bad weather [an].\n\nConclusion: Reduce the summer forecast slightly. An adverse variance of £6,200 shows the original estimates were unrealistic, and the £12,000 owed in April needs reliable planning.",
+        "question_text": "Calculate Vernham Skate Park Ltd's actual March closing balance and explain its April position.",
+        "model_answer": "Closing cash balance is the opening balance plus net cash flow [k]. Opening cash of £6,400 plus the actual net outflow of £1,200 gives £5,200 at the end of March [app]. Bad weather turned the forecast £5,000 inflow into a £1,200 outflow [an].\n\nA cash balance must be compared with payments due soon [k]. The company owes £12,000 to the ramp builder in April, £6,800 more than the £5,200 balance [app]. April inflows or an overdraft will be needed to pay on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower forecasts reduce the risk of cash shortages",
-            "Seasonal factors can justify keeping forecasts high"
+            "Closing cash balance is the opening balance plus net cash flow",
+            "A cash balance must be compared with payments due soon"
           ],
           "application_max_2": [
-            "March actual -£1,200 versus £5,000 forecast, a £6,200 variance",
-            "£12,000 owed to the ramp builder in April; summer school holidays boost visitors"
+            "Opening £6,400 plus actual net outflow £1,200 gives £5,200 at end of March",
+            "Owes £12,000 to ramp builder in April, £6,800 more than £5,200"
           ],
           "analysis_max_2": [
-            "Optimistic forecasts hide potential shortfalls",
-            "Over-cautious forecasts may cause needless borrowing and interest"
+            "Bad weather turned £5,000 forecast inflow into £1,200 outflow",
+            "April inflows or overdraft needed to avoid missing payment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£12,000",
-            "£6,400",
+            "Vernham Skate Park Ltd",
             "£5,000",
             "£1,200",
+            "£6,400",
+            "£5,200",
+            "£12,000",
+            "£6,800",
+            "ramp builder",
+            "March",
             "April"
           ]
         }
@@ -12342,28 +12430,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexley Ridge Hotels Ltd in deciding whether it should spend £250,000 on the refurbishment.",
-        "model_answer": "Point 1: New investment can raise profit and attract more guests [k]. Adding £30,000 of operating profit is a 12% return on £250,000 [app], and better rooms could push occupancy above 74% [an].\n\nPoint 2: A return below the current ROCE reduces the average return [k]. Capital employed would rise to £1,600,000 [app] while 12% is below the 16.0% earned in 2025, so the average return on capital would fall [an].\n\nConclusion: Proceed with the refurbishment. A 12% return still beats typical borrowing costs and higher occupancy should lift the return over time.",
+        "question_text": "Calculate Wexley Ridge Hotels Ltd's operating profit per share in 2025 and explain what it shows.",
+        "model_answer": "Operating profit per share divides operating profit by the number of shares in issue [k]. £216,000 operating profit divided by 300,000 shares gives £0.72 per share in 2025 [app]. That beats £0.60 per share from £180,000 profit in 2024 [an].\n\nProfit per share shows earnings attributable to each share but ignores the capital used [k]. Capital employed is £1,350,000, equal to £4.50 per share across the 300,000 shares [app]. Shareholders must compare 72p with the capital tied up and 74% occupancy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New investment can raise profit and attract more guests",
-            "A return below the current ROCE reduces the average return"
+            "Operating profit per share divides operating profit by the number of shares in issue",
+            "Profit per share shows earnings attributable to each share but ignores the capital used"
           ],
           "application_max_2": [
-            "£250,000 adds £30,000 of profit (12%); occupancy is 74%",
-            "Capital employed rises to £1,600,000 against a 16.0% ROCE"
+            "£216,000 operating profit divided by 300,000 shares gives £0.72 per share",
+            "£1,350,000 capital employed equals £4.50 per share across 300,000 shares"
           ],
           "analysis_max_2": [
-            "Better rooms could lift occupancy and future profit",
-            "The 12% return dilutes the existing 16.0% ROCE"
+            "Higher than £0.60 per share from £180,000 profit in 2024",
+            "Shareholders must compare 72p return with capital tied up and 74% occupancy"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£36,000",
-            "£150,000",
-            "74%",
-            "16.0%"
+            "Wexley Ridge Hotels Ltd",
+            "£216,000",
+            "300,000 shares",
+            "£0.72",
+            "£0.60",
+            "£180,000",
+            "£1,350,000",
+            "£4.50",
+            "74% occupancy"
           ]
         }
       },

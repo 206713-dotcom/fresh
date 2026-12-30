@@ -55,29 +55,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bramblewick Pottery in deciding whether it should accept the garden-centre chain's order for 3,000 identical bowls.",
-        "model_answer": "Point 1: A special order adds contribution without changing fixed costs [k]. At £26 a bowl and £14 variable cost, Bramblewick Pottery earns £12 on each of the 3,000 bowls, or £36,000, and about £30,000 remains after the £6,000 mould [app]. That cash helps meet the £180,000 of fixed costs and could fund a second kiln, while a chain contract may bring repeat orders beyond the 24,000 bowls made now [an].\n\nPoint 2: Overtime and one repeated shape push unit costs up [k]. Making 3,000 identical bowls by June needs overtime and the new mould, which may lift variable cost above the £14 spent on each hand-thrown bowl [app]. Staff tied to one design may delay regular garden-centre orders, so the reputation for individual bowls that supports the £26 price could suffer [an].",
+        "question_text": "Explain how hand production limits Bramblewick Pottery's ability to fill the garden-centre order.",
+        "model_answer": "Job production uses skilled hand work, which keeps output slow and variable [k]. Bramblewick Pottery hand-throws 24,000 bowls a year, while the chain wants 3,000 identical bowls by June [app]. Meeting that deadline would stretch the owner's existing capacity [an].\n\nStandardised orders need moulds and repetition rather than individual throwing [k]. A new mould costing £6,000 would be required for the identical bowls [app]. The cost and lead time of tooling could delay delivery and raise unit cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a special order adds contribution without raising fixed costs",
-            "overtime and a mould increase unit costs"
+            "Job production uses skilled hand work, which keeps output slow and variable",
+            "Standardised orders need moulds and repetition rather than individual throwing"
           ],
           "application_max_2": [
-            "3,000 bowls earn £12 each, or £36,000, at Bramblewick",
-            "£6,000 mould and overtime for identical bowls due in June"
+            "Hand-throws 24,000 bowls a year while the chain wants 3,000 identical bowls by June",
+            "New mould costing £6,000 required for identical bowls"
           ],
           "analysis_max_2": [
-            "repeat chain orders could help cover the £180,000 fixed costs",
-            "delayed hand-thrown orders damage the reputation behind the £26 price"
+            "Deadline would stretch existing capacity",
+            "Tooling cost and lead time could delay delivery and raise unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3,000 bowls",
-            "£36,000",
-            "£6,000",
-            "24,000",
-            "bramblewick"
+            "Bramblewick Pottery",
+            "24,000 bowls",
+            "3,000 identical bowls",
+            "June",
+            "£6,000 mould",
+            "hand-thrown"
           ]
         }
       },
@@ -1031,29 +1032,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexcombe Spring Water in deciding whether it should switch to 100% recycled plastic bottles.",
-        "model_answer": "Point 1: The switch keeps a large customer [k]. Contribution falls to £1.05 a bottle, but break-even of about 102,858 bottles is still below the 130,000 bottles currently sold [app]. The business remains profitable and gains environmental credibility with cafes [an].\n\nPoint 2: Profit falls materially [k]. Profit drops from £48,000 to £28,500 and the margin of safety shrinks from 40,000 to about 27,000 bottles [app]. If cafes refuse a higher price Wexcombe absorbs the whole £0.15, and recycled plastic supply may become scarce and push variable cost higher [an].",
+        "question_text": "Explain how a £0.15 rise in variable cost affects Wexcombe Spring Water's contribution and break-even.",
+        "model_answer": "Rising variable cost reduces contribution per unit when price stays fixed [k]. The £1.80 price against £0.60 variable cost gives £1.20 now, but £1.05 after the £0.15 rise [app]. Across 130,000 bottles, contribution falls by £19,500 a year [an].\n\nLower contribution raises the output needed to cover fixed costs [k]. Break-even rises from 90,000 to about 102,857 bottles against £108,000 fixed costs [app]. The safety margin falls from 40,000 to about 27,143 bottles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the switch protects a major customer's orders",
-            "the extra variable cost reduces profit and margin of safety"
+            "Rising variable cost reduces contribution per unit when price stays fixed",
+            "Lower contribution raises the output needed to cover fixed costs"
           ],
           "application_max_2": [
-            "£1.05 contribution and 130,000 bottles at Wexcombe",
-            "profit falls from £48,000 to £28,500"
+            "£1.80 price and £0.60 variable cost give £1.20, falling to £1.05 after £0.15 rise",
+            "£108,000 fixed costs raise break-even from 90,000 to 102,857 bottles"
           ],
           "analysis_max_2": [
-            "break-even stays below output so the firm remains profitable",
-            "cafes refusing a higher price leave Wexcombe absorbing £0.15"
+            "Across 130,000 bottles contribution falls £19,500",
+            "Safety margin falls from 40,000 to 27,143 bottles"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "130,000",
+            "Wexcombe Spring Water",
             "£0.15",
             "£1.80",
-            "wexcombe",
-            "cafe chain"
+            "£0.60",
+            "£1.05",
+            "130,000 bottles",
+            "£108,000",
+            "90,000 bottles",
+            "102,857 bottles"
           ]
         }
       },
@@ -1766,29 +1771,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ryehill Bakery in deciding whether it should buy the £14,000 freezer.",
-        "model_answer": "Point 1: Waste becomes a product [k]. The freezer turns an £8,700 annual loss into saleable breadcrumbs and could repay the £14,000 in under two years [app]. It also lets the owner bake slightly ahead of demand without throwing food away, protecting supplies to village shops [an].\n\nPoint 2: The outlay is large and demand for crumbs is limited [k]. £14,000 is 70% of the £20,000 profit and electricity adds to the £48,000 fixed costs [app]. Not every unsold loaf can become breadcrumbs, few village buyers may want them, and a breakdown could spoil a large batch [an].",
+        "question_text": "Explain how buying the £14,000 freezer could affect Ryehill Bakery's cash flow.",
+        "model_answer": "Buying equipment uses cash now before any savings or sales appear [k]. The freezer costs £14,000 against annual fixed costs of £48,000 [app]. That outflow could strain cash unless the owner has savings or credit [an].\n\nSelling breadcrumbs from waste would bring extra cash inflows [k]. About 6,000 loaves a year are unsold and could be turned into breadcrumbs [app]. Those extra sales would recover some cash tied up in wasted stock over time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the freezer can turn waste into a saleable product",
-            "the outlay is large and crumb demand is uncertain"
+            "Buying equipment uses cash now before any savings or sales appear",
+            "Selling breadcrumbs from waste would bring extra cash inflows"
           ],
           "application_max_2": [
-            "£8,700 wasted on 6,000 loaves at Ryehill",
-            "£14,000 freezer against £20,000 profit"
+            "Freezer costs £14,000 against annual fixed costs of £48,000",
+            "About 6,000 loaves a year are unsold"
           ],
           "analysis_max_2": [
-            "breadcrumb sales could recover the freezer cost",
-            "limited local demand may leave the freezer unused"
+            "Outflow could strain cash unless the owner has savings or credit",
+            "Extra sales would recover some cash tied up in wasted stock"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£8,700",
-            "£1.45",
-            "£2.25",
+            "Ryehill Bakery",
+            "£14,000 freezer",
             "£48,000",
-            "ryehill"
+            "6,000 loaves",
+            "breadcrumbs",
+            "unsold loaves"
           ]
         }
       },
@@ -2132,29 +2138,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkmoor Creamery in deciding whether it should move to the farm site.",
-        "model_answer": "Point 1: Costs fall and quality may improve [k]. Net costs drop by £5,000 a year, about 21% of the £24,000 profit, and fresher milk supports a farm-made story behind the £3.60 price [app]. Room to expand beyond 56,000 tubs adds future potential [an].\n\nPoint 2: The saving is small and uncertain [k]. The £7,000 delivery estimate could rise if fuel costs climb, and longer journeys may let tubs soften before reaching farm shops [app]. Staff may be unwilling to travel to a rural site, and customers who collect from the town premises may be lost [an].",
+        "question_text": "Explain how Larkmoor Creamery's £1.50 contribution per tub affects its profit and the farm-site move.",
+        "model_answer": "Total contribution is contribution per unit multiplied by output [k]. Each tub adds £1.50 from a £3.60 price and £2.10 variable cost, giving £84,000 across 56,000 tubs [app]. After £60,000 fixed costs, Larkmoor Creamery earns £24,000 profit [an].\n\nFixed cost savings flow straight into profit when contribution stays the same [k]. The farm site saves £12,000 haulage but adds £7,000 delivery cost, a £5,000 net saving [app]. Profit would rise to about £29,000 if sales hold steady [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "relocation can cut transport costs and improve freshness",
-            "delivery costs and staff travel are uncertain"
+            "Total contribution is contribution per unit multiplied by output",
+            "Fixed cost savings flow straight into profit when contribution stays the same"
           ],
           "application_max_2": [
-            "£5,000 net gain against £24,000 profit at Larkmoor",
-            "£7,000 delivery and 56,000 tubs for farm shops"
+            "£1.50 from £3.60 price and £2.10 variable cost gives £84,000 across 56,000 tubs",
+            "Farm site saves £12,000 haulage but adds £7,000 delivery cost"
           ],
           "analysis_max_2": [
-            "a farm-made story supports the £3.60 price",
-            "longer journeys risk softened tubs and lost collections"
+            "After £60,000 fixed costs, profit is £24,000",
+            "Profit would rise to about £29,000 if sales hold steady"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Larkmoor Creamery",
+            "£1.50",
+            "£3.60",
+            "£2.10",
+            "56,000 tubs",
+            "£60,000",
             "£12,000",
             "£7,000",
-            "56,000",
-            "40,000",
-            "larkmoor"
+            "farm site"
           ]
         }
       },
@@ -2866,29 +2876,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrowbrook Jam in deciding whether it should move to the orchard site.",
-        "model_answer": "Point 1: Costs fall and fruit is fresher [k]. The net £3,000 saving repeats every year, and fruit picked nearby can be processed sooner, improving flavour and reducing spoilage [app]. Buying fruit at short notice in a good harvest also becomes easier [an].\n\nPoint 2: The gain is small and the move disruptive [k]. £3,000 is only 12% of the £24,200 profit and could be wiped out by higher delivery costs to delicatessens [app]. Moving disrupts production of 72,000 jars, and the company may lose staff who cannot travel to a rural site [an].",
+        "question_text": "Explain how Marrowbrook Jam's contribution covers its fixed costs at current output.",
+        "model_answer": "Total contribution is the surplus after variable costs that pays fixed costs [k]. Each jar leaves £1.10 from a £3 price and £1.90 variable cost, giving £79,200 on 72,000 jars [app]. That covers the £55,000 fixed costs and leaves £24,200 profit [an].\n\nA rise in fixed costs reduces profit without changing contribution per jar [k]. The orchard site adds £8,000 rent, over a third of the £24,200 profit at current output [app]. That raises sales needed to stay profitable unless transport savings offset it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "moving nearer raw materials can cut transport costs",
-            "the saving is small and relocation disrupts operations"
+            "Total contribution is the surplus left after variable costs to pay fixed costs",
+            "A rise in fixed costs reduces profit without changing contribution per jar"
           ],
           "application_max_2": [
-            "£3,000 net saving against £24,200 profit at Marrowbrook",
-            "72,000 jars and £8,000 extra rent"
+            "£1.10 from £3 price and £1.90 variable cost gives £79,200 across 72,000 jars",
+            "Orchard site adds £8,000 rent against £24,200 profit"
           ],
           "analysis_max_2": [
-            "fresher fruit reduces spoilage and improves flavour",
-            "higher delivery costs could erase the saving"
+            "£55,000 fixed costs are covered leaving £24,200 profit",
+            "Higher rent raises sales needed unless transport savings offset it"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£11,000",
-            "£8,000",
-            "72,000",
+            "Marrowbrook Jam",
             "£1.10",
-            "marrowbrook"
+            "£3",
+            "£1.90",
+            "72,000 jars",
+            "£79,200",
+            "£55,000",
+            "£24,200",
+            "£8,000",
+            "orchard site"
           ]
         }
       },
@@ -2988,29 +3003,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnwick Upholstery in deciding whether it should accept the hotel's order of 250 sofas at £380 each.",
-        "model_answer": "Point 1: The money is useful [k]. £25,000 of contribution uses the same premises and staff and may lead to further hotel contracts [app]. It helps pay the £150,000 of fixed costs while private orders are quiet [an].\n\nPoint 2: Bespoke clients may be lost [k]. Six weeks of delay could cost private orders worth £150 contribution each, and the hotel may expect £380 again rather than £430 [app]. Volume work could dilute the design skills behind the premium price [an].",
+        "question_text": "Explain how selling 250 sofas at £380 could affect Tarnwick Upholstery's average price and margin.",
+        "model_answer": "Selling standard units at a lower price pulls down average revenue [k]. The hotel offers £380 against the normal £430 price for 250 of the 1,400 sofas a year [app]. Average price falls and the gap per sofa narrows by £50 [an].\n\nLower prices can set a precedent that regular buyers expect [k]. Contribution on each hotel sofa is £100 against £150 on bespoke work, using the £280 variable cost [app]. Private clients may demand discounts, cutting future margin on bespoke sofas [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a special order adds useful contribution",
-            "bespoke customers may be lost through delays"
+            "Selling standard units at a lower price pulls down average revenue per unit",
+            "Lower prices can set a precedent that regular buyers expect to match"
           ],
           "application_max_2": [
-            "£25,000 contribution from 250 sofas at Tarnwick",
-            "£430 bespoke price and £150,000 fixed costs"
+            "Hotel offers £380 against normal £430 for 250 of 1,400 sofas",
+            "£100 hotel contribution against £150 bespoke using £280 variable cost"
           ],
           "analysis_max_2": [
-            "the order could win repeat hotel contracts",
-            "lost private orders cost £150 of contribution each"
+            "Average price falls and gap per sofa narrows by £50",
+            "Private clients may demand discounts, cutting future margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£25,000",
-            "£60,000",
-            "£150,000",
+            "Tarnwick Upholstery",
+            "250 sofas",
+            "£380",
             "£430",
-            "tarnwick"
+            "1,400 sofas",
+            "£280",
+            "£100",
+            "£150",
+            "hotel order"
           ]
         }
       },
@@ -3354,29 +3373,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elderford Crates in deciding whether it should buy the £90,000 automated nailer.",
-        "model_answer": "Point 1: The net gain is strong [k]. Saving £63,000 of variable cost against £18,000 more fixed cost adds about £45,000 a year, recovering £90,000 in two years [app]. Break-even falls to 6,600 crates, giving more cover if harvests are poor [an].\n\nPoint 2: The saving assumes full output and no breakdowns [k]. £90,000 exceeds the £72,000 profit, and hand nailing may no longer be staffed if the machine fails [app]. Retraining and spare parts add costs that could erode the £6 saving on 10,500 crates [an].",
+        "question_text": "Explain how the £90,000 automated nailer could affect Elderford Crates' payback.",
+        "model_answer": "Payback period is the time needed to recover an investment from its net cash savings [k]. Cutting variable cost by £6 across 10,500 crates saves £63,000 a year, recovering £90,000 in about 1.4 years [app]. Short payback limits the time the outlay is at risk [an].\n\nAdded fixed costs reduce the net annual saving and stretch payback [k]. The nailer adds £18,000 to fixed costs, cutting the annual benefit to £45,000 [app]. Payback lengthens to two years, still short but less attractive [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "automation can give a large net annual saving",
-            "the benefit depends on output and reliability"
+            "Payback period is the time needed to recover an investment from its net cash savings",
+            "Added fixed costs reduce the net annual saving and stretch payback"
           ],
           "application_max_2": [
-            "£63,000 saving less £18,000 at Elderford",
-            "£90,000 cost against £72,000 profit"
+            "£6 saving across 10,500 crates gives £63,000 a year toward £90,000",
+            "Nailer adds £18,000 fixed costs, cutting annual benefit to £45,000"
           ],
           "analysis_max_2": [
-            "a lower break-even gives more protection",
-            "loss of hand-nailing skill raises breakdown risk"
+            "Short payback limits time the outlay is at risk",
+            "Payback lengthens to two years, less attractive"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£38",
-            "£32",
+            "Elderford Crates",
+            "£90,000",
+            "£6",
+            "10,500 crates",
             "£63,000",
-            "£18,000",
-            "elderford"
+            "£18,000 fixed costs",
+            "£45,000",
+            "automated nailer"
           ]
         }
       },
@@ -3598,29 +3620,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brindlemoor Brewing in deciding whether it should choose the riverside site.",
-        "model_answer": "Point 1: The saving recurs every year [k]. The spring saves £15,000 against £9,000 extra rent, a net £6,000 a year, unlike the estate's one-off £20,000 grant [app]. A reliable water supply supports consistent ale and the site may attract visitors to a brewery tap [an].\n\nPoint 2: The saving is small and access may suffer [k]. £6,000 is 25% of the £24,200 profit, while the grant covers more than three years of it [app]. A remote riverside site may be harder for staff and delivery lorries to reach, and moving 36,000 barrels of production disrupts pub supplies [an].",
+        "question_text": "Explain how the £20,000 industrial estate grant could affect Brindlemoor Brewing's cash flow.",
+        "model_answer": "A grant provides cash without repayment or interest, improving liquidity [k]. The industrial estate offers Brindlemoor Brewing a £20,000 grant toward moving [app]. That reduces the cash the partners must find for the relocation and avoids interest [an].\n\nOne-off grant cash cannot cover recurring annual costs [k]. The brewery has fixed costs of £55,000 a year across 36,000 barrels, which grants do not reduce [app]. Those annual costs must still be met from trading once the grant has been spent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a recurring saving can beat a one-off grant",
-            "remote sites can create staffing and delivery problems"
+            "A grant provides cash without repayment or interest, improving liquidity",
+            "One-off grant cash cannot cover recurring annual costs"
           ],
           "application_max_2": [
-            "£6,000 annual saving against £24,200 profit at Brindlemoor",
-            "£20,000 grant and 36,000 barrels for pubs"
+            "£20,000 grant offered by the industrial estate",
+            "£55,000 fixed costs a year across 36,000 barrels"
           ],
           "analysis_max_2": [
-            "a spring supports consistent ale quality",
-            "poor access could delay supplies and raise costs"
+            "Reduces cash partners must find and avoids interest",
+            "Annual costs must still be met from trading once grant is spent"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15,000",
-            "£9,000",
+            "Brindlemoor Brewing",
             "£20,000",
-            "36,000",
-            "brindlemoor"
+            "industrial estate grant",
+            "£55,000",
+            "36,000 barrels",
+            "riverside site"
           ]
         }
       },
@@ -3841,29 +3864,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanmere Composites in deciding whether it should buy the £180,000 press.",
-        "model_answer": "Point 1: The saving is real [k]. £72,600 saved against £31,000 extra fixed cost gives a net gain of about £41,600, recovering £180,000 in about four and a third years [app]. Break-even falls from 850 to 800 panels [an].\n\nPoint 2: Racing demand is volatile [k]. £180,000 is 1.5 times the £122,400 profit and small, uncertain orders may leave the press idle [app]. Hand shaping allows one-off panels that a fixed press cannot easily match [an].\n\nConclusion: Stanmere should buy the press only with orders covering at least 800 panels a year for four years. Without that cover, the racing market's volatility makes cost recovery uncertain.",
+        "question_text": "Explain why Stanmere Composites' £760 variable cost makes material price rises a serious risk.",
+        "model_answer": "A high variable cost relative to price leaves a narrow contribution margin [k]. Each panel sells for £1,100 against £760 variable cost, leaving £340 contribution [app]. A modest rise in material prices would take a large share of that £340 [an].\n\nThe firm must also cover substantial fixed costs from each sale [k]. Fixed costs of £289,000 equal about £239 per panel at 1,210 units [app]. Any fall in contribution would push profit toward a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "the press lowers variable cost substantially",
-            "demand is small and uncertain"
+            "A high variable cost relative to price leaves a narrow contribution margin",
+            "The firm must also cover substantial fixed costs from each sale"
           ],
           "application_max_2": [
-            "£72,600 saving less £31,000 at Stanmere",
-            "£180,000 cost and £122,400 profit"
+            "£1,100 price against £760 variable cost leaves £340 contribution",
+            "£289,000 fixed costs equal about £239 per panel at 1,210 units"
           ],
           "analysis_max_2": [
-            "break-even falls to 800 panels",
-            "hand shaping suits one-off racing work better"
+            "Material price rise takes a large share of £340 contribution",
+            "Any fall in contribution would push profit toward a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Stanmere Composites",
+            "£1,100",
             "£760",
-            "£700",
-            "£72,600",
-            "£31,000",
-            "stanmere"
+            "£340 contribution",
+            "£289,000",
+            "£239 per panel",
+            "1,210 panels",
+            "carbon panels"
           ]
         }
       },
@@ -4459,29 +4485,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yewbarrow Saddlery in deciding whether it should take on the apprentice.",
-        "model_answer": "Point 1: The financial and personal gain is positive [k]. 400 bags add £30,000 of contribution for £26,000, leaving £4,000, and give help with a 55-hour week [app]. An apprentice also creates a successor for a sole trader whose skills are the business [an].\n\nPoint 2: The gain is thin and depends on sales [k]. £4,000 is only 11% of the £37,500 profit and needs all 400 extra bags sold at £265 [app]. Supervision, costly cutting errors and leaving after training could erase the benefit [an].",
+        "question_text": "Explain how taking on the £26,000 apprentice would affect Yewbarrow Saddlery's fixed cost per bag.",
+        "model_answer": "Wages are fixed costs spread over bags produced [k]. Adding £26,000 to £90,000 fixed costs while raising output from 1,700 to 2,100 bags lifts fixed cost per bag to £55 [app]. Output rises 24% but wages rise faster, so unit fixed cost edges up [an].\n\nThe apprentice must generate enough contribution to cover the wage [k]. Four hundred extra bags earn £75 each from a £265 price and £190 variable cost, £30,000 [app]. That gives £4,000 above the wage and improves profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "extra labour raises output and reduces workload",
-            "the net gain is small and uncertain"
+            "Wages are a fixed cost that is spread across the bags produced",
+            "The apprentice must generate enough contribution to cover the £26,000 wage"
           ],
           "application_max_2": [
-            "£30,000 contribution less £26,000 at Yewbarrow",
-            "£37,500 profit and 1,700 bags at £265"
+            "£26,000 added to £90,000 fixed costs with output rising from 1,700 to 2,100 bags",
+            "400 extra bags earn £75 each from £265 price and £190 variable cost"
           ],
           "analysis_max_2": [
-            "an apprentice provides succession for the sole trader",
-            "supervision and errors could reduce the benefit"
+            "Output rises 24% while wage bill rises faster, unit fixed cost edges up",
+            "Gives £4,000 above the wage and improves profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Yewbarrow Saddlery",
+            "£26,000 apprentice",
+            "£90,000 fixed costs",
+            "1,700 bags",
+            "2,100 bags",
+            "£53",
+            "£55",
             "400 bags",
-            "£30,000",
-            "£26,000",
-            "£4,000",
-            "yewbarrow"
+            "£265",
+            "£190",
+            "£75"
           ]
         }
       },
@@ -5312,29 +5344,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Draycott Lamps in deciding whether it should buy the £96,000 automated line.",
-        "model_answer": "Point 1: [k] Automation lowers variable cost per unit, raising contribution and profit [app] the line cuts variable cost by £1.50 on each of 25,500 LED lamps, saving 25,500 x £1.50 = £38,250 a year at Draycott Lamps [an] recovering £96,000 in about two and a half years would raise profit above £56,250, and consistent machine assembly could reduce faults for hotels.\n\nPoint 2: [k] Investment carries a large capital cost and reduces flexibility [app] £96,000 is about 71% of the £56,250 profit, and the line may not handle the different lamp designs hotels request [an] retraining or redundancy costs could exceed the estimate, and a breakdown would halt the 25,500 lamps once manual assembly skills have gone.",
+        "question_text": "Explain how automating assembly could affect Draycott Lamps' product consistency and output.",
+        "model_answer": "Machines repeat the same task to consistent tolerances, unlike manual assembly [k]. Draycott Lamps currently assembles 25,500 LED lamps a year by hand [app]. More consistent lamps should reduce defects and returns from the hotels that buy them [an].\n\nAutomation raises output speed but depends on reliable maintenance [k]. The £96,000 line cuts variable cost by £1.50 a lamp [app]. A breakdown would halt output and delay hotel deliveries for paying customers who expect prompt service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers variable cost and raises contribution",
-            "Investment is costly and reduces flexibility"
+            "Machines repeat the same task to consistent tolerances, unlike manual assembly",
+            "Automation raises output speed but depends on reliable maintenance"
           ],
           "application_max_2": [
-            "£38,250 saved from £1.50 x 25,500 lamps",
-            "£96,000 is 71% of £56,250 profit"
+            "Currently assembles 25,500 LED lamps a year by hand",
+            "£96,000 line cuts variable cost by £1.50 a lamp"
           ],
           "analysis_max_2": [
-            "Profit could exceed £56,250 and faults may fall",
-            "Design changes and breakdowns could stop the 25,500 lamps"
+            "More consistent lamps should reduce defects and hotel returns",
+            "A breakdown would halt output and delay hotel deliveries"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25,500 lamps",
-            "£7.50",
+            "Draycott Lamps",
+            "25,500 LED lamps",
+            "manual assembly",
             "£96,000",
-            "draycott",
-            "assembly"
+            "£1.50",
+            "hotels",
+            "automated line"
           ]
         }
       },
@@ -5800,29 +5834,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Farlowgate Bricks in deciding whether it should choose the site beside the new clay pit.",
-        "model_answer": "Point 1: [k] Locating near raw materials protects the variable cost on every unit [app] a site beside the new pit avoids hauling clay and keeps the £0.55 variable cost and £0.40 contribution on 350,000 bricks at Farlowgate Bricks [an] the existing kiln workers are more likely to stay, and planning permission beside an existing pit in Namibia may be easier, reducing risk.\n\nPoint 2: [k] Rail access can lower distribution cost and widen the market [app] the rail-linked site 40 miles away could serve builders beyond the local area and support output above 350,000 bricks [an] hauling clay 40 miles could wipe out the £0.40 contribution, and local objections to dust and lorries may delay a move beside the pit.",
+        "question_text": "Explain how Farlowgate Bricks' £0.40 contribution per brick covers its fixed costs.",
+        "model_answer": "Total contribution is contribution per unit multiplied by the quantity sold [k]. Farlowgate Bricks sells 350,000 bricks at £0.95 with a £0.55 variable cost, giving £140,000 contribution [app]. That exceeds the £100,000 fixed costs and produces £40,000 profit [an].\n\nA small fall in selling price or rise in variable cost can quickly erode profit [k]. Losing just 10p of the £0.40 margin cuts total contribution by £35,000 [app]. That would wipe out most of the £40,000 profit at current output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pit site protects unit variable cost",
-            "Rail site can cut distribution cost and widen market"
+            "Total contribution is contribution per unit multiplied by the quantity sold",
+            "A small fall in selling price or rise in variable cost can quickly erode profit"
           ],
           "application_max_2": [
-            "£0.55 cost and £0.40 contribution on 350,000 bricks",
-            "Rail site 40 miles from the clay pit"
+            "350,000 bricks at £0.95 with £0.55 variable cost give £140,000 contribution",
+            "Losing 10p of the £0.40 margin cuts contribution by £35,000"
           ],
           "analysis_max_2": [
-            "Workforce and planning are easier near the existing pit",
-            "Hauling clay 40 miles could erase £0.40 contribution"
+            "Exceeds £100,000 fixed costs producing £40,000 profit",
+            "Wipes out most of the £40,000 profit at current output"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£0.55",
+            "Farlowgate Bricks",
             "£0.40",
-            "40 miles",
-            "350,000",
-            "farlowgate"
+            "350,000 bricks",
+            "£0.95",
+            "£0.55",
+            "£140,000",
+            "£100,000",
+            "£40,000",
+            "clay pit"
           ]
         }
       },
@@ -6904,28 +6942,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenwick Optics in deciding whether it should spend £275,000 on new equipment rather than hiring more staff.",
-        "model_answer": "Point 1: [k] Machinery can raise output and contribution without ongoing wages [app] extra lenses sold at £22.00 add £10.00 each, so output beyond 52,000 could lift profit above £170,000 at Fenwick Optics [an] machines can work longer shifts in the cleanroom, meeting hospital contracts without the cost of recruiting more staff in Veltria.\n\nPoint 2: [k] The purchase is large and needs finance while hiring may be more flexible [app] £275,000 is about 1.6 times the £170,000 profit, needing a loan even if sales of 52,000 lenses fall [an] if hospital orders stay flat the equipment would be idle, whereas extra staff could be reduced more easily if demand changes.",
+        "question_text": "Explain how Fenwick Optics' fixed £22 price affects its ability to cover rising costs.",
+        "model_answer": "A fixed selling price means higher costs directly reduce the margin per lens [k]. Each lens earns £10 contribution from £22 price and £12 variable cost, across 52,000 units [app]. Any cost rise must be absorbed unless the firm cuts its own expenses [an].\n\nLarge fixed costs make high sales volume essential for profit [k]. The £350,000 fixed costs require 35,000 lenses to cover at £10 contribution [app]. Output of 52,000 leaves a 17,000 lens cushion before a loss appears [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery raises output and contribution",
-            "Purchase needs finance while labour is flexible"
+            "A fixed selling price means higher costs directly reduce the margin per lens",
+            "Large fixed costs make high sales volume essential for profit"
           ],
           "application_max_2": [
-            "£10.00 contribution above 52,000 lenses at £22.00",
-            "£275,000 is 1.6 times £170,000 profit"
+            "£10 contribution from £22 price and £12 variable cost across 52,000 units",
+            "£350,000 fixed costs require 35,000 lenses at £10 contribution"
           ],
           "analysis_max_2": [
-            "Longer machine shifts meet hospital contracts",
-            "Idle equipment versus flexible staff if demand changes"
+            "Cost rise must be absorbed unless firm cuts expenses",
+            "Output of 52,000 leaves a 17,000 lens cushion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Fenwick Optics",
-            "productivity",
+            "£22",
+            "£12",
+            "£10 contribution",
             "52,000 units",
-            "52,000 units"
+            "£350,000",
+            "35,000 lenses",
+            "hospital contracts"
           ]
         }
       },
@@ -7270,28 +7312,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosemere Packaging in deciding whether it should spend the £175,000 bank loan on larger premises and equipment.",
-        "model_answer": "Point 1: [k] Extra capacity spreads fixed costs and can raise profit [app] larger premises would let Rosemere Packaging make more than the 250,000 cartons, spreading the £162,000 of fixed costs and possibly cutting the £0.55 board and glue cost [an] with three online sellers paying £1.45, bulk buying could lift profit above £63,000.\n\nPoint 2: [k] Borrowing adds interest that must be paid even if sales fall [app] the £175,000 loan is about 2.8 times the £63,000 profit, so interest would be due whether or not 250,000 cartons sell in Veltria [an] if orders stay flat, the extra capacity would be idle while loan costs reduce profit.",
+        "question_text": "Explain how borrowing £175,000 could affect Rosemere Packaging's costs and financial risk.",
+        "model_answer": "Loan repayments add a fixed finance obligation that must be paid each year [k]. The £175,000 bank loan is larger than the current £162,000 annual fixed costs [app]. That obligation increases the revenue needed to break even [an].\n\nBorrowing raises financial risk if profits or cash flow fall [k]. Rosemere Packaging makes 250,000 cartons at £1.45 with a £0.55 variable cost, earning 90p contribution each [app]. A downturn in sales could leave insufficient cash to service the debt [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and may cut unit costs",
-            "Borrowing adds interest regardless of sales"
+            "Loan repayments add a fixed finance obligation that must be paid each year",
+            "Borrowing raises financial risk if profits or cash flow fall"
           ],
           "application_max_2": [
-            "£162,000 fixed costs over 250,000 cartons",
-            "£175,000 loan is 2.8 times £63,000 profit"
+            "£175,000 bank loan is larger than £162,000 annual fixed costs",
+            "250,000 cartons at £1.45 with £0.55 variable cost earn 90p contribution"
           ],
           "analysis_max_2": [
-            "£1.45 price and bulk buying could lift profit",
-            "Idle capacity and interest would reduce profit"
+            "Obligation increases revenue needed to break even",
+            "Downturn could leave insufficient cash to service debt"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Rosemere Packaging",
-            "fixed costs",
-            "180,000 units",
-            "250,000 units"
+            "£175,000",
+            "£162,000",
+            "250,000 cartons",
+            "£1.45",
+            "£0.55",
+            "90p contribution",
+            "bank loan"
           ]
         }
       },
@@ -9113,28 +9159,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Merridale Salons in deciding whether it should spend £120,000 on new machinery rather than hiring staff.",
-        "model_answer": "Point 1: [k] Machinery raises output and contribution without wages [app] extra treatments sold at £24.00 add £18.00 each, so output beyond 28,000 could lift profit above £162,000 at Merridale Salons [an] machines can extend capacity in the salon without recruiting in Veltria, helping meet more of the 28,000 treatments.\n\nPoint 2: [k] The purchase uses cash that may be needed elsewhere [app] £120,000 is below one year's profit of £162,000 but would absorb most of the cash in Veltria, leaving little reserve [an] beauty treatments need a personal service, so machines may not replace staff fully and extra capacity could be idle if demand stays at 28,000.",
+        "question_text": "Explain how Merridale Salons' £18 contribution per treatment covers its fixed costs.",
+        "model_answer": "Contribution per treatment is the amount left after variable cost to meet fixed costs [k]. The £24 price against £6 variable cost leaves £18, and 28,000 treatments give £504,000 [app]. That covers the £342,000 fixed costs with £162,000 left over [an].\n\nHigh fixed costs mean the business depends on keeping treatment volumes up [k]. Fixed costs equal £12.21 per treatment at 28,000 units [app]. A fall in bookings would leave each remaining treatment carrying a larger share of overhead [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery raises output and contribution",
-            "Purchase absorbs cash and may not suit personal service"
+            "Contribution per treatment is the amount left after variable cost to meet fixed costs",
+            "High fixed costs mean the business depends on keeping treatment volumes up"
           ],
           "application_max_2": [
-            "£18.00 contribution above 28,000 treatments at £24.00",
-            "£120,000 against £162,000 profit in Veltria"
+            "£24 price and £6 variable cost leave £18, giving £504,000 across 28,000 treatments",
+            "Fixed costs equal £12.21 per treatment at 28,000 units"
           ],
           "analysis_max_2": [
-            "Extra capacity without recruiting meets more treatments",
-            "Personal service and idle capacity limit the benefit"
+            "Covers £342,000 fixed costs with £162,000 left over",
+            "Fall in bookings leaves remaining treatments carrying more overhead"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Merridale Salons",
-            "productivity",
-            "28,000 units",
-            "28,000 units"
+            "£24",
+            "£6",
+            "£18",
+            "28,000 treatments",
+            "£504,000",
+            "£342,000",
+            "£162,000",
+            "£12.21"
           ]
         }
       },
@@ -9479,28 +9530,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ravensdale Poultry in deciding whether it should spend the £215,000 bank loan on larger premises and equipment.",
-        "model_answer": "Point 1: [k] Extra capacity spreads fixed costs and can raise profit [app] larger premises would let Ravensdale Poultry make more than the 158,000 chicken packs, spreading the £275,000 of fixed costs and possibly cutting the £1.90 feed and packaging cost [an] with the processor paying £4.40, bulk buying could lift profit above £120,000.\n\nPoint 2: [k] Borrowing adds interest that must be paid even if sales fall [app] the £215,000 loan is about 1.8 times the £120,000 profit, so interest would be due whether or not 158,000 packs sell in Veltria [an] if orders stay flat, the extra capacity would be idle while loan costs reduce profit.",
+        "question_text": "Explain how borrowing £215,000 could affect Ravensdale Poultry's break-even output and risk.",
+        "model_answer": "Loan finance adds annual interest and repayment duties to fixed costs [k]. The £215,000 bank offer is nearly four fifths of the £275,000 fixed costs already carried [app]. Higher fixed charges raise break-even and leave less room for a bad season [an].\n\nA fixed selling price means extra output must carry the burden of debt [k]. The processor sets £4.40, leaving £2.50 contribution on each of 158,000 units [app]. Ravensdale Poultry must sell more packs just to keep the same profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity spreads fixed costs and may cut unit costs",
-            "Borrowing adds interest regardless of sales"
+            "Loan finance adds annual interest and repayment duties to fixed costs",
+            "A fixed selling price means extra output must carry the burden of debt"
           ],
           "application_max_2": [
-            "£275,000 fixed costs over 158,000 packs",
-            "£215,000 loan is 1.8 times £120,000 profit"
+            "£215,000 bank offer against £275,000 fixed costs already carried",
+            "Processor sets £4.40 leaving £2.50 contribution on 158,000 units"
           ],
           "analysis_max_2": [
-            "£4.40 price and bulk buying could lift profit",
-            "Idle capacity and interest reduce profit"
+            "Higher fixed charges raise break-even and leave less room for a bad season",
+            "Must sell more packs just to keep the same profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ravensdale Poultry",
-            "fixed costs",
-            "110,000 units",
-            "158,000 units"
+            "£215,000",
+            "£275,000",
+            "£4.40",
+            "£2.50",
+            "158,000 units",
+            "bank loan"
           ]
         }
       },
@@ -9723,28 +9777,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Underhill Orchards in deciding whether it should spend £130,000 on premises close to its customers.",
-        "model_answer": "Point 1: [k] Closer premises can cut delivery costs and raise sales [app] moving near the wholesaler could push the £2.10 delivery cost lower and add £3.00 contribution on sales above 104,000 crates at Underhill Orchards [an] better infrastructure in Kestria could support higher output, spreading the £228,000 fixed costs and lifting profit above £84,000.\n\nPoint 2: [k] New premises are a large cost needing finance [app] £130,000 is about 1.5 times the £84,000 profit, so a loan would be needed even if 104,000 crates still sell [an] if delivery savings are small, the outlay would not be recovered and the partnership would carry the risk.",
+        "question_text": "Explain how the wholesaler's fixed £5.10 price affects Underhill Orchards' margins.",
+        "model_answer": "When price is fixed externally, any cost increase reduces margin directly [k]. The £5.10 price against £2.10 variable cost gives £3 contribution per crate [app]. Across 104,000 crates that contribution must cover £228,000 fixed costs [an].\n\nLack of pricing power leaves a producer unable to pass on cost rises [k]. The wholesaler sets the £5.10 price while grower costs such as labour and crates sit in the £2.10 variable cost [app]. Rising costs would squeeze profit unless the partnership cuts its own spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer site cuts delivery cost and may raise sales",
-            "Premises are a large cost needing finance"
+            "When price is fixed externally, any cost increase reduces margin directly",
+            "Lack of pricing power leaves a producer unable to pass on cost rises"
           ],
           "application_max_2": [
-            "£2.10 cost and £3.00 contribution on 104,000 crates",
-            "£130,000 is 1.5 times £84,000 profit"
+            "£5.10 price against £2.10 variable cost gives £3 contribution per crate",
+            "Wholesaler sets £5.10 while £2.10 variable cost carries labour and crates"
           ],
           "analysis_max_2": [
-            "Better infrastructure spreads £228,000 and lifts profit",
-            "Small savings leave the outlay unrecovered"
+            "£3 contribution on 104,000 crates must cover £228,000 fixed costs",
+            "Rising costs squeeze profit unless the partnership cuts spending"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Underhill Orchards",
-            "infrastructure",
-            "104,000 units",
-            "104,000 units"
+            "£5.10",
+            "£2.10",
+            "£3 contribution",
+            "104,000 crates",
+            "£228,000",
+            "wholesaler"
           ]
         }
       },
