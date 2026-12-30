@@ -1670,28 +1670,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Iltham Organics Ltd in deciding whether it should sell the £40,000 of land to improve its position.",
-        "model_answer": "Point 1: Selling land would add £40,000 of cash [k], turning the £24,000 working capital deficit into a £16,000 surplus [app], and easing liquidity pressure while organic rice is exported [an].\n\nPoint 2: Losing land reduces the £380,000 non-current asset base [k] and future expansion options for the organic rice business [app], and a one-off sale does not fix poor trading [an].\n\nConclusion: The directors should sell only if no cheaper short-term finance is available. They should keep the land if export orders are expected to recover.",
+        "question_text": "Explain why Iltham Organics Ltd remains solvent despite its short-term liquidity gap.",
+        "model_answer": "Net assets measure what a business owns after liabilities are subtracted [k]. Iltham holds £380,000 of non-current assets and £132,000 of current assets against £156,000 of current liabilities [app]. Total assets of £512,000 exceed liabilities, so the firm is solvent despite its cash shortage [an].\n\nSolvency depends on total assets rather than cash available this month [k]. Cash is only £46,000 while £156,000 of liabilities fall due within a year [app]. Land and other long-term assets provide a cushion but cannot settle immediate bills without being sold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling land raises immediate cash",
-            "Losing land reduces long-term assets"
+            "Net assets equal total assets minus total liabilities",
+            "Solvency reflects total assets rather than immediate cash"
           ],
           "application_max_2": [
-            "£40,000 land sale against a £24,000 deficit",
-            "£380,000 non-current assets"
+            "£380,000 non-current and £132,000 current assets against £156,000 current liabilities",
+            "£46,000 cash against £156,000 current liabilities"
           ],
           "analysis_max_2": [
-            "Creates a £16,000 working capital surplus",
-            "One-off cash does not solve underlying trading problems"
+            "£512,000 assets exceed liabilities so firm is solvent",
+            "Long-term assets cannot settle immediate bills without sale"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£132,000",
             "£46,000",
             "£156,000",
-            "£24,000",
-            "working capital"
+            "£380,000",
+            "£40,000",
+            "£512,000"
           ]
         }
       },
@@ -2290,28 +2292,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennbridge Pharmaceuticals Ltd in deciding whether it should fund the £150,000 research lab by issuing shares rather than using reserves.",
-        "model_answer": "Point 1: Shares would bring £150,000 without spending the £40,000 of working capital [k], preserving cash for vitamin supplement operations and avoiding liquidity strain [app], with no fixed repayment [an].\n\nPoint 2: New shares would dilute the existing owners [k], while reserves of £40,000 are free and leave control unchanged [app], though the reserves alone are not enough for the lab [an].\n\nConclusion: The board should use reserves for part of the cost and issue shares only for the balance. It should avoid spending all of the £40,000 of cash on the research lab.",
+        "question_text": "Calculate Fennbridge Pharmaceuticals Ltd's acid test ratio and explain what the result suggests.",
+        "model_answer": "The acid test divides current assets less inventories by current liabilities [k]. Fennbridge holds £96,000 of stock, so cash of £40,000 plus receivables of £74,000 gives £114,000 of liquid assets [app]. Against £170,000 of current liabilities this is 0.67:1, below the 1:1 safety mark [an].\n\nA ratio below 1:1 means liquid assets cannot cover short-term debts [k]. The result depends on selling the £96,000 of supplement stock for cash [app]. If that stock sells slowly, the firm may miss £170,000 of payments on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares raise capital without using cash",
-            "Reserves are free but limited"
+            "Acid test ratio excludes inventories from current assets",
+            "A ratio below 1:1 signals reliance on stock to pay debts"
           ],
           "application_max_2": [
-            "£150,000 lab against £40,000 of working capital",
-            "£40,000 cash against £170,000 liabilities"
+            "£40,000 cash plus £74,000 receivables over £170,000 current liabilities gives 0.67:1",
+            "£96,000 inventories must be sold to cover liabilities"
           ],
           "analysis_max_2": [
-            "Protects liquidity for vitamin supplement operations",
-            "Existing owners keep control if reserves are used"
+            "Liquid assets alone fall short of current liabilities",
+            "Slow stock sales could cause missed payments"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£540,000",
+            "£96,000",
+            "£74,000",
             "£40,000",
             "£170,000",
-            "working capital",
-            "£150,000"
+            "£114,000",
+            "0.67:1"
           ]
         }
       },
@@ -2661,28 +2666,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valebrook Water Ltd in deciding whether it should cut the planned £10,000 marketing expense.",
-        "model_answer": "Point 1: Cutting £10,000 would lift the £21,000 closing balance toward the £22,000 September deposit [k], protecting the liquidity of the spring water business without borrowing [app], so cash is preserved [an].\n\nPoint 2: Marketing may have helped generate the £105,000 of August inflows [k], so cutting it could reduce future sales of bottled water in Perth [app], and harm growth [an].\n\nConclusion: The finance manager should defer rather than cancel the marketing spend. The two distributors should be chased for £15,000 before any cut is made.",
+        "question_text": "Calculate Valebrook Water Ltd's August closing cash balance and explain why it matters for September.",
+        "model_answer": "The closing balance equals opening balance plus net cash flow for the month [k]. Valebrook starts August with £14,000 and adds inflows of £105,000 less outflows of £98,000 [app]. This gives a closing balance of £21,000, which becomes September's opening figure [an].\n\nA cash flow forecast spots months when payments exceed available cash [k]. September carries a £22,000 bottling machine deposit and £15,000 of distributor payments are late [app]. The £21,000 balance falls £1,000 short of the deposit before other September costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting spending improves cash immediately",
-            "Marketing may generate future sales"
+            "Closing balance is opening balance plus net cash flow",
+            "Forecasts reveal months when payments exceed available cash"
           ],
           "application_max_2": [
-            "£21,000 balance and £22,000 September deposit",
-            "£105,000 of August inflows"
+            "£14,000 opening plus £105,000 inflows less £98,000 outflows",
+            "£22,000 September deposit and £15,000 delayed distributor payments"
           ],
           "analysis_max_2": [
-            "Avoids short-term borrowing for the deposit",
-            "Lower marketing may reduce future inflows"
+            "£21,000 closing balance carries into September",
+            "£21,000 falls £1,000 short of the £22,000 deposit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£10,000",
-            "£15,000",
+            "£14,000",
+            "£105,000",
+            "£98,000",
+            "£7,000",
+            "£21,000",
             "£22,000",
-            "closing balance"
+            "£15,000",
+            "£1,000",
+            "September"
           ]
         }
       },
@@ -2785,28 +2795,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Aviation Ltd in deciding whether it should accept the three-year contract.",
-        "model_answer": "Point 1: The £180,000 a year would raise the £120,000 operating profit from aircraft component repairs [k], and the £60,000 of tools is a one-off cost [app], so profit should grow in years two and three [an].\n\nPoint 2: Dependence on one major client is risky [k], and the £60,000 outlay must be found upfront in Seattle [app], which would strain cash at Wrenfield Aviation Ltd [an].\n\nConclusion: The directors should accept the contract but seek similar terms with other clients. They should negotiate help with the £60,000 tool cost if possible.",
+        "question_text": "Calculate Wrenfield Aviation Ltd's operating profit margin and explain what it tells the directors about costs.",
+        "model_answer": "Operating profit margin divides operating profit by revenue and shows efficiency [k]. Wrenfield earns £900,000 revenue, with cost of sales of £540,000 and operating expenses of £240,000 [app]. That leaves £120,000 operating profit, a 13.3% margin after £240,000 of overheads eats two-thirds of gross profit [an].\n\nCost of sales captures direct repair costs while operating expenses are overheads [k]. Direct costs take £540,000 of the £900,000 revenue, giving a 40% gross margin [app]. Overheads then cut the return to 13.3%, so the directors must watch both cost lines [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The contract adds substantial annual revenue",
-            "Relying on one client is risky"
+            "Operating profit margin divides operating profit by revenue",
+            "Cost of sales covers direct costs while operating expenses are overheads"
           ],
           "application_max_2": [
-            "£180,000 added to £120,000 operating profit",
-            "£60,000 upfront tools"
+            "£900,000 revenue, £540,000 cost of sales and £240,000 operating expenses",
+            "£120,000 operating profit gives a 13.3% margin against a 40% gross margin"
           ],
           "analysis_max_2": [
-            "Profit rises after the first year",
-            "Losing the client would hurt badly"
+            "Overheads absorb two-thirds of gross profit",
+            "Direct costs and overheads both reduce the final return"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£180,000",
-            "£60,000",
             "£900,000",
-            "operating profit"
+            "£540,000",
+            "£240,000",
+            "£360,000",
+            "£120,000",
+            "13.3%",
+            "40%",
+            "£180,000",
+            "£60,000"
           ]
         }
       },
@@ -2909,28 +2924,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarrowmill Pharmacy Ltd in deciding whether it should borrow £80,000 to open a seventh branch.",
-        "model_answer": "Point 1: The £40,000 working capital surplus and £290,000 of non-current assets support borrowing [k], and a seventh chemist in Lisbon could add revenue [app], so profits may rise [an].\n\nPoint 2: Only £25,000 is cash [k], so an £80,000 loan raises repayments when liquidity is modest [app], and a slow start for the new branch could cause problems [an].\n\nConclusion: The directors should borrow if the loan is spread over several years. They should delay the branch if cash flow from the six chemists is weak.",
+        "question_text": "Calculate Yarrowmill Pharmacy Ltd's current ratio and explain the importance of its stock balance.",
+        "model_answer": "The current ratio divides current assets by current liabilities to gauge liquidity [k]. Yarrowmill has £120,000 of inventories, £30,000 of receivables and £25,000 of cash against £135,000 of current liabilities [app]. This gives 1.30:1, though £120,000 is stock that must be sold before it becomes cash [an].\n\nInventories are the least liquid current asset [k]. Stock makes up almost 69% of the pharmacy's £175,000 current assets [app]. Slow medicine sales could therefore leave Yarrowmill unable to settle £135,000 of liabilities despite the ratio exceeding 1:1 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Assets support a loan for expansion",
-            "Repayments add to cash outflows"
+            "Current ratio divides current assets by current liabilities",
+            "Inventories are the least liquid current asset"
           ],
           "application_max_2": [
-            "£290,000 assets and £40,000 working capital",
-            "£25,000 cash against £135,000 liabilities"
+            "£120,000 inventories, £30,000 receivables and £25,000 cash against £135,000 liabilities",
+            "Stock is almost 69% of £175,000 current assets"
           ],
           "analysis_max_2": [
-            "New branch may increase revenue",
-            "Repayments could strain liquidity in Lisbon"
+            "1.30:1 masks reliance on selling stock",
+            "Slow stock sales could prevent payment of £135,000 liabilities"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£290,000",
+            "£120,000",
+            "£30,000",
             "£25,000",
             "£135,000",
-            "£290,000",
-            "current liabilities"
+            "£175,000",
+            "1.30:1",
+            "69%"
           ]
         }
       },
@@ -3033,28 +3052,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Zephyrhills Sports Ltd in deciding whether it should borrow given these ratios.",
-        "model_answer": "Point 1: A 1.5 : 1 current ratio and a 10% profit margin [k] suggest that the £180,000 of current assets covers the £120,000 of current liabilities and that profit has improved from 8% [app], which supports the loan application [an].\n\nPoint 2: Last year's 8% margin shows that performance can vary [k], and stock of tennis rackets may not convert to cash quickly [app], so the ratios could be misleading [an].\n\nConclusion: The firm should borrow only after checking its cash forecast. The bank should use the ratios together with other measures before lending.",
+        "question_text": "Explain why Zephyrhills Sports Ltd's £60,000 working capital is not the same as its £60,000 operating profit.",
+        "model_answer": "Working capital is cash tied up in short-term assets minus current liabilities [k]. Zephyrhills has £180,000 current assets against £120,000 current liabilities, so working capital is £60,000 [app]. That £60,000 is short-term resources, not profit earned from trading [an].\n\nOperating profit measures sales revenue left after trading costs [k]. Revenue of £600,000 produces £60,000 operating profit, a 10% margin [app]. Profit is an accounting return that may sit in stock or receivables, so it need not be cash available to repay debts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improved ratios suggest stronger ability to repay",
-            "Ratios may hide stock and volatility problems"
+            "Working capital is cash tied up in short-term assets minus current liabilities",
+            "Operating profit measures sales revenue left after trading costs"
           ],
           "application_max_2": [
-            "1.5 : 1 ratio on £180,000 current assets",
-            "10% margin up from 8%"
+            "£180,000 current assets against £120,000 current liabilities give £60,000",
+            "£600,000 revenue produces £60,000 operating profit at a 10% margin"
           ],
           "analysis_max_2": [
-            "Short-term cover looks better",
-            "Slow stock could cause a cash shortfall"
+            "£60,000 working capital is short-term resources not trading profit",
+            "Profit may sit in stock or receivables rather than cash for debts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "8%",
             "£180,000",
-            "current ratio"
+            "£120,000",
+            "£600,000",
+            "£60,000",
+            "8%",
+            "1.5:1",
+            "10%",
+            "£54,000"
           ]
         }
       },
@@ -3404,28 +3427,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cindermill Plastics Ltd in deciding whether it should close the warehouse.",
-        "model_answer": "Point 1: Saving £21,000 would lift operating profit to £147,000 [k], with no change assumed in the £840,000 of revenue from plastic crates [app], so margins would improve [an].\n\nPoint 2: Slower deliveries could lose customers [k], and the £504,000 cost of sales may rise if the remaining sites are less efficient [app], eroding the saving [an].\n\nConclusion: The directors should close the warehouse only if service levels can be maintained. They should keep it if prompt delivery of plastic crates is vital to customers.",
+        "question_text": "Calculate how a 10% cut in operating expenses would change Cindermill Plastics Ltd's operating profit.",
+        "model_answer": "Operating profit equals gross profit minus operating expenses [k]. Cindermill earns £840,000 revenue, pays £504,000 cost of sales and £210,000 operating expenses [app]. Gross profit of £336,000 becomes £126,000 operating profit, and a 10% expense cut saves £21,000 to lift it to £147,000 [an].\n\nCutting overheads raises operating profit directly when sales volume is unchanged [k]. The saving is 10% of £210,000, worth £21,000 each year [app]. That raises operating profit by 16.7% to £147,000, unless the cuts damage staff morale or service [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Saving costs raises profit",
-            "Service problems can reduce revenue"
+            "Operating profit equals gross profit minus operating expenses",
+            "Cutting overheads raises operating profit directly when sales are unchanged"
           ],
           "application_max_2": [
-            "£21,000 saving on £210,000 expenses",
-            "£504,000 cost of sales at remaining sites"
+            "£840,000 revenue, £504,000 cost of sales and £210,000 operating expenses",
+            "10% of £210,000 saves £21,000 a year"
           ],
           "analysis_max_2": [
-            "Profit rises if sales hold",
-            "Lost sales could outweigh the saving"
+            "£126,000 operating profit rises to £147,000",
+            "A 16.7% profit rise may come with lower staff morale"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
+            "£840,000",
+            "£504,000",
+            "£210,000",
+            "£336,000",
+            "£126,000",
             "£21,000",
             "£147,000",
-            "warehouse"
+            "10%",
+            "16.7%"
           ]
         }
       },
@@ -3904,28 +3932,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Garthwick Hardware Ltd in deciding whether it should take a short-term loan rather than chase payments.",
-        "model_answer": "Point 1: A loan gives cash immediately [k] to cover the £12,000 stock order in March [app], so the firm avoids running short of tools and fittings in Vancouver [an].\n\nPoint 2: Interest on a loan adds cost [k], while chasing the two customers is free and would improve the £12,000 balance [app], and the customers may pay on time [an].\n\nConclusion: The owner should chase the two customers first. A short-term loan should be arranged only if the payment does not arrive.",
+        "question_text": "Explain why Garthwick Hardware Ltd may struggle to pay its March stock order.",
+        "model_answer": "A cash flow forecast reveals future cash gaps [k]. Garthwick forecasts February inflows of £48,000 against outflows of £52,000, turning its £16,000 opening balance into £12,000 [app]. The £12,000 stock order due in March would use that entire closing balance [an].\n\nLonger credit terms delay cash receipts from trade customers [k]. Two customers want 45 days instead of 30, delaying cash that would normally arrive sooner [app]. After February's £4,000 net outflow, the owner has little buffer and may need short-term finance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan provides immediate cash",
-            "Chasing payments is free"
+            "A cash flow forecast reveals future cash gaps",
+            "Longer credit terms delay cash receipts from customers"
           ],
           "application_max_2": [
-            "£12,000 stock order in March",
-            "Two customers on 45-day terms"
+            "£48,000 inflows against £52,000 outflows on a £16,000 opening balance",
+            "£12,000 March stock order and customers extending 30 to 45 days"
           ],
           "analysis_max_2": [
-            "Prevents running short of tools and fittings",
-            "Interest can be avoided if customers pay"
+            "£12,000 closing balance is fully consumed by stock order",
+            "£4,000 net outflow leaves little buffer for March"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£12,000",
-            "45 days",
             "£48,000",
-            "short-term loan"
+            "£52,000",
+            "£16,000",
+            "£12,000",
+            "£4,000",
+            "45 days",
+            "30 days",
+            "March"
           ]
         }
       },
@@ -4152,28 +4184,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ingleby Travel Ltd in deciding whether it should borrow £90,000 for the online booking system.",
-        "model_answer": "Point 1: A modern online booking system could raise bookings [k], so more travel sales in Cork could cover repayments and improve competitiveness [app], supporting growth [an].\n\nPoint 2: The £32,000 working capital deficit and only £36,000 of cash make new debt risky [k], and repayments would add to the £148,000 of current liabilities [app], worsening liquidity [an].\n\nConclusion: The directors should delay the booking system until working capital improves. They should borrow only if the system is essential to win bookings.",
+        "question_text": "Calculate Ingleby Travel Ltd's net current liabilities and explain what they mean for the business.",
+        "model_answer": "Working capital is current assets minus current liabilities, so a deficit is a net liability [k]. Ingleby holds £18,000 inventories, £62,000 receivables and £36,000 cash, totalling £116,000 against £148,000 liabilities [app]. The £32,000 deficit means short-term debts exceed assets turning into cash within a year [an].\n\nNegative working capital signals liquidity risk [k]. Ingleby must cover a £32,000 gap, and its £36,000 cash alone is far below £148,000 [app]. If customer receipts slow, the travel agency chain could be unable to pay bills on time [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New systems can increase revenue",
-            "A working capital deficit makes debt risky"
+            "Working capital is current assets minus current liabilities",
+            "Negative working capital signals liquidity risk"
           ],
           "application_max_2": [
-            "£90,000 system against £36,000 cash",
-            "£32,000 deficit on £148,000 liabilities"
+            "£18,000 inventories, £62,000 receivables and £36,000 cash against £148,000 liabilities",
+            "£32,000 deficit with cash of £36,000"
           ],
           "analysis_max_2": [
-            "More bookings could service the loan",
-            "Repayments may strain already tight cash"
+            "Short-term debts exceed assets available within a year",
+            "Slow receipts could prevent payment of bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£148,000",
-            "£32,000",
+            "£260,000",
+            "£18,000",
+            "£62,000",
             "£36,000",
-            "£90,000"
+            "£148,000",
+            "£116,000",
+            "£32,000"
           ]
         }
       },
@@ -4276,28 +4311,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jarrow Marine Ltd in deciding whether it should invest in the welding equipment.",
-        "model_answer": "Point 1: ROCE has risen from 14% to 16% [k], and new welding equipment could lift the £96,000 operating profit from boat trailers [app], so a good return may be earned [an].\n\nPoint 2: The £120,000 outlay raises capital employed [k], which could reduce ROCE if profit lags behind the investment [app], and the 16% may not be sustained [an].\n\nConclusion: The board should invest if the equipment lifts profit within a year. It should focus on cost reduction if returns begin to fall.",
+        "question_text": "Calculate Jarrow Marine Ltd's ROCE for this year and explain what the change from last year shows.",
+        "model_answer": "ROCE divides operating profit by capital employed as a percentage [k]. Jarrow earned £96,000 operating profit on £600,000 capital employed [app]. This gives 16%, up from 14% last year, so it generates £16 operating profit for every £100 invested [an].\n\nThe ratio shows how efficiently long-term funds generate profit [k]. The two percentage point rise came while capital employed stayed at £600,000 [app]. Better efficiency means existing funds work harder, though the measure ignores risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rising ROCE suggests improving returns",
-            "New investment can dilute returns"
+            "ROCE divides operating profit by capital employed",
+            "ROCE shows how efficiently long-term funds generate profit"
           ],
           "application_max_2": [
-            "16% ROCE from £96,000 on £600,000",
-            "£120,000 added to capital employed"
+            "£96,000 operating profit on £600,000 capital employed gives 16%",
+            "Last year ROCE was 14%"
           ],
           "analysis_max_2": [
-            "More efficient welding could lift profit",
-            "Higher capital may lower ROCE temporarily"
+            "£16 operating profit per £100 invested",
+            "Existing capital is working harder year on year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "16%",
+            "£96,000",
+            "£600,000",
             "14%",
-            "£120,000",
-            "ROCE"
+            "16%",
+            "£120,000"
           ]
         }
       },
@@ -4399,27 +4435,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kelvedon Software Ltd in deciding whether it should use a share issue rather than a loan.",
-        "model_answer": "Point 1: Shares would bring £220,000 without interest [k], easing cash flow while developers are hired in Austin [app], and no repayment would be due [an].\n\nPoint 2: The founders would lose control of the business [k], while the £15,400 annual interest is affordable if accounting software sales grow [app], so ownership is kept with a loan [an].\n\nConclusion: The founders should use the loan if control is a priority. They should issue shares only if loan repayments would threaten cash flow.",
+        "question_text": "Explain why Kelvedon Software Ltd cannot rely solely on retained profit to hire its developers.",
+        "model_answer": "Retained profit is internal finance built up from earlier profits [k]. Kelvedon holds only £80,000 but needs £300,000 for new developers [app]. The reserve covers just over a quarter of the cost, leaving a £220,000 shortfall needing shares or a loan [an].\n\nInternal finance avoids interest but is limited by retained profits [k]. Using all £80,000 would also strip the business of its cash buffer [app]. The founders therefore need external funds alongside retained profit for the £300,000 expansion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares avoid interest and repayment",
-            "A loan keeps ownership with founders"
+            "Retained profit is internal finance accumulated from past profits",
+            "Internal finance avoids interest but is limited in amount"
           ],
           "application_max_2": [
-            "£220,000 needed after £80,000 retained profit",
-            "£15,400 annual interest at 7%"
+            "£80,000 retained profit against £300,000 needed",
+            "Using all £80,000 removes the cash buffer"
           ],
           "analysis_max_2": [
-            "No fixed outlay helps cash flow",
-            "Interest is manageable if sales grow"
+            "£220,000 shortfall needs shares or a loan",
+            "External funds are needed alongside the reserve"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7%",
+            "£300,000",
+            "£80,000",
             "£220,000",
-            "£15,400",
+            "7%",
+            "retained profit",
             "share issue"
           ]
         }
@@ -4523,28 +4561,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lymington Oils Ltd in deciding whether it should arrange an overdraft rather than chase payments.",
-        "model_answer": "Point 1: An overdraft gives immediate access to cash [k] for the £35,000 August shipment [app], avoiding a disruption to the supply of cooking oils [an].\n\nPoint 2: Chasing the two supermarkets for £18,000 is free [k], while an overdraft charges interest and adds cost [app], and the supermarkets may pay soon [an].\n\nConclusion: The manager should chase the payments first and keep the overdraft as a backup. Only the amount needed for the shipment should be drawn. In this case, Its forecast for July shows inflows of £130,000 and outflows of £118,000, with an opening balance of £27,000.",
+        "question_text": "Calculate Lymington Oils Ltd's forecast opening balance for August and explain why the £35,000 shipment is still a risk.",
+        "model_answer": "Closing balance becomes next month's opening balance [k]. Lymington expects inflows of £130,000 against outflows of £118,000 in July, a £12,000 net inflow on its £27,000 opening balance [app]. August opens with £39,000, and the £35,000 shipment leaves only £4,000 before other payments [an].\n\nLarge one-off payments can strain cash even with positive net cash flow [k]. Two supermarkets have delayed £18,000 of payments [app]. If that money arrives late, the business may need an overdraft despite July's healthy inflow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft provides immediate cash",
-            "Chasing payment is free"
+            "Closing balance becomes the following month's opening balance",
+            "Large one-off payments can strain cash despite positive net flow"
           ],
           "application_max_2": [
-            "£35,000 shipment in August",
-            "£18,000 owed by two supermarkets"
+            "£130,000 inflows less £118,000 outflows gives £12,000 net inflow",
+            "£27,000 opening balance, £35,000 August shipment and £18,000 delayed payments"
           ],
           "analysis_max_2": [
-            "Protects production from cash delays",
-            "Interest can be avoided if customers pay"
+            "August opens at £39,000 and only £4,000 remains after the shipment",
+            "Late supermarket receipts may force overdraft use"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "£35,000",
+            "£130,000",
+            "£118,000",
+            "£27,000",
+            "£12,000",
             "£39,000",
-            "overdraft"
+            "£35,000",
+            "£18,000",
+            "£4,000"
           ]
         }
       },
@@ -4647,28 +4689,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malverne Clocks Ltd in deciding whether it should raise prices by 5%.",
-        "model_answer": "Point 1: A 5% price rise would add about £28,000 of revenue if volume held [k], improving the £110,000 operating profit and the margin on luxury wall clocks [app], so profit per clock rises [an].\n\nPoint 2: A 4% fall in volume would lose about £22,400 of revenue [k], nearly offsetting the gain in Geneva [app], and luxury buyers may be sensitive to price [an].\n\nConclusion: The directors should raise prices only if the brand limits the volume fall. They should hold prices if sales of clocks are likely to drop sharply.",
+        "question_text": "Explain why Malverne Clocks Ltd's operating profit is much lower than its gross profit.",
+        "model_answer": "Gross profit deducts only cost of sales, whereas operating profit also deducts operating expenses [k]. Malverne earns £560,000 revenue with £280,000 cost of sales, giving £280,000 gross profit [app]. Operating expenses of £170,000 absorb 61% of that gross profit, leaving only £110,000 operating profit [an].\n\nOperating expenses are overheads such as administration and selling costs [k]. This £170,000 overhead bill is separate from the £280,000 production cost [app]. High overheads make operating profit fragile, since a drop in revenue can quickly wipe out the remaining £110,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices add revenue",
-            "Falling volume offsets the gain"
+            "Gross profit deducts cost of sales while operating profit deducts expenses too",
+            "Operating expenses are overheads separate from production costs"
           ],
           "application_max_2": [
-            "About £28,000 revenue gain on £560,000",
-            "About £22,400 lost from a 4% volume fall"
+            "£560,000 revenue, £280,000 cost of sales, £170,000 operating expenses",
+            "Operating expenses absorb 61% of £280,000 gross profit"
           ],
           "analysis_max_2": [
-            "Margin improves if demand is steady",
-            "Luxury buyers may cut purchases"
+            "Only £110,000 operating profit remains",
+            "High overheads make profit fragile to revenue falls"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5%",
-            "4%",
+            "£560,000",
+            "£280,000",
+            "£170,000",
             "£110,000",
-            "revenue"
+            "61%",
+            "50%"
           ]
         }
       },
@@ -4771,28 +4815,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rossmere Cheese Ltd in deciding whether it should fund the £75,000 ageing cellar from internal funds.",
-        "model_answer": "Point 1: Using the £30,000 surplus avoids interest [k] and keeps ownership unchanged while building the cellar asset [app], so the farmhouse cheese business gains without new debt [an].\n\nPoint 2: Spending all £30,000 of cash leaves no buffer against £130,000 of current liabilities [k], while borrowing could spread the £75,000 cost [app], protecting liquidity in Limerick [an].\n\nConclusion: The directors should use a mix of internal funds and a small loan. They should keep some cash back from the cellar spend.",
+        "question_text": "Explain why Rossmere Cheese Ltd's £85,000 of inventories is both useful and risky.",
+        "model_answer": "Inventories are current assets held for sale or production [k]. Rossmere holds £85,000 of cheese stock alongside £45,000 receivables and £30,000 cash, against £130,000 current liabilities [app]. That stock is over half the £160,000 current assets, so liquidity depends on sales [an].\n\nHolding stock lets production and customer orders be met without delay [k]. The £85,000 inventory supports sales but ties up cash needed for the £130,000 liabilities [app]. If cheese ages or demand falls, discounting may be needed and bills remain unpaid [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal funds avoid interest",
-            "Using all cash weakens liquidity"
+            "Inventories are current assets held for sale or production",
+            "Stock supports sales but ties up cash"
           ],
           "application_max_2": [
-            "£30,000 surplus for a £75,000 cellar",
-            "£130,000 current liabilities"
+            "£85,000 inventories with £45,000 receivables and £30,000 cash against £130,000 liabilities",
+            "Stock is more than half of £160,000 current assets"
           ],
           "analysis_max_2": [
-            "No new debt for farmhouse cheese storage",
-            "A cash buffer is needed for suppliers"
+            "Liquidity depends on cheese being sold",
+            "Unsold cheese may need discounting and delays cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£420,000",
+            "£85,000",
+            "£45,000",
             "£30,000",
             "£130,000",
-            "£75,000",
-            "working capital"
+            "£160,000",
+            "53%"
           ]
         }
       },
@@ -4895,28 +4942,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oundle Footwear Ltd in deciding whether it should open a new store.",
-        "model_answer": "Point 1: The gross margin has improved to 35% [k], and a new store could raise the £500,000 revenue and the £50,000 operating profit from leather shoes [app], so more sales would be won in Milan [an].\n\nPoint 2: ROCE is only 12.5% [k], so the £400,000 capital base already earns modest returns and a store may dilute them further [app], adding expansion risk [an].\n\nConclusion: The board should improve ROCE before expanding. It should open the store only if the expected returns are attractive.",
+        "question_text": "Calculate Oundle Footwear Ltd's gross profit margin and ROCE, then explain what the figures show.",
+        "model_answer": "ROCE divides operating profit by capital employed, while gross margin divides gross profit by revenue [k]. Oundle made £175,000 gross profit on £500,000 revenue and £50,000 operating profit on £400,000 capital [app]. Gross margin is 35%, up from 32%, but ROCE is only 12.5% after £125,000 of costs [an].\n\nA rising margin suggests production costs are controlled or prices have increased [k]. The three point gain sits with operating profit of just £50,000 [app]. Heavy costs between gross and operating profit leave a modest 12.5% return on £400,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improving margin supports expansion",
-            "A low ROCE suggests weak returns on new capital"
+            "Gross profit margin divides gross profit by revenue",
+            "ROCE divides operating profit by capital employed"
           ],
           "application_max_2": [
-            "35% margin on £500,000 revenue",
-            "12.5% ROCE on £400,000 in Milan"
+            "£175,000 gross profit on £500,000 revenue",
+            "£50,000 operating profit on £400,000 capital employed"
           ],
           "analysis_max_2": [
-            "A store could add revenue and profit",
-            "New capital may lower overall ROCE"
+            "Gross margin rises to 35% from 32%",
+            "ROCE of 12.5% reflects heavy operating costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "35%",
+            "£500,000",
+            "£175,000",
+            "£50,000",
+            "£400,000",
             "32%",
+            "35%",
             "12.5%",
-            "gross profit margin"
+            "£125,000"
           ]
         }
       },
@@ -7985,28 +8036,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakmere Doors Ltd in deciding whether it should buy the £22,000 saw.",
-        "model_answer": "Point 1: New equipment can reduce waste and raise margin [k], so a new saw could raise the £198,000 gross profit and the 30% margin on wooden doors in Montreal [app], improving efficiency [an].\n\nPoint 2: The purchase cost must be earned back [k], so £22,000 must be recovered [app] and if waste savings are small the return will be too low [an].\n\nConclusion: Buy only if expected waste savings exceed £22,000 a year; otherwise delay the purchase. In this case, This year gross profit is £198,000 and revenue £660,000.",
+        "question_text": "Explain why cutting waste and buying a £22,000 saw affect Oakmere Doors Ltd's gross profit differently.",
+        "model_answer": "Cost of sales is revenue minus gross profit, covering production costs [k]. Oakmere earns £660,000 revenue and £198,000 gross profit, so cost of sales is £462,000 [app]. Waste of timber or labour adds to £462,000, so cutting waste lowers cost of sales and lifts gross profit [an].\n\nA new saw is capital expenditure, not a cost of sales charge [k]. The £22,000 cost is spread through depreciation over its life [app]. Its waste savings must eventually cover the £22,000 outlay and exceed annual depreciation to raise profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can reduce waste and raise margin",
-            "The purchase cost must be earned back"
+            "Cost of sales is revenue minus gross profit and covers direct production costs",
+            "A new saw is capital expenditure not an immediate cost of sales charge"
           ],
           "application_max_2": [
-            "The £198,000 gross profit and 30% margin in Montreal",
-            "The £22,000 saw price against expected savings"
+            "£660,000 revenue with £198,000 gross profit gives £462,000 cost of sales",
+            "£22,000 saw spread through depreciation over its useful life"
           ],
           "analysis_max_2": [
-            "Less waste increases contribution from wooden doors",
-            "Small savings would leave the cost unrecovered"
+            "Cutting waste lowers cost of sales and raises gross profit",
+            "Waste savings must exceed depreciation and £22,000 outlay before adding profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "28%",
+            "£198,000",
             "£660,000",
-            "gross profit margin"
+            "28%",
+            "30%",
+            "£462,000",
+            "£22,000",
+            "70%"
           ]
         }
       },
@@ -8601,28 +8655,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tansworth Tanks Ltd in deciding whether it should invest in the welding line rather than focus on cost control.",
-        "model_answer": "Point 1: A rising ROCE shows improving returns [k], so the move from 12% to 14% and a new line could lift the £84,000 operating profit [app] and earn a return on making storage tanks in Houston [an].\n\nPoint 2: New investment can dilute ROCE if profit is slow [k], so the £110,000 outlay raises capital employed above £600,000 [app] and 14% on past results is only modest [an].\n\nConclusion: Invest only if the line raises profit quickly; otherwise concentrate on cost control to improve the existing 14%.",
+        "question_text": "Calculate Tansworth Tanks Ltd's ROCE and explain how it compares with last year's figure.",
+        "model_answer": "ROCE is operating profit divided by capital employed, shown as a percentage [k]. Tansworth earned £84,000 operating profit on £600,000 capital employed [app]. The result is 14%, against 12% last year, meaning each £100 of capital now produces £14 operating profit [an].\n\nCapital employed is the long-term funds invested in the business [k]. The £600,000 base stayed unchanged while operating profit reached £84,000 [app]. A two point rise suggests those funds are used more efficiently, although £84,000 is modest against that capital [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A rising ROCE shows improving returns",
-            "New investment can dilute ROCE if profit is slow"
+            "ROCE is operating profit divided by capital employed",
+            "Capital employed represents long-term funds invested in the business"
           ],
           "application_max_2": [
-            "ROCE moving from 12% to 14% and £84,000 profit",
-            "The £110,000 line added to £600,000 capital employed"
+            "£84,000 operating profit on £600,000 capital employed gives 14%",
+            "Last year's ROCE was 12%"
           ],
           "analysis_max_2": [
-            "Extra tank output could increase profit in Houston",
-            "Capital must earn at least the current return"
+            "Each £100 capital now generates £14 operating profit",
+            "Return improved by two percentage points year on year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14%",
+            "£84,000",
+            "£600,000",
             "12%",
-            "£110,000",
-            "ROCE"
+            "14%",
+            "£110,000"
           ]
         }
       },
@@ -9218,28 +9273,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corrib Crystal Ltd in deciding whether it should buy the £18,000 cutting tools.",
-        "model_answer": "Point 1: Better tools can raise output and margin [k], so they could lift the £156,000 gross profit [app], raising the 30% margin and the quality of cut-glass gifts in Galway [an].\n\nPoint 2: The cost must be recovered from extra sales [k], so the £18,000 outlay must be earned back [app] and the sales benefit is uncertain [an].\n\nConclusion: Buy only if the tools measurably lift output; delay the purchase if no clear increase in sales is expected. In this case, This year gross profit is £156,000 and revenue £520,000.",
+        "question_text": "Explain why Corrib Crystal Ltd's gross profit margin is more useful than gross profit alone for judging performance.",
+        "model_answer": "Gross profit margin compares gross profit with revenue across sales volumes [k]. Corrib made £156,000 gross profit from £520,000 revenue, a 30% margin [app]. That is three points above last year's 27%, showing more kept from each sale even if turnover changes [an].\n\nAbsolute gross profit can rise simply because more units sell, hiding cost problems [k]. Cost of sales was £364,000, or 70% of revenue [app]. The 30% margin shows 30 pence of gross profit remains per pound of sales, clarifying production efficiency [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better tools can raise output and margin",
-            "The cost must be recovered from extra sales"
+            "Gross profit margin compares gross profit with revenue across sales volumes",
+            "Absolute gross profit can rise with volume while hiding cost problems"
           ],
           "application_max_2": [
-            "The £156,000 gross profit and 30% margin in Galway",
-            "The £18,000 tool cost against expected sales"
+            "£156,000 gross profit from £520,000 revenue gives 30%",
+            "Cost of sales £364,000 is 70% of revenue"
           ],
           "analysis_max_2": [
-            "Higher quality could win more cut-glass orders",
-            "Uncertain sales may leave the cost unrecovered"
+            "Margin up three points from 27% last year",
+            "30p gross profit per £1 of sales shows production efficiency"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "27%",
+            "£156,000",
             "£520,000",
-            "gross profit margin"
+            "27%",
+            "30%",
+            "£364,000",
+            "70%"
           ]
         }
       },

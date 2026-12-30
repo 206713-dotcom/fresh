@@ -309,29 +309,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnside Textiles Ltd in deciding whether it should cut its price to £17.",
-        "model_answer": "Point 1: [k] A lower price defends market share. [app] Cutting from £18 to £17 narrows the gap with the £16.50 Bangladeshi rival, and with the 12% tariff gone could win European orders. [an] This could keep volume above 640,000 shirts and protect the £11,520,000 revenue.\n\nPoint 2: [k] A price cut reduces revenue per unit. [app] Cutting to £17 lowers revenue on 640,000 shirts just as shipping rises 15% and the dong falls 7%. [an] With thinner margins, the cut could reduce profit even if volume holds.",
+        "question_text": "Calculate the gap between Tarnside Textiles Ltd's £18 shirt price and the Bangladeshi rival's £16.50 and explain why it matters.",
+        "model_answer": "Price competitiveness measures how a firm's price compares with rivals [k]. Tarnside exports 640,000 shirts at £18 each, while the Bangladesh rival offers £16.50 [app]. The £1.50 gap is 9.1% above the rival price, so Tarnside is the dearer supplier [an].\n\nA larger percentage gap can lose price-sensitive buyers even if quality is good [k]. Tarnside's 12% tariff removal lowers a European buyer's import cost on 640,000 shirts [app]. Even after tariff relief, being 9.1% dearer leaves buyers a cheaper option unless Tarnside adds value [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price defends market share",
-            "A price cut reduces revenue and margins"
+            "Price competitiveness affects demand for a product",
+            "A percentage price gap shows how far a firm is above a rival"
           ],
           "application_max_2": [
-            "£17 narrows the gap to the £16.50 rival with the 12% tariff gone",
-            "Shipping up 15% and dong down 7% on 640,000 shirts"
+            "£18 against £16.50 is a £1.50 or 9.1% gap",
+            "640,000 shirts and removal of the 12% tariff"
           ],
           "analysis_max_2": [
-            "A cut could keep volume and £11,520,000 revenue",
-            "Thinner margins could cut profit even if volume holds"
+            "Tarnside is the dearer supplier by 9.1%",
+            "Buyers may switch unless lower price or value is offered"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "640,000",
+            "£18",
+            "£16.50",
+            "£1.50",
+            "9.1%",
             "12%",
             "7%",
             "15%",
-            "£16.50",
-            "Bangladesh"
+            "£17"
           ]
         }
       },
@@ -691,29 +695,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Merevale Engineering Ltd in deciding whether it should pay £24,000 to hedge its US receipts.",
-        "model_answer": "Point 1: [k] Hedging removes exchange rate risk. [app] A £24,000 fee, or 3% of £800,000, fixes the rate for receipts due in 60 days, protecting the £3,200,000 trade from a further sterling rise. [an] This gives budget certainty in Manchester despite a 9% appreciation.\n\nPoint 2: [k] Hedging costs money and may be unnecessary. [app] Sterling may not move further, and a US rival's 5% price cut already threatens exports without an extra £24,000. [an] The fee could be wasted if the rate stays steady.",
+        "question_text": "Explain why Merevale Engineering Ltd's £24,000 hedging contract carries both benefits and costs.",
+        "model_answer": "A currency hedge fixes an exchange rate in advance to cut uncertainty [k]. Merevale has £800,000 of US receipts due in 60 days and fixes the rate for a £24,000 fee [app]. The fee is 3% of receipts, so certainty costs £24,000 whatever happens to sterling [an].\n\nSterling has appreciated 9%, making US receipts worth fewer pounds [k]. Without a hedge, a further rise could cut the value of £800,000 by more than the fee [app]. Hedging protects against that risk but prevents gains if sterling later falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hedging removes exchange rate risk",
-            "Hedging costs money and may be unnecessary"
+            "A currency hedge fixes an exchange rate to reduce uncertainty",
+            "Sterling appreciation makes dollar receipts worth fewer pounds"
           ],
           "application_max_2": [
-            "£24,000 is 3% of £800,000 due in 60 days",
-            "Sterling up 9% and a US rival cut prices 5%"
+            "£800,000 US receipts due in 60 days",
+            "£24,000 fee is 3% of receipts with sterling up 9%"
           ],
           "analysis_max_2": [
-            "Fixing the rate protects the £3,200,000 trade and gives certainty",
-            "The fee is wasted if sterling stops rising"
+            "Certainty costs £24,000 regardless of rate moves",
+            "Hedging protects against further gains but blocks favourable moves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£3,200,000",
             "9%",
             "5%",
             "£800,000",
+            "60 days",
             "£24,000",
-            "Manchester"
+            "3%",
+            "dollar",
+            "sterling"
           ]
         }
       },
@@ -2712,29 +2720,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yewbank Kitchens Ltd in deciding whether it should build the £610,000 showroom rather than offer a 5% discount.",
-        "model_answer": "Point 1: A showroom could win 400 extra orders at £8,200, adding more revenue than the £410 saved by a discount [k]; with 3,400 kitchens fitted a year in Dublin, a showroom builds long-term demand [app]; the extra orders could repay the £610,000 and leave a lasting asset [an].\n\nPoint 2: Confidence has dropped 9 points and mortgage rates have risen to 4.1%, so 400 extra orders are uncertain [k]; a 5% discount worth £410 a kitchen protects volume without capital spending [app]; if demand falls, the £610,000 cannot be recovered while a discount can be withdrawn [an].",
+        "question_text": "Calculate Yewbank Kitchens Ltd's annual revenue and the value of 400 extra kitchen orders.",
+        "model_answer": "Revenue is price multiplied by quantity sold [k]. Yewbank fits 3,400 kitchens a year at an average price of £8,200 [app]. Annual revenue is £27,880,000, and 400 extra orders would add £3,280,000 [an].\n\nAdditional sales matter most when they exceed the cost of winning them [k]. The proposed showroom costs £610,000, equal to about 18.6% of the £3,280,000 extra revenue [app]. The showroom could repay its £610,000 cost within the first year if those orders arrive, though weak confidence makes that uncertain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Capital investment can win new customers and raise sales",
-            "A price discount protects sales volume when confidence falls"
+            "Revenue is price multiplied by quantity sold",
+            "Extra sales only add profit if they exceed the cost of winning them"
           ],
           "application_max_2": [
-            "400 extra orders at £8,200 against a 5% discount of £410",
-            "9-point confidence fall and 4.1% mortgage rates in Dublin"
+            "3,400 kitchens at £8,200 gives £27,880,000",
+            "400 extra orders add £3,280,000 against £610,000 showroom cost"
           ],
           "analysis_max_2": [
-            "Extra showroom orders could repay the £610,000 and leave an asset",
-            "A discount is reversible while the £610,000 showroom is not"
+            "Showroom cost is 18.6% of extra revenue",
+            "Repayment depends on uncertain consumer confidence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "3,400",
+            "£8,200",
+            "£27,880,000",
+            "400",
+            "£3,280,000",
+            "£610,000",
+            "18.6%",
+            "2.6%",
             "9 points",
             "3.2%",
             "4.1%",
-            "£610,000",
-            "Dublin"
+            "5%"
           ]
         }
       },
@@ -3716,29 +3731,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silvermoor Components Ltd in deciding whether it should move 40% of production to Hungary.",
-        "model_answer": "Point 1: Cutting lead times 30% protects the German automaker contracts and answers the faster Polish rival despite £240,000 of border costs [k]; 720,000 car parts would be made in Hungary from Bratislava [app]; reliable delivery secures next year's contracts worth more than the move [an].\n\nPoint 2: The £880,000 cost is high for only 40% of output [k]; border checks in Slovakia may be temporary, so the £240,000 problem could disappear [app]; moving part of production adds management complexity without guaranteeing orders [an].",
+        "question_text": "Calculate the annual cost of border checks per car part and explain why this per-unit figure matters.",
+        "model_answer": "Unit cost is total cost divided by output [k]. Silvermoor supplies 1,800,000 car parts a year and border checks cost £240,000 annually [app]. That equals about 13.3 pence per part, while new checks also add 3 days to deliveries [an].\n\nA small unit cost still matters on high-volume contracts [k]. 1,800,000 parts multiplied by 13.3 pence produces the full £240,000 yearly cost [app]. Absorbing that cost would reduce margins, while passing it on would weaken Silvermoor against the faster Polish rival [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shorter lead times help win and keep contracts",
-            "Relocation is costly and may solve a temporary problem"
+            "Unit cost is total cost divided by output",
+            "Small unit costs matter on high-volume contracts"
           ],
           "application_max_2": [
-            "30% lead-time cut on 720,000 parts versus £240,000 border costs",
-            "£880,000 move from Bratislava to Hungary against a faster Polish rival"
+            "£240,000 border checks across 1,800,000 car parts",
+            "3 extra days added to German deliveries"
           ],
           "analysis_max_2": [
-            "Reliable delivery secures orders from German automakers",
-            "Temporary checks would make the £880,000 unnecessary"
+            "13.3p per part accumulates to £240,000",
+            "Absorbing or passing cost damages margin or competitiveness"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3 days",
+            "1,800,000",
             "£240,000",
+            "13.3p",
+            "3 days",
+            "40%",
             "£880,000",
             "30%",
-            "Bratislava"
+            "Poland",
+            "Germany"
           ]
         }
       },
@@ -5227,29 +5246,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hartwell Machinery Ltd in deciding whether it should fund the £310,000 distributor in Sao Paulo.",
-        "model_answer": "Point 1: Local currency terms through Sao Paulo answer the 11% real fall and the rival's 7% cut, protecting £17,920,000 of sales [k]; 640 machines at £28,000 stay affordable to Brazilian buyers [app]; flexible terms keep customers during the depreciation [an].\n\nPoint 2: The £310,000 cost is high and the real may recover, making the distributor unnecessary [k]; waiting costs nothing in Milan while the currency could improve [app]; a distributor adds margin costs on every machine [an].\n\nConclusion: Fund the distributor; losing Brazilian buyers during an 11% depreciation would cost more than the £310,000 setup.",
+        "question_text": "Explain why Hartwell Machinery Ltd faces pressure from a local rival despite its £28,000 machine price.",
+        "model_answer": "A weaker buyer currency makes imports dearer in local terms [k]. The Brazilian real has fallen 11% against the pound and a local competitor has cut prices 7% [app]. Hartwell's £28,000 machines now look dearer to Brazilian buyers, giving the rival an advantage [an].\n\nPrice competition forces exporters to choose between cutting prices and losing sales [k]. Hartwell sells 640 machines a year to Brazil, worth £28,000 each [app]. Matching the 7% cut would sacrifice margin as the currency fall already squeezes returns [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local currency terms protect exports when the buyer's currency falls",
-            "Waiting may avoid setup costs if the currency recovers"
+            "A depreciating buyer currency makes imports expensive locally",
+            "Price competition forces exporters to choose between margin and sales"
           ],
           "application_max_2": [
-            "11% real fall and 7% rival cut against £17,920,000 of sales",
-            "£310,000 Sao Paulo distributor for 640 machines at £28,000"
+            "Brazilian real down 11% and local rival cut prices 7%",
+            "640 machines a year at £28,000 each"
           ],
           "analysis_max_2": [
-            "Flexible terms retain buyers during depreciation",
-            "A recovering real would make the cost unnecessary"
+            "£28,000 machines look dearer to Brazilian buyers",
+            "Matching the 7% cut would sacrifice margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "640",
+            "£28,000",
+            "£310,000",
+            "Brazil",
             "11%",
             "7%",
-            "£310,000",
-            "£17,920,000",
-            "Sao Paulo"
+            "real",
+            "£17,920,000"
           ]
         }
       },
@@ -5353,29 +5375,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fernwood Hardware Ltd in deciding whether it should fund the £460,000 loyalty scheme rather than offer a 6% discount.",
-        "model_answer": "Point 1: Keeping 12,000 customers secures future sales despite an 8% forecast drop without cutting the £88 price [k]; the £460,000 scheme targets loyalty in Porto [app]; retained customers can buy again when incomes recover [an].\n\nPoint 2: The £460,000 cost is immediate, and a 6% discount worth £5.28 could lift volume faster [k]; real incomes are 2.5% lower, so price-sensitive buyers may need cheaper tools [app]; discounts are easier to stop than a fixed programme [an].\n\nConclusion: Fund the loyalty scheme; retaining 12,000 customers is more valuable than a £5.28 discount that is hard to withdraw.",
+        "question_text": "Calculate the revenue Fernwood Hardware Ltd would lose from an 8% fall in tool sales.",
+        "model_answer": "Revenue equals price multiplied by quantity, so a volume fall reduces turnover [k]. Fernwood sells 210,000 power tools a year at £88 each, giving £18,480,000 revenue [app]. An 8% fall is 16,800 fewer tools, cutting revenue by £1,478,400 [an].\n\nLower sales also reduce the contribution available to cover fixed costs [k]. Real incomes have fallen 2.5%, pushing sales down 8% while household debt is high [app]. That £1,478,400 loss cuts profit unless costs are cut, such as by reducing stock orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty schemes retain customers and future sales",
-            "Price discounts lift volume quickly when incomes fall"
+            "Revenue equals price multiplied by quantity sold",
+            "Lower sales reduce contribution available to cover fixed costs"
           ],
           "application_max_2": [
-            "£460,000 scheme retains 12,000 customers in Porto",
-            "6% discount of £5.28 on £88 tools with 2.5% lower incomes"
+            "210,000 tools at £88 give £18,480,000 revenue",
+            "8% fall is 16,800 tools and £1,478,400 lost revenue"
           ],
           "analysis_max_2": [
-            "Loyal customers return after incomes recover",
-            "Discounts may be needed to win price-sensitive buyers"
+            "An 8% sales fall cuts turnover by £1,478,400",
+            "Profit falls unless costs or stock orders are reduced"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.5%",
+            "210,000",
+            "£88",
+            "£18,480,000",
             "8%",
+            "16,800",
+            "£1,478,400",
+            "2.5%",
             "£460,000",
             "12,000",
-            "Porto"
+            "6%"
           ]
         }
       },
@@ -5733,29 +5760,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Northgate Retail Ltd in deciding whether it should invest £1,200,000 in click-and-collect rather than close four shops.",
-        "model_answer": "Point 1: Online sales are already up 14%, and an 11% lift could repay the £1,200,000 while keeping all 32 shops open [k]; the £18,000,000 revenue base supports investment in Leeds [app]; growth avoids losing store presence [an].\n\nPoint 2: Closing four shops saves the £1,090,000 rates burden and £430,000 wage increase more quickly [k]; store sales are flat, so investment may not pay back [app]; closures cut costs when online growth is uncertain [an].\n\nConclusion: Invest in click-and-collect; store closures sacrifice revenue when online demand is growing at 14%.",
+        "question_text": "Calculate the extra annual costs Northgate Retail Ltd faces from business rates and wages.",
+        "model_answer": "A percentage rise is calculated on the previous bill, so the increase is new minus old [k]. Rates rose 9% to £1,090,000 from a £1,000,000 bill, and minimum wages add £430,000 [app]. Total extra annual cost is £520,000, made up of £90,000 rates and £430,000 wages [an].\n\nBusiness rates and wages are operating costs that reduce profit [k]. The £520,000 increase must be covered by revenue of £18,000,000 across 32 shops [app]. That is about 2.9% of £18,000,000 turnover, squeezing margins while store sales stay flat [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Online investment can exploit growing demand",
-            "Closing stores saves fixed costs quickly"
+            "Extra cost equals new bill minus previous bill",
+            "Business rates and wages are operating costs that reduce profit"
           ],
           "application_max_2": [
-            "14% online growth and an 11% lift on £18,000,000 revenue in Leeds",
-            "£1,200,000 investment versus £1,090,000 rates and £430,000 wages"
+            "Rates up 9% to £1,090,000 from £1,000,000",
+            "Minimum wage adds £430,000 across 32 shops"
           ],
           "analysis_max_2": [
-            "Growth protects the 32-shop presence",
-            "Flat store sales make closures tempting but costly long term"
+            "Total extra cost is £520,000 a year",
+            "£520,000 equals 2.9% of £18,000,000 revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "32",
+            "£18,000,000",
+            "9%",
             "£1,090,000",
+            "£1,000,000",
             "£430,000",
-            "14%",
-            "£1,200,000",
-            "Leeds"
+            "£520,000",
+            "£90,000",
+            "2.9%",
+            "14%"
           ]
         }
       },

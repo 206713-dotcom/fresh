@@ -6183,29 +6183,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Esterholt Escapes Ltd in deciding whether it should fund the 40 telephone interviews rather than the questionnaire.",
-        "model_answer": "Point 1: Cancellations are a why question, and 40 interviews at £22 each allow follow-up on the 14% rise [k]. The interviews reach people who actually cancelled, so the reasons are directly relevant [app]. Finding the true cause lets the manager fix the problem and protect sales of £780 holidays [an].\n\nPoint 2: Forty cancellers are a small group, so their reasons may not represent everyone in the 14% [k]. The questionnaire reaches 400 customers for £480 and gives countable results [app]. Without counts, the manager may over-react to one unusual complaint and misdirect the research budget [an].",
+        "question_text": "Explain why rising cancellations are damaging Esterholt Escapes Ltd.",
+        "model_answer": "[k] Cancellations remove expected revenue from holidays that were planned. [app] Cancellations have risen to 14% of 1,150 walking holidays a year sold at £780 each. [an] The 161 cancelled holidays could cost up to £125,580 in lost revenue while planning costs remain.\n\n[k] High cancellation rates may signal customer dissatisfaction that can damage reputation. [app] The manager does not know why customers are cancelling. [an] Until the cause is found and fixed, more customers may cancel and recommend other firms.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews explain why customers cancel",
-            "A small interview sample may not represent all cancellers"
+            "Cancellations remove expected revenue from holidays that were planned",
+            "High cancellation rates may signal customer dissatisfaction that can damage reputation"
           ],
           "application_max_2": [
-            "40 interviews at £22 each probing the 14% rise",
-            "400 customers reached by questionnaire for £480"
+            "14% of 1,150 walking holidays at £780 each",
+            "Manager does not know why customers are cancelling"
           ],
           "analysis_max_2": [
-            "Finding the true cause protects sales of £780 holidays",
-            "Missing counts risks over-reacting to one complaint"
+            "161 cancelled holidays could cost up to £125,580 while planning costs remain",
+            "Until the cause is fixed, more customers may cancel and recommend other firms"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£780",
+            "Esterholt Escapes",
             "14%",
-            "40",
-            "interviews",
-            "400"
+            "1,150 walking holidays",
+            "£780",
+            "161",
+            "£125,580"
           ]
         }
       },
@@ -7765,29 +7766,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrowgate Hardware in deciding whether it should match the rival by cutting its price to £42.18.",
-        "model_answer": "Point 1: Matching £42.18 removes the price gap that is pulling shoppers away [k]. Price-sensitive buyers may return, volume should recover and Marrowgate Hardware keeps its 9.1% share in a market of about 125,300 units [app]. Higher output spreads fixed costs over more units, lowering average cost [an].\n\nPoint 2: A cut from £55.50 to £42.18 reduces contribution on every tool kit sold [k]. The larger rival has lower buying costs and could cut again, so Marrowgate Hardware may lose margin without lasting share [app]. The planned £6,400 for a trade discount card would build loyalty that a price cut cannot [an].",
+        "question_text": "Explain how the market size and Marrowgate Hardware's 9.1% share affect its sales.",
+        "model_answer": "[k] Market share measures a firm's sales as a percentage of total market sales. [app] Marrowgate holds 9.1% of a market where about 125,300 units are bought each year. [an] That equals roughly 11,400 cordless tool kits sold, its current sales base.\n\n[k] A premium price only raises revenue if buyers value the product above cheaper rivals. [app] Marrowgate charges £55.50 against a rival's £42.18 for a comparable kit, a gap of £13.32. [an] If shoppers see little difference, sales may fall despite the £6,400 promotion.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching a rival's price can recover price-sensitive buyers",
-            "The rival can cut again and a price cut reduces contribution per unit"
+            "Market share measures a firm's sales as a percentage of total market sales",
+            "A premium price only raises revenue if buyers value the product above cheaper rivals"
           ],
           "application_max_2": [
-            "Keeping a 9.1% share of about 125,300 units",
-            "£6,400 for a trade discount card instead of a cut to £42.18"
+            "9.1% of about 125,300 units bought each year",
+            "£55.50 against a rival's £42.18, a gap of £13.32"
           ],
           "analysis_max_2": [
-            "Higher volume spreads fixed costs and lowers average cost",
-            "Margin can be lost without lasting share as the rival cuts again"
+            "The share equals roughly 11,400 units sold, showing the current sales base",
+            "If shoppers see little difference, sales may fall despite £6,400 promotion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marrowgate Hardware",
-            "£42.18",
-            "£55.50",
             "9.1%",
-            "£6,400"
+            "125,300 units",
+            "£55.50",
+            "£42.18",
+            "£13.32",
+            "£6,400",
+            "11,400 units"
           ]
         }
       },
@@ -10938,29 +10942,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Explain two factors Orchardgate Cider should weigh when choosing between the £5,670 promotion and a 16% price cut on its dry cider cases.",
-        "model_answer": "Point 1: The responsiveness of its customers to price [k]. If buyers are highly price-sensitive, a cut to £5.80 may win volume quickly; if they value quality, the £5,670 promotion will work better at £6.90 [app]. Evidence from past seasons and the rival's £5.66 should guide the choice [an].\n\nPoint 2: The cost and risk of each option [k]. The promotion adds £5,670 to fixed costs before any extra sale, while a 16% cut gives away £8,140 on current volume of 7,400 units [app]. The firm should compare each against the extra contribution needed and its limited cash [an].",
+        "question_text": "Explain how the cost of the proposed promotion behaves as Orchardgate Cider's sales change.",
+        "model_answer": "[k] A variable cost changes in direct proportion to the number of units sold. [app] The promotion adds £0.55 a unit, which on 7,400 cases is £4,070, plus a £1,600 fixed cost. [an] If Orchardgate sells more cases, total promotion spending rises by 55p for every extra case.\n\n[k] A fixed cost must be paid whether sales are high or low. [app] The £1,600 element of the £5,670 promotion does not change with volume. [an] In a weak season Orchardgate still pays it, raising the cost per case.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Customers' price sensitivity affects the choice",
-            "Cost and risk of each option must be weighed"
+            "A variable cost changes in direct proportion to the number of units sold",
+            "A fixed cost must be paid whether sales are high or low"
           ],
           "application_max_2": [
-            "Price cut to £5.80 against the rival's £5.66",
-            "£5,670 promotion and £8,140 given away by a 16% cut"
+            "£0.55 a unit on 7,400 cases gives £4,070 plus £1,600 fixed",
+            "£1,600 element of the £5,670 promotion"
           ],
           "analysis_max_2": [
-            "Price-sensitive buyers may respond quickly to a cut",
-            "Each option is compared with the extra contribution needed"
+            "Total promotion spending rises by 55p for every extra case sold",
+            "In a weak season the fixed sum is still paid, raising cost per case"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Orchardgate Cider",
-            "£6.90",
-            "£5.66",
+            "£0.55",
+            "7,400 cases",
+            "£4,070",
             "£1,600",
-            "7,400 units"
+            "£5,670",
+            "£6.90"
           ]
         }
       },
@@ -11773,29 +11779,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Whitlock Stationery in deciding whether it should pay £2,128 for its own random-sample survey or buy the £610 national report before the £5,800 launch.",
-        "model_answer": "Point 1: The survey answers the exact question facing Whitlock Stationery [k]. A random sample of 380 shoppers, with 304 replies, shows whether customers will pay £10.45 for hardback notebooks and how they react to the rival's £8.57 [app]. That reduces the risk of wasting the £5,800 promotion budget on a launch that fails [an].\n\nPoint 2: The survey costs £2,128, far more than £610 [k]. Response bias may still distort answers, and a poorly designed questionnaire can be worse than a professional national report [app]. The saving could instead fund part of the £5,800 promotion, and the report may be accurate enough for a small firm [an].",
+        "question_text": "Explain why pricing new notebooks above rivals could be risky for Whitlock Stationery.",
+        "model_answer": "[k] Pricing above rivals requires customers to perceive extra value. [app] Whitlock plans hardback notebooks at £10.45 while rivals sell similar goods at £8.57, a gap of £1.88. [an] Shoppers may choose the cheaper rivals unless Whitlock's notebooks look or feel better.\n\n[k] Existing market share in one product does not guarantee success in a new category. [app] Whitlock holds 22.8% of its regional market but is new to hardback notebooks. [an] Building demand may require the £5,800 promotion just to win buyers who already have cheaper options.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The survey answers the exact question about £10.45 notebooks",
-            "The survey costs £2,128 against £610 for the report"
+            "Pricing above rivals requires customers to perceive extra value",
+            "Existing market share in one product does not guarantee success in a new category"
           ],
           "application_max_2": [
-            "A random sample of 380 shoppers with 304 replies tests reaction to the £8.57 rival",
-            "The £5,800 promotion budget is at risk"
+            "Hardback notebooks at £10.45 against rivals at £8.57, a gap of £1.88",
+            "22.8% regional market share but new to hardback notebooks"
           ],
           "analysis_max_2": [
-            "Direct evidence reduces the risk of wasting £5,800",
-            "The report may be accurate enough, releasing money for promotion"
+            "Shoppers may choose cheaper rivals unless the notebooks look or feel better",
+            "Building demand may need the £5,800 promotion to win buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Whitlock Stationery",
             "£10.45",
+            "£8.57",
+            "£1.88",
+            "22.8%",
             "£5,800",
-            "£2,128",
-            "380 shoppers"
+            "hardback notebooks"
           ]
         }
       },

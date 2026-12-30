@@ -5675,29 +5675,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bickershaw Buses Ltd in deciding whether it should spend £120,000 on tracking equipment.",
-        "model_answer": "Point 1: Tracking would show where buses lose time, helping managers tackle the 9% of late journeys [k]. More reliable buses keep passengers who pay £6.00 across 285,000 journeys [app]. Better data could support timetable changes [an].\n\nPoint 2: £120,000 is more than the £98,000 annual profit, and tracking only reveals delays the company cannot control [k]. Fuel and maintenance already cost £3.20 a journey, and equipment needs its own upkeep [app]. Passengers may not notice a small improvement [an].",
+        "question_text": "Explain how the 9% late journey rate affects Bickershaw Buses Ltd's revenue and costs.",
+        "model_answer": "Late services deter passengers and reduce fare revenue [k]. Nine percent of 285,000 journeys are late, with fares of £6.00 per journey [app]. Passengers who miss connections may switch to other transport, cutting future fares [an].\n\nLateness also raises operating costs through extra fuel, overtime and complaints [k]. Variable cost is £3.20 a journey, leaving £2.80 contribution on 285,000 journeys [app]. Rising costs and falling fares together squeeze cover of the £700,000 fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "tracking identifies delays",
-            "data alone may not solve delays or justify cost"
+            "Late services deter passengers and reduce fare revenue",
+            "Lateness also raises operating costs through extra fuel, overtime and complaints"
           ],
           "application_max_2": [
-            "9% late journeys on 285,000 trips",
-            "£120,000 versus £98,000 profit"
+            "9% of 285,000 journeys are late at £6.00 per journey",
+            "£3.20 variable cost leaves £2.80 contribution on 285,000 journeys"
           ],
           "analysis_max_2": [
-            "better routes could retain passengers",
-            "uncontrollable traffic and upkeep limit gains"
+            "Passengers may switch transport, cutting future fares",
+            "Rising costs and falling fares squeeze cover of £700,000 fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bickershaw",
+            "Bickershaw Buses Ltd",
             "9%",
+            "285,000 journeys",
             "£6.00",
-            "285,000 units",
-            "£2.80"
+            "£3.20",
+            "£2.80",
+            "£700,000",
+            "late buses"
           ]
         }
       },
@@ -5797,28 +5800,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Golant Boatyard in deciding whether it should accept the £150,000 grant and move inland.",
-        "model_answer": "Point 1: The £150,000 grant would cover much of the move, and an inland park may offer cheaper rent and better road access for parts [k]. Savings on the quay lease could modernise equipment for the 3,400 repairs [app]. A business park may also allow expansion [an].\n\nPoint 2: Boats would need road transport, which is costly and risks hull damage, so owners may use a rival yard [k]. Losing 3,400 repairs at £520 would continue every year, while the £150,000 is one-off [app]. The £630,000 of quay lease and crane costs reflects a site built for water access [an].",
+        "question_text": "Explain how the £150,000 government grant could affect Golant Boatyard's cash flow and investment.",
+        "model_answer": "A grant is non-repayable cash that reduces the funding a firm must raise [k]. The £150,000 grant is offered if Golant Boatyard moves to an inland business park [app]. That cash could fund relocation without adding loan interest [an].\n\nA one-off grant does not cover higher ongoing fixed costs [k]. Golant Boatyard already has fixed costs of £630,000 a year across 3,400 repairs [app]. The yard must still earn enough contribution to cover those annual costs after the grant is spent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "grant and cheaper rent favour moving",
-            "loss of water access would lose customers"
+            "A grant is non-repayable cash that reduces the funding a firm must raise",
+            "A one-off grant does not cover higher ongoing fixed costs"
           ],
           "application_max_2": [
-            "£150,000 one-off against 3,400 repairs at £520",
-            "£630,000 quay and crane costs"
+            "£150,000 grant offered for moving to an inland business park",
+            "Fixed costs of £630,000 a year across 3,400 repairs"
           ],
           "analysis_max_2": [
-            "modernisation is possible inland",
-            "road transport and lost trade far exceed the grant"
+            "Grant cash could fund relocation without loan interest",
+            "The yard must still earn contribution to cover annual costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Golant",
-            "waterfront",
-            "3,400 units",
-            "£520"
+            "Golant Boatyard",
+            "£150,000",
+            "government grant",
+            "inland business park",
+            "£630,000",
+            "3,400 repairs",
+            "cash flow"
           ]
         }
       },
@@ -6784,29 +6790,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brindley Glassworks Ltd in deciding whether it should move to a site closer to its main customers.",
-        "model_answer": "Point 1: Shorter deliveries would cut distribution costs and protect the £11 contribution per panel [k]. A larger site could also lift output above the present 4,800 units [app]. Faster delivery may win more orders at £25 [an].\n\nPoint 2: Moving costs £39,600, and key staff may leave when the lease ends in June [k]. Rent at a new site could raise the £33,000 fixed costs, and the £14 component cost may not fall [app]. Sales may stay at 4,800 units [an].",
+        "question_text": "Explain why rising city centre rents matter to Brindley Glassworks Ltd's costs.",
+        "model_answer": "Rent is a fixed cost that must be paid whatever output is sold [k]. Brindley Glassworks Ltd pays £33,000 a year in fixed costs, with its city centre lease ending in June [app]. Higher rent would raise break-even and cut the margin per sale [an].\n\nRising overheads can force a firm to relocate before its lease ends [k]. Each unit earns £11 contribution from a £25 price and £14 variable cost across 4,800 units [app]. A rushed move could disrupt production and raise unit costs further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "closer customers lower delivery costs",
-            "moving and rent increases raise costs"
+            "Rent is a fixed cost that must be paid whatever output is sold",
+            "Rising overheads can force a firm to relocate before its lease ends"
           ],
           "application_max_2": [
-            "£11 contribution on 4,800 panels",
-            "£39,600 move against £33,000 fixed costs"
+            "Fixed costs of £33,000 a year with the lease ending in June",
+            "£25 price and £14 variable cost give £11 contribution over 4,800 units"
           ],
           "analysis_max_2": [
-            "faster delivery could raise sales",
-            "lost staff and higher rent reduce the gain"
+            "Higher rent raises break-even and reduces margin per sale",
+            "A rushed move could disrupt production and raise unit costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Brindley Glassworks Ltd",
             "£33,000",
-            "4,800 units",
+            "city centre",
+            "lease",
+            "June",
             "£25",
-            "brindley",
-            "private limited company"
+            "£14",
+            "£11",
+            "4,800 units"
           ]
         }
       },

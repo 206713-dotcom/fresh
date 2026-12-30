@@ -314,30 +314,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mombasa Salt Works Ltd in deciding whether it should build the recycling plant.",
-        "model_answer": "Point 1: [k] The £260,000 plant would recover salt from the 12% brine waste [app] from 900 tonnes a year and end harm to coastal water [an] adding revenue and meeting the new rule.\n\nPoint 2: [k] Paying the £40,000 annual charge is far cheaper in the short term [app] and 900 tonnes a year may not generate enough recovered salt to justify £260,000 [an] tying up cash.\n\nConclusion: Mombasa Salt Works Ltd should build the plant if recovered salt and a cleaner reputation justify the extra cost over time given the £40,000 a year alternative.",
+        "question_text": "Explain why the new environment rule forces Mombasa Salt Works Ltd to change its waste disposal.",
+        "model_answer": "Environmental rules require firms to internalise pollution costs their production creates [k]. Mombasa returns 12% of its brine waste to coastal water, and the new rule demands cleaner disposal [app]. Compliance turns a free disposal habit into a cost that must be budgeted [an].\n\nManagers must compare compliance options because both add to operating costs [k]. A £260,000 recycling plant would recover salt, while current disposal would cost £40,000 a year on 900 tonnes [app]. The chosen method raises costs per tonne and reduces salt profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycling recovers salt and ends pollution",
-            "The annual charge is cheaper short term"
+            "Environmental regulation makes firms pay for pollution costs",
+            "Compliance options add to operating costs"
           ],
           "application_max_2": [
-            "£260,000 plant vs £40,000 charge on 900 tonnes",
-            "12% brine waste into coastal water"
+            "12% of brine waste returned to coastal water",
+            "£260,000 recycling plant versus £40,000 annual charge on 900 tonnes"
           ],
           "analysis_max_2": [
-            "Extra salt and compliance add value",
-            "High upfront cost may not be recovered quickly"
+            "Free disposal becomes a budgeted cost",
+            "Higher cost per tonne reduces salt profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "mombasa",
-            "kenya",
+            "Mombasa",
+            "12%",
             "£260,000",
             "£40,000",
-            "12%",
-            "recycling"
+            "900 tonnes",
+            "brine"
           ]
         }
       },
@@ -442,30 +442,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Guadalajara Furniture Ltd in deciding whether it should cut its price to £105.",
-        "model_answer": "Point 1: [k] A lower £105 price could win orders and use spare capacity [app] at 8,000 desks a year and beyond [an] keeping output high and spreading the £300,000 fixed costs.\n\nPoint 2: [k] Contribution would fall from £50 to £35 per desk [app] pushing break-even above 8,000 desks [an] and risking a loss if volume does not rise enough.\n\nConclusion: Guadalajara Furniture Ltd should not cut price unless volume rises well above 8,000 desks since the current £50 contribution is safer. In this case, It sells each desk for £120, with a variable cost of £70 per desk and fixed costs of £300,000 a year.",
+        "question_text": "Explain why Guadalajara Furniture Ltd's average cost per desk is high at 8,000 desks.",
+        "model_answer": "Average cost per desk combines the £70 variable cost with fixed cost spread over output [k]. At 8,000 desks, £300,000 of fixed costs adds £37.50 each, giving £107.50 average cost [app]. Spare capacity from fallen orders means fewer desks carry the same overhead [an].\n\nSpare capacity means fixed cost per unit is higher than at full output [k]. Guadalajara sells desks for £120, leaving only £12.50 above average cost [app]. Higher output would spread the £300,000 further and widen that margin at the same price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower price can fill spare capacity",
-            "Lower contribution raises break-even and risks loss"
+            "Average cost combines variable cost with fixed cost per unit",
+            "Spare capacity raises fixed cost per unit"
           ],
           "application_max_2": [
-            "£105 price on 8,000 desks with £300,000 fixed costs",
-            "Contribution falling from £50 to £35"
+            "£300,000 fixed costs over 8,000 desks add £37.50 each",
+            "£120 price against £107.50 average cost leaves £12.50"
           ],
           "analysis_max_2": [
-            "More orders spread fixed costs",
-            "Higher break-even risks a loss without volume growth"
+            "Fewer desks carry the same overhead",
+            "Higher output spreads fixed costs and widens the margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "guadalajara",
-            "mexico",
-            "£120",
+            "Guadalajara",
             "£70",
+            "8,000",
             "£300,000",
-            "£105"
+            "£37.50",
+            "£120",
+            "£107.50"
           ]
         }
       },
@@ -569,30 +570,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Krakow Dairy Co-op in deciding whether it should buy the new sealing machines rather than run quality circles.",
-        "model_answer": "Point 1: [k] New sealing machines of £90,000 tackle the faulty seal directly [app] and could cut the 3% defect rate and 1,200 faulty cartons a week [an] quickly reducing spoilage complaints.\n\nPoint 2: [k] Quality circles at £25,000 a year may find wider problems [app] and cost far less upfront [an] so a cheaper programme might cut defects across 40,000 cartons.\n\nConclusion: Krakow Dairy Co-op should start with the £25,000 circles and buy machines only if the 3% fault rate stays high given the £90,000 alternative.",
+        "question_text": "Explain why Krakow Dairy Co-op's 3% defect rate represents a cost of poor quality.",
+        "model_answer": "Failure costs arise when faulty output causes spoilage, complaints and wasted materials [k]. A 3% defect rate on 40,000 cartons means 1,200 cartons a week are affected by faulty seals [app]. Those cartons cannot be sold and the milk and packaging already used is lost [an].\n\nPrevention costs stop defects occurring rather than detecting them afterwards [k]. The co-op can compare £90,000 on better sealing machines with £25,000 a year for quality circles [app]. Investing in prevention should reduce future failure costs but adds current spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machines address the seal fault directly",
-            "Quality circles are cheaper and broader"
+            "Failure costs arise from spoilage, complaints and wasted materials",
+            "Prevention costs stop defects occurring"
           ],
           "application_max_2": [
-            "£90,000 machines vs £25,000 a year circles on 40,000 cartons",
-            "3% defects and 1,200 faulty cartons a week"
+            "3% of 40,000 cartons is 1,200 affected cartons a week",
+            "£90,000 sealing machines versus £25,000 a year quality circles"
           ],
           "analysis_max_2": [
-            "Faster defect reduction cuts complaints",
-            "Lower-cost programme may solve wider issues"
+            "Unsellable cartons waste the milk and packaging already used",
+            "Prevention cuts future failure costs but raises current spending"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "krakow",
-            "poland",
-            "£90,000",
-            "£25,000",
+            "Krakow",
             "3%",
-            "quality"
+            "40,000",
+            "1,200",
+            "£90,000",
+            "£25,000"
           ]
         }
       },
@@ -696,30 +697,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valparaiso Logistics Ltd in deciding whether it should move inland.",
-        "model_answer": "Point 1: [k] The inland rent of £95,000 is far below £180,000 [app] cutting a major fixed cost for 15,000 parcels a month [an] and saving £85,000 a year.\n\nPoint 2: [k] At 15,000 parcels a month the £4 extra per parcel adds £720,000 a year [app] far outweighing the rent saving [an] so total delivery cost would rise sharply.\n\nConclusion: Valparaiso Logistics Ltd should stay at the port because the £4 per parcel delivery penalty removes any benefit from the cheaper inland site. In this case, It handles 15,000 parcels a month and pays £180,000 a year to rent its current port-side site.",
+        "question_text": "Explain why Valparaiso Logistics Ltd's rent is a fixed cost but its delivery charge is variable.",
+        "model_answer": "Fixed costs such as rent do not change with the volume of parcels handled [k]. Valparaiso pays £180,000 a year for its port-side site while handling 15,000 parcels a month [app]. A quiet month leaves the same rent to cover, raising fixed cost per parcel [an].\n\nVariable costs rise directly as each parcel is moved [k]. Moving inland would add £4 per parcel to 15,000 monthly parcels, which is £60,000 a month [app]. That extra charge grows with volume, whereas the £85,000 annual rent saving stays fixed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper inland rent lowers fixed cost",
-            "Extra per-parcel delivery cost raises total cost"
+            "Fixed costs do not vary with output volume",
+            "Variable costs rise directly with each unit handled"
           ],
           "application_max_2": [
-            "£95,000 vs £180,000 rent; £85,000 saving",
-            "£4 extra on 180,000 parcels a year"
+            "£180,000 annual rent with 15,000 parcels a month",
+            "£4 extra per parcel on 15,000 parcels is £60,000 a month"
           ],
           "analysis_max_2": [
-            "Lower rent improves fixed costs",
-            "£720,000 extra delivery cost outweighs the saving"
+            "A quiet month raises fixed cost per parcel",
+            "Extra variable cost grows with volume while rent saving is fixed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "valparaiso",
-            "chile",
+            "Valparaiso",
             "£180,000",
-            "£95,000",
             "15,000",
-            "£4"
+            "£4",
+            "£60,000",
+            "£85,000"
           ]
         }
       },
@@ -822,30 +823,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ajmer Textiles Ltd in deciding whether it should switch to batch production for hotel rugs.",
-        "model_answer": "Point 1: [k] Batch runs of 100 could raise output beyond 300 rugs a month [app] using the 24 weavers more efficiently on identical hotel rugs [an] lowering unit cost on the growing hotel demand.\n\nPoint 2: [k] Job production wins custom orders [app] and standard batches may deter buyers who want unique designs [an] so variety-focused customers could be lost.\n\nConclusion: Ajmer Textiles Ltd should use batches for repeat hotel rugs but keep job production for bespoke orders protecting both volumes. In this case, It employs 24 weavers and completes 300 rugs a month, each taking several days on a single loom.",
+        "question_text": "Explain how labour productivity at Ajmer Textiles Ltd could be measured and improved.",
+        "model_answer": "Labour productivity measures output produced per unit of labour over a period [k]. Ajmer's 24 weavers complete 300 rugs a month, or 12.5 rugs per weaver [app]. Because each rug takes several days on one loom, output per worker reflects efficient use of time [an].\n\nProductivity can rise through specialising tasks or better equipment [k]. Batch runs of 100 rugs could use the same 24 weavers more efficiently than one person making each rug [app]. Higher output per weaver would reduce labour cost per rug but narrow design variety [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batches raise efficiency on repeat designs",
-            "Custom orders need job production"
+            "Labour productivity measures output per worker over time",
+            "Specialisation or better equipment can raise productivity"
           ],
           "application_max_2": [
-            "Batches of 100 using 24 weavers above 300 rugs",
-            "Bespoke customers wanting unique designs"
+            "24 weavers complete 300 rugs a month, or 12.5 each",
+            "Batch runs of 100 rugs using the same 24 weavers"
           ],
           "analysis_max_2": [
-            "Higher output lowers unit cost for hotels",
-            "Standardisation may lose variety buyers"
+            "Single-loom job work limits efficient use of time",
+            "Higher output per weaver lowers labour cost per rug"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "ajmer",
-            "india",
-            "24",
-            "300",
-            "100",
-            "batch"
+            "Ajmer",
+            "24 weavers",
+            "300 rugs",
+            "12.5",
+            "100 rugs",
+            "single loom"
           ]
         }
       },
@@ -1719,29 +1720,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kaunas Electronics UAB in deciding whether it should buy the robotic arms.",
-        "model_answer": "Point 1: [k] Robots could cut the 7% faults and raise output above 18,000 boards a month [app] reducing rework on circuit boards [an] and improving quality.\n\nPoint 2: [k] The £900,000 cost is high and 20 workers lack programming skills [app] so training or redundancy is likely [an] adding cost and disruption.\n\nConclusion: Kaunas Electronics UAB should invest only if savings on 1,260 faulty boards recover the £900,000 and staff can be retrained otherwise repair the soldering process first. In this case, It has 50 workers and produces 18,000 boards a month, with a 7% fault rate from hand soldering.",
+        "question_text": "Explain why training is important before Kaunas Electronics UAB installs robotic soldering arms.",
+        "model_answer": "New capital equipment needs operatives with technical skills to programme and maintain it [k]. Kaunas has 20 long-serving workers who lack skills for the robotic arms [app]. Without retraining, the £900,000 investment could sit idle or run poorly [an].\n\nTraining also builds employee confidence and willingness to accept change [k]. The plant has 50 workers producing 18,000 boards a month and moving from hand soldering threatens routines [app]. Involving staff in learning can reduce resistance and protect quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robots cut faults and raise output",
-            "High cost and skill shortages require training"
+            "New equipment requires technical skills to program and maintain",
+            "Training builds confidence and reduces resistance to change"
           ],
           "application_max_2": [
-            "£900,000 arms vs 1,260 faulty boards a month",
-            "20 of 50 workers lacking programming skills"
+            "20 long-serving workers lack programming skills",
+            "50 workers produce 18,000 boards a month by hand soldering"
           ],
           "analysis_max_2": [
-            "Fewer faults reduce rework costs",
-            "Training and redundancy offset the saving"
+            "Without retraining the £900,000 investment may sit idle",
+            "Involving staff protects quality during the move to robots"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "kaunas",
-            "lithuania",
+            "Kaunas",
+            "20 workers",
             "£900,000",
-            "18,000",
-            "7%",
+            "50 workers",
+            "18,000 boards",
             "robotic"
           ]
         }
@@ -1847,30 +1848,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cape Town Textiles (Pty) Ltd in deciding whether it should install the filtration system.",
-        "model_answer": "Point 1: [k] The £410,000 system would recycle 90,000 litres of effluent [app] and meet the new water rules without extra transport [an] cutting water purchases on 600,000 litres a month.\n\nPoint 2: [k] Moving dyeing to a water-rich plant may be cheaper than £410,000 [app] though it adds 200 kilometres of transport each month [an] raising fuel use and emissions.\n\nConclusion: Cape Town Textiles (Pty) Ltd should install filtration if water savings on 600,000 litres outweigh the move's transport cost so the new water rules are met on site.",
+        "question_text": "Explain the social cost of Cape Town Textiles (Pty) Ltd discharging warm dye effluent.",
+        "model_answer": "Discharging warm dye effluent creates a negative externality because pollution cost falls on the coastal community [k]. Cape Town Textiles uses 600,000 litres of water a month and discharges 15% as warm effluent [app]. Local water users bear harm the company does not pay for [an].\n\nExternal costs eventually return through tougher regulation and reputation damage [k]. New water rules require action, and the firm compares £410,000 filtration with moving dyeing 200 kilometres away [app]. Delay can raise compliance costs and question its environmental record [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Filtration recycles water and ensures compliance",
-            "Moving may be cheaper but adds transport"
+            "Pollution creates a negative externality borne by the community",
+            "External costs return to the firm through regulation and reputation"
           ],
           "application_max_2": [
-            "£410,000 system recycling 90,000 litres",
-            "200 km monthly transport vs 600,000 litres used"
+            "600,000 litres a month with 15% discharged as effluent",
+            "£410,000 filtration system versus moving 200 kilometres"
           ],
           "analysis_max_2": [
-            "Lower water purchases and compliance",
-            "Extra transport raises cost and emissions"
+            "Local water users bear harm the firm does not pay for",
+            "Delay raises compliance cost and damages the environmental record"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cape town",
-            "south africa",
-            "£410,000",
-            "600,000",
+            "Cape Town",
+            "600,000 litres",
             "15%",
-            "filtration"
+            "£410,000",
+            "200 kilometres"
           ]
         }
       },
@@ -1974,30 +1974,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hermosillo Motors Ltd in deciding whether it should expand to 100,000 parts.",
-        "model_answer": "Point 1: [k] Expansion spreads £1.8 million over more parts [app] and could cut the £28 variable cost through bulk buying [an] lowering average cost on 100,000 suspension parts.\n\nPoint 2: [k] The £900,000 plant cost is risky [app] unless car makers place enough orders to absorb 100,000 parts [an] leaving costly idle capacity if demand stays near 70,000.\n\nConclusion: Hermosillo Motors Ltd should expand only with firm orders because 70,000 parts already exceed the 50,000 break-even without the extra cost. In this case, The management team believes economies of scale could cut average cost if output rises to 100,000, but this needs a £900,000 expansion of the plant and more orders from car makers.",
+        "question_text": "Explain how Hermosillo Motors Ltd's annual output of 70,000 parts affects its total costs.",
+        "model_answer": "Total variable cost is variable cost per unit multiplied by output [k]. Hermosillo makes 70,000 parts at £28 each, giving £1.96 million variable cost a year [app]. If output falls, that cost falls in proportion, protecting cash outflow [an].\n\nTotal cost is fixed cost plus variable cost, and average cost divides total by output [k]. Adding £1.8 million fixed to £1.96 million variable gives £3.76 million total cost, or £53.71 per part [app]. Selling at £64 leaves £10.29 per part above average cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion lowers average cost",
-            "Expansion needs orders to avoid idle capacity"
+            "Total variable cost equals unit variable cost times output",
+            "Average cost divides total cost by output"
           ],
           "application_max_2": [
-            "£1.8 million fixed costs and £28 variable cost",
-            "£900,000 expansion vs 70,000 parts and 50,000 break-even"
+            "70,000 parts at £28 give £1.96 million variable cost",
+            "£3.76 million total cost gives £53.71 per part against £64 price"
           ],
           "analysis_max_2": [
-            "Lower unit cost improves competitiveness",
-            "Unsold expansion capacity wastes cash"
+            "Variable cost falls in proportion when output falls",
+            "£10.29 per part remains above average cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "hermosillo",
-            "mexico",
-            "£1.8 million",
+            "Hermosillo",
+            "70,000",
             "£28",
-            "£64",
-            "£900,000"
+            "£1.96 million",
+            "£1.8 million",
+            "£3.76 million",
+            "£64"
           ]
         }
       },
@@ -2103,30 +2104,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lviv Electronics LLC in deciding whether it should buy the cameras rather than fund quality management training.",
-        "model_answer": "Point 1: [k] Cameras of £150,000 directly reduce the 8% defects [app] and the 2,000 refund claims a month [an] giving a fast check on poor soldering.\n\nPoint 2: [k] Training at £20,000 a year may fix root causes of poor soldering [app] across all 25,000 adapters [an] giving a lasting improvement for far less cash.\n\nConclusion: Lviv Electronics LLC should start with training and add cameras only if the 8% defect rate stays high given the customer's refund demand. In this case, Managers are considering £150,000 of automated optical inspection cameras alongside a £20,000 a year total quality management training scheme, with output fixed at 25,000 adapters.",
+        "question_text": "Explain how total quality management training could reduce Lviv Electronics LLC's defect rate.",
+        "model_answer": "Total quality management makes every worker responsible for getting quality right first time [k]. Lviv makes 25,000 adapters a month, and an 8% defect rate means about 2,000 faulty units [app]. Staff ownership of inspection should spot soldering faults earlier and reduce rework [an].\n\nContinuous improvement depends on training and teamwork rather than equipment alone [k]. Lviv can fund a £20,000 a year TQM scheme across the plant producing 25,000 adapters monthly [app]. Building a quality culture should reduce the poor soldering behind the refund demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cameras cut defects directly",
-            "Training addresses root causes more cheaply"
+            "Total quality management gives every worker responsibility for quality",
+            "Continuous improvement relies on training and teamwork"
           ],
           "application_max_2": [
-            "£150,000 cameras vs £20,000 a year training",
-            "8% defects and 2,000 refunds on 25,000 adapters"
+            "8% of 25,000 adapters is about 2,000 faulty units",
+            "£20,000 a year TQM scheme across 25,000 monthly output"
           ],
           "analysis_max_2": [
-            "Fast detection reduces refund claims",
-            "Root-cause training gives lasting quality"
+            "Staff ownership spots soldering faults earlier",
+            "Quality culture reduces faults behind the refund demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lviv",
-            "ukraine",
-            "£150,000",
-            "£20,000",
+            "Lviv",
+            "25,000",
             "8%",
-            "inspection"
+            "2,000",
+            "£20,000",
+            "soldering"
           ]
         }
       },
@@ -2231,30 +2232,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thessaloniki Foods SA in deciding whether it should open the northern distribution centre.",
-        "model_answer": "Point 1: [k] The centre cuts £260,000 from transport [app] and improves delivery of 12,000 tonnes [an] which could win more customers.\n\nPoint 2: [k] At £480,000 a year it adds £220,000 net cost [app] more than the £300,000 plant option's £210,000 net [an] so a second site costs more for similar benefit.\n\nConclusion: Thessaloniki Foods SA should expand the existing plant since the £90,000 saving is cheaper than a second site for similar benefit. In this case, It is choosing between a new distribution centre near its northern customers, costing £480,000 a year to run and cutting transport by £260,000, and expanding the existing plant for £300,000 with only a £90,000 transport saving.",
+        "question_text": "Explain how Thessaloniki Foods SA's new distribution centre would add to its fixed costs.",
+        "model_answer": "Fixed costs are incurred regardless of tonnage, so a distribution centre adds a standing annual commitment [k]. The northern centre costs £480,000 a year while cutting £700,000 transport spending by £260,000 [app]. That running cost must be covered before transport savings improve profit [an].\n\nFixed cost per tonne falls as more of the 12,000 tonnes pass through the centre [k]. At 12,000 tonnes, £480,000 equals £40 per tonne of annual cost [app]. If volumes grow, that £40 per tonne declines while transport savings may increase [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Northern centre cuts transport and improves service",
-            "Second site has higher net cost"
+            "Fixed costs are incurred regardless of throughput",
+            "Fixed cost per tonne falls as throughput rises"
           ],
           "application_max_2": [
-            "£260,000 transport saving on 12,000 tonnes",
-            "£480,000 centre vs £300,000 plant and £90,000 saving"
+            "£480,000 annual running cost against £260,000 transport saving",
+            "£480,000 over 12,000 tonnes equals £40 per tonne"
           ],
           "analysis_max_2": [
-            "Faster delivery may win customers",
-            "Higher net cost for similar benefit"
+            "Running cost must be covered before transport savings raise profit",
+            "Higher volumes lower the fixed cost per tonne"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "thessaloniki",
-            "greece",
-            "£700,000",
+            "Thessaloniki",
             "£480,000",
-            "12,000",
-            "£260,000"
+            "£700,000",
+            "£260,000",
+            "12,000 tonnes",
+            "£40"
           ]
         }
       },
@@ -3914,30 +3915,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sfax Olive Oil SARL in deciding whether it should install the continuous press.",
-        "model_answer": "Point 1: A continuous press could lift output beyond 800 tonnes and spread the £220,000 fixed costs, lowering unit costs [k]. With contribution of £220 a tonne, extra tonnes add strongly to profit [app]. Higher throughput could fulfil the buyer's large order for identical bottles [an].\n\nPoint 2: Retraining 12 of the 30 workers is costly and may interrupt the existing batch system [k]. Losing batch flexibility could reduce output below 800 tonnes during changeover at Sfax [app]. If the buyer's order is short-term, the investment may not be recovered [an].",
+        "question_text": "Explain why Sfax Olive Oil SARL makes a loss on its 800 tonnes of annual output.",
+        "model_answer": "A loss occurs when total costs exceed total revenue at current output [k]. Sfax earns £310 per tonne against a £90 variable cost, leaving £220 contribution on 800 tonnes [app]. That gives £176,000 contribution, which is £44,000 short of £220,000 fixed costs [an].\n\nBreak-even output rises when fixed costs are high relative to contribution per tonne [k]. Sfax needs 1,000 tonnes to cover £220,000 fixed costs, but produces only 800 [app]. The 200-tonne shortfall explains the loss and shows why volume matters [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Continuous press spreads fixed costs over more output",
-            "Retraining and loss of flexibility disrupt production"
+            "A loss occurs when total costs exceed total revenue",
+            "Break-even output depends on fixed costs relative to unit contribution"
           ],
           "application_max_2": [
-            "800 tonnes and £220,000 fixed costs with £220 contribution per tonne",
-            "12 of 30 workers retrained and the buyer's identical bottle order"
+            "£310 price less £90 variable cost gives £220 contribution on 800 tonnes",
+            "£220,000 fixed costs need 1,000 tonnes against 800 produced"
           ],
           "analysis_max_2": [
-            "Higher throughput lowers unit costs and serves large orders",
-            "Changeover risks output loss if the order is temporary"
+            "£176,000 contribution falls £44,000 short of fixed costs",
+            "The 200-tonne shortfall explains the loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "sfax",
-            "tunisia",
-            "£220,000",
-            "£90",
+            "Sfax",
             "£310",
-            "continuous press"
+            "£90",
+            "£220",
+            "800 tonnes",
+            "£176,000",
+            "£220,000",
+            "1,000 tonnes"
           ]
         }
       },
@@ -4043,30 +4046,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penang Circuit Sdn Bhd in deciding whether it should buy the £780,000 surface-mount machines.",
-        "model_answer": "Point 1: Machines would place components precisely, cutting the 5% defects and 1,100 faulty boards each month [k]. Better quality on 22,000 boards reduces rework cost and supports phone orders [app]. Savings on defects may eventually repay the £780,000 [an].\n\nPoint 2: The £780,000 price is high, and 15 operators lack the programming skills to run the machines [k]. A one-month pause would cut output of 22,000 boards and delay deliveries [app]. Training and lost output add to the effective cost [an].",
+        "question_text": "Explain why the one-month installation pause is a risk for Penang Circuit Sdn Bhd.",
+        "model_answer": "Lost production during installation reduces output and revenue without reducing fixed commitments [k]. Penang normally makes 22,000 boards a month, so a full month's pause removes that output [app]. Customers needing continuous supply may place orders elsewhere while the line is down [an].\n\nA pause also interrupts cash inflow while wages and other costs continue [k]. The firm has 40 operators and a 5% defect rate that the machines are meant to fix [app]. Training delays for 15 operators would extend revenue loss and slow payback on £780,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Precision placement cuts defect and rework costs",
-            "High price, skills gap and downtime add costs"
+            "Lost production during installation cuts revenue while fixed commitments remain",
+            "A production pause interrupts cash inflow while costs continue"
           ],
           "application_max_2": [
-            "1,100 defects on 22,000 boards at Penang",
-            "£780,000 machines, 15 untrained operators, one-month pause"
+            "22,000 boards a month lost for a full month",
+            "40 operators, 5% defect rate and 15 operators lacking skills"
           ],
           "analysis_max_2": [
-            "Lower rework may recover the investment",
-            "Lost output and training increase risk of delays"
+            "Customers may place orders elsewhere while the line is down",
+            "Training delays lengthen revenue loss and slow payback on £780,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "penang",
-            "malaysia",
-            "£780,000",
+            "Penang",
             "22,000",
+            "40 operators",
             "5%",
-            "surface-mount"
+            "15 operators",
+            "£780,000"
           ]
         }
       },
@@ -4301,29 +4304,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Celaya Auto Parts Ltd in deciding whether it should buy the £600,000 press to double output.",
-        "model_answer": "Point 1: Doubling output to 80,000 units would spread the £950,000 fixed costs and halve fixed cost per unit [k]. Current contribution of £35 a unit on 40,000 units already covers break-even of about 27,143 [app]. Larger orders could also cut the £24 variable cost [an].\n\nPoint 2: The £600,000 press needs firm orders from the two car makers to be justified [k]. Without guaranteed demand, output might stay near 40,000 units and the extra fixed cost would raise unit costs [app]. Demand risk could leave the investment underused [an].",
+        "question_text": "Explain how doubling output to 80,000 units could increase Celaya Auto Parts Ltd's total profit.",
+        "model_answer": "Profit is total contribution minus fixed costs [k]. Celaya earns £35 per unit because £59 price less £24 variable cost, so 40,000 units give £1.4 million contribution and £450,000 profit [app]. Doubling sales adds another £1.4 million contribution while existing £950,000 fixed costs stay unchanged [an].\n\nHigher output spreads existing fixed costs, but new capital spending adds fixed costs [k]. At 80,000 units, £950,000 fixed costs equal £11.88 per unit rather than £23.75 at 40,000 [app]. The £600,000 press must be recovered before extra contribution becomes net profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Economies of scale lower average fixed cost",
-            "Capital investment needs assured demand"
+            "Profit equals total contribution minus fixed costs",
+            "Higher output spreads fixed costs but new capital adds fixed cost"
           ],
           "application_max_2": [
-            "£950,000 spread over 80,000 units vs 40,000 at Celaya",
-            "£600,000 press dependent on two car makers' orders"
+            "£59 price less £24 variable cost gives £35 contribution on 40,000 units",
+            "£950,000 fixed costs equal £23.75 per unit at 40,000 and £11.88 at 80,000"
           ],
           "analysis_max_2": [
-            "Lower unit costs and possible bulk discounts raise profit",
-            "Uncertain demand risks higher costs at 40,000 units"
+            "Extra 40,000 units add £1.4 million contribution",
+            "The £600,000 press must be recovered before profit rises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "celaya",
-            "mexico",
-            "£950,000",
-            "£24",
+            "Celaya",
+            "80,000",
             "£59",
+            "£24",
+            "£35",
+            "40,000",
+            "£950,000",
             "£600,000"
           ]
         }
@@ -4688,29 +4693,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kandy Blends Co. in deciding whether it should introduce the dedicated flow line for the supermarket order.",
-        "model_answer": "Point 1: A flow line could lift output beyond 90,000 packets and fill the 20,000 identical order efficiently with 30 workers [k]. Repetition lowers unit costs and meets the supermarket's deadline [app]. Extra output could raise revenue [an].\n\nPoint 2: Offering one blend per week cuts variety for customers who buy other teas [k]. At Kandy, lost blend sales could offset the gain from the 20,000-packet order [app]. Customers may switch to rivals with more choice [an].\n\nConclusion: Kandy Blends Co. should use a flow line only for the 20,000 identical packets. It should keep batch production for other blends to preserve variety.",
+        "question_text": "Explain why Kandy Blends Co.'s current job batches suit orders for different blends.",
+        "model_answer": "Batch production makes groups of identical items before switching specification [k]. Kandy packs 90,000 packets a month across different blends with 30 workers, matching each batch to a blend [app]. This serves varied orders without keeping every blend on one continuous line [an].\n\nJob batches give flexibility to change product mix between runs [k]. The supermarket wants 20,000 identical packets, while other customers still require different blends [app]. Kandy can schedule the large run alongside smaller batches rather than dedicate a flow line weekly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow line raises output and efficiency",
-            "Less variety may lose other customers"
+            "Batch production makes groups of identical items before switching specification",
+            "Job batches give flexibility to change product mix"
           ],
           "application_max_2": [
-            "20,000 identical packets vs 90,000 monthly output with 30 workers",
-            "One blend per week reducing range at Kandy"
+            "90,000 packets a month across different blends with 30 workers",
+            "20,000 identical supermarket packets alongside varied blends"
           ],
           "analysis_max_2": [
-            "Efficient output meets the supermarket order",
-            "Lost blend sales may cancel efficiency gains"
+            "Varied orders are served without one continuous blend line",
+            "Large and small batches can be scheduled together"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "kandy",
-            "sri lanka",
-            "30",
+            "Kandy",
             "90,000",
+            "30 workers",
             "20,000",
+            "blends",
             "flow line"
           ]
         }
@@ -4817,30 +4822,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wroclaw Glass Sp. z o.o. in deciding whether it should buy the computer-controlled moulds.",
-        "model_answer": "Point 1: Computer-controlled moulds would cut the 7% breakage and 2,520 wasted jars, saving material on 36,000 jars [k]. Faster size changes would help win varied jar orders [app]. Lower waste and flexibility could increase sales [an].\n\nPoint 2: Replacing 8 of the 12 machines plus training is costly [k]. The £540,000 price is high relative to savings on 2,520 jars at Wroclaw [app]. Recovering the cost could take several years [an].\n\nConclusion: Wroclaw Glass Sp. z o.o. should invest if orders for varied jars are growing. If demand is flat, it should delay the £540,000 purchase.",
+        "question_text": "Explain how the 7% breakage rate affects Wroclaw Glass Sp. z o.o.'s production costs.",
+        "model_answer": "Breakage creates scrap costs because materials and machine time are used on unsellable jars [k]. At 36,000 jars a month, a 7% breakage rate loses about 2,520 jars [app]. Those losses add to the cost of jars that reach customers [an].\n\nDefects also raise average cost as fixed costs spread over fewer good units [k]. Wroclaw runs 12 moulding machines, with 8 replacements costing £540,000 [app]. Reducing breakage would raise sellable output from the same machine hours and lower unit cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Precision reduces breakage and changeover time",
-            "High replacement and training cost"
+            "Breakage creates scrap costs in materials and machine time",
+            "Defects raise average cost as fixed costs spread over fewer good units"
           ],
           "application_max_2": [
-            "2,520 broken jars on 36,000 output at Wroclaw",
-            "8 of 12 machines replaced for £540,000"
+            "7% of 36,000 jars is about 2,520 broken jars a month",
+            "12 moulding machines with 8 replacements costing £540,000"
           ],
           "analysis_max_2": [
-            "Lower waste plus flexibility may raise revenue",
-            "Cost recovery may be slow at current demand"
+            "Lost jars add cost to the jars that are sold",
+            "Less breakage raises sellable output and lowers unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "wroclaw",
-            "poland",
-            "£540,000",
-            "36,000",
+            "Wroclaw",
             "7%",
-            "computer-controlled"
+            "36,000",
+            "2,520",
+            "12 machines",
+            "£540,000"
           ]
         }
       },
@@ -5719,30 +5724,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mendoza Wine Co. SA in deciding whether it should install the £720,000 solar array.",
-        "model_answer": "Point 1: Solar of £720,000 would avoid £140,000 a year in coal tax and certificates on 800,000 bottles [k]. It would replace the 25% coal energy and support a green brand [app]. Annual savings would repay the cost in about five years [an].\n\nPoint 2: Green certificates at £90,000 a year are far cheaper initially than £720,000 upfront [k]. If the coal tax is delayed or removed, the firm could keep the cheaper option on 800,000 bottles [app]. A large outlay may strain cash flow [an].",
+        "question_text": "Explain why Mendoza Wine Co. SA's reliance on coal creates operating and environmental risk.",
+        "model_answer": "Fossil fuel dependence exposes firms to taxes and rising energy prices [k]. Coal supplies 25% of Mendoza's energy for 800,000 bottles, and a new rule may tax coal at £50,000 a year [app]. That cost would cut profit unless energy changes or costs are passed on [an].\n\nBurning coal creates emissions that damage environmental reputation [k]. Managers can buy green certificates for £90,000 a year or install a £720,000 solar array [app]. Customers and regulators favour low-carbon producers, so coal use could threaten sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Solar avoids both coal tax and certificate costs",
-            "Certificates are cheaper initially than solar"
+            "Fossil fuel dependence exposes firms to taxes and energy price rises",
+            "Coal emissions damage the firm's environmental reputation"
           ],
           "application_max_2": [
-            "£140,000 annual saving on 800,000 bottles with 25% coal energy",
-            "£90,000 certificates vs £720,000 solar cost"
+            "Coal supplies 25% of energy for 800,000 bottles with a possible £50,000 tax",
+            "£90,000 annual green certificates versus £720,000 solar array"
           ],
           "analysis_max_2": [
-            "Savings recover the cost in about five years",
-            "Policy uncertainty makes the cheaper option attractive"
+            "Higher energy tax cuts profit unless passed on",
+            "Customers and regulators favour low-carbon producers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "mendoza",
-            "argentina",
-            "£720,000",
-            "£90,000",
+            "Mendoza",
             "25%",
-            "solar"
+            "800,000",
+            "£50,000",
+            "£90,000",
+            "£720,000"
           ]
         }
       },
@@ -6235,30 +6240,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrakesh Rugs SARL in deciding whether it should use batch teams for the hotel order.",
-        "model_answer": "Point 1: Batch teams could produce the 150 identical rugs faster using the 26 looms [k]. Specialisation may lift output above 780 rugs and meet the hotel deadline [app]. Higher output could increase revenue [an].\n\nPoint 2: Losing handmade uniqueness could damage the premium brand on the 780 rugs [k]. Customers who value one-artisan rugs may switch to rivals [app]. A weaker brand could lower prices [an].\n\nConclusion: Marrakesh Rugs SARL should use batch teams only for the 150 hotel rugs. It should keep job production for unique designs to protect the brand.",
+        "question_text": "Explain how Marrakesh Rugs SARL's 26 looms limit its monthly output.",
+        "model_answer": "Output capacity is limited by the number of looms and time each job takes [k]. Marrakesh has 26 looms producing 780 rugs a month, or 30 rugs per loom [app]. Because one artisan weaves each rug start to finish, a loom waits until it is complete [an].\n\nJob production is labour-intensive and gives low throughput per worker [k]. The hotel chain wants 150 identical rugs, which equals five months of output from one loom [app]. Large orders would need longer hours or more looms unless work is reorganised [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch specialisation speeds up identical orders",
-            "Job production preserves handmade uniqueness"
+            "Output capacity is limited by looms and time per job",
+            "Job production is labour-intensive with low throughput"
           ],
           "application_max_2": [
-            "150 identical rugs on 26 looms at Marrakesh",
-            "Unique design appeal across 780 rugs"
+            "26 looms produce 780 rugs a month, or 30 per loom",
+            "Hotel order for 150 identical rugs"
           ],
           "analysis_max_2": [
-            "Faster output meets the hotel order",
-            "Standardisation may erode premium prices"
+            "A loom cannot start another rug until the current one is done",
+            "Large orders need longer hours, more looms or reorganisation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "marrakesh",
-            "morocco",
-            "26",
-            "780",
-            "150",
-            "batch"
+            "Marrakesh",
+            "26 looms",
+            "780 rugs",
+            "30 rugs",
+            "150 rugs",
+            "one artisan"
           ]
         }
       },
@@ -6874,29 +6879,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bilbao Steel SA in deciding whether it should move inland near the iron ore mines.",
-        "model_answer": "Point 1: Rent of £360,000 instead of £580,000 saves £220,000 a year on 45,000 tonnes [k]. Being near iron ore mines could cut material costs and improve supply [app]. Lower input costs may improve competitiveness [an].\n\nPoint 2: Transport of 45,000 tonnes adds £310,000 a year, more than the £220,000 saving [k]. Moving 90 kilometres inland moves the works away from shipyard customers at the port [app]. Distance may lose orders [an].\n\nConclusion: Bilbao Steel SA should stay at the port. Transport and market access outweigh the cheaper inland rent.",
+        "question_text": "Explain how Bilbao Steel SA's annual rent affects its cost per tonne.",
+        "model_answer": "Rent is a fixed cost, so its effect per tonne falls as output rises [k]. Bilbao pays £580,000 rent at its port works and produces 45,000 tonnes, giving £12.89 per tonne [app]. The whole rent must be recovered from those tonnes whether or not capacity is full [an].\n\nTransport is a variable location cost rising with distance and tonnage [k]. Moving 90 kilometres inland adds £310,000 to move 45,000 tonnes, or £6.89 per tonne [app]. That added cost must be set against the £8.00 per tonne inland rent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper rent and local ore cut costs",
-            "Transport and distance from shipyards deter moving"
+            "Fixed rent per tonne falls as output rises",
+            "Transport is a variable location cost that rises with distance and tonnage"
           ],
           "application_max_2": [
-            "£220,000 saving on 45,000 tonnes near mines",
-            "£310,000 transport and 90 km from shipyards"
+            "£580,000 rent over 45,000 tonnes gives £12.89 per tonne",
+            "£310,000 transport over 45,000 tonnes gives £6.89 per tonne"
           ],
           "analysis_max_2": [
-            "Lower inputs may improve competitiveness",
-            "Extra transport and lost market access raise net costs"
+            "Rent must be recovered from 45,000 tonnes regardless of capacity",
+            "Added transport cost offsets the £8.00 inland rent per tonne"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "bilbao",
-            "spain",
+            "Bilbao",
             "£580,000",
-            "£360,000",
+            "45,000 tonnes",
+            "£12.89",
             "£310,000",
+            "£6.89",
             "90 kilometres"
           ]
         }
@@ -7003,30 +7009,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tetouan Ceramics SARL in deciding whether it should create a dedicated line for the hotel order.",
-        "model_answer": "Point 1: A dedicated line could lift output beyond 6,000 tiles and serve the 1,500 hotel tiles efficiently [k]. Repetition cuts changeover time at Tetouan [app]. Faster output may win more hotel orders [an].\n\nPoint 2: Reserving 8 of the 20 kilns limits other patterns and may lose variety-seeking buyers [k]. With fewer kilns flexible, output of other tiles could fall below 6,000 [app]. Lost variety may offset the hotel gain [an].\n\nConclusion: Tetouan Ceramics SARL should dedicate a line only if the hotel order is recurring. If it is a one-off, other kilns should stay flexible.",
+        "question_text": "Explain why reserving 8 of Tetouan Ceramics SARL's 20 kilns reduces its flexibility.",
+        "model_answer": "Dedicating capacity to one customer reduces the ability to switch output to other patterns [k]. Tetouan has 20 kilns and makes 6,000 tiles a month, while the hotel group wants 1,500 identical tiles [app]. Reserving 8 kilns for that pattern leaves only 12 for all other designs [an].\n\nIdle capacity raises the fixed cost borne by remaining output [k]. If the hotel order slows, 40% of Tetouan's kiln capacity could have no work [app]. The plant would spread kiln costs over fewer tiles and lose variety smaller customers expect [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Dedicated line raises efficiency for one pattern",
-            "Reserving kilns cuts flexibility and variety"
+            "Dedicating capacity to one customer reduces flexibility to make other patterns",
+            "Idle capacity raises fixed cost per unit of remaining output"
           ],
           "application_max_2": [
-            "1,500 hotel tiles on a line from 6,000 monthly output",
-            "8 of 20 kilns tied to one pattern at Tetouan"
+            "8 of 20 kilns reserved for 1,500 hotel tiles",
+            "40% of kiln capacity dedicated to one pattern"
           ],
           "analysis_max_2": [
-            "Faster output may attract more hotel orders",
-            "Lost variety may cancel the efficiency gain"
+            "Only 12 kilns remain for other designs",
+            "If the order slows, kiln costs spread over fewer tiles"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "tetouan",
-            "morocco",
-            "20",
-            "6,000",
-            "1,500",
-            "dedicated line"
+            "Tetouan",
+            "8 kilns",
+            "20 kilns",
+            "6,000 tiles",
+            "1,500 tiles",
+            "40%"
           ]
         }
       },
@@ -7132,30 +7138,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cluj-Napoca Optics SRL in deciding whether it should buy the £760,000 grinders.",
-        "model_answer": "Point 1: New grinders could cut 1,200 rejects and speed changes on 20,000 lenses [k]. Saved material and faster setup may win varied orders [app]. Savings on rejects could repay the £760,000 over time [an].\n\nPoint 2: The £760,000 cost is high, with a three-week pause and 14 operators needing retraining [k]. Lost output may delay deliveries of 20,000 lenses [app]. Training adds to the effective cost [an].\n\nConclusion: Cluj-Napoca Optics SRL should invest if savings on 1,200 lenses repay £760,000. It should schedule the pause in a quiet period.",
+        "question_text": "Explain why Cluj-Napoca Optics SRL's 6% rejection rate matters to its customers.",
+        "model_answer": "Customers expect lenses to meet surface quality standards because scratches affect optical performance [k]. Cluj-Napoca makes 20,000 lenses a month, and 6% are rejected for scratches, which is 1,200 lenses [app]. If scratched lenses reach buyers, returns and complaints damage trust in the supplier [an].\n\nRejections also lengthen lead times and reduce reliable delivery [k]. A 6% rejection rate means usable output is only about 18,800 lenses from 20,000 started [app]. Customers awaiting orders may switch to a supplier with more dependable quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grinders cut rejects and setup time",
-            "High cost, pause and retraining delay returns"
+            "Customers expect lenses to meet surface quality standards",
+            "Rejections lengthen lead times and reduce delivery reliability"
           ],
           "application_max_2": [
-            "1,200 rejects of 20,000 lenses at Cluj-Napoca",
-            "£760,000 cost, three-week pause and 14 operators"
+            "6% of 20,000 lenses is 1,200 rejected lenses",
+            "Usable output of about 18,800 lenses from 20,000 started"
           ],
           "analysis_max_2": [
-            "Material savings may recover the cost",
-            "Lost output reduces short-term benefit"
+            "Scratched lenses reaching buyers cause returns and lost trust",
+            "Customers may switch to a more dependable supplier"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cluj-napoca",
-            "romania",
-            "£760,000",
-            "20,000",
+            "Cluj-Napoca",
             "6%",
-            "computer-controlled"
+            "20,000",
+            "1,200",
+            "18,800",
+            "scratches"
           ]
         }
       },
@@ -7261,30 +7267,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Semarang Plastics Ltd in deciding whether it should buy the £300,000 reprocessing machine.",
-        "model_answer": "Point 1: The £300,000 machine uses 168,000 off-spec sheets, adding saleable wrapping from the 1.4 million total [k]. It avoids 250 kilometres of transport to the recycler [app]. Reclaimed wrapping could generate revenue that offsets the cost [an].\n\nPoint 2: Exporting waste costs only £40,000 a year, much less than £300,000 upfront [k]. The £40,000 route is certain, while sales of reclaimed wrapping are uncertain [app]. The machine's savings may take years to appear [an].\n\nConclusion: Semarang Plastics Ltd should buy the machine if reclaimed wrapping from 168,000 sheets earns more than £40,000 a year. Otherwise it should keep the recycler contract.",
+        "question_text": "Explain why Semarang Plastics Ltd's 12% off-spec output is costly for the business.",
+        "model_answer": "Off-spec production wastes materials and labour that generate no sales revenue [k]. Semarang makes 1.4 million sheets a year, and 12% off-spec means 168,000 sheets discarded [app]. Discarded sheets still consume inputs and machine time that could make saleable wrapping [an].\n\nWaste disposal adds cost that reduces margin on good output [k]. Exporting waste to a recycler 250 kilometres away costs £40,000 a year against a £300,000 reprocessing machine [app]. Disposal expense and wasted materials raise the effective cost of every sheet sold [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reprocessing creates output and avoids transport",
-            "External recycler is cheaper initially"
+            "Off-spec output wastes materials and labour without sales revenue",
+            "Waste disposal adds cost that reduces margin on good output"
           ],
           "application_max_2": [
-            "£300,000 machine using 168,000 of 1.4 million sheets at Semarang",
-            "£40,000 a year and 250 kilometres to recycler"
+            "12% of 1.4 million sheets is 168,000 discarded sheets",
+            "£40,000 a year export to a recycler 250 kilometres away"
           ],
           "analysis_max_2": [
-            "New wrapping sales may recover the cost",
-            "Certain £40,000 cost may be lower risk"
+            "Discarded sheets consume inputs and machine time",
+            "Disposal and waste raise the cost of every sheet sold"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "semarang",
-            "indonesia",
-            "£300,000",
-            "£40,000",
+            "Semarang",
+            "1.4 million",
             "12%",
-            "reprocessing"
+            "168,000",
+            "£40,000",
+            "250 kilometres"
           ]
         }
       },
@@ -7390,30 +7396,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Queretaro Radiators Ltd in deciding whether it should install the £700,000 robotic line.",
-        "model_answer": "Point 1: Variable cost would fall to £32, raising contribution to £50 and cutting break-even to 22,000 units from 25,000 [k]. At 38,000 units, each radiator adds more profit [app]. Extra margin could repay the £700,000 [an].\n\nPoint 2: The £700,000 line raises fixed costs above £1.1 million [k]. Unless orders grow beyond 38,000 units, the higher fixed costs may not be covered [app]. Demand risk makes the investment uncertain [an].\n\nConclusion: Queretaro Radiators Ltd should invest only with firm new orders. If demand stays at 38,000 units, it should delay the purchase.",
+        "question_text": "Explain why the £700,000 robotic line would add to Queretaro Radiators Ltd's fixed costs.",
+        "model_answer": "Capital equipment such as a robotic line creates depreciation, an annual fixed cost charged against profit [k]. The £700,000 line adds to Queretaro's existing £1.1 million fixed costs each year [app]. Profit falls by the annual depreciation charge unless sales volume covers it [an].\n\nHigher fixed costs raise break-even output and operating risk [k]. Queretaro makes 38,000 radiators, and the lower £32 variable cost would lift contribution from £44 to £50 [app]. Even so, the line needs extra orders to cover old fixed costs and the new charge [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and profit",
-            "Higher fixed costs need more orders"
+            "Capital equipment creates annual depreciation as a fixed cost",
+            "Higher fixed costs raise break-even output and operating risk"
           ],
           "application_max_2": [
-            "£50 contribution and 22,000 break-even on 38,000 units",
-            "£700,000 line added to £1.1 million fixed costs"
+            "£700,000 robotic line added to £1.1 million existing fixed costs",
+            "38,000 radiators and contribution rising from £44 to £50"
           ],
           "analysis_max_2": [
-            "Extra £6 a unit may repay the line",
-            "Uncertain demand may leave costs uncovered"
+            "Profit falls by depreciation unless volume covers it",
+            "Extra orders must cover old and new fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "queretaro",
-            "mexico",
+            "Queretaro",
+            "£700,000",
             "£1.1 million",
-            "£38",
-            "£82",
-            "£700,000"
+            "38,000",
+            "£32",
+            "£44",
+            "£50"
           ]
         }
       },
@@ -9042,30 +9049,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belfast Components Ltd in deciding whether it should buy the £150,000 polishing machines rather than train staff.",
-        "model_answer": "Point 1: [k] Equipment fixes the physical cause of poor finishes. [app] The £150,000 machines directly smooth finishes behind 4,800 returns among 80,000 hinges. [an] Consistent quality cuts £36,000 in monthly credits and protects customer trust.\n\nPoint 2: [k] Training is cheaper and may improve inspection. [app] Training 26 staff for £22,000 is much cheaper than £150,000 and could improve how finishes are checked. [an] If rough finishes come from missed inspection, training fixes the cause with far less capital at risk.\n\nConclusion: Belfast should train staff first and add machines if the 6% returns remain high. This limits spending while the cheaper option is tested against the £36,000 credit cost.",
+        "question_text": "Explain how Belfast Components Ltd's £36,000 monthly credits affect its cash flow.",
+        "model_answer": "Refunds and credits are cash outflows that reduce money retained from sales [k]. Belfast pays £36,000 a month in credits on 6% of 80,000 hinges returned, which is 4,800 hinges [app]. That £36,000 leaves monthly, cutting cash available for wages and materials [an].\n\nPreventing returns protects cash flow more cheaply than repeated credits [k]. The £150,000 polishing machines are a one-off capital cost, whereas £36,000 monthly totals £432,000 a year [app]. Cutting the return rate would stop that recurring outflow and reduce external finance needs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Equipment fixes the cause of poor surface quality",
-            "Training is cheaper and may improve inspection"
+            "Refunds and credits are cash outflows reducing retained sales revenue",
+            "Preventing returns protects cash flow more cheaply than repeated credits"
           ],
           "application_max_2": [
-            "£150,000 machines address 4,800 returns on 80,000 hinges",
-            "£22,000 training for 26 staff versus £150,000"
+            "6% of 80,000 hinges is 4,800 returned hinges",
+            "£36,000 monthly credits equal £432,000 a year against £150,000 machines"
           ],
           "analysis_max_2": [
-            "Smoother finishes cut £36,000 credits and protect trust",
-            "Better inspection may fix the cause at lower capital risk"
+            "Credits reduce cash available for wages and materials",
+            "Fewer returns stop the recurring outflow and reduce finance needs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "belfast",
-            "united kingdom",
-            "£150,000",
-            "£22,000",
+            "Belfast",
+            "£36,000",
             "6%",
-            "polishing"
+            "80,000",
+            "4,800",
+            "£150,000",
+            "£432,000"
           ]
         }
       },

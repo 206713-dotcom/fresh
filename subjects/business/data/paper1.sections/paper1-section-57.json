@@ -3360,28 +3360,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrel Haulage Ltd in deciding whether it should cut driver hours.",
-        "model_answer": "Point 1: Shorter hours save wages against the £858,000 revenue fall [k]. With loads down 13%, the 96 drivers in Nottingham are not fully used [app]. Savings protect the £5,742,000 revenue [an].\n\nPoint 2: Cutting hours with 5.2% inflation may lose drivers and reduce service [k]. The £210,000 surcharge remains whatever hours are worked [app]. Idle trucks still cost money [an].\n\nConclusion: Reduce hours temporarily rather than idle trucks, keeping the team together. Restore hours when construction activity recovers. In this case, Kestrel Haulage Ltd is a private limited company moving aggregates in Nottingham, United Kingdom, with 96 drivers and revenue of £6,600,000 a year.",
+        "question_text": "Explain why Kestrel Haulage Ltd's costs are rising despite the Bank holding rates at 5.0%.",
+        "model_answer": "Inflation is a sustained rise in the price level, pushing up wages and fuel [k]. Kestrel faces 5.2% inflation, a £210,000 fuel surcharge and a Bank rate held at 5.0% [app]. Those costs squeeze margins on £6,600,000 revenue unless passed to customers [an].\n\nHigher interest rates raise borrowing costs and dampen demand [k]. At 5.0%, loans stay expensive while weaker construction has cut loads by 13% [app]. Falling loads reduce revenue as wages for 96 drivers and fuel costs rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hours cut saves wages",
-            "May lose drivers"
+            "Inflation is a sustained rise in the general price level",
+            "Higher interest rates raise borrowing costs and dampen demand"
           ],
           "application_max_2": [
-            "£858,000 revenue fall and 96 drivers in Nottingham",
-            "5.2% inflation and £210,000 surcharge"
+            "5.2% inflation and a £210,000 fuel surcharge",
+            "Bank rate held at 5.0% and construction loads cut 13%"
           ],
           "analysis_max_2": [
-            "Savings protect £5,742,000 revenue",
-            "Idle trucks still cost money"
+            "Costs squeeze margins unless passed to customers",
+            "Falling loads reduce revenue as 96 drivers' wages rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "96",
+            "£6,600,000",
+            "5.2%",
+            "5.0%",
             "13%",
-            "£5,742,000",
             "£210,000",
-            "5.2%"
+            "Bank"
           ]
         }
       },
@@ -3727,28 +3730,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowvale Care Ltd in deciding whether it should raise fees by 5%.",
-        "model_answer": "Point 1: A 5% rise recovers lost £1,200,000 funding and covers £172,500 interest [k]. Fees support the £15,300,000 revenue and 340 staff in Leeds [app]. Higher fees protect vacant-bed costs [an].\n\nPoint 2: With 3.9% inflation, higher fees may lose private residents in Leeds [k]. A 5% rise may be unaffordable for families [app]. Losing residents would worsen the empty-bed problem [an].\n\nConclusion: Raise fees for private residents only, keeping council places affordable. Protect the £1,200,000 funding relationship while recovering costs privately.",
+        "question_text": "Explain how inflation at 3.9% and interest rates at 5.75% could squeeze Willowvale Care Ltd's finances.",
+        "model_answer": "Inflation raises the prices of wages, food and energy that care homes must buy [k]. Willowvale employs 340 staff and faces 3.9% inflation while paying 5.75% interest on a £3,000,000 loan [app]. Rising staff and supply costs erode the margin between fees and operating costs [an].\n\nInterest rates determine the cost of servicing borrowed money [k]. The £3,000,000 loan at 5.75% costs roughly £172,500 a year in interest [app]. That fixed cash cost must be paid before any surplus, reducing funds available for resident care [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fee rise recovers funding",
-            "May lose residents"
+            "Inflation raises the price of wages, food and energy",
+            "Interest rates determine the cost of servicing borrowed money"
           ],
           "application_max_2": [
-            "5% covers £1,200,000 and £172,500 on £15,300,000",
-            "3.9% inflation and 340 staff in Leeds"
+            "340 staff facing 3.9% inflation",
+            "£3,000,000 loan at 5.75% costs about £172,500 yearly"
           ],
           "analysis_max_2": [
-            "Covers vacant-bed costs",
-            "Losing residents worsens empty beds"
+            "Rising staff and supply costs erode fee margins",
+            "Fixed interest must be paid before any surplus"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "340",
+            "£15,300,000",
             "£1,200,000",
-            "340 staff",
-            "5%",
-            "Leeds"
+            "5.75%",
+            "3.9%",
+            "£3,000,000",
+            "£172,500"
           ]
         }
       },
@@ -4831,27 +4837,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redwood Automotive Ltd in deciding whether it should take the £2,000,000 loan.",
-        "model_answer": "Point 1: Machinery could cut steel waste and reduce reliance on pricey steel [k]. The £35,600,000 revenue in Detroit depends on competitive parts [app]. Cheaper machinery helps absorb the 19% steel rise [an].\n\nPoint 2: £125,000 interest at 6.25% is costly with orders down 11% [k]. A recession fear makes borrowing risky for 420 staff [app]. Raising prices 7% may be safer than new debt [an].\n\nConclusion: Raise prices 7% first, and borrow only if savings exceed £125,000. Compare machinery savings with the £2,000,000 loan cost.",
+        "question_text": "Explain how a recession fear and higher interest rates could affect Redwood Automotive Ltd.",
+        "model_answer": "A recession is a period of falling output and rising unemployment [k]. Redwood faces an 11% cut in orders from car makers while interest is 6.25% [app]. Fear of recession makes car makers delay purchases, so revenue on £35,600,000 sales may fall further [an].\n\nHigher interest rates make loans dearer and discourage investment [k]. At 6.25% new borrowing costs more, while steel prices jumped 19% and 420 staff must be paid [app]. Rising finance and material costs combined with falling orders squeeze profit and make expansion risky [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machinery cuts steel reliance",
-            "Loan interest costly"
+            "A recession is a period of falling output and weaker demand",
+            "Higher interest rates make loans dearer and discourage investment"
           ],
           "application_max_2": [
-            "£35,600,000 revenue and 19% steel rise in Detroit",
-            "£125,000 interest at 6.25% with orders down 11%"
+            "Orders from car makers cut 11% with interest at 6.25%",
+            "Steel prices up 19% and 420 staff to pay"
           ],
           "analysis_max_2": [
-            "Helps absorb steel price rise",
-            "Price rise may be safer in recession"
+            "Recession fear makes buyers delay purchases",
+            "Falling orders and higher costs squeeze profit and make expansion risky"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "420",
+            "£35,600,000",
+            "6.25%",
             "19%",
             "11%",
-            "£35,600,000",
+            "£2,000,000",
             "Detroit"
           ]
         }

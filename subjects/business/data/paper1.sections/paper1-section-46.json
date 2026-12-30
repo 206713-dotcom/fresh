@@ -185,29 +185,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tobo Lake Fisheries in deciding whether it should pay £2,400 for face-to-face interviews rather than rely on the 150 survey replies.",
-        "model_answer": "Point 1: Interviews could reach the 350 shoppers who ignored the survey [k], so they could explain why 40 preferred frozen fillets before the owners change the £7 tilapia pack [app], giving richer evidence for a product decision [an].\n\nPoint 2: £2,400 is a large sum for a partnership selling 1,800 packs a week at £7 [k], and interviews with a few Kampala shoppers may still be too small to represent all buyers [app], so the cost may not improve the decision [an].",
+        "question_text": "Explain how Tobo Lake Fisheries could use its survey findings to develop its product range.",
+        "model_answer": "Market research can reveal customer preferences that guide product development [k]. At Tobo Lake Fisheries, 40 of 150 survey replies preferred frozen fillets [app]. A frozen option could appeal to that group alongside the existing smoked tilapia [an].\n\nResearch can also help a business segment its customers by identifying different tastes [k]. The firm sells 1,800 packs a week at £7 to Kampala markets [app]. Offering both smoked and frozen fish could serve separate buyer groups without abandoning the core product [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews can reach non-respondents",
-            "Research cost must be justified"
+            "Market research reveals customer preferences that guide product development",
+            "Research can help a business segment customers by identifying different tastes"
           ],
           "application_max_2": [
-            "Reach 350 silent shoppers to explain 40 frozen-fillet preferences",
-            "£2,400 cost for 1,800 packs at £7 in Kampala"
+            "40 of 150 survey replies preferred frozen fillets",
+            "1,800 packs a week at £7 to Kampala markets"
           ],
           "analysis_max_2": [
-            "Richer evidence supports a product change",
-            "A small sample may still not represent all buyers"
+            "Frozen option could appeal to that group alongside smoked tilapia",
+            "Both products could serve separate buyer groups"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "500 shoppers",
+            "tobo",
             "150 replies",
-            "40",
-            "£7"
+            "500 shoppers",
+            "£7",
+            "£2,400",
+            "Tobo Lake Fisheries",
+            "Uganda",
+            "Kampala",
+            "1,800 packs",
+            "frozen fillets",
+            "30%",
+            "40"
           ]
         }
       },
@@ -1085,29 +1092,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rift Valley Ceramics in deciding whether it should fit a £6,000 kiln rather than cut the price to £15.",
-        "model_answer": "Point 1: A finer finish can defend the £18 price against £12 pots [k], so it may recover the 200 orders lost this month from Nakuru hotels [app], protecting the price on the 1,200 pots sold [an].\n\nPoint 2: The £6,000 kiln nearly doubles the £3,600 lost on 200 pots at £18 [k], and hotels may keep choosing the cheaper zircon rival whatever the finish [app], so the cost may not pay back [an].\n\nConclusion: Ask hotels whether they would pay for better finishing before buying, a £15 price test is a cheaper first move to defend sales.",
+        "question_text": "Explain why the fall of 200 orders is significant for Rift Valley Ceramics.",
+        "model_answer": "Revenue is the income a business earns from selling its output [k]. Selling 200 fewer pots at £18 removes £3,600 of monthly revenue from Rift Valley Ceramics [app]. The partnership has less cash to cover its costs and repay any investment [an].\n\nA fall in output can also spread fixed costs over fewer units [k]. The partners are already considering a £6,000 kiln for the business [app]. With fewer pots sold, that fixed outlay would be harder to absorb [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better finish can defend a higher price",
-            "High kiln cost may not pay back"
+            "Revenue is the income a business earns from selling its output",
+            "A fall in output spreads fixed costs over fewer units"
           ],
           "application_max_2": [
-            "£18 price versus £12 zircon pots for 200 lost orders",
-            "£6,000 kiln versus £3,600 lost revenue"
+            "200 fewer pots at £18 removes £3,600 monthly revenue",
+            "£6,000 kiln under consideration"
           ],
           "analysis_max_2": [
-            "Protecting £18 preserves revenue on 1,200 pots",
-            "Hotels may still choose on price so cost may not pay back"
+            "Less cash to cover costs and repay investment",
+            "Fixed outlay becomes harder to absorb with fewer pots"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£12",
+            "rift valley",
             "£18",
-            "200",
+            "£12",
             "£6,000",
-            "1,200"
+            "1,200",
+            "Rift Valley Ceramics",
+            "Kenya",
+            "Nakuru",
+            "£15",
+            "200 pots",
+            "200"
           ]
         }
       },
@@ -1212,28 +1225,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tashkent Silk Route Tours in deciding whether it should spend £3,000 on interpreter-led interviews rather than use the answers already collected.",
-        "model_answer": "Point 1: Interviews could explain the 30 requests and reach tourists who ignored the questionnaire [k], so the owner could design the £90 tour around real motives instead of thin written answers [app], reducing the risk of a wrong redesign [an].\n\nPoint 2: £3,000 is over three weeks of revenue on 140 places at £90 [k], and interviews with a few Tashkent tourists still cannot cover all visitors [app], so the extra evidence may not justify the cost [an].\n\nConclusion: Add one evening walk first and watch bookings, commission the £3,000 study only if demand still looks uncertain.",
+        "question_text": "Explain how the questionnaire request for evening walks could guide Tashkent Silk Route Tours' service development.",
+        "model_answer": "Customer feedback can identify unmet needs that a business might turn into a new service [k]. Thirty of the 100 usable questionnaires asked for evening walks while the firm sells 140 places a week at £90 [app]. A guided evening walk could attract those visitors and raise revenue [an].\n\nA new service must fit existing operations and capacity [k]. The owner currently runs city tours for 140 visitors a week in Tashkent [app]. Adding evening walks would require staff time and would only suit visitors interested in later outings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Interviews add depth and reach non-respondents",
-            "High cost must be justified"
+            "Customer feedback can identify unmet needs for a new service",
+            "A new service must fit existing operations and capacity"
           ],
           "application_max_2": [
-            "Explain 30 requests among 100 answers for the £90 tour",
-            "£3,000 versus 140 places at £90 in Tashkent"
+            "30 of 100 usable questionnaires asked for evening walks",
+            "140 places a week at £90 in Tashkent"
           ],
           "analysis_max_2": [
-            "Real motives reduce redesign risk",
-            "A few interviews cannot cover all visitors"
+            "Evening walk could attract those visitors and raise revenue",
+            "Evening walks need staff time and suit only some visitors"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
+            "tashkent",
+            "100",
             "400 tourists",
-            "30",
             "£90",
+            "£3,000",
+            "Tashkent Silk Route Tours",
+            "Uzbekistan",
+            "Tashkent",
+            "140 places",
+            "100 usable answers",
+            "evening walks",
+            "25%",
+            "30",
             "140"
           ]
         }
@@ -1597,29 +1619,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ubud Balinese Spices in deciding whether it should spend £5,000 on in-store displays rather than cut the price to £7.",
-        "model_answer": "Point 1: Displays could stop shoppers choosing the £6 packs [k], so they may recover the 250 orders lost this month while keeping the £9 price for Bali hotels [app], protecting revenue per pack [an].\n\nPoint 2: £5,000 is more than twice the £2,250 lost on 250 packs at £9 [k], and hotel buyers may not shop where displays appear [app], so the spend may not recover the lost orders [an].\n\nConclusion: Try the £7 price first, pay for displays only if a hotel buyer confirms the packs are seen there.",
+        "question_text": "Explain why the supermarket's £6 pack creates pressure on Ubud Balinese Spices' sales.",
+        "model_answer": "When a cheaper substitute is available, some buyers move away from a higher-priced product [k]. Ubud Balinese Spices faces a supermarket pack at £6 and sold 250 fewer packs this month [app]. That lost volume reduces the revenue earned from hotels in Bali [an].\n\nDemand is price elastic when buyers are very responsive to price changes [k]. At £9 a pack, the business depends on 1,600 monthly sales [app]. Switching buyers would cut revenue unless the owner responds with price or promotion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Displays can defend sales without a price cut",
-            "High display cost may not pay back"
+            "A cheaper substitute can move buyers away from a higher-priced product",
+            "Demand is price elastic when buyers are very responsive to price changes"
           ],
           "application_max_2": [
-            "£6 packs versus £9 blend after 250 lost orders in Bali",
-            "£5,000 cost versus £2,250 lost revenue"
+            "Supermarket pack at £6 and 250 fewer packs sold this month",
+            "£9 pack and 1,600 monthly sales"
           ],
           "analysis_max_2": [
-            "Protecting £9 preserves revenue per pack",
-            "Displays may miss where hotel buyers shop"
+            "Lost volume reduces revenue from hotels in Bali",
+            "Switching buyers cut revenue unless price or promotion responds"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6",
+            "ubud",
             "£9",
-            "250",
+            "£6",
             "£5,000",
-            "1,600"
+            "1,600",
+            "Ubud Balinese Spices",
+            "Indonesia",
+            "Bali",
+            "£7",
+            "250 fewer packs",
+            "250"
           ]
         }
       },
@@ -1724,29 +1752,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antananarivo Vanilla Growers in deciding whether it should pay £3,600 for a packaging trial rather than use the tasting results already gathered.",
-        "model_answer": "Point 1: A trial could test whether the 250 small-jar preferences become real orders [k], so it would give firmer evidence before changing the pack for the 700 jars sold at £25 to Antananarivo bakers [app], reducing the risk of a failed change [an].\n\nPoint 2: £3,600 is over five months of revenue from 700 jars at £25 [k], and the tasting already gives a clear signal of preference [app], so more research may be poor value [an].\n\nConclusion: Make a small batch of jars before paying £3,600, scale up only if bakers actually place orders.",
+        "question_text": "Explain how the tasting results could inform Antananarivo Vanilla Growers' product and pricing decisions.",
+        "model_answer": "Market research can reveal the product features customers prefer [k]. In the tasting of 500 bakers, 250 preferred small jars [app]. Offering smaller jars could make the vanilla more appealing to that half of the sample [an].\n\nResearch can also show how sensitive buyers are to price [k]. Another 200 bakers said price mattered most while the firm sells 700 jars at £25 [app]. That signals a risk that future price rises could reduce demand from bakers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A trial converts preference into real evidence",
-            "High cost may not be worth it"
+            "Market research can reveal the product features customers prefer",
+            "Research can show how sensitive buyers are to price"
           ],
           "application_max_2": [
-            "Test 250 small-jar preferences for 700 jars at £25",
-            "£3,600 cost versus revenue from 700 jars"
+            "250 of 500 bakers preferred small jars",
+            "200 bakers said price mattered most and 700 jars sell at £25"
           ],
           "analysis_max_2": [
-            "Real orders reduce change risk",
-            "Tasting may already be enough so cost is poor value"
+            "Smaller jars could appeal to half the sample",
+            "Future price rises could reduce baker demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "antananarivo",
             "500 bakers",
-            "250",
-            "200",
             "£25",
-            "700 jars"
+            "£3,600",
+            "700 jars",
+            "Antananarivo Vanilla Growers",
+            "Madagascar",
+            "Antananarivo",
+            "250",
+            "small jars",
+            "200"
           ]
         }
       },
@@ -2107,29 +2141,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mombasa Dhows Ltd in deciding whether it should pay £4,500 for a new website rather than reduce the trip price to £39.",
-        "model_answer": "Point 1: A better website could recover the 20 places lost each week [k], so it could keep the £45 price against the £35 rival in Mombasa [app], protecting revenue per place [an].\n\nPoint 2: £4,500 equals five weeks of the £900 lost weekly [k], and tourists may still choose on price [app], so the website may not recover the 20 bookings [an].\n\nConclusion: Try £39 for a month before paying £4,500, invest in the site only if bookings remain weak.",
+        "question_text": "Explain why the loss of 20 bookings a week matters for Mombasa Dhows Ltd.",
+        "model_answer": "Revenue is the money received from selling goods or services [k]. Losing 20 bookings a week at £45 removes £900 of weekly revenue from Mombasa Dhows Ltd [app]. The operator has less income to cover crew and fuel costs [an].\n\nLost bookings also leave unused capacity on the sailing trips [k]. The firm normally sells 90 places a week before the rival's £35 charge [app]. Empty seats still incur operating costs and weaken the profit margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better website can recover lost bookings",
-            "High site cost may not pay back"
+            "Revenue is the money received from selling goods or services",
+            "Lost bookings leave unused capacity on trips"
           ],
           "application_max_2": [
-            "£45 price versus £35 rival after 20 lost places",
-            "£4,500 versus £900 weekly loss in Mombasa"
+            "20 bookings a week at £45 equals £900 lost weekly revenue",
+            "90 places a week against the rival's £35 charge"
           ],
           "analysis_max_2": [
-            "Protecting £45 preserves revenue per place",
-            "Price-sensitive tourists may ignore the website"
+            "Less income covers crew and fuel costs",
+            "Empty seats still incur costs and weaken margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£35",
+            "mombasa",
             "£45",
-            "20",
+            "£35",
             "£4,500",
-            "90"
+            "90",
+            "Mombasa Dhows Ltd",
+            "Kenya",
+            "Mombasa",
+            "£39",
+            "90 places",
+            "20",
+            "20 places"
           ]
         }
       },
@@ -2234,29 +2275,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plovdiv Yoghurt Dairy in deciding whether it should spend £2,000 on more tasting events rather than launch using the results already collected.",
-        "model_answer": "Point 1: More events could check whether the 180 positive tasters represent the buyers of 6,000 pots [k], so the £2 launch would rest on wider evidence before a risky change [app], reducing the chance of failure [an].\n\nPoint 2: £2,000 is a large sum for £2 pots [k], and 120 tasters already said they would pay more [app], so more tasting may add little to the 180 positive results [an].\n\nConclusion: Launch a limited batch first, pay £2,000 for extra tasting only if that batch sells poorly.",
+        "question_text": "Explain why Plovdiv Yoghurt Dairy's existing sales could help launch a new flavour.",
+        "model_answer": "An established distribution network can help a new product gain trial [k]. Plovdiv sells 6,000 pots a week at £2 to shops in the city [app]. Shops already stocking the brand may be more willing to display a fruit flavour [an].\n\nExisting brand recognition reduces the cost of launching a variant [k]. The dairy already supplies shops across Plovdiv [app]. A known brand may encourage shoppers to try the new pot without heavy promotion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More testing can validate a launch",
-            "Extra cost may add little evidence"
+            "An established distribution network can help a new product gain trial",
+            "Existing brand recognition reduces the cost of launching a variant"
           ],
           "application_max_2": [
-            "Check 180 of 600 tasters against 6,000 £2 pots",
-            "£2,000 cost versus 120 willing to pay more"
+            "6,000 pots a week at £2 to city shops",
+            "Existing supply of shops across Plovdiv"
           ],
           "analysis_max_2": [
-            "Wider evidence reduces launch risk",
-            "Existing results may already be enough"
+            "Shops already stocking brand may display a fruit flavour",
+            "Known brand may encourage trial without heavy promotion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "plovdiv",
             "600 shoppers",
-            "180",
-            "120",
             "£2",
-            "6,000"
+            "£2,000",
+            "6,000",
+            "Plovdiv Yoghurt Dairy",
+            "Bulgaria",
+            "Plovdiv",
+            "6,000 pots",
+            "180",
+            "120"
           ]
         }
       },
@@ -2361,29 +2408,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valencia Paella Pans in deciding whether it should spend £7,600 on free engraving rather than cut the price to £48.",
-        "model_answer": "Point 1: Engraving can distinguish the £55 pan from the £42 discount [k], so it could recover the 140 restaurant orders lost this month in Valencia [app], defending the higher price [an].\n\nPoint 2: £7,600 is almost the whole £7,700 lost on 140 pans at £55 [k], so nearly every lost order must return to justify the spend [app], which is a high risk [an].\n\nConclusion: Try the £48 price first because it costs nothing upfront, add engraving only if orders keep falling.",
+        "question_text": "Explain why demand from restaurants can change quickly for Valencia Paella Pans.",
+        "model_answer": "Restaurant orders depend on how many diners eat at those restaurants [k]. Orders this month were 140 pans below the usual 1,100 at Valencia Paella Pans [app]. If fewer diners eat out, restaurants delay replacing pans and cancel orders [an].\n\nRestaurants place occasional bulk orders rather than many small purchases [k]. A £55 price is charged on every pan supplied to Valencia restaurants [app]. A handful of restaurant accounts switching away could therefore remove a sizeable share of monthly demand [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Engraving can defend a premium price",
-            "Cost nearly equals all lost revenue"
+            "Restaurant orders depend on how many diners eat at those restaurants",
+            "Restaurants place occasional bulk orders rather than many small purchases"
           ],
           "application_max_2": [
-            "£55 pan versus £42 discount after 140 lost orders",
-            "£7,600 versus £7,700 lost revenue in Valencia"
+            "140 pans below the usual 1,100 at Valencia Paella Pans this month",
+            "£55 charged on every pan supplied to Valencia restaurants"
           ],
           "analysis_max_2": [
-            "Distinctiveness can recover orders",
-            "Almost every lost order must return to justify cost"
+            "Fewer diners lead restaurants to delay replacing pans and cancel orders",
+            "A handful of switching restaurant accounts can remove a sizeable share of demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "valencia",
             "£55",
-            "£48",
             "£42",
             "£7,600",
-            "£7,700"
+            "1,100",
+            "Valencia Paella Pans",
+            "Spain",
+            "Valencia",
+            "£48",
+            "140 pans",
+            "£7,700",
+            "140"
           ]
         }
       },
@@ -2868,29 +2922,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Johannesburg Township Art in deciding whether it should spend £6,300 on a gallery showing.",
-        "model_answer": "Point 1: Promotion can demonstrate the value of an original product over a cheap print [k]; a showing would let galleries compare the canvas scenes with £18 prints, potentially recovering the 90 lost sales [app]; if buyers value originality, the private limited company can hold £35 and earn more per piece [an].\n\nPoint 2: A promotional event is a large cost relative to recent losses [k]; £6,300 is double the £3,150 lost on 90 pieces, so many extra canvases must sell [app]; if galleries still prefer cheap prints, the private limited company loses both the £6,300 and the sales [an].",
+        "question_text": "Explain why 90 fewer pieces sold is a concern for Johannesburg Township Art.",
+        "model_answer": "Revenue is calculated by multiplying price by quantity sold [k]. At £35 a piece, 90 fewer sales removes £3,150 of monthly revenue from Johannesburg Township Art [app]. The artists have less cash to buy materials and pay themselves [an].\n\nGalleries are an important channel that can influence future orders [k]. The company normally sells 720 pieces a month to galleries in Johannesburg [app]. Lower sales may make galleries less willing to display or reorder the work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Promotion can show the value of an original product against a cheaper substitute.",
-            "A promotional event is a large cost relative to lost revenue."
+            "Revenue is calculated by multiplying price by quantity sold",
+            "Galleries are an important channel that can influence future orders"
           ],
           "application_max_2": [
-            "£6,300 is double the £3,150 lost on 90 canvases at £35.",
-            "A showing would let Johannesburg galleries compare canvases with £18 prints."
+            "90 fewer pieces at £35 removes £3,150 monthly revenue",
+            "720 pieces a month sold to Johannesburg galleries"
           ],
           "analysis_max_2": [
-            "If originality wins, holding £35 protects revenue per canvas.",
-            "If prints still win, the private limited company loses the £6,300 as well as the sales."
+            "Artists have less cash to buy materials and pay themselves",
+            "Galleries may be less willing to display or reorder work"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "johannesburg",
             "£35",
-            "£29",
             "£18",
             "£6,300",
-            "£3,150"
+            "720",
+            "Johannesburg Township Art",
+            "720 pieces",
+            "90 fewer",
+            "£29",
+            "gallery showing",
+            "£3,150",
+            "90",
+            "galleries"
           ]
         }
       },
@@ -4901,29 +4963,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penang Nutmeg Confectionery in deciding whether it should spend £5,200 on a packaging redesign.",
-        "model_answer": "Point 1: Better packaging can defend a price and attract buyers [k]; a redesign could hold the £13 price and recover the 260 boxes lost to the £9 rival in Georgetown [app]; if shoppers notice the new box, sales may recover [an].\n\nPoint 2: Redesign is more expensive than the loss [k]; £5,200 exceeds the £3,380 lost on 260 boxes, so many extra sales are needed [app]; if price is the issue, the new box will not win buyers back [an].",
+        "question_text": "Explain why Penang Nutmeg Confectionery may struggle to match a rival selling at £9.",
+        "model_answer": "A sole trader usually has limited finance compared with larger competitors [k]. Penang Nutmeg Confectionery would need £5,200 for a packaging redesign or accept a cut from £13 to £11 [app]. Limited funds make a major marketing response harder to sustain [an].\n\nSmall firms can face higher average costs because fixed costs spread over fewer boxes [k]. The owner sells 2,200 boxes a month while the rival charges £9 [app]. Cutting price close to the rival may therefore squeeze already thin margins [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Better packaging can defend a price and attract buyers.",
-            "A redesign can cost more than the sales lost."
+            "A sole trader usually has limited finance compared with larger competitors",
+            "Small firms can face higher average costs over fewer units"
           ],
           "application_max_2": [
-            "£5,200 exceeds the £3,380 lost on 260 boxes at £13.",
-            "Georgetown shops stock sweets from the £9 rival."
+            "£5,200 redesign or a cut from £13 to £11",
+            "2,200 boxes a month against the rival's £9 price"
           ],
           "analysis_max_2": [
-            "A noticed new box could recover sales at £13.",
-            "If price is the issue, packaging will not help."
+            "Limited funds make a major response harder to sustain",
+            "Cutting near the rival's price may squeeze thin margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "penang",
             "£13",
-            "£11",
             "£9",
             "£5,200",
-            "£3,380"
+            "2,200",
+            "Penang Nutmeg Confectionery",
+            "2,200 boxes",
+            "260 fewer",
+            "£11",
+            "packaging",
+            "£3,380",
+            "260 boxes",
+            "Georgetown"
           ]
         }
       },
@@ -9668,29 +9738,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrakech Spice Bazaar in deciding whether it should spend £3,900 on a market sign.",
-        "model_answer": "Point 1: [k] Investing in a market sign could help Marrakech Spice Bazaar compete with the supermarket rather than rely on price alone. [app] It sells 1,800 customers a month at £9 to customers in Marrakech, while the supermarket charges £6 and 210 fewer customers were bought. [an] A stronger offer could justify the £9 price, win back some lost sales and protect the £1,890 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 210 fewer customers represent £1,890 of lost revenue a month, and spending £3,900 on a market sign is a large sum for Marrakech Spice Bazaar. [an] A cut to £7 would be a cheaper first step and could recover sales sooner, whereas £3,900 would need many extra customers to pay for itself.",
+        "question_text": "Explain how personal customer service could help Marrakech Spice Bazaar compete with the supermarket.",
+        "model_answer": "Personal service can add value that a self-service supermarket cannot easily match [k]. Marrakech Spice Bazaar serves 1,800 customers a month at £9 while the supermarket sells at £6 [app]. Friendly advice on spices may justify the higher price for some shoppers [an].\n\nGood service also builds customer loyalty and repeat visits [k]. The stall attracted 210 fewer customers this month [app]. Repairing relationships through personal attention could recover some lost footfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Personal service adds value that self-service supermarkets struggle to match",
+            "Good service builds customer loyalty and repeat visits"
           ],
           "application_max_2": [
-            "Marrakech Spice Bazaar sells 1,800 customers a month at £9 against the supermarket's £6, having lost 210 customers",
-            "The 210 fewer customers cost £1,890 a month, while spending £3,900 on a market sign is large"
+            "1,800 customers a month at £9 against the supermarket's £6",
+            "210 fewer customers this month"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £9 and recover 210 customers, protecting £1,890",
-            "Cutting to £7 is cheaper and faster, but £3,900 needs many extra customers to be repaid"
+            "Friendly spice advice may justify the higher price",
+            "Personal attention could recover lost footfall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6",
+            "marrakech",
+            "1,800 customers",
             "£9",
-            "210",
+            "£6",
             "£3,900",
-            "1,800 customers"
+            "Marrakech Spice Bazaar",
+            "1,800 customers a month",
+            "Marrakech",
+            "210"
           ]
         }
       },
@@ -10160,29 +10234,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Siem Reap Craft Schools in deciding whether it should spend £3,900 on a training bench.",
-        "model_answer": "Point 1: [k] Investing in a training bench could help Siem Reap Craft Schools compete with the souvenir shop rather than rely on price alone. [app] It sells 560 carvings a month at £28 to customers in Siem Reap, while the souvenir shop charges £20 and 65 fewer carvings were bought. [an] A stronger offer could justify the £28 price, win back some lost sales and protect the £1,820 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 65 fewer carvings represent £1,820 of lost revenue a month, and spending £3,900 on a training bench is a large sum for Siem Reap Craft Schools. [an] A cut to £24 would be a cheaper first step and could recover sales sooner, whereas £3,900 would need many extra carvings to pay for itself.",
+        "question_text": "Explain why quality training could help Siem Reap Craft Schools justify its £28 carving price.",
+        "model_answer": "Skilled workers can produce higher-quality goods that stand out from cheaper alternatives [k]. Siem Reap Craft Schools trains woodcarvers and sells 560 carvings a month at £28 [app]. Visitors who value craftsmanship may pay more than the £20 souvenir shop price [an].\n\nA reputation for authentic local craft can build word of mouth among tourists [k]. The partnership sold 65 fewer carvings this month [app]. Stronger craft standards could help attract buyers willing to pay a premium again [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "Skilled workers can produce higher-quality goods that stand out",
+            "A reputation for authentic local craft builds word of mouth"
           ],
           "application_max_2": [
-            "Siem Reap Craft Schools sells 560 carvings a month at £28 against the souvenir shop's £20, having lost 65 carvings",
-            "The 65 fewer carvings cost £1,820 a month, while spending £3,900 on a training bench is large"
+            "560 carvings a month at £28 versus the £20 shop price",
+            "65 fewer carvings sold this month"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £28 and recover 65 carvings, protecting £1,820",
-            "Cutting to £24 is cheaper and faster, but £3,900 needs many extra carvings to be repaid"
+            "Visitors who value craftsmanship may pay more",
+            "Stronger standards could attract buyers willing to pay a premium"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20",
+            "siem reap",
+            "560 carvings",
             "£28",
-            "65",
+            "£20",
             "£3,900",
-            "560 carvings"
+            "Siem Reap Craft Schools",
+            "560 carvings a month",
+            "Siem Reap",
+            "65"
           ]
         }
       },
@@ -11639,29 +11717,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gaborone Craft Market in deciding whether it should spend £3,800 on better stalls.",
-        "model_answer": "Point 1: [k] Investing in better stalls could help Gaborone Craft Market compete with the supermarket rather than rely on price alone. [app] It sells 720 buyers a month at £20 to customers in Gaborone, while the supermarket charges £15 and 85 fewer buyers were bought. [an] A stronger offer could justify the £20 price, win back some lost sales and protect the £1,700 of revenue at stake.\n\nPoint 2: [k] A large one-off cost may not be worthwhile if customers mainly choose the cheapest option. [app] The 85 fewer buyers represent £1,700 of lost revenue a month, and spending £3,800 on better stalls is a large sum for Gaborone Craft Market. [an] A cut to £17 would be a cheaper first step and could recover sales sooner, whereas £3,800 would need many extra buyers to pay for itself.",
+        "question_text": "Explain how the craft market atmosphere could help Gaborone Craft Market compete with the supermarket.",
+        "model_answer": "An attractive shopping atmosphere can create an experience that self-service retailers lack [k]. Gaborone Craft Market serves 720 buyers a month at £20 while the supermarket sells at £15 [app]. Browsing stalls and meeting makers may justify part of the higher price [an].\n\nA local craft image can also strengthen the market's brand and repeat trade [k]. It lost 85 buyers this month after the supermarket opened [app]. Promoting handmade local goods could win back shoppers who value originality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing can strengthen a business's competitive position against a cheaper rival",
-            "A large cost may not pay off if customers buy mainly on price"
+            "An attractive shopping atmosphere creates an experience self-service retailers lack",
+            "A local craft image can strengthen brand and repeat trade"
           ],
           "application_max_2": [
-            "Gaborone Craft Market sells 720 buyers a month at £20 against the supermarket's £15, having lost 85 buyers",
-            "The 85 fewer buyers cost £1,700 a month, while spending £3,800 on better stalls is large"
+            "720 buyers a month at £20 against the supermarket's £15",
+            "85 fewer buyers this month"
           ],
           "analysis_max_2": [
-            "An improved offer could defend £20 and recover 85 buyers, protecting £1,700",
-            "Cutting to £17 is cheaper and faster, but £3,800 needs many extra buyers to be repaid"
+            "Browsing stalls may justify part of the higher price",
+            "Promoting handmade goods could win back shoppers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15",
+            "gaborone",
+            "720 buyers",
             "£20",
-            "85",
+            "£15",
             "£3,800",
-            "720 buyers"
+            "Gaborone Craft Market",
+            "720 buyers a month",
+            "Gaborone",
+            "85"
           ]
         }
       },

@@ -4824,28 +4824,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanmore Precision in deciding continuing to spend £180,000 a year on eight apprentices.",
-        "model_answer": "Point 1: The scheme produces skilled staff who understand aircraft parts [k], and 90% stay, so each retained apprentice at £22,500 is cheaper than external recruitment [app], giving a pipeline for the 130-person workforce [an].\n\nPoint 2: £180,000 is a large annual sum [k], and only 40% of staff completed the separate £46,000 courses, suggesting training is not always valued at Stanmore Precision [app], so the money might be better spent on pay [an].\n\nConclusion: The apprenticeship should continue because 90% retention is strong evidence of value; Stanmore Precision should review the £46,000 courses where completion is only 40%.",
+        "question_text": "Explain why Stanmore Precision's spending on off-the-job courses may have been poor value.",
+        "model_answer": "[k] Training only adds value when staff complete it and use the new skills. [app] Stanmore spent £46,000 on off-the-job courses last year but only 40% of staff completed them. [an] Most of that money produced no completed qualification or improved performance, wasting scarce funds.\n\n[k] Off-the-job courses remove employees from production while they study. [app] Stanmore employs 130 staff making precision aircraft parts and released workers for these courses. [an] Cover must be found or output drops, adding disruption costs on top of the £46,000 fee.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Apprenticeships produce loyal skilled staff",
-            "Other training spending shows poor completion"
+            "Training only adds value when staff complete it and use the new skills",
+            "Off-the-job courses remove employees from production while they study"
           ],
           "application_max_2": [
-            "£180,000 for eight apprentices at Stanmore Precision",
-            "90% stay while only 40% completed £46,000 courses"
+            "£46,000 spent on courses with only 40% completing them",
+            "130 staff making precision aircraft parts released for courses"
           ],
           "analysis_max_2": [
-            "Retained apprentices avoid repeated recruitment",
-            "Low completion suggests some training is wasted"
+            "Most of the money produced no qualification or improved performance",
+            "Cover must be found or output drops, adding disruption costs to the fee"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "90%",
-            "eight school leavers",
+            "Stanmore Precision",
+            "£46,000",
+            "40%",
+            "off-the-job courses",
             "130 staff",
-            "Stanmore Precision"
+            "aircraft parts"
           ]
         }
       },
@@ -6302,28 +6304,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brackenmoor Care Home in deciding whether it should spend the £36,000 on higher pay rather than on training and recognition.",
-        "model_answer": "Point 1: Maslow argues that basic needs must be met first [k], and £36,000 split among 80 staff gives only £450 each, a small rise that may still leave pay near the district minimum [app], so it may not reduce 25% turnover [an].\n\nPoint 2: Herzberg treats pay as a hygiene factor, while training and recognition are motivators [k], and with nine vacancies staff need to feel valued to care for 60 residents [app], so recognition may cut turnover more [an].",
+        "question_text": "Explain why the 9 vacant care assistant posts are a problem for Brackenmoor Care Home.",
+        "model_answer": "[k] Staff shortages reduce the time and attention each carer can give residents. [app] Nine care assistant posts are vacant while 80 staff look after 60 elderly residents. [an] Remaining carers may rush meals and hygiene support, risking resident safety and inspection results.\n\n[k] Vacancies increase the workload of remaining staff, leading to stress and more absence. [app] Brackenmoor already has turnover of 25% and absence of 7.5%, with 9 posts unfilled. [an] Overworked carers may leave or take sick leave, worsening the shortage and raising wage costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Maslow: basic needs must be met before higher needs",
-            "Herzberg: pay prevents dissatisfaction but motivators drive effort"
+            "Staff shortages reduce the time and attention each carer can give residents",
+            "Vacancies increase the workload of remaining staff, leading to stress and more absence"
           ],
           "application_max_2": [
-            "£36,000 across 80 staff is about £450 each",
-            "Nine vacancies and 60 elderly residents at Brackenmoor Care Home"
+            "Nine care assistant posts vacant while 80 staff care for 60 residents",
+            "Turnover 25%, absence 7.5% and 9 posts unfilled"
           ],
           "analysis_max_2": [
-            "A small rise may leave turnover at 25%",
-            "Recognition may better address the causes of leaving"
+            "Rushed meals and hygiene support risk resident safety and inspection results",
+            "Overworked carers leave or take sick leave, worsening the shortage and raising wage costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brackenmoor Care Home",
-            "lowest wage in the district",
             "9 care assistant posts",
-            "60 elderly residents"
+            "60 elderly residents",
+            "80 staff",
+            "25%",
+            "7.5%"
           ]
         }
       },
@@ -6922,28 +6926,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corranth Engineering in deciding whether it should let managers approve spending up to £5,000.",
-        "model_answer": "Point 1: Delegation frees 144 hours a year of the director's time [k], and with 12 managers waiting days for approval at Corranth Engineering [app], turbine component orders would move at the pace of production [an].\n\nPoint 2: Managers may overspend or duplicate orders [k], and with 260 employees the director loses a clear view of cash when 15% turnover already raises risk [app], so control may matter more than speed [an].\n\nConclusion: Approval up to £5,000 should be delegated, provided managers send a monthly spending report.",
+        "question_text": "Explain how the managing director's control of purchasing affects Corranth Engineering.",
+        "model_answer": "[k] Senior managers who handle routine tasks neglect strategic duties. [app] The managing director spends 3 hours a week approving purchases at Corranth. [an] Those hours could be used for planning or winning wind turbine contracts, so the firm loses opportunities.\n\n[k] Centralised approval reduces managers' sense of responsibility and slows work. [app] Twelve managers wait days for the managing director's decision on purchasing. [an] They may feel untrusted and stop taking initiative, leaving Corranth less able to respond to customers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation saves senior time and speeds work",
-            "Delegation reduces central control of spending"
+            "Senior managers who handle routine tasks neglect strategic duties",
+            "Centralised approval reduces managers' sense of responsibility and slows work"
           ],
           "application_max_2": [
-            "144 hours a year on approvals and 12 managers waiting",
-            "260 employees and 15% turnover at Corranth Engineering"
+            "Managing director spends 3 hours a week approving purchases",
+            "Twelve managers wait days for approval"
           ],
           "analysis_max_2": [
-            "Faster orders keep wind turbine production on schedule",
-            "Overspending and weak cash control may result"
+            "Those hours could be used for planning or winning contracts, so opportunities are lost",
+            "Managers feel untrusted and stop taking initiative, reducing responsiveness"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Corranth Engineering",
-            "£5,000",
+            "managing director",
+            "3 hours a week",
             "12 managers",
-            "15%"
+            "purchasing",
+            "260 employees"
           ]
         }
       },
@@ -7173,28 +7179,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skellwater Advertising in deciding whether the partners should require one written status report per client each week at Skellwater Advertising.",
-        "model_answer": "Point 1: Written reports create a record and confirm decisions [k], so 104 reports a month would settle disputes for the 26 clients [app], protecting fee income [an].\n\nPoint 2: Writing reports takes 38 staff away from creative work [k], and creatives may see them as bureaucracy that stifles the idea-sharing that wins pitches [app], so campaign quality could fall [an].\n\nConclusion: Weekly reports should be required, provided a short standard template limits the time cost. In this case, Labour turnover is 19%, absence is 3.9% and 4 account handler vacancies are open.",
+        "question_text": "Explain why unconfirmed decisions could damage Skellwater Advertising's client relationships.",
+        "model_answer": "[k] In service businesses, client trust depends on reliable communication and clear agreements. [app] All 26 clients complain that decisions at Skellwater are never confirmed in writing. [an] Clients may feel neglected or uncertain about campaigns, so they could cut spending or move to a rival agency.\n\n[k] Decisions discussed only informally can be remembered differently by staff. [app] Ideas are shared in corridor chats and a group chat among 38 staff. [an] Account handlers may brief clients on one version while creatives produce another, causing waste and embarrassment.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written reports provide a record of decisions",
-            "Reporting adds bureaucracy and time costs"
+            "In service businesses, client trust depends on reliable communication and clear agreements",
+            "Decisions discussed only informally can be remembered differently by staff"
           ],
           "application_max_2": [
-            "104 reports a month for 26 clients at Skellwater Advertising",
-            "38 staff writing instead of creating campaigns"
+            "All 26 clients complain decisions are never confirmed in writing",
+            "Ideas shared in corridor chats and a group chat among 38 staff"
           ],
           "analysis_max_2": [
-            "Disputes are settled faster, protecting income",
-            "Creativity and pitch quality may suffer"
+            "Clients may cut spending or move to a rival agency",
+            "Staff brief clients on one version while creatives produce another, causing waste and embarrassment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Skellwater Advertising",
             "26 clients",
-            "4 account handler vacancies",
-            "19%"
+            "corridor chats",
+            "group chat",
+            "38 staff",
+            "writing"
           ]
         }
       },
@@ -7296,28 +7304,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Denholm Dental Clinic in deciding whether the owner should introduce monthly team meetings and a promotion ladder instead of raising pay at Denholm Dental Clinic.",
-        "model_answer": "Point 1: Herzberg argues that pay above the local average only prevents dissatisfaction, while responsibility and advancement motivate [k], so giving dentists a say over equipment for 690 patients and a promotion ladder should reduce 24% turnover [app], helping to fill five hygienist vacancies [an].\n\nPoint 2: Meetings take clinical time away from patients and a ladder raises expectations two practices may not meet [k], with rivals able to pull dentists away with higher pay [app], so the plan may not stop resignations [an].",
+        "question_text": "Explain why Denholm Dental Clinic's five hygienist vacancies may harm the business.",
+        "model_answer": "[k] Vacant clinical posts reduce the clinic's capacity to treat patients. [app] Denholm treats 690 patients a week across two practices but has 5 hygienist vacancies. [an] Waiting times will lengthen, and some patients may go to rival clinics, reducing revenue.\n\n[k] High turnover among clinical staff disrupts continuity of care and raises training costs. [app] Labour turnover is 24% among 46 employees, with absence at 6.8%. [an] Patients who see different staff each visit may feel less cared for and be slower to recommend the clinic.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Pay is a hygiene factor; responsibility and advancement are motivators",
-            "Meetings take time and promotion promises may not be kept"
+            "Vacant clinical posts reduce the clinic's capacity to treat patients",
+            "High turnover among clinical staff disrupts continuity of care and raises training costs"
           ],
           "application_max_2": [
-            "Pay above local average and 690 patients a week",
-            "Two practices and 24% turnover at Denholm Dental Clinic"
+            "690 patients a week treated with 5 hygienist vacancies",
+            "Turnover of 24% among 46 employees and absence at 6.8%"
           ],
           "analysis_max_2": [
-            "Greater say and progression should improve retention",
-            "Lost clinical time and unmet promises may reduce the benefit"
+            "Waiting times lengthen and some patients go to rivals, reducing revenue",
+            "Patients seeing different staff may feel less cared for and be slower to recommend the clinic"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Denholm Dental Clinic",
-            "24%",
+            "690 patients a week",
             "5 hygienist vacancies",
-            "two practices"
+            "24%",
+            "46 employees",
+            "6.8%"
           ]
         }
       },
@@ -8534,27 +8544,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thackley Care Trust in deciding whether trustees should fund the £45,600 course for 24 team leaders.",
-        "model_answer": "Point 1: £45,600 develops leaders responsible for 340 care staff and 480 residents [k], and at Thackley Care Trust better leadership may cut 25% turnover and help fill 31 vacancies [app], raising care quality [an].\n\nPoint 2: Removing 24 leaders for two weeks strains rotas across nine homes [k], and trained leaders may leave for better-paid rivals [app], wasting the £1,900 per person [an].\n\nConclusion: The course should be funded, provided leaders agree to stay for a set period after training.",
+        "question_text": "Explain why the £45,600 training course carries costs beyond its fee for Thackley Care Trust.",
+        "model_answer": "[k] Money spent on one project has an opportunity cost because other uses are given up. [app] The course costs £1,900 for 24 team leaders, a total of £45,600. [an] Those funds could instead support care or help fill 31 vacant care posts.\n\n[k] Releasing team leaders for a two-week residential course reduces care staffing. [app] Twenty-four team leaders would leave their homes for two weeks to attend college. [an] Other staff must cover their duties, which may mean overtime pay or lower attention to the 480 residents.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leadership training raises quality and retention",
-            "Training removes staff and may be wasted if they leave"
+            "Money spent on one project has an opportunity cost because other uses are given up",
+            "Releasing team leaders for a residential course reduces care staffing"
           ],
           "application_max_2": [
-            "£45,600 for 24 team leaders at Thackley Care Trust",
-            "Nine homes and 31 care vacancies"
+            "£1,900 each for 24 team leaders, a total of £45,600",
+            "24 team leaders away from nine homes for two weeks"
           ],
           "analysis_max_2": [
-            "Better leaders may reduce turnover and improve care",
-            "Rota strain and leavers reduce the return"
+            "Funds could instead support care or help fill 31 vacant posts",
+            "Covering duties may mean overtime pay or lower attention to 480 residents"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thackley Care Trust",
+            "£45,600",
+            "24 team leaders",
+            "£1,900",
+            "two-week residential",
             "nine homes",
-            "25%",
+            "480 residents",
             "31 care vacancies"
           ]
         }
@@ -8903,28 +8917,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenfield Digital in deciding whether the board should let each of eight teams set its own campaign targets within an agreed budget.",
-        "model_answer": "Point 1: Teams of 11 working with 34 brands can set sharper targets [k], and at Wrenfield Digital they could decide faster than the current two weeks [app], while trust may lower 13% turnover [an].\n\nPoint 2: Eight teams may set inconsistent standards for one brand voice [k], and budgets could be exceeded without central checks [app], so client work may become uneven [an].\n\nConclusion: Teams should set targets within an agreed budget, because faster decisions and motivation outweigh the consistency risk.",
+        "question_text": "Explain why two-week decisions could harm Wrenfield Digital and its clients.",
+        "model_answer": "[k] Slow decision making can cause a business to miss client deadlines and lose contracts. [app] Decisions at Wrenfield still take two weeks while it serves 34 brands. [an] Clients needing quick campaign changes may move to faster agencies, reducing Wrenfield's revenue.\n\n[k] Social media campaigns need timely responses because audience trends change quickly. [app] Wrenfield's 88 staff run social media campaigns for 34 brands. [an] A two-week wait to approve content means posts miss the moment, lowering campaign results and client satisfaction.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team decisions are quicker and better informed",
-            "Team autonomy may reduce consistency"
+            "Slow decision making can cause a business to miss client deadlines and lose contracts",
+            "Social media campaigns need timely responses because audience trends change quickly"
           ],
           "application_max_2": [
-            "88 staff in eight teams and 34 brands at Wrenfield Digital",
-            "Two-week decisions and 13% turnover"
+            "Decisions take two weeks while serving 34 brands",
+            "88 staff run social media campaigns for 34 brands"
           ],
           "analysis_max_2": [
-            "Faster, tailored targets help clients and retention",
-            "Inconsistent standards may confuse clients"
+            "Clients needing quick changes move to faster agencies, reducing revenue",
+            "Two-week approval means posts miss the moment, lowering campaign results and satisfaction"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wrenfield Digital",
+            "two weeks",
             "34 brands",
-            "13%",
-            "10 vacancies"
+            "88 staff",
+            "social media campaigns"
           ]
         }
       },
@@ -9523,28 +9538,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Blyford Retail in deciding whether it should promote deputies internally to fill all 15 store manager posts.",
-        "model_answer": "Point 1: Promotion saves £5,600 a post, or £84,000 across 15 posts [k], and at Blyford Retail deputies understand discount store routines [app], so 32% turnover may fall as staff see promotion prospects [an].\n\nPoint 2: Promoting all 15 leaves 15 deputy gaps and brings no fresh ideas [k], and 22 stores may need managers with experience of other retailers [app], so service and innovation may suffer [an].\n\nConclusion: Most posts should be filled internally to save £84,000, but two or three should go to external candidates for new ideas.",
+        "question_text": "Explain why the 22 discount stores may suffer from Blyford Retail's high turnover.",
+        "model_answer": "[k] Experienced store managers are hard to replace and take time to train. [app] Blyford has 15 store manager vacancies and turnover of 32% across 340 staff in 22 stores. [an] Stores without a permanent manager lose direction while deputies learn on the job.\n\n[k] High absence leaves retail stores understaffed at busy times. [app] Absence at Blyford is 9.3%, and each external manager hire costs £6,800 in advertising and induction. [an] Remaining staff must cover tills and shelves, so queues grow and customers may shop elsewhere.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internal promotion saves money and motivates staff",
-            "Internal promotion leaves gaps and limits new ideas"
+            "Experienced store managers are hard to replace and take time to train",
+            "High absence leaves retail stores understaffed at busy times"
           ],
           "application_max_2": [
-            "£84,000 saved across 15 posts at Blyford Retail",
-            "22 discount stores and 32% turnover"
+            "15 store manager vacancies and 32% turnover across 340 staff in 22 stores",
+            "Absence of 9.3% and external manager hire costing £6,800"
           ],
           "analysis_max_2": [
-            "Savings and better prospects may cut turnover",
-            "Deputy gaps and no fresh thinking may hurt service"
+            "Stores without a permanent manager lose direction while deputies learn",
+            "Covering tills and shelves makes queues grow, so customers may shop elsewhere"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Blyford Retail",
-            "22 stores",
-            "15 vacancies",
-            "32%"
+            "15 store manager vacancies",
+            "32%",
+            "340 staff",
+            "22 discount stores",
+            "9.3%",
+            "£6,800"
           ]
         }
       },
@@ -9646,28 +9664,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Penrhys Foodbank in deciding whether trustees should hold a monthly all-staff meeting at Penrhys Foodbank.",
-        "model_answer": "Point 1: A regular meeting gives all 44 volunteers the same information [k], so at Penrhys Foodbank cancellations are explained and 900 households are not left without food [app], which may reduce 40% turnover [an].\n\nPoint 2: Volunteers give spare time and may not attend evening meetings [k], so the people most in need of news could still miss it [app], and a written summary may be cheaper [an].\n\nConclusion: The meeting should be held, with a written summary for anyone who cannot attend.",
+        "question_text": "Explain why high volunteer turnover is a serious risk for Penrhys Foodbank.",
+        "model_answer": "[k] Volunteers provide unpaid labour that a charity relies on to deliver its service. [app] Penrhys has 44 volunteers and only 6 paid staff serving 900 households a month. [an] Losing volunteers through 40% annual turnover leaves too few people to pack and distribute food.\n\n[k] Replacing volunteers places a recruiting and training burden on paid staff. [app] Eleven volunteer places are already vacant while staff absence is 7.5%. [an] Paid staff spend time finding helpers instead of coordinating distributions, so service quality may fall.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Regular meetings share information equally",
-            "Volunteers may not attend scheduled meetings"
+            "Volunteers provide unpaid labour that a charity relies on to deliver its service",
+            "Replacing volunteers places a recruiting and training burden on paid staff"
           ],
           "application_max_2": [
-            "44 volunteers and 900 households at Penrhys Foodbank",
-            "Two cancelled distribution days and 40% turnover"
+            "44 volunteers and only 6 paid staff serving 900 households a month",
+            "Eleven volunteer places vacant while staff absence is 7.5%"
           ],
           "analysis_max_2": [
-            "Fewer cancellations and better informed volunteers",
-            "Some volunteers may still be missed"
+            "Losing volunteers through 40% turnover leaves too few to pack and distribute food",
+            "Paid staff spend time finding helpers rather than coordinating distributions"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Penrhys Foodbank",
+            "44 volunteers",
+            "6 paid staff",
             "900 households",
             "40%",
-            "11 volunteer places"
+            "11 volunteer places",
+            "7.5%"
           ]
         }
       },
@@ -9769,28 +9790,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sturbridge Chemicals in deciding whether managers should give technicians control over test schedules at Sturbridge Chemicals.",
-        "model_answer": "Point 1: Pay and safety are already good, so more spending repeats hygiene factors [k], while control gives responsibility, the missing motivator for 210 staff [app], which should cut 16% turnover and the £54,000 cost of 12 vacancies [an].\n\nPoint 2: Technicians may choose schedules that suit themselves rather than buyers [k], and consistency of results for 60 industrial buyers could suffer [app], so quality may fall [an].\n\nConclusion: Control should be given within agreed testing standards, because responsibility is the missing motivator and £54,000 of recruitment costs outweighs the risk.",
+        "question_text": "Explain why Sturbridge Chemicals' laboratory vacancies are a costly problem.",
+        "model_answer": "[k] Vacant technical posts require spending on recruitment and training before they can be filled. [app] Filling Sturbridge's 12 laboratory vacancies would cost £54,000. [an] That is £4,500 a post that cannot be spent on equipment or pay for existing technicians.\n\n[k] Unfilled laboratory posts slow the testing of products for customers. [app] Sturbridge produces cleaning fluids for 60 industrial buyers with 210 staff. [an] Delayed tests mean buyers wait longer for orders, and some may switch to rival suppliers.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Responsibility motivates where hygiene factors are met",
-            "Technician-led schedules may reduce consistency"
+            "Vacant technical posts require spending on recruitment and training",
+            "Unfilled laboratory posts slow the testing of products for customers"
           ],
           "application_max_2": [
-            "210 staff and £54,000 for 12 vacancies at Sturbridge Chemicals",
-            "60 industrial buyers relying on test results"
+            "12 laboratory vacancies would cost £54,000 to fill",
+            "210 staff producing cleaning fluids for 60 industrial buyers"
           ],
           "analysis_max_2": [
-            "Ownership should reduce costly turnover",
-            "Varied schedules may harm test consistency"
+            "£4,500 a post cannot be spent on equipment or existing pay",
+            "Delayed tests make buyers wait, and some may switch to rival suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Sturbridge Chemicals",
+            "12 laboratory vacancies",
+            "£54,000",
+            "210 staff",
             "60 industrial buyers",
-            "16%",
-            "12 vacancies"
+            "cleaning fluids"
           ]
         }
       },
@@ -9892,28 +9915,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kittow Games in deciding whether the board should appoint project managers to set weekly milestones at Kittow Games.",
-        "model_answer": "Point 1: Three of 12 projects missing launch shows the current freedom is not working [k], and weekly milestones would give 58 developers clear targets [app], protecting relationships with 12 publishers [an].\n\nPoint 2: The 11% turnover is low because developers value autonomy [k], so managers may destroy the culture that keeps them, and 14 vacancies mean supervision is thin [app], so morale could fall [an].\n\nConclusion: Project managers should be appointed, provided milestones are agreed with squads so creativity survives.",
+        "question_text": "Explain why missed launch dates are damaging for Kittow Games.",
+        "model_answer": "[k] Missing deadlines can breach agreements with clients and delay income. [app] Three of Kittow's projects missed their launch dates while producing games for 12 publishers. [an] Publishers may delay payment or give future games to developers who deliver on time.\n\n[k] Late releases can miss the moment when a game would sell best. [app] Kittow's 58 developers make mobile games for a market where rival titles launch quickly. [an] Players may already have chosen another game, so sales and profit from the late project fall.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clear milestones improve delivery and accountability",
-            "Autonomy supports motivation in creative teams"
+            "Missing deadlines can breach agreements with clients and delay income",
+            "Late releases can miss the moment when a game would sell best"
           ],
           "application_max_2": [
-            "Three of 12 missed launches at Kittow Games",
-            "11% turnover and 14 developer vacancies"
+            "Three projects missed launch dates for 12 publishers",
+            "58 developers making mobile games in a fast market"
           ],
           "analysis_max_2": [
-            "Milestones should protect publisher relationships",
-            "Added control may damage the culture and morale"
+            "Publishers may delay payment or give future games to reliable developers",
+            "Players may have chosen another game, so sales and profit fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Kittow Games",
-            "12 projects",
-            "14 developer vacancies",
-            "launch dates"
+            "three projects",
+            "launch dates",
+            "12 publishers",
+            "58 developers",
+            "mobile games"
           ]
         }
       },

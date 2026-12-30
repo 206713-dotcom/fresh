@@ -680,29 +680,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lumen Skincare in deciding whether it should use focus groups rather than secondary data for the SPF range.",
-        "model_answer": "Point 1: Focus groups with 96 customers aged 45 and over give directly relevant views on the SPF range [k], which government health reports cannot provide [app], so Lumen can design a product that matches preferences and avoid a costly failure in a £2.16m business [an].\n\nPoint 2: Twelve focus groups cost £4,320 and involve only 96 people [k], so views may not represent the whole market [app], while health reports and three competitors' websites are cheap and cover wider trends [an].",
+        "question_text": "Explain why launching an SPF range for the over-45s could benefit Lumen Skincare.",
+        "model_answer": "[k] A well-defined market segment lets a firm tailor a product to specific customer needs. [app] Lumen plans an SPF range for customers aged 45 and over alongside its £24 moisturiser. [an] Meeting those customers' sun protection needs may attract new buyers and increase revenue.\n\n[k] Adding a new product range spreads a firm's revenue across more sources. [app] Lumen currently earns £2,160,000 from 90,000 jars a year of one moisturiser. [an] If sales of the original moisturiser fall, the SPF range can help protect total income.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary focus groups give directly relevant views",
-            "Small samples may be unrepresentative; secondary data is cheap"
+            "A well-defined market segment lets a firm tailor a product to specific customer needs",
+            "Adding a new product range spreads a firm's revenue across more sources"
           ],
           "application_max_2": [
-            "96 customers aged 45 and over vs health reports",
-            "12 groups cost £4,320 in a £2.16m business"
+            "SPF range planned for customers aged 45 and over alongside £24 moisturiser",
+            "£2,160,000 revenue from 90,000 jars of one moisturiser"
           ],
           "analysis_max_2": [
-            "Tailored design reduces the risk of a costly launch failure",
-            "General trends cannot guide a specific new product"
+            "Meeting sun protection needs may attract new buyers and increase revenue",
+            "If original moisturiser sales fall, the SPF range protects total income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "focus groups",
-            "SPF",
+            "Lumen Skincare",
+            "SPF range",
+            "45 and over",
             "£24",
-            "customers",
-            "Lumen Skincare"
+            "90,000 jars",
+            "£2,160,000"
           ]
         }
       },
@@ -1178,29 +1179,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistle & Thread Clothing in deciding whether Thistle & Thread should use the questionnaire rather than observing 40 shoppers in the pop-up shop.",
-        "model_answer": "Point 1: Emailing all 1,800 past customers can reach people who actually abandoned a basket [k], and their answers explain the reason behind the 24% figure [app], which observation of 40 shoppers cannot reveal because it only shows behaviour [an].\n\nPoint 2: An emailed questionnaire may get few replies and inaccurate reasons [k], while observing 40 shoppers shows exactly where they hesitate or leave the checkout [app], giving reliable evidence of the checkout problem behind £29,376 of abandoned orders [an].",
+        "question_text": "Explain why basket abandonment may be reducing Thistle & Thread Clothing's revenue.",
+        "model_answer": "[k] Abandoned baskets represent potential sales lost before payment is made. [app] About 24% of online baskets are abandoned at Thistle & Thread. [an] Lost orders reduce revenue and waste the effort of attracting shoppers.\n\n[k] Customers who abandon may be unsure about the product or checkout and go to rivals. [app] The owner sells 1,800 orders a year at £68 yet does not know why customers leave. [an] Until the cause is found, the same problem may keep costing sales every month.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A questionnaire can explain reasons behind abandonment",
-            "Observation shows actual behaviour reliably"
+            "Abandoned baskets represent potential sales lost before payment is made",
+            "Customers who abandon may be unsure about the product or checkout and go to rivals"
           ],
           "application_max_2": [
-            "1,800 customers and 24% abandoned baskets",
-            "40 shoppers and £29,376 of abandoned orders"
+            "24% of online baskets abandoned against 1,800 orders at £68 each",
+            "Owner does not know why customers leave"
           ],
           "analysis_max_2": [
-            "Only direct questions reveal motives",
-            "Observation pinpoints where the checkout fails"
+            "Lost orders reduce revenue and waste effort attracting shoppers",
+            "Until the cause is found, the problem keeps costing sales every month"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "questionnaire",
-            "1,800",
+            "Thistle & Thread Clothing",
             "24%",
-            "customers",
-            "Thistle & Thread Clothing"
+            "1,800 orders",
+            "£68",
+            "basket abandoned",
+            "online"
           ]
         }
       },
@@ -2298,29 +2300,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trailhead Backpacks in deciding whether Trailhead should use its existing brand rather than create Little Trail.",
-        "model_answer": "Point 1: The Trailhead name already stands for durable outdoor kit [k], so 8,000 children's packs at £45 can trade on that trust [app], and no money is spent building a new brand in a market growing faster than adult packs [an].\n\nPoint 2: A children's range may not fit the adventurous adult image [k], and a separate Little Trail name could appeal directly to parents and schools [app], although launching it would cost money and time [an].\n\nConclusion: Using the Trailhead brand is the better decision, because the existing reputation lowers risk and cost, which matters more than a separate identity for 8,000 packs.",
+        "question_text": "Explain why Trailhead Backpacks' choice of retailer matters for its children's packs.",
+        "model_answer": "[k] Specialist retailers offer knowledgeable staff and displays that support a product's image. [app] Trailhead plans 8,000 children's packs at £45 and could sell them through 30 outdoor stores. [an] Outdoor staff can explain features to parents, helping to justify the £45 price and build trust.\n\n[k] A supermarket chain reaches large numbers of shoppers quickly. [app] Trailhead would sell its 8,000 children's packs through a supermarket chain or 30 outdoor stores. [an] Supermarket displays may sell packs quickly, but the setting may not present them as premium products.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An existing brand gives trust at no launch cost",
-            "A separate brand can target parents more precisely"
+            "Specialist retailers offer knowledgeable staff and displays that support a product's image",
+            "A supermarket chain reaches large numbers of shoppers quickly"
           ],
           "application_max_2": [
-            "8,000 packs at £45 vs 55,000 adult rucksacks",
-            "The Little Trail name and faster-growing children's market"
+            "8,000 children's packs at £45 through 30 outdoor stores",
+            "Children's market growing faster than the adult market"
           ],
           "analysis_max_2": [
-            "Trust speeds acceptance in the growing segment",
-            "A new brand costs time and money"
+            "Outdoor staff can explain features to parents, justifying the price and building trust",
+            "Supermarket displays may sell 8,000 packs fast but present them as ordinary goods"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Trailhead name",
-            "children's packs",
+            "Trailhead Backpacks",
+            "8,000 children's packs",
             "£45",
-            "£70",
-            "Trailhead Backpacks"
+            "30 outdoor stores",
+            "supermarket chain",
+            "55,000 rucksacks"
           ]
         }
       },
@@ -4173,29 +4176,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coral Reef Dive Centre in deciding whether Coral Reef should commission new primary research rather than use the tourism report.",
-        "model_answer": "Point 1: New primary research would collect current views from local customers about snorkelling at £45 [k], unlike a report published three years ago [app], so managers can forecast demand for 600 trips with greater confidence [an].\n\nPoint 2: Commissioning research costs money and time [k], and the tourism report is already available [app], while observing five rival boats over four weekends gives free evidence of actual demand [an].\n\nConclusion: New primary research is the better choice, because the £27,000 forecast needs current local evidence, and a three-year-old national report is too general to justify the investment.",
+        "question_text": "Explain how adding snorkelling trips could raise revenue at Coral Reef Dive Centre.",
+        "model_answer": "[k] Adding a complementary service can attract new customers and increase sales from existing ones. [app] Coral Reef forecasts 600 snorkelling trips a year at £45, which would add £27,000 to revenue. [an] £27,000 is about a third of the £82,500 earned from 1,100 dives, so income could grow.\n\n[k] Selling to existing customers is cheaper than finding entirely new ones. [app] Coral Reef already serves 1,100 divers a year at £75 each. [an] Divers may book trips for friends or family, helping fill the 600 forecast trips cheaply.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Primary research gives current local data",
-            "Existing reports and observation are cheaper"
+            "Adding a complementary service can attract new customers and increase sales from existing ones",
+            "Selling to existing customers is cheaper than finding entirely new ones"
           ],
           "application_max_2": [
-            "£45 trips, 600 forecast and £27,000 revenue",
-            "A three-year-old report and five rival boats"
+            "600 snorkelling trips at £45 add £27,000 to revenue",
+            "1,100 dives a year at £75 each and £82,500 revenue"
           ],
           "analysis_max_2": [
-            "Improves confidence in the forecast",
-            "Free evidence may be enough"
+            "£27,000 equals about a third of £82,500, so income could grow noticeably",
+            "Divers may book trips for friends or family, helping fill the 600 forecast sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "report",
-            "three years",
-            "£45",
+            "Coral Reef Dive Centre",
             "600 trips",
-            "Coral Reef Dive Centre"
+            "£45",
+            "£27,000",
+            "1,100 dives",
+            "£75",
+            "£82,500"
           ]
         }
       },
@@ -4296,29 +4301,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nordic Nest Homeware in deciding whether Nordic Nest should open a showroom rather than continue selling only online.",
-        "model_answer": "Point 1: A showroom lets customers inspect furniture and meet staff [k], which builds trust in a brand selling 22,000 orders at £85 [app], and it can attract shoppers who would never find the website [an].\n\nPoint 2: The showroom costs £95,000 a year and is expected to handle only 15% of orders [k], so it adds a large fixed cost for 3,300 orders [app], while the website already reaches customers nationwide at lower cost [an].\n\nConclusion: Opening a showroom alongside the website is the better decision, because it supports trust for higher-value orders but should not replace the website generating 85% of sales.",
+        "question_text": "Explain why Nordic Nest Homeware's website would remain its main sales channel after opening a showroom.",
+        "model_answer": "[k] An online store serves customers across a wide area without a high street location. [app] Nordic Nest sells 22,000 orders a year at £85 online, and the showroom expects only 15% of orders. [an] About 85% of orders would still arrive online, so the website stays the main channel.\n\n[k] A showroom adds fixed running costs that online sales help to pay for. [app] The city-centre showroom would cost £95,000 a year to run. [an] Website revenue of £1,870,000 must cover that cost, so online sales remain essential.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A showroom builds trust and new customers",
-            "A showroom adds a high fixed cost for few orders"
+            "An online store can serve customers across a wide area without a high street location",
+            "A showroom adds fixed running costs that online sales help to pay for"
           ],
           "application_max_2": [
-            "£95,000 for 3,300 orders, or 15%",
-            "22,000 orders at £85 online"
+            "22,000 orders a year at £85 online with showroom handling only 15%",
+            "Showroom would cost £95,000 a year to run"
           ],
           "analysis_max_2": [
-            "Trust supports higher-value sales",
-            "The website is cheaper for most orders"
+            "About 85% of orders still arrive through the website, so it stays the main channel",
+            "£1,870,000 website revenue must cover the showroom cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "showroom",
-            "orders",
+            "Nordic Nest Homeware",
+            "22,000 orders",
             "£85",
+            "15%",
             "£95,000",
-            "Nordic Nest Homeware"
+            "£1.87m",
+            "showroom"
           ]
         }
       },
@@ -4920,29 +4927,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tinker Tech Repairs in deciding whether Tinker Tech should introduce the £85 same-day service.",
-        "model_answer": "Point 1: A same-day service at £85 gives customers a reason to choose Tinker Tech over the rival [k], and 150 repairs at the higher price add £3,000 a year [app], improving margin without needing more of the 480 repairs [an].\n\nPoint 2: Same-day work puts pressure on one owner's time and may mean turning away standard repairs [k], and some customers may refuse £85 when the rival charges less [app], so the extra £3,000 could be offset by lost jobs [an].",
+        "question_text": "Explain how a same-day service could affect Tinker Tech Repairs' workload and costs.",
+        "model_answer": "[k] Same-day promises require jobs to be prioritised above routine work. [app] Tinker Tech completes 480 repairs a year and expects 150 to move to same-day service. [an] Urgent jobs may push standard repairs back, causing delays and complaints.\n\n[k] Faster service may require extra parts or help to meet deadlines. [app] The £85 price is £20 above the £65 fee, adding £3,000 on 150 repairs. [an] Urgent parts or assistance may absorb that extra income, so profit may rise less.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A unique selling point wins customers and raises margin",
-            "Same-day work strains capacity and may deter buyers"
+            "Same-day promises require jobs to be prioritised above routine work",
+            "Faster service may require extra parts or help to meet deadlines"
           ],
           "application_max_2": [
-            "150 repairs move from £65 to £85 for £3,000",
-            "480 repairs a year with one owner"
+            "480 repairs a year as a sole trader with 150 moving to same-day",
+            "£85 price is £20 above £65, adding £3,000 on 150 repairs"
           ],
           "analysis_max_2": [
-            "More revenue without more customers",
-            "Lost jobs could cancel the gain"
+            "Urgent jobs push standard repairs back, causing delays and complaints",
+            "Urgent parts or assistance may absorb the extra income, limiting profit growth"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "unique selling point",
+            "Tinker Tech Repairs",
+            "480 repairs",
+            "150 repairs",
             "£85",
             "£65",
-            "repairs",
-            "sole trader"
+            "£20",
+            "£3,000",
+            "same-day"
           ]
         }
       },
@@ -8978,29 +8988,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Morwenna Seaweed Snacks Ltd in deciding whether it should use random sampling instead of quota sampling at the fair.",
-        "model_answer": "Point 1: Random sampling gives every member a chance of selection [k], so picking 150 visitors from the entrance list would reflect the fair's visitors [app]. This avoids researchers choosing only people who look approachable [an].\n\nPoint 2: Quota sampling guarantees coverage of specific groups [k], so a random 150 may contain very few teenagers who buy most snacks [app]. Quotas of 50 from each of three age bands give the intended comparison [an].\n\nConclusion: Quota sampling is better here because views from each age band are needed, but Morwenna should record visitors' ages honestly so quotas are not filled with the easiest people to approach.",
+        "question_text": "Explain why a food fair is a useful setting for Morwenna Seaweed Snacks' market research.",
+        "model_answer": "[k] Consumer events bring many potential buyers together, making face-to-face research convenient. [app] Morwenna can question 150 visitors at a food fair about its seaweed crisps and £1.65 price. [an] Views on taste and price are collected quickly and at low cost.\n\n[k] Food fair visitors are likely to be interested in food, making their views more relevant. [app] The fair gives access to 150 visitors who can taste the seaweed crisps. [an] Relevant tasters give useful feedback before sales expand beyond 180,000 packs a year.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Random sampling gives every member a chance of selection.",
-            "Quota sampling guarantees coverage of specific groups."
+            "Consumer events bring many potential buyers together, making face-to-face research convenient",
+            "People attending a food fair are likely to be interested in food"
           ],
           "application_max_2": [
-            "A random sample of 150 from the entrance list versus 50 per age band.",
-            "180,000 packs of seaweed crisps at £1.65."
+            "150 visitors at a food fair asked about the £1.65 price",
+            "150 visitors can taste the seaweed crisps"
           ],
           "analysis_max_2": [
-            "Random selection avoids researchers picking only friendly visitors.",
-            "A small random sample may miss the age group that buys most snacks."
+            "Views on taste and price are collected quickly and at low cost",
+            "Relevant tasters give useful feedback before sales expand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "age bands",
+            "Morwenna Seaweed Snacks",
             "150 visitors",
-            "food fair",
-            "morwenna",
-            "180,000 packs"
+            "£1.65",
+            "180,000 packs",
+            "£297,000",
+            "food fair"
           ]
         }
       },

@@ -447,29 +447,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vistula Timber Joinery in deciding whether it should buy the £12,000 saw with cash rather than a loan.",
-        "model_answer": "Point 1: The £6,000 cash and £19,000 working capital show spare liquidity [k], so paying £12,000 avoids borrowing costs and keeps the £96,000 of assets debt-free in Gdansk [app], adding no interest burden [an].\n\nPoint 2: Spending £12,000 cuts cash to a low level [k], and a loan would spread the cost while preserving cash for the £25,000 current liabilities [app], though interest would reduce profit [an].\n\nConclusion: Using cash is sensible if the £19,000 working capital is genuinely spare, but a loan is safer if frame orders are uncertain.",
+        "question_text": "Explain why the statement of financial position of Vistula Timber Joinery balances at £140,000.",
+        "model_answer": "Every asset is matched by a claim from the owner or a lender [k]. Vistula has £96,000 of non-current assets plus £44,000 of current assets [app]. The £140,000 total is balanced by £25,000 of liabilities and £115,000 of owner's capital [an].\n\nOwner's capital is the residual interest left after liabilities are deducted from assets [k]. The £115,000 owner's stake is value in assets, not cash [app]. If asset values fell, the owner would absorb the loss because capital ranks behind lenders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cash purchase avoids interest",
-            "A loan preserves cash for liabilities"
+            "Every asset is matched by a claim from the owner or a lender",
+            "Owner's capital is the residual interest left after liabilities are deducted from assets"
           ],
           "application_max_2": [
-            "£6,000 cash and £19,000 working capital",
-            "£25,000 current liabilities in Gdansk"
+            "£96,000 non-current assets plus £44,000 current assets",
+            "£140,000 balanced by £25,000 liabilities and £115,000 owner's capital"
           ],
           "analysis_max_2": [
-            "No new debt burden",
-            "Spreading the cost protects daily cash"
+            "£140,000 total balanced by liabilities and capital",
+            "Owner absorbs asset losses because capital ranks behind lenders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£18,000",
-            "£20,000",
             "£96,000",
             "£44,000",
-            "Gdansk"
+            "£18,000",
+            "£20,000",
+            "£6,000",
+            "£25,000",
+            "£140,000",
+            "£115,000"
           ]
         }
       },
@@ -574,29 +577,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlas Spice Mills in deciding whether the current ratio alone is enough to judge the liquidity of Atlas Spice Mills.",
-        "model_answer": "Point 1: The 2.0 : 1 current ratio shows £180,000 of assets against £90,000 of liabilities [k], suggesting the Casablanca spice mill can meet short-term debts [app], so a quick check looks reassuring [an].\n\nPoint 2: £70,000 of the £180,000 is inventories that may not sell quickly [k], so a stricter measure would be lower [app], and the rival's 2.4 : 1 shows Atlas is weaker than a close competitor [an].\n\nConclusion: The current ratio is useful but not sufficient on its own, so stock liquidity and the rival comparison must also be examined.",
+        "question_text": "Calculate Atlas Spice Mills's cost of sales and operating expenses and explain what the figures show.",
+        "model_answer": "Cost of sales is revenue minus gross profit, while operating expenses sit below gross profit [k]. Atlas earns £600,000 revenue with £240,000 gross profit and £96,000 operating profit [app]. That gives cost of sales £360,000 and operating expenses £144,000, 84% of revenue [an].\n\nDirect production costs usually form the largest part of a food processor's costs [k]. The £360,000 cost of sales is 2.5 times £144,000 operating expenses [app]. A rise in spice or packaging prices would cut gross profit more than overheads [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "2.0 : 1 suggests short-term debts are covered",
-            "Inventories may not be liquid"
+            "Cost of sales is revenue minus gross profit while operating expenses lie between gross and operating profit",
+            "Direct production costs usually form the largest part of a food processor's costs"
           ],
           "application_max_2": [
-            "£180,000 assets versus £90,000 liabilities",
-            "£70,000 of stock and a rival at 2.4 : 1"
+            "£600,000 revenue, £240,000 gross profit and £96,000 operating profit",
+            "£360,000 cost of sales is 2.5 times £144,000 operating expenses"
           ],
           "analysis_max_2": [
-            "A reassuring quick liquidity check",
-            "A stricter measure would be weaker"
+            "Cost of sales £360,000 and operating expenses £144,000 absorb 84% of revenue",
+            "Spice or packaging price rises would cut gross profit more than overheads"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.0 : 1",
             "£180,000",
-            "2.4 : 1",
-            "Casablanca",
-            "Atlas Spice Mills"
+            "£70,000",
+            "£90,000",
+            "£240,000",
+            "£600,000",
+            "£96,000",
+            "£360,000",
+            "£144,000",
+            "84%",
+            "40%",
+            "16%",
+            "2.4:1"
           ]
         }
       },
@@ -957,29 +967,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cacao Sol in deciding whether it should launch the premium bar at £16.",
-        "model_answer": "Point 1: The £16 price gives £2 more margin than the £12 bar even after £2 of extra cost [k], which could lift revenue above £480,000 in Quito [app], strengthening the £70,000 profit [an].\n\nPoint 2: Sales of the premium bar are unproven [k], and launch costs could push the £110,000 expenses higher [app], so the firm could end up with less profit than now [an].\n\nConclusion: The directors should launch only after testing demand, because a £2 margin gain is easily lost if sales volumes are low.",
+        "question_text": "Calculate Cacao Sol's gross profit per bar and explain why its cost per bar matters.",
+        "model_answer": "Gross profit per unit equals selling price minus the direct cost of one unit [k]. Cacao sells 40,000 bars at £12 each, earning £480,000 revenue against £300,000 cost of sales [app]. That makes cost of sales £7.50 per bar and gross profit £4.50 per bar [an].\n\nCost of sales varies directly with output, while other expenses need not [k]. Each extra bar contributes £4.50 towards the £110,000 of other expenses [app]. Higher sales volume therefore helps spread those expenses and build operating profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher price can lift margin and revenue",
-            "Unproven demand and launch costs"
+            "Gross profit per unit is selling price minus direct cost per unit",
+            "Cost of sales varies directly with output, unlike other expenses"
           ],
           "application_max_2": [
-            "£16 versus £12 bar with £2 extra cost",
-            "£110,000 expenses on £480,000 sales"
+            "40,000 bars at £12 give £480,000 revenue against £300,000 cost of sales",
+            "£7.50 cost and £4.50 gross profit per bar against £110,000 other expenses"
           ],
           "analysis_max_2": [
-            "Extra margin strengthens the £70,000 profit",
-            "Low volumes could reduce profit"
+            "Each sale contributes £4.50 towards other expenses",
+            "Higher volume spreads fixed expenses and lifts operating profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£16",
+            "40,000",
             "£12",
-            "£2",
+            "£480,000",
+            "£300,000",
             "£110,000",
-            "£70,000"
+            "£7.50",
+            "£4.50",
+            "£16",
+            "£2"
           ]
         }
       },
@@ -1731,29 +1745,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carpathian Furniture in deciding whether it should buy new equipment using its £9,000 cash.",
-        "model_answer": "Point 1: The £72,000 of current assets suggests the owner can spare £9,000 in Cluj [k], and avoiding a loan keeps the £70,000 mortgage as the only debt [app], so no extra interest is added [an].\n\nPoint 2: Spending the entire £9,000 leaves no cash for the £22,000 owed to suppliers [k], so a small loan might be safer [app], though it would raise borrowing costs [an].\n\nConclusion: The owner should delay the purchase unless the £35,000 of inventories can be sold quickly, because cash is too low to risk.",
+        "question_text": "Calculate Carpathian Furniture's working capital and explain why the £70,000 mortgage is treated differently.",
+        "model_answer": "Working capital is current assets minus current liabilities, while long-term liabilities are excluded [k]. Carpathian has £35,000 inventories, £28,000 receivables and £9,000 cash, totalling £72,000 against £22,000 supplier liabilities [app]. Working capital is £50,000, far above the current debt because the £70,000 mortgage is long-term [an].\n\nCurrent liabilities fall due within one year, whereas a mortgage runs several years [k]. The £70,000 mortgage sits with £150,000 of land and workshop and £60,000 machinery [app]. Excluding it makes liquidity look comfortable, though mortgage repayments still use cash yearly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cash purchase avoids new debt",
-            "Spending all cash risks supplier payments"
+            "Working capital excludes long-term liabilities",
+            "Current liabilities fall due within a year unlike a mortgage"
           ],
           "application_max_2": [
-            "£72,000 of current assets in Cluj",
-            "£9,000 of cash versus £22,000 of payables"
+            "£35,000 inventories, £28,000 receivables and £9,000 cash against £22,000 supplier liabilities",
+            "£70,000 mortgage is long-term alongside £150,000 land and workshop"
           ],
           "analysis_max_2": [
-            "Only the mortgage remains as debt",
-            "No cash left for short-term debts"
+            "£50,000 working capital covers the £22,000 current debt",
+            "Mortgage repayments still absorb cash each year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£72,000",
-            "£22,000",
+            "£150,000",
+            "£60,000",
             "£35,000",
+            "£28,000",
             "£9,000",
-            "£70,000"
+            "£22,000",
+            "£70,000",
+            "£50,000",
+            "£72,000"
           ]
         }
       },
@@ -1858,29 +1876,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nile Cotton Ginning in deciding whether Nile Cotton Ginning's liquidity and profitability are satisfactory.",
-        "model_answer": "Point 1: The 1.2 : 1 acid test shows £144,000 of liquid assets against £120,000 of liabilities in Alexandria [k], and £80,000 operating profit on £400,000 capital is positive [app], so the firm looks stable [an].\n\nPoint 2: The rival's 1.6 : 1 current ratio is stronger [k], and the 40% gross margin on £500,000 revenue compares with the rival's 18% profit margin [app], making the comparisons mixed [an].\n\nConclusion: Liquidity is adequate but weaker than the rival, so the firm should watch its £96,000 of stock levels.",
+        "question_text": "Calculate Nile Cotton Ginning's asset turnover and explain what the result indicates about its capital.",
+        "model_answer": "Asset turnover divides revenue by capital employed to show sales per pound of capital [k]. Nile earns £500,000 revenue on £400,000 of capital employed [app]. At 1.25 times, each £1 of capital produces £1.25 of sales [an].\n\nA higher asset turnover suggests capital is being used intensively to generate revenue [k]. The £80,000 operating profit gives a 20% return on the £400,000 capital base [app]. That 1.25 times turnover supports the 20% ROCE, showing productive use of the asset base [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Acid test above 1 and positive profit",
-            "The rival's ratios are stronger"
+            "Asset turnover divides revenue by capital employed to show sales per pound of capital",
+            "A higher asset turnover suggests capital is used intensively to generate revenue"
           ],
           "application_max_2": [
-            "£144,000 of liquid assets versus £120,000 liabilities",
-            "£80,000 profit on £400,000 capital"
+            "£500,000 revenue on £400,000 capital employed gives 1.25 times",
+            "£80,000 operating profit gives a 20% return on £400,000"
           ],
           "analysis_max_2": [
-            "Short-term debts appear covered",
-            "A mixed picture against the competitor"
+            "Each £1 of capital produces £1.25 of sales",
+            "1.25 times turnover supports the 20% ROCE on capital"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.6 : 1",
-            "1.2 : 1",
+            "£240,000",
             "£96,000",
-            "Alexandria",
-            "Egypt"
+            "£120,000",
+            "£500,000",
+            "£200,000",
+            "£80,000",
+            "£400,000",
+            "1.25",
+            "20%",
+            "16%",
+            "40%",
+            "1.6:1",
+            "1.2:1"
           ]
         }
       },
@@ -2116,29 +2142,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lagos Lanterns in deciding whether it should use an overdraft rather than delay supplier payments for the £12,000 order.",
-        "model_answer": "Point 1: An overdraft funds the £12,000 of materials at once in Lagos [k], so the order can be completed while the £2,000 net inflow helps repay it [app], and suppliers are paid on time [an].\n\nPoint 2: Interest adds cost [k], while delaying the £30,000 of supplier payments preserves cash without interest [app], but it may lose discounts or goodwill [an].\n\nConclusion: The partners should use the overdraft to protect supplier relationships, provided the 90-day receipt arrives as expected.",
+        "question_text": "Calculate Lagos Lanterns's September closing bank balance and explain why the 90-day payment terms matter.",
+        "model_answer": "Closing balance is opening bank balance plus inflows less outflows [k]. Lagos starts September with £2,000, receives £45,000 and pays £30,000 to suppliers, £8,000 wages and £5,000 rent [app]. Net cash flow of £2,000 gives a closing balance of £4,000 [an].\n\nTrade credit allows materials to be received now and paid for later [k]. The £12,000 materials order is payable in 90 days, so it is excluded from September's forecast [app]. The balance stays positive at £4,000, but the £12,000 bill is triple that and strains later cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft funds materials immediately",
-            "Delaying suppliers saves interest but risks goodwill"
+            "Closing balance is opening balance plus inflows less outflows",
+            "Trade credit allows materials to be received before payment"
           ],
           "application_max_2": [
-            "£12,000 of materials with a £2,000 net inflow",
-            "£30,000 of supplier payments delayed"
+            "£2,000 opening plus £45,000 receipts less £43,000 payments",
+            "£12,000 materials payment due in 90 days"
           ],
           "analysis_max_2": [
-            "Order completed and suppliers paid",
-            "Goodwill or discounts may be lost"
+            "Net cash flow of £2,000 gives £4,000 closing balance",
+            "£12,000 future bill exceeds £4,000 closing balance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,000",
-            "£12,000",
             "£45,000",
-            "90 days",
-            "Lagos"
+            "£30,000",
+            "£8,000",
+            "£5,000",
+            "£2,000",
+            "£43,000",
+            "£12,000",
+            "£4,000",
+            "90 days"
           ]
         }
       },
@@ -2374,29 +2404,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Baltic Amber Jewellery in deciding whether it should buy the £10,000 tools with cash.",
-        "model_answer": "Point 1: The £7,000 cash plus £18,000 receivables give near-term funds in Vilnius [k], and with £36,000 working capital the purchase is affordable [app], avoiding more than the existing £40,000 loan [an].\n\nPoint 2: Spending £10,000 exceeds the £7,000 cash balance [k], so borrowing may still be needed [app], which would raise interest costs [an].\n\nConclusion: The owner should wait until receivables are collected, because current cash alone cannot cover the £10,000 tools. In this case, Non-current assets are worth £58,000; inventories £26,000; trade receivables £18,000; cash £7,000; trade payables £15,000; and a bank loan £40,000.",
+        "question_text": "Explain why Baltic Amber Jewellery's £40,000 bank loan is excluded from its working capital.",
+        "model_answer": "Working capital deducts current liabilities due within a year, not long-term borrowing [k]. Baltic's £40,000 bank loan is long-term, while £15,000 of trade payables are current [app]. Current assets of £51,000 give working capital of £36,000, though total liabilities are £55,000 [an].\n\nA long-term loan still commits the business to interest and repayment [k]. The £40,000 loan sits against £58,000 of non-current assets [app]. Excluding it from working capital flatters short-term liquidity, since repayments will absorb cash in later years [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Working capital makes the tools affordable",
-            "Cash alone is insufficient"
+            "Working capital deducts current liabilities due within a year not long-term borrowing",
+            "A long-term loan still commits the business to interest and repayment"
           ],
           "application_max_2": [
-            "£7,000 cash plus £18,000 receivables",
-            "£36,000 working capital versus a £40,000 loan"
+            "£40,000 long-term bank loan against £15,000 trade payables",
+            "£51,000 current assets give £36,000 working capital"
           ],
           "analysis_max_2": [
-            "No new loan is needed if funded",
-            "Spending exceeds the cash on hand"
+            "Total liabilities are £55,000 but working capital is £36,000",
+            "Excluding the loan flatters short-term liquidity though repayments absorb later cash"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£36,000",
+            "£58,000",
+            "£26,000",
+            "£18,000",
+            "£7,000",
             "£15,000",
             "£40,000",
-            "£58,000",
-            "Vilnius"
+            "£51,000",
+            "£36,000",
+            "£55,000"
           ]
         }
       },
@@ -2501,29 +2535,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Deccan Spices in deciding whether it is performing well compared with the rival's 24% ROCE.",
-        "model_answer": "Point 1: The 12% profit margin on £450,000 revenue gives £54,000 net profit in Pune [k], so the firm is clearly profitable [app], and the rival's 24% may reflect a different business mix [an].\n\nPoint 2: ROCE of £54,000 divided by £270,000 is only 20%, below the rival's 24% [k], suggesting the £270,000 capital is used less efficiently [app], so there is room to improve [an].\n\nConclusion: Performance is acceptable but below the rival, so the partners should focus on using capital better.",
+        "question_text": "Explain what Deccan Spices's net profit margin of 12% reveals about its expenses.",
+        "model_answer": "Net profit margin divides net profit by revenue and measures profitability after costs [k]. Deccan earns £450,000 revenue, £180,000 gross profit and £54,000 net profit [app]. The 12% net margin leaves 12 pence per pound of sales, against a 40% gross margin [an].\n\nThe gap between gross and net profit reflects operating expenses, finance and tax [k]. £180,000 gross profit becomes £54,000 net profit, leaving £126,000 absorbed between them [app]. Overheads absorb most gross profit, so cost control is needed to lift the net margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A 12% margin and positive profit",
-            "ROCE below the rival indicates inefficiency"
+            "Net profit margin divides net profit by revenue after all costs",
+            "The gap between gross and net profit reflects operating expenses and other costs"
           ],
           "application_max_2": [
-            "£54,000 net profit on £450,000 revenue",
-            "20% ROCE versus the rival's 24%"
+            "£450,000 revenue, £180,000 gross profit and £54,000 net profit",
+            "£126,000 lies between £180,000 gross profit and £54,000 net profit"
           ],
           "analysis_max_2": [
-            "Profitable, but the rival may differ",
-            "Capital is used less efficiently"
+            "12% net margin against 40% gross margin",
+            "Expenses absorb most gross profit, so cost control matters"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£150,000",
             "£60,000",
+            "£75,000",
+            "£450,000",
             "£180,000",
+            "£54,000",
             "£270,000",
+            "40%",
             "12%",
-            "Pune"
+            "20%",
+            "24%"
           ]
         }
       },
@@ -2882,29 +2922,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Andes Woollen Mills in deciding whether it should buy the £80,000 looms.",
-        "model_answer": "Point 1: New looms cut production costs [k], and the £24,000 annual saving on £400,000 cost of sales in La Paz would lift the £90,000 net profit [app], so the £80,000 cost could be recovered within a few years of blanket sales [an].\n\nPoint 2: The saving depends on steady output and borrowing £80,000 brings interest [k], and in La Paz that interest could consume much of the £24,000 gain if demand for blankets falls [app], leaving the firm with debt and no extra profit [an].",
+        "question_text": "Calculate Andes Woollen Mills's gross profit mark-up and explain what the result shows.",
+        "model_answer": "Mark-up divides gross profit by cost of sales as a percentage [k]. Andes earns £640,000 revenue on £400,000 cost of sales, giving £240,000 gross profit [app]. Mark-up is 60%, so each £1 of production cost carries 60 pence of gross profit [an].\n\nMark-up and gross profit margin measure pricing from different bases [k]. The gross profit margin is 37.5%, lower because revenue includes the mark-up [app]. That 60% mark-up leaves 60p per £1 of cost to cover £150,000 operating expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New looms reduce cost of sales and raise profit",
-            "Borrowing for the looms adds interest and depends on demand"
+            "Mark-up divides gross profit by cost of sales to show percentage added to cost",
+            "Mark-up and gross profit margin measure pricing from different bases"
           ],
           "application_max_2": [
-            "£24,000 saving lifts £90,000 net profit in La Paz",
-            "£80,000 loan interest could absorb the saving"
+            "£640,000 revenue on £400,000 cost of sales gives £240,000 gross profit",
+            "60% mark-up against 37.5% gross margin and £150,000 operating expenses"
           ],
           "analysis_max_2": [
-            "Saving recovers the investment over several years",
-            "Falling demand leaves debt without extra profit"
+            "Mark-up is 60%, or 60p gross profit per £1 of cost",
+            "Mark-up leaves cash to cover £150,000 operating expenses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£24,000",
+            "£640,000",
             "£400,000",
             "£240,000",
-            "£80,000",
-            "£90,000"
+            "£150,000",
+            "£90,000",
+            "60%",
+            "37.5%",
+            "£24,000",
+            "£80,000"
           ]
         }
       },
@@ -3263,29 +3307,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lake Victoria Fishnets in deciding how Lake Victoria Fishnets should raise the £65,000 for new net-making machines.",
-        "model_answer": "Point 1: A bank loan provides the full sum at once [k], so £65,000 is available in Mwanza to buy the machines without waiting for members [app], and the £6,500 annual interest is predictable for planning [an].\n\nPoint 2: Member finance is interest-free [k], so £40,000 from members plus £25,000 retained profit in Mwanza avoids the £26,000 total interest [app], though raising £40,000 from members may be slow [an].\n\nConclusion: Use member and retained profit if it can be raised quickly, because saving £26,000 of interest benefits the private limited company.",
+        "question_text": "Calculate the total simple interest on Lake Victoria Fishnets's proposed bank loan and explain its cash flow effect.",
+        "model_answer": "Simple interest is principal multiplied by rate multiplied by time [k]. The bank offers £65,000 over four years at 10% simple interest [app]. Total interest is £26,000, or £6,500 a year, so the firm repays £91,000 [an].\n\nInterest is a fixed finance cost payable whatever profits the business earns [k]. Borrowing £65,000 for net-making machines commits £6,500 yearly for four years [app]. That reduces cash available for members and retained profit, though it avoids giving away ownership [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A bank loan gives funds immediately",
-            "Member finance avoids interest but may be slow to raise"
+            "Simple interest is principal multiplied by rate multiplied by time",
+            "Interest is a fixed finance cost payable regardless of profit"
           ],
           "application_max_2": [
-            "£65,000 loan available at once in Mwanza",
-            "£40,000 members plus £25,000 retained profit avoid £26,000 interest"
+            "£65,000 borrowed at 10% simple interest over four years",
+            "£26,000 total interest or £6,500 each year, £91,000 repaid"
           ],
           "analysis_max_2": [
-            "Machines bought without delay",
-            "Waiting for members may postpone purchase"
+            "Annual interest reduces cash available for investment",
+            "Interest must be paid before profits reach owners"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£40,000",
-            "£25,000",
             "£65,000",
+            "10%",
+            "4 years",
             "£26,000",
-            "Mwanza"
+            "£6,500",
+            "£91,000",
+            "£40,000",
+            "£25,000"
           ]
         }
       },
@@ -4666,29 +4713,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tiger Pearl Fisheries in deciding whether it should arrange a £7,000 overdraft for March.",
-        "model_answer": "Point 1: An overdraft covers the 90-day gap [k], so £7,000 in Chittagong pays the £25,000 divers on time [app], and the £4,000 monthly inflow helps repay it [an].\n\nPoint 2: Interest adds cost [k], and the £4,000 surplus plus £2,900 opening cash in Chittagong might cover most needs without borrowing [app], though a sudden cost could still cause a shortfall [an].\n\nConclusion: Arrange the overdraft as a safety net, since the 90-day delay makes cash timing uncertain. In this case, In March it receives £41,000 and pays £25,000 to divers, £8,000 for equipment and £4,000 for transport.",
+        "question_text": "Calculate Tiger Pearl Fisheries's expected March closing cash balance and explain why timing matters.",
+        "model_answer": "Closing cash balance is opening cash plus inflows minus outflows [k]. Tiger Pearl opens March with £2,900, receives £41,000 and pays £25,000 to divers, £8,000 for equipment and £4,000 transport [app]. Net inflow of £4,000 gives a closing balance of £6,900 [an].\n\nCash flow records cash only when it actually moves [k]. The buyer's £13,000 order is payable after 90 days, so it contributes nothing to March receipts [app]. The balance looks comfortable at £6,900, but the delayed receipt could create a cash gap later [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft covers a long credit gap",
-            "Interest makes borrowing costly"
+            "Closing cash balance is opening cash plus inflows minus outflows",
+            "Cash flow records cash when it moves, not when a sale is agreed"
           ],
           "application_max_2": [
-            "£7,000 keeps divers paid in Chittagong",
-            "£4,000 inflow plus £2,900 opening cash"
+            "£2,900 opening, £41,000 received and £37,000 paid out",
+            "£13,000 order payable on 90 days credit"
           ],
           "analysis_max_2": [
-            "Supply of pearls continues",
-            "Surplus may cover needs but timing is uncertain"
+            "£4,000 net inflow gives £6,900 closing balance",
+            "Delayed £13,000 receipt could create a later cash gap"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,900",
+            "£41,000",
+            "£25,000",
+            "£8,000",
             "£4,000",
+            "£2,900",
+            "£37,000",
+            "£6,900",
             "£13,000",
-            "90 days",
-            "Chittagong"
+            "90 days"
           ]
         }
       },
@@ -4793,29 +4844,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Prairie Grain Foods in deciding whether it should buy the £90,000 equipment.",
-        "model_answer": "Point 1: The saving quickly covers the cost [k], and cutting £75,000 from cost of sales in Winnipeg would lift the £180,000 net profit [app], so the £90,000 is recovered in just over a year [an].\n\nPoint 2: The saving assumes steady cereal demand [k], and spending £90,000 in Winnipeg reduces cash [app], which could be risky if demand falls [an].\n\nConclusion: Buy the equipment because steady demand makes the £75,000 saving reliable, but keep enough cash for other needs.",
+        "question_text": "Calculate Prairie Grain Foods's gross profit margin and explain what it shows about its cost of sales.",
+        "model_answer": "Gross profit margin is gross profit divided by revenue, as a percentage [k]. Prairie has revenue of £1,050,000 and cost of sales of £630,000 [app]. Gross profit is £420,000, a 40% margin, so 60 pence per sales pound goes on production costs [an].\n\nCost of sales covers materials and production costs tied directly to output [k]. Below that line, £240,000 operating expenses leave £180,000 operating profit [app]. Steady cereal demand makes that 40% margin dependable, but higher grain costs would narrow it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Large annual saving covers the cost quickly",
-            "Saving depends on steady demand"
+            "Gross profit margin is gross profit divided by revenue",
+            "Cost of sales covers direct production costs tied to output"
           ],
           "application_max_2": [
-            "£75,000 saving lifts £180,000 net profit in Winnipeg",
-            "£90,000 outlay reduces cash"
+            "£1,050,000 revenue against £630,000 cost of sales",
+            "£240,000 operating expenses leave £180,000 operating profit"
           ],
           "analysis_max_2": [
-            "Cost recovered in just over a year",
-            "Risk if cereal demand falls"
+            "40% margin means 60p per £1 goes on production",
+            "Rising grain costs would narrow the dependable margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£75,000",
+            "£1,050,000",
             "£630,000",
             "£420,000",
+            "£240,000",
+            "£180,000",
+            "40%",
+            "60%",
             "£90,000",
-            "£180,000"
+            "£75,000"
           ]
         }
       },
@@ -5174,29 +5229,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kilimanjaro Tea Estates in deciding how Kilimanjaro Tea Estates should fund the £140,000 drying plant.",
-        "model_answer": "Point 1: Shares avoid interest [k], so £140,000 in Moshi is raised without the £58,800 interest charge [app], which suits a long-term tea project [an].\n\nPoint 2: New investors dilute existing ownership [k], and dividends in Moshi reduce profit [app], whereas the loan ends after six years [an].\n\nConclusion: Issue shares if the directors accept dilution, because a long-term tea project suits permanent capital. In this case, A bank offers a six-year loan at 7% simple interest; leasing costs £30,000 a year; or the company could issue £140,000 of new shares.",
+        "question_text": "Calculate the total loan interest payable by Kilimanjaro Tea Estates over six years and compare it with leasing.",
+        "model_answer": "Loan interest is principal times annual rate times years [k]. Kilimanjaro borrows £140,000 at 7% over six years [app]. Total interest is £58,800, so the loan costs £198,800 against £180,000 to lease [an].\n\nLeasing supplies the plant without ownership, whereas a loan leaves the firm owning the asset [k]. The £30,000 yearly lease payments total £180,000 over six years against £198,800 for the loan [app]. Leasing is £18,800 cheaper overall but never gives ownership, whereas the loan ends in ownership [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares avoid interest",
-            "Shares dilute control and reduce profit via dividends"
+            "Simple interest equals principal multiplied by rate multiplied by time",
+            "Leasing gives use of an asset without ownership unlike a loan"
           ],
           "application_max_2": [
-            "£140,000 raised without £58,800 interest in Moshi",
-            "Loan ends after six years"
+            "£140,000 at 7% over six years gives £58,800 interest",
+            "Leasing costs £30,000 a year or £180,000 over six years against £198,800 loan total"
           ],
           "analysis_max_2": [
-            "Suits long-term project",
-            "Ownership and profit diluted"
+            "Loan total is £18,800 dearer than leasing",
+            "Leasing is cheaper overall but never gives ownership"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£140,000",
+            "7%",
+            "6 years",
             "£58,800",
-            "Moshi",
-            "shares",
-            "loan"
+            "£198,800",
+            "£30,000",
+            "£180,000",
+            "£18,800"
           ]
         }
       },
@@ -5301,29 +5359,37 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sahara Leather Works in deciding how Sahara Leather Works should handle the £12,000 order on 30 days' credit.",
-        "model_answer": "Point 1: A discount brings cash in early [k], and losing £240 on £12,000 in Marrakesh is cheaper than overdraft interest [app], so liquidity improves before the 30 days are up [an].\n\nPoint 2: The shop may not pay early despite the offer [k], while the £5,000 overdraft in Marrakesh is certain to be available [app], so the discount may not solve the timing gap [an].\n\nConclusion: Offer the 2% discount first, but keep the £5,000 overdraft available if payment is late.",
+        "question_text": "Calculate Sahara Leather Works's June net cash flow and closing balance, and explain what a £5,000 overdraft would add.",
+        "model_answer": "Net cash flow is inflows minus outflows, and closing balance adds it to opening cash [k]. Sahara receives £33,000 and pays £18,000 to tanneries, £7,000 wages and £3,500 rent [app]. Net inflow is £4,500 on £6,000 opening cash, giving a closing balance of £10,500 [an].\n\nAn overdraft lets a business spend beyond its balance up to an agreed limit [k]. The £5,000 facility would raise available cash from £10,500 to £15,500 [app]. That buffer could cover unexpected costs or support the £12,000 credit order, though interest applies [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Discount brings cash forward at a cost",
-            "Overdraft is certain but interest-bearing"
+            "Net cash flow is inflows minus outflows and adds to opening cash",
+            "An overdraft allows spending beyond the bank balance up to a limit"
           ],
           "application_max_2": [
-            "£240 cost on £12,000 order in Marrakesh",
-            "£5,000 overdraft certain to cover the gap"
+            "£33,000 received against £28,500 paid out",
+            "£5,000 overdraft raises £10,500 closing balance to £15,500"
           ],
           "analysis_max_2": [
-            "Liquidity improves early",
-            "Buyer may not respond to the offer"
+            "£4,500 net inflow gives £10,500 closing balance",
+            "Buffer covers unexpected costs but charges interest on it"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2%",
-            "£12,000",
-            "£240",
+            "£33,000",
+            "£18,000",
+            "£7,000",
+            "£3,500",
+            "£28,500",
             "£4,500",
-            "Marrakesh"
+            "£6,000",
+            "£10,500",
+            "£5,000",
+            "£15,500",
+            "£12,000",
+            "2%",
+            "30 days"
           ]
         }
       },
@@ -5811,29 +5877,35 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Patagonia Wool Exports in deciding how Patagonia Wool Exports should finance the £50,000 baler.",
-        "model_answer": "Point 1: A loan gives the full £50,000 at once [k], so the baler is owned from the start in Punta Arenas and can serve the whole wool season [app], while £18,000 retained profit stays free [an].\n\nPoint 2: Total loan repayment is £68,000 [k], including £18,000 interest, which exceeds the £56,000 hire purchase cost in Punta Arenas [app], so hire purchase is cheaper overall [an].\n\nConclusion: Choose hire purchase if cost matters most, but the loan gives ownership and keeps £18,000 retained profit available.",
+        "question_text": "Calculate the total cost of Patagonia Wool Exports's hire purchase option and compare it with the bank loan.",
+        "model_answer": "Hire purchase costs the deposit plus all instalments, while simple interest is added to a loan [k]. Patagonia pays £8,000 deposit plus 24 payments of £2,000, against bank interest of 12% on £50,000 over three years [app]. Hire purchase totals £56,000 and the loan £68,000, so hire purchase is £12,000 cheaper [an].\n\nHP spreads payments monthly but needs £8,000 upfront [k]. The bank loan interest alone is £18,000 over three years [app]. The cheaper HP ties up £8,000 immediately, while the loan's £18,000 interest makes it dearer overall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan gives full funds and immediate ownership",
-            "Loan is dearer overall than hire purchase"
+            "Hire purchase costs deposit plus all instalments",
+            "Simple interest is added to the loan principal"
           ],
           "application_max_2": [
-            "£50,000 loan with £18,000 interest in Punta Arenas",
-            "£68,000 loan total versus £56,000 hire purchase"
+            "£8,000 deposit plus 24 payments of £2,000 equals £56,000",
+            "£50,000 at 12% over three years gives £18,000 interest and £68,000 total"
           ],
           "analysis_max_2": [
-            "Baler usable for the whole season",
-            "Hire purchase cheaper overall"
+            "Hire purchase is £12,000 cheaper overall",
+            "HP needs £8,000 upfront but loan interest makes it dearer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£50,000",
-            "£18,000",
-            "£56,000",
+            "12%",
+            "3 years",
             "£8,000",
-            "Punta Arenas"
+            "24",
+            "£2,000",
+            "£56,000",
+            "£18,000",
+            "£68,000",
+            "£12,000",
+            "£18,000"
           ]
         }
       },
@@ -6707,29 +6779,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sichuan Spice Foods in deciding whether it should buy the £70,000 bottling line.",
-        "model_answer": "Point 1: The annual saving boosts profit [k], and £28,000 a year in Chengdu would lift the £124,000 net profit and recover the £70,000 in about two and a half years [app], so the investment is sound [an].\n\nPoint 2: The saving assumes steady sauce demand [k], and spending £70,000 in Chengdu cuts cash [app], which may be risky if sales fall [an].\n\nConclusion: Buy the line if demand is secure, since £28,000 a year is a strong return on £70,000.",
+        "question_text": "Explain what Sichuan Spice Foods's operating profit margin reveals about its costs.",
+        "model_answer": "Operating profit margin divides operating profit by revenue, showing the share kept after costs [k]. Sichuan earns £710,000 revenue with £426,000 cost of sales and £160,000 operating expenses [app]. Operating profit is £124,000, a 17.5% margin, so costs consume 82.5 pence per sales pound [an].\n\nOperating expenses are overheads separate from the direct cost of making sauce [k]. Gross profit is £284,000, with cost of sales taking 60% of revenue [app]. With £160,000 of operating expenses, even a small cost rise would squeeze the margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Annual saving increases profit",
-            "Saving depends on steady demand"
+            "Operating profit margin shows the share of revenue kept after operating costs",
+            "Operating expenses are overheads separate from direct production cost"
           ],
           "application_max_2": [
-            "£28,000 lifts £124,000 net profit in Chengdu",
-            "£70,000 outlay reduces cash"
+            "£710,000 revenue, £426,000 cost of sales, £160,000 operating expenses",
+            "£284,000 gross profit leaves £124,000 operating profit"
           ],
           "analysis_max_2": [
-            "Cost recovered in about two and a half years",
-            "Risk if sauce sales fall"
+            "17.5% margin means costs consume 82.5p per £1",
+            "A small cost rise would squeeze the remaining margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£28,000",
+            "£710,000",
             "£426,000",
+            "£160,000",
             "£284,000",
+            "£124,000",
+            "17.5%",
+            "60%",
+            "82.5%",
             "£70,000",
-            "£124,000"
+            "£28,000"
           ]
         }
       },
@@ -7215,29 +7292,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Red Sea Salt in deciding whether it should arrange a £6,000 overdraft in February.",
-        "model_answer": "Point 1: An overdraft covers the 45-day gap [k], so £6,000 in Aqaba keeps labour of £17,000 paid on time [app], and the £4,000 surplus helps repay it [an].\n\nPoint 2: Interest on £6,000 reduces profit [k], and waiting 45 days in Aqaba may be manageable with the £4,000 surplus [app], though the £3,300 opening cash is thin [an].\n\nConclusion: Arrange the overdraft as cover, since the thin £3,300 cash reserve makes the 45-day wait risky. In this case, In February it receives £29,000 and pays £17,000 for labour, £5,000 for transport and £3,000 for packaging.",
+        "question_text": "Explain why Red Sea Salt should record its February cash flow forecast by timing rather than by when sales are made.",
+        "model_answer": "A cash flow forecast records cash received and paid during the period [k]. Red Sea receives £29,000 and pays £17,000 labour, £5,000 transport and £3,000 packaging, with £3,300 opening cash [app]. Closing balance is £7,300, but the £11,000 order on 45 days credit adds nothing in February [an].\n\nCredit sales become receivables until the customer pays [k]. Counting the £11,000 order as February cash would overstate receipts by that amount [app]. The owner could commit money that has not arrived and run short before the 45 days end [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overdraft covers a credit gap",
-            "Interest reduces profit"
+            "Cash flow forecasts record cash actually received and paid in the period",
+            "Credit sales become receivables until the customer pays"
           ],
           "application_max_2": [
-            "£6,000 keeps £17,000 labour paid in Aqaba",
-            "£4,000 surplus and £3,300 opening cash"
+            "£29,000 receipts, £25,000 payments and £3,300 opening cash",
+            "£11,000 order on 45 days credit is absent in February"
           ],
           "analysis_max_2": [
-            "Operations continue",
-            "Thin cash makes waiting risky"
+            "Closing balance is £7,300, not £18,300",
+            "Counting unpaid sales could cause overspending before payment arrives"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£11,000",
-            "45 days",
+            "£29,000",
             "£17,000",
+            "£5,000",
+            "£3,000",
             "£3,300",
-            "Aqaba"
+            "£25,000",
+            "£4,000",
+            "£7,300",
+            "£11,000",
+            "45 days"
           ]
         }
       },
@@ -7342,29 +7424,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mesoamerican Cocoa in deciding whether it should buy the £48,000 roaster.",
-        "model_answer": "Point 1: The saving raises profit [k], and £20,000 a year in Antigua would lift the £94,000 net profit and recover the £48,000 in a few years [app], so the investment is worthwhile [an].\n\nPoint 2: Cocoa demand may fall [k], and spending £48,000 in Antigua reduces cash [app], which could be risky if the growing market slows [an].\n\nConclusion: Buy the roaster if demand stays steady, since £20,000 a year is a good return on £48,000. In this case, Revenue was £560,000, cost of sales £336,000 and operating expenses £130,000.",
+        "question_text": "Calculate Mesoamerican Cocoa's gross profit margin and explain what it says about production costs.",
+        "model_answer": "Gross profit margin measures gross profit as a percentage of revenue [k]. Mesoamerican earns £560,000 revenue and spends £336,000 on cost of sales [app]. Gross profit is £224,000, a 40% margin, so production costs absorb 60 pence of each sales pound [an].\n\nA higher margin leaves more gross profit to cover operating expenses [k]. Operating expenses of £130,000 then leave £94,000 operating profit [app]. With the cocoa market growing, keeping that 40% margin while raising sales would increase total gross profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Annual saving increases profit",
-            "Demand risk and cash outflow"
+            "Gross profit margin measures gross profit as a percentage of revenue",
+            "A higher gross margin leaves more to cover operating expenses"
           ],
           "application_max_2": [
-            "£20,000 lifts £94,000 net profit in Antigua",
-            "£48,000 outlay reduces cash"
+            "£560,000 revenue and £336,000 cost of sales",
+            "£130,000 operating expenses leave £94,000 operating profit"
           ],
           "analysis_max_2": [
-            "Cost recovered in a few years",
-            "Risk if cocoa demand slows"
+            "40% margin means production costs take 60p per £1",
+            "Growing demand could raise total gross profit if margin holds"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£20,000",
+            "£560,000",
             "£336,000",
             "£224,000",
+            "£130,000",
+            "£94,000",
+            "40%",
+            "60%",
             "£48,000",
-            "£94,000"
+            "£20,000"
           ]
         }
       },
@@ -11288,29 +11374,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cyprus Citrus in deciding whether it is doing well against the rival's 42% gross profit margin.",
-        "model_answer": "Point 1: A gross margin close to the rival shows profitable trading [k]; the £192,000 gross profit on £480,000 revenue is 40% in Limassol [app], so the £57,600 net profit shows the lemon export trade is profitable [an].\n\nPoint 2: A margin below the rival suggests higher costs [k]; 40% is below 42%, and the 1.2 : 1 acid test trails 1.5 : 1 [app], so both profitability and liquidity are weaker than the competitor's [an].\n\nConclusion: Performance is adequate but behind the rival. Review stock and costs to close the two-point margin gap.",
+        "question_text": "Calculate Cyprus Citrus's acid test ratio and net profit margin, and explain what they show.",
+        "model_answer": "Acid test strips inventories before comparing current assets with liabilities, while net margin divides net profit by revenue [k]. Cyprus has £190,000 current assets including £76,000 stock and £95,000 liabilities, earning £57,600 on £480,000 revenue [app]. Acid test is 1.2:1 and net margin 12%, showing adequate liquidity but modest profit [an].\n\nExcluding stock leaves £114,000 liquid assets covering £95,000 owed [k]. The £76,000 inventory is not needed to settle current debts [app]. A 12% net margin keeps 12p per sales pound, slim beside 40% gross margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a gross margin close to the rival shows profitable trading",
-            "a margin below the rival suggests higher costs"
+            "Acid test removes inventories before comparing current assets with liabilities",
+            "Net profit margin divides net profit by revenue"
           ],
           "application_max_2": [
-            "the £192,000 gross profit on £480,000 revenue is 40% in Limassol",
-            "40% is below 42%, and the 1.2 : 1 acid test trails 1.5 : 1"
+            "£190,000 current assets including £76,000 stock against £95,000 liabilities",
+            "£57,600 net profit on £480,000 revenue and £114,000 liquid assets"
           ],
           "analysis_max_2": [
-            "the £57,600 net profit shows the lemon export trade is profitable",
-            "both profitability and liquidity are weaker than the competitor's"
+            "1.2:1 acid test shows adequate liquidity",
+            "12% net margin is slim beside 40% gross margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.2 : 1",
+            "£190,000",
             "£76,000",
-            "42%",
-            "Limassol",
-            "Cyprus"
+            "£95,000",
+            "£480,000",
+            "£192,000",
+            "£57,600",
+            "£380,000",
+            "1.2:1",
+            "12%",
+            "40%",
+            "1.5:1",
+            "42%"
           ]
         }
       },
@@ -11903,29 +11996,36 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tigray Grains in deciding whether it is doing well against the rival's 14% profit margin.",
-        "model_answer": "Point 1: A positive profit margin shows the business is profitable [k]; a 12% margin on £450,000 revenue gives £54,000 net profit in Mekelle [app], so the two-point gap to 14% is modest for grain trading [an].\n\nPoint 2: A margin below the rival suggests higher costs [k]; 12% is below 14%, and the 2.0 : 1 current ratio is below 2.3 : 1 [app], so both measures lag the rival, so relative performance is weaker [an].\n\nConclusion: Performance is acceptable but behind the rival. Review costs and grain stock to improve margin and liquidity.",
+        "question_text": "Calculate Tigray Grains's current ratio and net profit margin and explain what they show.",
+        "model_answer": "Current ratio compares current assets with current liabilities, while net profit margin compares net profit with revenue [k]. Tigray holds £175,000 current assets including £70,000 stock against £87,500 liabilities, and £54,000 net profit on £450,000 revenue [app]. Current ratio is 2:1 and net margin 12%, showing solid short-term cover but modest profit [an].\n\nA 2:1 current ratio means current assets double current liabilities [k]. Stock represents £70,000 of those £175,000 current assets [app]. Liquidity looks comfortable, though 12p net profit per pound leaves little room for cost rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "a positive profit margin shows the business is profitable",
-            "a margin below the rival suggests higher costs"
+            "Current ratio compares current assets with current liabilities",
+            "Net profit margin compares net profit with revenue"
           ],
           "application_max_2": [
-            "a 12% margin on £450,000 revenue gives £54,000 net profit in Mekelle",
-            "12% is below 14%, and the 2.0 : 1 current ratio is below 2.3 : 1"
+            "£175,000 current assets including £70,000 stock against £87,500 liabilities",
+            "£54,000 net profit on £450,000 revenue"
           ],
           "analysis_max_2": [
-            "the two-point gap to 14% is modest for grain trading",
-            "both measures lag the rival, so relative performance is weaker"
+            "2:1 current ratio shows current assets double liabilities",
+            "12p net profit per £1 leaves little room for cost rises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.0 : 1",
-            "2.3 : 1",
+            "£175,000",
             "£70,000",
+            "£87,500",
+            "£450,000",
+            "£180,000",
+            "£54,000",
+            "£350,000",
+            "2:1",
+            "12%",
             "14%",
-            "Mekelle"
+            "40%",
+            "2.3:1"
           ]
         }
       },
@@ -12026,29 +12126,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Auckland Dairy in deciding whether it should raise the £110,000 by shares rather than a loan.",
-        "model_answer": "Point 1: Share capital does not need to be repaid [k]; the £110,000 raised in Auckland avoids £38,500 of interest [app], so cash from yoghurt sales can fund expansion without fixed repayments [an].\n\nPoint 2: Issuing shares reduces the existing owners' control [k]; new shareholders would share in the growing dairy firm's profits [app], so dividends reduce retained profit, while the loan ends after five years [an].\n\nConclusion: Issue shares if the directors accept losing some control. Choose the loan if repayments can be met and ownership kept.",
+        "question_text": "Explain why Auckland Dairy's £110,000 separator is suited to long-term finance.",
+        "model_answer": "Long-term finance is borrowing or investment capital repaid over several years [k]. The £110,000 separator will produce output for years, with a five-year loan, leasing at £25,000 yearly and shares [app]. Short-term overdraft money would create repayment pressure before the machine has earned enough [an].\n\nFinance should match the life of the asset it buys [k]. The options run five years or longer, while the separator earns over a similar period [app]. A five-year loan carries 7% simple interest, but spreading repayment protects cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "share capital does not need to be repaid",
-            "issuing shares reduces the existing owners' control"
+            "Long-term finance is capital repaid over several years",
+            "Finance should match the life of the asset purchased"
           ],
           "application_max_2": [
-            "the £110,000 raised in Auckland avoids £38,500 of interest",
-            "new shareholders would share in the growing dairy firm's profits"
+            "£110,000 separator with five-year loan at 7% and leasing at £25,000 yearly",
+            "Leasing and loan run five years or longer"
           ],
           "analysis_max_2": [
-            "cash from yoghurt sales can fund expansion without fixed repayments",
-            "dividends reduce retained profit, while the loan ends after five years"
+            "Short-term overdraft would demand repayment before returns arrive",
+            "Spreading repayment protects cash flow while the separator earns"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "£110,000",
-            "£38,500",
-            "Auckland",
+            "5 years",
+            "7%",
+            "£25,000",
             "share issue",
-            "loan"
+            "separator",
+            "growing dairy"
           ]
         }
       },

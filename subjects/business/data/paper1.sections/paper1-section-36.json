@@ -3250,29 +3250,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tideswell Marine Ltd in deciding whether it should build the £520,000 warehouse in the Netherlands.",
-        "model_answer": "Point 1: Holding stock inside the EU avoids customs delays [k]. A Dutch warehouse could recover the £400,000 of lost sales and reduce the £140,000 annual customs cost [app], so Tideswell can serve EU buyers faster than non-EU rivals [an].\n\nPoint 2: A new warehouse adds fixed cost and ties up working capital [k]. At £520,000 it must be paid while sales are already falling, and stock held abroad ties up cash [app], so if checks are streamlined the investment becomes unnecessary and strains liquidity [an].",
+        "question_text": "Explain two ways Tideswell Marine could respond to the 5% fall in sales.",
+        "model_answer": "Firms can cut costs to protect margins when sales fall [k]. Total sales have fallen 5% from £8,000,000 while customs checks add £140,000 a year [app]. That combination removes £400,000 of revenue and adds cost, so overheads must be trimmed to protect profit [an].\n\nAlternatively, firms can seek new customers or markets to replace lost sales [k]. 40% of Tideswell's revenue is exported to the European Union [app]. Winning sales in other regions could fill lost volume, though marketing and distribution would need investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Holding stock inside a trade area can avoid customs delays",
-            "A new warehouse adds fixed cost and ties up working capital"
+            "Sales falls prompt cost cutting to protect margins",
+            "Firms can seek new customers or markets to replace lost sales"
           ],
           "application_max_2": [
-            "A Dutch warehouse could recover the £400,000 lost sales and cut £140,000 customs costs",
-            "The £520,000 outlay comes as sales fall and 40% of revenue depends on exports"
+            "Sales fell 5% from £8,000,000 and customs checks add £140,000 a year",
+            "40% of revenue is exported to the European Union"
           ],
           "analysis_max_2": [
-            "Faster delivery helps win EU orders back from single-market suppliers",
-            "Tied-up cash and possible streamlined checks make the investment risky"
+            "£400,000 lost revenue plus added cost requires overhead cuts",
+            "New regional sales need marketing and distribution investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£400,000",
-            "£140,000",
+            "Tideswell Marine Ltd",
             "5%",
+            "£8,000,000",
+            "£140,000",
             "40%",
-            "Tideswell Marine Ltd"
+            "European Union"
           ]
         }
       },
@@ -3627,29 +3628,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Palliser Furniture Ltd in deciding whether it should accept the joint venture.",
-        "model_answer": "Point 1: A £360,000 share of first-year profit is a 10.3% return on £3,500,000 [k]. The local partner supplies market knowledge Palliser lacks and risk is shared if demand for desks is weaker than forecast [app], so entry into Dubai is faster and cheaper [an].\n\nPoint 2: Palliser controls only 40% of the venture [k]. It cannot direct pricing or design, and profit may fall below £900,000 while UAE political or currency problems could trap the investment [app], limiting the firm's ability to protect its brand [an].",
+        "question_text": "Explain how a 40% share could limit Palliser Furniture Ltd's control over the Dubai venture.",
+        "model_answer": "A minority shareholding limits a partner's power to direct decisions [k]. Palliser invests £3,500,000 for a 40% share of the joint venture in Dubai [app]. The United Arab Emirates distributor could outvote Palliser on pricing, expansion, or profit policy [an].\n\nShared ownership can create disputes over strategy and profit distribution [k]. The venture is forecast to earn £900,000 of profit in its first year, against £14,000,000 of Palliser sales [app]. If forecasts miss or partners disagree, Palliser may face delays in receiving its share and struggle to exit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A joint venture gives access to local knowledge and shares risk",
-            "A minority stake limits control over decisions and strategy"
+            "Minority shareholding limits decision control",
+            "Shared ownership creates strategy and profit disputes"
           ],
           "application_max_2": [
-            "£360,000 return on £3,500,000 with a partner who knows the Dubai market",
-            "With only 40%, Palliser cannot direct pricing and profit may miss £900,000"
+            "£3,500,000 for a 40% share of the Dubai venture",
+            "£900,000 forecast first-year profit against £14,000,000 sales"
           ],
           "analysis_max_2": [
-            "Shared capital and local expertise speed up market entry",
-            "Limited control could leave the brand exposed if the partner acts differently"
+            "Distributor could outvote Palliser on pricing, expansion or profit",
+            "Missed forecasts or disagreement delay returns and make exit hard"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£360,000",
+            "Palliser Furniture Ltd",
             "£3,500,000",
             "40%",
+            "Dubai",
             "£900,000",
-            "Palliser Furniture Ltd"
+            "£14,000,000"
           ]
         }
       },
@@ -4508,29 +4510,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Selby Bridge Construction Ltd in deciding whether it should reduce its workforce.",
-        "model_answer": "Point 1: Losing £750,000 of orders leaves crews without work [k]. Cutting staff now protects cash through the downturn, and skilled workers are expensive to keep idle [app], so payroll is quickly aligned with a smaller order book [an].\n\nPoint 2: Redundancy costs are immediate and rebuilding a skilled team later is slow [k]. Bidding for private contracts could replace the lost public work and retain staff [app], since £750,000 is only 6% of the order book [an].\n\nConclusion: Avoid redundancies for six months. Bid for private work first, because losing skilled crews would damage long-term capacity.",
+        "question_text": "Explain how rising material prices and fuel duty could affect Selby Bridge's costs.",
+        "model_answer": "Construction uses fuel and materials heavily, so input rises increase building costs [k]. Fuel duty has risen 8% and material prices are rising across a £12,500,000 order book [app]. Contracts agreed before those rises may cost more to complete than the price agreed [an].\n\nFirms may respond by raising tender prices or sourcing cheaper materials [k]. Half of Selby's order book is public work, and infrastructure spending has been cut by 6% [app]. Winning costlier work becomes harder as public budgets fall, squeezing profit further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting staff reduces costs when work is scarce",
-            "Redundancy damages capacity and can be reversed only slowly"
+            "Construction input prices raise project costs",
+            "Fixed-price contracts turn cost inflation into losses"
           ],
           "application_max_2": [
-            "£750,000 of lost orders leaves crews idle at Selby Bridge",
-            "Private contracts could replace 6% of a £12,500,000 order book"
+            "Fuel duty rose 8% with material prices rising on £12,500,000 order book",
+            "Half the order book is public work after a 6% spending cut"
           ],
           "analysis_max_2": [
-            "Lower payroll protects cash during the downturn",
-            "Losing skilled teams weakens the ability to win future work"
+            "Contracts priced earlier cost more to complete, cutting margins",
+            "Costlier tenders are harder to win as public budgets fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£750,000",
+            "Selby Bridge Construction Ltd",
             "8%",
             "£12,500,000",
-            "6%",
-            "Selby Bridge Construction Ltd"
+            "half",
+            "6%"
           ]
         }
       },
@@ -7021,28 +7023,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnholt Kitchens Ltd in deciding whether it should borrow £420,000 for the Warsaw showroom.",
-        "model_answer": "Point 1: A showroom wins customers before rivals reopen, and £24,150 annual interest is modest against £12,400,000 revenue [k]. When growth recovers, the site would be trading while competitors are cautious [app], so early investment could win market share [an].\n\nPoint 2: Orders are already down 8% and growth is only 0.9% [k]. The showroom adds fixed costs without guaranteed sales, and marketing cuts are quicker to reverse [app], so the loan could strain cash during the slowdown [an].\n\nConclusion: Delay the showroom. The interest is affordable but demand is too weak to justify new fixed costs now.",
+        "question_text": "Explain how the central bank's 5.75% interest rate could discourage Tarnholt's investment.",
+        "model_answer": "Higher interest rates increase the cost of borrowing for capital projects [k]. Interest rates are held at 5.75% while directors consider borrowing £420,000 [app]. Loan repayments add a fixed cost just as orders fall 8%, making the showroom less attractive to fund [an].\n\nEconomic slowdowns make firms postpone capital projects [k]. Growth has slowed to 0.9% and the company has 62 employees with £12,400,000 of revenue [app]. With households postponing refits, the firm may wait for clearer demand before spending, risking slower recovery [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investing early can capture demand when growth returns",
-            "New fixed costs are risky when demand is weak"
+            "Higher interest rates raise borrowing costs",
+            "Economic slowdowns make firms postpone capital projects"
           ],
           "application_max_2": [
-            "£24,150 interest is small against £12,400,000 revenue",
-            "Orders down 8% with 0.9% growth make sales uncertain"
+            "Interest rates held at 5.75% with £420,000 borrowing considered",
+            "Growth slowed to 0.9% with 62 employees and £12,400,000 revenue"
           ],
           "analysis_max_2": [
-            "Early entry could beat cautious rivals to customers",
-            "Fixed costs and debt would strain cash in a slowdown"
+            "Loan repayments add fixed cost as orders fall 8%",
+            "Postponing refit investment leaves spending until demand clears"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "0.9%",
+            "Tarnholt Kitchens Ltd",
+            "5.75%",
+            "£420,000",
             "8%",
-            "£12,400,000",
-            "Tarnholt Kitchens Ltd"
+            "0.9%",
+            "62 employees",
+            "£12,400,000"
           ]
         }
       },
@@ -8019,28 +8024,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jarrold Ceramics Ltd in deciding whether it should expand exports inside the trade bloc.",
-        "model_answer": "Point 1: Tariff-free access saves £224,000 a year and opens a market larger than Portugal [k]. Export growth could replace sales lost to imports that already hold 22% of home sales [app]. A bigger market raises output and spreads fixed costs [an].\n\nPoint 2: Rivals inside the bloc can also sell into Portugal tariff-free, so home pressure worsens [k]. Expanding exports needs marketing spend and may strain capacity while imported plates undercut Jarrold at home [app]. A focus on the domestic market could defend existing sales instead [an].",
+        "question_text": "Explain how cheaper imported plates taking 22% of domestic sales could affect Jarrold Ceramics.",
+        "model_answer": "Import competition reduces a domestic firm's sales and market share [k]. Cheaper imported plates now take 22% of domestic sales at Jarrold [app]. With less domestic demand, kilns and staff may work below capacity, raising unit costs [an].\n\nFirms may respond by differentiating products or cutting costs [k]. It already exports £2,800,000 of tiles a year, and the trade bloc removes an 8% tariff on members' goods [app]. Higher-quality tableware or expanded bloc sales could recover volume, though rivals gain easier access too [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Tariff removal opens larger export opportunities",
-            "Rivals gain equal access to the home market"
+            "Import competition cuts domestic sales and share",
+            "Firms respond to import competition by differentiation or exports"
           ],
           "application_max_2": [
-            "£224,000 saving on £2,800,000 exports; imports hold 22% of home sales",
-            "Marketing cost and capacity strain while domestic rivals undercut prices"
+            "Cheaper imports take 22% of domestic sales",
+            "Exports £2,800,000 of tiles with an 8% tariff removed"
           ],
           "analysis_max_2": [
-            "Export growth offsets domestic losses and spreads fixed costs",
-            "Home market pressure intensifies and expansion uses scarce capacity"
+            "Lower domestic volume underuses kilns and raises unit cost",
+            "Differentiation or bloc exports could recover volume despite easier rival access"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£224,000",
+            "Jarrold Ceramics Ltd",
             "22%",
-            "Jarrold Ceramics Ltd"
+            "£2,800,000",
+            "8% tariff",
+            "trade bloc"
           ]
         }
       },
@@ -8636,28 +8642,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lundby Laundry Ltd in deciding whether it should buy the £380,000 heat recovery unit.",
-        "model_answer": "Point 1: The unit cuts water and energy use by 30%, saving about £30,000 a year on water alone [k]. It also prepares the laundry for a possible usage cap that could limit output [app]. Lower use protects the business against the 22% charge rise [an].\n\nPoint 2: £380,000 is nearly four years of the current water bill of £100,000 [k]. Hotel contracts may prevent Lundby from raising prices to recover the cost [app]. If no cap comes, savings depend only on charges rising [an].",
+        "question_text": "Explain how a water usage cap could affect Lundby Laundry's operations.",
+        "model_answer": "A usage cap sets a legal limit on how much water a business may take [k]. Lundby uses 40,000 cubic metres a year, and the regulator may impose a cap [app]. If the cap sits below current use, the laundry may not process all its hotel linen [an].\n\nFirms can cut water use through recycling or efficient equipment [k]. Water charges have risen 22% at £2.50 per cubic metre [app]. Cutting use by 30% would save charges and compliance risk, though the £380,000 unit needs funding [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The unit cuts water and energy use by 30%",
-            "The capital cost is large relative to current charges"
+            "A usage cap sets a legal limit on water use",
+            "Efficiency investment can cut water use and costs"
           ],
           "application_max_2": [
-            "A 30% cut saves about £30,000 on water; a cap may limit output in Denmark",
-            "£380,000 versus a £100,000 bill; hotel contracts fix prices"
+            "40,000 cubic metres a year with a possible cap",
+            "Charges rose 22% at £2.50 per cubic metre"
           ],
           "analysis_max_2": [
-            "Lower consumption reduces exposure to rising charges and caps",
-            "Recovery is slow and contracts may block price rises"
+            "A cap below current use would limit linen processing",
+            "30% less use saves charges and compliance risk but needs £380,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40,000",
-            "£100,000",
+            "Lundby Laundry Ltd",
+            "40,000 cubic metres",
             "22%",
-            "Lundby Laundry Ltd"
+            "£2.50",
+            "30%",
+            "£380,000"
           ]
         }
       },
@@ -10614,28 +10622,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hazelby Wine Merchants Ltd in deciding whether it should cut retail prices rather than keep the saving.",
-        "model_answer": "Point 1: Cutting prices passes on part of the GBP 412,920 saving and defends sales against supermarkets [k]. Higher volume would improve terms with EU suppliers for 74,000 cases [app]. Market share is protected [an].\n\nPoint 2: Keeping the saving restores margin squeezed by transport and storage costs [k]. Rivals also save the duty, so a cut may be needed anyway [app]. Losing both margin and sales is a risk if prices are cut too far [an].\n\nConclusion: Cut prices on top-selling lines only. That meets supermarket competition where it matters while keeping margin on other wines.",
+        "question_text": "Explain how price cuts by supermarket rivals could affect Hazelby Wine Merchants.",
+        "model_answer": "Competitor price cuts can draw customers away from higher-priced sellers [k]. Supermarket rivals are cutting prices while Hazelby sells at GBP 62 a case across 74,000 cases [app]. Matching rivals would cut margin on each case, while holding prices risks losing sales [an].\n\nPrice competition can trigger a price war that erodes profits [k]. A trade deal removes a 9% tariff worth GBP 5.58 a case, and sterling is up 3% [app]. Those savings give room to cut prices or differentiate, but a price war absorbs them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price cuts defend sales against discounters",
-            "Keeping the saving protects squeezed margins"
+            "Competitor price cuts divert customers",
+            "Price wars erode margins and invite differentiation"
           ],
           "application_max_2": [
-            "GBP 412,920 saving on 74,000 cases versus supermarket price cuts",
-            "Rivals importing EU wine also gain from the 9% tariff removal"
+            "Sells at GBP 62 a case across 74,000 cases",
+            "A 9% tariff worth GBP 5.58 removed and sterling up 3%"
           ],
           "analysis_max_2": [
-            "Higher volume strengthens supplier terms and share",
-            "A broad cut could erode margin without winning sales"
+            "Matching cuts margin; holding prices risks lost sales",
+            "Savings offer room to cut prices or differentiate, but a price war absorbs them"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "GBP 412,920",
+            "Hazelby Wine Merchants Ltd",
             "GBP 62",
-            "74,000",
-            "9%"
+            "74,000 cases",
+            "9%",
+            "GBP 5.58",
+            "3%",
+            "sterling"
           ]
         }
       },
@@ -11230,28 +11241,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Norbeck Haulage Ltd in deciding whether it should invest £2,200,000 in electric trucks.",
-        "model_answer": "Point 1: Electric trucks cut emissions by 55%, removing over 5,000 tonnes from credits worth more than £350,000 a year [k]. They future-proof the 150-lorry fleet as credit prices rise [app]. Emissions fall sharply [an].\n\nPoint 2: £2,200,000 is over three years of credits at £651,000 [k]. Charging for 150 lorries is unreliable and contracts are fixed for a year [app]. Retailers cannot be charged immediately [an].\n\nConclusion: Start with a pilot of 20 electric trucks. Full replacement should wait until charging and range are proven.",
+        "question_text": "Explain how fixed retailer contracts affect Norbeck's ability to pass on carbon costs.",
+        "model_answer": "Fixed-price contracts prevent firms raising prices during their term [k]. Contracts are fixed for another year while carbon credits cost £70 a tonne on 9,300 tonnes [app]. The £651,000 cost must be carried from current revenue, cutting profit sharply [an].\n\nFuture contracts can include escalation clauses to share environmental charges [k]. Norbeck runs 150 lorries and needs credits in full from next year [app]. Renegotiating rates or adding green surcharges could recover costs later, but customers may switch hauliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Electric trucks cut credit costs and emissions",
-            "High capital cost and charging limits are drawbacks"
+            "Fixed-price contracts block cost pass-through",
+            "Future contracts need flexibility or escalation clauses"
           ],
           "application_max_2": [
-            "55% cut saves over £350,000 of £651,000 credits across 9,300 tonnes in Germany",
-            "£2,200,000 outlay with 150 lorries and fixed retail contracts"
+            "Contracts fixed another year with credits at £70 a tonne on 9,300 tonnes",
+            "150 lorries require credits in full from next year"
           ],
           "analysis_max_2": [
-            "Future-proofs the fleet against rising credit prices",
-            "Charging and fixed contracts delay any cost recovery"
+            "£651,000 credit cost must be absorbed from revenue, cutting profit",
+            "Later surcharges risk losing customers to other hauliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9,300 tonnes",
-            "55%",
+            "Norbeck Haulage Ltd",
             "£70",
-            "Norbeck Haulage Ltd"
+            "9,300 tonnes",
+            "£651,000",
+            "150 lorries",
+            "next year"
           ]
         }
       },
@@ -11846,28 +11859,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenmoor Fabrics Ltd weaves cotton cloth in Turkey with 230 employees and revenue of £9,600,000. Inflation in deciding whether Wrenmoor Fabrics Ltd should borrow £700,000 for new looms now.",
-        "model_answer": "Point 1: New looms raise output per worker and help offset wage rises [k]. Borrowing now fixes the equipment price before 21.5% inflation lifts it [app]. More cloth protects revenue [an].\n\nPoint 2: At 25%, the loan costs £175,000 a year and sales prices are uncertain [k]. If the central bank raises rates again, debt service could absorb the gain [app]. Wages are paid twice a month [an].\n\nConclusion: Postpone the looms. A 25% charge on top of 21.5% inflation is too heavy until prices settle.",
+        "question_text": "Explain why Wrenmoor Fabrics pays wages twice a month during high inflation.",
+        "model_answer": "Frequent pay adjustments help protect employees' real incomes from inflation [k]. Inflation has reached 21.5%, and Wrenmoor employs 230 people on £9,600,000 of revenue [app]. Paying twice a month lets wages track rising prices sooner, reducing the gap that erodes living standards [an].\n\nMore frequent reviews help retain staff when rivals raise pay [k]. The central bank raised interest rates to 25% while the firm seeks £700,000 for new looms [app]. Higher wage costs and expensive borrowing together squeeze margins, so frequent uprating must be balanced against affordability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment raises productivity before inflation pushes prices up",
-            "Expensive debt is risky amid high inflation"
+            "Frequent pay adjustments protect real income",
+            "More frequent reviews help retention but raise costs"
           ],
           "application_max_2": [
-            "£700,000 at 25% costs £175,000 with 21.5% inflation in Turkey",
-            "230 employees paid twice a month and revenue of £9,600,000"
+            "Inflation 21.5% with 230 employees and £9,600,000 revenue",
+            "Interest rates 25% while seeking £700,000 for new looms"
           ],
           "analysis_max_2": [
-            "Higher output offsets rising wages",
-            "Further rate rises could erase the benefit of new looms"
+            "Twice-monthly pay tracks prices sooner and narrows erosion",
+            "Wage uprating and costly borrowing squeeze margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Wrenmoor Fabrics Ltd",
             "21.5%",
+            "230",
+            "£9,600,000",
             "25%",
-            "£175,000",
-            "£9,600,000"
+            "£700,000",
+            "twice a month"
           ]
         }
       },
@@ -11969,28 +11985,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riby Poultry Ltd raises 5,400,000 chickens a year in Poland. A new animal welfare standard requires 20% more space per bird, which would cut output to 4,320,000. Complying also allows a price premium of 9% on each chicken. Supermarkets in deciding whether Riby Poultry Ltd should adopt the animal welfare standard.",
-        "model_answer": "Point 1: Supermarkets will only stock certified suppliers, so without the standard Riby loses its main market [k]. The 9% premium helps cover lower output of 4,320,000 birds [app]. Demand is then guaranteed [an].\n\nPoint 2: Output falls by 1,080,000 birds from 5,400,000 [k]. A 9% premium may not recover the lost volume with fixed feed and heating costs [app]. Larger housing also needs capital [an].\n\nConclusion: Adopt the standard. Losing listings would be fatal, and the premium plus demand outweighs the 20% cut.",
+        "question_text": "Explain how the 20% space requirement would affect Riby Poultry's costs per chicken.",
+        "model_answer": "Higher welfare space raises the fixed cost of housing per bird [k]. The standard requires 20% more space, cutting output from 5,400,000 to 4,320,000 chickens [app]. With 1,080,000 fewer birds, sheds and equipment cost more per chicken [an].\n\nHigher unit costs need recovery through premiums or lower costs [k]. Complying allows a 9% price premium, and supermarkets will stock only certified suppliers from next year [app]. That premium and guaranteed shelf access may cover costs, though margins depend on selling all birds at that price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects access to supermarkets",
-            "Lower output and housing costs are drawbacks"
+            "Higher welfare space raises fixed housing cost per bird",
+            "Certification premiums can recover higher unit costs"
           ],
           "application_max_2": [
-            "Only certified suppliers stocked next year and a 9% premium in Poland",
-            "Output down 1,080,000 from 5,400,000 birds"
+            "20% more space cuts output from 5,400,000 to 4,320,000",
+            "9% price premium with certified-only supermarket policy from next year"
           ],
           "analysis_max_2": [
-            "Guaranteed demand offsets some lost volume",
-            "Fixed shed costs mean the premium may not cover losses"
+            "1,080,000 fewer birds means sheds and equipment cost more per bird",
+            "Premium and shelf access may cover costs if all birds sell at premium"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Riby Poultry Ltd",
+            "20%",
             "5,400,000",
             "4,320,000",
             "9%",
-            "Riby Poultry Ltd"
+            "supermarkets",
+            "next year"
           ]
         }
       },

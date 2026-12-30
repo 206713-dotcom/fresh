@@ -5472,29 +5472,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Eldoret Grain Sacks Ltd in deciding whether it should offer employee share ownership rather than fringe benefits.",
-        "model_answer": "Point 1: [k] Share ownership gives workers a stake in the firm's profits [app], aligning the 54 workers at Eldoret Grain Sacks Ltd with the business's success in making sacks; [an] shareholders may work harder and stay to build the firm's value.\n\nPoint 2: [k] Fringe benefits give immediate value to all staff [app], so free meals and transport help the 54 workers in Eldoret regardless of profits; [an] shares may pay little when profits are low, so they may not cut the 12% turnover.",
+        "question_text": "Explain why a 12% turnover rate threatens Eldoret Grain Sacks Ltd.",
+        "model_answer": "High staff turnover means continual spending on advertising, selection and training [k]. Eldoret Grain Sacks has 54 workers and turnover stands at 12% [app]. Roughly six people leave each year, each replacement needing time and money to learn [an].\n\nExperienced sewers work faster and make stronger sacks than newcomers [k]. The Kenyan firm sews storage sacks for farms with this 54-person workforce [app]. Losing skilled hands slows output and raises the risk of weak stitching [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares align workers with firm success",
-            "Fringe benefits give immediate value"
+            "High turnover causes continual recruitment and training spending",
+            "Experienced sewers work faster and make stronger sacks than newcomers"
           ],
           "application_max_2": [
-            "54 workers at Eldoret Grain Sacks Ltd",
-            "Free meals and transport in Eldoret"
+            "54 workers with turnover at 12%",
+            "Sewing storage sacks for farms with 54 workers"
           ],
           "analysis_max_2": [
-            "Staff may work harder to grow share value",
-            "Shares pay little if profits are low"
+            "About six leave yearly and replacements need time",
+            "Losing skilled hands slows output and risks weak stitching"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Eldoret Grain Sacks Ltd",
             "54 workers",
+            "turnover",
             "12%",
-            "share ownership",
-            "fringe benefits"
+            "storage sacks",
+            "Eldoret Grain Sacks Ltd",
+            "Kenya"
           ]
         }
       },
@@ -5595,29 +5596,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Genoa Marine Ropes Ltd in deciding whether it should keep nine layers or delayer to five.",
-        "model_answer": "Point 1: [k] Nine layers give close supervision of rope quality [app], which matters for safety at sea and Genoa Marine Ropes Ltd's reputation; [an] more managers can check each rope batch, reducing the risk of faulty ropes reaching ships.\n\nPoint 2: [k] Delayering to five layers speeds up decisions [app], so the five-day alert delay affecting 160 workers in Genoa would shrink; [an] supervisors could act on quality alerts before more faulty rope is made.\n\nConclusion: Delayer to five layers to remove the delay; but keep clear quality checks so tighter control is not lost at Genoa Marine Ropes Ltd.",
+        "question_text": "Explain why defective marine ropes are costly for Genoa Marine Ropes Ltd.",
+        "model_answer": "A rope that fails inspection wastes the fibres and labour already used [k]. Genoa Marine Ropes employs 160 workers making ships' ropes while an alert takes five days to rise [app]. Faults continue unnoticed, multiplying scrap and rework before managers respond [an].\n\nFailures in service can injure crews and destroy trust in the supplier [k]. The firm's 160 workers produce ropes for ships that depend on reliable strength [app]. Buyers may reject faulty rope and place contracts with more dependable makers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Many layers allow close supervision",
-            "Delayering speeds decisions"
+            "Failed ropes waste fibres and labour already used",
+            "Rope failures can injure crews and destroy supplier trust"
           ],
           "application_max_2": [
-            "Nine layers checking rope quality",
-            "Five-day alert delay for 160 workers in Genoa"
+            "160 workers making ships' ropes with five-day alert delay",
+            "160 workers producing ropes for ships needing reliable strength"
           ],
           "analysis_max_2": [
-            "Close checks reduce faulty ropes at sea",
-            "Faster alerts prevent more faulty rope"
+            "Faults continue unnoticed and multiply scrap and rework",
+            "Buyers reject faulty rope and place contracts elsewhere"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Genoa Marine Ropes Ltd",
             "160 workers",
-            "nine layers",
-            "delayering",
-            "span of control"
+            "ropes for ships",
+            "five days",
+            "quality alert",
+            "Genoa Marine Ropes Ltd"
           ]
         }
       },
@@ -5967,28 +5968,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tangier Leather Goods Ltd in deciding whether it should use profit-related pay instead of job security.",
-        "model_answer": "Point 1: [k] Profit-related pay rewards staff when the firm performs well [app], so the 38 workers in Tangier could earn more when sales rise beyond the frozen wage; [an] a financial incentive may lift effort on leather wallet production.\n\nPoint 2: [k] Profit-related pay varies with profits and can fall [app], giving the 38 workers after two wage freezes uncertain income in Tangier; [an] this uncertainty may deepen low morale rather than address the fear of layoffs.\n\nConclusion: Promise job security first to tackle the wage-freeze fears; then add profit-related pay once morale recovers at Tangier Leather Goods Ltd.",
+        "question_text": "Explain why two wage freezes lowered morale at Tangier Leather Goods Ltd.",
+        "model_answer": "A pay freeze can make employees feel their contribution is unrecognised and reduce effort [k]. Tangier Leather Goods imposed two wage freezes on its 38 workers [app]. Morale has fallen, so staff may withdraw cooperation or leave the firm [an].\n\nIn a small factory, low morale spreads and damages the teamwork needed for steady output [k]. The 38 workers make leather wallets together in Tangier [app]. Reduced effort and higher absence slow production and raise unit cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit-related pay rewards good performance",
-            "Pay can fall when profits drop"
+            "Pay freezes make employees feel unrecognised and reduce effort",
+            "Low morale in a small factory damages teamwork"
           ],
           "application_max_2": [
-            "38 workers in Tangier after two wage freezes",
-            "Leather wallet sales"
+            "Two wage freezes affecting 38 workers",
+            "38 workers making leather wallets in Tangier"
           ],
           "analysis_max_2": [
-            "Incentive may raise effort",
-            "Uncertain pay may worsen low morale"
+            "Morale falls and staff withdraw cooperation or leave",
+            "Reduced effort and absence slow production and raise unit cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tangier Leather Goods Ltd",
+            "two wage freezes",
             "38 workers",
-            "job security",
-            "profit-related pay",
+            "morale",
+            "leather wallets",
+            "Tangier Leather Goods Ltd",
             "Tangier"
           ]
         }
@@ -6839,29 +6841,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Plovdiv Packaging Ltd in deciding whether it should use meetings instead of handover notes.",
-        "model_answer": "Point 1: [k] Handover meetings allow questions and dialogue [app], so the 85 staff in Plovdiv can explain carton problems directly between shifts; [an] two-way discussion clarifies issues that notes may miss.\n\nPoint 2: [k] Meetings take time and are forgotten [app], whereas notes remain as a record for the incoming shift at Plovdiv Packaging Ltd; [an] without notes, repeated carton mistakes may continue.\n\nConclusion: Hold brief handover meetings for dialogue; and record key points in notes so the 85 staff have a lasting reference.",
+        "question_text": "Explain why repeated mistakes across shifts are costly for Plovdiv Packaging Ltd.",
+        "model_answer": "Mistakes that recur consume cartons and working time without producing good stock [k]. At Plovdiv Packaging 85 staff across two shifts repeat errors after incomplete handovers [app]. Each repeated fault adds rework cost before cartons are ready for customers [an].\n\nCorrecting the same fault twice slows output and risks late delivery [k]. The Plovdiv plant runs two shifts making cartons for buyers [app]. Late deliveries may lose orders or force overtime to catch up [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meetings allow two-way dialogue",
-            "Notes provide a lasting record"
+            "Recurring mistakes waste cartons and working time",
+            "Correcting faults twice slows output and risks lateness"
           ],
           "application_max_2": [
-            "85 staff in Plovdiv across two shifts",
-            "Carton problems at handover"
+            "85 staff across two shifts repeat errors",
+            "Two shifts making cartons at Plovdiv plant"
           ],
           "analysis_max_2": [
-            "Discussion clarifies issues",
-            "Without notes mistakes are repeated"
+            "Repeated faults add rework cost",
+            "Late deliveries lose orders or require overtime"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Plovdiv Packaging Ltd",
             "85 staff",
-            "handover notes",
-            "shift handover meetings",
-            "Plovdiv"
+            "two shifts",
+            "repeated mistakes",
+            "cartons",
+            "Plovdiv Packaging Ltd"
           ]
         }
       },
@@ -6962,29 +6964,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aveiro Ceramic Tiles Co in deciding whether it should choose skill-based pay rather than team working.",
-        "model_answer": "Point 1: [k] Skill-based pay rewards staff for learning new competences [app], so the 58 workers in Aveiro have a clear reason to learn glazing skills after the design change; [an] higher skills may raise tile quality.\n\nPoint 2: [k] Skill-based pay rewards learning rather than teamwork [app], so the 7% output fall at Aveiro Ceramic Tiles Co may persist without groups working together; [an] new skills may not be applied to reverse the fall.\n\nConclusion: Introduce team working first to address the 7% output fall; then add skill-based pay once new glazing methods are in use at Aveiro Ceramic Tiles Co.",
+        "question_text": "Explain why a design change reduced output by 7% at Aveiro Ceramic Tiles Co.",
+        "model_answer": "Changing a product design forces workers to adjust routines and learn unfamiliar methods [k]. Aveiro Ceramic Tiles changed its design and output fell 7% among 58 workers [app]. Time spent relearning glazing slows production while the new pattern settles [an].\n\nLower productivity means fewer tiles are completed per hour and unit costs rise [k]. The 58 workers glaze decorative tiles, where familiarity affects output speed [app]. Seven per cent lower output cuts sales potential and spreads fixed costs over fewer tiles [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Skill-based pay rewards new skills",
-            "Team working coordinates effort"
+            "Product changes force workers to learn unfamiliar methods",
+            "Lower productivity means fewer tiles per hour and higher unit costs"
           ],
           "application_max_2": [
-            "58 workers in Aveiro",
-            "7% output fall after design change"
+            "Output fell 7% among 58 workers after design change",
+            "58 workers glazing decorative tiles"
           ],
           "analysis_max_2": [
-            "New skills may improve quality",
-            "Learning alone may not reverse output fall"
+            "Relearning glazing slows production",
+            "Lower output cuts sales potential and spreads fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Aveiro Ceramic Tiles Co",
-            "58 workers",
+            "design change",
             "7%",
-            "skill-based pay",
-            "team working"
+            "58 workers",
+            "glazes decorative tiles",
+            "Aveiro Ceramic Tiles Co"
           ]
         }
       },
@@ -7085,29 +7087,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bruges Lace Craft Ltd in deciding whether it should keep its informal culture rather than add formal rules.",
-        "model_answer": "Point 1: [k] An informal culture keeps staff creative and satisfied [app], which suits the 40 workers making hand lace in Bruges; [an] creativity supports craftsmanship and worker morale.\n\nPoint 2: [k] Without formal rules quality can vary [app], so growing orders at Bruges Lace Craft Ltd risk inconsistent lace and confusion over roles; [an] unclear duties cause mistakes as the firm expands.\n\nConclusion: Keep the friendly informal culture; but document only key quality and role rules to support growth at Bruges Lace Craft Ltd.",
+        "question_text": "Explain how informal habits guide work at Bruges Lace Craft Ltd.",
+        "model_answer": "Informal culture guides behaviour through unwritten habits and shared expectations [k]. Bruges Lace Craft employs 40 staff in a family firm with informal habits and no written rules [app]. Workers know what is expected from each other without needing formal procedures [an].\n\nIn a family firm, culture passes through personal example and close relationships [k]. The 40 staff make hand lace and reportedly enjoy this informal culture [app]. That shared trust can support cooperation, though expectations stay implicit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Informal culture supports creativity",
-            "Formal rules ensure consistency"
+            "Informal culture guides behaviour through unwritten habits and shared expectations",
+            "Family firm culture passes through personal example and close relationships"
           ],
           "application_max_2": [
-            "40 workers making hand lace in Bruges",
-            "Growing orders at Bruges Lace Craft Ltd"
+            "40 staff in family firm with informal habits and no written rules",
+            "40 staff making hand lace who enjoy informal culture"
           ],
           "analysis_max_2": [
-            "Creativity aids craftsmanship",
-            "Unclear roles cause mistakes"
+            "Workers know expectations without formal procedures",
+            "Shared trust supports cooperation while expectations stay implicit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bruges Lace Craft Ltd",
             "40 staff",
-            "formal rules",
-            "informal culture",
-            "Bruges"
+            "family firm",
+            "informal habits",
+            "hand lace",
+            "no written rules",
+            "Bruges Lace Craft Ltd"
           ]
         }
       },
@@ -7208,28 +7211,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valencia Tile Design Co in deciding whether it should offer an internship rather than a portfolio review.",
-        "model_answer": "Point 1: [k] An internship tests candidates on real work [app], so the five designers can prove their ability on actual Valencia tile projects before permanent hiring; [an] performance on the job predicts future success better than paperwork.\n\nPoint 2: [k] Internships cost wages and time [app], while a portfolio review quickly shows creative skill at no training cost for Valencia Tile Design Co; [an] paid internships strain the budget for five posts.\n\nConclusion: Review portfolios first to shortlist candidates; then offer short internships to the best before final decisions at Valencia Tile Design Co.",
+        "question_text": "Explain why interviews focused only on qualifications may fail to select creative designers at Valencia Tile Design Co.",
+        "model_answer": "Academic qualifications show knowledge but do not prove creative talent in design [k]. Valencia Tile Design interviews candidates on qualifications alone despite receiving many portfolios [app]. Someone may hold certificates yet produce weak ceramic patterns once hired [an].\n\nSelection criteria must match the actual demands of the job to predict performance [k]. The firm needs five designers to create tile patterns for customers [app]. A poor match wastes salary and training while delaying design work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Internships test real ability",
-            "Portfolio reviews are quick and low-cost"
+            "Qualifications do not prove creative design talent",
+            "Selection criteria must match job demands to predict performance"
           ],
           "application_max_2": [
-            "Five designer posts in Valencia",
-            "Real tile design work"
+            "Qualifications-only interviews despite many portfolios",
+            "Five designers needed to create tile patterns"
           ],
           "analysis_max_2": [
-            "On-job performance predicts success",
-            "Internships strain the budget"
+            "Certificate holders may produce weak patterns",
+            "Poor match wastes salary and training and delays design"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "qualifications",
+            "many portfolios",
+            "five designers",
+            "tile patterns",
             "Valencia Tile Design Co",
-            "5 designers",
-            "portfolio",
-            "internship",
             "Valencia"
           ]
         }
@@ -7331,29 +7335,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Salvador Cocoa Co in deciding whether it should publish an annual report instead of a customer hotline.",
-        "model_answer": "Point 1: [k] An annual report gives detailed information to all customers [app], so the 45 retailers in Salvador can read cocoa supply plans at their leisure; [an] clear plans reduce routine calls to Salvador Cocoa Co.\n\nPoint 2: [k] A report cannot answer urgent questions [app], whereas a hotline gives the 45 retailers immediate answers on stock; [an] buyers may switch suppliers if they wait for stock answers.\n\nConclusion: Use the annual report for long-term supply plans; and keep the hotline for daily stock orders at Salvador Cocoa Co.",
+        "question_text": "Explain why taking orders only by phone is inefficient for Salvador Cocoa Co.",
+        "model_answer": "Spoken orders are easily misheard and leave no reliable written record [k]. Salvador Cocoa sells cocoa powder to 45 retailers whose orders arrive by phone [app]. Mistakes or forgotten details then cause wrong dispatches and returns [an].\n\nEach routine call also occupies staff who must repeat stock answers [k]. Buyers often wait while workers search for availability information [app]. That repeated handling slows order processing and leaves other retailers waiting [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reports give detailed information",
-            "Hotlines answer urgent questions"
+            "Verbal orders are easily misheard without a written record",
+            "Routine stock calls occupy staff who repeat answers"
           ],
           "application_max_2": [
-            "45 retailers in Salvador",
-            "Urgent cocoa stock questions"
+            "45 retailers ordering cocoa powder by phone",
+            "Buyers wait while workers search for availability"
           ],
           "analysis_max_2": [
-            "Plans reduce routine calls",
-            "Slow answers risk losing buyers"
+            "Mistakes or forgotten details cause wrong dispatches",
+            "Repeated handling slows order processing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Salvador Cocoa Co",
             "45 retailers",
-            "customer hotline",
-            "annual report",
-            "Salvador"
+            "orders by phone",
+            "cocoa powder",
+            "stock answers",
+            "Salvador Cocoa Co"
           ]
         }
       },
@@ -7579,29 +7583,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wroclaw Metal Shelves Ltd in deciding whether it should shorten its chain of command.",
-        "model_answer": "Point 1: [k] A shorter chain lets staff act faster [app], so the 120 workers in Wroclaw can make minor shelving changes without head-office delays; [an] quicker decisions keep production flowing.\n\nPoint 2: [k] Fewer approval steps can reduce control [app], so quality and spending on materials at Wroclaw Metal Shelves Ltd may be less closely checked; [an] costly decisions may be made without oversight.\n\nConclusion: Shorten the chain for routine shelving changes; but keep sign-off for costly decisions at Wroclaw Metal Shelves Ltd, balancing speed with control.",
+        "question_text": "Explain why five management layers add cost at Wroclaw Metal Shelves Ltd.",
+        "model_answer": "Every additional management layer adds salaries and administrative overhead to the wage bill [k]. Wroclaw Metal Shelves employs 120 workers under five layers of management [app]. Those managers must be paid whether or not shelves are sold, raising fixed costs [an].\n\nExtra layers also multiply handoffs and slow instructions reaching the shop floor [k]. Supervisors wait for head-office approval while instructions pass down that chain [app]. Slow information delays minor changes and raises coordination cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A shorter chain speeds decisions",
-            "Fewer approvals can weaken control"
+            "Each management layer adds salaries and administrative overhead",
+            "Extra layers multiply handoffs and slow instructions"
           ],
           "application_max_2": [
-            "120 workers in Wroclaw",
-            "Minor changes awaiting head-office approval"
+            "120 workers under five management layers",
+            "Supervisors wait for head-office approval down the chain"
           ],
           "analysis_max_2": [
-            "Faster decisions keep output flowing",
-            "Costly decisions may lack oversight"
+            "Managers paid regardless raise fixed costs",
+            "Slow information delays changes and raises coordination cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Wroclaw Metal Shelves Ltd",
-            "120 workers",
-            "chain of command",
             "five layers",
-            "Wroclaw"
+            "120 workers",
+            "head-office approval",
+            "metal shelves",
+            "Wroclaw Metal Shelves Ltd"
           ]
         }
       },
@@ -7702,29 +7706,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrakesh Pottery Co in deciding whether it should keep the recruitment agency rather than fund a training scheme.",
-        "model_answer": "Point 1: [k] An agency fills posts quickly [app], so the 12 potter vacancies in Marrakesh can be filled when orders are urgent without waiting for college courses; [an] speed keeps pottery production on schedule.\n\nPoint 2: [k] Agency workers lack local clay skills [app], so the 12 potters at Marrakesh Pottery Co may make glazing errors; [an] a training scheme builds the specific glazing ability the firm needs.\n\nConclusion: Use the local training scheme for long-term potter supply; and keep the agency only for short-term gaps at Marrakesh Pottery Co.",
+        "question_text": "Explain why taggedine quality depends on experience with local clay at Marrakesh Pottery Co.",
+        "model_answer": "Local clay has particular properties that potters must learn to handle correctly [k]. Marrakesh Pottery needs 12 potters, but its agency supplies workers with little local clay experience [app]. Poor handling can crack or spoil delicate taggedine pieces before glazing [an].\n\nExperience with traditional methods helps workers judge clay and avoid defects [k]. The pottery uses traditional glazing built on local clay knowledge [app]. Inexperienced hands create rework and wasted material, slowing taggedine orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Agency fills posts quickly",
-            "Training builds needed local skills"
+            "Local clay has properties potters must learn to handle",
+            "Experience with traditional methods helps avoid defects"
           ],
           "application_max_2": [
-            "12 potter posts in Marrakesh",
-            "Agency workers lacking local clay experience"
+            "12 potters from agency with little local clay experience",
+            "Traditional glazing built on local clay knowledge"
           ],
           "analysis_max_2": [
-            "Speed keeps production on schedule",
-            "Training reduces glazing errors"
+            "Poor handling cracks or spoils taggedine pieces",
+            "Inexperienced hands create rework and waste material"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Marrakesh Pottery Co",
+            "taggedine",
             "12 potters",
-            "recruitment agency",
-            "training scheme",
-            "Marrakesh"
+            "agency",
+            "local clay experience",
+            "traditional glazing",
+            "Marrakesh Pottery Co"
           ]
         }
       },
@@ -7825,29 +7830,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aarhus Dairy Machinery Ltd in deciding whether it should use local agents rather than a multilingual catalogue.",
-        "model_answer": "Point 1: [k] Local agents explain machinery face to face [app], so the 35 export customers can get help installing and using milking equipment in their own language; [an] personal support resolves problems that a catalogue cannot.\n\nPoint 2: [k] Agents cost commissions and may give inconsistent advice [app], whereas a catalogue gives every buyer the same checked information; [an] consistent details reduce wrong orders across the 35 customers.\n\nConclusion: Use the catalogue for standard specifications; and employ local agents for installation support in key markets of Aarhus Dairy Machinery Ltd.",
+        "question_text": "Explain why service bulletins matter to Aarhus Dairy Machinery's overseas buyers.",
+        "model_answer": "After-sales bulletins tell buyers how to maintain and repair machinery safely [k]. Some overseas customers of Aarhus Dairy Machinery miss bulletins issued from Aarhus [app]. Skipped maintenance shortens milking equipment life and causes breakdowns [an].\n\nReliable technical support encourages export buyers to order again [k]. The firm sells milking equipment to 35 export customers [app]. Buyers who feel forgotten may switch to a supplier that keeps them informed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Agents give personal support",
-            "Catalogues give consistent information"
+            "After-sales bulletins explain safe maintenance and repair",
+            "Reliable technical support encourages repeat export orders"
           ],
           "application_max_2": [
-            "35 export customers",
-            "Installation of milking equipment"
+            "Some overseas customers miss service bulletins from Aarhus",
+            "35 export customers buying milking equipment"
           ],
           "analysis_max_2": [
-            "Personal support resolves problems",
-            "Consistency reduces wrong orders"
+            "Skipped maintenance shortens equipment life and causes breakdowns",
+            "Buyers feeling forgotten may switch supplier"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Aarhus Dairy Machinery Ltd",
+            "service bulletins",
             "35 export customers",
-            "multilingual catalogue",
-            "local agents",
-            "Aarhus"
+            "milking equipment",
+            "Aarhus",
+            "overseas",
+            "Aarhus Dairy Machinery Ltd"
           ]
         }
       },
@@ -8070,29 +8076,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belfast Glassware Ltd in deciding whether it should keep supervisors rather than introduce self-managed teams.",
-        "model_answer": "Point 1: [k] Supervisors maintain consistent standards [app], so they can guide the 90 staff in Belfast on complex glass designs and check quality; [an] experienced supervisors prevent mistakes on difficult work.\n\nPoint 2: [k] Close checks slow decisions [app], so the 90 staff at Belfast Glassware Ltd wait for approval on design changes; [an] self-managed teams would respond faster to customers.\n\nConclusion: Pilot self-managed teams for routine glass lines; and keep supervisors where specialist design decisions matter at Belfast Glassware Ltd. In this case, It employs 90 staff, and supervisors check every decision.",
+        "question_text": "Explain why checking every decision wastes management time at Belfast Glassware Ltd.",
+        "model_answer": "Managers who must approve routine decisions spend time that could go on planning [k]. At Belfast Glassware supervisors check every decision taken by its 90 staff [app]. Routine choices queue for approval while supervisors focus on trivia [an].\n\nApproval bottlenecks delay work and add administrative cost to operations [k]. The 90 staff produce drinking glasses in a competitive market [app]. Delayed decisions slow product changes and may lose orders to faster rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Supervisors maintain standards",
-            "Self-managed teams speed decisions"
+            "Approving routine decisions consumes managers' time",
+            "Approval bottlenecks delay work and add administrative cost"
           ],
           "application_max_2": [
-            "90 staff in Belfast",
-            "Close checking of glass design changes"
+            "Supervisors check every decision by 90 staff",
+            "90 staff producing drinking glasses"
           ],
           "analysis_max_2": [
-            "Supervisors prevent complex-work mistakes",
-            "Teams respond faster to customers"
+            "Routine choices queue while supervisors focus on trivia",
+            "Delayed decisions slow product changes and may lose orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Belfast Glassware Ltd",
+            "check every decision",
             "90 staff",
-            "self-managed teams",
+            "drinking glasses",
             "supervisors",
-            "Belfast"
+            "Belfast Glassware Ltd"
           ]
         }
       },
@@ -8193,29 +8199,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antalya Citrus Juice Co in deciding whether it should rely on screening calls rather than job fairs.",
-        "model_answer": "Point 1: [k] Screening calls check experience cheaply [app], so the applicants for the seven posts in Antalya can be assessed without event costs; [an] calls save time before final interviews.\n\nPoint 2: [k] Calls only work if enough candidates apply [app], and newspaper adverts have brought few for Antalya Citrus Juice Co; [an] job fairs are needed to find more machine operators.\n\nConclusion: Attend job fairs to attract operators; then use screening calls to shortlist for the seven posts at Antalya Citrus Juice Co.",
+        "question_text": "Explain why unfilled machine operator vacancies threaten Antalya Citrus Juice Co.",
+        "model_answer": "Production capacity depends on having enough trained operators to run the machines [k]. Antalya Citrus Juice has seven operator vacancies and newspaper adverts bring few applicants [app]. Empty stations slow bottling and leave orders waiting [an].\n\nCovering gaps with unsuitable staff causes errors and extra training [k]. The firm needs seven machine operators to keep orange juice production flowing [app]. Poorly chosen workers risk costly mistakes and lower output quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Screening calls are low-cost",
-            "Job fairs attract more candidates"
+            "Production capacity needs enough trained machine operators",
+            "Covering gaps with unsuitable staff causes errors and training"
           ],
           "application_max_2": [
-            "Seven operator posts in Antalya",
-            "Few applicants from newspaper adverts"
+            "Seven operator vacancies with few newspaper applicants",
+            "Seven machine operators needed for orange juice production"
           ],
           "analysis_max_2": [
-            "Calls save time before interviews",
-            "Fairs widen the applicant pool"
+            "Empty stations slow bottling and leave orders waiting",
+            "Poorly chosen workers risk mistakes and lower quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Antalya Citrus Juice Co",
-            "7 machine operators",
-            "job fairs",
-            "screening calls",
-            "Antalya"
+            "seven machine operators",
+            "newspaper adverts",
+            "few applicants",
+            "orange juice",
+            "Antalya Citrus Juice Co"
           ]
         }
       },
@@ -8316,29 +8322,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Galway Woollen Mills Ltd in deciding whether it should use anonymous surveys instead of an open-door policy.",
-        "model_answer": "Point 1: [k] Anonymous surveys let staff report safely [app], so all 110 workers in Galway can reveal concerns they would not say aloud; [an] honest feedback exposes hidden loom problems.\n\nPoint 2: [k] Surveys cannot explore problems immediately [app], whereas an open-door policy allows real dialogue about loom faults at Galway Woollen Mills Ltd; [an] discussion resolves issues faster than a form.\n\nConclusion: Use anonymous surveys for honest feedback; and keep the open-door policy for dialogue with the 110 staff at Galway Woollen Mills Ltd.",
+        "question_text": "Explain why workers rarely speaking to managers about problems concerns Galway Woollen Mills Ltd.",
+        "model_answer": "Unspoken concerns cannot be addressed and may worsen into bigger problems [k]. At Galway Woollen Mills workers rarely raise problems with managers [app]. Issues therefore stay hidden until they disrupt production or force staff to leave [an].\n\nFrontline workers hold practical knowledge that improves quality when shared [k]. The mill employs 110 staff weaving wool cloth, yet staff rarely speak up [app]. Managers miss simple operating improvements that could reduce cloth faults and waste [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Surveys give safe, honest feedback",
-            "Open door allows real dialogue"
+            "Unspoken concerns worsen because managers cannot address them",
+            "Frontline workers hold practical knowledge that improves quality"
           ],
           "application_max_2": [
-            "110 staff in Galway",
-            "Loom faults at the mill"
+            "Workers rarely raise problems with managers",
+            "110 staff weaving wool cloth"
           ],
           "analysis_max_2": [
-            "Surveys expose hidden problems",
-            "Dialogue resolves issues faster"
+            "Issues stay hidden until production disruption or departures",
+            "Managers miss improvements that would cut cloth faults and waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Galway Woollen Mills Ltd",
             "110 staff",
-            "open-door policy",
-            "surveys",
-            "Galway"
+            "weaves wool cloth",
+            "rarely speak",
+            "managers",
+            "problems",
+            "Galway Woollen Mills Ltd"
           ]
         }
       },
@@ -8936,29 +8943,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Port Said Linen Ltd in deciding whether it should offer a team bonus instead of long-service awards.",
-        "model_answer": "Point 1: [k] A team bonus rewards all staff now [app], so all 72 workers in Port Said gain, which may lift morale faster than awards for a few; [an] shared reward can boost current laundering performance.\n\nPoint 2: [k] Awards target experienced staff turnover [app], protecting the laundering skills behind the 12% turnover at Port Said Linen Ltd; [an] a general bonus may not retain long-serving workers.\n\nConclusion: Use both approaches at Port Said Linen Ltd; awards to retain experienced staff and a team bonus to reward current performance of the 72 workers.",
+        "question_text": "Explain why 12% turnover among experienced staff is costly for Port Said Linen Ltd.",
+        "model_answer": "Experienced laundry staff possess skills and speed that new recruits take months to acquire [k]. Port Said Linen loses 12% of its experienced workers from a 72-person team [app]. That constant drain removes know-how needed to handle hotel linen properly [an].\n\nEach departure adds recruitment and training costs while vacancies slow production [k]. The Egyptian firm launders linen for hotels with 72 workers [app]. Replacement staff may damage fabric or miss hygiene standards, risking hotel contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Team bonus rewards all staff",
-            "Awards target experienced staff retention"
+            "Experienced laundry staff have skills newcomers take time to learn",
+            "Each departure adds recruitment and training costs"
           ],
           "application_max_2": [
-            "72 workers in Port Said",
-            "12% turnover among experienced staff"
+            "12% turnover among experienced staff in 72-person team",
+            "72 workers laundering linen for hotels"
           ],
           "analysis_max_2": [
-            "Shared reward lifts current performance",
-            "Bonus may not retain long-servers"
+            "Drain removes know-how for handling hotel linen",
+            "Replacement errors risk hygiene standards and hotel contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Port Said Linen Ltd",
+            "12% turnover",
+            "experienced staff",
             "72 workers",
-            "12%",
-            "long-service awards",
-            "team bonus"
+            "hotel linen",
+            "Port Said Linen Ltd",
+            "Egypt"
           ]
         }
       },
@@ -9181,29 +9189,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kampong Cham Rice Mills Ltd in deciding whether it should use written tests rather than a practical demonstration.",
-        "model_answer": "Point 1: [k] Written tests check knowledge cheaply for many applicants [app], so the firm can screen candidates before hiring nine operators in Kampong Cham; [an] tests handle a large applicant pool efficiently.\n\nPoint 2: [k] Paper knowledge does not prove practical skill [app], whereas a demonstration shows who can run the mill for the nine posts; [an] a good test result may still mean poor machine operation.\n\nConclusion: Use written tests to shortlist the many applicants; then a practical demonstration for final selection of the nine operators at Kampong Cham Rice Mills Ltd.",
+        "question_text": "Explain why filling nine mill operator posts matters for Kampong Cham Rice Mills Ltd.",
+        "model_answer": "Milling machinery needs trained operators to run it accurately and keep rice quality [k]. Kampong Cham Rice Mills needs nine mill operators and has many applicants [app]. Choosing the wrong people causes machine errors and spoils export rice [an].\n\nUnfilled posts leave capacity idle while export buyers wait for rice [k]. The Cambodian mill processes rice for export with nine operator roles to fill [app]. Short staffing slows processing and may force the mill to turn orders away [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Written tests are cheap and scalable",
-            "Practical tests show real skill"
+            "Trained operators run milling machinery accurately and protect rice quality",
+            "Unfilled posts leave capacity idle while buyers wait"
           ],
           "application_max_2": [
-            "Many applicants for nine posts in Kampong Cham",
-            "Running rice milling machines"
+            "Nine mill operators needed with many applicants",
+            "Nine operator roles to fill for rice exports"
           ],
           "analysis_max_2": [
-            "Tests screen large pools efficiently",
-            "Paper knowledge may not mean ability"
+            "Wrong people cause machine errors and spoil export rice",
+            "Short staffing slows processing and loses orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Kampong Cham Rice Mills Ltd",
-            "9 mill operators",
-            "written tests",
-            "practical demonstration",
-            "Kampong Cham"
+            "nine mill operators",
+            "many applicants",
+            "rice for export",
+            "milling machinery",
+            "Kampong Cham Rice Mills Ltd"
           ]
         }
       },
@@ -9429,29 +9437,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bitola Textiles Ltd in deciding whether it should use a performance bonus instead of an assistance programme.",
-        "model_answer": "Point 1: [k] A performance bonus rewards output [app], so the 64 workers in Bitola can earn more for blanket production, which may lift morale through higher pay; [an] a financial incentive can raise productivity.\n\nPoint 2: [k] After injuries, a bonus may encourage rushing [app], risking more accidents among the 64 workers at Bitola Textiles Ltd; [an] assistance addresses wellbeing and safety first.\n\nConclusion: Provide the assistance programme first to make work safe; then add a balanced bonus that rewards quality as well as output at Bitola Textiles Ltd.",
+        "question_text": "Explain why workplace injuries are costly for Bitola Textiles Ltd.",
+        "model_answer": "Workplace injuries create compensation claims, medical costs and lost working days [k]. Bitola Textiles has suffered workplace injuries among its 64 workers [app]. Paying for recovery and covering absent staff adds expense while output slows [an].\n\nAccidents also stop production and attract scrutiny of safety practices [k]. The factory makes wool blankets with 64 workers and low morale follows [app]. Lost output and potential fines raise costs while confidence in management falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bonus rewards output",
-            "Assistance addresses safety and wellbeing"
+            "Injuries create compensation, medical costs and lost working days",
+            "Accidents stop production and attract safety scrutiny"
           ],
           "application_max_2": [
-            "64 workers in Bitola",
-            "Injuries in blanket production"
+            "Workplace injuries among 64 workers",
+            "64 workers making wool blankets with low morale"
           ],
           "analysis_max_2": [
-            "Incentive may raise productivity",
-            "Rushing risks more accidents"
+            "Cover and recovery add expense while output slows",
+            "Lost output and fines raise costs as confidence falls"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bitola Textiles Ltd",
+            "workplace injuries",
             "64 workers",
-            "employee assistance programme",
-            "performance bonus",
-            "Bitola"
+            "wool blankets",
+            "low morale",
+            "Bitola Textiles Ltd"
           ]
         }
       },
@@ -9801,29 +9809,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Suceava Wood Furniture Ltd in deciding whether it should use direct mail rather than price lists.",
-        "model_answer": "Point 1: [k] Direct mail shows products visually [app], so catalogues can show chairs and reach all 50 retailers in Suceava with new ranges and prices together; [an] visuals help buyers choose chairs.\n\nPoint 2: [k] Printed mail takes time to produce [app], while quick price lists can be sent as soon as costs change at Suceava Wood Furniture Ltd; [an] delays leave retailers quoting old prices.\n\nConclusion: Send price lists immediately for changes; and use direct mail catalogues for full range information to the 50 retailers.",
+        "question_text": "Explain why losing retailer confidence is costly for Suceava Wood Furniture Ltd.",
+        "model_answer": "Independent retailers decide how much shelf space and promotion a supplier receives [k]. Suceava Wood Furniture sells chairs to 50 retailers who complain prices arrive late [app]. If confidence falls, those shops may order fewer chairs or give rivals more space [an].\n\nMissing or late information also leaves retailers unable to sell the range [k]. Some of the 50 shops miss new chair ranges from the Romanian firm [app]. Unsold models tie up space and reduce the reorders that fund production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Direct mail shows products visually",
-            "Price lists can be sent quickly"
+            "Retailers decide shelf space and promotion for suppliers",
+            "Missing information leaves retailers unable to sell the range"
           ],
           "application_max_2": [
-            "50 retailers in Suceava",
-            "Late price information by phone"
+            "50 retailers complain prices arrive late by phone",
+            "Some of 50 shops miss new chair ranges"
           ],
           "analysis_max_2": [
-            "Visuals help buyers choose",
-            "Delays cause old-price quotes"
+            "Falling confidence means fewer orders and more rival space",
+            "Unsold models tie up space and cut reorders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Suceava Wood Furniture Ltd",
             "50 retailers",
-            "price lists",
-            "direct mail",
-            "Suceava"
+            "chairs",
+            "prices arrive late",
+            "new chair ranges",
+            "Suceava Wood Furniture Ltd"
           ]
         }
       },
@@ -10049,29 +10057,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ventspils Wood Chips Ltd in deciding whether it should keep controlling as its main management role.",
-        "model_answer": "Point 1: Close controlling keeps the 70 workers at Ventspils Wood Chips Ltd meeting fuel chip output targets and catches errors quickly [k]. With nearly all manager time spent on control, problems on the chips line are spotted before orders are late [app]. Fast correction helps the firm deliver fuel chips to customers on schedule [an].\n\nPoint 2: Controlling without planning or organising is reactive, so long-term supply problems at Ventspils are never solved [k]. Staff are rarely led through changes, so the 70 workers keep reacting to the same faults [app]. Without leading, morale may fall and delays will keep recurring despite tight checks [an].",
+        "question_text": "Explain why leading staff through change matters at Ventspils Wood Chips Ltd.",
+        "model_answer": "Leading means explaining changes and winning employee commitment to them [k]. At Ventspils Wood Chips staff are rarely led through changes [app]. Without direction, workers may resist new ways or fill gaps with rumour [an].\n\nEmployees who understand why change is needed adopt it more smoothly [k]. Managers spend almost all their time controlling output at the 70-worker plant [app]. Neglect of leadership leaves changes poorly understood, slowing fuel chip production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Close control catches errors and keeps output on target",
-            "Control without planning is reactive and leaves root causes unsolved"
+            "Leading explains changes and wins employee commitment",
+            "Employees who understand change adopt it more smoothly"
           ],
           "application_max_2": [
-            "70 workers at Ventspils Wood Chips Ltd meeting fuel chip targets",
-            "Staff rarely led through changes at the Ventspils plant"
+            "Staff rarely led through changes",
+            "70 workers with managers focused on controlling output"
           ],
           "analysis_max_2": [
-            "Quick error correction protects delivery of fuel chip orders",
-            "Without leading and planning the same delays keep returning"
+            "Workers resist change or fill gaps with rumour",
+            "Poorly understood change slows fuel chip production"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Ventspils Wood Chips Ltd",
+            "staff rarely led",
             "70 workers",
-            "planning",
-            "organising",
-            "controlling"
+            "controlling output",
+            "fuel chips",
+            "Ventspils Wood Chips Ltd"
           ]
         }
       },
@@ -10297,29 +10305,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nassau Coconut Products Ltd in deciding whether it should use multilingual leaflets instead of distributor briefings.",
-        "model_answer": "Point 1: Multilingual leaflets reach all 40 hotels in a language buyers understand and can be kept for later reference [k]. Leaflets explain new coconut oil products to hotels in Nassau and abroad without organising meetings [app]. They give consistent product details to every buyer at low cost [an].\n\nPoint 2: Leaflets cannot answer questions, while distributor briefings clarify new products immediately [k]. At a briefing, the 40 hotels in Nassau can ask about coconut oil use and get instant answers [app]. Without this dialogue, buyers may still misread details and place fewer orders [an].",
+        "question_text": "Explain why hotel buyers need clear information about new coconut oil products.",
+        "model_answer": "Hotel buyers must understand what a new product offers before changing suppliers [k]. Nassau Coconut Products sends English-only leaflets to 40 hotels in Nassau and abroad [app]. Unsure buyers may ignore the new coconut oil and stay with familiar brands [an].\n\nClear explanation lowers the risk buyers feel when trialling a new product [k]. Those 40 hotels say current leaflets fail to explain new products properly [app]. Better understanding would make orders more likely and support sales growth [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Multilingual leaflets reach buyers in their own language",
-            "Briefings allow questions and immediate clarification"
+            "Buyers must understand a new product before changing suppliers",
+            "Clear explanation lowers risk when trialling a new product"
           ],
           "application_max_2": [
-            "All 40 hotels receiving coconut oil leaflets in Nassau and abroad",
-            "Buyers asking questions at distributor briefings in Nassau"
+            "English-only leaflets sent to 40 hotels in Nassau and abroad",
+            "40 hotels say leaflets fail to explain new products"
           ],
           "analysis_max_2": [
-            "Leaflets give consistent reference information at low cost",
-            "Two-way dialogue prevents misunderstanding and lost orders"
+            "Unsure buyers ignore new coconut oil and keep familiar brands",
+            "Better understanding makes orders more likely"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Nassau Coconut Products Ltd",
             "40 hotels",
-            "distributor briefings",
-            "multilingual leaflets",
-            "Nassau"
+            "English-only leaflets",
+            "coconut oil",
+            "new products",
+            "Nassau and abroad",
+            "Nassau Coconut Products Ltd"
           ]
         }
       },
@@ -10543,29 +10552,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Turku Paper Converters Ltd in deciding whether it should keep one consistent leadership style for all 105 staff.",
-        "model_answer": "Point 1: One consistent style treats the 105 staff at Turku Paper Converters Ltd fairly and is simple for supervisors to apply [k]. A single approach gives every worker the same rules and expectations on the paper line [app]. It avoids confusion when supervisors change between shifts [an].\n\nPoint 2: New and experienced workers need different support, which situational leadership provides more effectively [k]. At Turku, new recruits need close guidance while experienced workers are over-supervised under one style [app]. A mismatched style can lower motivation and paper quality [an].",
+        "question_text": "Explain why consistent packaging paper quality matters to Turku Paper Converters Ltd.",
+        "model_answer": "Packaging paper must meet agreed thickness and strength standards every time [k]. Turku Paper Converters employs 105 staff aiming to raise paper quality across shifts [app]. Variation between batches creates waste and forces sorting before sale [an].\n\nCustomers who receive faulty paper may reject deliveries and buy elsewhere [k]. The Finnish mill serves packaging buyers with 105 staff across shifts [app]. Returns and rework add cost, while repeated faults weaken long-term contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A single style is fair and easy for supervisors to apply",
-            "Different workers need different levels of support"
+            "Consistent quality meets thickness and strength standards",
+            "Faulty paper leads customers to reject deliveries and buy elsewhere"
           ],
           "application_max_2": [
-            "One style applied to 105 staff at Turku Paper Converters Ltd",
-            "New recruits and experienced workers on paper machines in Turku"
+            "105 staff aiming to raise paper quality across shifts",
+            "105 staff serving packaging buyers across shifts"
           ],
           "analysis_max_2": [
-            "Uniform rules avoid confusion across shifts",
-            "Over- or under-supervision reduces motivation and quality"
+            "Batch variation creates waste and sorting",
+            "Returns and rework add cost and weaken contracts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Turku Paper Converters Ltd",
             "105 staff",
-            "situational leadership",
-            "experienced workers",
-            "Turku"
+            "packaging paper",
+            "quality",
+            "shifts",
+            "Turku Paper Converters Ltd"
           ]
         }
       },
@@ -10666,29 +10675,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bamako Karite Butter Co in deciding whether it should rely on examination results rather than a practical task.",
-        "model_answer": "Point 1: Grades offer a quick, cheap way to shortlist school leavers for the 10 processor posts in Bamako [k]. Examination results are easy to obtain and compare across many applicants [app]. This saves time and recruitment cost for Bamako Karite Butter Co [an].\n\nPoint 2: Results do not show practical shea-processing ability, which a short task reveals directly [k]. The 10 processors in Bamako may have good grades but lack patience for shea nut work [app]. Poor practical fit can cause errors and early leaving despite strong exam results [an].",
+        "question_text": "Explain why early leaving is costly for Bamako Karite Butter Co.",
+        "model_answer": "When new recruits leave early, the time and money spent on induction is lost [k]. Bamako Karite Butter recruits school leavers and wants early leaving among its ten processors reduced [app]. Constant replacement drains money and makes supervisors repeat training constantly [an].\n\nWorkers who stay develop shea-processing skills that newcomers still lack [k]. The firm needs ten processors who can handle shea nuts reliably [app]. Frequent exits leave production short of experienced hands and lower quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grades give a quick, cheap shortlist",
-            "Exam results do not measure practical ability"
+            "Early leavers waste recruitment and induction investment",
+            "Workers who stay develop shea-processing skills newcomers lack"
           ],
           "application_max_2": [
-            "Shortlisting school leavers for 10 processor posts in Bamako",
-            "A practical task testing shea nut processing at Bamako Karite Butter Co"
+            "School leavers recruited for ten processor roles with early leaving",
+            "Ten processors needed to handle shea nuts reliably"
           ],
           "analysis_max_2": [
-            "Saves time and cost in recruitment",
-            "Poor practical fit causes errors and early leaving"
+            "Constant replacement drains money and training time",
+            "Frequent exits leave production short of experienced hands"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bamako Karite Butter Co",
-            "10 processors",
             "school leavers",
-            "examination results",
-            "Bamako"
+            "ten processors",
+            "early leaving",
+            "shea nuts",
+            "Bamako Karite Butter Co"
           ]
         }
       },
@@ -10789,29 +10798,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Neuquen Apple Juice Ltd in deciding whether it should use manager roadshows instead of pay bulletins.",
-        "model_answer": "Point 1: Roadshows let managers explain pay directly to the 75 staff on each Neuquen Apple Juice Ltd shift and answer questions immediately [k]. Face-to-face contact helps stop pay rumours quickly among the 75 staff [app]. Workers can raise concerns on the spot during the apple juice bottling shift [an].\n\nPoint 2: Roadshows take time and cannot reach everyone, whereas bulletins give all 75 workers a record they can consult [k]. A bulletin at Neuquen reaches absent workers and can be reread after the meeting [app]. Without a written record, some staff may still rely on rumours [an].",
+        "question_text": "Explain why pay secrecy damages Neuquen Apple Juice Ltd.",
+        "model_answer": "When pay is not discussed openly, rumours fill the gap and distort facts [k]. At Neuquen Apple Juice pay rumours circulate among shifts despite 75 staff [app]. Unchecked stories exaggerate differences and breed anxiety across the plant [an].\n\nSecrecy can also make staff suspect unfair treatment in pay decisions [k]. The firm wants accurate information to stop misinformation spreading among shifts [app]. Suspicion lowers trust and may reduce effort or encourage departures [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Roadshows allow direct explanation and questions",
-            "Bulletins provide a record for all workers"
+            "Pay secrecy lets rumours fill the gap and distort facts",
+            "Secrecy makes staff suspect unfair treatment"
           ],
           "application_max_2": [
-            "Managers explaining pay to 75 staff on Neuquen shifts",
-            "A bulletin record for all 75 workers at Neuquen Apple Juice Ltd"
+            "Pay rumours circulate among shifts at 75-worker firm",
+            "Firm wants accurate information to stop misinformation among shifts"
           ],
           "analysis_max_2": [
-            "Immediate dialogue stops rumours during bottling shifts",
-            "A written record reaches absent staff and prevents rumours"
+            "Stories exaggerate differences and breed anxiety",
+            "Suspicion lowers trust and may reduce effort or cause departures"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Neuquen Apple Juice Ltd",
+            "pay rumours",
+            "shifts",
             "75 staff",
-            "pay bulletins",
-            "manager roadshows",
-            "Neuquen"
+            "misinformation",
+            "apple juice",
+            "Neuquen Apple Juice Ltd"
           ]
         }
       },
@@ -10912,29 +10922,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Siem Reap Silk Weavers Co in deciding whether it should raise pay rates instead of adding welfare facilities.",
-        "model_answer": "Point 1: Higher pay rates reward the 68 workers at Siem Reap Silk Weavers Co directly and may be valued more than extra facilities [k]. Extra cash gives weavers an immediate, flexible benefit they can spend as they wish [app]. A pay rise may attract and keep workers more quickly than building facilities [an].\n\nPoint 2: Pay does not fix the uncomfortable conditions behind low morale and silk errors [k]. Uncomfortable rest areas still affect the 68 workers concentration on delicate silk in Siem Reap [app]. Errors on silk scarves may continue despite higher wages [an].",
+        "question_text": "Explain why mistakes on delicate silk are costly for Siem Reap Silk Weavers Co.",
+        "model_answer": "Delicate silk is easily damaged, so a single slip wastes expensive raw material [k]. At Siem Reap Silk Weavers 68 workers handle delicate silk while morale has fallen [app]. Faulty scarves cannot be sold at full price, cutting revenue on each spoiled length [an].\n\nCorrecting mistakes on fine silk uses extra labour without producing extra output [k]. The firm employs 68 workers weaving silk scarves and wants fewer errors [app]. Rework slows delivery schedules and pushes up the cost of each finished scarf [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher pay gives a direct, flexible reward",
-            "Pay does not improve uncomfortable working conditions"
+            "Delicate silk is easily damaged, wasting expensive raw material",
+            "Correcting mistakes uses extra labour without extra output"
           ],
           "application_max_2": [
-            "68 workers at Siem Reap Silk Weavers Co receiving higher pay",
-            "Uncomfortable conditions affecting silk work in Siem Reap"
+            "68 workers handling delicate silk with morale fallen",
+            "68 workers weaving silk scarves with errors to reduce"
           ],
           "analysis_max_2": [
-            "Cash is flexible and may aid recruitment and retention",
-            "Poor conditions keep causing errors on delicate silk"
+            "Faulty scarves sell below full price",
+            "Rework slows delivery and raises cost per finished scarf"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Siem Reap Silk Weavers Co",
+            "delicate silk",
             "68 workers",
-            "welfare facilities",
-            "pay rates",
-            "Siem Reap"
+            "morale",
+            "silk scarves",
+            "mistakes",
+            "Siem Reap Silk Weavers Co"
           ]
         }
       },
@@ -11035,29 +11046,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elche Footwear Ltd in deciding whether it should keep its functional structure rather than adopt a regional structure.",
-        "model_answer": "Point 1: A functional structure builds deep design and sales expertise at Elche Footwear Ltd, which benefits shoe quality [k]. Specialists in design and sales share skills across all export markets from Elche [app]. Concentration of expertise supports consistent quality in shoes for export [an].\n\nPoint 2: A functional structure separates staff from regional customers and slows coordination [k]. Information must pass between departments before a regional clients needs are met [app]. Slower decisions may lose export clients to quicker rivals [an].",
+        "question_text": "Explain two difficulties Elche Footwear Ltd might face when moving from a functional to a regional structure.",
+        "model_answer": "A regional structure duplicates specialist roles across markets, so expertise is no longer shared from one centre [k]. Elche Footwear keeps design and sales in Elche, but regional teams would split them by export market [app]. Duplication raises salary costs and leaves fewer specialists per market, weakening shoe quality [an].\n\nChanging reporting lines disrupts established ways of working and needs coordination [k]. Directors would regroup staff who sit apart from regional customers into client teams [app]. Until new links work, design ideas may fail to cross regions, slowing responses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Functional structure builds deep specialist expertise",
-            "Functional structure slows coordination with regional customers"
+            "Duplicated specialist functions across regional teams",
+            "Disruption to reporting lines and coordination when restructuring"
           ],
           "application_max_2": [
-            "Design and sales expertise at Elche Footwear Ltd",
-            "Information passing between departments serving regional customers"
+            "Design and sales concentrated in Elche",
+            "Staff regrouped from functional roles to serve export clients by region"
           ],
           "analysis_max_2": [
-            "Expertise supports consistent shoe quality",
-            "Slow responses may lose export clients"
+            "Higher salary costs and weaker design quality per region",
+            "Design ideas and sales leads not crossing regions"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Elche Footwear Ltd",
-            "regional structure",
             "functional structure",
-            "coordination",
-            "Elche"
+            "regional structure",
+            "design and sales",
+            "Elche",
+            "export market"
           ]
         }
       },
@@ -11158,29 +11170,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Maseru Wool Hats Co in deciding whether it should fund certification instead of a practical assessment.",
-        "model_answer": "Point 1: Certification from the local college gives the 8 hatters in Maseru proven skills and a recognised standard [k]. A short certification course builds knitting ability to a defined level [app]. Recognised training can raise confidence in the quality of wool hats [an].\n\nPoint 2: A practical assessment directly shows knitting ability at lower cost before hiring [k]. A machine task at Maseru Wool Hats Co reveals who can knit now, without waiting for a course [app]. Certification after selection cannot undo a poor hiring choice [an].",
+        "question_text": "Explain two reasons why Maseru Wool Hats Co may fail to appoint suitable hatters.",
+        "model_answer": "A local shortage of skilled labour leaves a firm with too few candidates able to do the job [k]. Maseru Wool Hats needs 8 hatters, yet few local applicants have any knitting experience [app]. The company may leave machines idle or spend more on training new hires [an].\n\nAn unstructured interview cannot test knitting ability, so weak candidates can pass [k]. Selection relies only on a chat, with no machine test before the hires are confirmed [app]. Unsuitable recruits may make poor hats or leave soon, adding recruitment costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification gives recognised skills",
-            "A practical test shows existing ability cheaply"
+            "Local shortage of workers with knitting skills",
+            "Chat-only selection cannot verify practical ability"
           ],
           "application_max_2": [
-            "College certification for 8 hatters in Maseru",
-            "Knitting-machine assessment at Maseru Wool Hats Co"
+            "8 hatter posts and few local applicants with knitting experience",
+            "Selection relies on a chat alone"
           ],
           "analysis_max_2": [
-            "Recognised standard improves confidence in hat quality",
-            "Testing first prevents costly wrong hires"
+            "Machines idle or higher training costs",
+            "Unsuitable recruits make poor hats or leave soon"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Maseru Wool Hats Co",
             "8 hatters",
-            "certification",
+            "knitting experience",
             "practical assessment",
-            "Maseru"
+            "Maseru",
+            "selection"
           ]
         }
       },
@@ -11403,28 +11416,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bhavnagar Cotton Co in deciding whether it should raise pay instead of funding social events.",
-        "model_answer": "Point 1: More pay rewards all 76 workers at Bhavnagar Cotton Co directly and may be preferred to company outings [k]. Extra wages give every worker a tangible gain they can use immediately [app]. A pay rise may be seen as fairer than spending on shared events [an].\n\nPoint 2: Pay does not fix weak relations, while social events build the cooperation needed on the spinning floor [k]. The 76 workers in Bhavnagar still lack cooperation when spinning cotton yarn [app]. Poor teamwork can hold back output despite higher wages [an].",
+        "question_text": "Explain why weak staff relations on the spinning floor may reduce output at Bhavnagar Cotton Co.",
+        "model_answer": "Poor relations between management and workers lower morale and encourage absenteeism [k]. Bhavnagar Cotton employs 76 workers and reports little cooperation on its spinning floor [app]. Unhappy staff may stay away or work slowly, reducing the yarn produced each shift [an].\n\nWeak teamwork disrupts the flow of work between operatives on a production line [k]. Spinning cotton yarn depends on workers handing on batches and covering for each other [app]. Gaps in cooperation cause stoppages and defects, which raises waste and slows orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher pay gives a direct reward to all staff",
-            "Pay does not repair weak staff relations"
+            "Poor industrial relations lower morale and raise absenteeism",
+            "Weak teamwork disrupts production flow"
           ],
           "application_max_2": [
-            "76 workers at Bhavnagar Cotton Co receiving higher pay",
-            "Weak cooperation on the spinning floor in Bhavnagar"
+            "76 workers with little cooperation on the spinning floor",
+            "Cotton yarn batches passed between operatives"
           ],
           "analysis_max_2": [
-            "Cash is tangible and may be viewed as fairer",
-            "Poor teamwork continues to limit output"
+            "Lower yarn output per shift",
+            "Stoppages, defects and higher waste"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Bhavnagar Cotton Co",
             "76 workers",
-            "social events",
-            "pay",
+            "spinning floor",
+            "cotton yarn",
+            "cooperation",
             "Bhavnagar"
           ]
         }
@@ -11898,29 +11912,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Georgetown Rice Mills Ltd in deciding whether it should give a pay rise rather than gain-sharing.",
-        "model_answer": "Point 1: A pay rise gives all 60 workers in Georgetown certain extra income, which may boost morale immediately [k]. A guaranteed increase is simple to apply to every worker at Georgetown Rice Mills Ltd [app]. Certain pay may be preferred when output is flat [an].\n\nPoint 2: Gain-sharing rewards the efficiency needed to raise flat rice output, while a pay rise has no such link [k]. The 60 workers at Georgetown would benefit from cutting waste in rice polishing [app]. A pay rise raises fixed costs without rewarding improvement [an].",
+        "question_text": "Explain two ways Georgetown Rice Mills Ltd could measure efficiency savings in rice polishing.",
+        "model_answer": "Efficiency can be measured by comparing output per worker or shift against an agreed baseline [k]. The 60 workers produce flat output despite steady rice orders in Georgetown [app]. Any rise above that baseline then shows a real saving that can fund a gain-sharing bonus [an].\n\nRecording waste, downtime and rework gives a second measure of savings from better working [k]. The proposed gain-sharing plan for all 60 workers would reward measured efficiency savings [app]. Fewer broken grains and fewer stoppages provide concrete savings that staff can share [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A pay rise gives certain extra income",
-            "Gain-sharing links pay to efficiency improvements"
+            "Compare output per worker with an agreed baseline",
+            "Track waste, downtime and rework"
           ],
           "application_max_2": [
-            "Pay rise for all 60 workers in Georgetown",
-            "Gain-sharing for rice polishing at Georgetown Rice Mills Ltd"
+            "60 workers with flat output despite steady rice orders",
+            "Gain-sharing plan for 60 workers rewarding measured savings"
           ],
           "analysis_max_2": [
-            "Certain pay lifts morale but no output link",
-            "Efficiency reward addresses flat output"
+            "Rise above baseline funds a gain-sharing bonus",
+            "Lower waste yields savings to share"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Georgetown Rice Mills Ltd",
             "60 workers",
+            "rice polishing",
             "gain-sharing",
-            "pay rise",
-            "Georgetown"
+            "Georgetown",
+            "efficiency savings"
           ]
         }
       },
@@ -12021,29 +12036,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Riga Transport Crates Ltd in deciding whether it should keep a functional structure rather than a customer-based one.",
-        "model_answer": "Point 1: A functional structure builds deep crate-making expertise in Riga, which supports product quality [k]. Grouping production and sales specialists keeps skills concentrated [app]. Strong functional skill helps the firm make reliable wooden crates [an].\n\nPoint 2: It leaves no team focused on each shipper, slowing coordination and service [k]. With no team for individual shipping customers in Riga, responses to crate orders are slow [app]. Poor service could lose key clients at Riga Transport Crates Ltd [an].\n\nConclusion: The firm should not simply keep the functional structure. Retain functional expertise but add customer-focused coordinators to improve response to key clients.",
+        "question_text": "Explain two cost risks Riga Transport Crates Ltd could face if it adopts a customer-based structure.",
+        "model_answer": "A customer-based structure duplicates functions in each client team, so overheads rise [k]. Teams serving key shipping clients would each need their own sales and crate production staff [app]. More managers and duplicated roles increase salary and administration costs across the firm [an].\n\nDemand from individual clients can fall, leaving dedicated staff and equipment underused [k]. Riga Transport Crates makes wooden crates for shippers, and client orders may vary over time [app]. Idle capacity still costs money and may force the firm to raise prices to other customers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Functional structure builds specialist expertise",
-            "Functional structure leaves no focus on individual customers"
+            "Duplication of functions across client teams",
+            "Underused staff and equipment when client demand falls"
           ],
           "application_max_2": [
-            "Crate-making expertise at Riga Transport Crates Ltd",
-            "No team for shipping customers in Riga"
+            "Separate sales and production staff for key shipping clients",
+            "Wooden crate orders from shippers vary"
           ],
           "analysis_max_2": [
-            "Concentrated skills support quality",
-            "Slow service risks losing key clients"
+            "Higher salary and administration overheads",
+            "Idle capacity raises unit costs or prices"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Riga Transport Crates Ltd",
             "customer-based structure",
-            "functional structure",
-            "coordination",
-            "Riga"
+            "wooden crates",
+            "shipping clients",
+            "Riga",
+            "functional structure"
           ]
         }
       },
@@ -12144,29 +12160,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antigua Coffee Co in deciding whether it should fund a training programme rather than tasting tests.",
-        "model_answer": "Point 1: A training programme develops grading skills among the 6 new recruits in Antigua, raising overall ability [k]. Structured training can teach consistent grading of coffee beans [app]. Better-trained graders improve quality for customers [an].\n\nPoint 2: Training cannot create natural palate ability, whereas tasting tests identify who already has it [k]. Interviews cannot reveal whether applicants can taste coffee qualities in Antigua [app]. Without testing, the 6 graders may lack the palate skill the job needs [an].\n\nConclusion: The firm should use tasting tests to select the six graders. Training can then refine the skills of those already chosen at Antigua Coffee Co.",
+        "question_text": "Explain two risks Antigua Coffee Co faces if it appoints graders who lack a good palate.",
+        "model_answer": "Graders with a weak palate classify beans inconsistently, so quality standards slip [k]. Antigua Coffee grades coffee beans and needs 6 graders whose tasting skill interviews may not reveal [app]. Mixed grades could reach buyers, leading to complaints and lost repeat orders [an].\n\nTraining cannot always repair poor sensory ability, so remedial courses may be wasted [k]. Managers are considering a short training programme before confirming the six hires [app]. Training spend may yield no benefit if graders still miss defects [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training develops job skills",
-            "Natural palate ability must be identified first"
+            "Weak palate leads to inconsistent bean grading",
+            "Training may not fix poor sensory ability"
           ],
           "application_max_2": [
-            "Training programme for 6 recruits in Antigua",
-            "Tasting tests revealing palate skill at Antigua Coffee Co"
+            "6 grader posts with interviews that may not reveal tasting skill",
+            "Short training programme before confirming six hires"
           ],
           "analysis_max_2": [
-            "Training raises grading consistency",
-            "Wrong hires cannot be fixed by training alone"
+            "Mixed grades cause complaints and lost orders",
+            "Wasted training spend and undetected defects"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Antigua Coffee Co",
             "6 graders",
-            "tasting tests",
-            "training programme",
-            "Antigua"
+            "coffee beans",
+            "tasting test",
+            "Antigua",
+            "tasting skill"
           ]
         }
       },

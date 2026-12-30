@@ -686,29 +686,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunedin Cycle Repairs in deciding whether it should take the bank loan at 9% rather than hire purchase for the £30,000 expansion.",
-        "model_answer": "Point 1: The loan uses only the £8,000 savings and £1,980 first-year interest [k], keeping the £22,000 borrowing under the owner's control [app], so steady bicycle trade can absorb the cost [an].\n\nPoint 2: Hire purchase needs no bank approval [k], but the £6,000 deposit reduces working capital [app] and 24 payments may cost more overall on thin margins [an].\n\nConclusion: Take the loan if the bank approves, since £1,980 in year one is likely cheaper than 24 payments when spare-parts margins are thin.",
+        "question_text": "Explain how Dunedin Cycle Repairs' £8,000 of savings reduce its borrowing need.",
+        "model_answer": "Using the owner's savings is internal finance that reduces external borrowing [k]. The £30,000 expansion leaves £22,000 to raise once £8,000 savings are used [app]. Borrowing £22,000 at 9% costs about £1,980 a year rather than £2,700 on £30,000 [an].\n\nLower borrowing reduces the fixed repayments a sole trader must meet [k]. Trade is steady but margins are thin, so a smaller loan protects cash flow [app]. The £720 annual interest saving gives more room to absorb quiet weeks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A bank loan retains control and may have a lower cost",
-            "Hire purchase avoids approval but requires a deposit and many payments"
+            "Owner savings are internal finance that reduce external borrowing",
+            "Lower borrowing reduces fixed repayments for a sole trader"
           ],
           "application_max_2": [
-            "The £8,000 savings and £1,980 first-year interest on the loan",
-            "The £6,000 deposit and 24 payments on thin bicycle-repair margins"
+            "£30,000 expansion less £8,000 savings leaves £22,000 to borrow",
+            "9% on £22,000 costs £1,980 a year against £2,700 on £30,000"
           ],
           "analysis_max_2": [
-            "Steady trade can service the loan while keeping ownership",
-            "A large deposit and many payments can strain thin margins"
+            "Interest falls by about £720 a year",
+            "Thin margins leave more room to absorb quiet weeks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,980",
-            "£6,000",
-            "24 monthly payments",
-            "Dunedin Cycle Repairs",
-            "9%"
+            "Dunedin",
+            "£30,000",
+            "£8,000",
+            "£22,000",
+            "9%",
+            "£1,980"
           ]
         }
       },
@@ -811,29 +812,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Krakow Pierogi Kitchen in deciding whether it should buy a second delivery van using its forecast cash surplus.",
-        "model_answer": "Point 1: The £17,100 closing balance suggests spare cash [k], and a van could win more cafe orders for dumplings [app], raising the £38,000 cash sales [an].\n\nPoint 2: The £12,000 staff and £9,800 food bills must be paid first [k], and a van adds fuel and repair costs [app], which could erase the £14,000 net cash flow [an].\n\nConclusion: Delay the van until several months show a surplus, because one month of £17,100 cash does not justify a new fixed cost.",
+        "question_text": "Explain how Krakow Pierogi Kitchen's May closing cash balance is calculated.",
+        "model_answer": "A cash flow forecast adds planned inflows and subtracts outflows to find net cash flow [k]. Krakow expects £42,500 from cash sales and a catering contract against £28,500 payments [app]. The £14,000 net inflow lifts the £3,100 opening to £17,100 closing [an].\n\nClosing balance matters because it becomes next month's opening balance [k]. The forecast includes specific May items such as £4,200 rent and a £2,500 tax bill [app]. Having £17,100 at month end gives the partners a visible buffer for June obligations [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A forecast surplus may fund new assets",
-            "A new van creates extra fixed running costs"
+            "Net cash flow equals planned inflows minus planned outflows",
+            "Closing balance becomes next month's opening balance"
           ],
           "application_max_2": [
-            "The £17,100 closing balance and £38,000 cash sales",
-            "The £12,000 staff and £9,800 food bills come first"
+            "£42,500 inflows and £28,500 outflows",
+            "£4,200 rent and £2,500 tax bill in May"
           ],
           "analysis_max_2": [
-            "More cafes supplied could raise dumpling sales",
-            "Fuel and repairs could wipe out the £14,000 net cash flow"
+            "£14,000 net inflow lifts £3,100 opening to £17,100 closing",
+            "£17,100 gives a visible buffer for June"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£9,800",
-            "£4,500",
-            "£2,500",
-            "Krakow Pierogi Kitchen",
-            "partnership"
+            "Krakow",
+            "£42,500",
+            "£28,500",
+            "£14,000",
+            "£3,100",
+            "£17,100"
           ]
         }
       },
@@ -936,29 +938,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valparaiso Seafoods Ltd in deciding whether it should spend £90,000 on the new cold store.",
-        "model_answer": "Point 1: Cutting spoilage could lift the £160,000 gross profit [k], and higher export sales would recover the £90,000 [app], adding to the £65,000 operating profit [an].\n\nPoint 2: The £90,000 exceeds one year's £65,000 operating profit [k], and if exports stay flat the spend raises costs without extra sales [app], reducing short-term profit [an].\n\nConclusion: Invest only if spoilage savings exceed the extra annual cost, since the £65,000 profit base is too small to risk £90,000 blindly. In this case, Last year revenue was £410,000, cost of sales £250,000 and operating expenses £95,000.",
+        "question_text": "Explain how Valparaiso Seafoods Ltd's £410,000 revenue is absorbed by its costs.",
+        "model_answer": "Cost of sales is the direct cost of fish and packing sold during the year [k]. Valparaiso's £410,000 revenue is reduced by £250,000 cost of sales, leaving £160,000 gross profit [app]. That gross profit must then cover operating costs [an].\n\nOperating expenses are overheads such as administration, distribution and premises costs [k]. Valparaiso's £95,000 operating expenses leave £65,000 operating profit [app]. A gross margin of about 39% falls to an operating margin of about 16% [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting spoilage raises gross profit and can recover the investment",
-            "A large spend may exceed current profit and raise costs"
+            "Cost of sales is the direct cost of goods sold",
+            "Operating expenses are overheads separate from cost of sales"
           ],
           "application_max_2": [
-            "The £90,000 cold store against £160,000 gross profit and £65,000 operating profit",
-            "Flat export demand would leave the £250,000 cost of sales unchanged"
+            "£410,000 revenue less £250,000 cost of sales gives £160,000 gross profit",
+            "£95,000 operating expenses leave £65,000 operating profit"
           ],
           "analysis_max_2": [
-            "Higher export sales can add to the £65,000 operating profit",
-            "Extra cost without sales reduces short-term profit"
+            "Gross profit must cover running costs",
+            "39% gross margin falls to about 16% operating margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Valparaiso",
+            "£410,000",
             "£250,000",
             "£160,000",
-            "£410,000",
-            "Valparaiso Seafoods Ltd",
-            "cold store"
+            "£95,000",
+            "£65,000"
           ]
         }
       },
@@ -1061,29 +1064,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bristol Bike Frames Ltd in deciding whether it should use its £17,000 cash to pay off part of the £140,000 mortgage.",
-        "model_answer": "Point 1: Reducing the £140,000 mortgage saves interest [k], and with £38,000 of working capital the firm appears able to spare £17,000 [app], easing the 2033 repayment [an].\n\nPoint 2: The £17,000 cash is part of the £116,000 current assets backing £78,000 of liabilities [k], and steel prices can rise [app], so spending it could leave a shortfall [an].\n\nConclusion: Retain the cash, because £38,000 of working capital does not justify stripping the £17,000 reserve while the mortgage is not due until 2033.",
+        "question_text": "Explain what Bristol Bike Frames Ltd's acid test ratio of 0.74:1 suggests to its directors.",
+        "model_answer": "The acid test compares current assets excluding inventory with current liabilities [k]. Bristol has £58,000 stock, £41,000 receivables and £17,000 cash against £78,000 current liabilities, giving 0.74:1 [app]. Without selling stock, it holds under 74 pence of liquid assets per pound of short-term debt [an].\n\nA ratio below 1:1 can signal reliance on inventory sales for short-term obligations [k]. Bristol's £58,000 inventory exceeds its £58,000 liquid assets, so most current assets depend on selling frames [app]. Slower sales would leave the directors short of cash when debts fall due [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early mortgage repayment saves interest",
-            "Cash is needed as a buffer for current liabilities and price changes"
+            "Acid test compares current assets excluding inventory with current liabilities",
+            "A ratio below 1:1 signals reliance on inventory sales"
           ],
           "application_max_2": [
-            "The £140,000 mortgage is not due until 2033 against £38,000 working capital",
-            "The £17,000 cash backs £78,000 of current liabilities"
+            "£41,000 receivables plus £17,000 cash against £78,000 current liabilities gives 0.74:1",
+            "£58,000 inventory exceeds £58,000 liquid assets"
           ],
           "analysis_max_2": [
-            "Lower debt eases the 2033 repayment",
-            "Rising steel prices could create a cash shortfall"
+            "Less than 74 pence of liquid assets per pound of short-term debt",
+            "Slower frame sales could leave cash short when debts fall due"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£310,000",
+            "Bristol",
             "£58,000",
-            "Bristol Bike Frames Ltd",
-            "inventories",
-            "mortgage"
+            "£41,000",
+            "£17,000",
+            "£78,000",
+            "0.74:1"
           ]
         }
       },
@@ -1186,29 +1190,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Surabaya Snack Foods in deciding whether it should fund a new packaging line from its profits.",
-        "model_answer": "Point 1: A 30% gross margin on £180,000 revenue suggests room to invest [k], and better packaging could lift cracker sales [app], raising the £22,500 operating profit [an].\n\nPoint 2: The £22,500 operating profit is small [k], and with £48,000 current assets against £30,000 liabilities cash is limited [app], so a new line could strain liquidity [an].\n\nConclusion: Fund the line only from retained profits after checking cash, since a 30% margin does not guarantee the £22,500 profit can cover a large purchase.",
+        "question_text": "Explain what Surabaya Snack Foods' current ratio of 1.6:1 tells its directors about liquidity.",
+        "model_answer": "The current ratio divides current assets by current liabilities to measure short-term liquidity [k]. Surabaya holds £48,000 current assets against £30,000 current liabilities, giving 1.6:1 [app]. For each pound owed within a year it has £1.60 of assets due to become cash [an].\n\nLiquidity and profitability are separate tests of financial health [k]. Surabaya's operating profit is £22,500 on £180,000 revenue, while current assets include stock and receivables [app]. A satisfactory current ratio does not prove the firm earns enough to fund a packaging line [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A healthy gross margin may allow investment",
-            "Low operating profit and limited cash restrict funding"
+            "Current ratio divides current assets by current liabilities",
+            "Liquidity and profitability are separate measures of financial health"
           ],
           "application_max_2": [
-            "The 30% margin on £180,000 revenue and £22,500 operating profit",
-            "The £48,000 current assets versus £30,000 current liabilities"
+            "£48,000 current assets against £30,000 current liabilities gives 1.6:1",
+            "Operating profit of £22,500 on £180,000 revenue"
           ],
           "analysis_max_2": [
-            "Better packaging could raise sales and operating profit",
-            "A large purchase could strain already limited liquidity"
+            "£1.60 of current assets per pound of current liabilities",
+            "Good liquidity does not prove enough profit to fund expansion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
+            "Surabaya",
+            "£48,000",
+            "£30,000",
+            "1.6:1",
             "£22,500",
-            "£180,000",
-            "Surabaya Snack Foods",
-            "revenue"
+            "£180,000"
           ]
         }
       },
@@ -1311,29 +1316,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gdansk Amber Studio Ltd in deciding whether it should raise the £36,000 by a bank loan rather than issuing new shares.",
-        "model_answer": "Point 1: A loan keeps the founder's control and costs £2,520 a year [k], and growing tourist sales can cover it [app], so existing shareholders keep future profits [an].\n\nPoint 2: The £2,520 interest is fixed even in a quiet season [k], and new shares would bring cash with no repayment [app], easing pressure on the £12,000 retained profit [an].\n\nConclusion: Prefer the loan while sales are growing, but only if the £2,520 is affordable, because losing voting control may matter more than the interest.",
+        "question_text": "Explain why issuing new shares would affect the founder's control of Gdansk Amber Studio Ltd.",
+        "model_answer": "Ordinary shareholders receive voting rights and a share of future profits [k]. If Gdansk Amber issues shares to raise £36,000, the founder's stake spreads over more owners [app]. The founder wants voting control, so dilution could let new investors influence decisions [an].\n\nShareholders expect dividends, which retains cash less effectively than a loan [k]. The firm holds £12,000 retained profit towards £48,000 machinery and needs £36,000 more [app]. A larger shareholder group may pressure the founder to pay dividends rather than reinvest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan preserves ownership and future profits",
-            "Fixed interest must be paid even in poor trading periods"
+            "Ordinary shares carry voting rights and a claim on profits",
+            "Shareholders expect dividends, reducing retained cash"
           ],
           "application_max_2": [
-            "The £2,520 annual interest against growing tourist jewellery sales",
-            "The £12,000 retained profit would be protected by share proceeds"
+            "£48,000 machinery less £12,000 retained profit leaves £36,000 to raise",
+            "New shares spread the founder's stake over more owners"
           ],
           "analysis_max_2": [
-            "Growing sales allow the loan to be serviced while control is kept",
-            "New shares avoid fixed repayments in a quiet season"
+            "Dilution weakens the founder's voting control",
+            "Dividend pressure may limit reinvestment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Gdansk Amber",
             "£36,000",
-            "£2,520",
-            "Gdansk Amber Studio Ltd",
-            "new shares",
-            "five-year"
+            "£48,000",
+            "£12,000",
+            "founder",
+            "shares"
           ]
         }
       },
@@ -1941,29 +1947,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tallinn Software Labs in deciding whether it should accept venture capital for the £45,000.",
-        "model_answer": "Point 1: Venture capital needs no collateral or monthly repayment [k], so the £15,000 grant plus £45,000 lets the two developers be hired immediately [app], speeding app launches [an].\n\nPoint 2: Investors take a share of ownership and future profit [k], and the partners value control [app], so a bank loan might be cheaper over time [an].\n\nConclusion: Accept venture capital only if no loan is available, because the code is valuable but the £15,000 grant still leaves a large £45,000 gap.",
+        "question_text": "Explain why Tallinn Software Labs may struggle to obtain a conventional bank loan.",
+        "model_answer": "Banks usually require security or collateral before lending to a risky business [k]. The partnership has little collateral, although it owns valuable code and needs £60,000 for two developers [app]. Without sellable assets, the loan is likely refused or made costly [an].\n\nBanks also assess stable cash flow and repayment record [k]. Tallinn has £15,000 from an innovation grant and a £45,000 gap still to fund [app]. Intangible code is hard to value as security, so venture capital may be needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Venture capital needs no collateral or repayment",
-            "Investors take equity and a share of future profit"
+            "Banks require security or collateral",
+            "Banks assess stable cash flow and repayment record"
           ],
           "application_max_2": [
-            "The £15,000 grant plus £45,000 funds two developers now",
-            "The partners value control and own valuable code"
+            "Little collateral but valuable code and a £60,000 need",
+            "£15,000 grant leaves a £45,000 gap"
           ],
           "analysis_max_2": [
-            "Immediate funding speeds the accounting app launches",
-            "A loan could be cheaper than giving away a profit stake"
+            "Lack of sellable security may lead to refusal or high cost",
+            "Hard-to-value code pushes partners towards venture capital"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£45,000",
+            "Tallinn",
             "£60,000",
-            "venture capital",
-            "Tallinn Software Labs",
-            "control"
+            "£15,000",
+            "£45,000",
+            "collateral",
+            "code"
           ]
         }
       },
@@ -2830,29 +2837,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Queretaro Auto Parts Ltd in deciding whether it should agree to the major customer's lower price.",
-        "model_answer": "Point 1: A lower price could secure a large contract [k], raising the £520,000 revenue [app] and spreading the £110,000 expenses over more brake units [an].\n\nPoint 2: A reduced price cuts the margin per brake [k], and the £70,000 operating profit could fall if costs stay at £340,000 [app], hurting returns [an].\n\nConclusion: Accept only if the extra volume covers the lower margin, since the £70,000 profit would shrink if the £340,000 cost base is unchanged. In this case, Last year revenue was £520,000, cost of sales £340,000 and operating expenses £110,000.",
+        "question_text": "Explain what Queretaro Auto Parts Ltd's gross and operating profit margins reveal about its cost structure.",
+        "model_answer": "Gross profit margin shows the share of revenue left after direct cost of sales [k]. Queretaro earns £520,000 revenue against £340,000 cost of sales, giving £180,000 gross profit and about 34.6% [app]. That margin shows room to absorb production cost changes before gross profit falls [an].\n\nOperating profit margin shows what remains after operating expenses [k]. £110,000 expenses reduce £180,000 gross profit to £70,000 operating profit, about 13.5% [app]. The gap between margins shows overheads absorb a substantial share of revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower prices can win a larger contract",
-            "Lower prices reduce the margin on each unit"
+            "Gross profit margin shows revenue left after direct cost of sales",
+            "Operating profit margin shows what remains after operating expenses"
           ],
           "application_max_2": [
-            "The contract would raise the £520,000 revenue",
-            "Costs remain at £340,000 against a lower price"
+            "£520,000 revenue and £340,000 cost of sales give £180,000 gross profit",
+            "£110,000 expenses leave £70,000 operating profit"
           ],
           "analysis_max_2": [
-            "Spreading £110,000 expenses over more brakes lowers unit cost",
-            "Unchanged costs would reduce the £70,000 operating profit"
+            "Gross margin shows room before production cost changes hurt",
+            "Overheads absorb much of revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£340,000",
+            "Queretaro",
             "£520,000",
+            "£340,000",
+            "£180,000",
             "£110,000",
-            "Queretaro Auto Parts Ltd",
-            "operating profit"
+            "£70,000"
           ]
         }
       },
@@ -3336,29 +3344,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cebu Basket Weavers in deciding whether it should spend its surplus on more rattan.",
-        "model_answer": "Point 1: The £13,400 closing balance suggests room to buy rattan [k], and bulk buying could cut the £5,000 cost [app], raising basket margins [an].\n\nPoint 2: The £5,500 export payment may be late [k], and the £7,500 wages are fixed [app], so cash could run short despite the £12,200 net cash flow [an].\n\nConclusion: Buy only for confirmed hotel orders, because one month's £13,400 cash should not be risked while £7,500 of wages are due. In this case, It will pay weavers £7,500, rattan £5,000, rent £1,800 and utilities £1,000.",
+        "question_text": "Explain why Cebu Basket Weavers' expected £12,200 net cash inflow is not the same as profit.",
+        "model_answer": "Cash flow records receipts and payments in a period, whereas profit matches revenue with costs incurred [k]. Cebu expects £27,500 inflows and £15,300 outflows in September, giving £12,200 net inflow [app]. The £5,500 export payment may arrive in a different period from its sale [an].\n\nProfit deducts non-cash expenses, and capital spending is not a day-to-day expense [k]. The forecast shows £7,500 wages, £5,000 rattan, £1,800 rent and a £1,200 opening balance [app]. Healthy cash flow can hide a different profit position, so both measures are needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulk buying can reduce material costs",
-            "Late receipts and fixed wages create cash risk"
+            "Cash flow records receipts and payments while profit matches revenue to costs",
+            "Profit deducts non-cash expenses and ignores capital payments"
           ],
           "application_max_2": [
-            "The £13,400 balance and £5,000 rattan cost",
-            "The £7,500 wages and possibly late £5,500 export payment"
+            "£27,500 inflows less £15,300 outflows gives £12,200 net inflow",
+            "£7,500 wages, £5,000 rattan, £1,800 rent and £1,200 opening balance"
           ],
           "analysis_max_2": [
-            "Cheaper rattan raises margins on baskets",
-            "Cash could fall short despite the £12,200 net cash flow"
+            "£5,500 export payment may arrive in another period",
+            "Strong cash flow can hide a different profit position"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£5,000",
+            "Cebu",
+            "£12,200",
+            "£27,500",
+            "£15,300",
             "£5,500",
-            "£7,500",
-            "Cebu Basket Weavers",
-            "cooperative"
+            "£7,500"
           ]
         }
       },
@@ -3588,29 +3597,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Canso Seafood Ltd in deciding whether it should use its £18,000 cash to reduce the £175,000 loan.",
-        "model_answer": "Point 1: Repaying part of the £175,000 loan saves interest [k], and £36,000 of working capital suggests some cash is spare [app], easing the 2036 repayment [an].\n\nPoint 2: The £18,000 cash backs the £88,000 current liabilities [k], and frozen fish needs cold-store spending [app], so repaying could cause a shortage [an].\n\nConclusion: Keep the £18,000, because £36,000 of working capital is not a large cushion while the £175,000 loan is years away. In this case, At the year end its non-current assets were £340,000, inventories £70,000, trade receivables £36,000 and cash £18,000.",
+        "question_text": "Explain how Canso Seafood Ltd's £70,000 of inventory affects its short-term liquidity.",
+        "model_answer": "Inventory is a current asset but must be sold and collected before becoming usable cash [k]. Canso holds £70,000 inventory and £36,000 receivables against £88,000 current liabilities [app]. Only the £18,000 cash balance is immediately available for short-term debts [an].\n\nHolding frozen fish inventory also carries storage and spoilage risk [k]. Stock is more than half of £124,000 current assets, while the £175,000 loan is due in 2036 [app]. Slow sales or spoilage could hinder covering current liabilities despite a positive current ratio [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early repayment saves interest",
-            "Cash is needed for current liabilities and cold-store costs"
+            "Inventory must be sold and collected before it becomes cash",
+            "Frozen inventory carries storage and spoilage risk"
           ],
           "application_max_2": [
-            "The £175,000 loan due in 2036 against £36,000 working capital",
-            "The £18,000 cash backs £88,000 of current liabilities"
+            "£70,000 inventory and £36,000 receivables against £88,000 current liabilities",
+            "£70,000 is over half of £124,000 current assets"
           ],
           "analysis_max_2": [
-            "Lower debt eases the 2036 repayment",
-            "Cold-store spending could create a cash shortage"
+            "Only £18,000 cash is immediately available",
+            "Slow sales or spoilage could cause difficulty covering current liabilities"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£340,000",
+            "Canso",
+            "£70,000",
             "£36,000",
-            "Canso Seafood Ltd",
-            "inventories",
-            "current liabilities"
+            "£88,000",
+            "£18,000",
+            "£124,000"
           ]
         }
       },
@@ -3713,29 +3723,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tunis Date Exporters in deciding whether Tunis Date should invest in a new packing hall given its ratios.",
-        "model_answer": "Point 1: A 2:1 current ratio and £33,000 operating profit suggest a sound base [k], and a hall could raise the £220,000 revenue [app], increasing profit [an].\n\nPoint 2: A hall is a long-term cost [k], and the 40% margin may not generate enough cash quickly [app], reducing the £44,000 current assets [an].\n\nConclusion: Proceed only if export orders are secured, because a 40% margin and £33,000 profit do not guarantee the £22,000 liabilities stay covered during construction. In this case, Last year revenue was £220,000, gross profit £88,000 and operating profit £33,000.",
+        "question_text": "Explain what Tunis Date Exporters' 40% gross profit margin tells the directors.",
+        "model_answer": "Gross profit margin expresses gross profit as a percentage of revenue [k]. Tunis earns £88,000 gross profit on £220,000 revenue, which is 40% [app]. For every £1 of export sales it keeps 40 pence after direct costs [an].\n\nGross margin helps managers judge pricing and direct cost control [k]. Tunis also earns £33,000 operating profit, so £55,000 operating expenses absorb much of the £88,000 gross profit [app]. Rising direct costs with fixed export prices would shrink that 40% cushion [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong liquidity and profit can support investment",
-            "Long-term projects tie up cash and add costs"
+            "Gross profit margin expresses gross profit as a percentage of revenue",
+            "Gross margin helps judge pricing and direct cost control"
           ],
           "application_max_2": [
-            "The 2:1 ratio and £33,000 profit against £220,000 revenue",
-            "The 40% margin and £44,000 current assets during a build"
+            "£88,000 gross profit on £220,000 revenue equals 40%",
+            "£33,000 operating profit leaves £55,000 operating expenses"
           ],
           "analysis_max_2": [
-            "A hall could raise date sales and profit",
-            "Construction could reduce liquidity before returns are received"
+            "40 pence kept from each pound of export sales",
+            "Rising direct costs would shrink the 40% cushion"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2:1",
-            "£44,000",
+            "Tunis",
+            "£88,000",
+            "£220,000",
+            "40%",
             "£33,000",
-            "Tunis Date Exporters",
-            "inventories"
+            "£55,000"
           ]
         }
       },
@@ -3838,29 +3849,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bergen Fishing Gear in deciding whether it should take the four-year loan at 5%.",
-        "model_answer": "Point 1: The loan costs £1,600 yearly, much less than 11% [k], and reliable fleet orders can service it [app], spreading the £32,000 over four years [an].\n\nPoint 2: Slow customer payments could still strain cash [k], and an overdraft is easier to dip into when needed [app], avoiding a fixed commitment [an].\n\nConclusion: Take the loan, because 5% is cheaper and predictable, and the £10,000 savings can cover a slow-payment month. In this case, The owner needs a £42,000 net-making machine and has £10,000 of savings.",
+        "question_text": "Explain why Bergen Fishing Gear's overdraft would cost more than its four-year bank loan.",
+        "model_answer": "Interest is a percentage of borrowing, so a higher rate raises annual finance cost [k]. Bergen needs £32,000 after £10,000 savings, and an 11% overdraft costs £3,520 a year against £1,600 at 5% [app]. The £1,920 annual difference reduces profit [an].\n\nAn overdraft is repayable on demand, whereas a term loan spreads repayment over an agreed period [k]. Fleet orders are reliable but payments can be slow, so the overdraft may be needed longer than planned [app]. The bank could demand repayment at short notice, causing a liquidity crisis [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower-interest loan reduces borrowing cost",
-            "An overdraft offers flexibility for slow receipts"
+            "A higher interest rate raises the annual finance cost",
+            "An overdraft is repayable on demand unlike a term loan"
           ],
           "application_max_2": [
-            "The £1,600 loan interest versus 11% overdraft and reliable fleet orders",
-            "The £10,000 savings can cover a slow-payment month"
+            "£32,000 borrowed at 11% costs £3,520 a year against £1,600 at 5%",
+            "£42,000 machine less £10,000 savings leaves £32,000"
           ],
           "analysis_max_2": [
-            "Spreading £32,000 over four years matches steady orders",
-            "An overdraft avoids a fixed commitment if boats pay late"
+            "The £1,920 annual difference reduces profit",
+            "Slow payments risk sudden repayment demand"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,600",
-            "5%",
+            "Bergen",
+            "£42,000",
+            "£10,000",
+            "£32,000",
             "11%",
-            "Bergen Fishing Gear",
-            "overdraft"
+            "5%",
+            "£3,520"
           ]
         }
       },
@@ -3963,29 +3976,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Antananarivo Pure Vanilla Co in deciding whether it should buy more vanilla beans with its surplus.",
-        "model_answer": "Point 1: The £16,600 closing balance suggests room to buy beans [k], and bulk buying could cut the £6,500 cost [app], raising margins [an].\n\nPoint 2: The £7,000 export receipt may be received late [k], and the £9,000 wages are due [app], so cash could fall despite the £14,800 net cash flow [an].\n\nConclusion: Buy only against confirmed export orders, because one month's £16,600 cash should not be risked while £9,000 of wages must be paid. In this case, It will pay wages £9,000, bean suppliers £6,500, rent £2,200 and a £1,500 loan instalment.",
+        "question_text": "Explain why the £1,500 loan instalment appears as a cash outflow in Antananarivo Pure Vanilla Co's October forecast.",
+        "model_answer": "Cash flow forecasts record payments in the month they are expected to be made [k]. Antananarivo plans a £1,500 loan instalment in October alongside £9,000 wages and £6,500 to suppliers [app]. Repaying capital reduces cash even though it does not reduce profit [an].\n\nForecast accuracy depends on including financing payments as well as trading costs [k]. October also includes £2,200 rent, £27,000 cash sales and a £7,000 export receipt [app]. Omitting the instalment would overstate the £1,800 opening balance carried into November [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Bulk buying can reduce material costs",
-            "Late receipts and wages create cash risk"
+            "Cash flow records payments in the month they are made",
+            "Loan repayments are financing outflows that must be included in forecasts"
           ],
           "application_max_2": [
-            "The £16,600 balance and £6,500 bean cost",
-            "The £9,000 wages and possibly late £7,000 export receipt"
+            "£1,500 loan instalment, £9,000 wages and £6,500 bean suppliers",
+            "£2,200 rent, £27,000 cash sales, £7,000 export receipt and £1,800 opening balance"
           ],
           "analysis_max_2": [
-            "Cheaper beans raise vanilla margins",
-            "Cash could fall despite the £14,800 net cash flow"
+            "Repaying capital reduces cash without reducing profit",
+            "Omitting the instalment overstates the closing balance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£6,500",
-            "£7,000",
+            "Antananarivo",
             "£1,500",
-            "Antananarivo Pure Vanilla Co",
-            "export"
+            "£9,000",
+            "£6,500",
+            "£2,200",
+            "£27,000",
+            "£1,800"
           ]
         }
       },
@@ -4214,29 +4229,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Napier Stoneware Ltd in deciding whether it should use its £16,000 cash to cut the £160,000 mortgage.",
-        "model_answer": "Point 1: Repaying part of the £160,000 mortgage saves interest [k], and £30,000 of working capital suggests some cash is spare [app], easing the 2037 debt [an].\n\nPoint 2: The £16,000 cash backs the £82,000 current liabilities [k], and kiln repairs need cash [app], so repaying could cause a shortfall [an].\n\nConclusion: Keep the £16,000, because £30,000 of working capital is not a generous buffer while the £160,000 mortgage is years away. In this case, At the year end its non-current assets were £295,000, inventories £63,000, trade receivables £33,000 and cash £16,000.",
+        "question_text": "Explain why positive working capital matters to Napier Stoneware Ltd.",
+        "model_answer": "Working capital is current assets minus current liabilities, measuring funds for day-to-day operations [k]. Napier has £112,000 current assets against £82,000 current liabilities, leaving £30,000 working capital [app]. That buffer pays suppliers and wages before customer receipts arrive [an].\n\nWorking capital quality depends on how quickly inventory and receivables become cash [k]. Napier's current assets include £63,000 stock, £33,000 receivables and only £16,000 cash [app]. Delayed payments from hotels and shops could still cause a cash shortage [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early repayment saves mortgage interest",
-            "Cash is needed for current liabilities and repairs"
+            "Working capital equals current assets minus current liabilities",
+            "Working capital quality depends on converting inventory and receivables into cash"
           ],
           "application_max_2": [
-            "The £160,000 mortgage due in 2037 against £30,000 working capital",
-            "The £16,000 cash backs £82,000 of current liabilities"
+            "£112,000 current assets less £82,000 current liabilities gives £30,000 working capital",
+            "£63,000 stock, £33,000 receivables and £16,000 cash"
           ],
           "analysis_max_2": [
-            "Lower debt eases the 2037 repayment",
-            "Kiln repairs could create a cash shortfall"
+            "£30,000 buffer covers suppliers and wages before receipts arrive",
+            "Slow payments could cause a cash shortage despite positive working capital"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£295,000",
+            "Napier",
+            "£112,000",
+            "£82,000",
+            "£30,000",
+            "£63,000",
             "£33,000",
-            "Napier Stoneware Ltd",
-            "inventories",
-            "mortgage"
+            "£16,000"
           ]
         }
       },
@@ -4339,29 +4356,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lahore Textile Printers in deciding whether it should buy a second printing press given its ratios.",
-        "model_answer": "Point 1: A 30% margin and £20,000 operating profit suggest profitability [k], and a new press could lift the £170,000 revenue [app], raising profit [an].\n\nPoint 2: The current ratio of 1.5:1 leaves thin liquidity [k], and a press is costly [app], which could strain the £30,000 liabilities [an].\n\nConclusion: Wait until the 30% margin holds another year, because the £20,000 profit may not cover a press while liquidity is only 1.5:1. In this case, Last year revenue was £170,000, gross profit £51,000 and operating profit £20,000.",
+        "question_text": "Explain why rising cotton prices might reduce demand for Lahore Textile Printers' work.",
+        "model_answer": "Cotton is a major clothing input, so higher cotton prices raise clothing makers' production costs [k]. Lahore Textile Printers earns £170,000 printing fabric for clothing firms as cotton prices rise [app]. Clothing firms may pass costs to shoppers, and higher prices can reduce garment purchases [an].\n\nDemand for textile printing is derived from the demand for finished clothing [k]. Lahore's £20,000 operating profit depends on clothing firms continuing to place printing orders [app]. If shoppers buy fewer clothes, clothing firms may cut orders and leave Lahore's capacity idle [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profitable margins can support investment",
-            "Thin liquidity makes a large purchase risky"
+            "Higher cotton prices raise clothing makers' production costs",
+            "Demand for textile printing is derived from clothing demand"
           ],
           "application_max_2": [
-            "The 30% margin and £20,000 profit against £170,000 revenue",
-            "The 1.5:1 ratio and £30,000 liabilities"
+            "£170,000 revenue from printing fabric for clothing firms",
+            "£20,000 operating profit depends on clothing firms' orders"
           ],
           "analysis_max_2": [
-            "A new press could raise fabric sales and profit",
-            "The press could strain the £30,000 liabilities"
+            "Higher clothing prices can reduce garment purchases",
+            "Fewer clothing sales may cut printing orders and leave capacity idle"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "30%",
-            "£20,000",
-            "£45,000",
             "Lahore Textile Printers",
-            "partnership"
+            "£170,000",
+            "£20,000",
+            "cotton",
+            "clothing firms"
           ]
         }
       },
@@ -4592,29 +4609,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Siem Reap Silk Weavers in deciding whether it should spend its surplus on a new loom.",
-        "model_answer": "Point 1: The £10,500 closing balance suggests spare cash [k], and a loom could raise silk scarf output [app], lifting the £19,000 cash sales [an].\n\nPoint 2: Tourist trade is seasonal [k], and the £6,200 wages are fixed [app], so a quiet month could wipe out the £9,600 net cash flow [an].\n\nConclusion: Wait for a second strong month, because one £10,500 balance does not justify fixed spending for a private limited company. In this case, It will pay weavers £6,200, silk £4,800, rent £1,400 and utilities £1,000.",
+        "question_text": "Explain why Siem Reap Silk Weavers' opening cash balance of £900 leaves little margin for error.",
+        "model_answer": "The opening balance is cash carried into the month from previous trading [k]. Siem Reap starts November with £900 and expects to pay £6,200 to weavers, £4,800 for silk, £1,400 rent and £1,000 utilities [app]. If inflows arrive late, that small buffer is quickly used up [an].\n\nA business needs enough cash buffer to cover gaps between receipts and payments [k]. The £900 opening balance is small against £13,400 November outflows [app]. The £9,600 surplus depends on £19,000 cash sales and a £4,000 tour payment arriving as planned [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A surplus may fund new equipment",
-            "Seasonal demand and fixed wages create risk"
+            "Opening balance is cash carried into the month from previous trading",
+            "A cash buffer covers timing gaps between receipts and payments"
           ],
           "application_max_2": [
-            "The £10,500 balance and £19,000 cash sales from tourists",
-            "The £6,200 fixed weavers' wages in a quiet month"
+            "£900 opening balance against £6,200 weavers, £4,800 silk, £1,400 rent and £1,000 utilities",
+            "£13,400 outflows and £19,000 cash sales plus £4,000 tour payment"
           ],
           "analysis_max_2": [
-            "More looms could raise scarf sales",
-            "A quiet month could wipe out the £9,600 net cash flow"
+            "Late inflows quickly use up the small buffer",
+            "£9,600 surplus depends on payments arriving as planned"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£4,800",
-            "£4,000",
+            "Siem Reap",
+            "£900",
             "£6,200",
-            "Siem Reap Silk Weavers",
-            "cooperative"
+            "£4,800",
+            "£13,400",
+            "£19,000",
+            "£4,000"
           ]
         }
       },
@@ -4717,29 +4736,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malaga Olive Groves Ltd in deciding whether it should raise prices rather than accept lower sales.",
-        "model_answer": "Point 1: Higher prices could hold the £210,000 revenue [k], and premium olive oil may sustain demand [app], keeping the £36,000 operating profit [an].\n\nPoint 2: Buyers may switch brands [k], lowering the £210,000 revenue further [app], while the £126,000 cost of sales cannot fall quickly after a drought [an].\n\nConclusion: Raise prices modestly on premium lines, because the £84,000 gross profit depends on keeping buyers while volumes are down. In this case, Last year revenue was £210,000, cost of sales £126,000 and operating expenses £48,000.",
+        "question_text": "Explain how a poor harvest affects Malaga Olive Groves Ltd's revenue and profit.",
+        "model_answer": "Revenue is price multiplied by quantity sold, so a smaller harvest reduces volume unless prices rise [k]. Malaga's revenue was £210,000 with cost of sales £126,000 and expenses £48,000 [app]. A drought cutting the harvest reduces oil available to sell and presses on revenue [an].\n\nFixed operating expenses remain payable when output falls, reducing operating profit [k]. Malaga's £84,000 gross profit leaves £36,000 operating profit after £48,000 expenses [app]. Fewer bottles must spread the same £48,000, cutting profit per bottle unless prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises can protect revenue when supply is short",
-            "Customers may switch to rivals if prices rise"
+            "Revenue equals price multiplied by quantity sold",
+            "Fixed operating expenses remain payable when output falls"
           ],
           "application_max_2": [
-            "Premium olive oil demand could hold the £210,000 revenue",
-            "The £126,000 cost of sales is slow to fall after the drought"
+            "£210,000 revenue, £126,000 cost of sales and £48,000 expenses",
+            "£84,000 gross profit leaves £36,000 operating profit"
           ],
           "analysis_max_2": [
-            "Premium pricing keeps the £36,000 operating profit",
-            "Lost buyers and fixed costs would reduce revenue further"
+            "A smaller harvest reduces the oil available to sell",
+            "Fewer bottles spread the same £48,000 unless prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Malaga",
             "£210,000",
             "£126,000",
+            "£48,000",
             "£84,000",
-            "Malaga Olive Groves Ltd",
-            "drought"
+            "£36,000"
           ]
         }
       },
@@ -4842,29 +4862,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Gdynia Marine Supplies Ltd in deciding whether it should use £20,000 cash to repay part of the £185,000 loan.",
-        "model_answer": "Point 1: Repaying part of the £185,000 loan cuts interest [k], and £42,000 of working capital suggests cash is spare [app], easing the 2033 repayment [an].\n\nPoint 2: The £20,000 cash backs £98,000 of current liabilities [k], and ship parts need stock investment [app], so repaying could cause a shortage [an].\n\nConclusion: Retain the cash, because £42,000 of working capital offers limited cushion while the £185,000 loan is not yet due. In this case, At the year end its non-current assets were £360,000, inventories £78,000, trade receivables £42,000 and cash £20,000.",
+        "question_text": "Explain how Gdynia Marine Supplies Ltd could improve its current ratio of 1.43:1.",
+        "model_answer": "The current ratio is current assets divided by current liabilities, and it rises if assets increase or liabilities fall [k]. Gdynia has £78,000 inventory, £42,000 receivables and £20,000 cash against £98,000 current liabilities, giving 1.43:1 [app]. Reducing creditors or collecting receivables sooner would strengthen short-term liquidity [an].\n\nHolding less inventory can also improve liquidity by converting stock into cash [k]. Gdynia's £78,000 of ropes and fittings is its largest current asset [app]. Faster stock turnover would release cash to reduce the £98,000 current liabilities without extra borrowing [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early repayment reduces interest",
-            "Cash is needed for current liabilities and stock"
+            "Current ratio rises if current assets increase or current liabilities fall",
+            "Lower inventory can improve liquidity by converting stock into cash"
           ],
           "application_max_2": [
-            "The £185,000 loan due in 2033 against £42,000 working capital",
-            "The £20,000 cash backs £98,000 of current liabilities"
+            "£78,000 inventory, £42,000 receivables and £20,000 cash against £98,000 liabilities",
+            "£78,000 stock is the largest current asset"
           ],
           "analysis_max_2": [
-            "Lower debt eases the 2033 repayment",
-            "Ship parts investment could create a cash shortage"
+            "Reducing creditors or collecting receivables sooner strengthens liquidity",
+            "Faster turnover releases cash to cut liabilities"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£360,000",
+            "Gdynia",
+            "£78,000",
             "£42,000",
-            "Gdynia Marine Supplies Ltd",
-            "inventories",
-            "loan"
+            "£20,000",
+            "£98,000",
+            "1.43:1"
           ]
         }
       },
@@ -4967,29 +4988,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dakar Fish Traders in deciding whether it should open a second outlet given its ratios.",
-        "model_answer": "Point 1: A 2:1 current ratio and £28,000 operating profit suggest room to expand [k], and a new outlet could lift the £190,000 revenue [app], raising profit [an].\n\nPoint 2: A second outlet brings rent and staff costs [k], and the 40% margin may not cover them [app], straining the £20,000 liabilities [an].\n\nConclusion: Open only after a local demand study, because a 40% margin and £28,000 profit do not guarantee the £20,000 liabilities stay covered during startup. In this case, Last year revenue was £190,000, gross profit £76,000 and operating profit £28,000.",
+        "question_text": "Explain what Dakar Fish Traders' current ratio of 2:1 suggests about its use of current assets.",
+        "model_answer": "A current ratio of 2:1 means current assets are twice current liabilities [k]. Dakar holds £40,000 of current assets against £20,000 of current liabilities [app]. This gives the firm a strong buffer for short-term debts [an].\n\nA very high ratio can also indicate inefficient use of assets rather than strength [k]. Dakar's £40,000 current assets may include slow moving dried fish stock or unpaid customer bills rather than cash [app]. Cash tied up in excess stock or receivables earns no return and could be released for productive investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong liquidity and profit can support expansion",
-            "New outlets add fixed rent and staff costs"
+            "A 2:1 current ratio means current assets are twice current liabilities",
+            "A very high current ratio can indicate inefficient use of assets"
           ],
           "application_max_2": [
-            "The 2:1 ratio and £28,000 profit against £190,000 revenue",
-            "The 40% margin and £20,000 liabilities in a tight lease market"
+            "£40,000 current assets against £20,000 current liabilities",
+            "£40,000 may sit in slow moving stock or unpaid bills"
           ],
           "analysis_max_2": [
-            "A new outlet could raise dried fish sales and profit",
-            "Fixed costs could strain the £20,000 liabilities"
+            "The ratio gives a strong short-term buffer",
+            "Tied-up cash earns no return and could fund productive investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Dakar",
             "2:1",
             "£40,000",
-            "£28,000",
-            "Dakar Fish Traders",
-            "rival"
+            "£20,000",
+            "dried fish",
+            "current assets"
           ]
         }
       },
@@ -10288,29 +10310,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Malmo Food Packaging Ltd in deciding whether it should raise prices rather than improve efficiency to protect profit.",
-        "model_answer": "Point 1: A price rise is quick to implement [k]. With food contracts secure and volumes stable, a higher carton price can protect the £120,000 gross profit [app], keeping operating profit near £56,000 without new spending [an].\n\nPoint 2: Efficiency savings do not risk customer orders [k]. Cutting waste in the £180,000 cost of sales could be funded from the £56,000 profit [app], whereas a price rise might threaten the £300,000 revenue if food firms resist [an].\n\nConclusion: Improve efficiency first, using part of the £56,000 operating profit. A modest price rise can follow only if the secure contracts allow it without losing the £300,000 revenue.",
+        "question_text": "Explain why secure food contracts and stable volumes are valuable to Malmo Food Packaging Ltd.",
+        "model_answer": "Long-term contracts give a supplier guaranteed orders and predictable revenue [k]. Malmo supplies food companies under secure contracts, and its sales volumes are stable on £300,000 revenue [app]. That certainty protects its £56,000 operating profit from sudden order losses while cardboard prices rise [an].\n\nStable demand lets managers plan production capacity and cost recovery with less uncertainty [k]. Malmo's £120,000 gross profit must cover £64,000 of operating expenses at steady volumes [app]. Predictable throughput lets managers budget for cost increases without risking idle capacity or sudden cash shortages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises are fast and need little investment",
-            "Efficiency cuts cost without risking sales"
+            "Long-term contracts give guaranteed orders and predictable revenue",
+            "Stable demand lets managers plan capacity and cost recovery with less uncertainty"
           ],
           "application_max_2": [
-            "Secure food contracts and stable carton volumes",
-            "£56,000 profit can fund waste reduction"
+            "Secure food contracts and stable volumes on £300,000 revenue",
+            "£120,000 gross profit covers £64,000 operating expenses at steady volumes"
           ],
           "analysis_max_2": [
-            "Higher prices sustain £120,000 gross profit quickly",
-            "A price rise risks £300,000 revenue if buyers resist"
+            "Protects £56,000 operating profit from sudden order losses",
+            "Budgets for cost increases without idle capacity or cash shortages"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Malmo",
+            "food contracts",
+            "volumes",
             "£300,000",
-            "£180,000",
             "£120,000",
-            "Malmo Food Packaging Ltd",
-            "cardboard"
+            "£64,000",
+            "£56,000"
           ]
         }
       },
@@ -10915,29 +10939,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rotterdam Flower Markets Ltd in deciding whether it should raise prices rather than reduce waste to protect profit.",
-        "model_answer": "Point 1: Price rises act quickly [k]. Busy auctions and quality flowers could sustain higher prices, protecting the £104,000 gross profit [app], and keeping the £48,000 operating profit without extra spending [an].\n\nPoint 2: Buyers can switch to rivals [k]. Higher prices could cut the £260,000 revenue, whereas reducing spoilage attacks the £156,000 cost directly [app], with no risk of losing shop and exporter orders [an].\n\nConclusion: Reduce waste first, since the £48,000 profit can improve without endangering the £260,000 revenue. Only consider a modest price rise once auctions confirm buyers will pay more.",
+        "question_text": "Explain how rising transport costs could reduce Rotterdam Flower Markets Ltd's operating profit.",
+        "model_answer": "Higher transport costs add to total costs without increasing sales revenue, so margins narrow [k]. Rotterdam earns £260,000 revenue while spending £156,000 on cost of sales and £56,000 on expenses [app]. Each extra transport charge reduces the £48,000 operating profit unless offset [an].\n\nFlowers are perishable, so transport delays can reduce saleable stock [k]. Rotterdam sells to shops and exporters while auctions are busy this month [app]. Slow or costly deliveries can cut both volume sold and margin per stem [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises are quick to apply",
-            "Waste reduction avoids losing customers"
+            "Higher transport costs add to total costs without raising revenue",
+            "Perishable flowers lose value when transport is delayed"
           ],
           "application_max_2": [
-            "Busy auctions and quality cut flowers",
-            "£156,000 cost of sales and £260,000 revenue"
+            "£260,000 revenue against £156,000 cost of sales and £56,000 expenses",
+            "Shops and exporters buying at busy auctions"
           ],
           "analysis_max_2": [
-            "Higher prices protect £104,000 gross profit fast",
-            "Lost orders would erase the price benefit"
+            "Extra charges reduce the £48,000 operating profit unless offset",
+            "Delays can cut both volume sold and margin per stem"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Rotterdam",
             "£260,000",
             "£156,000",
-            "£104,000",
-            "Rotterdam Flower Markets Ltd",
-            "transport"
+            "£56,000",
+            "£48,000",
+            "flowers"
           ]
         }
       },
@@ -11793,29 +11818,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Esfahan Carpet Traders in deciding whether it should fund a new dye house given its ratios.",
-        "model_answer": "Point 1: Current ratios suggest investment room [k]. A 2:1 current ratio and £32,000 operating profit with strong export demand support a dye house [app], that could raise the £215,000 revenue and profit [an].\n\nPoint 2: A dye house is a new fixed cost [k]. The 40% gross margin may not fund it quickly, and spending could reduce the £46,000 current assets backing £23,000 liabilities [app], weakening liquidity [an].\n\nConclusion: Fund the dye house only with confirmed export orders. The 2:1 ratio is acceptable, but the £32,000 profit must still cover the £23,000 liabilities while the spend takes place.",
+        "question_text": "Explain how Esfahan Carpet Traders' liquidity could support its bargaining with suppliers.",
+        "model_answer": "A liquid business can pay suppliers promptly and may negotiate better credit terms [k]. Esfahan holds £46,000 of current assets against £23,000 current liabilities, a current ratio of 2:1 [app]. Suppliers may offer discounts or longer credit because they expect payment on time [an].\n\nStrong liquidity also reduces the need for expensive short-term borrowing [k]. Esfahan earns £32,000 operating profit on £215,000 revenue and has £23,000 of current liabilities [app]. It can fund day-to-day weaving costs from its own resources rather than overdraft interest [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Healthy ratios support investment",
-            "New facility adds fixed costs and uses cash"
+            "Liquid firms can negotiate better credit terms with suppliers",
+            "Strong liquidity reduces the need for short-term borrowing"
           ],
           "application_max_2": [
-            "2:1 ratio, £32,000 profit, strong export demand",
-            "£46,000 assets vs £23,000 liabilities"
+            "£46,000 current assets against £23,000 current liabilities gives 2:1",
+            "£32,000 operating profit on £215,000 revenue"
           ],
           "analysis_max_2": [
-            "Dye house could lift £215,000 revenue",
-            "Outlay may strain short-term liquidity"
+            "Suppliers may offer discounts expecting prompt payment",
+            "Day-to-day weaving can be funded without overdraft interest"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2:1",
+            "Esfahan",
             "£46,000",
+            "£23,000",
+            "2:1",
             "£32,000",
-            "Esfahan Carpet Traders",
-            "rival"
+            "£215,000"
           ]
         }
       },
@@ -11918,29 +11944,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wonju Mushroom Farms in deciding whether it should take the £29,000 loan at 6% for the climate house.",
-        "model_answer": "Point 1: A loan funds the full expansion [k]. The £29,000 plus £11,000 retained profit buys the £40,000 house, and steady supermarket demand can cover the £1,740 interest [app], lifting output and profit [an].\n\nPoint 2: Debt adds fixed commitments [k]. Mushroom prices can vary, so the £1,740 is due even in a poor season while the £11,000 reserve could fund a smaller expansion [app], suiting the founder's wish to limit debt [an].\n\nConclusion: Take the loan only if supermarket contracts are signed. Six per cent is affordable, but the £11,000 reserve should be kept for a poor season rather than spent on the house.",
+        "question_text": "Explain how a climate-controlled house could affect Wonju Mushroom Farms' production costs.",
+        "model_answer": "A climate-controlled house permits more consistent yields and quality by protecting crops from weather [k]. Wonju plans to invest £40,000 in the house to supply supermarkets with steady demand [app]. Better consistency reduces wasted crops and raises the saleable share [an].\n\nThe equipment adds capital cost and depreciation as fixed costs [k]. Wonju will use £11,000 retained profit and borrow £29,000 at 6% for the £40,000 house [app]. Higher fixed costs mean selling enough extra mushrooms to cover interest and depreciation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan enables the full investment",
-            "Borrowing creates fixed obligations"
+            "Climate control gives more consistent yields and quality",
+            "The equipment adds capital cost and depreciation as fixed costs"
           ],
           "application_max_2": [
-            "£29,000 plus £11,000 funds £40,000 house",
-            "Variable prices and £11,000 retained reserve"
+            "£40,000 investment to supply supermarkets with steady demand",
+            "£11,000 retained profit and £29,000 borrowed at 6%"
           ],
           "analysis_max_2": [
-            "Steady demand can service the interest",
-            "A poor season makes fixed interest risky"
+            "Consistency reduces waste and raises saleable share",
+            "Extra sales must cover interest and depreciation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1,740",
+            "Wonju",
             "£40,000",
-            "Wonju Mushroom Farms",
-            "retained profit",
-            "6%"
+            "£11,000",
+            "£29,000",
+            "6%",
+            "climate-controlled"
           ]
         }
       },
@@ -12168,28 +12195,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brno Gears Ltd in deciding whether it should raise prices rather than reduce waste to protect profit.",
-        "model_answer": "Point 1: Price rises work quickly [k]. Vehicle makers may accept a small increase, protecting the £78,000 gross profit [app], and keeping the £34,000 operating profit without delay [an].\n\nPoint 2: Buyers may resist higher prices [k]. That could cut the £195,000 revenue, while cutting metal waste saves on the £117,000 cost with no price risk [app] to steady orders [an].\n\nConclusion: Reduce waste first, since the £34,000 profit can improve without risking the £195,000 revenue. A small price rise can be tested only after vehicle makers show they will accept it.",
+        "question_text": "Explain why rising metal prices could push Brno Gears Ltd into a loss.",
+        "model_answer": "Rising variable costs reduce contribution per gear and raise the sales volume needed to cover fixed costs [k]. Brno's £195,000 revenue and £117,000 cost of sales leave £78,000 before £44,000 expenses [app]. If metal prices rise faster than selling prices, that cushion narrows [an].\n\nOperating expenses continue when contribution falls, so a small profit can turn into a loss [k]. Brno's £34,000 operating profit is only about 17% of revenue [app]. A sustained metal price rise could absorb that £34,000 unless waste is cut or prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rises are quick to apply",
-            "Waste reduction avoids losing customers"
+            "Rising variable costs reduce contribution and raise break-even volume",
+            "Fixed operating expenses continue when contribution falls"
           ],
           "application_max_2": [
-            "Vehicle makers and £78,000 gross profit",
-            "£117,000 cost of sales and £195,000 revenue"
+            "£195,000 revenue and £117,000 cost of sales leave £78,000",
+            "£34,000 operating profit is about 17% of revenue"
           ],
           "analysis_max_2": [
-            "Higher prices protect profit fast",
-            "Resistance would erase the price benefit"
+            "Metal price rises narrow the contribution cushion",
+            "A sustained rise could absorb the £34,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Brno",
             "£195,000",
             "£117,000",
             "£78,000",
-            "Brno Gears Ltd",
+            "£44,000",
+            "£34,000",
             "metal"
           ]
         }

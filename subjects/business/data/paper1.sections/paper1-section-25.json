@@ -432,28 +432,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cranmore Bricks Ltd in deciding whether it should install the second kiln.",
-        "model_answer": "Point 1: A larger kiln brings technical economies [k], spreading the £700,000 fixed costs over 25% more than the current 6,300 units and lowering average cost, while each unit of a thousand bricks adds £140 contribution and helps win house-builder contracts [app]; output would move further above the 5,000-unit break-even [an].\n\nPoint 2: A second kiln raises fixed costs and capacity that may go unused [k], and house building is cyclical, so if builders cut orders Cranmore could be left paying for a kiln it cannot fill [app]; unused capacity would raise average cost and strain cash flow [an].",
+        "question_text": "Explain how Cranmore Bricks Ltd's contribution per unit affects its profit and risk.",
+        "model_answer": "[k] Contribution per unit is selling price minus variable cost and helps cover fixed costs. [app] Cranmore sells at £320 with variable cost £180, giving £140 per unit on 6,300 units. [an] Total contribution of £882,000 covers £700,000 fixed costs and leaves £182,000 profit.\n\n[k] Break-even output is fixed costs divided by contribution per unit. [app] £700,000 fixed costs divided by £140 gives break-even of 5,000 units against output of 6,300. [an] The 1,300-unit margin cushions falling demand, but below 5,000 units brings losses.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Technical economies from spreading fixed costs",
-            "Extra fixed capacity can be left idle when demand falls"
+            "Contribution per unit is selling price minus variable cost and helps cover fixed costs",
+            "Break-even output is fixed costs divided by contribution per unit"
           ],
           "application_max_2": [
-            "£700,000 spread over 25% more than 6,300 units; £140 contribution helps win builders",
-            "Cyclical house-building orders could leave the new kiln unused"
+            "£320 price and £180 variable cost give £140 contribution on 6,300 units",
+            "£700,000 fixed costs divided by £140 gives break-even of 5,000 units"
           ],
           "analysis_max_2": [
-            "Average cost falls and output moves further above 5,000-unit break-even",
-            "Idle capacity raises average cost and strains cash flow"
+            "£882,000 total contribution covers fixed costs and leaves £182,000 profit",
+            "Margin of 1,300 units cushions demand, but below 5,000 units brings losses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cranmore Bricks Ltd",
-            "£700,000",
+            "Cranmore Bricks",
             "£320",
-            "6,300 units"
+            "£180",
+            "£140",
+            "6,300 units",
+            "£700,000",
+            "£882,000",
+            "£182,000",
+            "5,000 units"
           ]
         }
       },
@@ -932,28 +937,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vellacott Signs Ltd in deciding whether it should buy the £95,000 cutting machine.",
-        "model_answer": "Point 1: Computer-aided manufacturing raises output and accuracy [k], so the £95,000 cutter could add signs at the £100 contribution each, needing about 731 extra signs to cover the cost, which is realistic against 3,200 units a year [app]; less wasted vinyl would also lower unit costs [an].\n\nPoint 2: The machine is a large outlay against fixed costs of £250,000 [k], and the £240 revenue per sign depends on demand that may not grow [app]; maintenance, skilled operators and a preference for hand-cut one-off jobs could limit the savings [an].",
+        "question_text": "Explain how the £95,000 cutting machine could affect Vellacott Signs Ltd's margin of safety.",
+        "model_answer": "Margin of safety is the gap between current sales and break-even sales [k]. The £240 price and £140 variable cost give a £100 contribution, so £250,000 fixed costs are covered at 2,500 of the 3,200 signs [app]. The remaining 700 signs cushion profit if demand falls [an].\n\nDepreciation on the £95,000 cutter would raise annual fixed costs [k]. That outlay is large beside current fixed costs of £250,000 [app]. A higher break-even would leave a thinner safety margin for the sign maker [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "CAM raises output and accuracy",
-            "The machine is a large outlay needing maintenance and operators"
+            "Margin of safety is the gap between current sales and break-even sales",
+            "Depreciation on the £95,000 cutter would raise annual fixed costs"
           ],
           "application_max_2": [
-            "731 extra signs at £100 contribution cover £95,000 against 3,200 units",
-            "£95,000 is large beside £250,000 fixed costs and £240 price"
+            "£240 price and £140 variable cost give £100 contribution, so £250,000 fixed costs are covered at 2,500 of 3,200 signs",
+            "The £95,000 outlay is large beside current £250,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Less waste lowers unit costs",
-            "Maintenance and one-off jobs may limit savings"
+            "The remaining 700 signs cushion profit if demand falls",
+            "A higher break-even would leave a thinner safety margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Vellacott Signs Ltd",
-            "£250,000",
             "£240",
-            "3,200 units"
+            "£140",
+            "£100",
+            "£250,000",
+            "3,200 signs",
+            "£95,000",
+            "Vellacott Signs Ltd"
           ]
         }
       },
@@ -1182,28 +1190,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Skerry Tiles Ltd in deciding whether it should cut its selling price to £40 to win back sales.",
-        "model_answer": "Point 1: A lower price may recover volume lost to the rival [k], so cutting to £40 could keep the factory busy and continue to cover the £360,000 fixed costs, using the spare capacity at the Cornwall plant [app]; some sales are better than idle machines [an].\n\nPoint 2: A price cut reduces contribution [k], so at £40 the contribution falls from £20 to £15 and break-even rises from 18,000 to 24,000 units, above today's 22,500 units [app]; the firm would make a loss on every tile below 24,000 [an].",
+        "question_text": "Explain how Skerry Tiles Ltd's £360,000 fixed costs affect break-even output and unit cost.",
+        "model_answer": "Break-even output equals fixed costs divided by contribution per unit [k]. A £45 price against £25 variable cost gives £20 per tile, so £360,000 is covered at 18,000 tiles [app]. Sales dropping by 4,500 from 22,500 would wipe out profit [an].\n\nSpreading fixed costs over more output lowers fixed cost per unit [k]. The £360,000 costs are £16 per tile at 22,500 units but £20 at break-even [app]. Lower unit costs help Skerry Tiles Ltd answer the rival's price cut [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A lower price may recover lost sales",
-            "A price cut reduces contribution and raises break-even"
+            "Break-even output equals fixed costs divided by contribution per unit",
+            "Spreading fixed costs over more output lowers fixed cost per unit"
           ],
           "application_max_2": [
-            "£40 keeps the factory busy covering £360,000 fixed costs",
-            "Contribution falls £20 to £15; break-even rises 18,000 to 24,000 above 22,500 units"
+            "£45 price and £25 variable cost give £20 contribution, so £360,000 fixed costs need 18,000 tiles",
+            "£360,000 fixed costs equal £16 per tile at 22,500 units and £20 at 18,000"
           ],
           "analysis_max_2": [
-            "Some sales beat idle capacity",
-            "Loss made on every tile below 24,000 units"
+            "Sales dropping 4,500 from 22,500 would wipe out profit",
+            "Lower unit costs help Skerry Tiles Ltd answer the rival's price cut"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Skerry Tiles Ltd",
             "£360,000",
             "£45",
-            "22,500 units"
+            "£25",
+            "£20",
+            "18,000 tiles",
+            "22,500 units",
+            "Skerry Tiles Ltd",
+            "£16"
           ]
         }
       },
@@ -1307,28 +1319,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Peveril Toys Ltd in deciding whether it should introduce total quality management or add more final inspections.",
-        "model_answer": "Point 1: Total quality management makes every worker responsible for safety [k], so the lead paint could be caught at the painting stage rather than after packing, protecting the £24 price and avoiding a repeat of the failed safety test [app]; this tackles the cause of the fault [an].\n\nPoint 2: Total quality management needs training for all staff [k], adding cost on top of fixed costs of £360,000 for a firm making 29,500 units [app], while extra final inspections could catch bad batches before dispatch with less disruption [an].",
+        "question_text": "Explain why quality assurance matters to Peveril Toys Ltd's independent toy shop customers.",
+        "model_answer": "Quality assurance prevents defective goods reaching customers by checking every stage [k]. Peveril Toys Ltd had a batch fail a safety test because its paint contained too much lead [app]. Catching such faults earlier would stop toys reaching shops and protect orders [an].\n\nConsistent quality builds retailer trust and repeat orders [k]. One retailer is threatening to cancel orders after the failed safety test [app]. Losing that shop would cut sales across the 29,500 toys made each year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "TQM makes all workers responsible for quality",
-            "TQM needs training; inspection checks at the end"
+            "Quality assurance prevents defective goods reaching customers by checking every stage",
+            "Consistent quality builds retailer trust and repeat orders"
           ],
           "application_max_2": [
-            "Catch lead paint at the painting stage, protecting the £24 price",
-            "Training adds to £360,000 fixed costs at 29,500 units"
+            "A batch failed a safety test because its paint contained too much lead",
+            "One retailer is threatening to cancel orders after the failed safety test"
           ],
           "analysis_max_2": [
-            "Prevention tackles the cause and avoids recalls",
-            "Inspection catches faults with less disruption"
+            "Catching faults earlier protects retailer orders",
+            "Lost orders would cut sales across 29,500 toys"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Peveril Toys Ltd",
-            "£360,000",
-            "£24",
-            "29,500 units"
+            "safety test",
+            "lead",
+            "29,500 toys",
+            "independent toy shops"
           ]
         }
       },
@@ -2057,28 +2070,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Loxley Upholstery Ltd in deciding whether it should set up a quality circle or add a final inspection bay.",
-        "model_answer": "Point 1: A quality circle tackles the cause of scratched frames [k], and costs little beyond meeting time, so the £340 contribution on each of the 1,880 sofas is better protected and the 9% returns could fall [app]; prevention is cheaper than remaking sofas [an].\n\nPoint 2: Quality circles take weeks to produce changes [k], while a final inspection bay would stop damaged sofas reaching customers immediately [app], although it adds a checking cost to fixed costs already at £510,000 [an].",
+        "question_text": "Explain how the 9% return rate affects Loxley Upholstery Ltd's costs and reputation.",
+        "model_answer": "Returns force a firm to rework or replace goods at its own expense [k]. Nine percent of Loxley Upholstery Ltd's 1,880 made-to-order sofas come back with scratched frames [app]. Each extra repair adds labour and delivery cost without new revenue [an].\n\nFrequent returns signal poor quality and can lose future orders [k]. The scratched frames affect sofas selling at £880 and costing £540 each [app]. Dissatisfied buyers may switch to rivals, damaging the Sheffield firm's reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality circles address the cause of defects",
-            "Final inspection catches defects immediately but adds checking cost"
+            "Returns force a firm to rework or replace goods at its own expense",
+            "Frequent returns signal poor quality and can lose future orders"
           ],
           "application_max_2": [
-            "£340 contribution on 1,880 sofas protected as 9% returns fall",
-            "Inspection adds to £510,000 fixed costs in Sheffield"
+            "9% of 1,880 made-to-order sofas return with scratched frames",
+            "Sofas sell at £880 and cost £540 each"
           ],
           "analysis_max_2": [
-            "Prevention is cheaper than remaking sofas",
-            "Inspection gives an immediate fix but not prevention"
+            "Each repair adds cost without new revenue",
+            "Dissatisfied buyers may switch to rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Loxley Upholstery Ltd",
-            "£510,000",
+            "9%",
+            "1,880 sofas",
+            "scratched frames",
             "£880",
-            "1,880 units"
+            "£540",
+            "Sheffield"
           ]
         }
       },
@@ -2560,28 +2576,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millcott Recycling Ltd in deciding whether it should buy the optical sorting machine or hire extra manual sorters.",
-        "model_answer": "Point 1: The machine would sort faster and lift the resale share from 55% to 80% [k], so the £30 contribution on each of the 19,000 units rises and the £600,000 is recovered over several years [app]; more resale also reduces landfill charges [an].\n\nPoint 2: £600,000 is a heavy commitment against fixed costs of £450,000 [k], and council contracts may change, leaving expensive equipment underused [app]; manual sorters can be laid off if volumes fall, keeping costs variable [an].",
+        "question_text": "Explain how raising the share of resellable waste from 55% to 80% could benefit Millcott Recycling Ltd.",
+        "model_answer": "Selling a higher proportion of sorted waste turns material into revenue rather than disposal cost [k]. Raising resale from 55% to 80% of 19,000 units means 4,750 more units sold at £60 [app]. That extra £285,000 helps cover the £450,000 fixed costs [an].\n\nLess waste sent to landfill lowers disposal charges and environmental harm [k]. The £600,000 optical sorter raises the resellable share while manual sorters leave more contamination [app]. Lower disposal costs improve margins, though the machine needs paying for first [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Machine raises resale share and sorts faster",
-            "Machine is costly and inflexible; manual sorters are variable cost"
+            "Selling a higher proportion of sorted waste turns material into revenue rather than disposal cost",
+            "Less waste sent to landfill lowers disposal charges and environmental harm"
           ],
           "application_max_2": [
-            "£30 contribution on 19,000 units; 55% to 80% resale",
-            "£600,000 against £450,000 fixed costs; council contracts may change"
+            "Raising resale from 55% to 80% of 19,000 units adds 4,750 units at £60",
+            "The £600,000 optical sorter raises the resellable share"
           ],
           "analysis_max_2": [
-            "More resale reduces landfill charges",
-            "Manual labour can be cut if volumes fall"
+            "£285,000 extra revenue helps cover £450,000 fixed costs",
+            "Lower disposal costs improve margins, though the machine needs paying for"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Millcott Recycling Ltd",
-            "£450,000",
+            "55%",
+            "80%",
+            "19,000 units",
             "£60",
-            "19,000 units"
+            "£600,000",
+            "£450,000",
+            "optical sorter"
           ]
         }
       },
@@ -3063,28 +3083,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brantwood Bicycles Ltd in deciding whether it should build a third line for electric bikes or outsource e-bike assembly.",
-        "model_answer": "Point 1: A third line keeps quality and profit inside the firm [k], using the £160 contribution on each e-bike to cover new fixed costs, while output could rise above the 4,000-unit break-even [app]; skills stay in the Coventry workforce [an].\n\nPoint 2: E-bikes need new skills and components [k], and a third line adds to fixed costs of £640,000 before demand is proven [app]; outsourcing keeps costs variable and lets Brantwood test the market without extra capital [an].\n\nConclusion: Brantwood should outsource e-bike assembly at first, and build its own line only when sales volumes are established.",
+        "question_text": "Explain how adding a third assembly line could change Brantwood Bicycles Ltd's unit costs.",
+        "model_answer": "Spreading existing fixed costs over more bicycles reduces cost per unit [k]. The company makes about 21 bicycles a day with £640,000 fixed costs and 5,300 units a year [app]. Higher output would cut the fixed cost attached to each bike [an].\n\nA new line adds its own fixed charges before it produces any bikes [k]. Each extra bicycle earns £160 contribution from a £420 price and £260 variable cost [app]. The line pays only if extra output covers those added fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "In-house line keeps profit and quality internal",
-            "Outsourcing keeps costs variable and tests the market"
+            "Spreading existing fixed costs over more bicycles reduces cost per unit",
+            "A new line adds its own fixed charges before it produces any bikes"
           ],
           "application_max_2": [
-            "£160 contribution per e-bike and 4,000 break-even at Coventry",
-            "Third line adds to £640,000 fixed costs before demand is known"
+            "About 21 bicycles a day with £640,000 fixed costs and 5,300 units a year",
+            "£420 price and £260 variable cost give £160 contribution per bicycle"
           ],
           "analysis_max_2": [
-            "Skills retained in the workforce",
-            "Variable cost of outsourcing reduces risk"
+            "Higher output would cut fixed cost per bike",
+            "The line only pays if extra output covers added fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Brantwood Bicycles Ltd",
+            "21 bicycles a day",
             "£640,000",
+            "5,300 units",
+            "£160 contribution",
             "£420",
-            "5,300 units"
+            "£260"
           ]
         }
       },
@@ -3188,28 +3211,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rookwood Watch Repairs Ltd in deciding whether it should buy the £48,000 3D printer.",
-        "model_answer": "Point 1: At a £45 contribution per repair, about 1,067 extra repairs would cover the £48,000 [k], which is modest beside 3,850 units a year, and faster service should win more jeweller work [app]; faster turnaround is the firm's main constraint [an].\n\nPoint 2: £48,000 is large against fixed costs of £135,000 [k], and the printer cannot make every metal part to watchmaking tolerance while staff need training [app]; savings would be delayed until operators are skilled [an].\n\nConclusion: Rookwood should buy the printer because slow parts are its main constraint, but lease it first to test demand.",
+        "question_text": "Explain how long waits for rare parts affect Rookwood Watch Repairs Ltd's cash flow.",
+        "model_answer": "Slow parts supply delays repairs and therefore delays cash coming in [k]. Rare parts take weeks to order for the 3,850 watch repairs a year [app]. Delayed payment from jewellers can leave the Bath business short of cash [an].\n\nA firm holding spare parts ties up cash in inventory [k]. With 3,850 repairs a year, holding common parts would lock up cash needed for wages and suppliers [app]. Buying a stock of parts would tie up money until those repairs are completed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Contribution per repair can cover the printer cost",
-            "The printer is costly and needs staff training"
+            "Slow parts supply delays repairs and therefore delays cash coming in",
+            "Holding spare parts ties up cash in inventory"
           ],
           "application_max_2": [
-            "1,067 extra repairs at £45 cover £48,000 against 3,850 units",
-            "£48,000 against £135,000 fixed costs in Bath"
+            "Rare parts take weeks to order for 3,850 watch repairs a year",
+            "3,850 repairs a year would require cash tied up in common parts"
           ],
           "analysis_max_2": [
-            "Faster turnaround wins more jeweller work",
-            "Training and tolerance limits delay savings"
+            "Delayed payment from jewellers can leave the business short of cash",
+            "Stock would tie up money until repairs are completed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Rookwood Watch Repairs Ltd",
-            "£135,000",
+            "3,850 repairs",
+            "3D printer",
+            "£25",
             "£70",
-            "3,850 units"
+            "Bath"
           ]
         }
       },
@@ -3438,28 +3463,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornbury Beds Ltd in deciding whether it should buy the £300,000 spring-making machine.",
-        "model_answer": "Point 1: Saving £40 a mattress lifts contribution from £220 to £260 [k], so break-even falls and the current safety margin of 900 mattresses widens for the 3,900-unit Wiltshire business [app]; more profit is earned on each sale to furniture shops [an].\n\nPoint 2: The machine adds £300,000 to fixed costs [k], and if sales fall towards break-even the firm must still pay for it [app]; bought-in springs keep costs variable and leave capital free [an].\n\nConclusion: Thornbury should buy the machine only if it expects to keep making about 3,900 mattresses a year, because the saving depends on volume.",
+        "question_text": "Explain how the £300,000 spring-making machine could alter Thornbury Beds Ltd's break-even output.",
+        "model_answer": "A lower variable cost raises contribution and lowers break-even output [k]. Cutting the variable cost by £40 takes it from £300 to £260 against a £520 price, lifting contribution to £260 [app]. The £660,000 fixed costs need about 2,538 mattresses instead of 3,000 [an].\n\nAny extra fixed cost from financing the machine pushes break-even back up [k]. The machine costs £300,000, nearly half the current £660,000 fixed cost bill [app]. Higher fixed charges would slow the fall in break-even and delay the benefit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "In-house springs raise contribution and widen the safety margin",
-            "The machine adds fixed costs and reduces flexibility"
+            "A lower variable cost raises contribution and lowers break-even output",
+            "Extra fixed cost from financing the machine pushes break-even back up"
           ],
           "application_max_2": [
-            "Contribution £220 to £260; 900-mattress margin at 3,900 units",
-            "£300,000 added to fixed costs in Wiltshire"
+            "Variable cost falls £40 from £300 to £260 against a £520 price",
+            "The machine costs £300,000 against £660,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Lower break-even and more profit per mattress",
-            "Fixed cost must be paid even if sales fall"
+            "£660,000 fixed costs need about 2,538 mattresses instead of 3,000",
+            "Higher fixed charges slow the fall in break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thornbury Beds Ltd",
-            "£660,000",
+            "£300,000",
+            "£40",
+            "£300",
+            "£260",
             "£520",
-            "3,900 units"
+            "£660,000",
+            "2,538 mattresses"
           ]
         }
       },
@@ -3942,28 +3971,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Caldbrook Motors Ltd in deciding whether it should automate winding or recruit more staff.",
-        "model_answer": "Point 1: Automated winding gives consistent quality and raises output [k], and the £120 contribution on each of the 5,600 units helps repay the £260,000 [app]; the two shifts could make more motors without a larger wage bill [an].\n\nPoint 2: £260,000 is a heavy fixed commitment [k], and demand for garden equipment is seasonal, so machines could stand idle in winter [app]; extra staff keep costs variable and can be laid off in quiet months [an].\n\nConclusion: Caldbrook should automate winding but keep assembly manual, because winding is repetitive while assembly needs flexibility.",
+        "question_text": "Explain why Caldbrook Motors Ltd uses two shifts to make its electric motors.",
+        "model_answer": "Shift working spreads fixed costs across more hours of production [k]. The company runs two shifts with 45 staff and makes 5,600 motors a year [app]. More output per week lowers the fixed cost carried by each motor [an].\n\nTwo shifts raise capacity without buying a second factory [k]. Its fixed costs are £540,000 and the £310 price and £190 variable cost leave £120 contribution [app]. Extra motors sold on the existing site add contribution without new premises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation improves consistency and output",
-            "Seasonal demand makes fixed capital risky; staff are flexible"
+            "Shift working spreads fixed costs across more hours of production",
+            "Two shifts raise capacity without buying a second factory"
           ],
           "application_max_2": [
-            "£120 contribution on 5,600 units repays £260,000",
-            "£260,000 adds to fixed costs in Wolverhampton; seasonal garden equipment"
+            "Two shifts with 45 staff make 5,600 motors a year",
+            "£540,000 fixed costs and £120 contribution from £310 price and £190 variable cost"
           ],
           "analysis_max_2": [
-            "More motors without higher wage bill",
-            "Idle machines in winter; labour can be adjusted"
+            "More output lowers fixed cost per motor",
+            "Extra motors add contribution without new premises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Caldbrook Motors Ltd",
+            "45 staff",
+            "two shifts",
+            "5,600 motors",
             "£540,000",
             "£310",
-            "5,600 units"
+            "£190",
+            "£120"
           ]
         }
       },
@@ -4067,28 +4100,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wrenbury Clothing Ltd in deciding whether it should spend £210,000 on organic cotton and water recycling.",
-        "model_answer": "Point 1: The investment protects orders for 30,500 units [k], and the £16 contribution on each t-shirt means lost contracts would cost far more than £210,000 [app]; a greener story may also support the £28 price [an].\n\nPoint 2: £210,000 adds to fixed costs of £384,000 [k], and organic cotton costs more than conventional fibre while retailers may not pay a premium [app]; profit of £104,000 could fall if the £12 variable cost rises [an].\n\nConclusion: Wrenbury should invest only after signing supply agreements with buyers who share the extra cost, because the outlay is too large to carry alone.",
+        "question_text": "Explain how switching to organic cotton could affect Wrenbury Clothing Ltd's sales.",
+        "model_answer": "Environmental standards can win new buyers and keep existing ones [k]. Buyers are now asking for organic cotton and a water-recycling system for the 30,500 t-shirts made [app]. Meeting that demand protects sales that might otherwise move to rivals [an].\n\nGreen production can support a higher price or distinguish a brand [k]. Each t-shirt earns £16 contribution from a £28 price and £12 variable cost [app]. If buyers value organic cotton, Wrenbury Clothing Ltd can keep margin despite the £210,000 outlay [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment protects orders and the brand",
-            "Organic fibre raises costs with no guaranteed premium"
+            "Products made to recognised environmental standards can win new buyers and keep existing ones",
+            "Green production can support a higher price or distinguish a brand"
           ],
           "application_max_2": [
-            "£16 contribution on 30,500 units versus £210,000",
-            "£210,000 added to £384,000 fixed costs; £104,000 profit at risk"
+            "Buyers ask for organic cotton and water recycling for 30,500 t-shirts",
+            "£28 price and £12 variable cost give £16 contribution per t-shirt"
           ],
           "analysis_max_2": [
-            "Green story supports the £28 price",
-            "Higher £12 variable cost could cut profit"
+            "Meeting demand protects sales that might move to rivals",
+            "Buyer support protects margin despite the outlay"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Wrenbury Clothing Ltd",
-            "£384,000",
+            "organic cotton",
+            "water recycling",
+            "30,500 t-shirts",
             "£28",
-            "30,500 units"
+            "£12",
+            "£16",
+            "£210,000"
           ]
         }
       },
@@ -4321,28 +4358,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hensley Freezers Ltd in deciding whether it should add a second inspection stage or check suppliers more closely.",
-        "model_answer": "Point 1: A second inspection would catch faulty thermostats before dispatch [k], protecting shops from a repeat of the 120-unit recall and safeguarding the £640 price [app]; faults are found before they reach customers [an].\n\nPoint 2: Inspection adds labour to fixed costs of £600,000 [k] and still finds faults only after they are made [app], whereas closer supplier checks attack the cause of the faulty thermostat and cost less per unit [an].\n\nConclusion: Hensley should tighten supplier checks first because the thermostat was faulty on arrival, and keep a sampling inspection as a backstop.",
+        "question_text": "Explain how the faulty thermostat recall could affect Hensley Freezers Ltd's relationships with shop customers.",
+        "model_answer": "A product recall can weaken retailer confidence in a supplier's reliability [k]. A faulty thermostat caused 120 of Hensley Freezers Ltd's freezers to be recalled [app]. Shops may doubt future deliveries and reduce or cancel orders [an].\n\nVisible checks can reassure buyers that defects will be caught [k]. A second inspection stage before dispatch would cover the 3,150 freezers made each year [app]. Better checks help win back shelf space and protect repeat orders for the Peterborough firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection catches faults before dispatch",
-            "Supplier checks address the cause at lower cost"
+            "A product recall can weaken retailer confidence in a supplier's reliability",
+            "Visible checks can reassure buyers that defects will be caught"
           ],
           "application_max_2": [
-            "Stop 120-unit recalls and protect £640 price in Peterborough",
-            "Inspection labour adds to £600,000 fixed costs"
+            "A faulty thermostat caused 120 freezers to be recalled",
+            "A second inspection stage covers 3,150 freezers made each year"
           ],
           "analysis_max_2": [
-            "Faults caught before customers receive them",
-            "Checks at source prevent faults being made"
+            "Shops may doubt deliveries and cancel orders",
+            "Better checks win back shelf space and repeat orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Hensley Freezers Ltd",
-            "£600,000",
-            "£640",
-            "3,150 units"
+            "faulty thermostat",
+            "120 freezers",
+            "recall",
+            "second inspection",
+            "3,150 freezers",
+            "Peterborough"
           ]
         }
       },
@@ -4446,28 +4486,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelview Hotel Ltd in deciding whether it should build a conference suite or cut winter room prices.",
-        "model_answer": "Point 1: A conference suite creates business demand in winter [k], using rooms that would otherwise be empty and adding £80 contribution on each extra room-night towards the £1,200,000 fixed costs [app]; occupancy falls sharply in winter, so this fills the 60 rooms [an].\n\nPoint 2: The suite adds to fixed costs already at £1,200,000 [k], and winter price cuts would fill rooms but at a lower price than £120, reducing contribution on every booking [app]; the suite may be underused outside winter [an].",
+        "question_text": "Explain how room occupancy affects Kestrelview Hotel Ltd's cost per room and profitability.",
+        "model_answer": "Fixed costs must be covered whether rooms are occupied or not [k]. Kestrelview Hotel Ltd has fixed costs of £1,200,000 a year across its 60 rooms [app]. Low winter occupancy pushes the fixed cost per occupied room sharply higher [an].\n\nEach extra guest adds mostly variable cost and so brings contribution [k]. A room sells at £120 while variable cost is £40, leaving £80 contribution per booking [app]. Filling off-season rooms therefore helps pay fixed costs that winter demand alone would not cover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Conference suite creates off-season demand",
-            "Suite adds fixed costs; price cuts reduce contribution"
+            "Fixed costs must be covered whether rooms are occupied or not",
+            "Each extra guest adds mostly variable cost and so brings contribution"
           ],
           "application_max_2": [
-            "£80 contribution per room-night towards £1,200,000 for 60 rooms",
-            "Price cuts below £120 cut contribution on 18,500 units"
+            "£1,200,000 fixed costs a year across 60 rooms",
+            "£120 price and £40 variable cost leave £80 contribution per booking"
           ],
           "analysis_max_2": [
-            "Fills empty winter rooms and maintains the summer rate",
-            "Suite may be idle outside winter"
+            "Low winter occupancy pushes fixed cost per occupied room higher",
+            "Filling off-season rooms helps pay fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Kestrelview Hotel Ltd",
             "£1,200,000",
+            "60 rooms",
             "£120",
-            "18,500 units"
+            "£40",
+            "£80 contribution",
+            "winter"
           ]
         }
       },
@@ -4946,28 +4989,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenwick Hosiery Ltd in deciding whether it should accept the contract for 15,000 extra pairs.",
-        "model_answer": "Point 1: The extra pairs spread £300,000 over more output and add £4 contribution each [k], lifting profit well above the current £72,000 for the Derbyshire firm [app]; the national chain gives a reliable new outlet [an].\n\nPoint 2: The factory may need extra shifts and storage, creating diseconomies [k], and a single discount chain would gain bargaining power over price [app]; unsold stock would tie up cash if demand falls [an].\n\nConclusion: Fenwick should accept the contract only if it can raise output without new fixed costs, because the contribution gain is worthwhile only at a low average cost.",
+        "question_text": "Explain how the 15,000-pair contract could affect Fenwick Hosiery Ltd's cash flow.",
+        "model_answer": "A large contract brings regular cash inflows once buyers pay [k]. The chain's order adds 15,000 pairs a year at a £7 selling price [app]. That £105,000 of extra revenue improves the firm's ability to pay its bills [an].\n\nProducing extra socks first requires more cash for materials and labour [k]. Variable cost is £3 a pair, so the contract needs £45,000 of extra working capital [app]. The cash gain arrives only after costs are paid, so timing matters for a small firm [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra volume adds contribution and spreads fixed costs",
-            "Contract may create diseconomies and buyer power"
+            "A large contract brings regular cash inflows once buyers pay",
+            "Producing extra socks first requires more cash for materials and labour"
           ],
           "application_max_2": [
-            "£4 contribution on 15,000 pairs lifts profit above £72,000",
-            "Extra shifts and a powerful discount chain in Derbyshire"
+            "Adds 15,000 pairs a year at a £7 selling price",
+            "£3 variable cost means £45,000 extra working capital"
           ],
           "analysis_max_2": [
-            "More output lowers average cost",
-            "Diseconomies and tied-up cash reduce the benefit"
+            "£105,000 extra revenue improves ability to pay bills",
+            "Cash gain arrives after costs are paid"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Fenwick Hosiery Ltd",
-            "£300,000",
+            "15,000 pairs",
             "£7",
-            "93,000 units"
+            "£105,000",
+            "£3",
+            "£45,000",
+            "contract"
           ]
         }
       },
@@ -5319,28 +5365,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mardenhill Joinery Ltd in deciding whether it should standardise three door designs instead of making bespoke doors.",
-        "model_answer": "Point 1: Standard designs cut set-up time and material waste [k], so builders ordering repeat sizes could lift output above the 3,000-unit break-even and spread the £330,000 fixed costs [app], raising profit on each of the 4,100 doors [an].\n\nPoint 2: Bespoke doors earn the £260 price and £110 contribution [k], and standardising may hand that premium work to competitors [app], while unsold standard doors tie up cash in stock [an].\n\nConclusion: Overall, Mardenhill Joinery Ltd should standardise its three most popular designs, but keep a bespoke service for specialist builders who value made-to-size doors.",
+        "question_text": "Explain how standardising three door designs could simplify Mardenhill Joinery Ltd's stock control.",
+        "model_answer": "Standard products use fewer component sizes, so less stock needs holding [k]. Making three popular designs instead of bespoke doors lets Mardenhill Joinery Ltd buy standard parts [app]. Lower inventory frees cash and reduces storage space [an].\n\nFewer designs make stock easier to count and reorder [k]. The firm's 4,100 doors a year at £150 variable cost each tie up money in parts and finished stock [app]. Simpler control reduces the risk of running out of parts or holding obsolete stock [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Standardisation raises output and lowers unit cost",
-            "Bespoke work can command a premium price"
+            "Standard products use fewer component sizes, so less stock needs holding",
+            "Fewer designs make stock easier to count and reorder"
           ],
           "application_max_2": [
-            "Cutting set-up time helps clear the 3,000-unit break-even on 4,100 doors",
-            "The £260 price and £110 contribution are at risk from competitors"
+            "Three popular designs instead of bespoke doors lets the firm buy standard parts",
+            "4,100 doors a year at £150 variable cost each"
           ],
           "analysis_max_2": [
-            "Higher volume spreads £330,000 fixed costs over more doors",
-            "Lost premium orders and stock tied up in cash reduce the gain"
+            "Lower inventory frees cash and storage space",
+            "Simpler control reduces stock shortages and obsolescence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Mardenhill Joinery Ltd",
-            "£330,000",
-            "£260",
-            "4,100 units"
+            "three popular designs",
+            "bespoke doors",
+            "4,100 doors",
+            "£150",
+            "Dorset"
           ]
         }
       },
@@ -5444,28 +5492,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunsmere Pharmacy Ltd in deciding whether it should expand its delivery service.",
-        "model_answer": "Point 1: Delivery would reach elderly and housebound patients [k], adding prescriptions above the 84,000-unit break-even in Chester and £5 contribution on each unit [app], so output could grow beyond 103,000 units without new shop space [an].\n\nPoint 2: Delivery vans and drivers add to the £420,000 fixed costs [k], and many patients still prefer to visit the pharmacy [app], so vehicles may run half empty and the extra cost may not be recovered [an].\n\nConclusion: Overall, Dunsmere Pharmacy Ltd should expand delivery only for regular repeat patients, using a partner courier so the added cost stays variable rather than fixed.",
+        "question_text": "Explain why rising prescription volumes matter to Dunsmere Pharmacy Ltd's unit costs.",
+        "model_answer": "Fixed costs are spread over more prescriptions as volume rises [k]. Dunsmere Pharmacy Ltd has fixed costs of £420,000 a year and dispenses 103,000 units [app]. Every extra prescription therefore carries a smaller share of rent and salaries [an].\n\nHigher volume also covers the large fixed base more quickly and lifts profit [k]. Each prescription yields £5 contribution from a £9 price and £4 variable cost [app]. That contribution accumulates fast once the £420,000 fixed costs are covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delivery extends market reach to housebound patients",
-            "Running vehicles and drivers increases fixed costs"
+            "Fixed costs are spread over more prescriptions as volume rises",
+            "Higher volume covers the large fixed base more quickly and lifts profit"
           ],
           "application_max_2": [
-            "£5 contribution on units above the 84,000 break-even in Chester",
-            "Vans add to £420,000 fixed costs while many patients visit in person"
+            "Fixed costs of £420,000 a year and 103,000 units dispensed",
+            "£9 price and £4 variable cost give £5 contribution per prescription"
           ],
           "analysis_max_2": [
-            "Extra prescriptions raise output above 103,000 without new premises",
-            "Half-empty vehicles mean the delivery cost may not be recovered"
+            "Every extra prescription carries a smaller share of rent and salaries",
+            "Contribution builds fast once fixed costs are covered"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Dunsmere Pharmacy Ltd",
             "£420,000",
+            "103,000 units",
             "£9",
-            "103,000 units"
+            "£4",
+            "£5 contribution",
+            "prescriptions"
           ]
         }
       },
@@ -5694,20 +5745,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mallory Candles Ltd in deciding whether it should move to cheaper premises or buy wax in bulk.",
-        "model_answer": "Point 1: Cheaper premises cut fixed costs and lower the 55,000-unit break-even [k], giving a wider safety margin than the current 13,000 units on 68,000 scented candles [app], so the firm is less exposed to a fall in gift-shop orders [an].\n\nPoint 2: A cheaper unit may be in a poorer location with less passing trade [k], and gift shops may stop visiting the Wiltshire workshop [app], while bulk wax raises the £5 contribution without changing the site [an].\n\nConclusion: Overall, Mallory Candles Ltd should buy wax in bulk first, because it raises contribution on all 68,000 candles without risking the location that attracts gift shops.",
+        "question_text": "Explain why a rise in wax prices threatens Mallory Candles Ltd's margin of safety.",
+        "model_answer": "Margin of safety is the gap between current output and break-even output [k]. £275,000 fixed costs and £5 contribution from a £9 price and £4 variable cost give a 55,000 candle break-even [app]. Only 13,000 candles can be lost before Mallory Candles Ltd makes a loss [an].\n\nDearer wax raises variable cost and cuts contribution per candle [k]. Any rise in the £4 variable cost cuts contribution and pushes break-even above 55,000 candles [app]. At 68,000 output the 13,000 candle cushion would shrink [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper premises lower fixed costs and break-even",
-            "Bulk buying raises contribution per unit"
+            "Margin of safety is the gap between current output and break-even output",
+            "Dearer wax raises variable cost and cuts contribution per candle"
           ],
           "application_max_2": [
-            "Break-even of 55,000 against 68,000 scented candles in Wiltshire",
-            "Bulk wax improves the £5 contribution per candle"
+            "£275,000 fixed costs and £5 contribution give a 55,000 candle break-even",
+            "£4 variable cost and £9 price give £5 contribution at 68,000 candles"
           ],
           "analysis_max_2": [
-            "A wider safety margin protects against falling gift-shop orders",
-            "Moving could lose passing trade and custom"
+            "Only 13,000 candles can be lost before a loss",
+            "A cost rise pushes break-even above 55,000 and shrinks the cushion"
           ]
         },
         "qwen_marking_keys": {
@@ -5715,7 +5766,11 @@
             "Mallory Candles Ltd",
             "£275,000",
             "£9",
-            "68,000 units"
+            "£4",
+            "£5",
+            "55,000 candles",
+            "68,000 candles",
+            "wax prices"
           ]
         }
       },
@@ -7076,29 +7131,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marren Vale Pottery in deciding whether it should invest in a small flow-production line for its best-selling bowl.",
-        "model_answer": "Point 1: A flow line would clear the six-week waiting list and the 900 refused orders [k], and with £15 contribution on 5,400 pieces extra volume adds profit in Thailand [app], spreading the £63,000 fixed costs over more units [an].\n\nPoint 2: Handmade pieces justify the £24 price and standardising may not cut the 3% kiln loss [k], while a flow line adds fixed costs that push break-even above 4,200 units [app], leaving only 1,200 units of safety [an].\n\nConclusion: Overall, Marren Vale Pottery should keep job production, because the waiting list shows demand for handmade work and thin profit cannot risk extra fixed costs.",
+        "question_text": "Explain how the 3% kiln loss affects Marren Vale Pottery's output and costs.",
+        "model_answer": "Kiln losses waste materials and labour already spent on each piece [k]. A 3% loss from 5,400 units a year destroys about 162 bowls at a £9 variable cost each [app]. That waste raises the effective cost of every saleable bowl [an].\n\nFewer saleable bowls also reduce the revenue the workshop can earn [k]. The owner already turned down 900 orders because of a six-week waiting list [app]. Extra saleable output would earn £24 each and cut the lost sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Flow production raises output to meet unmet demand",
-            "Standardisation can lose the handmade premium and add fixed costs"
+            "Kiln losses waste materials and labour already spent on each piece",
+            "Fewer saleable bowls also reduce the revenue the workshop can earn"
           ],
           "application_max_2": [
-            "£15 contribution on 5,400 bowls against 900 refused orders in Thailand",
-            "Break-even of 4,200 leaves 1,200 units of safety"
+            "3% loss from 5,400 units destroys about 162 bowls at £9 variable cost",
+            "Owner turned down 900 orders because of a six-week waiting list"
           ],
           "analysis_max_2": [
-            "Higher volume spreads £63,000 fixed costs",
-            "A higher break-even exposes the owner to a demand fall"
+            "Waste raises effective cost of every saleable bowl",
+            "Extra saleable output would earn £24 each"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marren Vale Pottery",
+            "3%",
             "5,400 units",
-            "£24",
-            "hand-thrown",
-            "3%"
+            "162 bowls",
+            "£9",
+            "900 orders",
+            "six-week waiting list",
+            "£24"
           ]
         }
       },
@@ -7711,29 +7769,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redcliff Metals plc in deciding whether it should move to the inland site.",
-        "model_answer": "Point 1: The inland site cuts delivery distance by 40% and removes £250,000 of corrosion repairs [k], and with £38 contribution on 62,000 units the saving is significant [app], while being nearer customers improves service in Egypt [an].\n\nPoint 2: Moving inland loses cheap port access for imported ore [k], which could raise the £30 variable cost and add relocation cost to £2,052,000 of fixed costs [app], while break-even is already 54,000 of 62,000 units [an].\n\nConclusion: Overall, Redcliff Metals plc should not move, because £250,000 of repairs is smaller than the port's shipping advantage and the 8,000-unit safety margin is too thin for relocation risk.",
+        "question_text": "Explain how the £250,000 corrosion repair bill affects Redcliff Metals plc's unit costs and margins.",
+        "model_answer": "Repair bills add to fixed overheads that must be spread across output [k]. The £250,000 annual repairs add about £4 to each of the 62,000 units made [app]. That raises the fixed cost per sheet and pushes up break-even output [an].\n\nExtra overheads reduce the margin left from each sale [k]. Each unit earns £38 contribution from a £68 price and £30 variable cost [app]. The repair cost therefore absorbs over a tenth of contribution unless prices rise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An inland site cuts delivery distance and repair costs",
-            "Moving loses port access and adds relocation cost"
+            "Repair bills add to fixed overheads that must be spread across output",
+            "Extra overheads reduce the margin left from each sale"
           ],
           "application_max_2": [
-            "40% shorter delivery and £250,000 saved repairs on 62,000 units",
-            "£2,052,000 fixed costs and a 54,000 break-even in Egypt"
+            "£250,000 annual repairs add about £4 to each of 62,000 units",
+            "£68 price and £30 variable cost give £38 contribution per unit"
           ],
           "analysis_max_2": [
-            "Better service and lower repairs could raise profit",
-            "Higher material and relocation costs threaten a thin margin"
+            "Higher fixed cost per sheet pushes up break-even output",
+            "Repair cost absorbs over a tenth of contribution unless prices rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Redcliff Metals plc",
-            "62,000 tonnes",
+            "£250,000",
+            "62,000 units",
+            "£68",
             "£30",
-            "port",
-            "40%"
+            "£38",
+            "corrosion repairs",
+            "coastal site"
           ]
         }
       },
@@ -7837,29 +7898,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cloverhithe Bakers Ltd in deciding whether it should add a night shift to supply the 60,000-loaf supermarket order.",
-        "model_answer": "Point 1: A night shift would use the existing ovens for more hours [k], and every extra loaf adds £3 of contribution towards the £144,000 fixed costs [app], so profit could rise above the current £42,000 [an].\n\nPoint 2: Night wages carry a premium and supervision is harder [k], while the rival's £4.50 price may force a cut in the £5 price [app], shrinking the £3 contribution and pushing break-even up from 48,000 [an].\n\nConclusion: Overall, Cloverhithe Bakers Ltd should add the shift only if the supermarkets fix a price near £5, because the £3 contribution makes volume profitable but a price war would erase the gain.",
+        "question_text": "Explain how a rival's £4.50 loaf price could squeeze Cloverhithe Bakers Ltd's profit margin.",
+        "model_answer": "If selling price falls while costs stay, contribution per loaf falls [k]. Matching £4.50 instead of £5 cuts contribution from £3 to £2.50, using the £2 variable cost [app]. Across 62,000 loaves that removes £31,000 of contribution [an].\n\nA firm can protect margin only by cutting costs or finding other savings [k]. Fixed costs are £144,000 a year, which needs 48,000 loaves at £3 contribution [app]. Lower contribution raises that break-even and makes the price cut harder to absorb [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A night shift raises output and contribution",
-            "Night premiums and price cuts reduce the gain"
+            "If selling price falls while costs stay, contribution per loaf falls",
+            "A firm can protect margin only by cutting costs or finding other savings"
           ],
           "application_max_2": [
-            "£3 contribution towards £144,000 fixed costs on the 60,000-loaf order",
-            "Rival price of £4.50 threatens the £5 price in Turkey"
+            "Matching £4.50 instead of £5 cuts contribution from £3 to £2.50",
+            "£144,000 fixed costs need 48,000 loaves at £3 contribution"
           ],
           "analysis_max_2": [
-            "More loaves lift profit above £42,000",
-            "A smaller contribution raises break-even above 48,000"
+            "62,000 loaves lose £31,000 of contribution",
+            "Lower contribution raises break-even and is harder to absorb"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Cloverhithe Bakers Ltd",
-            "£144,000",
+            "£4.50",
+            "£5",
             "£2",
-            "48,000",
-            "62,000"
+            "£3",
+            "£2.50",
+            "62,000 loaves",
+            "£144,000"
           ]
         }
       },
@@ -8090,29 +8154,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saltcoats Detergents Ltd in deciding whether it should spend £95,000 to convert to 100% recycled bottles.",
-        "model_answer": "Point 1: The switch meets the retailers' demand and protects shelf space [k], and with 104,000 units at £4 contribution the listing is worth £416,000 [app], so £95,000 is a small price to keep it in South Africa [an].\n\nPoint 2: Recycled plastic may cost more, lifting the £2 variable cost [k], and the 8% cap reject rate is a bigger waste problem the switch does not solve [app], while £95,000 adds to £352,000 of fixed costs [an].\n\nConclusion: Overall, Saltcoats Detergents Ltd should convert, because retailer requirements decide market access and £4 contribution on 104,000 units justifies £95,000.",
+        "question_text": "Explain how the 8% cap reject rate affects Saltcoats Detergents Ltd's costs and output.",
+        "model_answer": "Rejected components waste materials and labour that have already been paid for [k]. An 8% reject rate on caps creates 9,000 wasted caps a year [app]. Those wasted caps add cost without producing any saleable cleaner [an].\n\nRejects also reduce the number of good units available to sell [k]. Saltcoats Detergents Ltd makes 104,000 units a year at a £6 price and £2 variable cost [app]. Each reject cuts the contribution of £4 that could have covered its £352,000 fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycled bottles protect retailer listings",
-            "The switch raises costs and ignores cap waste"
+            "Rejected components waste materials and labour that have already been paid for",
+            "Rejects also reduce the number of good units available to sell"
           ],
           "application_max_2": [
-            "104,000 units at £4 contribution for South African retailers",
-            "£95,000 added to £352,000 fixed costs with 8% cap rejects"
+            "8% reject rate on caps creates 9,000 wasted caps a year",
+            "104,000 units a year at £6 price and £2 variable cost"
           ],
           "analysis_max_2": [
-            "Keeping shelf space preserves £416,000 of contribution",
-            "Higher material cost and unsolved cap faults limit the gain"
+            "Wasted caps add cost without saleable cleaner",
+            "Each reject cuts £4 contribution toward £352,000 fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Saltcoats Detergents Ltd",
             "8%",
-            "9,000 caps",
+            "9,000 wasted caps",
+            "104,000 units",
+            "£6",
             "£2",
-            "recycled"
+            "£4",
+            "£352,000"
           ]
         }
       },
@@ -8216,29 +8283,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Peatling Furniture Works in deciding whether it should expand into the larger workshop.",
-        "model_answer": "Point 1: Extra capacity would add 400 tables at £240 contribution [k], worth £96,000 if sold [app], and £252,000 of fixed costs would be spread more widely in Mexico [an].\n\nPoint 2: The partners already reject 5% of tables and must supervise two more staff [k], so quality may fall as output rises [app], while extra rent and wages raise break-even above 1,050 tables [an].\n\nConclusion: Overall, Peatling Furniture Works should expand only after fixing the 5% joint-gap fault, because £96,000 of potential contribution is worthwhile but poor quality would undermine the £380 price.",
+        "question_text": "Explain how the 5% rejection rate affects Peatling Furniture Works' profitability.",
+        "model_answer": "Rejected tables waste variable cost that cannot be recovered through sales [k]. Five percent of 1,300 tables means 65 tables rejected for joint gaps at £140 each [app]. That wastes £9,100 of materials and labour on unsaleable furniture [an].\n\nPoor quality also loses the contribution each sale would have earned [k]. Each table sells for £380 and leaves £240 contribution after the £140 variable cost [app]. The 65 rejects therefore cost £15,600 of contribution and damage trust in the workshop [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Expansion adds capacity and spreads fixed costs",
-            "Quality and supervision problems can offset expansion"
+            "Rejected tables waste variable cost that cannot be recovered through sales",
+            "Poor quality also loses the contribution each sale would have earned"
           ],
           "application_max_2": [
-            "400 extra tables at £240 contribution in Mexico",
-            "5% joint-gap rejects and break-even above 1,050"
+            "5% of 1,300 tables means 65 rejected at £140 each",
+            "£380 price and £140 variable cost leave £240 contribution per table"
           ],
           "analysis_max_2": [
-            "Wider spreading of £252,000 fixed costs raises profit",
-            "Poorer quality would damage the £380 price and sales"
+            "Wastes £9,100 on unsaleable furniture",
+            "65 rejects cost £15,600 of contribution and damage trust"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Peatling Furniture Works",
-            "1,300 tables",
             "5%",
-            "two staff",
-            "average cost"
+            "1,300 tables",
+            "65 tables",
+            "£140",
+            "£9,100",
+            "£380",
+            "£240",
+            "£15,600"
           ]
         }
       },
@@ -8726,29 +8797,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Fabrications in deciding whether it should spend £190,000 on the design software.",
-        "model_answer": "Point 1: The software attacks the 7% rejection rate [k], and each frame carries £240 contribution, so a small fall in scrap is worth thousands across 1,400 frames in Ecuador [app], while faster quotes help fill capacity above 1,150 break-even [an].\n\nPoint 2: The partnership already carries £276,000 of fixed costs and only 250 frames above break-even [k], so £190,000 more raises risk if steel demand falls [app], and the partners must find time to learn the system [an].\n\nConclusion: Overall, Netherby Fabrications should buy the software, because 7% scrap is a direct cost the system targets and £60,000 profit can support the outlay over several years.",
+        "question_text": "Explain how the 7% rejection rate reduces Netherby Fabrications' capacity and sales.",
+        "model_answer": "Rejected frames use workshop time and materials without yielding a sale [k]. Seven percent of 1,400 frames a year means about 98 frames rejected [app]. That ties up capacity that could have made frames for paying customers [an].\n\nLost frames also remove the revenue and contribution they could have earned [k]. At a £420 price and £180 variable cost, each frame earns £240 contribution [app]. The rejects therefore cost about £23,520 of contribution a year and weaken the partnership's profit margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "CAD reduces scrap and wins orders faster",
-            "The outlay raises fixed costs on a thin safety margin"
+            "Rejected frames use workshop time and materials without yielding a sale",
+            "Lost frames also remove the revenue and contribution they could have earned"
           ],
           "application_max_2": [
-            "7% rejects and £240 contribution on 1,400 frames in Ecuador",
-            "£276,000 fixed costs and 250 frames above break-even"
+            "7% of 1,400 frames a year means about 98 frames rejected",
+            "£420 price and £180 variable cost give £240 contribution per frame"
           ],
           "analysis_max_2": [
-            "Less scrap and quicker quotes raise contribution",
-            "Higher fixed costs expose the firm to a demand drop"
+            "Rejects tie up capacity for paying customers",
+            "Rejects cost about £23,520 of contribution and weaken profit margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Netherby Fabrications",
-            "1,400",
             "7%",
+            "1,400 frames",
+            "98 frames",
+            "£420",
+            "£180",
             "£240",
-            "£276,000"
+            "£23,520"
           ]
         }
       },
@@ -8981,29 +9055,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanbrook Ceramics Ltd in deciding whether it should buy the £320,000 kiln.",
-        "model_answer": "Point 1: The kiln adds 20,000 tiles of output at £6 contribution [k], worth £120,000 if sold [app], and the firm already sells 14,000 tiles above break-even in Kenya [an].\n\nPoint 2: Imported tiles sell for £9 against Stanbrook's £10 [k], so the extra 20,000 tiles may need discounts [app], and 4% chipping already wastes output while £320,000 adds to £384,000 of fixed costs [an].\n\nConclusion: Overall, Stanbrook Ceramics Ltd should not buy the kiln yet, because imports at £9 leave little room for 20,000 extra tiles and the 4% chipping rate shows quality is unresolved.",
+        "question_text": "Explain how the 4% chipped tile rate affects Stanbrook Ceramics Ltd's costs and sales.",
+        "model_answer": "Chipped tiles waste the clay and kiln time used to make them [k]. Four percent of 78,000 tiles means 3,120 tiles chipped, each with £4 variable cost [app]. That adds £12,480 of wasted cost without any matching sale revenue [an].\n\nRejects leave fewer good tiles to sell against lower-priced imported rivals [k]. Stanbrook Ceramics Ltd sells tiles at £10 while imports sell for £9 [app]. Buyers can switch easily to those imports, so chipped tiles risk lost orders and reduced revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra kiln capacity adds profitable output",
-            "Imports and quality faults limit the extra sales"
+            "Chipped tiles waste the clay and kiln time used to make them",
+            "Rejects leave fewer good tiles to sell against lower-priced imported rivals"
           ],
           "application_max_2": [
-            "20,000 tiles at £6 contribution in Kenya",
-            "£9 imported tiles and 4% chipped tiles against £10"
+            "4% of 78,000 tiles means 3,120 chipped at £4 variable cost",
+            "£10 selling price against £9 imported tiles"
           ],
           "analysis_max_2": [
-            "More output builds profit above break-even",
-            "Discounting and waste absorb the potential gain"
+            "Adds £12,480 of wasted cost without sale revenue",
+            "Buyers can switch to imports, risking lost orders and revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Stanbrook Ceramics Ltd",
+            "4%",
             "78,000 tiles",
-            "64,000",
-            "£6",
-            "14,000"
+            "3,120 tiles",
+            "£4",
+            "£12,480",
+            "£10",
+            "£9 imports"
           ]
         }
       },
@@ -9107,29 +9184,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tolhurst Saddlery in deciding whether it should buy the £6,000 stitching machine.",
-        "model_answer": "Point 1: The machine would make the even, strong stitches that failed on 4 of 60 bridles [k], and each bridle earns £38 contribution, so winning back sales covers £6,000 [app], while returns damage a small firm's reputation in Vietnam [an].\n\nPoint 2: The owner's hand stitching is valued by riders and a machine may not match it [k], so £6,000 adds to £34,200 of fixed costs [app], while profit is only £7,600 a year [an].\n\nConclusion: Overall, Tolhurst Saddlery should buy the machine, because split stitches caused 4 returns from 60 and £38 contribution means a modest sales rise repays £6,000.",
+        "question_text": "Explain how split stitches affect Tolhurst Saddlery's costs and reputation.",
+        "model_answer": "Faulty goods returned by customers must be repaired or replaced at the seller's cost [k]. A riding school returned 4 bridles out of 60 because the stitching split [app]. Each return adds rework cost and loses the £38 contribution from a £60 price and £22 variable cost [an].\n\nReports of split stitches can damage a craft workshop's reputation [k]. Tolhurst Saddlery makes 1,100 bridles a year by hand [app]. Other riding schools may hear and place their orders with rival suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A machine improves stitching strength and consistency",
-            "Handmade appeal and fixed costs count against the purchase"
+            "Faulty goods returned by customers must be repaired or replaced at the seller's cost",
+            "Reports of split stitches can damage a craft workshop's reputation"
           ],
           "application_max_2": [
-            "£38 contribution per bridle and 4 returns from 60 in Vietnam",
-            "£6,000 added to £34,200 fixed costs on £7,600 profit"
+            "A riding school returned 4 of 60 bridles because stitching split",
+            "1,100 bridles a year made by hand, £60 price and £22 variable cost"
           ],
           "analysis_max_2": [
-            "Fewer returns protect reputation and sales",
-            "Lost handmade image and thin profit limit the benefit"
+            "Each return adds rework cost and loses £38 contribution",
+            "Other riding schools may place orders with rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tolhurst Saddlery",
             "4 bridles",
-            "60",
-            "1,100",
-            "£6,000"
+            "60 bridles",
+            "stitching",
+            "1,100 bridles",
+            "£60",
+            "£22",
+            "£38",
+            "riding school"
           ]
         }
       },
@@ -9491,29 +9572,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glassmere Bottling Ltd in deciding whether it should buy the £400,000 inspection camera.",
-        "model_answer": "Point 1: The camera would catch cracks behind the 3% return rate [k], and at £2 contribution on 390,000 bottles every avoided return protects revenue in Peru [app], while energy costs have already risen 18% [an].\n\nPoint 2: Spending £400,000 adds to £620,000 of fixed costs in an energy-intensive industry [k], and a £2 contribution means small savings take a long time to repay the camera [app], while inspectors may still be needed [an].\n\nConclusion: Overall, Glassmere Bottling Ltd should buy the camera, because 3% returns on 390,000 bottles is a large volume and quality failure damages contracts more than £400,000.",
+        "question_text": "Explain how the 3% cracked bottle rate affects Glassmere Bottling Ltd's costs and reputation.",
+        "model_answer": "Cracked bottles returned by buyers create replacement and transport costs [k]. Three percent of 390,000 bottles means 11,700 bottles returned [app]. Replacing them adds cost while the £2 contribution from each £3 sale is lost entirely [an].\n\nVisible faults can undermine a bottler's reputation for reliability [k]. Glassmere Bottling Ltd sells to buyers at £3 a bottle while energy costs have risen 18% [app]. Buyers who receive cracked bottles may switch suppliers, cutting future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection cameras reduce returns from cracked bottles",
-            "The camera increases fixed costs with slow payback"
+            "Cracked bottles returned by buyers create replacement and transport costs",
+            "Visible faults can undermine a bottler's reputation for reliability"
           ],
           "application_max_2": [
-            "£2 contribution on 390,000 bottles with 3% returns in Peru",
-            "£400,000 added to £620,000 fixed costs"
+            "3% of 390,000 bottles means 11,700 returned",
+            "£3 price and rising energy costs of 18%"
           ],
           "analysis_max_2": [
-            "Fewer returns protect revenue and reputation",
-            "Low unit contribution delays recovery of the cost"
+            "Replacement adds cost while £2 contribution is lost",
+            "Buyers may switch suppliers, cutting future orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Glassmere Bottling Ltd",
-            "390,000",
             "3%",
+            "390,000 bottles",
+            "11,700 bottles",
+            "£3",
+            "£1 variable cost",
             "18%",
-            "£620,000"
+            "inspection camera"
           ]
         }
       },
@@ -10003,29 +10087,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobblethwaite Brewery Ltd in deciding whether it should move to the industrial estate.",
-        "model_answer": "Point 1: The estate allows 15% more output and bulk grain deliveries [k], and with £42 contribution on 4,600 casks the extra volume is worth about £29,000 [app], while better roads speed distribution in Indonesia [an].\n\nPoint 2: The move adds £40,000 of transport cost to £163,800 of fixed costs [k], and a town-centre brewery's image may be lost [app], while only 700 casks of safety exist above break-even [an].\n\nConclusion: Overall, Cobblethwaite Brewery Ltd should not move yet, because £29,000 of extra contribution does not cover £40,000 of added transport and the town-centre image supports the £74 price.",
+        "question_text": "Explain how an extra £40,000 of transport cost would affect Cobblethwaite Brewery Ltd's margin of safety.",
+        "model_answer": "Higher fixed costs raise break-even output and shrink the margin of safety [k]. Adding £40,000 to £163,800 fixed costs lifts break-even from 3,900 to about 4,852 casks at £42 contribution [app]. Current output of 4,600 casks would then fall below break-even [an].\n\nExtra output above the new break-even would rebuild a safety margin [k]. A 15% output rise gives 690 extra casks, taking output to 5,290 a year [app]. That leaves only a 438 cask cushion before losses return [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An industrial estate allows expansion and bulk deliveries",
-            "The move adds transport cost and risks the brewery image"
+            "Higher fixed costs raise break-even output and shrink the margin of safety",
+            "Extra output above the new break-even would rebuild a safety margin"
           ],
           "application_max_2": [
-            "£42 contribution on 4,600 casks with 15% more output",
-            "£40,000 added to £163,800 fixed costs in Indonesia"
+            "Adding £40,000 to £163,800 fixed costs lifts break-even from 3,900 to 4,852 casks",
+            "15% output rise gives 690 extra casks, taking output to 5,290"
           ],
           "analysis_max_2": [
-            "Extra volume and faster roads could raise sales",
-            "Added cost exceeds the gain with a thin safety margin"
+            "4,600 casks would fall below break-even",
+            "Only a 438 cask cushion remains before losses return"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Cobblethwaite Brewery Ltd",
-            "15%",
-            "£32",
             "£40,000",
-            "industrial estate"
+            "£163,800",
+            "3,900 casks",
+            "4,852 casks",
+            "4,600 casks",
+            "£42 contribution",
+            "690 casks",
+            "5,290 casks"
           ]
         }
       },
@@ -12424,29 +12512,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ormesby Drone Services in deciding whether it should buy the £9,000 second drone.",
-        "model_answer": "Point 1: A second drone doubles capacity for weekly farm flights [k]. Each survey earns £180, so only 50 extra surveys are needed to earn £9,000 [app]. Back-up after two failures protects bookings and reputation with farm clients [an].\n\nPoint 2: The owner must fly and process every survey alone [k]. A second drone may sit idle, adding to £111,600 of fixed costs [app], and the 140-survey margin of safety would shrink if demand stays at 760 surveys [an].\n\nConclusion: Overall, Ormesby should buy the drone, because two failures show back-up is needed and 50 extra surveys at £180 cover £9,000.",
+        "question_text": "Explain how relying on one drone exposes Ormesby Drone Services to lost contribution.",
+        "model_answer": "A single piece of equipment is a single point of failure for a service firm [k]. The owner's only drone failed twice last season while charging £240 a survey [app]. Every missed survey loses the £180 contribution after £60 variable cost [an].\n\nRepeated breakdowns can break weekly service promises to clients [k]. Two farm clients want weekly flights from the 760 surveys a year business [app]. Unreliable flights may push those clients to a rival and cut recurring income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More equipment can raise output and sales",
-            "Extra fixed costs need enough work to cover them"
+            "A single piece of equipment is a single point of failure for a service firm",
+            "Repeated breakdowns can break weekly service promises to clients"
           ],
           "application_max_2": [
-            "£180 contribution per survey, 50 extra surveys equals £9,000",
-            "£9,000 added to £111,600 fixed costs"
+            "Only drone failed twice last season at £240 a survey",
+            "Two farm clients want weekly flights from 760 surveys a year"
           ],
           "analysis_max_2": [
-            "Failures risk losing farm clients",
-            "Idle equipment would not earn a return"
+            "Every missed survey loses £180 contribution",
+            "Unreliable flights may push clients to rivals and cut income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Ormesby Drone Services",
-            "760 surveys",
-            "620",
+            "only drone",
+            "twice",
+            "£240",
+            "£60",
             "£180",
-            "£9,000"
+            "two farm clients",
+            "weekly flights",
+            "760 surveys"
           ]
         }
       },

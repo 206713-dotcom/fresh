@@ -555,28 +555,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sakai Precision Tools Ltd in deciding whether it should pay all 180 workers by piece rate.",
-        "model_answer": "Point 1: Piece rate gives a clear financial incentive to raise output [k]. At Sakai Precision Tools Ltd £1.25 a unit and the 240-unit benchmark show what is already achievable [app], so the 12% turnover may fall as fast workers earn more while the six tool-setting posts are covered [an].\n\nPoint 2: Piece rate can reduce quality and teamwork, and extra money is only a hygiene factor [k]. At Sakai Precision Tools Ltd drill bits must be accurate, and 180 workers competing may rush grinding [app], so defective tools could reach customers while team spirit weakens [an].",
+        "question_text": "Explain why Sakai Precision Tools' vacant tool-setting posts may limit production.",
+        "model_answer": "[k] Tool setters prepare machines, so vacancies can cause downtime and poor settings. [app] Sakai has 6 tool-setting posts vacant among 180 workers, with turnover at 12% and absence at 3.8%. [an] Operators may wait for machine setup, reducing drill bits produced each week.\n\n[k] Overloading remaining tool setters increases mistakes and tiredness. [app] A typical worker completes 240 units weekly and output has hardly changed for two years. [an] Poor settings cause defective drill bits and wasted metal, so output falls instead of rising.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Piece rate gives a financial incentive to raise output",
-            "Piece rate risks quality and competition among workers"
+            "Tool setters prepare machines, so vacancies can cause downtime and poor settings",
+            "Overloading remaining tool setters increases mistakes and tiredness"
           ],
           "application_max_2": [
-            "£1.25 a unit and a 240-unit benchmark in Osaka",
-            "Accurate drill bits and 180 workers with six vacancies"
+            "6 tool-setting posts vacant among 180 workers",
+            "Typical worker completes 240 units weekly with output unchanged for two years"
           ],
           "analysis_max_2": [
-            "Fast workers earn more and 12% turnover may fall",
-            "Rushed grinding creates defects and weakens teamwork"
+            "Operators wait for machine setup, reducing drill bits produced each week",
+            "Poor settings cause defective bits and wasted metal, so output falls"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1.25",
-            "240 units",
+            "Sakai Precision Tools",
+            "6 tool-setting posts",
             "180 workers",
-            "6 vacant tool-setting posts"
+            "12%",
+            "3.8%",
+            "240 units"
           ]
         }
       },
@@ -680,28 +682,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Atlas Leather Goods Ltd in deciding whether it should remove one layer of management.",
-        "model_answer": "Point 1: Delayering saves salary costs and shortens the chain of command [k]. Removing one layer at Atlas Leather Goods Ltd saves £456,000 a year and lets the owner's instructions reach the factory floor in fewer steps [app], which should speed design changes and fund pay rises to reduce 21% turnover [an].\n\nPoint 2: Middle managers organise production and train new stitchers [k]. Removing the layer at Atlas Leather Goods Ltd would leave the owner supervising 150 staff directly [app], and with 18 stitching posts vacant and 9.1% absence the remaining managers may be overloaded and quality may fall [an].",
+        "question_text": "Explain why staff turnover and stitching vacancies may reduce quality at Atlas Leather Goods Ltd.",
+        "model_answer": "[k] Turnover removes experienced stitchers whose skills maintain leatherwork quality. [app] Atlas has turnover of 21% among 150 staff making bags for European retailers. [an] New stitchers need time to match the standard, so defective bags may reach buyers.\n\n[k] Vacant stitching posts force remaining staff to work faster or cover unfamiliar tasks. [app] Eighteen stitching posts are vacant and absence averages 9.1%. [an] Rushed stitching produces weak seams, and European retailers may reject orders or cut them.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering saves salaries and speeds communication",
-            "Middle managers organise and train staff"
+            "Turnover removes experienced stitchers whose skills maintain leatherwork quality",
+            "Vacant stitching posts force remaining staff to work faster or cover unfamiliar tasks"
           ],
           "application_max_2": [
-            "£456,000 saved and four layers at Atlas Leather Goods Ltd",
-            "150 staff with 18 vacancies and 9.1% absence"
+            "Turnover of 21% among 150 staff making bags for European retailers",
+            "18 stitching posts vacant with absence averaging 9.1%"
           ],
           "analysis_max_2": [
-            "Design changes speed up and pay could reduce 21% turnover",
-            "Overloaded managers may reduce quality"
+            "New stitchers need time to match the standard, so defective bags may reach buyers",
+            "Rushed stitching produces weak seams, and retailers may reject or cut orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "four levels",
-            "18 vacant stitching posts",
-            "£456,000",
-            "21% turnover"
+            "Atlas Leather Goods",
+            "21%",
+            "150 staff",
+            "European retailers",
+            "18 stitching posts",
+            "9.1%"
           ]
         }
       },
@@ -5275,28 +5279,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Jinja Sugar Works Ltd in deciding whether it should introduce formal appraisals rather than keep informal comments.",
-        "model_answer": "Point 1: Formal appraisals give all 300 staff a recorded discussion of standards and training needs [k]; in Jinja this should show workers how to earn promotion and fill the 35 vacancies internally [app], so motivation rises and 32% turnover falls [an].\n\nPoint 2: Appraising 300 staff takes 225 hours of supervisor time each year [k], and the refinery line may not stop for interviews at Jinja Sugar Works Ltd [app], so informal comments may be more practical despite leaving no record [an].",
+        "question_text": "Explain why formal appraisals would take considerable management time at Jinja Sugar Works Ltd.",
+        "model_answer": "[k] Appraisals require supervisors to spend time away from production duties. [app] A formal appraisal would take 45 minutes for each of 300 staff, a total of 225 hours a year. [an] That equals over five 40-hour weeks of supervision lost on the refinery floor.\n\n[k] Appraisals only work when managers know the standards and prepare evidence. [app] Supervisors give only informal comments and workers do not know the standards they are judged against. [an] Without clear criteria, the 45-minute interviews may waste managers' time without improving performance.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recorded appraisals clarify standards and progression.",
-            "Appraisals consume significant supervisor time."
+            "Appraisals require supervisors to spend time away from production duties",
+            "Appraisals only work when managers know the standards and prepare evidence"
           ],
           "application_max_2": [
-            "300 staff at 45 minutes each = 225 hours; 35 vacancies in Jinja.",
-            "Turnover 32%, absence 10.8%."
+            "45 minutes for each of 300 staff, totalling 225 hours a year",
+            "Supervisors give only informal comments and standards are unclear"
           ],
           "analysis_max_2": [
-            "Clear prospects should reduce quitting.",
-            "Time cost may disrupt refinery operations."
+            "More than five 40-hour weeks of supervision are lost on the refinery floor",
+            "Without clear criteria, the interviews waste time without improving performance"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "300 workers",
-            "35 vacancies",
-            "32% turnover",
-            "recorded appraisal"
+            "Jinja Sugar Works",
+            "45 minutes",
+            "300 staff",
+            "225 hours",
+            "40-hour",
+            "informal comments"
           ]
         }
       },
@@ -6512,29 +6518,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brindlemoor Care Homes in deciding whether it should fill team leader posts by internal promotion rather than external recruitment.",
-        "model_answer": "Point 1: Internal promotion is cheaper and quicker because promoted assistants already know the residents [k]; this could reduce the 18 vacant care posts and £190 agency shifts across the four homes [app], so continuity of care improves [an].\n\nPoint 2: Moving an assistant up creates another vacancy lower down, and the homes may miss specialist skills from outside [k]; with 32% turnover there may be too few experienced assistants ready at Brindlemoor Care Homes [app], so promotion may simply shift the gap [an].",
+        "question_text": "Explain why reliance on agency staff may be costly for Brindlemoor Care Homes.",
+        "model_answer": "[k] Temporary agency cover adds a recurring wage cost for every shift worked. [app] Agency staff are paid £190 a shift to cover 18 vacant care posts at Brindlemoor. [an] Continued spending on agency cover drains funds that could pay for permanent carers or training.\n\n[k] Agency staff lack continuity and detailed knowledge of individual residents. [app] Brindlemoor runs four residential homes for residents who need familiar carers. [an] Unfamiliar agency workers may miss personal needs and routines, reducing the quality of care and upsetting residents.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Promotion reduces induction time and costs.",
-            "Promotion creates a new vacancy and may limit fresh skills."
+            "Temporary agency cover adds a recurring wage cost for every shift worked",
+            "Agency staff lack continuity and detailed knowledge of individual residents"
           ],
           "application_max_2": [
-            "150 care assistants, 12 nurses, 18 care posts vacant, £190 agency shifts.",
-            "Four homes with 32% turnover."
+            "Agency staff paid £190 a shift to cover 18 vacant care posts",
+            "Four residential homes needing familiar carers"
           ],
           "analysis_max_2": [
-            "Faster supervision should improve resident care.",
-            "Gaps may reappear lower down."
+            "Continued agency spending drains funds that could pay for permanent carers",
+            "Unfamiliar workers may miss personal needs and routines, reducing care quality"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "150 care assistants",
-            "18 care posts",
-            "32%",
-            "£190",
-            "Brindlemoor Care Homes"
+            "Brindlemoor Care Homes",
+            "£190 a shift",
+            "18 care posts vacant",
+            "agency staff",
+            "four residential homes",
+            "150 care assistants"
           ]
         }
       },
@@ -11277,29 +11284,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halversham Clinic in deciding whether the board should adopt a democratic leadership style at Halversham Clinic.",
-        "model_answer": "Point 1: [k] Consultation uses local knowledge. [app] Department managers who set targets with their teams know where delays arise among the 200 staff, so theatre schedules should improve. [an] Better scheduling could shorten the 11-week wait and stop managers feeling like messengers, reducing resignations.\n\nPoint 2: [k] Clinical decisions need speed and expertise. [app] Consulting everyone on a patient safety issue wastes time, and the medical director carries legal responsibility for day surgery care. [an] Slower decisions or inconsistent targets across departments could harm patients and service.",
+        "question_text": "Explain why an 11-week waiting time is damaging Halversham Clinic.",
+        "model_answer": "[k] Long waits for treatment reduce patient satisfaction and encourage them to choose another provider. [app] Waiting times at Halversham have grown to 11 weeks for day surgery. [an] Patients may go elsewhere, so the clinic loses revenue and its reputation suffers.\n\n[k] Waiting lists tie up staff time through constant enquiries and cancellations. [app] The clinic employs 200 staff, including 8 department managers, and two managers have resigned. [an] Staff spend time managing the backlog and disappointed patients, adding to pressure and costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consultation uses managers' local knowledge",
-            "Clinical decisions need speed and expertise"
+            "Long waits for treatment reduce patient satisfaction and encourage patients to choose another provider",
+            "Waiting lists tie up staff time through constant enquiries and cancellations"
           ],
           "application_max_2": [
-            "Eight managers and 200 staff in day surgery",
-            "An 11-week waiting time and two resignations"
+            "Waiting times have grown to 11 weeks for day surgery",
+            "200 staff including 8 department managers, with two managers resigned"
           ],
           "analysis_max_2": [
-            "Better schedules cut waits and resignations",
-            "Slow or inconsistent decisions risk patient care"
+            "Patients may go elsewhere, so the clinic loses revenue and reputation",
+            "Staff manage the backlog and disappointed patients, adding pressure and costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Halversham Clinic",
+            "11 weeks",
+            "day surgery",
             "200 staff",
             "8 department managers",
-            "11 weeks",
-            "two managers",
-            "Halversham Clinic"
+            "two managers resigned"
           ]
         }
       },
@@ -11765,29 +11773,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wexley Motors in deciding whether it should adopt a more democratic leadership style.",
-        "model_answer": "Point 1: [k] Supervisors know their teams. [app] Letting the six supervisors praise, discipline and suggest improvements uses their daily contact with 22 staff each, so problems reach the founder sooner. [an] Faster local decisions could reduce the 26% turnover and help reverse three quarters of falling sales.\n\nPoint 2: [k] The founder's control built the firm. [app] Quick decisions and consistent standards across sales and repairs may be a strength, and consulting 132 staff could slow responses. [an] Staff may lack the commercial view to judge what the firm can afford during a sales decline.",
+        "question_text": "Explain why Wexley Motors' pay and reward system may be hurting performance.",
+        "model_answer": "[k] Fixed wages without a bonus give staff little financial incentive to sell or work harder. [app] The founder of Wexley Motors pays fixed wages with no bonus to 132 staff. [an] Without extra reward for effort, staff may do only the minimum, so sales continue to fall.\n\n[k] Lack of praise and reward demotivates workers and increases turnover. [app] Six supervisors say they cannot praise good work or discipline poor work, and turnover is 26%. [an] Skilled mechanics and sales staff leave, raising recruitment costs and weakening customer service.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Supervisors know their teams best",
-            "Founder control can bring fast decisions"
+            "Fixed wages without a bonus give staff little financial incentive to sell or work harder",
+            "Lack of praise and reward demotivates workers and increases turnover"
           ],
           "application_max_2": [
-            "Six supervisors with 22 staff each and 26% turnover",
-            "Sales falling for three quarters across 132 staff"
+            "Fixed wages with no bonus paid to 132 staff",
+            "Six supervisors cannot praise good work and turnover is 26%"
           ],
           "analysis_max_2": [
-            "Local decisions could cut turnover and lift sales",
-            "Consultation may slow decisions in a decline"
+            "Without extra reward for effort, staff do only the minimum and sales keep falling",
+            "Skilled staff leave, raising recruitment costs and weakening customer service"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Wexley Motors",
             "132 staff",
+            "fixed wages",
+            "no bonus",
             "six supervisors",
             "26%",
-            "22 staff",
-            "Wexley Motors"
+            "sales fallen"
           ]
         }
       },
@@ -12009,29 +12019,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsdale Laundry washes linen for hotels and employs 95 staff, of whom 38 work part-time. Machines in deciding whether the manager should buy ear defenders with radios rather than printed colour-coded instructions.",
-        "model_answer": "Point 1: [k] Radios restore clear speech. [app] Ear defenders with built-in radios let supervisors speak normally over the machines to 95 staff, removing the cause of misheard hot-wash instructions. [an] Clearer messages should cut wrongly washed linen and help win back the two hotel contracts.\n\nPoint 2: [k] Printed instructions are simpler and cheaper. [app] Colour-coded labels at each machine can be read at any time by the 38 part-time staff and do not depend on a radio working. [an] Headsets must be kept clean in a damp laundry and may fail, leaving staff without guidance.",
+        "question_text": "Explain why lost hotel contracts are a serious concern for Grimsdale Laundry.",
+        "model_answer": "[k] Losing customers reduces revenue while the cost of machines and staff continues. [app] Two hotel contracts were lost last year while washing linen for hotels with 95 staff. [an] Idle capacity still has to be paid for, so the loss of income cuts directly into profit.\n\n[k] Contract losses signal quality problems that worry other customers. [app] New staff often misunderstand which items need a hot wash because instructions are shouted over noisy machines. [an] Other hotels may notice weak hygiene standards and move their linen elsewhere too.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Radios allow clear speech over noise",
-            "Printed labels are cheap and reliable"
+            "Losing customers reduces revenue while the cost of machines and staff continues",
+            "Contract losses signal quality problems that worry other customers"
           ],
           "application_max_2": [
-            "95 staff with 38 part-time in a noisy laundry",
-            "Two hotel contracts lost through wrong washes"
+            "Two hotel contracts lost last year with 95 staff",
+            "New staff misunderstand items needing a hot wash amid noisy machines"
           ],
           "analysis_max_2": [
-            "Clear speech reduces wrongly washed linen",
-            "Headsets can fail in a damp laundry"
+            "Idle capacity still has to be paid for, so lost income cuts profit",
+            "Other hotels may notice weak hygiene standards and move their linen too"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "95 staff",
-            "38",
+            "Grimsdale Laundry",
             "two hotel contracts",
+            "95 staff",
+            "38 part-time",
             "hot wash",
-            "Grimsdale Laundry"
+            "noisy machines"
           ]
         }
       },

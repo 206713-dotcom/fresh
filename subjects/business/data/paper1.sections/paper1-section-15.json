@@ -6784,28 +6784,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Netherby Sign Studio in deciding whether the owner of Netherby Sign Studio should use the £30,000 savings to buy the laser cutter.",
-        "model_answer": "Point 1: [k] Better capital can raise quality and output [app], as the cutter would speed work on 640 orders and allow detailed signs priced above the current £330 average, increasing revenue for the sole trader [an], and higher-value work could win more shop sign orders and repay the £30,000 spent.\n\nPoint 2: [k] Spending savings gives up other benefits [app], as the £30,000 earns £1,200 a year at 4% and using all of it leaves no cash buffer for quiet months or the part-time assistant [an], and if demand stays at 640 orders the owner loses the interest and has no reserve.",
+        "question_text": "Explain why Netherby Sign Studio's sole trader status creates risks for its owner.",
+        "model_answer": "[k] Unlimited liability exposes the owner's personal wealth to business debts. [app] Netherby's owner keeps £30,000 in personal savings. [an] If the studio cannot pay a supplier or legal claim, those savings could be seized.\n\n[k] A sole trader has no separate legal identity, so the business stops if the owner cannot work. [app] Netherby's owner designs and fits signs with one part-time assistant for 640 orders a year. [an] If the owner falls ill, work stops and payment for outstanding orders is delayed or lost.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improved capital equipment can raise output and quality",
-            "Spending savings forgoes interest and liquidity"
+            "Unlimited liability exposes the owner's personal wealth to business debts",
+            "A sole trader has no separate legal identity and depends on the owner working"
           ],
           "application_max_2": [
-            "Cutter speeding 640 orders at £330 for detailed signs",
-            "£30,000 at 4% earns £1,200 with no cash buffer"
+            "£30,000 personal savings held by the owner",
+            "Owner designs and fits signs with one part-time assistant for 640 orders"
           ],
           "analysis_max_2": [
-            "Higher-value signs could repay the £30,000",
-            "Flat demand leaves lost interest and no reserve"
+            "Personal savings could be seized to settle unpaid business debts",
+            "Owner illness stops work and delays or loses payment for orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Netherby Sign Studio",
+            "£30,000",
+            "4 per cent",
+            "£1,200",
             "640 orders",
             "£330",
-            "part-time assistant",
-            "£30,000"
+            "one part-time assistant",
+            "sole trader",
+            "Ireland"
           ]
         }
       },
@@ -7534,28 +7539,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimsdale Brickworks plc in deciding whether Grimsdale should buy the clay pit that supplies it.",
-        "model_answer": "Point 1: [k] Owning a supplier secures inputs and removes margins [app], so buying the nearby pit would secure clay for 18 million bricks and remove the supplier's profit, which matters after energy costs rose 22 per cent and with 4.5 million bricks exported [an], and secure clay reduces disruption risk and could lower unit costs per brick.\n\nPoint 2: [k] Buying a pit ties up capital and adds costs [app], as a pit is expensive to buy and run, using funds that could upgrade the gas kiln or support 96 workers [an], and if brick demand falls capital stuck in extraction cannot easily be recovered.",
+        "question_text": "Explain how the 22% rise in energy costs could affect Grimsdale Brickworks.",
+        "model_answer": "[k] Higher input costs reduce profit unless a business can pass them on in prices. [app] Energy costs rose 22% last year while the gas kiln fires 18 million bricks a year. [an] If brick prices stay the same, the extra cost eats into the margin on every brick sold.\n\n[k] Raising prices to cover costs can weaken a firm's position in export markets. [app] Grimsdale exports 4.5 million of its 18 million bricks. [an] Overseas buyers may switch to brickmakers with cheaper energy, cutting export revenue.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Owning suppliers secures materials and cuts costs",
-            "Acquiring a pit consumes capital and adds operating costs"
+            "Higher input costs reduce profit unless the business can raise its prices",
+            "Raising prices to cover costs can weaken a firm in export markets"
           ],
           "application_max_2": [
-            "Clay for 18 million bricks and 4.5 million exports after a 22 per cent energy rise",
-            "Pit purchase funds competing with the kiln and 96 workers"
+            "Energy costs rose 22% while the gas kiln fires 18 million bricks",
+            "Exports of 4.5 million of 18 million bricks"
           ],
           "analysis_max_2": [
-            "Less supply risk and lower unit costs",
-            "Capital trapped in extraction if brick demand falls"
+            "If prices stay the same, the extra cost reduces the margin on every brick",
+            "Overseas buyers may switch to cheaper brickmakers, cutting export revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Grimsdale Brickworks",
-            "96 workers",
-            "clay",
-            "70 per cent"
+            "22%",
+            "energy costs",
+            "gas kiln",
+            "18 million bricks",
+            "4.5 million",
+            "exported"
           ]
         }
       },
@@ -7659,28 +7667,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nook & Cranny Repairs in deciding whether the owner should accept the property agency maintenance contract.",
-        "model_answer": "Point 1: [k] Contracts provide guaranteed work and growth [app], as £6,800 a month is £81,600 a year of assured work and hiring 3 staff and a van would let him serve more than the 240 regular customers [an], and steady income reduces the risk of quiet weeks in his current 34-hour schedule.\n\nPoint 2: [k] Expansion adds costs and reduces independence [app], as his present 34 hours at £55 earn about £97,240 a year, more than £81,600, while 3 staff and a van add costs to manage [an], and taking the contract could lower income and replace personal service with managed staff.",
+        "question_text": "Explain why the agency contract would force Nook & Cranny Repairs to change how it operates.",
+        "model_answer": "[k] A sole trader's output is limited by the owner's own working hours. [app] The owner already works 34 hours a week at £55 an hour serving 240 regular customers. [an] Serving a £6,800-a-month agency contract on top would need more hands than one person can provide.\n\n[k] Moving from sole trader to employer brings supervision and wage costs. [app] The contract would require taking on 3 staff and buying a van. [an] The owner must train and manage these workers, leaving less time for repairs and adding fixed costs.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Contracts give guaranteed income and enable growth",
-            "Expansion adds costs and can reduce independence"
+            "A sole trader's output is limited by the owner's own working hours",
+            "Moving from sole trader to employer brings supervision and wage costs"
           ],
           "application_max_2": [
-            "£81,600 a year with 3 staff and a van vs 240 customers",
-            "34 hours at £55 earns about £97,240"
+            "Owner works 34 hours a week at £55 an hour for 240 regular customers",
+            "Contract requires taking on 3 staff and buying a van"
           ],
           "analysis_max_2": [
-            "Steady work reduces quiet weeks",
-            "Extra staff costs may cut income and harm personal service"
+            "Serving the £6,800-a-month contract needs more hands than one person can give",
+            "Owner must train and manage staff, leaving less time for repairs and adding costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Nook & Cranny Repairs",
-            "240 regular customers",
             "34 hours",
-            "£55 an hour"
+            "£55",
+            "240 regular customers",
+            "£6,800 a month",
+            "3 staff",
+            "van"
           ]
         }
       },
@@ -9667,28 +9678,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Havenport Repair Cafe in deciding whether Havenport's board should spend £24,000 on the volunteer training programme.",
-        "model_answer": "Point 1: [k] Training can increase service and social impact [app], as trained volunteers could repair more appliances for more than the 1,400 customers, strengthening the social purpose of this social enterprise in Scotland [an], and better skills may let the 5 paid staff focus on complex repairs.\n\nPoint 2: [k] The cost dwarfs trading income [app], as £24,000 is more than twice the £11,200 annual revenue so the programme depends entirely on the grant and cannot be funded from £8 repairs [an], and if the grant ends the cafe cannot maintain the training.",
+        "question_text": "Explain why Havenport Repair Cafe relies on volunteers to keep its repair service running.",
+        "model_answer": "[k] Low prices limit the revenue available to pay wages. [app] Charging £8 a repair for 1,400 customers a year brings in only £11,200 of revenue. [an] That income cannot support wages for 35 workers, so 30 of them give their time unpaid.\n\n[k] Voluntary labour lowers costs but makes the service depend on goodwill. [app] Havenport is run by 5 paid staff plus 30 volunteers for low-income families. [an] If volunteers leave, repairs may be delayed, which is why the board is considering spending £24,000 on training them.",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training improves service and social impact",
-            "Cost exceeds self-generated income"
+            "Low prices limit the revenue available to pay wages",
+            "Voluntary labour lowers costs but makes the service depend on goodwill"
           ],
           "application_max_2": [
-            "More than 1,400 customers served by trained volunteers in Scotland",
-            "£24,000 is over twice £11,200 from £8 repairs"
+            "£8 a repair for 1,400 customers a year brings in £11,200",
+            "Run by 5 paid staff plus 30 volunteers"
           ],
           "analysis_max_2": [
-            "Better repairs strengthen the social purpose",
-            "Grant dependence leaves costs uncovered if funding ends"
+            "Income cannot support wages for 35 workers, so 30 give time unpaid",
+            "If volunteers leave, repairs are delayed, prompting the £24,000 training plan"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Havenport Repair Cafe",
-            "30 volunteers",
+            "£8",
+            "1,400 customers",
+            "£11,200",
             "5 paid staff",
-            "£8 a repair"
+            "30 volunteers",
+            "£24,000"
           ]
         }
       },

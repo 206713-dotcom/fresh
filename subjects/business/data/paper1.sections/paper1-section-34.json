@@ -5180,30 +5180,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonemere Marine Ltd in deciding whether it should absorb the 7.5% tariff rather than sell only at home.",
-        "model_answer": "Point 1: Absorption keeps export orders [k]. Paying $7,125 on a $95,000 boat preserves the $3,300,000 export business, and the 5% weaker kyat protects margins [app]. Selling only at home would leave the firm dependent on Myanmar's small fishing fleet [an].\n\nPoint 2: Absorption cuts profit on every boat [k]. The $7,125 comes from the margin, and foreign buyers may still choose local builders [app]. Home sales avoid both the tariff and the cost of shipping boats abroad [an].\n\nConclusion: Absorb the tariff. Exports are too valuable to abandon over $7,125 a boat, and the weak kyat makes it affordable while other buyers are found.",
+        "question_text": "Calculate the tariff on Stonemere Marine Ltd's $95,000 export order and explain the burden.",
+        "model_answer": "Tariff cost equals order value multiplied by the tariff percentage [k]. A 7.5% regional tariff on Stonemere Marine Ltd's $95,000 boat order totals $7,125 [app]. That $7,125 must be absorbed from margin or added to the buyer's price [an].\n\nA 5% weaker kyat reduces the dollar cost of Myanmar inputs [k]. Export sales are $3,300,000 a year with 150 staff paid in kyat [app]. The currency fall partly offsets the $7,125 tariff but leaves a cost gap [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Absorbing a tariff preserves valuable export orders",
-            "Home sales avoid tariffs and shipping costs"
+            "Tariff equals order value times tariff percentage",
+            "Weaker kyat reduces dollar cost of local inputs"
           ],
           "application_max_2": [
-            "The 5% weaker kyat offsets the $7,125 tariff on a $95,000 boat",
-            "$3,300,000 of exports depend on foreign buyers"
+            "7.5% on $95,000 order totals $7,125",
+            "$3,300,000 exports with 150 staff paid in kyat"
           ],
           "analysis_max_2": [
-            "Home-only sales would limit the 150 staff's market",
-            "Absorption still cuts margin on each boat"
+            "$7,125 absorbed from margin or added to buyer price",
+            "5% kyat fall partly offsets tariff but leaves gap"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "$95,000",
             "7.5%",
             "$7,125",
-            "$95,000",
             "5%",
             "$3,300,000",
-            "Stonemere Marine Ltd"
+            "150",
+            "kyat"
           ]
         }
       },
@@ -6062,30 +6063,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Oakhanger Ltd in deciding whether it should borrow £900,000 for new looms rather than repair the existing machines.",
-        "model_answer": "Point 1: New looms raise output and cut breakdowns [k]. They help Oakhanger grow beyond £2,300,000 of profit, and borrowing at 8.5% is affordable while 4.5% inflation pushes repair costs up too [app]. Fewer stoppages keep the 340 staff productive [an].\n\nPoint 2: Repairs are cheaper than debt [k]. The 5% levy has already cut retained profit by £115,000, so new loans add fixed interest that must be paid in a weak towel season [app]. Repairs can be delayed when cash is tight [an].",
+        "question_text": "Explain how 4.5% inflation could squeeze Oakhanger Ltd's £2,300,000 profit.",
+        "model_answer": "Inflation raises wages and material costs, reducing profit if selling prices cannot rise [k]. Oakhanger Ltd has 340 staff and £2,300,000 profit before tax with inflation at 4.5% [app]. Matching inflation in its costs would wipe about £103,500 from that profit [an].\n\nInflation also erodes the purchasing power of cash retained for future investment [k]. The firm faces a 5% reconstruction levy and an £900,000 loan at 8.5% [app]. Real internal funds shrink just when financing costs are already rising [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New looms boost output and reduce breakdowns",
-            "Repairs avoid fixed interest and preserve cash"
+            "Inflation raises wages and materials, cutting profit if prices hold",
+            "Inflation erodes purchasing power of retained cash"
           ],
           "application_max_2": [
-            "8.5% interest on £900,000 competes with a £115,000 levy",
-            "4.5% inflation raises both repair and finance costs"
+            "340 staff and £2,300,000 profit with 4.5% inflation",
+            "5% reconstruction levy and £900,000 loan at 8.5%"
           ],
           "analysis_max_2": [
-            "Fewer stoppages keep 340 staff productive",
-            "Repairs can be delayed in a weak season"
+            "Matching inflation costs would wipe £103,500 profit",
+            "Real internal funds shrink as financing costs rise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5%",
-            "£115,000",
+            "4.5%",
             "£2,300,000",
-            "8.5%",
+            "340",
+            "£103,500",
+            "5%",
             "£900,000",
-            "Oakhanger Ltd"
+            "8.5%"
           ]
         }
       },
@@ -6814,29 +6816,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Brindlemoor Dairy plc in deciding whether it should switch to the recyclable film costing £200,000.",
-        "model_answer": "Point 1: Recyclable film protects ethical export markets [k]. It avoids the £90,000 levy now and any future rise, and helps sell the 40% of cheddar exported to buyers refusing plastic [app]. European retail listings depend on greener packaging [an].\n\nPoint 2: The film costs far more than the levy [k]. At £200,000 it is over twice £90,000, cutting profit by about £110,000 unless prices rise [app]. As a public company, shareholder returns matter [an].\n\nConclusion: Switch to the recyclable film. The net cost of about £110,000 buys access to ethical export markets worth far more than the levy saved.",
+        "question_text": "Calculate Brindlemoor Dairy plc's annual packaging levy on 900 tonnes of cheese and explain its export share.",
+        "model_answer": "Packaging levy equals tonnes covered multiplied by levy per tonne [k]. Brindlemoor Dairy plc packs 900 tonnes, so a £100 per tonne levy costs £90,000 yearly [app]. That £90,000 is equal to £100 on every tonne of cheese packed [an].\n\nExport sales also carry the levy, raising costs in competitive foreign markets [k]. Forty per cent of output, or 360 tonnes, is exported [app]. The export share accounts for about £36,000 of the annual levy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Greener film protects ethical export sales",
-            "The recyclable option costs much more than the levy"
+            "Packaging levy equals tonnes times levy per tonne",
+            "Export sales carry levy and raise costs abroad"
           ],
           "application_max_2": [
-            "£200,000 versus £90,000 levy on 900 tonnes",
-            "40% of cheddar is exported to plastic-averse buyers"
+            "900 tonnes at £100 per tonne costs £90,000",
+            "40% of output, 360 tonnes, exported"
           ],
           "analysis_max_2": [
-            "Listings depend on greener packaging",
-            "Profit falls by about £110,000"
+            "£90,000 equals £100 on every tonne packed",
+            "Export share accounts for about £36,000 of levy"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "900",
+            "£100",
             "£90,000",
-            "900 tonnes",
-            "£200,000",
-            "packaging levy",
-            "cheddar"
+            "40%",
+            "360",
+            "£36,000",
+            "£200,000"
           ]
         }
       },
@@ -8794,29 +8798,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bozkurt Appliances Ltd in deciding whether it should cut euro prices by 8% to win market share.",
-        "model_answer": "Point 1: The depreciation yields 17,100,000 extra lira on £9,000,000 of exports [k]. That gives room to fund an 8% euro price cut while still covering Turkish costs, and lower prices may win shelf space from European retailers [app]. Flat European demand makes price the clearest way to gain share [an].\n\nPoint 2: An 8% cut gives away margin permanently if the lira recovers [k]. Retailers may treat the new price as the norm and demand further cuts, while imported timers and glass cost more at 10.4 lira per pound [app]. A longer price war would erode the currency gain [an].",
+        "question_text": "Calculate the percentage depreciation of the lira from 8.5 to 10.4 per pound and explain its effect on costs.",
+        "model_answer": "Percentage depreciation is the exchange rate change divided by the original rate [k]. The lira moved from 8.5 to 10.4 per pound, a rise of 1.9 lira [app]. That equals 22.4% depreciation, so £1 now buys 22.4% more lira [an].\n\nA weaker home currency lowers Turkish production costs in sterling terms [k]. Bozkurt Appliances Ltd exports £9,000,000 of ovens invoiced in euros to EU retailers [app]. Cheaper sterling costs improve export margins while European demand stays flat [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Depreciation funds a price cut",
-            "A deep cut risks permanent margin loss"
+            "Percentage depreciation is exchange rate change over original rate",
+            "Weaker home currency lowers home-country costs in foreign currency"
           ],
           "application_max_2": [
-            "17,100,000 extra lira on £9,000,000 of ovens",
-            "Imported components at 10.4 lira per pound in Turkey"
+            "Lira moved from 8.5 to 10.4 per pound, rise of 1.9",
+            "£9,000,000 exports invoiced in euros to EU retailers"
           ],
           "analysis_max_2": [
-            "Lower prices can win share in a flat European market",
-            "Retailers may demand repeated cuts as costs rise"
+            "22.4% depreciation means £1 buys 22.4% more lira",
+            "Cheaper sterling costs improve margins as demand stays flat"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "lira",
-            "£9,000,000",
-            "17,100,000 lira",
+            "8.5",
             "10.4",
-            "depreciated"
+            "1.9",
+            "22.4%",
+            "£1",
+            "£9,000,000",
+            "8%"
           ]
         }
       },
@@ -9286,29 +9292,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wardha Cotton Ltd in deciding whether it should lease the 40 looms instead of buying them.",
-        "model_answer": "Point 1: Leasing costs £300,000 a year against £380,000 of interest alone, saving £80,000 [k]. It leaves £4,000,000 of borrowing capacity free and lets Wardha Cotton Ltd upgrade looms if cotton demand changes [app]. Cash is preserved while Indian demand is uncertain [an].\n\nPoint 2: Buying turns £4,000,000 into an asset that lasts for years, while lease payments never end [k]. At 9.5% the loan is dear, but rates may fall and refinancing would cut the cost [app]. Leasing leaves the firm owning nothing after years of payments [an].",
+        "question_text": "Explain how 40 new looms could improve Wardha Cotton Ltd's labour productivity.",
+        "model_answer": "Capital investment can raise output per worker by giving staff better machinery [k]. Wardha Cotton Ltd has 260 employees and £6,800,000 sales before adding 40 looms [app]. Current sales per worker are about £26,154, which extra loom capacity could raise [an].\n\nNew machinery has fixed costs that require sufficient utilisation to pay back [k]. Forty looms cost £4,000,000, or £100,000 per loom [app]. If demand does not fill the looms, idle capacity raises cost per unit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing is cheaper annually and flexible",
-            "Buying builds a lasting asset and rates may fall"
+            "Capital investment can raise output per worker",
+            "New machinery fixed costs need sufficient utilisation"
           ],
           "application_max_2": [
-            "£300,000 lease versus £380,000 interest on 40 looms",
-            "9.5% bank rate and 260 employees in India"
+            "260 employees and £6,800,000 sales before 40 looms",
+            "40 looms cost £4,000,000, £100,000 each"
           ],
           "analysis_max_2": [
-            "Cash is freed for other uses during uncertainty",
-            "Continued leasing gives no ownership of the looms"
+            "£26,154 sales per worker could rise with loom capacity",
+            "Idle looms raise unit cost if demand is insufficient"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9.5%",
-            "£380,000",
+            "40",
+            "260",
+            "£6,800,000",
+            "£26,154",
             "£4,000,000",
-            "£300,000",
-            "India"
+            "£100,000",
+            "9.5%",
+            "£300,000"
           ]
         }
       },
@@ -9534,29 +9543,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Durango Auto Parts Ltd in deciding whether it should relocate assembly to the United States.",
-        "model_answer": "Point 1: Relocation avoids the 25% tariff and its £3,000,000 cost [k]. Replacing it with £2,600,000 of US operating costs gives a net gain of £400,000, and local assembly meets car plants' demands for short lead times [app]. Being inside the market protects the £12,000,000 of exports [an].\n\nPoint 2: £2,600,000 of extra annual cost is permanent, while the tariff may be negotiated away [k]. Moving loses experienced Mexican workers and needs new plant and training [app]. A new site in the United States has setup risk [an].",
+        "question_text": "Calculate the annual tariff on Durango Auto Parts Ltd's £12,000,000 exports at 25% and explain who may bear it.",
+        "model_answer": "Tariff amount equals export value multiplied by the tariff rate [k]. A 25% tariff on Durango Auto Parts Ltd's £12,000,000 exports totals £3,000,000 a year [app]. The exporter can absorb that £3,000,000 through lower profit or pass it to US car plants [an].\n\nPassing a tariff on depends on buyer power and alternative suppliers [k]. US car plants are the buyers of its £12,000,000 of annual exports [app]. Car plants with alternatives may refuse higher prices, forcing Durango to absorb it [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Relocation avoids the tariff",
-            "Permanent extra costs and disruption"
+            "Tariff amount equals export value times tariff rate",
+            "Tariff pass-through depends on buyer power and alternatives"
           ],
           "application_max_2": [
-            "£3,000,000 tariff versus £2,600,000 US operating cost",
-            "25% on £12,000,000 of harnesses from Mexico"
+            "25% on £12,000,000 exports totals £3,000,000",
+            "US car plants buy £12,000,000 annual exports"
           ],
           "analysis_max_2": [
-            "Local content wins car plant orders",
-            "Moving disrupts a skilled Mexican workforce"
+            "£3,000,000 absorbed through lower profit or passed on",
+            "Buyers with alternatives may force Durango to absorb tariff"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "25%",
-            "£3,000,000",
             "£12,000,000",
-            "£2,600,000",
-            "Mexico"
+            "£3,000,000",
+            "£2,600,000"
           ]
         }
       },
@@ -9657,29 +9665,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Makassar Cocoa Ltd in deciding whether it should raise prices by 6% rather than cut 40 jobs.",
-        "model_answer": "Point 1: A 6% rise covers the £188,800 of added cost from 5.9% inflation [k]. Keeping all 420 workers preserves skills and morale at the Sulawesi plant [app]. Buyers of fermented cocoa value reliable quality and may accept the increase [an].\n\nPoint 2: The world cocoa price is falling, so a 6% rise may push buyers to cheaper origins [k]. Cutting 40 jobs saves wages immediately and keeps prices competitive for Makassar Cocoa Ltd [app]. Higher prices could reduce volume further [an].",
+        "question_text": "Explain how falling world cocoa prices might offset 5.9% inflation for Makassar Cocoa Ltd.",
+        "model_answer": "Falling input prices reduce costs and can offset general inflation [k]. Makassar Cocoa Ltd processes cocoa beans while costs are £3,200,000 and inflation is 5.9% [app]. Cheaper beans lower raw material costs even though wages and other expenses rise [an].\n\nA falling output price may also reduce the revenue earned from processed cocoa [k]. The firm ferments and grinds beans with 420 workers in Sulawesi [app]. If selling prices fall faster than bean costs, the processing margin shrinks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rise recovers inflation costs",
-            "Job cuts save wages and protect competitiveness"
+            "Falling input prices can offset general inflation",
+            "Falling output price may reduce processed cocoa revenue"
           ],
           "application_max_2": [
-            "6% covering £188,800 on £3,200,000 costs",
-            "420 workers on Sulawesi with a falling cocoa price"
+            "Costs £3,200,000 with inflation 5.9%",
+            "420 workers fermenting and grinding beans in Sulawesi"
           ],
           "analysis_max_2": [
-            "Keeping skilled workers protects quality",
-            "A big price rise may lose buyers to cheaper origins"
+            "Cheaper beans lower raw material costs despite rising wages",
+            "Selling prices falling faster than bean costs shrink margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "5.9%",
-            "£188,800",
             "£3,200,000",
             "420",
-            "cocoa"
+            "Sulawesi",
+            "6%",
+            "40"
           ]
         }
       },
@@ -9903,29 +9912,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tugela Tooling Ltd in deciding whether it should buy the £3,500,000 heat-treatment furnace using the extra rand revenue.",
-        "model_answer": "Point 1: Depreciation has produced R16,800,000 of extra revenue, far above the £3,500,000 furnace cost [k]. Heat treatment hardens drill bits and can win contracts from deep mines in South Africa [app]. The firm can invest without new borrowing [an].\n\nPoint 2: The rand may recover, removing the extra revenue next year and leaving a costly asset [k]. Dearer imported steel at 18.0 rand per pound also needs working capital [app]. A £3,500,000 furnace is hard to reverse if export income falls [an].",
+        "question_text": "Calculate the rand value of Tugela Tooling Ltd's £5,600,000 exports at 18.0 rand per pound and explain the currency effect.",
+        "model_answer": "Converting export earnings at the exchange rate shows their value in rand [k]. At 18.0 rand per pound, Tugela Tooling Ltd's £5,600,000 exports become R100,800,000 [app]. At the old 15.0 rate they were R84,000,000, so depreciation adds R16,800,000 [an].\n\nA weaker rand also raises the rand cost of imported steel [k]. The 20% rand depreciation increases imported steel prices by about 20% [app]. Higher input costs partly cancel the R16,800,000 export windfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Depreciation funds the furnace",
-            "Currency gain may reverse and steel costs rise"
+            "Exchange rate conversion shows export earnings value in rand",
+            "Weaker rand raises rand cost of imported steel"
           ],
           "application_max_2": [
-            "R16,800,000 extra against a £3,500,000 furnace",
-            "Imported steel at 18.0 rand per pound in South Africa"
+            "18.0 rand per pound turns £5,600,000 into R100,800,000",
+            "20% rand depreciation raises imported steel prices by about 20%"
           ],
           "analysis_max_2": [
-            "Harder bits win mine contracts without new debt",
-            "A stronger rand would leave a costly fixed asset"
+            "Old 15.0 rate gave R84,000,000, adding R16,800,000 gain",
+            "Higher input costs partly cancel R16,800,000 windfall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "rand",
-            "£5,600,000",
-            "R16,800,000",
             "18.0",
-            "depreciated"
+            "£5,600,000",
+            "R100,800,000",
+            "15.0",
+            "R84,000,000",
+            "R16,800,000",
+            "20%",
+            "£3,500,000"
           ]
         }
       },
@@ -10026,29 +10038,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ogun Cement Ltd in deciding whether it should invest in the £2,000,000 automated packing plant rather than grant the 24% pay rise.",
-        "model_answer": "Point 1: The pay rise adds £1,152,000 every year, whereas the £2,000,000 plant is a one-off that cuts labour per bag [k]. With growth at 1.2%, Ogun Cement Ltd needs lower unit costs rather than permanently higher wages [app]. Automation could raise output for 1,400 employees to sell [an].\n\nPoint 2: Automation risks strikes and bad publicity where jobs are scarce in Nigeria [k]. The plant needs imported parts when 24% inflation makes foreign currency scarce [app]. A breakdown could halt bagged cement production [an].",
+        "question_text": "Calculate the cost of the union's 24% pay demand on Ogun Cement Ltd's £4,800,000 wage bill.",
+        "model_answer": "A percentage pay claim increases the annual wage bill by that share [k]. Ogun Cement Ltd pays £4,800,000 to 1,400 employees, so 24% adds £1,152,000 [app]. The wage bill would reach £5,952,000, adding £822.86 per employee yearly [an].\n\nReal pay is protected only if the rise matches inflation of 24% [k]. Inflation is 24% while the economy grew only 1.2% last year [app]. Matching inflation leaves real pay unchanged but raises costs in a weak economy [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Plant cuts unit costs while wages recur",
-            "Industrial unrest and imported-part risk"
+            "Percentage pay claim increases annual wage bill by that share",
+            "Real pay protected only when rise matches inflation"
           ],
           "application_max_2": [
-            "£1,152,000 yearly rise versus £2,000,000 plant",
-            "1,400 employees and 24% inflation in Nigeria"
+            "£4,800,000 for 1,400 employees; 24% adds £1,152,000",
+            "Inflation 24% and economic growth 1.2%"
           ],
           "analysis_max_2": [
-            "Lower labour per bag supports growth of 1.2%",
-            "Strikes or spare shortages could stop output"
+            "Wage bill reaches £5,952,000, £822.86 more each",
+            "Matching inflation keeps real pay but raises costs in weak economy"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "24%",
-            "£1,152,000",
             "£4,800,000",
+            "1,400",
+            "£1,152,000",
+            "£5,952,000",
+            "£822.86",
             "1.2%",
-            "Ogun Cement Ltd"
+            "£2,000,000"
           ]
         }
       },
@@ -10524,29 +10539,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yarden Irrigation Ltd in deciding whether it should switch to recycled compound.",
-        "model_answer": "Point 1: Switching cuts the £126,000 levy and adds only £90,000 of material cost, a net gain of about £36,000 [k]. It also reduces 900 tonnes of plastic waste, and farmers increasingly prefer suppliers with recycled content [app]. A stronger ethical story supports sales of drip-line fittings [an].\n\nPoint 2: The gain is small, and recycled plastic can vary in strength [k]. Leaks in fittings would damage Yarden Irrigation Ltd's reputation with Israeli farmers, while the £90,000 cost is certain [app]. Savings depend on waste actually being diverted [an].",
+        "question_text": "Explain how better production efficiency could cut Yarden Irrigation Ltd's plastic waste levy.",
+        "model_answer": "Reducing waste at source lowers the quantity subject to disposal tax [k]. Yarden Irrigation Ltd generates 900 tonnes of plastic waste, taxed at £140 a tonne [app]. Cutting waste 10% would avoid 90 tonnes and save £12,600 in levy [an].\n\nReusing scrap or improving moulding precision cuts offcuts before they become waste [k]. The current levy bill is 900 tonnes multiplied by £140, equal to £126,000 [app]. Small efficiency gains therefore reduce both disposal costs and material purchases [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Switching yields a net cost saving",
-            "Quality risk with recycled plastic"
+            "Reducing waste at source lowers quantity subject to disposal tax",
+            "Reusing scrap or precision moulding cuts offcuts"
           ],
           "application_max_2": [
-            "£126,000 levy versus £90,000 extra cost on 900 tonnes",
-            "Drip-line fittings for farmers in Israel"
+            "900 tonnes plastic waste taxed at £140 a tonne",
+            "900 tonnes at £140 equals £126,000 levy bill"
           ],
           "analysis_max_2": [
-            "Ethical sourcing supports sales of fittings",
-            "Weak compound could cause costly leaks"
+            "10% waste cut avoids 90 tonnes and saves £12,600",
+            "Efficiency gains cut disposal costs and material purchases"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£126,000",
-            "900 tonnes",
+            "900",
             "£140",
-            "£90,000",
-            "levy"
+            "10%",
+            "90",
+            "£12,600",
+            "£126,000",
+            "£90,000"
           ]
         }
       },
@@ -11017,29 +11034,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valsesia Pasta Ltd in deciding whether it should switch to Italian durum wheat.",
-        "model_answer": "Point 1: Italian durum at 5% more costs about £70,000 extra, £28,000 less than the £98,000 tariff [k]. Shorter transport cuts lead times and supports local farmers [app]. Supply security helps a continuous pasta mill in Italy [an].\n\nPoint 2: Canadian wheat has higher protein, and changing origin may alter the texture customers notice [k]. If the tariff is removed, Italian wheat becomes dearer with no offset [app]. Recipe changes could affect the dried pasta brand [an].\n\nConclusion: Switch to Italian durum for most of the 4,000 tonnes, because the £28,000 saving and security matter. Test the blend before committing all output.",
+        "question_text": "Calculate Valsesia Pasta Ltd's cost per tonne of Canadian wheat after the 7% tariff.",
+        "model_answer": "A tariff adds a percentage to the import price per tonne [k]. Canadian durum wheat costs £350 a tonne before the 7% tariff [app]. The tariff adds £24.50, raising the cost to £374.50 a tonne [an].\n\nAcross annual purchases, the unit increase becomes a large total cost [k]. Valsesia Pasta Ltd imports 4,000 tonnes a year, so the tariff costs £98,000 [app]. That extra £98,000 must be recovered through pasta prices or lower margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local wheat cuts cost versus the tariff",
-            "Quality differences and tariff removal risk"
+            "Tariff adds percentage to import price per tonne",
+            "Unit cost increase becomes large total across annual purchases"
           ],
           "application_max_2": [
-            "£70,000 premium versus £98,000 tariff",
-            "4,000 tonnes of durum for pasta in Italy"
+            "£350 a tonne before 7% tariff",
+            "4,000 tonnes yearly makes tariff £98,000"
           ],
           "analysis_max_2": [
-            "Shorter supply chain improves reliability",
-            "Lower protein may change customer-perceived quality"
+            "£24.50 added, lifting cost to £374.50 a tonne",
+            "£98,000 recovered through pasta prices or lower margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "7%",
-            "£98,000",
-            "£1,400,000",
-            "5%",
-            "Valsesia Pasta Ltd"
+            "£350",
+            "£24.50",
+            "£374.50",
+            "4,000",
+            "£98,000"
           ]
         }
       },
@@ -11141,29 +11159,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Waldviertel Toys Ltd in deciding whether it should raise shelf prices to cover the tax rise.",
-        "model_answer": "Point 1: Passing on 2% protects £72,000 of revenue and keeps the margin intact [k]. The increase is small, and costs such as timber and labour are also rising for Waldviertel Toys Ltd [app]. Absorbing the tax would add to existing pressure on 85 employees [an].\n\nPoint 2: Wooden toys have close substitutes, so a price rise may shift buyers to cheaper plastic toys [k]. Losing volume could cost more than £72,000, and stable prices support the firm's value reputation before Christmas [app]. Families in Austria are sensitive to toy prices [an].",
+        "question_text": "Calculate the fall in Waldviertel Toys Ltd's net revenue if it absorbs the sales tax rise with shelf prices unchanged.",
+        "model_answer": "An indirect sales tax raises consumer price, and absorbing it cuts seller revenue [k]. Waldviertel Toys Ltd sells £3,600,000 of toys while sales tax rises from 20% to 22% [app]. With shelf prices unchanged, net revenue falls 2%, or £72,000 a year [an].\n\nPassing tax to customers protects revenue but may reduce quantity demanded [k]. The 2 percentage point rise applies across 85 employees' output worth £3,600,000 [app]. Higher shelf prices could lose price-sensitive buyers and cut sales volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rise protects revenue and margin",
-            "Substitutes make demand price sensitive"
+            "Indirect sales tax raises consumer price and absorbing cuts revenue",
+            "Passing tax protects revenue but may reduce demand"
           ],
           "application_max_2": [
-            "£72,000 on £3,600,000 of sales with tax at 22%",
-            "Austrian families and plastic toy substitutes"
+            "£3,600,000 sales with sales tax rising 20% to 22%",
+            "85 employees' output worth £3,600,000 faces 2 point rise"
           ],
           "analysis_max_2": [
-            "Rising timber and labour costs add pressure",
-            "Lost volume would outweigh the tax saving"
+            "Unchanged shelf prices cut net revenue 2%, £72,000 yearly",
+            "Higher shelf prices could lose buyers and cut volume"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "£3,600,000",
             "20%",
             "22%",
-            "£3,600,000",
+            "2%",
             "£72,000",
-            "Waldviertel Toys Ltd"
+            "2",
+            "85"
           ]
         }
       },
@@ -11387,29 +11407,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tisza Canning Ltd in deciding whether it should absorb the 9% tariff rather than cut output.",
-        "model_answer": "Point 1: Absorbing £81,000 keeps 1,800,000 cans flowing and spreads the Hungarian plant's fixed costs [k]. Buyers stay loyal for when the tariff ends, and perishable sweetcorn would otherwise be wasted [app]. Discarded harvest would cost more than the tariff [an].\n\nPoint 2: £81,000 is a tenth of export revenue and may turn a profitable contract into a loss [k]. Cutting output and finding another buyer, even at a lower price, may lose less for Tisza Canning Ltd [app]. A long tariff makes absorption unsustainable [an].",
+        "question_text": "Explain why selling all 1,800,000 cans to one trade bloc is risky for Tisza Canning Ltd.",
+        "model_answer": "Dependence on a single market exposes a business to policy changes there [k]. Tisza Canning Ltd exports 1,800,000 cans a year at £0.50 each to one trade bloc [app]. That entire £900,000 revenue is exposed to any tariff or rule change [an].\n\nA common external tariff raises barriers for non-member exporters [k]. The bloc imposed a 9% tariff on canned vegetables from outside members [app]. With buyers refusing higher prices, the £81,000 tariff cuts Tisza's margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Absorption keeps volume and fixed costs spread",
-            "Tariff may make the contract loss-making"
+            "Dependence on a single market exposes business to policy changes",
+            "Common external tariff raises barriers for non-member exporters"
           ],
           "application_max_2": [
-            "£81,000 on £900,000 of can exports",
-            "1,800,000 cans of sweetcorn and a Hungarian plant"
+            "1,800,000 cans at £0.50 yearly to one trade bloc",
+            "Bloc imposed 9% tariff on canned vegetables from outside"
           ],
           "analysis_max_2": [
-            "Perishable corn would be wasted if output falls",
-            "A lasting tariff cannot be absorbed indefinitely"
+            "Entire £900,000 revenue exposed to tariff or rule change",
+            "Buyers refusing higher prices leaves £81,000 tariff cutting margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
-            "£81,000",
+            "1,800,000",
+            "£0.50",
             "£900,000",
-            "1,800,000 cans",
-            "Tisza Canning Ltd"
+            "9%",
+            "£81,000"
           ]
         }
       },
@@ -11510,29 +11530,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Carpathia Footwear Ltd in deciding whether it should raise boot prices by 5%.",
-        "model_answer": "Point 1: A 5% rise recovers much of the £98,400 cost increase and protects margin on boots in Romania [k]. Export buyers expect periodic increases when inflation is 8.2% [app]. Price rises can be phased to spread the impact [an].\n\nPoint 2: Five per cent still leaves part of the cost uncovered, and export buyers may switch to cheaper Asian suppliers [k]. Holding prices could win volume that spreads 260 wages over more pairs [app]. Lower margins remain a risk [an].",
+        "question_text": "Explain why rising leather costs put greater pressure on Carpathia Footwear Ltd than general inflation does.",
+        "model_answer": "An input price rising faster than general inflation accelerates cost pressure [k]. Carpathia Footwear Ltd spends £1,200,000 on materials while inflation is 8.2% [app]. Leather prices outpacing 8.2% inflation raise unit costs faster than prices generally [an].\n\nMaterials are a direct cost, so faster rises reduce margin unless prices follow [k]. The firm has 260 employees and materials costing £1,200,000 a year [app]. Leather outpacing wages shifts pressure toward materials, squeezing margin further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rise recovers rising material costs",
-            "Rivals and cost gaps limit the rise"
+            "Input price rising faster than general inflation accelerates cost pressure",
+            "Materials are direct cost so faster rises reduce margin"
           ],
           "application_max_2": [
-            "5% rise against £98,400 on £1,200,000",
-            "260 employees making leather boots in Romania"
+            "£1,200,000 materials while inflation is 8.2%",
+            "260 employees and £1,200,000 annual materials"
           ],
           "analysis_max_2": [
-            "Higher volume would spread labour costs",
-            "Asian suppliers may undercut export prices"
+            "Leather outpacing 8.2% raises unit costs faster than prices",
+            "Leather outpacing wages squeezes margin further"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8.2%",
-            "£98,400",
             "£1,200,000",
+            "8.2%",
             "260",
-            "Romania"
+            "5%"
           ]
         }
       },
@@ -11633,29 +11652,28 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rila Rose Ltd in deciding whether it should join the fair trade scheme.",
-        "model_answer": "Point 1: The £216,000 premium secures a £2,000,000 contract, nearly ten times the cost, and keeps 12,000 kilograms of petal supply [k]. Certification supports premium pricing for Bulgarian rose oil [app]. Loyal growers protect output in a short harvest [an].\n\nPoint 2: The premium is paid whether or not the buyer renews after year one, leaving a permanent cost [k]. Audits and record keeping add administration for a small distiller in Bulgaria [app]. A non-renewal would leave the scheme with little benefit [an].",
+        "question_text": "Explain why Rila Rose Ltd's planned £2,000,000 contract with one cosmetics buyer creates risk.",
+        "model_answer": "Customer concentration risk means losing one large buyer can collapse revenue [k]. Rila Rose Ltd's £2,000,000 contract depends on one cosmetics buyer joining fair trade [app]. If the buyer walks away or delays, the firm loses a major outlet and income [an].\n\nMeeting buyer conditions can also raise costs across the supply chain [k]. Buying 12,000 kilograms of petals with £18 extra per kilogram costs £216,000 yearly [app]. Those higher costs reduce the benefit of the contract if volumes or prices slip [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Premium unlocks a valuable contract",
-            "Cost continues if the buyer does not renew"
+            "Customer concentration risk means losing one buyer can collapse revenue",
+            "Meeting buyer conditions can raise supply chain costs"
           ],
           "application_max_2": [
-            "£216,000 premium against a £2,000,000 contract",
-            "12,000 kilograms of petals in Bulgaria"
+            "£2,000,000 yearly contract depends on one cosmetics buyer",
+            "12,000 kilograms petals at £18 extra costs £216,000 yearly"
           ],
           "analysis_max_2": [
-            "Supply security protects short-harvest output",
-            "Admin costs weigh on a small distiller"
+            "Buyer departure or delay loses main outlet and income",
+            "Higher costs reduce contract benefit if volumes or prices slip"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£216,000",
             "£2,000,000",
-            "12,000 kilograms",
+            "12,000",
             "£18",
-            "Rila Rose Ltd"
+            "£216,000"
           ]
         }
       },
@@ -11756,29 +11774,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Morava Berry Ltd in deciding whether it should build cold storage for the surplus rather than cut growers' contracts.",
-        "model_answer": "Point 1: Cold storage keeps 800 tonnes in condition until another buyer is found, protecting £1,440,000 of potential sales [k]. Keeping growers loyal avoids a shortage if the European Union quota rises again [app]. The plant can keep using its freezing capacity [an].\n\nPoint 2: Storage costs money and raspberries lose quality, so the surplus may sell at a discount [k]. The quota may be permanent, making storage an ongoing cost for Morava Berry Ltd [app]. No other buyer has yet been found [an].",
+        "question_text": "Explain why Morava Berry Ltd's reliance on the EU market makes the quota cut severe.",
+        "model_answer": "A trade barrier limiting quantity can strand output with no alternative buyer [k]. Morava Berry Ltd exports 4,000 tonnes of raspberries to the EU at £1,800 a tonne [app]. The quota cut to 3,200 tonnes leaves 800 tonnes worth £1,440,000 unsold [an].\n\nMarket concentration means one barrier can threaten most of a firm's sales [k]. All 4,000 tonnes go to the EU, and no other buyer will take the surplus [app]. Without new buyers, frozen stock builds and growers face cancelled contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Storage preserves sales potential",
-            "Storage cost with quality loss and no buyer"
+            "Trade barrier limiting quantity can strand output without buyers",
+            "Market concentration lets one barrier threaten most sales"
           ],
           "application_max_2": [
-            "800 tonnes worth £1,440,000 in Serbia",
-            "EU quota cut to 3,200 tonnes"
+            "4,000 tonnes raspberries to EU at £1,800 a tonne",
+            "All 4,000 tonnes go to EU with no other buyer"
           ],
           "analysis_max_2": [
-            "Keeping capacity and growers avoids future shortage",
-            "A permanent quota would make storage a burden"
+            "Quota cut to 3,200 leaves 800 tonnes worth £1,440,000 unsold",
+            "Without buyers, frozen stock builds and grower contracts face cuts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3,200 tonnes",
-            "£1,440,000",
-            "800 tonnes",
+            "4,000",
             "£1,800",
-            "Serbia"
+            "3,200",
+            "800",
+            "£1,440,000",
+            "3,200"
           ]
         }
       },
@@ -11879,29 +11898,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Saaremaa Plywood Ltd in deciding whether it should make 60 of its 300 staff redundant.",
-        "model_answer": "Point 1: Cutting 60 jobs matches the 14% fall that removes £896,000 of sales and protects cash [k]. Paying 300 workers for hours not needed is more costly than a smaller workforce [app]. Cash is preserved while construction is weak [an].\n\nPoint 2: Plywood skills take time to learn, and rehiring when construction recovers is costly [k]. Reduced hours for all 300 keep the Estonian mill ready to raise output quickly [app]. Morale suffers less when jobs are shared [an].",
+        "question_text": "Calculate the expected fall in Saaremaa Plywood Ltd's sales and explain why its wage bill magnifies the problem.",
+        "model_answer": "A percentage sales fall equals original sales multiplied by that percentage [k]. Saaremaa Plywood Ltd sells £6,400,000 a year with 300 workers [app]. A 14% fall removes £896,000, reducing sales to £5,504,000 [an].\n\nFixed wage costs mean profit falls faster than sales when revenue drops [k]. The 300 workers earn a wage bill that does not shrink automatically with orders [app]. Sales per worker fall from £21,333 to £18,347, squeezing margins [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Redundancy aligns costs with lower sales",
-            "Reduced hours retain skills for recovery"
+            "Percentage sales fall equals original sales times percentage",
+            "Fixed wage costs make profit fall faster than sales"
           ],
           "application_max_2": [
-            "60 of 300 staff versus a £896,000 sales drop",
-            "Birch plywood demand in Estonia"
+            "£6,400,000 annual sales with 300 workers",
+            "300 workers' wage bill does not shrink automatically"
           ],
           "analysis_max_2": [
-            "Wages saved protect cash in the downturn",
-            "Rehiring skilled workers is slow and costly"
+            "14% fall removes £896,000, leaving £5,504,000",
+            "Sales per worker falls from £21,333 to £18,347"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9.6%",
-            "£896,000",
             "£6,400,000",
             "300",
-            "Saaremaa Plywood Ltd"
+            "14%",
+            "£896,000",
+            "£5,504,000",
+            "£21,333",
+            "£18,347",
+            "9.6%",
+            "60"
           ]
         }
       },
