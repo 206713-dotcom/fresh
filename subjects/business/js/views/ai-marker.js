@@ -801,7 +801,7 @@
         if (hasTerm(normQ, grp[m])) { groups.push(grp); break; }
       }
     }
-    return { terms: uniq(terms), core: core, qcore: qcore, coreText: normalizeText(qt + " " + flattenKnowledgeScheme(markScheme).join(" ")), groups: groups, question: normQ, hasScheme: !!(flatPoints && flatPoints.length) };
+    return { terms: uniq(terms), core: core, qcore: qcore, coreText: normalizeText(qt + " " + flattenKnowledgeScheme(markScheme).join(" ")), groups: groups, question: normQ, hasScheme: !!(flatPoints && flatPoints.length), pointsWanted: (markScheme && (markScheme.points_max_2 || markScheme.identification_max_2 || markScheme.identification_max_4)) ? 2 : 0 };
   }
 
   /* Hits on the question's own core terms (question text + knowledge points). */
@@ -1210,7 +1210,7 @@
    * given in the question/case stem, and checks whether the candidate supplied
    * them and showed working. Used in the AO1/AO3 knowledge path below. */
   function checkCalculationAccuracy(studentAnswer, questionPrompt, caseContext, modelAnswer, markSchemeText) {
-    var isCalc = /\bcalculate\b/i.test(String(questionPrompt || "")) || !!(markSchemeText && /working_marks/i.test(String(markSchemeText)));
+    var isCalc = /\bcalculate\b/i.test(String(questionPrompt || "")) || !!(markSchemeText && (/working_marks/i.test(String(markSchemeText)) || /working_max_\d+/i.test(String(markSchemeText))));
     if (!isCalc) return { isCalculation: false, matchedOutputs: 0, expectedOutputs: 0, hasWorking: false };
     function nums(s) { return String(s || "").match(/-?\d[\d,]*(?:\.\d+)?/g) || []; }
     function clean(n) { return String(n).replace(/,/g, ""); }
@@ -1249,7 +1249,7 @@
     var out = [];
     if (!ms || typeof ms !== "object") return out;
     var sub = {};
-    Object.keys(ms).forEach(function (key) { if (/knowledge|^k_|ao1/i.test(key)) sub[key] = ms[key]; });
+    Object.keys(ms).forEach(function (key) { if (/knowledge|^k_|ao1|^points_|^identification_/i.test(key)) sub[key] = ms[key]; });
     return flattenScheme(sub);
   }
 
@@ -2781,8 +2781,9 @@
          * analysis for this question. A causal sentence that matches one of
          * them is development even when the consequence is a social or
          * environmental outcome rather than a cash figure. */
-        if (!chain.passed && markScheme && markScheme.analysis_max_2) {
-          var anPts = flattenScheme({ analysis_max_2: markScheme.analysis_max_2 });
+        var anRaw = markScheme && (markScheme.analysis_max_2 || markScheme.explanation_max_6 || markScheme.explanation_max_4);
+        if (!chain.passed && anRaw) {
+          var anPts = flattenScheme({ analysis_max_2: anRaw });
           var anSents = splitSentences(trimmed);
           for (var asi = 0; asi < anSents.length && !chain.passed; asi++) {
             if (hasStrictCausalLink(anSents[asi]) && checkKnowledgePoints(anSents[asi], anPts, "").matchedCount >= 1) {
@@ -2822,8 +2823,15 @@
    * "HLC's factory"), or two case-specific nouns. */
   function anchoredAppWords(sentence, found, opts) {
     var q2 = String(opts.qtext || "").toLowerCase();
-    var casePhrases = (opts.markScheme && opts.markScheme.application_max_2)
-      ? flattenScheme({ application_max_2: opts.markScheme.application_max_2 }) : [];
+    /* Cambridge 8-mark schemes name the applied part in different allocations
+     * (application_max_2/3, points_max_2, identification_max_4/2, explanation_max_6/4). */
+    var APP_KEYS = ["application_max_2", "application_max_3", "points_max_2", "identification_max_4", "identification_max_2", "explanation_max_6", "explanation_max_4"];
+    var casePhrases = [];
+    if (opts.markScheme) {
+      for (var aki = 0; aki < APP_KEYS.length; aki++) {
+        if (opts.markScheme[APP_KEYS[aki]]) casePhrases = casePhrases.concat(flattenScheme({ application_max_2: opts.markScheme[APP_KEYS[aki]] }));
+      }
+    }
     var phraseHit = false;
     for (var pi = 0; pi < casePhrases.length; pi++) {
       var tokens = String(casePhrases[pi]).toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/)
@@ -4699,7 +4707,7 @@
     if (qtype === "paper1_4m") return "paper1_4m (Paper 1 — 4 Marks: 2 paragraphs x 2 marks): Max 2 body paragraphs. Each: k_score (0-1) + app_score (0-1 INSIDE quote, restatement of the case = 0), an_score=0, eval_score=0, subtotal=k_score+app_score (max 2).";
     if (qtype === "paper1_6m") return "paper1_6m (Paper 1 — 6 Marks: 2 paragraphs x 3 marks): Max 2 body paragraphs. Each: k_score (0-1, ANY valid 0264 point beyond case wording) + app_score (0-1, FRESH case detail INSIDE quote; restatement of the case = 0) + an_score (0-1, ONLY a clear cause-and-effect chain explaining a real business consequence INSIDE quote; restatement = 0), eval_score=0, subtotal=k_score+app_score+an_score (max 3).";
     if (qtype === "paper1_8m") return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1, ANY valid 0264 point beyond case wording)+app_score(0-1, FRESH case detail; restatement of the case = 0)+an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement = 0). P3 (role='conclusion', max 2): k_score=0, app_score=0, an_score=0, eval_score(0-2: 1 for clear decision + 1 for justified comparison vs rejected option in case context INSIDE P3; repeating P1 gets 0).";
-    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Audit EVERY paragraph individually: k_score(0-1, ANY valid 0264 point beyond case wording), app_score(0-1, FRESH case detail INSIDE quote; restatement of the case = 0), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
+    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Cambridge shape: identification marks plus explanation marks (one explanation mark per point applied to the context of the case). Audit EVERY point individually: k_score(0-1, ANY valid 0264 point beyond case wording), app_score(0-1, FRESH case detail INSIDE quote; restatement of the case = 0), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
     if (qtype === "paper2_12m_b") return "paper2_12m_b (Paper 2 — 12-Mark Part (b) LEVELS-BASED -> Official Cambridge 3-Level rubric): Paragraph scores (k_score 0-1 ANY valid 0264 point beyond case wording, app_score 0-1 FRESH case detail (restatement of the case = 0), an_score 0-1 clear consequence chain, eval_score diagnostic) are DIAGNOSTIC ONLY and are NOT added to produce the final mark. Level 3 (9-12): excellent knowledge in context + detailed discussion of BOTH options + well-justified recommendation including why the alternative was rejected. Level 2 (5-8): good knowledge in context + detailed discussion of AT LEAST ONE option + judgement with some justification. Level 1 (1-4): limited knowledge/discussion + simple judgement with limited justification. Level 0 (0): no creditable response.";
     return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1)+app_score(0-1)+an_score(0-1). P3 (role='conclusion', max 2): eval_score(0-2) for a justified decision in context.";
   }
@@ -4739,7 +4747,19 @@
   function splitResponsePoints(answer, marks, topic) {
     var text = String(answer || "").trim();
     if (!text) return [];
-    var blocks = text.split(/\n\s*\n|\n/);
+    /* Cambridge 8-mark answers may set out each point on labelled lines
+     * (Identification: / Development: / Link to NB:). A labelled development
+     * or link line belongs to the point above it, not to a new point. */
+    var CONT_LABEL = /^(?:development|explanation|explain|link(?:\s+to\b[^:]{0,30})?|application|apply|analysis|analyse|evaluation|evaluate|knowledge)\s*:/i;
+    var START_LABEL = /^(?:identification|identify|points?|knowledge|definition|meaning)\b[^:]{0,40}:/i;
+    var rawBlocks = text.split(/\n\s*\n|\n/);
+    var blocks = [];
+    for (var rb = 0; rb < rawBlocks.length; rb++) {
+      var ln = String(rawBlocks[rb] || "").trim();
+      if (!ln) continue;
+      if (blocks.length && CONT_LABEL.test(ln) && !START_LABEL.test(ln)) blocks[blocks.length - 1] += " " + ln;
+      else blocks.push(ln);
+    }
     var out = [];
     for (var b = 0; b < blocks.length; b++) {
       var parts = blocks[b].split(/(?:(?:^|[.!?;]\s+)\s*)(?=(?:\(\d{1,2}\)\s+|\d{1,2}[.)]\s+|(?:point|reason|benefit|advantage|disadvantage|drawback|limitation|factor|method|way|option|problem|issue|effect|impact|risk|source|strategy|stakeholder|objective|step|feature|challenge)\s*\d{1,2}\s*[:.-]\s+))/i);
@@ -4760,6 +4780,9 @@
      * sentence about the same point is not a third point. */
     var qWords = topic && topic.question ? topic.question : "";
     if (want && /\btwo\b/.test(qWords) && !/\bthree\b/.test(qWords)) want = 2;
+    /* Cambridge 8-mark schemes with points_max_2 / identification_max_* ask for
+     * two points: a two-paragraph answer is already complete, never split it. */
+    if (topic && topic.pointsWanted) want = topic.pointsWanted;
     if (want && out.length < want) {
       var split = [];
       for (var o = 0; o < out.length; o++) {

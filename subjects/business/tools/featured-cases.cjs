@@ -48,7 +48,7 @@ function run(PAPER) {
     // application words that the marking expects should be in the case
     let appHit = 0, appAll = 0;
     for (const q of s.questions || []) {
-      const keys = [...((q.qwen_marking_keys || {}).valid_app_words || []), ...(((q.mark_scheme || {}).application_max_2) || [])];
+      const keys = [...((q.qwen_marking_keys || {}).valid_app_words || []), ...(((q.mark_scheme || {}).application_max_2 || (q.mark_scheme || {}).application_max_3 || (q.mark_scheme || {}).explanation_max_4 || (q.mark_scheme || {}).explanation_max_6) || [])];
       for (const k of keys) { appAll++; if (stem.toLowerCase().includes(String(k).toLowerCase())) appHit++; }
     }
     if (appAll) { const r = appHit / appAll; sc += r * 4; if (r < .5) why.push('app words missing'); }

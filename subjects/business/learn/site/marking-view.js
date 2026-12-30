@@ -415,12 +415,15 @@
   const BAND_AO_SHORT = { ao1: 'knowledge', ao2: 'application', ao3: 'analysis', ao4: 'evaluation' };
   const BAND_PART_TITLES = {
     knowledge: 'Knowledge', application: 'Application', analysis: 'Analysis',
-    evaluation: 'Evaluation', application_analysis: 'Application and analysis'
+    evaluation: 'Evaluation', application_analysis: 'Application and analysis',
+    points: 'Points identified', identification: 'Identification', explanation: 'Explanation'
   };
   const BAND_TIERS = [
     { re: /^knowledge_max_(\d+)$/, aoKeys: ['ao1'], order: 1 },
+    { re: /^(?:points|identification)_max_(\d+)$/, aoKeys: ['ao1'], order: 1 },
     { re: /^application_max_(\d+)$/, aoKeys: ['ao2'], order: 2 },
     { re: /^application_analysis_max_(\d+)$/, aoKeys: ['ao2', 'ao3'], order: 2.5 },
+    { re: /^explanation_max_(\d+)$/, aoKeys: ['ao2', 'ao3'], order: 2.5 },
     { re: /^analysis_max_(\d+)$/, aoKeys: ['ao3'], order: 3 },
     { re: /^evaluation_max_(\d+)$/, aoKeys: ['ao4'], order: 4 }
   ];
@@ -460,6 +463,9 @@
     if (!ms) return null;
     const markValue = num(q.mark_value != null ? q.mark_value : q.marks, 0);
     const keys = Object.keys(ms);
+    /* Calculation schemes carry working/answer marks rather than AO band
+       wording; they show the allocation panels, not a guessed AO ladder. */
+    if (keys.some(function (k) { return /^(?:working_max_|answer_max_)/.test(k); })) return null;
 
     const levelRungs = [];
     keys.forEach(function (key) {

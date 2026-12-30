@@ -38,7 +38,7 @@ function payload(sc, q, paper, answer) {
     markValue: q.mark_value, mark_value: q.mark_value, questionText: q.question_text, question_text: q.question_text,
     caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer,
     markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys,
-    modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
+    modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: ((q.mark_scheme || {}).points_max_2 || (q.mark_scheme || {}).identification_max_4 || (q.mark_scheme || {}).identification_max_2 || (q.mark_scheme || {}).knowledge_max_2 || []) };
 }
 
 export const HARROWFIELD = `Issuing ordinary shares provides permanent capital that does not need to be repaid, and dividends are not compulsory. Since Harrowfield Bakery only has $70,000 in cash and $300,000 in current liabilities, avoiding compulsory repayments would reduce cash flow pressure. However, as a private limited company, it cannot sell shares to the general public, so raising $600,000 from existing shareholders may be difficult.

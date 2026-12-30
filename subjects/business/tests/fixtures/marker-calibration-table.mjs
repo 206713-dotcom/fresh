@@ -36,7 +36,7 @@ export function payload(q, answer) {
     markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {},
     validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys,
     modelAnswer: q.model_answer || '', model_answer: q.model_answer || '',
-    indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || []
+    indicativeKnowledgePoints: ((q.mark_scheme || {}).points_max_2 || (q.mark_scheme || {}).identification_max_4 || (q.mark_scheme || {}).identification_max_2 || (q.mark_scheme || {}).knowledge_max_2 || [])
   };
 }
 

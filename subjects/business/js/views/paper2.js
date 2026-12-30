@@ -1334,27 +1334,36 @@
             '</span>' +
             '<span class="text-[10px] font-mono px-2 py-0.5 rounded ' + levels[i].rangeCls + ' font-bold">' + esc(levels[i].range) + '</span>' +
           '</div>' +
-          '<p class="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed font-sans">' + esc(levels[i].text) + '</p>' +
+          '<p class="text-xs text-neutral-800 dark:text-neutral-200 leading-relaxed font-sans">' + esc(Array.isArray(levels[i].text) ? levels[i].text.join(' ') : levels[i].text) + '</p>' +
         '</div>';
       }
       h += '</div>';
     } else {
+      var ALLOC_META = {
+        points: { title: 'Identification of Points', box: 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30', text: 'text-indigo-900 dark:text-indigo-300', badge: 'bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100' },
+        identification: { title: 'Identification', box: 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30', text: 'text-indigo-900 dark:text-indigo-300', badge: 'bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100' },
+        knowledge: { title: 'AO1: Knowledge & Understanding', box: 'border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30', text: 'text-indigo-900 dark:text-indigo-300', badge: 'bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100' },
+        explanation: { title: 'Explanation', box: 'border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-950/30', text: 'text-purple-900 dark:text-purple-300', badge: 'bg-purple-200 dark:bg-purple-900 text-purple-900 dark:text-purple-100' },
+        application_analysis: { title: 'AO2 & AO3: Application & Analysis', box: 'border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-950/30', text: 'text-purple-900 dark:text-purple-300', badge: 'bg-purple-200 dark:bg-purple-900 text-purple-900 dark:text-purple-100' },
+        analysis: { title: 'AO3: Analysis', box: 'border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-950/30', text: 'text-purple-900 dark:text-purple-300', badge: 'bg-purple-200 dark:bg-purple-900 text-purple-900 dark:text-purple-100' },
+        application: { title: 'AO2: Application', box: 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30', text: 'text-blue-900 dark:text-blue-300', badge: 'bg-blue-200 dark:bg-blue-900 text-blue-900 dark:text-blue-100' },
+        working: { title: 'Method & Working Marks', box: 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30', text: 'text-blue-900 dark:text-blue-300', badge: 'bg-blue-200 dark:bg-blue-900 text-blue-900 dark:text-blue-100' },
+        answer: { title: 'Result / Answer', box: 'border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30', text: 'text-blue-900 dark:text-blue-300', badge: 'bg-blue-200 dark:bg-blue-900 text-blue-900 dark:text-blue-100' },
+        evaluation: { title: 'AO4: Evaluation', box: 'border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30', text: 'text-emerald-900 dark:text-emerald-300', badge: 'bg-emerald-200 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-100' }
+      };
       h += '<div class="space-y-3">' +
         '<div class="text-xs font-bold text-indigo-900 dark:text-indigo-300 uppercase tracking-wider">Specific Mark Allocation for Question ' + esc(q.number) + ' (8 Marks)</div>';
-      if (ms.knowledge_max_2) {
-        h += '<div class="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30">' +
+      Object.keys(ms).forEach(function (k) {
+        var mm = /^(.*)_max_(\d+)$/.exec(k);
+        if (!mm) return;
+        var meta = ALLOC_META[mm[1]] || { title: mm[1].replace(/_/g, ' '), box: 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900', text: 'text-neutral-900 dark:text-neutral-200', badge: 'bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200' };
+        var n = mm[2];
+        h += '<div class="p-3.5 rounded-xl border ' + meta.box + '">' +
           '<div class="flex items-center justify-between mb-1">' +
-            '<span class="text-xs font-bold text-indigo-900 dark:text-indigo-300">AO1: Knowledge &amp; Understanding (Max 2 Marks)</span>' +
-            '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-100 font-bold">Max 2 marks</span>' +
-          '</div>' + listField(ms.knowledge_max_2) + '</div>';
-      }
-      if (ms.application_analysis_max_6) {
-        h += '<div class="p-3.5 rounded-xl border border-purple-200 dark:border-purple-800 bg-purple-50/50 dark:bg-purple-950/30">' +
-          '<div class="flex items-center justify-between mb-1">' +
-            '<span class="text-xs font-bold text-purple-900 dark:text-purple-300">AO2 &amp; AO3: Application &amp; Analysis (Max 6 Marks)</span>' +
-            '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-200 dark:bg-purple-900 text-purple-900 dark:text-purple-100 font-bold">Max 6 marks</span>' +
-          '</div>' + listField(ms.application_analysis_max_6) + '</div>';
-      }
+            '<span class="text-xs font-bold ' + meta.text + '">' + esc(meta.title) + '</span>' +
+            '<span class="text-[10px] font-mono px-2 py-0.5 rounded ' + meta.badge + ' font-bold">Max ' + esc(n) + (n === '1' ? ' mark' : ' marks') + '</span>' +
+          '</div>' + listField(ms[k]) + '</div>';
+      });
       if (ms.working_marks) {
         h += '<div class="p-3.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30">' +
           '<div class="flex items-center justify-between mb-1">' +

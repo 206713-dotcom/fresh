@@ -180,6 +180,7 @@ function checkOneCase(c, errs, warns) {
       errs.push(`${id} ${q.number}: mark_scheme missing`);
     } else {
       const keys = Object.keys(ms);
+      const isCalcQ = /\bcalculate\b/i.test(qt);
       const lvKeys = keys.filter(k => /^level_\d+_\d+_to_\d+$/.test(k));
       if (lvKeys.length) {
         /* Level-of-response bands: level_<n>_<lo>_to_<hi>, each with a descriptor,
@@ -191,7 +192,7 @@ function checkOneCase(c, errs, warns) {
           const m = /^level_(\d+)_(\d+)_to_(\d+)$/.exec(k);
           const arr = Array.isArray(ms[k]) ? ms[k] : [ms[k]];
           if (!arr.length || arr.some(x => !String(x == null ? '' : x).trim())) errs.push(`${id} ${q.number}: mark_scheme ${k} is empty`);
-          bands.push({ lo: Number(m[2]), hi: Number(m[3]) });
+          bands.push({ lo: Number(m[2]), hi: Number(m[3]), k, arr });
         }
         bands.sort((a, b) => a.lo - b.lo);
         let expect = 1;
@@ -201,7 +202,36 @@ function checkOneCase(c, errs, warns) {
         }
         if (expect - 1 !== Number(q.mark_value)) errs.push(`${id} ${q.number}: level bands cover 1-${expect - 1}, not 1-${q.mark_value}`);
         if (Number(q.mark_value) === 12 && bands.length !== 3) errs.push(`${id} ${q.number}: a 12-mark scheme needs the three official levels`);
-        if (/\bcalculate\b/i.test(qt) && !Object.values(ms).some(v => /=/.test(Array.isArray(v) ? v.join(' ') : String(v || '')))) {
+        if (Number(q.mark_value) === 12) {
+          /* Cambridge level descriptors: each level carries its knowledge,
+             discussion and judgement part (three parts, not one paragraph). */
+          const LV = {
+            level_1_1_to_4: [
+              [/limited knowledge and understanding[^.]*in context/i, 'limited knowledge in context'],
+              [/limited discussion/i, 'limited discussion'],
+              [/simple judgement/i, 'a simple judgement']
+            ],
+            level_2_5_to_8: [
+              [/good knowledge and understanding[^.]*in context/i, 'good knowledge in context'],
+              [/detailed discussion of at least one option/i, 'detailed discussion of at least one option'],
+              [/judgement with some justification/i, 'a judgement with some justification']
+            ],
+            level_3_9_to_12: [
+              [/excellent knowledge and understanding[^.]*in context/i, 'excellent knowledge in context'],
+              [/detailed discussion of every option/i, 'detailed discussion of every option the question names'],
+              [/well-justified (?:recommendation|conclusion)/i, 'a well-justified recommendation/conclusion'],
+              [/reject/i, 'why the alternatives were rejected']
+            ]
+          };
+          for (const b of bands) {
+            const req = LV[b.k];
+            if (!req) continue;
+            if (b.arr.length < 3) errs.push(`${id} ${q.number}: ${b.k} must carry three parts (knowledge, discussion, judgement), not one paragraph`);
+            const txt = b.arr.join(' ');
+            for (const [re, label] of req) if (!re.test(txt)) errs.push(`${id} ${q.number}: ${b.k} must state ${label}`);
+          }
+        }
+        if (isCalcQ && !Object.values(ms).some(v => /=/.test(Array.isArray(v) ? v.join(' ') : String(v || '')))) {
           errs.push(`${id} ${q.number}: calculate question needs the calculation working in its band descriptors`);
         }
       } else {
@@ -217,7 +247,36 @@ function checkOneCase(c, errs, warns) {
         if (allocCount < 2) errs.push(`${id} ${q.number}: mark_scheme needs at least two allocations`);
         if (sum !== Number(q.mark_value)) errs.push(`${id} ${q.number}: mark_scheme allocations sum to ${sum}, not ${q.mark_value}`);
         if (Number(q.mark_value) === 12) errs.push(`${id} ${q.number}: 12-mark scheme must be level-of-response bands (level_1_1_to_4, level_2_5_to_8, level_3_9_to_12)`);
-        if (/\bcalculate\b/i.test(qt) && !Object.keys(ms).some(k => /^working_/i.test(k))) errs.push(`${id} ${q.number}: calculate question needs a working_max_N allocation in the mark scheme`);
+        if (isCalcQ && !keys.some(k => /^working_max_\d+$/i.test(k))) errs.push(`${id} ${q.number}: calculate question needs a working_max_N allocation in the mark scheme`);
+        if (Number(q.mark_value) === 8) {
+          if (q.number === '3(a)' && isCalcQ) {
+            /* The third-question data part is 2 + 2 + 4: two calculation parts
+               (method and result) and a 4-mark state/explain part. */
+            for (const k of ['working_max_2', 'answer_max_2', 'explanation_max_4']) {
+              if (!(k in ms)) errs.push(`${id} ${q.number}: data question must use 2 + 2 + 4 (working_max_2, answer_max_2, explanation_max_4); missing ${k}`);
+            }
+            for (const k of keys) if (!['working_max_2', 'answer_max_2', 'explanation_max_4'].includes(k)) errs.push(`${id} ${q.number}: data question has unexpected allocation ${k} (must be 2 + 2 + 4)`);
+          } else if (isCalcQ) {
+            if (!keys.some(k => /^explanation_max_\d+$/i.test(k))) errs.push(`${id} ${q.number}: calculate part needs an explanation allocation as well as working marks`);
+          } else {
+            /* Cambridge 8-mark shape: identification (or points) named separately
+               from the explanation, never the old knowledge/application/analysis split. */
+            const twoSided = /\btwo advantages\b|\btwo disadvantages\b/i.test(qt);
+            if (twoSided) {
+              if (!('identification_max_4' in ms)) errs.push(`${id} ${q.number}: two-advantage/two-disadvantage 8-mark scheme needs identification_max_4`);
+              if (!('explanation_max_4' in ms)) errs.push(`${id} ${q.number}: two-advantage/two-disadvantage 8-mark scheme needs explanation_max_4`);
+            } else {
+              if (!('points_max_2' in ms) && !('identification_max_2' in ms)) errs.push(`${id} ${q.number}: 8-mark scheme needs points_max_2 (or identification_max_2)`);
+              if (!('explanation_max_6' in ms)) errs.push(`${id} ${q.number}: 8-mark scheme needs explanation_max_6`);
+            }
+          }
+        }
+        for (const k of keys.filter(k => /^explanation_max_\d+$/i.test(k))) {
+          const txt = (Array.isArray(ms[k]) ? ms[k] : [ms[k]]).join(' ');
+          if (!/one explanation mark per point has to be applied to the context of the case/i.test(txt)) {
+            errs.push(`${id} ${q.number}: ${k} must say that one explanation mark per point has to be applied to the context of the case`);
+          }
+        }
       }
     }
     if (/\bcalculate\b/i.test(qt)) {
