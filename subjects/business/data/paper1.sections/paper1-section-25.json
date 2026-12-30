@@ -2686,7 +2686,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Ryehill Glassworks Ltd's high fixed costs make it vulnerable to falling demand.",
-        "model_answer": "High fixed costs create operating gearing, so profit falls sharply when sales drop [k]. Ryehill's fixed costs are £525,000 a year against a £35 contribution per pane [app]. It must sell 15,000 panes to break even from its 18,600-unit output [an].\n\nThe margin of safety shows how far sales can fall before a loss [k]. Ryehill sells only 3,600 panes above its 15,000 break-even level [app]. A 3,600-pane fall removes its £126,000 profit while the £525,000 fixed costs remain unpaid by sales [an].",
+        "model_answer": "High fixed costs create operating gearing, so profit falls sharply when sales drop [k]. Ryehill's fixed costs are £525,000 a year against a £35 contribution per pane [app]. It must sell 15,000 panes to break even from its 18,600-unit output [an].\n\nThe margin of safety shows how far sales can fall before a loss [k]. Ryehill sells only 3,600 panes above its 15,000 break-even level [app]. A 3,600-pane fall wipes out its £126,000 profit, leaving sales only just covering the £525,000 fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "High fixed costs create operating gearing, so profit falls sharply when sales drop",
@@ -2698,7 +2698,7 @@
           ],
           "analysis_max_2": [
             "Break-even output is 15,000 panes",
-            "A 3,600-pane fall removes £126,000 profit while fixed costs remain"
+            "A 3,600-pane fall wipes out £126,000 profit, leaving sales only just covering fixed costs"
           ]
         },
         "qwen_marking_keys": {
@@ -7328,19 +7328,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Reedmarsh Paper Mill plc's waste output creates financial risk under the new rules.",
-        "model_answer": "Fines for exceeding a waste permit are an extra operating cost that lowers profit [k]. Reedmarsh produces 20,000 tonnes of waste a year and faces £40 for every tonne above its permit [app]. If all 20,000 tonnes exceeded the permit, the charge would reach £800,000 [an].\n\nAnnual profit of £200,000 can be wiped out by costs larger than profit [k]. Reedmarsh earns £13 a unit on 165,000 units against £1,120,000 fixed costs [app]. A charge of £800,000 exceeds that £200,000 profit four times over and threatens cash flow [an].",
+        "model_answer": "Fines for exceeding a waste permit are an extra operating cost that lowers profit [k]. Reedmarsh produces 20,000 tonnes of waste a year and faces £40 for every tonne above its permit [app]. If all 20,000 tonnes exceeded the permit, the charge would reach £800,000 [an].\n\nA fine larger than annual profit can wipe it out and threaten cash flow [k]. Reedmarsh sells 165,000 units at £13 with £5 variable cost and £1,120,000 fixed costs [app]. The £800,000 charge exceeds the £200,000 profit fourfold and threatens cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Fines for exceeding a waste permit are an extra operating cost that lowers profit",
-            "Annual profit can be wiped out by costs larger than the surplus"
+            "A fine larger than annual profit can wipe it out and threaten cash flow"
           ],
           "application_max_2": [
             "20,000 tonnes of waste a year and £40 per tonne above permit",
-            "£13 a unit on 165,000 units against £1,120,000 fixed costs"
+            "165,000 units at £13 with a £5 variable cost and £1,120,000 fixed costs"
           ],
           "analysis_max_2": [
             "Charging all 20,000 tonnes would create £800,000 of fines",
-            "The £800,000 charge exceeds the £200,000 profit four times over"
+            "The £800,000 charge exceeds the £200,000 profit fourfold"
           ]
         },
         "qwen_marking_keys": {
