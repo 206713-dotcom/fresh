@@ -198,10 +198,11 @@ test('B3: Paper 1 section counts come from unit_positions, not a literal', async
   assert.ok(P, 'practice.js exposes its API');
 });
 
-test('B3: Paper 2 and the MCQ claim are the real totals', () => {
+test('B3: Paper 2 offers the 300 written cases and the MCQ claim is the real total', () => {
   const p2 = JSON.parse(read('data/paper2-index.json'));
-  assert.equal(p2.total, 3300);
-  assert.equal(p2.sections.reduce((a, s) => a + s.count, 0), 3300, 'the 55 old chunks plus the 6 chunks of new cases add up to 3,300');
+  assert.equal(p2.total - (p2.left_out || []).length, 300, 'the index offers the 300 written cases');
+  assert.equal(p2.sections.filter(s => s.handWritten).reduce((a, s) => a + s.count, 0), 300,
+    'the six written chunks hold the 300 cases on offer');
   let mcq = 0;
   for (let i = 1; i <= 6; i++) {
     const arr = JSON.parse(read(`data/mcq-section${i}.json`));
