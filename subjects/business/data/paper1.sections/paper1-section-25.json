@@ -6194,19 +6194,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
-        "model_answer": "Profit depends on total contribution exceeding fixed costs [k]. Pellow Marine sells 620 hulls at £9,600 with variable cost £6,100 and fixed costs £1,750,000 [app]. Each hull contributes £3,500, giving £2,170,000 total contribution and £420,000 profit [an].\n\nHigh fixed costs make profit vulnerable to falls in output [k]. Pellow Marine builds glass-fibre hulls for yacht makers in Falmouth [app]. Losing a small number of orders would remove £3,500 contribution each while fixed costs remain [an].",
+        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nHigh fixed costs create operating gearing, so a fall in orders hits profit sharply [k]. Pellow must sell 500 hulls to cover £1,750,000 fixed costs, leaving a 120-hull cushion [app]. Losing those 120 orders would wipe out the £420,000 profit, leaving fixed costs only just covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit depends on total contribution exceeding fixed costs",
-            "High fixed costs make profit vulnerable to falls in output"
+            "Profit depends on the contribution from each hull covering the fixed cost base",
+            "High fixed costs create operating gearing, so a fall in orders hits profit sharply"
           ],
           "application_max_2": [
-            "620 hulls at £9,600 with variable cost £6,100",
-            "Fixed costs of £1,750,000 in Falmouth"
+            "620 hulls at £9,600 each with a £6,100 variable cost",
+            "500 hulls needed to cover £1,750,000 fixed costs, leaving a 120-hull cushion"
           ],
           "analysis_max_2": [
             "£3,500 contribution per hull gives £2,170,000 total and £420,000 profit",
-            "Each lost order removes £3,500 contribution while fixed costs remain"
+            "Losing 120 orders would wipe out the £420,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -8343,14 +8343,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Silverbank Pharma plc of a regulator warning after failed dissolution tests.",
-        "model_answer": "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes [k]. Silverbank Pharma had two batches fail dissolution tests before the warning [app]. Inspectors may demand tighter controls or halt production, delaying tablet supplies and raising costs [an].\n\nQuality failures also damage trust among buyers of medicines [k]. Silverbank makes tablets in the Philippines with 260,000 units of annual output [app]. Pharmacists and patients who doubt tablet effectiveness may switch brands, reducing sales revenue [an].",
+        "model_answer": "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes [k]. Silverbank Pharma had 2 batches fail dissolution tests before the warning [app]. Inspectors may demand tighter controls or halt production, delaying tablet supplies and raising costs [an].\n\nQuality failures also damage trust among buyers of medicines [k]. Silverbank makes tablets in the Philippines with 260,000 units of annual output [app]. Pharmacists and patients who doubt tablet effectiveness may switch brands, reducing sales revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes",
             "Quality failures damage trust among buyers of medicines"
           ],
           "application_max_2": [
-            "Regulator warning after 2 batches failed dissolution tests",
+            "Silverbank Pharma had 2 batches fail dissolution tests before the warning",
             "Tablets made in the Philippines with 260,000 units of annual output"
           ],
           "analysis_max_2": [

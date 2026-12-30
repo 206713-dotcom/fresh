@@ -4537,19 +4537,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Highveld Engineering needs £120,000 for a new CNC machine.",
-        "model_answer": "New computer-controlled machinery can raise precision and output in parts manufacturing [k]. Highveld Engineering needs £120,000 for a new CNC machine to make machine parts in Johannesburg [app]. Better machining could cut waste and let the growing firm take more orders [an].\n\nCapital investment also increases capacity to meet rising customer demand [k]. Highveld is a growing private limited company seeking a CNC machine [app]. Extra output may improve delivery and sales, though the firm must cover the machine's cost from future cash flow [an].",
+        "model_answer": "Computer-controlled machinery improves precision and consistency when making machine parts [k]. Highveld Engineering is a growing machine-parts firm needing a £120,000 CNC machine [app]. More accurate machining can reduce waste and rejected parts, lowering unit costs and protecting profit [an].\n\nA £120,000 capital asset needs finance because its full price is paid before it earns returns [k]. Highveld could use a five-year loan at 9%, leasing at £26,000 a year or a share issue [app]. Whichever source is used, future sales must cover the repayments or lease charges [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New computer-controlled machinery can raise precision and output",
-            "Capital investment increases capacity to meet customer demand"
+            "Computer-controlled machinery improves precision and consistency in machine parts",
+            "A £120,000 capital asset requires finance before it earns returns"
           ],
           "application_max_2": [
-            "£120,000 needed for a new CNC machine",
-            "Machine parts made by a growing firm in Johannesburg"
+            "A growing firm making machine parts needs a £120,000 CNC machine",
+            "Five-year loan at 9% interest, leasing at £26,000 a year or a share issue"
           ],
           "analysis_max_2": [
-            "Better machining cuts waste and lets the growing firm take more orders",
-            "Extra output may improve sales, though future cash flow must cover the cost"
+            "Better machining reduces waste and rejected parts, lowering unit costs",
+            "Future sales must cover loan repayments or lease charges"
           ]
         },
         "qwen_marking_keys": {

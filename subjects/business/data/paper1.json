@@ -194510,19 +194510,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Pendarrow Cider of rising apple prices.",
-        "model_answer": "Apples are a core ingredient, so higher prices raise cost of sales and cut gross profit [k]. Pendarrow spends £216,000 on apples, bottles and labels against £720,000 revenue [app]. Rising apple prices reduce profit unless the partnership raises prices or finds cheaper supplies [an].\n\nCost inflation also leaves less cash to cover wages and rent of £378,000 [k]. Pendarrow supplies 70 pubs and four wholesalers across Kenya [app]. If those buyers resist price rises, the partnership must absorb the extra cost and earn less profit [an].",
+        "model_answer": "Rising apple prices raise cost of sales and cut gross profit [k]. Pendarrow spends £216,000 a year on apples, bottles and labels against £720,000 revenue [app]. Each rise cuts gross profit unless Pendarrow raises prices or finds cheaper supplies [an].\n\nHigher ingredient costs reduce the surplus left for wages, rent and partners' income [k]. Pendarrow already pays £378,000 in wages and rent from sales to 70 pubs and four wholesalers [app]. With revenue near £720,000, higher apple prices shrink the £126,000 surplus and partners may take less [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Apples are a core input so higher prices raise cost of sales",
-            "Cost inflation reduces cash available to cover fixed expenses"
+            "Rising apple prices increase cost of sales and reduce gross profit",
+            "Higher ingredient costs reduce the surplus left for wages, rent and partners income"
           ],
           "application_max_2": [
-            "£216,000 spent on apples, bottles and labels; £720,000 revenue",
-            "£378,000 wages and rent; 70 pubs and four wholesalers"
+            "£216,000 a year on apples, bottles and labels against £720,000 revenue",
+            "£378,000 wages and rent from sales to 70 pubs and four wholesalers"
           ],
           "analysis_max_2": [
-            "Gross profit falls unless prices rise or cheaper supplies are found",
-            "Buyer resistance means the partnership absorbs cost and earns less"
+            "Each rise cuts gross profit unless prices rise or cheaper supplies are found",
+            "The current £126,000 surplus shrinks, forcing wage cuts or lower partner income"
           ]
         },
         "qwen_marking_keys": {
@@ -213030,7 +213030,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Gildersome Glass is affected by 23% labour turnover and six days' absence per employee.",
-        "model_answer": "High labour turnover removes experienced staff and forces the business to recruit and train replacements [k]. Gildersome employs 108 staff and has 15 vacancies, with labour turnover at 23% [app]. Constant departures interrupt glassware production and add recruitment and training costs, making order delays more likely [an].\n\nAbsence also reduces the working days available and disrupts production schedules [k]. Absence averages six days per employee while orders are already delayed [app]. Managers must arrange cover or accept lower output, raising costs and harming delivery reliability [an].",
+        "model_answer": "High labour turnover removes experienced staff and forces the business to recruit and train replacements [k]. Gildersome employs 108 staff and has 15 vacancies, with labour turnover at 23% [app]. Constant departures interrupt glassware production and add recruitment and training costs, making order delays more likely [an].\n\nAbsence also reduces the working days available and disrupts production schedules [k]. Absence averages 6 days per employee while orders are already delayed [app]. Managers must arrange cover or accept lower output, raising costs and harming delivery reliability [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "High turnover removes experienced staff and requires replacement training",
@@ -213038,7 +213038,7 @@
           ],
           "application_max_2": [
             "108 staff, 15 vacancies and 23% labour turnover",
-            "Six days' absence per employee and delayed orders"
+            "Absence averages 6 days per employee while orders are already delayed"
           ],
           "analysis_max_2": [
             "Constant departures interrupt glassware output and add costs",
@@ -218555,7 +218555,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Arcadia Games Ltd of 21 staff leaving last year.",
-        "model_answer": "High turnover removes experienced developers and forces recruitment and training costs [k]. Twenty-one of 72 Arcadia Games staff left last year with games already five months late [app]. Replacing them takes time and slows progress on the unfinished game [an].\n\nExit interviews show why staff leave, pointing to motivational problems managers can fix [k]. Sixty percent of leavers mentioned lack of challenge while salaries and flexible hours were competitive [app]. Ignoring the cause risks more departures, lost ideas and poorer game quality [an].",
+        "model_answer": "High turnover removes experienced developers and forces recruitment and training costs [k]. Twenty-one of 72 Arcadia Games staff left last year with games already five months late [app]. Replacing them takes time and slows progress on the unfinished game [an].\n\nExit interviews show why staff leave, pointing to motivational problems managers can fix [k]. 60% of exit interviews cited lack of challenge while salaries and flexible hours stayed competitive [app]. Ignoring the cause risks more departures, lost ideas and poorer game quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "High turnover removes experienced staff and adds recruitment and training costs",
@@ -218563,7 +218563,7 @@
           ],
           "application_max_2": [
             "21 of 72 staff left; latest game five months late",
-            "60% of exit interviews mentioned lack of challenge despite competitive pay"
+            "60% of exit interviews cited lack of challenge while salaries and flexible hours stayed competitive"
           ],
           "analysis_max_2": [
             "Replacing leavers takes time and slows progress on the game",
@@ -218933,7 +218933,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how rotating shifts affect communication at Pinecrest Timber Ltd.",
-        "model_answer": "Shift work splits the workforce across different hours, making updates harder to share [k]. Pinecrest Timber has 58 staff on rotating shifts and 15 say they missed a target change [app]. Operators starting later may work from old instructions, cutting batches to the wrong size [an].\n\nWritten notices give no immediate feedback to check understanding [k]. A Friday notice must cover the following week for operators not working every shift [app]. Without a chance to ask questions, mistakes reach production and lorries wait four hours for incorrect timber [an].",
+        "model_answer": "Shift work splits the workforce across different hours, making updates harder to share [k]. Pinecrest Timber has 58 staff on rotating shifts and 15 say they missed a target change [app]. Operators starting later may work from old instructions, cutting batches to the wrong size [an].\n\nWritten notices give no immediate feedback to check understanding [k]. Managers send production targets by written notice on Friday to 58 staff working rotating shifts [app]. Without a chance to ask questions, mistakes reach production and lorries wait four hours for incorrect timber [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Shift work splits the workforce and makes sharing updates harder",
@@ -218941,7 +218941,7 @@
           ],
           "application_max_2": [
             "58 staff on rotating shifts; 15 missed a target change",
-            "Friday notice covering the following week; 7 wrong batches and 3 lorries waiting 4 hours"
+            "Managers send production targets by written notice on Friday to 58 staff working rotating shifts"
           ],
           "analysis_max_2": [
             "Operators work from old instructions and cut batches wrongly",
@@ -264867,7 +264867,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two reasons why Brimscombe Farm Shop should research demand before opening a coffee corner.",
-        "model_answer": "Market research reduces the risk of investing in a service customers do not want [k]. Brimscombe Farm Shop serves 7,200 customers a year and is considering a coffee corner [app]. Gathering evidence before opening helps avoid spending on equipment and stock that few shoppers use [an].\n\nResearch helps a business estimate demand and the price customers will pay [k]. The partnership wants to know whether its shoppers would buy coffee during visits [app]. Findings on buying habits let partners plan staffing, prices and space more accurately [an].",
+        "model_answer": "Market research reduces the risk of investing in a service customers do not want [k]. Brimscombe Farm Shop serves 7,200 customers a year and is considering a coffee corner [app]. Gathering evidence before opening helps avoid spending on equipment and stock that few shoppers use [an].\n\nResearch helps a business estimate demand and the price customers will pay [k]. A survey of 300 email customers would cost £1,650, while observing 500 shoppers takes four weekends [app]. Findings on buying habits let partners plan staffing, prices and space more accurately [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Market research reduces the risk of investing in unwanted services",
@@ -264875,7 +264875,7 @@
           ],
           "application_max_2": [
             "Serves 7,200 customers a year and considers a coffee corner",
-            "Shoppers' buying habits during visits"
+            "A survey of 300 email customers would cost £1,650, while observing 500 shoppers takes four weekends"
           ],
           "analysis_max_2": [
             "Evidence before opening avoids spending on equipment and stock few use",
@@ -293688,19 +293688,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the cost of £61 per suitcase affects Trevone Trunks Ltd's profit.",
-        "model_answer": "The difference between selling price and variable cost is the contribution each suitcase makes [k]. Trevone Trunks sells suitcases for £96 and each costs £61 to make [app]. Each sale contributes £35 towards fixed costs [an].\n\nLower production costs raise the margin and make extra selling costs easier to recover [k]. The company makes 4,600 suitcases a year sold through 18 luggage shops [app]. Selling more suitcases would add £35 contribution per extra sale [an].",
+        "model_answer": "The cost of making each suitcase is deducted from selling price to give profit per sale [k]. Trevone's suitcases cost £61 each to make and sell for £96 [app]. The £35 left on each sale gives £161,000 across 4,600 cases for fixed costs and marketing [an].\n\nA high production cost makes profit sensitive to cost rises or discounts [k]. The £61 cost takes about 64% of the £96 price, totalling £280,600 across 4,600 cases [app]. Any cost increase or price cut would quickly squeeze that profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling price minus variable cost is the contribution each sale makes",
-            "Lower production costs raise the margin and make selling costs easier to recover"
+            "The cost of making each suitcase is deducted from selling price to give profit per sale",
+            "A high production cost makes profit sensitive to cost rises or discounts"
           ],
           "application_max_2": [
-            "Suitcases sold for £96 each costing £61 to make",
-            "4,600 suitcases a year through 18 luggage shops"
+            "Suitcases cost £61 each to make and sell for £96",
+            "£61 takes about 64% of the £96 price, or £280,600 across 4,600 cases"
           ],
           "analysis_max_2": [
-            "Each sale contributes £35 towards fixed costs",
-            "Each extra suitcase adds £35 contribution"
+            "The £35 left per sale gives £161,000 across 4,600 cases for fixed costs and marketing",
+            "Any cost increase or price cut would quickly squeeze profit"
           ]
         },
         "qwen_marking_keys": {
@@ -300202,19 +300202,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
-        "model_answer": "Profit depends on total contribution exceeding fixed costs [k]. Pellow Marine sells 620 hulls at £9,600 with variable cost £6,100 and fixed costs £1,750,000 [app]. Each hull contributes £3,500, giving £2,170,000 total contribution and £420,000 profit [an].\n\nHigh fixed costs make profit vulnerable to falls in output [k]. Pellow Marine builds glass-fibre hulls for yacht makers in Falmouth [app]. Losing a small number of orders would remove £3,500 contribution each while fixed costs remain [an].",
+        "model_answer": "Profit depends on the contribution from each hull covering the fixed cost base [k]. Pellow sells 620 hulls at £9,600 each with a £6,100 variable cost [app]. The £3,500 contribution per hull gives £2,170,000 total, leaving £420,000 after £1,750,000 fixed costs [an].\n\nHigh fixed costs create operating gearing, so a fall in orders hits profit sharply [k]. Pellow must sell 500 hulls to cover £1,750,000 fixed costs, leaving a 120-hull cushion [app]. Losing those 120 orders would wipe out the £420,000 profit, leaving fixed costs only just covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit depends on total contribution exceeding fixed costs",
-            "High fixed costs make profit vulnerable to falls in output"
+            "Profit depends on the contribution from each hull covering the fixed cost base",
+            "High fixed costs create operating gearing, so a fall in orders hits profit sharply"
           ],
           "application_max_2": [
-            "620 hulls at £9,600 with variable cost £6,100",
-            "Fixed costs of £1,750,000 in Falmouth"
+            "620 hulls at £9,600 each with a £6,100 variable cost",
+            "500 hulls needed to cover £1,750,000 fixed costs, leaving a 120-hull cushion"
           ],
           "analysis_max_2": [
             "£3,500 contribution per hull gives £2,170,000 total and £420,000 profit",
-            "Each lost order removes £3,500 contribution while fixed costs remain"
+            "Losing 120 orders would wipe out the £420,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -302351,14 +302351,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Silverbank Pharma plc of a regulator warning after failed dissolution tests.",
-        "model_answer": "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes [k]. Silverbank Pharma had two batches fail dissolution tests before the warning [app]. Inspectors may demand tighter controls or halt production, delaying tablet supplies and raising costs [an].\n\nQuality failures also damage trust among buyers of medicines [k]. Silverbank makes tablets in the Philippines with 260,000 units of annual output [app]. Pharmacists and patients who doubt tablet effectiveness may switch brands, reducing sales revenue [an].",
+        "model_answer": "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes [k]. Silverbank Pharma had 2 batches fail dissolution tests before the warning [app]. Inspectors may demand tighter controls or halt production, delaying tablet supplies and raising costs [an].\n\nQuality failures also damage trust among buyers of medicines [k]. Silverbank makes tablets in the Philippines with 260,000 units of annual output [app]. Pharmacists and patients who doubt tablet effectiveness may switch brands, reducing sales revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes",
             "Quality failures damage trust among buyers of medicines"
           ],
           "application_max_2": [
-            "Regulator warning after 2 batches failed dissolution tests",
+            "Silverbank Pharma had 2 batches fail dissolution tests before the warning",
             "Tablets made in the Philippines with 260,000 units of annual output"
           ],
           "analysis_max_2": [
@@ -308632,19 +308632,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Penhallow Fish Processors Ltd's profit is affected by 240,000 packs a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Penhallow sells 240,000 packs at £5.50 with variable cost £3.20 and fixed costs £460,000 [app]. Each pack contributes £2.30, giving £552,000 total contribution and £92,000 annual profit [an].\n\nFixed costs create a clear break-even level that output must exceed [k]. Penhallow processes fish beside a harbour in Ravelle [app]. Break-even is 200,000 packs, so its 240,000-pack output leaves a 40,000-pack safety margin [an].",
+        "model_answer": "At 240,000 packs, total contribution is £552,000, or £2.30 per pack [k]. Each pack sells for £5.50 and costs £3.20 in fish and ice, leaving £2.30 [app]. After £460,000 fixed costs for quay lease and chillers, annual profit is £92,000 [an].\n\nThe slim £2.30 contribution means profit is easily eroded by higher fish or ice prices [k]. Penhallow buys fish and ice for 240,000 packs while supermarkets pay £5.50 per pack [app]. Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs create a clear break-even level that output must exceed"
+            "At 240,000 packs, total contribution is £552,000 from £2.30 per pack",
+            "The slim £2.30 contribution means profit is easily eroded by higher variable costs"
           ],
           "application_max_2": [
-            "240,000 packs at £5.50 with variable cost £3.20",
-            "Fixed costs £460,000 for fish processing in Ravelle"
+            "240,000 packs at £5.50 with £3.20 fish and ice cost",
+            "240,000 packs a year sold to supermarkets at £5.50 per pack"
           ],
           "analysis_max_2": [
-            "£2.30 contribution gives £552,000 total and £92,000 profit",
-            "200,000-pack break-even leaves a 40,000-pack safety margin"
+            "£552,000 total contribution less £460,000 fixed costs leaves £92,000 profit",
+            "Fish and ice take £3.20 of the £5.50 price, so any cost rise squeezes the £2.30 margin"
           ]
         },
         "qwen_marking_keys": {
@@ -327057,19 +327057,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why fixed builder contracts at £19 matter to Tarnside Timber.",
-        "model_answer": "A fixed contract price gives predictable contribution and revenue [k]. Tarnside Timber sells 66,000 planks at £19 with variable cost £11 and fixed costs £396,000 [app]. The £8 contribution per plank gives £528,000 total, covering fixed costs and earning £132,000 profit [an].\n\nFixed prices stop the partnership passing higher costs straight to buyers [k]. Tarnside's £19 price is agreed in builder contracts while logs and treatment cost £11 a plank [app]. If input costs rise, the £8 contribution falls and profit shrinks unless efficiency improves [an].",
+        "model_answer": "A fixed contract price makes revenue and contribution predictable for planning [k]. Tarnside sells 66,000 planks at £19 each while logs and treatment cost £11 a plank [app]. The £8 contribution gives £528,000, covering £396,000 fixed costs and leaving £132,000 profit [an].\n\nAn agreed price also prevents Tarnside passing higher input costs directly to builders [k]. With £19 fixed in builder contracts, any rise above £11 in logs or treatment cuts the £8 margin [app]. Profit falls unless the partnership improves efficiency or absorbs the extra cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price gives predictable contribution and revenue",
-            "Fixed prices stop the partnership passing higher costs directly to buyers"
+            "A fixed contract price makes revenue and contribution predictable for planning",
+            "An agreed price prevents Tarnside passing higher input costs to builders"
           ],
           "application_max_2": [
-            "66,000 planks at £19 with variable cost £11",
-            "Fixed costs £396,000 for sawn planks in Kestria"
+            "66,000 planks at £19 each with logs and treatment costing £11 a plank",
+            "£19 price fixed by builder contracts above £11 input cost"
           ],
           "analysis_max_2": [
-            "£8 contribution gives £528,000 total, covering fixed costs and £132,000 profit",
-            "If input costs rise the £8 contribution falls and profit shrinks"
+            "£8 contribution gives £528,000, covering £396,000 fixed costs and £132,000 profit",
+            "Profit falls unless efficiency improves or the extra cost is absorbed"
           ]
         },
         "qwen_marking_keys": {
@@ -327549,19 +327549,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why fixed supply contracts at £13.40 matter to Selworth Metals.",
-        "model_answer": "A fixed contract price gives predictable revenue and contribution per unit [k]. Selworth Metals sells 55,000 brackets at £13.40 with variable cost £6.40 and fixed costs £294,000 [app]. The £7 contribution gives £385,000 total, covering fixed costs and £91,000 profit [an].\n\nFixed prices limit a producer's ability to pass on higher costs to customers [k]. Selworth's £13.40 price is agreed in supply contracts while steel and cutting gas cost £6.40 a unit [app]. If input costs rise, the £7 contribution falls and profit shrinks unless efficiency improves [an].",
+        "model_answer": "A fixed supply contract lets Selworth plan its contribution and profit with confidence [k]. Selworth sells 55,000 brackets at £13.40 while steel and cutting gas cost £6.40 each [app]. The £7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs [an].\n\nA fixed price also means the £7 contribution must cover fixed costs through sales volume [k]. Selworth needs 42,000 brackets to cover £294,000 fixed costs, leaving a 13,000-bracket cushion [app]. Each bracket lost removes £7 profit, so a 13,000-unit fall would erase the £91,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price gives predictable revenue and contribution",
-            "Fixed prices limit a producer's ability to pass on higher costs"
+            "A fixed supply contract lets Selworth plan contribution and profit with confidence",
+            "A fixed price means the £7 contribution must cover fixed costs through sales volume"
           ],
           "application_max_2": [
-            "55,000 brackets at £13.40 with variable cost £6.40",
-            "Fixed costs £294,000 on steel brackets in Veltria"
+            "55,000 brackets at £13.40 with steel and cutting gas at £6.40",
+            "42,000 brackets needed to cover £294,000 fixed costs, leaving a 13,000-bracket cushion"
           ],
           "analysis_max_2": [
-            "£7 contribution gives £385,000 total, covering fixed costs and £91,000 profit",
-            "If input costs rise the £7 contribution falls and profit shrinks"
+            "£7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs",
+            "A fall of 13,000 units would erase the £91,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -352874,19 +352874,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Sablefern Interiors of customers paying 30 days after installation.",
-        "model_answer": "Allowing customers 30 days to pay ties up cash in trade receivables [k]. Sablefern Interiors earns £210,000 revenue but most customers pay 30 days after installation [app]. While waiting for payment, the sole trader must still cover materials and living costs from limited cash [an].\n\nLate payment increases the risk of cash shortages even when profit is made [k]. Sablefern earned £26,000 profit last year fitting out offices [app]. A delay in customer payments could leave insufficient cash for wages or supplier bills despite that profit [an].",
+        "model_answer": "Credit sales delay the cash inflow from an installation by 30 days [k]. Sablefern earned £210,000 revenue last year while most customers pay a month after installation [app]. The sole trader must pay materials and living costs before that cash arrives, creating a working capital gap [an].\n\nLong credit terms also expose the business to the risk of bad debts [k]. Sablefern made £26,000 profit from £210,000 revenue last year [app]. An unpaid installation would cut straight into that £26,000 profit, and the owner would bear the loss personally [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Allowing 30 days to pay ties up cash in trade receivables",
-            "Late payment increases the risk of cash shortages despite profit"
+            "Credit sales delay the cash inflow from a completed installation by 30 days",
+            "Long credit terms expose the business to the risk of bad debts"
           ],
           "application_max_2": [
-            "£210,000 revenue with most customers paying 30 days after installation",
-            "£26,000 profit for the year as a sole trader fitting out offices"
+            "£210,000 revenue last year with most customers paying 30 days after installation",
+            "£26,000 profit from £210,000 revenue as a sole trader"
           ],
           "analysis_max_2": [
-            "While waiting for payment the owner must cover materials and living costs",
-            "Delayed payments could leave insufficient cash for wages or supplier bills"
+            "The sole trader must pay materials and living costs before cash arrives, creating a working capital gap",
+            "An unpaid installation would cut into the £26,000 profit and the owner bears the loss"
           ]
         },
         "qwen_marking_keys": {
@@ -353380,15 +353380,15 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the hotel contract might increase revenue for Wealdham Furniture Ltd.",
-        "model_answer": "A supply contract can give a furniture maker a predictable stream of orders [k]. Wealdham Furniture has won a hotel chain contract for sofas and beds from March [app]. Regular orders can raise revenue and keep production capacity busy [an].\n\nLarger orders may also increase profit if costs and capacity are managed [k]. Wealdham makes sofas and beds and must buy extra fabric before March [app]. The contract could lift sales, but the firm must afford materials and keep quality high to retain the hotel chain [an].",
+        "model_answer": "A supply contract can give a furniture maker a predictable stream of orders [k]. Wealdham holds £120,000 of stock and won a hotel contract for sofas and beds [app]. Regular orders can raise revenue and keep production capacity busy [an].\n\nLarger orders may also increase profit if costs and capacity are managed [k]. The hotel contract needs extra fabric before March, while current liabilities are £150,000 [app]. The contract could lift sales, but the firm must afford materials and keep quality high to retain the hotel chain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A supply contract gives a furniture maker a predictable stream of orders",
             "Larger orders may increase profit if costs and capacity are managed"
           ],
           "application_max_2": [
-            "Hotel chain contract for sofas and beds from March",
-            "Extra fabric bought in February"
+            "Wealdham holds £120,000 of stock and won a hotel contract for sofas and beds",
+            "The hotel contract needs extra fabric before March, while current liabilities are £150,000"
           ],
           "analysis_max_2": [
             "Regular orders raise revenue and keep production capacity busy",
@@ -353753,7 +353753,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Marden Vale Winery Ltd's gross profit changed between 2024 and 2025.",
-        "model_answer": "Gross profit is revenue minus cost of sales, and the margin shows the percentage kept [k]. Marden Vale's revenue rose from £450,000 to £540,000 while cost of sales rose from £270,000 to £297,000 [app]. Gross profit increased from £180,000 to £243,000, lifting the margin from 40% to 45% [an].\n\nA rising gross margin means production and pricing improved [k]. The winery made English sparkling wine using good grape harvests in both years [app]. Higher revenue with slower cost-of-sales growth leaves more gross profit to cover £180,000 expenses [an].",
+        "model_answer": "Gross profit is revenue minus cost of sales, and the margin shows the percentage kept [k]. Marden Vale's revenue rose from £450,000 to £540,000 while cost of sales rose from £270,000 to £297,000 [app]. Gross profit increased from £180,000 to £243,000, lifting the margin from 40% to 45% [an].\n\nA rising gross margin means production and pricing improved [k]. Good grape harvests in both years held cost of sales to £297,000 on £540,000 revenue [app]. Higher revenue with slower cost-of-sales growth leaves more gross profit to cover £180,000 expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Gross profit is revenue minus cost of sales and margin is the percentage kept",
@@ -353761,7 +353761,7 @@
           ],
           "application_max_2": [
             "Revenue rose from £450,000 to £540,000",
-            "Cost of sales rose from £270,000 to £297,000 and expenses were £180,000"
+            "Good grape harvests in both years held cost of sales to £297,000 on £540,000 revenue"
           ],
           "analysis_max_2": [
             "Gross profit rose from £180,000 to £243,000, lifting margin from 40% to 45%",
@@ -357487,7 +357487,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Redcliff Motors Ltd's forecast cash position needs action before month three.",
-        "model_answer": "A cash flow forecast shows when receipts and payments will leave a shortage [k]. Redcliff Motors starts with £18,000, expects £210,000 inflows and £235,000 outflows [app]. The closing balance falls to -£7,000, so the dealership cannot cover payments without extra cash [an].\n\nActing early gives a business time to arrange short-term finance or adjust payments [k]. Redcliff sells new and used cars while stock, wages, rent and tax are due [app]. An overdraft or delayed spending could cover the gap and prevent missed wages or tax bills [an].",
+        "model_answer": "A cash flow forecast shows when receipts and payments will leave a shortage [k]. Redcliff Motors starts with £18,000, expects £210,000 inflows and £235,000 outflows [app]. The closing balance falls to -£7,000, so the dealership cannot cover payments without extra cash [an].\n\nActing early gives a business time to arrange short-term finance or adjust payments [k]. Outflows of £235,000 cover stock, wages, rent and tax against £210,000 from sales [app]. An overdraft or delayed spending could cover the gap and prevent missed wages or tax bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A cash flow forecast shows when receipts and payments will leave a shortage",
@@ -357495,7 +357495,7 @@
           ],
           "application_max_2": [
             "Opening cash £18,000, inflows £210,000 and outflows £235,000",
-            "New and used car sales with stock, wages, rent and tax due"
+            "Outflows of £235,000 cover stock, wages, rent and tax against £210,000 from sales"
           ],
           "analysis_max_2": [
             "Closing balance falls to -£7,000 so payments cannot be covered without cash",
@@ -395553,7 +395553,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the 6.5% bank rate might affect Tarnbrook Catering Ltd.",
-        "model_answer": "A higher bank rate increases the cost of borrowing and can reduce demand [k]. Tarnbrook Catering faces a bank rate of 6.5% while supplying 4,000,000 school meals a year [app]. Borrowing to cover rising food costs would carry higher interest, reducing profit [an].\n\nHigher interest rates also affect clients and household spending [k]. Tarnbrook's current contract fixes its meal price for three years in India [app]. With its meal price fixed for three years, added finance charges would squeeze the margin further [an].",
+        "model_answer": "A higher bank rate increases the cost of borrowing and can reduce demand [k]. Tarnbrook Catering faces a bank rate of 6.5% while supplying 4,000,000 school meals a year [app]. Borrowing to cover rising food costs would carry higher interest, reducing profit [an].\n\nHigher interest rates also affect clients and household spending [k]. Its contract fixes the meal price for 3 years on 4,000,000 school meals a year [app]. With its meal price fixed for three years, added finance charges would squeeze the margin further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A higher bank rate increases the cost of borrowing",
@@ -395561,7 +395561,7 @@
           ],
           "application_max_2": [
             "Bank rate of 6.5% while supplying 4,000,000 school meals a year",
-            "Current contract fixes meal price for three years in India"
+            "Its contract fixes the meal price for 3 years on 4,000,000 school meals a year"
           ],
           "analysis_max_2": [
             "Borrowing to cover rising food costs carries higher interest, reducing profit",
@@ -396064,7 +396064,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why a reliable paper supply is important for Greyfriars Publishing Ltd.",
-        "model_answer": "A printer needs a steady supply of paper to keep production running [k]. Greyfriars Publishing uses 12,000 tonnes of paper a year in the Philippines [app]. At £600 a tonne this costs £7,200,000 annually and any shortage could halt textbook printing [an].\n\nConsistent paper quality also affects print clarity and book durability [k]. Greyfriars prints school textbooks for buyers who need reliable copies [app]. Poor quality or late deliveries could delay orders and upset schools [an].",
+        "model_answer": "A printer needs a steady supply of paper to keep production running [k]. Greyfriars Publishing uses 12,000 tonnes of paper a year in the Philippines [app]. At £600 a tonne this costs £7,200,000 annually and any shortage could halt textbook printing [an].\n\nConsistent paper quality also affects print clarity and book durability [k]. Greyfriars uses 12,000 tonnes of paper a year to print school textbooks that need durable copies [app]. Poor quality or late deliveries could delay orders and upset schools [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A printer needs a steady supply of paper to keep production running",
@@ -396072,7 +396072,7 @@
           ],
           "application_max_2": [
             "12,000 tonnes of paper a year at £600 a tonne",
-            "School textbooks printed in the Philippines"
+            "Greyfriars uses 12,000 tonnes of paper a year to print school textbooks that need durable copies"
           ],
           "analysis_max_2": [
             "Paper costs £7,200,000 annually and shortages could halt printing",
@@ -415998,7 +415998,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why steel scrap is a variable cost for Najd Steel Ltd.",
-        "model_answer": "Variable costs change directly with the level of output [k]. Najd Steel imports 60,000 tonnes of steel scrap a year at £320 a tonne [app]. At that rate its annual scrap bill is £19,200,000, rising if more rebar is produced [an].\n\nRaw material costs per tonne affect the contribution earned from each sale [k]. Najd Steel rolls reinforcement bar in Saudi Arabia using imported scrap [app]. Using scrap efficiently lowers cost per tonne and helps protect profit [an].",
+        "model_answer": "Variable costs change directly with the level of output [k]. Najd Steel imports 60,000 tonnes of steel scrap a year at £320 a tonne [app]. At that rate its annual scrap bill is £19,200,000, rising if more rebar is produced [an].\n\nRaw material costs per tonne affect the contribution earned from each sale [k]. A 10% tariff raises the cost of imported scrap above its £320-a-tonne price [app]. Using scrap efficiently lowers cost per tonne and helps protect profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Variable costs change directly with the level of output",
@@ -416006,7 +416006,7 @@
           ],
           "application_max_2": [
             "60,000 tonnes of steel scrap a year at £320 a tonne",
-            "Reinforcement bar rolled in Saudi Arabia"
+            "A 10% tariff raises the cost of imported scrap above its £320-a-tonne price"
           ],
           "analysis_max_2": [
             "Annual scrap bill is £19,200,000 and rises if more rebar is produced",
@@ -421687,7 +421687,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Coppersedge Plating Ltd's output of 640,000 parts generates revenue.",
-        "model_answer": "Revenue equals the number of parts coated multiplied by the price charged per part [k]. Coppersedge Plating treats 640,000 parts a year at £2.75 each [app]. That produces £1,760,000 annual revenue from chrome coating [an].\n\nHigh output helps a plating firm spread fixed costs over more parts [k]. Coppersedge operates a chrome plating plant in Paraguay [app]. Strong demand keeps the plant busy and helps cover its fixed costs [an].",
+        "model_answer": "Revenue equals the number of parts coated multiplied by the price charged per part [k]. Coppersedge Plating treats 640,000 parts a year at £2.75 each [app]. That produces £1,760,000 annual revenue from chrome coating [an].\n\nHigh output helps a plating firm spread fixed costs over more parts [k]. The 640,000 parts coated each year bring in £1,760,000 to cover the plant's fixed costs [app]. Strong demand keeps the plant busy and helps cover its fixed costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Revenue equals parts coated multiplied by price charged per part",
@@ -421695,7 +421695,7 @@
           ],
           "application_max_2": [
             "640,000 parts a year at £2.75 each",
-            "Chrome plating plant in Paraguay"
+            "The 640,000 parts coated each year bring in £1,760,000 to cover the plant's fixed costs"
           ],
           "analysis_max_2": [
             "Output produces £1,760,000 annual revenue",
@@ -422440,19 +422440,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Ravensholt Vet Clinics Ltd's annual revenue is generated from 210,000 visits.",
-        "model_answer": "Veterinary revenue equals the number of visits multiplied by the price per visit [k]. Ravensholt Vet Clinics treats 210,000 animals a year at £28 a visit [app]. That generates £5,880,000 annual revenue across 34 clinics [an].\n\nDividing total revenue across clinics shows average income per site [k]. Ravensholt operates 34 animal clinics in Honduras [app]. Revenue averages about £172,941 per clinic, while its £1,600,000 drug bill uses over a quarter of income [an].",
+        "model_answer": "Veterinary revenue is generated by charging a fee for each animal visit [k]. Ravensholt treats 210,000 animals a year at £28 a visit across 34 clinics [app]. That produces £5,880,000 of annual revenue to cover clinic staff and drug costs [an].\n\nTotal revenue rises when the clinics attract more visits or charge a higher price per visit [k]. The 34 clinics handle 210,000 visits between them, roughly 6,176 visits per clinic each year [app]. Each additional visit brings £28 of revenue, so patient numbers directly determine income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Veterinary revenue equals visits multiplied by price per visit",
-            "Dividing total revenue across clinics shows average income per site"
+            "Veterinary revenue is generated by charging a fee for each animal visit",
+            "Total revenue rises when clinics attract more visits or charge a higher price"
           ],
           "application_max_2": [
-            "210,000 visits a year at £28 a visit",
-            "34 animal clinics in Honduras and £1,600,000 drug bill"
+            "210,000 animals a year at £28 a visit across 34 clinics",
+            "34 clinics handling 210,000 visits, roughly 6,176 each"
           ],
           "analysis_max_2": [
-            "Revenue is £5,880,000 a year across 34 clinics",
-            "Average revenue is about £172,941 per clinic and drugs use over a quarter of income"
+            "£5,880,000 annual revenue covers clinic staff and drug costs",
+            "Each additional visit brings £28 of revenue, so patient numbers determine income"
           ]
         },
         "qwen_marking_keys": {
@@ -455932,19 +455932,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Redclay Roof Tiles of rising clay costs.",
-        "model_answer": "Clay is a direct cost of making roof tiles, so any price rise reduces gross profit [k]. Redclay spends £15,000 a month on clay and sells £52,000 of tiles [app]. Higher clay costs squeeze the margin unless the partnership raises prices or finds cheaper clay [an].\n\nA price cut reduces profit margin when costs stay unchanged [k]. Twenty workers mould, fire and pack tiles for local builders each month [app]. If builders resist higher prices, Redclay must absorb the cost and earn less profit [an].",
+        "model_answer": "Clay is a direct material, so higher prices raise cost of sales and cut gross profit [k]. Redclay spends £15,000 a month on clay while monthly tile sales reach £52,000 [app]. Higher clay costs squeeze the margin unless partners raise prices or find cheaper clay [an].\n\nRising input costs can also leave less cash for wages and other monthly bills [k]. Redclay's 20 workers split into 8 moulding and 12 firing and packing tiles [app]. More spending on clay may leave less cash for those workers and other costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clay is a direct cost so its price affects gross profit",
-            "A price rise reduces profit margin when costs stay unchanged"
+            "Clay is a direct material, so a higher price raises cost of sales and reduces gross profit",
+            "Rising input costs can leave less cash available for wages and monthly bills"
           ],
           "application_max_2": [
-            "£15,000 a month spent on clay and £52,000 monthly tile sales",
-            "Twenty workers and local builder customers"
+            "£15,000 a month on clay while monthly tile sales reach £52,000",
+            "20 workers split into eight moulding and twelve firing and packing tiles"
           ],
           "analysis_max_2": [
-            "Margin falls unless prices rise or cheaper clay is found",
-            "Builders may resist price rises so profit falls or orders are lost"
+            "Higher clay costs squeeze the margin unless prices rise or cheaper clay is found",
+            "More spending on clay may leave less cash for workers and other costs"
           ]
         },
         "qwen_marking_keys": {
@@ -463641,19 +463641,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the 6% franchise fee affects Sunseeker Travel's finances.",
-        "model_answer": "A royalty fee is a regular expense based on sales, so it reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales to the franchisor [app]. The charge leaves less income after 20 staff and costs are paid, reducing reinvestment funds [an].\n\nThe fee also requires enough sales to cover it before a profit is earned [k]. Sunseeker sells holidays under a well-known brand with four years left on the agreement [app]. Weaker demand hits the owner's income more sharply because the 6% charge still applies [an].",
+        "model_answer": "A royalty fee is a sales-based expense that reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales, equal to £108,000 [app]. That leaves less income after 20 staff and costs, reducing reinvestment funds [an].\n\nBecause the fee is a percentage of sales, it falls when sales fall [k]. The 6% fee takes £6 from every £100 of sales during the four years left [app]. A weaker season lowers the fee bill but cuts revenue much more, so the owner still bears most lost income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A royalty fee is a regular expense charged as a share of sales",
-            "The fee must be covered by sufficient sales before profit is earned"
+            "A royalty fee is a regular expense based on sales, reducing retained profit",
+            "Because the fee is a percentage of sales, it falls when sales fall"
           ],
           "application_max_2": [
-            "6% fee on £1.8 million sales",
-            "20 staff and four years left on the franchise agreement"
+            "6% of £1.8 million sales equals £108,000",
+            "6% charge takes £6 from every £100 of sales with four years left"
           ],
           "analysis_max_2": [
-            "Fee reduces income left after costs for reinvestment",
-            "Weak demand hurts owner income more because the charge still applies"
+            "The payment leaves less income after 20 staff and costs for reinvestment",
+            "A weaker season lowers the fee bill but cuts revenue much more"
           ]
         },
         "qwen_marking_keys": {
@@ -463767,19 +463767,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems Lumen Cinema Group Ltd might face from offering cheaper tickets to customers.",
-        "model_answer": "Cutting ticket prices reduces revenue per customer unless attendance rises enough to compensate [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Lower takings per seat would require many more visits to protect revenue [an].\n\nLower prices can squeeze profit and pressure staff hours at a cinema group [k]. Lumen employs 70 staff who want steadier hours while pursuing growth [app]. Falling ticket income may force shorter shifts or less spending on screens, harming service and staff relations [an].",
+        "model_answer": "Cutting ticket prices lowers the revenue earned from each cinema admission [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Unless many more seats are sold, lower prices reduce total ticket income [an].\n\nDiscounting can also put pressure on staffing budgets and worsen relations with employees [k]. Lumen employs 70 staff who want steadier hours while managers pursue growth [app]. Managers may cut shifts or offer less predictable rotas to protect profit, making it harder to retain and motivate staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting ticket prices lowers revenue per customer unless attendance rises enough",
-            "Lower prices can squeeze profit and pressure staff hours"
+            "Cutting ticket prices lowers revenue per cinema admission",
+            "Discounting can put pressure on staffing budgets and employee relations"
           ],
           "application_max_2": [
-            "Three cinemas, £5.6 million revenue, customers wanting cheaper tickets",
-            "70 staff wanting steadier hours"
+            "Three cinemas with £5.6 million revenue while customers want cheaper tickets",
+            "70 staff who want steadier hours while managers pursue growth"
           ],
           "analysis_max_2": [
-            "Lower takings per seat need many more visits to protect revenue",
-            "Falling income may cut shifts or screen spending, harming service"
+            "Unless many more seats are sold, lower prices reduce total ticket income",
+            "Managers may cut shifts or rotas, making it harder to retain and motivate staff"
           ]
         },
         "qwen_marking_keys": {
@@ -464015,7 +464015,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why accurate temperature control matters to Atlas Cold Chain Ltd's customers.",
-        "model_answer": "Refrigerated transport must keep vaccines and food within safe temperatures to prevent spoilage [k]. Atlas runs 18 refrigerated trucks with 75 staff and earns £7.1 million revenue [app]. A temperature failure could ruin a vaccine batch or food consignment, leading to rejection and compensation claims [an].\n\nReliable cold storage also protects the carrier's reputation for handling essential goods [k]. The government wants more vaccine deliveries to rural areas from Atlas [app]. Any spoilage on a long rural route could damage confidence and put future delivery contracts at risk [an].",
+        "model_answer": "Refrigerated transport must keep vaccines and food within safe temperatures to prevent spoilage [k]. Atlas runs 18 refrigerated trucks with 75 staff and earns £7.1 million revenue [app]. A temperature failure could ruin a vaccine batch or food consignment, leading to rejection and compensation claims [an].\n\nReliable cold storage also protects the carrier's reputation for handling essential goods [k]. The government wants more rural vaccine deliveries from Atlas's 18 refrigerated trucks [app]. Any spoilage on a long rural route could damage confidence and put future delivery contracts at risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Refrigerated transport must hold vaccines and food at safe temperatures",
@@ -464023,7 +464023,7 @@
           ],
           "application_max_2": [
             "18 refrigerated trucks, 75 staff and £7.1 million revenue",
-            "Government demand for more rural vaccine deliveries"
+            "The government wants more rural vaccine deliveries from Atlas's 18 refrigerated trucks"
           ],
           "analysis_max_2": [
             "Temperature failure causes rejection and compensation claims",
@@ -476572,7 +476572,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how seasonality affects Saffron Segway Tours' cash flow.",
-        "model_answer": "Tourism demand changes with seasons, making cash inflows uneven [k]. Saffron runs 4,000 tours a year at £45 each for £180,000 revenue [app]. Quiet months bring less cash in while staff and other costs continue, creating shortages [an].\n\nUneven cash flow complicates planning for Saffron's 11 staff through seasonal peaks and troughs [k]. The private limited company operates in Jaipur and sells seasonal tours [app]. It may need to build reserves in busy months to pay wages when demand falls [an].",
+        "model_answer": "Tourism demand changes with seasons, making cash inflows uneven [k]. Saffron runs 4,000 tours a year at £45 each for £180,000 revenue [app]. Quiet months bring less cash in while staff and other costs continue, creating shortages [an].\n\nUneven cash flow complicates planning for Saffron's 11 staff through seasonal peaks and troughs [k]. Its 11 staff must be paid through quiet months between 4,000 seasonal tours a year [app]. It may need to build reserves in busy months to pay wages when demand falls [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Seasonal demand makes cash inflows uneven across the year",
@@ -476580,7 +476580,7 @@
           ],
           "application_max_2": [
             "4,000 tours a year at £45 for £180,000 revenue",
-            "11 staff and seasonal tourism in Jaipur"
+            "Its 11 staff must be paid through quiet months between 4,000 seasonal tours a year"
           ],
           "analysis_max_2": [
             "Quiet months bring less cash while costs continue",
@@ -477573,7 +477573,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Willow Weir Fishing if fuel and ice prices rise.",
-        "model_answer": "Fuel and ice are operating costs, so higher prices reduce Willow Weir's profit [k]. The boat spends £120,000 on fuel, nets and ice to land 120 tonnes at £3,000 each [app]. Cost rises shrink the surplus from £360,000 revenue unless Declan raises prices or cuts trips [an].\n\nAs a sole trader, Declan bears any profit fall personally, so cost control is urgent [k]. Willow Weir is owned and run by Declan alone in Waterford [app]. Sustained increases could force him to use personal savings or cut trips [an].",
+        "model_answer": "Fuel and ice are operating costs, so higher prices reduce Willow Weir's profit [k]. The boat spends £120,000 on fuel, nets and ice to land 120 tonnes at £3,000 each [app]. Cost rises shrink the surplus from £360,000 revenue unless Declan raises prices or cuts trips [an].\n\nAs a sole trader, Declan bears any profit fall personally, so cost control is urgent [k]. Declan runs the boat as a sole trader with £360,000 revenue [app]. Sustained increases could force him to use personal savings or cut trips [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Fuel and ice are operating costs that reduce profit when prices rise",
@@ -477581,7 +477581,7 @@
           ],
           "application_max_2": [
             "£120,000 spent on fuel, nets and ice; 120 tonnes at £3,000 a tonne",
-            "£360,000 revenue and Declan Moore as sole trader in Waterford"
+            "Declan runs the boat as a sole trader with £360,000 revenue"
           ],
           "analysis_max_2": [
             "Cost rises shrink the surplus unless prices rise or trips are cut",
@@ -501529,14 +501529,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Bucharest Metals Ltd of the four-day wait for pattern changes.",
-        "model_answer": "Slow approval of pattern changes reduces a factory's ability to respond to customers [k]. A pattern change at Bucharest Metals currently takes four days with six management layers [app]. Customers waiting for cast steel parts may face late delivery and turn to faster rivals [an].\n\nDelayed changes also tie up work in progress and reduce machine utilisation [k]. Eleven orders were delayed last month while the foundry employs 200 people [app]. Extra chasing and rescheduling raise costs and may require overtime, squeezing profit on those orders [an].",
+        "model_answer": "Slow approval of pattern changes reduces a factory's ability to respond to customers [k]. A pattern change currently takes 4 days through 6 management layers at Bucharest Metals [app]. Customers waiting for cast steel parts may face late delivery and turn to faster rivals [an].\n\nDelayed changes also tie up work in progress and reduce machine utilisation [k]. Eleven orders were delayed last month while the foundry employs 200 people [app]. Extra chasing and rescheduling raise costs and may require overtime, squeezing profit on those orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Slow approval of pattern changes reduces responsiveness to customers",
             "Delayed changes tie up work in progress and reduce machine use"
           ],
           "application_max_2": [
-            "Pattern change takes four days with six management layers",
+            "A pattern change currently takes 4 days through 6 management layers at Bucharest Metals",
             "Eleven orders delayed and 200 employees"
           ],
           "analysis_max_2": [
@@ -508828,7 +508828,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Melrose Printing of four customers returning jobs.",
-        "model_answer": "Returned work creates rework costs and uses press capacity again [k]. Four customers returned printing jobs from 43 press operators producing £3.5 million sales [app]. Reprinting wastes paper and machine time that could earn revenue from new orders [an].\n\nQuality failures damage customer confidence and threaten repeat business [k]. Melrose's printers currently receive no feedback while quality has slipped [app]. Unhappy customers may move to rivals, cutting future sales and requiring more spending to win work [an].",
+        "model_answer": "Returned work creates rework costs and uses press capacity again [k]. Four customers returned printing jobs from 43 press operators producing £3.5 million sales [app]. Reprinting wastes paper and machine time that could earn revenue from new orders [an].\n\nQuality failures damage customer confidence and threaten repeat business [k]. Its 43 press operators get no feedback on quality, and 4 customers returned jobs [app]. Unhappy customers may move to rivals, cutting future sales and requiring more spending to win work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Returned work creates rework costs and uses capacity again",
@@ -508836,7 +508836,7 @@
           ],
           "application_max_2": [
             "Four customers returned printing jobs from 43 press operators",
-            "£3.5 million annual sales and no feedback to operators"
+            "Its 43 press operators get no feedback on quality, and 4 customers returned jobs"
           ],
           "analysis_max_2": [
             "Reprinting wastes paper and machine time that could earn revenue",
@@ -513660,14 +513660,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Tewkesbury Alloys of the two minor injuries.",
-        "model_answer": "Workplace injuries create direct costs from lost time, repairs and compensation [k]. Two minor injuries occurred at Tewkesbury Alloys after safety updates were posted only in English [app]. Managers must investigate, cover absent workers and pay any claims, adding cost to a business earning £5 million sales [an].\n\nInjuries also damage morale and invite scrutiny from regulators and customers [k]. Tewkesbury employs 53 workers recycling metal in Gloucester [app]. Staff who feel unsafe may leave or reduce effort, while poor safety publicity could deter clients and raise insurance premiums [an].",
+        "model_answer": "Workplace injuries create direct costs from lost time, repairs and compensation [k]. 2 minor injuries occurred among 53 workers after safety updates were posted only in English [app]. Managers must investigate, cover absent workers and pay any claims, adding cost to a business earning £5 million sales [an].\n\nInjuries also damage morale and invite scrutiny from regulators and customers [k]. Tewkesbury employs 53 workers recycling metal in Gloucester [app]. Staff who feel unsafe may leave or reduce effort, while poor safety publicity could deter clients and raise insurance premiums [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Workplace injuries create lost time, repair and compensation costs",
             "Injuries damage morale and invite regulator and customer scrutiny"
           ],
           "application_max_2": [
-            "Two minor injuries after safety updates were posted only in English",
+            "2 minor injuries occurred among 53 workers after safety updates were posted only in English",
             "53 workers recycling metal and £5.0 million annual sales"
           ],
           "analysis_max_2": [
@@ -515419,14 +515419,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Pinevale Water of the two supervisors leaving.",
-        "model_answer": "Losing supervisors removes people who direct shifts and enforce standards [k]. Two supervisors left Pinevale Water citing no authority while the plant manager decides everything alone [app]. Remaining staff may lack clear guidance, increasing mistakes and delays in bottling spring water [an].\n\nSupervisors who leave must be replaced, adding recruitment and training costs [k]. Pinevale employs 50 workers and earns £4.2 million annual sales [app]. Managers must cover the gap, and repeated departures could raise costs and disrupt production [an].",
+        "model_answer": "Losing supervisors removes people who direct shifts and enforce standards [k]. 2 supervisors left because they had no authority while the plant manager decides everything alone [app]. Remaining staff may lack clear guidance, increasing mistakes and delays in bottling spring water [an].\n\nSupervisors who leave must be replaced, adding recruitment and training costs [k]. Pinevale employs 50 workers and earns £4.2 million annual sales [app]. Managers must cover the gap, and repeated departures could raise costs and disrupt production [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Losing supervisors removes people who direct shifts and enforce standards",
             "Departed supervisors must be replaced at recruitment and training cost"
           ],
           "application_max_2": [
-            "Two supervisors left citing no authority while the manager decides alone",
+            "2 supervisors left because they had no authority while the plant manager decides everything alone",
             "50 workers, £4.2 million annual sales and bottled spring water"
           ],
           "analysis_max_2": [
@@ -515546,14 +515546,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Yeovil Glazing of the minor accident caused by untrained fitters.",
-        "model_answer": "A workplace accident creates costs from injury, damaged equipment and lost time [k]. Two new fitters at Yeovil Glazing caused a minor accident because they were not told safety procedures [app]. The business faces repairs, compensation and disruption to £3.6 million of installation projects [an].\n\nAccidents also damage a contractor's reputation and invite legal scrutiny [k]. Yeovil employs 40 installers fitting windows for customers expecting safe work [app]. A poor safety record could lose future contracts and raise insurance premiums [an].",
+        "model_answer": "A workplace accident creates costs from injury, damaged equipment and lost time [k]. 2 new fitters among 40 installers caused a minor accident because safety procedures were not explained [app]. The business faces repairs, compensation and disruption to £3.6 million of installation projects [an].\n\nAccidents also damage a contractor's reputation and invite legal scrutiny [k]. Yeovil employs 40 installers fitting windows for customers expecting safe work [app]. A poor safety record could lose future contracts and raise insurance premiums [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A workplace accident creates injury, equipment and lost-time costs",
             "Accidents damage a contractor's reputation and invite legal scrutiny"
           ],
           "application_max_2": [
-            "Two new fitters not told safety procedures caused a minor accident",
+            "2 new fitters among 40 installers caused a minor accident because safety procedures were not explained",
             "40 installers and £3.6 million of annual projects"
           ],
           "analysis_max_2": [
@@ -523581,7 +523581,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Reykjavik Fishing Gear Ltd of service staff giving different advice.",
-        "model_answer": "Inconsistent advice confuses customers and can lead them to fit the wrong spare parts [k]. Service staff at Reykjavik Fishing Gear give different advice to 30 fishing operators [app]. Crews may order incorrect components or damage nets, increasing costs and delaying repairs at sea [an].\n\nContradictory messages also undermine trust in the supplier's expertise [k]. Operators already complain they learn about spare-part changes late [app]. If crews cannot rely on advice, they may switch to another gear supplier, costing Reykjavik repeat orders [an].",
+        "model_answer": "Inconsistent advice confuses customers and can lead them to fit the wrong spare parts [k]. Service staff at Reykjavik Fishing Gear give different advice to 30 fishing operators [app]. Crews may order incorrect components or damage nets, increasing costs and delaying repairs at sea [an].\n\nContradictory messages also undermine trust in the supplier's expertise [k]. Its 30 fishing operators already complain they learn about spare-part changes late [app]. If crews cannot rely on advice, they may switch to another gear supplier, costing Reykjavik repeat orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Inconsistent advice confuses customers and risks fitting wrong parts",
@@ -523589,7 +523589,7 @@
           ],
           "application_max_2": [
             "Service staff giving different advice to 30 fishing operators",
-            "Crews learning about spare-part changes late"
+            "Its 30 fishing operators already complain they learn about spare-part changes late"
           ],
           "analysis_max_2": [
             "Crews order incorrect components or damage nets, adding cost and delay",
@@ -529017,7 +529017,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two ways Bologna Food Packaging Ltd could reduce wasted material in making food trays.",
-        "model_answer": "Waste falls when machine settings are checked and faulty trays are spotted early [k]. Bologna Food Packaging employs 130 staff making food trays where faulty output wastes material [app]. Regular checks and clearer changeover procedures would catch problems sooner and reduce rejected trays [an].\n\nTraining staff to understand machine changes also cuts material waste [k]. Shift workers at the Bologna plant currently miss updates about machine changes [app]. Better knowledge of settings helps operators avoid misruns, lowering material costs and improving output quality [an].",
+        "model_answer": "Waste falls when machine settings are checked and faulty trays are spotted early [k]. Bologna Food Packaging employs 130 staff making food trays where faulty output wastes material [app]. Regular checks and clearer changeover procedures would catch problems sooner and reduce rejected trays [an].\n\nTraining staff to understand machine changes also cuts material waste [k]. Shift workers among its 130 staff currently miss updates about machine changes [app]. Better knowledge of settings helps operators avoid misruns, lowering material costs and improving output quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Checking machine settings and spotting faults early reduces waste",
@@ -529025,7 +529025,7 @@
           ],
           "application_max_2": [
             "130 staff making food trays with faulty output and wasted material",
-            "Shift workers miss updates about machine changes"
+            "Shift workers among its 130 staff currently miss updates about machine changes"
           ],
           "analysis_max_2": [
             "Regular checks catch problems sooner and reduce rejected trays",
@@ -534993,14 +534993,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Glasgow Radio Ltd of the six on-air mistakes.",
-        "model_answer": "On-air mistakes reduce the professionalism listeners hear and can damage audience trust [k]. Glasgow Radio made six on-air mistakes last month after scripts reached presenters late [app]. Listeners may switch station, lowering audience figures that attract national advertisers [an].\n\nBroadcast errors also risk upsetting the 35 local advertisers sponsoring shows [k]. Advertisers want clearer briefs and reliable promotion from 26 presenters and 8 producers [app]. Repeated mistakes may prompt them to cancel or move adverts, cutting station revenue [an].",
+        "model_answer": "On-air mistakes reduce the professionalism listeners hear and can damage audience trust [k]. 6 on-air mistakes occurred among 26 presenters last month after scripts reached presenters late [app]. Listeners may switch station, lowering audience figures that attract national advertisers [an].\n\nBroadcast errors also risk upsetting the 35 local advertisers sponsoring shows [k]. Advertisers want clearer briefs and reliable promotion from 26 presenters and 8 producers [app]. Repeated mistakes may prompt them to cancel or move adverts, cutting station revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "On-air mistakes damage professionalism and audience trust",
             "Broadcast errors upset advertisers sponsoring shows"
           ],
           "application_max_2": [
-            "Six on-air mistakes last month and scripts reaching presenters late",
+            "6 on-air mistakes occurred among 26 presenters last month after scripts reached presenters late",
             "35 local advertisers, 26 presenters and 8 producers"
           ],
           "analysis_max_2": [
@@ -536380,14 +536380,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Chittagong Apparel Ltd of faulty cuts made by new cutters.",
-        "model_answer": "Faulty cutting wastes fabric and creates rework [k]. Twelve new cutters made faulty cuts last month after receiving only one day of instruction [app]. Ruined cloth and replacement cutting add cost and delay the 250 sewing staff awaiting pieces [an].\n\nRepeated cutting errors also weaken quality and customer confidence in the shirts [k]. Chittagong Apparel makes shirts in Bangladesh with 250 sewing staff depending on accurate cut pieces [app]. Orders may be rejected or delayed, raising costs and risking buyers who expect consistent quality [an].",
+        "model_answer": "Faulty cutting wastes fabric and creates rework [k]. 12 new cutters made faulty cuts last month after receiving only 1 day of instruction [app]. Ruined cloth and replacement cutting add cost and delay the 250 sewing staff awaiting pieces [an].\n\nRepeated cutting errors also weaken quality and customer confidence in the shirts [k]. Chittagong Apparel makes shirts in Bangladesh with 250 sewing staff depending on accurate cut pieces [app]. Orders may be rejected or delayed, raising costs and risking buyers who expect consistent quality [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Faulty cutting wastes fabric and creates work that must be redone",
             "Repeated cutting errors weaken quality and customer confidence"
           ],
           "application_max_2": [
-            "Twelve new cutters made faulty cuts after only one day of instruction",
+            "12 new cutters made faulty cuts last month after receiving only 1 day of instruction",
             "250 sewing staff depending on accurate cut pieces"
           ],
           "analysis_max_2": [
@@ -536883,15 +536883,15 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Lahore Foods Ltd of having only two qualified internal applicants.",
-        "model_answer": "Internal recruitment only works when enough existing staff have the required skills [k]. Lahore Foods advertised nine supervisor posts internally, drew six applicants and found only two qualified [app]. Seven posts remain unfilled, leaving production teams short of supervision or needing outside candidates [an].\n\nA lack of qualified internal applicants also increases the time and cost of filling vacancies [k]. The frozen meals business needs nine production supervisors in Lahore [app]. More spending on advertising and selection is needed, while existing supervisors carry extra duties that slow decisions [an].",
+        "model_answer": "Internal recruitment only works when enough existing staff have the required skills [k]. Lahore Foods advertised 9 posts internally, drew 6 applicants and found only 2 qualified [app]. Seven posts remain unfilled, leaving production teams short of supervision or needing outside candidates [an].\n\nA lack of qualified internal applicants also increases the time and cost of filling vacancies [k]. Filling the remaining 7 posts may need an agency charging £1,800 [app]. More spending on advertising and selection is needed, while existing supervisors carry extra duties that slow decisions [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Internal recruitment works only when existing staff have the required skills",
             "A shortage of qualified applicants increases time and cost of filling vacancies"
           ],
           "application_max_2": [
-            "Nine supervisor posts, six internal applicants, only two qualified",
-            "Frozen meals production in Lahore"
+            "Lahore Foods advertised 9 posts internally, drew 6 applicants and found only 2 qualified",
+            "Filling the remaining 7 posts may need an agency charging £1,800"
           ],
           "analysis_max_2": [
             "Seven posts remain unfilled leaving teams short of supervision",
@@ -539992,14 +539992,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Winnipeg Cover Ltd of 23 agents giving clients outdated advice.",
-        "model_answer": "Outdated advice can leave clients with unsuitable insurance and cause complaints [k]. Twenty-three agents at Winnipeg Cover gave clients outdated advice after policy changes arrived by memo [app]. Clients may discover poor cover when claiming, damaging trust and prompting refunds or compensation [an].\n\nAdvice errors also expose an insurer to regulatory scrutiny and lost sales [k]. Winnipeg Cover employs 140 agents and 12 managers serving policyholders in Canada [app]. Regulators could impose penalties, while unhappy clients move to rivals and reduce renewal income [an].",
+        "model_answer": "Outdated advice can leave clients with unsuitable insurance and cause complaints [k]. 23 of Winnipeg Cover's 140 agents gave clients outdated advice after policy changes arrived by memo [app]. Clients may discover poor cover when claiming, damaging trust and prompting refunds or compensation [an].\n\nAdvice errors also expose an insurer to regulatory scrutiny and lost sales [k]. Winnipeg Cover employs 140 agents and 12 managers serving policyholders in Canada [app]. Regulators could impose penalties, while unhappy clients move to rivals and reduce renewal income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Outdated advice leaves clients with unsuitable cover and complaints",
             "Advice errors expose an insurer to regulatory scrutiny and lost sales"
           ],
           "application_max_2": [
-            "23 agents gave outdated advice after policy changes arrived by memo",
+            "23 of Winnipeg Cover's 140 agents gave clients outdated advice after policy changes arrived by memo",
             "140 agents, 12 managers and 90 policyholders"
           ],
           "analysis_max_2": [
@@ -549804,15 +549804,15 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Thornefield Bakery of sales being flat this year.",
-        "model_answer": "Flat sales mean the business earns no extra revenue from its existing empanada range [k]. Thornefield Bakery is a partnership in Buenos Aires whose sales have been flat this year [app]. Costs may still rise, so profit could fall and partners receive lower returns [an].\n\nStagnant demand can also signal that customers want change or new rivals are attracting buyers [k]. The bakery sells empanadas and is considering a new spicy filling [app]. Without new appeal, customers may drift to competitors and sales may decline further [an].",
+        "model_answer": "Flat sales mean the business earns no extra revenue from its existing empanada range [k]. Sales have been flat and only 17 customers replied to its feedback form [app]. Costs may still rise, so profit could fall and partners receive lower returns [an].\n\nStagnant demand can also signal that customers want change or new rivals are attracting buyers [k]. The partners are weighing a £560 panel of 28 people against a £220 survey [app]. Without new appeal, customers may drift to competitors and sales may decline further [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Flat sales mean no extra revenue from the existing product range",
             "Stagnant demand can signal customers want change or rivals are attracting buyers"
           ],
           "application_max_2": [
-            "Partnership in Buenos Aires with sales flat this year",
-            "Empanadas and a planned new spicy filling"
+            "Sales have been flat and only 17 customers replied to its feedback form",
+            "The partners are weighing a £560 panel of 28 people against a £220 survey"
           ],
           "analysis_max_2": [
             "Costs may rise so profit and partners' returns could fall",
@@ -574764,7 +574764,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why a high repeat purchase rate matters to Alpine Crest Outfitters Ltd.",
-        "model_answer": "Repeat customers provide reliable revenue without the cost of winning them again [k]. Six thousand of Alpine Crest Outfitters' 8,000 customers buy again each ski season [app]. Steady repeat sales cover winter costs and give the business a base that a new rival must challenge [an].\n\nCustomers who return are more likely to recommend the brand to others [k]. Alpine sells ski jackets in Innsbruck with the highest local repeat rate [app]. Positive word of mouth brings new buyers at low cost, strengthening its position against the entering rival [an].",
+        "model_answer": "Repeat customers provide reliable revenue without the cost of winning them again [k]. Six thousand of Alpine Crest Outfitters' 8,000 customers buy again each ski season [app]. Steady repeat sales cover winter costs and give the business a base that a new rival must challenge [an].\n\nCustomers who return are more likely to recommend the brand to others [k]. The 6,000 returning customers give the highest local repeat rate [app]. Positive word of mouth brings new buyers at low cost, strengthening its position against the entering rival [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Repeat customers provide reliable revenue without winning them again",
@@ -574772,7 +574772,7 @@
           ],
           "application_max_2": [
             "6,000 of 8,000 customers buy again each ski season",
-            "Highest local repeat rate for ski jackets in Innsbruck"
+            "The 6,000 returning customers give the highest local repeat rate"
           ],
           "analysis_max_2": [
             "Steady repeat sales cover winter costs and form a base against a rival",
@@ -585144,7 +585144,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Tamarind Trading Ltd of sales stalling at 8,000 baskets a year.",
-        "model_answer": "Stalled sales mean the business cannot grow its revenue from existing gift shop buyers [k]. Tamarind Trading sells 8,000 woven baskets a year at £28 with sales flat [app]. If costs rise while revenue stays fixed, profit and owner income are squeezed [an].\n\nFlat demand can leave the importer exposed if gift shops reduce orders [k]. Tamarind imports woven baskets into Nairobi and sells through gift shops [app]. A downturn in one shop's orders could cut sales further, so finding new buyers matters [an].",
+        "model_answer": "Stalled sales mean the business cannot grow its revenue from existing gift shop buyers [k]. Tamarind Trading sells 8,000 woven baskets a year at £28 with sales flat [app]. If costs rise while revenue stays fixed, profit and owner income are squeezed [an].\n\nFlat demand can leave the importer exposed if gift shops reduce orders [k]. A £36,000-a-year sales agent is expected to win 1,500 extra orders because the 8,000-basket market has stalled [app]. A downturn in one shop's orders could cut sales further, so finding new buyers matters [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Stalled sales prevent revenue growth from existing buyers",
@@ -585152,7 +585152,7 @@
           ],
           "application_max_2": [
             "8,000 woven baskets a year at £28 with sales flat",
-            "Imports in Nairobi sold to gift shops"
+            "A £36,000-a-year sales agent is expected to win 1,500 extra orders because the 8,000-basket market has stalled"
           ],
           "analysis_max_2": [
             "Rising costs with fixed revenue squeeze profit and owner income",
@@ -585524,7 +585524,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the seasonal rise in June sales affects Cobblewick Shoes Ltd's planning.",
-        "model_answer": "Seasonal demand means production and stock must be ready before the June peak [k]. Cobblewick Shoes sells 21,000 pairs a year at £30 and sales rise every June before summer [app]. The business must build sandal stock earlier, using cash before higher June sales arrive [an].\n\nSeasonality creates uneven cash flow through the year [k]. Owner Layla Haddad sells leather sandals in Cairo with a predictable summer rise [app]. Lower cash receipts before June must cover materials and wages, so reserves or short-term finance may be needed [an].",
+        "model_answer": "Seasonal demand means production and stock must be ready before the June peak [k]. Cobblewick Shoes sells 21,000 pairs a year at £30 and sales rise every June before summer [app]. The business must build sandal stock earlier, using cash before higher June sales arrive [an].\n\nSeasonality creates uneven cash flow through the year [k]. A 12% growth forecast would mean buying more stock before the June peak [app]. Lower cash receipts before June must cover materials and wages, so reserves or short-term finance may be needed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Seasonal demand requires production and stock before the peak",
@@ -585532,7 +585532,7 @@
           ],
           "application_max_2": [
             "21,000 pairs a year at £30; sales rise every June before summer",
-            "Leather sandals sold in Cairo under Layla Haddad"
+            "A 12% growth forecast would mean buying more stock before the June peak"
           ],
           "analysis_max_2": [
             "Building sandal stock earlier uses cash before higher June sales arrive",
@@ -595824,7 +595824,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Dendron Glass Ltd of a 3% rejection rate.",
-        "model_answer": "Rejected bottles waste glass, energy and furnace time already spent [k]. Dendron Glass produces 16,000 bottles a day and rejects 3% for bubbles, costing £1 each in materials [app]. Every smashed bottle loses its £1 material cost and the £2 contribution a good bottle earns [an].\n\nPoor quality also risks losing drink company contracts [k]. A drinks company has already rejected a Dendron shipment for bubbles [app]. Loss of trust may prompt buyers to order from rival bottle makers, cutting future sales [an].",
+        "model_answer": "Rejected bottles waste glass, energy and furnace time already spent [k]. Dendron Glass produces 16,000 bottles a day and rejects 3% for bubbles, costing £1 each in materials [app]. Every smashed bottle loses its £1 material cost and the £2 contribution a good bottle earns [an].\n\nPoor quality also risks losing drink company contracts [k]. A drinks company has rejected a shipment, and 3% of its 16,000 daily bottles are smashed for bubbles [app]. Loss of trust may prompt buyers to order from rival bottle makers, cutting future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Rejected bottles waste glass, energy and furnace time",
@@ -595832,7 +595832,7 @@
           ],
           "application_max_2": [
             "16,000 bottles a day with 3% rejected for bubbles at £1 materials each",
-            "Drinks company rejected a shipment; £2 contribution per good bottle"
+            "A drinks company has rejected a shipment, and 3% of its 16,000 daily bottles are smashed for bubbles"
           ],
           "analysis_max_2": [
             "Each smashed bottle loses £1 material and £2 contribution",
@@ -597074,7 +597074,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two benefits for Okehampton Wind Ltd of roof solar.",
-        "model_answer": "Solar panels generate electricity on site, reducing the need to buy grid power for production [k]. Okehampton Wind currently spends £30,000 a year on grid electricity to make turbine blade sections [app]. Roof solar could lower that energy bill and cut exposure to rising electricity prices [an].\n\nRenewable energy also improves a manufacturer's environmental reputation with buyers [k]. Okehampton Wind supplies turbine blades while local councils favour suppliers with strong environmental records [app]. Lower emissions and green credentials may help it win or keep council-linked contracts [an].",
+        "model_answer": "Solar panels generate electricity on site, reducing the need to buy grid power for production [k]. Okehampton Wind currently spends £30,000 a year on grid electricity to make turbine blade sections [app]. Roof solar could lower that energy bill and cut exposure to rising electricity prices [an].\n\nRenewable energy also improves a manufacturer's environmental reputation with buyers [k]. Local councils favour strong environmental records, while the plant wastes 12% of its resin during curing [app]. Lower emissions and green credentials may help it win or keep council-linked contracts [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Solar panels generate on-site electricity and reduce grid purchases",
@@ -597082,7 +597082,7 @@
           ],
           "application_max_2": [
             "£30,000 a year spent on grid electricity for turbine blade sections",
-            "Local councils favour suppliers with strong environmental records"
+            "Local councils favour strong environmental records, while the plant wastes 12% of its resin during curing"
           ],
           "analysis_max_2": [
             "Roof solar lowers energy bills and exposure to price rises",
@@ -603508,19 +603508,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Yarmouth Nets Ltd might be making a loss from 250 nets a year.",
-        "model_answer": "Profit depends on total contribution covering fixed costs [k]. Yarmouth Nets sells 250 nets a year at £260 with variable cost £140 and fixed costs £50,000 [app]. Each net contributes £120, giving £30,000 total, which is £20,000 short of fixed costs [an].\n\nA business can reduce a loss by raising contribution per unit or increasing sales volume [k]. The 12 net-makers currently complete 250 custom nets a year [app]. More nets or a higher price would shrink the loss, while unchanged output leaves it exposed [an].",
+        "model_answer": "Yarmouth's 250 custom nets bring in £30,000 of contribution against £50,000 fixed costs [k]. Each £260 net costs £140 in materials and labour, leaving £120 [app]. Total contribution falls £20,000 short of fixed costs, so the business makes a £20,000 loss [an].\n\nA loss continues unless contribution rises enough to cover fixed costs [k]. Yarmouth needs about 417 nets at £120 to break even, but 12 net-makers produce 250 a year [app]. Selling more nets or raising contribution per net would reduce the loss, while 250 leaves a shortfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit depends on total contribution covering fixed costs",
-            "A loss can be reduced by raising contribution per unit or sales volume"
+            "250 custom nets bring £30,000 contribution against £50,000 fixed costs",
+            "A loss continues unless contribution rises enough to cover fixed costs"
           ],
           "application_max_2": [
-            "250 nets a year at £260 with variable cost £140",
-            "Fixed costs of £50,000 and 12 net-makers"
+            "Each £260 net costs £140 in materials and labour, leaving £120",
+            "12 net-makers produce 250 nets a year against 417 needed to break even"
           ],
           "analysis_max_2": [
-            "£120 contribution per net gives £30,000, £20,000 short of fixed costs",
-            "More nets or a higher price would shrink the loss"
+            "Contribution falls £20,000 short, so Yarmouth makes a £20,000 loss",
+            "More nets or higher contribution would reduce the loss"
           ]
         },
         "qwen_marking_keys": {
@@ -609959,19 +609959,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Harbourside sells 4,500 packs at £140 with variable cost £55 and fixed costs £289,000 [app]. Each pack contributes £85, giving £382,500 total contribution and £93,500 annual profit [an].\n\nBreak-even shows the sales volume needed before profit starts [k]. Harbourside freezes white fish in Aberdeen with a modern cold store [app]. Selling 4,500 packs is 1,100 packs above its 3,400-pack break-even, so sales can fall before a loss [an].",
+        "model_answer": "Harbourside earns £85 from each of the 4,500 packs it freezes, producing £382,500 total contribution [k]. Packs sell for £140 with £55 of variable cost, and fixed costs run to £289,000 [app]. After fixed costs, the annual profit is £93,500 [an].\n\nProfit is exposed because the £289,000 fixed costs must be covered before any gain arises [k]. Harbourside needs 3,400 packs to break even, so 4,500 packs give only a 1,100-pack cushion [app]. Losing those 1,100 packs would remove the entire £93,500 profit while fixed cold-store costs continue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Break-even shows the sales volume needed before profit starts"
+            "Harbourside earns £85 contribution from each of 4,500 frozen packs",
+            "The £289,000 fixed costs must be covered before any gain arises"
           ],
           "application_max_2": [
-            "4,500 packs at £140 with variable cost £55",
-            "Fixed costs £289,000 and modern cold store in Aberdeen"
+            "4,500 packs at £140 with £55 variable cost",
+            "3,400 packs needed to break even, leaving a 1,100-pack cushion"
           ],
           "analysis_max_2": [
-            "£85 contribution gives £382,500 total and £93,500 profit",
-            "Output is 1,100 packs above the 3,400-pack break-even"
+            "£382,500 total contribution leaves £93,500 profit after fixed costs",
+            "Losing 1,100 packs would remove the entire £93,500 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -611741,19 +611741,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Trentside Engineering Ltd's profit is affected by its fixed costs and output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Trentside sells 8,400 brackets at £60 with variable cost £20 and fixed costs £264,000 [app]. Each bracket contributes £40, giving £336,000 total contribution and £72,000 annual profit [an].\n\nFixed costs create risk because they remain payable if output falls [k]. Trentside Engineering produces metal brackets in Derby on a £264,000 fixed cost base [app]. A fall of 1,000 brackets removes £40,000 contribution, sharply reducing that profit [an].",
+        "model_answer": "Trentside's 8,400 brackets each earn £40 contribution, giving £336,000 before fixed costs [k]. The brackets sell for £60 and cost £20 in variable costs, while fixed costs are £264,000 [app]. That leaves £72,000 annual profit after the £264,000 fixed costs [an].\n\nDesign errors also reduce profit because faulty drawings lead to wasted brackets and rework [k]. About 3% of Trentside's drawings contain errors reaching the workshop [app]. That rework uses variable cost and capacity without earning fresh revenue, cutting the £72,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs create risk because they remain payable if output falls"
+            "Trentside earns £40 contribution from each of its 8,400 brackets, giving £336,000 before fixed costs",
+            "Design errors reduce profit because faulty drawings cause wasted brackets and rework"
           ],
           "application_max_2": [
-            "8,400 brackets at £60 with variable cost £20",
-            "Fixed costs of £264,000 in Derby"
+            "Brackets sell for £60 with £20 variable cost and £264,000 fixed costs",
+            "About 3% of drawings contain errors reaching the workshop"
           ],
           "analysis_max_2": [
-            "£40 contribution per bracket gives £336,000 total and £72,000 profit",
-            "A fall of 1,000 brackets removes £40,000 contribution"
+            "That leaves £72,000 annual profit after the £264,000 fixed costs",
+            "Rework uses variable cost and capacity, cutting the £72,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -612745,19 +612745,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lonsdale Print Ltd's profit is affected by producing 3,900 brochures a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Lonsdale sells 3,900 brochures at £200 with variable cost £78 and fixed costs £353,800 [app]. Each brochure contributes £122, giving £475,800 total contribution and £122,000 annual profit [an].\n\nSpare capacity can allow more contribution without adding fixed costs [k]. Lonsdale's press runs 90% of the time in Preston [app]. Winning extra orders would add £122 contribution per brochure and raise profit, while idle time leaves opportunity unused [an].",
+        "model_answer": "Lonsdale's 3,900 brochures generate £475,800 of contribution against fixed costs of £353,800 [k]. Each £200 brochure leaves £122 after £78 of variable printing cost [app]. The resulting annual profit is £122,000 [an].\n\nThe press's spare capacity offers a way to raise profit without extra fixed costs [k]. Lonsdale's press runs at 90% of capacity, leaving room for more orders [app]. Every additional brochure won would add £122 contribution, whereas leaving that capacity idle forfeits potential profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Spare capacity can allow more contribution without adding fixed costs"
+            "3,900 brochures generate £475,800 contribution against £353,800 fixed costs",
+            "Spare capacity offers a way to raise profit without extra fixed costs"
           ],
           "application_max_2": [
-            "3,900 brochures at £200 with variable cost £78",
-            "Fixed costs £353,800 and a press running 90% of the time"
+            "Each £200 brochure leaves £122 after £78 variable printing cost",
+            "Press runs at 90% of capacity, leaving room for more orders"
           ],
           "analysis_max_2": [
-            "£122 contribution gives £475,800 total and £122,000 profit",
-            "Extra orders add £122 contribution each while idle time leaves opportunity unused"
+            "Annual profit is £122,000",
+            "Every additional brochure adds £122 contribution while idle capacity forfeits profit"
           ]
         },
         "qwen_marking_keys": {
@@ -613120,19 +613120,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
-        "model_answer": "Contribution per loaf is the selling price minus variable cost, and it must cover fixed costs [k]. Lindenvale sells loaves at £150 with a variable cost of £58 and fixed costs of £303,600 [app]. Each loaf contributes £92, giving £395,600 from 4,300 loaves and an annual profit of £92,000 [an].\n\nProfit is sensitive to changes in output because fixed costs stay the same [k]. Lindenvale supplies 30 shop accounts from its Leeds bakery [app]. If output falls, each lost loaf removes £92 contribution, quickly turning profit into a loss [an].",
+        "model_answer": "The £92 difference between Lindenvale's £150 price and £58 variable cost is the contribution each loaf makes [k]. Across 4,300 loaves it gives £395,600 towards fixed costs of £303,600 [app]. After fixed costs, annual profit is £92,000 [an].\n\nFixed costs make that £92 contribution essential for reaching break-even [k]. Lindenvale needs 3,300 loaves to cover £303,600 fixed costs, so its 4,300 output gives a 1,000-loaf margin [app]. Losing 1,000 sales would wipe out the £92,000 profit, showing how sensitive profit is to price and cost changes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Contribution per loaf is selling price minus variable cost and must cover fixed costs",
-            "Profit is sensitive to output changes because fixed costs stay the same"
+            "£92 difference between £150 price and £58 variable cost is contribution per loaf",
+            "Fixed costs make the £92 contribution essential for reaching break-even"
           ],
           "application_max_2": [
-            "Selling price £150, variable cost £58 and fixed costs £303,600",
-            "4,300 loaves a year and 30 shop accounts"
+            "4,300 loaves give £395,600 towards £303,600 fixed costs",
+            "3,300 loaves needed to break even, leaving a 1,000-loaf margin"
           ],
           "analysis_max_2": [
-            "£92 contribution per loaf gives £395,600 total and £92,000 profit",
-            "Each lost loaf removes £92 contribution and can turn profit into a loss"
+            "After fixed costs, annual profit is £92,000",
+            "Losing 1,000 sales would wipe out the £92,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -614867,19 +614867,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how producing 2,500 jars a year at £300 affects Fennmore Glass Ltd's profit.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Fennmore Glass sells 2,500 jars at £300 with variable cost £130 and fixed costs £323,000 [app]. Each jar contributes £170, giving £425,000 total contribution and £102,000 profit [an].\n\nHigh fixed costs make the business sensitive to changes in output and waste [k]. The Wroclaw plant makes glass jars while 25% of glass is discarded as broken pieces [app]. Each jar not sold loses £170 contribution, so reducing waste helps protect profit [an].",
+        "model_answer": "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000 towards costs [k]. Each jar sells for £300 with £130 of variable cost, and fixed costs are £323,000 [app]. After £323,000 fixed costs, annual profit is £102,000 [an].\n\nWaste raises cost per saleable jar because broken glass earns no revenue [k]. Fennmore discards 25% of its glass as broken pieces during production [app]. That waste adds variable cost without raising output, reducing the £102,000 profit unless fewer jars are broken [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "High fixed costs make profit sensitive to output and waste"
+            "Fennmore earns £170 contribution per jar, so 2,500 jars produce £425,000",
+            "Waste raises cost per saleable jar because broken glass earns no revenue"
           ],
           "application_max_2": [
-            "2,500 jars at £300 with variable cost £130",
-            "Fixed costs £323,000 and 25% of glass discarded"
+            "2,500 jars at £300 with £130 variable cost and £323,000 fixed costs",
+            "25% of glass discarded as broken pieces during production"
           ],
           "analysis_max_2": [
-            "£170 contribution per jar gives £425,000 total and £102,000 profit",
-            "Each jar not sold loses £170 contribution so reducing waste protects profit"
+            "After £323,000 fixed costs, annual profit is £102,000",
+            "Waste adds variable cost without raising output, reducing the £102,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -615121,19 +615121,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Ripon Foods Ltd's output of 6,000 jars affects its annual profit.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Ripon Foods sells 6,000 jars at £90 with variable cost £36 and fixed costs £259,200 [app]. Each jar contributes £54, giving £324,000 total contribution and £64,800 annual profit [an].\n\nFixed costs make profit sensitive to changes in sauce output [k]. Ripon produces chilled sauces for supermarkets from its Ripon factory [app]. A fall in output would reduce contribution by £54 a jar while fixed costs remain [an].",
+        "model_answer": "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars [k]. The £90 selling price less £36 variable cost leaves £54 per jar against £259,200 fixed costs [app]. Annual profit is therefore £64,800 [an].\n\nQuality failures such as mislabelled or recalled jars reduce the profit earned from that output [k]. About 8% of Ripon's jars are mislabelled and 12 batches were recalled last year [app]. Recall costs and lost sales cut into the £64,800 profit and can reduce future orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs make profit sensitive to changes in output"
+            "Ripon earns £54 contribution on each jar, giving £324,000 from 6,000 jars",
+            "Quality failures such as mislabelled or recalled jars reduce profit"
           ],
           "application_max_2": [
-            "6,000 jars at £90 with variable cost £36",
-            "Fixed costs £259,200 for chilled sauces"
+            "6,000 jars at £90 with £36 variable cost and £259,200 fixed costs",
+            "About 8% of jars mislabelled and 12 batches recalled last year"
           ],
           "analysis_max_2": [
-            "£54 contribution gives £324,000 total and £64,800 profit",
-            "A fall in output reduces contribution by £54 a jar while fixed costs remain"
+            "Annual profit is £64,800",
+            "Recall costs and lost sales cut into the £64,800 profit and can reduce future orders"
           ]
         },
         "qwen_marking_keys": {
@@ -617976,19 +617976,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Lavenham Logistics Ltd's contract price of £18 affects its profit.",
-        "model_answer": "A fixed contract price sets the contribution earned from each consignment [k]. Lavenham Logistics handles 12,000 consignments at £18 with variable cost £9 and fixed costs £60,000 [app]. Each consignment contributes £9, giving £108,000 total contribution and £48,000 annual profit [an].\n\nFixed prices limit the firm's ability to pass higher delivery costs to retailers [k]. Lavenham's £18 price is set by contract while packing and delivery cost £9 a unit [app]. If fuel or wage costs rise, the £9 contribution falls and profit shrinks unless costs are controlled [an].",
+        "model_answer": "A fixed £18 per consignment sets Lavenham's contribution and profit [k]. Each of its 12,000 consignments costs £9 in packing and delivery, leaving £9 contribution [app]. That gives £108,000, covering £60,000 fixed costs and leaving £48,000 annual profit [an].\n\nLinking the £18 price in a contract stops Lavenham passing higher delivery costs to retailers [k]. Packing and delivery already absorb £9 of the £18 price [app]. If packing and delivery costs rise, the £9 contribution shrinks and the £48,000 profit falls unless retailers pay more [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price sets contribution earned per consignment",
-            "Fixed prices limit the firm's ability to pass higher costs to retailers"
+            "A fixed contract price sets Lavenham contribution and profit per consignment",
+            "Linking the £18 price in a contract stops Lavenham passing higher delivery costs to retailers"
           ],
           "application_max_2": [
-            "12,000 consignments at £18 with variable cost £9",
-            "Fixed costs £60,000 and three dispatch bays in Rotterdam"
+            "12,000 consignments at £18 with £9 packing and delivery cost",
+            "Packing and delivery consume £9 of the £18 price"
           ],
           "analysis_max_2": [
-            "£9 contribution gives £108,000 total and £48,000 profit",
-            "If fuel or wage costs rise the £9 contribution and profit fall"
+            "£9 contribution gives £108,000, leaving £48,000 profit after £60,000 fixed costs",
+            "Rising packing and delivery costs shrink contribution and reduce the £48,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -621194,19 +621194,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Cramlington Sensors Ltd makes a profit from 40,000 sensors a year.",
-        "model_answer": "Profit is total contribution after variable costs minus fixed costs [k]. Cramlington Sensors sells 40,000 sensors at £7.50 with variable cost £3.75 and fixed costs £100,000 [app]. Each sensor contributes £3.75, giving £150,000 total contribution and £50,000 annual profit [an].\n\nFixed costs mean output must stay above break-even to avoid a loss [k]. Cramlington runs three lines producing 40,000 units a year in Seoul [app]. Break-even is about 26,667 sensors, so falling sales would quickly squeeze profit [an].",
+        "model_answer": "Cramlington makes a £3.75 contribution on every sensor, giving £150,000 from 40,000 units [k]. Sensors sell for £7.50 and cost £3.75 each in silicon and casings [app]. After £100,000 fixed costs, the firm earns £50,000 annual profit [an].\n\nFixed costs mean profit only begins once output passes a break-even threshold [k]. Cramlington needs about 26,667 sensors to cover £100,000, so 40,000 units give a 13,333-sensor cushion [app]. Each lost sensor removes £3.75 contribution, so a fall of 13,333 units would wipe out the £50,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit is total contribution after variable costs minus fixed costs",
-            "Fixed costs mean output must stay above break-even to avoid a loss"
+            "Cramlington makes £3.75 contribution on every sensor, giving £150,000 from 40,000 units",
+            "Fixed costs mean profit begins only once output passes break-even"
           ],
           "application_max_2": [
-            "40,000 sensors at £7.50 with variable cost £3.75",
-            "Fixed costs of £100,000 and three production lines"
+            "40,000 sensors at £7.50 with £3.75 variable cost",
+            "About 26,667 sensors needed to cover £100,000 fixed costs, leaving a 13,333-sensor cushion"
           ],
           "analysis_max_2": [
-            "£3.75 contribution per sensor gives £150,000 total and £50,000 profit",
-            "Break-even is about 26,667 sensors so falling sales squeeze profit"
+            "After £100,000 fixed costs, the firm earns £50,000 annual profit",
+            "A fall of 13,333 units would wipe out the £50,000 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -621321,19 +621321,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how selling 150,000 shirts a year at £2.80 affects Dunbar Textiles Ltd's profit.",
-        "model_answer": "Profit is total contribution after variable costs less fixed costs [k]. Dunbar Textiles sells 150,000 shirts at £2.80 with variable cost £1.40 and fixed costs £105,000 [app]. Each shirt contributes £1.40, giving £210,000 total contribution and £105,000 annual profit [an].\n\nA low selling price means small cost changes strongly affect profit [k]. Dunbar dyes cotton shirts in Dhaka using three washing lines [app]. If water or dye costs rise by a small amount per shirt, the £105,000 profit could be quickly reduced [an].",
+        "model_answer": "Profit comes from contribution on each shirt sold, less annual fixed costs [k]. Dunbar sells 150,000 shirts at £2.80 with a £1.40 variable cost and £105,000 fixed costs [app]. Each shirt leaves £1.40, giving £210,000 contribution and £105,000 annual profit [an].\n\nA thin contribution margin makes profit sensitive to small changes in variable cost [k]. Dunbar's £2.80 price is only twice the £1.40 cost of cotton and dye for each shirt [app]. Any rise in cotton or dye cost would absorb much of the £105,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit is total contribution after variable costs less fixed costs",
-            "A low selling price means small cost changes strongly affect profit"
+            "Profit comes from contribution earned on each shirt sold, less annual fixed costs",
+            "A thin contribution margin makes profit sensitive to small changes in variable cost"
           ],
           "application_max_2": [
-            "150,000 shirts at £2.80 with variable cost £1.40",
-            "Fixed costs £105,000 and three washing lines"
+            "150,000 shirts at £2.80 with £1.40 variable cost and £105,000 fixed costs",
+            "£2.80 price is only twice the £1.40 cotton and dye cost per shirt"
           ],
           "analysis_max_2": [
             "£1.40 contribution per shirt gives £210,000 total and £105,000 profit",
-            "Small rises in water or dye costs per shirt could quickly reduce profit"
+            "Any rise in cotton or dye cost would absorb a large share of profit"
           ]
         },
         "qwen_marking_keys": {
@@ -623044,19 +623044,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Rossendale Footwear Ltd's profit is affected by its fixed costs and 70,000-unit output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Rossendale sells 70,000 shoes at £5.40 with variable cost £2.70 and fixed costs £108,000 [app]. Each shoe contributes £2.70, giving £189,000 total contribution and £81,000 annual profit [an].\n\nLow selling prices mean faulty stitching can quickly reduce profit [k]. Rossendale stitches leather shoes on two lines in Florence [app]. Each faulty shoe that cannot be sold loses £2.70 contribution, so quality directly affects the £81,000 profit [an].",
+        "model_answer": "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000 in total [k]. Each shoe sells for £5.40 and costs £2.70 in leather and soles, while fixed costs are £108,000 [app]. Annual profit is £81,000 once fixed costs are paid [an].\n\nMargin of safety shows how far output can fall before a loss appears [k]. Rossendale needs 40,000 shoes to cover £108,000 fixed costs, so 70,000 output provides a 30,000-shoe cushion [app]. A fall of 30,000 sales would remove £81,000 contribution and leave only break-even output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Low selling prices mean faulty stitching can quickly reduce profit"
+            "Rossendale earns £2.70 contribution on each of its 70,000 shoes, giving £189,000",
+            "Margin of safety shows how far output can fall before a loss appears"
           ],
           "application_max_2": [
-            "70,000 shoes at £5.40 with variable cost £2.70",
-            "Fixed costs £108,000 on two lines in Florence"
+            "70,000 shoes at £5.40 with £2.70 variable cost and £108,000 fixed costs",
+            "40,000 shoes needed to cover £108,000 fixed costs, giving a 30,000-shoe cushion"
           ],
           "analysis_max_2": [
-            "£2.70 contribution gives £189,000 total and £81,000 profit",
-            "Each unsold faulty shoe loses £2.70 contribution"
+            "Annual profit is £81,000 once fixed costs are paid",
+            "A fall of 30,000 sales would remove £81,000 contribution and leave break-even output"
           ]
         },
         "qwen_marking_keys": {
@@ -629036,19 +629036,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Tavistock Tours Ltd's profit is affected by carrying 26,000 passengers a year.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Tavistock Tours carries 26,000 passengers at £13 with variable cost £6.50 and fixed costs £84,500 [app]. Each ticket contributes £6.50, giving £169,000 total contribution and £84,500 annual profit [an].\n\nFixed costs create a break-even level that passenger numbers must exceed [k]. Tavistock runs coach tours from one depot in Durban [app]. Break-even is 13,000 passengers, so its 26,000 passengers give a 13,000-passenger safety margin [an].",
+        "model_answer": "Tavistock collects £6.50 from each of its 26,000 passengers after paying fuel and guide costs [k]. Tickets cost £13 and variable cost is £6.50, yielding £169,000 total contribution [app]. After £84,500 fixed costs, annual profit is £84,500 [an].\n\nBecause fixed costs are fixed, the first 13,000 passengers only cover them [k]. Tavistock's 26,000 passengers lie 13,000 above its break-even number [app]. The extra 13,000 passengers each add £6.50 profit, so losing any sales reduces the £84,500 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs create a break-even level that passenger numbers must exceed"
+            "Tavistock collects £6.50 from each of its 26,000 passengers after fuel and guide costs",
+            "The first 13,000 passengers only cover fixed costs"
           ],
           "application_max_2": [
-            "26,000 passengers at £13 with variable cost £6.50",
-            "Fixed costs £84,500 for coach tours in Durban"
+            "26,000 passengers at £13 with £6.50 variable cost yielding £169,000 contribution",
+            "26,000 passengers lie 13,000 above break-even"
           ],
           "analysis_max_2": [
-            "£6.50 contribution gives £169,000 total and £84,500 profit",
-            "13,000-passenger break-even gives a 13,000-passenger safety margin"
+            "After £84,500 fixed costs, annual profit is £84,500",
+            "The extra 13,000 passengers each add £6.50 profit, so losing sales reduces the £84,500 profit"
           ]
         },
         "qwen_marking_keys": {
@@ -630683,7 +630683,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Nelson Eco Packaging Ltd of supply shortages in recycled paper.",
-        "model_answer": "A shortage of recycled paper forces a manufacturer to buy costlier or less sustainable raw material [k]. Nelson Eco Packaging makes 500,000 cartons a year and uses 18% virgin fibre due to supply shortages [app]. Buying extra virgin fibre raises environmental impact and may lift material costs [an].\n\nSupply uncertainty also threatens production continuity for a large carton maker [k]. Nelson produces cartons from recycled paper in New Zealand [app]. If recycled paper runs short, output could slow and customers might wait or switch suppliers [an].",
+        "model_answer": "A shortage of recycled paper forces a manufacturer to buy costlier or less sustainable raw material [k]. Nelson Eco Packaging makes 500,000 cartons a year and uses 18% virgin fibre due to supply shortages [app]. Buying extra virgin fibre raises environmental impact and may lift material costs [an].\n\nSupply uncertainty also threatens production continuity for a large carton maker [k]. Its 500,000-carton annual output depends on a steady supply of recycled paper [app]. If recycled paper runs short, output could slow and customers might wait or switch suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A shortage of recycled paper forces the use of costlier or less sustainable material",
@@ -630691,7 +630691,7 @@
           ],
           "application_max_2": [
             "500,000 cartons a year and 18% virgin fibre due to shortages",
-            "Cardboard cartons made from recycled paper in New Zealand"
+            "Its 500,000-carton annual output depends on a steady supply of recycled paper"
           ],
           "analysis_max_2": [
             "Extra virgin fibre raises environmental impact and may lift material costs",
@@ -630812,19 +630812,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Profit equals total contribution minus fixed costs [k]. Porto Footwear sells 20,000 pairs at £85 with variable cost £45 and fixed costs £640,000 [app]. Each pair contributes £40, giving £800,000 total contribution and £160,000 annual profit [an].\n\nFixed costs require enough sales volume to reach break-even [k]. Porto makes leather shoes in Portugal on a £640,000 fixed cost base [app]. Break-even is 16,000 pairs, so current output provides a 4,000-pair buffer before losses begin [an].",
+        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe heavy £640,000 fixed cost base makes profit vulnerable to a fall in output [k]. Porto needs 16,000 pairs to break even, so current output is only 4,000 pairs above that level [app]. Losing 4,000 pairs of sales would remove £160,000 contribution and erase the entire profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Profit equals total contribution minus fixed costs",
-            "Fixed costs require enough sales volume to reach break-even"
+            "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
+            "The heavy £640,000 fixed cost base makes profit vulnerable to a fall in output"
           ],
           "application_max_2": [
-            "20,000 pairs at £85 with variable cost £45",
-            "Fixed costs £640,000 for leather shoes in Portugal"
+            "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
+            "16,000 pairs needed to break even, leaving a 4,000-pair cushion"
           ],
           "analysis_max_2": [
-            "£40 contribution gives £800,000 total and £160,000 profit",
-            "16,000-pair break-even leaves a 4,000-pair buffer before losses"
+            "The remaining annual profit is £160,000",
+            "Losing 4,000 pairs would remove £160,000 contribution and erase profit"
           ]
         },
         "qwen_marking_keys": {
@@ -631962,7 +631962,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Chittagong Garments Ltd benefits from running three flow lines.",
-        "model_answer": "Flow production spreads fixed costs over large volumes and raises output per machine [k]. Chittagong Garments runs three flow lines with 150 sewing machines producing 60,000 shirts a month [app]. High output supports export orders and can lower average cost per T-shirt [an].\n\nMass production also depends on consistent products and reliable scheduling [k]. The factory makes cotton T-shirts for export using specialised flow lines [app]. Disruptions or varied designs slow the line, so stable orders protect output and delivery dates [an].",
+        "model_answer": "Flow production spreads fixed costs over large volumes and raises output per machine [k]. Chittagong Garments runs three flow lines with 150 sewing machines producing 60,000 shirts a month [app]. High output supports export orders and can lower average cost per T-shirt [an].\n\nMass production also depends on consistent products and reliable scheduling [k]. A new order for 10,000 differently coloured shirts would require frequent line changes on those flow lines [app]. Disruptions or varied designs slow the line, so stable orders protect output and delivery dates [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Flow production spreads fixed costs over volume and raises output per machine",
@@ -631970,7 +631970,7 @@
           ],
           "application_max_2": [
             "Three flow lines with 150 sewing machines",
-            "60,000 cotton T-shirts a month for export"
+            "A new order for 10,000 differently coloured shirts would require frequent line changes on those flow lines"
           ],
           "analysis_max_2": [
             "High output supports export orders and lowers average cost per T-shirt",
@@ -644963,7 +644963,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Belfast Linen Crafts of having only £9,000 retained profit towards a £36,000 van.",
-        "model_answer": "A funding gap forces a business to raise external finance, which usually adds cost [k]. Belfast Linen Crafts needs £36,000 for a delivery van but has only £9,000 retained profit [app]. It must find £27,000 elsewhere, and interest or lease payments will reduce cash and profit [an].\n\nExternal finance also creates obligations that continue even when orders are steady [k]. Belfast Linen Crafts is a partnership weaving linen tableware for hotels [app]. If trade slows, fixed repayments still fall due, increasing financial risk for the partners [an].",
+        "model_answer": "A funding gap forces a business to raise external finance, which usually adds cost [k]. Belfast Linen Crafts needs £36,000 for a delivery van but has only £9,000 retained profit [app]. It must find £27,000 elsewhere, and interest or lease payments will reduce cash and profit [an].\n\nExternal finance also creates obligations that continue even when orders are steady [k]. The £27,000 gap could be borrowed at 6% over 3 years or leased [app]. If trade slows, fixed repayments still fall due, increasing financial risk for the partners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A funding gap forces a business to raise external finance at added cost",
@@ -644971,7 +644971,7 @@
           ],
           "application_max_2": [
             "£36,000 van needed with only £9,000 retained profit",
-            "Partnership weaving linen tableware for hotels in Belfast"
+            "The £27,000 gap could be borrowed at 6% over 3 years or leased"
           ],
           "analysis_max_2": [
             "Must find £27,000 elsewhere and interest or lease payments reduce cash and profit",
@@ -655190,7 +655190,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Chiang Mai Silk Works' operating profit is affected by its cost of sales and expenses.",
-        "model_answer": "Operating profit is gross profit minus operating expenses [k]. Chiang Mai Silk Works earns £560,000 revenue with cost of sales £224,000 and other operating expenses £180,000 [app]. Gross profit is £336,000, leaving operating profit of £156,000 [an].\n\nA strong gross margin gives more room to cover fixed operating costs [k]. The partnership weaves handmade scarves in Chiang Mai, Thailand [app]. Its 60% gross margin absorbs £180,000 expenses, but rising silk costs would reduce that buffer unless managed [an].",
+        "model_answer": "Operating profit is gross profit minus operating expenses [k]. Chiang Mai Silk Works earns £560,000 revenue with cost of sales £224,000 and other operating expenses £180,000 [app]. Gross profit is £336,000, leaving operating profit of £156,000 [an].\n\nA strong gross margin gives more room to cover fixed operating costs [k]. Raw silk costs have increased, and partners fear a 10% price rise could cut demand by 8% [app]. Its 60% gross margin absorbs £180,000 expenses, but rising silk costs would reduce that buffer unless managed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Operating profit is gross profit minus operating expenses",
@@ -655198,7 +655198,7 @@
           ],
           "application_max_2": [
             "£560,000 revenue and £224,000 cost of sales",
-            "£180,000 other operating expenses and handmade scarves in Chiang Mai"
+            "Raw silk costs have increased, and partners fear a 10% price rise could cut demand by 8%"
           ],
           "analysis_max_2": [
             "£336,000 gross profit leaves £156,000 operating profit",
@@ -656095,14 +656095,14 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two challenges Medellin Flower Exports Ltd faces shipping roses from Colombia.",
-        "model_answer": "Roses are perishable, so exporters need fast refrigerated transport to prevent spoilage [k]. Medellin Flower Exports ships roses from Medellin, Colombia [app]. Delays or poor refrigeration could destroy flowers and lose revenue [an].\n\nPerishable stock also ties up working capital that must be protected [k]. The company holds £120,000 of inventories among £300,000 current assets [app]. Unsold flowers can become worthless quickly, weakening the firm's liquidity if orders fall [an].",
+        "model_answer": "Roses are perishable, so exporters need fast refrigerated transport to prevent spoilage [k]. The exporter ships £1,200,000 of perishable roses a year [app]. Delays or poor refrigeration could destroy flowers and lose revenue [an].\n\nPerishable stock also ties up working capital that must be protected [k]. The company holds £120,000 of inventories among £300,000 current assets [app]. Unsold flowers can become worthless quickly, weakening the firm's liquidity if orders fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Roses are perishable so exporters need fast refrigerated transport",
             "Perishable stock ties up working capital that must be protected"
           ],
           "application_max_2": [
-            "Roses shipped from Medellin, Colombia",
+            "The exporter ships £1,200,000 of perishable roses a year",
             "Inventories £120,000 among £300,000 current assets"
           ],
           "analysis_max_2": [
@@ -674822,7 +674822,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how a £130,000 conveyor would be recorded in Ickleton Bricks Ltd's accounts.",
-        "model_answer": "A machine lasting several years is recorded as a non-current asset on the statement of financial position [k]. Ickleton Bricks would add the £130,000 conveyor to existing non-current assets of £610,000 [app]. Its cost is spread through annual depreciation rather than deducted from profit in one year [an].\n\nDepreciation reduces profit each year while the asset is used [k]. The conveyor helps make facing bricks in Reading over several years [app]. Annual depreciation would lower reported profit, but the conveyor can raise output and efficiency [an].",
+        "model_answer": "A machine lasting several years is recorded as a non-current asset on the statement of financial position [k]. Ickleton Bricks would add the £130,000 conveyor to existing non-current assets of £610,000 [app]. Its cost is spread through annual depreciation rather than deducted from profit in one year [an].\n\nDepreciation reduces profit each year while the asset is used [k]. The £130,000 conveyor would be used to make facing bricks over several years [app]. Annual depreciation would lower reported profit, but the conveyor can raise output and efficiency [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A machine lasting several years is recorded as a non-current asset",
@@ -674830,7 +674830,7 @@
           ],
           "application_max_2": [
             "£130,000 conveyor added to existing non-current assets of £610,000",
-            "Conveyor used to make facing bricks in Reading"
+            "The £130,000 conveyor would be used to make facing bricks over several years"
           ],
           "analysis_max_2": [
             "Cost is spread through annual depreciation rather than deducted from one year's profit",
@@ -684518,19 +684518,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Highveld Engineering needs £120,000 for a new CNC machine.",
-        "model_answer": "New computer-controlled machinery can raise precision and output in parts manufacturing [k]. Highveld Engineering needs £120,000 for a new CNC machine to make machine parts in Johannesburg [app]. Better machining could cut waste and let the growing firm take more orders [an].\n\nCapital investment also increases capacity to meet rising customer demand [k]. Highveld is a growing private limited company seeking a CNC machine [app]. Extra output may improve delivery and sales, though the firm must cover the machine's cost from future cash flow [an].",
+        "model_answer": "Computer-controlled machinery improves precision and consistency when making machine parts [k]. Highveld Engineering is a growing machine-parts firm needing a £120,000 CNC machine [app]. More accurate machining can reduce waste and rejected parts, lowering unit costs and protecting profit [an].\n\nA £120,000 capital asset needs finance because its full price is paid before it earns returns [k]. Highveld could use a five-year loan at 9%, leasing at £26,000 a year or a share issue [app]. Whichever source is used, future sales must cover the repayments or lease charges [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New computer-controlled machinery can raise precision and output",
-            "Capital investment increases capacity to meet customer demand"
+            "Computer-controlled machinery improves precision and consistency in machine parts",
+            "A £120,000 capital asset requires finance before it earns returns"
           ],
           "application_max_2": [
-            "£120,000 needed for a new CNC machine",
-            "Machine parts made by a growing firm in Johannesburg"
+            "A growing firm making machine parts needs a £120,000 CNC machine",
+            "Five-year loan at 9% interest, leasing at £26,000 a year or a share issue"
           ],
           "analysis_max_2": [
-            "Better machining cuts waste and lets the growing firm take more orders",
-            "Extra output may improve sales, though future cash flow must cover the cost"
+            "Better machining reduces waste and rejected parts, lowering unit costs",
+            "Future sales must cover loan repayments or lease charges"
           ]
         },
         "qwen_marking_keys": {
@@ -696783,7 +696783,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Hazelbury Meats Ltd could prepare a carbon footprint report for its retailer.",
-        "model_answer": "A carbon footprint records greenhouse gas emissions caused by a firm's activities and supply chain [k]. Hazelbury Meats processes chicken in Dublin and sends 180 tonnes of waste to landfill [app]. Measuring emissions from energy, transport and waste shows where reductions are needed [an].\n\nA retailer requesting a report can influence a supplier's environmental planning [k]. The retailer wants Hazelbury's carbon footprint report within one year [app]. Completing it on time protects the supply relationship and may reveal energy or waste savings [an].",
+        "model_answer": "A carbon footprint records greenhouse gas emissions caused by a firm's activities and supply chain [k]. Hazelbury Meats processes chicken in Dublin and sends 180 tonnes of waste to landfill [app]. Measuring emissions from energy, transport and waste shows where reductions are needed [an].\n\nA retailer requesting a report can influence a supplier's environmental planning [k]. A retailer wants the report within 1 year, while Hazelbury sends 180 tonnes of waste to landfill [app]. Completing it on time protects the supply relationship and may reveal energy or waste savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A carbon footprint records emissions from a firm's activities and supply chain",
@@ -696791,7 +696791,7 @@
           ],
           "application_max_2": [
             "Processes chicken in Dublin and sends 180 tonnes of waste to landfill",
-            "Retailer wants report within one year"
+            "A retailer wants the report within 1 year, while Hazelbury sends 180 tonnes of waste to landfill"
           ],
           "analysis_max_2": [
             "Measuring energy, transport and waste shows where reductions are needed",

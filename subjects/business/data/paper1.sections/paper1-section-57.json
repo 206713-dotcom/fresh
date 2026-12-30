@@ -4217,7 +4217,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Hazelbury Meats Ltd could prepare a carbon footprint report for its retailer.",
-        "model_answer": "A carbon footprint records greenhouse gas emissions caused by a firm's activities and supply chain [k]. Hazelbury Meats processes chicken in Dublin and sends 180 tonnes of waste to landfill [app]. Measuring emissions from energy, transport and waste shows where reductions are needed [an].\n\nA retailer requesting a report can influence a supplier's environmental planning [k]. The retailer wants Hazelbury's carbon footprint report within one year [app]. Completing it on time protects the supply relationship and may reveal energy or waste savings [an].",
+        "model_answer": "A carbon footprint records greenhouse gas emissions caused by a firm's activities and supply chain [k]. Hazelbury Meats processes chicken in Dublin and sends 180 tonnes of waste to landfill [app]. Measuring emissions from energy, transport and waste shows where reductions are needed [an].\n\nA retailer requesting a report can influence a supplier's environmental planning [k]. A retailer wants the report within 1 year, while Hazelbury sends 180 tonnes of waste to landfill [app]. Completing it on time protects the supply relationship and may reveal energy or waste savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A carbon footprint records emissions from a firm's activities and supply chain",
@@ -4225,7 +4225,7 @@
           ],
           "application_max_2": [
             "Processes chicken in Dublin and sends 180 tonnes of waste to landfill",
-            "Retailer wants report within one year"
+            "A retailer wants the report within 1 year, while Hazelbury sends 180 tonnes of waste to landfill"
           ],
           "analysis_max_2": [
             "Measuring energy, transport and waste shows where reductions are needed",

@@ -680,19 +680,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Redclay Roof Tiles of rising clay costs.",
-        "model_answer": "Clay is a direct cost of making roof tiles, so any price rise reduces gross profit [k]. Redclay spends £15,000 a month on clay and sells £52,000 of tiles [app]. Higher clay costs squeeze the margin unless the partnership raises prices or finds cheaper clay [an].\n\nA price cut reduces profit margin when costs stay unchanged [k]. Twenty workers mould, fire and pack tiles for local builders each month [app]. If builders resist higher prices, Redclay must absorb the cost and earn less profit [an].",
+        "model_answer": "Clay is a direct material, so higher prices raise cost of sales and cut gross profit [k]. Redclay spends £15,000 a month on clay while monthly tile sales reach £52,000 [app]. Higher clay costs squeeze the margin unless partners raise prices or find cheaper clay [an].\n\nRising input costs can also leave less cash for wages and other monthly bills [k]. Redclay's 20 workers split into 8 moulding and 12 firing and packing tiles [app]. More spending on clay may leave less cash for those workers and other costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Clay is a direct cost so its price affects gross profit",
-            "A price rise reduces profit margin when costs stay unchanged"
+            "Clay is a direct material, so a higher price raises cost of sales and reduces gross profit",
+            "Rising input costs can leave less cash available for wages and monthly bills"
           ],
           "application_max_2": [
-            "£15,000 a month spent on clay and £52,000 monthly tile sales",
-            "Twenty workers and local builder customers"
+            "£15,000 a month on clay while monthly tile sales reach £52,000",
+            "20 workers split into eight moulding and twelve firing and packing tiles"
           ],
           "analysis_max_2": [
-            "Margin falls unless prices rise or cheaper clay is found",
-            "Builders may resist price rises so profit falls or orders are lost"
+            "Higher clay costs squeeze the margin unless prices rise or cheaper clay is found",
+            "More spending on clay may leave less cash for workers and other costs"
           ]
         },
         "qwen_marking_keys": {
@@ -8389,19 +8389,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the 6% franchise fee affects Sunseeker Travel's finances.",
-        "model_answer": "A royalty fee is a regular expense based on sales, so it reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales to the franchisor [app]. The charge leaves less income after 20 staff and costs are paid, reducing reinvestment funds [an].\n\nThe fee also requires enough sales to cover it before a profit is earned [k]. Sunseeker sells holidays under a well-known brand with four years left on the agreement [app]. Weaker demand hits the owner's income more sharply because the 6% charge still applies [an].",
+        "model_answer": "A royalty fee is a sales-based expense that reduces retained profit [k]. Sunseeker pays 6% of its £1.8 million sales, equal to £108,000 [app]. That leaves less income after 20 staff and costs, reducing reinvestment funds [an].\n\nBecause the fee is a percentage of sales, it falls when sales fall [k]. The 6% fee takes £6 from every £100 of sales during the four years left [app]. A weaker season lowers the fee bill but cuts revenue much more, so the owner still bears most lost income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A royalty fee is a regular expense charged as a share of sales",
-            "The fee must be covered by sufficient sales before profit is earned"
+            "A royalty fee is a regular expense based on sales, reducing retained profit",
+            "Because the fee is a percentage of sales, it falls when sales fall"
           ],
           "application_max_2": [
-            "6% fee on £1.8 million sales",
-            "20 staff and four years left on the franchise agreement"
+            "6% of £1.8 million sales equals £108,000",
+            "6% charge takes £6 from every £100 of sales with four years left"
           ],
           "analysis_max_2": [
-            "Fee reduces income left after costs for reinvestment",
-            "Weak demand hurts owner income more because the charge still applies"
+            "The payment leaves less income after 20 staff and costs for reinvestment",
+            "A weaker season lowers the fee bill but cuts revenue much more"
           ]
         },
         "qwen_marking_keys": {
@@ -8515,19 +8515,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two problems Lumen Cinema Group Ltd might face from offering cheaper tickets to customers.",
-        "model_answer": "Cutting ticket prices reduces revenue per customer unless attendance rises enough to compensate [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Lower takings per seat would require many more visits to protect revenue [an].\n\nLower prices can squeeze profit and pressure staff hours at a cinema group [k]. Lumen employs 70 staff who want steadier hours while pursuing growth [app]. Falling ticket income may force shorter shifts or less spending on screens, harming service and staff relations [an].",
+        "model_answer": "Cutting ticket prices lowers the revenue earned from each cinema admission [k]. Lumen runs three cinemas with £5.6 million revenue while customers want cheaper tickets [app]. Unless many more seats are sold, lower prices reduce total ticket income [an].\n\nDiscounting can also put pressure on staffing budgets and worsen relations with employees [k]. Lumen employs 70 staff who want steadier hours while managers pursue growth [app]. Managers may cut shifts or offer less predictable rotas to protect profit, making it harder to retain and motivate staff [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting ticket prices lowers revenue per customer unless attendance rises enough",
-            "Lower prices can squeeze profit and pressure staff hours"
+            "Cutting ticket prices lowers revenue per cinema admission",
+            "Discounting can put pressure on staffing budgets and employee relations"
           ],
           "application_max_2": [
-            "Three cinemas, £5.6 million revenue, customers wanting cheaper tickets",
-            "70 staff wanting steadier hours"
+            "Three cinemas with £5.6 million revenue while customers want cheaper tickets",
+            "70 staff who want steadier hours while managers pursue growth"
           ],
           "analysis_max_2": [
-            "Lower takings per seat need many more visits to protect revenue",
-            "Falling income may cut shifts or screen spending, harming service"
+            "Unless many more seats are sold, lower prices reduce total ticket income",
+            "Managers may cut shifts or rotas, making it harder to retain and motivate staff"
           ]
         },
         "qwen_marking_keys": {
@@ -8763,7 +8763,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why accurate temperature control matters to Atlas Cold Chain Ltd's customers.",
-        "model_answer": "Refrigerated transport must keep vaccines and food within safe temperatures to prevent spoilage [k]. Atlas runs 18 refrigerated trucks with 75 staff and earns £7.1 million revenue [app]. A temperature failure could ruin a vaccine batch or food consignment, leading to rejection and compensation claims [an].\n\nReliable cold storage also protects the carrier's reputation for handling essential goods [k]. The government wants more vaccine deliveries to rural areas from Atlas [app]. Any spoilage on a long rural route could damage confidence and put future delivery contracts at risk [an].",
+        "model_answer": "Refrigerated transport must keep vaccines and food within safe temperatures to prevent spoilage [k]. Atlas runs 18 refrigerated trucks with 75 staff and earns £7.1 million revenue [app]. A temperature failure could ruin a vaccine batch or food consignment, leading to rejection and compensation claims [an].\n\nReliable cold storage also protects the carrier's reputation for handling essential goods [k]. The government wants more rural vaccine deliveries from Atlas's 18 refrigerated trucks [app]. Any spoilage on a long rural route could damage confidence and put future delivery contracts at risk [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Refrigerated transport must hold vaccines and food at safe temperatures",
@@ -8771,7 +8771,7 @@
           ],
           "application_max_2": [
             "18 refrigerated trucks, 75 staff and £7.1 million revenue",
-            "Government demand for more rural vaccine deliveries"
+            "The government wants more rural vaccine deliveries from Atlas's 18 refrigerated trucks"
           ],
           "analysis_max_2": [
             "Temperature failure causes rejection and compensation claims",

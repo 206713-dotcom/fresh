@@ -8252,19 +8252,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why fixed builder contracts at £19 matter to Tarnside Timber.",
-        "model_answer": "A fixed contract price gives predictable contribution and revenue [k]. Tarnside Timber sells 66,000 planks at £19 with variable cost £11 and fixed costs £396,000 [app]. The £8 contribution per plank gives £528,000 total, covering fixed costs and earning £132,000 profit [an].\n\nFixed prices stop the partnership passing higher costs straight to buyers [k]. Tarnside's £19 price is agreed in builder contracts while logs and treatment cost £11 a plank [app]. If input costs rise, the £8 contribution falls and profit shrinks unless efficiency improves [an].",
+        "model_answer": "A fixed contract price makes revenue and contribution predictable for planning [k]. Tarnside sells 66,000 planks at £19 each while logs and treatment cost £11 a plank [app]. The £8 contribution gives £528,000, covering £396,000 fixed costs and leaving £132,000 profit [an].\n\nAn agreed price also prevents Tarnside passing higher input costs directly to builders [k]. With £19 fixed in builder contracts, any rise above £11 in logs or treatment cuts the £8 margin [app]. Profit falls unless the partnership improves efficiency or absorbs the extra cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price gives predictable contribution and revenue",
-            "Fixed prices stop the partnership passing higher costs directly to buyers"
+            "A fixed contract price makes revenue and contribution predictable for planning",
+            "An agreed price prevents Tarnside passing higher input costs to builders"
           ],
           "application_max_2": [
-            "66,000 planks at £19 with variable cost £11",
-            "Fixed costs £396,000 for sawn planks in Kestria"
+            "66,000 planks at £19 each with logs and treatment costing £11 a plank",
+            "£19 price fixed by builder contracts above £11 input cost"
           ],
           "analysis_max_2": [
-            "£8 contribution gives £528,000 total, covering fixed costs and £132,000 profit",
-            "If input costs rise the £8 contribution falls and profit shrinks"
+            "£8 contribution gives £528,000, covering £396,000 fixed costs and £132,000 profit",
+            "Profit falls unless efficiency improves or the extra cost is absorbed"
           ]
         },
         "qwen_marking_keys": {
@@ -8744,19 +8744,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why fixed supply contracts at £13.40 matter to Selworth Metals.",
-        "model_answer": "A fixed contract price gives predictable revenue and contribution per unit [k]. Selworth Metals sells 55,000 brackets at £13.40 with variable cost £6.40 and fixed costs £294,000 [app]. The £7 contribution gives £385,000 total, covering fixed costs and £91,000 profit [an].\n\nFixed prices limit a producer's ability to pass on higher costs to customers [k]. Selworth's £13.40 price is agreed in supply contracts while steel and cutting gas cost £6.40 a unit [app]. If input costs rise, the £7 contribution falls and profit shrinks unless efficiency improves [an].",
+        "model_answer": "A fixed supply contract lets Selworth plan its contribution and profit with confidence [k]. Selworth sells 55,000 brackets at £13.40 while steel and cutting gas cost £6.40 each [app]. The £7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs [an].\n\nA fixed price also means the £7 contribution must cover fixed costs through sales volume [k]. Selworth needs 42,000 brackets to cover £294,000 fixed costs, leaving a 13,000-bracket cushion [app]. Each bracket lost removes £7 profit, so a 13,000-unit fall would erase the £91,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A fixed contract price gives predictable revenue and contribution",
-            "Fixed prices limit a producer's ability to pass on higher costs"
+            "A fixed supply contract lets Selworth plan contribution and profit with confidence",
+            "A fixed price means the £7 contribution must cover fixed costs through sales volume"
           ],
           "application_max_2": [
-            "55,000 brackets at £13.40 with variable cost £6.40",
-            "Fixed costs £294,000 on steel brackets in Veltria"
+            "55,000 brackets at £13.40 with steel and cutting gas at £6.40",
+            "42,000 brackets needed to cover £294,000 fixed costs, leaving a 13,000-bracket cushion"
           ],
           "analysis_max_2": [
-            "£7 contribution gives £385,000 total, covering fixed costs and £91,000 profit",
-            "If input costs rise the £7 contribution falls and profit shrinks"
+            "£7 contribution gives £385,000, leaving £91,000 profit after £294,000 fixed costs",
+            "A fall of 13,000 units would erase the £91,000 profit"
           ]
         },
         "qwen_marking_keys": {

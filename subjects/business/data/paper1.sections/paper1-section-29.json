@@ -9347,19 +9347,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Sablefern Interiors of customers paying 30 days after installation.",
-        "model_answer": "Allowing customers 30 days to pay ties up cash in trade receivables [k]. Sablefern Interiors earns £210,000 revenue but most customers pay 30 days after installation [app]. While waiting for payment, the sole trader must still cover materials and living costs from limited cash [an].\n\nLate payment increases the risk of cash shortages even when profit is made [k]. Sablefern earned £26,000 profit last year fitting out offices [app]. A delay in customer payments could leave insufficient cash for wages or supplier bills despite that profit [an].",
+        "model_answer": "Credit sales delay the cash inflow from an installation by 30 days [k]. Sablefern earned £210,000 revenue last year while most customers pay a month after installation [app]. The sole trader must pay materials and living costs before that cash arrives, creating a working capital gap [an].\n\nLong credit terms also expose the business to the risk of bad debts [k]. Sablefern made £26,000 profit from £210,000 revenue last year [app]. An unpaid installation would cut straight into that £26,000 profit, and the owner would bear the loss personally [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Allowing 30 days to pay ties up cash in trade receivables",
-            "Late payment increases the risk of cash shortages despite profit"
+            "Credit sales delay the cash inflow from a completed installation by 30 days",
+            "Long credit terms expose the business to the risk of bad debts"
           ],
           "application_max_2": [
-            "£210,000 revenue with most customers paying 30 days after installation",
-            "£26,000 profit for the year as a sole trader fitting out offices"
+            "£210,000 revenue last year with most customers paying 30 days after installation",
+            "£26,000 profit from £210,000 revenue as a sole trader"
           ],
           "analysis_max_2": [
-            "While waiting for payment the owner must cover materials and living costs",
-            "Delayed payments could leave insufficient cash for wages or supplier bills"
+            "The sole trader must pay materials and living costs before cash arrives, creating a working capital gap",
+            "An unpaid installation would cut into the £26,000 profit and the owner bears the loss"
           ]
         },
         "qwen_marking_keys": {
@@ -9853,15 +9853,15 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the hotel contract might increase revenue for Wealdham Furniture Ltd.",
-        "model_answer": "A supply contract can give a furniture maker a predictable stream of orders [k]. Wealdham Furniture has won a hotel chain contract for sofas and beds from March [app]. Regular orders can raise revenue and keep production capacity busy [an].\n\nLarger orders may also increase profit if costs and capacity are managed [k]. Wealdham makes sofas and beds and must buy extra fabric before March [app]. The contract could lift sales, but the firm must afford materials and keep quality high to retain the hotel chain [an].",
+        "model_answer": "A supply contract can give a furniture maker a predictable stream of orders [k]. Wealdham holds £120,000 of stock and won a hotel contract for sofas and beds [app]. Regular orders can raise revenue and keep production capacity busy [an].\n\nLarger orders may also increase profit if costs and capacity are managed [k]. The hotel contract needs extra fabric before March, while current liabilities are £150,000 [app]. The contract could lift sales, but the firm must afford materials and keep quality high to retain the hotel chain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "A supply contract gives a furniture maker a predictable stream of orders",
             "Larger orders may increase profit if costs and capacity are managed"
           ],
           "application_max_2": [
-            "Hotel chain contract for sofas and beds from March",
-            "Extra fabric bought in February"
+            "Wealdham holds £120,000 of stock and won a hotel contract for sofas and beds",
+            "The hotel contract needs extra fabric before March, while current liabilities are £150,000"
           ],
           "analysis_max_2": [
             "Regular orders raise revenue and keep production capacity busy",
@@ -10226,7 +10226,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Marden Vale Winery Ltd's gross profit changed between 2024 and 2025.",
-        "model_answer": "Gross profit is revenue minus cost of sales, and the margin shows the percentage kept [k]. Marden Vale's revenue rose from £450,000 to £540,000 while cost of sales rose from £270,000 to £297,000 [app]. Gross profit increased from £180,000 to £243,000, lifting the margin from 40% to 45% [an].\n\nA rising gross margin means production and pricing improved [k]. The winery made English sparkling wine using good grape harvests in both years [app]. Higher revenue with slower cost-of-sales growth leaves more gross profit to cover £180,000 expenses [an].",
+        "model_answer": "Gross profit is revenue minus cost of sales, and the margin shows the percentage kept [k]. Marden Vale's revenue rose from £450,000 to £540,000 while cost of sales rose from £270,000 to £297,000 [app]. Gross profit increased from £180,000 to £243,000, lifting the margin from 40% to 45% [an].\n\nA rising gross margin means production and pricing improved [k]. Good grape harvests in both years held cost of sales to £297,000 on £540,000 revenue [app]. Higher revenue with slower cost-of-sales growth leaves more gross profit to cover £180,000 expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Gross profit is revenue minus cost of sales and margin is the percentage kept",
@@ -10234,7 +10234,7 @@
           ],
           "application_max_2": [
             "Revenue rose from £450,000 to £540,000",
-            "Cost of sales rose from £270,000 to £297,000 and expenses were £180,000"
+            "Good grape harvests in both years held cost of sales to £297,000 on £540,000 revenue"
           ],
           "analysis_max_2": [
             "Gross profit rose from £180,000 to £243,000, lifting margin from 40% to 45%",

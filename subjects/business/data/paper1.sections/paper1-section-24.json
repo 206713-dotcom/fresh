@@ -12013,19 +12013,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how the cost of £61 per suitcase affects Trevone Trunks Ltd's profit.",
-        "model_answer": "The difference between selling price and variable cost is the contribution each suitcase makes [k]. Trevone Trunks sells suitcases for £96 and each costs £61 to make [app]. Each sale contributes £35 towards fixed costs [an].\n\nLower production costs raise the margin and make extra selling costs easier to recover [k]. The company makes 4,600 suitcases a year sold through 18 luggage shops [app]. Selling more suitcases would add £35 contribution per extra sale [an].",
+        "model_answer": "The cost of making each suitcase is deducted from selling price to give profit per sale [k]. Trevone's suitcases cost £61 each to make and sell for £96 [app]. The £35 left on each sale gives £161,000 across 4,600 cases for fixed costs and marketing [an].\n\nA high production cost makes profit sensitive to cost rises or discounts [k]. The £61 cost takes about 64% of the £96 price, totalling £280,600 across 4,600 cases [app]. Any cost increase or price cut would quickly squeeze that profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Selling price minus variable cost is the contribution each sale makes",
-            "Lower production costs raise the margin and make selling costs easier to recover"
+            "The cost of making each suitcase is deducted from selling price to give profit per sale",
+            "A high production cost makes profit sensitive to cost rises or discounts"
           ],
           "application_max_2": [
-            "Suitcases sold for £96 each costing £61 to make",
-            "4,600 suitcases a year through 18 luggage shops"
+            "Suitcases cost £61 each to make and sell for £96",
+            "£61 takes about 64% of the £96 price, or £280,600 across 4,600 cases"
           ],
           "analysis_max_2": [
-            "Each sale contributes £35 towards fixed costs",
-            "Each extra suitcase adds £35 contribution"
+            "The £35 left per sale gives £161,000 across 4,600 cases for fixed costs and marketing",
+            "Any cost increase or price cut would quickly squeeze profit"
           ]
         },
         "qwen_marking_keys": {

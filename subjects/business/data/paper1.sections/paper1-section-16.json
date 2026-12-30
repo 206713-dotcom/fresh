@@ -12347,19 +12347,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain two consequences for Pendarrow Cider of rising apple prices.",
-        "model_answer": "Apples are a core ingredient, so higher prices raise cost of sales and cut gross profit [k]. Pendarrow spends £216,000 on apples, bottles and labels against £720,000 revenue [app]. Rising apple prices reduce profit unless the partnership raises prices or finds cheaper supplies [an].\n\nCost inflation also leaves less cash to cover wages and rent of £378,000 [k]. Pendarrow supplies 70 pubs and four wholesalers across Kenya [app]. If those buyers resist price rises, the partnership must absorb the extra cost and earn less profit [an].",
+        "model_answer": "Rising apple prices raise cost of sales and cut gross profit [k]. Pendarrow spends £216,000 a year on apples, bottles and labels against £720,000 revenue [app]. Each rise cuts gross profit unless Pendarrow raises prices or finds cheaper supplies [an].\n\nHigher ingredient costs reduce the surplus left for wages, rent and partners' income [k]. Pendarrow already pays £378,000 in wages and rent from sales to 70 pubs and four wholesalers [app]. With revenue near £720,000, higher apple prices shrink the £126,000 surplus and partners may take less [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Apples are a core input so higher prices raise cost of sales",
-            "Cost inflation reduces cash available to cover fixed expenses"
+            "Rising apple prices increase cost of sales and reduce gross profit",
+            "Higher ingredient costs reduce the surplus left for wages, rent and partners income"
           ],
           "application_max_2": [
-            "£216,000 spent on apples, bottles and labels; £720,000 revenue",
-            "£378,000 wages and rent; 70 pubs and four wholesalers"
+            "£216,000 a year on apples, bottles and labels against £720,000 revenue",
+            "£378,000 wages and rent from sales to 70 pubs and four wholesalers"
           ],
           "analysis_max_2": [
-            "Gross profit falls unless prices rise or cheaper supplies are found",
-            "Buyer resistance means the partnership absorbs cost and earns less"
+            "Each rise cuts gross profit unless prices rise or cheaper supplies are found",
+            "The current £126,000 surplus shrinks, forcing wage cuts or lower partner income"
           ]
         },
         "qwen_marking_keys": {
