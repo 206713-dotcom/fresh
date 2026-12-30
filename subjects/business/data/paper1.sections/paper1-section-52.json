@@ -1209,19 +1209,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain how Porto Footwear Ltd's current profit is affected by its fixed costs and 20,000-pair output.",
-        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nPorto can take the retailer's 5,000-pair order without adding fixed costs [k]. The offer pays £60 a pair against a £45 variable cost, while current output is 20,000 pairs a year [app]. Accepting uses spare capacity and adds £75,000 to profit, raising it from £160,000 [an].",
+        "model_answer": "Porto's 20,000 pairs bring £40 contribution each, giving £800,000 before fixed costs [k]. Each £85 pair costs £45 in variable cost, while fixed costs total £640,000 [app]. The remaining annual profit is £160,000 [an].\n\nThe £640,000 fixed costs stay unchanged whatever number of pairs is made [k]. Across 20,000 pairs, those fixed costs add £32 to the cost of each pair [app]. A fall in output would leave the same fixed costs on fewer pairs, cutting the £160,000 profit sharply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
             "Porto earns £40 contribution from each of its 20,000 pairs, giving £800,000 before fixed costs",
-            "Porto can take the retailer's 5,000-pair order without adding fixed costs"
+            "The £640,000 fixed costs stay unchanged whatever number of pairs is made"
           ],
           "application_max_2": [
             "20,000 pairs at £85 with £45 variable cost and £640,000 fixed costs",
-            "Offer pays £60 a pair against £45 variable cost, with current output of 20,000 pairs"
+            "Across 20,000 pairs, fixed costs add £32 to the cost of each pair"
           ],
           "analysis_max_2": [
             "The remaining annual profit is £160,000",
-            "Accepting uses spare capacity and adds £75,000 to profit from £160,000"
+            "A fall in output would leave the same fixed costs on fewer pairs and cut the £160,000 profit"
           ]
         },
         "qwen_marking_keys": {
