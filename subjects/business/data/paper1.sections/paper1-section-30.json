@@ -799,29 +799,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnside Care Homes Ltd in deciding whether it should use a share issue to help fund the £90,000 plan.",
-        "model_answer": "Point 1: Share issues raise finance without interest [k]. The £30,000 raised carries no interest [app], and with occupancy at 94% and strong demand, new shareholders should receive dividends from rising fees while debt stays lower [an].\n\nPoint 2: New shares dilute control and spread future profits [k]. The process can be slow [app] and costly, and a £20,000 loan is still needed, so total finance costs may not fall [an].\n\nConclusion: The share issue is worthwhile. Occupancy is high and only £20,000 needs borrowing, but the directors should confirm existing owners accept some loss of control.",
+        "question_text": "Explain two consequences for Tarnside Care Homes Ltd of 94% occupancy.",
+        "model_answer": "High occupancy gives a care home steady fee income to cover staffing and running costs [k]. Tarnside Care Homes operates three residential homes with occupancy at 94% [app]. Strong demand helps fill beds and generate the retained profit needed for improvements [an].\n\nNear-full occupancy also warns that spare capacity is limited [k]. Tarnside needs £90,000 for a minibus fleet and lounge refurbishment [app]. With only 6% of places empty, further demand could exceed capacity unless facilities are expanded [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A share issue raises finance without interest",
-            "New shares dilute control and spread future profits"
+            "High occupancy gives steady fee income to cover staffing and running costs",
+            "Near-full occupancy warns that spare capacity is limited"
           ],
           "application_max_2": [
-            "£30,000 raised with occupancy at 94%; only £20,000 still borrowed",
-            "Directors give up control while a £20,000 loan remains"
+            "Three residential homes with occupancy at 94%",
+            "£90,000 needed for a minibus fleet and lounge refurbishment"
           ],
           "analysis_max_2": [
-            "Rising fees can pay dividends without interest",
-            "Dilution and issue costs may offset the benefit"
+            "Strong demand fills beds and generates retained profit for improvements",
+            "Only 6% of places empty means further demand could exceed capacity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£30,000",
+            "Tarnside Care Homes Ltd",
+            "94%",
+            "three residential homes",
             "£90,000",
-            "share issue",
-            "dividends",
-            "directors"
+            "£54,000",
+            "£36,000",
+            "£40,000",
+            "£30,000"
           ]
         }
       },
@@ -1543,29 +1546,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redcliff Motors Ltd in deciding whether it should cut six staff to save £90,000 a year.",
-        "model_answer": "Point 1: Cutting staff reduces fixed costs quickly [k]. Six staff saving £90,000 a year exceeds the £25,000 quarterly gap [app] and would restore a positive balance, protecting the company if car sales fall [an].\n\nPoint 2: A timing gap is better solved by short-term finance [k]. Inflows of £210,000 are close to outflows of £235,000 [app], so staff cuts could reduce sales and customer service without solving the cash problem [an].\n\nConclusion: Do not cut staff yet. Arrange a short overdraft or delay stock purchases, and only reduce staff if the shortage continues for two more quarters.",
+        "question_text": "Explain why Redcliff Motors Ltd's forecast cash position needs action before month three.",
+        "model_answer": "A cash flow forecast shows when receipts and payments will leave a shortage [k]. Redcliff Motors starts with £18,000, expects £210,000 inflows and £235,000 outflows [app]. The closing balance falls to -£7,000, so the dealership cannot cover payments without extra cash [an].\n\nActing early gives a business time to arrange short-term finance or adjust payments [k]. Redcliff sells new and used cars while stock, wages, rent and tax are due [app]. An overdraft or delayed spending could cover the gap and prevent missed wages or tax bills [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting staff reduces fixed costs quickly",
-            "A timing gap is better solved by short-term finance"
+            "A cash flow forecast shows when receipts and payments will leave a shortage",
+            "Acting early leaves time to arrange finance or adjust payments"
           ],
           "application_max_2": [
-            "£90,000 of savings versus a £25,000 quarterly deficit",
-            "£210,000 of inflows are close to £235,000 of outflows"
+            "Opening cash £18,000, inflows £210,000 and outflows £235,000",
+            "New and used car sales with stock, wages, rent and tax due"
           ],
           "analysis_max_2": [
-            "Lower costs restore cash but may reduce sales",
-            "Short-term measures address timing without losing staff"
+            "Closing balance falls to -£7,000 so payments cannot be covered without cash",
+            "Overdraft or delayed spending could cover the gap and prevent missed bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£235,000",
-            "£210,000",
+            "Redcliff Motors Ltd",
             "£18,000",
-            "tax",
-            "stock"
+            "£210,000",
+            "£235,000",
+            "-£7,000",
+            "month three",
+            "new and used cars"
           ]
         }
       },
@@ -9310,29 +9315,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Yoxall Pharmacy Ltd in deciding whether it should hold less stock than £142,000.",
-        "model_answer": "Point 1: Less stock releases cash for other uses [k]; stock ties up 60 days of sales, so cutting the £142,000 would raise the acid test and a rival already holds less [app]. The cash could support the four high-street shops [an].\n\nPoint 2: Pharmacies need a wide range of medicines available [k]; running short could send customers to the rival and cut revenue of £860,000 and gross profit of £258,000 [app]. Expiry is a risk, but availability drives sales [an].",
+        "question_text": "Explain how Yoxall Pharmacy Ltd's operating profit is calculated from revenue and costs.",
+        "model_answer": "Gross profit is revenue minus cost of sales, and operating profit deducts operating expenses [k]. Yoxall Pharmacy earns £860,000 revenue with £258,000 gross profit and £68,800 operating profit [app]. Cost of sales is £602,000 and operating expenses are £189,200 [an].\n\nOperating margin shows how much profit remains from each pound of sales [k]. Yoxall's £68,800 operating profit is 8% of £860,000 revenue [app]. A 30% gross margin is reduced by high operating expenses, so controlling overheads is important across four shops [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less stock releases cash",
-            "Availability of medicines drives pharmacy sales"
+            "Gross profit is revenue minus cost of sales and operating profit deducts expenses",
+            "Operating margin shows how much profit remains from each pound of sales"
           ],
           "application_max_2": [
-            "60 days of sales tied up in £142,000 of stock",
-            "Revenue of £860,000 and gross profit of £258,000"
+            "£860,000 revenue, £258,000 gross profit and £68,800 operating profit",
+            "Four high-street pharmacy shops in Bangladesh"
           ],
           "analysis_max_2": [
-            "Cash released could support the four shops",
-            "Stock-outs could drive customers to a rival"
+            "Cost of sales £602,000 and operating expenses £189,200",
+            "8% operating margin and 30% gross margin show overheads reduce profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Yoxall Pharmacy Ltd",
+            "£860,000",
+            "£258,000",
+            "£68,800",
             "£142,000",
-            "£186,000",
-            "2.0",
-            "60 days",
-            "four high-street shops"
+            "£93,000",
+            "Bangladesh",
+            "four shops"
           ]
         }
       },
@@ -10444,29 +10452,34 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pemberton Clinics Ltd in deciding whether it should use its £28,000 of cash to reduce current liabilities.",
-        "model_answer": "Point 1: Reducing current liabilities improves liquidity and reassures suppliers [k]; paying £28,000 would cut current liabilities from £85,000 to £57,000 [app]. Idle cash earns little return [an].\n\nPoint 2: £28,000 is the only ready cash [k]; using all of it leaves nothing for wages if the £62,000 of receivables is late [app]. An overdraft at higher cost may then be needed [an].\n\nConclusion: The clinics should keep the £28,000 as a cash cushion; receivables are not certain to arrive on time, so liabilities should be reduced gradually.",
+        "question_text": "Explain how Pemberton Clinics Ltd's total assets of £644,000 are financed.",
+        "model_answer": "Assets are financed by owners' equity and borrowed liabilities [k]. Pemberton Clinics has total assets of £644,000, funded by equity of £409,000 and a long-term loan of £150,000 [app]. Equity covers most assets, giving the clinics a strong capital base with lower reliance on borrowing [an].\n\nThe remaining finance comes from current liabilities owed in the short term [k]. Pemberton's assets include £520,000 non-current assets, £34,000 inventories, £62,000 receivables and £28,000 cash [app]. A firm must keep enough liquid assets to settle short-term liabilities as they fall due [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Paying liabilities improves liquidity and supplier confidence",
-            "Cash is needed for day-to-day costs"
+            "Assets are financed by owners' equity and borrowed liabilities",
+            "Remaining finance comes from current liabilities owed in the short term"
           ],
           "application_max_2": [
-            "£28,000 would cut current liabilities to £57,000",
-            "£62,000 of receivables may be late"
+            "Total assets £644,000, equity £409,000 and long-term loan £150,000",
+            "Non-current assets £520,000, inventories £34,000, receivables £62,000 and cash £28,000"
           ],
           "analysis_max_2": [
-            "Idle cash earns little",
-            "Running out of cash could force costly borrowing"
+            "Equity covers most assets, giving a strong capital base with lower reliance on borrowing",
+            "A firm must keep enough liquid assets to settle short-term liabilities"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£62,000",
-            "£85,000",
+            "Pemberton Clinics Ltd",
+            "£644,000",
             "£409,000",
-            "two dental clinics",
-            "£644,000"
+            "£150,000",
+            "£520,000",
+            "£34,000",
+            "£62,000",
+            "£28,000",
+            "Latvia",
+            "dental clinics"
           ]
         }
       },

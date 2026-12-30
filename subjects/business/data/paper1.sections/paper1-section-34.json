@@ -10273,29 +10273,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Najd Steel Ltd in deciding whether it should switch to the local scrap dealer charging 7% more.",
-        "model_answer": "Point 1: Local scrap costs about £1,344,000 more than the old price but £576,000 less than the £1,920,000 tariff [k]. Shorter supply lines cut freight and let the Saudi mill respond quickly to construction orders [app]. Supply security supports continuous rolling [an].\n\nPoint 2: Relying on one dealer weakens bargaining power and risks shortages that could stop the rolling line [k]. The tariff may be removed, leaving Najd Steel Ltd locked into a dearer contract [app]. Quality of local scrap may vary [an].",
+        "question_text": "Explain why steel scrap is a variable cost for Najd Steel Ltd.",
+        "model_answer": "Variable costs change directly with the level of output [k]. Najd Steel imports 60,000 tonnes of steel scrap a year at £320 a tonne [app]. At that rate its annual scrap bill is £19,200,000, rising if more rebar is produced [an].\n\nRaw material costs per tonne affect the contribution earned from each sale [k]. Najd Steel rolls reinforcement bar in Saudi Arabia using imported scrap [app]. Using scrap efficiently lowers cost per tonne and helps protect profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local scrap saves money versus the tariff",
-            "Dependence on one dealer and tariff uncertainty"
+            "Variable costs change directly with the level of output",
+            "Raw material costs per tonne affect contribution from each sale"
           ],
           "application_max_2": [
-            "£576,000 saving on 60,000 tonnes at £320",
-            "Rolling bar in Saudi Arabia for construction"
+            "60,000 tonnes of steel scrap a year at £320 a tonne",
+            "Reinforcement bar rolled in Saudi Arabia"
           ],
           "analysis_max_2": [
-            "Shorter supply lines improve responsiveness",
-            "A single dealer could halt the rolling line"
+            "Annual scrap bill is £19,200,000 and rises if more rebar is produced",
+            "Using scrap efficiently lowers cost per tonne and protects profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "£1,920,000",
+            "Najd Steel Ltd",
+            "60,000 tonnes",
+            "£320",
             "£19,200,000",
-            "7%",
-            "Najd Steel Ltd"
+            "Saudi Arabia",
+            "steel scrap",
+            "reinforcement bar"
           ]
         }
       },
@@ -10396,29 +10398,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Aqaba Marine Ltd in deciding whether it should raise its charges by 4% to cover the diesel increase.",
-        "model_answer": "Point 1: A 4% rise spreads the £49,140 diesel increase across customers instead of wiping out profit [k]. Boat owners need repairs before the season, so Aqaba Marine Ltd can pass on part of the cost [app]. A moderate rise keeps the workshop viable [an].\n\nPoint 2: Hauliers and fishermen are hit by the same 18% fuel rise [k]. A price increase may send them to cheaper workshops in Jordan, and absorbing the cost protects volume and reputation [app]. Losing regular customers would cost more than £49,140 [an].",
+        "question_text": "Explain how Aqaba Marine Ltd's annual diesel cost rises after the 18% price increase.",
+        "model_answer": "Diesel is a variable cost that rises in proportion to fuel used [k]. Aqaba Marine uses 260,000 litres a year at £1.05 before prices rise 18% [app]. Its annual diesel bill increases from £273,000 to about £322,140, an extra £49,140 [an].\n\nHigher fuel costs reduce the contribution from each engine repair [k]. The Jordan company tests boat engines in test beds using 260,000 litres annually [app]. Unless efficiency improves, the extra fuel cost must come out of profit margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Passing on fuel costs protects profit",
-            "Customers face the same cost shock"
+            "Diesel is a variable cost that rises with fuel used",
+            "Higher fuel costs reduce contribution from each repair"
           ],
           "application_max_2": [
-            "£49,140 extra diesel cost against a 4% charge rise",
-            "Hauliers and fishermen in a small Jordan port"
+            "260,000 litres a year at £1.05 before an 18% price rise",
+            "Boat engines tested in test beds in Jordan"
           ],
           "analysis_max_2": [
-            "Seasonal demand allows a modest increase",
-            "Dearer charges may drive work to rivals"
+            "Annual bill increases from £273,000 to about £322,140, an extra £49,140",
+            "Extra fuel cost must come out of profit margin unless efficiency improves"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
-            "£49,140",
+            "Aqaba Marine Ltd",
             "260,000 litres",
-            "subsidy",
-            "Jordan"
+            "£1.05",
+            "18%",
+            "£273,000",
+            "£322,140",
+            "£49,140",
+            "Jordan",
+            "boat engines"
           ]
         }
       },
@@ -12365,29 +12371,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Calima Flowers Ltd in deciding whether it should join the fair trade scheme.",
-        "model_answer": "Point 1: Certification secures a long-term European contract and protects 900 jobs [k]. The £448,000 premium builds goodwill in the growing region, and certified roses win better shelf space [app]. Steady orders support planning and investment [an].\n\nPoint 2: £448,000 is 8% of revenue and comes off a margin exposed to air freight and fuel costs [k]. The buyer may switch to cheaper certified growers in Kenya or Ecuador [app]. A premium without a long-term guarantee is risky [an].\n\nConclusion: Join, because losing the European contract would be worse than the £448,000 premium. Negotiate a higher price to share the cost with the buyer.",
+        "question_text": "Explain how Calima Flowers Ltd's revenue per worker is calculated.",
+        "model_answer": "Revenue per employee divides total revenue by the number of workers [k]. Calima Flowers earns £5,600,000 revenue with 900 workers [app]. Revenue per worker is about £6,222 a year [an].\n\nRose growing needs many workers for planting, cutting and packing flowers [k]. Calima Flowers grows roses for export in Colombia with 900 workers [app]. Raising output per worker would help cover wage costs and keep £5,600,000 revenue profitable [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Certification protects a major contract and jobs",
-            "Premium costs and buyer-switching risk"
+            "Revenue per employee divides total revenue by the number of workers",
+            "Rose growing needs many workers for planting, cutting and packing"
           ],
           "application_max_2": [
-            "£448,000 premium on £5,600,000 of roses",
-            "900 workers in Colombia and European buyers"
+            "£5,600,000 revenue with 900 workers",
+            "Roses grown for export in Colombia"
           ],
           "analysis_max_2": [
-            "Stable orders aid planning and shelf space",
-            "Air freight margins leave little room for the premium"
+            "Revenue per worker is about £6,222 a year",
+            "Raising output per worker helps cover wage costs and protect profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£448,000",
+            "Calima Flowers Ltd",
             "£5,600,000",
-            "900",
-            "Calima Flowers Ltd"
+            "900 workers",
+            "£6,222",
+            "8%",
+            "Colombia",
+            "roses"
           ]
         }
       },

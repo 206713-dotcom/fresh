@@ -1466,29 +1466,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Andean Knitwear in deciding whether it should use the £6,000 overdraft rather than wait for the £14,000 owed by customers.",
-        "model_answer": "Point 1: The overdraft immediately covers the July cash gap [k], so materials and wages can be paid on time in Cusco [app], and the £14,000 due later can repay it [an].\n\nPoint 2: Interest is charged while the £14,000 is only owed, not lost [k], so chasing customers may be cheaper than a £6,000 overdraft [app], though payment timing is uncertain [an].\n\nConclusion: The owner should chase the £14,000 first, keeping the overdraft as a safety net if customers pay late.",
+        "question_text": "Explain why Andean Knitwear's cash sales may not cover its July outflows.",
+        "model_answer": "Cash sales count towards July cash flow, but unpaid credit sales do not [k]. Andean Knitwear expects £22,000 cash sales while £14,000 owed from June remains unpaid [app]. Materials, wages and overheads total £26,000, leaving a £4,000 shortfall from July trading [an].\n\nOpening cash can cover a small gap but leaves little cushion [k]. Andean starts July with £4,500 cash as a sole trader in Cusco [app]. After the £4,000 shortfall only £500 remains, so any delay or extra cost could cause a cash problem [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An overdraft covers an immediate cash gap",
-            "Chasing debts avoids interest but timing is uncertain"
+            "Cash sales count towards July cash flow but unpaid credit sales do not",
+            "Opening cash can cover a small gap but leaves little cushion"
           ],
           "application_max_2": [
-            "The July outflow in Cusco",
-            "£14,000 owed versus a £6,000 overdraft"
+            "£22,000 cash sales while £14,000 owed remains unpaid",
+            "£26,000 outflows (materials £16,000, wages £7,000, overheads £3,000) and £4,500 opening cash"
           ],
           "analysis_max_2": [
-            "Bills can be paid on time",
-            "Free recovery is cheaper but less certain"
+            "July trading leaves a £4,000 shortfall",
+            "Only £500 remains so any delay or extra cost could cause a cash problem"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Andean Knitwear",
+            "£22,000",
             "£14,000",
-            "£4,000",
             "£16,000",
-            "Cusco",
-            "30 days"
+            "£7,000",
+            "£3,000",
+            "£4,500",
+            "£26,000",
+            "Cusco"
           ]
         }
       },
@@ -2232,29 +2236,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pampas Leather Goods in deciding whether it should hire the designer for £30,000.",
-        "model_answer": "Point 1: 1,000 extra bags at £140 bring £140,000 of revenue [k], far above the £30,000 cost in Buenos Aires [app], so net profit should rise [an].\n\nPoint 2: The extra sales are only forecasts [k], and if cost of sales rises with volume the £280,000 gross profit may not grow as expected [app], leaving the £30,000 cost unrecovered [an].\n\nConclusion: The directors should hire the designer if the 1,000 extra sales are realistic, since the revenue gain easily covers the cost.",
+        "question_text": "Explain how selling 5,000 handbags at £140 affects Pampas Leather Goods' revenue and profit.",
+        "model_answer": "Revenue is selling price multiplied by quantity sold [k]. Pampas Leather Goods sold 5,000 handbags at £140 each last year [app]. That produced £700,000 revenue, enough to cover £420,000 cost of sales and leave £280,000 gross profit [an].\n\nOperating profit also deducts expenses such as wages, rent and marketing [k]. Pampas paid £180,000 operating expenses from its £280,000 gross profit [app]. The business retained £100,000 operating profit, showing a margin that higher costs could quickly reduce [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra revenue far exceeds the designer cost",
-            "Forecast sales and rising costs are risks"
+            "Revenue is selling price multiplied by quantity sold",
+            "Operating profit deducts expenses from gross profit"
           ],
           "application_max_2": [
-            "£140,000 of revenue versus £30,000 cost",
-            "£280,000 gross profit in Buenos Aires"
+            "5,000 handbags at £140 each giving £700,000 revenue",
+            "£420,000 cost of sales and £180,000 operating expenses"
           ],
           "analysis_max_2": [
-            "Net profit should increase",
-            "Higher-volume costs may erode the gain"
+            "£700,000 revenue leaves £280,000 gross profit",
+            "£100,000 operating profit shows a margin that higher costs could reduce"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1,000",
+            "Pampas Leather Goods",
+            "5,000 bags",
             "£140",
-            "£140,000",
-            "£30,000",
-            "£180,000"
+            "£700,000",
+            "£420,000",
+            "£180,000",
+            "£100,000",
+            "Buenos Aires",
+            "handbags"
           ]
         }
       },
@@ -4391,29 +4399,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coffee Coast Exporters in deciding how Coffee Coast Exporters compares with the rival's 2.4 : 1 current ratio.",
-        "model_answer": "Point 1: A 2.0 : 1 current ratio from £200,000 over £100,000 in Mombasa gives reasonable cover [k], and £90,000 operating profit shows the coffee trade is profitable [app], so the firm is trading adequately [an].\n\nPoint 2: The rival's 2.4 : 1 is stronger [k], and the £80,000 of stock in Mombasa may be slow to sell [app], so the real liquidity gap is larger than the ratios suggest [an].\n\nConclusion: The firm is adequate but behind the rival, so it should reduce coffee stock to improve liquidity.",
+        "question_text": "Explain how Coffee Coast Exporters' return on capital employed is calculated.",
+        "model_answer": "Return on capital employed compares operating profit with the capital invested in the business [k]. Coffee Coast Exporters earns £90,000 operating profit on capital employed of £450,000 [app]. ROCE is 20%, meaning each £100 invested generates £20 of operating profit [an].\n\nROCE shows how efficiently a firm uses its total capital to generate profit [k]. The Mombasa company roasts and exports coffee with £600,000 revenue [app]. A 20% return is strong, but it must remain above the cost of borrowing if the firm uses loans [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "2.0 : 1 gives reasonable short-term cover",
-            "Rival's 2.4 : 1 is stronger"
+            "Return on capital employed compares operating profit with capital invested",
+            "ROCE shows how efficiently a firm uses total capital to generate profit"
           ],
           "application_max_2": [
-            "£200,000 over £100,000 gives 2.0 : 1 in Mombasa",
-            "£80,000 stock may be slow to sell"
+            "£90,000 operating profit and £450,000 capital employed",
+            "Roasted coffee exports from Mombasa with £600,000 revenue"
           ],
           "analysis_max_2": [
-            "Profitable coffee trade",
-            "True liquidity weaker than ratio suggests"
+            "ROCE is 20%, so each £100 invested generates £20 operating profit",
+            "20% return must remain above the cost of borrowing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.0 : 1",
-            "£80,000",
+            "Coffee Coast Exporters",
+            "£90,000",
+            "£450,000",
+            "£600,000",
             "£200,000",
-            "16%",
-            "Mombasa"
+            "Mombasa",
+            "Kenya",
+            "roasted coffee"
           ]
         }
       },
@@ -4518,29 +4529,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highveld Engineering in deciding how Highveld Engineering should raise the £120,000 for a new CNC machine.",
-        "model_answer": "Point 1: Shares raise funds without interest [k], so £120,000 in Johannesburg avoids the £54,000 loan interest and eases cash flow for a growing firm [app], with shareholders sharing the risk [an].\n\nPoint 2: Issuing shares dilutes existing owners' control [k], and dividends reduce future profit in Johannesburg [app], whereas the bank loan ends after five years [an].\n\nConclusion: Issue shares if growth without debt is the priority, but weigh the loss of control carefully. In this case, A bank offers a five-year loan at 9% simple interest; leasing costs £26,000 a year; or a new share issue could raise £120,000.",
+        "question_text": "Explain why Highveld Engineering needs £120,000 for a new CNC machine.",
+        "model_answer": "New computer-controlled machinery can raise precision and output in parts manufacturing [k]. Highveld Engineering needs £120,000 for a new CNC machine to make machine parts in Johannesburg [app]. Better machining could cut waste and let the growing firm take more orders [an].\n\nCapital investment also increases capacity to meet rising customer demand [k]. Highveld is a growing private limited company seeking a CNC machine [app]. Extra output may improve delivery and sales, though the firm must cover the machine's cost from future cash flow [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shares avoid interest but dilute control",
-            "Dividends reduce profit while a loan ends"
+            "New computer-controlled machinery can raise precision and output",
+            "Capital investment increases capacity to meet customer demand"
           ],
           "application_max_2": [
-            "£120,000 avoids £54,000 interest in Johannesburg",
-            "Loan ends after five years"
+            "£120,000 needed for a new CNC machine",
+            "Machine parts made by a growing firm in Johannesburg"
           ],
           "analysis_max_2": [
-            "Cash flow eased and risk shared",
-            "Ownership and future profit reduced"
+            "Better machining cuts waste and lets the growing firm take more orders",
+            "Extra output may improve sales, though future cash flow must cover the cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Highveld Engineering",
             "£120,000",
-            "£54,000",
+            "CNC machine",
             "Johannesburg",
-            "share capital",
-            "CNC machine"
+            "South Africa",
+            "machine parts",
+            "£26,000",
+            "9%"
           ]
         }
       },

@@ -12346,32 +12346,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pendarrow Cider in deciding whether the partners of Pendarrow Cider should accept the supermarket contract.",
-        "model_answer": "Point 1: [k] A large contract can raise output and use resources fully. [app] Pendarrow has £720,000 revenue from 70 pubs and four wholesalers, and the supermarket offers £300,000 a year. [an] Extra sales could spread the £378,000 wage and rent costs over more cider.\n\nPoint 2: [k] Low prices and slow payment damage margin and cash flow. [app] Prices are 40% lower and payment is after 12 months, against £216,000 of apple and bottle costs and £126,000 profit. [an] The partnership may need a loan to pay suppliers before the supermarket pays.",
+        "question_text": "Explain two consequences for Pendarrow Cider of rising apple prices.",
+        "model_answer": "Apples are a core ingredient, so higher prices raise cost of sales and cut gross profit [k]. Pendarrow spends £216,000 on apples, bottles and labels against £720,000 revenue [app]. Rising apple prices reduce profit unless the partnership raises prices or finds cheaper supplies [an].\n\nCost inflation also leaves less cash to cover wages and rent of £378,000 [k]. Pendarrow supplies 70 pubs and four wholesalers across Kenya [app]. If those buyers resist price rises, the partnership must absorb the extra cost and earn less profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Large orders can spread fixed costs",
-            "Low prices and slow payment harm margin and cash"
+            "Apples are a core input so higher prices raise cost of sales",
+            "Cost inflation reduces cash available to cover fixed expenses"
           ],
           "application_max_2": [
-            "£300,000 contract against £720,000 existing revenue",
-            "40% lower prices and 12-month terms with £216,000 material costs"
+            "£216,000 spent on apples, bottles and labels; £720,000 revenue",
+            "£378,000 wages and rent; 70 pubs and four wholesalers"
           ],
           "analysis_max_2": [
-            "More cider could lower average costs",
-            "A loan may be needed before payment arrives"
+            "Gross profit falls unless prices rise or cheaper supplies are found",
+            "Buyer resistance means the partnership absorbs cost and earns less"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Pendarrow Cider",
-            "partnership",
-            "Kenya",
-            "70 pubs",
-            "£720,000",
+            "apples",
             "£216,000",
+            "£720,000",
             "£378,000",
-            "£300,000"
+            "70 pubs",
+            "four wholesalers",
+            "Kenya"
           ]
         }
       },

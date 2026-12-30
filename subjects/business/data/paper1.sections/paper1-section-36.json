@@ -7146,28 +7146,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunbeck Chocolates Ltd in deciding whether it should pay the Fairtrade premium.",
-        "model_answer": "Point 1: The £216,000 premium secures cocoa from 1,400 farmers and supports a story that justifies a higher price [k]. Ethical certification can open listings with supermarkets that publish sourcing policies [app], so it protects and grows sales [an].\n\nPoint 2: Rivals pay 18% less, so Dunbeck's costs are higher in a price-sensitive market [k]. The premium may not generate enough extra sales to cover £216,000 a year [app], so profit could fall [an].\n\nConclusion: Pay the premium, but only for the certified range. It protects supply and reputation while standard bars stay competitive.",
+        "question_text": "Explain how supplying 1,400 smallholder farmers affects Dunbeck Chocolates Ltd's cocoa supply.",
+        "model_answer": "Using many smallholders gives a chocolate maker a broad cocoa supply base [k]. Dunbeck Chocolates buys 900 tonnes of cocoa a year from 1,400 smallholder farmers in Ghana [app]. Each farmer supplies about 0.64 tonnes on average, so collection and quality checking must be organised [an].\n\nSmallholder supply can vary with weather and costs, affecting factory input [k]. Dunbeck makes chocolate bars in Ghana using 900 tonnes of cocoa annually [app]. Poor harvests among many farmers could reduce supply and raise cocoa buying costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fairtrade can secure supply and justify premium prices",
-            "Higher costs may not be recovered in a price-sensitive market"
+            "Using many smallholders gives a chocolate maker a broad supply base",
+            "Smallholder supply can vary with weather and costs"
           ],
           "application_max_2": [
-            "£216,000 supports 1,400 farmers and opens ethical listings",
-            "Rivals pay 18% less, putting Dunbeck at a cost disadvantage"
+            "900 tonnes of cocoa a year from 1,400 smallholder farmers in Ghana",
+            "Each farmer supplies about 0.64 tonnes on average"
           ],
           "analysis_max_2": [
-            "A stronger ethical story can raise sales and prices",
-            "Unrecovered costs would reduce profit on standard bars"
+            "Collection and quality checking across many farmers must be organised",
+            "Poor harvests among many farmers could reduce supply and raise costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£216,000",
+            "Dunbeck Chocolates Ltd",
+            "900 tonnes",
             "1,400",
-            "Fairtrade",
-            "Dunbeck Chocolates Ltd"
+            "£240",
+            "18%",
+            "Ghana",
+            "cocoa",
+            "chocolate bars"
           ]
         }
       },

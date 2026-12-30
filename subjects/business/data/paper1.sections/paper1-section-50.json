@@ -4337,29 +4337,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmcrest Bakeries Ltd in deciding whether it should add temperature logs.",
-        "model_answer": "Point 1: Temperature logs would cut the 7% burnt trays [k]. At Elmcrest Bakeries Ltd that protects the £240 variable cost and the £360 contribution on 1,200 trays [app]. Fewer rejects push sales past the 900-tray break-even (£324,000 ÷ £360) and raise profit [an].\n\nPoint 2: Logs add paperwork [k]. Ovens may need costly repair, raising the £324,000 fixed costs [app]. With a 300-tray margin of safety, extra costs could erase the gain [an].\n\nConclusion: Add the logs immediately because hotel buffets demand reliability. Given the small margin of safety, monitor oven repairs so fixed costs do not rise.",
+        "question_text": "Explain two consequences for Elmcrest Bakeries Ltd of three rejected deliveries this month.",
+        "model_answer": "Rejected deliveries mean the bakery loses sales and may have to replace food [k]. Chefs rejected three Elmcrest Bakery deliveries this month while 7% of trays burn [app]. Unsold trays waste £240 variable cost each and reduce revenue from £600-a-tray contracts [an].\n\nRepeated rejections damage relationships with hotel buyers [k]. Elmcrest supplies pastries to hotel buffets in Edinburgh with output of 1,200 trays a year [app]. Hotels may switch to another bakery, and Elmcrest loses future orders and income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Temperature logging reduces defective trays",
-            "Paperwork and repairs can add costs"
+            "Rejected deliveries lose sales and may require replacement food",
+            "Repeated rejections damage relationships with buyers"
           ],
           "application_max_2": [
-            "Logs protect the £360 contribution on 1,200 trays",
-            "Oven repairs could raise the £324,000 fixed costs"
+            "Three deliveries rejected this month while 7% of trays burn",
+            "£600 price, £240 variable cost and 1,200 trays a year"
           ],
           "analysis_max_2": [
-            "Fewer burnt trays push sales past the 900-tray break-even",
-            "Added costs would narrow the 300-tray margin of safety"
+            "Unsold trays waste £240 variable cost and reduce £600-contract revenue",
+            "Hotels may switch to another bakery, losing future orders and income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "7% burnt trays",
-            "three rejected deliveries",
+            "Elmcrest Bakeries Ltd",
+            "three deliveries",
+            "7%",
+            "trays",
             "£240",
-            "£360",
-            "temperature log"
+            "£600",
+            "1,200 trays",
+            "Edinburgh",
+            "hotel buffets"
           ]
         }
       },
@@ -5219,29 +5223,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbourside Fisheries Ltd in deciding whether it should move to Reykjavik.",
-        "model_answer": "Point 1: Closer fishing grounds would cut the £55 variable cost [k]. On 4,500 packs at £140 the £85 contribution would lift profit above the 3,400-pack break-even (£289,000 ÷ £85) [app]. Cheaper fish widens the 1,100-pack margin of safety [an].\n\nPoint 2: London buyers are 800 km farther from Reykjavik [k]. The modern cold store on the Aberdeen quay keeps chilled distribution cheap [app]. Longer chilled transport raises costs and risks delays to supermarkets [an].\n\nConclusion: Stay in Aberdeen because proximity to the London market and the cold store matter more. The 1,100-pack margin of safety does not justify higher chilled freight.",
+        "question_text": "Explain how Harbourside Fisheries Ltd's profit is affected by producing 4,500 packs a year.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Harbourside sells 4,500 packs at £140 with variable cost £55 and fixed costs £289,000 [app]. Each pack contributes £85, giving £382,500 total contribution and £93,500 annual profit [an].\n\nBreak-even shows the sales volume needed before profit starts [k]. Harbourside freezes white fish in Aberdeen with a modern cold store [app]. Selling 4,500 packs is 1,100 packs above its 3,400-pack break-even, so sales can fall before a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer raw materials lower input cost",
-            "Distance to market raises chilled transport cost"
+            "Profit equals total contribution minus fixed costs",
+            "Break-even shows the sales volume needed before profit starts"
           ],
           "application_max_2": [
-            "Reykjavik cuts the £55 variable cost on 4,500 packs",
-            "London is 800 km from Reykjavik but close to Aberdeen's cold store"
+            "4,500 packs at £140 with variable cost £55",
+            "Fixed costs £289,000 and modern cold store in Aberdeen"
           ],
           "analysis_max_2": [
-            "Profit rises above the 3,400-pack break-even",
-            "Longer chilled transport risks delays to supermarkets"
+            "£85 contribution gives £382,500 total and £93,500 profit",
+            "Output is 1,100 packs above the 3,400-pack break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "closer to fishing grounds",
-            "£55 variable cost",
-            "£85 contribution",
-            "800 km",
-            "£289,000"
+            "Harbourside Fisheries Ltd",
+            "4,500 packs",
+            "£140",
+            "£55",
+            "£289,000",
+            "Aberdeen",
+            "white fish",
+            "cold store"
           ]
         }
       },
@@ -6987,29 +6994,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trentside Engineering Ltd in deciding whether it should buy the £55,000 design software.",
-        "model_answer": "Point 1: Automatic checks would cut the 3% drawing errors [k]. At Trentside Engineering Ltd that saves the £20 variable cost on remade brackets and protects output of 8,400 [app]. Fewer errors lift profit past the 6,600-bracket break-even (£264,000 ÷ £40) [an].\n\nPoint 2: The software costs £55,000 [k]. Designers need training to use it [app]. Without training the automatic checks may not be applied to brackets for the workshop [an].\n\nConclusion: Buy after a trial period. The 1,800-bracket margin of safety is healthy, but the software only pays off if staff use it well.",
+        "question_text": "Explain how Trentside Engineering Ltd's profit is affected by its fixed costs and output.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Trentside sells 8,400 brackets at £60 with variable cost £20 and fixed costs £264,000 [app]. Each bracket contributes £40, giving £336,000 total contribution and £72,000 annual profit [an].\n\nFixed costs create risk because they remain payable if output falls [k]. Trentside Engineering produces metal brackets in Derby on a £264,000 fixed cost base [app]. A fall of 1,000 brackets removes £40,000 contribution, sharply reducing that profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Design checks reduce errors",
-            "Training is needed for new software"
+            "Profit equals total contribution minus fixed costs",
+            "Fixed costs create risk because they remain payable if output falls"
           ],
           "application_max_2": [
-            "Cutting 3% errors protects the £40 contribution on 8,400 brackets",
-            "Designers at Trentside Engineering Ltd need training"
+            "8,400 brackets at £60 with variable cost £20",
+            "Fixed costs of £264,000 in Derby"
           ],
           "analysis_max_2": [
-            "Fewer remakes lift profit past break-even",
-            "Untrained staff may not apply the checks"
+            "£40 contribution per bracket gives £336,000 total and £72,000 profit",
+            "A fall of 1,000 brackets removes £40,000 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3% drawing errors",
-            "£20",
-            "£40",
+            "Trentside Engineering Ltd",
             "8,400 brackets",
-            "£264,000"
+            "£60",
+            "£20",
+            "£264,000",
+            "£55,000",
+            "Derby",
+            "metal brackets"
           ]
         }
       },
@@ -7988,29 +7998,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lonsdale Print Ltd in deciding whether it should cut its price to compete with the rival's cheaper paper deals.",
-        "model_answer": "Point 1: A lower price could win more brochure orders from property agents and make use of the press running 90% of the time [k] [app], so extra volume would spread the £353,800 fixed costs [an].\n\nPoint 2: Cutting the £200 price would shrink the £122 contribution and raise the 2,900-brochure break-even [k] [app], so the 1,000-brochure margin of safety would be eroded and profit could fall [an].\n\nConclusion: seek cheaper paper first rather than cutting price, because the 1,000-brochure margin of safety is modest and a price war would hurt profit. Only cut price if it wins enough volume to cover the lost contribution.",
+        "question_text": "Explain how Lonsdale Print Ltd's profit is affected by producing 3,900 brochures a year.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Lonsdale sells 3,900 brochures at £200 with variable cost £78 and fixed costs £353,800 [app]. Each brochure contributes £122, giving £475,800 total contribution and £122,000 annual profit [an].\n\nSpare capacity can allow more contribution without adding fixed costs [k]. Lonsdale's press runs 90% of the time in Preston [app]. Winning extra orders would add £122 contribution per brochure and raise profit, while idle time leaves opportunity unused [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower price may win more orders and use spare capacity",
-            "Price cut reduces contribution and raises break-even"
+            "Profit equals total contribution minus fixed costs",
+            "Spare capacity can allow more contribution without adding fixed costs"
           ],
           "application_max_2": [
-            "Press at 90% use printing 3,900 brochures",
-            "£200 price and £122 contribution, 2,900 break-even"
+            "3,900 brochures at £200 with variable cost £78",
+            "Fixed costs £353,800 and a press running 90% of the time"
           ],
           "analysis_max_2": [
-            "Extra volume spreads fixed costs",
-            "Margin of safety erodes and profit falls"
+            "£122 contribution gives £475,800 total and £122,000 profit",
+            "Extra orders add £122 contribution each while idle time leaves opportunity unused"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£78 variable cost",
-            "£122 contribution",
-            "2,900-brochure break-even",
+            "Lonsdale Print Ltd",
+            "3,900 brochures",
+            "£200",
+            "£78",
+            "£353,800",
             "90%",
-            "£353,800"
+            "Preston",
+            "property agents"
           ]
         }
       },
@@ -8360,29 +8373,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lindenvale Bakeries Ltd in deciding whether it should use pre-mixed dough from a supplier.",
-        "model_answer": "Point 1: Faster preparation would let the four ovens push output past the 3,300-loaf break-even (£303,600 ÷ £92) [k] [app], so the 1,000-loaf margin of safety would turn into more profit on 4,300 loaves [an].\n\nPoint 2: Pre-mixed dough costs more per loaf and reduces control over quality [k] [app], so the taste that keeps 30 shop accounts loyal could change [an].\n\nConclusion: trial it on the night shift, because the 1,000-loaf margin of safety is healthy but taste must stay consistent for the 30 shops. Keep hand-mixing for any premium lines.",
+        "question_text": "Explain how the selling price of £150 and variable cost of £58 affect Lindenvale Bakeries Ltd's profit.",
+        "model_answer": "Contribution per loaf is the selling price minus variable cost, and it must cover fixed costs [k]. Lindenvale sells loaves at £150 with a variable cost of £58 and fixed costs of £303,600 [app]. Each loaf contributes £92, giving £395,600 from 4,300 loaves and an annual profit of £92,000 [an].\n\nProfit is sensitive to changes in output because fixed costs stay the same [k]. Lindenvale supplies 30 shop accounts from its Leeds bakery [app]. If output falls, each lost loaf removes £92 contribution, quickly turning profit into a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Faster prep raises output past break-even",
-            "Higher ingredient cost and loss of quality control"
+            "Contribution per loaf is selling price minus variable cost and must cover fixed costs",
+            "Profit is sensitive to output changes because fixed costs stay the same"
           ],
           "application_max_2": [
-            "Four ovens and the 3,300-loaf break-even",
-            "Pre-mixed dough and 30 shop accounts"
+            "Selling price £150, variable cost £58 and fixed costs £303,600",
+            "4,300 loaves a year and 30 shop accounts"
           ],
           "analysis_max_2": [
-            "More loaves beyond break-even lift profit",
-            "Changed taste could lose shop accounts"
+            "£92 contribution per loaf gives £395,600 total and £92,000 profit",
+            "Each lost loaf removes £92 contribution and can turn profit into a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "four ovens",
-            "4,300 loaves",
-            "£303,600",
+            "Lindenvale Bakeries Ltd",
+            "£150",
             "£58",
-            "£92"
+            "£303,600",
+            "4,300 loaves",
+            "30 shop accounts",
+            "Leeds"
           ]
         }
       },
@@ -10097,29 +10112,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennmore Glass Ltd in deciding whether it should buy the £130,000 cullet crusher.",
-        "model_answer": "Point 1: Cheaper recycled material would lift profit above the 1,900-jar break-even (£323,000 ÷ £170) [k] [app], so the 600-jar margin of safety would grow on 2,500 jars [an].\n\nPoint 2: The £130,000 cost is high, and cullet quality may vary [k] [app], so jars for food firms could fail standards [an].\n\nConclusion: install the crusher if cullet supply is steady and quality is controlled, because the 600-jar margin of safety is modest. Without consistent quality, keep buying virgin sand. In this case, Fixed costs are £323,000 a year, variable cost is £130 a jar and the selling price is £300, with output of 2,500 jars a year.",
+        "question_text": "Explain how producing 2,500 jars a year at £300 affects Fennmore Glass Ltd's profit.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Fennmore Glass sells 2,500 jars at £300 with variable cost £130 and fixed costs £323,000 [app]. Each jar contributes £170, giving £425,000 total contribution and £102,000 profit [an].\n\nHigh fixed costs make the business sensitive to changes in output and waste [k]. The Wroclaw plant makes glass jars while 25% of glass is discarded as broken pieces [app]. Each jar not sold loses £170 contribution, so reducing waste helps protect profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Recycled material raises profit",
-            "High cost and variable cullet quality"
+            "Profit equals total contribution minus fixed costs",
+            "High fixed costs make profit sensitive to output and waste"
           ],
           "application_max_2": [
-            "1,900-jar break-even on 2,500 jars",
-            "£130,000 crusher and food firms in Wroclaw"
+            "2,500 jars at £300 with variable cost £130",
+            "Fixed costs £323,000 and 25% of glass discarded"
           ],
           "analysis_max_2": [
-            "Lower material cost increases profit",
-            "Variable quality could fail food standards"
+            "£170 contribution per jar gives £425,000 total and £102,000 profit",
+            "Each jar not sold loses £170 contribution so reducing waste protects profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25% of glass",
+            "Fennmore Glass Ltd",
+            "2,500 jars",
+            "£300",
             "£130",
-            "£170",
             "£323,000",
-            "cullet crusher"
+            "25%",
+            "Wroclaw",
+            "virgin sand"
           ]
         }
       },
@@ -10345,29 +10363,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ripon Foods Ltd in deciding whether it should add label verification scanners.",
-        "model_answer": "Point 1: Fewer returns would push sales past the 4,800-jar break-even (£259,200 ÷ £54) [k] [app], so the 1,200-jar margin of safety would add profit on 6,000 jars [an].\n\nPoint 2: Scanners cost money and may slow the 6,000 jars [k] [app], so supermarket deliveries could be delayed [an].\n\nConclusion: add the scanners, because the 1,200-jar margin of safety is healthy and mislabelled sauces pose a safety risk. The cost is justified to protect listings after 12 recalls. In this case, Fixed costs are £259,200 a year, variable cost is £36 a jar and the selling price is £90, with output of 6,000 jars a year.",
+        "question_text": "Explain how Ripon Foods Ltd's output of 6,000 jars affects its annual profit.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Ripon Foods sells 6,000 jars at £90 with variable cost £36 and fixed costs £259,200 [app]. Each jar contributes £54, giving £324,000 total contribution and £64,800 annual profit [an].\n\nFixed costs make profit sensitive to changes in sauce output [k]. Ripon produces chilled sauces for supermarkets from its Ripon factory [app]. A fall in output would reduce contribution by £54 a jar while fixed costs remain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer returns raise sales past break-even",
-            "Equipment cost and slower line"
+            "Profit equals total contribution minus fixed costs",
+            "Fixed costs make profit sensitive to changes in output"
           ],
           "application_max_2": [
-            "4,800-jar break-even on 6,000 jars",
-            "12 recalled batches and supermarkets in Ripon"
+            "6,000 jars at £90 with variable cost £36",
+            "Fixed costs £259,200 for chilled sauces"
           ],
           "analysis_max_2": [
-            "More good jars increase profit",
-            "Slower line could delay deliveries"
+            "£54 contribution gives £324,000 total and £64,800 profit",
+            "A fall in output reduces contribution by £54 a jar while fixed costs remain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8% mislabelled jars",
-            "12 recalled batches",
+            "Ripon Foods Ltd",
+            "6,000 jars",
+            "£90",
             "£36",
-            "£54",
-            "£259,200"
+            "£259,200",
+            "Ripon",
+            "chilled sauces",
+            "supermarkets"
           ]
         }
       },

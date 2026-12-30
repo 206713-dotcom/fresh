@@ -4214,28 +4214,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hazelbury Meats Ltd in deciding whether it should invest in odour control.",
-        "model_answer": "Point 1: New equipment avoids fines and satisfies the retailer's carbon report [k]. It answers residents' complaints in Dublin over chicken processing [app]. Cleaner operations protect £12,900,000 sales and 250 staff [an].\n\nPoint 2: Costs for 250 staff in Ireland may exceed saved fines [k]. Halving odour levels needs investment the firm may lack [app]. The £12,900,000 revenue may be better spent elsewhere [an].\n\nConclusion: Invest, since losing the retailer would cost more than the equipment. Odour control meets the rules and secures the carbon report deadline.",
+        "question_text": "Explain how Hazelbury Meats Ltd could prepare a carbon footprint report for its retailer.",
+        "model_answer": "A carbon footprint records greenhouse gas emissions caused by a firm's activities and supply chain [k]. Hazelbury Meats processes chicken in Dublin and sends 180 tonnes of waste to landfill [app]. Measuring emissions from energy, transport and waste shows where reductions are needed [an].\n\nA retailer requesting a report can influence a supplier's environmental planning [k]. The retailer wants Hazelbury's carbon footprint report within one year [app]. Completing it on time protects the supply relationship and may reveal energy or waste savings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Investment avoids fines",
-            "Costs may exceed savings"
+            "A carbon footprint records emissions from a firm's activities and supply chain",
+            "A retailer requesting a report can influence a supplier's planning"
           ],
           "application_max_2": [
-            "Avoid fines and satisfy carbon report for £12,900,000 in Dublin",
-            "Halving odour costs for 250 staff in Ireland"
+            "Processes chicken in Dublin and sends 180 tonnes of waste to landfill",
+            "Retailer wants report within one year"
           ],
           "analysis_max_2": [
-            "Answers complaints and protects sales",
-            "Funds may be better used elsewhere"
+            "Measuring energy, transport and waste shows where reductions are needed",
+            "Completing it on time protects supply relationship and may reveal savings"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Dublin",
+            "Hazelbury Meats Ltd",
+            "180 tonnes",
+            "250 staff",
             "£12,900,000",
-            "two",
-            "odour"
+            "Dublin",
+            "Ireland",
+            "carbon footprint",
+            "retailer"
           ]
         }
       },

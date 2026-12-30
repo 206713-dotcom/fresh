@@ -668,28 +668,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lavenham Logistics Ltd in deciding whether it should move to the site near Antwerp.",
-        "model_answer": "Point 1: A closer site could cut the £9.00 delivery cost on 12,000 consignments and raise the £48,000 profit if more retailers are there [k]. With £9.00 contribution per consignment, extra volume would also add profit [app]. Shorter routes also improve service [an].\n\nPoint 2: Moving disrupts contracts and may raise the £60,000 lease [k]. Rotterdam already has three dispatch bays that work, and the £18.00 price is fixed [app]. Any extra cost would come straight from the £48,000 profit [an].",
+        "question_text": "Explain how Lavenham Logistics Ltd's contract price of £18 affects its profit.",
+        "model_answer": "A fixed contract price sets the contribution earned from each consignment [k]. Lavenham Logistics handles 12,000 consignments at £18 with variable cost £9 and fixed costs £60,000 [app]. Each consignment contributes £9, giving £108,000 total contribution and £48,000 annual profit [an].\n\nFixed prices limit the firm's ability to pass higher delivery costs to retailers [k]. Lavenham's £18 price is set by contract while packing and delivery cost £9 a unit [app]. If fuel or wage costs rise, the £9 contribution falls and profit shrinks unless costs are controlled [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer location can lower delivery costs",
-            "Relocation may raise lease costs and disrupt contracts"
+            "A fixed contract price sets contribution earned per consignment",
+            "Fixed prices limit the firm's ability to pass higher costs to retailers"
           ],
           "application_max_2": [
-            "£9.00 cost on 12,000 consignments",
-            "Three dispatch bays; £18.00 fixed price"
+            "12,000 consignments at £18 with variable cost £9",
+            "Fixed costs £60,000 and three dispatch bays in Rotterdam"
           ],
           "analysis_max_2": [
-            "Lower delivery cost and more volume raise profit",
-            "Higher lease comes straight from £48,000 profit"
+            "£9 contribution gives £108,000 total and £48,000 profit",
+            "If fuel or wage costs rise the £9 contribution and profit fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Lavenham",
-            "Antwerp",
-            "£9.00",
-            "£48,000"
+            "Lavenham Logistics Ltd",
+            "12,000 consignments",
+            "£18",
+            "£9",
+            "£60,000",
+            "Rotterdam",
+            "three dispatch bays",
+            "contract"
           ]
         }
       },
@@ -2636,28 +2640,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quorn Metalwork Ltd in deciding whether it should lower its price to sell more ladders.",
-        "model_answer": "Point 1: A lower price than £13.00 could win more building suppliers and push sales beyond 20,000 ladders [k]. At present each ladder gives £6.50 contribution, so extra orders could add to the £39,000 profit [app]. Spare press capacity could be used [an].\n\nPoint 2: A cheaper ladder reduces the £6.50 contribution, so break-even rises above 14,000 units [k]. The £91,000 fixed costs still have to be covered [app]. Extra sales may not replace lost contribution [an].\n\nConclusion: Quorn should keep the £13.00 price unless extra orders keep total contribution above £130,000. A price cut needs strong evidence of extra demand.",
+        "question_text": "Explain how Quorn Metalwork Ltd's margin of safety protects it against falling sales.",
+        "model_answer": "Break-even output is fixed costs divided by contribution per unit [k]. Quorn Metalwork has £91,000 fixed costs and earns £6.50 contribution from each £13 ladder costing £6.50 variable [app]. It must sell 14,000 ladders a year to cover fixed costs [an].\n\nThe margin of safety shows how much sales can fall before break-even [k]. Quorn produces 20,000 ladders a year on two extrusion presses in Nottingham [app]. A 6,000-unit safety margin means sales could drop by nearly a third before a loss is made [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower price can win more orders",
-            "Lower price reduces contribution"
+            "Break-even output is fixed costs divided by contribution per unit",
+            "The margin of safety shows how far sales can fall before break-even"
           ],
           "application_max_2": [
-            "£13.00 price; £6.50 contribution; 20,000 ladders",
-            "£91,000 fixed costs; break-even 14,000"
+            "£91,000 fixed costs and £6.50 contribution from each £13 ladder",
+            "20,000 ladders a year on two extrusion presses"
           ],
           "analysis_max_2": [
-            "More sales can use spare capacity and add profit",
-            "Lost contribution may exceed gains"
+            "14,000 ladders a year are needed to cover fixed costs",
+            "A 6,000-unit margin means sales could drop nearly a third before a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Quorn",
-            "14,000",
+            "Quorn Metalwork Ltd",
+            "20,000 units",
+            "£13.00",
+            "£6.50",
             "£91,000",
-            "£39,000"
+            "two extrusion presses",
+            "Nottingham",
+            "aluminium ladders"
           ]
         }
       },
@@ -3866,28 +3874,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cramlington Sensors Ltd in deciding whether it should install the robot cell.",
-        "model_answer": "Point 1: A robot cell could raise testing capacity above 40,000 sensors and cut errors on £3.75 units [k]. With £3.75 contribution per £7.50 sensor, extra saleable output would add to the £50,000 profit [app]. Consistent testing also keeps industrial buyers [an].\n\nPoint 2: The cell adds to the £100,000 fixed costs, and buyers pay only £7.50 per sensor [k]. If orders are flat, the extra capacity may be idle [app]. Idle capacity earns no contribution [an].\n\nConclusion: Cramlington should install the cell only if it raises saleable output enough to cover its cost. With £3.75 contribution per sensor, the extra volume must justify the spend.",
+        "question_text": "Explain how Cramlington Sensors Ltd makes a profit from 40,000 sensors a year.",
+        "model_answer": "Profit is total contribution after variable costs minus fixed costs [k]. Cramlington Sensors sells 40,000 sensors at £7.50 with variable cost £3.75 and fixed costs £100,000 [app]. Each sensor contributes £3.75, giving £150,000 total contribution and £50,000 annual profit [an].\n\nFixed costs mean output must stay above break-even to avoid a loss [k]. Cramlington runs three lines producing 40,000 units a year in Seoul [app]. Break-even is about 26,667 sensors, so falling sales would quickly squeeze profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Robot cell raises capacity and accuracy",
-            "Cell adds to fixed costs"
+            "Profit is total contribution after variable costs minus fixed costs",
+            "Fixed costs mean output must stay above break-even to avoid a loss"
           ],
           "application_max_2": [
-            "40,000 sensors; £3.75 on £7.50",
-            "£100,000 fixed costs; industrial buyers"
+            "40,000 sensors at £7.50 with variable cost £3.75",
+            "Fixed costs of £100,000 and three production lines"
           ],
           "analysis_max_2": [
-            "More saleable sensors raise the £50,000 profit",
-            "Flat demand leaves the cell idle"
+            "£3.75 contribution per sensor gives £150,000 total and £50,000 profit",
+            "Break-even is about 26,667 sensors so falling sales squeeze profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Cramlington",
-            "40,000",
+            "Cramlington Sensors Ltd",
+            "40,000 units",
+            "£7.50",
             "£3.75",
-            "£50,000"
+            "£100,000",
+            "Seoul",
+            "three lines",
+            "pressure sensors"
           ]
         }
       },
@@ -3989,28 +4001,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunbar Textiles Ltd in deciding whether it should invest in water recycling.",
-        "model_answer": "Point 1: Reusing dye water would lower the £1.40 cost on 150,000 shirts and raise the £105,000 profit [k]. With £1.40 contribution per £2.80 shirt, savings add to profit [app]. It would also cut discharge [an].\n\nPoint 2: Recycling equipment would add to the £105,000 fixed costs, and brands pay a fixed £2.80 [k]. Savings must cover the equipment [app]. Payback may be slow if water savings are modest [an].\n\nConclusion: Dunbar should invest if water savings across 150,000 shirts exceed the extra fixed cost. The £1.40 contribution sets the limit.",
+        "question_text": "Explain how selling 150,000 shirts a year at £2.80 affects Dunbar Textiles Ltd's profit.",
+        "model_answer": "Profit is total contribution after variable costs less fixed costs [k]. Dunbar Textiles sells 150,000 shirts at £2.80 with variable cost £1.40 and fixed costs £105,000 [app]. Each shirt contributes £1.40, giving £210,000 total contribution and £105,000 annual profit [an].\n\nA low selling price means small cost changes strongly affect profit [k]. Dunbar dyes cotton shirts in Dhaka using three washing lines [app]. If water or dye costs rise by a small amount per shirt, the £105,000 profit could be quickly reduced [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Water recycling cuts unit costs",
-            "Equipment adds to fixed costs"
+            "Profit is total contribution after variable costs less fixed costs",
+            "A low selling price means small cost changes strongly affect profit"
           ],
           "application_max_2": [
-            "£1.40 cost on 150,000 shirts",
-            "£105,000 fixed costs; £2.80 brand price"
+            "150,000 shirts at £2.80 with variable cost £1.40",
+            "Fixed costs £105,000 and three washing lines"
           ],
           "analysis_max_2": [
-            "Savings raise the £105,000 profit and cut discharge",
-            "Fixed price means savings must cover cost"
+            "£1.40 contribution per shirt gives £210,000 total and £105,000 profit",
+            "Small rises in water or dye costs per shirt could quickly reduce profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Dunbar",
-            "dye water",
+            "Dunbar Textiles Ltd",
+            "150,000 units",
+            "£2.80",
             "£1.40",
-            "150,000"
+            "£105,000",
+            "Dhaka",
+            "cotton shirts",
+            "three washing lines"
           ]
         }
       },
@@ -5698,28 +5714,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rossendale Footwear Ltd in deciding whether it should spend more on inspection of stitching.",
-        "model_answer": "Point 1: More inspection would reduce the number of faulty shoes. [k] Saving £2.70 of leather on rejected pairs across 70,000 shoes would protect the £81,000 profit. [app] Fewer returns of £5.40 shoes would also keep retailers loyal and protect sales. [an].\n\nPoint 2: Inspection adds labour cost. [k] Extra inspectors would increase the £108,000 fixed costs while retailers pay a fixed £5.40. [app] If few shoes are faulty, the saved £2.70 variable cost would not cover the added labour, lowering profit. [an].\n\nConclusion: Rossendale should record the current fault rate before spending more. It should increase inspection only if the value of saved shoes exceeds the extra cost, because each shoe contributes £2.70 to the £81,000 profit..",
+        "question_text": "Explain how Rossendale Footwear Ltd's profit is affected by its fixed costs and 70,000-unit output.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Rossendale sells 70,000 shoes at £5.40 with variable cost £2.70 and fixed costs £108,000 [app]. Each shoe contributes £2.70, giving £189,000 total contribution and £81,000 annual profit [an].\n\nLow selling prices mean faulty stitching can quickly reduce profit [k]. Rossendale stitches leather shoes on two lines in Florence [app]. Each faulty shoe that cannot be sold loses £2.70 contribution, so quality directly affects the £81,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Inspection reduces faulty shoes",
-            "Inspection adds labour cost"
+            "Profit equals total contribution minus fixed costs",
+            "Low selling prices mean faulty stitching can quickly reduce profit"
           ],
           "application_max_2": [
-            "Saving £2.70 on 70,000 shoes",
-            "Higher labour within £108,000 fixed costs"
+            "70,000 shoes at £5.40 with variable cost £2.70",
+            "Fixed costs £108,000 on two lines in Florence"
           ],
           "analysis_max_2": [
-            "Fewer returns keep retailers",
-            "Few faults mean savings may not cover cost"
+            "£2.70 contribution gives £189,000 total and £81,000 profit",
+            "Each unsold faulty shoe loses £2.70 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Rossendale",
-            "70,000",
+            "Rossendale Footwear Ltd",
+            "70,000 units",
+            "£5.40",
             "£2.70",
-            "£81,000"
+            "£108,000",
+            "Florence",
+            "two lines",
+            "leather shoes"
           ]
         }
       },
@@ -11545,28 +11565,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stowmarket Pasta Ltd in deciding whether it should spend more on checks.",
-        "model_answer": "Point 1: [k] Extra checks would cut torn fresh pasta [app] saving the £1.75 a unit of flour and eggs over 88,000 units a year [an] and protecting the £77,000 profit.\n\nPoint 2: [k] More checks add labour to the £77,000 a year of fixed costs [app] while grocers still pay only £3.50 per pack [an] so if tearing is rare the extra cost would not be recovered.\n\nConclusion: Stowmarket Pasta Ltd should measure faults first and spend only if torn pasta threatens the £77,000 profit so the £1.75 contribution is not wasted on needless checks.",
+        "question_text": "Explain why Stowmarket Pasta Ltd's 88,000-unit output gives a large margin of safety.",
+        "model_answer": "Break-even output is fixed costs divided by contribution per unit [k]. Stowmarket Pasta has £77,000 fixed costs and £1.75 contribution from each £3.50 pack costing £1.75 variable [app]. It must sell 44,000 packs a year to cover fixed costs [an].\n\nOutput well above break-even gives a large margin of safety [k]. Stowmarket produces 88,000 packs a year on three lines in Naples [app]. Selling 44,000 packs above break-even means output could halve before the business makes a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More checks reduce torn output",
-            "Checks add labour cost to fixed costs"
+            "Break-even output is fixed costs divided by contribution per unit",
+            "Output above break-even gives a margin of safety"
           ],
           "application_max_2": [
-            "Saving £1.75 a unit over 88,000 packs",
-            "Grocers pay £3.50 per pack; £77,000 fixed costs"
+            "£77,000 fixed costs and £1.75 contribution from each £3.50 pack",
+            "88,000 packs a year on three lines in Naples"
           ],
           "analysis_max_2": [
-            "Less tearing protects the £77,000 profit",
-            "Extra cost may exceed savings if faults are rare"
+            "44,000 packs are needed to cover fixed costs",
+            "Selling 44,000 packs above break-even means output could halve before a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Stowmarket",
-            "88,000",
+            "Stowmarket Pasta Ltd",
+            "88,000 units",
+            "£3.50",
             "£1.75",
-            "£77,000"
+            "£77,000",
+            "Naples",
+            "three lines",
+            "fresh pasta"
           ]
         }
       },
@@ -11668,28 +11692,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tavistock Tours Ltd in deciding whether it should move nearer the hotels.",
-        "model_answer": "Point 1: [k] A hotel-side base could win more passengers at £13.00 per ticket [app] above the 26,000 passengers a year [an] raising the £84,500 profit through the £6.50 contribution per ticket.\n\nPoint 2: [k] The current depot is where coaches start and moving may raise the £84,500 a year of fixed costs [app] while tourists already book near the depot [an] so extra rent may not bring enough new tickets.\n\nConclusion: Tavistock Tours Ltd should stay at the depot unless a hotel office clearly adds sales because the £6.50 contribution depends on tickets actually sold.",
+        "question_text": "Explain how Tavistock Tours Ltd's profit is affected by carrying 26,000 passengers a year.",
+        "model_answer": "Profit equals total contribution minus fixed costs [k]. Tavistock Tours carries 26,000 passengers at £13 with variable cost £6.50 and fixed costs £84,500 [app]. Each ticket contributes £6.50, giving £169,000 total contribution and £84,500 annual profit [an].\n\nFixed costs create a break-even level that passenger numbers must exceed [k]. Tavistock runs coach tours from one depot in Durban [app]. Break-even is 13,000 passengers, so its 26,000 passengers give a 13,000-passenger safety margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Closer base can win more passengers",
-            "Moving raises fixed costs and may not add sales"
+            "Profit equals total contribution minus fixed costs",
+            "Fixed costs create a break-even level that passenger numbers must exceed"
           ],
           "application_max_2": [
-            "£13.00 tickets above 26,000 passengers",
-            "£84,500 fixed costs for coaches and office"
+            "26,000 passengers at £13 with variable cost £6.50",
+            "Fixed costs £84,500 for coach tours in Durban"
           ],
           "analysis_max_2": [
-            "More tickets raise the £84,500 profit",
-            "Extra rent may not bring enough new customers"
+            "£6.50 contribution gives £169,000 total and £84,500 profit",
+            "13,000-passenger break-even gives a 13,000-passenger safety margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tavistock",
-            "26,000",
+            "Tavistock Tours Ltd",
+            "26,000 passengers",
+            "£13.00",
+            "£6.50",
             "£84,500",
-            "£13.00"
+            "Durban",
+            "South Africa",
+            "coach tours"
           ]
         }
       },

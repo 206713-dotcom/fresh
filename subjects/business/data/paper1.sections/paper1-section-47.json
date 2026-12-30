@@ -4866,29 +4866,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thistlewood Tea Ltd in deciding whether it should switch all packets to the new pouch.",
-        "model_answer": "Point 1: Freshness in Colombo could win repeat buyers for the tea [k]. Thistlewood Tea Ltd already uses a workable design for 2,000 packets [app]. A uniform pouch could strengthen the brand across all 8,000 packets [an].\n\nPoint 2: A 25% uptake does not prove all 8,000 buyers will pay for a costlier pack [k]. Nimal Perera may shrink margins if the extra cost cannot be passed on [app]. Existing buyers of the 6,000 standard packets may resist the change [an].",
+        "question_text": "Explain two consequences for Thistlewood Tea Ltd of selling 8,000 packets of tea a month.",
+        "model_answer": "Selling 8,000 packets a month requires reliable packing capacity and tea supply [k]. Thistlewood Tea packs loose leaf tea in Colombo with 8,000 packets sold monthly [app]. A packing delay or tea shortage could leave orders unfilled and reduce monthly sales [an].\n\nLarge monthly volume also ties up cash in stock and materials [k]. Two thousand of the 8,000 packets use the new resealable pouch [app]. Holding packaging and tea before sale uses working capital that must be managed carefully [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Improved freshness can win repeat custom",
-            "A costlier pack may not be accepted by all buyers"
+            "Selling 8,000 packets a month requires reliable packing capacity and supply",
+            "Large monthly volume ties up cash in stock and materials"
           ],
           "application_max_2": [
-            "Freshness in Colombo's climate and 2,000 pouches",
-            "8,000 monthly packets and the cost of switching"
+            "8,000 packets of loose leaf tea sold monthly in Colombo",
+            "2,000 packets using the new resealable pouch"
           ],
           "analysis_max_2": [
-            "One pack could build a consistent brand",
-            "Extra cost may reduce margins or deter buyers"
+            "Packing delay or tea shortage leaves orders unfilled and cuts sales",
+            "Holding packaging and tea uses working capital that must be managed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thistlewood Tea Ltd",
-            "Colombo",
-            "8,000",
+            "8,000 packets",
             "2,000",
-            "resealable pouch"
+            "loose leaf tea",
+            "Colombo",
+            "resealable pouch",
+            "Nimal Perera"
           ]
         }
       },
@@ -7496,29 +7498,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alpine Crest Outfitters Ltd in deciding whether it should use loyalty rewards rather than cut prices against the new rival.",
-        "model_answer": "Point 1: Rewards protect an existing loyal base without cutting revenue [k] with a 75% repeat rate, rewarding the 6,000 buyers protects Alpine Crest's leading position in Innsbruck [app] it keeps revenue on every jacket while discouraging switching to the new rival [an].\n\nPoint 2: Lower prices can attract price-sensitive customers faster [k] a new rival in Innsbruck may draw price-sensitive skiers away [app] cutting prices could defend market share more quickly than rewards that only reach existing buyers [an].\n\nConclusion: Reward loyalty first since 6,000 of 8,000 already return cut prices only if the 75% repeat rate begins to fall.",
+        "question_text": "Explain why a high repeat purchase rate matters to Alpine Crest Outfitters Ltd.",
+        "model_answer": "Repeat customers provide reliable revenue without the cost of winning them again [k]. Six thousand of Alpine Crest Outfitters' 8,000 customers buy again each ski season [app]. Steady repeat sales cover winter costs and give the business a base that a new rival must challenge [an].\n\nCustomers who return are more likely to recommend the brand to others [k]. Alpine sells ski jackets in Innsbruck with the highest local repeat rate [app]. Positive word of mouth brings new buyers at low cost, strengthening its position against the entering rival [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rewards protect a loyal base without cutting revenue",
-            "Lower prices attract price-sensitive customers faster"
+            "Repeat customers provide reliable revenue without winning them again",
+            "Customers who return are more likely to recommend the brand"
           ],
           "application_max_2": [
-            "75% repeat rate and 6,000 buyers in Innsbruck",
-            "A new rival attracting price-sensitive skiers in Innsbruck"
+            "6,000 of 8,000 customers buy again each ski season",
+            "Highest local repeat rate for ski jackets in Innsbruck"
           ],
           "analysis_max_2": [
-            "Rewards keep revenue and discourage switching",
-            "Price cuts may defend share faster than rewards"
+            "Steady repeat sales cover winter costs and form a base against a rival",
+            "Word of mouth brings new buyers at low cost, strengthening position"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Alpine Crest Outfitters Ltd",
-            "Innsbruck",
-            "8,000",
+            "8,000 customers",
             "6,000",
-            "leading position"
+            "repeat rate",
+            "ski jackets",
+            "Innsbruck",
+            "loyalty"
           ]
         }
       },
@@ -8998,29 +9002,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkfield Ceramics Ltd in deciding whether it should stress craft rather than low price.",
-        "model_answer": "Point 1: A proven preference supports a craft premium [k] 1,250 of 5,000 Brno buyers already choose hand-painted plates [app] craft positioning can defend a higher price against machine-made rivals [an].\n\nPoint 2: Low price can attract the wider market [k] the other 3,750 Brno buyers choose cheaper tableware [app] a low-price image could win those buyers that craft positioning does not reach [an].\n\nConclusion: Stress craft because 1,250 buyers already prefer it use occasional discounts rather than a permanent low-price image in Brno.",
+        "question_text": "Explain two consequences for Larkfield Ceramics Ltd of selling hand-painted plates to 1,250 of its 5,000 customers.",
+        "model_answer": "A hand-crafted segment gives a firm a distinctive group of loyal buyers [k]. Larkfield Ceramics sells hand-painted plates to 1,250 of its 5,000 customers in Brno [app]. These buyers may pay more and return, but they represent only a quarter of the customer base [an].\n\nRelying on a niche craft range limits the volume a small producer can reach [k]. Larkfield faces machine-made rivals who can serve the other 3,750 customers [app]. The company must protect its niche while accepting slower hand-painting output than machines [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A proven preference supports a craft premium",
-            "Low price can attract the wider market"
+            "A hand-crafted segment gives a firm a distinctive group of loyal buyers",
+            "A niche craft range limits the volume a small producer can reach"
           ],
           "application_max_2": [
-            "1,250 of 5,000 Brno buyers choose hand-painted plates",
-            "The other 3,750 Brno buyers choose cheaper tableware"
+            "1,250 of 5,000 customers choose hand-painted plates in Brno",
+            "Machine-made rivals serving the other 3,750 customers"
           ],
           "analysis_max_2": [
-            "Craft positioning defends a premium against machine-made rivals",
-            "Low price could win buyers craft does not reach"
+            "Buyers may pay more and return, but are only a quarter of customers",
+            "Firm protects niche while accepting slower hand-painting output than machines"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Larkfield Ceramics Ltd",
-            "Brno",
-            "5,000",
+            "5,000 customers",
             "1,250",
-            "hand-painted"
+            "hand-painted plates",
+            "Brno",
+            "machine-made rivals",
+            "tableware"
           ]
         }
       },

@@ -8180,29 +8180,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hearthside Meals in deciding whether it should keep meal prices at £16.",
-        "model_answer": "Point 1: Holding prices at £16 [k] keeps meals affordable for the 40,000 older residents in Dublin [app], supporting the social goal of the enterprise [an] and keeping meals within reach of clients.\n\nPoint 2: With only a £140,000 surplus [k], low prices limit pay rises and the extra deliveries the council wants [app], frustrating workers and the council [an] who depend on that surplus.\n\nConclusion: Prices should stay at £16 only if other funding is found, because affordability without funds would weaken the £640,000 service; the enterprise must balance all three stakeholders.",
+        "question_text": "Explain two ways Hearthside Meals could measure its social impact.",
+        "model_answer": "A social enterprise measures success by its social outcomes as well as its financial surplus [k]. Hearthside Meals delivered 40,000 meals to older residents at £16 each last year [app]. Tracking meals delivered shows whether its £640,000 revenue translates into more support for older residents [an].\n\nReinvestment into extra deliveries provides another way to judge social impact [k]. Hearthside spent £500,000 on food and staff and reinvests surplus into extra deliveries [app]. Reporting the extra meals funded shows the council and workers what the enterprise achieves [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Low prices support the social aim of affordability",
-            "A limited surplus restricts pay and extra output"
+            "A social enterprise measures social outcomes as well as financial surplus",
+            "Reinvestment into extra deliveries shows social impact"
           ],
           "application_max_2": [
-            "Meals at £16 for 40,000 older residents in Dublin",
-            "Only a £140,000 surplus from £640,000 revenue"
+            "40,000 meals to older residents at £16 each and £640,000 revenue",
+            "£500,000 spent on food and staff with surplus reinvested"
           ],
           "analysis_max_2": [
-            "Affordability keeps meals within reach of clients",
-            "Low surplus frustrates workers and the council"
+            "Meal numbers show whether revenue translates into more support",
+            "Reporting extra meals funded by surplus shows achievements to council and workers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£500,000",
-            "£640,000",
-            "£140,000",
+            "Hearthside Meals",
+            "40,000 meals",
             "£16",
-            "Dublin"
+            "£640,000",
+            "£500,000",
+            "older residents",
+            "council"
           ]
         }
       },
@@ -9301,29 +9303,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Summit Print Ltd in deciding whether it should become a public limited company.",
-        "model_answer": "Point 1: Becoming a plc [k] could raise share capital to fund a new press in Oslo [app], growing output beyond 180,000 brochures at £4 and the £720,000 revenue [an] while keeping limited liability.\n\nPoint 2: Outside shareholders [k] would dilute the owners' control and expect dividends [app], which may not suit a firm earning only £300,000 gross profit [an] from £720,000 revenue.\n\nConclusion: Listing is justified only if the new press needs capital the owners cannot raise privately, because control would otherwise be lost; staying private keeps profit and decision-making.",
+        "question_text": "Explain two ways Summit Print Ltd could raise its gross profit.",
+        "model_answer": "Gross profit rises when revenue grows faster than cost of sales [k]. Summit prints 180,000 brochures at £4 each for £720,000 revenue while paper and ink cost £420,000 [app]. Raising the brochure price or finding cheaper paper and ink would widen the gap between revenue and direct costs [an].\n\nReducing waste in printing also lowers cost of sales without cutting price [k]. Paper and ink absorb £420,000 of the £720,000 earned from business customers [app]. Better scheduling or fewer misprints would save materials and add to gross profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Plc status raises capital for investment",
-            "Outside shareholders dilute control and want dividends"
+            "Gross profit rises when revenue grows faster than cost of sales",
+            "Reducing printing waste lowers cost of sales"
           ],
           "application_max_2": [
-            "Share capital for a press beyond 180,000 brochures at £4 in Oslo",
-            "Dividends on only £300,000 gross profit from £720,000 revenue"
+            "180,000 brochures at £4 each giving £720,000 revenue",
+            "Paper and ink costing £420,000"
           ],
           "analysis_max_2": [
-            "A new press grows output and keeps limited liability",
-            "Dividend demands may strain the firm's profit"
+            "Higher price or cheaper materials widen the revenue-cost gap",
+            "Fewer misprints save materials and increase gross profit directly"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "shares",
-            "£300,000",
-            "Oslo",
-            "180,000",
-            "£720,000"
+            "Summit Print Ltd",
+            "180,000 brochures",
+            "£4",
+            "£720,000",
+            "paper and ink",
+            "£420,000",
+            "business customers"
           ]
         }
       },

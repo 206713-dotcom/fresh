@@ -312,29 +312,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Mai Silk Works in deciding whether it should raise its selling price by 10%.",
-        "model_answer": "Point 1: A price rise lifts margin on each scarf [k]. Ten per cent on £560,000 raises revenue while cost of sales stays near £224,000 [app], so gross profit could rise beyond £336,000 even if a few customers leave [an].\n\nPoint 2: Higher prices can reduce demand [k]. An 8% fall could wipe out the gain, and raw silk costs are already a pressure [app], so cutting the £180,000 expenses is safer than risking customers [an].\n\nConclusion: Do not raise prices by 10% while demand may fall 8%. Focus on reducing the £180,000 operating expenses to protect the £156,000 operating profit instead.",
+        "question_text": "Explain how Chiang Mai Silk Works' operating profit is affected by its cost of sales and expenses.",
+        "model_answer": "Operating profit is gross profit minus operating expenses [k]. Chiang Mai Silk Works earns £560,000 revenue with cost of sales £224,000 and other operating expenses £180,000 [app]. Gross profit is £336,000, leaving operating profit of £156,000 [an].\n\nA strong gross margin gives more room to cover fixed operating costs [k]. The partnership weaves handmade scarves in Chiang Mai, Thailand [app]. Its 60% gross margin absorbs £180,000 expenses, but rising silk costs would reduce that buffer unless managed [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Price rise increases revenue per unit",
-            "Demand fall can erase the price benefit"
+            "Operating profit is gross profit minus operating expenses",
+            "A strong gross margin gives more room to cover fixed operating costs"
           ],
           "application_max_2": [
-            "10% rise on £560,000 with £224,000 costs",
-            "8% demand risk and £180,000 expenses"
+            "£560,000 revenue and £224,000 cost of sales",
+            "£180,000 other operating expenses and handmade scarves in Chiang Mai"
           ],
           "analysis_max_2": [
-            "Gross profit could exceed £336,000",
-            "An 8% fall may cancel the higher margin"
+            "£336,000 gross profit leaves £156,000 operating profit",
+            "60% gross margin absorbs £180,000 expenses but rising silk costs reduce the buffer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "10%",
-            "8%",
-            "£180,000",
+            "Chiang Mai Silk Works",
             "£560,000",
-            "£224,000"
+            "£224,000",
+            "£180,000",
+            "£336,000",
+            "£156,000",
+            "handmade scarves",
+            "Chiang Mai",
+            "partnership"
           ]
         }
       },
@@ -439,29 +443,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valparaiso Cold Stores Ltd in deciding whether it should take the £300,000 bank loan for a new warehouse.",
-        "model_answer": "Point 1: Long-term assets suit long-term finance [k]. The £300,000 loan would add to the £1,800,000 of income-earning warehouses [app], and extra capacity could generate the cash to service the loan while maintaining the £80,000 working capital [an].\n\nPoint 2: More debt raises financial risk [k]. Nine hundred thousand pounds is already owed long term and working capital is only £80,000 [app], so if the new warehouse is underused the loan would strain cash without extra income [an].\n\nConclusion: Take the loan only if demand justifies the extra capacity. Long-term borrowing fits long-term assets, but the existing £900,000 debt and thin £80,000 working capital mean the directors must be confident of warehouse utilisation.",
+        "question_text": "Explain two consequences for Valparaiso Cold Stores Ltd of operating refrigerated warehouses.",
+        "model_answer": "Refrigerated warehouses need expensive equipment and constant power to protect stored goods [k]. Valparaiso Cold Stores operates warehouses in Chile with £1,800,000 of non-current assets [app]. Breakdowns or power failures could spoil customers' stock and force costly compensation [an].\n\nHigh capital investment requires steady fee income to cover fixed costs [k]. Valparaiso holds inventories of £140,000 while managing £900,000 of non-current liabilities [app]. Low utilisation would make interest and running costs harder to cover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Long-term finance suits long-term assets",
-            "Extra debt increases financial risk"
+            "Refrigerated warehouses need expensive equipment and constant power",
+            "High capital investment requires steady fee income to cover fixed costs"
           ],
           "application_max_2": [
-            "£300,000 loan adds to £1,800,000 assets",
-            "£900,000 owed and £80,000 working capital"
+            "Warehouses in Chile with £1,800,000 non-current assets",
+            "Inventories £140,000 and non-current liabilities £900,000"
           ],
           "analysis_max_2": [
-            "New capacity can service the loan",
-            "Underused warehouse would strain cash"
+            "Breakdowns or power failures could spoil stock and force compensation",
+            "Low utilisation would make interest and running costs harder to cover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£300,000",
-            "£220,000",
-            "£80,000",
+            "Valparaiso Cold Stores Ltd",
             "£1,800,000",
-            "non-current assets"
+            "£140,000",
+            "£900,000",
+            "£220,000",
+            "refrigerated warehouses",
+            "Valparaiso",
+            "Chile"
           ]
         }
       },
@@ -1201,29 +1208,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Medellin Flower Exports Ltd in deciding whether it should be satisfied with its financial performance.",
-        "model_answer": "Point 1: The business is still profitable [k]. The £180,000 operating profit on £1,200,000 revenue and a steady acid test of 0.9:1 show it continues trading and meeting obligations [app], so the position is not critical [an].\n\nPoint 2: Key ratios have deteriorated [k]. Profit margin fell from 18% to 15% and acid test stays below 1:1 against £200,000 current liabilities [app], with £120,000 tied up in rose inventories, so performance is weakening [an].\n\nConclusion: Do not be satisfied, because the falling margin and weak acid test outweigh the positive £180,000 profit. Investigate the rising costs behind the 15% margin and the stock level driving the 0.9:1 acid test.",
+        "question_text": "Explain two challenges Medellin Flower Exports Ltd faces shipping roses from Colombia.",
+        "model_answer": "Roses are perishable, so exporters need fast refrigerated transport to prevent spoilage [k]. Medellin Flower Exports ships roses from Medellin, Colombia [app]. Delays or poor refrigeration could destroy flowers and lose revenue [an].\n\nPerishable stock also ties up working capital that must be protected [k]. The company holds £120,000 of inventories among £300,000 current assets [app]. Unsold flowers can become worthless quickly, weakening the firm's liquidity if orders fall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Positive profit is a strength",
-            "Falling margin and weak acid test are concerns"
+            "Roses are perishable so exporters need fast refrigerated transport",
+            "Perishable stock ties up working capital that must be protected"
           ],
           "application_max_2": [
-            "£180,000 profit on £1,200,000 revenue",
-            "15% vs 18% margin; 0.9:1 acid test"
+            "Roses shipped from Medellin, Colombia",
+            "Inventories £120,000 among £300,000 current assets"
           ],
           "analysis_max_2": [
-            "Business still meets its obligations",
-            "Declining ratios suggest ongoing weakness"
+            "Delays or poor refrigeration destroy flowers and lose revenue",
+            "Unsold flowers become worthless quickly, weakening liquidity if orders fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "15%",
-            "18%",
-            "0.9:1",
+            "Medellin Flower Exports Ltd",
+            "£120,000",
             "£300,000",
-            "£120,000"
+            "£1,200,000",
+            "Medellin",
+            "Colombia",
+            "roses"
           ]
         }
       },
@@ -4488,29 +4497,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Havana Cigar Boxes in deciding whether it should choose the bank loan instead of the business angel.",
-        "model_answer": "Point 1: A loan is cheaper than sharing profits [k]. £8,000 of interest is less than the £17,500 share of £70,000 profit, and the partners keep control [app]. With sales expected to rise 14%, profit should comfortably cover the interest [an].\n\nPoint 2: An investor brings skills and shares risk [k]. The business angel may help achieve the 14% sales growth and takes no fixed repayment if profits fall [app]. A loan still requires interest even in a weak year, adding pressure on the £70,000 profit [an].",
+        "question_text": "Explain why a 14% rise in sales next year matters to Havana Cigar Boxes.",
+        "model_answer": "Sales growth raises demand for production capacity and working capital [k]. Havana Cigar Boxes expects sales to rise 14% next year while making wooden boxes in Havana [app]. More orders require enough wood, staff time and cutting capacity to avoid delays [an].\n\nHigher sales can raise profit if costs are controlled [k]. Havana Cigar Boxes earns £70,000 annual profit [app]. A 14% sales increase could lift profit, but only if extra production keeps pace and costs do not rise faster [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loan interest can be cheaper than sharing profits",
-            "An investor brings skills and shares the risk"
+            "Sales growth raises demand for production capacity and working capital",
+            "Higher sales can raise profit if costs are controlled"
           ],
           "application_max_2": [
-            "£8,000 interest versus £17,500 of shared profit on £70,000",
-            "The angel may support 14% sales growth"
+            "Sales expected to rise 14% next year",
+            "£70,000 annual profit from wooden boxes in Havana"
           ],
           "analysis_max_2": [
-            "Higher sales make the interest easy to cover",
-            "A loan still requires interest if profits fall"
+            "More orders need enough wood, staff time and cutting capacity to avoid delays",
+            "Sales growth lifts profit only if production keeps pace and costs are controlled"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
+            "Havana Cigar Boxes",
+            "14%",
             "£70,000",
-            "£17,500",
-            "£8,000",
-            "10%"
+            "£80,000",
+            "wooden boxes",
+            "Havana",
+            "Cuba",
+            "partnership"
           ]
         }
       },
@@ -6495,29 +6507,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cotonou Textile Prints Ltd in deciding whether it should delay the £6,000 dye purchase until July.",
-        "model_answer": "Point 1: Delaying spending protects cash [k]. With a closing balance of just £1,100 and £5,000 delayed, deferring £6,000 of dye protects June's cash [app]. It avoids pushing the -£900 opening balance deeper into deficit [an].\n\nPoint 2: Production needs the materials [k]. Without dye, printing may stop and lose sales worth more than £6,000 [app]. Lost output could damage customer relationships and reduce inflows [an].\n\nConclusion: Overall the purchase should not simply be delayed unless dye can arrive on credit. A production loss would outweigh the cash benefit if printing stops.",
+        "question_text": "Explain two consequences for Cotonou Textile Prints Ltd of starting June with a -£900 cash balance.",
+        "model_answer": "A negative opening balance means the business starts the month owing its bank [k]. Cotonou Textile Prints forecasts an opening balance of -£900 for June [app]. It must borrow or use an overdraft facility immediately, and interest or fees add to costs [an].\n\nStarting overdrawn also reduces the cushion for unexpected payment changes [k]. The printer faces a planned £6,000 dye purchase and a £5,000 customer payment delayed by two weeks [app]. A late receipt or large purchase could deepen the deficit and make cash management harder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delaying payments protects short-term cash",
-            "Production may need the materials immediately"
+            "A negative opening balance means the business starts the month owing its bank",
+            "Starting overdrawn reduces the cushion for unexpected payment changes"
           ],
           "application_max_2": [
-            "£1,100 closing balance and £5,000 delayed against £6,000 dye",
-            "No dye may stop printing and lose sales"
+            "Opening balance of -£900 for June",
+            "£6,000 dye purchase planned and £5,000 customer payment delayed"
           ],
           "analysis_max_2": [
-            "Deferring £6,000 avoids a deeper deficit",
-            "Lost sales could exceed the cash saved"
+            "It must borrow or use an overdraft immediately, adding interest or fees",
+            "A late receipt or large purchase could deepen the deficit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£5,000",
-            "£24,000",
-            "-£3,900",
+            "Cotonou Textile Prints Ltd",
+            "-£900",
+            "June",
+            "£29,000",
+            "£27,000",
             "£6,000",
-            "£1,100"
+            "£5,000",
+            "Cotonou",
+            "Benin"
           ]
         }
       },
@@ -7378,29 +7394,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Blantyre Tea Estates Ltd in deciding whether it should borrow £180,000 for irrigation.",
-        "model_answer": "Point 1: Irrigation can protect output [k]. A £180,000 system would add to the £1,600,000 asset base and raise yields [app]. Higher output could increase profit enough to service the debt, especially in a drought [an].\n\nPoint 2: Borrowing raises risk [k]. Working capital is only £70,000 and the business is exposed to weather [app]. If yields fail, interest still falls due with a thin liquidity buffer [an].\n\nConclusion: Overall irrigation is worthwhile if drought risk is real. The board should proceed with long-term finance because the £70,000 buffer cannot absorb short-term debt.",
+        "question_text": "Explain how spending £180,000 on an irrigation system would affect Blantyre Tea Estates Ltd's statement of financial position.",
+        "model_answer": "Buying an irrigation system creates a non-current asset that is used for several years [k]. Blantyre Tea Estates would spend £180,000, adding to its £1,600,000 non-current assets [app]. The asset appears on the statement of financial position and depreciation spreads its cost over its useful life [an].\n\nThe purchase must be financed, affecting liabilities or cash [k]. Blantyre has equity of £950,000 and current liabilities of £290,000 [app]. Borrowing £180,000 would increase non-current liabilities and gearing, while using cash would reduce liquidity [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Irrigation can raise and protect yields",
-            "Borrowing raises risk with low liquidity and weather exposure"
+            "Buying an irrigation system creates a non-current asset used for several years",
+            "The purchase must be financed, affecting liabilities or cash"
           ],
           "application_max_2": [
-            "£180,000 irrigation adds to £1,600,000 assets",
-            "Only £70,000 working capital in a weather-exposed estate"
+            "£180,000 irrigation system against £1,600,000 non-current assets",
+            "Equity £950,000 and current liabilities £290,000"
           ],
           "analysis_max_2": [
-            "Higher yields can increase profit to service debt",
-            "Failed yields leave interest due with a thin buffer"
+            "Asset appears on the statement of financial position and is depreciated",
+            "Borrowing raises liabilities and gearing while using cash reduces liquidity"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£360,000",
-            "£290,000",
-            "£70,000",
+            "Blantyre Tea Estates Ltd",
+            "£180,000",
             "£1,600,000",
-            "£950,000"
+            "£950,000",
+            "£290,000",
+            "£210,000",
+            "Blantyre",
+            "Malawi",
+            "tea"
           ]
         }
       },
@@ -9791,29 +9811,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ruse Metal Works Ltd in deciding whether it should automate.",
-        "model_answer": "Point 1: Net expenses fall [k]. Saving £55,000 against £40,000 of depreciation cuts costs by £15,000 [app], raising the £120,000 operating profit while revenue stays at £1,000,000 [an].\n\nPoint 2: The capital cost is unknown [k]. The purchase price of the automation is not stated [app], so the £15,000 annual gain may take many years to repay [an].\n\nConclusion: Automate if the saving is reliable. The £15,000 profit gain is attractive, but check the investment cost before committing. In this case, Last year revenue was £1,000,000, gross profit £400,000 and operating expenses £280,000.",
+        "question_text": "Explain how Ruse Metal Works Ltd currently earns an operating profit of £120,000.",
+        "model_answer": "Operating profit is gross profit minus operating expenses [k]. Ruse Metal Works earns £1,000,000 revenue, £400,000 gross profit and pays £280,000 operating expenses [app]. That leaves £120,000 operating profit, a 12% return on revenue [an].\n\nGross profit depends on controlling cost of sales in steel fabrication [k]. The company fabricates steel in Ruse, Bulgaria, with cost of sales of £600,000 [app]. A £400,000 gross margin covers operating expenses, but higher materials or wage costs could shrink profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Net cost savings raise operating profit",
-            "The initial investment cost affects the value of automation"
+            "Operating profit is gross profit minus operating expenses",
+            "Gross profit depends on controlling cost of sales"
           ],
           "application_max_2": [
-            "£55,000 saving minus £40,000 depreciation gives a £15,000 gain",
-            "Automating with revenue fixed at £1,000,000"
+            "£1,000,000 revenue, £400,000 gross profit and £280,000 operating expenses",
+            "Steel fabrication in Ruse, Bulgaria"
           ],
           "analysis_max_2": [
-            "Operating profit rises above £120,000",
-            "Payback may be long if the capital cost is high"
+            "£120,000 operating profit is a 12% return on revenue",
+            "£400,000 gross margin covers expenses but higher costs could shrink profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£55,000",
-            "£40,000",
-            "£15,000",
+            "Ruse Metal Works Ltd",
+            "£1,000,000",
+            "£400,000",
+            "£280,000",
             "£120,000",
-            "£1,000,000"
+            "Ruse",
+            "Bulgaria",
+            "steel"
           ]
         }
       },

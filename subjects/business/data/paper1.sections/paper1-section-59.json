@@ -904,28 +904,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bristol Coffee Roasters Ltd in deciding whether it should switch all suppliers despite the 6% higher bean costs.",
-        "model_answer": "Point 1: Full ethical compliance removes the threat of a consumer boycott [k]. Bristol Coffee Roasters Ltd has a one-year deadline, with only 37.5% of its 24 suppliers paying the fair-trade minimum [app]. Meeting the deadline protects the brand with ethically minded UK drinkers [an].\n\nPoint 2: Higher bean costs may have to be passed to customers [k]. Switching the 15 non-compliant suppliers raises costs by 6% [app]. Passing on that rise could lose price-sensitive customers if the change is not explained [an].",
+        "question_text": "Explain how the audit of 24 suppliers shows Bristol Coffee Roasters Ltd's current fair-trade share.",
+        "model_answer": "A supplier audit compares actual supplier practices with a required standard [k]. Bristol Coffee Roasters buys beans from 24 suppliers, but only 9 pay the fair-trade minimum price [app]. That means 37.5% meet the standard while 15 suppliers, or 62.5%, fall below it [an].\n\nCalculating compliance by supplier shows how much of the supply chain needs changing [k]. Bristol roasts coffee in the United Kingdom using beans from its 24 suppliers [app]. With most suppliers below the minimum, the firm must address a large share of its bean supply [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Full ethical compliance removes the threat of a consumer boycott",
-            "Higher bean costs may have to be passed to customers"
+            "A supplier audit compares actual practices with a required standard",
+            "Calculating compliance by supplier shows how much of the supply chain needs changing"
           ],
           "application_max_2": [
-            "15 of 24 suppliers below the fair-trade minimum, a 6% cost rise, and a one-year deadline",
-            "Bristol Coffee Roasters Ltd faces a boycott threat from UK campaigners"
+            "24 suppliers with only 9 paying the fair-trade minimum price",
+            "Coffee roasted in the United Kingdom"
           ],
           "analysis_max_2": [
-            "Meeting the deadline protects the brand with ethically minded drinkers",
-            "Passing on 6% could lose price-sensitive customers if not explained"
+            "37.5% meet the standard while 15 suppliers or 62.5% fall below it",
+            "With most suppliers below the minimum the firm must address a large share of supply"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bristol Coffee Roasters Ltd",
+            "24 suppliers",
+            "9 suppliers",
+            "15 suppliers",
             "37.5%",
+            "62.5%",
             "6%",
-            "boycott",
-            "fair-trade minimum"
+            "United Kingdom",
+            "fair-trade"
           ]
         }
       },
@@ -3339,28 +3344,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Alexandria Detergent Ltd in deciding whether it should raise the £5 price.",
-        "model_answer": "Point 1: A higher price can recover increased input costs [k]. Raising the £5 price would recover the 19% chemical rise and protect the margin at Alexandria Detergent Ltd [app]. A price rise protects the margin on flat sales of £850,000 [an].\n\nPoint 2: Price rises may lose customers when real incomes are falling [k]. With inflation at 11% and real wages down 4%, customers may buy cheaper brands [app]. Customers may switch brands if the price rises too far [an].",
+        "question_text": "Explain how the 7% wage rise affects Alexandria Detergent Ltd workers' real pay.",
+        "model_answer": "Real wage measures how much goods and services a pay rise can actually buy [k]. Alexandria Detergent gave 120 workers a 7% wage rise while inflation is 11% [app]. Real pay falls by about 4%, so workers' purchasing power declines [an].\n\nA real wage fall can reduce staff motivation and cause retention problems [k]. The firm employs 120 workers making washing powder in Egypt [app]. Workers whose pay buys less may demand further increases, adding cost pressure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A higher price can recover increased input costs",
-            "Price rises may lose customers when real incomes are falling"
+            "Real wage measures how much goods and services a pay rise can buy",
+            "A real wage fall can reduce motivation and cause retention problems"
           ],
           "application_max_2": [
-            "Chemical costs up 19% and a proposed rise in the £5 price at Alexandria Detergent Ltd",
-            "Inflation at 11% with real wages down 4% and sales flat at £850,000"
+            "120 workers received a 7% wage rise while inflation is 11%",
+            "Washing powder made in Egypt"
           ],
           "analysis_max_2": [
-            "A price rise protects the margin on flat sales",
-            "Customers may switch to cheaper brands if prices rise too far"
+            "Real pay falls by about 4% so purchasing power declines",
+            "Workers whose pay buys less may demand further increases"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "19%",
-            "£850,000",
+            "Alexandria Detergent Ltd",
+            "120 workers",
             "7%",
-            "11%"
+            "11%",
+            "£5",
+            "£850,000",
+            "Egypt",
+            "washing powder"
           ]
         }
       },
@@ -4679,28 +4688,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Auckland Wine Exports Ltd in deciding whether it should raise Australian prices.",
-        "model_answer": "Point 1: Higher prices can offset the loss from a stronger currency [k]. Raising Australian prices would recover the loss caused by the 6% appreciation at Auckland Wine Exports Ltd [app]. Higher prices restore the New Zealand dollar value of sales [an].\n\nPoint 2: A price rise may waste the demand boost from a duty cut [k]. Removing the 4% duty has made wine cheaper in Australia, so a rise could waste the sales chance on 300,000 bottles [app]. The duty saving makes wine cheaper, so holding price can win volume [an].",
+        "question_text": "Explain how selling 300,000 bottles at A$18 determines Auckland Wine Exports Ltd's Australian revenue.",
+        "model_answer": "Export revenue in the buyer's currency equals bottles sold multiplied by the Australian price [k]. Auckland Wine Exports sells 300,000 bottles a year to Australia at A$18 each [app]. Total Australian revenue is A$5,400,000 before any price change [an].\n\nA single export market makes total revenue sensitive to Australian demand [k]. Auckland Wine Exports sends all 300,000 bottles a year to Australia [app]. Lower demand there would reduce the A$5,400,000 revenue unless other buyers are found [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices can offset the loss from a stronger currency",
-            "A price rise may waste the demand boost from a duty cut"
+            "Export revenue equals bottles sold multiplied by the Australian price",
+            "A single export market makes revenue sensitive to Australian demand"
           ],
           "application_max_2": [
-            "A 6% appreciation against a 4% duty removal at Auckland Wine Exports Ltd",
-            "300,000 bottles at A$18, giving A$5,400,000 of sales in Australia"
+            "300,000 bottles a year to Australia at A$18 each",
+            "All output sent to Australia"
           ],
           "analysis_max_2": [
-            "Raising prices restores the New Zealand dollar value of sales",
-            "The duty saving makes wine cheaper, so holding price can win volume"
+            "Total Australian revenue is A$5,400,000",
+            "Lower demand would reduce revenue unless other buyers are found"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Auckland Wine Exports Ltd",
+            "300,000 bottles",
+            "A$18",
+            "A$5,400,000",
+            "New Zealand",
+            "Australia",
             "6%",
-            "4% duty",
-            "300,000",
-            "A$18"
+            "4%"
           ]
         }
       },

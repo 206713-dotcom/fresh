@@ -4182,28 +4182,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elsworth Cider Ltd in deciding whether it should install the second press.",
-        "model_answer": "Point 1: Extra output would spread the £448,000 fixed costs over more cider [k], and each extra case adds £16 contribution, helping meet supermarket orders in peak season [app]; average cost could fall if the extra capacity is filled [an].\n\nPoint 2: The second press needs more storage and vehicles [k], and coordination problems could create diseconomies that push average cost up [app]; supermarkets also press suppliers to cut prices, squeezing the £16 contribution [an].\n\nConclusion: Elsworth should install the press only if supermarket contracts cover most of the new capacity, because growth without guaranteed demand risks diseconomies.",
+        "question_text": "Explain how Elsworth Cider Ltd's margin of safety is affected by producing 34,500 units a year.",
+        "model_answer": "Margin of safety is the difference between current output and break-even output [k]. Elsworth Cider sells at £36 with variable cost £20, giving £16 contribution against £448,000 fixed costs [app]. Break-even is 28,000 units, so output of 34,500 leaves a 6,500-unit safety margin [an].\n\nA positive margin of safety shows how far sales can fall before a loss is made [k]. Elsworth produces 34,500 units a year for supermarket customers in Herefordshire [app]. Losing more than 6,500 units of sales would take the cider maker below break-even [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra output spreads fixed costs and adds contribution",
-            "More capacity can create diseconomies and price pressure"
+            "Margin of safety is current output minus break-even output",
+            "A positive margin of safety shows how far sales can fall before a loss"
           ],
           "application_max_2": [
-            "£448,000 spread over more cider; £16 per extra case",
-            "More storage and vehicles for 34,500 units and supermarket price pressure"
+            "£36 price, £20 variable cost and £448,000 fixed costs",
+            "34,500 units output a year in Herefordshire"
           ],
           "analysis_max_2": [
-            "Average cost falls if capacity is filled",
-            "Coordination problems and lower prices squeeze margin"
+            "£16 contribution gives 28,000-unit break-even and a 6,500-unit margin",
+            "Losing more than 6,500 units of sales would take the firm below break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Elsworth Cider Ltd",
-            "£448,000",
+            "34,500 units",
             "£36",
-            "34,500 units"
+            "£20",
+            "£448,000",
+            "Herefordshire",
+            "supermarkets",
+            "margin of safety"
           ]
         }
       },
@@ -6179,28 +6183,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellow Marine Ltd in deciding whether it should invest £150,000 in a larger computer-aided design system.",
-        "model_answer": "Point 1: Better design software reduces expensive mistakes on hulls that cost £6,100 in materials [k], and each of the 620 hulls earns £3,500 contribution towards the £150,000 cost [app], so avoiding a few errors can repay the outlay [an].\n\nPoint 2: £150,000 adds to fixed costs of £1,750,000 in Falmouth [k], and designers need retraining while only 620 hulls a year are made [app], so savings per hull must be large to cover the cost [an].\n\nConclusion: Overall, Pellow Marine Ltd should invest if yacht makers want more complex designs, because design errors on glass-fibre hulls are costlier than the software.",
+        "question_text": "Explain how Pellow Marine Ltd's fixed costs affect its annual profit.",
+        "model_answer": "Profit depends on total contribution exceeding fixed costs [k]. Pellow Marine sells 620 hulls at £9,600 with variable cost £6,100 and fixed costs £1,750,000 [app]. Each hull contributes £3,500, giving £2,170,000 total contribution and £420,000 profit [an].\n\nHigh fixed costs make profit vulnerable to falls in output [k]. Pellow Marine builds glass-fibre hulls for yacht makers in Falmouth [app]. Losing a small number of orders would remove £3,500 contribution each while fixed costs remain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "CAD reduces costly design and moulding errors",
-            "New software raises fixed costs and needs training"
+            "Profit depends on total contribution exceeding fixed costs",
+            "High fixed costs make profit vulnerable to falls in output"
           ],
           "application_max_2": [
-            "£6,100 material cost and £3,500 contribution on 620 hulls",
-            "£150,000 adds to £1,750,000 fixed costs in Falmouth"
+            "620 hulls at £9,600 with variable cost £6,100",
+            "Fixed costs of £1,750,000 in Falmouth"
           ],
           "analysis_max_2": [
-            "Avoided errors repay the investment through saved materials",
-            "Low annual volume means each saving must be substantial"
+            "£3,500 contribution per hull gives £2,170,000 total and £420,000 profit",
+            "Each lost order removes £3,500 contribution while fixed costs remain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Pellow Marine Ltd",
-            "£1,750,000",
+            "620 units",
             "£9,600",
-            "620 units"
+            "£6,100",
+            "£1,750,000",
+            "glass-fibre hulls",
+            "Falmouth",
+            "yacht makers"
           ]
         }
       },
@@ -8315,29 +8323,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverbank Pharma plc in deciding whether it should spend £900,000 upgrading the coating line.",
-        "model_answer": "Point 1: The upgrade addresses the 2 failed batches the regulator criticised [k], and with £5 contribution on 260,000 tablets the line earns £1,300,000 [app], so £900,000 protects most of that contribution [an].\n\nPoint 2: The cause may lie in raw materials rather than coating [k], and £900,000 adds to £1,100,000 of fixed costs in the Philippines [app], pushing break-even above 220,000 tablets [an].\n\nConclusion: Overall, Silverbank Pharma plc should upgrade the line, because a regulator warning threatens the whole 260,000-tablet output and £900,000 is affordable against contribution.",
+        "question_text": "Explain two consequences for Silverbank Pharma plc of a regulator warning after failed dissolution tests.",
+        "model_answer": "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes [k]. Silverbank Pharma had two batches fail dissolution tests before the warning [app]. Inspectors may demand tighter controls or halt production, delaying tablet supplies and raising costs [an].\n\nQuality failures also damage trust among buyers of medicines [k]. Silverbank makes tablets in the Philippines with 260,000 units of annual output [app]. Pharmacists and patients who doubt tablet effectiveness may switch brands, reducing sales revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Upgrading coating tackles the quality failure",
-            "The investment raises fixed costs and may miss the true cause"
+            "A regulator warning puts a pharmaceutical maker under scrutiny and may force costly changes",
+            "Quality failures damage trust among buyers of medicines"
           ],
           "application_max_2": [
-            "£5 contribution on 260,000 tablets against £900,000",
-            "£900,000 added to £1,100,000 fixed costs in the Philippines"
+            "Regulator warning after 2 batches failed dissolution tests",
+            "Tablets made in the Philippines with 260,000 units of annual output"
           ],
           "analysis_max_2": [
-            "Protecting output avoids lost contribution and sanctions",
-            "A higher break-even raises risk if faults persist"
+            "Inspectors may demand tighter controls or halt production, delaying supplies",
+            "Doubt about tablet effectiveness may prompt switching and lower revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Silverbank Pharma plc",
-            "2 batches",
-            "260,000 tablets",
-            "£7",
-            "£2"
+            "regulator",
+            "two batches",
+            "dissolution tests",
+            "Philippines",
+            "tablets",
+            "260,000 units"
           ]
         }
       },
@@ -8823,29 +8833,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowby Organics in deciding whether it should spend £22,000 on the insulated packing shed.",
-        "model_answer": "Point 1: The shed would reduce the 15% of boxes returned bruised [k], and each box carries £11 contribution, so saving even 300 boxes adds £3,300 a year [app], which repays £22,000 over time in Malaysia [an].\n\nPoint 2: The partnership's profit is only £8,800 [k], so £22,000 equals two and a half years of profit and adds to £39,600 of fixed costs [app], while better packing may fix bruising more cheaply [an].\n\nConclusion: Overall, Willowby Organics should try cheaper packing first, because 15% bruising may be solved without a shed and £22,000 is large against £8,800 profit.",
+        "question_text": "Explain two consequences for Willowby Organics of customers returning 15% of boxes.",
+        "model_answer": "Returned boxes mean the business loses the sale and may need to replace produce [k]. Willowby Organics sells 4,400 boxes a year at £17 while 15% are returned bruised [app]. Refunds and replacements reduce revenue while variable costs of £6 a box are already spent [an].\n\nBruised produce and returns also waste packing and farm effort [k]. Willowby operates from one packing shed with fixed costs of £39,600 a year [app]. Repeated returns lower the profit earned from healthy boxes [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An insulated shed cuts bruising and returns",
-            "The cost is high relative to profit and cheaper fixes exist"
+            "Returned boxes lose the sale and may require replacements",
+            "Bruised produce and returns waste packing and farm effort"
           ],
           "application_max_2": [
-            "£11 contribution per box and 15% returns in Malaysia",
-            "£22,000 against £8,800 profit and £39,600 fixed costs"
+            "4,400 boxes a year at £17 with 15% returned bruised",
+            "One packing shed with £39,600 fixed costs"
           ],
           "analysis_max_2": [
-            "Saved boxes add contribution year after year",
-            "A large outlay risks the partnership's thin profit"
+            "Refunds and replacements cut revenue while £6 variable costs are spent",
+            "Repeated returns lower profit earned from healthy boxes"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Willowby Organics",
-            "15%",
             "4,400 boxes",
+            "£17",
             "£6",
-            "3,600"
+            "15%",
+            "£39,600",
+            "Malaysia",
+            "packing shed"
           ]
         }
       },
@@ -9327,29 +9340,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fenwick Row Printworks Ltd in deciding whether it should buy the £240,000 press.",
-        "model_answer": "Point 1: The press cuts waste from 5% to 1% and halves job times [k], and at £4 contribution on 120,000 brochures the firm can win back orders lost to the digital rival [app], so £240,000 is recovered within a few years [an].\n\nPoint 2: Spending £240,000 adds to the £380,000 fixed burden just as a rival takes 15% of orders in Morocco [k], and the press needs skilled operators and maintenance [app], so break-even could rise above 95,000 and expose the firm to a downturn [an].",
+        "question_text": "Explain how fixed costs affect Fenwick Row Printworks Ltd's break-even output.",
+        "model_answer": "Fixed costs must be paid whatever output, so they set minimum sales needed [k]. Fenwick Row faces £380,000 annual fixed costs with price £6 and variable cost £2 a unit [app]. Each unit contributes £4, so 95,000 units are needed to break even [an].\n\nOutput above break-even earns profit, while output below it makes a loss [k]. Fenwick Row produces 120,000 units a year, above its 95,000-unit break-even point [app]. Its 25,000-unit margin protects profit, but losing 15% of orders to a digital rival could erode that buffer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The press cuts waste and shortens job times",
-            "The investment raises fixed costs and needs skills"
+            "Fixed costs set the minimum sales needed to cover them",
+            "Output above break-even earns profit while below it makes a loss"
           ],
           "application_max_2": [
-            "£4 contribution on 120,000 brochures against £240,000",
-            "£380,000 fixed costs with a 15% rival in Morocco"
+            "£380,000 fixed costs, £6 price and £2 variable cost",
+            "120,000 units output and 15% of orders lost to a digital rival"
           ],
           "analysis_max_2": [
-            "Lower waste and faster jobs win back orders",
-            "Higher break-even increases exposure to falling demand"
+            "£4 contribution per unit means 95,000 units are needed to break even",
+            "25,000-unit margin protects profit but lost orders could erode the buffer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Fenwick Row Printworks Ltd",
             "£380,000",
-            "95,000",
-            "5%",
-            "fixed costs"
+            "£6",
+            "£2",
+            "120,000 units",
+            "15%",
+            "Morocco"
           ]
         }
       },

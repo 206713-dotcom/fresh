@@ -2330,28 +2330,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ridgeway Oil Services Ltd in deciding whether it should pay the £260,000 bonus rather than cut 20 jobs.",
-        "model_answer": "Point 1: [k] A bonus can raise output and keep staff. [app] A 7% output gain from the £260,000 bonus keeps all 180 technicians and helps bid for higher-rate contracts in Aberdeen. [an] This avoids the cost of replacing skilled workers later.\n\nPoint 2: [k] A bonus adds to costs on frozen contracts. [app] Wages already rise £288,000 and input costs 12%, so adding £260,000 may deepen losses on 18-month frozen rates. [an] Cutting 20 jobs would reduce the wage bill faster.\n\nConclusion: Losing skilled technicians would be costly to replace. Ridgeway Oil Services Ltd should pay the bonus if the 7% gain is reliable, rather than cut 20 jobs.",
+        "question_text": "Explain how Ridgeway Oil Services Ltd's £4,800,000 wage bill compares with its revenue.",
+        "model_answer": "Labour cost as a proportion of revenue shows how much sales income goes on wages [k]. Ridgeway Oil Services has a £4,800,000 wage bill and £9,400,000 revenue [app]. Wages absorb about 51% of revenue, so labour is a major cost that pay rises would increase [an].\n\nAverage wage per employee shows the typical cost of each technician [k]. Ridgeway employs 180 technicians in Aberdeen [app]. The wage bill equals about £26,667 per technician, so pay rises directly increase operating costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A bonus can raise output and retain staff",
-            "A bonus adds costs on frozen-rate contracts"
+            "Labour cost as a proportion of revenue shows income spent on wages",
+            "Average wage per employee shows the typical cost of each technician"
           ],
           "application_max_2": [
-            "£260,000 bonus lifts output 7% for 180 technicians",
-            "Wages up £288,000 and inputs 12% with frozen rates"
+            "£4,800,000 wage bill and £9,400,000 revenue",
+            "180 technicians in Aberdeen"
           ],
           "analysis_max_2": [
-            "A bonus avoids replacement costs and supports new bids",
-            "Extra cost may deepen losses while cuts save wages"
+            "Wages absorb about 51% of revenue, so labour is a major cost",
+            "Wage bill equals about £26,667 per technician"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "£288,000",
+            "Ridgeway Oil Services Ltd",
+            "£4,800,000",
             "£9,400,000",
+            "180 technicians",
+            "£260,000",
+            "12%",
             "7%",
+            "6%",
             "Aberdeen"
           ]
         }
@@ -6740,29 +6744,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Dunmore Pharmaceuticals Ltd in deciding whether it should build the £5,200,000 plant in Osaka.",
-        "model_answer": "Point 1: The plant ends the 9% currency risk and answers the 5% rival price cut on £8,400,000 of sales [k]; medicines to Japan would be made in Osaka [app]; removing currency risk makes revenue predictable [an].\n\nPoint 2: £5,200,000 is a large outlay for Dublin [k]; a Tokyo distributor at 10% would be cheaper and faster to arrange [app]; the yen may recover, reducing the need for a plant [an].\n\nConclusion: Use the distributor first, then build if Japanese sales grow; £5,200,000 is risky while the yen is unstable.",
+        "question_text": "Explain two reasons why medicine quality is important for Dunmore Pharmaceuticals Ltd's exports.",
+        "model_answer": "Medicines must meet strict quality and safety standards before regulators allow them to be sold [k]. Dunmore Pharmaceuticals exports £8,400,000 of medicines a year from Dublin to Japan [app]. A quality failure could force recalls and stop those exports, losing revenue [an].\n\nStrong quality protects a pharmaceutical firm's reputation with hospitals and buyers [k]. Dunmore relies on Japanese buyers for its £8,400,000 export sales [app]. Trust built through reliable medicine quality helps retain contracts against rival suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Local production removes currency risk",
-            "A distributor is a cheaper route to market"
+            "Medicines must meet strict quality and safety standards",
+            "Strong quality protects reputation with hospitals and buyers"
           ],
           "application_max_2": [
-            "9% yen fall and 5% rival cut on £8,400,000 in Japan",
-            "£5,200,000 Osaka plant versus 10% Tokyo distributor margin"
+            "£8,400,000 of medicines exported a year from Dublin to Japan",
+            "Japanese buyers for its export sales"
           ],
           "analysis_max_2": [
-            "Stable revenue follows eliminated currency risk",
-            "Distributor avoids heavy capital spending"
+            "A quality failure could force recalls and stop exports, losing revenue",
+            "Trust built through reliable quality helps retain contracts against rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "9%",
-            "5%",
+            "Dunmore Pharmaceuticals Ltd",
+            "£8,400,000",
             "£5,200,000",
-            "10%",
-            "Osaka"
+            "Dublin",
+            "Ireland",
+            "Japan",
+            "medicines",
+            "9%",
+            "5%"
           ]
         }
       },

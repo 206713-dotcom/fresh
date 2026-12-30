@@ -9079,28 +9079,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Grimscoate Marine Ltd in deciding whether it should ask all customers for staged payments.",
-        "model_answer": "Point 1: Boats take four months to build [k], so payments at each stage would bring cash in before completion and stop receivables reaching £44,000 [app], protecting the £17,000 of working capital [an].\n\nPoint 2: Some customers may refuse staged payments and take orders elsewhere [k], which matters when the order book of £420,000 is the company's main strength [app], and disputes show customers already resist bills [an].\n\nConclusion: Ask for staged payments on new orders, because £17,000 of working capital cannot fund four months of building if £44,000 of receipts is delayed.",
+        "question_text": "Explain how Grimscoate Marine Ltd's working capital is calculated from its year-end figures.",
+        "model_answer": "Working capital is current assets minus current liabilities [k]. Grimscoate Marine has stock £52,000, trade receivables £44,000 and cash £9,000 against payables £70,000 and an overdraft £18,000 [app]. Current assets of £105,000 less liabilities of £88,000 give working capital of £17,000 [an].\n\nA boat builder needs working capital because cash is tied up before delivery [k]. Grimscoate has an order book worth £420,000 while building each boat takes about four months [app]. The £17,000 buffer is small relative to that work, so costs must be controlled until payment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Staged payments provide cash before a long job is finished.",
-            "New payment terms may cause customers to go to a competitor."
+            "Working capital is current assets minus current liabilities",
+            "A boat builder needs working capital because cash is tied up until delivery"
           ],
           "application_max_2": [
-            "Grimscoate Marine Ltd has £17,000 of working capital and takes about four months per boat.",
-            "Two customers are disputing invoices on a £420,000 order book."
+            "Stock £52,000, receivables £44,000, cash £9,000, payables £70,000 and overdraft £18,000",
+            "Order book £420,000 with a four-month build"
           ],
           "analysis_max_2": [
-            "Stage payments would reduce the £44,000 owed and fund materials earlier.",
-            "Losing orders would weaken the £420,000 order book that supports the business."
+            "£105,000 current assets minus £88,000 liabilities gives £17,000 working capital",
+            "£17,000 buffer is small relative to that work so costs must be controlled"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Grimscoate Marine Ltd",
+            "£52,000",
             "£44,000",
-            "£17,000",
+            "£9,000",
+            "£70,000",
             "£18,000",
-            "£420,000"
+            "£420,000",
+            "fishing boats",
+            "four months"
           ]
         }
       },
@@ -9329,29 +9334,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sablefern Interiors in deciding whether it should use hire purchase or wait and pay cash once it has saved enough.",
-        "model_answer": "Point 1: Hire purchase gets the cutting machine immediately for a £9,000 deposit [k], so the business can win office fitting work and add to profit of £26,000 [app], while the extra £3,000 over the cash price buys time [an].\n\nPoint 2: Waiting costs nothing extra [k], and the £39,000 total is £3,000 more than the £36,000 cash price [app], which is over a tenth of last year's profit [an].\n\nConclusion: Use hire purchase, because revenue of £210,000 makes the £1,250 monthly payment small and the time saved is worth £3,000.",
+        "question_text": "Explain two consequences for Sablefern Interiors of customers paying 30 days after installation.",
+        "model_answer": "Allowing customers 30 days to pay ties up cash in trade receivables [k]. Sablefern Interiors earns £210,000 revenue but most customers pay 30 days after installation [app]. While waiting for payment, the sole trader must still cover materials and living costs from limited cash [an].\n\nLate payment increases the risk of cash shortages even when profit is made [k]. Sablefern earned £26,000 profit last year fitting out offices [app]. A delay in customer payments could leave insufficient cash for wages or supplier bills despite that profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Hire purchase gives immediate use of an asset for a deposit and instalments.",
-            "Paying cash avoids the extra cost of credit."
+            "Allowing 30 days to pay ties up cash in trade receivables",
+            "Late payment increases the risk of cash shortages despite profit"
           ],
           "application_max_2": [
-            "Sablefern Interiors faces a £36,000 cash price or £9,000 plus 24 payments of £1,250.",
-            "Last year's revenue was £210,000 and profit was £26,000."
+            "£210,000 revenue with most customers paying 30 days after installation",
+            "£26,000 profit for the year as a sole trader fitting out offices"
           ],
           "analysis_max_2": [
-            "Early use of the machine can generate work and add to the £26,000 profit.",
-            "The £39,000 total cost exceeds the cash price by £3,000."
+            "While waiting for payment the owner must cover materials and living costs",
+            "Delayed payments could leave insufficient cash for wages or supplier bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£9,000",
+            "Sablefern Interiors",
+            "£210,000",
+            "£26,000",
+            "30 days",
             "£36,000",
+            "£9,000",
             "£1,250",
-            "£39,000",
-            "30 days"
+            "sole trader",
+            "office fitting"
           ]
         }
       },
@@ -9831,28 +9840,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Wealdham Furniture Ltd in deciding whether it should repay its £40,000 overdraft before starting the hotel contract.",
-        "model_answer": "Point 1: Clearing the £40,000 overdraft would cut current liabilities to £110,000 [k], lifting the current ratio from 1.70 : 1 to about 2.3 : 1 [app], strengthening liquidity before the contract starts [an].\n\nPoint 2: Repaying uses cash exactly when extra fabric must be bought in February [k], and stock of £120,000 is already tied up in sofas and beds [app], leaving little to fund the hotel order [an].\n\nConclusion: Do not repay yet, because the contract needs cash for materials and a ratio of 1.70 : 1 is already adequate.",
+        "question_text": "Explain how the hotel contract might increase revenue for Wealdham Furniture Ltd.",
+        "model_answer": "A supply contract can give a furniture maker a predictable stream of orders [k]. Wealdham Furniture has won a hotel chain contract for sofas and beds from March [app]. Regular orders can raise revenue and keep production capacity busy [an].\n\nLarger orders may also increase profit if costs and capacity are managed [k]. Wealdham makes sofas and beds and must buy extra fabric before March [app]. The contract could lift sales, but the firm must afford materials and keep quality high to retain the hotel chain [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repaying an overdraft improves the current ratio and reduces interest.",
-            "Cash is needed to fund stock before new orders are delivered."
+            "A supply contract gives a furniture maker a predictable stream of orders",
+            "Larger orders may increase profit if costs and capacity are managed"
           ],
           "application_max_2": [
-            "Wealdham Furniture Ltd has a £40,000 overdraft within £150,000 of current liabilities.",
-            "The hotel chain contract starts in March and needs extra fabric in February."
+            "Hotel chain contract for sofas and beds from March",
+            "Extra fabric bought in February"
           ],
           "analysis_max_2": [
-            "Repayment would raise the ratio from 1.70 : 1 to roughly 2.3 : 1.",
-            "Paying early would leave too little cash to buy fabric for the contract."
+            "Regular orders raise revenue and keep production capacity busy",
+            "Contract could lift sales but firm must afford materials and keep quality high"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£120,000",
-            "£40,000",
-            "£150,000",
-            "1.70 : 1"
+            "Wealdham Furniture Ltd",
+            "hotel chain",
+            "March",
+            "fabric",
+            "February",
+            "sofas",
+            "beds",
+            "£40,000"
           ]
         }
       },
@@ -10200,28 +10213,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marden Vale Winery Ltd in deciding whether it should export to the two new countries.",
-        "model_answer": "Point 1: Exporting opens new markets and increases sales [k]. Revenue has already grown from £450,000 to £540,000 [app], so two new countries could lift it further and the 45.0% gross margin leaves room to absorb some of the £60,000 of transport [an].\n\nPoint 2: Extra transport costs can wipe out the benefit of extra sales [k]. The £60,000 of added cost is close to the entire £63,000 profit for the year in 2025 [app], so exports could leave the winery barely profitable unless prices are raised [an].",
+        "question_text": "Explain how Marden Vale Winery Ltd's gross profit changed between 2024 and 2025.",
+        "model_answer": "Gross profit is revenue minus cost of sales, and the margin shows the percentage kept [k]. Marden Vale's revenue rose from £450,000 to £540,000 while cost of sales rose from £270,000 to £297,000 [app]. Gross profit increased from £180,000 to £243,000, lifting the margin from 40% to 45% [an].\n\nA rising gross margin means production and pricing improved [k]. The winery made English sparkling wine using good grape harvests in both years [app]. Higher revenue with slower cost-of-sales growth leaves more gross profit to cover £180,000 expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Exporting opens new markets and increases sales",
-            "Extra transport costs can erase the gain from higher sales"
+            "Gross profit is revenue minus cost of sales and margin is the percentage kept",
+            "A rising gross margin means production and pricing improved relative to sales"
           ],
           "application_max_2": [
-            "Revenue rose from £450,000 to £540,000 with a 45.0% margin",
-            "The £60,000 transport almost equals the £63,000 profit for the year"
+            "Revenue rose from £450,000 to £540,000",
+            "Cost of sales rose from £270,000 to £297,000 and expenses were £180,000"
           ],
           "analysis_max_2": [
-            "New countries could lift revenue and absorb some transport within the margin",
-            "Without price rises, exports could leave profit near £63,000 or lower"
+            "Gross profit rose from £180,000 to £243,000, lifting margin from 40% to 45%",
+            "Slower cost-of-sales growth leaves more gross profit to cover expenses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Marden Vale Winery Ltd",
+            "£450,000",
             "£540,000",
-            "£243,000",
-            "£60,000",
-            "45.0%"
+            "£270,000",
+            "£297,000",
+            "£180,000",
+            "2024",
+            "2025",
+            "sparkling wine"
           ]
         }
       },
