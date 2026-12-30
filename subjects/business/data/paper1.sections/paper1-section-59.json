@@ -11672,19 +11672,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why compliance with the 25% discharge rule matters to Swakopmund Salt Works Ltd.",
-        "model_answer": "Environmental regulation sets legal limits on pollution that firms must meet [k]. Swakopmund evaporates 900,000 litres of seawater daily and must cut brine discharge by 25% within a year [app]. Complying avoids fines, shutdowns or legal action that would disrupt salt production [an].\n\nA £95,000 pond would cut discharge by 30%, exceeding the 25% requirement [k]. The extra 5 percentage points give a safety margin above the legal minimum [app]. That margin helps protect birdlife and the firm's reputation with regulators and customers [an].",
+        "model_answer": "[k] Environmental regulation sets legal limits on pollution that firms must meet. [app] Swakopmund evaporates 900,000 litres of seawater daily and must cut discharge by 25% within a year. [an] Complying avoids fines, shutdowns or legal action that would disrupt production.\n\n[k] Going beyond the legal minimum can protect a firm from future rule changes. [app] A £95,000 pond would cut discharge by 30% against the 25% required. [an] The extra 5 percentage points give a safety margin above the legal minimum, protecting birdlife and the firm's reputation.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Environmental regulation sets legal limits on pollution",
-            "Exceeding a legal requirement gives a compliance safety margin"
+            "Going beyond a legal minimum protects against future rule changes"
           ],
           "application_max_2": [
             "900,000 litres evaporated daily and 25% discharge cut required",
-            "£95,000 pond achieves 30% cut"
+            "£95,000 pond achieves 30% cut against 25% required"
           ],
           "analysis_max_2": [
             "Compliance avoids fines and disruption to salt production",
-            "30% cut gives five point margin and protects birdlife"
+            "Extra five points give a safety margin and protect birdlife and reputation"
           ]
         },
         "qwen_marking_keys": {

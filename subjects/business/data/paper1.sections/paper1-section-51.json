@@ -1055,19 +1055,19 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why schools might choose recycled paper from a company with strong environmental practice.",
-        "model_answer": "[k] Schools and public bodies increasingly consider environmental criteria when buying supplies. [app] Dellwood recycles recovered paper into 64,000 reams a year sold to schools at £4.50. [an] A supplier reducing water use helps schools demonstrate environmental responsibility.\n\n[k] Recycled paper supports schools' own efforts to teach environmental responsibility. [app] Dellwood recycles recovered paper in Lyon into sheets used in classrooms. [an] Using recycled paper reinforces the school's green ethos and encourages repeat orders.",
+        "model_answer": "[k] Schools and public bodies increasingly consider environmental criteria when buying supplies. [app] Dellwood recycles recovered paper into 64,000 reams a year sold to schools at £4.50. [an] A supplier reducing water use helps schools demonstrate environmental responsibility.\n\n[k] Schools also need a supplier that can guarantee volume and a stable price. [app] Dellwood runs two shifts and charges schools £4.50 per ream. [an] That capacity helps schools avoid shortages and plan their budgets.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Schools consider environmental criteria in procurement",
-            "Recycled paper supports teaching environmental responsibility"
+            "Schools need reliable supply at a stable price"
           ],
           "application_max_2": [
             "64,000 reams a year at £4.50 sold to schools by Dellwood Recycling Ltd",
-            "Recycled paper made in Lyon for classroom use"
+            "Dellwood runs two shifts and charges schools £4.50 per ream"
           ],
           "analysis_max_2": [
             "Water-saving supply helps schools show responsibility",
-            "Recycled sheets reinforce school ethos and repeat orders"
+            "Capacity and stable pricing help schools avoid shortages and plan budgets"
           ]
         },
         "qwen_marking_keys": {
@@ -1077,6 +1077,7 @@
             "£4.50",
             "£90,000",
             "£54,000",
+            "two shifts",
             "Dellwood Recycling Ltd"
           ]
         }

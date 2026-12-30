@@ -4626,7 +4626,7 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why selling to only four buyers is risky for Antananarivo Textiles.",
-        "model_answer": "A small customer base concentrates revenue risk [k]. It sells £1,400,000 a year to just four buyers [app]. Losing one buyer could cut a large share of sales and endanger the jobs of 110 workers [an].\n\nFirms can reduce risk by diversifying their customer base [k]. The family firm grew from 15 to 110 workers in seven years [app]. Finding new buyers takes time and spending, while the owner's £120,000 of retained profit is also wanted for organic growth [an].",
+        "model_answer": "[k] A small customer base concentrates revenue risk. [app] It sells £1,400,000 a year to just four buyers. [an] Losing one buyer could cut a large share of sales and endanger the jobs of 110 workers.\n\n[k] Firms can reduce risk by diversifying their customer base. [app] It sells cloth for export to only four buyers. [an] Finding new buyers takes time and spending, while the owner's £120,000 of retained profit is also wanted for organic growth.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Small customer base concentrates revenue risk",
@@ -4634,7 +4634,7 @@
           ],
           "application_max_2": [
             "£1,400,000 sales to just four buyers",
-            "Grew from 15 to 110 workers with £120,000 retained profit"
+            "Sells cloth for export to only four buyers"
           ],
           "analysis_max_2": [
             "Losing one buyer could endanger jobs",
@@ -4646,7 +4646,6 @@
             "Antananarivo Textiles",
             "£1,400,000",
             "four buyers",
-            "15",
             "110 workers",
             "£120,000"
           ]

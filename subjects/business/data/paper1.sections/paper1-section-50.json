@@ -4496,18 +4496,18 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why Glenhaven Textiles Ltd might need to train new workers if it moves to Fes.",
-        "model_answer": "[k] Workers in a new location may lack the weaving skills used in existing mills. [app] Glenhaven currently weaves cotton towels in Galway, where wages are 40% higher than in Fes. [an] Cheaper labour in Fes may need training before workers match the existing standard.\n\n[k] Training teaches quality standards and safe machine use. [app] The firm makes 4,500 towels a year selling at £120 with a £48 variable cost. [an] Training adds short-term cost and slows output while learners gain speed, delaying wage savings.",
+        "model_answer": "[k] Workers in a new location may lack the weaving skills used in existing mills. [app] Glenhaven's present mill in Galway weaves cotton towels, while Fes offers wages 40% lower. [an] New workers in Fes may need training before their output matches the Galway standard.\n\n[k] Training teaches quality standards and safe machine use. [app] Its 4,500 towels a year are woven for hotels that expect consistent quality. [an] Training adds short-term cost and slows output while learners gain speed, delaying wage savings.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Local labour may lack mill-specific weaving skills",
             "Training teaches quality standards and machine safety"
           ],
           "application_max_2": [
-            "Wages 40% lower in Fes than Galway for Glenhaven Textiles Ltd",
-            "4,500 towels a year at £120 with £48 variable cost"
+            "Glenhaven's Galway mill weaves cotton towels while Fes wages are 40% lower",
+            "4,500 towels a year for hotels expecting consistent quality"
           ],
           "analysis_max_2": [
-            "Training is needed before output meets the existing standard",
+            "New workers in Fes need training to match Galway standards",
             "Training costs and slow learning delay wage savings"
           ]
         },
@@ -4515,9 +4515,9 @@
           "valid_app_words": [
             "40% lower",
             "4,500 towels",
-            "£48",
-            "£120",
-            "2,200 km",
+            "hotels",
+            "Galway",
+            "Fes",
             "Glenhaven Textiles Ltd"
           ]
         }

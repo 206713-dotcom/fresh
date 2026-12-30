@@ -4635,15 +4635,15 @@
         "part": "c",
         "mark_value": 6,
         "question_text": "Explain why turnover and staff numbers may give different views of Rosewood Paper Ltd's size.",
-        "model_answer": "Business size can be measured by revenue, employees, or assets [k]. Rosewood has 60 staff, two machines and £4,600,000 of turnover [app]. The turnover suggests a substantial business while 60 staff suggests a small firm, so the measure chosen changes the picture [an].\n\nCapital-intensive firms generate high sales with relatively few employees [k]. It holds a 12% local market share and wants a third machine to supply schools nearby countries [app]. Paper-making relies on machinery, so employee count understates its scale compared with a labour-intensive firm of similar sales [an].",
+        "model_answer": "[k] Business size can be measured by revenue, staff or assets. [app] Rosewood has 60 staff and £4,600,000 turnover. [an] Turnover suggests a substantial business while 60 staff suggests a small firm, so the measure matters.\n\n[k] Capital-intensive firms generate high sales with relatively few employees. [app] Rosewood uses two machines and 60 staff to earn £4,600,000, and plans to add a third machine to supply schools in nearby countries next year. [an] Paper-making relies on machinery, so employee count understates its scale against a labour-intensive firm with similar sales.",
         "mark_scheme": {
           "knowledge_max_2": [
             "Business size can be measured several ways",
             "Capital intensity affects sales per employee"
           ],
           "application_max_2": [
-            "60 staff, two machines and £4,600,000 turnover",
-            "12% local market share with a third machine planned for nearby countries"
+            "60 staff and £4,600,000 turnover",
+            "Two machines and 60 staff earning £4,600,000, with a third machine planned for nearby countries"
           ],
           "analysis_max_2": [
             "Turnover and staff count suggest different size categories",
@@ -4656,8 +4656,8 @@
             "60 staff",
             "two machines",
             "£4,600,000",
-            "12%",
-            "third machine"
+            "third machine",
+            "nearby countries"
           ]
         }
       },
