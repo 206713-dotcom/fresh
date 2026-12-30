@@ -59,30 +59,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kalinga Ceramics Ltd in deciding whether it should switch to flow production.",
-        "model_answer": "Point 1: [k] Flow production could lower unit costs below the rival's £9 price [app] on 24,000 tiles a month, protecting sales at £11 a tile [an] as the £7 contribution per tile would be safer.\n\nPoint 2: [k] Flow lines hold the £480,000 a year of fixed costs and need smooth high volume [app] but demand may not fill the line [an] leaving the business with costly idle capacity.\n\nConclusion: Kalinga Ceramics Ltd should switch only if it can secure extra orders to keep the line full otherwise batch production is safer for 24,000 tiles a month.",
+        "question_text": "Explain how Kalinga Ceramics could lose sales after the rival's £9 price.",
+        "model_answer": "A lower rival price can attract customers when buyers see tiles as similar products [k]. Kalinga Ceramics sells glazed tiles at £11 while a rival charges £9 [app]. Customers may switch unless Kalinga's quality justifies paying the extra £2 [an].\n\nMatching a lower price reduces contribution earned on every unit sold [k]. At £11 and £4 variable cost, Kalinga earns £7 on each of 24,000 tiles a month [app]. Matching £9 would cut monthly contribution from £168,000 to £120,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower unit costs can protect sales against a price cut",
-            "Flow production needs high steady volume"
+            "A lower rival price can attract customers when buyers see products as similar",
+            "Matching a lower price reduces contribution earned on every unit sold"
           ],
           "application_max_2": [
-            "£11 tiles and £7 contribution vs the £9 rival price",
-            "£480,000 fixed costs needing volume above 24,000 tiles"
+            "Kalinga sells at £11 while a rival charges £9",
+            "£4 variable cost on 24,000 tiles a month"
           ],
           "analysis_max_2": [
-            "Lower costs protect sales and contribution",
-            "Unfilled line leaves idle capacity costs"
+            "Customers may switch unless quality justifies paying the extra £2 per tile",
+            "Matching would cut contribution from £168,000 to £120,000 a month"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "kalinga",
-            "bhubaneswar",
-            "£480,000",
-            "24,000",
+            "Kalinga Ceramics Ltd",
+            "£11",
+            "£9",
             "£4",
-            "flow production"
+            "24,000 tiles",
+            "£168,000",
+            "£120,000"
           ]
         }
       },
@@ -186,30 +187,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Turku Robotics Oy in deciding whether it should invest in automated assembly lines.",
-        "model_answer": "Point 1: [k] Automation should cut the 5% fault rate and raise output beyond 8,000 sensors a month [app] improving quality and capacity for factory machines [an] and reducing rework on returned units.\n\nPoint 2: [k] The £1.2 million cost is high and output falls during installation [app] while the 60 assembly workers may need redeployment [an] so savings must be large to justify disruption.\n\nConclusion: Turku Robotics Oy should invest if demand for sensors is rising enough to recover the £1.2 million otherwise delaying is wiser while current output is steady.",
+        "question_text": "Explain how Turku Robotics Oy's output per worker is affected by the 5% fault rate.",
+        "model_answer": "Output produced per employee over a period measures labour productivity [k]. Turku Robotics employs 60 assembly workers making 8,000 sensors a month, yet 5% are returned with faults [app]. Dividing 8,000 by 60 gives about 133 sensors per worker, though returns overstate saleable output [an].\n\nOnly fault-free items count as saleable output for customers [k]. Faults reduce 8,000 sensors to 7,600 acceptable ones each month [app]. Good output per worker falls to about 127, and staff spend time remaking the 400 failed sensors [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation cuts faults and raises capacity",
-            "High cost, installation disruption and staff redeployment"
+            "Labour productivity measures output produced per employee over a period",
+            "Only fault-free items count as saleable output for customers"
           ],
           "application_max_2": [
-            "£1.2 million investment and 5% faults on 8,000 sensors",
-            "Installation fall in output and 60 workers affected"
+            "60 assembly workers making 8,000 sensors a month with 5% returned",
+            "Faults reduce 8,000 sensors to 7,600 acceptable sensors"
           ],
           "analysis_max_2": [
-            "Better quality and capacity reduce rework",
-            "Disruption and redeployment offset early savings"
+            "Output per worker is about 133 sensors, though returns overstate saleable output",
+            "Good output per worker falls to about 127 as 400 sensors are remade"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "turku",
-            "finland",
-            "£1.2 million",
-            "8,000",
+            "Turku Robotics Oy",
+            "60 assembly workers",
+            "8,000 sensors",
             "5%",
-            "automation"
+            "7,600",
+            "400 failed sensors"
           ]
         }
       },
@@ -1337,30 +1338,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Surabaya Seafood Ltd in deciding whether it should buy cold-storage units rather than train staff.",
-        "model_answer": "Point 1: [k] New units of £220,000 tackle temperature failure directly [app] and could end the 4% defect rate on 30,000 boxes a month [an] protecting the export contract quickly.\n\nPoint 2: [k] Training at £35,000 is cheaper [app] and may fix handling errors that cause many of the 1,200 failures [an] so a low-cost fix may be enough.\n\nConclusion: Surabaya Seafood Ltd should train staff first and add cold storage only if the 4% failures persist given the contract threat. In this case, Managers are choosing between £220,000 of new cold-storage units and a £35,000 staff training programme on handling and monitoring temperatures.",
+        "question_text": "Explain why Surabaya Seafood Ltd's temperature failures threaten its European contract.",
+        "model_answer": "Cold-chain control keeps frozen prawns safe and within buyer standards [k]. Surabaya packs 30,000 boxes a month, yet 4% exceed the safe temperature limit [app]. That is 1,200 boxes monthly at risk of spoilage, rejection and wasted export value [an].\n\nOverseas buyers impose strict quality conditions on food exporters [k]. Surabaya's European buyer has threatened to cancel its contract unless quality improves [app]. Losing that buyer would reduce export orders sharply and damage the firm's reputation with other importers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cold storage fixes temperature directly",
-            "Training is cheaper and addresses handling"
+            "Cold-chain control keeps frozen prawns safe and within buyer standards",
+            "Overseas buyers impose strict quality conditions on food exporters"
           ],
           "application_max_2": [
-            "£220,000 units vs £35,000 training on 30,000 boxes",
-            "4% defects and 1,200 failing boxes a month"
+            "30,000 boxes a month with 4% exceeding the safe temperature limit",
+            "European buyer threatens to cancel its contract unless quality improves"
           ],
           "analysis_max_2": [
-            "Direct fix protects the contract fast",
-            "Cheaper training may solve root causes"
+            "1,200 boxes monthly are at risk of spoilage, rejection and wasted export value",
+            "Losing the buyer would cut export orders sharply and damage reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "surabaya",
-            "indonesia",
-            "£220,000",
-            "£35,000",
+            "Surabaya Seafood Ltd",
+            "30,000 boxes",
             "4%",
-            "cold-storage"
+            "1,200 boxes",
+            "European buyer",
+            "frozen shrimp",
+            "temperature"
           ]
         }
       },
@@ -1465,30 +1467,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ghent Chocolate NV in deciding whether it should move to the rural site.",
-        "model_answer": "Point 1: [k] The rural rent of £300,000 saves £220,000 a year [app] and gives space to grow output beyond 250,000 bars [an] lowering fixed cost per bar.\n\nPoint 2: [k] A 40-kilometre move risks losing skilled staff [app] and lengthens deliveries to shops compared with the £460,000 industrial park [an] hurting service and morale.\n\nConclusion: Ghent Chocolate NV should choose the £460,000 industrial park since keeping workers and short deliveries outweighs the extra rent over the £300,000 rural site. In this case, Expansion is blocked, so it is choosing between a rural site 40 kilometres away with rent of £300,000 and a nearby industrial park at £460,000, where deliveries to shops would stay short and staff could mostly keep their jobs.",
+        "question_text": "Explain why Ghent Chocolate NV's blocked expansion is a problem for the business.",
+        "model_answer": "Production capacity limits the maximum output a firm can sell [k]. Ghent sells 250,000 chocolate bars a year from a small city factory where expansion is blocked [app]. If demand rises, the firm cannot increase output, so extra sales go to competitors [an].\n\nFixed costs spread over limited output raise the cost and risk per bar [k]. Ghent pays £520,000 annual rent on its city factory [app]. At 250,000 bars, rent alone adds about £2.08 per bar, so blocked growth keeps unit costs high [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Rural site cuts rent and allows growth",
-            "Long move risks staff and deliveries"
+            "Production capacity limits the maximum output a firm can sell",
+            "Fixed costs spread over limited output raise the cost and risk per bar"
           ],
           "application_max_2": [
-            "£300,000 rent saving £220,000 on 250,000 bars",
-            "40 km vs £460,000 park keeping jobs and deliveries"
+            "250,000 chocolate bars a year from a small city factory with expansion blocked",
+            "£520,000 annual rent on the city factory"
           ],
           "analysis_max_2": [
-            "Lower rent reduces unit cost",
-            "Lost skills and slower delivery damage service"
+            "If demand rises the firm cannot expand output, so extra sales go to competitors",
+            "Rent adds about £2.08 per bar, so blocked growth keeps unit costs high"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "ghent",
-            "belgium",
+            "Ghent Chocolate NV",
+            "250,000 chocolate bars",
             "£520,000",
-            "£300,000",
-            "£460,000",
-            "250,000"
+            "£2.08",
+            "city factory",
+            "expansion blocked"
           ]
         }
       },
@@ -4944,30 +4946,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chiang Mai Eco Fibres Ltd in deciding whether it should buy the £230,000 spinning machine.",
-        "model_answer": "Point 1: The £230,000 machine spins 20 tonnes of short fibre into yarn, adding saleable output from 200 tonnes of leaves [k]. It also avoids 300 kilometres of transport to the feed buyer [app]. Extra yarn sales could offset the cost over time [an].\n\nPoint 2: Exporting waste as animal feed earns £18,000 a month now, providing quicker cash [k]. The £230,000 machine is a large outlay compared with £18,000 monthly revenue from the 20 tonnes [app]. Feed demand may already be reliable [an].",
+        "question_text": "Explain why Chiang Mai Eco Fibres Ltd wastes 10% of its leaves as short fibre.",
+        "model_answer": "Discarding material that could be used raises the effective cost of raw input [k]. Chiang Mai processes 200 tonnes of pineapple leaves a month and discards 10%, or 20 tonnes [app]. Around 240 tonnes of fibre a year are wasted, lowering material efficiency and output from each tonne [an].\n\nOrganic waste creates disposal costs and environmental damage [k]. Short fibre is discarded rather than sold while the firm markets itself as sustainable [app]. Waste to landfill or burning adds emissions and weakens the firm's sustainable image with buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Spinning machine creates yarn and avoids transport",
-            "Feed export gives immediate monthly revenue"
+            "Discarding material that could be used raises the effective cost of raw input",
+            "Organic waste creates disposal costs and environmental damage"
           ],
           "application_max_2": [
-            "£230,000 machine using 20 tonnes from 200 tonnes",
-            "£18,000 a month and 300 kilometres to the recycler"
+            "200 tonnes of pineapple leaves a month with 10% discarded, or 20 tonnes",
+            "Around 240 tonnes wasted a year while marketing sustainable production"
           ],
           "analysis_max_2": [
-            "New yarn output may recover the investment",
-            "Reliable feed cash may be lower risk"
+            "Material efficiency and output per tonne fall",
+            "Landfill or burning adds emissions and weakens the sustainable image with buyers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "chiang mai",
-            "thailand",
-            "£230,000",
-            "£18,000",
+            "Chiang Mai Eco Fibres Ltd",
+            "200 tonnes",
             "10%",
-            "spinning"
+            "20 tonnes",
+            "240 tonnes",
+            "pineapple leaves",
+            "short fibre"
           ]
         }
       },
@@ -5460,30 +5463,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Multan Cotton Mills Ltd in deciding whether it should switch some frames to batch runs.",
-        "model_answer": "Point 1: Batches of 5,000 kilograms could win special orders beyond the standard yarn [k]. Using a few of the 90 frames for batches may raise revenue without stopping all output [app]. New customers could increase total sales [an].\n\nPoint 2: Changing frames interrupts the steady flow and may lower output below 200,000 kilograms [k]. Frequent changeovers on the 90 frames raise costs and complicate planning [app]. Losing steady flow could reduce efficiency [an].\n\nConclusion: Multan Cotton Mills Ltd should dedicate a few frames to batches while keeping most in flow. This balances variety with steady output of 200,000 kilograms.",
+        "question_text": "Explain why rising demand for standard yarn pressures Multan Cotton Mills.",
+        "model_answer": "Production capacity sets the maximum output a factory can supply from its machines and workers [k]. Multan Cotton Mills runs 90 spinning frames producing 200,000 kilograms of yarn a month [app]. Higher demand forces those frames closer to full capacity, leaving little room for breakdowns [an].\n\nMore output requires more raw cotton and working capital to buy it [k]. Each extra kilogram of yarn must be spun, packaged and delivered [app]. If cotton or cash supplies are tight, the mill may leave rising orders unserved and lose sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch frames win special orders and variety",
-            "Changeovers disrupt flow and raise costs"
+            "Production capacity sets the maximum output a factory can supply from its machines and workers",
+            "More output requires more raw material and working capital to buy it"
           ],
           "application_max_2": [
-            "5,000 kg batches on a few of 90 frames",
-            "Maintaining 200,000 kg flow from the remaining frames"
+            "90 spinning frames producing 200,000 kilograms of yarn a month",
+            "Rising demand for standard yarn"
           ],
           "analysis_max_2": [
-            "New special orders raise revenue",
-            "Interruptions reduce efficiency and output"
+            "Frames must run closer to full capacity, leaving little room for breakdowns",
+            "Tight cotton or cash supplies could leave rising orders unserved, losing sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "multan",
-            "pakistan",
-            "90",
-            "200,000",
-            "5,000",
-            "batch"
+            "Multan Cotton Mills Ltd",
+            "90 spinning frames",
+            "200,000 kilograms",
+            "standard yarn",
+            "Multan"
           ]
         }
       },
@@ -5589,30 +5591,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ostrava Steel s.r.o. in deciding whether it should install the £1.3 million laser system.",
-        "model_answer": "Point 1: Laser cutting could cut 1,680 wasted plates and speed setup on 28,000 plates [k]. Saved steel and faster changes may win more orders at Ostrava [app]. Savings on waste could offset the £1.3 million over time [an].\n\nPoint 2: The £1.3 million cost is high, with a 10% output fall in the first quarter [k]. Retraining 20 operators adds further cost and may delay 28,000-plate orders [app]. Lost output in the first quarter reduces immediate returns [an].\n\nConclusion: Ostrava Steel s.r.o. should invest if steel savings on 1,680 plates exceed the cost. It should schedule the 10% dip in a quiet quarter.",
+        "question_text": "Explain two consequences for Ostrava Steel s.r.o. of wasting 6% of its plate output.",
+        "model_answer": "Scrap represents material and labour spent on plates that cannot be sold [k]. Ostrava processes 28,000 plates a month and inaccurate cuts waste 6%, or 1,680 plates [app]. This raises the cost per good plate because steel and cutting time are lost [an].\n\nWaste consumes production capacity that could make saleable output [k]. Fourteen cutting stations spend part of each month on plates later discarded [app]. With around 1,680 wasted plates monthly, fewer good plates leave the factory, reducing potential sales revenue [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Laser precision cuts waste and setup time",
-            "High cost and output dip delay returns"
+            "Scrap represents material and labour spent on plates that cannot be sold",
+            "Waste consumes production capacity that could make saleable output"
           ],
           "application_max_2": [
-            "1,680 wasted plates on 28,000 output at Ostrava",
-            "£1.3 million, 20 operators retrained, 10% first-quarter fall"
+            "28,000 plates a month with 6% wasted, or 1,680 plates",
+            "Fourteen cutting stations process the plates"
           ],
           "analysis_max_2": [
-            "Material savings may recover the investment",
-            "Lost output reduces short-term benefit"
+            "Cost per good plate rises because steel and cutting time are lost",
+            "Fewer good plates leave the factory, reducing potential sales revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "ostrava",
-            "czechia",
-            "£1.3 million",
-            "28,000",
+            "Ostrava Steel s.r.o.",
+            "28,000 plates",
             "6%",
-            "laser cutting"
+            "1,680 plates",
+            "fourteen cutting stations"
           ]
         }
       },
@@ -5847,30 +5848,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Surat Textile Park Ltd in deciding whether it should buy the new £450,000 dyeing machine.",
-        "model_answer": "Point 1: Variable cost would fall to £10 a metre, raising contribution to £20 and cutting break-even to 60,000 metres [k]. With 90,000 metres sold, each metre adds more profit [app]. Extra margin could repay the £450,000 [an].\n\nPoint 2: The £450,000 machine raises fixed costs above £1.2 million [k]. If denim sales fall below 90,000 metres, the higher break-even may not be reached [app]. Demand risk makes the investment uncertain [an].\n\nConclusion: Surat Textile Park Ltd should buy the machine if it can sustain 90,000 metres. If sales are unstable, it should delay the purchase.",
+        "question_text": "Explain how Surat Textile Park Ltd's annual profit is generated from 90,000 metres of denim.",
+        "model_answer": "Annual profit is total contribution after fixed costs are paid [k]. Surat sells 90,000 metres at £30, with variable cost of £12 and fixed costs of £1.2 million [app]. The £18 contribution per metre covers £1.2 million fixed costs and leaves £420,000 profit [an].\n\nSales needed before profit starts define the break-even volume [k]. Surat's £1.2 million fixed costs require about 66,667 metres at £18 contribution [app]. Output of 90,000 metres leaves a margin of safety of around 23,333 metres [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower variable cost raises contribution and profit",
-            "Higher fixed costs need sustained sales"
+            "Annual profit is total contribution after fixed costs are paid",
+            "The break-even volume is the sales needed before profit starts"
           ],
           "application_max_2": [
-            "£20 contribution and 60,000 break-even on 90,000 metres",
-            "£450,000 machine added to £1.2 million fixed costs"
+            "90,000 metres at £30, variable cost £12 and fixed costs £1.2 million",
+            "£1.2 million fixed costs divided by £18 contribution"
           ],
           "analysis_max_2": [
-            "Extra £2 a metre may repay the machine",
-            "Lower demand could leave the investment uncovered"
+            "£18 contribution gives £1.62 million total contribution and £420,000 profit",
+            "Break-even is about 66,667 metres, leaving a 23,333-metre margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "surat",
-            "india",
-            "£1.2 million",
-            "£12",
+            "Surat Textile Park Ltd",
+            "90,000 metres",
             "£30",
-            "£450,000"
+            "£12",
+            "£1.2 million",
+            "£18",
+            "£420,000",
+            "66,667 metres"
           ]
         }
       },

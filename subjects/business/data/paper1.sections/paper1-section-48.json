@@ -4430,28 +4430,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchardale Ciders Ltd in deciding whether it should relaunch with a new brand name.",
-        "model_answer": "Point 1: [k] A new name can refresh a brand [app] a fresh name could revive slowing growth and attract younger cider drinkers in Hereford [an] it may signal a new chapter for the 14,000-bottle product.\n\nPoint 2: [k] Recognised brands are hard to replace [app] the 14,000 sales and £126,000 revenue come from an established name, and relaunch costs may not be recovered [an] a new name does not change the cider itself.\n\nConclusion: Improve the existing brand with a new flavour or label first relaunch only if the 14,000 sales keep falling.",
+        "question_text": "Explain why Orchardale Ciders' sales growth is slowing in the growth stage.",
+        "model_answer": "In the growth stage, sales rise as new customers try the product, but growth eventually slows as the market fills [k]. Orchardale Ciders has been in growth for two years, but growth is slowing [app]. Early adopters have bought, so further sales must come from rival cider drinkers switching [an].\n\nRivals launching ciders that divide demand also slow growth [k]. Orchardale sells 14,000 bottles a year at £9, earning £126,000 [app]. Slowing growth pushes the product towards maturity, where Gareth Price must find ways to lift sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new name can revitalise slowing sales",
-            "Established recognition is costly to rebuild"
+            "In the growth stage sales rise, but growth eventually slows as the market fills",
+            "Rising competition slows growth as rivals launch products that divide demand"
           ],
           "application_max_2": [
-            "A fresh name could attract younger Hereford drinkers",
-            "£126,000 revenue rests on the established name"
+            "In growth for two years with sales growth now slowing",
+            "14,000 bottles a year at £9 giving £126,000 revenue"
           ],
           "analysis_max_2": [
-            "Renaming may lift the 14,000-bottle product",
-            "Relaunch cost may not be recovered and product is unchanged"
+            "Further sales must come from persuading rival cider drinkers to switch",
+            "Slowing growth pushes the product towards maturity, requiring new ways to lift sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14,000",
+            "Orchardale Ciders Ltd",
+            "two years",
+            "14,000 bottles",
+            "£9",
             "£126,000",
-            "Hereford",
-            "growth stage"
+            "Gareth Price"
           ]
         }
       },
@@ -4555,29 +4557,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinecrest Pet Foods Ltd in deciding whether it should refocus its £120,000 campaign on working-dog owners.",
-        "model_answer": "Point 1: [k] A defined segment converts better [app] focusing £120,000 on working-dog owners should convert better than addressing all 38,000 buyers generally [an] the £22 food can be tied to active dogs in Toronto.\n\nPoint 2: [k] A broad base protects sales [app] the 38,000 bags and £836,000 revenue come from many dog owners [an] excluding other owners could shrink sales if the campaign replaces general advertising.\n\nConclusion: Split the £120,000, putting most behind working dogs keep a smaller general message so the £22 food keeps its Toronto market.",
+        "question_text": "Explain how Pinecrest Pet Foods Ltd's campaign spending compares with its annual revenue.",
+        "model_answer": "Annual sales income depends on how many bags are sold and their price [k]. Pinecrest sells 38,000 bags of dog food a year at £22 [app]. Selling 38,000 bags at £22 brings £836,000, the sales base against which campaign costs look small [an].\n\nAdvertising cost as a share of revenue shows how much sales growth is needed to cover it [k]. The campaign costs £120,000, which is 14.4% of revenue [app]. Covering £120,000 needs about 5,455 extra bags at £22, before the campaign adds profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Segmented campaigns can convert better",
-            "Broad appeal protects existing sales"
+            "Revenue is price multiplied by quantity sold",
+            "Advertising cost as a share of revenue shows how much sales growth is needed to cover it"
           ],
           "application_max_2": [
-            "£120,000 focused on working-dog owners",
-            "38,000 bags and £836,000 come from a broad base"
+            "38,000 bags of dog food a year at £22",
+            "Campaign costs £120,000"
           ],
           "analysis_max_2": [
-            "Focused message suits active dogs in Toronto",
-            "Excluding other owners could reduce volume"
+            "Annual revenue is £836,000, giving the sales base against which campaign costs look small",
+            "£120,000 is 14.4% of revenue and needs about 5,455 extra bags to cover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£120,000",
-            "£836,000",
+            "Pinecrest Pet Foods Ltd",
+            "38,000 bags",
             "£22",
-            "Toronto",
-            "Pinecrest Pet Foods"
+            "£836,000",
+            "£120,000",
+            "14.4%",
+            "5,455 bags",
+            "Toronto"
           ]
         }
       },
@@ -6196,29 +6201,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Glenross Glassware Ltd in deciding whether it should change how it selects the 200 visitors.",
-        "model_answer": "Point 1: [k] A spread sample reduces bias [app] spreading the 200 questionnaires across entrances and times in Ljubljana would reduce bias and make the design test more reliable [an] data from 800 visitors would be more representative.\n\nPoint 2: [k] A single location is cheap [app] surveying at one entrance is quick and 25% of 800 is a reasonable number if visitors are similar [an] changing the method costs effort for little gain.\n\nConclusion: Spread the 200 surveys across the exhibition the same cost gives a fairer sample and a better test of the new glasses.",
+        "question_text": "Explain why the exhibition is a suitable place for Glenross Glassware to test the new glass design.",
+        "model_answer": "A trade exhibition brings together people interested in the product, giving a maker access to potential buyers [k]. Glenross Glassware Ltd plans to test a new drinking glass design with 800 visitors [app]. Their reactions show whether the design appeals before full production begins [an].\n\nTesting with real visitors gives first-hand primary data rather than assumptions [k]. Surveying 200 of the 800 allows responses to be collected during the exhibition [app]. However, visitors at the main entrance may be casual browsers whose feedback reflects curiosity, not buying intent [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Spreading data collection reduces bias",
-            "One location is quick and cheap"
+            "A trade exhibition gives a maker access to potential buyers",
+            "Testing with real visitors gives first-hand primary data rather than assumptions"
           ],
           "application_max_2": [
-            "200 surveys across Ljubljana entrances and times",
-            "25% of 800 at one entrance"
+            "New drinking glass design tested with 800 visitors in Ljubljana",
+            "Only 200 of the 800 can be surveyed at the main entrance"
           ],
           "analysis_max_2": [
-            "Fairer sample improves reliability",
-            "Extra effort may not change similar visitors"
+            "Reactions show whether the design appeals before full production begins",
+            "Casual browsers may give feedback reflecting curiosity rather than buying intent"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
+            "Glenross Glassware Ltd",
+            "800 visitors",
             "200",
+            "new drinking glass design",
             "Ljubljana",
-            "entrance",
-            "Glenross Glassware"
+            "main entrance"
           ]
         }
       },
@@ -7461,29 +7467,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quicksilver Couriers Ltd offers same-day delivery in Penang, Malaysia, and handles 6,000 parcels a month at £9 each. It wants to grow through market penetration by winning more orders from the same local business customers. Owner, Amy Tan, in deciding whether Quicksilver Couriers should use a loyalty card rather than a price promotion.",
-        "model_answer": "Point 1: [k] Rewards build lasting volume [app] a loyalty card can raise repeat orders from the 6,000 Penang parcels without cutting the £9 price, protecting £648,000 revenue [an] it may create long-term habit.\n\nPoint 2: [k] Promotions work faster [app] a short price cut may win customers from rival couriers in Penang [an] a discount could simply reduce revenue from existing parcels.\n\nConclusion: Start the loyalty card to build lasting volume use a short promotion only if monthly parcels fail to grow above 6,000. In this case, Quicksilver Couriers Ltd offers same-day delivery in Penang, Malaysia, and handles 6,000 parcels a month at £9 each.",
+        "question_text": "Explain why existing business customers are valuable to Quicksilver Couriers.",
+        "model_answer": "Existing customers are cheaper to keep than to win because they already trust the supplier [k]. Quicksilver Couriers handles 6,000 parcels a month at £9 for local businesses [app]. Each regular account brings recurring revenue, giving £54,000 a month in total [an].\n\nBusiness customers place repeat orders, providing predictable demand for a delivery service [k]. Quicksilver wants more orders from these same Penang firms [app]. Keeping an account satisfied protects steady income, while losing one removes many parcels monthly [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Loyalty builds repeat business",
-            "Promotions can attract rivals' customers quickly"
+            "Existing customers are cheaper to keep than to win because they already trust the supplier",
+            "Business customers place repeat orders, providing predictable demand"
           ],
           "application_max_2": [
-            "6,000 parcels and £648,000 at £9 in Penang",
-            "Rival couriers' customers could switch"
+            "6,000 parcels a month at £9 each",
+            "£54,000 monthly revenue from local business customers"
           ],
           "analysis_max_2": [
-            "Habitual orders grow steadily",
-            "Discounts may cut revenue from current parcels"
+            "Each regular account brings recurring monthly revenue",
+            "Losing one account removes many parcels every month"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£648,000",
-            "6,000",
+            "Quicksilver Couriers Ltd",
+            "6,000 parcels",
             "£9",
+            "£54,000",
             "Penang",
-            "Quicksilver Couriers"
+            "Amy Tan"
           ]
         }
       },
@@ -9793,29 +9800,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Lapis Crafts Ltd in deciding whether it should fund the new product design.",
-        "model_answer": "Point 1: The forecast looks attractive [k]. About two years of £20,000 extra sales would recover the £38,000 cost [app], and a fresh pattern could lift the 11,000-tile range [an].\n\nPoint 2: The forecast ignores costs and taste [k]. The 1.9-year figure excludes production costs [app], and Fez buyers may prefer the original £22 tiles [an].\n\nConclusion: Test the pattern on a small batch first. Fund the full £38,000 only when real orders support the £20,000 forecast. In this case, Director, Fatima Idrissi, carefully estimates design costs of £38,000 and expects the new tile to add £20,000 of sales annually in Fez and beyond.",
+        "question_text": "Explain how Lapis Crafts could calculate the payback period on the new tile design.",
+        "model_answer": "Payback period divides the initial investment by the expected annual net cash inflow [k]. Lapis Crafts expects design costs of £38,000 and extra sales of £20,000 a year [app]. Dividing £38,000 by £20,000 gives 1.9 years, so cash is recovered in under two years [an].\n\nPayback uses cash inflows, so the £20,000 must be extra sales actually gained [k]. Lapis sells 11,000 tiles a year at £22 in Fez and beyond [app]. The method ignores making costs and later sales, so Fatima needs profit figures too [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra sales can repay design cost",
-            "Forecast omits costs and may misjudge taste"
+            "Payback period divides the initial investment by the expected annual net cash inflow",
+            "Payback uses cash inflows, not accounting profit"
           ],
           "application_max_2": [
-            "£20,000 a year vs £38,000 (1.9 years) for 11,000 tiles",
-            "Fez buyers' preference for £22 tiles"
+            "Design costs of £38,000 and extra sales of £20,000 a year",
+            "Current sales of 11,000 tiles a year at £22"
           ],
           "analysis_max_2": [
-            "Fresh design could grow sales",
-            "Hidden costs and rejection risk weaken returns"
+            "Payback is about 1.9 years",
+            "The method ignores making costs and later sales, so profit figures are also needed"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "11,000",
-            "£22",
+            "Lapis Crafts Ltd",
             "£38,000",
-            "Fez",
-            "Lapis Crafts"
+            "£20,000",
+            "1.9 years",
+            "11,000 tiles",
+            "£22",
+            "Fatima Idrissi"
           ]
         }
       },
@@ -10038,29 +10047,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Nautilus News Ltd publishes local newspapers in Durban, South Africa, and in deciding whether Nautilus News should target small retailers.",
-        "model_answer": "Point 1: Retailers are valuable buyers [k]. They buy the £3 paper and advertise in it, so focusing on them could protect £138,000 weekly revenue in Durban [app], using the sales team better [an].\n\nPoint 2: General readers still buy copies [k]. All 46,000 copies are bought by the wider public [app], and narrowing the target could reduce circulation and advertising income [an].\n\nConclusion: Retarget the sales team toward retailers but keep general promotion. Judge the shift by whether weekly revenue stays at £138,000.",
+        "question_text": "Explain how Nautilus News Ltd's weekly copy sales generate revenue.",
+        "model_answer": "Each copy sold adds its cover price to the publisher's sales income [k]. Nautilus sells 46,000 copies a week at £3 each [app]. Weekly sales revenue is £138,000, so weaker circulation would cut income when advertising is already down [an].\n\nAdvertising revenue downturn makes cover sales more important to total income [k]. Advertising revenue has fallen while 46,000 copies are sold for £3 [app]. Any fall in circulation would cut sales income just as advertising income is weaker [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Retailers buy and advertise in the paper",
-            "General readers still drive circulation"
+            "Newspaper sales revenue equals copies sold multiplied by cover price",
+            "Advertising revenue downturn makes cover sales more important to total income"
           ],
           "application_max_2": [
-            "£3 paper, £138,000 weekly revenue in Durban",
-            "46,000 copies bought weekly"
+            "46,000 copies a week at £3 each",
+            "Advertising revenue has fallen"
           ],
           "analysis_max_2": [
-            "Better use of sales team could raise revenue",
-            "Narrow focus may cut circulation"
+            "Weekly sales revenue is £138,000, so weaker circulation would cut income when advertising is already down",
+            "Any fall in circulation would cut sales income while advertising income is weaker"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Nautilus News Ltd",
+            "46,000 copies",
+            "£3",
             "£138,000",
-            "46,000",
+            "advertising revenue",
             "Durban",
-            "small retailers",
-            "Nautilus News"
+            "South Africa",
+            "Thandi Dlamini"
           ]
         }
       },
@@ -10651,29 +10663,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sandalwood Soaps Ltd in deciding whether it should spend £30,000 with only 175 replies.",
-        "model_answer": "Point 1: The replies are still useful [k]. 175 returns from 500 past buyers may show clear scent preferences in Chennai [app], enough to guide the new fragrance range [an].\n\nPoint 2: The sample missed the target [k]. The 35% rate gave only 175 replies, below the 200 needed for £30,000 [app], and keen responders may overstate demand [an].\n\nConclusion: Chase another 25 replies to reach 200 first. If that fails, use a small focus group to check the scent data before spending £30,000.",
+        "question_text": "Explain how Sandalwood Soaps Ltd could increase the response rate to its survey.",
+        "model_answer": "Sending reminders and making questionnaires short encourages busy recipients to reply [k]. Sandalwood Soaps mailed 500 questionnaires to past buyers but only 175 came back [app]. A follow-up could lift replies towards the 200 Anita Rao needs before committing £30,000 [an].\n\nOffering a small incentive, such as a free soap sample, can raise response rates [k]. Past buyers know the brand, so a sample offer may persuade more of the 325 non-responders to answer [app]. Extra replies improve representativeness, though the incentive adds to research cost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "175 replies still indicate preferences",
-            "Below-target and biased responses weaken evidence"
+            "Reminders and short questionnaires encourage busy recipients to reply",
+            "A small incentive such as a free sample can raise response rates"
           ],
           "application_max_2": [
-            "175 of 500 = 35% vs 200 target in Chennai",
-            "£30,000 new fragrance range"
+            "500 questionnaires mailed to past buyers, only 175 returned",
+            "Anita Rao needs 200 replies before spending £30,000"
           ],
           "analysis_max_2": [
-            "May suffice to guide the range",
-            "Overstated demand risks the £30,000"
+            "A follow-up could lift replies towards the 200 needed before committing £30,000",
+            "Extra replies improve representativeness, though the incentive adds research cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "35%",
+            "Sandalwood Soaps",
+            "500 questionnaires",
             "175",
-            "500",
+            "200 replies",
             "£30,000",
-            "Chennai"
+            "Anita Rao",
+            "past buyers"
           ]
         }
       },

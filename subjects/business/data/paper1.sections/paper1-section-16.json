@@ -10758,32 +10758,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quarrydale Bakery in deciding whether the owner of Quarrydale Bakery should add the coffee counter for £32,000.",
-        "model_answer": "Point 1: [k] A new service can add high-margin sales using existing facilities. [app] Quarrydale sells 52,000 loaves and 9,000 cakes to 14 village shops, and a coffee counter needs £32,000 of equipment and two staff. [an] Drinks sold to existing footfall could raise revenue per customer from the £156,000 base.\n\nPoint 2: [k] The investment is large relative to profit. [app] The £32,000 cost exceeds the £24,000 annual profit, and two extra staff add wages. [an] Village trade may be too small to repay the equipment, leaving the bakery with higher fixed costs.",
+        "question_text": "Explain how Quarrydale Bakery's gross profit margin differs from its profit margin.",
+        "model_answer": "Gross profit subtracts cost of sales from revenue, while profit also deducts expenses [k]. Quarrydale earns £156,000 revenue and spends £54,000 on flour, butter and packaging [app]. Gross profit is therefore £102,000, a 65.4% margin before rent and wages [an].\n\nAfter rent, wages and delivery, the profit margin shows what share of revenue remains [k]. Quarrydale's remaining expenses are £78,000, leaving £24,000 profit [app]. That gives a profit margin of about 15.4%, much lower than the gross margin because operating costs consume much of the surplus [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New services can add high-margin revenue",
-            "Large investment raises fixed costs and risk"
+            "Gross profit subtracts cost of sales from revenue, while profit also deducts expenses",
+            "After rent, wages and delivery, the profit margin shows what share of revenue remains"
           ],
           "application_max_2": [
-            "£32,000 counter and two staff against £156,000 revenue",
-            "£24,000 annual profit from 52,000 loaves and 9,000 cakes"
+            "£156,000 revenue and £54,000 on flour, butter and packaging",
+            "£78,000 remaining expenses leaving £24,000 profit"
           ],
           "analysis_max_2": [
-            "Existing footfall could raise sales per customer",
-            "Village demand may not repay £32,000"
+            "Gross profit is £102,000, a gross margin of about 65.4%",
+            "Profit margin is about 15.4% because operating costs consume much of the surplus"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quarrydale Bakery",
-            "sole trader",
-            "Kenya",
             "£156,000",
-            "52,000 loaves",
             "£54,000",
             "£78,000",
-            "£32,000"
+            "£102,000",
+            "£24,000",
+            "65.4%",
+            "15.4%"
           ]
         }
       },

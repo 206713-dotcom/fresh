@@ -179,29 +179,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hobgate Joinery in deciding whether the owner of Hobgate Joinery should borrow £34,000 at 6% for the equipment.",
-        "model_answer": "Point 1: Productive equipment can increase output and sales [k]. The router should cut cutting time [app] and the van improves deliveries, and at £2,040 a year the interest is affordable if two or three extra kitchens are fitted each month [an].\n\nPoint 2: Unlimited liability makes borrowing personally risky in a slump [k]. Kitchen sales fall sharply every January until March [app], so a sales slump could leave the owner personally responsible for the £34,000 debt [an].\n\nConclusion: Take the loan only if the owner has forward winter orders. Otherwise buy just the router and hire a van when needed to limit the debt.",
+        "question_text": "Explain why Hobgate Joinery's sales falling every January creates a cash flow problem.",
+        "model_answer": "Seasonal demand makes cash inflows uneven while outflows continue [k]. Hobgate's owner reports kitchen sales fall sharply every January and stay low until March [app]. During those months fewer deposits and payments arrive to cover materials, rent and wages [an].\n\nA cash flow problem arises when payments exceed receipts in a period [k]. The firm holds only £20,000 savings while planned equipment costs £54,000 [app]. A quiet first quarter leaves little cash cushion, so bills may need delaying or extra finance [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Productive equipment can increase output and sales",
-            "Unlimited liability makes borrowing personally risky in a slump"
+            "Seasonal demand makes cash inflows uneven while outflows continue",
+            "A cash flow problem arises when payments exceed receipts in a period"
           ],
           "application_max_2": [
-            "£36,000 router and £18,000 van support a £54,000 investment; £2,040 interest",
-            "Sales fall sharply January to March, putting the £34,000 debt at risk"
+            "Kitchen sales fall sharply every January and stay low until March",
+            "£20,000 savings against £54,000 planned equipment"
           ],
           "analysis_max_2": [
-            "Two or three extra kitchens a month could cover the interest",
-            "A quiet quarter could leave the debt to be paid from personal funds"
+            "Fewer deposits and payments arrive to cover materials, rent and wages",
+            "A quiet first quarter leaves little cash cushion for bills"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Hobgate Joinery",
+            "January",
+            "March",
             "£20,000",
-            "£2,040",
-            "£36,000",
-            "savings",
-            "bank loan"
+            "£54,000",
+            "sole trader",
+            "kitchen sales"
           ]
         }
       },
@@ -675,29 +677,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marshbury Print & Design Ltd in deciding whether it should lease the digital press rather than buy it.",
-        "model_answer": "Point 1: Leasing protects cash flow in the short term [k]. At £14,400 a year it avoids spending £150,000 up front [app], leaving cash for the £60,000 contracts and paper, and the company can change machines if the 18% saving fails [an].\n\nPoint 2: Buying creates an asset and can be cheaper over time [k]. Buying with a 7% loan costs about £10,500 of interest a year [app] and the press becomes an asset the company can later sell [an].\n\nConclusion: Lease while cash is tight. Technology is changing quickly, but buying becomes cheaper once the two contracts are secure.",
+        "question_text": "Explain how Marshbury Print & Design Ltd benefits from cutting paper waste by 18%.",
+        "model_answer": "Waste is a variable cost that reduces the contribution earned on each job [k]. Marshbury prints catalogues, and the new digital press would cut paper waste by 18% [app]. Lower paper waste reduces cost per catalogue and raises the margin retained from each print run [an].\n\nReducing waste also strengthens competitiveness and helps win contracts [k]. The press would help Marshbury win two contracts worth £60,000 [app]. The extra £60,000 of contracts plus lower waste costs would raise total contribution and profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Leasing protects cash flow in the short term",
-            "Buying creates an asset and can be cheaper over time"
+            "Waste is a variable cost that reduces the contribution earned on each job",
+            "Reducing waste also strengthens competitiveness and helps win contracts"
           ],
           "application_max_2": [
-            "£14,400 a year versus £150,000 upfront with £60,000 contracts at stake",
-            "7% loan interest of about £10,500 and an 18% waste saving"
+            "Paper waste would be cut by 18% on catalogue printing",
+            "Two contracts worth £60,000 from the new press"
           ],
           "analysis_max_2": [
-            "Leasing allows a switch if waste savings do not appear",
-            "Ownership gives a resale asset after the loan is paid"
+            "Lower paper waste reduces cost per catalogue and raises the margin per run",
+            "Extra £60,000 contracts plus lower waste costs raise contribution and profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£150,000",
-            "£14,400",
+            "Marshbury Print & Design Ltd",
             "18%",
-            "leasing",
-            "digital press"
+            "paper waste",
+            "digital press",
+            "£60,000",
+            "two contracts",
+            "catalogues"
           ]
         }
       },
@@ -1672,29 +1676,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornebury Events Ltd in deciding whether it should keep a minimum cash balance of £10,000.",
-        "model_answer": "Point 1: A cash minimum protects against seasonal outflows [k]. A £10,000 target would cover the -£4,000 June outflow [app] and leave a cushion for deposits and repairs, avoiding expensive short-term borrowing in a bad wedding season [an].\n\nPoint 2: Idle cash has an opportunity cost in earning assets [k]. Holding £10,000 means it cannot be spent on marquees that earn revenue [app], and the £7,500 closing balance is already close to the target [an].\n\nConclusion: A minimum of £10,000 is prudent given seasonal swings. Hold £7,500 in summer and build to £10,000 before winter when inflows fall.",
+        "question_text": "Explain why Thornebury Events Ltd's negative June cash flow does not mean insolvency.",
+        "model_answer": "Insolvency means being unable to pay debts as they fall due [k]. Thornebury Events Ltd starts June with £9,000 and a -£4,000 net outflow, leaving £5,000 [app]. It can still pay suppliers and staff, so the business remains solvent [an].\n\nA cash balance carried forward absorbs a deficit before borrowing becomes necessary [k]. July's £2,500 inflow lifts the £5,000 balance to £7,500 [app]. The cushion has shrunk from £9,000, so a bigger outflow would push the firm into deficit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cash minimum protects against seasonal outflows",
-            "Idle cash has an opportunity cost in earning assets"
+            "Insolvency means being unable to pay debts as they fall due",
+            "A cash balance carried forward absorbs a deficit before borrowing becomes necessary"
           ],
           "application_max_2": [
-            "A £10,000 target would cover the -£4,000 June net outflow",
-            "The July closing balance of £7,500 is only £2,500 below the target"
+            "Starts June with £9,000 and a -£4,000 net outflow, leaving £5,000",
+            "July's £2,500 inflow lifts the £5,000 balance to £7,500"
           ],
           "analysis_max_2": [
-            "A cushion avoids costly borrowing in a poor wedding season",
-            "Cash spent on marquees could generate revenue instead"
+            "It can still pay suppliers and staff, so the business remains solvent",
+            "The cushion has shrunk from £9,000, so a bigger outflow would push the firm into deficit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,500",
-            "July",
-            "weddings",
-            "summer",
-            "net cash flow"
+            "Thornebury Events Ltd",
+            "£9,000 opening balance",
+            "-£4,000 net cash flow",
+            "£5,000",
+            "£2,500 July",
+            "£7,500",
+            "weddings marquees"
           ]
         }
       },
@@ -2418,29 +2424,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kestrelbyte Software Ltd in deciding whether it should spend £40,000 on the new server.",
-        "model_answer": "Point 1: Available cash can fund a useful asset [k]. The quarter generates a £12,000 surplus [app] and the opening balance is £22,000, so £34,000 is available immediately, and a faster server supports more subscribers with fewer hosting failures [an].\n\nPoint 2: Renting capacity preserves cash when demand is uncertain [k]. Spending £40,000 would use almost all the cash [app] and leave little buffer if subscriptions fall, whereas cloud hosting can be rented monthly [an].\n\nConclusion: Do not buy yet. Lease server capacity first and buy only when subscription growth proves the extra capacity is needed.",
+        "question_text": "Explain why Kestrelbyte Software Ltd's subscription income makes cash planning easier.",
+        "model_answer": "Recurring subscriptions give regular inflows because customers pay at fixed intervals [k]. Kestrelbyte Software Ltd expects £150,000 from subscriptions and support contracts this quarter [app]. Steady receipts let the firm cover £138,000 of developer, hosting and office costs [an].\n\nAdvance payment gives a seller cash before the service is delivered [k]. The software firm also opens the quarter with £22,000 already in the bank [app]. A missed renewal would still reduce the closing balance sharply, so the directors depend on keeping subscribers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Available cash can fund a useful asset",
-            "Renting capacity preserves cash when demand is uncertain"
+            "Recurring subscriptions give regular inflows because customers pay at fixed intervals",
+            "Advance payment gives a seller cash before the service is delivered"
           ],
           "application_max_2": [
-            "£12,000 surplus plus £22,000 opening balance gives £34,000 toward £40,000",
-            "Subscriptions of £150,000 may fall; cloud hosting is an alternative"
+            "Expects £150,000 from subscriptions and support contracts this quarter",
+            "Opens the quarter with £22,000 already in the bank"
           ],
           "analysis_max_2": [
-            "A faster server could support more subscribers",
-            "Buying now leaves little buffer for lost income"
+            "Steady receipts let the firm cover £138,000 of costs",
+            "A missed renewal would reduce the closing balance sharply, so directors depend on keeping subscribers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£12,000",
-            "£40,000",
-            "£150,000",
-            "server",
-            "surplus"
+            "Kestrelbyte Software Ltd",
+            "£150,000 subscriptions",
+            "£138,000 costs",
+            "£22,000 opening balance",
+            "£40,000 server",
+            "accounting apps",
+            "support contracts"
           ]
         }
       },
@@ -4924,29 +4932,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Juniper Rise Bakery Ltd in deciding whether it should agree the larger supply contract with the national restaurant chain.",
-        "model_answer": "Point 1: Working capital of £20,000 and a strong asset base of £210,000 suggest the company can fund extra flour and packaging for the contract [k]. A larger contract could raise revenue and spread fixed costs over more loaves [app]. Steady orders from a national chain would make cash flow more predictable [an].\n\nPoint 2: The contract may require more credit from flour suppliers, pushing current liabilities above the £51,000 already owed [k]. With only £9,000 of cash and £28,000 of receivables, a late payment from restaurants could leave the bakery short [app]. More sales would tie up cash in inventories before payment is received [an].",
+        "question_text": "Explain how Juniper Rise Bakery Ltd's working capital of £20,000 is calculated.",
+        "model_answer": "Day-to-day cash needs are found by subtracting current liabilities from current assets [k]. Juniper Rise Bakery Ltd has £34,000 of inventories, £28,000 of receivables and £9,000 cash, with £51,000 due [app]. That leaves £20,000 of working capital, enough to cover short-term bills 1.4 times over [an].\n\nA bakery must buy flour and hold stock before deliveries are paid for [k]. Most of Juniper Rise Bakery Ltd's current liabilities are owed to flour suppliers [app]. The £20,000 must cover the gap between paying suppliers and collecting from restaurants [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Working capital and assets can support a larger contract",
-            "More sales may require more supplier credit"
+            "Working capital is found by subtracting current liabilities from current assets",
+            "A bakery must buy flour and hold stock before deliveries are paid for"
           ],
           "application_max_2": [
-            "The £20,000 working capital and £210,000 asset base",
-            "The £51,000 of current liabilities, £9,000 cash and £28,000 receivables"
+            "Has £34,000 of inventories, £28,000 of receivables and £9,000 cash, with £51,000 due",
+            "Most current liabilities are owed to flour suppliers"
           ],
           "analysis_max_2": [
-            "Extra orders spread fixed costs over more loaves",
-            "Late payments tie up cash in inventories"
+            "Leaves £20,000 of working capital, a ratio of about 1.4 : 1",
+            "The £20,000 must cover the gap between paying suppliers and collecting from restaurants"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£210,000",
-            "£34,000",
-            "£9,000",
-            "£20,000",
-            "statement of financial position"
+            "Juniper Rise Bakery Ltd",
+            "£34,000 inventories",
+            "£28,000 receivables",
+            "£9,000 cash",
+            "£51,000 current liabilities",
+            "£20,000 working capital",
+            "flour suppliers"
           ]
         }
       },
@@ -5300,29 +5310,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millbrook Engineering Ltd in deciding whether it should make the £150,000 investment in automated welding equipment.",
-        "model_answer": "Point 1: The company already earns 14.0% on £600,000 of capital, and automated welding should cut labour costs and raise operating profit above £84,000 [k]. The £150,000 is only a small fraction of existing capital employed and can be absorbed [app]. Faster welding could increase pump output and sales [an].\n\nPoint 2: The new equipment may earn less than 14.0%, which would dilute the return on capital employed [k]. It would add fixed costs and use £150,000 of cash if demand for pumps falls [app]. Existing operating profit of £84,000 would then carry more overheads [an].",
+        "question_text": "Explain how Millbrook Engineering Ltd's operating margin differs from its ROCE.",
+        "model_answer": "Operating margin relates operating profit to sales, whereas ROCE compares it with capital employed [k]. Millbrook Engineering Ltd earns £84,000 from £700,000 revenue on £600,000 of capital [app]. The 14% ROCE exceeds the 12% margin, showing capital is used productively [an].\n\nGross profit margin measures profit after cost of sales only [k]. Its £210,000 gross profit is 30% of revenue [app]. Its operating margin is lower because administration and selling costs absorb £126,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New equipment can lower labour costs and raise profit",
-            "New investment may earn less than the current return"
+            "Operating margin relates operating profit to sales, whereas ROCE compares it with capital employed",
+            "Gross profit margin measures profit after cost of sales only"
           ],
           "application_max_2": [
-            "The 14.0% return on £600,000 and the £150,000 welding equipment",
-            "Operating profit of £84,000 from pumps"
+            "Earns £84,000 from £700,000 revenue on £600,000 of capital",
+            "The £210,000 gross profit is 30% of revenue"
           ],
           "analysis_max_2": [
-            "Higher output and sales can follow faster welding",
-            "Extra fixed costs dilute the return if demand falls"
+            "The 14% ROCE exceeds the 12% margin, showing capital is used productively",
+            "The operating margin is lower because administration and selling costs absorb £126,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£84,000",
-            "£600,000",
-            "14.0%",
-            "return on capital employed",
-            "machinery"
+            "Millbrook Engineering Ltd",
+            "£700,000 revenue",
+            "£84,000 operating profit",
+            "£600,000 capital employed",
+            "£210,000 gross profit",
+            "12% operating margin",
+            "14% ROCE"
           ]
         }
       },
@@ -6054,29 +6066,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stanbury Clinics Ltd in deciding whether it should take the £40,000 loan to open a clinic in a new town.",
-        "model_answer": "Point 1: An acid-test ratio of 1.10 : 1 shows the company can meet its £60,000 of current liabilities without selling the £30,000 of stock [k]. The £40,000 loan could fund a new physiotherapy clinic that raises revenue beyond current levels [app]. More clinics would spread central costs [an].\n\nPoint 2: The loan adds to liabilities when liquidity is only just above 1 : 1 [k]. A new clinic may take months to attract patients, so interest on the £40,000 is paid before income is received [app]. The £50,000 of receivables from insurers may not be collected in time to help [an].",
+        "question_text": "Explain how Stanbury Clinics Ltd's acid test ratio of 1.1 : 1 is calculated.",
+        "model_answer": "The acid test divides liquid current assets by current liabilities [k]. Stanbury Clinics Ltd has £50,000 of trade receivables and £16,000 cash against £60,000 owed [app]. This gives 1.1 : 1, so liquid assets just cover short-term debts [an].\n\nExcluding inventories makes the acid test a stricter test of immediate liquidity [k]. Its £30,000 of inventories are excluded, unlike the current ratio of 1.6 : 1 [app]. Physiotherapy supplies cannot be turned into cash quickly, so the lower figure is safer [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "An acid-test ratio above 1 shows liquid assets cover liabilities",
-            "A new loan increases liabilities and interest"
+            "The acid test divides liquid current assets by current liabilities",
+            "Excluding inventories makes the acid test a stricter test of immediate liquidity"
           ],
           "application_max_2": [
-            "The 1.10 : 1 ratio and £60,000 of current liabilities",
-            "The £40,000 loan and £50,000 of insurer receivables"
+            "Has £50,000 of trade receivables and £16,000 cash against £60,000 owed",
+            "Its £30,000 of inventories are excluded, unlike the current ratio of 1.6 : 1"
           ],
           "analysis_max_2": [
-            "New clinics can raise revenue and spread central costs",
-            "Interest is paid before new patients attend"
+            "This gives 1.1 : 1, so liquid assets just cover short-term debts",
+            "Physiotherapy supplies cannot be turned into cash quickly, so the lower figure is safer"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£50,000",
-            "1.10",
-            "acid-test ratio",
-            "clinic",
-            "cash"
+            "Stanbury Clinics Ltd",
+            "£30,000 inventories",
+            "£50,000 receivables",
+            "£16,000 cash",
+            "£60,000 current liabilities",
+            "1.1 : 1",
+            "£40,000 loan"
           ]
         }
       },
@@ -11463,29 +11477,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Uldale Timber Ltd in deciding whether it should spend £22,000 on the new saw this quarter.",
-        "model_answer": "Point 1: The quarter still closes with £46,000 after the saw [k], and a new saw could raise output for 25 builders' merchants and cut downtime [app]. The £24,000 loan already provides the funds [an].\n\nPoint 2: £46,000 is barely one month of £178,000 of quarterly outflows [k], and £10,000 of logs is due next quarter [app]. Spending £22,000 leaves too little for wages of £46,000 [an].\n\nConclusion: The company should postpone the saw until next quarter; £46,000 is too thin a cushion against £178,000 of costs and the log bill.",
+        "question_text": "Explain why Uldale Timber Ltd's £24,000 loan differs from its sales income.",
+        "model_answer": "Loan capital is borrowed money that must be repaid, with interest [k]. Uldale Timber Ltd receives £24,000 from a loan and £186,000 from selling sawn timber [app]. Only the sales recur, so the loan does not improve trading cash flow [an].\n\nSelling a non-current asset gives a one-off receipt that cannot be repeated [k]. The £6,000 forklift sale adds to that non-trading cash [app]. Excluding £30,000 of these inflows leaves sales to cover £92,000 of logs and £46,000 of wages [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A purchase can be afforded if cash remains after spending",
-            "A small balance against high outflows is risky"
+            "Loan capital is borrowed money that must be repaid, with interest",
+            "Selling a non-current asset gives a one-off receipt that cannot be repeated"
           ],
           "application_max_2": [
-            "£46,000 closing balance after the £22,000 saw",
-            "£10,000 of logs due and £46,000 of wages"
+            "Receives £24,000 from a loan and £186,000 from selling sawn timber",
+            "The £6,000 forklift sale adds to that non-trading cash"
           ],
           "analysis_max_2": [
-            "The saw raises output and cuts downtime",
-            "Little cash remains for wages and logs"
+            "Only the sales recur, so the loan does not improve trading cash flow",
+            "Excluding £30,000 of inflows leaves sales to cover £92,000 of logs and £46,000 of wages"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£46,000",
-            "£178,000",
-            "£10,000",
-            "one month",
-            "quarter"
+            "Uldale Timber Ltd",
+            "£24,000 loan",
+            "£186,000 sales",
+            "£6,000 forklift",
+            "£92,000 logs",
+            "£46,000 wages",
+            "25 builders' merchants"
           ]
         }
       },
@@ -12218,29 +12234,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hobsgate Nurseries in deciding whether the partners should invest £25,000 in a polytunnel.",
-        "model_answer": "Point 1: The tunnel adds £30,000 of revenue and £18,000 of costs [k], so profit rises by £12,000 a year, a 48% return on £25,000 [app]. It would last ten years [an].\n\nPoint 2: £25,000 is more than half the £39,000 net profit [k], and the extra £18,000 of costs may rise if heating or labour increases [app]. Demand for bedding plants is seasonal [an].\n\nConclusion: The partners should invest; £12,000 a year recovers the £25,000 in about two years and the tunnel lasts ten.",
+        "question_text": "Explain how Hobsgate Nurseries' net profit of £39,000 is worked out.",
+        "model_answer": "Net profit is gross profit minus operating expenses and interest [k]. Hobsgate Nurseries earns £156,000 gross profit from £390,000 revenue and £234,000 cost of sales [app]. Subtracting £113,000 of expenses and £4,000 of interest leaves £39,000 [an].\n\nDepreciation spreads the cost of an asset as an expense over its useful life [k]. Hobsgate Nurseries deducts £9,000 of depreciation even though no cash leaves the business [app]. Cash generated is therefore higher than the reported £39,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New investment can add profit each year",
-            "Large spending relative to profit is risky"
+            "Net profit is gross profit minus operating expenses and interest",
+            "Depreciation spreads the cost of an asset as an expense over its useful life"
           ],
           "application_max_2": [
-            "£12,000 extra profit on £25,000",
-            "£39,000 current profit and seasonal demand"
+            "Earns £156,000 gross profit from £390,000 revenue and £234,000 cost of sales",
+            "Deducts £9,000 of depreciation even though no cash leaves"
           ],
           "analysis_max_2": [
-            "The tunnel lasts ten years",
-            "Costs may exceed estimates and demand may vary"
+            "Subtracting £113,000 of expenses and £4,000 of interest leaves £39,000",
+            "Cash generated is higher than the reported £39,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£234,000",
-            "£156,000",
-            "£14,000",
-            "£39,000",
-            "£390,000"
+            "Hobsgate Nurseries",
+            "£390,000 revenue",
+            "£234,000 cost of sales",
+            "£113,000 expenses",
+            "£4,000 interest",
+            "£9,000 depreciation",
+            "£39,000 net profit"
           ]
         }
       },
@@ -12344,28 +12362,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thurlby Glass Ltd in deciding whether it should borrow £90,000 to buy glazing machines.",
-        "model_answer": "Point 1: The loan would take borrowing to £316,000 [k] and total liabilities to £401,000, still below equity of £415,000 [app]. New machines could raise output of windows [an].\n\nPoint 2: Working capital is only £31,000 [k]; repayments and interest would strain cash before the machines earn revenue, and the loan already stands at £226,000 [app]. Profit could be squeezed [an].\n\nConclusion: The company should borrow only if orders are confirmed; £31,000 of working capital is too small for another £90,000 of debt.",
+        "question_text": "Explain why Thurlby Glass Ltd's £415,000 of equity is tied up in assets.",
+        "model_answer": "Equity is the owners' stake and equals total assets minus all liabilities [k]. Thurlby Glass Ltd reports total assets of £726,000 and equity of £415,000 [app]. A £226,000 long-term loan and other liabilities supply the remaining £311,000 that fund those assets [an].\n\nNon-current assets such as machinery cannot readily be turned into cash [k]. £610,000 of Thurlby Glass Ltd's assets are non-current, including glazing machines [app]. Equity therefore supports long-term window production rather than day-to-day spending [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Borrowing can fund equipment if equity covers debt",
-            "Repayments strain cash when working capital is low"
+            "Equity is the owners' stake and equals total assets minus all liabilities",
+            "Non-current assets such as machinery cannot readily be turned into cash"
           ],
           "application_max_2": [
-            "£401,000 total liabilities against £415,000 equity",
-            "Working capital of £31,000 and a £226,000 loan"
+            "Reports total assets of £726,000 and equity of £415,000",
+            "£610,000 of assets are non-current, including glazing machines"
           ],
           "analysis_max_2": [
-            "New machines could raise window output",
-            "Interest and repayments would reduce cash"
+            "A £226,000 long-term loan and other liabilities supply the remaining £311,000 that fund those assets",
+            "Equity supports long-term window production rather than day-to-day spending"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£39,000",
-            "£726,000",
-            "trade receivables",
-            "credit"
+            "Thurlby Glass Ltd",
+            "£726,000 total assets",
+            "£415,000 equity",
+            "£610,000 non-current assets",
+            "£226,000 loan",
+            "£39,000 receivables",
+            "double-glazed windows"
           ]
         }
       },

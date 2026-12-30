@@ -2991,27 +2991,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Stonebridge Builders Ltd in deciding whether it should bid for the housing grants.",
-        "model_answer": "Point 1: £4,000,000 of grants replaces private demand lost to 7.8% mortgages [k]. Grant work could keep the 280 staff in Cardiff busy [app]. It diversifies away from a cooling private market [an].\n\nPoint 2: Material costs up 12% may make grant work unprofitable [k]. Bidding needs resources while turnover is £18,400,000 [app]. Grant rules may add delays and paperwork [an].\n\nConclusion: Bid for grants, but price in the 12% rise to protect margins. Secure the £4,000,000 work while covering higher material costs.",
+        "question_text": "Explain how Stonebridge Builders Ltd's turnover per employee is calculated.",
+        "model_answer": "Turnover per employee divides annual sales by the number of workers [k]. Stonebridge Builders Ltd turns over £18,400,000 a year with 280 staff [app]. Each worker therefore generates about £65,714 of sales for the business [an].\n\nA falling figure for sales per worker signals output slipping below the wages paid [k]. Mortgage rates of 7.8% have cooled housing demand and material costs are up 12% [app]. Slower sales would spread the same 280 wages over lower turnover, cutting profit per employee [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Grants replace lost demand",
-            "Materials cost may erode profit"
+            "Turnover per employee divides annual sales by the number of workers",
+            "A falling figure for sales per worker signals output slipping below wages paid"
           ],
           "application_max_2": [
-            "£4,000,000 replaces demand lost to 7.8% for 280 staff",
-            "Materials up 12% on £18,400,000 turnover"
+            "£18,400,000 turnover with 280 staff",
+            "Mortgage rates of 7.8% and material costs up 12%"
           ],
           "analysis_max_2": [
-            "Diversifies from cooling market",
-            "Bidding uses scarce resources"
+            "Each worker generates about £65,714 of sales",
+            "Slower sales spread 280 wages over lower turnover, cutting profit per employee"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Stonebridge Builders Ltd",
+            "£18,400,000",
+            "280 staff",
+            "£65,714",
             "7.8%",
-            "Cardiff",
-            "£4,000,000",
             "12%"
           ]
         }

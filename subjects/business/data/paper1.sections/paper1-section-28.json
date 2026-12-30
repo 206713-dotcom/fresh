@@ -11413,29 +11413,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quetzal Weaving Co in deciding whether it should accept a government grant and move to the industrial estate for £110,000.",
-        "model_answer": "Point 1: A grant would cut the net cost of the £110,000 move [k]. The estate's power and roads reduce disruption for 110,000 metres of weaving [app]. Treating dye waste there may also be easier [an].\n\nPoint 2: Grant conditions may require keeping jobs that new looms would replace [k]. The £110,000 still has to be financed and would add to the £72,000 fixed costs [app]. Moving interrupts production [an].\n\nConclusion: Accept only if the conditions fit the private limited company's plans. A grant that locks in old working methods costs more than it saves.",
+        "question_text": "Explain why Quetzal Weaving Co must treat its dye waste before discharge.",
+        "model_answer": "Environmental regulations require producers to treat harmful waste before release [k]. Quetzal's woven cloth uses cotton yarn and dyes, and dye waste must be treated before discharge [app]. Failure to comply could bring fines or closure that halt its 110,000 units of output [an].\n\nTreatment also protects relations with buyers and the local community [k]. Quetzal earns £0.90 contribution on each £1.35 metre after £0.45 variable cost [app]. Investing in treatment keeps those 110,000 units saleable and protects the buyer-set price from complaints or lost orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A grant reduces the cost of relocation",
-            "Conditions and financing can reduce the benefit"
+            "Environmental regulations require producers to treat harmful waste before release",
+            "Treatment also protects relations with buyers and the local community"
           ],
           "application_max_2": [
-            "The £110,000 move and 110,000 metres of cloth",
-            "Grant conditions and £72,000 fixed costs"
+            "Cotton yarn and dyes with dye waste requiring treatment before discharge",
+            "£1.35 selling price, £0.45 variable cost and £0.90 contribution per metre"
           ],
           "analysis_max_2": [
-            "Better infrastructure supports output and waste treatment",
-            "Job conditions can block modernisation"
+            "Fines or closure could halt 110,000 units of output",
+            "Treatment keeps output saleable and protects the buyer-set price from complaints"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quetzal Weaving Co",
+            "110,000 units",
             "£1.35",
             "£0.45",
-            "£72,000",
-            "110,000 units"
+            "£0.90",
+            "dye waste",
+            "Guatemala"
           ]
         }
       },

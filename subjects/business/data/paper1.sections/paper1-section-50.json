@@ -1189,29 +1189,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ironbridge Forgings Ltd in deciding whether it should close two factories.",
-        "model_answer": "Point 1: [k] Consolidation brings economies of scale and cuts unit costs [app], so one plant could push profit beyond the 900-bracket break-even (£162,000 divided by £180) [an], improving efficiency on the 1,400 brackets made.\n\nPoint 2: [k] Closure costs and redundancies are expensive [app], so closing factories costs money and one plant may struggle to meet all construction orders on time [an], risking lost sales.\n\nConclusion: Close only after the new plant proves it can handle 1,400 brackets, because scale savings are worthless if deliveries slip.",
+        "question_text": "Explain why Ironbridge Forgings Ltd's profit is sensitive to a fall in orders for brackets.",
+        "model_answer": "Fixed costs stay unchanged when output falls, so lost sales reduce profit sharply [k]. Ironbridge earns £180 contribution per £320 bracket after £140 variable cost [app]. With £162,000 fixed costs and 1,400 brackets, its profit is £90,000 [an].\n\nEach sale lost removes contribution that once helped cover fixed costs [k]. Ironbridge's £162,000 fixed costs are spread across output from three small factories [app]. A fall of 500 brackets would remove £90,000 contribution and wipe out the entire profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Consolidation brings economies of scale and lower unit costs",
-            "Closure costs and capacity limits can offset the savings"
+            "Fixed costs stay unchanged when output falls, so lost sales reduce profit sharply",
+            "Each sale lost removes contribution that once helped cover fixed costs"
           ],
           "application_max_2": [
-            "Ironbridge Forgings Ltd has a 900-bracket break-even on 1,400 brackets",
-            "Three factories would be reduced to one serving construction firms"
+            "£320 price and £140 variable cost giving £180 contribution",
+            "£162,000 fixed costs and 1,400 brackets from three factories"
           ],
           "analysis_max_2": [
-            "Lower unit costs raise profit above break-even",
-            "Redundancy costs and late deliveries could reduce the gain"
+            "Profit is £90,000 at current output",
+            "A fall of 500 brackets removes £90,000 contribution and wipes out profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "three factories",
-            "£162,000",
-            "900-bracket break-even",
+            "Ironbridge Forgings Ltd",
+            "£180",
+            "£320",
             "£140",
-            "£180"
+            "£162,000",
+            "1,400 brackets",
+            "£90,000",
+            "500 brackets"
           ]
         }
       },
@@ -1314,29 +1317,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornwick Optics Ltd in deciding whether it should introduce quality circles.",
-        "model_answer": "Point 1: [k] Fewer rejects raise sales past break-even and profit [app], so cutting the 3% scratched lenses could push sales past the 3,600-lens break-even (£270,000 divided by £75) [an], raising profit on 4,500 lenses and reducing the 55 complaints.\n\nPoint 2: [k] Meetings take paid time and operators may lack diagnostic skills [app], so weekly quality circles cost paid time at Thornwick Optics Ltd and operators may not be trained to trace faults [an].\n\nConclusion: Introduce circles with a short weekly meeting, because the 900-lens margin of safety leaves room for improvement without disrupting output and complaints need reducing.",
+        "question_text": "Explain why Thornwick Optics Ltd's 55 monthly complaint calls signal a quality problem.",
+        "model_answer": "Customer complaints are evidence that products fail to meet quality expectations [k]. Thornwick receives 55 complaint calls a month and about 135 of its 4,500 lenses a year leave scratched [app]. Each scratched lens needs £50 of rework or replacement, adding cost and delaying opticians [an].\n\nPoor quality threatens repeat orders from business customers [k]. Thornwick sells its lenses to independent opticians rather than consumers [app]. Opticians who fit scratched lenses may lose their own customers and move orders to another grinder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales above break-even and profit",
-            "Meetings take paid time and may need trained operators"
+            "Customer complaints are evidence that products fail to meet quality expectations",
+            "Poor quality threatens repeat orders from business customers"
           ],
           "application_max_2": [
-            "Thornwick Optics Ltd has a 3,600-lens break-even on 4,500 lenses",
-            "There are 55 complaint calls a month and 3% of lenses scratched"
+            "55 complaint calls a month and about 135 scratched lenses from 4,500",
+            "Sells lenses to independent opticians rather than consumers"
           ],
           "analysis_max_2": [
-            "Better quality protects sales and increases profit",
-            "Meeting time and lack of skill could limit the improvement"
+            "Each scratched lens needs £50 of rework or replacement, adding cost and delay",
+            "Opticians may lose customers and move orders to another grinder"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3% scratched lenses",
-            "55 monthly complaints",
+            "Thornwick Optics Ltd",
+            "55 complaint calls",
+            "135",
+            "4,500 lenses",
             "£50",
-            "£75",
-            "quality circles"
+            "independent opticians"
           ]
         }
       },
@@ -2198,29 +2202,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsmere Publications Ltd in deciding whether it should relocate to Halifax.",
-        "model_answer": "Point 1: [k] Cheaper rent reduces fixed costs and raises profit above break-even [app], so lower rent could lift profit above the 5,000-book break-even (£225,000 divided by £45) [an] on 6,500 books.\n\nPoint 2: [k] Long delivery distances raise costs and slow orders [app], so 1,800 km to Ontario customers raises the £30 variable cost and hurts service [an] for Kingsmere Publications Ltd.\n\nConclusion: Stay near the Ontario market unless a halved freight contract is secured, because proximity to customers beats small rent savings for books and service matters.",
+        "question_text": "Explain how Kingsmere Publications Ltd's annual profit is determined by its selling price and costs.",
+        "model_answer": "Total contribution less fixed costs determines annual profit [k]. Kingsmere sells 6,500 guidebooks at £75 with variable cost of £30 and fixed costs of £225,000 [app]. Each book contributes £45, so 6,500 books cover £225,000 fixed costs and leave £67,500 profit [an].\n\nThe number of books needed to cover fixed costs is its break-even output [k]. Kingsmere's £225,000 fixed costs require 5,000 books at £45 contribution [app]. Producing 6,500 books gives a 1,500-book margin of safety before a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper rent reduces fixed costs and raises profit above break-even",
-            "Long delivery distances raise costs and slow customer service"
+            "Total contribution less fixed costs determines annual profit",
+            "The number of books needed to cover fixed costs is its break-even output"
           ],
           "application_max_2": [
-            "Kingsmere Publications Ltd has a 5,000-book break-even on 6,500 books",
-            "Halifax is 1,800 km from its Ontario customers"
+            "6,500 guidebooks at £75, variable cost £30 and fixed costs £225,000",
+            "£225,000 fixed costs divided by £45 contribution"
           ],
           "analysis_max_2": [
-            "Lower rent improves profit per book",
-            "Freight and slower delivery could cancel the rent saving"
+            "£45 contribution gives £292,500 total contribution and £67,500 profit",
+            "Break-even of 5,000 leaves a 1,500-book margin of safety"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20% lower",
+            "Kingsmere Publications Ltd",
+            "6,500 guidebooks",
+            "£75",
+            "£30",
             "£225,000",
-            "5,000-book break-even",
-            "1,800 km",
-            "£30 variable cost"
+            "£45",
+            "£67,500",
+            "5,000 books"
           ]
         }
       },
@@ -3205,29 +3212,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Silverbirch Panel Ltd in deciding whether it should buy the £130,000 CNC router.",
-        "model_answer": "Point 1: Nesting cuts the 6% offcut waste and a router is faster than four hours [k]. With panels at £400 and output of 1,500, the £220 contribution would cover the £220,000 fixed costs at the 1,000-panel break-even [app]. More orders would widen the 500-panel margin of safety and raise profit [an].\n\nPoint 2: The router costs £130,000 [k]. Programming and skilled staff add to costs at Silverbirch Panel Ltd [app]. If orders stay at 1,500 panels the investment could sit idle and not earn back its cost [an].",
+        "question_text": "Explain why offcut waste raises costs for Silverbirch Panel.",
+        "model_answer": "Offcuts are unusable material already paid for, so waste raises the cost of each saleable panel [k]. Silverbirch Panel's hand cutting leaves 6% waste while producing 1,500 panels a year [app]. Material equivalent to roughly 90 panels is lost annually and must be recovered from sales [an].\n\nWasted material also slows production when cutting takes four hours per order [k]. Customers pay £400 per panel, with a £180 variable cost and £220,000 fixed costs [app]. Offcuts waste cutting hours that could serve more cabinet makers, reducing output [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "CNC nesting cuts waste and speeds production",
-            "High capital cost needs sufficient orders"
+            "Offcuts are unusable material already paid for, so waste raises the cost of each saleable panel",
+            "Wasted material slows production when cutting takes time"
           ],
           "application_max_2": [
-            "Cutting 6% waste on 1,500 panels lifts the £220 contribution",
-            "The £130,000 router needs skilled programmers at Silverbirch Panel Ltd"
+            "6% offcut waste with 1,500 panels a year cut by hand in four hours per order",
+            "£400 price, £180 variable cost and £220,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Higher output pushes sales past the 1,000-panel break-even",
-            "Idle capacity would leave the investment unrecovered"
+            "Waste equivalent to roughly 90 panels must be recovered from panels sold",
+            "Offcuts waste cutting hours, reducing output without lowering fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% offcut waste",
+            "Silverbirch Panel Ltd",
+            "6%",
+            "1,500 panels",
+            "90 panels",
+            "£400",
             "£180",
-            "£220",
-            "four hours",
-            "£220,000"
+            "£220,000",
+            "four hours"
           ]
         }
       },
@@ -3835,29 +3845,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Claymoor Pottery Ltd in deciding whether it should use mass production for the chain's order.",
-        "model_answer": "Point 1: Moulds would let the 10 potters produce 5,500 identical pots faster [k]. At £100 each the £65 contribution would cover the £273,000 fixed costs at the 4,200-pot break-even [app]. Profit on the order would rise and the 1,300-pot margin of safety widen [an].\n\nPoint 2: Garden centres value hand-thrown plant pots [k]. The 10 potters may lose pride in mould work at Claymoor Pottery Ltd [app]. Losing the craft image could reduce sales beyond the chain's order [an].",
+        "question_text": "Explain why Claymoor Pottery's craft method gives each pot a high unit cost.",
+        "model_answer": "Craft production uses skilled workers making individual items, so output per worker stays low [k]. Claymoor Pottery's 10 potters work to separate designs, making 5,500 pots a year [app]. Spreading £273,000 of fixed costs over 5,500 pots adds almost £50 per pot [an].\n\nUnit cost is total cost divided by output, falling as production becomes more efficient [k]. With a £35 variable cost and £273,000 fixed costs, each pot costs about £85 to make [app]. Those 5,500 identical pots leave about £15 each, so errors could erase profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Mass production lowers unit cost on large identical orders",
-            "Craft production supports a differentiated image"
+            "Craft production relies on skilled workers making individual items, keeping output per worker low",
+            "Unit cost is total cost divided by output, falling as production becomes more efficient"
           ],
           "application_max_2": [
-            "Moulds help 10 potters beat the 4,200-pot break-even",
-            "Garden centres buy hand-thrown plant pots from Claymoor Pottery Ltd"
+            "10 potters making 5,500 pots a year with £273,000 fixed costs",
+            "£35 variable cost, £273,000 fixed costs and a £100 selling price"
           ],
           "analysis_max_2": [
-            "A higher £65 contribution lifts profit on the order",
-            "Losing the craft image could cut sales to garden centres"
+            "Fixed costs add almost £50, so each pot costs about £85 to make",
+            "Each pot leaves about £15, so time errors could erase profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Claymoor Pottery Ltd",
             "10 potters",
             "5,500 pots",
             "£273,000",
             "£35",
-            "£65"
+            "£100",
+            "garden centres"
           ]
         }
       },
@@ -4845,29 +4857,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowbank Dairy Ltd in deciding whether it should buy the £120,000 digester.",
-        "model_answer": "Point 1: A digester would use the 18% whey and cut disposal costs [k]. Biogas would replace natural gas, reducing fuel costs on 2,700 sacks [app]. Lower costs lift profit above the 1,900-sack break-even (£332,500 ÷ £175) and widen the 800-sack margin of safety [an].\n\nPoint 2: The digester costs £120,000 [k]. Collecting whey adds work at Willowbank Dairy Ltd [app]. With an 800-sack margin of safety the outlay may take time to recover [an].\n\nConclusion: Install the digester if gas prices stay high. With a large outlay, justify it by both fuel savings and lower waste disposal.",
+        "question_text": "Explain how Willowbank Dairy Ltd's annual profit is calculated from its costs and 2,700 sacks.",
+        "model_answer": "Each sale contributes its price less variable cost towards fixed costs [k]. Willowbank sells 2,700 sacks at £300 each, with a variable cost of £125 a sack and fixed costs of £332,500 [app]. Each sack contributes £175, giving £472,500 towards fixed costs, so sales determine profit [an].\n\nDeducting fixed costs from total contribution leaves profit [k]. Deducting Willowbank's £332,500 fixed costs from £472,500 leaves £140,000 annual profit [app]. Break-even is 1,900 sacks, so output of 2,700 gives an 800-sack margin of safety [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Digester cuts waste disposal and fuel costs",
-            "High capital outlay and extra work are drawbacks"
+            "Contribution per unit is selling price less variable cost and must cover fixed costs",
+            "Deducting fixed costs from total contribution leaves profit"
           ],
           "application_max_2": [
-            "18% whey and natural gas costs at Willowbank Dairy Ltd",
-            "The £120,000 digester needs whey collection"
+            "2,700 sacks at £300, variable cost £125, fixed costs £332,500",
+            "£332,500 fixed costs deducted from £472,500 contribution"
           ],
           "analysis_max_2": [
-            "Profit rises past the 1,900-sack break-even",
-            "Slow payback on a large outlay reduces benefit"
+            "£175 contribution per sack gives £472,500 total contribution",
+            "£140,000 profit and an 800-sack margin of safety above 1,900 break-even"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18% whey",
+            "Willowbank Dairy Ltd",
+            "2,700 sacks",
+            "£300",
+            "£125",
             "£332,500",
-            "biogas",
-            "£175",
-            "natural gas"
+            "£472,500",
+            "£140,000",
+            "1,900 sacks"
           ]
         }
       },
@@ -5730,29 +5745,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexley Metals Ltd in deciding whether it should raise prices or chase more orders.",
-        "model_answer": "Point 1: Extra volume spreads the £303,800 fixed costs [k]. With presses at 80% capacity, output beyond 6,300 fittings at £100 each would lift profit past the 4,900-fitting break-even [app]. The 1,400-fitting margin of safety widens without new presses [an].\n\nPoint 2: Three competitors nearby may force discounts [k]. A price rise could instead protect the £62 contribution per fitting at Bexley Metals Ltd [app]. Chasing low-price orders could reduce profit on each fitting [an].\n\nConclusion: Chase orders first while 80% capacity is free. A price rise risks losing volume to nearby rivals, so protect the 1,400-fitting margin of safety through volume.",
+        "question_text": "Explain what 80% capacity utilisation means for Bexley Metals Ltd's unit costs.",
+        "model_answer": "Capacity utilisation expresses current output as a percentage of maximum possible output [k]. Bexley makes 6,300 fittings a year at 80% of capacity, so its maximum is 7,875 [app]. The firm therefore has 1,575 fittings of unused capacity [an].\n\nUnused capacity leaves fixed costs spread over fewer units [k]. Bexley's £303,800 fixed costs amount to about £48 per fitting at 6,300 units [app]. That raises the unit cost to roughly £86 against a £100 price, leaving a modest £14 margin [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More volume spreads fixed costs",
-            "Competitors can force discounts that cut contribution"
+            "Capacity utilisation expresses current output as a percentage of maximum possible output",
+            "Unused capacity leaves fixed costs spread over fewer units"
           ],
           "application_max_2": [
-            "80% capacity allows output beyond 6,300 fittings",
-            "Three competitors limit a price rise at Bexley Metals Ltd"
+            "6,300 fittings a year at 80% capacity giving a maximum of 7,875",
+            "£303,800 fixed costs at 6,300 units, with £38 variable cost and £100 price"
           ],
           "analysis_max_2": [
-            "Extra fittings lift profit past break-even",
-            "Discounting to win orders erodes the £62 contribution"
+            "1,575 fittings of capacity are unused",
+            "Unit cost is roughly £86 against £100 price, leaving a modest £14 margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£100 price",
-            "£62 contribution",
-            "4,900-fitting break-even",
-            "80% capacity",
-            "£303,800"
+            "Bexley Metals Ltd",
+            "6,300 fittings",
+            "80%",
+            "7,875",
+            "1,575",
+            "£303,800",
+            "£38",
+            "£100"
           ]
         }
       },
@@ -5856,29 +5874,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ridgeway Glazing Ltd in deciding whether it should introduce a stricter supplier checklist.",
-        "model_answer": "Point 1: A stricter checklist could cut the 6% misted seals [k]. At Ridgeway Glazing Ltd that protects the £240 contribution on 1,500 windows and saves the £160 replacement cost [app]. Fewer callbacks push sales past the 1,050-window break-even (£252,000 ÷ £240) [an].\n\nPoint 2: Stricter checks may delay deliveries [k]. Suppliers may be annoyed and raise prices to Ridgeway Glazing Ltd [app]. With a 450-window margin of safety, delays could cost homeowner orders [an].\n\nConclusion: Introduce the checklist. The small 450-window margin of safety and damage to the £400 reputation justify tighter supplier checks.",
+        "question_text": "Explain why 20 complaints about misted window seals this spring matter to Ridgeway Glazing Ltd.",
+        "model_answer": "Complaints reveal quality problems that can lead to costly remedial work [k]. About 6% of Ridgeway's 1,500 windows develop misted seals, prompting 20 complaints [app]. That means roughly 90 windows need reworking, costing about £14,400 in variable costs [an].\n\nPoor workmanship damages reputation in a local service market [k]. Ridgeway fits double-glazed windows for homeowners in Cardiff [app]. Unhappy homeowners may warn neighbours and choose rival fitters next time, reducing future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Stricter checks reduce seal failures",
-            "Checks can delay deliveries and annoy suppliers"
+            "Complaints reveal quality problems that can lead to costly remedial work",
+            "Poor workmanship damages reputation in a local service market"
           ],
           "application_max_2": [
-            "Cutting 6% misted seals protects the £240 contribution on 1,500 windows",
-            "Supplier delays affect Ridgeway Glazing Ltd deliveries"
+            "6% of 1,500 windows with misted seals and 20 complaints this spring",
+            "Fits double-glazed windows for homeowners in Cardiff"
           ],
           "analysis_max_2": [
-            "Fewer callbacks push sales past the 1,050-window break-even",
-            "Delivery delays could lose homeowner orders"
+            "About 90 windows need reworking, costing about £14,400 in variable costs",
+            "Unhappy homeowners may warn neighbours and choose rival fitters"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% misted seals",
+            "Ridgeway Glazing Ltd",
+            "6%",
+            "1,500 windows",
             "20 complaints",
+            "90 windows",
+            "£14,400",
             "£160",
-            "£240",
-            "supplier checklist"
+            "Cardiff"
           ]
         }
       },
@@ -6742,29 +6763,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westmoor Brewing Ltd in deciding whether it should move to Brno.",
-        "model_answer": "Point 1: Cheaper rent in Brno would cut the £310,500 fixed costs [k]. With barrels at £200 the £115 contribution would lift profit above the 2,700-barrel break-even (£310,500 ÷ £115) [app]. Lower fixed costs widen the 900-barrel margin of safety [an].\n\nPoint 2: The biggest customers are in London, 1,100 km farther away [k]. The Burton brewery sits beside a canal and rail link that keep freight cheap [app]. Moving raises transport costs and slows deliveries to pub chains [an].",
+        "question_text": "Explain why Westmoor Brewing Ltd's pub chain customers need consistent ale quality.",
+        "model_answer": "Consistent quality means every batch meets the same standards for taste and appearance [k]. Westmoor brews 3,600 barrels of craft ale a year for pub chains at £200 a barrel [app]. One inconsistent batch could lead pub chains to reject it and lose sales across their outlets [an].\n\nReliable quality protects a supplier's reputation and repeat contracts [k]. Westmoor's £200 price leaves a £115 contribution on each barrel after £85 variable cost [app]. Strong consistency supports that margin and makes pub chains less likely to switch suppliers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower rent cuts fixed costs",
-            "Distance and lost transport links raise freight"
+            "Consistent quality means every batch meets the same standards for taste and appearance",
+            "Reliable quality protects a supplier's reputation and repeat contracts"
           ],
           "application_max_2": [
-            "Cheaper rent in Brno lowers the 2,700-barrel break-even",
-            "Burton's canal and rail link serve London 1,100 km closer"
+            "3,600 barrels a year for pub chains at £200 a barrel",
+            "£200 price and £85 variable cost giving £115 contribution"
           ],
           "analysis_max_2": [
-            "Profit rises above break-even with lower fixed costs",
-            "Higher freight erodes the £115 contribution"
+            "One inconsistent batch could be rejected and lose sales across pub chain outlets",
+            "Consistency supports the £115 margin and reduces the chance of pub chains switching"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cheaper rent",
-            "£310,500",
-            "2,700-barrel break-even",
-            "1,100 km",
-            "canal and rail link"
+            "Westmoor Brewing Ltd",
+            "3,600 barrels",
+            "£200",
+            "£85",
+            "£115",
+            "pub chains",
+            "Burton"
           ]
         }
       },
@@ -6868,29 +6891,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Mossvale Carpets Ltd in deciding whether it should use batch runs.",
-        "model_answer": "Point 1: Batch runs of 100 metres cut setup time on the four looms [k]. Output beyond 3,600 metres at £150 each would beat the 2,600-metre break-even (£260,000 ÷ £100) [app]. Lower unit cost widens the 1,000-metre margin of safety [an].\n\nPoint 2: 20 designs in demand mean stock may build up [k]. If a pattern falls out of favour at Mossvale Carpets Ltd, unsold carpet ties up cash [app]. Hotels may switch suppliers if variety is reduced [an].\n\nConclusion: Use batches for the most popular designs only. The 1,000-metre margin of safety is healthy but hotels still value the 20 designs.",
+        "question_text": "Explain why frequent design changes raise costs for Mossvale Carpets.",
+        "model_answer": "Setup time is the idle period while a machine is adjusted for a new design [k]. Mossvale Carpets switches its four looms frequently across 20 designs [app]. Every switch stops production, so fewer metres are woven and fixed costs spread over less output [an].\n\nLost loom time reduces capacity without reducing the £260,000 fixed costs paid each year [k]. Each metre sells for £150 with a £50 variable cost, leaving £100 contribution [app]. Fewer metres earn contribution, making fixed costs harder to cover [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Batch runs reduce setup and unit cost",
-            "Many designs risk unsold stock"
+            "Setup time is the idle period while a machine is adjusted for a new design",
+            "Lost loom time reduces capacity without reducing fixed costs"
           ],
           "application_max_2": [
-            "Four looms and 3,600 metres could beat the 2,600-metre break-even",
-            "20 designs at Mossvale Carpets Ltd create stock risk"
+            "Four looms switching frequently across 20 designs",
+            "£260,000 fixed costs, £150 price and £50 variable cost per metre"
           ],
           "analysis_max_2": [
-            "Higher output widens the margin of safety",
-            "Unsold patterns tie up cash and lose hotel orders"
+            "Every switch stops production, so fewer metres are woven",
+            "Fewer metres earn contribution, making fixed costs harder to cover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "100 metres",
+            "Mossvale Carpets Ltd",
             "four looms",
-            "3,600 metres",
+            "20 designs",
             "£260,000",
-            "£50"
+            "£150",
+            "£50",
+            "£100",
+            "Kidderminster"
           ]
         }
       },
@@ -8871,29 +8897,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Orchardvale Preserves Ltd in deciding whether it should add vacuum-seal checks to the line.",
-        "model_answer": "Point 1: Fewer failed jars would push sales past the 3,900-jar break-even (£273,000 ÷ £70) [k] [app], so the 1,100-jar margin of safety would add profit on 5,000 jars [an].\n\nPoint 2: The checks need equipment and slow the 5,000 jars [k] [app], so throughput could fall just when the 15 customers expect prompt delivery [an].\n\nConclusion: add the checks, because the 1,100-jar margin of safety is healthy but seal failures risk complaints from delicatessens. The cost is worth it to protect the £110 price.",
+        "question_text": "Explain why Orchardvale Preserves Ltd cannot ignore 200 jars failing seal tests a year.",
+        "model_answer": "Failed seals risk food spoilage and make a product unsafe to sell [k]. Orchardvale has 200 jars a year failing the seal test, with 15 customer complaints this month [app]. Spoiled chutney could force a recall and damage delicatessen trust in the brand [an].\n\nEach failed jar also wastes materials and the contribution it would have earned [k]. Orchardvale's 5,000 jars carry a £40 variable cost and £70 contribution each [app]. The 200 failed jars waste £8,000 of inputs and lose up to £14,000 of contribution [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer rejects raise sales past break-even",
-            "Equipment cost and slower line"
+            "Failed seals risk food spoilage and make a product unsafe to sell",
+            "Each failed jar also wastes materials and the contribution it would have earned"
           ],
           "application_max_2": [
-            "3,900-jar break-even on 5,000 jars",
-            "15 customers and £110 price in Hereford"
+            "200 jars a year failing seal tests and 15 customer complaints this month",
+            "5,000 jars with £40 variable cost and £70 contribution each"
           ],
           "analysis_max_2": [
-            "More saleable jars increase profit",
-            "Slower throughput could delay deliveries"
+            "Spoiled chutney could force a recall and damage delicatessen trust",
+            "200 failed jars waste £8,000 of inputs and £14,000 of contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4% failed jars",
-            "15 customers",
+            "Orchardvale Preserves Ltd",
+            "200 jars",
+            "15 customer complaints",
+            "5,000 jars",
             "£40",
             "£70",
-            "£273,000"
+            "£8,000",
+            "£14,000"
           ]
         }
       },
@@ -9367,29 +9396,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sunvale Produce Ltd in deciding whether it should invest in the £80,000 rainwater harvesting and composting system.",
-        "model_answer": "Point 1: Lower water bills would lift profit above the 1,300-crate break-even (£325,000 ÷ £250) [k] [app], so the 500-crate margin of safety would improve [an].\n\nPoint 2: The £80,000 cost is high, and rainfall may be unreliable in Murcia [k] [app], so the harvested water may not cover the 20% runoff problem every year [an].\n\nConclusion: install rainwater harvesting first, because the 500-crate margin of safety is thin and composting is cheaper. Add composting later if water savings prove reliable. In this case, Fixed costs are £325,000 a year, variable cost is £150 a crate and the selling price is £400, with output of 1,800 crates a year.",
+        "question_text": "Explain two consequences for Sunvale Produce Ltd of 20% of its irrigation water running off.",
+        "model_answer": "Water that runs off before reaching crops is a wasted variable input [k]. Sunvale loses 20% of greenhouse irrigation in Murcia while paying £150 a crate in variable costs [app]. Extra water and fertiliser must be bought for the same 1,800 crates, raising unit cost and reducing profit [an].\n\nRunoff carrying fertiliser pollutes surrounding land and water [k]. Sunvale supplies supermarkets while using high fertiliser levels in its greenhouses [app]. Pollution could damage the reputation of its peppers and prompt supermarket buyers to switch supplier [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower water bills raise profit",
-            "High cost and unreliable rainfall"
+            "Water that runs off before reaching crops is a wasted variable input",
+            "Runoff carrying fertiliser pollutes surrounding land and water"
           ],
           "application_max_2": [
-            "1,300-crate break-even on 1,800 crates",
-            "£80,000 system in Murcia"
+            "20% of greenhouse irrigation in Murcia with £150 variable cost a crate",
+            "High fertiliser use by a supplier to supermarkets"
           ],
           "analysis_max_2": [
-            "Reduced bills increase profit",
-            "Water shortfall may limit savings"
+            "More water and fertiliser raise unit cost and reduce profit on 1,800 crates",
+            "Pollution could damage reputation and prompt supermarket buyers to switch"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "20% water runoff",
-            "£325,000",
-            "composting",
-            "£250",
-            "1,800 crates"
+            "Sunvale Produce Ltd",
+            "20%",
+            "Murcia",
+            "£150 a crate",
+            "1,800 crates",
+            "supermarkets",
+            "fertiliser"
           ]
         }
       },
@@ -9739,29 +9770,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hullhaven Seafoods Ltd in deciding whether it should move from Hull to Gdynia.",
-        "model_answer": "Point 1: Cheaper fish in Gdynia would cut the £110 variable cost and lift profit above the 1,600-pack break-even (£304,000 ÷ £190) [k] [app], improving margins on 2,200 packs [an].\n\nPoint 2: Buyers in Leeds are 300 km farther away, and harbour access in Hull would be lost [k] [app], so freight costs and delivery times to supermarkets would rise [an].\n\nConclusion: stay in Hull, because harbour access and proximity to buyers matter more than cheaper fish. The 300 km extra distance would erase the saving on fillets.",
+        "question_text": "Explain why Hullhaven Seafoods Ltd must freeze fish quickly for its supermarket buyers.",
+        "model_answer": "Rapid freezing slows bacterial growth and preserves the quality of perishable fish [k]. Hullhaven freezes fish fillets into 2,200 packs a year sold at £300 each to supermarkets [app]. Delayed freezing would spoil texture and taste, causing buyers to reject packs [an].\n\nSupermarkets face legal and reputational risk from unsafe food [k]. Hullhaven earns £190 contribution on each pack after £110 variable cost [app]. A food quality failure could end supermarket orders and waste the £304,000 fixed costs tied up in the plant [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cheaper fish raises profit",
-            "Greater distance and lost harbour access raise costs"
+            "Rapid freezing slows bacterial growth and preserves the quality of perishable fish",
+            "Supermarkets face legal and reputational risk from unsafe food"
           ],
           "application_max_2": [
-            "1,600-pack break-even and £110 cost in Gdynia",
-            "300 km to Leeds and Hull harbour access"
+            "2,200 packs a year sold at £300 each to supermarkets",
+            "£190 contribution after £110 variable cost and £304,000 fixed costs"
           ],
           "analysis_max_2": [
-            "Better margins on 2,200 packs",
-            "Freight costs and delays increase"
+            "Delayed freezing spoils texture and taste, causing buyers to reject packs",
+            "A quality failure could end supermarket orders and waste £304,000 fixed costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Gdynia",
-            "£110 variable cost",
-            "£190 contribution",
-            "300 km",
-            "£304,000"
+            "Hullhaven Seafoods Ltd",
+            "2,200 packs",
+            "£300",
+            "£110",
+            "£190",
+            "£304,000",
+            "supermarkets",
+            "Hull"
           ]
         }
       },
@@ -10239,29 +10273,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bracknell Fasteners Ltd in deciding whether it should cut prices to use its spare capacity.",
-        "model_answer": "Point 1: A lower price might win more orders and fill the 70% spare capacity [k] [app], covering the £336,600 fixed costs on more than 6,500 boxes [an].\n\nPoint 2: Cutting the £110 price reduces the £66 contribution and raises the 5,100-box break-even [k] [app], so the 1,400-box margin of safety would shrink [an].\n\nConclusion: seek cheaper steel first, because the 1,400-box margin of safety is healthy and a price cut would erode profit. Only cut price if the extra volume clearly covers the lost contribution.",
+        "question_text": "Explain how Bracknell Fasteners Ltd's 6,500-box output relates to its break-even point.",
+        "model_answer": "A firm reaches break-even when contribution from each box covers all fixed costs [k]. Bracknell has £336,600 fixed costs and earns £66 contribution on each £110 box after £44 variable cost [app]. It must sell 5,100 boxes a year to cover those fixed costs [an].\n\nOutput above break-even creates profit and a margin of safety [k]. Bracknell produces 6,500 boxes, 1,400 more than break-even [app]. That cushion yields £92,400 profit and shows how far sales could fall before a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Lower price could fill spare capacity",
-            "Price cut reduces contribution and raises break-even"
+            "A firm reaches break-even when contribution from each box covers all fixed costs",
+            "Output above break-even creates profit and a margin of safety"
           ],
           "application_max_2": [
-            "70% capacity and 6,500 boxes",
-            "£110 price, £66 contribution and 5,100-box break-even"
+            "£336,600 fixed costs, £110 price, £44 variable cost and £66 contribution",
+            "6,500 boxes produced, 1,400 more than break-even"
           ],
           "analysis_max_2": [
-            "More boxes cover fixed costs",
-            "Margin of safety shrinks and profit falls"
+            "5,100 boxes are needed to cover fixed costs",
+            "The cushion yields £92,400 profit and shows how far sales can fall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£44",
+            "Bracknell Fasteners Ltd",
+            "£336,600",
             "£66",
-            "5,100-box break-even",
-            "spare capacity",
-            "£336,600"
+            "£110",
+            "£44",
+            "5,100 boxes",
+            "6,500 boxes",
+            "£92,400"
           ]
         }
       },
@@ -10737,29 +10774,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Colchester Electronics Ltd in deciding whether it should buy the £70,000 soldering machine.",
-        "model_answer": "Point 1: Fewer faults would lift sales past the 2,900-relay break-even (£319,000 ÷ £110) [k] [app], so the 800-relay margin of safety would add profit on 3,700 relays [an].\n\nPoint 2: The £70,000 cost is high, and the machine needs skilled setup [k] [app], so faults could continue if operators lack the skill [an].\n\nConclusion: buy if fault rates stay at 6% and setup skills are available, because the 800-relay margin of safety is healthy. Train staff before relying on the machine.",
+        "question_text": "Explain why slow testing creates problems for Colchester Electronics.",
+        "model_answer": "Quality testing adds time to production before goods can be delivered [k]. Colchester Electronics' manual soldering leaves 6% of relays faulty and testing is slow [app]. Delays in checking each relay lengthen lead times for car firms that need components on schedule [an].\n\nFaulty components reaching customers can cause expensive returns and damage trust [k]. Colchester produces 3,700 relays a year, each selling for £180 [app]. If slow tests miss defects, car firms may reject batches, losing sales and reputation with important buyers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer faults raise sales past break-even",
-            "High cost and skilled setup needs"
+            "Quality testing adds time to production before goods can be delivered",
+            "Faulty components reaching customers cause returns and damage trust"
           ],
           "application_max_2": [
-            "2,900-relay break-even on 3,700 relays",
-            "£70,000 machine and car firms in Colchester"
+            "Manual soldering leaves 6% of relays faulty and testing is slow",
+            "3,700 relays a year at £180 each for car firms"
           ],
           "analysis_max_2": [
-            "More good relays increase profit",
-            "Lack of skill could keep fault rates high"
+            "Delays in checking each relay lengthen lead times for car firms",
+            "Slow tests may let defects through, causing rejected batches and lost reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "6% faulty relays",
-            "£70",
-            "£110",
+            "Colchester Electronics Ltd",
+            "6%",
             "3,700 relays",
-            "£319,000"
+            "£180",
+            "car firms",
+            "manual soldering"
           ]
         }
       },
@@ -12103,29 +12141,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Chichester Chocolates Ltd in deciding whether it should switch to a flow line.",
-        "model_answer": "Point 1: More bars would push sales past the 7,500-bar break-even (£315,000 ÷ £42) [k] [app], so the 1,500-bar margin of safety would become extra profit on rising orders [an].\n\nPoint 2: Hand-wrapped bars are sold as premium gifts, and the 12 workers may dislike repetition [k] [app], so the gift-shop brand could suffer [an].\n\nConclusion: use a flow line for standard bars but keep hand-wrapping for gifts, because the 1,500-bar margin of safety is healthy. A mixed approach protects the premium gift brand.",
+        "question_text": "Explain why hand-wrapping 9,000 bars creates pressure for Chichester Chocolates.",
+        "model_answer": "Labour-intensive work means output depends on the number and speed of workers rather than machines [k]. Chichester Chocolates has 12 workers hand-wrapping bars, with output of 9,000 a year [app]. Each worker makes about 750 bars, so rising orders need extra staff or overtime [an].\n\nHand work makes consistent quality harder to guarantee across every bar [k]. Each bar sells for £70 with a £28 variable cost, so faulty wrapping wastes product [app]. Wrapping rejects exceed the £28 material cost and damage gift-shop reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "More output raises profit past break-even",
-            "Premium brand and dislike of repetition"
+            "Labour-intensive work means output depends on the number and speed of workers",
+            "Hand work makes consistent quality harder to guarantee across every unit"
           ],
           "application_max_2": [
-            "7,500-bar break-even on 9,000 bars",
-            "12 workers and gift shops in Chichester"
+            "12 workers hand-wrapping 9,000 bars a year",
+            "£70 selling price and £28 variable cost per bar"
           ],
           "analysis_max_2": [
-            "Extra bars beyond break-even increase profit",
-            "Gift brand could be weakened"
+            "Each worker makes about 750 bars, so rising orders need extra staff or overtime",
+            "Wrapping rejects exceed the £28 material cost and damage gift-shop reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Chichester Chocolates Ltd",
             "12 workers",
             "9,000 bars",
-            "£315,000",
+            "750",
+            "£70",
             "£28",
-            "£42"
+            "gift shops"
           ]
         }
       },

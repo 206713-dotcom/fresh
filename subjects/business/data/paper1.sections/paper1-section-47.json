@@ -4232,29 +4232,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beacon Hill Analytics Ltd in deciding whether it should report numbers before the written comments.",
-        "model_answer": "Point 1: Counts from 2,000 responses give Wellington clients a quick, clear picture [k]. Beacon Hill Analytics Ltd can communicate the 25% comment share easily [app]. A numerical summary suits a client wanting results this quarter [an].\n\nPoint 2: The 500 written comments may explain consumer motives numbers cannot [k]. Aroha Ngata risks losing valuable insight if comments are reported last [app]. Written answers can reveal reasons behind the 2,000 responses [an].\n\nConclusion: Present numbers first as a summary, then use the 500 comments to explain them, since both forms work better together.",
+        "question_text": "Explain why coding 500 written comments takes longer than counting 2,000 replies for Beacon Hill Analytics Ltd.",
+        "model_answer": "Qualitative data such as written comments must be read, categorised and interpreted rather than simply counted [k]. Beacon Hill Analytics Ltd has 2,000 responses, of which 500 are detailed comments [app]. Coding each comment into themes takes time, so the report for Wellington clients could be delayed [an].\n\nQuantitative data can be tabulated quickly and compared across large samples [k]. Counting the remaining replies gives clear numbers without reading every answer [app]. Yet comments explain why consumers behave as they do, giving reasons percentages cannot show [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Numbers give a quick, clear summary",
-            "Written comments reveal motives and reasons"
+            "Qualitative data must be read, categorised and interpreted rather than simply counted",
+            "Quantitative data can be tabulated quickly and compared across large samples"
           ],
           "application_max_2": [
-            "2,000 Wellington responses and a 25% comment share",
-            "The 500 detailed written answers"
+            "2,000 questionnaire responses with 500 detailed comments",
+            "Report for Wellington clients due this quarter"
           ],
           "analysis_max_2": [
-            "A numerical summary fits a short reporting deadline",
-            "Insight may be lost if comments come last"
+            "Coding each comment into themes takes time, so the report could be delayed",
+            "Comments explain why consumers behave as they do, giving reasons percentages cannot show"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Beacon Hill Analytics Ltd",
-            "Wellington",
-            "2,000",
-            "500",
-            "detailed comments"
+            "2,000 questionnaire responses",
+            "500 detailed comments",
+            "Wellington clients",
+            "Aroha Ngata"
           ]
         }
       },
@@ -4359,29 +4359,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt River Sports Ltd in deciding whether it should renew the £9,000 sponsorship.",
-        "model_answer": "Point 1: A 20% rise from 4,000 to 4,800 kits suggests the club link works [k]. Cobalt River Sports Ltd can build on that goodwill in Belgrade [app]. Renewal keeps visibility among fans who bought the extra 800 kits [an].\n\nPoint 2: Other factors may have lifted sales, not just the sponsorship [k]. Marko Petrovic knows £9,000 is large if the 800 extra kits carry a small margin [app]. The money could fund direct promotion with clearer results [an].\n\nConclusion: Renew only if the profit on the extra 800 kits covers the £9,000, otherwise redirect the money to direct promotion.",
+        "question_text": "Explain why measuring the sales change after sponsoring the club matters to Cobalt River Sports.",
+        "model_answer": "A business measures promotion results by comparing sales before and after the campaign [k]. Cobalt River Sports paid £9,000 and saw kit sales rise from 4,000 to 4,800 [app]. The extra 800 kits, a 20% increase, help the owner judge the sponsorship [an].\n\nSales data alone may not prove the sponsorship caused the rise [k]. Other factors, such as price or general demand, could also have lifted sales [app]. If other causes were responsible, the firm would wrongly credit the sponsorship and misread its results [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Sponsorship can drive measurable sales growth",
-            "Other factors and low margins can weaken the case"
+            "A business measures promotion results by comparing sales before and after the campaign",
+            "Sales data alone may not prove the sponsorship caused the rise"
           ],
           "application_max_2": [
-            "Sales up 20% from 4,000 to 4,800 kits",
-            "The £9,000 cost against 800 extra kits"
+            "£9,000 sponsorship; kit sales rose from 4,000 to 4,800",
+            "Extra 800 kits and 20% increase"
           ],
           "analysis_max_2": [
-            "Goodwill and visibility may keep sales high",
-            "The spend may not be justified by margin"
+            "The extra kits help the owner judge the sponsorship's pull on buyers",
+            "If other causes lifted sales, the firm would wrongly credit the sponsorship"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Cobalt River Sports Ltd",
-            "Belgrade",
             "£9,000",
             "4,000",
-            "4,800"
+            "4,800",
+            "800 kits",
+            "20%",
+            "Marko Petrovic"
           ]
         }
       },
@@ -4613,29 +4615,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quartzvale Toys Ltd in deciding whether it should spend on quality rather than new designs.",
-        "model_answer": "Point 1: A 20% return rate from 6,000 sets loses money in Monterrey [k]. Quartzvale Toys Ltd should fix missing pieces before adding new products [app]. Fewer returns protect revenue and reputation [an].\n\nPoint 2: New designs could open fresh demand and offset returns [k]. Rosa Alvarez may find quality spending only fixes a problem buyers have already noticed [app]. Design innovation could attract the 4,800 satisfied customers again [an].\n\nConclusion: Fix quality first because the 1,200 returns are measurable, then fund one new design once returns fall.",
+        "question_text": "Explain why a 20% return rate is costly for Quartzvale Toys Ltd.",
+        "model_answer": "Returns force a business to replace products and handle reverse logistics [k]. Quartzvale shipped 6,000 puzzle sets and 1,200 were returned because pieces were missing [app]. One in five sets was returned, so replacement and handling costs are high [an].\n\nHigh returns damage quality reputation and retailer confidence [k]. The returned sets lacked pieces, suggesting assembly or packing errors [app]. Retailers may order fewer puzzles if customers complain, reducing future sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "High returns directly lose revenue",
-            "New designs can create fresh demand"
+            "Returns force a business to replace products and handle reverse logistics",
+            "High returns damage quality reputation and retailer confidence"
           ],
           "application_max_2": [
-            "1,200 returns from 6,000 sets in Monterrey",
-            "Missing pieces versus spending on new designs"
+            "6,000 puzzle sets shipped with 1,200 returned for missing pieces",
+            "Returned sets lacked pieces, suggesting assembly or packing errors"
           ],
           "analysis_max_2": [
-            "Fewer returns protect profit and reputation",
-            "Innovation may matter more to satisfied buyers"
+            "One in five sets was returned, so replacement and handling costs are high",
+            "Retailers may order fewer puzzles if customers complain"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quartzvale Toys Ltd",
+            "6,000 sets",
+            "1,200 returned",
+            "20%",
+            "missing pieces",
             "Monterrey",
-            "6,000",
-            "1,200",
-            "missing"
+            "Mexico",
+            "Rosa Alvarez"
           ]
         }
       },
@@ -6745,29 +6750,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobaltfield Research Ltd in deciding whether it should trust the 1,000-person sample over the 200-person one.",
-        "model_answer": "Point 1: A larger sample reduces random error and improves reliability [k] the 1,000-person Recife sample covers more shoppers than the 200-person one [app] a safer recommendation on supermarket hours follows for the client [an].\n\nPoint 2: A smaller sample is much cheaper and can be adequate [k] the 200-person sample is 20% of the size of the 1,000-person one in Recife [app] if well chosen, it may be sufficient and save cost for the client [an].\n\nConclusion: Use the 1,000-person results where the two Recife surveys conflict reliability matters more than saving cost for the client's decision.",
+        "question_text": "Explain why Cobaltfield Research's two surveys produced different results.",
+        "model_answer": "A sample is only an estimate, and a small sample is more likely to be unrepresentative by chance [k]. Cobaltfield Research compared 200 shoppers with 1,000 shoppers and got conflicting findings [app]. The 200-person group may have an unusual mix, so its results differ from the larger poll [an].\n\nSampling method also affects results, since how shoppers are chosen shapes who answers [k]. Ana Ribeiro must advise a client on supermarket hours in Recife using these figures [app]. Two different answers may confuse the client and delay a decision [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A larger sample reduces random error",
-            "A smaller sample is cheaper and can be adequate"
+            "A small sample is more likely to be unrepresentative by chance",
+            "Sampling method affects results because how shoppers are chosen shapes who answers"
           ],
           "application_max_2": [
-            "1,000-person Recife sample covers more shoppers than 200",
-            "200-person sample is 20% of the 1,000-person size"
+            "200-person sample compared with 1,000-person sample with conflicting results",
+            "Ana Ribeiro advising a client on supermarket hours in Recife"
           ],
           "analysis_max_2": [
-            "Safer hours recommendation for the client",
-            "A well-chosen 200 sample may suffice and save cost"
+            "The 200-person group may have an unusual mix, differing from the larger poll",
+            "Two different answers may confuse the client and delay a decision"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Cobaltfield Research Ltd",
-            "Recife",
-            "200",
-            "1,000",
-            "sample"
+            "200-person sample",
+            "1,000-person sample",
+            "Ana Ribeiro",
+            "supermarket hours",
+            "Recife"
           ]
         }
       },
@@ -7373,29 +7379,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marina Bay Seafood Ltd in deciding whether it should repeat the cooking event rather than advertise.",
-        "model_answer": "Point 1: Events can build awareness and goodwill at a fixed cost [k] the £7,000 event reached 5,000 people in Mumbai [app] the friendly image may earn more lasting awareness than paid adverts at the same cost [an].\n\nPoint 2: Low conversion means awareness may not turn into sales [k] only 750 of the 5,000 Mumbai visitors bought, a 15% rate [app] paid advertising might reach more buyers who are ready to purchase than the event did [an].\n\nConclusion: Repeat a smaller event and add a paid follow-up to the 750 buyers the 15% rate suggests awareness alone is not enough to justify a full repeat.",
+        "question_text": "Explain why only 750 of 5,000 visitors bought at Marina Bay Seafood's event.",
+        "model_answer": "Attending an event creates awareness, but awareness does not always lead to a purchase [k]. Marina Bay Seafood drew 5,000 visitors to its Mumbai cooking event, yet 750 bought its fish products [app]. Most visitors were curious rather than ready to buy, so conversion was only 15% [an].\n\nFree events attract visitors who may not be interested in the product itself [k]. The company spent £7,000 to reach those 5,000 people [app]. Each buyer therefore cost about £9.33 to win, showing the event built awareness rather than immediate sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Events build awareness and goodwill at a fixed cost",
-            "Low conversion means awareness may not become sales"
+            "Attending an event creates awareness, but awareness does not always lead to a purchase",
+            "Free events attract visitors who may not be interested in the product itself"
           ],
           "application_max_2": [
-            "£7,000 event reached 5,000 people in Mumbai",
-            "Only 750 of 5,000 visitors bought, a 15% rate"
+            "5,000 visitors to the Mumbai cooking event, 750 bought products",
+            "£7,000 spent on the event"
           ],
           "analysis_max_2": [
-            "Friendly image may give lasting awareness versus adverts",
-            "Paid ads might reach more ready buyers than the event"
+            "Conversion was only 15% as most visitors were curious rather than ready to buy",
+            "Each buyer cost about £9.33 to win, showing awareness rather than immediate sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marina Bay Seafood Ltd",
-            "Mumbai",
+            "5,000 visitors",
+            "750",
             "£7,000",
-            "5,000",
-            "750"
+            "15%",
+            "£9.33",
+            "Mumbai"
           ]
         }
       },
@@ -8753,29 +8761,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Willowbank Research Ltd in deciding whether it should try to contact the missing residents again.",
-        "model_answer": "Point 1: Reaching more names improves representativeness [k] contacting more of the 9,000 Dunedin names would lift the 70% rate [app] this would reduce bias in the health survey results [an].\n\nPoint 2: A second contact costs time and money [k] re-contacting the missing Dunedin residents adds cost for Willowbank [app] the 6,300 reached may already describe the main population well enough [an].\n\nConclusion: Try one cheap second contact for the missing 30% if response stays low, report the 70% limit clearly with the results.",
+        "question_text": "Explain how the 2,700 uncontacted residents could bias Willowbank Research's health survey.",
+        "model_answer": "Non-response bias occurs when people who cannot be reached differ from those who answer [k]. Willowbank Research Ltd could contact only 6,300 of the 9,000 names drawn in Dunedin [app]. If the missing residents have different health needs, the survey will misrepresent the city [an].\n\nBias matters because decisions based on distorted data can target the wrong needs [k]. The health survey is missing roughly 30% of its sample [app]. Conclusions about local services could be skewed towards people who are easier to contact [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Reaching more names improves representativeness",
-            "A second contact costs time and money"
+            "Non-response bias occurs when people who cannot be reached differ from those who answer",
+            "Bias matters because decisions based on distorted data can target the wrong needs"
           ],
           "application_max_2": [
-            "Lifting 70% rate by contacting more of the 9,000 Dunedin names",
-            "Cost of re-contacting missing Dunedin residents"
+            "Only 6,300 of 9,000 names contacted in Dunedin",
+            "Roughly 30% of the sample is missing"
           ],
           "analysis_max_2": [
-            "More contacts reduce health-survey bias",
-            "The 6,300 reached may already describe the population"
+            "If missing residents have different health needs, the survey misrepresents the city",
+            "Conclusions about local services could be skewed towards easier-to-contact people"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Willowbank Research Ltd",
-            "Dunedin",
-            "9,000",
             "6,300",
-            "register"
+            "9,000",
+            "2,700",
+            "30%",
+            "Dunedin",
+            "Hone Taituha"
           ]
         }
       },
@@ -9878,29 +9888,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coppervale Bicycles Ltd in deciding whether it should spend more on radio rather than posters.",
-        "model_answer": "Point 1: Radio gives greater scale at a similar unit cost [k] radio reached 50,000 listeners at £200 per thousand, the same rate as the £4,000 posters [app] more radio could build wider awareness for the bikes [an].\n\nPoint 2: Posters last longer and cost less overall [k] posters cost £4,000 and stay visible in Bordeaux, while radio adverts disappear after broadcast [app] saving the £10,000 could fund other promotion [an].\n\nConclusion: Keep both, since cost per thousand is similar in Bordeaux shift funds only if radio produces more bike orders than the 20,000 poster viewers.",
+        "question_text": "Explain how Coppervale Bicycles could compare the cost of reaching listeners and viewers.",
+        "model_answer": "Cost per thousand impressions shows how much a business pays to reach 1,000 people [k]. Coppervale Bicycles spent £10,000 on 50,000 radio listeners and £4,000 on 20,000 poster viewers [app]. Both cost £200 per 1,000 people, so neither medium is cheaper by reach alone [an].\n\nReach measures audience size, not whether people notice or buy the product [k]. Radio reached 50,000 listeners in Bordeaux, yet the figures say nothing about adverts noticed [app]. The owner needs evidence of enquiries or bike sales to judge influence [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Radio gives scale at a similar unit cost",
-            "Posters last longer and cost less overall"
+            "Cost per thousand impressions shows how much a business pays to reach 1,000 people",
+            "Reach measures audience size, not whether people notice or buy"
           ],
           "application_max_2": [
-            "Radio 50,000 listeners at £200 per thousand like £4,000 posters",
-            "Posters cost £4,000 and persist while adverts vanish"
+            "£10,000 for 50,000 radio listeners and £4,000 for 20,000 poster viewers",
+            "Both give £200 per 1,000 people reached"
           ],
           "analysis_max_2": [
-            "More radio could build wider bike awareness",
-            "Poster savings could fund other promotion"
+            "Neither medium is cheaper by reach alone",
+            "The owner needs evidence of enquiries or bike sales to judge influence"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Coppervale Bicycles Ltd",
-            "Bordeaux",
             "£10,000",
+            "50,000 listeners",
             "£4,000",
-            "50,000"
+            "20,000",
+            "£200",
+            "Bordeaux"
           ]
         }
       },

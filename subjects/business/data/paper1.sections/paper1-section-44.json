@@ -548,29 +548,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Medellin Flowers Ltd in deciding whether it should introduce the £40 monthly attendance bonus.",
-        "model_answer": "Point 1: The bonus could cut the 18 absence days and raise output from the 95 workers for the holiday peak [k]. Paying £40 to staff with good attendance rewards reliable pickers [app]. More harvest days mean more roses available during the peak [an].\n\nPoint 2: Paying up to £3,800 a month is costly, and staff with genuine illness may feel unfairly treated [k]. At Medellin Flowers Ltd, a worker with more than one absence gets nothing despite picking 60 stems a shift [app]. Damaged morale could push experienced pickers to leave [an].",
+        "question_text": "Explain why low morale and absence threaten Medellin Flowers before the holiday peak.",
+        "model_answer": "Low morale can raise absence and reduce the effort workers put in [k]. Medellin's 95 harvest workers have low morale and absence averages 18 days a month [app]. Fewer pickers means fewer stems are cut before the holiday peak [an].\n\nAbsent workers disrupt team routines and force supervisors to cover gaps [k]. Each worker picks about 60 stems a shift for £7 an hour [app]. Missed picking reduces output and may leave orders short before the peak [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Attendance bonus can raise output for the peak",
-            "Cost and unfairness may damage morale"
+            "Low morale can raise absence and reduce the effort workers put in",
+            "Absent workers disrupt team routines and force supervisors to cover gaps"
           ],
           "application_max_2": [
-            "95 workers and 18 absence days in Medellin",
-            "Up to £3,800 a month cost at Medellin Flowers Ltd"
+            "95 harvest workers with low morale and 18 days absence a month",
+            "£7 an hour with about 60 stems picked a shift"
           ],
           "analysis_max_2": [
-            "More harvest days supply holiday demand",
-            "Illness penalties may drive experienced workers away"
+            "Fewer pickers means fewer stems are cut before the holiday peak",
+            "Missed picking reduces output and may leave orders short before the peak"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Medellin Flowers",
-            "95",
-            "£7",
-            "60",
-            "£40"
+            "Medellin Flowers Ltd",
+            "95 harvest workers",
+            "£7 an hour",
+            "60 stems",
+            "18 days",
+            "£40",
+            "Medellin",
+            "Colombia"
           ]
         }
       },
@@ -1163,29 +1166,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Toronto Health Ltd in deciding whether it should adopt the matrix structure.",
-        "model_answer": "Point 1: A matrix leader could coordinate 3 departments across the 4 clinics, ending the passing of patients and improving care [k]. At Toronto Health Ltd, a leader would own patient care in each clinic [app]. Faster, joined-up care would reduce patient complaints [an].\n\nPoint 2: Reporting to two bosses can confuse the 180 staff and create conflict between clinic leaders and functional chiefs [k]. At Toronto, nurses may receive conflicting instructions from a clinic leader and a functional chief [app]. Confusion could slow care instead of speeding it [an].",
+        "question_text": "Explain why Toronto Health Ltd's functional structure frustrates patients.",
+        "model_answer": "A functional structure groups staff by specialism, which can create barriers between departments [k]. Toronto Health has separate nursing, admin and finance departments across four clinics [app]. Patients are passed between three departments, making care feel fragmented [an].\n\nStaff in separate functions may focus on departmental tasks rather than the patient journey [k]. The 180 staff work in different functions with their own priorities [app]. Handoffs between departments take longer and can lower patient satisfaction [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matrix improves coordination of patient care",
-            "Dual reporting can cause confusion and conflict"
+            "A functional structure groups staff by specialism, which can create barriers between departments",
+            "Staff in separate functions may focus on departmental tasks rather than the patient journey"
           ],
           "application_max_2": [
-            "Coordinating 3 departments in 4 clinics at Toronto Health Ltd",
-            "180 staff reporting to two bosses in Toronto"
+            "Separate nursing, admin and finance departments across four clinics",
+            "180 staff in different functions with their own priorities"
           ],
           "analysis_max_2": [
-            "Joined-up care reduces delays for patients",
-            "Conflicting instructions may slow treatment"
+            "Patients are passed between three departments, making care feel fragmented",
+            "Handoffs between departments take longer and can lower patient satisfaction"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Toronto Health",
-            "4",
-            "180",
-            "3",
-            "matrix"
+            "Toronto Health Ltd",
+            "four clinics",
+            "180 staff",
+            "nursing",
+            "admin",
+            "finance",
+            "three departments",
+            "Toronto"
           ]
         }
       },
@@ -1781,29 +1787,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Seville Tiles Ltd in deciding whether it should train 20 painters rather than hire skilled operators.",
-        "model_answer": "Point 1: Training 20 of the 55 painters uses existing staff and builds loyalty, and the 3-week course fits the 10-week lead time [k]. At Seville Tiles Ltd, training addresses the 51 painters lacking digital skill [app]. Keeping staff builds experience with the glazing machine [an].\n\nPoint 2: Hiring skilled operators avoids training time, but the 4 digital painters already employed suggest skilled recruits may be scarce locally [k]. In Seville, qualified operators may demand higher wages [app]. Hiring could delay use of the glazing machine [an].",
+        "question_text": "Explain why Seville Tiles Ltd faces a skills gap before its glazing machine arrives.",
+        "model_answer": "New machinery needs operators with digital skills to run it effectively [k]. Seville employs 55 painters and only four have digital skills for the glazing machine [app]. Fifty-one painters cannot yet operate the new equipment [an].\n\nTraining before installation helps workers use new equipment safely and productively [k]. The glazing machine arrives in 10 weeks and Seville plans to train 20 painters over three weeks [app]. If training is delayed, the machine may sit underused and output could fall short [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Training builds loyalty and fits the timetable",
-            "Hiring may be scarce and costly"
+            "New machinery needs operators with digital skills to run it effectively",
+            "Training before installation helps workers use new equipment safely and productively"
           ],
           "application_max_2": [
-            "20 of 55 painters trained in Seville",
-            "Only 4 painters have digital skills at Seville Tiles Ltd"
+            "55 painters with only four having digital skills",
+            "Machine arrives in 10 weeks and 20 painters will train over three weeks"
           ],
           "analysis_max_2": [
-            "Existing staff gain machine experience",
-            "Scarce skilled hires may raise costs"
+            "Fifty-one painters cannot yet operate the new equipment",
+            "If training is delayed the machine may sit underused and output could fall short"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seville Tiles",
-            "55",
-            "10",
-            "4",
-            "20"
+            "Seville Tiles Ltd",
+            "55 painters",
+            "four painters",
+            "digital skills",
+            "10 weeks",
+            "20 painters",
+            "three weeks",
+            "Seville"
           ]
         }
       },
@@ -1904,29 +1913,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Belfast Textiles Ltd weaves fabric in Belfast, United Kingdom, with 90 production staff and 5 managers. Notices in deciding whether Belfast Textiles Ltd should use one email system for both staff and suppliers.",
-        "model_answer": "Point 1: One system could reach the 90 staff and the 25 suppliers quickly, cutting printing and postage [k]. At Belfast Textiles Ltd, a single email system is simpler to manage [app]. Faster messages improve response to safety updates [an].\n\nPoint 2: Supplier letters about delivery standards may contain confidential terms unsuitable for general email [k]. Also, 17 staff already miss notices, so email alone may be ignored at Belfast [app]. A one-way email gives no immediate feedback [an].\n\nConclusion: A shared system is justified only with separate address lists and a 10-minute briefing. One channel cannot safely serve both audiences at Belfast Textiles Ltd.",
+        "question_text": "Explain why 17 workers missing a safety update is a serious problem for Belfast Textiles Ltd.",
+        "model_answer": "Safety updates must reach all production staff to prevent workplace accidents [k]. Notices are posted on a board, yet 17 workers missed a safety update last month [app]. Those workers may operate looms or equipment unsafely, risking injury [an].\n\nAn accident could lead to legal action and lost production [k]. Belfast Textiles employs 90 production staff and five managers [app]. A serious incident could stop weaving and damage the firm's reputation [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "One system is quick and saves costs",
-            "Confidentiality and feedback are risks"
+            "Safety updates must reach all production staff to prevent workplace accidents",
+            "An accident could lead to legal action and lost production"
           ],
           "application_max_2": [
-            "90 staff and 25 suppliers at Belfast Textiles Ltd",
-            "17 staff missing notices in Belfast"
+            "17 workers missed a safety update last month despite noticeboard",
+            "90 production staff and five managers"
           ],
           "analysis_max_2": [
-            "Lower costs and faster messages",
-            "Ignored emails and confidentiality harm service"
+            "Those workers may operate looms or equipment unsafely, risking injury",
+            "A serious incident could stop weaving and damage the firm's reputation"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Belfast Textiles",
-            "90",
-            "5",
-            "17",
-            "10-minute"
+            "Belfast Textiles Ltd",
+            "90 production staff",
+            "five managers",
+            "17 workers",
+            "noticeboard",
+            "safety update",
+            "25 suppliers",
+            "Belfast"
           ]
         }
       },
@@ -3269,29 +3281,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pretoria Motors Ltd repairs in deciding whether Pretoria Motors Ltd should spend the full £1,200 on advertising.",
-        "model_answer": "Point 1: A wider £1,200 advert could attract more qualified mechanics than the vague 'mechanic wanted' notice [k]. This should help fill the 5 posts with people who have the right electrical skills [app]. A bigger pool improves the chance of good hires [an].\n\nPoint 2: Clearer job documents alone may be enough [k]. Three of the last 8 hires still lacked electrical skills despite past recruitment spending [app]. The £1,200 might be better spent on selection tests [an].\n\nConclusion: Spending is justified only if the £1,200 advert targets electrical skills. Otherwise the money is better used on tests for the 5 posts, since 3 in 8 past hires were poor.",
+        "question_text": "Explain why the advert 'mechanic wanted' makes selection difficult for Pretoria Motors Ltd.",
+        "model_answer": "A job advert should explain duties and required skills so unsuitable people do not apply [k]. Pretoria Motors lists only 'mechanic wanted' and needs five mechanics [app]. Candidates cannot judge whether they have electrical skills for the job [an].\n\nWithout a person specification, selectors lack clear criteria for comparing applicants [k]. Three of Pretoria's last eight hires lacked electrical skills [app]. The firm may spend longer interviewing and training workers who cannot handle electrical repairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A wider advert attracts more applicants",
-            "Clear documents may be enough without high spend"
+            "A job advert should explain duties and required skills so unsuitable people do not apply",
+            "Without a person specification selectors lack clear criteria for comparing applicants"
           ],
           "application_max_2": [
-            "£1,200 advert could beat the 'mechanic wanted' notice for 5 posts",
-            "3 of last 8 hires lacked electrical skills"
+            "Only 'mechanic wanted' advertised for five mechanics",
+            "Three of the last eight hires lacked electrical skills"
           ],
           "analysis_max_2": [
-            "A bigger pool improves hire quality",
-            "Funds may be better used on selection tests"
+            "Candidates cannot judge whether they have electrical skills for the job",
+            "The firm may spend longer interviewing and training unsuitable workers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Pretoria Motors",
-            "5",
-            "3",
-            "8",
-            "£1,200"
+            "Pretoria Motors Ltd",
+            "five mechanics",
+            "mechanic wanted",
+            "three of the last eight",
+            "electrical skills",
+            "£1,200",
+            "Pretoria",
+            "South Africa"
           ]
         }
       },
@@ -4521,29 +4536,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vilnius Electronics Ltd in deciding whether it should offer the £200 health allowance rather than the £50 bonus.",
-        "model_answer": "Point 1: The £200 allowance tackles the 40% pay dissatisfaction and may cut the 11 leavers [k]. It addresses welfare concerns among 120 workers [app]. Better welfare can lift morale and commitment [an].\n\nPoint 2: The £200 allowance does not reward extra boards [k]. Output may stay at 30, while the £50 bonus pays only above 34 boards [app]. The bonus links pay directly to productivity [an].\n\nConclusion: Both are justified: the allowance lifts morale and the bonus lifts output. The 48 unhappy workers need welfare, while higher production needs a reward.",
+        "question_text": "Explain how Vilnius Electronics Ltd's output compares with its proposed bonus target.",
+        "model_answer": "A productivity target sets the output level workers must reach for a reward [k]. Vilnius workers build 30 boards a shift while the proposed bonus starts above 34 [app]. They need at least 35 boards, five more than now, a rise of about 16.7%, to qualify [an].\n\nPay dissatisfaction can affect retention and effort [k]. Forty per cent of the 120 workers are dissatisfied with pay and 11 left last month [app]. If workers cannot reach the higher target, the bonus may not motivate them [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Allowance improves welfare and morale",
-            "Bonus links pay to productivity"
+            "A productivity target sets the output level workers must reach for a reward",
+            "Pay dissatisfaction can affect retention and effort"
           ],
           "application_max_2": [
-            "£200 allowance targets 40% dissatisfied among 120 workers",
-            "£50 bonus pays only above 34 boards"
+            "30 boards a shift with bonus starting above 34",
+            "40% of 120 workers dissatisfied with pay and 11 left last month"
           ],
           "analysis_max_2": [
-            "Better welfare may cut the 11 leavers",
-            "Without a bonus output may stay at 30"
+            "Workers need at least 35 boards, five more or about 16.7%, to qualify",
+            "If workers cannot reach the higher target, the bonus may not motivate them"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Vilnius Electronics",
-            "120",
-            "£12",
-            "30",
-            "£50"
+            "Vilnius Electronics Ltd",
+            "120 workers",
+            "£12 an hour",
+            "30 boards",
+            "34 boards",
+            "40%",
+            "11 workers",
+            "£50",
+            "£200"
           ]
         }
       },
@@ -5647,29 +5666,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Seoul Components Ltd in deciding whether it should delayer to 4 levels.",
-        "model_answer": "Point 1: Four levels would speed £400 fault repairs and save manager pay across 280 workers [k]. It would match the 4 levels of rivals who fix faults same-day [app]. Faster fixes keep production running [an].\n\nPoint 2: Spans of 18 may weaken quality control of precision parts [k]. Rivals' same-day fixes depend on skill as well as structure [app]. Removing experienced managers may hurt quality [an].\n\nConclusion: Delayering is justified with extra quality training. Faster decisions help only if 280 workers keep precision standards.",
+        "question_text": "Explain how Seoul Components Ltd's management layers affect decision speed.",
+        "model_answer": "Each management layer adds time because decisions need approval at every level [k]. Seoul Components has eight layers adding about three minutes per level [app]. A decision can take around 24 minutes just to pass through the layers [an].\n\nSlow decisions delay repairs and raise the cost of equipment downtime [k]. A £400 machine fault takes two days to fix while rivals with four levels fix faults same day [app]. Lost production time may make customers switch to faster rivals [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delayering speeds repairs and cuts costs",
-            "Wider spans risk quality control"
+            "Each management layer adds time because decisions need approval at every level",
+            "Slow decisions delay repairs and raise the cost of equipment downtime"
           ],
           "application_max_2": [
-            "Four levels match rivals fixing £400 faults same-day",
-            "Spans of 18 affect precision parts among 280 workers"
+            "Eight layers adding about three minutes per level",
+            "£400 machine fault takes two days while rivals fix faults same day"
           ],
           "analysis_max_2": [
-            "Faster fixes keep production running",
-            "Removing managers may hurt quality"
+            "A decision can take around 24 minutes just to pass through the layers",
+            "Lost production time may make customers switch to faster rivals"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Seoul Components",
-            "280",
-            "8",
-            "3",
-            "4"
+            "Seoul Components Ltd",
+            "280 workers",
+            "eight layers",
+            "three minutes",
+            "£400",
+            "two days",
+            "four levels",
+            "Seoul"
           ]
         }
       },
@@ -5899,29 +5921,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Valletta Hotels Ltd in deciding whether it should use a printed newsletter instead of email for staff.",
-        "model_answer": "Point 1: A printed newsletter can be displayed in staff areas of 6 hotels [k]. Staff who ignore emails may read it in shared spaces [app]. Paper can reach the 22 who missed posted rules [an].\n\nPoint 2: Printing is slow [k]. Twenty-two staff already missed posted rules, so paper may again fail to reach everyone [app]. Email reaches 240 staff instantly [an].\n\nConclusion: Email is the better main channel because it reaches 240 staff instantly. A short newsletter should be used only as a backup in shared areas.",
+        "question_text": "Explain why emailing travel agencies about room rates matters to Valletta Hotels Ltd.",
+        "model_answer": "External communication informs intermediaries who sell a hotel's rooms [k]. Valletta Hotels emails 15 travel agencies about room rates [app]. Accurate rate information helps agencies sell rooms and fill the six hotels [an].\n\nClear communication with agencies supports reliable bookings and revenue [k]. The group employs 240 staff across six hotels in Valletta [app]. If agencies receive unclear rates, guests may be misquoted or bookings lost [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Newsletter can be displayed in shared areas",
-            "Print and post are slow and unreliable"
+            "External communication informs intermediaries who sell a hotel's rooms",
+            "Clear communication with agencies supports reliable bookings and revenue"
           ],
           "application_max_2": [
-            "Display in staff areas of 6 hotels",
-            "22 staff missed posted rules while email reaches 240"
+            "15 travel agencies emailed about room rates",
+            "240 staff across six hotels in Valletta"
           ],
           "analysis_max_2": [
-            "Paper may reach those who ignore email",
-            "Post already failed once"
+            "Accurate rate information helps agencies sell rooms and fill the six hotels",
+            "If agencies receive unclear rates, guests may be misquoted or bookings lost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Valletta Hotels",
-            "6",
-            "240",
-            "22",
-            "15"
+            "Valletta Hotels Ltd",
+            "six hotels",
+            "240 staff",
+            "15 travel agencies",
+            "room rates",
+            "22 employees",
+            "Valletta",
+            "Malta"
           ]
         }
       },
@@ -8644,29 +8669,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Inverness Guides Ltd in deciding whether it should let its 6 leaders approve £900 purchases.",
-        "model_answer": "Point 1: A £900 limit ends the 4-day delays and helps 6 leaders keep 85 guides on tour [k]. Local approval means a £200 equipment buy no longer waits [app]. Tours starting on time improve customer service [an].\n\nPoint 2: Extra spending could reach £5,400 a year and reduce consistency, worrying the owner [k]. Six leaders buying separately may pay different prices [app]. Inconsistent equipment could lower tour standards [an].\n\nConclusion: Delegation is justified if the 6 leaders use a shared supplier list. Ending 4-day tour delays is worth £5,400 when leaders follow the same standards.",
+        "question_text": "Explain why purchase approval delays trips at Inverness Guides Ltd.",
+        "model_answer": "Centralised approval requires staff to refer spending decisions upward [k]. No one can approve a £200 equipment purchase [app]. Guides wait four days for approval, so trips are delayed [an].\n\nTeam leaders supervise about 14 guides each but lack spending authority [k]. The six leaders cannot buy equipment needed for Highland tours [app]. Delayed trips may annoy customers and reduce repeat bookings [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A £900 limit ends the 4-day equipment delay",
-            "Six leaders may spend more and reduce consistency"
+            "Centralised approval requires staff to refer spending decisions upward",
+            "Team leaders supervise guides but lack spending authority"
           ],
           "application_max_2": [
-            "6 leaders and 85 guides delayed 4 days over £200 equipment",
-            "Up to £5,400 extra a year across 6 leaders"
+            "No one can approve a £200 equipment purchase",
+            "Six leaders each supervising about 14 guides"
           ],
           "analysis_max_2": [
-            "On-time tours improve service",
-            "Inconsistent purchases could lower standards"
+            "Guides wait four days for approval, so trips are delayed",
+            "Delayed trips may annoy customers and reduce repeat bookings"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Inverness Guides",
-            "85",
-            "6",
-            "4",
-            "£900"
+            "Inverness Guides Ltd",
+            "85 guides",
+            "six team leaders",
+            "14 guides",
+            "£200",
+            "four days",
+            "£900",
+            "Inverness"
           ]
         }
       },
@@ -8890,29 +8918,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tromso Seafood Ltd in deciding whether it should use a monthly survey instead of phone calls for 30 customers.",
-        "model_answer": "Point 1: A monthly survey gives structured feedback from 30 customers that 7 supervisors can analyse [k]. Written answers are easier to compare and store [app]. Trends in complaints can be spotted and fixed [an].\n\nPoint 2: Phone calls allow immediate detail and a monthly survey may miss the 12 urgent complaints [k]. Customers may not respond to surveys, leaving gaps [app]. Slow feedback could keep mistakes reaching the 115 workers [an].\n\nConclusion: The survey is justified for trends, but phone contact should remain for urgent issues. The 30 customers need both structure and immediacy to cut the 12 missed complaints.",
+        "question_text": "Explain why complaints not reaching production is a problem for Tromso Seafood Ltd.",
+        "model_answer": "Feedback must reach the people who can correct the problem [k]. Twelve complaints from 30 retail customers were not passed to production [app]. Production workers repeat the same mistakes without knowing customers' concerns [an].\n\nUnresolved complaints weaken customer confidence and repeat orders [k]. Tromso employs 115 workers and seven supervisors processing fish [app]. Retail customers may switch suppliers if their complaints are ignored [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A survey gives structured, comparable feedback",
-            "Phone calls give immediacy that a monthly survey lacks"
+            "Feedback must reach the people who can correct the problem",
+            "Unresolved complaints weaken customer confidence and repeat orders"
           ],
           "application_max_2": [
-            "30 customers and 7 supervisors analyse the survey",
-            "12 complaints were not passed to 115 production workers"
+            "12 complaints from 30 retail customers not passed to production",
+            "115 workers and seven supervisors processing fish"
           ],
           "analysis_max_2": [
-            "Trends in complaints can be identified",
-            "Slow feedback could prolong mistakes"
+            "Production workers repeat the same mistakes without knowing customer concerns",
+            "Retail customers may switch suppliers if their complaints are ignored"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tromso Seafood",
-            "115",
-            "7",
-            "30",
-            "12"
+            "Tromso Seafood Ltd",
+            "115 workers",
+            "seven supervisors",
+            "30 retail customers",
+            "12 complaints",
+            "phone",
+            "Tromso",
+            "Norway"
           ]
         }
       },
@@ -9013,29 +9044,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Multan Spinning Ltd in deciding whether it should give a £20 gift as well as the 'star worker' board.",
-        "model_answer": "Point 1: A £20 gift adds real reward to praise and may cut the 10 leavers among 140 workers [k]. The board targets the 33% who feel unnoticed [app]. A gift makes recognition more meaningful than words alone [an].\n\nPoint 2: One winner a month cannot reach the 33% who feel unnoticed, and gifts cost money [k]. Only 4 workers received praise last year, so coverage is low [app]. Some staff may see the scheme as unfair [an].\n\nConclusion: The gift is justified if the board recognises several workers each month. About 46 staff feel unnoticed, so one recipient is not enough on its own.",
+        "question_text": "Explain why unrecognised effort may increase turnover at Multan Spinning Ltd.",
+        "model_answer": "Recognition satisfies esteem needs and signals that effort matters [k]. Only four workers received praise last year and 33% say effort goes unnoticed [app]. Unrecognised workers may become disengaged and leave, as ten did last month [an].\n\nLow morale can reduce effort and output before a large order [k]. Multan has 140 workers producing cotton yarn [app]. If motivation falls, output may be late or below the quality the order requires [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A gift makes recognition more meaningful",
-            "One winner a month reaches too few and costs money"
+            "Recognition satisfies esteem needs and signals that effort matters",
+            "Low morale can reduce effort and output before a large order"
           ],
           "application_max_2": [
-            "£20 gift and 10 leavers among 140 workers",
-            "Only 4 praised last year and 33% feel unnoticed"
+            "Only four workers praised last year with 33% saying effort goes unnoticed",
+            "140 workers producing cotton yarn with ten leaving last month"
           ],
           "analysis_max_2": [
-            "A tangible reward strengthens praise",
-            "Limited winners may breed unfairness"
+            "Unrecognised workers may become disengaged and leave",
+            "If motivation falls, output may be late or below the quality required"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Multan Spinning",
-            "140",
+            "Multan Spinning Ltd",
+            "140 workers",
+            "four",
             "33%",
-            "10",
-            "£20"
+            "ten workers",
+            "£20",
+            "Multan",
+            "Pakistan"
           ]
         }
       },
@@ -9751,29 +9785,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bulawayo Weaving Ltd in deciding whether it should spend £330 on panel interviews.",
-        "model_answer": "Point 1: Panels costing £330 could cut the 5 of 9 supervisors who left among the 6 posts [k]. Three managers asking job-related questions beat a 10-minute chat [app]. Better selection reduces costly early turnover [an].\n\nPoint 2: Long panels may deter good candidates and cost more than the 10-minute chats [k]. Three managers' time is expensive for 6 posts [app]. Some strong candidates may withdraw [an].\n\nConclusion: Spending is justified if one better supervisor is hired. Replacing 5 of 9 leavers costs far more than £330.",
+        "question_text": "Explain two consequences of supervisors leaving quickly at Bulawayo Weaving Ltd.",
+        "model_answer": "High turnover removes supervisors before they gain experience and become productive [k]. Five of Bulawayo's last nine loom supervisors left quickly [app]. The firm repeatedly recruits and trains replacements for its six supervisor posts [an].\n\nLosing supervisors disturbs team leadership on the looms [k]. Bulawayo uses a 10-minute interview and needs six loom supervisors [app]. When supervisors leave, workers receive less guidance and blanket output may become uneven [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Panels may reduce early turnover",
-            "Panels cost time and may deter candidates"
+            "High turnover removes supervisors before they gain experience and become productive",
+            "Losing supervisors disturbs team leadership on the looms"
           ],
           "application_max_2": [
-            "£330 for 3 panels and 6 supervisor posts",
-            "5 of 9 leavers after 10-minute chats"
+            "Five of the last nine loom supervisors left quickly",
+            "10-minute interview for six loom supervisor posts"
           ],
           "analysis_max_2": [
-            "Better hires cut replacement costs",
-            "Candidate withdrawal may reduce choice"
+            "The firm repeatedly recruits and trains replacements",
+            "Workers receive less guidance and blanket output may become uneven"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bulawayo Weaving",
-            "6",
-            "3",
-            "5",
-            "£110"
+            "Bulawayo Weaving Ltd",
+            "six loom supervisors",
+            "five of the last nine",
+            "10-minute",
+            "£110",
+            "£330",
+            "Bulawayo",
+            "Zimbabwe"
           ]
         }
       },
@@ -10248,29 +10285,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tetouan Leather Ltd in deciding whether it should spend £1,520 on the 2-week course.",
-        "model_answer": "Point 1: The course could cut 10 faulty bags and the 9 leavers among 80 workers [k]. Stitching and quality checks are taught over 2 weeks to 16 new staff [app]. Better skills reduce waste and turnover [an].\n\nPoint 2: A half-day demonstration is cheaper and 16 trainees lose production time during 2 weeks [k]. The £1,520 may not pay off if faults remain [app]. Lost output could offset savings [an].\n\nConclusion: Spending is justified if evaluation shows fewer faults. £1,520 is small compared with wasted leather and replacing 9 sewers.",
+        "question_text": "Explain why faulty bags create costs for Tetouan Leather Ltd.",
+        "model_answer": "Faulty stitching wastes materials and the labour already used to make the bag [k]. Tetouan's 80 workers produced 10 faulty bags last month [app]. Remaking those bags uses extra leather and labour time, adding cost [an].\n\nPoor stitching can damage customer confidence in the quality of leather goods [k]. New sewers received only a half-day demonstration before starting work [app]. Repeated faults may lead to returned orders and lost repeat business [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The course may cut faults and turnover",
-            "A half-day demonstration is cheaper and faster"
+            "Faulty stitching wastes materials and labour already used to make the bag",
+            "Poor stitching can damage customer confidence in quality"
           ],
           "application_max_2": [
-            "10 faulty bags and 9 leavers among 80 workers",
-            "16 trainees lose 2 weeks and £1,520 is spent"
+            "80 workers produced 10 faulty bags last month",
+            "New sewers received only a half-day demonstration"
           ],
           "analysis_max_2": [
-            "Better skills cut waste and turnover",
-            "Lost production time may offset gains"
+            "Remaking those bags uses extra leather and labour time, adding cost",
+            "Repeated faults may lead to returned orders and lost repeat business"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Tetouan Leather",
-            "80",
-            "16",
+            "Tetouan Leather Ltd",
+            "80 workers",
+            "10 faulty bags",
+            "half-day",
+            "16 new staff",
             "£95",
-            "10"
+            "£1,520",
+            "Tetouan",
+            "Morocco"
           ]
         }
       },
@@ -11112,29 +11153,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fukuoka Robotics Ltd in deciding whether it should use cross-functional teams.",
-        "model_answer": "Point 1: Teams of 7 could cut the 14-day approval and speed robots for 210 staff [k]. A single leader and £900 budget allow quick decisions [app]. Faster development can bring more sales [an].\n\nPoint 2: Six teams may duplicate work and confuse reporting lines among 210 staff [k]. Clear leaders are needed to avoid overlap [app]. Confusion could slow rather than speed work [an].\n\nConclusion: Teams are justified with clear leaders. £900 budgets and faster decisions bring more sales than the extra coordination costs.",
+        "question_text": "Explain why Fukuoka Robotics Ltd's functional departments delay new robots.",
+        "model_answer": "Functional departments must coordinate when a product needs several specialist approvals [k]. A new robot needs approval from three departments and takes 14 days [app]. Slow coordination delays development and reduces responsiveness to customers [an].\n\nSeparate departments may have different priorities, causing handoffs to wait [k]. Fukuoka's 210 staff work in functional departments with their own targets [app]. Work queues between departments and new robot launches fall behind schedule [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Teams speed decisions and development",
-            "Six teams may duplicate work and confuse staff"
+            "Functional departments must coordinate when a product needs several specialist approvals",
+            "Separate departments may have different priorities, causing handoffs to wait"
           ],
           "application_max_2": [
-            "6 teams of 7 cut 14 days for 210 staff",
-            "£900 budgets for cross-functional teams"
+            "New robot approval from three departments takes 14 days",
+            "210 staff working in functional departments with their own targets"
           ],
           "analysis_max_2": [
-            "Faster development can raise sales",
-            "Unclear reporting lines could slow work"
+            "Slow coordination delays development and reduces responsiveness to customers",
+            "Work queues between departments and new robot launches fall behind schedule"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Fukuoka Robotics",
-            "210",
-            "3",
-            "14",
-            "£900"
+            "Fukuoka Robotics Ltd",
+            "210 staff",
+            "three departments",
+            "14 days",
+            "functional departments",
+            "Fukuoka",
+            "Japan"
           ]
         }
       },
@@ -11358,29 +11401,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Limassol Freight Ltd ships goods from Limassol, Cyprus, with 120 crew and 9 office staff. Port instructions arrive by radio and 15 deliveries in deciding whether Limassol Freight Ltd should replace fax with email for its 26 agents.",
-        "model_answer": "Point 1: Email reaches 26 agents faster and cheaper than fax, with clearer records [k]. The 9 office staff can send updates to all 26 at once [app]. Faster information helps agents serve clients [an].\n\nPoint 2: Some agents may prefer signed fax documents and emails can be missed [k]. The 15 late deliveries show how easily instructions fail [app]. Missed updates could harm service [an].\n\nConclusion: Email is justified for routine updates. Fax should stay for formal documents because 26 agents need both speed and confirmation.",
+        "question_text": "Explain why 15 late deliveries are costly for Limassol Freight Ltd.",
+        "model_answer": "Late deliveries can break contracts and damage customer relationships [k]. Fifteen deliveries were late last month [app]. Customers may claim compensation or move their shipping business to rival firms [an].\n\nLate shipments increase administrative work for office staff [k]. The firm has 120 crew, nine office staff and 26 overseas agents to coordinate [app]. Resolving delays adds pressure to a small office team and reduces efficiency [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Email is faster and cheaper than fax",
-            "Some agents prefer formal fax documents"
+            "Late deliveries can break contracts and damage customer relationships",
+            "Late shipments increase administrative work for office staff"
           ],
           "application_max_2": [
-            "26 agents and 9 office staff switch from fax to email",
-            "15 late deliveries show effects of poor messages"
+            "15 deliveries were late last month",
+            "120 crew, nine office staff and 26 overseas agents"
           ],
           "analysis_max_2": [
-            "Faster updates help agents serve clients",
-            "Missed emails could harm service"
+            "Customers may claim compensation or move their business to rival firms",
+            "Resolving delays adds pressure to a small office team and reduces efficiency"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Limassol Freight",
-            "120",
-            "9",
-            "15",
-            "26"
+            "Limassol Freight Ltd",
+            "15 deliveries",
+            "120 crew",
+            "nine office staff",
+            "26 overseas agents",
+            "radio",
+            "Limassol",
+            "Cyprus"
           ]
         }
       },
@@ -11481,29 +11527,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Faisalabad Cotton Ltd spins yarn in Faisalabad, Pakistan, with 165 workers. Attendance in deciding whether Faisalabad Cotton Ltd should pay the £35 attendance bonus.",
-        "model_answer": "Point 1: The £35 bonus could cut 24 absences and lift output toward 26 cones for the large order [k]. Workers with no more than one absence are rewarded [app]. Better attendance raises yarn output [an].\n\nPoint 2: It may cost £5,775 a month and penalise genuinely sick workers [k]. All 165 workers could receive the bonus [app]. Resentment could lower morale and output [an].\n\nConclusion: The bonus is justified with fair sick-leave rules. Raising attendance for the order is worth the cost when 165 workers benefit.",
+        "question_text": "Explain how unplanned leave affects Faisalabad Cotton Ltd's yarn production.",
+        "model_answer": "Unplanned absence reduces the number of workers available on a shift [k]. Faisalabad has 165 workers and 24 took unplanned leave last month [app]. About 14.5% of the workforce was absent, leaving fewer spinners at machines [an].\n\nShort-staffed teams struggle to hit production targets [k]. The firm plans a weekly team target of 26 cones [app]. Output may fall below 26 cones and delay delivery of the large order [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "The bonus may cut absence and raise output",
-            "The bonus is costly and may penalise sickness"
+            "Unplanned absence reduces the number of workers available on a shift",
+            "Short-staffed teams struggle to hit production targets"
           ],
           "application_max_2": [
-            "24 absences and 26 cones for the large order",
-            "Up to £5,775 a month for 165 workers"
+            "165 workers with 24 taking unplanned leave last month",
+            "Weekly team target of 26 cones"
           ],
           "analysis_max_2": [
-            "More attendance raises yarn output",
-            "Unfairness could lower morale"
+            "About 14.5% of the workforce was absent, leaving fewer spinners at machines",
+            "Output may fall below 26 cones and delay delivery of the large order"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Faisalabad Cotton",
-            "165",
+            "Faisalabad Cotton Ltd",
+            "165 workers",
             "24",
+            "14.5%",
+            "26 cones",
             "£35",
-            "26"
+            "Faisalabad",
+            "Pakistan"
           ]
         }
       },

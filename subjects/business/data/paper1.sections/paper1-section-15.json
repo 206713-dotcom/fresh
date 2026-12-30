@@ -6531,28 +6531,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Harbottle & Finch in deciding whether it should become a private limited company.",
-        "model_answer": "Point 1: [k] Incorporation brings limited liability and access to capital [app], as a company could issue shares to the third investor for the £120,000 kitchen and the bank's loan requires limited liability, with £64,000 profit to support modest dividends [an], and protecting personal assets plus gaining the kitchen fund secures the 60-seat restaurant's future.\n\nPoint 2: [k] Companies face more rules and shared control [app], as accounts must be published and the two chefs would share decisions with a third investor holding a stake in the £480,000-revenue restaurant [an], so the partners lose privacy and dividends reduce profit retained for the business.",
+        "question_text": "Explain how Harbottle & Finch's restaurant profit can be compared with revenue and seating.",
+        "model_answer": "Profit margin shows what percentage of each sales pound remains as profit [k]. Harbottle & Finch earns £480,000 revenue and makes £64,000 profit [app]. Profit margin is 13.3%, showing how much of each sales pound becomes profit [an].\n\nProfit per seat shows the average annual profit earned from each seat [k]. The 60-seat restaurant makes £64,000 profit [app]. That is about £1,067 profit per seat each year, though seats must be filled by diners [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability and share capital aid expansion",
-            "Companies have more regulation and diluted control"
+            "Profit margin shows what percentage of each sales pound remains as profit",
+            "Profit per seat divides annual profit by seating capacity"
           ],
           "application_max_2": [
-            "Shares and a loan for the £120,000 kitchen backed by £64,000 profit",
-            "Published accounts and a third investor in the £480,000 restaurant"
+            "£480,000 revenue and £64,000 profit",
+            "60-seat restaurant in Spain"
           ],
           "analysis_max_2": [
-            "Protects assets and funds growth of the 60-seat restaurant",
-            "Less privacy and dividends cut retained profit"
+            "Profit margin is 13.3%",
+            "Profit is about £1,067 per seat each year"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Harbottle & Finch",
-            "£120,000",
-            "private limited company",
-            "limited liability"
+            "£480,000",
+            "£64,000",
+            "60-seat",
+            "13.3%",
+            "£1,067",
+            "£120,000"
           ]
         }
       },
@@ -9156,28 +9159,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bexington Mobile Phones Ltd in deciding whether Bexington's board should spend £400,000 on advertising to reach 8 per cent market share.",
-        "model_answer": "Point 1: [k] Advertising can drive the sales needed for a share target [app], as 8 per cent of 920,000 is 73,600 handsets so only 27,600 more sales are needed from 46,000 to hit the target and grow revenue beyond £13.8 million [an], and a campaign across 14 shops could win those customers from rivals.\n\nPoint 2: [k] Advertising is costly and may not work [app], as £400,000 is 58% of the £690,000 profit and customers may not switch rival contracts despite the campaign [an], and if sales stay near 46,000 the spend cuts profit sharply and the 8% target is missed.",
+        "question_text": "Explain how Bexington Mobile Phones Ltd's market share and revenue per shop are calculated.",
+        "model_answer": "Dividing a firm's sales by total market sales and multiplying by 100 gives market share [k]. Bexington sold 46,000 handsets in a market of 920,000 [app]. Its market share is 5%, below the board's 8% target [an].\n\nRevenue per shop measures the average sales earned by each outlet [k]. Bexington earns £13,800,000 from 14 shops [app]. Each shop generates about £985,714, so a weak outlet drags down total sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Advertising can boost sales toward a share target",
-            "Large campaigns may not deliver and cut profit"
+            "Market share is the firm's sales divided by total market sales",
+            "Revenue per shop divides total revenue by the number of outlets"
           ],
           "application_max_2": [
-            "8 per cent of 920,000 is 73,600, needing 27,600 extra from 46,000",
-            "£400,000 is 58% of £690,000 profit"
+            "46,000 handsets sold in a 920,000 market",
+            "£13,800,000 revenue from 14 shops"
           ],
           "analysis_max_2": [
-            "Campaign across 14 shops could win 27,600 sales",
-            "Failed campaign cuts profit and misses 8%"
+            "Market share is 5%, below the 8% target",
+            "Each shop generates about £985,714, so a weak outlet drags down total sales"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Bexington Mobile Phones",
+            "Bexington Mobile Phones Ltd",
+            "46,000",
+            "920,000",
+            "5%",
+            "8%",
+            "£13,800,000",
             "14 shops",
-            "£13.8 million",
-            "8 per cent"
+            "£985,714"
           ]
         }
       },
@@ -9406,28 +9413,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlbrook Rail Maintenance Ltd in deciding whether the state railway should bring rail maintenance in-house.",
-        "model_answer": "Point 1: [k] In-house work can save money and give control [app], as doing the work itself would save £1.6 million a year, 11.3% of Marlbrook's £14.2 million revenue, and give direct control of safety across 4 depots [an], and the savings could be spent on trains or fares rather than a contractor's profit.\n\nPoint 2: [k] Taking work in-house creates management burdens [app], as the railway would take on 210 employees and 4 depots and may lose the cost discipline of the five-year contract [an], and running depots directly could cost more than the £1.6 million saved and leave idle labour.",
+        "question_text": "Explain how Marlbrook Rail Maintenance Ltd's revenue compares across its employees and depots.",
+        "model_answer": "Sales divided by the number of employees gives revenue per employee [k]. Marlbrook earns £14,200,000 with 210 employees [app]. Revenue reaches about £67,619 per employee, so each additional worker must justify that sales level [an].\n\nRevenue per depot measures the average sales earned by each operating site [k]. Its £14,200,000 revenue is spread across four depots [app]. Each depot therefore generates around £3,550,000, so a weak depot cuts group revenue from repairs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "In-house provision can save money and aid control",
-            "Direct provision adds management and labour costs"
+            "Revenue per employee divides total sales by the workforce",
+            "Revenue per depot divides total sales by the number of operating sites"
           ],
           "application_max_2": [
-            "£1.6m saving is 11.3% of £14.2m across 4 depots",
-            "Taking on 210 staff from a five-year contract"
+            "£14,200,000 revenue with 210 employees",
+            "Four depots operating across Japan"
           ],
           "analysis_max_2": [
-            "Savings could fund trains or lower fares",
-            "Running depots may exceed £1.6m and leave idle labour"
+            "Revenue is about £67,619 per employee",
+            "Each depot generates around £3,550,000 of revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Marlbrook Rail Maintenance",
-            "4 depots",
+            "Marlbrook Rail Maintenance Ltd",
+            "£14,200,000",
             "210 employees",
-            "state railway"
+            "four depots",
+            "£67,619",
+            "£3,550,000",
+            "£1.6 million",
+            "Japan"
           ]
         }
       },

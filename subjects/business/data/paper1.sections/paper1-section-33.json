@@ -821,29 +821,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Corran Packaging Ltd in deciding whether it should take the 3,500,000 cedi loan now.",
-        "model_answer": "Point 1: The corrugator saves 900,000 cedis of outsourcing fees a year while interest at 22% is 770,000 cedis, so the investment more than covers its finance cost [k]. Buying now also hedges against inflation raising the machine price later [app]. A net annual gain of 130,000 cedis builds over time [an].\n\nPoint 2: The 770,000 cedi interest is fixed and must be paid even if food exporters cancel orders [k]. With inflation at 18% cash is tight, and the 130,000 cedi net gain is a thin cushion [app]. A demand fall would quickly erase the surplus [an].",
+        "question_text": "Explain why borrowing at 22% is costly in real terms for Corran Packaging Ltd.",
+        "model_answer": "When the interest rate is above inflation, the real cost of borrowing is positive [k]. Corran Packaging Ltd faces a 22% interest rate while inflation is 18% [app]. Repayments grow about 4 percentage points faster than prices, so the debt is harder to carry [an].\n\nA fixed money saving loses real value when prices rise [k]. The 900,000 cedi outsourcing fee it would avoid is fixed against 18% inflation [app]. In a few years that 900,000 cedis buys far fewer boxes or inputs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Savings exceed the interest cost of the loan",
-            "Fixed interest must be paid regardless of orders"
+            "When the interest rate is above inflation, the real cost of borrowing is positive",
+            "A fixed money saving loses real value when prices rise"
           ],
           "application_max_2": [
-            "900,000 cedi saving vs 770,000 cedi interest on 3,500,000",
-            "18% inflation; food exporters' orders; 130,000 cedi net gain"
+            "Faces a 22% interest rate while inflation is 18%",
+            "The 900,000 cedi outsourcing fee it would avoid is fixed"
           ],
           "analysis_max_2": [
-            "A 130,000 cedi annual surplus builds and hedges against price rises",
-            "A fall in orders would erase the thin surplus"
+            "Repayments grow about 4 percentage points faster than prices, so the debt is harder to carry",
+            "In a few years that 900,000 cedis buys far fewer boxes or inputs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "18%",
-            "18,000,000 cedis",
-            "3,500,000 cedis",
-            "900,000 cedis",
-            "Corran Packaging Ltd"
+            "Corran Packaging Ltd",
+            "3,500,000 cedi corrugator",
+            "900,000 cedi outsourcing fees",
+            "22% interest rate",
+            "18% inflation",
+            "18,000,000 cedis revenue",
+            "Ghana"
           ]
         }
       },
@@ -1075,29 +1077,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marrendale Footwear plc in deciding whether it should cut its euro price to EUR 19.",
-        "model_answer": "Point 1: The 16% tariff lifts a EUR 22 pair to EUR 25.52 for EU buyers, so a cut to EUR 19 restores competitiveness [k]. The 25% weaker lira has lowered euro costs, so EUR 19 may still earn a margin and keep 700,000 pairs busy [app]. Volume protects the fixed cost base [an].\n\nPoint 2: Cutting EUR 3 a pair gives up EUR 2,100,000 of revenue, and EU retailers may read the cut as a temporary discount [k]. Holding EUR 22 protects revenue if volumes fall only slightly [app]. A price cut is hard to reverse [an].",
+        "question_text": "Calculate Marrendale Footwear plc's total EU tariff bill on 700,000 pairs at EUR 22 each.",
+        "model_answer": "A tariff is a tax on imports charged as a percentage of value [k]. Marrendale Footwear plc exports 700,000 pairs a year at EUR 22 a pair [app]. A 16% tariff adds EUR 3.52 per pair, giving EUR 2,464,000 in total [an].\n\nTariffs raise the price buyers pay and make exports less competitive [k]. The lira has fallen 25%, yet the duty still adds 16% at the EU border [app]. EU buyers face EUR 25.52 instead of EUR 22, which may reduce orders [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price cut restores competitiveness after the tariff",
-            "A broad cut sacrifices significant revenue"
+            "A tariff is a tax on imports, usually charged as a percentage of value",
+            "Tariffs raise the price buyers pay and make exports less competitive"
           ],
           "application_max_2": [
-            "EUR 22 to EUR 25.52 tariff; EUR 19 cut; 700,000 pairs",
-            "EUR 3 cut = EUR 2,100,000; 25% weaker lira lowers costs"
+            "700,000 pairs a year at EUR 22 a pair",
+            "16% tariff with the lira down 25%"
           ],
           "analysis_max_2": [
-            "Higher volume spreads fixed costs across more pairs",
-            "Retailers may see the cut as temporary and it is hard to reverse"
+            "Tariff adds EUR 3.52 per pair, giving EUR 2,464,000 on 700,000 pairs",
+            "Buyers face EUR 25.52 instead of EUR 22, which may reduce orders"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "25%",
-            "lira",
-            "EUR 22",
+            "Marrendale Footwear plc",
             "700,000 pairs",
-            "Marrendale Footwear plc"
+            "EUR 22",
+            "16%",
+            "EUR 3.52",
+            "EUR 2,464,000",
+            "25%"
           ]
         }
       },
@@ -1711,29 +1715,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vellacott Motors plc in deciding whether it should switch to EU steel at £820 a tonne.",
-        "model_answer": "Point 1: Imported steel now costs £854 a tonne once the £154 levy is added, so EU steel saves £34 a tonne, or £204,000 across 6,000 tonnes [k]. Local supply also avoids future levy rises and shortens delivery distance [app]. The saving recurs each year [an].\n\nPoint 2: A saving of £34 a tonne is only about 4% and could be lost if EU mills raise prices [k]. Existing imported steel may be tailored to the car parts already in production, and new supplier checks are needed [app]. Quality may suffer [an].",
+        "question_text": "Explain how Vellacott Motors plc's 6,000 tonnes of steel are affected by the 22% carbon levy.",
+        "model_answer": "A carbon border levy charges importers for emissions embodied in goods [k]. Vellacott Motors plc imports 6,000 tonnes of steel a year at £700 a tonne, now subject to a 22% levy [app]. The levy adds £154 a tonne, about £924,000 in total [an].\n\nA levy makes high-carbon imports dearer and encourages lower-carbon sourcing [k]. Imported steel now costs £854 a tonne once the levy is paid [app]. Higher steel costs raise car-part costs, shrinking margin if prices stay unchanged [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "EU steel is cheaper after the levy, saving £204,000",
-            "The margin is small and quality may be affected"
+            "A carbon border levy charges importers for emissions embodied in goods",
+            "A levy makes high-carbon imports dearer and encourages lower-carbon sourcing"
           ],
           "application_max_2": [
-            "£854 vs £820; £34 per tonne over 6,000 tonnes",
-            "Tailored imported steel; new EU supplier checks for car parts"
+            "6,000 tonnes a year at £700 a tonne",
+            "22% carbon levy applied to imported steel"
           ],
           "analysis_max_2": [
-            "Recurring annual saving and shorter delivery distance",
-            "A small saving could be erased by price rises or quality issues"
+            "Levy adds £154 a tonne, about £924,000 across 6,000 tonnes",
+            "Imported steel costs £854 a tonne, raising car-part costs and shrinking margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Vellacott Motors plc",
+            "6,000 tonnes",
+            "£700",
             "22%",
             "£154",
-            "£854",
-            "£820",
-            "6,000 tonnes"
+            "£924,000",
+            "£854"
           ]
         }
       },
@@ -2733,29 +2739,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellumbra Media Ltd in deciding whether it should borrow 40,000,000 baht for the studio.",
-        "model_answer": "Point 1: Interest of 1,000,000 baht a year is 3,200,000 baht less than the 4,200,000 rent, so the studio pays for itself quickly [k]. Owning gives an asset and protects against rent rises [app]. The saving is large relative to 96,000,000 baht revenue [an].\n\nPoint 2: Borrowing 40,000,000 baht commits Pellumbra for many years, and animation demand can fall if clients cut budgets [k]. Renting keeps flexibility and avoids large debt at 1.5% inflation [app]. A downturn would leave unused capacity [an].",
+        "question_text": "Explain why Pellumbra Media Ltd benefits from inflation of only 1.5%.",
+        "model_answer": "Inflation is the sustained rise in the general price level [k]. Pellumbra Media Ltd faces inflation of 1.5%, so wages and rents rise slowly [app]. Slow cost increases let directors plan spending against 96,000,000 baht revenue without surprise [an].\n\nSalaries for skilled animators become a fixed cost once staff are employed [k]. Pellumbra keeps 85 artists and pays 4,200,000 baht a year in rent [app]. Those commitments continue while each film is being made, so costs are incurred before any revenue arrives [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Ownership is cheaper than rent by 3,200,000 baht a year",
-            "Borrowing reduces flexibility if demand falls"
+            "Inflation is the sustained rise in the general price level",
+            "Salaries for skilled animators are a fixed cost once staff are employed"
           ],
           "application_max_2": [
-            "1,000,000 interest vs 4,200,000 rent; 96,000,000 revenue",
-            "40,000,000 baht debt; 1.5% inflation; client budget cuts"
+            "Pellumbra faces inflation of 1.5%, so wages and rents rise slowly",
+            "Pellumbra employs 85 artists and pays 4,200,000 baht a year in rent"
           ],
           "analysis_max_2": [
-            "Annual saving quickly recovers the cost and builds an asset",
-            "A downturn leaves expensive unused studio capacity"
+            "Slow cost increases allow spending to be planned against 96,000,000 baht revenue",
+            "Staff and rent commitments are paid while a film is made, before revenue arrives"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "2.5%",
-            "40,000,000 baht",
-            "1,000,000 baht",
+            "Pellumbra Media Ltd",
+            "1.5%",
+            "85 artists",
             "4,200,000 baht",
-            "Pellumbra Media Ltd"
+            "96,000,000 baht"
           ]
         }
       },
@@ -2990,29 +2996,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Halcyon Studios Ltd in deciding whether it should open a US sales office for £300,000.",
-        "model_answer": "Point 1: A US office would build closer relationships with studios and could win larger contracts than occasional £250,000 projects [k]. It gives Halcyon closer contact with US studios, reducing the effect of the 12% peso appreciation [app]. Closer ties may win repeat work [an].\n\nPoint 2: £300,000 is a fixed cost paid whatever sales are won, while agents at 15% commission cost nothing until a project is signed [k]. With the peso strong, US clients may already be looking elsewhere [app]. Fixed costs raise break-even sales [an].",
+        "question_text": "Explain how Colombia's 19% withholding tax reduces Halcyon Studios Ltd's receipts.",
+        "model_answer": "Withholding tax is deducted at source from payments made to overseas suppliers [k]. Colombia applies 19% to foreign payments, so Halcyon Studios Ltd loses £47,500 on each £250,000 invoice [app]. It receives £202,500 per project, cutting cash inflow [an].\n\nTax deducted at source reduces net income and must be planned in cash flow [k]. The peso has appreciated 12%, making Colombian film services dearer in dollars for US studios [app]. Higher dollar prices with a 19% deduction may deter further projects [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A US office can win larger contracts and reduce currency effects",
-            "Fixed office cost is riskier than variable agent commission"
+            "Withholding tax is deducted at source from payments to overseas suppliers",
+            "A tax deducted at source reduces net income and must be planned in cash flow forecasts"
           ],
           "application_max_2": [
-            "£250,000 projects; 12% peso appreciation",
-            "£300,000 office; 15% agent commission; 19% withholding tax"
+            "19% tax on £250,000 project invoices",
+            "Peso appreciated 12% against the pound"
           ],
           "analysis_max_2": [
-            "Closer relationships may secure repeat project work",
-            "Fixed cost must be covered regardless of sales won"
+            "Halcyon loses £47,500 per project and receives £202,500",
+            "Dearer dollar prices with a 19% deduction may deter further projects"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "£250,000",
-            "peso",
             "Halcyon Studios Ltd",
-            "Colombia"
+            "19%",
+            "£250,000",
+            "£47,500",
+            "£202,500",
+            "12%"
           ]
         }
       },
@@ -4262,29 +4269,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Everloop Recycling Ltd in deciding whether it should invest £3,200,000 in the new sorting line now.",
-        "model_answer": "Point 1: A sorting line would lower cost per tonne and let Everloop handle dirtier waste, protecting margins when pellets sell at £545.60 [k]. Borrowing at 4.0% is relatively cheap, and better sorting could command a premium [app]. Efficiency gains raise returns [an].\n\nPoint 2: Prices have fallen 12% and may stay weak, while the line costs £3,200,000 and inflation adds 3.3% to running costs [k]. Committing now risks a low return if pellet prices fall further [app]. Returns are uncertain [an].",
+        "question_text": "Explain why Everloop Recycling Ltd's £3,200,000 sorting line would cost more to borrow at a 4.0% bank rate.",
+        "model_answer": "Interest is the price charged for borrowed money [k]. Everloop Recycling Ltd faces a 4.0% bank rate on the £3,200,000 sorting line it is considering [app]. At 4.0% the loan would attract about £128,000 of interest each year [an].\n\nHigher bank rates make finance dearer and can slow customer spending [k]. Recycled plastic prices have fallen 12% on 30,000 tonnes sold at £620 a tonne [app]. Costlier borrowing arrives as income per tonne falls, squeezing profit from both sides [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Automation lowers unit costs and may earn a premium",
-            "Weak prices and inflation reduce the likely return"
+            "Interest is the price charged for borrowed money over a period",
+            "Higher bank rates make finance dearer and can slow customer spending"
           ],
           "application_max_2": [
-            "£545.60 pellets; 4.0% borrowing",
-            "12% price fall; £3,200,000; 3.3% inflation; 30,000 tonnes"
+            "A 4.0% bank rate applies to the £3,200,000 sorting line",
+            "Recycled plastic prices have fallen 12% on 30,000 tonnes at £620 a tonne"
           ],
           "analysis_max_2": [
-            "Efficiency gains protect margin at lower prices",
-            "Falling prices and rising costs delay cost recovery"
+            "The loan attracts about £128,000 interest a year before capital repayment",
+            "Costlier borrowing coincides with lower revenue per tonne, squeezing profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Everloop Recycling Ltd",
+            "£3,200,000",
+            "4.0%",
+            "£128,000",
             "12%",
-            "£620",
-            "£545.60",
             "30,000 tonnes",
-            "£3,200,000"
+            "£620"
           ]
         }
       },
@@ -4898,29 +4907,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Scaldford Fisheries Ltd in deciding whether it should absorb the tariff or find new markets in Asia.",
-        "model_answer": "Point 1: Absorbing the £384 a tonne keeps 5,000 tonnes moving to established US buyers and avoids the cost of finding new customers [k]. US restaurants value consistent supply, so holding the relationship may be worth £1,920,000 [app]. Existing buyers are secure [an].\n\nPoint 2: The 11% stronger New Zealand dollar already cuts US revenue, and adding the tariff compounds the loss [k]. Asian markets are closer and growing, and freight per tonne would fall [app]. Diversification reduces reliance on one market [an].",
+        "question_text": "Explain how Scaldford Fisheries Ltd is affected by an 11% currency appreciation.",
+        "model_answer": "Appreciation means a currency rises in value against another [k]. The New Zealand dollar has appreciated 11% against the pound, making Scaldford Fisheries Ltd's fish dearer in pounds [app]. The £3,200 a tonne price effectively becomes about £3,552, making fish harder to sell [an].\n\nAppreciation raises export prices abroad and can reduce volume sold [k]. The firm sends 5,000 tonnes of hoki a year to US restaurants facing a 12% tariff [app]. Dearer fish from two causes makes 5,000 tonnes harder to sell [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Absorbing the tariff protects established US buyers",
-            "A stronger currency compounds the tariff loss"
+            "Appreciation means a currency rises in value against another currency",
+            "Appreciation raises export prices abroad and can reduce the volume sold"
           ],
           "application_max_2": [
-            "£384 per tonne on 5,000 tonnes = £1,920,000; US restaurants",
-            "11% stronger NZ currency; closer Asian markets; freight"
+            "New Zealand dollar appreciated 11% against the pound",
+            "5,000 tonnes a year to US restaurants facing a 12% tariff"
           ],
           "analysis_max_2": [
-            "Retaining US relationships secures current volume",
-            "Diversifying to Asia reduces dependence and freight cost"
+            "£3,200 a tonne effectively becomes about £3,552, weakening competitiveness",
+            "Dearer fish from two causes makes 5,000 tonnes harder to sell"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "£3,200",
-            "£3,584",
+            "Scaldford Fisheries Ltd",
+            "11%",
             "5,000 tonnes",
-            "11%"
+            "£3,200",
+            "£3,552",
+            "12%"
           ]
         }
       },
@@ -5398,29 +5408,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vantage Chemicals plc in deciding whether it should raise prices by 6%.",
-        "model_answer": "Point 1: Firms raise prices to recover higher input costs [k]. Resin has risen 18%, adding £261 to the £2,300 cost per tonne, while a 6% rise adds £174 to the £2,900 price for Vantage Chemicals plc [app], and 2.4% inflation makes the rise easier to explain [an].\n\nPoint 2: A rise below the cost increase leaves profit under pressure [k]. The uncovered £87 a tonne is £2,610,000 across 30,000 tonnes [app], and rivals absorbing the resin cost could win its contracts [an].",
+        "question_text": "Explain how Vantage Chemicals plc's cost per tonne changes after the 18% resin rise.",
+        "model_answer": "Raw materials such as resin are variable costs that move with their price [k]. Vantage Chemicals plc pays £1,450 for resin within a £2,300 cost per tonne, now 18% higher [app]. Resin rises by about £261 to £1,711, lifting cost per tonne to roughly £2,561 [an].\n\nContribution per tonne is selling price minus variable cost, and must cover fixed costs [k]. Vantage sells 30,000 tonnes at £2,900 a tonne [app]. Margin drops from £600 to about £339, cutting contribution by roughly £7,830,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Prices rise to recover higher input costs.",
-            "A partial rise leaves profit under pressure."
+            "Raw materials such as resin are variable costs that move with their price",
+            "Contribution per tonne is selling price minus variable cost and covers fixed costs"
           ],
           "application_max_2": [
-            "Resin up 18% adds £261 per tonne; a 6% rise adds £174 to £2,900.",
-            "The £87 gap across 30,000 tonnes equals £2,610,000."
+            "Resin costs £1,450 within a £2,300 cost per tonne, now 18% higher",
+            "Vantage sells 30,000 tonnes at £2,900 a tonne"
           ],
           "analysis_max_2": [
-            "Inflation of 2.4% makes a price rise easier to justify.",
-            "Competitors absorbing costs could win contracts."
+            "Resin rises about £261 to £1,711, lifting cost per tonne to roughly £2,561",
+            "Margin falls from £600 to about £339, cutting contribution by roughly £7,830,000"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "5.15%",
-            "£2,000,000",
-            "£103,000",
+            "Vantage Chemicals plc",
+            "£1,450",
+            "£2,300",
+            "18%",
             "30,000 tonnes",
-            "Vantage Chemicals plc"
+            "£2,900"
           ]
         }
       },
@@ -7518,29 +7529,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Sableford Hotels Ltd in deciding whether it should raise room prices by 15%.",
-        "model_answer": "Point 1: A price rise can cover higher operating costs [k]. A 15% rise adds £8,100,000 a year at 68% occupancy for Sableford Hotels Ltd, covering electricity up 40% and inflation of 29% [app], while the 22% weaker pound keeps European guests able to pay [an].\n\nPoint 2: Higher prices may deter price-sensitive tour operators [k], and cutting 120 staff would reduce service quality [app], which could deter them more than a modest rise [an].\n\nConclusion: Raise prices, but by less than 15%. The depreciated pound allows a higher margin while still undercutting euro-zone rivals.",
+        "question_text": "Explain why Sableford Hotels Ltd's profit margin is squeezed by 40% higher electricity bills.",
+        "model_answer": "Electricity is an operating expense paid whether rooms are sold or not [k]. Sableford Hotels Ltd faces bills 40% higher while inflation of 29% pushes up other running costs [app]. At 68% occupancy, unsold rooms still need lighting and cooling, raising cost per occupied room [an].\n\nProfit margin compares final profit with revenue as a percentage [k]. The six hotels earn £54,000,000 a year, largely from European tourists [app]. Outgoings grow faster than income, shrinking the profit share of each pound [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A price rise can cover higher operating costs.",
-            "Price-sensitive tour operators may be deterred."
+            "Electricity is an operating expense paid whether rooms are sold or not",
+            "Profit margin compares final profit with revenue as a percentage, so rising costs lower it"
           ],
           "application_max_2": [
-            "15% adds £8,100,000 at 68% occupancy against 40% higher electricity.",
-            "Cutting 120 staff would reduce service quality in 6 hotels."
+            "Bills are 40% higher while inflation of 29% pushes up other running costs",
+            "Six hotels earn £54,000,000 a year at 68% occupancy"
           ],
           "analysis_max_2": [
-            "The 22% weaker pound keeps rooms affordable for Europeans.",
-            "Poor service could deter operators more than a modest rise."
+            "Unsold rooms still consume power, raising cost per occupied room",
+            "Outgoings grow faster than income, shrinking the share of revenue kept as profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "22%",
-            "68%",
-            "29%",
+            "Sableford Hotels Ltd",
             "40%",
-            "euro"
+            "29%",
+            "68%",
+            "6 hotels",
+            "£54,000,000"
           ]
         }
       },
@@ -7766,29 +7778,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Elmswood Toys Ltd in deciding whether it should cut its price to £10.67.",
-        "model_answer": "Point 1: Cutting price can keep the landed price competitive [k]. At £10.67 the border price stays £12 for German importers despite the 12.5% tariff, against a rival's £13 [app], so holding volume on 660,000 puzzles protects factory capacity use [an].\n\nPoint 2: A price cut permanently lowers revenue per unit [k]. The £1.33 cut plus the 8% appreciation squeezes margin [app], and buyers may accept £13.50 since it is close to the £13 German rival [an].\n\nConclusion: Keep the £12 price. A permanent cut is worse than a temporary tariff, so compete on quality instead.",
+        "question_text": "Explain how Elmswood Toys Ltd's 55% export share creates risk.",
+        "model_answer": "Selling heavily into one overseas market creates export dependence [k]. Elmswood Toys Ltd earns 55% of its sales in Germany, about 660,000 puzzles at £12 [app]. Those sales bring roughly £7,920,000, so a German downturn would cut most revenue [an].\n\nConcentrating sales in one market exposes a business to its trade policy [k]. Germany has imposed a 12.5% tariff while the zloty's 8% appreciation raises Polish puzzle prices [app]. Both make German buyers less likely to order 660,000 puzzles a year [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting price can keep the landed price competitive.",
-            "A price cut permanently lowers unit revenue."
+            "Export dependence means a firm's revenue relies heavily on one overseas market",
+            "Concentrating sales in one market exposes a business to its trade policy and rivals"
           ],
           "application_max_2": [
-            "£10.67 keeps the border price at £12 against a £13 rival.",
-            "A £1.33 cut plus 8% appreciation on 660,000 puzzles."
+            "55% of sales in Germany, about 660,000 puzzles at £12",
+            "12.5% German tariff and 8% zloty appreciation"
           ],
           "analysis_max_2": [
-            "Holding volume protects factory capacity use.",
-            "Buyers may accept £13.50 as close to the rival's £13."
+            "German sales bring roughly £7,920,000, so a fall there cuts most revenue",
+            "Tariff and appreciation make German buyers less likely to keep ordering 660,000 puzzles"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
-            "£12",
+            "Elmswood Toys Ltd",
             "55%",
-            "1,200,000",
-            "zloty"
+            "660,000",
+            "£12",
+            "£7,920,000",
+            "12.5%",
+            "8%"
           ]
         }
       },
@@ -9009,29 +9023,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Westmere Garden Centres Ltd in deciding whether it should open 3 new centres.",
-        "model_answer": "Point 1: Strong demand and cheap finance support expansion [k]. Rates at 2.75% and 9% furniture growth support demand across the 12 existing centres [app], and new centres reach customers beyond those sites [an].\n\nPoint 2: Refitting existing sites is cheaper and less risky [k]. The £24,000,000 plan is nearly three times the £9,000,000 refit [app], and new sites take time to build customers while labour is scarce at 3.1% unemployment [an].\n\nConclusion: Refit the 12 centres first. £9,000,000 improves sales quickly while £24,000,000 carries more risk if growth slows.",
+        "question_text": "Explain how Westmere Garden Centres Ltd may face higher wages at 3.1% unemployment.",
+        "model_answer": "Low unemployment means few available workers can fill vacancies [k]. With unemployment at 3.1%, Westmere Garden Centres Ltd competes for staff across its 12 garden centres [app]. Attracting and keeping workers may require higher pay, adding to the wage bill [an].\n\nWage costs are operating expenses, so a rise cuts profit on £88,000,000 of sales [k]. Garden furniture sales are up 9% after interest rates fell to 2.75% [app]. Extra staff for busier departments arrive just as pay pressure builds [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Strong demand and cheap finance support expansion.",
-            "Refitting existing sites is cheaper and less risky."
+            "Low unemployment leaves few available workers to fill vacancies",
+            "Wage costs are operating expenses that reduce the profit left from sales"
           ],
           "application_max_2": [
-            "2.75% rates and 9% furniture growth across 12 centres.",
-            "£24,000,000 versus £9,000,000 refit in the Netherlands."
+            "Unemployment at 3.1% with staff needed across 12 garden centres",
+            "Garden furniture sales up 9% after interest rates fell to 2.75%"
           ],
           "analysis_max_2": [
-            "New centres reach customers beyond the 12 sites.",
-            "New sites take time while labour is scarce at 3.1% unemployment."
+            "Higher pay may be needed to attract and keep workers, adding to the wage bill",
+            "Extra staff for busier departments coincide with pay pressure, squeezing margins"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "1.4%",
-            "5.2%",
-            "2.75%",
+            "Westmere Garden Centres Ltd",
             "3.1%",
-            "9%"
+            "12 garden centres",
+            "£88,000,000",
+            "9%",
+            "2.75%"
           ]
         }
       },
@@ -9133,29 +9148,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pinegrove Apparel Ltd in deciding whether it should raise pay to the legal minimum.",
-        "model_answer": "Point 1: Paying legal wages can protect contracts with ethical buyers [k]. It answers the pressure group and protects the 4 brands after £3,600,000 of orders were cancelled [app], and ethical sourcing is required by European buyers [an].\n\nPoint 2: A large wage increase cuts profit when margins are thin [k]. The £2,100,000 is 18.4% of the £11,400,000 wage bill [app], while relocating to a cheaper region might cut costs [an].\n\nConclusion: Raise pay to the legal minimum. Losing the remaining brands would cost more than £2,100,000 and relocation repeats the same risk.",
+        "question_text": "Explain why Pinegrove Apparel Ltd's wage bill of £11,400,000 matters for each T-shirt.",
+        "model_answer": "Labour cost per unit divides the total wage bill by the number of items produced [k]. Pinegrove Apparel Ltd pays £11,400,000 in wages to make 8,000,000 T-shirts a year [app]. Wages therefore cost £1.43 per T-shirt, so small pay rises add to unit cost [an].\n\nWhen labour cost per unit is low, small pay increases still cut margin [k]. Raising pay to the legal minimum would add £2,100,000, about £0.26 a shirt [app]. That eats into the margin on 8,000,000 T-shirts after a brand cancelled orders worth £3,600,000 [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Legal wages can protect contracts with ethical buyers.",
-            "A large wage increase cuts profit when margins are thin."
+            "Labour cost per unit divides the total wage bill by the number of items produced",
+            "When labour cost per unit is low, small pay increases still cut margin"
           ],
           "application_max_2": [
-            "£2,100,000 is an 18.4% rise on an £11,400,000 wage bill.",
-            "One brand cancelled £3,600,000 of orders in Bangladesh."
+            "£11,400,000 wages for 8,000,000 T-shirts",
+            "Raising pay to the legal minimum adds £2,100,000 after £3,600,000 of orders were cancelled"
           ],
           "analysis_max_2": [
-            "Higher pay answers the pressure group and protects 4 brands.",
-            "Relocation would take time and repeat reputation risk."
+            "Wages cost about £1.43 per T-shirt",
+            "The £2,100,000 rise adds about £0.26 a shirt, eating into margin on 8,000,000 T-shirts"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "4 brands",
-            "£3,600,000",
-            "£2,100,000",
+            "Pinegrove Apparel Ltd",
             "£11,400,000",
-            "8,000,000 T-shirts"
+            "8,000,000 T-shirts",
+            "£1.43",
+            "£2,100,000",
+            "£0.26",
+            "£3,600,000"
           ]
         }
       },
@@ -9631,29 +9648,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kingsmoor Dairy Ltd in deciding whether it should cut its price to £1,600 per tonne.",
-        "model_answer": "Point 1: Cutting price can keep the landed price stable [k]. At £1,600 the American border price stays £2,000 despite the 25% tariff on 60% of 450,000,000 litres [app], and the weaker pound partly offsets the cut [an].\n\nPoint 2: A large permanent cut cannot be sustained if tariffs keep rising [k]. The cut is £400 a tonne and tariffs could rise again [app], so developing Canadian buyers reduces dependence on America [an].\n\nConclusion: Do not cut to £1,600; share the tariff at about £1,800. Develop Canada because tariff policy is outside the firm's control.",
+        "question_text": "Explain how Kingsmoor Dairy Ltd's American buyers come to pay £2,500 a tonne.",
+        "model_answer": "A tariff is a tax on imports that the buyer usually pays on top of the price [k]. America charges 25% on dairy, so Kingsmoor Dairy Ltd's £2,000 a tonne product costs £500 more [app]. American buyers therefore hand over £2,500 a tonne [an].\n\nHigher landed prices reduce demand where substitutes exist [k]. Around 60% of the 450,000,000 litres processed is exported to America [app]. A quarter higher price could turn US buyers to other suppliers, cutting export volume [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting price can keep the landed price stable.",
-            "A large permanent cut is unsustainable if tariffs rise."
+            "A tariff is a tax on imports that the buyer normally pays on top of the price",
+            "Higher landed prices reduce demand, particularly where substitutes exist"
           ],
           "application_max_2": [
-            "£1,600 keeps the border price at £2,000 on 60% of 450,000,000 litres.",
-            "The cut is £400 a tonne with a 25% tariff in America."
+            "25% US tariff on a £2,000 a tonne product",
+            "60% of 450,000,000 litres exported to America"
           ],
           "analysis_max_2": [
-            "The weaker pound partly offsets the price cut.",
-            "Canadian buyers reduce dependence on tariff-hit America."
+            "Buyers pay £500 more, £2,500 a tonne in total",
+            "A quarter higher price could turn US buyers to other suppliers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "8%",
+            "Kingsmoor Dairy Ltd",
+            "£2,000",
+            "£2,500",
             "25%",
-            "450,000,000 litres",
             "60%",
-            "£2,000"
+            "450,000,000 litres"
           ]
         }
       },
@@ -9878,29 +9896,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Redfern Chemicals Ltd in deciding whether it should install the double-walled tanks now.",
-        "model_answer": "Point 1: Early investment can prevent another costly incident [k]. The leak already cost a £2,700,000 fine and £1,428,000 more insurance, so tanks reduce risk before 2028 [app], reassuring customers and possibly lowering premiums [an].\n\nPoint 2: Cutting output can reduce exposure to risk more cheaply [k]. A 20% cut at 900,000 tonnes avoids the £6,000,000 outlay for now [app], but delays compliance and cuts revenue [an].\n\nConclusion: Install the tanks now. A second leak could threaten the licence to operate, which matters more than the timing of the spend.",
+        "question_text": "Explain why Redfern Chemicals Ltd's insurance premiums have risen 34%.",
+        "model_answer": "Insurance premiums are priced on the risk an insurer expects to cover [k]. After 12 tonnes of solvent killed fish in a canal, Redfern Chemicals Ltd looks a higher environmental risk [app]. The rise adds 34% to premiums of £4,200,000, about £1,428,000 a year [an].\n\nA poor environmental record raises the cost of cover [k]. New rules require double-walled tanks by 2028, and the regulator has fined the firm £2,700,000 [app]. Insurers expect preventive investment, so premiums and the tanks both strain cash [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Early investment can prevent another costly incident.",
-            "Cutting output can reduce exposure to risk more cheaply."
+            "Insurance premiums are priced on the risk an insurer expects to cover",
+            "A poor environmental record raises the cost of cover and may tighten its terms"
           ],
           "application_max_2": [
-            "£2,700,000 fine and £1,428,000 insurance rise already incurred in Belgium.",
-            "A 20% cut at 900,000 tonnes defers the £6,000,000 tanks."
+            "12 tonnes of solvent leaked into a canal, killing fish",
+            "Premiums of £4,200,000 up 34%, a £2,700,000 fine and £6,000,000 tanks"
           ],
           "analysis_max_2": [
-            "Tanks reassure customers and may lower premiums.",
-            "A 20% cut reduces risk but cuts revenue and delays compliance."
+            "The rise adds about £1,428,000 a year to premiums",
+            "Insurers expect preventive investment, so premiums and tanks both strain cash flow"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,700,000",
+            "Redfern Chemicals Ltd",
+            "12 tonnes",
+            "34%",
+            "£4,200,000",
             "£1,428,000",
-            "£6,000,000",
-            "900,000 tonnes",
-            "12 tonnes"
+            "£2,700,000",
+            "£6,000,000"
           ]
         }
       },

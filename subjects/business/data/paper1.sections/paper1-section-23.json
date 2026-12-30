@@ -11415,29 +11415,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnbrook Cheese in deciding whether it should cut its price by 7% to £26.04 or spend £23,480 on the promotion.",
-        "model_answer": "Point 1: A cut to £26.04 is visible immediately and narrows the gap with the rival at £25.48 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the £16,072 given away on the current 8,200 units [an].\n\nPoint 2: The cut gives away £16,072 on existing sales before any new customer appears [k], whereas the £23,480 promotion keeps £28 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Tarnbrook Cheese with less cash for future promotion [an].",
+        "question_text": "Explain why Tarnbrook Cheese's 20.6% market share matters to the partnership.",
+        "model_answer": "Market share measures a firm's sales as a proportion of all market sales [k]. Tarnbrook Cheese sells 8,200 mature truckles a year, giving it 20.6% of its local market [app]. The remaining 79.4% belongs to rivals, so the partnership must protect its position [an].\n\nA strong share gives a producer steady orders and visibility with retailers [k]. Tarnbrook's rival now charges £25.48 against its £28 price [app]. Local buyers still accept the higher price, but any drift towards the rival cuts sales and partnership income [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A cut to £26.04 closes the gap with the rival at £25.48",
-            "The cut gives away £16,072 on the current 8,200 truckles"
+            "Market share measures a firm's sales as a proportion of all market sales",
+            "A strong share gives a producer steady orders and visibility with retailers"
           ],
           "application_max_2": [
-            "£28 to £26.04 on 8,200 units against the £25.48 rival",
-            "The £23,480 promotion holds £28 and supports the 20.6% share"
+            "8,200 mature truckles a year at £28 giving 20.6% share",
+            "Rival now charges £25.48"
           ],
           "analysis_max_2": [
-            "Extra volume at £26.04 spreads fixed costs over more units",
-            "A rival cut would leave lower margins and less cash for promotion"
+            "The remaining 79.4% belongs to rivals, so the partnership must protect its position",
+            "Any drift towards the rival cuts sales and partnership income"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tarnbrook Cheese",
+            "8,200 truckles",
             "£28",
-            "£25.48",
-            "£3,800",
-            "8,200 units"
+            "20.6%",
+            "£25.48"
           ]
         }
       },
@@ -12137,29 +12137,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Beckworth Hosiery in deciding whether it should match the rival's £7.43 price or fund a subscription sock service with £2,600.",
-        "model_answer": "Point 1: Matching £7.43 removes the price gap that is pulling shoppers away [k]. Price-sensitive buyers may return, volume should recover and the firm keeps its 21.7% share in a market of about 127,200 units [app]. Higher volume spreads fixed costs over more pairs, lowering average cost [an].\n\nPoint 2: A cut from £7.90 to £7.43 cuts the contribution on every pair sold [k]. The larger rival has lower buying costs and can cut again, so Beckworth Hosiery could lose margin without gaining lasting share [app]. The planned £2,600 for a subscription sock service would be more defensible because it builds loyalty that a price cut cannot [an].",
+        "question_text": "Explain how Beckworth Hosiery's market share and rival price compare.",
+        "model_answer": "A firm's share of its market comes from dividing its sales by total market sales [k]. Beckworth holds 21.7% of a market of about 127,200 units [app]. That equals about 27,602 pairs of socks sold each year, so a small loss of share cuts volume sharply [an].\n\nA lower rival price can pull price-sensitive buyers away [k]. Beckworth sells merino socks at £7.90 while a rival charges £7.43 [app]. The rival is 47p or about 5.9% cheaper, so Beckworth must justify its higher price [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching £7.43 closes the price gap with the larger rival",
-            "A cut from £7.90 reduces contribution on every pair"
+            "A firm's share of its market comes from dividing its sales by total market sales",
+            "A lower rival price can pull price-sensitive buyers away"
           ],
           "application_max_2": [
-            "Keeping 21.7% of a 127,200-unit market by cutting to £7.43",
-            "The £2,600 subscription service builds loyalty a cut cannot"
+            "21.7% of a market of about 127,200 units",
+            "£7.90 against a rival price of £7.43"
           ],
           "analysis_max_2": [
-            "More volume at £7.43 spreads fixed costs over more units",
-            "The rival can cut again, so Beckworth may lose margin without lasting share"
+            "Market share equals about 27,602 pairs of socks sold each year",
+            "The rival is 47p or about 5.9% cheaper, so Beckworth must justify its price"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Beckworth Hosiery",
-            "£7.43",
-            "£7.90",
             "21.7%",
-            "£2,600"
+            "127,200",
+            "27,602",
+            "£7.90",
+            "£7.43",
+            "47p",
+            "5.9%",
+            "Vietnam"
           ]
         }
       },

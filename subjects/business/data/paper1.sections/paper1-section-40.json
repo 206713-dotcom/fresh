@@ -10424,28 +10424,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Petals & Co in deciding whether it should hire two assistants.",
-        "model_answer": "Point 1: Two assistants [k] could raise the £540,000 revenue from 900 events at £600 [app], growing the wedding business in Durban [an] and the £310,000 added value.\n\nPoint 2: Two fixed wages [k] add to the £230,000 costs [app], and quality may fall if the owner loses personal control of arrangements [an], risking the £600 reputation.\n\nConclusion: Hiring is justified if bookings are confirmed, because wages must be paid in quiet months when 900 events are not guaranteed; quality should be monitored closely.",
+        "question_text": "Explain how Petals & Co's revenue and costs per wedding event are calculated.",
+        "model_answer": "Revenue per event shows the average sales income from each wedding [k]. Petals & Co completed 900 events at £600 each, earning £540,000 [app]. Each event brings £600, so filling 900 bookings is needed to reach that income [an].\n\nCost per event is found by sharing flowers and transport spending across events [k]. Those costs total £230,000 across 900 events [app]. Cost is about £255.56 per event, leaving £344.44 contribution to cover wages and other expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Assistants can increase bookings and revenue",
-            "Fixed wages and quality risks are drawbacks"
+            "Revenue per event divides total sales by the number of events completed",
+            "Cost per event divides flowers and transport spending by events completed"
           ],
           "application_max_2": [
-            "Revenue from 900 events at £600 in Durban",
-            "Two wages added to £230,000 costs and quality at stake"
+            "900 events at £600 each earning £540,000",
+            "Flowers and transport costing £230,000 across 900 events"
           ],
           "analysis_max_2": [
-            "More bookings grow the business and added value",
-            "Lost control of quality could hurt the brand"
+            "Each event brings £600, so filling 900 bookings is needed to reach that income",
+            "Cost is about £255.56 per event, leaving £344.44 contribution"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "900",
+            "Petals & Co",
+            "900 events",
             "£600",
-            "£310,000",
             "£540,000",
+            "£230,000",
+            "£255.56",
+            "£344.44",
             "Durban"
           ]
         }
@@ -10549,27 +10552,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Hollins Print Partnership in deciding whether it should accept the fourth partner.",
-        "model_answer": "Point 1: The £15,000 [k] could buy a digital press and grow the £90,000 gross profit [app], helping the Glasgow firm print more than 500,000 cards at £0.40 [an].\n\nPoint 2: Profits would be split four ways [k], and disagreements over sharing could slow decisions [app] in a firm earning only £200,000 revenue [an].\n\nConclusion: The partner should join only if the £15,000 clearly expands the £200,000 business and profit-sharing is agreed, because capital alone is not enough; a clear agreement protects all partners.",
+        "question_text": "Explain how Hollins Print Partnership's gross profit per business card is calculated.",
+        "model_answer": "Gross profit per unit is selling price minus direct material cost [k]. Hollins prints 500,000 cards at £0.40 each for £200,000 revenue [app]. That is £0.40 per card, so sales must cover paper, ink and other printing costs [an].\n\nPaper and ink cost per card is found by spreading material spending across output [k]. Hollins spends £110,000 on paper and ink for 500,000 cards [app]. Materials cost £0.22 per card, leaving £0.18 gross profit per card and £90,000 overall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A new partner adds capital to grow the business",
-            "Profits are shared and decisions may be slower"
+            "Gross profit per unit is selling price minus direct material cost",
+            "Paper and ink cost per card divides material spending by output"
           ],
           "application_max_2": [
-            "£15,000 press lifting £90,000 gross profit and 500,000 cards in Glasgow",
-            "Four-way profit split on £200,000 revenue"
+            "500,000 cards at £0.40 each for £200,000 revenue",
+            "£110,000 spent on paper and ink"
           ],
           "analysis_max_2": [
-            "New equipment expands output and profit",
-            "Disputes can slow decisions and harm the firm"
+            "That is £0.40 per card, so sales must cover paper, ink and other printing costs",
+            "Materials cost £0.22 per card, leaving £0.18 gross profit and £90,000 overall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£15,000",
+            "Hollins Print Partnership",
             "500,000",
             "£0.40",
+            "£200,000",
+            "£110,000",
+            "£0.22",
+            "£0.18",
             "£90,000",
             "Glasgow"
           ]
@@ -10673,29 +10680,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Azure Coast Hotels in deciding whether it should prioritise shareholder profit over residents' concerns.",
-        "model_answer": "Point 1: Prioritising profit [k] from 30,000 room-nights at £260 benefits shareholders and local jobs [app], supporting Nice's economy [an] and the £2,200,000 gross profit.\n\nPoint 2: More traffic [k] could disturb residents in Nice [app], creating opposition that threatens the £7,800,000 revenue [an] from the seaside hotels.\n\nConclusion: Residents' concerns should be addressed because conflict can harm the hotels, and long-term profit depends on good relations in Nice; the manager should balance both groups. In this case, It sold 30,000 room-nights at £260 last year, giving £7,800,000 revenue, with staff and upkeep costing £5,600,000.",
+        "question_text": "Explain how Azure Coast Hotels' profit per room-night is calculated.",
+        "model_answer": "Profit per room-night shows the profit earned from each room sold [k]. Azure Coast sells 30,000 room-nights at £260, earning £7,800,000 revenue [app]. At £260 a room-night, filling rooms drives the revenue needed to cover staff and upkeep [an].\n\nDeducting staff and upkeep costs shows the profit left from each room-night [k]. Azure's costs total £5,600,000, leaving £2,200,000 profit [app]. Profit is about £73.33 per room-night, so discounting rooms would reduce profit unless occupancy rises [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher profit benefits shareholders and jobs",
-            "Local opposition can damage the business"
+            "Profit per room-night divides operating profit by room-nights sold",
+            "Deducting staff and upkeep costs shows profit left from each room-night"
           ],
           "application_max_2": [
-            "30,000 room-nights at £260 supporting Nice's economy",
-            "Traffic disturbing residents and the £7,800,000 revenue"
+            "30,000 room-nights at £260 earning £7,800,000",
+            "Costs of £5,600,000 leaving £2,200,000 profit"
           ],
           "analysis_max_2": [
-            "Profit supports jobs and the local economy",
-            "Resident opposition threatens revenue"
+            "At £260 a room-night, filling rooms drives the revenue needed to cover staff and upkeep",
+            "Profit is about £73.33 per room-night, so discounts reduce profit unless occupancy rises"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£2,200,000",
-            "Nice",
+            "Azure Coast Hotels",
+            "30,000 room-nights",
             "£260",
             "£7,800,000",
-            "residents"
+            "£5,600,000",
+            "£2,200,000",
+            "£73.33",
+            "Nice"
           ]
         }
       },
@@ -11417,29 +11427,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Millstone Grain Ltd in deciding whether it should buy machinery for packaged flour.",
-        "model_answer": "Point 1: New machinery [k] could turn some of the 20,000 tonnes into packaged flour [app], raising the £3,000,000 gross profit [an] and opening supermarket sales in Saskatoon.\n\nPoint 2: The machinery [k] costs capital and supermarkets may demand prices near £500 a tonne [app], so the £7,000,000 milling cost base may not earn a premium [an].\n\nConclusion: The machinery is worthwhile if supermarkets pay a premium, because extra value would lift profit; a trial with one chain would reduce the risk. In this case, It produced 20,000 tonnes of flour at £500 a tonne last year, giving £10,000,000 revenue, with wheat and milling costing £7,000,000.",
+        "question_text": "Explain how Millstone Grain Ltd's revenue and gross profit per tonne are calculated.",
+        "model_answer": "Revenue per tonne shows the sales income earned from each tonne sold [k]. Millstone Grain sells 20,000 tonnes of flour for £10,000,000 [app]. Revenue is therefore £500 per tonne [an].\n\nGross profit per tonne is selling price minus cost of sales per tonne [k]. Wheat and milling cost £7,000,000, or £350 per tonne [app]. Each tonne earns £150 gross profit, giving a 30% gross margin on flour sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "New machinery can create a higher-value product",
-            "Equipment costs and supermarket price pressure are risks"
+            "Revenue per tonne equals total sales divided by tonnes produced",
+            "Gross profit per tonne is selling price minus cost of sales per tonne"
           ],
           "application_max_2": [
-            "Turning 20,000 tonnes into packaged flour lifting £3,000,000 gross profit in Saskatoon",
-            "Supermarket prices near £500 against £7,000,000 costs"
+            "20,000 tonnes of flour selling for £10,000,000",
+            "Wheat and milling cost £7,000,000, or £350 per tonne"
           ],
           "analysis_max_2": [
-            "Premium packaged flour raises profit",
-            "Price pressure could reduce the expected gain"
+            "Revenue is £500 per tonne",
+            "Each tonne earns £150 gross profit, a 30% gross margin"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Millstone Grain Ltd",
+            "20,000 tonnes",
             "£500",
-            "20,000",
-            "£3,000,000",
-            "Saskatoon",
-            "packaged"
+            "£10,000,000",
+            "£7,000,000",
+            "£350",
+            "£150",
+            "Saskatoon"
           ]
         }
       },
@@ -11540,29 +11553,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coastline Ferries in deciding whether the government should replace Coastline Ferries with a public service.",
-        "model_answer": "Point 1: Public ferries [k] could lower fares below £22 for 180,000 passengers [app], helping island communities in Waterford [an] and improving access.\n\nPoint 2: Coastline Ferries [k] earns £1,060,000 on £3,960,000 of work [app], and state provision may be inefficient at running the £22 service [an].\n\nConclusion: A regulated private service is preferable if fares are controlled, because public ownership alone does not guarantee lower prices or better reliability; the government should set fare and reliability targets. In this case, It carried 180,000 passengers at £22 each last year, giving £3,960,000 revenue, with fuel and crews costing £2,900,000.",
+        "question_text": "Explain how Coastline Ferries' revenue and costs are divided per passenger.",
+        "model_answer": "Revenue per passenger measures the average fare paid by each traveller [k]. Coastline Ferries carried 180,000 passengers at £22 each, earning £3,960,000 [app]. Each passenger pays £22, so filling 180,000 seats provides the income that covers fuel and crew [an].\n\nCost per passenger is found by sharing fuel and crew spending across travellers [k]. Those costs total £2,900,000 for 180,000 passengers [app]. Cost is about £16.11 per passenger, leaving £5.89 per passenger before other expenses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public ferries can cut fares for islanders",
-            "The private firm is efficient and state provision may cost more"
+            "Revenue per passenger is total ticket income divided by passengers carried",
+            "Cost per passenger divides fuel and crew costs by passengers carried"
           ],
           "application_max_2": [
-            "Fares below £22 for 180,000 passengers in Waterford",
-            "£1,060,000 on £3,960,000 of work"
+            "180,000 passengers at £22 each earning £3,960,000",
+            "Fuel and crew costs of £2,900,000 for 180,000 passengers"
           ],
           "analysis_max_2": [
-            "Lower fares improve island access",
-            "Public operation may raise costs"
+            "Each passenger pays £22, so filling 180,000 seats provides the income that covers fuel and crew",
+            "Cost is about £16.11 per passenger, leaving £5.89 before other expenses"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£22",
+            "Coastline Ferries",
             "180,000",
-            "Waterford",
-            "£1,060,000",
-            "public"
+            "£22",
+            "£3,960,000",
+            "£2,900,000",
+            "£16.11",
+            "£5.89",
+            "Waterford"
           ]
         }
       },

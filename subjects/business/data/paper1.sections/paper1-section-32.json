@@ -423,29 +423,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marshgate Furniture Ltd in deciding whether it should use its £25,000 cash to repay part of the £150,000 bank loan.",
-        "model_answer": "Point 1: Using £25,000 would cut the £150,000 loan and reduce future interest [k]. With sales down 12%, lower fixed payments would protect cash in future months [app]. A smaller long-term debt makes the firm more secure [an].\n\nPoint 2: Repaying would cut working capital from £110,000 to £85,000 [k]. With £70,000 of receivables and £95,000 of stock, the firm would have less cash for the £80,000 of current liabilities if customers pay late [app]. Liquidity is more urgent than saving interest after a 12% sales fall [an].",
+        "question_text": "Explain why Marshgate Furniture Ltd's 2.4 : 1 current ratio may not mean strong liquidity.",
+        "model_answer": "A high current ratio can arise from too much stock rather than available cash [k]. Marshgate Furniture Ltd holds £95,000 of inventories and £25,000 of cash against £80,000 owed [app]. The ratio relies on selling furniture that customers are not buying [an].\n\nStock that sells slowly can become obsolete and need price cuts [k]. Sales fell 12% last quarter while stock stayed at £95,000 [app]. If the decline continues, cash stays tied up and paying the £80,000 owed becomes harder [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Repaying debt saves interest and reduces liabilities",
-            "Using cash reduces liquidity and working capital"
+            "A high current ratio can arise from too much stock rather than available cash",
+            "Stock that sells slowly can become obsolete and need price cuts"
           ],
           "application_max_2": [
-            "£25,000 cash, £150,000 loan and sales down 12%",
-            "Working capital falling from £110,000 to £85,000 with £80,000 current liabilities"
+            "Holds £95,000 of inventories and £25,000 of cash against £80,000 owed",
+            "Sales fell 12% last quarter while stock stayed at £95,000"
           ],
           "analysis_max_2": [
-            "Lower debt payments protect future cash",
-            "A smaller buffer risks bills if customers delay"
+            "The ratio relies on selling furniture that customers are not buying",
+            "If the decline continues, cash stays tied up and paying the £80,000 owed becomes harder"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "12%",
-            "£95,000",
-            "£80,000",
-            "£110,000",
-            "£25,000"
+            "Marshgate Furniture Ltd",
+            "£95,000 inventories",
+            "£70,000 receivables",
+            "£25,000 cash",
+            "£80,000 current liabilities",
+            "12% sales fall",
+            "£150,000 bank loan"
           ]
         }
       },
@@ -1402,29 +1404,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Fennybrook Deli in deciding whether it should reduce its stock of cooked meats.",
-        "model_answer": "Point 1: Cooked meat sales fell 13% and a supermarket has opened opposite [k]. Holding less perishable stock would free cash and reduce waste, helping the owner meet the £6,000 supplier payment in August [app]. More cash protects the £15,000 closing balance [an].\n\nPoint 2: A deli known for a wide selection may lose customers if shelves look empty [k]. Smaller orders could raise the price per kilogram from suppliers and cut the margin on cheeses and olives too [app]. The 13% fall may be temporary [an].",
+        "question_text": "Explain why Fennybrook Deli's £15,000 July closing cash may overstate its position.",
+        "model_answer": "Cash held at a month end can include money already owed to suppliers [k]. Fennybrook Deli ends July with £8,000 plus a £7,000 net inflow, giving £15,000 [app]. Once the £6,000 supplier debt is paid in August, only £9,000 is really free [an].\n\nBecause liability is unlimited, a cash shortage reaches the proprietor personally [k]. Fennybrook Deli owes £6,000 to a supplier in August [app]. If cooked meat sales keep falling 13%, the owner's personal assets cover any shortfall [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Cutting slow stock releases cash and reduces waste",
-            "A wide range helps retain customers"
+            "Cash held at a month end can include money already owed to suppliers",
+            "Because liability is unlimited, a cash shortage reaches the proprietor personally"
           ],
           "application_max_2": [
-            "Cooked meat sales down 13% with a supermarket opposite",
-            "£6,000 supplier due in August and £15,000 forecast closing balance"
+            "Ends July with £8,000 plus a £7,000 net inflow, giving £15,000",
+            "Owes £6,000 to a supplier in August and cooked meat sales fell 13%"
           ],
           "analysis_max_2": [
-            "Less waste protects cash for the supplier bill",
-            "A narrower range could drive shoppers away and raise unit costs"
+            "Once the £6,000 supplier debt is paid, only £9,000 is really free",
+            "If sales keep falling, the owner's personal assets cover any shortfall"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£52,000",
-            "13%",
-            "£7,000",
-            "£6,000",
-            "£45,000"
+            "Fennybrook Deli",
+            "£8,000 opening balance",
+            "£52,000 inflows",
+            "£45,000 outflows",
+            "£6,000 supplier",
+            "£15,000",
+            "13% fall"
           ]
         }
       },
@@ -1772,29 +1776,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cranmoor Optical Ltd in deciding whether it should cut prices by 12% to match the online rival.",
-        "model_answer": "Point 1: The rival's 12% cut has contributed to a 5% fall in volumes [k]. Matching it could stop customers switching and protect revenue of £750,000 [app]. More orders would spread the overheads that turn £300,000 of gross profit into only £45,000 [an].\n\nPoint 2: A 12% cut would remove about £90,000 of revenue if volumes stay the same [k]. With a profit margin of only 6%, the company could make a loss [app]. A price war with an online rival may continue, cutting margins further [an].",
+        "question_text": "Explain how a 5% fall in sales volume reduces Cranmoor Optical Ltd's revenue.",
+        "model_answer": "Revenue falls when fewer units are sold at the same price [k]. Cranmoor Optical Ltd's sales volumes dropped 5% after an online rival cut prices by 12% [app]. That removes about £37,500 of revenue, leaving £712,500 before any price change [an].\n\nLower revenue reduces gross profit if cost of sales per unit stays the same [k]. Its 40% gross margin means 5% fewer sales cut gross profit by roughly £15,000 [app]. Operating profit of £45,000 would fall, making the 6% margin thinner still [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Matching a rival's price can protect volume",
-            "A deep price cut on a thin margin risks losses"
+            "Revenue falls when fewer units are sold at the same price",
+            "Lower revenue reduces gross profit if cost of sales per unit stays the same"
           ],
           "application_max_2": [
-            "12% cut by an online rival and volumes down 5% with £750,000 revenue",
-            "Profit margin of 6% and £300,000 gross profit reduced to £45,000"
+            "Sales volumes dropped 5% after an online rival cut prices by 12%",
+            "Its 40% gross margin means 5% fewer sales cut gross profit by roughly £15,000"
           ],
           "analysis_max_2": [
-            "Regained orders would spread heavy overheads",
-            "A £90,000 revenue loss could exceed the £45,000 profit"
+            "Removes about £37,500 of revenue, leaving £712,500 before any price change",
+            "Operating profit of £45,000 would fall, making the 6% margin thinner still"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "40%",
-            "£300,000",
-            "£45,000",
-            "12%",
-            "5%"
+            "Cranmoor Optical Ltd",
+            "£750,000 revenue",
+            "5% volume fall",
+            "12% rival price cut",
+            "£300,000 gross profit",
+            "£45,000 operating profit",
+            "£500,000 capital employed"
           ]
         }
       },
@@ -2139,29 +2145,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Vellacott Ceramics Ltd in deciding whether it should agree to the builder's request for 30 days' extra credit.",
-        "model_answer": "Point 1: The builder is a large customer, and keeping the order protects revenue of £640,000 when imported clay already costs 14% more [k]. Refusing could leave capacity unused and the £112,000 of expenses spread over fewer tiles [app]. A good relationship may bring more orders [an].\n\nPoint 2: Longer credit delays cash receipts and may force borrowing [k]. With profit of only £48,000, a bad debt from one large builder would be serious [app]. The 14% clay rise already puts pressure on cash [an].",
+        "question_text": "Explain how Vellacott Ceramics Ltd's 25% gross margin falls to a 7.5% profit margin.",
+        "model_answer": "Gross margin divides gross profit by revenue, while profit margin uses profit after expenses [k]. Vellacott Ceramics Ltd's £160,000 gross profit is 25% of £640,000 revenue [app]. Expenses of £112,000 cut that to £48,000, only 7.5% of revenue after overheads [an].\n\nThe gap between the two margins reflects the weight of overhead costs [k]. Its administration and selling expenses amount to £112,000 [app]. Because overheads absorb most gross profit, any cost increase soon pushes the thin margin towards a loss [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra credit can retain a large customer",
-            "Longer credit increases cash and bad-debt risk"
+            "Gross margin divides gross profit by revenue, while profit margin uses profit after expenses",
+            "The gap between the two margins reflects the weight of overhead costs"
           ],
           "application_max_2": [
-            "30 days' extra credit for a large builder with £640,000 revenue",
-            "£48,000 profit, £112,000 expenses and clay costs up 14%"
+            "£160,000 gross profit is 25% of £640,000 revenue",
+            "Administration and selling expenses amount to £112,000"
           ],
           "analysis_max_2": [
-            "Keeping the order spreads overheads and may bring repeat work",
-            "Late cash may force borrowing on a thin margin"
+            "Expenses cut the margin to £48,000 profit, only 7.5% of revenue",
+            "Overheads absorb most gross profit, so any cost increase pushes the thin margin towards a loss"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "14%",
-            "£160,000",
-            "£640,000",
-            "£112,000",
-            "£48,000"
+            "Vellacott Ceramics Ltd",
+            "£640,000 revenue",
+            "£160,000 gross profit",
+            "£112,000 expenses",
+            "£48,000 profit",
+            "25% gross margin",
+            "7.5% profit margin"
           ]
         }
       },
@@ -7465,29 +7473,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Ingsmere Poultry Ltd in deciding whether it should finance the new hatchery with a bank loan rather than issuing new shares.",
-        "model_answer": "Point 1: A bank loan keeps ownership and control with the present shareholders [k], and the £17,500 interest on the £250,000 loan is covered by profit of £124,000 [app], so all extra profit from ending the 6% chick loss stays with the existing owners [an].\n\nPoint 2: Issuing shares would raise the £420,000 without any fixed interest [k], but new shareholders would expect a share of the profit of £124,000 [app], so the present owners would give up part of the gain from selling more birds to 90 food retailers [an].",
+        "question_text": "Explain why Ingsmere Poultry Ltd's 6% chick loss to disease is costly.",
+        "model_answer": "Disease reduces the number of healthy chicks a hatchery can rear and sell [k]. Ingsmere's current hatchery loses about 6% of chicks to disease [app]. Fewer birds reach the egg and chicken supply, cutting revenue from 90 food retailers [an].\n\nMortality also raises the cost per surviving bird as hatchery inputs are spent on chicks that die [k]. Ingsmere earns £2,100,000 revenue and £124,000 profit for the year [app]. The cost of running the hatchery is spread over fewer surviving birds, raising unit cost and squeezing that £124,000 profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A loan retains ownership and control",
-            "Shares avoid interest but require sharing profit"
+            "Disease reduces the number of healthy chicks a hatchery can rear and sell",
+            "Mortality also raises the cost per surviving bird as inputs are spent on chicks that die"
           ],
           "application_max_2": [
-            "£17,500 interest on £250,000 loan covered by £124,000 profit",
-            "New shareholders would share profit from sales to 90 food retailers"
+            "About 6% of chicks lost to disease in the current hatchery",
+            "£2,100,000 revenue and £124,000 profit for the year"
           ],
           "analysis_max_2": [
-            "All extra profit from ending the 6% chick loss stays with existing owners",
-            "Issuing shares gives away part of the gain from higher revenue"
+            "Fewer birds reach the egg and chicken supply, cutting revenue from 90 retailers",
+            "Unit cost rises as hatchery costs spread over fewer birds, squeezing £124,000 profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£420,000",
-            "£250,000",
-            "£17,500",
+            "Ingsmere Poultry Ltd",
             "6%",
-            "£124,000"
+            "chicks",
+            "£2,100,000",
+            "£124,000",
+            "90 food retailers",
+            "hatchery"
           ]
         }
       },

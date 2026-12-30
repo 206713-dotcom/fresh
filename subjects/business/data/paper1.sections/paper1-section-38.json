@@ -179,28 +179,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rift Valley Timber Mills Ltd in deciding whether it should plant its own 200-hectare forest.",
-        "model_answer": "Point 1: [k] Control of supply protects jobs. [app] Owning 200 hectares would protect the 54 yard jobs if the 40 farmers deliver fewer logs. [an] A steady log flow keeps planks moving to builders.\n\nPoint 2: [k] Trees take years to mature. [app] The mill needs logs now for its 90 workers, and land could absorb cash better spent on equipment. [an] A young forest cannot support current output.\n\nConclusion: Plant as a long-term addition alongside current suppliers. The forest cannot replace logs immediately. In this case, It buys from 40 smallholder farmers and employs 90 workers, of whom 54 work in the milling yard and 36 in sales and offices.",
+        "question_text": "Explain why Rift Valley Timber Mills belongs to the secondary sector.",
+        "model_answer": "The secondary sector processes raw materials into manufactured goods [k]. Rift Valley turns logs from 40 smallholder farmers into sawn planks for builders [app]. Milling adds value to the timber before it is sold [an].\n\nIts secondary production depends on primary sector suppliers for raw logs [k]. Rift Valley buys from 40 smallholder farmers and employs 90 workers [app]. If log supplies fall, the sawmill has less material to process and output drops [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Control of supply protects jobs",
-            "Trees take years to mature"
+            "The secondary sector processes raw materials into manufactured goods",
+            "Secondary production depends on primary sector suppliers for raw materials"
           ],
           "application_max_2": [
-            "200 hectares and 54 yard jobs at Rift Valley Timber Mills Ltd",
-            "90 workers and 40 smallholder farmers"
+            "Logs from 40 smallholder farmers turned into sawn planks",
+            "90 workers employed by Rift Valley Timber Mills"
           ],
           "analysis_max_2": [
-            "Steady logs keep planks flowing to builders",
-            "Young forest cannot support current output"
+            "Milling adds value to timber before it is sold",
+            "If log supplies fall, the sawmill has less material to process and output drops"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "200-hectare forest",
+            "Rift Valley Timber Mills Ltd",
             "40 smallholder farmers",
+            "90 workers",
+            "54",
+            "36",
+            "sawn planks",
             "Nakuru",
-            "sawn planks"
+            "Kenya",
+            "200-hectare"
           ]
         }
       },
@@ -548,28 +553,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Coral Bay Resorts Ltd in deciding whether it should fund the water-saving project rather than pay higher dividends.",
-        "model_answer": "Point 1: [k] Meeting community needs protects the business. [app] Cutting water use answers residents' complaints in Mombasa. [an] Good relations protect the licence to run two beach hotels.\n\nPoint 2: [k] Shareholders expect returns. [app] Profit rose 20% to £1.08 million, so dividends are reasonable now. [an] Spending on water cuts cash available to owners.\n\nConclusion: Fund a modest scheme while keeping some dividend. Ignoring the community could cost more later. In this case, Profit rose from £900,000 to £1.08 million last year, and the board wants to maximise returns for shareholders.",
+        "question_text": "Explain how Coral Bay Resorts Ltd's profit growth and profit per hotel are calculated.",
+        "model_answer": "Percentage change in profit compares the rise with the original profit figure [k]. Coral Bay's profit rose from £900,000 to £1,080,000 [app]. That is a 20% rise, giving 20% more profit to reinvest or reward owners [an].\n\nProfit per hotel shows the average annual profit earned by each property [k]. The company runs two hotels in Mombasa [app]. Each hotel earns about £540,000, so one weak property could drag group profit down [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Meeting community needs protects the business",
-            "Shareholders expect returns"
+            "Percentage change in profit compares the rise with the original profit figure",
+            "Profit per hotel divides total profit by the number of beach hotels operated"
           ],
           "application_max_2": [
-            "Residents' complaints in Mombasa",
-            "20% profit rise to £1.08 million at Coral Bay Resorts Ltd"
+            "Profit rose from £900,000 to £1,080,000",
+            "Two beach hotels in Mombasa"
           ],
           "analysis_max_2": [
-            "Good relations protect the licence to operate",
-            "Spending reduces cash to owners"
+            "Profit increased by 20%",
+            "Each hotel earns about £540,000, so one weak property could drag group profit down"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£1.08 million",
-            "60 staff",
-            "water use",
-            "dividends"
+            "Coral Bay Resorts Ltd",
+            "£900,000",
+            "£1,080,000",
+            "20%",
+            "two",
+            "£540,000",
+            "Mombasa"
           ]
         }
       },
@@ -1288,27 +1296,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Kanso Rice Mills in deciding whether it should buy the £60,000 mechanical dryer.",
-        "model_answer": "Point 1: [k] Less spoilage raises profit. [app] Cutting waste could lift the £17,000 monthly profit and justify the £60,000 outlay. [an] More saleable rice from the same inputs raises added value.\n\nPoint 2: [k] Capital spending can strain cash. [app] The £26,000 workers' bill must be paid monthly, and a sales dip could hurt a sole trader. [an] The dryer may take months before it saves enough.\n\nConclusion: Buy only if spoilage figures justify it. Check the savings before committing £60,000. In this case, Each month it pays £18,000 for mill rental, £26,000 for workers and £9,000 for paddy, selling rice for £70,000.",
+        "question_text": "Explain how Kanso Rice Mills' monthly fixed and variable costs affect its profit.",
+        "model_answer": "Fixed costs stay unchanged when output changes, while variable costs rise with the quantity produced [k]. Kanso pays £18,000 mill rent and £26,000 wages each month, plus £9,000 for paddy [app]. Its monthly sales are £70,000, leaving £17,000 profit after £53,000 total costs [an].\n\nPaddy is a variable cost because each kilogram processed requires more raw rice [k]. Kanso spends £9,000 monthly on paddy while rent and wage costs total £44,000 [app]. A fall in rice sales would reduce revenue while the £44,000 fixed commitment remains, squeezing profit [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Less spoilage raises profit",
-            "Capital spending can strain cash"
+            "Fixed costs stay unchanged when output changes, while variable costs rise with output",
+            "Paddy is a variable cost because processing more rice requires more raw paddy"
           ],
           "application_max_2": [
-            "£17,000 monthly profit and £60,000 dryer at Kanso Rice Mills",
-            "£26,000 workers cost in Cebu"
+            "£18,000 rent, £26,000 wages and £9,000 paddy each month",
+            "Monthly sales of £70,000 and fixed commitments of £44,000"
           ],
           "analysis_max_2": [
-            "More saleable rice raises added value",
-            "Sales dip could strain cash flow"
+            "£70,000 sales less £53,000 costs leaves £17,000 profit",
+            "Falling sales would squeeze profit while £44,000 fixed commitment remains"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£60,000",
+            "Kanso Rice Mills",
+            "£18,000",
+            "£26,000",
             "£9,000",
             "£70,000",
+            "£53,000",
+            "£17,000",
+            "£44,000",
             "Cebu"
           ]
         }
@@ -2286,27 +2299,29 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Briarcliffe Tutoring in deciding whether it should form a private limited company.",
-        "model_answer": "Point 1: [k] Limited liability protects personal savings. [app] Each tutor risks savings for partnership debts under unlimited liability. [an] Incorporation ends that exposure for three tutors.\n\nPoint 2: [k] Incorporation has costs and disclosure. [app] Legal fees and published accounts may outweigh £60,000 each. [an] A small practice may not need them.\n\nConclusion: Incorporate if the tutors plan to grow. For a steady practice the partnership may suffice. In this case, The partnership made £180,000 profit last year. In this case, Briarcliffe Tutoring is a partnership in Belfast, Northern Ireland, with three tutors offering exam preparation.",
+        "question_text": "Explain how Briarcliffe Tutoring's £180,000 profit could be shared between its three tutors.",
+        "model_answer": "Partners usually share profits according to the partnership agreement [k]. Briarcliffe Tutoring made £180,000 profit with three tutors [app]. Equal sharing would give each tutor £60,000 before tax [an].\n\nProfit shares can instead reflect the work or capital each partner contributes [k]. The three tutors continue offering exam preparation while sharing the work [app]. Unequal effort or student numbers could make an equal split feel unfair and cause disagreement [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Limited liability protects personal savings",
-            "Incorporation has costs and disclosure"
+            "Partners usually share profits according to the partnership agreement",
+            "Profit shares can reflect the work or capital each partner contributes"
           ],
           "application_max_2": [
-            "Unlimited liability risk in Belfast at Briarcliffe Tutoring",
-            "£180,000 profit and £60,000 per tutor"
+            "£180,000 profit shared among three tutors",
+            "Three tutors sharing exam preparation work in Belfast"
           ],
           "analysis_max_2": [
-            "Protection ends exposure",
-            "Costs may outweigh benefits for a small practice"
+            "Equal sharing gives each tutor £60,000 before tax",
+            "Unequal effort could make an equal split feel unfair and cause disagreement"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Briarcliffe Tutoring",
+            "£180,000",
+            "three tutors",
+            "£60,000",
             "unlimited liability",
-            "savings",
-            "private limited company",
             "Belfast"
           ]
         }
@@ -3624,28 +3639,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pawprint Pet Services Ltd in deciding whether it should raise its fees.",
-        "model_answer": "Point 1: A 14.5% margin on £2 million revenue [k] means modest fee rises could fund the 30 groomers' pay and protect the £290,000 profit [app]; keeping staff may protect service and sales [an].\n\nPoint 2: Customers are price-sensitive [k] and in Melbourne may switch to rival groomers [app]; losing clients would cut revenue below £2 million and worsen the survival problem [an].\n\nConclusion: Only if fee rises are small, because losing customers would threaten survival more than a temporary lower margin.",
+        "question_text": "Explain how Pawprint Pet Services Ltd's profit margin and profit per groomer are calculated.",
+        "model_answer": "Profit margin is profit divided by revenue, expressed as a percentage [k]. Pawprint earns £2,000,000 revenue and £290,000 profit [app]. Its 14.5% margin leaves only £14.50 of each £100 sale after costs [an].\n\nProfit per groomer measures the average profit contributed by each groomer [k]. Pawprint employs 30 groomers [app]. Each groomer contributes about £9,667 of profit, though the survival objective depends on costs staying covered [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fee rises can fund wages from the existing margin",
-            "Price-sensitive customers may switch to rivals"
+            "Profit margin is profit divided by revenue expressed as a percentage",
+            "Profit per groomer divides total profit by the number of groomers"
           ],
           "application_max_2": [
-            "14.5% margin on £2 million revenue",
-            "30 groomers and customers in Melbourne"
+            "£2,000,000 revenue and £290,000 profit",
+            "30 groomers employed in Melbourne"
           ],
           "analysis_max_2": [
-            "funding pay can keep staff and protect service",
-            "lost clients reduce revenue and threaten survival"
+            "Profit margin is 14.5%",
+            "Each groomer contributes about £9,667 of profit"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Thirty groomers",
-            "customers",
+            "Pawprint Pet Services Ltd",
+            "£2,000,000",
             "£290,000",
-            "survival"
+            "14.5%",
+            "30 groomers",
+            "£9,667",
+            "Melbourne"
           ]
         }
       },
@@ -7258,27 +7276,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pioneer Aquarium Ltd in deciding whether it should raise ticket prices.",
-        "model_answer": "Point 1: At about £48,889 per staff member [k], higher tickets could fund better pay and exhibits for the £2.2 million aquarium [app]; better exhibits could improve the visitor experience [an].\n\nPoint 2: Families in Genoa want cheaper tickets [k], and education may suffer if visitors fall [app], reducing the aquarium's educational reach [an].\n\nConclusion: No, because the stated objective is education; the aquarium should seek sponsorship before raising prices that exclude families. In this case, Revenue is £2.2 million and its stated objective is education, but shareholders want higher profit.",
+        "question_text": "Explain how Pioneer Aquarium Ltd could measure progress towards its educational objective.",
+        "model_answer": "A non-financial objective is assessed using measures other than money [k]. Pioneer Aquarium's stated objective is educating visitors about marine life with 45 staff [app]. Without measures such as school bookings or visitor feedback, managers cannot judge whether education is improving [an].\n\nFinancial performance still affects an aquarium's ability to deliver its mission [k]. Pioneer earns £2,200,000 revenue while shareholders want higher profit [app]. If revenue falls, fewer funds are available for marine exhibits and educational activities [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Higher prices can fund pay and exhibits",
-            "Higher prices may reduce visitor numbers"
+            "A non-financial objective is assessed using measures other than money",
+            "Financial performance affects an aquarium's ability to deliver its mission"
           ],
           "application_max_2": [
-            "£48,889 revenue per staff member in Genoa",
-            "£2.2 million revenue and 45 staff"
+            "Educational objective with 45 staff",
+            "£2,200,000 revenue while shareholders want higher profit"
           ],
           "analysis_max_2": [
-            "improved exhibits benefit visitors and staff",
-            "fewer visitors weaken the education objective"
+            "Without measures such as school bookings or feedback, managers cannot judge educational progress",
+            "If revenue falls, fewer funds are available for exhibits and educational activities"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "cheaper tickets",
+            "Pioneer Aquarium Ltd",
             "45 staff",
-            "£2.2 million",
+            "£2,200,000",
+            "education",
+            "shareholders",
+            "Genoa",
             "Italy"
           ]
         }
@@ -8868,28 +8889,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Cobalt Motor Works Ltd in deciding whether it should open a third plant in Poland.",
-        "model_answer": "Point 1: Overseas expansion can raise sales [k]. Each of the two plants turns over about £14 million, so a third in Poland could add output for retailers [app]. A plant nearer those retailers would also cut delivery costs from Italy [an].\n\nPoint 2: A new plant needs heavy investment [k]. The 240 staff and a new Polish site would require capital, and retailer demand is uncertain [app]. If orders fall short, the £28 million turnover would carry extra fixed costs [an].",
+        "question_text": "Explain how Cobalt Motor Works Ltd's turnover reflects its plants and workforce.",
+        "model_answer": "Turnover per employee measures the sales income generated by each member of staff [k]. Cobalt Motor Works has 240 staff and turnover of £28 million [app]. Its sales average about £116,667 per employee, so each worker must support that level of turnover [an].\n\nDividing turnover across plants shows the sales generated by each production site [k]. Cobalt runs two plants supplying electric scooter parts [app]. Each plant generates about £14 million of turnover, so plant productivity matters to total sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Overseas expansion can raise sales",
-            "A new plant needs heavy investment"
+            "Turnover per employee divides total sales by the number of staff",
+            "Dividing turnover across plants shows sales generated by each site"
           ],
           "application_max_2": [
-            "Two plants turn over about £14 million each",
-            "A Polish site and 240 staff require capital"
+            "240 staff with turnover of £28 million",
+            "Two plants in Turin and Poland making electric scooter parts"
           ],
           "analysis_max_2": [
-            "A nearer plant could cut delivery costs from Italy",
-            "Unsold output would add fixed costs to £28 million turnover"
+            "Sales average about £116,667 per employee",
+            "Each plant generates about £14 million of turnover"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "third plant",
-            "£28 million",
+            "Cobalt Motor Works Ltd",
             "240 staff",
-            "Italy"
+            "£28 million",
+            "£116,667",
+            "two plants",
+            "£14 million",
+            "Turin",
+            "Poland"
           ]
         }
       },
@@ -9360,28 +9385,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Highland Woollen Mills Ltd in deciding whether it should open a city shop.",
-        "model_answer": "Point 1: Retailing can add revenue [k]. A shop in Edinburgh would capture retail margin on tweed goods beyond the £5.8 million sales [app]. Direct contact with visitors could create steadier demand for the 45 staff [an].\n\nPoint 2: Retailing brings extra costs and skills [k]. Shop rent in Scotland and sales skills would add costs for the 45-staff mill [app]. If few visitors buy tweed, the £5.8 million sales would not cover the shop [an].\n\nConclusion: The board should open the shop only if rent is reasonable. Direct sales complement tweed making, but high rent would waste money; otherwise keep selling to clothing makers.",
+        "question_text": "Explain how Highland Woollen Mills Ltd's sales revenue reflects its secondary production.",
+        "model_answer": "Secondary sector businesses earn revenue by processing materials into finished products [k]. Highland Woollen Mills weaves wool into tweed and had sales of £5,800,000 [app]. Its 45 staff handle production, giving about £128,889 of sales per employee [an].\n\nValue added increases when processing turns basic wool into desirable tweed [k]. The mill sells tweed to clothing makers from its Edinburgh base [app]. If wool or wage costs rise without a price rise, the margin covering those 45 staff shrinks [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Retailing can add revenue",
-            "Retailing brings extra costs and skills"
+            "Secondary sector businesses earn revenue by processing materials into finished products",
+            "Value added increases when processing turns basic materials into desirable products"
           ],
           "application_max_2": [
-            "An Edinburgh shop adds retail margin to £5.8 million sales",
-            "Rent and sales skills add costs for 45 staff"
+            "Wool woven into tweed with sales of £5,800,000",
+            "45 staff in Edinburgh selling tweed to clothing makers"
           ],
           "analysis_max_2": [
-            "Visitor demand could steady work for the 45 staff",
-            "Weak tweed sales would not cover shop costs"
+            "Sales per employee are about £128,889",
+            "If input or wage costs rise without a price rise, the margin shrinks"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "shop in the city",
-            "£5.8 million",
+            "Highland Woollen Mills Ltd",
+            "£5,800,000",
             "45 staff",
-            "Scotland"
+            "£128,889",
+            "tweed",
+            "Edinburgh",
+            "clothing makers"
           ]
         }
       },
@@ -9606,28 +9634,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bloomfield Childcare in deciding whether the owner should accept the partner at Bloomfield Childcare.",
-        "model_answer": "Point 1: Shared capital can help growth [k]. With £40,000 income per staff member, the £120,000 investment could expand the nursery for the 24 staff [app]. Unlimited liability would also be shared with the friend [an].\n\nPoint 2: Partnership means sharing control and profit [k]. A half share gives the friend a say in the Dunedin nursery and half of the £960,000 income [app]. Disagreements could slow decisions [an].\n\nConclusion: The owner should accept if the friend is trustworthy. Shared risk and capital outweigh giving up half the business when the partner is reliable.",
+        "question_text": "Explain why Bloomfield Childcare's income per staff member matters as a sole trader nursery.",
+        "model_answer": "Income per employee shows the average revenue generated by each staff member [k]. Bloomfield earns £960,000 with 24 staff [app]. Each staff member accounts for about £40,000, so a departure directly cuts income [an].\n\nAn unincorporated owner keeps profits after costs but bears business losses personally [k]. Bloomfield's owner faces unlimited liability for nursery debts [app]. If income falls while staff wages must still be paid, the shortfall falls on the owner [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shared capital can help growth",
-            "Partnership means sharing control and profit"
+            "Income per employee divides annual revenue by the number of staff",
+            "A sole trader keeps profits but bears business losses personally"
           ],
           "application_max_2": [
-            "The £120,000 could expand the nursery for 24 staff",
-            "A half share gives control of the Dunedin nursery"
+            "£960,000 income with 24 staff",
+            "Owner has unlimited liability for nursery debts"
           ],
           "analysis_max_2": [
-            "Unlimited liability would be shared",
-            "Disagreements could slow decisions over £960,000 income"
+            "Each staff member accounts for about £40,000, so a departure cuts income",
+            "If income falls while wages are still paid, the shortfall falls on the owner"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
+            "Bloomfield Childcare",
+            "£960,000",
+            "24 staff",
+            "£40,000",
             "£120,000",
-            "half share",
-            "unlimited liability",
-            "New Zealand"
+            "Dunedin",
+            "sole trader"
           ]
         }
       },
@@ -11581,27 +11612,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Danube Foods Ltd in deciding whether it should spend on quality rather than cut costs.",
-        "model_answer": "Point 1: Quality supports the stated objective [k]. With £26,250 profit per worker, spending on quality fits the customer satisfaction objective in Zagreb [app]. Satisfied customers buy more packaged meals [an].\n\nPoint 2: Cutting costs raises short-term profit [k]. Shareholders want dividends, and lower costs would lift the £2.1 million profit [app]. The 80 workers want higher pay, which quality spending might delay [an].\n\nConclusion: Managers should spend on quality. The stated objective is customer satisfaction, and long-term loyalty matters more than one quarter's dividend.",
+        "question_text": "Explain why prompt payment to suppliers matters to Danube Foods Ltd.",
+        "model_answer": "Suppliers may refuse credit or prioritise buyers who pay on time [k]. Danube Foods makes packaged meals and its suppliers want prompt payment [app]. Late payment could delay ingredient deliveries and interrupt production [an].\n\nPrompt payment can secure reliable supply and better terms for a food producer [k]. Danube's suppliers want prompt payment while 80 workers want higher pay [app]. Paying on time helps ingredients arrive consistently so customer satisfaction is maintained [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Quality supports the customer satisfaction objective",
-            "Cutting costs raises short-term profit"
+            "Suppliers may refuse credit or prioritise buyers who pay on time",
+            "Prompt payment can secure reliable supply and better terms"
           ],
           "application_max_2": [
-            "Quality spending fits the objective in Zagreb",
-            "Shareholders want dividends from £2.1 million"
+            "Packaged meal producer whose suppliers want prompt payment",
+            "80 workers wanting higher pay"
           ],
           "analysis_max_2": [
-            "Satisfied customers buy more packaged meals",
-            "Pay rises for 80 workers may be delayed"
+            "Late payment could delay ingredient deliveries and interrupt production",
+            "Paying on time helps ingredients arrive consistently and supports customer satisfaction"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Eighty workers",
-            "£2.1 million",
-            "higher pay",
+            "Danube Foods Ltd",
+            "£2,100,000",
+            "80 workers",
+            "suppliers",
+            "packaged meals",
+            "Zagreb",
             "Croatia"
           ]
         }

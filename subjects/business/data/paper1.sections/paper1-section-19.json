@@ -6425,28 +6425,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tolliver Precision Ltd in deciding whether it should remove two supervisor posts so four supervisors each manage 24 workers.",
-        "model_answer": "Point 1: Removing layers cuts management cost and speeds decisions [k]; two posts at £42,000 each save £84,000 a year [app], which could fund training while decisions reach the 96 production workers faster [an].\n\nPoint 2: A wider span weakens supervision and coaching [k], and with the rise from 16 to 24 workers alongside six skilled vacancies and 18% turnover [app], errors and resignations could cost more than the saving [an].\n\nConclusion: The posts should be kept for now, because £84,000 is small against the risk at a span of 24.",
+        "question_text": "Explain how Tolliver Precision Ltd's turnover and absence affect production.",
+        "model_answer": "High turnover removes experienced workers and adds recruitment and training costs [k]. Tolliver employs 96 production workers with 18% labour turnover [app]. Around 17 production workers leave each year, so supervisors must regularly train replacements [an].\n\nAbsence reduces the number of workers available on a shift [k]. Tolliver's absence rate is 6.2% with six skilled vacancies unfilled and six supervisors [app]. With fewer workers present, output may slow and remaining staff face extra pressure [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Fewer layers cut costs and speed decisions",
-            "A wider span weakens supervision and coaching"
+            "High turnover removes experienced workers and adds recruitment and training costs",
+            "Absence reduces the number of workers available on a shift"
           ],
           "application_max_2": [
-            "Two posts at £42,000 each save £84,000 a year",
-            "Span rises to 24 with 18% turnover at Tolliver Precision Ltd"
+            "96 production workers with 18% labour turnover",
+            "Absence rate of 6.2% with six skilled vacancies and six supervisors"
           ],
           "analysis_max_2": [
-            "Savings can fund training and faster decisions",
-            "Errors and leavers may cost more than the saving"
+            "Around 17 production workers leave each year, requiring regular training",
+            "Fewer workers present may slow output and pressure remaining staff"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tolliver Precision Ltd",
-            "24 workers",
+            "96 production workers",
             "18%",
-            "6 skilled vacancies"
+            "17",
+            "6.2%",
+            "six skilled vacancies",
+            "six supervisors",
+            "£42,000",
+            "Malaysia"
           ]
         }
       },
@@ -7040,28 +7045,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Marlowe Reach Distribution in deciding whether it should fund the two-day induction programme at £18,600 a year.",
-        "model_answer": "Point 1: Induction gives new staff skills and a sense of belonging [k], and at £310 each for 60 new employees the scheme costs £18,600 a year [app], so keeping even a few of the 28% early leavers should repay it [an].\n\nPoint 2: Pay and shifts may cause the 38% turnover and 10.2% absence [k], so induction alone may not help [app], and two days off the floor reduce picking while 22 vacancies are unfilled [an].\n\nConclusion: The programme is worth funding, because £18,600 is modest against constant replacement, but it should be paired with better shift patterns.",
+        "question_text": "Explain two consequences of Marlowe Reach Distribution's high labour turnover.",
+        "model_answer": "High turnover adds recruitment and induction costs each time a worker leaves [k]. Marlowe has 190 pickers and packers, with 28% leaving within three months [app]. Replacing those early leavers repeatedly costs money and management time [an].\n\nFrequent departures leave fewer experienced workers to run the warehouses [k]. Overall turnover is 38% and 22 vacancies remain unfilled [app]. Covering gaps with remaining staff can slow picking and packing across the three warehouses [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Induction gives skills and a sense of belonging",
-            "Induction may not fix pay-related causes of turnover"
+            "High turnover adds recruitment and induction costs each time a worker leaves",
+            "Frequent departures leave fewer experienced workers"
           ],
           "application_max_2": [
-            "£310 each for 60 new employees, or £18,600 a year",
+            "190 pickers and packers with 28% leaving within three months",
             "38% turnover and 22 unfilled vacancies"
           ],
           "analysis_max_2": [
-            "Retaining early leavers saves replacement costs",
-            "Shifts may be the real cause and capacity is lost"
+            "Replacing early leavers repeatedly costs money and management time",
+            "Remaining staff cover gaps, which can slow picking and packing"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Marlowe Reach Distribution",
+            "190 pickers and packers",
             "28%",
-            "three warehouses",
-            "38%"
+            "38%",
+            "10.2%",
+            "22 vacancies",
+            "£310",
+            "£18,600",
+            "Portugal"
           ]
         }
       },
@@ -7778,28 +7788,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Pellowby Toys in deciding whether it should reorganise the workshop into five teams of 15 with a team leader.",
-        "model_answer": "Point 1: Teams of 15 meet social needs and give leaders a way to recognise effort [k], and with 27% turnover and seven painting vacancies at Pellowby Toys, isolated working is costly [app], so belonging may reduce leavers [an].\n\nPoint 2: Benches may be laid out for individual work [k], so regrouping 75 staff could disrupt output for 30 retailers while team leaders need training [app], and 8.2% absence may continue [an].\n\nConclusion: The workshop should be reorganised into teams, because social needs are cheap to meet and 27% turnover shows the current layout is failing.",
+        "question_text": "Explain why working alone at benches contributes to turnover at Pellowby Toys.",
+        "model_answer": "Employees have social needs and want a sense of belonging at work [k]. Pellowby's 75 staff work alone and eat lunch separately with no team briefings [app]. Isolation lowers job satisfaction, helping turnover reach 27% [an].\n\nLack of teamwork reduces communication and shared problem solving [k]. Seven painting vacancies remain open and absence is 8.2% [app]. Remaining staff face more pressure, which can encourage further leavers [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Teamwork meets social and esteem needs",
-            "Reorganisation can disrupt established work"
+            "Employees have social needs and want a sense of belonging at work",
+            "Lack of teamwork reduces communication and shared problem solving"
           ],
           "application_max_2": [
-            "27% turnover and seven painting vacancies at Pellowby Toys",
-            "75 staff making toys for 30 retailers"
+            "75 staff work alone, eat lunch separately and have no team briefings",
+            "Seven painting vacancies with 8.2% absence"
           ],
           "analysis_max_2": [
-            "Belonging may cut costly turnover",
-            "Disruption and training may reduce output"
+            "Isolation lowers job satisfaction, helping turnover reach 27%",
+            "Remaining staff face more pressure, which can encourage further leavers"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Pellowby Toys",
+            "75 staff",
             "27%",
-            "7 painting vacancies",
-            "30 retailers"
+            "8.2%",
+            "seven painting vacancies",
+            "30 retailers",
+            "Sri Lanka"
           ]
         }
       },
@@ -8024,28 +8037,33 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Quilland Publishing in deciding whether it should advertise the six editor posts externally at £4,200 each.",
-        "model_answer": "Point 1: No internal candidate has digital experience [k], so spending £25,200 buys skills the company lacks for its 14 magazine titles [app], which could refresh titles for online readers [an].\n\nPoint 2: External hires cost £4,200 per post and months to learn the titles [k], and staff passed over may leave at Quilland Publishing with 12% turnover [app], so morale and costs may suffer [an].\n\nConclusion: External advertising is justified where digital skills are needed, while remaining posts can be filled internally to protect morale.",
+        "question_text": "Explain two consequences of Quilland Publishing's six vacant senior editor posts.",
+        "model_answer": "Vacancies leave work to be covered by existing employees, increasing their workload [k]. Quilland has 96 staff, 14 magazine titles and six unfilled senior editor posts [app]. Remaining editors may face tighter deadlines and lower morale while turnover is already 12% [an].\n\nSenior vacancies can leave a business without skills needed for new projects [k]. No internal candidate has digital experience for the six editor posts [app]. Digital magazine development may slow because staff lack the needed expertise [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "External hires bring missing skills",
-            "External hiring can demotivate internal staff"
+            "Vacancies leave work to be covered by existing employees, increasing workload",
+            "Senior vacancies can leave a business without skills needed for new projects"
           ],
           "application_max_2": [
-            "£25,200 for six posts at Quilland Publishing",
-            "14 magazine titles and 12% turnover"
+            "96 staff, 14 magazine titles and six senior editor posts vacant",
+            "No internal candidate has digital experience"
           ],
           "analysis_max_2": [
-            "Digital skills modernise the magazines",
-            "Learning time and passed-over staff add costs"
+            "Remaining editors face tighter deadlines and lower morale while turnover is 12%",
+            "Digital magazine development may slow because staff lack expertise"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Quilland Publishing",
-            "digital experience",
+            "96 staff",
             "14 magazine titles",
-            "96 staff"
+            "six senior editor posts",
+            "digital experience",
+            "12%",
+            "4.4%",
+            "£4,200",
+            "Colombia"
           ]
         }
       },
@@ -11355,28 +11373,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Thornleigh Vets in deciding whether it should let head nurses order supplies up to £1,500 a month per clinic.",
-        "model_answer": "Point 1: Delegation speeds up decisions and gives nurses responsibility [k]. Across eight clinics at Thornleigh Vets the total authority would be £12,000 a month, while at present every order waits for one of five vets [app], so the 5,600 animals a month get dressings on time and the 20% turnover may fall [an].\n\nPoint 2: Delegation risks poor spending choices and loss of control [k]. The five partners would no longer see each order at Thornleigh Vets [app], and with seven nurse vacancies and 6.6% absence the remaining staff may order the wrong items or overspend the £12,000 [an].",
+        "question_text": "Explain how Thornleigh Vets' supply approval process creates problems for its clinics.",
+        "model_answer": "Centralised approval slows routine purchasing decisions [k]. All five vets at Thornleigh must approve every supply order across eight clinics [app]. Clinics run out of dressings while waiting for approval, disrupting animal treatment [an].\n\nVets' time spent checking orders is taken away from patient care [k]. Thornleigh treats 5,600 animals a month with 64 staff [app]. Routine paperwork adds to vets' workload while seven nurse vacancies remain open [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Delegation speeds decisions and motivates staff",
-            "Delegation risks poor spending and loss of control"
+            "Centralised approval slows routine purchasing decisions",
+            "Vets' time spent checking orders is taken away from patient care"
           ],
           "application_max_2": [
-            "Eight clinics with £1,500 each and five vets approving orders",
-            "Seven nurse vacancies and 6.6% absence at Thornleigh Vets"
+            "Five vets approve every supply order across eight clinics",
+            "5,600 animals a month treated by 64 staff with seven nurse vacancies"
           ],
           "analysis_max_2": [
-            "Animals get dressings sooner and 20% turnover may fall",
-            "Wrong orders or overspending may waste the £12,000"
+            "Clinics run out of dressings while waiting for approval",
+            "Routine paperwork adds to vets' workload while nurse vacancies remain open"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Thornleigh Vets",
+            "five vets",
+            "eight clinics",
+            "64 staff",
             "5,600 animals",
-            "20%",
-            "7 vacancies"
+            "seven nurse vacancies",
+            "£1,500",
+            "Albania"
           ]
         }
       },

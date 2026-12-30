@@ -6003,20 +6003,20 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Bromleigh Timber Ltd in deciding whether the operations director should appoint two shift supervisors at each sawmill.",
-        "model_answer": "Point 1: [k] Smaller spans improve safety and support. [app] Four supervisors with about 15 workers each would replace the current load of 31 per manager across two sawmills, so the two missed inspections are less likely to recur. [an] Visible supervisors could answer workers' questions and may reduce the three resignations.\n\nPoint 2: [k] Extra managers add permanent cost. [app] Four new salaries for a firm with 64 workers would raise overheads at a time when timber is sold to builders' merchants. [an] An extra layer could slow instructions, and better scheduling by the two managers might fix missed checks without new staff.",
+        "question_text": "Explain how Bromleigh Timber Ltd's wide span of control creates problems.",
+        "model_answer": "A wide span of control limits how closely each manager can supervise workers [k]. Each Bromleigh sawmill manager supervises 31 workers while handling orders, safety and maintenance [app]. Workers rarely see a manager and three have left, weakening supervision and morale [an].\n\nWide spans make it harder for managers to monitor safety and routine tasks [k]. Two safety inspections were missed last quarter at the two sawmills [app]. Missed checks increase accident risk and may lead to breaches or fines [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Smaller spans improve safety and worker support",
-            "More supervisors increase fixed costs and can add layers"
+            "A wide span of control limits how closely each manager can supervise workers",
+            "Wide spans make it harder for managers to monitor safety and routine tasks"
           ],
           "application_max_2": [
-            "31 workers per manager and two missed inspections at Bromleigh Timber Ltd",
-            "64 workers across two sawmills and three resignations"
+            "Each sawmill manager supervises 31 workers while handling orders, safety and maintenance",
+            "Two safety inspections missed last quarter at two sawmills"
           ],
           "analysis_max_2": [
-            "Daily checks and visible supervisors may cut accidents and turnover",
-            "Four salaries or extra layers may offset the safety gain"
+            "Workers rarely see a manager and three have left, weakening supervision and morale",
+            "Missed checks increase accident risk and may lead to breaches or fines"
           ]
         },
         "qwen_marking_keys": {
@@ -6024,7 +6024,11 @@
             "Bromleigh Timber Ltd",
             "31 workers",
             "two sawmills",
-            "three have left"
+            "64 workers",
+            "two safety inspections",
+            "three",
+            "15 workers",
+            "Latvia"
           ]
         }
       },
@@ -6379,29 +6383,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Larkspur Soft Furnishings in deciding whether it should promote the senior machinist or recruit a supervisor externally.",
-        "model_answer": "Point 1: [k] Internal promotion is certain and low cost. [app] The £750 training bill compares with £3,300 for an advert and agency, and a six-year machinist already knows the curtain and cushion work of all 46 employees. [an] A smooth June handover keeps orders on time and shows the other staff a career path.\n\nPoint 2: [k] Outside experience may be needed. [app] With 34 applicants, an external supervisor could bring proven experience of managing a workshop rather than moving a machinist into her first supervisory role. [an] A new leader may set higher standards, though she will take time to learn the firm's machines and may upset former peers.",
+        "question_text": "Explain why the workshop supervisor's retirement creates a staffing need at Larkspur Soft Furnishings.",
+        "model_answer": "Retirement removes an experienced employee and leaves a vacancy to fill [k]. Larkspur's workshop supervisor retires in June after overseeing 46 employees [app]. A replacement supervisor is needed before she leaves to keep the workshop running [an].\n\nReplacing a supervisor requires either training an existing worker or recruiting externally [k]. A senior machinist with six years' service is available internally [app]. Without preparation or handover, workshop supervision and quality could weaken after June [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Promotion is cheaper and uses known performance",
-            "External hiring can bring proven supervisory experience"
+            "Retirement removes an experienced employee and leaves a vacancy to fill",
+            "Replacing a supervisor requires training an existing worker or recruiting externally"
           ],
           "application_max_2": [
-            "£750 training versus £900 + £2,400 external cost; six years' service",
-            "34 applicants and 46 employees making curtains and cushions"
+            "Workshop supervisor retires in June from 46 employees",
+            "Senior machinist with six years' service available internally"
           ],
           "analysis_max_2": [
-            "Smooth handover keeps orders on time and motivates staff",
-            "Outsider brings fresh standards but needs time to fit in"
+            "A replacement supervisor is needed before she leaves to keep the workshop running",
+            "Without preparation or handover, supervision and quality could weaken after June"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "£750",
-            "£3,300",
-            "6 years",
+            "Larkspur Soft Furnishings",
             "46 employees",
-            "Larkspur Soft Furnishings"
+            "June",
+            "34 applicants",
+            "six years",
+            "£750",
+            "£900",
+            "£2,400"
           ]
         }
       },
@@ -8503,29 +8510,31 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Winterbourne Catering in deciding whether managers should buy a cloud event-management app for £4,200 a year instead of a £900 spreadsheet.",
-        "model_answer": "Point 1: [k] A shared record removes handwriting errors. [app] The app at £4,200 a year lets sales update dietary notes that kitchens see at once, so the 3 errors in 40 events for up to 600 guests should fall. [an] All 44 staff work from one version, reducing the legal and reputational risk of a wrong allergy note.\n\nPoint 2: [k] The spreadsheet is much cheaper. [app] At £900 it gives a shared record for a fraction of £4,200, leaving budget to train the 44 staff. [an] Staff may ignore a new app, and a cloud system still depends on someone entering the correct dietary information.",
+        "question_text": "Explain why accurate dietary information is important for Winterbourne Catering's events.",
+        "model_answer": "Caterers must know dietary needs to serve safe food to guests [k]. Three of the last 40 events had wrong dietary information [app]. Guests with allergies could become ill, creating legal claims and reputational damage [an].\n\nWrong information forces kitchens to change menus at short notice [k]. Events cater for up to 600 guests and details pass to kitchens on paper sheets [app]. Rework wastes ingredients and may delay service during the event [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Shared digital records cut miscommunication",
-            "A cheap spreadsheet may be enough if used properly"
+            "Caterers must know dietary needs to serve safe food to guests",
+            "Wrong information forces kitchens to change menus at short notice"
           ],
           "application_max_2": [
-            "3 of 40 events wrong; £4,200 app versus £900 spreadsheet",
-            "44 staff and weddings for up to 600 guests"
+            "Three of the last 40 events had wrong dietary information",
+            "Events cater for up to 600 guests with details passed on paper sheets"
           ],
           "analysis_max_2": [
-            "Instant updates protect guests with allergies and reputation",
-            "Low uptake or wrong entry would waste the £4,200"
+            "Guests with allergies could become ill, creating legal claims and reputational damage",
+            "Rework wastes ingredients and may delay service during the event"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "3 of the last 40",
+            "Winterbourne Catering",
             "44 staff",
             "600 guests",
-            "handwriting",
-            "paper sheets"
+            "three of the last 40",
+            "dietary information",
+            "£4,200",
+            "£900"
           ]
         }
       },

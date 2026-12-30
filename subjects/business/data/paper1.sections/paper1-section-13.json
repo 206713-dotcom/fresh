@@ -2250,29 +2250,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Tarnsworth Recycling in deciding whether the members should accept the £210,000 office contract.",
-        "model_answer": "Point 1: [k] New contracts raise income [app] £210,000 is almost half of last year's £480,000 revenue [an] increasing the £64,000 surplus shared among the 40 members.\n\nPoint 2: [k] Working conditions may suffer [app] weekend shifts would disrupt the 40 members [an] and collecting for a national chain may cost more in transport than the contract repays.\n\nConclusion: Accept only if new members are recruited to cover weekends growth should not undermine the conditions the private limited company exists to protect. In this case, Last year revenue was £480,000 and surplus £64,000.",
+        "question_text": "Explain how Tarnsworth Recycling's annual surplus is calculated and shared among members.",
+        "model_answer": "A surplus is the revenue left after all operating costs have been paid [k]. Tarnsworth earns £480,000 revenue and reports a £64,000 surplus [app]. Costs therefore absorb £416,000, leaving 13.3% of revenue as surplus [an].\n\nWorker members may share surplus equally or according to agreed rules [k]. Tarnsworth's 40 members each own one share and share surplus equally [app]. Each member receives about £1,600, which rewards membership but leaves less retained profit for investment [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra contracts increase surplus",
-            "Weekend work can harm members' conditions"
+            "A surplus is revenue left after all operating costs have been paid",
+            "Worker members share surplus equally or according to agreed rules"
           ],
           "application_max_2": [
-            "£210,000 versus £480,000 revenue",
-            "40 members facing weekend shifts"
+            "£480,000 revenue and £64,000 surplus",
+            "40 members each owning one share"
           ],
           "analysis_max_2": [
-            "Raises the £64,000 surplus",
-            "Transport costs and disruption reduce the benefit"
+            "Costs absorb £416,000, leaving 13.3% of revenue as surplus",
+            "Each member receives about £1,600, leaving less retained profit for investment"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Tarnsworth Recycling",
-            "40 members",
+            "£480,000",
             "£64,000",
-            "monthly meetings",
-            "320 households"
+            "£416,000",
+            "40 members",
+            "£1,600",
+            "320 households",
+            "Argentina"
           ]
         }
       },
@@ -3594,29 +3597,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Deepdale Nurseries in deciding whether it should sell the woodland for £3,000,000.",
-        "model_answer": "Point 1: [k] A sale provides large one-off capital [app] £3,000,000 exceeds a whole year's revenue of £2,240,000 [an] giving shareholders a large return and funds to develop the remaining nursery land.\n\nPoint 2: [k] A sale harms the community, staff and reputation [app] it would end public access, anger 4,000 residents and the council, and put 32 jobs at risk [an] damaging the reputation that supports plant sales.\n\nConclusion: Do not sell the one-off £3,000,000 cannot replace the continuing revenue and goodwill from keeping the woodland open.",
+        "question_text": "Explain how Deepdale Nurseries' revenue can be measured per hectare and per employee.",
+        "model_answer": "Dividing sales by land area gives revenue per hectare [k]. Deepdale earns £2,240,000 growing trees and shrubs on 40 hectares [app]. That gives about £56,000 per hectare, showing the land supports steady sales [an].\n\nSales per worker is calculated by dividing revenue by headcount [k]. Deepdale employs 32 staff [app]. Each employee accounts for about £70,000 of revenue, showing how labour and land together support sales [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "A sale raises large one-off capital",
-            "A sale harms the community, staff and reputation"
+            "Revenue per hectare divides sales by the land area used",
+            "Revenue per employee divides sales by the number of workers"
           ],
           "application_max_2": [
-            "£3,000,000 versus £2,240,000 revenue",
-            "4,000 residents and 32 jobs"
+            "£2,240,000 revenue from 40 hectares",
+            "32 staff employed by Deepdale Nurseries"
           ],
           "analysis_max_2": [
-            "Funds development of remaining land",
-            "Loss of goodwill reduces plant sales"
+            "That gives about £56,000 per hectare, showing the land supports steady sales",
+            "Each employee accounts for about £70,000 of revenue"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Deepdale Nurseries",
-            "£3,000,000",
+            "£2,240,000",
+            "40 hectares",
             "32 staff",
-            "4,000 signatures",
-            "40 hectares"
+            "£56,000",
+            "£70,000",
+            "£3,000,000",
+            "Sweden"
           ]
         }
       },
@@ -3716,29 +3722,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Trevose Interiors in deciding whether the partners should specialise in office flooring.",
-        "model_answer": "Point 1: [k] Specialisation can raise added value [app] the 25 contracts worth £450,000 are two thirds of current revenue [an] and repeating flooring work cuts time and waste, lifting added value above £420,000.\n\nPoint 2: [k] Specialisation means losing other work [app] giving up painting and furniture worth £230,000 of the £680,000 revenue [an] and depending on one property firm that could end the contracts.\n\nConclusion: Specialise only if the property firm signs a multi-year contract swapping 40 varied contracts for one client concentrates too much risk.",
+        "question_text": "Explain how Trevose Interiors' gross profit and revenue per contract are calculated.",
+        "model_answer": "Gross profit equals revenue minus the cost of direct materials [k]. Trevose Interiors earns £680,000 revenue and pays £260,000 for materials [app]. Gross profit reaches £420,000, or about £10,500 per contract to cover overheads [an].\n\nRevenue per contract measures the average sales income from each completed job [k]. Each of Trevose's 40 office contracts earns an average of £17,000 [app]. This average helps partners price jobs above the £6,500 average material cost per contract [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Specialisation raises efficiency and added value",
-            "Dependence on one client increases risk"
+            "Gross profit equals revenue minus the cost of direct materials",
+            "Revenue per contract divides total sales by the number of contracts completed"
           ],
           "application_max_2": [
-            "A £450,000 offer and £420,000 added value",
-            "£230,000 of work given up and 40 contracts"
+            "£680,000 revenue and £260,000 materials across 40 contracts",
+            "40 office contracts earning an average of £17,000 each"
           ],
           "analysis_max_2": [
-            "Less waste and higher added value",
-            "Loss of varied contracts and client risk"
+            "Gross profit is £420,000, about £10,500 per contract",
+            "Average revenue of £17,000 per contract exceeds £6,500 average material cost"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Trevose Interiors",
+            "£680,000",
+            "£260,000",
+            "£420,000",
             "40 contracts",
-            "£450,000",
-            "office flooring",
-            "25 contracts"
+            "£17,000",
+            "£10,500",
+            "£6,500"
           ]
         }
       },
@@ -3960,29 +3969,30 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Calloway Coachworks in deciding whether it should open the second depot for £400,000.",
-        "model_answer": "Point 1: [k] Extra capacity increases output and revenue [app] repairs could rise from 900 to 1,440, a 60% increase [an] spreading management costs and lifting revenue above £1,350,000.\n\nPoint 2: [k] Recruitment and demand create risk [app] six mechanics and a manager must be recruited in a skilled labour market [an] and if bus operators delay work, the new depot carries fixed costs without the repairs to pay for them.\n\nConclusion: Open the depot, because demand for 1,440 repairs justifies expansion but stagger recruitment so costs rise only as work arrives.",
+        "question_text": "Explain how Calloway Coachworks' current output and revenue are measured per mechanic.",
+        "model_answer": "Output per worker shows the average repairs completed by each employee [k]. Calloway repairs 900 buses a year with 18 mechanics [app]. Each mechanic completes 50 repairs, so every extra mechanic raises capacity by that output [an].\n\nRevenue per repair measures the sales income from each completed repair [k]. Calloway earns £1,350,000 from 900 repairs [app]. Each repair brings in about £1,500, which must cover wages and depot costs [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Extra capacity increases output and revenue",
-            "Recruitment and demand create risk"
+            "Output per worker divides total production by the number of employees",
+            "Revenue per repair divides total sales by the number of repairs completed"
           ],
           "application_max_2": [
-            "900 to 1,440 repairs and £1,350,000 revenue",
-            "Six mechanics and a manager needed"
+            "900 bus repairs a year with 18 mechanics",
+            "£1,350,000 revenue from 900 repairs"
           ],
           "analysis_max_2": [
-            "Spreads management costs",
-            "An idle depot and wage costs if demand falls"
+            "Each mechanic completes 50 repairs, so every extra mechanic raises capacity by that output",
+            "Each repair brings in about £1,500, which must cover wages and depot costs"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
             "Calloway Coachworks",
-            "£400,000",
-            "£650,000",
-            "six more mechanics",
-            "second depot"
+            "900 buses",
+            "18 mechanics",
+            "£1,350,000",
+            "50",
+            "£1,500"
           ]
         }
       },
@@ -4455,29 +4465,32 @@
       {
         "part": "c",
         "mark_value": 6,
-        "question_text": "Analyse the trade-offs facing Rosslare Optics in deciding whether the government should give the eye test contract to a public clinic.",
-        "model_answer": "Point 1: [k] Public clinics widen access [app] a clinic would test all pensioners regardless of income [an] and the £1,500,000 paid to Rosslare Optics could instead fund the service directly.\n\nPoint 2: [k] New clinics are slow and costly to set up [app] a clinic needs buildings and trained staff, while Rosslare Optics can start immediately [an] and losing 20% of its revenue could force job cuts among the 150 staff in Singapore.\n\nConclusion: Keep the contract with Rosslare Optics for now and set service standards a public clinic would take too long to build and would cost more initially.",
+        "question_text": "Explain how Rosslare Optics' revenue is divided between public and private customers.",
+        "model_answer": "Public sector sales come from government contracts, while private sector sales come from independent buyers [k]. Rosslare earns £7,500,000 revenue, including £1,500,000 from the government eye-test contract [app]. Government work provides 20% of revenue, leaving the firm dependent on private buyers for £6,000,000 [an].\n\nDividing total sales by headcount reveals the income generated per worker [k]. Rosslare employs 150 staff and earns £7,500,000 [app]. Each employee generates £50,000 of revenue on average, showing the value of its specialist lens work [an].",
         "mark_scheme": {
           "knowledge_max_2": [
-            "Public clinics widen access",
-            "New clinics are slow and costly to set up"
+            "Public sector sales come from government contracts, while private sales come from independent buyers",
+            "Revenue per employee divides total sales by the number of workers"
           ],
           "application_max_2": [
-            "All pensioners and the £1,500,000 contract",
-            "150 staff and 20% of revenue at risk"
+            "£7,500,000 revenue with £1,500,000 from the government contract",
+            "150 staff earning £7,500,000 revenue"
           ],
           "analysis_max_2": [
-            "Funds the service directly",
-            "Job cuts and delay in providing tests"
+            "Government work provides 20% of revenue and private customers provide £6,000,000",
+            "Each employee generates £50,000 of revenue on average"
           ]
         },
         "qwen_marking_keys": {
           "valid_app_words": [
-            "Singapore",
             "Rosslare Optics",
             "£7,500,000",
-            "public clinic",
-            "two private rivals"
+            "£1,500,000",
+            "£6,000,000",
+            "150 staff",
+            "£50,000",
+            "20%",
+            "Singapore"
           ]
         }
       },
