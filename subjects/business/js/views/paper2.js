@@ -24,7 +24,10 @@
     index: 0,                // local index inside that section (set numbers stay global)
     section: 1,
     sections: [],            // section metadata from paper2-index.json
-    totalCases: 3000,
+    totalCases: 300,         // cases on offer: the bank minus left_out (300 written cases)
+    bankTotal: 0,            // all places in the bank, including the hidden left_out ones
+    leftOut: {},             // 1-based bank place -> true (paper2-index.json left_out)
+    offeredGlobals: [],      // 0-based bank places of the cases on offer, in order
     sectionSize: 55,         // cases per chunk, from paper2-index.json
     sectionCache: {},        // section number -> verbatim case array
     sectionPending: {},      // section number -> in-flight load promise
@@ -133,7 +136,40 @@
    * positions and URLs stay global across every chunk in the index.     *
    * ------------------------------------------------------------------ */
   function sectionCount() { return state.sections.length || 1; }
-  function totalCases() { return state.totalCases || 3000; }
+  /* The visible set is the bank minus the places listed in left_out, the same
+     rule the study site uses for Paper 1 and Paper 2. Set numbers stay their
+     global places (P2_SET_3001 is place 3001); left_out only hides them from
+     the counter, navigation, picker and search. */
+  function totalCases() { return state.totalCases || 300; }
+  function bankTotal() { return state.bankTotal || 3300; }
+  function isOfferedGlobal(g) {
+    return g >= 0 && g < bankTotal() && !state.leftOut[g + 1];
+  }
+  function offeredGlobals() { return state.offeredGlobals || []; }
+  function rankOfGlobal(g) {
+    var list = offeredGlobals();
+    for (var i = 0; i < list.length; i++) if (list[i] === g) return i;
+    return -1;
+  }
+  function globalForRank(r) {
+    var list = offeredGlobals();
+    if (!list.length) return 0;
+    return list[clampI(r, 0, list.length - 1)];
+  }
+  function sectionHasOffered(n) {
+    var meta = sectionMeta(n);
+    for (var g = meta.start - 1; g <= meta.end - 1; g++) if (isOfferedGlobal(g)) return true;
+    return false;
+  }
+  function offeredInSection(n) {
+    var meta = sectionMeta(n), out = [];
+    for (var g = meta.start - 1; g <= meta.end - 1; g++) if (isOfferedGlobal(g)) out.push(g);
+    return out;
+  }
+  function nextOfferedSection(n) {
+    for (var k = n + 1; k <= sectionCount(); k++) if (sectionHasOffered(k)) return k;
+    return 0;
+  }
   function sectionSize() { return state.sectionSize || 55; }
   function sectionMeta(n) {
     for (var i = 0; i < state.sections.length; i++) {
@@ -159,7 +195,7 @@
   function globalIndexOf(sc) {
     if (!sc) return 0;
     var direct = globalIndexOfId(sc.scenario_id);
-    if (direct >= 0) return clampI(direct, 0, totalCases() - 1);
+    if (direct >= 0) return clampI(direct, 0, bankTotal() - 1);
     for (var n = 1; n <= sectionCount(); n++) {
       var arr = state.sectionCache[n];
       if (!arr) continue;
@@ -172,13 +208,18 @@
     var out = [];
     for (var n = 1; n <= sectionCount(); n++) {
       var arr = state.sectionCache[n];
-      if (arr) out = out.concat(arr);
+      if (!arr) continue;
+      for (var i = 0; i < arr.length; i++) {
+        if (isOfferedGlobal(sectionStart(n) + i)) out.push(arr[i]);
+      }
     }
     return out;
   }
   function sectionsMissing() {
     var missing = [];
-    for (var n = 1; n <= sectionCount(); n++) if (!state.sectionCache[n]) missing.push(n);
+    for (var n = 1; n <= sectionCount(); n++) {
+      if (sectionHasOffered(n) && !state.sectionCache[n]) missing.push(n);
+    }
     return missing;
   }
   function fetchSectionRaw(n) {
@@ -224,8 +265,8 @@
     var meta = sectionMeta(state.section);
     var g = globalIndexOf(scenario());
     if (g < meta.end - 11 || g > meta.end - 1) return;
-    var next = state.section + 1;
-    if (next > sectionCount() || state.sectionCache[next] || state.sectionPending[next]) return;
+    var next = nextOfferedSection(state.section);
+    if (!next || state.sectionCache[next] || state.sectionPending[next]) return;
     loadSection(next)["catch"](function () { });
   }
   function updateInlineStatus() {
@@ -479,7 +520,9 @@
     var out = [];
     for (var i = 0; i < list.length; i++) {
       var sc = list[i];
-      if (secFilter && sectionForGlobal(globalIndexOf(sc)) !== parseInt(secFilter[1], 10)) continue;
+      var g = globalIndexOf(sc);
+      if (!isOfferedGlobal(g)) continue;
+      if (secFilter && sectionForGlobal(g) !== parseInt(secFilter[1], 10)) continue;
       if (state.onlySaved && !caseHasBookmark(sc)) continue;
       if (!q) { out.push(sc); continue; }
       var stem = sc.case_study_insert ? sc.case_study_insert.main_stem : '';
@@ -492,7 +535,9 @@
   }
   function unitOptions() {
     var out = [['', 'All sections / units']];
-    for (var n = 1; n <= sectionCount(); n++) out.push(['section-' + n, sectionMeta(n).title]);
+    for (var n = 1; n <= sectionCount(); n++) {
+      if (sectionHasOffered(n)) out.push(['section-' + n, sectionMeta(n).title]);
+    }
     return out;
   }
   function savedGlobals() {
@@ -501,7 +546,7 @@
       if (!Object.prototype.hasOwnProperty.call(state.bookmarks, key) || !state.bookmarks[key]) continue;
       var id = key.indexOf('case|') === 0 ? key.slice(5) : key.split('|')[0];
       var g = globalIndexOfId(id);
-      if (g >= 0 && out.indexOf(g) < 0) out.push(g);
+      if (g >= 0 && isOfferedGlobal(g) && out.indexOf(g) < 0) out.push(g);
     }
     return out.sort(function (a, b) { return a - b; });
   }
@@ -513,15 +558,15 @@
    * what makes the counter's numerator and denominator agree. */
   function filteredSection() {
     var m = /^section-(\d+)$/.exec(s(state.filterUnit));
-    return m ? clampI(parseInt(m[1], 10), 1, sectionCount()) : 0;
+    if (!m) return 0;
+    var n = clampI(parseInt(m[1], 10), 1, sectionCount());
+    return offeredInSection(n).length ? n : 0;
   }
   function activeGlobals() {
     if (state.onlySaved) return savedGlobals().slice();
     var n = filteredSection();
-    if (!n) return null;                       // null => the full bank
-    var meta = sectionMeta(n), out = [];
-    for (var i = 0; i < meta.count; i++) out.push(meta.start - 1 + i);
-    return out;
+    if (!n) return offeredGlobals().slice();
+    return offeredInSection(n);
   }
   function navInfo(g) {
     if (state.onlySaved) {
@@ -532,14 +577,17 @@
     }
     var n = filteredSection();
     if (n) {
-      var meta = sectionMeta(n);
-      /* Position inside the filtered section, not inside the full bank. */
-      var pos = clampI(g - (meta.start - 1), 0, Math.max(0, meta.count - 1));
-      return { pos: pos, total: meta.count,
-        label: 'Case ' + (pos + 1) + ' of ' + meta.count.toLocaleString('en-GB') + ' · Section ' + n };
+      var list = offeredInSection(n);
+      /* Position inside the offered cases of the filtered section, not the full bank. */
+      var pos = list.indexOf(g);
+      if (pos < 0) pos = 0;
+      return { pos: pos, total: list.length,
+        label: 'Case ' + (pos + 1) + ' of ' + list.length.toLocaleString('en-GB') + ' · Section ' + n };
     }
-    return { pos: g, total: totalCases(),
-      label: (g + 1) + ' / ' + totalCases().toLocaleString('en-GB') };
+    var r = rankOfGlobal(g);
+    if (r < 0) r = 0;
+    return { pos: r, total: totalCases(),
+      label: (r + 1) + ' / ' + totalCases().toLocaleString('en-GB') };
   }
 
   function savePosition() {
@@ -1805,7 +1853,7 @@
         '<label class="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400"><input type="checkbox" id="p2-onlysaved"' + (state.onlySaved ? ' checked' : '') + '> Bookmarked only</label>' +
       '</div>' +
       '<div class="flex flex-wrap items-center gap-2 p-4 border-b border-neutral-200 dark:border-neutral-800">' +
-        '<input type="number" id="p2-jump" min="1" max="' + totalCases() + '" placeholder="Jump to set number (1–' + totalCases() + ')" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
+        '<input type="number" id="p2-jump" min="1" max="9999" placeholder="Jump to set number (e.g. 3001)" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
         '<button type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" data-act="jump-go">Jump</button>' +
         '<span class="text-xs text-neutral-500" id="p2-picker-count"></span>' +
         '<span class="text-[11px] text-neutral-500 dark:text-neutral-400" role="status" data-p2-inline-status hidden></span>' +
@@ -1922,7 +1970,10 @@
     var max = 60, html = '';
     for (var i = 0; i < Math.min(list.length, max); i++) {
       var sc = list[i];
-      var n = globalIndexOf(sc) + 1;
+      var g = globalIndexOf(sc);
+      var n = g + 1;
+      var r = rankOfGlobal(g);
+      if (r < 0) r = 0;
       var stem = s(sc.case_study_insert && sc.case_study_insert.main_stem).slice(0, 130);
       var currentSc = scenario();
       var isCurrent = !!(currentSc && sc.scenario_id === currentSc.scenario_id);
@@ -1934,7 +1985,7 @@
       html += '<button type="button" class="p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ' + cardCls + '" data-act="select-case" data-idx="' + (n - 1) + '">' +
         '<div>' +
           '<div class="flex items-center justify-between mb-1">' +
-            '<span class="text-[11px] font-mono font-bold ' + numCls + '">Set ' + n + ' (' + n + ' / ' + totalCases() + ') · 8 questions' + (caseHasBookmark(sc) ? ' ★' : '') + '</span>' +
+            '<span class="text-[11px] font-mono font-bold ' + numCls + '">Set ' + n + ' (' + (r + 1) + ' / ' + totalCases() + ') · 8 questions' + (caseHasBookmark(sc) ? ' ★' : '') + '</span>' +
             '<span class="text-[10px] opacity-75 font-mono">8 questions</span>' +
           '</div>' +
           '<p class="text-xs line-clamp-3 leading-relaxed ' + snipCls + '">' + esc(stem) + '...</p>' +
@@ -2002,7 +2053,7 @@
   }
   /* idx is a global set number (0-based) — cross a section boundary on demand. */
   function selectCase(idx) {
-    idx = clampI(idx, 0, totalCases() - 1);
+    idx = clampI(idx, 0, Math.max(0, bankTotal() - 1));
     var n = sectionForGlobal(idx);
     if (n === state.section && state.sectionCache[n]) { applyGlobalCase(idx); return; }
     showSectionLoading(true);
@@ -2023,22 +2074,13 @@
     if (!current) return;
     var g = globalIndexOf(current);
     var globals = activeGlobals();
-    var target;
-    if (globals) {
-      var p = globals.indexOf(g);
-      if (p < 0) p = 0;
-      var np = p + delta;
-      /* A filtered/saved set starts and ends here: never wrap around. */
-      if (np < 0 || np >= globals.length) return;
-      target = globals[np];
-    } else {
-      var t = g + delta;
-      /* The full bank is continuous: the first and last cases are hard edges.
-       * Crossing a section boundary is still handled by selectCase. */
-      if (t < 0 || t >= totalCases()) return;
-      target = t;
-    }
-    selectCase(target);
+    if (!globals.length) return;
+    var p = globals.indexOf(g);
+    if (p < 0) p = delta > 0 ? -1 : 0;
+    var np = p + delta;
+    /* The visible set starts and ends here: never wrap around. */
+    if (np < 0 || np >= globals.length) return;
+    selectCase(globals[np]);
   }
   function randomCase() {
     var current = scenario();
@@ -2051,9 +2093,11 @@
       target = gs[Math.floor(Math.random() * gs.length)];
       if (target === g) target = gs[(gs.indexOf(g) + 1) % gs.length];
     } else {
-      if (totalCases() <= 1) return;
-      target = Math.floor(Math.random() * totalCases());
-      if (target === g) target = (g + 1) % totalCases();
+      var list = offeredGlobals();
+      if (list.length <= 1) return;
+      var idx = Math.floor(Math.random() * list.length);
+      target = list[idx];
+      if (target === g) target = list[(idx + 1) % list.length];
     }
     selectCase(target);
   }
@@ -2199,7 +2243,14 @@
       case 'jump-go': {
         var raw = main.querySelector('#p2-jump');
         var num = parseInt(raw ? raw.value : '', 10);
-        if (!isNaN(num) && num >= 1 && num <= totalCases()) selectCase(num - 1);
+        if (!isNaN(num)) {
+          /* A number up to the visible count jumps by position; a set number
+             from the written bank (e.g. 3001) opens that exact case. */
+          var jumpG = -1;
+          if (num >= 1 && num <= totalCases()) jumpG = globalForRank(num - 1);
+          else if (num >= 1 && num <= bankTotal() && isOfferedGlobal(num - 1)) jumpG = num - 1;
+          if (jumpG >= 0) selectCase(jumpG);
+        }
         break;
       }
       case 'set-tab': state.tab = n.getAttribute('data-tab'); renderAll(); break;
@@ -2306,7 +2357,9 @@
       var sm = /^section-(\d+)$/.exec(val);
       if (sm) {
         state.filterUnit = val;
-        selectCase(sectionStart(parseInt(sm[1], 10)));
+        var secN = clampI(parseInt(sm[1], 10), 1, sectionCount());
+        var secGlobals = offeredInSection(secN);
+        selectCase(secGlobals.length ? secGlobals[0] : globalForRank(0));
       } else {
         state.filterUnit = val;
         renderAll();
@@ -2366,7 +2419,16 @@
     state.sections = idx.sections;
     state.sectionSize = Number(idx.sectionSize) ||
       idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0) / idx.sections.length;
-    state.totalCases = idx.total || idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0);
+    state.bankTotal = idx.total || idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0);
+    state.leftOut = {};
+    var lo = Array.isArray(idx.left_out) ? idx.left_out : [];
+    for (var i = 0; i < lo.length; i++) state.leftOut[Number(lo[i])] = true;
+    var offered = [];
+    for (var g = 0; g < state.bankTotal; g++) {
+      if (!state.leftOut[g + 1]) offered.push(g);
+    }
+    state.offeredGlobals = offered;
+    state.totalCases = offered.length;
   }
   function loadIndex() {
     if (state.sections.length) return Promise.resolve();
@@ -2400,17 +2462,25 @@
   function initialGlobal(params) {
     if (params) {
       var c = parseInt(params.get('case'), 10);
-      if (!isNaN(c) && c >= 1 && c <= totalCases()) return c - 1;
+      if (!isNaN(c) && c >= 1 && c <= bankTotal()) return c - 1;
       var u = params.get('unit');
       if (u) {
         var sm = /^section-(\d+)$/.exec(u);
-        if (sm) return sectionStart(clampI(parseInt(sm[1], 10), 1, sectionCount()));
-        return 0;
+        if (sm) {
+          var secList = offeredInSection(clampI(parseInt(sm[1], 10), 1, sectionCount()));
+          return secList.length ? secList[0] : globalForRank(0);
+        }
+        return globalForRank(0);
       }
     }
     var pos = EC.store.get(K_POS, null);
-    if (pos && typeof pos.index === 'number') return clampI(pos.index, 0, totalCases() - 1);
-    return 0;
+    if (pos && typeof pos.index === 'number') {
+      var saved = clampI(pos.index, 0, Math.max(0, bankTotal() - 1));
+      /* An old saved place may be one of the hidden left_out cases: start on
+         the first case the site offers instead. */
+      if (isOfferedGlobal(saved)) return saved;
+    }
+    return globalForRank(0);
   }
 
   function initFromData(main, params, data, sectionN, globalCase) {
@@ -2437,7 +2507,10 @@
       var q = parseInt(params.get('q'), 10);
       if (!isNaN(q) && q >= 1) state.qidx = q - 1;
       var u = params.get('unit');
-      if (u) state.filterUnit = /^section-\d+$/.test(u) ? u : '';
+      if (u) {
+        var um = /^section-(\d+)$/.exec(u);
+        state.filterUnit = um && offeredInSection(clampI(parseInt(um[1], 10), 1, sectionCount())).length ? u : '';
+      }
       var se = params.get('search');
       if (se) state.search = se;
     }
